@@ -480,33 +480,47 @@ function SingleArticlePage() {
     <article className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
       {/* অ্যাডমিন কন্ট্রোল বার (শুধুমাত্র অ্যাডমিনদের জন্য দৃশ্যমান) */}
       {isAdmin && (
-        <div className="mb-6 rounded-2xl border border-primary/30 bg-primary/5 p-3 sm:p-4 backdrop-blur-md shadow-sm transition-all">
+        <div className="relative z-30 mb-6 rounded-2xl border border-primary/30 bg-primary/5 p-3 sm:p-4 backdrop-blur-md shadow-sm transition-all">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* Left: Admin badge & Visitor Status */}
+            {/* Left: Admin button & Visitor Status */}
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <div className="inline-flex items-center gap-1.5 rounded-lg bg-primary/15 px-2.5 py-1 text-xs font-bold text-primary border border-primary/25">
-                <Shield className="size-3.5" />
+              <button
+                type="button"
+                onClick={() => setIsEditModalOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-primary/20 hover:bg-primary/30 active:scale-95 text-xs font-bold text-primary border border-primary/30 px-3 py-1.5 cursor-pointer shadow-xs transition-all hover:border-primary/60"
+                title="অ্যাডমিন কন্ট্রোল: এই পেজ থেকেই আর্টিকেল এডিট ও নিয়ন্ত্রণ করুন (Ctrl+E)"
+              >
+                <Shield className="size-3.5 text-primary" />
                 <span>অ্যাডমিন কন্ট্রোল</span>
-              </div>
+                <Edit3 className="size-3 ml-0.5 text-primary/70" />
+              </button>
 
               <div className="flex items-center gap-1.5">
-                <span
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold border ${
+                <button
+                  type="button"
+                  disabled={togglePublishMutation.isPending}
+                  onClick={() => togglePublishMutation.mutate()}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer hover:scale-105 active:scale-95 shadow-xs ${
                     article.published
-                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30"
-                      : "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30"
+                      ? "bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-400 border-emerald-500/30"
+                      : "bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-400 border-amber-500/30"
                   }`}
+                  title={article.published ? "ক্লিক করে পোস্টটি খসড়া (লুকানো) করুন" : "ক্লিক করে পোস্টটি লাইভ প্রকাশ করুন"}
                 >
-                  {article.published ? (
+                  {togglePublishMutation.isPending ? (
+                    <span className="animate-spin text-xs">⏳</span>
+                  ) : article.published ? (
                     <>
-                      <Eye className="size-3.5" /> 🟢 প্রকাশিত (লাইভ)
+                      <Eye className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <span>🟢 প্রকাশিত (লাইভ)</span>
                     </>
                   ) : (
                     <>
-                      <EyeOff className="size-3.5" /> 🟡 খসড়া (হিডেন)
+                      <EyeOff className="size-3.5 text-amber-600 dark:text-amber-400" />
+                      <span>🟡 খসড়া (হিডেন)</span>
                     </>
                   )}
-                </span>
+                </button>
 
                 {isCategoryRestricted && (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-amber-500/10 text-amber-600 border border-amber-500/20">
@@ -525,10 +539,10 @@ function SingleArticlePage() {
                 variant="outline"
                 disabled={togglePublishMutation.isPending}
                 onClick={() => togglePublishMutation.mutate()}
-                className={`h-8 text-xs font-semibold cursor-pointer border transition-all ${
+                className={`h-8 text-xs font-semibold cursor-pointer border transition-all hover:scale-105 active:scale-95 ${
                   article.published
-                    ? "hover:bg-amber-500/15 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400"
-                    : "hover:bg-emerald-500/15 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400"
+                    ? "hover:bg-amber-500/15 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 border-amber-500/40 text-amber-700 dark:text-amber-300"
+                    : "hover:bg-emerald-500/15 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 border-emerald-500/40 text-emerald-700 dark:text-emerald-300"
                 }`}
                 title={article.published ? "ভিজিটরদের থেকে লুকিয়ে খসড়া করুন" : "ভিজিটরদের জন্য লাইভ প্রকাশ করুন"}
               >
@@ -550,7 +564,7 @@ function SingleArticlePage() {
                 type="button"
                 size="sm"
                 onClick={() => setIsEditModalOpen(true)}
-                className="h-8 text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground gap-1.5 shadow-sm cursor-pointer"
+                className="h-8 text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground gap-1.5 shadow-sm cursor-pointer hover:scale-105 active:scale-95 transition-all"
                 title="এই পেজ থেকেই আর্টিকেল ও বিষয়বস্তু এডিট করুন (Ctrl+E)"
               >
                 <Edit3 className="size-3.5" />
@@ -588,10 +602,11 @@ function SingleArticlePage() {
             </span>
           </div>
           <Button
+            type="button"
             size="sm"
             onClick={() => togglePublishMutation.mutate()}
             disabled={togglePublishMutation.isPending}
-            className="h-7 text-xs bg-emerald-600 hover:bg-emerald-700 text-white shrink-0 cursor-pointer"
+            className="h-7 text-xs bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white shrink-0 cursor-pointer shadow-xs transition-all"
           >
             <Eye className="size-3.5 mr-1" /> এখনই প্রকাশ করুন
           </Button>

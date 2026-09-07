@@ -35,6 +35,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
+  DialogDescription,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -373,9 +374,9 @@ export function ArticleInlineEditorModal({
                 <DialogTitle className="text-base sm:text-lg font-bold text-foreground font-serif">
                   আর্টিকেল ইন-লাইন এডিটর
                 </DialogTitle>
-                <p className="text-xs text-muted-foreground">
+                <DialogDescription className="text-xs text-muted-foreground">
                   এই পেজ থেকেই সরাসরি আর্টিকেল এডিট করুন এবং ভিজিটরদের অ্যাক্সেস নিয়ন্ত্রণ করুন
-                </p>
+                </DialogDescription>
               </div>
             </div>
 
