@@ -87,6 +87,49 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+  "id": "art-allah-onumoti-na-dile-keu-iman-ante-pare-na-10-100",
+  "slug": "allah-onumoti-na-dile-keu-iman-ante-pare-na-10-100",
+  "title_bn": "আল্লাহ অনুমতি না দিলে কেউ ঈমান আনতে পারে না? — সূরা ইউনুস ১০:১০০-এর ভাষাতাত্ত্বিক ও কুরআনিক বিশ্লেষণ",
+  "title_en": "Can No Soul Believe Except by Allah's Permission? — Linguistic & Theological Analysis of Surah Yunus 10:100",
+  "excerpt_bn": "সূরা ইউনুস ১০:১০০-এর প্রচলিত “আল্লাহ অনুমতি না দিলে কেউ ঈমান আনতে পারে না” অনুবাদটি মানুষকে অবিশ্বাসে বাধ্য করা অর্থে নেওয়া হলে কুরআনের অন্যান্য বক্তব্যের সঙ্গে গভীর অসঙ্গতি তৈরি করে। ‘ইযন’-এর প্রকৃত অর্থক্ষেত্র, মানুষের ইচ্ছাশক্তি ও আকল প্রয়োগের প্রামাণ্য বিশ্লেষণ।",
+  "excerpt_en": "Linguistic and thematic study of Surah Yunus (10:100): unpacking the meaning of 'bi-idhnillah' (divine enabling order), human free will, and why the verse explicitly faults those who do not use reason.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-09-07T07:29:22.682Z",
+  "created_at": "2026-09-07T07:29:22.700Z",
+  "updated_at": "2026-09-07T07:29:22.700Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "tags": [
+    "কুরআনিক",
+    "সূরা ইউনুস",
+    "ইযন",
+    "ঈমান ও ইচ্ছা",
+    "আকল ও বিবেক",
+    "তাফসির",
+    "১০:১০০",
+    "আলম এম."
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false
+  }
+},
+  {
   "id": "art-dna-jiboner-char-okhkhor-o-nijer-moddhe-lukiye-thaka-ek-mohabissho",
   "slug": "dna-jiboner-char-okhkhor-o-nijer-moddhe-lukiye-thaka-ek-mohabissho",
   "title_bn": "ডিএনএ: জীবনের চার অক্ষর এবং নিজের মধ্যে লুকিয়ে থাকা এক মহাবিশ্ব",
