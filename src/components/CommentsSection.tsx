@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { isUuid } from "@/lib/utils";
 
 const commentSchema = z.object({
   name: z.string().trim().min(2, "নাম ন্যূনতম ২ অক্ষরের হতে হবে").max(80),
@@ -153,6 +154,9 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
   const { data: comments = [], isLoading } = useQuery({
     queryKey: ["comments", articleId],
     queryFn: async () => {
+      if (!articleId || !isUuid(articleId)) {
+        return [];
+      }
       try {
         const { data, error } = await supabase
           .from("comments")
@@ -165,7 +169,7 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
         return [];
       }
     },
-    enabled: Boolean(articleId),
+    enabled: Boolean(articleId) && isUuid(articleId),
   });
 
   // কমেন্ট / রিপ্লাই সাবমিশন
@@ -181,6 +185,10 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
       commentText: string;
       parent_id?: string | null;
     }) => {
+      if (!isUuid(articleId)) {
+        throw new Error("মন্তব্য সংরক্ষণ করার জন্য একটি বৈধ আর্টিকেল আইডি প্রয়োজন");
+      }
+
       const parsed = commentSchema.safeParse({
         name: author_name,
         email: author_email,
@@ -196,7 +204,7 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
         author_name: parsed.data.name,
         author_email: parsed.data.email,
         content: parsed.data.content,
-        parent_id: parent_id || null,
+        parent_id: isUuid(parent_id) ? parent_id : null,
       });
 
       if (error) throw error;

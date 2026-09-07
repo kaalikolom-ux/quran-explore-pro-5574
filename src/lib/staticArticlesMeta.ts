@@ -87,7 +87,7 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
-  "id": "art-allah-onumoti-na-dile-keu-iman-ante-pare-na-10-100",
+  "id": "84fcc23f-7b57-4a74-92c8-87f4ff496b66",
   "slug": "allah-onumoti-na-dile-keu-iman-ante-pare-na-10-100",
   "title_bn": "আল্লাহ অনুমতি না দিলে কেউ ঈমান আনতে পারে না? — সূরা ইউনুস ১০:১০০-এর ভাষাতাত্ত্বিক ও কুরআনিক বিশ্লেষণ",
   "title_en": "Can No Soul Believe Except by Allah's Permission? — Linguistic & Theological Analysis of Surah Yunus 10:100",
@@ -130,7 +130,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   }
 },
   {
-  "id": "art-dna-jiboner-char-okhkhor-o-nijer-moddhe-lukiye-thaka-ek-mohabissho",
+  "id": "a6694d2f-cfa4-4123-99bf-4f427505e229",
   "slug": "dna-jiboner-char-okhkhor-o-nijer-moddhe-lukiye-thaka-ek-mohabissho",
   "title_bn": "ডিএনএ: জীবনের চার অক্ষর এবং নিজের মধ্যে লুকিয়ে থাকা এক মহাবিশ্ব",
   "title_en": "DNA: The Four Letters of Life and the Universe Within",
@@ -175,7 +175,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   }
 },
   {
-    "id": "art-zalika-dhalika-shobder-ortho-o-quranic-proyog",
+    "id": "fe7301e1-fee8-42fc-8e97-abf8353c640c",
     "slug": "zalika-dhalika-shobder-ortho-o-quranic-proyog",
     "title_bn": "যা-লিকা (ذَٰلِكَ): \"এটা\" নাকি \"ওইটা\" বা \"সেটা\"? কুরআনের ভাষাতাত্ত্বিক রহস্য ও ৫টি মূল প্যাটার্ন",
     "title_en": "Zalika (ذَٰلِكَ) in the Quran: 'This' or 'That'? Linguistic Dimensions and 5 Core Contextual Patterns",
@@ -216,7 +216,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-quraner-bhashagoto-kathamo-o-terminologir-aloke-nobuwat-o-risalater-somapti",
+    "id": "736a91d2-834b-4041-9b3e-03dc40a823ff",
     "slug": "quraner-bhashagoto-kathamo-o-terminologir-aloke-nobuwat-o-risalater-somapti",
     "title_bn": "কুরআনের ভাষাগত কাঠামো ও টার্মিনোলজির আলোকে নবুওয়াত ও রিসালাতের সমাপ্তি: একটি সিস্টেমিক বিশ্লেষণ",
     "title_en": "Finality of Prophethood and Messengership in Light of Quranic Linguistic Architecture: A Systemic Analysis",
@@ -257,7 +257,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-amra-ki-sotyi-quran-bujhi",
+    "id": "7788d77d-7bdf-4451-bb94-217025773f49",
     "slug": "amra-ki-sotyi-quran-bujhi",
     "title_bn": "আমরা কি সত্যিই কুরআন বুঝি?",
     "title_en": "Do We Truly Understand the Quran?",
@@ -298,7 +298,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-quraner-bhashay-ki-shurjo-poschim-theke-udito-howar-ingit-ache",
+    "id": "01f53584-3814-47fe-b134-013ed0b03e5f",
     "slug": "quraner-bhashay-ki-shurjo-poschim-theke-udito-howar-ingit-ache-ekti-bhashatattwik-gobeshona",
     "title_bn": "কুরআনের ভাষায় কি \"সূর্য পশ্চিম থেকে উদিত হওয়ার\" কোনো ইঙ্গিত আছে? একটি ভাষাতাত্ত্বিক গবেষণা",
     "title_en": "Is There an Indication in the Quran of the Sun Rising from the West? A Linguistic Investigation",
@@ -340,7 +340,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-salat-bonam-procholito-namaz-quran-ki-bole",
+    "id": "1a18fd79-75b2-4e43-b961-041b8f7a08b9",
     "slug": "salat-bonam-procholito-namaz-quran-ki-bole",
     "title_bn": "সালাত বনাম প্রচলিত নামাজ: কুরআন কী বলে?",
     "title_en": "Salat vs Conventional Namaz: What Does the Quran Really Say?",
@@ -382,7 +382,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-pitatamatar-proti-shodbyabohar-quraner-nirdesh-o-uh-na-bolar-shishtachar",
+    "id": "568116e5-fc7b-4312-9552-94bdeddc2706",
     "slug": "pitatamatar-proti-shodbyabohar-quraner-nirdesh-o-uh-na-bolar-shishtachar",
     "title_bn": "পিতামাতার প্রতি সদ্ব্যবহার: 'উহ্' না বলার কুরআনিক দর্শন ও আত্মিক মর্যাদা",
     "title_en": "Filial Piety in the Quran: The Philosophy of Never Uttering 'Uff' and the Honour of Elderly Parents",
@@ -424,7 +424,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-mrito-mach-halal-quran-theke-proman",
+    "id": "0627709a-29d3-4e78-83c4-adc1e935e80a",
     "slug": "mrito-mach-halal-quran-theke-proman",
     "title_bn": "মৃত মাছ হালাল: কুরআন থেকেই প্রমাণ",
     "title_en": "Dead Fish is Halal: Linguistic and Textual Proof from the Quran",
@@ -464,7 +464,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-islam-dhormer-tag-naki-ekti-purnanggo-jibonbyabostha",
+    "id": "53e8418a-d0fa-453f-8221-585363888cc5",
     "slug": "islam-dhormer-tag-naki-ekti-purnanggo-jibonbyabostha",
     "title_bn": "ইসলাম: ধর্মের ট্যাগ, নাকি একটি পূর্ণাঙ্গ জীবনব্যবস্থা?",
     "title_en": "Islam: A Religious Label, or a Comprehensive System of Life?",
@@ -506,7 +506,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-surah-yusufe-ki-sotyi-swopner-kotha-bola-hoyeche",
+    "id": "d3a5772a-5594-41c5-b36d-d3f2b4c5ab7e",
     "slug": "surah-yusufe-ki-sotyi-swopner-kotha-bola-hoyeche",
     "title_bn": "সূরা ইউসুফে কি সত্যিই স্বপ্নের কথা বলা হয়েছে?",
     "title_en": "Was It Really a Dream in Surah Yusuf? A Rigorous Linguistic Analysis",
@@ -548,7 +548,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-quraner-ayate-bhabishyat-projuktir-ingit",
+    "id": "7a210c35-bc07-4303-a318-14048af05b30",
     "slug": "quraner-ayate-bhabishyat-projuktir-ingit",
     "title_bn": "কুরআনের আয়াতে ভবিষ্যৎ প্রযুক্তির ইঙ্গিত?",
     "title_en": "Hints of Future Technology in Quranic Verses?",
@@ -590,7 +590,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-jumuah-62-9-10-collective-conscious-communion-reset",
+    "id": "4e998f27-c76f-4c10-9eb8-f6a81c7a249e",
     "slug": "jumuah-62-9-10-collective-conscious-communion-reset",
     "title_bn": "সূরা আল-জুমুআ (৬২:৯-১০): ‘সালাত’ কি কেবল রিচুয়াল নামাজ নাকি সাপ্তাহিক সমষ্টিগত রিসেট? অর্থনীতি ও চেতনার গভীর ব্যবচ্ছেদ",
     "title_en": "Surah Al-Jumu'ah (62:9-10): Is Salat a Ritual Prayer or a Weekly Collective Conscious Reset?",
@@ -632,7 +632,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-surah-maidah-5-6-integrated-purification-and-wudu",
+    "id": "7e9ba87e-228d-4183-9c02-ef24bcc1dfa1",
     "slug": "surah-maidah-5-6-integrated-purification-and-wudu",
     "title_bn": "কুরআনের আয়াত ৫:৬ — অজু কি কেবল শারীরিক, নাকি একটি সমন্বিত মানব প্রস্তুতি ও পরিশুদ্ধি ব্যবস্থা? (৪:৮২ ফিল্টার)",
     "title_en": "Surah Al-Ma'idah (5:6): Is Wudu Merely Physical Washing or an Integrated Systemic Purification?",
@@ -674,7 +674,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-aal-e-imran-3-14-nisa-and-human-desires-analysis",
+    "id": "ce6f909c-f816-4756-acf9-9f0db21e4503",
     "slug": "aal-e-imran-3-14-nisa-and-human-desires-analysis",
     "title_bn": "আলে-ইমরান (৩:১৪): ‘নিসা’ (النِّسَاء) কি কেবল জৈবিক নারী নাকি সম্পর্কনির্ভর টান? মানবিক প্রবৃত্তি ও ক্ষমতার কাঠামোর গভীর ব্যবচ্ছেদ",
     "title_en": "Aal-e-Imran (3:14): Is 'An-Nisa' Strictly Biological Women or Relational Attachments? Deconstructing Desires and Power Systems",
@@ -716,7 +716,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-quranic-balance-hud-11-15-vs-baqarah-2-201-hasanah",
+    "id": "6ef42544-a333-4465-9fac-cdbc392bd142",
     "slug": "quranic-balance-hud-11-15-vs-baqarah-2-201-hasanah",
     "title_bn": "কুরআনে কোনো বিরোধপূর্ণ কথা রয়েছে? পার্থিব মোহ (১১:১৫-১৬) বনাম ‘রাব্বানা আতিনা ফিদ্দুনিয়া হাসানাহ’ (২:২০১) — ঐশী ভারসাম্যের এক অনুপম দর্শন",
     "title_en": "Is There Any Contradiction in the Quran? Worldly Life (11:15-16) vs. 'Rabbana Atina fid-Dunya Hasanah' (2:201)",
@@ -758,7 +758,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-salat-jumuah-dhikr-and-social-responsibility",
+    "id": "e14cd7e6-7a93-4b57-acef-343df610150a",
     "slug": "salat-jumuah-dhikr-and-social-responsibility",
     "title_bn": "সালাত, জুমুআ, যিকর ও সামাজিক দায়িত্ব: কুরআনের আলোকে একটি ভাষাগত ও প্রাসঙ্গিক পর্যালোচনা (৪:৮২ ফিল্টার)",
     "title_en": "Salat, Jumu'ah, Dhikr, and Social Responsibility: A Linguistic and Contextual Quranic Review",
@@ -800,7 +800,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-qasam-root-analysis-surah-balad-90-1",
+    "id": "c4e2954e-c1a5-409f-8149-a3e26c9993f2",
     "slug": "qasam-root-analysis-surah-balad-90-1",
     "title_bn": "“কসম” শব্দটি আসলে কী? সূরা আল-বালাদ (৯০:১) ও ‘লা উক্বসিমু’ (لَا أُقْسِمُ)-এর ধাতুভিত্তিক নিখুঁত বিশ্লেষণ",
     "title_en": "What Does 'Qasam' Really Mean? Lexical Root Analysis of 'Lā Uqsimu' in Surah Al-Balad 90:1",
@@ -841,7 +841,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-legislative-authority-of-deen-tawhid-analysis",
+    "id": "7569c7cb-8713-4a88-9466-571c3961af51",
     "slug": "legislative-authority-of-deen-tawhid-analysis",
     "title_bn": "দ্বীনের বিধান কার হাতে? কুরআনের আলোকে তাওহীদের বিচারিক ও আইনগত সার্বভৌমত্ব (৪:৮২ ফিল্টার)",
     "title_en": "Who Holds Legislative Authority in Deen? A Deep Quranic Analysis of Judicial Tawheed",
@@ -883,7 +883,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-deaf-dumb-blind-cognitive-analysis-2-18",
+    "id": "ea1490cd-0c1f-4158-8e83-92213f39f69a",
     "slug": "deaf-dumb-blind-cognitive-analysis-2-18",
     "title_bn": "বধির-মূক-অন্ধ (২:১৮): শারীরিক প্রতিবন্ধকতা নাকি চেতনার অন্ধত্ব? ৮৩০ কোটি মানুষের বাস্তবতায় কুরআনের গভীর অন্তর্দৃষ্টি",
     "title_en": "Deaf, Dumb, and Blind (2:18): Physical Disability or Cognitive Paralysis? Surah 4:82 Analysis",
@@ -924,7 +924,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-masjidul-haram-and-masjidul-aqsa-spiritual-dimension",
+    "id": "7454f241-4203-4c1d-9c46-fbe4095d719d",
     "slug": "masjidul-haram-and-masjidul-aqsa-spiritual-dimension",
     "title_bn": "মসজিদুল হারাম ও মসজিদুল আকসা: ভৌত স্থাপনা বনাম চেতনার আধ্যাত্মিক মেরুদণ্ড (৪:৮২ ফিল্টার)",
     "title_en": "Al-Masjid Al-Haram & Al-Masjid Al-Aqsa: Physical Architecture vs. The Spiritual Zenith of Consciousness",
@@ -966,7 +966,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-nasi-quranic-chronology-and-calendar-analysis",
+    "id": "0293e09f-52cd-410f-a567-4f25b5422059",
     "slug": "nasi-quranic-chronology-and-calendar-analysis",
     "title_bn": "নাসি (পিছিয়ে দেওয়া): কুরআনের কালপঞ্জি, প্রত্নতত্ত্ব ও গাণিতিক ইন্টারক্যালেশনের গভীর বিশ্লেষণ",
     "title_en": "Nasi' (Postponement): A Deep Epigraphical, Chronological, and Mathematical Analysis of the Quranic Calendar",
@@ -1008,7 +1008,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-shirk-and-mushrikun-core-meaning-and-societal-analysis",
+    "id": "e70684fe-cf22-4d5e-96f1-9777decdb0db",
     "slug": "shirk-and-mushrikun-core-meaning-and-societal-analysis",
     "title_bn": "শিরক কী, মুশরিক কারা? শুধু মূর্তিপূজা নয়—মনস্তাত্ত্বিক, সামাজিক ও রাজনৈতিক শিরকের গভীরে (৪:৮২ ফিল্টার)",
     "title_en": "What is Shirk and Who are the Mushrikun? Beyond Idolatry: Cognitive, Societal, and Political Polytheism",
@@ -1050,7 +1050,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-siratal-mustaqeem-99-principles-of-infallible-path",
+    "id": "2576e842-24c8-47bd-8017-c36f72b13ad8",
     "slug": "siratal-mustaqeem-99-principles-of-infallible-path",
     "title_bn": "সিরাতুল মুস্তাক্বীম (১:৬): ভ্রান্তিহীন ও স্থায়ী পথের ৯৯টি বাস্তব কুরআনভিত্তিক রূপরেখা",
     "title_en": "Sirat al-Mustaqeem (1:6): 99 Quranic Principles of the Infallible and Permanent Path",
@@ -1092,7 +1092,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-jinn-iblis-shaytan-malaikah-fantasy-or-cosmic-energy-states",
+    "id": "aedddb45-536c-4035-919c-77eda902c995",
     "slug": "jinn-iblis-shaytan-malaikah-fantasy-or-cosmic-energy-states",
     "title_bn": "জ্বীন, ইবলিস, শয়তান, মালাইকা — রূপকথার ফ্যান্টাসি? (৪:৮২ লজিক্যাল কনসিস্টেন্সি ও রুট বিশ্লেষণ)",
     "title_en": "Jinn, Iblis, Shaytan, Malaikah: Fairy-Tale Fantasy or Cosmic Energy States? (Surah 4:82 Root Analysis)",
@@ -1134,7 +1134,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-quranic-waw-cosmic-witness-not-human-oath",
+    "id": "241ef43f-983e-4d77-b5e9-af70a1458327",
     "slug": "quranic-waw-cosmic-witness-not-human-oath",
     "title_bn": "কুরআনে 'ওয়াও' (وَ): স্রষ্টার শপথ বনাম মহাজাগতিক সাক্ষ্য ও প্রমাণ (৪:৮২ লজিক্যাল কনসিস্টেন্সি)",
     "title_en": "The Quranic Particle 'Waw' (وَ): Divine Oath vs. Cosmic Witness & Evidentiary Proofs (Under Surah 4:82)",
@@ -1175,7 +1175,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-quranic-terms-conventional-vs-modern-scientific-meanings",
+    "id": "45c7bf8d-3706-4191-8c56-b97c08d990d3",
     "slug": "quranic-terms-conventional-vs-modern-scientific-meanings",
     "title_bn": "কুরআনিক পরিভাষাকোষ: প্রচলিত অর্থ বনাম আধুনিক বিজ্ঞানভিত্তিক অর্থ (৪:৮২ লজিক্যাল সামঞ্জস্য নির্দেশিকা)",
     "title_en": "Quranic Lexicon: Conventional Meanings vs Modern Scientific Concepts (Verse 4:82 Consistency Guide)",
@@ -1216,7 +1216,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-surah-al-fatihah-1-the-opening-protocol",
+    "id": "551cb741-e3f6-4e5f-8356-8f94cd8944d2",
     "slug": "sura-al-fatihah-1-the-opening-protocol",
     "title_bn": "সূরা আল-ফাতিহা (১): মহাজাগতিক সিস্টেমের দ্য ওপেনিং প্রটোকল ও কমিউনিকেশন ফ্রেমওয়ার্ক",
     "title_en": "Surah Al-Fatihah (1): The Cosmic Opening Protocol & Systemic Communication Framework",
@@ -1257,7 +1257,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     }
   },
   {
-    "id": "art-bigganbhittik-quranic-onubade-shobder-proyog-o-porimitibodh",
+    "id": "008b2956-1260-4875-9141-406242463680",
     "slug": "bigganbhittik-quranic-onubade-shobder-proyog-o-porimitibodh",
     "title_bn": "বিজ্ঞানভিত্তিক কুরআনিক অনুবাদে শব্দের প্রয়োগ ও পরিমিতিবোধ: আক্ষরিক বনাম তাত্ত্বিক বোঝাপড়া",
     "title_en": "Word Application & Balance in Scientific Quranic Translation: Literal vs Expository Understanding",

@@ -29,6 +29,7 @@ import { formatArticleContent } from "@/lib/contentFormatter";
 import { bnToEnSlug } from "@/lib/slugHelper";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { RichTextEditor } from "@/components/RichTextEditor";
+import { isUuid } from "@/lib/utils";
 import {
   Dialog,
   DialogContent,
@@ -268,8 +269,8 @@ export function ArticleInlineEditorModal({
         content_en: parsed.data.content_en ? formatArticleContent(parsed.data.content_en) : null,
         cover_image_url: parsed.data.cover_image_url || null,
         published,
-        author_id: authorId || null,
-        category_id: categoryId || null,
+        author_id: isUuid(authorId) ? authorId : null,
+        category_id: isUuid(categoryId) ? categoryId : null,
         tags: selectedTags,
         published_at: published
           ? customPublishedAt
@@ -283,18 +284,44 @@ export function ArticleInlineEditorModal({
         payload.created_by = user.id;
       }
 
-      // Update in Supabase
-      const { data: updated, error } = await supabase
-        .from("articles")
-        .update(payload)
-        .eq("id", article.id)
-        .select();
-
-      if ((!updated || updated.length === 0) || error) {
-        const { error: upsertErr } = await supabase
+      // Check if article exists in DB by slug or valid id
+      let existingId: string | null = null;
+      if (article.slug) {
+        const { data: matchBySlug } = await supabase
           .from("articles")
-          .upsert({ ...payload, id: article.id, slug: payload.slug }, { onConflict: "id" });
-        if (upsertErr) throw upsertErr;
+          .select("id")
+          .eq("slug", article.slug)
+          .maybeSingle();
+        if (matchBySlug?.id) {
+          existingId = matchBySlug.id;
+        }
+      }
+      if (!existingId && isUuid(article.id)) {
+        const { data: matchById } = await supabase
+          .from("articles")
+          .select("id")
+          .eq("id", article.id)
+          .maybeSingle();
+        if (matchById?.id) {
+          existingId = matchById.id;
+        }
+      }
+
+      if (existingId) {
+        const { error: updateErr } = await supabase
+          .from("articles")
+          .update(payload)
+          .eq("id", existingId);
+        if (updateErr) throw updateErr;
+      } else {
+        const insertPayload: any = { ...payload };
+        if (isUuid(article.id)) {
+          insertPayload.id = article.id;
+        }
+        const { error: insertErr } = await supabase
+          .from("articles")
+          .insert(insertPayload);
+        if (insertErr) throw insertErr;
       }
 
       return payload;

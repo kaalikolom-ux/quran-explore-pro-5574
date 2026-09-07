@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 import { STATIC_ARTICLES_META, STATIC_AUTHORS } from "@/lib/staticArticlesMeta";
+import { isUuid } from "@/lib/utils";
 
 export const Route = createFileRoute("/authors/$id")({
   head: () => ({
@@ -59,11 +60,15 @@ function AuthorDetailPage() {
     initialData: initialAuthorData,
     staleTime: 1000 * 60 * 5,
     queryFn: async () => {
-      const { data: authorData, error: authorErr } = await supabase
-        .from("authors")
-        .select("*")
-        .eq("id", id)
-        .maybeSingle();
+      let authorData = null;
+      if (isUuid(id)) {
+        const { data } = await supabase
+          .from("authors")
+          .select("*")
+          .eq("id", id)
+          .maybeSingle();
+        authorData = data;
+      }
 
       const staticAuthor = STATIC_AUTHORS[id];
       const authorBase = authorData || staticAuthor;
@@ -71,12 +76,16 @@ function AuthorDetailPage() {
       if (!authorBase) return null;
 
       // লেখকের সকল প্রকাশিত আর্টিকেল ফেচ
-      const { data: dbArticles } = await supabase
-        .from("articles")
-        .select("*")
-        .eq("author_id", id)
-        .eq("published", true)
-        .order("published_at", { ascending: false });
+      let dbArticles: any[] = [];
+      if (isUuid(id)) {
+        const { data } = await supabase
+          .from("articles")
+          .select("*")
+          .eq("author_id", id)
+          .eq("published", true)
+          .order("published_at", { ascending: false });
+        dbArticles = data || [];
+      }
 
       const rawDb = Array.isArray(dbArticles) ? dbArticles : [];
       const staticAuthArticles = STATIC_ARTICLES_META.filter((a) => a.author_id === id);

@@ -40,6 +40,7 @@ import { formatArticleContent } from "@/lib/contentFormatter";
 import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { ArticleInlineEditorModal } from "@/components/ArticleInlineEditorModal";
+import { isUuid } from "@/lib/utils";
 
 export const Route = createFileRoute("/articles/$slug")({
   head: ({ params }) => {
@@ -128,43 +129,54 @@ function SingleArticlePage() {
     initialData: initialStaticArticle,
     staleTime: 1000 * 60 * 5,
     queryFn: async () => {
-      // প্রথমে স্ট্যাটিক রেজিস্ট্রি চেক
       let cleanSlug = slug;
       try {
         cleanSlug = decodeURIComponent(slug);
       } catch {}
 
-      const staticMatch = STATIC_ARTICLES.find(
-        (a) => a.slug === slug || a.slug === cleanSlug || a.id === slug || a.id === cleanSlug
-      );
-      if (staticMatch) {
-        return staticMatch;
-      }
-
-      // ডাটাবেজ থেকে slug দিয়ে ফেচ
-      let { data: art, error: artErr } = await supabase
+      // ১. প্রথমে ডাটাবেজে দেখি এই slug দিয়ে কোনো রেকর্ড আছে কি না (অ্যাডমিনের লাইভ এডিট বা স্ট্যাটাস অগ্রাধিকার পাবে)
+      let art: any = null;
+      const { data: dbArt } = await supabase
         .from("articles")
         .select("*")
         .eq("slug", slug)
         .maybeSingle();
 
-      // যদি slug সরাসরি না মিলে, তাহলে decoded slug বা id হিসেবে খোঁজা
-      if (!art) {
-        const { data: fallbackArt } = await supabase
+      if (dbArt) {
+        art = dbArt;
+      } else if (cleanSlug !== slug) {
+        const { data: dbArtClean } = await supabase
           .from("articles")
           .select("*")
-          .or(`slug.eq.${cleanSlug},id.eq.${cleanSlug}`)
+          .eq("slug", cleanSlug)
           .maybeSingle();
-        art = fallbackArt;
+        if (dbArtClean) art = dbArtClean;
       }
 
+      // যদি slug সরাসরি না মিলে এবং cleanSlug একটি বৈধ UUID হয়, তবে id দিয়ে চেষ্টা
+      if (!art && isUuid(cleanSlug)) {
+        const { data: dbArtById } = await supabase
+          .from("articles")
+          .select("*")
+          .eq("id", cleanSlug)
+          .maybeSingle();
+        if (dbArtById) art = dbArtById;
+      }
+
+      // ২. যদি ডাটাবেজে না পাওয়া যায়, তবে স্ট্যাটিক রেজিস্ট্রি থেকে লোড করা
       if (!art) {
+        const staticMatch = STATIC_ARTICLES.find(
+          (a) => a.slug === slug || a.slug === cleanSlug || a.id === slug || a.id === cleanSlug
+        );
+        if (staticMatch) {
+          return staticMatch;
+        }
         return null;
       }
 
-      // লেখক ফেচ (যদি author_id থাকে)
+      // লেখক ফেচ (যদি author_id থাকে ও তা বৈধ UUID হয়)
       let author = null;
-      if (art.author_id) {
+      if (art.author_id && isUuid(art.author_id)) {
         const { data: authData } = await supabase
           .from("authors")
           .select("id, name_bn, name_en, image_url, bio_bn, bio_en")
@@ -173,9 +185,9 @@ function SingleArticlePage() {
         author = authData;
       }
 
-      // ক্যাটাগরি ফেচ (যদি category_id থাকে)
+      // ক্যাটাগরি ফেচ (যদি category_id থাকে ও তা বৈধ UUID হয়)
       let category = null;
-      if (art.category_id) {
+      if (art.category_id && isUuid(art.category_id)) {
         const { data: catData } = await supabase
           .from("categories")
           .select("*")
@@ -186,8 +198,8 @@ function SingleArticlePage() {
 
       return {
         ...art,
-        author,
-        category,
+        author: author || (art.author || null),
+        category: category || (art.category || null),
       };
     },
   });
@@ -277,20 +289,66 @@ function SingleArticlePage() {
   // ১-ক্লিক ভিজিটর ভিজিবিলিটি টগল মিউটেশন (Published <-> Draft)
   const togglePublishMutation = useMutation({
     mutationFn: async () => {
-      if (!article?.id) {
-        throw new Error("পোস্ট আইডি পাওয়া যায়নি");
+      if (!article) {
+        throw new Error("পোস্টের তথ্য পাওয়া যায়নি");
       }
       const newStatus = !article.published;
-      const { error } = await supabase
-        .from("articles")
-        .update({
+
+      // ডাটাবেজে আগে থেকে আছে কিনা চেক করা (slug বা id দিয়ে)
+      let dbMatch: any = null;
+      if (article.slug) {
+        const { data } = await supabase
+          .from("articles")
+          .select("id, slug")
+          .eq("slug", article.slug)
+          .maybeSingle();
+        dbMatch = data;
+      }
+      if (!dbMatch && isUuid(article.id)) {
+        const { data } = await supabase
+          .from("articles")
+          .select("id, slug")
+          .eq("id", article.id)
+          .maybeSingle();
+        dbMatch = data;
+      }
+
+      const updateData = {
+        published: newStatus,
+        published_at: newStatus ? (article.published_at || new Date().toISOString()) : null,
+        updated_at: new Date().toISOString(),
+      };
+
+      if (dbMatch) {
+        const { error } = await supabase
+          .from("articles")
+          .update(updateData)
+          .eq("id", dbMatch.id);
+        if (error) throw error;
+      } else {
+        const insertPayload: any = {
+          title_bn: article.title_bn,
+          title_en: article.title_en || null,
+          slug: article.slug,
+          excerpt_bn: article.excerpt_bn || null,
+          excerpt_en: article.excerpt_en || null,
+          content_bn: article.content_bn || null,
+          content_en: article.content_en || null,
+          cover_image_url: article.cover_image_url || null,
           published: newStatus,
           published_at: newStatus ? (article.published_at || new Date().toISOString()) : null,
+          author_id: isUuid(article.author_id) ? article.author_id : (isUuid(article.author?.id) ? article.author.id : null),
+          category_id: isUuid(article.category_id) ? article.category_id : (isUuid(article.category?.id) ? article.category.id : null),
+          tags: Array.isArray(article.tags) ? article.tags : [],
           updated_at: new Date().toISOString(),
-        })
-        .eq("id", article.id);
+        };
+        if (isUuid(article.id)) {
+          insertPayload.id = article.id;
+        }
+        const { error } = await supabase.from("articles").insert(insertPayload);
+        if (error) throw error;
+      }
 
-      if (error) throw error;
       return newStatus;
     },
     onSuccess: (newStatus) => {
