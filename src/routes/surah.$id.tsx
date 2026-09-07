@@ -515,7 +515,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
   return data;
 };
 
-const APP_DATA_VERSION = "20260903_v3_core";
+const APP_DATA_VERSION = "20260907_v4_fatihah_sci";
 
 const fetchSurahData = async (sId: number): Promise<SurahData> => {
   // 1. Fetch directly from local static JSON (Cloudflare Edge CDN / ServiceWorker Cache)
@@ -1194,7 +1194,7 @@ const AyahCard = React.memo(function AyahCard({
         >
           <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
             <BookMarked className="size-3.5 text-primary" />
-            <span>৫. বৈজ্ঞানিক অনুবাদ</span>
+            <span>৫. {lang === "bn" ? "বৈজ্ঞানিক অনুবাদ" : "Scientific Translation (Bangla)"}</span>
           </div>
           {isEditing ? (
             <Textarea
@@ -1223,7 +1223,7 @@ const AyahCard = React.memo(function AyahCard({
         >
           <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
             <BookmarkCheck className="size-3.5 text-primary" />
-            <span>৬. Scientific Translation</span>
+            <span>৬. {lang === "bn" ? "বৈজ্ঞানিক অনুবাদ (ইংরেজি)" : "Scientific Translation"}</span>
           </div>
           {isEditing ? (
             <Textarea

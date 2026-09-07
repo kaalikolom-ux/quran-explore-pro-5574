@@ -696,7 +696,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       translationText: { bn: "অনুবাদ টেক্সট", en: "Translation Text" },
       note: { bn: "বিশেষ টীকা / নোট", en: "Special Note" },
       sciBn: { bn: "বৈজ্ঞানিক অনুবাদ", en: "Scientific Translation" },
-      sciEn: { bn: "Scientific Translation", en: "Scientific Translation" },
+      sciEn: { bn: "বৈজ্ঞানিক অনুবাদ (ইংরেজি)", en: "Scientific Translation" },
       stdBn: { bn: "আক্ষরিক অনুবাদ", en: "Literal Translation" },
       stdEn: { bn: "Surface Translation", en: "Surface Translation" },
       coreMeaningBn: { bn: "অন্তর্গত অনুবাদ", en: "Interlinear Translation (Bangla)" },

@@ -781,7 +781,7 @@ export function QuranExportAdmin() {
               {/* Layer 10 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-primary/40 bg-primary/5 hover:bg-primary/10 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-primary">১০. Scientific Translation</span>
+                  <span className="font-bold text-primary">১০. বৈজ্ঞানিক অনুবাদ (ইংরেজি)</span>
                   <p className="text-[11px] text-muted-foreground">Scientific & Cosmic Translation</p>
                 </div>
                 <Switch checked={showModernEn} onCheckedChange={setShowModernEn} />

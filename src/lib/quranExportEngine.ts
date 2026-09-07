@@ -22,7 +22,7 @@ export interface ExportOptions {
   showCoreMeaningBn: boolean;          // ৭. অন্তর্গত অনুবাদ
   showCoreMeaningEn: boolean;          // ৮. Interlinear Translation
   showModernBn: boolean;               // ৯. বৈজ্ঞানিক অনুবাদ
-  showModernEn: boolean;               // ১০. Scientific Translation
+  showModernEn: boolean;               // ১০. বৈজ্ঞানিক অনুবাদ (ইংরেজি)
   showLexicon: boolean;                // ১১. অভিধান / Lexicon (Roots, Grammar)
   showLexiconScientific: boolean;      // ১২. লেক্সিকন নোট (Lexicon Notes)
   showLogicalConsistency: boolean;     // ১৩. লজিক্যাল কনসিস্ট্যান্সি (৪:৮২)
@@ -638,7 +638,7 @@ export function generateHtmlBook(options: ExportOptions, surahs: SurahExportData
                   options.showModernEn && modernEn
                     ? `
                   <div class="layer-row layer-modern">
-                    <div class="layer-label">১০. Scientific Translation</div>
+                    <div class="layer-label">১০. বৈজ্ঞানিক অনুবাদ (ইংরেজি)</div>
                     <div>${escapeXml(modernEn)}</div>
                   </div>
                 `
@@ -929,7 +929,7 @@ body {
           ${options.showCoreMeaningBn && coreBn ? `<div class="layer-row layer-core"><div class="layer-label">৭. অন্তর্গত অনুবাদ</div><div>${escapeXml(coreBn)}</div></div>` : ""}
           ${options.showCoreMeaningEn && coreEn ? `<div class="layer-row layer-core"><div class="layer-label">৮. Interlinear Translation</div><div>${escapeXml(coreEn)}</div></div>` : ""}
           ${options.showModernBn && modernBn ? `<div class="layer-row layer-modern"><div class="layer-label">৯. বৈজ্ঞানিক অনুবাদ</div><div>${escapeXml(modernBn)}</div></div>` : ""}
-          ${options.showModernEn && modernEn ? `<div class="layer-row layer-modern"><div class="layer-label">১০. Scientific Translation</div><div>${escapeXml(modernEn)}</div></div>` : ""}
+          ${options.showModernEn && modernEn ? `<div class="layer-row layer-modern"><div class="layer-label">১০. বৈজ্ঞানিক অনুবাদ (ইংরেজি)</div><div>${escapeXml(modernEn)}</div></div>` : ""}
           ${options.showLexiconScientific && lexicon ? `<div class="layer-row layer-lexicon"><div class="layer-label">🔬 ১২. লেক্সিকন নোট (Lexicon Notes)</div><div>${escapeXml(lexicon)}</div></div>` : ""}
         </div>
       `;
@@ -1077,7 +1077,7 @@ export function generateMarkdownBook(options: ExportOptions, surahs: SurahExport
       }
 
       if (options.showModernEn && ayah.modern_translation_en) {
-        md += `**১০. Scientific Translation:** ${ayah.modern_translation_en}\n\n`;
+        md += `**১০. বৈজ্ঞানিক অনুবাদ (ইংরেজি):** ${ayah.modern_translation_en}\n\n`;
       }
 
       if (options.showLexiconScientific && ayah.lexicon_modern_notes) {
