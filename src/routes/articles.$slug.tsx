@@ -476,6 +476,86 @@ function SingleArticlePage() {
 
   const tagsList: string[] = Array.isArray(article.tags) ? article.tags : [];
 
+  // ইন-আর্টিকেল ইন্টারঅ্যাক্টিভ উইজেট হ্যান্ডলার (যেমন কুরআনিক বৈজ্ঞানিক মাস্টার গ্লোসারি)
+  useEffect(() => {
+    const root = document.getElementById("article-content-root");
+    if (!root) return;
+
+    const filterContainer = root.querySelector("#glossary-filter-container");
+    if (!filterContainer) return;
+
+    const searchInput = root.querySelector("#glossary-search-input") as HTMLInputElement | null;
+    const countEl = root.querySelector("#visible-term-count");
+    const catButtons = root.querySelectorAll<HTMLButtonElement>(".glossary-cat-btn, .cat-btn");
+    const rows = root.querySelectorAll<HTMLTableRowElement>(".glossary-row");
+    let currentCat = "all";
+
+    function updateTable() {
+      const query = (searchInput?.value || "").trim().toLowerCase();
+      let visibleCount = 0;
+
+      rows.forEach((row) => {
+        const rowCat = row.getAttribute("data-category");
+        const catMatches = currentCat === "all" || rowCat === currentCat;
+
+        if (!catMatches) {
+          row.style.display = "none";
+          return;
+        }
+
+        if (!query) {
+          row.style.display = "";
+          visibleCount++;
+        } else {
+          const text = (row.textContent || "").toLowerCase();
+          if (text.includes(query)) {
+            row.style.display = "";
+            visibleCount++;
+          } else {
+            row.style.display = "none";
+          }
+        }
+      });
+
+      if (countEl) {
+        countEl.textContent = visibleCount.toLocaleString("bn-BD");
+      }
+    }
+
+    function handleCatClick(e: MouseEvent) {
+      const target = e.target as HTMLElement | null;
+      const btn = target?.closest(".glossary-cat-btn, .cat-btn") as HTMLButtonElement | null;
+      if (!btn) return;
+      e.preventDefault();
+
+      catButtons.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      currentCat = btn.getAttribute("data-cat") || "all";
+      updateTable();
+    }
+
+    function handleSearchInput() {
+      updateTable();
+    }
+
+    filterContainer.addEventListener("click", handleCatClick);
+    if (searchInput) {
+      searchInput.addEventListener("input", handleSearchInput);
+    }
+
+    return () => {
+      filterContainer.removeEventListener("click", handleCatClick);
+      if (searchInput) {
+        searchInput.removeEventListener("input", handleSearchInput);
+      }
+    };
+  }, [content, article?.id]);
+
   return (
     <article className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
       {/* অ্যাডমিন কন্ট্রোল বার (শুধুমাত্র অ্যাডমিনদের জন্য দৃশ্যমান) */}
@@ -733,6 +813,7 @@ function SingleArticlePage() {
 
       {/* মূল লেখার বিষয়বস্তু */}
       <div
+        id="article-content-root"
         className="prose prose-base sm:prose-lg dark:prose-invert max-w-none leading-relaxed font-serif break-words mb-10"
         dangerouslySetInnerHTML={{ __html: formatArticleContent(content || "") }}
       />
