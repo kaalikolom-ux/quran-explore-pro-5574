@@ -1028,7 +1028,7 @@ function buildHtml() {
   </div>
 
   <!-- Interactive Control Bar (Search & Category Filters) -->
-  <div style="position: sticky; top: 10px; z-index: 30; background: var(--card, #ffffff); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 16px; padding: 16px; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.06);">
+  <div style="background: var(--card, #ffffff); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 16px; padding: 16px; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.06);">
     
     <!-- Search Input -->
     <div style="position: relative; margin-bottom: 12px;">
@@ -1100,15 +1100,15 @@ function buildHtml() {
   <!-- Dedicated Scrolling Viewport -->
   <div style="max-height: 720px; overflow-y: auto; overflow-x: auto; border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 16px; background: var(--background, #ffffff); box-shadow: 0 4px 16px rgba(0,0,0,0.03); scroll-behavior: smooth;">
     <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
-      <thead style="position: sticky; top: 0; z-index: 10; background: #064e3b; color: #ffffff;">
+      <thead style="position: sticky; top: 0; z-index: 25; background-color: #064e3b;">
         <tr>
-          <th style="padding: 16px 18px; border-bottom: 2px solid #047857; font-weight: 700; width: 24%; min-width: 170px;">
+          <th style="position: sticky; top: 0; z-index: 25; background-color: #064e3b !important; color: #ffffff !important; padding: 16px 18px; border-bottom: 3px solid #059669; font-weight: 700; width: 24%; min-width: 170px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);">
             ১. আরবী শব্দ (উচ্চারণ সহ)
           </th>
-          <th style="padding: 16px 18px; border-bottom: 2px solid #047857; font-weight: 700; width: 28%; min-width: 200px;">
+          <th style="position: sticky; top: 0; z-index: 25; background-color: #064e3b !important; color: #ffffff !important; padding: 16px 18px; border-bottom: 3px solid #059669; font-weight: 700; width: 28%; min-width: 200px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);">
             ২. আক্ষরিক / প্রচলিত অর্থ
           </th>
-          <th style="padding: 16px 18px; border-bottom: 2px solid #047857; font-weight: 700; width: 48%; min-width: 320px;">
+          <th style="position: sticky; top: 0; z-index: 25; background-color: #064e3b !important; color: #ffffff !important; padding: 16px 18px; border-bottom: 3px solid #059669; font-weight: 700; width: 48%; min-width: 320px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);">
             ৩. বিজ্ঞানভিত্তিক অর্থ (Scientific Meaning)
           </th>
         </tr>
