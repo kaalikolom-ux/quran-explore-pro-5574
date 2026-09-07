@@ -2063,9 +2063,15 @@ function TranslationsAdmin() {
         if (saved) localObj = JSON.parse(saved);
       } catch {}
 
+      const hasBengali = (text?: string | null) => (text ? /[\u0980-\u09FF]/.test(text) : false);
+
       if (localObj && !cancelled) {
-        setMetaBn(localObj.meta_bn || "");
-        setMetaEn(localObj.meta_en || "");
+        if (localObj.meta_bn && hasBengali(localObj.meta_bn)) {
+          setMetaBn(localObj.meta_bn);
+        }
+        if (localObj.meta_en && !localObj.meta_en.includes("Root Directory Authentication")) {
+          setMetaEn(localObj.meta_en);
+        }
       }
 
       // 2. Check if a translation was saved in database for this surah, ayah & lng
@@ -2099,8 +2105,8 @@ function TranslationsAdmin() {
         const d = await r.json();
         const a = d?.ayahs?.find((x: any) => Number(x.ayah) === aNum);
         if (a && !cancelled) {
-          if (!localObj?.meta_bn) setMetaBn(a.meta_bn || "");
-          if (!localObj?.meta_en) setMetaEn(a.meta_en || "");
+          if (!metaBn || !hasBengali(metaBn)) setMetaBn(a.meta_bn || "");
+          if (!metaEn || metaEn.includes("Root Directory Authentication")) setMetaEn(a.meta_en || "");
 
           let tVal = "";
           if (lng === "bn_std") tVal = a.conventional_bn || a.translation_bn || a.bn_text || "";
@@ -2362,7 +2368,7 @@ function TranslationsAdmin() {
                 id="metaBn"
                 value={metaBn}
                 onChange={(e) => setMetaBn(e.target.value)}
-                placeholder="যেমন: সিস্টেমের মূল উৎসের পরিচয় ও করুণাময় গুণাবলী"
+                placeholder="যেমন: মহাজাগতিক সোর্স কোড ও সার্বজনীন অনুগ্রহ"
                 className="h-9 text-xs bg-background"
               />
             </div>
@@ -2374,7 +2380,7 @@ function TranslationsAdmin() {
                 id="metaEn"
                 value={metaEn}
                 onChange={(e) => setMetaEn(e.target.value)}
-                placeholder="e.g. Root Directory Authentication"
+                placeholder="e.g. Cosmic Source Code & Universal Boundless Grace"
                 className="h-9 text-xs bg-background"
               />
             </div>

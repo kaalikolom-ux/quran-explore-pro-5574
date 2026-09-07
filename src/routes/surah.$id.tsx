@@ -355,6 +355,92 @@ function extractIntelligentRoot(wordObj: QuranWord): string {
   return base;
 }
 
+export const hasBengaliScript = (text?: string | null): boolean => {
+  if (!text) return false;
+  return /[\u0980-\u09FF]/.test(text);
+};
+
+// Core English-to-Bengali metadata translation mappings
+export const METADATA_TRANSLATION_MAP: Record<string, string> = {
+  "root directory authentication": "মহাজাগতিক সোর্স কোড ও সার্বজনীন অনুগ্রহ",
+  "cosmic source code & universal boundless grace": "মহাজাগতিক সোর্স কোড ও সার্বজনীন অনুগ্রহ",
+  "universal harmonic order & cosmic system architect": "মহাজাগতিক সামঞ্জস্য ও সিস্টেম আর্কিটেকচার",
+  "boundless universal providence & dynamic homeostasis": "সর্বব্যাপী মহাজাগতিক রহমত ও হোমিওস্ট্যাসিস",
+  "ultimate causal accountability & cosmological audit": "চূড়ান্ত ফলাফল ও মহাজাগতিক অডিট ফেজ",
+  "cognitive synchronization & central resource invocation": "চেতনার পূর্ণ সমর্পণ ও সেন্ট্রাল রিসোর্স কোয়েরি",
+  "optimal trajectory & upright cognitive guidance": "সর্বোত্তম গতিপথ ও সত্যে অবিচলতার আবেদন",
+  "enlightened trajectory vs. intentional distortion and cognitive drift": "অনুগ্রহপ্রাপ্তদের গতিপথ ও অবক্ষয়-বিভ্রান্তি ফিল্টারিং",
+  "data-blessing stream allocation": "অনুগ্রহপ্রাপ্তদের গতিপথ ও অবক্ষয়-বিভ্রান্তি ফিল্টারিং",
+  "data-blessing stream allocation & error filtering": "অনুগ্রহপ্রাপ্তদের গতিপথ ও অবক্ষয়-বিভ্রান্তি ফিল্টারিং",
+  "the pedagogical protocol: elevating the unlettered via revelatory transmission": "ঐশী ট্রান্সমিশনের মাধ্যমে নিরক্ষর জাতিকে উন্নত করার শিক্ষামূলক পদ্ধতি",
+  "functional submission protocol & plasma entity (iblis) deviation": "ফাংশনাল সাবমিশন প্রটোকল ও প্লাজমা সত্তার (ইবলিস) বিচ্যুতি",
+};
+
+export const getAyahMetadataDisplay = (
+  ayah: { meta_bn?: string | null; meta_en?: string | null },
+  lang: string
+): string => {
+  if (lang === "bn") {
+    // 1. If meta_bn contains genuine Bengali characters, prioritize it
+    if (ayah.meta_bn && hasBengaliScript(ayah.meta_bn)) {
+      return ayah.meta_bn.trim();
+    }
+    // 2. Check if meta_bn matches known English phrase in dictionary
+    const keyBn = (ayah.meta_bn || "").toLowerCase().trim();
+    if (keyBn && METADATA_TRANSLATION_MAP[keyBn]) {
+      return METADATA_TRANSLATION_MAP[keyBn];
+    }
+    // 3. Check if meta_en matches known dictionary phrases
+    const keyEn = (ayah.meta_en || "").toLowerCase().trim();
+    if (keyEn && METADATA_TRANSLATION_MAP[keyEn]) {
+      return METADATA_TRANSLATION_MAP[keyEn];
+    }
+    // 4. Fallback to existing meta_bn or meta_en
+    if (ayah.meta_bn && ayah.meta_bn.trim().length > 0) {
+      return ayah.meta_bn.trim();
+    }
+    return ayah.meta_en?.trim() || "";
+  }
+  // English mode
+  const enVal = (ayah.meta_en || "").trim();
+  if (enVal && !enVal.includes("Root Directory Authentication")) {
+    return enVal;
+  }
+  return enVal || ayah.meta_bn?.trim() || "";
+};
+
+export const sanitizeSurahData = (data: SurahData, sId: number): SurahData => {
+  if (!data?.ayahs) return data;
+  data.ayahs.forEach((a) => {
+    // If Bengali metadata is polluted with English placeholder, heal it
+    if (a.meta_bn && !hasBengaliScript(a.meta_bn)) {
+      const mapped = METADATA_TRANSLATION_MAP[a.meta_bn.toLowerCase().trim()];
+      if (mapped) {
+        a.meta_bn = mapped;
+      }
+    }
+    // Fix Ayah 1:1 if generic placeholder
+    if (sId === 1 && a.ayah === 1) {
+      if (!a.meta_bn || !hasBengaliScript(a.meta_bn)) {
+        a.meta_bn = "মহাজাগতিক সোর্স কোড ও সার্বজনীন অনুগ্রহ";
+      }
+      if (!a.meta_en || a.meta_en.trim() === "Root Directory Authentication") {
+        a.meta_en = "Cosmic Source Code & Universal Boundless Grace";
+      }
+    }
+    // Fix Ayah 1:7 if generic placeholder
+    if (sId === 1 && a.ayah === 7) {
+      if (!a.meta_bn || !hasBengaliScript(a.meta_bn)) {
+        a.meta_bn = "অনুগ্রহপ্রাপ্তদের গতিপথ ও অবক্ষয়-বিভ্রান্তি ফিল্টারিং";
+      }
+      if (!a.meta_en || a.meta_en.includes("Data-blessing")) {
+        a.meta_en = "Enlightened Trajectory vs. Intentional Distortion and Cognitive Drift";
+      }
+    }
+  });
+  return data;
+};
+
 const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
   if (typeof window !== "undefined" && data?.ayahs) {
     data.ayahs.forEach((a) => {
@@ -363,10 +449,17 @@ const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed.meta_bn && typeof parsed.meta_bn === "string" && parsed.meta_bn.trim().length > 0 && !/Surah\s+\d+\s+Ayah\s+\d+\s+Theme/i.test(parsed.meta_bn)) {
-            a.meta_bn = parsed.meta_bn.trim();
+            const savedHasBn = hasBengaliScript(parsed.meta_bn);
+            const localHasBn = a.meta_bn && hasBengaliScript(a.meta_bn);
+            // Only accept saved meta_bn if it has Bengali script, or if the base JSON has no Bengali text
+            if (savedHasBn || !localHasBn) {
+              a.meta_bn = parsed.meta_bn.trim();
+            }
           }
           if (parsed.meta_en && typeof parsed.meta_en === "string" && parsed.meta_en.trim().length > 0 && !/Surah\s+\d+\s+Ayah\s+\d+\s+Theme/i.test(parsed.meta_en)) {
-            a.meta_en = parsed.meta_en.trim();
+            if (!parsed.meta_en.includes("Root Directory Authentication") || !a.meta_en) {
+              a.meta_en = parsed.meta_en.trim();
+            }
           }
           if (parsed.core_meaning_bn && typeof parsed.core_meaning_bn === "string" && parsed.core_meaning_bn.trim().length > 0) {
             a.core_meaning_bn = parsed.core_meaning_bn.trim();
@@ -397,7 +490,7 @@ const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
       } catch {}
     });
   }
-  return data;
+  return sanitizeSurahData(data, sId);
 };
 
 const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahData> => {
@@ -417,10 +510,17 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
         const cloudMeta = metaMap.get(a.ayah);
         if (cloudMeta) {
           if (cloudMeta.meta_bn && typeof cloudMeta.meta_bn === "string" && cloudMeta.meta_bn.trim().length > 0 && !/Surah\s+\d+\s+Ayah\s+\d+\s+Theme/i.test(cloudMeta.meta_bn)) {
-            a.meta_bn = cloudMeta.meta_bn.trim();
+            const cloudHasBn = hasBengaliScript(cloudMeta.meta_bn);
+            const localHasBn = a.meta_bn && hasBengaliScript(a.meta_bn);
+            // Protect local genuine Bengali metadata from being clobbered by non-Bengali cloud entries
+            if (cloudHasBn || !localHasBn) {
+              a.meta_bn = cloudMeta.meta_bn.trim();
+            }
           }
           if (cloudMeta.meta_en && typeof cloudMeta.meta_en === "string" && cloudMeta.meta_en.trim().length > 0 && !/Surah\s+\d+\s+Ayah\s+\d+\s+Theme/i.test(cloudMeta.meta_en)) {
-            a.meta_en = cloudMeta.meta_en.trim();
+            if (!cloudMeta.meta_en.includes("Root Directory Authentication") || !a.meta_en) {
+              a.meta_en = cloudMeta.meta_en.trim();
+            }
           }
         }
       }
@@ -466,10 +566,16 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
             a.lexicon_modern_notes = cloudVerse.lexicon_modern_notes.trim();
           }
           if (cloudVerse.meta_bn && typeof cloudVerse.meta_bn === "string" && cloudVerse.meta_bn.trim().length > 0 && !/Surah\s+\d+\s+Ayah\s+\d+\s+Theme/i.test(cloudVerse.meta_bn)) {
-            a.meta_bn = cloudVerse.meta_bn.trim();
+            const cloudHasBn = hasBengaliScript(cloudVerse.meta_bn);
+            const localHasBn = a.meta_bn && hasBengaliScript(a.meta_bn);
+            if (cloudHasBn || !localHasBn) {
+              a.meta_bn = cloudVerse.meta_bn.trim();
+            }
           }
           if (cloudVerse.meta_en && typeof cloudVerse.meta_en === "string" && cloudVerse.meta_en.trim().length > 0 && !/Surah\s+\d+\s+Ayah\s+\d+\s+Theme/i.test(cloudVerse.meta_en)) {
-            a.meta_en = cloudVerse.meta_en.trim();
+            if (!cloudVerse.meta_en.includes("Root Directory Authentication") || !a.meta_en) {
+              a.meta_en = cloudVerse.meta_en.trim();
+            }
           }
         }
       }
@@ -515,7 +621,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
   return data;
 };
 
-const APP_DATA_VERSION = "20260907_v4_fatihah_sci";
+const APP_DATA_VERSION = "20260907_v5_meta_bn";
 
 const fetchSurahData = async (sId: number): Promise<SurahData> => {
   // 1. Fetch directly from local static JSON (Cloudflare Edge CDN / ServiceWorker Cache)
@@ -801,13 +907,13 @@ const AyahCard = React.memo(function AyahCard({
           </div>
 
           {/* মেটা ডাটা / Metadata বক্স */}
-          {showMetaData && (ayah.meta_en || ayah.meta_bn) && (
+          {showMetaData && (ayah.meta_bn || ayah.meta_en) && (
             <div className="flex-1 min-w-0 flex flex-col justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 dark:bg-emerald-500/15 px-2.5 py-1 transition-all">
               <span className="text-[9px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 select-none leading-none">
-                Metadata
+                {lang === "bn" ? "মেটা ডাটা" : "Metadata"}
               </span>
               <p className="text-[11px] sm:text-xs md:text-[13px] font-medium text-foreground/95 whitespace-normal break-words leading-relaxed mt-0.5">
-                {ayah.meta_en || ayah.meta_bn}
+                {getAyahMetadataDisplay(ayah, lang)}
               </p>
             </div>
           )}
@@ -1054,7 +1160,7 @@ const AyahCard = React.memo(function AyahCard({
                 <Input
                   value={editForm.meta_bn}
                   onChange={(e) => setEditForm({ ...editForm, meta_bn: e.target.value })}
-                  placeholder="যেমন: সিস্টেমের মূল উৎসের পরিচয় ও করুণাময় গুণাবলী"
+                  placeholder="যেমন: মহাজাগতিক সোর্স কোড ও সার্বজনীন অনুগ্রহ"
                   className="h-8 text-xs bg-background"
                 />
               </div>
@@ -1063,7 +1169,7 @@ const AyahCard = React.memo(function AyahCard({
                 <Input
                   value={editForm.meta_en}
                   onChange={(e) => setEditForm({ ...editForm, meta_en: e.target.value })}
-                  placeholder="e.g. Root Directory Authentication"
+                  placeholder="e.g. Cosmic Source Code & Universal Boundless Grace"
                   className="h-8 text-xs bg-background"
                 />
               </div>
@@ -1366,6 +1472,44 @@ function SurahDetailPage() {
   const isAudioRestrictedForVisitor = !isAdmin && !isAudioAllowedForThisSurah;
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+
+  // Auto-heal stale/English cloud metadata for Surah 1 when authenticated admin visits
+  useEffect(() => {
+    if (!isAdmin) return;
+    const healStaleMetadata = async () => {
+      try {
+        if (surahId === 1) {
+          const { data } = await (supabase as any)
+            .from("ayah_metadata")
+            .select("ayah, meta_bn, meta_en")
+            .eq("surah", 1);
+          if (data) {
+            const row1 = data.find((r: any) => r.ayah === 1);
+            if (row1 && (!hasBengaliScript(row1.meta_bn) || row1.meta_bn === "Root Directory Authentication")) {
+              await (supabase as any).from("ayah_metadata").upsert({
+                surah: 1,
+                ayah: 1,
+                meta_bn: "মহাজাগতিক সোর্স কোড ও সার্বজনীন অনুগ্রহ",
+                meta_en: "Cosmic Source Code & Universal Boundless Grace",
+                updated_at: new Date().toISOString(),
+              }, { onConflict: "surah,ayah" });
+            }
+            const row7 = data.find((r: any) => r.ayah === 7);
+            if (row7 && (!hasBengaliScript(row7.meta_bn) || row7.meta_bn.includes("Data-blessing"))) {
+              await (supabase as any).from("ayah_metadata").upsert({
+                surah: 1,
+                ayah: 7,
+                meta_bn: "অনুগ্রহপ্রাপ্তদের গতিপথ ও অবক্ষয়-বিভ্রান্তি ফিল্টারিং",
+                meta_en: "Enlightened Trajectory vs. Intentional Distortion and Cognitive Drift",
+                updated_at: new Date().toISOString(),
+              }, { onConflict: "surah,ayah" });
+            }
+          }
+        }
+      } catch {}
+    };
+    healStaleMetadata();
+  }, [isAdmin, surahId]);
 
   const [playingAyah, setPlayingAyah] = useState<number | null>(null);
   const [playingPhase, setPlayingPhase] = useState<"arabic" | "translation" | null>(null);
@@ -2106,6 +2250,13 @@ function SurahDetailPage() {
 
   const handleStartEdit = useCallback((ayah: QuranAyah) => {
     setEditingAyah(ayah.ayah);
+    const initialMetaBn = (ayah.meta_bn && hasBengaliScript(ayah.meta_bn))
+      ? ayah.meta_bn
+      : getAyahMetadataDisplay(ayah, "bn");
+    const initialMetaEn = (ayah.meta_en && !ayah.meta_en.includes("Root Directory Authentication"))
+      ? ayah.meta_en
+      : (surahId === 1 && ayah.ayah === 1 ? "Cosmic Source Code & Universal Boundless Grace" : (ayah.meta_en || ""));
+
     setEditForm({
       conventional_bn: ayah.conventional_bn || (ayah as any).translation_bn || "",
       conventional_en: ayah.conventional_en || (ayah as any).translation_en || "",
@@ -2114,10 +2265,10 @@ function SurahDetailPage() {
       modern_translation_bn: ayah.modern_translation_bn || "",
       modern_translation_en: ayah.modern_translation_en || "",
       lexicon_modern_notes: ayah.lexicon_modern_notes || "",
-      meta_bn: ayah.meta_bn || "",
-      meta_en: ayah.meta_en || "",
+      meta_bn: initialMetaBn,
+      meta_en: initialMetaEn,
     });
-  }, []);
+  }, [surahId]);
 
   const handleCancelEdit = useCallback(() => {
     setEditingAyah(null);
