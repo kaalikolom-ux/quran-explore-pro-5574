@@ -14,13 +14,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/download")({
   head: () => ({
     meta: [
-      { title: "Qur'an Explorer Android App (APK v3.0.0) — কুরআন অন্বেষা" },
+      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (APK v3.0.1) — অফিসিয়াল ইনস্টলার" },
       {
         name: "description",
-        content: "Download official Qur'an Explorer Android App APK installer (Version 3.0.0). Created by Alam M. Fast, lightweight and seamless Quran reading.",
+        content: "Download official কুরআন Android App APK installer (Version 3.0.1). Created by Alam M. Fast, lightweight and seamless Quran reading.",
       },
-      { property: "og:title", content: "Qur'an Explorer Android App (APK v3.0.0)" },
-      { property: "og:description", content: "Download official Qur'an Explorer Android App APK installer (Version 3.0.0). Created by Alam M." },
+      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (APK v3.0.1)" },
+      { property: "og:description", content: "Download official কুরআন Android App APK installer (Version 3.0.1). Created by Alam M." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -49,16 +49,14 @@ function DownloadPage() {
           <div className="relative mx-auto size-24 sm:size-28 rounded-3xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 border border-emerald-500/30 p-3 shadow-2xl flex items-center justify-center mb-5">
             <img 
               src="/favicon.png" 
-              alt="Qur'an Explorer Icon" 
+              alt="কুরআন অ্যাপ আইকন" 
               className="size-full object-contain rounded-2xl drop-shadow-md" 
             />
           </div>
 
-          {/* দুই লাইনে সাজানো অ্যাপের নাম */}
-          <h1 className="text-3xl sm:text-4xl font-extrabold font-serif tracking-tight text-foreground leading-tight">
-            <span>Qur'an</span>
-            <br />
-            <span className="text-emerald-600 dark:text-emerald-400">Explorer</span>
+          {/* অ্যাপের নাম */}
+          <h1 className="text-3xl sm:text-5xl font-extrabold font-serif tracking-tight text-foreground leading-tight">
+            <span>কুরআন</span>
           </h1>
 
           <p className="mt-3 text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed font-medium">
@@ -70,7 +68,7 @@ function DownloadPage() {
           {/* মেটাডাটা ব্যাজ গ্রিড */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs">
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              🏷️ Version: <strong className="text-primary font-bold">3.0.0</strong>
+              🏷️ Version: <strong className="text-primary font-bold">3.0.1</strong>
             </span>
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
               👤 Creator: <strong className="text-foreground font-bold">Alam M</strong>
@@ -86,14 +84,14 @@ function DownloadPage() {
           {/* ডাউনলোড অ্যাকশন বাটন */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <Button asChild size="lg" className="w-full sm:w-auto h-12 px-7 text-sm font-bold rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-950/30 cursor-pointer">
-              <a href="/quran-explorer.apk" download="quran-explorer-v3.0.0.apk">
+              <a href="/quran.apk" download="quran-v3.0.1.apk">
                 <Download className="size-4.5 mr-2" />
-                <span>{lang === "bn" ? "APK ডাউনলোড করুন (v3.0.0)" : "Download APK (v3.0.0)"}</span>
+                <span>{lang === "bn" ? "APK ডাউনলোড করুন (v3.0.1)" : "Download APK (v3.0.1)"}</span>
               </a>
             </Button>
 
             <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-12 px-6 text-sm font-semibold rounded-2xl">
-              <a href="/downloads/quran-explorer-v3.0.0.apk" download="quran-explorer-v3.0.0.apk">
+              <a href="/downloads/quran-v3.0.1.apk" download="quran-v3.0.1.apk">
                 <span>{lang === "bn" ? "মিরর ডাউনলোড লিংক" : "Mirror Download Link"}</span>
                 <ExternalLink className="size-3.5 ml-1.5 opacity-70" />
               </a>
@@ -114,12 +112,12 @@ function DownloadPage() {
               <Smartphone className="size-4" />
             </div>
             <h3 className="text-sm font-bold text-foreground">
-              {lang === "bn" ? "দুই লাইনে অ্যাপের নাম" : "Two-Line App Label"}
+              {lang === "bn" ? "সহজ নাম: কুরআন" : "Clean App Name: কুরআন"}
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
               {lang === "bn"
-                ? "মোবাইলের হোমস্ক্রিন বা অ্যাপ ড্রয়ারে 'Qur'an' ও 'Explorer' দুই লাইনে স্পষ্ট দৃশ্যমান থাকবে, কোনো লেখা কেটে যাবে না।"
-                : "The app name cleanly wraps into two lines on Android launcher so 'Explorer' never gets truncated."}
+                ? "মোবাইলের হোমস্ক্রিন বা অ্যাপ ড্রয়ারে অ্যাপটির নাম অত্যন্ত সুন্দর ও সংক্ষিপ্তভাবে 'কুরআন' হিসেবে দেখাবে।"
+                : "Clean and concise app title displayed directly on Android launchers as 'কুরআন'."}
             </p>
           </div>
 
@@ -193,8 +191,8 @@ function DownloadPage() {
               <p className="text-muted-foreground leading-relaxed">
                 <strong className="text-foreground">{lang === "bn" ? "অ্যাপ উপভোগ করুন:" : "Open & Enjoy:"}</strong>{" "}
                 {lang === "bn"
-                  ? "ইনস্টলেশন সম্পন্ন হলে হোমস্ক্রিনে দুই লাইনে সাজানো পরিপাটি Qur'an Explorer আইকনটিতে ট্যাপ করে নিরবচ্ছিন্ন কুরআন পাঠ শুরু করুন।"
-                  : "Once installed, launch the cleanly wrapped Qur'an Explorer icon from your home screen."}
+                  ? "ইনস্টলেশন সম্পন্ন হলে হোমস্ক্রিনের 'কুরআন' আইকনটিতে ট্যাপ করে নিরবচ্ছিন্ন কুরআন পাঠ শুরু করুন।"
+                  : "Once installed, launch the 'কুরআন' app from your home screen."}
               </p>
             </div>
           </div>
