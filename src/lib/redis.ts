@@ -377,6 +377,53 @@ export async function purgeCloudflareCache(
     return { ok: false, message: "Cloudflare Zone ID এবং API Token প্রদান করা আবশ্যক" };
   }
 
+  // When running in the browser, proxy through the server API endpoint to prevent CORS blocks
+  if (typeof window !== "undefined") {
+    try {
+      const res = await fetch("/api/admin/cache", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "cloudflare_purge",
+          zoneId: zoneId.trim(),
+          apiToken: apiToken.trim(),
+          urls,
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        message?: string;
+        error?: string;
+      };
+
+      if (!res.ok) {
+        return {
+          ok: false,
+          message: data.error || data.message || `ক্যাশ খালি করতে ব্যর্থ (HTTP ${res.status})`,
+          error: data.error || `HTTP_${res.status}`,
+        };
+      }
+
+      return {
+        ok: !!data.ok,
+        message:
+          data.message ||
+          (data.ok
+            ? "ক্লাউডফ্লেয়ার গ্লোবাল এজ ক্যাশ সম্পূর্ণরূপে খালি করা হয়েছে (Purge Success)!"
+            : "ক্যাশ খালি করতে ব্যর্থ হয়েছে"),
+        error: data.error,
+      };
+    } catch (err: any) {
+      return {
+        ok: false,
+        message: `সার্ভার সংযোগ ত্রুটি: ${err?.message || String(err)}`,
+        error: String(err),
+      };
+    }
+  }
+
+  // Server-side execution: Direct call to Cloudflare API v4 (no CORS restrictions)
   try {
     const cleanZone = zoneId.trim();
     const cleanToken = apiToken.trim();
