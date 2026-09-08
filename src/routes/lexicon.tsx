@@ -1,7 +1,7 @@
 // src/routes/lexicon.tsx
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import {
   BookA,
   BookOpen,
@@ -18,9 +18,14 @@ import {
   Microscope,
   Info,
   ShieldCheck,
-  ArrowRight
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
+  Layers
 } from "lucide-react";
 import { toast } from "sonner";
+
+import { formatArticleContent } from "@/lib/contentFormatter";
 
 import { usePrefs } from "@/lib/prefs";
 import { localNumber } from "@/lib/quran";
@@ -216,6 +221,36 @@ function QuranLexiconPage() {
   // আয়াতসমূহ দেখার ডায়ালগ স্টেট (Ayahs Modal State)
   const [viewingAyahsRoot, setViewingAyahsRoot] = useState<LexiconEntry | null>(null);
 
+  // ফিচারড মাস্টার গ্লোসারি পোস্ট এক্সপ্যান্ডেড স্টেট
+  const [isGlossaryExpanded, setIsGlossaryExpanded] = useState(false);
+  const [glossaryContent, setGlossaryContent] = useState<string | null>(null);
+  const [isGlossaryLoading, setIsGlossaryLoading] = useState(false);
+
+  const handleToggleGlossary = async () => {
+    if (isGlossaryExpanded) {
+      setIsGlossaryExpanded(false);
+      return;
+    }
+    setIsGlossaryExpanded(true);
+    if (!glossaryContent) {
+      setIsGlossaryLoading(true);
+      try {
+        const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
+        const match = STATIC_ARTICLES.find(
+          (a) => a.slug === "quranic-scientific-glossary-master-lexicon"
+        );
+        if (match?.content_bn) {
+          setGlossaryContent(match.content_bn);
+        }
+      } catch (err) {
+        console.error("Failed to load glossary content:", err);
+        toast.error(lang === "en" ? "Failed to load glossary content" : "অভিধান কন্টেন্ট লোড করা সম্ভব হয়নি");
+      } finally {
+        setIsGlossaryLoading(false);
+      }
+    }
+  };
+
   // ১. মূল অভিধান ডাটাবেজ
   const { data: lexicon = [], isLoading } = useQuery<LexiconEntry[]>({
     queryKey: ["quran-lexicon-database-v3"],
@@ -366,6 +401,145 @@ function QuranLexiconPage() {
     setPage(1);
   };
 
+  // ইন-আর্টিকেল ইন্টারঅ্যাক্টিভ উইজেট হ্যান্ডলার (ক্যাপচার ফেজ গ্লোবাল ডেলিগেশন)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    (window as any).__executeGlossaryFilter = (btn: HTMLButtonElement, cat: string) => {
+      const root = document.getElementById("article-content-root") || document;
+      const buttons = root.querySelectorAll<HTMLButtonElement>(".glossary-cat-btn, .cat-btn");
+      const searchInput = root.querySelector<HTMLInputElement>("#glossary-search-input");
+      const countEl = root.querySelector<HTMLElement>("#visible-term-count");
+      const rows = root.querySelectorAll<HTMLTableRowElement>(".glossary-row");
+
+      const targetCat = cat || btn?.getAttribute("data-cat") || "all";
+
+      buttons.forEach((b) => {
+        const bCat = b.getAttribute("data-cat") || "all";
+        if (bCat === targetCat) {
+          b.classList.add("active");
+          b.setAttribute("aria-pressed", "true");
+          b.style.setProperty("background", "linear-gradient(135deg, #065f46 0%, #059669 100%)", "important");
+          b.style.setProperty("color", "#ffffff", "important");
+          b.style.setProperty("border-color", "#047857", "important");
+          b.style.setProperty("box-shadow", "0 3px 8px rgba(5, 150, 105, 0.35)", "important");
+          const badge = b.querySelector<HTMLElement>(".badge-count");
+          if (badge) {
+            badge.style.setProperty("background-color", "rgba(255, 255, 255, 0.25)", "important");
+            badge.style.setProperty("color", "#ffffff", "important");
+          }
+        } else {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+          b.style.removeProperty("background");
+          b.style.removeProperty("color");
+          b.style.removeProperty("border-color");
+          b.style.removeProperty("box-shadow");
+          const badge = b.querySelector<HTMLElement>(".badge-count");
+          if (badge) {
+            badge.style.removeProperty("background-color");
+            badge.style.removeProperty("color");
+          }
+        }
+      });
+
+      const query = (searchInput?.value || "").trim().toLowerCase();
+      let visibleCount = 0;
+
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const rowCat = row.getAttribute("data-category");
+        const catMatches = targetCat === "all" || rowCat === targetCat;
+
+        if (!catMatches) {
+          row.style.display = "none";
+          continue;
+        }
+
+        if (!query) {
+          row.style.display = "";
+          visibleCount++;
+        } else {
+          const text = (row.textContent || "").toLowerCase();
+          if (text.indexOf(query) !== -1) {
+            row.style.display = "";
+            visibleCount++;
+          } else {
+            row.style.display = "none";
+          }
+        }
+      }
+
+      if (countEl) {
+        countEl.textContent = visibleCount.toLocaleString("bn-BD");
+      }
+    };
+
+    (window as any).__executeGlossarySearch = (queryStr: string) => {
+      const root = document.getElementById("article-content-root") || document;
+      const activeBtn = root.querySelector<HTMLButtonElement>(".glossary-cat-btn.active, .cat-btn.active");
+      const targetCat = activeBtn?.getAttribute("data-cat") || "all";
+      const rows = root.querySelectorAll<HTMLTableRowElement>(".glossary-row");
+      const countEl = root.querySelector<HTMLElement>("#visible-term-count");
+
+      const q = (queryStr || "").trim().toLowerCase();
+      let visibleCount = 0;
+
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const rowCat = row.getAttribute("data-category");
+        const catMatches = targetCat === "all" || rowCat === targetCat;
+
+        if (!catMatches) {
+          row.style.display = "none";
+          continue;
+        }
+
+        if (!q) {
+          row.style.display = "";
+          visibleCount++;
+        } else {
+          const text = (row.textContent || "").toLowerCase();
+          if (text.indexOf(q) !== -1) {
+            row.style.display = "";
+            visibleCount++;
+          } else {
+            row.style.display = "none";
+          }
+        }
+      }
+
+      if (countEl) {
+        countEl.textContent = visibleCount.toLocaleString("bn-BD");
+      }
+    };
+
+    const onDocClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const btn = target?.closest<HTMLButtonElement>(".glossary-cat-btn, .cat-btn");
+      if (btn) {
+        e.preventDefault();
+        const cat = btn.getAttribute("data-cat") || "all";
+        (window as any).__executeGlossaryFilter(btn, cat);
+      }
+    };
+
+    const onDocInput = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.id === "glossary-search-input") {
+        (window as any).__executeGlossarySearch((target as HTMLInputElement).value);
+      }
+    };
+
+    document.addEventListener("click", onDocClick, { capture: true });
+    document.addEventListener("input", onDocInput, { capture: true });
+
+    return () => {
+      document.removeEventListener("click", onDocClick, { capture: true });
+      document.removeEventListener("input", onDocInput, { capture: true });
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       
@@ -417,6 +591,192 @@ function QuranLexiconPage() {
                 </button>
               )}
             </div>
+          </div>
+
+          {/* পবিত্র কুরআনের বৈজ্ঞানিক পরিভাষা অভিধান — ফিচারড পোস্ট কার্ড ও ড্রপডাউন স্ক্রোলিং ভিউ */}
+          <div className="mt-8 max-w-4xl mx-auto text-left">
+            {/* ১. পোস্ট হেডার কার্ড (ক্লিকযোগ্য হেডিং পোস্ট কার্ড) */}
+            <div
+              onClick={handleToggleGlossary}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleToggleGlossary();
+                }
+              }}
+              className={`relative overflow-hidden rounded-2xl border transition-all duration-300 cursor-pointer select-none group shadow-xl ${
+                isGlossaryExpanded
+                  ? "border-emerald-500/60 bg-gradient-to-br from-emerald-950/90 via-[#071d2b]/95 to-emerald-950/90 shadow-2xl ring-2 ring-emerald-500/25"
+                  : "border-emerald-500/35 bg-gradient-to-br from-emerald-950/70 via-[#071926]/85 to-emerald-950/70 hover:border-emerald-400/60 hover:shadow-2xl hover:scale-[1.008]"
+              } p-5 sm:p-6 backdrop-blur-xl`}
+            >
+              {/* ব্যাকগ্রাউন্ড ডেকোরেশন লাইট গ্লো */}
+              <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-emerald-500/15 blur-2xl group-hover:bg-emerald-500/25 transition-all" />
+
+              <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="space-y-2.5 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 px-3 py-0.5 text-xs font-bold text-emerald-300 shadow-xs">
+                      <Sparkles className="size-3.5 text-emerald-400 animate-pulse" />
+                      {lang === "bn" ? "বিশেষ বৈজ্ঞানিক অভিধান সংকলন" : "Featured Scientific Lexicon"}
+                    </span>
+                    <span className="rounded-full bg-emerald-400/15 border border-emerald-400/25 px-2.5 py-0.5 text-xs font-bold text-emerald-300">
+                      {lang === "bn" ? "২,১৫০+ শব্দ" : "2,150+ Words"}
+                    </span>
+                    <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-0.5 text-xs font-semibold text-white/80">
+                      {lang === "bn" ? "৩-কলাম স্ক্রোলিং টেবিল" : "3-Column Scrolling View"}
+                    </span>
+                  </div>
+
+                  <h3 className="text-lg sm:text-xl font-bold font-serif text-white group-hover:text-emerald-300 transition-colors leading-snug">
+                    {lang === "bn"
+                      ? "পবিত্র কুরআনের বৈজ্ঞানিক পরিভাষা অভিধান — ৩-কলাম বিশিষ্ট পূর্ণাঙ্গ বিজ্ঞানভিত্তিক মাস্টার গ্লোসারি (Scrolling System)"
+                      : "The Quranic Scientific Lexicon — Comprehensive 3-Column Master Glossary"}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-white/75 line-clamp-2 leading-relaxed font-normal">
+                    {lang === "bn"
+                      ? "সূরা আন-নিসা (৪:৮২)-এর মূলনীতি অনুসারে কুরআনে কোনো অসঙ্গতি নেই। মালাক/মালাইকা, জ্বীন, ইবলিস, শয়তান, সালাত, রুকু, সিজদা, আদম সহ ২,১৫০+ বিজ্ঞানভিত্তিক পরিভাষার পূর্ণাঙ্গ সংকলন, লাইভ সার্চ ও ক্যাটাগরি ফিল্টারিং ব্যবস্থা।"
+                      : "A comprehensive 3-column scientific lexicon and scrolling glossary of 2,150+ Quranic terms aligned with Surah 4:82 root-level coherence, featuring instant search and category filtering."}
+                  </p>
+                </div>
+
+                <div className="flex sm:flex-col items-center sm:items-end gap-2.5 shrink-0 self-stretch sm:self-auto justify-between sm:justify-center border-t sm:border-t-0 border-white/10 pt-3 sm:pt-0">
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-emerald-950/50 group-hover:from-emerald-500 group-hover:to-teal-500 transition-all cursor-pointer"
+                  >
+                    <span>
+                      {isGlossaryExpanded
+                        ? (lang === "bn" ? "সংকুচিত করুন" : "Collapse")
+                        : (lang === "bn" ? "এখানেই খুলুন ও স্ক্রোল করুন" : "Open & Scroll Here")}
+                    </span>
+                    {isGlossaryExpanded ? (
+                      <ChevronUp className="size-4" />
+                    ) : (
+                      <ChevronDown className="size-4 animate-bounce" />
+                    )}
+                  </button>
+
+                  <Link
+                    to="/articles/$slug"
+                    params={{ slug: "quranic-scientific-glossary-master-lexicon" }}
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1 text-[11px] text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer underline underline-offset-2"
+                    title="আলাদা পেজে পুরো পোস্টটি দেখুন"
+                  >
+                    <span>{lang === "bn" ? "আলাদা পেজে পড়ুন" : "Open Full Page"}</span>
+                    <ExternalLink className="size-3" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* ২. এক্সপ্যান্ডেড পোস্ট কন্টেন্ট (নিচের দিকে scrolling খুলে যাবে) */}
+            {isGlossaryExpanded && (
+              <div className="mt-4 rounded-3xl border border-emerald-500/40 bg-card text-card-foreground shadow-2xl p-4 sm:p-7 backdrop-blur-xl transition-all animate-in fade-in-50 slide-in-from-top-4 duration-300">
+                {/* টপ কন্ট্রোল টুলবার */}
+                <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-border/70">
+                  <div className="flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-emerald-500 animate-ping" />
+                    <span className="text-xs sm:text-sm font-bold text-primary">
+                      {lang === "bn"
+                        ? "পবিত্র কুরআনের বৈজ্ঞানিক পরিভাষা অভিধান (২,১৫০+ শব্দ)"
+                        : "Master Quranic Scientific Glossary (2,150+ Terms)"}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <Link
+                      to="/articles/$slug"
+                      params={{ slug: "quranic-scientific-glossary-master-lexicon" }}
+                      className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors cursor-pointer px-2.5 py-1 rounded-lg hover:bg-muted"
+                    >
+                      <span>{lang === "bn" ? "আলাদা উইন্ডোতে পড়ুন" : "Open in New Page"}</span>
+                      <ExternalLink className="size-3.5" />
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => setIsGlossaryExpanded(false)}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-destructive hover:bg-destructive/10 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                    >
+                      <X className="size-3.5" />
+                      <span>{lang === "bn" ? "বন্ধ করুন" : "Close"}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* পোস্ট বডি (লোডিং অথবা রেন্ডার করা HTML) */}
+                {isGlossaryLoading ? (
+                  <div className="py-20 text-center space-y-4">
+                    <div className="size-9 border-3 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />
+                    <p className="text-sm text-muted-foreground font-medium">
+                      {lang === "bn"
+                        ? "২,১৫০+ শব্দের পূর্ণাঙ্গ বৈজ্ঞানিক অভিধান লোড হচ্ছে..."
+                        : "Loading 2,150+ terms master glossary..."}
+                    </p>
+                  </div>
+                ) : (
+                  <div>
+                    <div
+                      id="article-content-root"
+                      className="prose prose-base sm:prose-lg dark:prose-invert max-w-none leading-relaxed font-serif break-words"
+                      onClick={(e) => {
+                        const target = e.target as HTMLElement | null;
+                        const btn = target?.closest<HTMLButtonElement>(".glossary-cat-btn, .cat-btn");
+                        if (btn) {
+                          e.preventDefault();
+                          const cat = btn.getAttribute("data-cat") || "all";
+                          (window as any).__executeGlossaryFilter?.(btn, cat);
+                        }
+                      }}
+                      onInput={(e) => {
+                        const target = e.target as HTMLElement | null;
+                        if (target?.id === "glossary-search-input") {
+                          (window as any).__executeGlossarySearch?.((target as HTMLInputElement).value);
+                        }
+                      }}
+                      dangerouslySetInnerHTML={{ __html: formatArticleContent(glossaryContent || "") }}
+                    />
+
+                    {/* বটম কোল্যাপ্স বার */}
+                    <div className="mt-8 pt-4 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+                      <p className="text-xs text-muted-foreground">
+                        {lang === "bn"
+                          ? "কুরআনের মূল ধাতু (Roots) ও অন্যান্য শব্দ অনুসন্ধান করতে নিচে স্ক্রোল করুন অথবা অভিধানটি সংকুচিত করুন।"
+                          : "Scroll down to explore 1,642 roots or collapse this glossary."}
+                      </p>
+
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsGlossaryExpanded(false);
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-secondary/80 hover:bg-secondary px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors cursor-pointer"
+                        >
+                          <ChevronUp className="size-3.5" />
+                          <span>{lang === "bn" ? "সংকুচিত করুন (Collapse)" : "Collapse Glossary"}</span>
+                        </button>
+
+                        <Link
+                          to="/articles/$slug"
+                          params={{ slug: "quranic-scientific-glossary-master-lexicon" }}
+                          className="inline-flex items-center gap-1 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+                        >
+                          <span>{lang === "bn" ? "আলাদা পেজ" : "Full Page"}</span>
+                          <ExternalLink className="size-3" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </section>
