@@ -215,12 +215,14 @@ export async function getRedisCache<T>(
   const endpoint = normalizeUrl(url);
 
   try {
-    const res = await fetch(`${endpoint}/get/${encodeURIComponent(key)}`, {
+    const res = await fetch(endpoint, {
+      method: "POST",
       headers: getHeaders(token),
+      body: JSON.stringify(["GET", key]),
     });
     if (!res.ok) return null;
-    const data = (await res.json()) as { result?: string };
-    if (!data.result) return null;
+    const data = (await res.json()) as { result?: string | null };
+    if (data.result === null || data.result === undefined) return null;
     try {
       return JSON.parse(data.result) as T;
     } catch {
@@ -246,13 +248,11 @@ export async function setRedisCache(
   const serialized = typeof value === "string" ? value : JSON.stringify(value);
 
   try {
-    const res = await fetch(
-      `${endpoint}/set/${encodeURIComponent(key)}/${encodeURIComponent(serialized)}?ex=${ttlSeconds}`,
-      {
-        method: "POST",
-        headers: getHeaders(token),
-      }
-    );
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: getHeaders(token),
+      body: JSON.stringify(["SET", key, serialized, "EX", ttlSeconds]),
+    });
     return res.ok;
   } catch {
     return false;

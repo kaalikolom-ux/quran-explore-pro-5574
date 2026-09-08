@@ -323,10 +323,15 @@ export function WordPressSettingsAdmin({
   const handleSaveRedisSettings = async () => {
     setSavingRedis(true);
     try {
+      const updated = {
+        ...redisSettings,
+        enabled: Boolean(redisSettings.url && redisSettings.token),
+      };
+      setRedisSettings(updated);
       const { error } = await supabase.from("site_settings").upsert(
         {
           key: "redis_cache_settings",
-          value: redisSettings,
+          value: updated,
         },
         { onConflict: "key" }
       );
