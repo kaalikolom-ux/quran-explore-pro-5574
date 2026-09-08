@@ -29,6 +29,7 @@ import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as SurahIdRouteImport } from './routes/surah.$id'
 import { Route as ApiAdminCacheRouteImport } from './routes/api/admin/cache'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
+import { Route as ApiPublicSettingsRouteImport } from './routes/api/public/settings'
 import { Route as ApiPublicTtsRouteImport } from './routes/api/public/tts'
 import { Route as ApiPublicRecitationSurahAyahRouteImport } from './routes/api/public/recitation.$surah.$ayah'
 
@@ -132,6 +133,11 @@ const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
   path: '/api/public/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSettingsRoute = ApiPublicSettingsRouteImport.update({
+  id: '/api/public/settings',
+  path: '/api/public/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicTtsRoute = ApiPublicTtsRouteImport.update({
   id: '/api/public/tts',
   path: '/api/public/tts',
@@ -165,6 +171,7 @@ export interface FileRoutesByFullPath {
   '/authors/': typeof AuthorsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/public/contact': typeof ApiPublicContactRoute
+  '/api/public/settings': typeof ApiPublicSettingsRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/api/public/recitation/$surah/$ayah': typeof ApiPublicRecitationSurahAyahRoute
 }
@@ -189,6 +196,7 @@ export interface FileRoutesByTo {
   '/authors': typeof AuthorsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/public/contact': typeof ApiPublicContactRoute
+  '/api/public/settings': typeof ApiPublicSettingsRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/api/public/recitation/$surah/$ayah': typeof ApiPublicRecitationSurahAyahRoute
 }
@@ -214,6 +222,7 @@ export interface FileRoutesById {
   '/authors/': typeof AuthorsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/public/contact': typeof ApiPublicContactRoute
+  '/api/public/settings': typeof ApiPublicSettingsRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/api/public/recitation/$surah/$ayah': typeof ApiPublicRecitationSurahAyahRoute
 }
@@ -240,6 +249,7 @@ export interface FileRouteTypes {
     | '/authors/'
     | '/api/admin/cache'
     | '/api/public/contact'
+    | '/api/public/settings'
     | '/api/public/tts'
     | '/api/public/recitation/$surah/$ayah'
   fileRoutesByTo: FileRoutesByTo
@@ -264,6 +274,7 @@ export interface FileRouteTypes {
     | '/authors'
     | '/api/admin/cache'
     | '/api/public/contact'
+    | '/api/public/settings'
     | '/api/public/tts'
     | '/api/public/recitation/$surah/$ayah'
   id:
@@ -288,6 +299,7 @@ export interface FileRouteTypes {
     | '/authors/'
     | '/api/admin/cache'
     | '/api/public/contact'
+    | '/api/public/settings'
     | '/api/public/tts'
     | '/api/public/recitation/$surah/$ayah'
   fileRoutesById: FileRoutesById
@@ -313,6 +325,7 @@ export interface RootRouteChildren {
   AuthorsIndexRoute: typeof AuthorsIndexRoute
   ApiAdminCacheRoute: typeof ApiAdminCacheRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
+  ApiPublicSettingsRoute: typeof ApiPublicSettingsRoute
   ApiPublicTtsRoute: typeof ApiPublicTtsRoute
   ApiPublicRecitationSurahAyahRoute: typeof ApiPublicRecitationSurahAyahRoute
 }
@@ -459,6 +472,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/settings': {
+      id: '/api/public/settings'
+      path: '/api/public/settings'
+      fullPath: '/api/public/settings'
+      preLoaderRoute: typeof ApiPublicSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/tts': {
       id: '/api/public/tts'
       path: '/api/public/tts'
@@ -497,6 +517,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthorsIndexRoute: AuthorsIndexRoute,
   ApiAdminCacheRoute: ApiAdminCacheRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
+  ApiPublicSettingsRoute: ApiPublicSettingsRoute,
   ApiPublicTtsRoute: ApiPublicTtsRoute,
   ApiPublicRecitationSurahAyahRoute: ApiPublicRecitationSurahAyahRoute,
 }

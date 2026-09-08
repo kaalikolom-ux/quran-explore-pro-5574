@@ -495,12 +495,21 @@ const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
 
 const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahData> => {
   try {
-    // 1. Fetch metadata overrides from Supabase ayah_metadata
-    const { data: metaRows } = await (supabase as any)
-      .from("ayah_metadata")
-      .select("ayah, meta_bn, meta_en")
-      .eq("surah", sId);
+    // Parallel fetch all 3 Supabase override queries to avoid sequential round-trips
+    const [metaResult, verseResult, transResult] = await Promise.all([
+      (supabase as any).from("ayah_metadata").select("ayah, meta_bn, meta_en").eq("surah", sId),
+      (supabase as any)
+        .from("quran_verses")
+        .select("ayah, conventional_bn, conventional_en, core_meaning_bn, core_meaning_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en")
+        .eq("surah", sId),
+      (supabase as any).from("verse_translations").select("ayah, lang, text, note").eq("surah", sId),
+    ]);
 
+    const metaRows = metaResult.data;
+    const verseRows = verseResult.data;
+    const transRows = transResult.data;
+
+    // 1. Metadata overrides
     if (metaRows && metaRows.length > 0 && data?.ayahs) {
       const metaMap = new Map<number, { meta_bn?: string | null; meta_en?: string | null }>();
       for (const row of metaRows) {
@@ -512,7 +521,6 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
           if (cloudMeta.meta_bn && typeof cloudMeta.meta_bn === "string" && cloudMeta.meta_bn.trim().length > 0 && !/Surah\s+\d+\s+Ayah\s+\d+\s+Theme/i.test(cloudMeta.meta_bn)) {
             const cloudHasBn = hasBengaliScript(cloudMeta.meta_bn);
             const localHasBn = a.meta_bn && hasBengaliScript(a.meta_bn);
-            // Protect local genuine Bengali metadata from being clobbered by non-Bengali cloud entries
             if (cloudHasBn || !localHasBn) {
               a.meta_bn = cloudMeta.meta_bn.trim();
             }
@@ -526,12 +534,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
       }
     }
 
-    // 2. Fetch verse overrides from Supabase quran_verses
-    const { data: verseRows } = await (supabase as any)
-      .from("quran_verses")
-      .select("ayah, conventional_bn, conventional_en, core_meaning_bn, core_meaning_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en")
-      .eq("surah", sId);
-
+    // 2. Verse overrides
     if (verseRows && verseRows.length > 0 && data?.ayahs) {
       const verseMap = new Map<number, any>();
       for (const row of verseRows) {
@@ -581,12 +584,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
       }
     }
 
-    // 3. Fetch overrides from Supabase verse_translations (in case translations were edited in admin panel or translation layer)
-    const { data: transRows } = await (supabase as any)
-      .from("verse_translations")
-      .select("ayah, lang, text, note")
-      .eq("surah", sId);
-
+    // 3. Translation overrides
     if (transRows && transRows.length > 0 && data?.ayahs) {
       for (const row of transRows) {
         const a = data.ayahs.find((item) => item.ayah === row.ayah);
@@ -630,9 +628,10 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
     const res = await fetch(url);
     if (res.ok) {
       const freshData: SurahData = await res.json();
+      applyLocalMetaOverrides(sId, freshData);
+      saveSurahOffline(sId, freshData).catch(() => {});
+      // Cloud overrides run in parallel
       await applyCloudOverrides(sId, freshData);
-      // Persist to IndexedDB for offline use
-      await saveSurahOffline(sId, freshData);
       return freshData;
     }
   } catch (err) {
@@ -642,7 +641,8 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
   // 2. Offline fallback (IndexedDB + Cache Storage)
   const offlineData = await getSurahOffline(sId);
   if (offlineData?.ayahs && offlineData.ayahs.length > 0) {
-    await applyCloudOverrides(sId, offlineData);
+    applyLocalMetaOverrides(sId, offlineData);
+    applyCloudOverrides(sId, offlineData).catch(() => {});
     return offlineData;
   }
 
@@ -650,8 +650,9 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
   const fallbackRes = await fetch(`/data/quran/surahs/${sId}.json`);
   if (fallbackRes.ok) {
     const freshData: SurahData = await fallbackRes.json();
+    applyLocalMetaOverrides(sId, freshData);
+    saveSurahOffline(sId, freshData).catch(() => {});
     await applyCloudOverrides(sId, freshData);
-    await saveSurahOffline(sId, freshData);
     return freshData;
   }
 
@@ -668,13 +669,15 @@ const fetchSurahInitData = async (sId: number): Promise<SurahData> => {
     }
   } catch {}
 
-  // 2. Fetch lightweight init JSON (~15 KB, first 5 ayahs)
+  // 2. Fetch lightweight init JSON (~15 KB, first 5 ayahs) - returns in 5-15ms!
   const initUrl = `/data/quran/surahs/init/${sId}.json?v=${APP_DATA_VERSION}`;
   try {
     const res = await fetch(initUrl);
     if (res.ok) {
       const initData: SurahData = await res.json();
-      await applyCloudOverrides(sId, initData);
+      applyLocalMetaOverrides(sId, initData);
+      // Run cloud overrides in background asynchronously without blocking instant initial render!
+      applyCloudOverrides(sId, initData).catch(() => {});
       return initData;
     }
   } catch (err) {

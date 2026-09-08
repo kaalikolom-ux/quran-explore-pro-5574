@@ -274,69 +274,46 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Sync public permissions and individual user permissions from Supabase
+  // Sync public permissions from fast Redis-backed /api/public/settings endpoint
   useEffect(() => {
+    fetch("/api/public/settings")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        if (data.public_display_permissions) {
+          const merged = {
+            ...DEFAULT_PUBLIC_PERMISSIONS,
+            ...data.public_display_permissions,
+          };
+          setPublicPermissions(merged);
+          localStorage.setItem(PUBLIC_PERMS_STORAGE_KEY, JSON.stringify(merged));
+        }
+        if (data.surah_audio_permissions) {
+          setSurahAudioPermissions(data.surah_audio_permissions);
+          localStorage.setItem(
+            SURAH_AUDIO_PERMS_STORAGE_KEY,
+            JSON.stringify(data.surah_audio_permissions)
+          );
+        }
+        if (data.translation_audio_permissions) {
+          const merged = {
+            ...DEFAULT_TRANSLATION_AUDIO_PERMISSIONS,
+            ...data.translation_audio_permissions,
+          };
+          setTranslationAudioPermissions(merged);
+          localStorage.setItem(
+            TRANSLATION_AUDIO_PERMS_STORAGE_KEY,
+            JSON.stringify(merged)
+          );
+        }
+      })
+      .catch(() => {
+        // Silently keep localStorage cache on network errors
+      });
+
+    // 2. Individual user permissions if logged in
+    let authSub: any;
     import("@/integrations/supabase/client").then(({ supabase }) => {
-      // 1. Public permissions from site_settings
-      supabase
-        .from("site_settings")
-        .select("value")
-        .eq("key", "public_display_permissions")
-        .maybeSingle()
-        .then(({ data }) => {
-          if (data?.value) {
-            try {
-              const parsed = typeof data.value === "string" ? JSON.parse(data.value) : data.value;
-              const merged = {
-                ...DEFAULT_PUBLIC_PERMISSIONS,
-                ...parsed,
-              };
-              setPublicPermissions(merged);
-              localStorage.setItem(PUBLIC_PERMS_STORAGE_KEY, JSON.stringify(merged));
-            } catch {}
-          }
-        })
-        .catch(() => {});
-
-      // 1b. Surah audio permissions from site_settings
-      supabase
-        .from("site_settings")
-        .select("value")
-        .eq("key", "surah_audio_permissions")
-        .maybeSingle()
-        .then(({ data }) => {
-          if (data?.value) {
-            try {
-              const parsed = typeof data.value === "string" ? JSON.parse(data.value) : data.value;
-              setSurahAudioPermissions(parsed);
-              localStorage.setItem(SURAH_AUDIO_PERMS_STORAGE_KEY, JSON.stringify(parsed));
-            } catch {}
-          }
-        })
-        .catch(() => {});
-
-      // 1c. Translation audio permissions from site_settings
-      supabase
-        .from("site_settings")
-        .select("value")
-        .eq("key", "translation_audio_permissions")
-        .maybeSingle()
-        .then(({ data }) => {
-          if (data?.value) {
-            try {
-              const parsed = typeof data.value === "string" ? JSON.parse(data.value) : data.value;
-              const merged = {
-                ...DEFAULT_TRANSLATION_AUDIO_PERMISSIONS,
-                ...parsed,
-              };
-              setTranslationAudioPermissions(merged);
-              localStorage.setItem(TRANSLATION_AUDIO_PERMS_STORAGE_KEY, JSON.stringify(merged));
-            } catch {}
-          }
-        })
-        .catch(() => {});
-
-      // 2. Individual user permissions if logged in
       const syncUserPermissions = async () => {
         try {
           const { data: sessionData } = await supabase.auth.getSession();
@@ -362,14 +339,15 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
 
       syncUserPermissions();
 
-      const { data: authSub } = supabase.auth.onAuthStateChange(() => {
+      const sub = supabase.auth.onAuthStateChange(() => {
         syncUserPermissions();
       });
-
-      return () => {
-        authSub?.subscription.unsubscribe();
-      };
+      authSub = sub?.data?.subscription;
     });
+
+    return () => {
+      authSub?.unsubscribe();
+    };
   }, []);
 
   const themeMode: ThemeMode = prefs.themeMode || (prefs.dark ? "dark" : "sepia");

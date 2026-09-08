@@ -47,9 +47,84 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const url = new URL(request.url);
+      const isGet = request.method === "GET" || request.method === "HEAD";
+      const isDynamic =
+        url.pathname.startsWith("/admin") ||
+        url.pathname.startsWith("/auth") ||
+        url.pathname.startsWith("/api/admin");
+
+      // Check Cloudflare Edge Worker Cache (caches.default) for sub-millisecond edge response
+      const cfCache =
+        typeof caches !== "undefined" && (caches as any).default
+          ? (caches as any).default
+          : null;
+
+      if (cfCache && isGet && !isDynamic) {
+        try {
+          const cached = await cfCache.match(request);
+          if (cached) {
+            const h = new Headers(cached.headers);
+            h.set("CF-Cache-Status", "HIT");
+            h.set("X-Edge-Cache", "HIT");
+            return new Response(cached.body, {
+              status: cached.status,
+              statusText: cached.statusText,
+              headers: h,
+            });
+          }
+        } catch {
+          // ignore cache lookup error and fall through
+        }
+      }
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+
+      if (isDynamic) {
+        const h = new Headers(normalized.headers);
+        h.set("Cache-Control", "private, no-cache, no-store, must-revalidate");
+        return new Response(normalized.body, {
+          status: normalized.status,
+          statusText: normalized.statusText,
+          headers: h,
+        });
+      }
+
+      if (isGet && normalized.status === 200) {
+        const h = new Headers(normalized.headers);
+        const contentType = h.get("content-type") || "";
+
+        // Cache public HTML documents and public JSON data at Cloudflare Edge
+        if (contentType.includes("text/html") || contentType.includes("application/json")) {
+          h.set(
+            "Cache-Control",
+            "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800"
+          );
+          h.set("Cloudflare-CDN-Cache-Control", "max-age=86400");
+          h.set("CDN-Cache-Control", "max-age=86400");
+          h.set("X-Edge-Cache", "MISS");
+
+          const responseToReturn = new Response(normalized.body, {
+            status: normalized.status,
+            statusText: normalized.statusText,
+            headers: h,
+          });
+
+          if (cfCache && ctx && typeof (ctx as any).waitUntil === "function") {
+            try {
+              (ctx as any).waitUntil(cfCache.put(request, responseToReturn.clone()));
+            } catch {
+              // ignore cache put error
+            }
+          }
+
+          return responseToReturn;
+        }
+      }
+
+      return normalized;
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
