@@ -2,43 +2,23 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import React, { useState } from "react";
 import { 
   Sliders, 
-  SlidersHorizontal,
-  Users,
-  Download, 
-  Check, 
   Type, 
   HardDrive, 
   RefreshCw,
   Layers,
   Database,
-  Eye,
   Sun,
   Moon,
-  Sparkles,
-  Globe,
-  ShieldCheck,
-  Lock,
-  Headphones,
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { usePrefs, type Prefs, type ThemeMode, type TranslationAudioPermissions } from "@/lib/prefs";
+import { usePrefs, type Prefs, type ThemeMode } from "@/lib/prefs";
 import { useIsAdmin } from "@/lib/auth";
 import { saveSurahOffline } from "@/lib/offline";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
-
-const LAYER_TO_TRACK_MAP: Record<string, keyof TranslationAudioPermissions> = {
-  showConventionalBn: "conventional_bn",
-  showConventionalEn: "conventional_en",
-  showCoreMeaningBn: "core_meaning_bn",
-  showCoreMeaningEn: "core_meaning_en",
-  showModernBn: "modern_bn",
-  showModernEn: "modern_en",
-  showArabic: "arabic",
-};
 
 export const Route = createFileRoute("/settings")({
   component: SettingsPage,
@@ -48,13 +28,7 @@ function SettingsPage() {
   const { isAdmin } = useIsAdmin();
   const {
     prefs,
-    publicPermissions,
-    userPermissions,
     updatePref,
-    updatePublicPermission,
-    translationAudioPermissions,
-    updateTranslationAudioPermission,
-    isTranslationAudioAllowed,
     isLayerAllowed,
     lang,
     themeMode,
@@ -513,217 +487,52 @@ function SettingsPage() {
           </div>
 
           {isAdmin && (
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full self-start sm:self-auto">
-              <ShieldCheck className="size-3.5" />
-              {lang === "bn" ? "এডমিন মোড: ভিজিটর অনুমোদন সক্রিয়" : "Admin Mode: Visitor Access Control"}
-            </span>
+            <Link
+              to="/admin"
+              search={{ tab: "settings-reading" }}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline self-start sm:self-auto"
+            >
+              <Sliders className="size-3.5" />
+              <span>{lang === "bn" ? "ওয়ার্ডপ্রেস ড্যাশবোর্ড সেটিংস →" : "WordPress Dashboard Settings →"}</span>
+            </Link>
           )}
         </div>
 
-        {isAdmin && (
-          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-500/10 p-4 text-xs text-muted-foreground space-y-3">
-            <div className="flex items-start gap-2.5">
-              <Globe className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-              <div className="leading-relaxed flex-1">
-                <span className="font-semibold text-foreground">
-                  {lang === "bn" ? "এডমিন মাস্টার কন্ট্রোল:" : "Admin Master Control:"}
-                </span>{" "}
-                {lang === "bn"
-                  ? "আপনি যেভাবে অনুমোদন দেবেন, সাধারণ ভিজিটররা ঠিক ততটুকুই দেখতে পাবে। কোনো অনুবাদ বা মেটা ডাটা অপশন প্রস্তুতাধীন থাকলে তার নিচের ভিজিটর সুইচটি বন্ধ করে রাখুন—এতে সাধারণ ভিজিটর তা দেখতে পাবে না, কিন্তু এডমিন হিসেবে আপনি সবসময় দেখতে ও এডিট করতে পারবেন।"
-                  : "You control exactly what public visitors see. Turn off public access for work-in-progress layers so visitors won't see them, while you as admin can always view and edit."}
-              </div>
-            </div>
-
-            <div className="pt-2 border-t border-emerald-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <span className="text-[11px] text-foreground font-medium flex items-center gap-1.5">
-                <SlidersHorizontal className="size-3.5 text-emerald-600" />
-                {lang === "bn"
-                  ? "নির্দিষ্ট গ্রাহকের পারমিশন বা ১১৪টি সুরার স্বতন্ত্র অডিও কন্ট্রোল করতে চান?"
-                  : "Want to grant specific user access or configure per-surah audio controls?"}
-              </span>
-              <div className="flex items-center gap-2 flex-wrap">
-                <Button asChild size="sm" variant="outline" className="h-7 text-xs px-3 border-emerald-500/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 cursor-pointer shrink-0">
-                  <Link to="/admin" search={{ tab: "surah-audio" }}>
-                    <Headphones className="size-3.5 mr-1.5" />
-                    {lang === "bn" ? "সুরার অডিও কন্ট্রোল" : "Surah Audio Panel"}
-                  </Link>
-                </Button>
-                <Button asChild size="sm" variant="outline" className="h-7 text-xs px-3 border-emerald-500/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 cursor-pointer shrink-0">
-                  <Link to="/admin" search={{ tab: "subs" }}>
-                    <Users className="size-3.5 mr-1.5" />
-                    {lang === "bn" ? "ইউজার পারমিশন প্যানেল" : "User Access Panel"}
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
-
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {displayLayers.map((layer) => {
-            const isChecked = prefs[layer.key] === true;
-            const isPublicAllowed = publicPermissions[layer.key] ?? true;
-            const isAllowedForMe = isLayerAllowed(layer.key, isAdmin);
-            const isRestrictedForVisitor = !isAdmin && !isAllowedForMe;
+          {displayLayers
+            .filter((layer) => isLayerAllowed(layer.key, isAdmin))
+            .map((layer) => {
+              const isChecked = prefs[layer.key] === true;
 
-            return (
-              <div
-                key={layer.key}
-                className={`flex flex-col justify-between rounded-xl border p-4 shadow-xs transition-all ${
-                  isRestrictedForVisitor
-                    ? "border-border/40 bg-muted/20 opacity-70"
-                    : "border-border/70 bg-card hover:border-border"
-                }`}
-              >
-                {/* শীর্ষ অংশ: লেয়ারের নাম ও ইউজারের নিজস্ব ডিসপ্লে টগল */}
+              return (
                 <div
-                  className="flex items-start justify-between gap-3 cursor-pointer select-none"
-                  onClick={() => {
-                    if (!isRestrictedForVisitor) {
-                      updatePref(layer.key, !isChecked);
-                    }
-                  }}
+                  key={layer.key}
+                  className="flex flex-col justify-between rounded-xl border border-border/70 bg-card hover:border-border p-4 shadow-xs transition-all"
                 >
-                  <div className="space-y-1 select-none flex-1">
-                    <div className="flex items-center gap-2 flex-wrap">
+                  <div
+                    className="flex items-start justify-between gap-3 cursor-pointer select-none"
+                    onClick={() => updatePref(layer.key, !isChecked)}
+                  >
+                    <div className="space-y-1 select-none flex-1">
                       <span className="text-sm font-semibold text-foreground cursor-pointer">
                         {layer.title}
                       </span>
-                      {isRestrictedForVisitor && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-full">
-                          <Lock className="size-2.5" />
-                          {lang === "bn" ? "প্রস্তুতাধীন" : "Work in Progress"}
-                        </span>
-                      )}
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {layer.desc}
+                      </p>
                     </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      {layer.desc}
-                    </p>
-                  </div>
 
-                  <div onClick={(e) => e.stopPropagation()}>
-                    <Switch
-                      id={layer.key}
-                      disabled={isRestrictedForVisitor}
-                      checked={isChecked}
-                      onCheckedChange={(val) => updatePref(layer.key, val)}
-                    />
+                    <div onClick={(e) => e.stopPropagation()}>
+                      <Switch
+                        id={layer.key}
+                        checked={isChecked}
+                        onCheckedChange={(val) => updatePref(layer.key, val)}
+                      />
+                    </div>
                   </div>
                 </div>
-
-                {/* এডমিন মাস্টার অংশ: ভিজিটরদের জন্য গ্লোবাল অনুমতি টগল সুইচ */}
-                {isAdmin && (
-                  <div 
-                    className="mt-3.5 pt-3 border-t border-border/50 flex items-center justify-between gap-2 cursor-pointer hover:opacity-90 transition-opacity select-none"
-                    onClick={async () => {
-                      const nextVal = !isPublicAllowed;
-                      await updatePublicPermission(layer.key, nextVal);
-                      toast.success(
-                        lang === "bn" 
-                          ? `"${layer.title}" সাধারণ ভিজিটরদের জন্য ${nextVal ? "উন্মুক্ত" : "লুকানো/স্থগিত"} করা হয়েছে`
-                          : `"${layer.title}" is now ${nextVal ? "visible" : "hidden"} for public visitors`
-                      );
-                    }}
-                  >
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <Globe className={`size-3.5 shrink-0 ${isPublicAllowed ? "text-emerald-500" : "text-amber-500"}`} />
-                      <span className="text-xs font-semibold text-foreground/90 truncate">
-                        {lang === "bn" ? "ভিজিটর অনুমোদন:" : "Visitor Access:"}
-                      </span>
-                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
-                        isPublicAllowed 
-                          ? "text-emerald-600 bg-emerald-500/10 dark:text-emerald-400" 
-                          : "text-amber-600 bg-amber-500/10 dark:text-amber-400"
-                      }`}>
-                        {isPublicAllowed 
-                          ? (lang === "bn" ? "উন্মুক্ত" : "Allowed") 
-                          : (lang === "bn" ? "লুকানো (Hidden)" : "Restricted")}
-                      </span>
-                    </div>
-
-                    <div onClick={(e) => e.stopPropagation()}>
-                      <Switch
-                        id={`admin-perm-${layer.key}`}
-                        checked={isPublicAllowed}
-                        onCheckedChange={async (val) => {
-                          await updatePublicPermission(layer.key, val);
-                          toast.success(
-                            lang === "bn" 
-                              ? `"${layer.title}" সাধারণ ভিজিটরদের জন্য ${val ? "উন্মুক্ত" : "লুকানো/স্থগিত"} করা হয়েছে`
-                              : `"${layer.title}" is now ${val ? "visible" : "hidden"} for public visitors`
-                          );
-                        }}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {/* এডমিন অংশ: সুনির্দিষ্ট অনুবাদের অডিও প্লেব্যাক অনুমতি সুইচ */}
-                {isAdmin && LAYER_TO_TRACK_MAP[layer.key] && (
-                  <div 
-                    className="mt-2.5 pt-2.5 border-t border-dashed border-border/50 flex items-center justify-between gap-2 cursor-pointer hover:opacity-90 transition-opacity select-none"
-                    onClick={async () => {
-                      const trackId = LAYER_TO_TRACK_MAP[layer.key];
-                      const isAudioAllowed = isTranslationAudioAllowed(trackId, false);
-                      const nextVal = !isAudioAllowed;
-                      await updateTranslationAudioPermission(trackId, nextVal);
-                      toast.success(
-                        lang === "bn" 
-                          ? `এই অনুবাদের অডিও প্লেব্যাক সাধারণ ভিজিটরদের জন্য ${nextVal ? "উন্মুক্ত" : "লুকানো/স্থগিত"} করা হয়েছে`
-                          : `Audio playback for this translation is now ${nextVal ? "allowed" : "restricted"} for visitors`
-                      );
-                    }}
-                  >
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <Headphones className={`size-3.5 shrink-0 ${isTranslationAudioAllowed(LAYER_TO_TRACK_MAP[layer.key], false) ? "text-emerald-500" : "text-amber-500"}`} />
-                      <span className="text-xs font-semibold text-foreground/90 truncate">
-                        {lang === "bn" ? "ভিজিটর অডিও প্লেব্যাক:" : "Visitor Audio Access:"}
-                      </span>
-                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
-                        isTranslationAudioAllowed(LAYER_TO_TRACK_MAP[layer.key], false)
-                          ? "text-emerald-600 bg-emerald-500/10 dark:text-emerald-400" 
-                          : "text-amber-600 bg-amber-500/10 dark:text-amber-400"
-                      }`}>
-                        {isTranslationAudioAllowed(LAYER_TO_TRACK_MAP[layer.key], false)
-                          ? (lang === "bn" ? "উন্মুক্ত" : "Allowed") 
-                          : (lang === "bn" ? "লুকানো (Hidden)" : "Restricted")}
-                      </span>
-                    </div>
-
-                    <div onClick={(e) => e.stopPropagation()}>
-                      <Switch
-                        id={`admin-trans-audio-${layer.key}`}
-                        checked={isTranslationAudioAllowed(LAYER_TO_TRACK_MAP[layer.key], false)}
-                        onCheckedChange={async (val) => {
-                          const trackId = LAYER_TO_TRACK_MAP[layer.key];
-                          await updateTranslationAudioPermission(trackId, val);
-                          toast.success(
-                            lang === "bn" 
-                              ? `এই অনুবাদের অডিও প্লেব্যাক সাধারণ ভিজিটরদের জন্য ${val ? "উন্মুক্ত" : "লুকানো/স্থগিত"} করা হয়েছে`
-                              : `Audio playback for this translation is now ${val ? "allowed" : "restricted"} for visitors`
-                          );
-                        }}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {isAdmin && layer.key === "showAudioPlayback" && (
-                  <div className="mt-2.5 pt-2.5 border-t border-dashed border-border/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <span className="text-[11px] text-muted-foreground">
-                      {lang === "bn" ? "সুনির্দিষ্ট অনুবাদের অডিও ও ১১৪টি সুরার পৃথক অডিও কন্ট্রোল:" : "Translation & Per-surah audio controls:"}
-                    </span>
-                    <Button asChild size="sm" variant="ghost" className="h-6 text-[11px] px-2 text-primary hover:bg-primary/10 self-end sm:self-auto">
-                      <Link to="/admin" search={{ tab: "surah-audio" }}>
-                        <Headphones className="size-3 mr-1" />
-                        {lang === "bn" ? "এডমিন কন্ট্রোল প্যানেল →" : "Admin Panel →"}
-                      </Link>
-                    </Button>
-                  </div>
-                )}
-              </div>
-            );
-          })}
+              );
+            })}
         </div>
       </div>
     </div>

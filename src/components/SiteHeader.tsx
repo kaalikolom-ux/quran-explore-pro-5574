@@ -22,6 +22,7 @@ import {
   LogOut
 } from "lucide-react";
 import { usePrefs, type ThemeMode } from "@/lib/prefs";
+import { useIsAdmin } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
@@ -61,6 +62,7 @@ function LoginDoorIcon({ className = "size-4.5" }: { className?: string }) {
 
 export function SiteHeader() {
   const { prefs, updatePref, toggleLang, lang, themeMode, setThemeMode } = usePrefs();
+  const { isAdmin } = useIsAdmin();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [user, setUser] = useState<any>(null);
@@ -248,7 +250,7 @@ export function SiteHeader() {
             <Settings className="size-3.5 sm:size-4 hover:rotate-45 transition-transform" />
           </Link>
 
-          {user && (
+          {user && isAdmin && (
             <Link
               to="/admin"
               title={lang === "bn" ? "এডমিন প্যানেল" : "Admin Panel"}
@@ -339,7 +341,7 @@ export function SiteHeader() {
               </div>
             </button>
 
-            {user && (
+            {user && isAdmin && (
               <Link
                 to="/admin"
                 onClick={() => setMobileOpen(false)}

@@ -108,6 +108,7 @@ import { MessagesAdmin } from "@/components/MessagesAdmin";
 import { QuranExportAdmin } from "@/components/QuranExportAdmin";
 import { SurahAudioAdmin } from "@/components/SurahAudioAdmin";
 import { WordPressDashboardOverview } from "@/components/WordPressDashboardOverview";
+import { WordPressSettingsAdmin } from "@/components/WordPressSettingsAdmin";
 
 export const Route = createFileRoute("/admin")({
   validateSearch: (search: Record<string, unknown>) => {
@@ -774,9 +775,14 @@ function AdminPage() {
       id: "settings",
       title: "সেটিংস",
       icon: Settings,
-      defaultTab: "turnstile",
+      defaultTab: "settings-general",
       subItems: [
-        { tab: "turnstile", label: "টার্নস্টাইল সিকিউরিটি" },
+        { tab: "settings-general", label: "সাধারণ (General)" },
+        { tab: "settings-reading", label: "পঠন ও লেয়ার অনুমতি (Reading)" },
+        { tab: "settings-audio", label: "অডিও ও মিডিয়া (Audio)" },
+        { tab: "settings-offline", label: "অফলাইন ও ক্যাশ (Offline)" },
+        { tab: "settings-discussion", label: "মন্তব্য ও যোগাযোগ (Discussion)" },
+        { tab: "turnstile", label: "টার্নস্টাইল সিকিউরিটি (Security)" },
       ],
     },
   ];
@@ -797,7 +803,12 @@ function AdminPage() {
     social: "সোশ্যাল মিডিয়া প্রোফাইল লিংক",
     roles: "অ্যাডমিন ও ইউজার রোল (Roles & Access)",
     subs: "গ্রাহক ও ইউজার পারমিশন (Subscribers)",
-    turnstile: "ক্লাউডফ্লেয়ার টার্নস্টাইল সিকিউরিটি কী",
+    "settings-general": "সাধারণ সেটিংস (General Settings)",
+    "settings-reading": "পঠন ও লেয়ার অনুমতি (Reading Settings)",
+    "settings-audio": "অডিও ও মিডিয়া সেটিংস (Audio Settings)",
+    "settings-offline": "অফলাইন ও ক্যাশ ম্যানেজমেন্ট (Offline & Cache)",
+    "settings-discussion": "মন্তব্য ও যোগাযোগ সেটিংস (Discussion Settings)",
+    turnstile: "ক্লাউডফ্লেয়ার টার্নস্টাইল সিকিউরিটি কী (Security Settings)",
     offline: "অফলাইন ডেটা সিঙ্ক ও ক্যাশ স্ট্যাটাস",
   };
 
@@ -1557,9 +1568,29 @@ function AdminPage() {
                 <SocialLinksAdmin />
               </TabsContent>
 
-              {/* 14. TURNSTILE */}
+              {/* 14. SETTINGS (WORDPRESS DASHBOARD SETTINGS) */}
+              <TabsContent value="settings-general" className="mt-0 focus-visible:outline-none">
+                <WordPressSettingsAdmin initialSubTab="settings-general" setActiveTab={setActiveTab} />
+              </TabsContent>
+
+              <TabsContent value="settings-reading" className="mt-0 focus-visible:outline-none">
+                <WordPressSettingsAdmin initialSubTab="settings-reading" setActiveTab={setActiveTab} />
+              </TabsContent>
+
+              <TabsContent value="settings-audio" className="mt-0 focus-visible:outline-none">
+                <WordPressSettingsAdmin initialSubTab="settings-audio" setActiveTab={setActiveTab} />
+              </TabsContent>
+
+              <TabsContent value="settings-offline" className="mt-0 focus-visible:outline-none">
+                <WordPressSettingsAdmin initialSubTab="settings-offline" setActiveTab={setActiveTab} />
+              </TabsContent>
+
+              <TabsContent value="settings-discussion" className="mt-0 focus-visible:outline-none">
+                <WordPressSettingsAdmin initialSubTab="settings-discussion" setActiveTab={setActiveTab} />
+              </TabsContent>
+
               <TabsContent value="turnstile" className="mt-0 focus-visible:outline-none">
-                <TurnstileAdmin />
+                <WordPressSettingsAdmin initialSubTab="turnstile" setActiveTab={setActiveTab} />
               </TabsContent>
 
               {/* 15. MESSAGES */}
