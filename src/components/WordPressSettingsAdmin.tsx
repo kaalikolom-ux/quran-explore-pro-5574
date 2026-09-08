@@ -39,10 +39,26 @@ import {
   ChevronUp,
   Copy,
   HelpCircle,
+  Share2,
+  PanelTop,
+  PanelBottom,
+  Plus,
 } from "lucide-react";
 import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
+import {
+  type HeaderSettings,
+  type FooterSettings,
+  type SocialMediaSettings,
+  DEFAULT_HEADER_SETTINGS,
+  DEFAULT_FOOTER_SETTINGS,
+  DEFAULT_SOCIAL_MEDIA_SETTINGS,
+  useHeaderSettings,
+  useFooterSettings,
+  useSocialMediaSettings,
+} from "@/lib/site";
+import { socialIconFor } from "@/components/SocialLinks";
 import {
   type RedisSettings,
   DEFAULT_REDIS_SETTINGS,
@@ -75,6 +91,8 @@ import { Slider } from "@/components/ui/slider";
 
 export type SettingsSubTab =
   | "general"
+  | "header-footer"
+  | "social-media"
   | "reading"
   | "audio"
   | "offline"
@@ -107,6 +125,8 @@ export function WordPressSettingsAdmin({
 
   // Normalize initialSubTab (e.g. "settings-general" -> "general")
   const getCleanSubTab = (t: string): SettingsSubTab => {
+    if (t.includes("header") || t.includes("footer")) return "header-footer";
+    if (t.includes("social")) return "social-media";
     if (t.includes("reading")) return "reading";
     if (t.includes("audio")) return "audio";
     if (t.includes("offline")) return "offline";
@@ -129,6 +149,10 @@ export function WordPressSettingsAdmin({
     setActiveSubTab(tab);
     if (tab === "security") {
       setActiveTab("turnstile");
+    } else if (tab === "header-footer") {
+      setActiveTab("settings-header-footer");
+    } else if (tab === "social-media") {
+      setActiveTab("settings-social");
     } else {
       setActiveTab(`settings-${tab}`);
     }
@@ -203,6 +227,115 @@ export function WordPressSettingsAdmin({
       toast.error(err.message || "সেটিংস সংরক্ষণ ব্যর্থ হয়েছে");
     } finally {
       setSavingGeneral(false);
+    }
+  };
+
+  // 1.1 HEADER & FOOTER SETTINGS STATE
+  const headerQuery = useHeaderSettings();
+  const footerQuery = useFooterSettings();
+  const [headerSettings, setHeaderSettings] = useState<HeaderSettings>(DEFAULT_HEADER_SETTINGS);
+  const [footerSettings, setFooterSettings] = useState<FooterSettings>(DEFAULT_FOOTER_SETTINGS);
+  const [savingHeaderFooter, setSavingHeaderFooter] = useState(false);
+
+  useEffect(() => {
+    if (headerQuery.data) {
+      setHeaderSettings(headerQuery.data);
+    }
+  }, [headerQuery.data]);
+
+  useEffect(() => {
+    if (footerQuery.data) {
+      setFooterSettings(footerQuery.data);
+    }
+  }, [footerQuery.data]);
+
+  const handleSaveHeaderFooter = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingHeaderFooter(true);
+    try {
+      const [hRes, fRes] = await Promise.all([
+        supabase.from("site_settings").upsert(
+          {
+            key: "header_settings",
+            value: headerSettings,
+            is_public: true,
+          },
+          { onConflict: "key" }
+        ),
+        supabase.from("site_settings").upsert(
+          {
+            key: "footer_settings",
+            value: footerSettings,
+            is_public: true,
+          },
+          { onConflict: "key" }
+        ),
+      ]);
+      if (hRes.error) throw hRes.error;
+      if (fRes.error) throw fRes.error;
+      queryClient.invalidateQueries({ queryKey: ["site-settings-header"] });
+      queryClient.invalidateQueries({ queryKey: ["site-settings-footer"] });
+      toast.success("হেডার ও ফুটার সেটিংস সফলভাবে সংরক্ষণ করা হয়েছে (Header & Footer saved)");
+    } catch (err: any) {
+      toast.error(err.message || "হেডার ও ফুটার সেটিংস সংরক্ষণ ব্যর্থ হয়েছে");
+    } finally {
+      setSavingHeaderFooter(false);
+    }
+  };
+
+  // 1.2 SOCIAL MEDIA & POST SHARING SETTINGS STATE
+  const socialQuery = useSocialMediaSettings();
+  const [socialSettings, setSocialSettings] = useState<SocialMediaSettings>(DEFAULT_SOCIAL_MEDIA_SETTINGS);
+  const [savingSocial, setSavingSocial] = useState(false);
+
+  useEffect(() => {
+    if (socialQuery.data) {
+      setSocialSettings(socialQuery.data);
+    }
+  }, [socialQuery.data]);
+
+  const handleSaveSocial = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingSocial(true);
+    try {
+      // 1. Save to site_settings with is_public: true
+      const { error: sErr } = await supabase.from("site_settings").upsert(
+        {
+          key: "social_media_settings",
+          value: socialSettings,
+          is_public: true,
+        },
+        { onConflict: "key" }
+      );
+      if (sErr) throw sErr;
+
+      // 2. Synchronize active links to social_links table
+      try {
+        await supabase.from("social_links").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+        const activeRows = socialSettings.links
+          .filter((l) => l.enabled && l.url && l.url.trim() !== "")
+          .map((l, idx) => ({
+            platform: l.platform.toLowerCase().trim(),
+            label: l.label || l.platform,
+            url: l.url.trim(),
+            sort_order: idx + 1,
+            visible: true,
+          }));
+        if (activeRows.length > 0) {
+          await supabase.from("social_links").insert(activeRows);
+        }
+      } catch (syncErr) {
+        console.warn("social_links table sync error:", syncErr);
+      }
+
+      queryClient.invalidateQueries({ queryKey: ["site-settings-social-media"] });
+      queryClient.invalidateQueries({ queryKey: ["social-links"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-social-links"] });
+      toast.success("সোশ্যাল মিডিয়া ও শেয়ার সেটিংস সফলভাবে সংরক্ষণ করা হয়েছে (Social settings saved)");
+    } catch (err: any) {
+      toast.error(err.message || "সোশ্যাল মিডিয়া সেটিংস সংরক্ষণ ব্যর্থ হয়েছে");
+    } finally {
+      setSavingSocial(false);
     }
   };
 
@@ -731,6 +864,28 @@ export function WordPressSettingsAdmin({
         </button>
         <button
           type="button"
+          onClick={() => handleSwitchSubTab("header-footer")}
+          className={`px-3 py-2 font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
+            activeSubTab === "header-footer"
+              ? "border-[#2271b1] text-[#2271b1] dark:text-[#72aee6] font-bold bg-white dark:bg-[#1e1e1e] rounded-t"
+              : "border-transparent text-[#50575e] dark:text-[#a7aaad] hover:text-[#2271b1] hover:bg-slate-100 dark:hover:bg-slate-800/60"
+          }`}
+        >
+          হেডার ও ফুটার (Header & Footer)
+        </button>
+        <button
+          type="button"
+          onClick={() => handleSwitchSubTab("social-media")}
+          className={`px-3 py-2 font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
+            activeSubTab === "social-media"
+              ? "border-[#2271b1] text-[#2271b1] dark:text-[#72aee6] font-bold bg-white dark:bg-[#1e1e1e] rounded-t"
+              : "border-transparent text-[#50575e] dark:text-[#a7aaad] hover:text-[#2271b1] hover:bg-slate-100 dark:hover:bg-slate-800/60"
+          }`}
+        >
+          সোশ্যাল মিডিয়া ও শেয়ার (Social & Sharing)
+        </button>
+        <button
+          type="button"
           onClick={() => handleSwitchSubTab("reading")}
           className={`px-3 py-2 font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
             activeSubTab === "reading"
@@ -999,6 +1154,547 @@ export function WordPressSettingsAdmin({
                 )}
               </Button>
             </div>
+          </div>
+        </form>
+      )}
+
+      {/* ==================================================================== */}
+      {/* 1.1 HEADER & FOOTER SETTINGS TAB                                     */}
+      {/* ==================================================================== */}
+      {activeSubTab === "header-footer" && (
+        <form onSubmit={handleSaveHeaderFooter} className="space-y-6">
+          {/* ১. হেডার সেটিংস কার্ড */}
+          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-5 md:p-6 space-y-6">
+            <div className="border-b border-border/60 pb-3">
+              <h2 className="text-base font-semibold text-[#1d2327] dark:text-white flex items-center gap-2">
+                <PanelTop className="size-4 text-[#2271b1]" />
+                <span>হেডার সেটিংস (Site Header Configuration)</span>
+              </h2>
+              <p className="text-xs text-muted-foreground mt-1">
+                সাইটের টপ নেভিগেশন বার, ব্র্যান্ডিং ট্যাগলাইন, ফিক্সড হেডার ও গ্লোবাল সার্চ কন্ট্রোল করুন।
+              </p>
+            </div>
+
+            <div className="space-y-4 text-xs">
+              {/* সাইট টাইটেল */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-2 items-center">
+                <Label className="text-xs font-semibold text-[#1d2327] dark:text-gray-200">
+                  সাইট শিরোনাম (Site Title)
+                </Label>
+                <div className="md:col-span-3">
+                  <Input
+                    value={headerSettings.siteTitle}
+                    onChange={(e) =>
+                      setHeaderSettings({ ...headerSettings, siteTitle: e.target.value })
+                    }
+                    placeholder="কুরআন অন্বেষা — Quran Explorer"
+                    className="max-w-md h-8 text-xs bg-background"
+                  />
+                  <p className="text-[11px] text-muted-foreground mt-1">
+                    ব্রাউজার ট্যাব ও হেডার ব্র্যান্ডিংয়ে প্রদর্শিত মূল নাম।
+                  </p>
+                </div>
+              </div>
+
+              {/* ট্যাগলাইন */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-2 items-center">
+                <Label className="text-xs font-semibold text-[#1d2327] dark:text-gray-200">
+                  ট্যাগলাইন (Tagline / Subtitle)
+                </Label>
+                <div className="md:col-span-3">
+                  <Input
+                    value={headerSettings.tagline}
+                    onChange={(e) =>
+                      setHeaderSettings({ ...headerSettings, tagline: e.target.value })
+                    }
+                    placeholder="শব্দে শব্দে কুরআন অন্বেষা"
+                    className="max-w-md h-8 text-xs bg-background"
+                  />
+                  <p className="text-[11px] text-muted-foreground mt-1">
+                    হেডারের লোগোর নিচে ছোট অক্ষরে প্রদর্শিত স্লোগান।
+                  </p>
+                </div>
+              </div>
+
+              {/* স্টিকি হেডার সুইচ */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-2 items-center pt-2">
+                <Label className="text-xs font-semibold text-[#1d2327] dark:text-gray-200">
+                  স্টিকি হেডার (Sticky Header)
+                </Label>
+                <div className="md:col-span-3 flex items-center gap-3">
+                  <Switch
+                    checked={headerSettings.stickyHeader !== false}
+                    onCheckedChange={(val) =>
+                      setHeaderSettings({ ...headerSettings, stickyHeader: val })
+                    }
+                  />
+                  <span className="text-xs text-muted-foreground">
+                    পেজ স্ক্রোল করলেও হেডারটি স্ক্রিনের শীর্ষে আটকে থাকবে।
+                  </span>
+                </div>
+              </div>
+
+              {/* স্মার্ট সার্চ সুইচ */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-2 items-center pt-2">
+                <Label className="text-xs font-semibold text-[#1d2327] dark:text-gray-200">
+                  স্মার্ট সার্চ বাটন (Global Search)
+                </Label>
+                <div className="md:col-span-3 flex items-center gap-3">
+                  <Switch
+                    checked={headerSettings.showSearch !== false}
+                    onCheckedChange={(val) =>
+                      setHeaderSettings({ ...headerSettings, showSearch: val })
+                    }
+                  />
+                  <span className="text-xs text-muted-foreground">
+                    হেডারের ডান পাশে ⌘K স্মার্ট সার্চ বাটন প্রদর্শন করুন।
+                  </span>
+                </div>
+              </div>
+
+              {/* ভাষা পরিবর্তন বাটন */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-2 items-center pt-2">
+                <Label className="text-xs font-semibold text-[#1d2327] dark:text-gray-200">
+                  ভাষা পরিবর্তন (Language Switcher)
+                </Label>
+                <div className="md:col-span-3 flex items-center gap-3">
+                  <Switch
+                    checked={headerSettings.showLangSwitch !== false}
+                    onCheckedChange={(val) =>
+                      setHeaderSettings({ ...headerSettings, showLangSwitch: val })
+                    }
+                  />
+                  <span className="text-xs text-muted-foreground">
+                    হেডারে BN / EN ভাষা পরিবর্তনের বাটন প্রদর্শন করুন।
+                  </span>
+                </div>
+              </div>
+
+              {/* নোটিশ ও ঘোষণা বার */}
+              <div className="pt-4 border-t border-border/60 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-xs font-semibold text-[#1d2327] dark:text-gray-200">
+                      টপ অ্যানাউন্সমেন্ট বার (Top Announcement Bar)
+                    </Label>
+                    <p className="text-[11px] text-muted-foreground">
+                      হেডারের একদম শীর্ষে জরুরি নোটিশ বা ঘোষণা বার্তা প্রদর্শন করুন।
+                    </p>
+                  </div>
+                  <Switch
+                    checked={headerSettings.announcement?.enabled || false}
+                    onCheckedChange={(val) =>
+                      setHeaderSettings({
+                        ...headerSettings,
+                        announcement: {
+                          ...(headerSettings.announcement || { text: "", link: "" }),
+                          enabled: val,
+                        },
+                      })
+                    }
+                  />
+                </div>
+
+                {headerSettings.announcement?.enabled && (
+                  <div className="p-3.5 bg-muted/40 rounded-lg border border-border/70 space-y-3">
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-2 items-center">
+                      <Label className="text-xs">নোটিশ বার্তা</Label>
+                      <Input
+                        value={headerSettings.announcement?.text || ""}
+                        onChange={(e) =>
+                          setHeaderSettings({
+                            ...headerSettings,
+                            announcement: {
+                              ...(headerSettings.announcement || { link: "" }),
+                              enabled: true,
+                              text: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="যেমন: পবিত্র রমজান উপলক্ষ্যে নতুন বৈজ্ঞানিক অনুবাদ উন্মুক্ত করা হয়েছে!"
+                        className="md:col-span-3 h-8 text-xs bg-background"
+                      />
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-2 items-center">
+                      <Label className="text-xs">ক্লিক লিংক (ঐচ্ছিক)</Label>
+                      <Input
+                        value={headerSettings.announcement?.link || ""}
+                        onChange={(e) =>
+                          setHeaderSettings({
+                            ...headerSettings,
+                            announcement: {
+                              ...(headerSettings.announcement || { text: "" }),
+                              enabled: true,
+                              link: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="https://wooniche.com/articles/... অথবা /surah/1"
+                        className="md:col-span-3 h-8 text-xs bg-background"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* ২. ফুটার সেটিংস কার্ড */}
+          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-5 md:p-6 space-y-6">
+            <div className="border-b border-border/60 pb-3">
+              <h2 className="text-base font-semibold text-[#1d2327] dark:text-white flex items-center gap-2">
+                <PanelBottom className="size-4 text-[#2271b1]" />
+                <span>ফুটার সেটিংস (Site Footer Configuration)</span>
+              </h2>
+              <p className="text-xs text-muted-foreground mt-1">
+                ফুটারের সর্ব বামের কলামের পরিচিতি টেক্সট, সোশ্যাল আইকন প্রদর্শন, মেনু লিংক কলাম ও কপিরাইট তথ্য কনফিগার করুন।
+              </p>
+            </div>
+
+            <div className="space-y-4 text-xs">
+              {/* ফুটার পরিচিতি টেক্সট (সর্ব বামের কলাম) */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-2 items-start">
+                <div>
+                  <Label className="text-xs font-semibold text-[#1d2327] dark:text-gray-200">
+                    পরিচিতি টেক্সট (About / Bio)
+                  </Label>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                    ফুটারের সর্ব বামের কলামে লোগোর ঠিক নিচে প্রদর্শিত হবে।
+                  </p>
+                </div>
+                <div className="md:col-span-3">
+                  <textarea
+                    rows={3}
+                    value={footerSettings.aboutText}
+                    onChange={(e) =>
+                      setFooterSettings({ ...footerSettings, aboutText: e.target.value })
+                    }
+                    placeholder="কুরআনের গভীর ভাবার্থ ও আয়াতের তাফসির উপলব্ধির আধুনিক ডিজিটাল প্ল্যাটফর্ম।"
+                    className="w-full max-w-xl rounded-md border border-border bg-background p-2.5 text-xs text-foreground focus:outline-hidden focus:ring-1 focus:ring-primary"
+                  />
+                </div>
+              </div>
+
+              {/* ফুটারের সর্ব বামের কলামের নিচে সোশ্যাল মিডিয়া আইকন এড/প্রদর্শন সুইচ (গুরুত্বপূর্ণ ইউজার রিকোয়ারমেন্ট) */}
+              <div className="p-3.5 bg-sky-50/50 dark:bg-sky-950/20 rounded-xl border border-sky-200 dark:border-sky-800/50 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="flex size-6 items-center justify-center rounded-lg bg-[#2271b1] text-white">
+                      <Share2 className="size-3.5" />
+                    </span>
+                    <div>
+                      <Label className="text-xs font-bold text-[#1d2327] dark:text-white cursor-pointer">
+                        ফুটারের সর্ব বামের কলামের নীচে সোশ্যাল মিডিয়া আইকন প্রদর্শন (Footer Social Icons)
+                      </Label>
+                      <p className="text-[11px] text-muted-foreground">
+                        সক্রিয় থাকলে ফুটারের সর্ব বামের কলামের পরিচিতি টেক্সটের নিচে ফেসবুক, ইউটিউব, এক্স ইত্যাদি সোশ্যাল মিডিয়া আইকন প্রদর্শিত হবে।
+                      </p>
+                    </div>
+                  </div>
+                  <Switch
+                    checked={footerSettings.showFooterSocialIcons !== false}
+                    onCheckedChange={(val) =>
+                      setFooterSettings({ ...footerSettings, showFooterSocialIcons: val })
+                    }
+                  />
+                </div>
+              </div>
+
+              {/* মেনু লিংক কলাম প্রদর্শন সুইচ */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-2 items-center pt-2">
+                <Label className="text-xs font-semibold text-[#1d2327] dark:text-gray-200">
+                  মেনু লিংক কলাম (Menu Links Column)
+                </Label>
+                <div className="md:col-span-3 flex items-center gap-3">
+                  <Switch
+                    checked={footerSettings.showMenuLinks !== false}
+                    onCheckedChange={(val) =>
+                      setFooterSettings({ ...footerSettings, showMenuLinks: val })
+                    }
+                  />
+                  <span className="text-xs text-muted-foreground">
+                    ফুটারের মাঝের কলামে গুরুত্বপূর্ণ মেনু লিংকসমূহ প্রদর্শন করুন।
+                  </span>
+                </div>
+              </div>
+
+              {/* নিউজলেটার সেকশন প্রদর্শন সুইচ */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-2 items-center pt-2">
+                <Label className="text-xs font-semibold text-[#1d2327] dark:text-gray-200">
+                  নিউজলেটার সেকশন (Newsletter Subscription)
+                </Label>
+                <div className="md:col-span-3 flex items-center gap-3">
+                  <Switch
+                    checked={footerSettings.showNewsletter !== false}
+                    onCheckedChange={(val) =>
+                      setFooterSettings({ ...footerSettings, showNewsletter: val })
+                    }
+                  />
+                  <span className="text-xs text-muted-foreground">
+                    ফুটারের ডান পাশের কলামে নিউজলেটার সাবস্ক্রিপশন ফর্ম প্রদর্শন করুন।
+                  </span>
+                </div>
+              </div>
+
+              {/* কপিরাইট টেক্সট */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-2 items-center pt-2">
+                <Label className="text-xs font-semibold text-[#1d2327] dark:text-gray-200">
+                  কপিরাইট টেক্সট (Copyright Notice)
+                </Label>
+                <div className="md:col-span-3">
+                  <Input
+                    value={footerSettings.copyrightText}
+                    onChange={(e) =>
+                      setFooterSettings({ ...footerSettings, copyrightText: e.target.value })
+                    }
+                    placeholder="সর্বস্বত্ব সংরক্ষিত।"
+                    className="max-w-md h-8 text-xs bg-background"
+                  />
+                  <p className="text-[11px] text-muted-foreground mt-1">
+                    ফুটারের সর্বনিম্নে বছরের সাথে প্রদর্শিত টেক্সট।
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* সেভ বাটন */}
+          <div className="flex items-center gap-3 pt-2">
+            <Button
+              type="submit"
+              disabled={savingHeaderFooter}
+              className="bg-[#2271b1] hover:bg-[#135e96] text-white text-xs h-9 px-5 cursor-pointer font-medium shadow-xs"
+            >
+              {savingHeaderFooter ? (
+                <>
+                  <RefreshCw className="size-3.5 mr-1.5 animate-spin" />
+                  সংরক্ষণ হচ্ছে...
+                </>
+              ) : (
+                <>
+                  <Save className="size-3.5 mr-1.5" />
+                  হেডার ও ফুটার পরিবর্তন সংরক্ষণ করুন (Save Changes)
+                </>
+              )}
+            </Button>
+          </div>
+        </form>
+      )}
+
+      {/* ==================================================================== */}
+      {/* 1.2 SOCIAL MEDIA & POST SHARING SETTINGS TAB                         */}
+      {/* ==================================================================== */}
+      {activeSubTab === "social-media" && (
+        <form onSubmit={handleSaveSocial} className="space-y-6">
+          {/* গ্লোবাল সোশ্যাল কন্ট্রোল */}
+          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-5 md:p-6 space-y-5">
+            <div className="border-b border-border/60 pb-3">
+              <h2 className="text-base font-semibold text-[#1d2327] dark:text-white flex items-center gap-2">
+                <Share2 className="size-4 text-[#2271b1]" />
+                <span>সোশ্যাল মিডিয়া ও শেয়ারিং কন্ট্রোল (Social & Sharing Settings)</span>
+              </h2>
+              <p className="text-xs text-muted-foreground mt-1">
+                সাইটের প্রতিটি পোস্টের নিচে সোশ্যাল শেয়ার বাটন এবং ফুটারের সর্ব বামের কলামে সোশ্যাল আইকন প্রদর্শন নিয়ন্ত্রণ করুন।
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* পোস্টের নীচে সোশ্যাল শেয়ার সুবিধা সক্রিয়/নিষ্ক্রিয় */}
+              <div className="p-4 rounded-xl border border-border/80 bg-muted/30 flex items-start justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="flex size-6 items-center justify-center rounded-lg bg-emerald-600 text-white">
+                      <Share2 className="size-3.5" />
+                    </span>
+                    <Label className="text-xs font-bold text-foreground cursor-pointer">
+                      পোস্টের নীচে সোশ্যাল শেয়ার সুবিধা
+                    </Label>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">
+                    সক্রিয় থাকলে যেকোনো আর্টিকেলের নিচে ১-ক্লিকে ফেসবুক, টুইটার/এক্স, হোয়াটসঅ্যাপ, টেলিগ্রাম, লিঙ্কডইন ও লিংক কপি বাটন প্রদর্শিত হবে।
+                  </p>
+                </div>
+                <Switch
+                  checked={socialSettings.enablePostSharing !== false}
+                  onCheckedChange={(val) =>
+                    setSocialSettings({ ...socialSettings, enablePostSharing: val })
+                  }
+                />
+              </div>
+
+              {/* ফুটারের সর্ব বামের কলামে সোশ্যাল মিডিয়া আইকন এড/প্রদর্শন */}
+              <div className="p-4 rounded-xl border border-border/80 bg-muted/30 flex items-start justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="flex size-6 items-center justify-center rounded-lg bg-[#2271b1] text-white">
+                      <Globe className="size-3.5" />
+                    </span>
+                    <Label className="text-xs font-bold text-foreground cursor-pointer">
+                      ফুটারের সর্ব বামের কলামে সোশ্যাল আইকন
+                    </Label>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">
+                    সক্রিয় থাকলে ফুটারের সর্ব বামের কলামের পরিচিতি টেক্সটের ঠিক নিচে সক্রিয় সোশ্যাল মিডিয়া প্রোফাইল আইকন প্রদর্শিত হবে।
+                  </p>
+                </div>
+                <Switch
+                  checked={socialSettings.showFooterSocial !== false}
+                  onCheckedChange={(val) =>
+                    setSocialSettings({ ...socialSettings, showFooterSocial: val })
+                  }
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* সোশ্যাল মিডিয়া প্রোফাইল লিংকসমূহ তালিকা */}
+          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-5 md:p-6 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-3">
+              <div>
+                <h3 className="text-sm font-semibold text-[#1d2327] dark:text-white">
+                  সোশ্যাল মিডিয়া প্রোফাইল লিংকসমূহ (Social Platform Profiles)
+                </h3>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  নিচের প্ল্যাটফর্মগুলোতে আপনার অফিসিয়াল পেজ বা অ্যাকাউন্টের সম্পূর্ণ URL প্রদান করুন এবং সক্রিয় করুন।
+                </p>
+              </div>
+
+              {/* নতুন সোশ্যাল প্ল্যাটফর্ম যুক্ত করার বাটন */}
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setSocialSettings((prev) => ({
+                    ...prev,
+                    links: [
+                      ...prev.links,
+                      {
+                        platform: "website",
+                        label: "Custom Link",
+                        url: "https://",
+                        enabled: true,
+                        sort_order: prev.links.length + 1,
+                      },
+                    ],
+                  }));
+                }}
+                className="h-8 text-xs gap-1.5 cursor-pointer"
+              >
+                <Plus className="size-3.5 text-[#2271b1]" />
+                <span>নতুন লিংক যোগ করুন</span>
+              </Button>
+            </div>
+
+            {/* সোশ্যাল লিংক রিপিটার টেবিল / লিস্ট */}
+            <div className="space-y-3">
+              {socialSettings.links.map((link, idx) => {
+                const Icon = socialIconFor(link.platform);
+                return (
+                  <div
+                    key={idx}
+                    className="p-3 rounded-xl border border-border/70 bg-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors hover:border-primary/40"
+                  >
+                    <div className="flex items-center gap-3 sm:w-1/4 shrink-0">
+                      <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0 border border-primary/20">
+                        <Icon className="size-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <Input
+                          value={link.label || link.platform}
+                          onChange={(e) => {
+                            const newLinks = [...socialSettings.links];
+                            newLinks[idx] = { ...newLinks[idx], label: e.target.value };
+                            setSocialSettings({ ...socialSettings, links: newLinks });
+                          }}
+                          className="h-7 text-xs font-semibold bg-background"
+                          placeholder="Platform Label"
+                        />
+                        <span className="text-[10px] text-muted-foreground font-mono uppercase">
+                          {link.platform}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* URL Input */}
+                    <div className="flex-1 min-w-0">
+                      <Input
+                        value={link.url}
+                        onChange={(e) => {
+                          const newLinks = [...socialSettings.links];
+                          newLinks[idx] = { ...newLinks[idx], url: e.target.value };
+                          setSocialSettings({ ...socialSettings, links: newLinks });
+                        }}
+                        placeholder={`https://${link.platform}.com/...`}
+                        className="h-8 text-xs bg-background"
+                      />
+                    </div>
+
+                    {/* Actions: Enable Toggle & External Preview & Delete */}
+                    <div className="flex items-center gap-3 shrink-0 justify-end">
+                      {link.url && link.url.startsWith("http") && (
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="লিংকটি টেস্ট করুন"
+                          className="flex size-7 items-center justify-center rounded-md border border-border text-muted-foreground hover:text-primary hover:bg-secondary transition-colors"
+                        >
+                          <ExternalLink className="size-3.5" />
+                        </a>
+                      )}
+
+                      <div className="flex items-center gap-1.5">
+                        <Switch
+                          checked={link.enabled}
+                          onCheckedChange={(val) => {
+                            const newLinks = [...socialSettings.links];
+                            newLinks[idx] = { ...newLinks[idx], enabled: val };
+                            setSocialSettings({ ...socialSettings, links: newLinks });
+                          }}
+                        />
+                        <span className="text-[11px] font-medium w-12 text-muted-foreground">
+                          {link.enabled ? "সক্রিয়" : "বন্ধ"}
+                        </span>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const newLinks = socialSettings.links.filter((_, i) => i !== idx);
+                          setSocialSettings({ ...socialSettings, links: newLinks });
+                        }}
+                        title="মুছে ফেলুন"
+                        className="p-1 text-muted-foreground hover:text-rose-600 transition-colors cursor-pointer"
+                      >
+                        <Trash2 className="size-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* সেভ বাটন */}
+          <div className="flex items-center gap-3 pt-2">
+            <Button
+              type="submit"
+              disabled={savingSocial}
+              className="bg-[#2271b1] hover:bg-[#135e96] text-white text-xs h-9 px-5 cursor-pointer font-medium shadow-xs"
+            >
+              {savingSocial ? (
+                <>
+                  <RefreshCw className="size-3.5 mr-1.5 animate-spin" />
+                  সংরক্ষণ হচ্ছে...
+                </>
+              ) : (
+                <>
+                  <Save className="size-3.5 mr-1.5" />
+                  সোশ্যাল মিডিয়া ও শেয়ার সেটিংস সংরক্ষণ করুন (Save Social Settings)
+                </>
+              )}
+            </Button>
           </div>
         </form>
       )}

@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { usePrefs, type ThemeMode } from "@/lib/prefs";
 import { useIsAdmin } from "@/lib/auth";
+import { useHeaderSettings } from "@/lib/site";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
@@ -54,6 +55,7 @@ function LoginDoorIcon({ className = "size-4.5" }: { className?: string }) {
 
 export function SiteHeader() {
   const { prefs, updatePref, toggleLang, lang, themeMode, setThemeMode } = usePrefs();
+  const { data: headerSettings } = useHeaderSettings();
   const { isAdmin } = useIsAdmin();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -150,7 +152,25 @@ export function SiteHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur-md transition-colors">
+    <header className={`${headerSettings?.stickyHeader !== false ? "sticky top-0" : "relative"} z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur-md transition-colors`}>
+      {/* জরুরি নোটিশ / ঘোষণা বার (যদি সক্রিয় থাকে) */}
+      {headerSettings?.announcement?.enabled && headerSettings?.announcement?.text && (
+        <div className="bg-primary/95 text-primary-foreground py-1.5 px-4 text-center text-xs font-medium flex items-center justify-center gap-2 border-b border-primary/20">
+          {headerSettings.announcement.link ? (
+            <a
+              href={headerSettings.announcement.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline inline-flex items-center gap-1.5"
+            >
+              <span>{headerSettings.announcement.text}</span>
+              <span className="text-[10px] opacity-80 underline">বিস্তারিত →</span>
+            </a>
+          ) : (
+            <span>{headerSettings.announcement.text}</span>
+          )}
+        </div>
+      )}
       <div className="w-full flex h-14 sm:h-16 items-center justify-between px-3 sm:px-5 lg:px-6 xl:px-8">
         
         {/* লোগো ও ব্র্যান্ডিং (Zero-Latency Standalone Kaushan Script Logo) */}
@@ -159,7 +179,7 @@ export function SiteHeader() {
           <div className="flex flex-col justify-center leading-none">
             <QuranExplorerLogo size="md" className="h-5 sm:h-7" />
             <span className="hidden xl:block text-[11px] text-muted-foreground font-medium tracking-wide mt-0.5 whitespace-nowrap">
-              {lang === "bn" ? "শব্দে শব্দে কুরআন অন্বেষা" : "Word by Word Exploration"}
+              {headerSettings?.tagline || (lang === "bn" ? "শব্দে শব্দে কুরআন অন্বেষা" : "Word by Word Exploration")}
             </span>
           </div>
         </Link>
@@ -193,31 +213,35 @@ export function SiteHeader() {
         <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 ml-2 sm:ml-4">
           
           {/* গ্লোবাল স্মার্ট সার্চ বাটন */}
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            title={lang === "bn" ? "কুরআন, বিষয় ও আর্টিকেল খুঁজুন (Ctrl + K)" : "Search Quran, Topics & Articles (Ctrl + K)"}
-            aria-label="Search"
-            className="flex items-center justify-center size-7.5 sm:size-8 2xl:w-auto 2xl:px-2.5 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer text-xs group shrink-0"
-          >
-            <Search className="size-3.5 text-primary group-hover:scale-110 transition-transform" />
-            <span className="hidden 2xl:inline font-medium text-[11px] ml-1.5">
-              {lang === "bn" ? "অনুসন্ধান..." : "Search..."}
-            </span>
-            <kbd className="hidden 2xl:inline-flex items-center rounded border border-border/80 bg-muted/80 px-1 text-[9px] font-mono font-semibold text-muted-foreground ml-1.5">
-              ⌘K
-            </kbd>
-          </button>
+          {headerSettings?.showSearch !== false && (
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              title={lang === "bn" ? "কুরআন, বিষয় ও আর্টিকেল খুঁজুন (Ctrl + K)" : "Search Quran, Topics & Articles (Ctrl + K)"}
+              aria-label="Search"
+              className="flex items-center justify-center size-7.5 sm:size-8 2xl:w-auto 2xl:px-2.5 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer text-xs group shrink-0"
+            >
+              <Search className="size-3.5 text-primary group-hover:scale-110 transition-transform" />
+              <span className="hidden 2xl:inline font-medium text-[11px] ml-1.5">
+                {lang === "bn" ? "অনুসন্ধান..." : "Search..."}
+              </span>
+              <kbd className="hidden 2xl:inline-flex items-center rounded border border-border/80 bg-muted/80 px-1 text-[9px] font-mono font-semibold text-muted-foreground ml-1.5">
+                ⌘K
+              </kbd>
+            </button>
+          )}
           
-          <button
-            type="button"
-            onClick={toggleLang}
-            title={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
-            className="flex h-7.5 sm:h-8 items-center gap-1 rounded-lg border border-border bg-card px-1.5 sm:px-2 text-xs font-semibold text-foreground hover:bg-secondary transition-colors cursor-pointer shrink-0"
-          >
-            <Languages className="size-3 sm:size-3.5 text-muted-foreground" />
-            <span className="uppercase font-mono text-[10px] sm:text-[11px]">{lang}</span>
-          </button>
+          {headerSettings?.showLangSwitch !== false && (
+            <button
+              type="button"
+              onClick={toggleLang}
+              title={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
+              className="flex h-7.5 sm:h-8 items-center gap-1 rounded-lg border border-border bg-card px-1.5 sm:px-2 text-xs font-semibold text-foreground hover:bg-secondary transition-colors cursor-pointer shrink-0"
+            >
+              <Languages className="size-3 sm:size-3.5 text-muted-foreground" />
+              <span className="uppercase font-mono text-[10px] sm:text-[11px]">{lang}</span>
+            </button>
+          )}
 
           {/* থিম পরিবর্তন বাটন (১ ক্লিকে চক্রাকারে ৪টি থিম পরিবর্তন) */}
           <button

@@ -778,6 +778,8 @@ function AdminPage() {
       defaultTab: "settings-general",
       subItems: [
         { tab: "settings-general", label: "সাধারণ (General)" },
+        { tab: "settings-header-footer", label: "হেডার ও ফুটার (Header & Footer)" },
+        { tab: "settings-social", label: "সোশ্যাল মিডিয়া ও শেয়ার (Social & Sharing)" },
         { tab: "settings-reading", label: "পঠন ও লেয়ার অনুমতি (Reading)" },
         { tab: "settings-audio", label: "অডিও ও মিডিয়া (Audio)" },
         { tab: "settings-offline", label: "ক্যাশ ও পারফরম্যান্স (Cache & Speed)" },
@@ -804,6 +806,8 @@ function AdminPage() {
     roles: "অ্যাডমিন ও ইউজার রোল (Roles & Access)",
     subs: "গ্রাহক ও ইউজার পারমিশন (Subscribers)",
     "settings-general": "সাধারণ সেটিংস (General Settings)",
+    "settings-header-footer": "হেডার ও ফুটার সেটিংস (Header & Footer Settings)",
+    "settings-social": "সোশ্যাল মিডিয়া ও শেয়ার সেটিংস (Social Media & Sharing)",
     "settings-reading": "পঠন ও লেয়ার অনুমতি (Reading Settings)",
     "settings-audio": "অডিও ও মিডিয়া সেটিংস (Audio Settings)",
     "settings-offline": "ক্যাশ ও পারফরম্যান্স কন্ট্রোল (Cache & Speed)",
@@ -1573,6 +1577,14 @@ function AdminPage() {
               {/* 14. SETTINGS (WORDPRESS DASHBOARD SETTINGS) */}
               <TabsContent value="settings-general" className="mt-0 focus-visible:outline-none">
                 <WordPressSettingsAdmin initialSubTab="settings-general" setActiveTab={setActiveTab} />
+              </TabsContent>
+
+              <TabsContent value="settings-header-footer" className="mt-0 focus-visible:outline-none">
+                <WordPressSettingsAdmin initialSubTab="settings-header-footer" setActiveTab={setActiveTab} />
+              </TabsContent>
+
+              <TabsContent value="settings-social" className="mt-0 focus-visible:outline-none">
+                <WordPressSettingsAdmin initialSubTab="settings-social" setActiveTab={setActiveTab} />
               </TabsContent>
 
               <TabsContent value="settings-reading" className="mt-0 focus-visible:outline-none">

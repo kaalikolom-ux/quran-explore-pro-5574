@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import React, { useState } from "react";
 import { Send, CheckCircle2, BookOpen, Download } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 
 import { usePrefs } from "@/lib/prefs";
 import { useMenuItems } from "@/lib/menu";
+import { useFooterSettings, useSocialMediaSettings } from "@/lib/site";
 import { supabase } from "@/integrations/supabase/client";
 import { SocialLinks } from "@/components/SocialLinks";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,8 @@ const emailSchema = z.string().trim().email("সঠিক ইমেইল এড
 
 export function SiteFooter() {
   const { t, lang } = usePrefs();
+  const { data: footerSettings } = useFooterSettings();
+  const { data: socialSettings } = useSocialMediaSettings();
   const menu = useMenuItems("footer");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
@@ -79,12 +82,16 @@ export function SiteFooter() {
     }
   };
 
+  const showFooterSocial =
+    footerSettings?.showFooterSocialIcons !== false &&
+    socialSettings?.showFooterSocial !== false;
+
   return (
     <footer className="border-t border-border bg-card text-card-foreground">
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
         
-        {/* ১. পরিচিতি ও সোশ্যাল */}
-        <div>
+        {/* ১. পরিচিতি ও সর্ব বামের কলামের সোশ্যাল আইকনসমূহ */}
+        <div className="flex flex-col">
           <Link to="/" className="group inline-flex items-center gap-2.5 transition-opacity hover:opacity-80 select-none shrink-0">
             <QuranLogoBadge className="h-8 w-8 rounded-lg" iconClassName="size-4.5" />
             <div className="flex flex-col leading-none min-w-0">
@@ -94,91 +101,111 @@ export function SiteFooter() {
               </span>
             </div>
           </Link>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground font-normal">{t("tagline")}</p>
-          <SocialLinks className="mt-5" />
+
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground font-normal">
+            {footerSettings?.aboutText || t("tagline")}
+          </p>
+
+          {/* ফুটারের সর্ব বামের কলামের নিচে সোশ্যাল মিডিয়া আইকন এড/প্রদর্শন */}
+          {showFooterSocial && (
+            <div className="mt-5">
+              <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+                {lang === "en" ? "Connect With Us" : "সোশ্যাল মিডিয়া"}
+              </div>
+              <SocialLinks />
+            </div>
+          )}
         </div>
 
-        {/* ২. গুরুত্বপূর্ণ লিংকসমূহ */}
-        <nav className="flex flex-col gap-1 text-sm">
-          <div className="mb-2">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1dbb9b] dark:bg-[#1a9e8f] text-white dark:text-gray-950 font-bold text-xs shadow-xs select-none">
-              <BookOpen className="size-3.5" />
-              <span>{lang === "en" ? "Menu Links" : "মেনু লিংক"}</span>
-            </span>
-          </div>
-          <Link to="/" className={footerLinkClass}>
-            {t("home")}
-          </Link>
-          <Link to="/about" className={footerLinkClass}>
-            {lang === "en" ? "About Us" : "আমাদের সম্পর্কে"}
-          </Link>
-          <Link to="/surah/$id" params={{ id: "1" }} className={footerLinkClass}>
-            {t("readQuran")}
-          </Link>
-          <Link to="/articles" className={footerLinkClass}>
-            {t("articles")}
-          </Link>
-          <a
-            href="/quran.apk"
-            download="quran-v3.0.1.apk"
-            className={`${footerLinkClass} text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5`}
-            title="কুরআন অ্যান্ড্রয়েড অ্যাপ (APK v3.0.1 by Alam M)"
-          >
-            <Download className="size-3.5" />
-            <span>{lang === "en" ? "Quran App (APK v3.0.1)" : "কুরআন অ্যাপ (APK v3.0.1)"}</span>
-          </a>
-          {menu.data?.map((m) => (
-            <a key={m.id} href={m.href} className={footerLinkClass}>
-              {lang === "en" && m.label_en ? m.label_en : m.label_bn}
-            </a>
-          ))}
-          <Link to="/privacy" className={footerLinkClass}>
-            {lang === "en" ? "Privacy Policy" : "প্রাইভেসি পলিসি"}
-          </Link>
-          <Link to="/contact" className={footerLinkClass}>
-            {t("contact")}
-          </Link>
-        </nav>
-
-        {/* ৩. নিউজলেটার সাবস্ক্রিপশন ও কপিরাইট ক্রেডিট */}
-        <div className="space-y-4 text-sm text-muted-foreground">
-          <div>
-            <p className="font-semibold text-foreground">
-              {lang === "en" ? "Subscribe to Newsletter" : "নিউজলেটার সাবস্ক্রাইব করুন"}
-            </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {lang === "en"
-                ? "Get updates on new articles and scientific Quran translations."
-                : "নতুন আর্টিকেল এবং বিজ্ঞানভিত্তিক অনুবাদের আপডেট সরাসরি ইমেইলে পান।"}
-            </p>
-          </div>
-
-          {subscribed ? (
-            <div className="flex items-center gap-2 rounded-xl bg-secondary p-3 text-xs text-foreground border border-border">
-              <CheckCircle2 className="size-4 text-[#1c5576] dark:text-[#3a8fa8]" />
-              <span>{lang === "en" ? "Subscribed successfully!" : "সফলভাবে সাবস্ক্রাইব করা হয়েছে!"}</span>
+        {/* ২. গুরুত্বপূর্ণ লিংকসমূহ (মাঝের কলাম) */}
+        {footerSettings?.showMenuLinks !== false ? (
+          <nav className="flex flex-col gap-1 text-sm">
+            <div className="mb-2">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1dbb9b] dark:bg-[#1a9e8f] text-white dark:text-gray-950 font-bold text-xs shadow-xs select-none">
+                <BookOpen className="size-3.5" />
+                <span>{lang === "en" ? "Menu Links" : "মেনু লিংক"}</span>
+              </span>
             </div>
-          ) : (
-            <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
-              <Input
-                type="email"
-                placeholder={lang === "en" ? "Your email address..." : "আপনার ইমেইল অ্যাড্রেস..."}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="h-10 rounded-xl border-border bg-background text-foreground placeholder:text-muted-foreground text-xs"
-              />
-              <Button
-                type="submit"
-                disabled={loading}
-                aria-label={lang === "en" ? "Subscribe to newsletter" : "নিউজলেটার সাবস্ক্রাইব করুন"}
-                title={lang === "en" ? "Subscribe to newsletter" : "নিউজলেটার সাবস্ক্রাইব করুন"}
-                className="h-10 rounded-xl px-4 text-xs shrink-0 bg-[#2A6F97] hover:bg-[#2A6F97]/90 text-white font-semibold shadow-xs"
-              >
-                {loading ? "..." : <Send className="size-3.5" aria-hidden="true" />}
-                <span className="sr-only">{lang === "en" ? "Subscribe" : "সাবস্ক্রাইব করুন"}</span>
-              </Button>
-            </form>
+            <Link to="/" className={footerLinkClass}>
+              {t("home")}
+            </Link>
+            <Link to="/about" className={footerLinkClass}>
+              {lang === "en" ? "About Us" : "আমাদের সম্পর্কে"}
+            </Link>
+            <Link to="/surah/$id" params={{ id: "1" }} className={footerLinkClass}>
+              {t("readQuran")}
+            </Link>
+            <Link to="/articles" className={footerLinkClass}>
+              {t("articles")}
+            </Link>
+            <a
+              href="/quran.apk"
+              download="quran-v3.0.1.apk"
+              className={`${footerLinkClass} text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5`}
+              title="কুরআন অ্যান্ড্রয়েড অ্যাপ (APK v3.0.1 by Alam M)"
+            >
+              <Download className="size-3.5" />
+              <span>{lang === "en" ? "Quran App (APK v3.0.1)" : "কুরআন অ্যাপ (APK v3.0.1)"}</span>
+            </a>
+            {menu.data?.map((m) => (
+              <a key={m.id} href={m.href} className={footerLinkClass}>
+                {lang === "en" && m.label_en ? m.label_en : m.label_bn}
+              </a>
+            ))}
+            <Link to="/privacy" className={footerLinkClass}>
+              {lang === "en" ? "Privacy Policy" : "প্রাইভেসি পলিসি"}
+            </Link>
+            <Link to="/contact" className={footerLinkClass}>
+              {t("contact")}
+            </Link>
+          </nav>
+        ) : (
+          <div />
+        )}
+
+        {/* ৩. নিউজলেটার সাবস্ক্রিপশন ও কপিরাইট ক্রেডিট (ডান পাশের কলাম) */}
+        <div className="space-y-4 text-sm text-muted-foreground">
+          {footerSettings?.showNewsletter !== false && (
+            <>
+              <div>
+                <p className="font-semibold text-foreground">
+                  {lang === "en" ? "Subscribe to Newsletter" : "নিউজলেটার সাবস্ক্রাইব করুন"}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {lang === "en"
+                    ? "Get updates on new articles and scientific Quran translations."
+                    : "নতুন আর্টিকেল এবং বিজ্ঞানভিত্তিক অনুবাদের আপডেট সরাসরি ইমেইলে পান।"}
+                </p>
+              </div>
+
+              {subscribed ? (
+                <div className="flex items-center gap-2 rounded-xl bg-secondary p-3 text-xs text-foreground border border-border">
+                  <CheckCircle2 className="size-4 text-[#1c5576] dark:text-[#3a8fa8]" />
+                  <span>{lang === "en" ? "Subscribed successfully!" : "সফলভাবে সাবস্ক্রাইব করা হয়েছে!"}</span>
+                </div>
+              ) : (
+                <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
+                  <Input
+                    type="email"
+                    placeholder={lang === "en" ? "Your email address..." : "আপনার ইমেইল অ্যাড্রেস..."}
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    className="h-10 rounded-xl border-border bg-background text-foreground placeholder:text-muted-foreground text-xs"
+                  />
+                  <Button
+                    type="submit"
+                    disabled={loading}
+                    aria-label={lang === "en" ? "Subscribe to newsletter" : "নিউজলেটার সাবস্ক্রাইব করুন"}
+                    title={lang === "en" ? "Subscribe to newsletter" : "নিউজলেটার সাবস্ক্রাইব করুন"}
+                    className="h-10 rounded-xl px-4 text-xs shrink-0 bg-[#2A6F97] hover:bg-[#2A6F97]/90 text-white font-semibold shadow-xs"
+                  >
+                    {loading ? "..." : <Send className="size-3.5" aria-hidden="true" />}
+                    <span className="sr-only">{lang === "en" ? "Subscribe" : "সাবস্ক্রাইব করুন"}</span>
+                  </Button>
+                </form>
+              )}
+            </>
           )}
 
           {/* কপিরাইট ও Upwork প্রোফাইল লিংক */}
@@ -194,7 +221,7 @@ export function SiteFooter() {
               >
                 <QuranExplorerLogo size="sm" className="h-5 sm:h-5.5" />
               </a>
-              <span>— {lang === "en" ? "All rights reserved." : "সর্বস্বত্ব সংরক্ষিত।"}</span>
+              <span>— {footerSettings?.copyrightText || (lang === "en" ? "All rights reserved." : "সর্বস্বত্ব সংরক্ষিত।")}</span>
             </p>
           </div>
         </div>

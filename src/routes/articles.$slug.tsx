@@ -40,6 +40,7 @@ import { formatArticleContent } from "@/lib/contentFormatter";
 import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { ArticleInlineEditorModal } from "@/components/ArticleInlineEditorModal";
+import { SocialShareBar } from "@/components/SocialShareBar";
 import { isUuid } from "@/lib/utils";
 
 export const Route = createFileRoute("/articles/$slug")({
@@ -930,6 +931,14 @@ function SingleArticlePage() {
           })}
         </div>
       )}
+
+      {/* সোশ্যাল মিডিয়া শেয়ার বার (Social Share Bar) */}
+      <div className="mt-8">
+        <SocialShareBar
+          title={lang === "en" && article.title_en ? article.title_en : article.title_bn}
+          summary={lang === "en" && article.excerpt_en ? article.excerpt_en : article.excerpt_bn}
+        />
+      </div>
 
       {/* লেখক পরিচিতি বক্স (যদি থাকে) */}
       {author && (

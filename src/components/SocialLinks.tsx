@@ -1,3 +1,4 @@
+import React from "react";
 import {
   Facebook,
   Github,
@@ -28,6 +29,20 @@ const ICONS: Record<string, LucideIcon> = {
   website: Globe,
 };
 
+const BRAND_HOVER_CLASSES: Record<string, string> = {
+  facebook: "hover:bg-[#1877F2]/15 hover:text-[#1877F2] hover:border-[#1877F2]/40",
+  youtube: "hover:bg-[#FF0000]/15 hover:text-[#FF0000] hover:border-[#FF0000]/40",
+  twitter: "hover:bg-[#1DA1F2]/15 hover:text-[#1DA1F2] hover:border-[#1DA1F2]/40",
+  x: "hover:bg-[#000000]/15 dark:hover:bg-white/15 hover:text-foreground hover:border-foreground/40",
+  telegram: "hover:bg-[#229ED9]/15 hover:text-[#229ED9] hover:border-[#229ED9]/40",
+  whatsapp: "hover:bg-[#25D366]/15 hover:text-[#25D366] hover:border-[#25D366]/40",
+  linkedin: "hover:bg-[#0A66C2]/15 hover:text-[#0A66C2] hover:border-[#0A66C2]/40",
+  github: "hover:bg-foreground/15 hover:text-foreground hover:border-foreground/40",
+  instagram: "hover:bg-[#E4405F]/15 hover:text-[#E4405F] hover:border-[#E4405F]/40",
+  email: "hover:bg-[#EA4335]/15 hover:text-[#EA4335] hover:border-[#EA4335]/40",
+  website: "hover:bg-primary/15 hover:text-primary hover:border-primary/40",
+};
+
 export function socialIconFor(platform: string): LucideIcon {
   return ICONS[platform.trim().toLowerCase()] ?? Globe;
 }
@@ -39,10 +54,13 @@ export function SocialLinks({ className = "" }: { className?: string }) {
   if (!links.data?.length) return null;
 
   return (
-    <div className={`flex items-center gap-1.5 ${className}`}>
+    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
       {links.data.map((l) => {
-        const Icon = socialIconFor(l.platform);
+        const platformKey = l.platform.toLowerCase().trim();
+        const Icon = socialIconFor(platformKey);
         const label = l.label || l.platform;
+        const brandHover = BRAND_HOVER_CLASSES[platformKey] || "hover:bg-primary/15 hover:text-primary hover:border-primary/40";
+
         return (
           <a
             key={l.id}
@@ -51,9 +69,9 @@ export function SocialLinks({ className = "" }: { className?: string }) {
             rel="noopener noreferrer nofollow"
             aria-label={label}
             title={label}
-            className="flex size-9 items-center justify-center rounded-md border border-white/15 text-white/75 transition-all duration-200 hover:scale-105 hover:border-white/30 hover:bg-white/10 hover:text-white"
+            className={`flex size-8.5 sm:size-9 items-center justify-center rounded-xl border border-border/80 bg-background/60 text-muted-foreground shadow-2xs backdrop-blur-xs transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer ${brandHover}`}
           >
-            <Icon className="size-4" />
+            <Icon className="size-4 shrink-0" />
           </a>
         );
       })}
