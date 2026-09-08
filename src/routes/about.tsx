@@ -17,7 +17,8 @@ import {
   Check, 
   Info,
   BookA,
-  FileText
+  FileText,
+  Download
 } from "lucide-react";
 import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
@@ -450,6 +451,21 @@ function AboutPage() {
               <ArrowRight className="size-3.5 ml-1.5" />
             </Link>
           </Button>
+          <Button asChild variant="secondary" size="default" className="text-xs h-9 px-5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20">
+            <a href="/quran-explorer.apk" download="quran-explorer-v3.0.0.apk">
+              <Download className="size-3.5 mr-1.5" />
+              {lang === "bn" ? "অ্যাপ ডাউনলোড (APK v3.0.0)" : "Download App (APK v3.0.0)"}
+            </a>
+          </Button>
+        </div>
+
+        {/* অ্যাপ ক্রিয়েটর ও ভার্সন তথ্য */}
+        <div className="pt-4 border-t border-border/60 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+          <span>App: <strong className="text-foreground">Qur'an Explorer</strong></span>
+          <span>•</span>
+          <span>App Creator: <strong className="text-foreground">Alam M</strong></span>
+          <span>•</span>
+          <span>Version: <strong className="text-foreground">3.0.0</strong></span>
         </div>
       </div>
     </div>

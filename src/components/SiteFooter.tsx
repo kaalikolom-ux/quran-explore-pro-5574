@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Send, CheckCircle2, BookOpen } from "lucide-react";
+import { Send, CheckCircle2, BookOpen, Download } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -118,6 +118,15 @@ export function SiteFooter() {
           <Link to="/articles" className={footerLinkClass}>
             {t("articles")}
           </Link>
+          <a
+            href="/quran-explorer.apk"
+            download="quran-explorer-v3.0.0.apk"
+            className={`${footerLinkClass} text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5`}
+            title="Qur'an Explorer Android App APK (v3.0.0 by Alam M)"
+          >
+            <Download className="size-3.5" />
+            <span>{lang === "en" ? "Android App (APK v3.0.0)" : "অ্যান্ড্রয়েড অ্যাপ (APK v3.0.0)"}</span>
+          </a>
           {menu.data?.map((m) => (
             <a key={m.id} href={m.href} className={footerLinkClass}>
               {lang === "en" && m.label_en ? m.label_en : m.label_bn}
