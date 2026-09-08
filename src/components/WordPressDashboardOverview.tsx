@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { 
   FileText, 
@@ -12,6 +13,7 @@ import {
   CheckCircle2, 
   Plus, 
   ExternalLink, 
+  Home,
   Pencil, 
   ShieldCheck, 
   Languages, 
@@ -266,15 +268,13 @@ export function WordPressDashboardOverview({
                   </button>
                 </li>
                 <li>
-                  <a
-                    href="/"
-                    target="_blank"
-                    rel="noreferrer"
+                  <Link
+                    to="/"
                     className="flex items-center gap-2 text-[#2271b1] hover:underline font-semibold"
                   >
-                    <ExternalLink className="size-3.5" />
-                    <span>লাইভ ওয়েবসাইট ব্রাউজ করুন</span>
-                  </a>
+                    <Home className="size-3.5" />
+                    <span>লাইভ ওয়েবসাইট ব্রাউজ করুন (হোম)</span>
+                  </Link>
                 </li>
               </ul>
             </div>

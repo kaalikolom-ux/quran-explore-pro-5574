@@ -908,29 +908,31 @@ function AdminPage() {
             )}
           </div>
 
-          {/* Site Name & Visit Site */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setSiteDropdown(!siteDropdown)}
+          {/* Site Name & Visit Site (Opens in same tab) */}
+          <div
+            className="relative"
+            onMouseEnter={() => setSiteDropdown(true)}
+            onMouseLeave={() => setSiteDropdown(false)}
+          >
+            <Link
+              to="/"
               className="flex items-center gap-1.5 h-8 px-2.5 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer transition-colors"
+              title="হোমপেজে যান (Visit Site)"
             >
               <Home className="size-3.5 text-[#2271b1]" />
               <span className="font-medium text-white text-xs">কুরআন অন্বেষা</span>
-            </button>
+            </Link>
             {siteDropdown && (
               <div
                 className="absolute left-0 top-8 w-44 bg-[#2c3338] text-[#c3c4c7] py-1 shadow-lg border-t border-[#2271b1] z-50 text-xs"
-                onMouseLeave={() => setSiteDropdown(false)}
               >
                 <Link
                   to="/"
-                  target="_blank"
                   className="flex items-center justify-between px-3 py-1.5 hover:bg-[#2271b1] hover:text-white transition-colors"
                   onClick={() => setSiteDropdown(false)}
                 >
                   <span>ওয়েবসাইট দেখুন</span>
-                  <ExternalLink className="size-3" />
+                  <Home className="size-3 text-[#72aee6]" />
                 </Link>
               </div>
             )}
