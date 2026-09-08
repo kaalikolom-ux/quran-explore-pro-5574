@@ -55,6 +55,18 @@ import {
   Sparkles,
   BookOpen,
   Headphones,
+  Gauge,
+  Pin,
+  Palette,
+  Wrench,
+  Settings,
+  MessageSquare,
+  HelpCircle,
+  ChevronDown,
+  ChevronUp,
+  ChevronLeft,
+  Home,
+  Layers,
 } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -95,6 +107,7 @@ import { TurnstileAdmin } from "@/components/TurnstileAdmin";
 import { MessagesAdmin } from "@/components/MessagesAdmin";
 import { QuranExportAdmin } from "@/components/QuranExportAdmin";
 import { SurahAudioAdmin } from "@/components/SurahAudioAdmin";
+import { WordPressDashboardOverview } from "@/components/WordPressDashboardOverview";
 
 export const Route = createFileRoute("/admin")({
   validateSearch: (search: Record<string, unknown>) => {
@@ -590,8 +603,67 @@ function AdminPage() {
   const { user, loading } = useSession();
   const { isAdmin, loading: roleLoading } = useIsAdmin();
   const search = Route.useSearch();
-  const [activeTab, setActiveTab] = useState(search?.tab || "articles");
+  const [activeTab, setActiveTab] = useState(search?.tab || "dashboard");
   const [importModalType, setImportModalType] = useState<"wordpress" | "blogger" | null>(null);
+
+  // WordPress UI states
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() => {
+    if (typeof window !== "undefined") {
+      return localStorage.getItem("wp_admin_sidebar_collapsed") === "true";
+    }
+    return false;
+  });
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [screenOptionsOpen, setScreenOptionsOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const [activeHelpTab, setActiveHelpTab] = useState<"overview" | "navigation">("overview");
+
+  // Dropdown states for Top Admin Bar
+  const [wpMenuDropdown, setWpMenuDropdown] = useState(false);
+  const [siteDropdown, setSiteDropdown] = useState(false);
+  const [newDropdown, setNewDropdown] = useState(false);
+  const [userDropdown, setUserDropdown] = useState(false);
+
+  // Widget visibility for WordPress Dashboard (persisted in localStorage)
+  const [visibleWidgets, setVisibleWidgets] = useState(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("wp_dashboard_widgets");
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch {
+          // fallback
+        }
+      }
+    }
+    return {
+      welcome: true,
+      atAGlance: true,
+      quickDraft: true,
+      recentActivity: true,
+      siteHealth: true,
+    };
+  });
+
+  const toggleWidget = (key: keyof typeof visibleWidgets) => {
+    setVisibleWidgets((prev: typeof visibleWidgets) => {
+      const next = { ...prev, [key]: !prev[key] };
+      if (typeof window !== "undefined") {
+        localStorage.setItem("wp_dashboard_widgets", JSON.stringify(next));
+      }
+      return next;
+    });
+  };
+
+  const toggleSidebar = () => {
+    setIsSidebarCollapsed((prev) => {
+      const next = !prev;
+      if (typeof window !== "undefined") {
+        localStorage.setItem("wp_admin_sidebar_collapsed", String(next));
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     if (search?.tab) {
@@ -599,57 +671,158 @@ function AdminPage() {
     }
   }, [search?.tab]);
 
-  const menuSections = [
+  // Unread messages count for Top Bar badge
+  const { data: unreadMessagesCount = 0 } = useQuery({
+    queryKey: ["admin-unread-messages-count"],
+    queryFn: async () => {
+      const { count, error } = await supabase
+        .from("contact_messages")
+        .select("id", { count: "exact", head: true })
+        .eq("is_read", false);
+      if (error) return 0;
+      return count ?? 0;
+    },
+    refetchInterval: 30000,
+  });
+
+  // Authentic WordPress Hierarchical Navigation Structure
+  const wpNavMenu = [
     {
-      group: "মূল কনটেন্ট মেনু",
-      items: [
-        { value: "articles", label: "আর্টিকেল ও প্রবন্ধ", icon: FileText },
-        { value: "import", label: "পোস্ট ইমপোর্ট (Import)", icon: Download },
-        { value: "translations", label: "কুরআন আয়াত ও অনুবাদ", icon: Languages },
-        { value: "surah-audio", label: "সুরার অডিও কন্ট্রোল", icon: Headphones },
-        { value: "quran-export", label: "কুরআন PDF ও E-Book এক্সপোর্টার", icon: BookOpen },
-        { value: "posts", label: "লেখক ও গবেষকবৃন্দ", icon: Users },
-        { value: "categories", label: "বিষয়ভিত্তিক ক্যাটাগরি", icon: FolderTree },
-        { value: "tags", label: "ট্যাগসমূহ (Tags)", icon: TagIcon },
+      id: "dashboard",
+      title: "ড্যাশবোর্ড",
+      icon: Gauge,
+      defaultTab: "dashboard",
+      subItems: [
+        { tab: "dashboard", label: "হোম (Home)" },
+        { tab: "offline", label: "আপডেট (Updates)" },
       ],
     },
     {
-      group: "ওয়েবসাইট ও পেজ লেআউট",
-      items: [
-        { value: "pages", label: "স্থির পেজসমূহ (Pages)", icon: LayoutGrid },
-        { value: "menu", label: "হেডার ও নেভিগেশন মেনু", icon: MenuIcon },
-        { value: "messages", label: "ব্যবহারকারীর বার্তা / ফিডব্যাক", icon: Mail },
+      id: "posts",
+      title: "পোস্টসমূহ",
+      icon: Pin,
+      defaultTab: "articles",
+      subItems: [
+        { tab: "articles", label: "সকল পোস্ট" },
+        { tab: "articles", label: "নতুন পোস্ট যোগ করুন" },
+        { tab: "categories", label: "ক্যাটাগরি" },
+        { tab: "tags", label: "ট্যাগসমূহ" },
       ],
     },
     {
-      group: "ইউজার এক্সেস ও সিকিউরিটি",
-      items: [
-        { value: "subs", label: "গ্রাহক ও ইউজার পারমিশন নিয়ন্ত্রণ", icon: SlidersHorizontal },
-        { value: "roles", label: "অ্যাডমিন ও ইউজার রোল", icon: Shield },
-        { value: "social", label: "সোশ্যাল মিডিয়া প্রোফাইল লিংক", icon: Share2 },
-        { value: "turnstile", label: "টার্নস্টাইল সিকিউরিটি কী", icon: KeyRound },
-        { value: "offline", label: "অফলাইন ডেটা সিঙ্ক ও ক্যাশ", icon: RefreshCw },
+      id: "quran",
+      title: "কুরআন ডেটা",
+      icon: BookOpen,
+      defaultTab: "translations",
+      subItems: [
+        { tab: "translations", label: "আয়াত ও অনুবাদ" },
+        { tab: "surah-audio", label: "সুরার অডিও" },
+        { tab: "quran-export", label: "PDF ও E-Book এক্সপোর্ট" },
+      ],
+    },
+    {
+      id: "pages",
+      title: "পেজসমূহ",
+      icon: FileCode,
+      defaultTab: "pages",
+      subItems: [
+        { tab: "pages", label: "সকল পেজ" },
+      ],
+    },
+    {
+      id: "messages",
+      title: "মন্তব্য ও বার্তা",
+      icon: MessageSquare,
+      badge: unreadMessagesCount,
+      defaultTab: "messages",
+      subItems: [
+        { tab: "messages", label: "সকল বার্তা" },
+      ],
+    },
+    {
+      id: "appearance",
+      title: "অ্যাপিয়ারেন্স",
+      icon: Palette,
+      defaultTab: "menu",
+      subItems: [
+        { tab: "menu", label: "মেনু কনফিগারেশন" },
+        { tab: "social", label: "সোশ্যাল মিডিয়া" },
+      ],
+    },
+    {
+      id: "users",
+      title: "ব্যবহারকারী",
+      icon: Users,
+      defaultTab: "posts",
+      subItems: [
+        { tab: "posts", label: "লেখক ও গবেষক" },
+        { tab: "roles", label: "ইউজার রোল ও পারমিশন" },
+        { tab: "subs", label: "গ্রাহক নিয়ন্ত্রণ" },
+      ],
+    },
+    {
+      id: "tools",
+      title: "টুলস",
+      icon: Wrench,
+      defaultTab: "import",
+      subItems: [
+        { tab: "import", label: "পোস্ট ইমপোর্ট" },
+        { tab: "offline", label: "অফলাইন সিঙ্ক ও ক্যাশ" },
+      ],
+    },
+    {
+      id: "settings",
+      title: "সেটিংস",
+      icon: Settings,
+      defaultTab: "turnstile",
+      subItems: [
+        { tab: "turnstile", label: "টার্নস্টাইল সিকিউরিটি" },
       ],
     },
   ];
 
+  const tabTitleMap: Record<string, string> = {
+    dashboard: "ড্যাশবোর্ড (Dashboard)",
+    articles: "পোস্টসমূহ (All Posts)",
+    import: "টুলস: পোস্ট ইমপোর্ট (Import Content)",
+    translations: "কুরআন আয়াত ও অনুবাদ ডেটাবেজ",
+    "surah-audio": "সুরার অডিও কন্ট্রোল প্যানেল",
+    "quran-export": "কুরআন PDF ও E-Book এক্সপোর্টার",
+    posts: "লেখক ও গবেষকবৃন্দ (Authors)",
+    categories: "বিষয়ভিত্তিক ক্যাটাগরি (Categories)",
+    tags: "ট্যাগসমূহ (Tags)",
+    pages: "স্থির পেজসমূহ (Pages)",
+    messages: "ব্যবহারকারীর বার্তা ও ফিডব্যাক (Messages)",
+    menu: "হেডার ও নেভিগেশন মেনু (Menus)",
+    social: "সোশ্যাল মিডিয়া প্রোফাইল লিংক",
+    roles: "অ্যাডমিন ও ইউজার রোল (Roles & Access)",
+    subs: "গ্রাহক ও ইউজার পারমিশন (Subscribers)",
+    turnstile: "ক্লাউডফ্লেয়ার টার্নস্টাইল সিকিউরিটি কী",
+    offline: "অফলাইন ডেটা সিঙ্ক ও ক্যাশ স্ট্যাটাস",
+  };
+
   if (loading || (user && roleLoading)) {
     return (
       <div className="flex h-screen items-center justify-center bg-[#1d2327]">
-        <p className="text-sm font-medium text-slate-300">ড্যাশবোর্ড লোড হচ্ছে...</p>
+        <div className="flex flex-col items-center gap-3">
+          <div className="size-10 rounded-full border-4 border-[#2271b1] border-t-transparent animate-spin" />
+          <p className="text-sm font-medium text-slate-300">ওয়ার্ডপ্রেস ড্যাশবোর্ড লোড হচ্ছে...</p>
+        </div>
       </div>
     );
   }
 
   if (!user || !isAdmin) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-muted/20 px-4">
-        <div className="w-full max-w-sm rounded border bg-card p-6 text-center shadow-sm">
-          <Shield className="mx-auto mb-3 size-10 text-muted-foreground/60" />
-          <h2 className="text-lg font-semibold">অ্যাডমিন প্রবেশাধিকার সংরক্ষিত</h2>
-          <p className="mt-1 text-xs text-muted-foreground">শুধুমাত্র অনুমোদিত অ্যাডমিন এই প্যানেলে প্রবেশ করতে পারবেন।</p>
-          <Button asChild className="mt-5 w-full">
-            <Link to="/auth">লগইন করুন</Link>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#f0f0f1] px-4">
+        <div className="w-full max-w-sm rounded border border-[#c3c4c7] bg-white p-6 text-center shadow-xs">
+          <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-[#1d2327] text-white font-serif font-black text-xl">
+            W
+          </div>
+          <h2 className="text-lg font-semibold text-[#1d2327]">অ্যাডমিন প্রবেশাধিকার সংরক্ষিত</h2>
+          <p className="mt-1 text-xs text-[#646970]">শুধুমাত্র অনুমোদিত অ্যাডমিন এই প্যানেলে প্রবেশ করতে পারবেন।</p>
+          <Button asChild className="mt-5 w-full bg-[#2271b1] hover:bg-[#135e96] text-white">
+            <Link to="/auth">লগইন করুন (Log In)</Link>
           </Button>
         </div>
       </div>
@@ -657,185 +830,768 @@ function AdminPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f0f0f1] text-[#2c3338] dark:bg-[#121212] dark:text-[#f0f0f1]">
+    <div className="min-h-screen bg-[#f0f0f1] text-[#2c3338] dark:bg-[#121212] dark:text-[#f0f0f1] font-sans antialiased">
       {importModalType && (
         <InlineImportModal type={importModalType} onClose={() => setImportModalType(null)} />
       )}
 
-      <header className="sticky top-14 sm:top-16 z-30 flex h-8 w-full items-center justify-between bg-[#1d2327] px-3 text-[#c3c4c7] select-none text-xs border-b border-[#2c3338] shadow-xs">
-        <div className="flex items-center gap-4">
-          <Link
-            to="/"
-            className="flex items-center gap-1.5 font-semibold text-white hover:text-[#72aee6] transition-colors"
-          >
-            <Globe className="size-3.5 text-[#2271b1]" />
-            <span>কুরআন অন্বেষা</span>
-          </Link>
-          <Link
-            to="/"
-            target="_blank"
-            className="hidden items-center gap-1 hover:text-[#72aee6] transition-colors sm:inline-flex text-[11px]"
-          >
-            <span>ওয়েবসাইট ভিজিট করুন</span>
-            <ExternalLink className="size-3" />
-          </Link>
-        </div>
-
-        <div className="flex items-center gap-4 text-[11px]">
-          <span className="hidden items-center gap-1.5 md:inline-flex">
-            <UserIcon className="size-3" /> {user.email}
-          </span>
+      {/* 1. TOP WORDPRESS ADMIN BAR (#wpadminbar) */}
+      <div
+        id="wpadminbar"
+        className="fixed top-0 left-0 right-0 h-8 bg-[#1d2327] text-[#c3c4c7] z-50 flex items-center justify-between px-2 text-[13px] border-b border-[#2c3338] select-none"
+      >
+        {/* Left Side */}
+        <div className="flex items-center gap-1">
+          {/* Mobile hamburger toggle */}
           <button
-            onClick={() => supabase.auth.signOut()}
-            className="flex items-center gap-1 hover:text-red-400 transition-colors cursor-pointer"
-            title="লগআউট"
+            type="button"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="md:hidden flex items-center justify-center h-8 px-2 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer"
+            title="মেনু টগল"
           >
-            <LogOut className="size-3" />
-            <span>লগআউট</span>
+            <MenuIcon className="size-4" />
           </button>
-        </div>
-      </header>
 
-      <div className="flex flex-1 min-h-[calc(100vh-5.5rem)] sm:min-h-[calc(100vh-6rem)]">
-        <aside className="w-64 shrink-0 bg-[#1d2327] text-[#c3c4c7] flex flex-col justify-between hidden md:flex border-r border-[#2c3338] sticky top-[5.5rem] sm:top-[6rem] h-[calc(100vh-5.5rem)] sm:h-[calc(100vh-6rem)] self-start">
-          <div className="py-2 overflow-y-auto">
-            {menuSections.map((section, idx) => (
-              <div key={idx} className="mb-3">
-                <div className="px-4 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#8c8f94]">
-                  {section.group}
+          {/* WordPress W Logo with hover dropdown */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setWpMenuDropdown(!wpMenuDropdown)}
+              className="flex items-center justify-center h-8 px-2.5 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer transition-colors"
+              title="কুরআন অন্বেষা সম্পর্কে"
+            >
+              <span className="font-serif font-black text-sm tracking-tighter text-white">W</span>
+            </button>
+            {wpMenuDropdown && (
+              <div
+                className="absolute left-0 top-8 w-48 bg-[#2c3338] text-[#c3c4c7] py-1 shadow-lg border-t border-[#2271b1] z-50 text-xs"
+                onMouseLeave={() => setWpMenuDropdown(false)}
+              >
+                <div className="px-3 py-1.5 font-bold text-white border-b border-[#3c434a]">
+                  কুরআন অন্বেষা
                 </div>
-                <ul>
-                  {section.items.map((item) => {
+                <Link
+                  to="/about"
+                  className="block px-3 py-1.5 hover:bg-[#2271b1] hover:text-white transition-colors"
+                  onClick={() => setWpMenuDropdown(false)}
+                >
+                  আমাদের সম্পর্কে (About)
+                </Link>
+                <a
+                  href="https://github.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block px-3 py-1.5 hover:bg-[#2271b1] hover:text-white transition-colors"
+                  onClick={() => setWpMenuDropdown(false)}
+                >
+                  ডকুমেন্টেশন (Documentation)
+                </a>
+                <Link
+                  to="/contact"
+                  className="block px-3 py-1.5 hover:bg-[#2271b1] hover:text-white transition-colors"
+                  onClick={() => setWpMenuDropdown(false)}
+                >
+                  সহায়তা ফোরাম (Support)
+                </Link>
+              </div>
+            )}
+          </div>
+
+          {/* Site Name & Visit Site */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setSiteDropdown(!siteDropdown)}
+              className="flex items-center gap-1.5 h-8 px-2.5 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer transition-colors"
+            >
+              <Home className="size-3.5 text-[#2271b1]" />
+              <span className="font-medium text-white text-xs">কুরআন অন্বেষা</span>
+            </button>
+            {siteDropdown && (
+              <div
+                className="absolute left-0 top-8 w-44 bg-[#2c3338] text-[#c3c4c7] py-1 shadow-lg border-t border-[#2271b1] z-50 text-xs"
+                onMouseLeave={() => setSiteDropdown(false)}
+              >
+                <Link
+                  to="/"
+                  target="_blank"
+                  className="flex items-center justify-between px-3 py-1.5 hover:bg-[#2271b1] hover:text-white transition-colors"
+                  onClick={() => setSiteDropdown(false)}
+                >
+                  <span>ওয়েবসাইট দেখুন</span>
+                  <ExternalLink className="size-3" />
+                </Link>
+              </div>
+            )}
+          </div>
+
+          {/* Updates icon */}
+          <button
+            type="button"
+            onClick={() => setActiveTab("offline")}
+            className="flex items-center gap-1 h-8 px-2 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer transition-colors"
+            title="আপডেট ও অফলাইন সিঙ্ক"
+          >
+            <RefreshCw className="size-3" />
+            <span className="hidden sm:inline text-[11px]">0</span>
+          </button>
+
+          {/* Comments / Messages */}
+          <button
+            type="button"
+            onClick={() => setActiveTab("messages")}
+            className="flex items-center gap-1 h-8 px-2 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer transition-colors"
+            title="বার্তা ও ফিডব্যাক"
+          >
+            <MessageSquare className="size-3.5" />
+            {unreadMessagesCount > 0 && (
+              <span className="rounded-full bg-[#d63638] px-1.5 py-0.2 text-[10px] font-bold text-white leading-none">
+                {unreadMessagesCount}
+              </span>
+            )}
+          </button>
+
+          {/* + New dropdown */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setNewDropdown(!newDropdown)}
+              className="flex items-center gap-1 h-8 px-2.5 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer transition-colors"
+            >
+              <Plus className="size-3.5 text-white" />
+              <span className="text-xs">নতুন</span>
+            </button>
+            {newDropdown && (
+              <div
+                className="absolute left-0 top-8 w-44 bg-[#2c3338] text-[#c3c4c7] py-1 shadow-lg border-t border-[#2271b1] z-50 text-xs"
+                onMouseLeave={() => setNewDropdown(false)}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab("articles");
+                    setNewDropdown(false);
+                  }}
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-[#2271b1] hover:text-white transition-colors cursor-pointer"
+                >
+                  <Pin className="size-3" />
+                  <span>পোস্ট (Post)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab("surah-audio");
+                    setNewDropdown(false);
+                  }}
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-[#2271b1] hover:text-white transition-colors cursor-pointer"
+                >
+                  <Headphones className="size-3" />
+                  <span>সুরার অডিও</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab("pages");
+                    setNewDropdown(false);
+                  }}
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-[#2271b1] hover:text-white transition-colors cursor-pointer"
+                >
+                  <FileCode className="size-3" />
+                  <span>পেজ (Page)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab("posts");
+                    setNewDropdown(false);
+                  }}
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-[#2271b1] hover:text-white transition-colors cursor-pointer"
+                >
+                  <Users className="size-3" />
+                  <span>লেখক ও গবেষক</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab("categories");
+                    setNewDropdown(false);
+                  }}
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-[#2271b1] hover:text-white transition-colors cursor-pointer"
+                >
+                  <FolderTree className="size-3" />
+                  <span>ক্যাটাগরি</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab("tags");
+                    setNewDropdown(false);
+                  }}
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-[#2271b1] hover:text-white transition-colors cursor-pointer"
+                >
+                  <TagIcon className="size-3" />
+                  <span>ট্যাগ (Tag)</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Right Side - Howdy, Admin */}
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => setUserDropdown(!userDropdown)}
+            className="flex items-center gap-2 h-8 px-2 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer transition-colors"
+          >
+            <span className="text-xs hidden sm:inline">
+              হ্যালো, <strong className="text-white font-medium">{user.email?.split("@")[0] || "admin"}</strong>
+            </span>
+            <div className="size-5 rounded-sm bg-[#2271b1] text-white flex items-center justify-center text-[10px] font-bold uppercase select-none">
+              {(user.email?.[0] || "A").toUpperCase()}
+            </div>
+          </button>
+          {userDropdown && (
+            <div
+              className="absolute right-0 top-8 w-60 bg-[#2c3338] text-[#c3c4c7] p-3 shadow-lg border-t border-[#2271b1] z-50 text-xs"
+              onMouseLeave={() => setUserDropdown(false)}
+            >
+              <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#3c434a]">
+                <div className="size-9 rounded-sm bg-[#2271b1] text-white flex items-center justify-center text-sm font-bold uppercase select-none">
+                  {(user.email?.[0] || "A").toUpperCase()}
+                </div>
+                <div className="overflow-hidden">
+                  <p className="font-semibold text-white truncate text-xs">{user.email}</p>
+                  <p className="text-[11px] text-[#72aee6]">সুপার অ্যাডমিনিস্ট্রেটর</p>
+                </div>
+              </div>
+              <div className="pt-2.5 space-y-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab("roles");
+                    setUserDropdown(false);
+                  }}
+                  className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2271b1] hover:text-white transition-colors cursor-pointer text-xs"
+                >
+                  প্রোফাইল ও পারমিশন দেখুন
+                </button>
+                <button
+                  type="button"
+                  onClick={() => supabase.auth.signOut()}
+                  className="w-full text-left px-2 py-1.5 rounded text-red-400 hover:bg-red-950/40 hover:text-red-300 transition-colors cursor-pointer text-xs flex items-center gap-1.5"
+                >
+                  <LogOut className="size-3" />
+                  <span>লগআউট (Log Out)</span>
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* 2. MAIN LAYOUT: SIDEBAR + BODY */}
+      <div className="flex pt-8 min-h-screen">
+        {/* DESKTOP WORDPRESS ADMIN MENU (#adminmenuwrap) */}
+        <aside
+          id="adminmenuwrap"
+          className={`fixed top-8 bottom-0 left-0 bg-[#1d2327] text-[#c3c4c7] z-40 hidden md:flex flex-col justify-between select-none border-r border-[#2c3338] transition-all duration-150 ${
+            isSidebarCollapsed ? "w-12" : "w-[160px]"
+          }`}
+        >
+          <ul id="adminmenu" className="py-2 overflow-y-auto overflow-x-hidden flex-1">
+            {wpNavMenu.map((item) => {
+              const Icon = item.icon;
+              const isCurrent =
+                item.subItems.some((s) => s.tab === activeTab) ||
+                (item.id === "dashboard" && activeTab === "dashboard");
+
+              return (
+                <li key={item.id} className="relative group">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab(item.defaultTab)}
+                    className={`relative flex w-full items-center transition-colors cursor-pointer ${
+                      isSidebarCollapsed ? "justify-center h-10 px-0" : "justify-between h-9 px-3"
+                    } ${
+                      isCurrent
+                        ? "bg-[#2271b1] text-white font-semibold after:content-[''] after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:border-y-[5px] after:border-y-transparent after:border-r-[5px] after:border-r-[#f0f0f1] dark:after:border-r-[#121212]"
+                        : "hover:bg-[#13171a] hover:text-[#72aee6]"
+                    }`}
+                    title={isSidebarCollapsed ? item.title : undefined}
+                  >
+                    <div className="flex items-center gap-2">
+                      <Icon className={`size-4 shrink-0 ${isCurrent ? "text-white" : "text-[#a7aaad] group-hover:text-[#72aee6]"}`} />
+                      {!isSidebarCollapsed && (
+                        <span className="text-xs truncate">{item.title}</span>
+                      )}
+                    </div>
+                    {!isSidebarCollapsed && typeof item.badge === "number" && item.badge > 0 && (
+                      <span className="rounded-full bg-[#d63638] px-1.5 py-0.2 text-[10px] font-bold text-white leading-none">
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+
+                  {/* Expanded Submenu */}
+                  {!isSidebarCollapsed && isCurrent && item.subItems.length > 0 && (
+                    <ul className="bg-[#2c3338] py-1">
+                      {item.subItems.map((sub, sIdx) => {
+                        const isSubActive = activeTab === sub.tab;
+                        return (
+                          <li key={sIdx}>
+                            <button
+                              type="button"
+                              onClick={() => setActiveTab(sub.tab)}
+                              className={`flex w-full items-center pl-8 pr-3 py-1.5 text-left text-[11px] transition-colors cursor-pointer ${
+                                isSubActive
+                                  ? "text-white font-bold"
+                                  : "text-[#c3c4c7] hover:text-[#72aee6]"
+                              }`}
+                            >
+                              <span>{sub.label}</span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+
+                  {/* Hover Floating Flyout in Collapsed Mode */}
+                  {isSidebarCollapsed && (
+                    <div className="absolute left-12 top-0 hidden group-hover:block w-48 bg-[#2c3338] text-[#c3c4c7] shadow-xl border-l border-[#2271b1] z-50 rounded-r py-1">
+                      <div className="px-3 py-1.5 font-bold text-xs text-white border-b border-[#3c434a]">
+                        {item.title}
+                      </div>
+                      <ul>
+                        {item.subItems.map((sub, sIdx) => (
+                          <li key={sIdx}>
+                            <button
+                              type="button"
+                              onClick={() => setActiveTab(sub.tab)}
+                              className={`block w-full text-left px-3 py-1.5 text-xs transition-colors cursor-pointer ${
+                                activeTab === sub.tab
+                                  ? "bg-[#2271b1] text-white font-semibold"
+                                  : "hover:bg-[#1d2327] hover:text-[#72aee6]"
+                              }`}
+                            >
+                              {sub.label}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* WordPress Collapse Menu Button */}
+          <div className="border-t border-[#2c3338] p-1.5">
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              className={`flex w-full items-center gap-2 px-2.5 py-1.5 text-[11px] text-[#a7aaad] hover:text-[#72aee6] hover:bg-[#13171a] rounded transition-colors cursor-pointer ${
+                isSidebarCollapsed ? "justify-center" : ""
+              }`}
+              title={isSidebarCollapsed ? "মেনু প্রসারিত করুন" : "মেনু সংকুচিত করুন"}
+            >
+              {isSidebarCollapsed ? (
+                <ChevronRight className="size-4" />
+              ) : (
+                <>
+                  <ChevronLeft className="size-4" />
+                  <span>মেনু সংকুচিত করুন</span>
+                </>
+              )}
+            </button>
+          </div>
+        </aside>
+
+        {/* MOBILE DRAWER OVERLAY & MENU */}
+        {isMobileMenuOpen && (
+          <div className="fixed inset-0 z-50 md:hidden flex">
+            <div
+              className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+              onClick={() => setIsMobileMenuOpen(false)}
+            />
+            <div className="relative w-64 bg-[#1d2327] text-[#c3c4c7] h-full overflow-y-auto flex flex-col justify-between z-10 border-r border-[#2c3338] shadow-2xl">
+              <div>
+                <div className="flex items-center justify-between p-3 border-b border-[#2c3338]">
+                  <div className="flex items-center gap-2">
+                    <span className="font-serif font-black text-white text-base">W</span>
+                    <span className="font-bold text-white text-xs">কুরআন অন্বেষা</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="p-1 hover:bg-[#2c3338] text-[#a7aaad] hover:text-white rounded"
+                  >
+                    <X className="size-4" />
+                  </button>
+                </div>
+                <ul className="py-2">
+                  {wpNavMenu.map((item) => {
                     const Icon = item.icon;
-                    const isActive = activeTab === item.value;
+                    const isCurrent =
+                      item.subItems.some((s) => s.tab === activeTab) ||
+                      (item.id === "dashboard" && activeTab === "dashboard");
                     return (
-                      <li key={item.value}>
+                      <li key={item.id}>
                         <button
                           type="button"
-                          onClick={() => setActiveTab(item.value)}
-                          className={`group flex w-full items-center justify-between px-4 py-2 text-left text-xs font-medium transition-colors cursor-pointer ${
-                            isActive
-                              ? "bg-[#2271b1] text-white shadow-inner font-semibold"
-                              : "hover:bg-[#2c3338] hover:text-[#72aee6]"
+                          onClick={() => {
+                            setActiveTab(item.defaultTab);
+                            setIsMobileMenuOpen(false);
+                          }}
+                          className={`flex w-full items-center justify-between px-3 py-2 text-xs transition-colors cursor-pointer ${
+                            isCurrent
+                              ? "bg-[#2271b1] text-white font-semibold"
+                              : "hover:bg-[#13171a] hover:text-[#72aee6]"
                           }`}
                         >
                           <div className="flex items-center gap-2.5">
-                            <Icon className={`size-4 ${isActive ? "text-white" : "text-[#8c8f94] group-hover:text-[#72aee6]"}`} />
-                            <span>{item.label}</span>
+                            <Icon className="size-4" />
+                            <span>{item.title}</span>
                           </div>
-                          {isActive && <ChevronRight className="size-3.5 opacity-80" />}
+                          {typeof item.badge === "number" && item.badge > 0 && (
+                            <span className="rounded-full bg-[#d63638] px-1.5 py-0.2 text-[10px] font-bold text-white">
+                              {item.badge}
+                            </span>
+                          )}
                         </button>
+                        {isCurrent && item.subItems.length > 0 && (
+                          <ul className="bg-[#2c3338] py-1">
+                            {item.subItems.map((sub, sIdx) => (
+                              <li key={sIdx}>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setActiveTab(sub.tab);
+                                    setIsMobileMenuOpen(false);
+                                  }}
+                                  className={`block w-full text-left pl-9 pr-3 py-1.5 text-[11px] ${
+                                    activeTab === sub.tab
+                                      ? "text-white font-bold"
+                                      : "text-[#c3c4c7] hover:text-[#72aee6]"
+                                  }`}
+                                >
+                                  {sub.label}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </li>
                     );
                   })}
                 </ul>
               </div>
-            ))}
-          </div>
-
-          <div className="border-t border-[#2c3338] p-3 text-[11px] text-[#8c8f94] text-center">
-            ওয়ার্ডপ্রেস স্টাইল অ্যাডমিন প্যানেল
-          </div>
-        </aside>
-
-        <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">
-          <div className="mx-auto max-w-5xl">
-            <div className="mb-4 block md:hidden">
-              <label htmlFor="mobile-admin-tab" className="block text-xs font-medium text-muted-foreground mb-1.5">
-                মেনু নির্বাচন করুন:
-              </label>
-              <select
-                id="mobile-admin-tab"
-                value={activeTab}
-                onChange={(e) => setActiveTab(e.target.value)}
-                className="w-full rounded border border-border bg-card p-2.5 text-xs font-medium shadow-sm"
-              >
-                {menuSections.flatMap((section) =>
-                  section.items.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))
-                )}
-              </select>
+              <div className="p-3 border-t border-[#2c3338] text-[11px] text-[#a7aaad] text-center">
+                ওয়ার্ডপ্রেস অ্যাডমিন &bull; v3.0.1
+              </div>
             </div>
+          </div>
+        )}
 
-            <div className="mb-6 flex items-center justify-between border-b border-border/80 pb-3">
-              <div>
-                <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground mb-1">
-                  <span>ড্যাশবোর্ড</span>
-                  <span>/</span>
-                  <span className="font-semibold text-foreground">
-                    {menuSections.flatMap((s) => s.items).find((i) => i.value === activeTab)?.label || "মূল মেনু"}
-                  </span>
+        {/* 3. MAIN WORDPRESS CONTENT BODY (#wpbody) */}
+        <div
+          id="wpbody"
+          className={`flex-1 transition-all duration-150 ${
+            isSidebarCollapsed ? "md:ml-12" : "md:ml-[160px]"
+          }`}
+        >
+          {/* SCREEN META: SCREEN OPTIONS & HELP TOGGLE BUTTONS */}
+          <div className="flex justify-end gap-1 px-4 sm:px-6 pt-1 select-none">
+            <button
+              type="button"
+              onClick={() => {
+                setHelpOpen(!helpOpen);
+                if (screenOptionsOpen) setScreenOptionsOpen(false);
+              }}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium border border-t-0 border-[#c3c4c7] dark:border-[#3c434a] rounded-b transition-colors cursor-pointer ${
+                helpOpen
+                  ? "bg-white dark:bg-[#1e1e1e] text-[#2271b1] shadow-xs"
+                  : "bg-[#f0f0f1] dark:bg-[#2c3338] text-[#50575e] dark:text-[#a7aaad] hover:bg-white dark:hover:bg-[#1e1e1e]"
+              }`}
+            >
+              <span>সহায়তা (Help)</span>
+              {helpOpen ? <ChevronUp className="size-3" /> : <ChevronDown className="size-3" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setScreenOptionsOpen(!screenOptionsOpen);
+                if (helpOpen) setHelpOpen(false);
+              }}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium border border-t-0 border-[#c3c4c7] dark:border-[#3c434a] rounded-b transition-colors cursor-pointer ${
+                screenOptionsOpen
+                  ? "bg-white dark:bg-[#1e1e1e] text-[#2271b1] shadow-xs"
+                  : "bg-[#f0f0f1] dark:bg-[#2c3338] text-[#50575e] dark:text-[#a7aaad] hover:bg-white dark:hover:bg-[#1e1e1e]"
+              }`}
+            >
+              <span>স্ক্রিন অপশন (Screen Options)</span>
+              {screenOptionsOpen ? <ChevronUp className="size-3" /> : <ChevronDown className="size-3" />}
+            </button>
+          </div>
+
+          {/* SLIDE DOWN HELP PANEL */}
+          {helpOpen && (
+            <div className="bg-white dark:bg-[#1e1e1e] border-b border-[#c3c4c7] dark:border-[#3c434a] p-4 shadow-sm mx-4 sm:mx-6 mb-4 rounded-b text-xs transition-all">
+              <div className="flex flex-col sm:flex-row gap-4">
+                <div className="sm:w-48 border-b sm:border-b-0 sm:border-r border-[#dcdcde] dark:border-[#3c434a] pr-3 space-y-1">
+                  <button
+                    type="button"
+                    onClick={() => setActiveHelpTab("overview")}
+                    className={`block w-full text-left px-2 py-1.5 rounded text-xs cursor-pointer ${
+                      activeHelpTab === "overview"
+                        ? "bg-[#2271b1] text-white font-medium"
+                        : "text-[#50575e] dark:text-[#a7aaad] hover:bg-slate-100 dark:hover:bg-slate-800"
+                    }`}
+                  >
+                    সংক্ষিপ্ত বিবরণ (Overview)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveHelpTab("navigation")}
+                    className={`block w-full text-left px-2 py-1.5 rounded text-xs cursor-pointer ${
+                      activeHelpTab === "navigation"
+                        ? "bg-[#2271b1] text-white font-medium"
+                        : "text-[#50575e] dark:text-[#a7aaad] hover:bg-slate-100 dark:hover:bg-slate-800"
+                    }`}
+                  >
+                    ন্যাভিগেশন নির্দেশিকা
+                  </button>
                 </div>
-                <h1 className="text-2xl font-bold tracking-tight text-foreground">
-                  {menuSections.flatMap((s) => s.items).find((i) => i.value === activeTab)?.label || "ড্যাশবোর্ড"}
+                <div className="flex-1 space-y-2 text-[#50575e] dark:text-[#c3c4c7] leading-relaxed">
+                  {activeHelpTab === "overview" ? (
+                    <div>
+                      <h3 className="font-bold text-[#1d2327] dark:text-white mb-1">
+                        ওয়ার্ডপ্রেস ড্যাশবোর্ড ওভারভিউ
+                      </h3>
+                      <p>
+                        কুরআন অন্বেষার নতুন ওয়ার্ডপ্রেস স্টাইল ড্যাশবোর্ডে আপনাকে স্বাগতম। এই প্যানেল থেকে আপনি সম্পূর্ণ ওয়েবসাইট, আর্টিকেল, কুরআনের আয়াত ও অনুবাদ, অডিও তেলাওয়াত, এবং ব্যবহারকারী রোল নিয়ন্ত্রণ করতে পারবেন।
+                      </p>
+                    </div>
+                  ) : (
+                    <div>
+                      <h3 className="font-bold text-[#1d2327] dark:text-white mb-1">
+                        ন্যাভিগেশন ও ব্যবহার পদ্ধতি
+                      </h3>
+                      <p>
+                        বামের সাইডবার মেনু থেকে যেকোনো সেকশনে প্রবেশ করতে পারেন। উপরের কালো অ্যাডমিন বার দিয়ে দ্রুত নতুন পোস্ট যুক্ত করা, বার্তা দেখা ও সরাসরি লাইভ ওয়েবসাইট ব্রাউজ করা যায়।
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* SLIDE DOWN SCREEN OPTIONS PANEL */}
+          {screenOptionsOpen && (
+            <div className="bg-white dark:bg-[#1e1e1e] border-b border-[#c3c4c7] dark:border-[#3c434a] p-4 shadow-sm mx-4 sm:mx-6 mb-4 rounded-b text-xs transition-all">
+              <h4 className="font-bold text-[#1d2327] dark:text-white mb-2">
+                স্ক্রিনে উপাদান প্রদর্শন করুন (Show on screen)
+              </h4>
+              <div className="flex flex-wrap gap-4 text-xs">
+                <label className="flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={visibleWidgets.welcome}
+                    onChange={() => toggleWidget("welcome")}
+                    className="rounded border-[#8c8f94] text-[#2271b1] focus:ring-[#2271b1]"
+                  />
+                  <span>স্বাগতম প্যানেল (Welcome Panel)</span>
+                </label>
+                <label className="flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={visibleWidgets.atAGlance}
+                    onChange={() => toggleWidget("atAGlance")}
+                    className="rounded border-[#8c8f94] text-[#2271b1] focus:ring-[#2271b1]"
+                  />
+                  <span>এক নজরে (At a Glance)</span>
+                </label>
+                <label className="flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={visibleWidgets.quickDraft}
+                    onChange={() => toggleWidget("quickDraft")}
+                    className="rounded border-[#8c8f94] text-[#2271b1] focus:ring-[#2271b1]"
+                  />
+                  <span>দ্রুত খসড়া (Quick Draft)</span>
+                </label>
+                <label className="flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={visibleWidgets.recentActivity}
+                    onChange={() => toggleWidget("recentActivity")}
+                    className="rounded border-[#8c8f94] text-[#2271b1] focus:ring-[#2271b1]"
+                  />
+                  <span>সাম্প্রতিক কার্যকলাপ (Activity)</span>
+                </label>
+                <label className="flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={visibleWidgets.siteHealth}
+                    onChange={() => toggleWidget("siteHealth")}
+                    className="rounded border-[#8c8f94] text-[#2271b1] focus:ring-[#2271b1]"
+                  />
+                  <span>সাইট হেলথ ও সার্ভার স্ট্যাটাস</span>
+                </label>
+              </div>
+            </div>
+          )}
+
+          {/* MAIN CONTENT AREA CONTAINER */}
+          <main className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
+            {/* WORDPRESS PAGE HEADER */}
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#c3c4c7]/60 dark:border-[#3c434a]">
+              <div className="flex items-center gap-3">
+                <h1 className="text-[23px] font-normal leading-[1.3] text-[#1d2327] dark:text-[#f0f0f1]">
+                  {tabTitleMap[activeTab] || "ড্যাশবোর্ড"}
                 </h1>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  ওয়েবসাইট কনটেন্ট ও ডেটাবেজ কনফিগারেশন প্যানেল
-                </p>
+                {activeTab === "articles" && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const el = document.getElementById("article-editor-top");
+                      if (el) {
+                        el.scrollIntoView({ behavior: "smooth" });
+                      }
+                    }}
+                    className="border border-[#2271b1] text-[#2271b1] hover:bg-[#2271b1] hover:text-white text-xs px-2.5 py-1 rounded bg-[#f6f7f7] dark:bg-[#2c3338] font-medium transition-colors cursor-pointer shadow-2xs"
+                  >
+                    নতুন যোগ করুন (Add New)
+                  </button>
+                )}
+              </div>
+              <div className="flex items-center gap-2 text-xs text-[#646970] dark:text-[#8c8f94]">
+                <span>WordPress Admin Interface</span>
+                <span>&bull;</span>
+                <span className="font-mono text-[11px] bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded">
+                  v3.0.1
+                </span>
               </div>
             </div>
 
+            {/* TAB CONTENTS */}
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsContent value="articles" className="mt-0 focus-visible:outline-none">
-                <ArticlesAdmin onOpenImport={(type) => setImportModalType(type)} />
+              {/* 1. DASHBOARD OVERVIEW */}
+              <TabsContent value="dashboard" className="mt-0 focus-visible:outline-none">
+                <WordPressDashboardOverview
+                  setActiveTab={setActiveTab}
+                  visibleWidgets={visibleWidgets}
+                />
               </TabsContent>
+
+              {/* 2. ALL ARTICLES */}
+              <TabsContent value="articles" className="mt-0 focus-visible:outline-none">
+                <div id="article-editor-top">
+                  <ArticlesAdmin onOpenImport={(type) => setImportModalType(type)} />
+                </div>
+              </TabsContent>
+
+              {/* 3. IMPORT POSTS */}
               <TabsContent value="import" className="mt-0 focus-visible:outline-none">
                 <ImportTab onSelectType={(type) => setImportModalType(type)} />
               </TabsContent>
+
+              {/* 4. TRANSLATIONS */}
               <TabsContent value="translations" className="mt-0 focus-visible:outline-none">
                 <TranslationsAdmin />
               </TabsContent>
+
+              {/* 5. SURAH AUDIO */}
               <TabsContent value="surah-audio" className="mt-0 focus-visible:outline-none">
                 <SurahAudioAdmin />
               </TabsContent>
+
+              {/* 6. QURAN EXPORT */}
               <TabsContent value="quran-export" className="mt-0 focus-visible:outline-none">
                 <QuranExportAdmin />
               </TabsContent>
+
+              {/* 7. AUTHORS */}
               <TabsContent value="posts" className="mt-0 focus-visible:outline-none">
                 <div className="space-y-4">
                   <div className="border-b border-border/50 pb-2">
                     <h2 className="text-base font-semibold">লেখক ও গবেষক ব্যবস্থাপনা</h2>
-                    <p className="text-xs text-muted-foreground">নতুন লেখক যুক্ত করুন এবং প্রোফাইল তথ্য পরিচালনা করুন।</p>
+                    <p className="text-xs text-muted-foreground">
+                      নতুন লেখক যুক্ত করুন এবং প্রোফাইল তথ্য পরিচালনা করুন।
+                    </p>
                   </div>
                   <AuthorsAdmin />
                 </div>
               </TabsContent>
+
+              {/* 8. CATEGORIES */}
               <TabsContent value="categories" className="mt-0 focus-visible:outline-none">
                 <CategoriesAdmin />
               </TabsContent>
+
+              {/* 9. TAGS */}
               <TabsContent value="tags" className="mt-0 focus-visible:outline-none">
                 <TagsAdmin />
               </TabsContent>
+
+              {/* 10. ROLES */}
               <TabsContent value="roles" className="mt-0 focus-visible:outline-none">
                 <RolesAdmin />
               </TabsContent>
+
+              {/* 11. MENUS */}
               <TabsContent value="menu" className="mt-0 focus-visible:outline-none">
                 <MenuAdmin />
               </TabsContent>
+
+              {/* 12. PAGES */}
               <TabsContent value="pages" className="mt-0 focus-visible:outline-none">
                 <PagesAdmin />
               </TabsContent>
+
+              {/* 13. SOCIAL LINKS */}
               <TabsContent value="social" className="mt-0 focus-visible:outline-none">
                 <SocialLinksAdmin />
               </TabsContent>
+
+              {/* 14. TURNSTILE */}
               <TabsContent value="turnstile" className="mt-0 focus-visible:outline-none">
                 <TurnstileAdmin />
               </TabsContent>
+
+              {/* 15. MESSAGES */}
               <TabsContent value="messages" className="mt-0 focus-visible:outline-none">
                 <MessagesAdmin />
               </TabsContent>
+
+              {/* 16. OFFLINE SYNC */}
               <TabsContent value="offline" className="mt-0 focus-visible:outline-none">
                 <OfflineSyncAdmin />
               </TabsContent>
+
+              {/* 17. SUBSCRIBERS */}
               <TabsContent value="subs" className="mt-0 focus-visible:outline-none">
                 <SubscribersAdmin />
               </TabsContent>
             </Tabs>
-          </div>
-        </main>
+
+            {/* 4. WORDPRESS FOOTER (#wpfooter) */}
+            <footer
+              id="wpfooter"
+              className="mt-12 border-t border-[#c3c4c7] dark:border-[#3c434a] py-3 text-xs text-[#646970] dark:text-[#8c8f94] flex flex-wrap items-center justify-between gap-2 px-1 select-none"
+            >
+              <div>
+                <span>কুরআন অন্বেষা দিয়ে তৈরি করার জন্য ধন্যবাদ। (Thank you for creating with Quran Explorer.)</span>
+              </div>
+              <div>
+                <span>ভার্সন ৩.০.১ (Version 3.0.1)</span>
+              </div>
+            </footer>
+          </main>
+        </div>
       </div>
     </div>
   );

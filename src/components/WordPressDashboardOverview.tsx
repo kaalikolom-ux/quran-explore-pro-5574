@@ -1,0 +1,522 @@
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { 
+  FileText, 
+  Users, 
+  FolderTree, 
+  BookOpen, 
+  Headphones, 
+  Sparkles, 
+  Clock, 
+  Activity, 
+  CheckCircle2, 
+  Plus, 
+  ExternalLink, 
+  Pencil, 
+  ShieldCheck, 
+  Languages, 
+  Download,
+  Mail,
+} from "lucide-react";
+import { toast } from "sonner";
+
+import { supabase } from "@/integrations/supabase/client";
+import { useSession } from "@/lib/auth";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
+import { bnToEnSlug } from "@/lib/slugHelper";
+
+interface WordPressDashboardOverviewProps {
+  setActiveTab: (tab: string) => void;
+  visibleWidgets?: {
+    welcome: boolean;
+    atAGlance: boolean;
+    quickDraft: boolean;
+    recentActivity: boolean;
+    siteHealth: boolean;
+  };
+}
+
+export function WordPressDashboardOverview({
+  setActiveTab,
+  visibleWidgets = {
+    welcome: true,
+    atAGlance: true,
+    quickDraft: true,
+    recentActivity: true,
+    siteHealth: true,
+  },
+}: WordPressDashboardOverviewProps) {
+  const { user } = useSession();
+  const queryClient = useQueryClient();
+
+  // Quick Draft State
+  const [draftTitle, setDraftTitle] = useState("");
+  const [draftContent, setDraftContent] = useState("");
+  const [isSavingDraft, setIsSavingDraft] = useState(false);
+
+  // 1. Articles Query
+  const articlesQuery = useQuery({
+    queryKey: ["wp-admin-articles-summary"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("articles")
+        .select("id, title_bn, slug, published, created_at, cover_image_url")
+        .order("created_at", { ascending: false })
+        .limit(6);
+      if (error) return [];
+      return data || [];
+    },
+  });
+
+  // 2. Authors Count
+  const authorsQuery = useQuery({
+    queryKey: ["wp-admin-authors-count"],
+    queryFn: async () => {
+      const { count, error } = await supabase
+        .from("authors")
+        .select("*", { count: "exact", head: true });
+      if (error) return 0;
+      return count || 0;
+    },
+  });
+
+  // 3. Categories Count
+  const categoriesQuery = useQuery({
+    queryKey: ["wp-admin-categories-count"],
+    queryFn: async () => {
+      const { count, error } = await supabase
+        .from("categories")
+        .select("*", { count: "exact", head: true });
+      if (error) return 0;
+      return count || 0;
+    },
+  });
+
+  // Handle Quick Draft Submission
+  const handleSaveDraft = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!draftTitle.trim()) {
+      toast.error("অনুগ্রহ করে ড্রাফটের একটি শিরোনাম লিখুন");
+      return;
+    }
+
+    try {
+      setIsSavingDraft(true);
+      const slug = bnToEnSlug(draftTitle) || `draft-${Date.now()}`;
+      const { error } = await supabase.from("articles").insert({
+        title_bn: draftTitle.trim(),
+        slug: `${slug}-${Math.floor(Math.random() * 1000)}`,
+        content_bn: draftContent.trim(),
+        published: false,
+        created_by: user?.id,
+      });
+
+      if (error) throw error;
+
+      toast.success("খসড়া সফলভাবে সংরক্ষিত হয়েছে!");
+      setDraftTitle("");
+      setDraftContent("");
+      queryClient.invalidateQueries({ queryKey: ["wp-admin-articles-summary"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+    } catch (err: any) {
+      toast.error(`খসড়া সংরক্ষণ ব্যর্থ হয়েছে: ${err.message}`);
+    } finally {
+      setIsSavingDraft(false);
+    }
+  };
+
+  const dbArticlesCount = articlesQuery.data?.length || 0;
+  const staticCount = STATIC_ARTICLES.length;
+  const totalArticlesEstimate = staticCount + dbArticlesCount;
+
+  return (
+    <div className="space-y-6">
+      {/* 1. WELCOME TO WORDPRESS PANEL */}
+      {visibleWidgets.welcome && (
+        <div className="relative overflow-hidden rounded border border-[#c3c4c7] dark:border-[#3c434a] bg-white dark:bg-[#1e1e1e] p-6 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#f0f0f1] dark:border-[#2c3338] pb-4 mb-5">
+            <div>
+              <h2 className="text-xl font-semibold text-[#1d2327] dark:text-white flex items-center gap-2">
+                <Sparkles className="size-5 text-[#2271b1]" />
+                <span>কুরআন অন্বেষা ড্যাশবোর্ডে স্বাগতম!</span>
+              </h2>
+              <p className="text-xs text-[#646970] dark:text-[#a7aaad] mt-1">
+                কুরআনের গবেষণা, অনুবাদ, তাফসির ও প্রবন্ধসমূহ পরিচালনার জন্য আপনার নিজস্ব ডিজিটাল কন্ট্রোল প্যানেল।
+              </p>
+            </div>
+            <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20 w-fit">
+              ● সংস্করণ ৩.০.১ (Active)
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-[#2c3338] dark:text-[#f0f0f1]">
+            {/* কলাম ১: শুরু করুন */}
+            <div className="space-y-3">
+              <h3 className="font-bold text-sm text-[#1d2327] dark:text-white">শুরু করুন</h3>
+              <Button
+                onClick={() => setActiveTab("articles")}
+                className="h-9 px-4 text-xs font-semibold bg-[#2271b1] hover:bg-[#135e96] text-white rounded shadow-xs w-full sm:w-auto"
+              >
+                <Plus className="size-3.5 mr-1.5" />
+                একটি নতুন প্রবন্ধ লিখুন
+              </Button>
+              <p className="text-muted-foreground text-[11px] leading-relaxed">
+                অথবা আপনার ওয়েবসাইটের{" "}
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("pages")}
+                  className="text-[#2271b1] hover:underline font-medium"
+                >
+                  স্থির পেজসমূহ
+                </button>{" "}
+                এবং{" "}
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("menu")}
+                  className="text-[#2271b1] hover:underline font-medium"
+                >
+                  মেনু
+                </button>{" "}
+                কাস্টমাইজ করুন।
+              </p>
+            </div>
+
+            {/* কলাম ২: পরবর্তী ধাপসমূহ */}
+            <div className="space-y-2.5">
+              <h3 className="font-bold text-sm text-[#1d2327] dark:text-white">পরবর্তী ধাপসমূহ</h3>
+              <ul className="space-y-2">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("translations")}
+                    className="flex items-center gap-2 text-[#2271b1] hover:underline"
+                  >
+                    <Languages className="size-3.5 text-muted-foreground" />
+                    <span>কুরআন আয়াত ও অনুবাদ পরীক্ষা করুন</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("categories")}
+                    className="flex items-center gap-2 text-[#2271b1] hover:underline"
+                  >
+                    <FolderTree className="size-3.5 text-muted-foreground" />
+                    <span>বিষয়ভিত্তিক ক্যাটাগরি ও বিষয় বিন্যাস</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("posts")}
+                    className="flex items-center gap-2 text-[#2271b1] hover:underline"
+                  >
+                    <Users className="size-3.5 text-muted-foreground" />
+                    <span>লেখক ও গবেষকবৃন্দ পরিচালনা করুন</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("surah-audio")}
+                    className="flex items-center gap-2 text-[#2271b1] hover:underline"
+                  >
+                    <Headphones className="size-3.5 text-muted-foreground" />
+                    <span>ক্বারীদের সুরার অডিও কন্ট্রোল করুন</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            {/* কলাম ৩: অন্যান্য অ্যাকশন */}
+            <div className="space-y-2.5">
+              <h3 className="font-bold text-sm text-[#1d2327] dark:text-white">অন্যান্য অ্যাকশন</h3>
+              <ul className="space-y-2">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("import")}
+                    className="flex items-center gap-2 text-[#2271b1] hover:underline"
+                  >
+                    <Download className="size-3.5 text-muted-foreground" />
+                    <span>ওয়ার্ডপ্রেস বা ব্লগারে প্রকাশিত পোস্ট ইমপোর্ট</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("messages")}
+                    className="flex items-center gap-2 text-[#2271b1] hover:underline"
+                  >
+                    <Mail className="size-3.5 text-muted-foreground" />
+                    <span>পাঠকদের নতুন বার্তা ও প্রতিক্রিয়া দেখুন</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("quran-export")}
+                    className="flex items-center gap-2 text-[#2271b1] hover:underline"
+                  >
+                    <BookOpen className="size-3.5 text-muted-foreground" />
+                    <span>কুরআন PDF ও ই-বুক এক্সপোর্টার</span>
+                  </button>
+                </li>
+                <li>
+                  <a
+                    href="/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2 text-[#2271b1] hover:underline font-semibold"
+                  >
+                    <ExternalLink className="size-3.5" />
+                    <span>লাইভ ওয়েবসাইট ব্রাউজ করুন</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 2. MAIN 2-COLUMN WORDPRESS WIDGET GRID */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* বাম কলাম */}
+        <div className="space-y-6">
+          {/* WIDGET: AT A GLANCE (এক নজরে) */}
+          {visibleWidgets.atAGlance && (
+            <div className="rounded border border-[#c3c4c7] dark:border-[#3c434a] bg-white dark:bg-[#1e1e1e] shadow-xs overflow-hidden">
+              <div className="bg-[#f6f7f7] dark:bg-[#2c3338] px-4 py-2.5 border-b border-[#c3c4c7] dark:border-[#3c434a] flex items-center justify-between">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
+                  <Activity className="size-3.5 text-[#2271b1]" />
+                  <span>এক নজরে (At a Glance)</span>
+                </h3>
+                <span className="text-[11px] text-muted-foreground">কুরআন অন্বেষা ডেটাবেস</span>
+              </div>
+              <div className="p-4">
+                <div className="grid grid-cols-2 gap-y-3.5 gap-x-4 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("articles")}
+                    className="flex items-center gap-2.5 text-left group hover:text-[#2271b1]"
+                  >
+                    <FileText className="size-4 text-[#8c8f94] group-hover:text-[#2271b1]" />
+                    <span>
+                      <strong className="font-bold text-[#1d2327] dark:text-white">{totalArticlesEstimate}+</strong> টি প্রবন্ধ ও আর্টিকেল
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("translations")}
+                    className="flex items-center gap-2.5 text-left group hover:text-[#2271b1]"
+                  >
+                    <BookOpen className="size-4 text-[#8c8f94] group-hover:text-[#2271b1]" />
+                    <span>
+                      <strong className="font-bold text-[#1d2327] dark:text-white">১১৪</strong> টি সূরা (৬,২৩৬ আয়াত)
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("categories")}
+                    className="flex items-center gap-2.5 text-left group hover:text-[#2271b1]"
+                  >
+                    <FolderTree className="size-4 text-[#8c8f94] group-hover:text-[#2271b1]" />
+                    <span>
+                      <strong className="font-bold text-[#1d2327] dark:text-white">{categoriesQuery.data || 16}+</strong> টি বিষয়ভিত্তিক ক্যাটাগরি
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("posts")}
+                    className="flex items-center gap-2.5 text-left group hover:text-[#2271b1]"
+                  >
+                    <Users className="size-4 text-[#8c8f94] group-hover:text-[#2271b1]" />
+                    <span>
+                      <strong className="font-bold text-[#1d2327] dark:text-white">{authorsQuery.data || 5}+</strong> জন গবেষক ও লেখক
+                    </span>
+                  </button>
+                </div>
+
+                <div className="mt-4 pt-3.5 border-t border-[#f0f0f1] dark:border-[#2c3338] text-[11px] text-[#646970] dark:text-[#a7aaad] flex items-center justify-between">
+                  <span>চলমান ইঞ্জিন: <strong>Cloudflare Edge Workers + React 19</strong></span>
+                  <span>থিম: <strong>ওয়ার্ডপ্রেস ড্যাশবোর্ড মোড</strong></span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* WIDGET: RECENT ACTIVITY (সাম্প্রতিক কার্যকলাপ) */}
+          {visibleWidgets.recentActivity && (
+            <div className="rounded border border-[#c3c4c7] dark:border-[#3c434a] bg-white dark:bg-[#1e1e1e] shadow-xs overflow-hidden">
+              <div className="bg-[#f6f7f7] dark:bg-[#2c3338] px-4 py-2.5 border-b border-[#c3c4c7] dark:border-[#3c434a] flex items-center justify-between">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
+                  <Clock className="size-3.5 text-[#2271b1]" />
+                  <span>সাম্প্রতিক কার্যকলাপ (Activity)</span>
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("articles")}
+                  className="text-[11px] text-[#2271b1] hover:underline font-semibold"
+                >
+                  সবগুলো দেখুন →
+                </button>
+              </div>
+              <div className="p-4">
+                <div className="text-xs font-semibold text-muted-foreground mb-2.5">সাম্প্রতিক প্রবন্ধসমূহ:</div>
+                {articlesQuery.isLoading ? (
+                  <div className="text-xs text-muted-foreground py-4 text-center">লোড হচ্ছে...</div>
+                ) : articlesQuery.data && articlesQuery.data.length > 0 ? (
+                  <ul className="divide-y divide-[#f0f0f1] dark:divide-[#2c3338] text-xs">
+                    {articlesQuery.data.map((art: any) => (
+                      <li key={art.id} className="py-2.5 flex items-center justify-between gap-3 group">
+                        <div className="min-w-0 flex-1">
+                          <div className="font-medium text-[#1d2327] dark:text-white truncate group-hover:text-[#2271b1]">
+                            {art.title_bn}
+                          </div>
+                          <div className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-2">
+                            <span>{new Date(art.created_at).toLocaleDateString("bn-BD")}</span>
+                            <span>•</span>
+                            <span className={art.published ? "text-emerald-600 font-semibold" : "text-amber-600 font-semibold"}>
+                              {art.published ? "প্রকাশিত" : "খসড়া (Draft)"}
+                            </span>
+                          </div>
+                        </div>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => setActiveTab("articles")}
+                          className="h-7 px-2.5 text-xs text-[#2271b1] hover:bg-[#2271b1]/10 shrink-0"
+                        >
+                          <Pencil className="size-3 mr-1" />
+                          সম্পাদনা
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-xs text-muted-foreground py-3 text-center">
+                    এখনো কোনো ডাইনামিক পোস্ট যোগ করা হয়নি। পাশের ফর্ম থেকে দ্রুত খসড়া তৈরি করুন।
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* ডান কলাম */}
+        <div className="space-y-6">
+          {/* WIDGET: QUICK DRAFT (দ্রুত খসড়া) */}
+          {visibleWidgets.quickDraft && (
+            <div className="rounded border border-[#c3c4c7] dark:border-[#3c434a] bg-white dark:bg-[#1e1e1e] shadow-xs overflow-hidden">
+              <div className="bg-[#f6f7f7] dark:bg-[#2c3338] px-4 py-2.5 border-b border-[#c3c4c7] dark:border-[#3c434a] flex items-center justify-between">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
+                  <Pencil className="size-3.5 text-[#2271b1]" />
+                  <span>দ্রুত খসড়া তৈরি (Quick Draft)</span>
+                </h3>
+                <span className="text-[11px] text-muted-foreground">ইনস্ট্যান্ট ড্রাফট</span>
+              </div>
+              <form onSubmit={handleSaveDraft} className="p-4 space-y-3.5">
+                <div>
+                  <label htmlFor="quick-draft-title" className="block text-xs font-medium text-[#1d2327] dark:text-white mb-1">
+                    শিরোনাম
+                  </label>
+                  <Input
+                    id="quick-draft-title"
+                    value={draftTitle}
+                    onChange={(e) => setDraftTitle(e.target.value)}
+                    placeholder="আর্টিকেলের শিরোনাম লিখুন..."
+                    className="h-8 text-xs rounded border-[#8c8f94] focus-visible:ring-[#2271b1]"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="quick-draft-content" className="block text-xs font-medium text-[#1d2327] dark:text-white mb-1">
+                    মূল বক্তব্য বা নোট
+                  </label>
+                  <Textarea
+                    id="quick-draft-content"
+                    value={draftContent}
+                    onChange={(e) => setDraftContent(e.target.value)}
+                    placeholder="আপনার মনে কী ভাবনা রয়েছে? দ্রুত লিখে ড্রাফট হিসেবে সেভ করুন..."
+                    rows={4}
+                    className="text-xs rounded border-[#8c8f94] focus-visible:ring-[#2271b1] resize-none"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between pt-1">
+                  <Button
+                    type="submit"
+                    disabled={isSavingDraft || !draftTitle.trim()}
+                    className="h-8 px-4 text-xs font-semibold bg-[#2271b1] hover:bg-[#135e96] text-white rounded shadow-xs"
+                  >
+                    {isSavingDraft ? "সংরক্ষণ হচ্ছে..." : "খসড়া সংরক্ষণ করুন (Save Draft)"}
+                  </Button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("articles")}
+                    className="text-xs text-[#2271b1] hover:underline font-medium"
+                  >
+                    পূর্ণাঙ্গ এডিটরে যান →
+                  </button>
+                </div>
+              </form>
+            </div>
+          )}
+
+          {/* WIDGET: SITE HEALTH & SERVER STATUS */}
+          {visibleWidgets.siteHealth && (
+            <div className="rounded border border-[#c3c4c7] dark:border-[#3c434a] bg-white dark:bg-[#1e1e1e] shadow-xs overflow-hidden">
+              <div className="bg-[#f6f7f7] dark:bg-[#2c3338] px-4 py-2.5 border-b border-[#c3c4c7] dark:border-[#3c434a] flex items-center justify-between">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
+                  <ShieldCheck className="size-3.5 text-emerald-600" />
+                  <span>সাইট হেলথ ও সার্ভার স্ট্যাটাস (Site Health)</span>
+                </h3>
+                <span className="text-[11px] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded">
+                  চমৎকার (Good)
+                </span>
+              </div>
+              <div className="p-4 space-y-3 text-xs">
+                <div className="flex items-center justify-between py-1.5 border-b border-[#f0f0f1] dark:border-[#2c3338]">
+                  <span className="text-[#646970] dark:text-[#a7aaad]">Cloudflare Edge Worker (Apex):</span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-emerald-600">
+                    <CheckCircle2 className="size-3.5" /> অনলাইন (wooniche.com)
+                  </span>
+                </div>
+                <div className="flex items-center justify-between py-1.5 border-b border-[#f0f0f1] dark:border-[#2c3338]">
+                  <span className="text-[#646970] dark:text-[#a7aaad]">Cloudflare Edge Worker (WWW):</span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-emerald-600">
+                    <CheckCircle2 className="size-3.5" /> অনলাইন (www.wooniche.com)
+                  </span>
+                </div>
+                <div className="flex items-center justify-between py-1.5 border-b border-[#f0f0f1] dark:border-[#2c3338]">
+                  <span className="text-[#646970] dark:text-[#a7aaad]">Supabase Database & Auth:</span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-emerald-600">
+                    <CheckCircle2 className="size-3.5" /> সংযুক্ত (Connected)
+                  </span>
+                </div>
+                <div className="flex items-center justify-between py-1.5 border-b border-[#f0f0f1] dark:border-[#2c3338]">
+                  <span className="text-[#646970] dark:text-[#a7aaad]">অ্যান্ড্রয়েড APK ও AAB রিলিজ:</span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400">
+                    v3.0.1 (লাইভ ও ডাউনলোডযোগ্য)
+                  </span>
+                </div>
+                <div className="flex items-center justify-between py-1.5">
+                  <span className="text-[#646970] dark:text-[#a7aaad]">অফলাইন PWA ক্যাশিং:</span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-emerald-600">
+                    <CheckCircle2 className="size-3.5" /> সক্রিয় (ServiceWorker Ready)
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -203,6 +204,8 @@ function OfflineBoot() {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isAdminRoute = pathname.startsWith("/admin");
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -210,13 +213,13 @@ function RootComponent() {
         <AuthSync />
         <OfflineBoot />
         <div className="flex min-h-screen flex-col bg-background w-full min-w-0">
-          <SiteHeader />
+          {!isAdminRoute && <SiteHeader />}
           <main className="flex-1">
             <Outlet />
           </main>
-          <SiteFooter />
+          {!isAdminRoute && <SiteFooter />}
         </div>
-        <BackToTop />
+        {!isAdminRoute && <BackToTop />}
         <Toaster />
       </PrefsProvider>
     </QueryClientProvider>
