@@ -19,7 +19,8 @@ import {
   BookOpen,
   Sparkles,
   LogIn,
-  LogOut
+  LogOut,
+  LayoutGrid
 } from "lucide-react";
 import { usePrefs, type ThemeMode } from "@/lib/prefs";
 import { useIsAdmin } from "@/lib/auth";
@@ -29,16 +30,7 @@ import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 import { GlobalSearchDialog } from "@/components/GlobalSearchDialog";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
 
-function AdminGearIcon({ className = "size-4.5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-      <circle cx="9" cy="7" r="4" />
-      <circle cx="19" cy="11" r="2" />
-      <path d="M19 8v1m0 4v1m-2.6-4.5.7.7m3.8 3.8.7.7m-5.2 0 .7-.7m3.8-3.8.7-.7" />
-    </svg>
-  );
-}
+
 
 function LogoutDoorIcon({ className = "size-4.5" }: { className?: string }) {
   return (
@@ -150,7 +142,9 @@ export function SiteHeader() {
     { to: "/articles", label: lang === "bn" ? "আর্টিকেল" : "Articles", icon: FileText },
     { to: "/authors", label: lang === "bn" ? "লেখকবৃন্দ" : "Authors", icon: PenTool },
     { to: "/bookmarks", label: lang === "bn" ? "বুকমার্ক" : "Bookmarks", icon: Bookmark },
-    { to: "/settings", label: lang === "bn" ? "সেটিংস" : "Settings", icon: Settings },
+    user && isAdmin
+      ? { to: "/admin", label: lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard", icon: LayoutGrid }
+      : { to: "/settings", label: lang === "bn" ? "সেটিংস" : "Settings", icon: Settings },
     { to: "/about", label: lang === "bn" ? "পরিচিতি" : "About", icon: Info },
     { to: "/contact", label: lang === "bn" ? "যোগাযোগ" : "Contact", icon: Mail },
   ];
@@ -175,8 +169,8 @@ export function SiteHeader() {
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
-            // সেটিংস অলরেডি ডান পাশের অ্যাকশন বারে আইকন হিসেবে রয়েছে, তাই টপ বারে বাদ রাখা হলো
-            if (item.to === "/settings") return null;
+            // সেটিংস ও ড্যাশবোর্ড ডান পাশের অ্যাকশন বারে আইকন হিসেবে রয়েছে, তাই টপ বারে বাদ রাখা হলো
+            if (item.to === "/settings" || item.to === "/admin") return null;
 
             return (
               <Link
@@ -238,28 +232,28 @@ export function SiteHeader() {
             </span>
           </button>
 
-          {/* সেটিংস পেজ বাটন (মোবাইলে ড্রপডাউনে থাকায় হেডারে শুধু ডেস্কটপে দেখানো হবে) */}
-          <Link
-            to="/settings"
-            title={lang === "bn" ? "সেটিংস ও পছন্দসমূহ" : "Settings & Preferences"}
-            aria-label="Settings"
-            className={`hidden sm:flex size-7.5 sm:size-8 items-center justify-center rounded-lg border border-border bg-card text-foreground hover:bg-secondary transition-colors cursor-pointer shrink-0 ${
-              currentPath === "/settings" ? "border-primary text-primary font-bold bg-secondary" : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Settings className="size-3.5 sm:size-4 hover:rotate-45 transition-transform" />
-          </Link>
-
-          {user && isAdmin && (
+          {/* এডমিনের জন্য ড্যাশবোর্ড বাটন, ভিজিটরদের জন্য সেটিংস বাটন */}
+          {user && isAdmin ? (
             <Link
               to="/admin"
-              title={lang === "bn" ? "এডমিন প্যানেল" : "Admin Panel"}
-              aria-label="Admin Panel"
+              title={lang === "bn" ? "ড্যাশবোর্ড (Dashboard)" : "Admin Dashboard"}
+              aria-label="Dashboard"
               className={`hidden sm:flex size-7.5 sm:size-8 items-center justify-center rounded-lg border border-border bg-card text-foreground hover:bg-secondary transition-all cursor-pointer shrink-0 ${
-                currentPath.startsWith("/admin") ? "border-[#2A6F97] dark:border-[#58b4e8] text-[#1c5576] dark:text-[#58b4e8] font-bold" : ""
+                currentPath.startsWith("/admin") ? "border-[#2A6F97] dark:border-[#58b4e8] text-[#1c5576] dark:text-[#58b4e8] font-bold bg-secondary" : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <AdminGearIcon className="size-3.5 sm:size-4" />
+              <LayoutGrid className="size-3.5 sm:size-4 hover:scale-110 transition-transform text-[#1c5576] dark:text-[#58b4e8]" />
+            </Link>
+          ) : (
+            <Link
+              to="/settings"
+              title={lang === "bn" ? "সেটিংস ও পছন্দসমূহ" : "Settings & Preferences"}
+              aria-label="Settings"
+              className={`hidden sm:flex size-7.5 sm:size-8 items-center justify-center rounded-lg border border-border bg-card text-foreground hover:bg-secondary transition-colors cursor-pointer shrink-0 ${
+                currentPath === "/settings" ? "border-primary text-primary font-bold bg-secondary" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <Settings className="size-3.5 sm:size-4 hover:rotate-45 transition-transform" />
             </Link>
           )}
 
@@ -341,16 +335,7 @@ export function SiteHeader() {
               </div>
             </button>
 
-            {user && isAdmin && (
-              <Link
-                to="/admin"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center gap-2.5 rounded-lg px-4 py-2.5 text-sm font-medium text-foreground bg-muted/40 transition-all text-center"
-              >
-                <AdminGearIcon className="size-4 text-[#1c5576] dark:text-[#58b4e8]" />
-                <span>{lang === "bn" ? "এডমিন প্যানেল" : "Admin Panel"}</span>
-              </Link>
-            )}
+
 
             {user ? (
               <button

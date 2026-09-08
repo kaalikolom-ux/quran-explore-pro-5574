@@ -1,10 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState, useDeferredValue } from "react";
-import { ArrowRight, BookOpen, BookA, FileText, Search, Settings, Sparkles, Compass, Flame, Heart, Coins, ShieldAlert } from "lucide-react";
+import { ArrowRight, BookOpen, BookA, FileText, Search, Settings, Sparkles, Compass, Flame, Heart, Coins, ShieldAlert, LayoutGrid } from "lucide-react";
 
 import { chaptersQuery, localNumber } from "@/lib/quran";
 import { usePrefs } from "@/lib/prefs";
+import { useIsAdmin } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { NewsletterForm } from "@/components/NewsletterForm";
@@ -65,6 +66,7 @@ function getCleanExcerpt(excerpt?: string | null, body?: string | null, maxLengt
 
 function HomePage() {
   const { t, lang } = usePrefs();
+  const { isAdmin } = useIsAdmin();
   const [term, setTerm] = useState("");
   const deferredTerm = useDeferredValue(term);
   const [searchDialogOpen, setSearchDialogOpen] = useState(false);
@@ -276,9 +278,18 @@ function HomePage() {
               variant="ghost"
               className="h-11 sm:h-12 w-full rounded-xl border border-white/20 bg-white/10 text-white shadow-sm backdrop-blur-sm transition-all duration-200 hover:bg-white/20 hover:text-white hover:border-white/30 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
             >
-              <Link to="/settings">
-                <Settings className="size-4 shrink-0 text-[#60a5fa]" />
-                <span>{lang === "bn" ? "সেটিংস" : "Settings"}</span>
+              <Link to={isAdmin ? "/admin" : "/settings"}>
+                {isAdmin ? (
+                  <>
+                    <LayoutGrid className="size-4 shrink-0 text-[#60a5fa]" />
+                    <span>{lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard"}</span>
+                  </>
+                ) : (
+                  <>
+                    <Settings className="size-4 shrink-0 text-[#60a5fa]" />
+                    <span>{lang === "bn" ? "সেটিংস" : "Settings"}</span>
+                  </>
+                )}
               </Link>
             </Button>
           </div>

@@ -1,12 +1,14 @@
 // src/components/FloatingQuickNav.tsx
 import React, { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Search, Settings, Sparkles } from "lucide-react";
+import { Search, Settings, Sparkles, LayoutGrid } from "lucide-react";
 import { GlobalSearchDialog } from "@/components/GlobalSearchDialog";
 import { usePrefs } from "@/lib/prefs";
+import { useIsAdmin } from "@/lib/auth";
 
 export function FloatingQuickNav() {
   const { lang } = usePrefs();
+  const { isAdmin } = useIsAdmin();
   const [searchOpen, setSearchOpen] = useState(false);
 
   return (
@@ -36,15 +38,19 @@ export function FloatingQuickNav() {
 
         <div className="h-px w-5 bg-border/80 my-0.5" />
 
-        {/* সেটিংস ফ্লোটিং বাটন */}
+        {/* সেটিংস / ড্যাশবোর্ড ফ্লোটিং বাটন */}
         <Link
-          to="/settings"
-          aria-label={lang === "bn" ? "সেটিংস" : "Settings"}
-          title={lang === "bn" ? "সেটিংস ও ফন্ট কাস্টমাইজ" : "Settings & Preferences"}
+          to={isAdmin ? "/admin" : "/settings"}
+          aria-label={isAdmin ? (lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard") : (lang === "bn" ? "সেটিংস" : "Settings")}
+          title={isAdmin ? (lang === "bn" ? "অ্যাডমিন ড্যাশবোর্ড" : "Admin Dashboard") : (lang === "bn" ? "সেটিংস ও ফন্ট কাস্টমাইজ" : "Settings & Preferences")}
           className="flex size-10 sm:size-11 items-center justify-center rounded-xl bg-muted/60 hover:bg-muted text-foreground/80 hover:text-foreground dark:hover:bg-accent transition-all duration-200 cursor-pointer shadow-xs active:scale-95 group/btn"
         >
-          <Settings className="size-5 transition-transform group-hover/btn:rotate-45" />
-          <span className="sr-only">সেটিংস</span>
+          {isAdmin ? (
+            <LayoutGrid className="size-5 transition-transform group-hover/btn:scale-110 text-[#1c5576] dark:text-[#58b4e8]" />
+          ) : (
+            <Settings className="size-5 transition-transform group-hover/btn:rotate-45" />
+          )}
+          <span className="sr-only">{isAdmin ? "ড্যাশবোর্ড" : "সেটিংস"}</span>
         </Link>
       </div>
 

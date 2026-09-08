@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import React, { useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import React, { useState, useEffect } from "react";
 import { 
   Sliders, 
   Type, 
@@ -29,6 +29,13 @@ export const Route = createFileRoute("/settings")({
 
 function SettingsPage() {
   const { isAdmin } = useIsAdmin();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (isAdmin) {
+      navigate({ to: "/admin", search: { tab: "settings-general" } });
+    }
+  }, [isAdmin, navigate]);
   const {
     prefs,
     updatePref,
