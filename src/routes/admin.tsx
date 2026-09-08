@@ -780,7 +780,7 @@ function AdminPage() {
         { tab: "settings-general", label: "সাধারণ (General)" },
         { tab: "settings-reading", label: "পঠন ও লেয়ার অনুমতি (Reading)" },
         { tab: "settings-audio", label: "অডিও ও মিডিয়া (Audio)" },
-        { tab: "settings-offline", label: "অফলাইন ও ক্যাশ (Offline)" },
+        { tab: "settings-offline", label: "ক্যাশ ও পারফরম্যান্স (Cache & Speed)" },
         { tab: "settings-discussion", label: "মন্তব্য ও যোগাযোগ (Discussion)" },
         { tab: "turnstile", label: "টার্নস্টাইল সিকিউরিটি (Security)" },
       ],
@@ -788,10 +788,10 @@ function AdminPage() {
   ];
 
   const tabTitleMap: Record<string, string> = {
-    dashboard: "ড্যাশবোর্ড (Dashboard)",
-    articles: "পোস্টসমূহ (All Posts)",
+    dashboard: "ওয়ার্ডপ্রেস ড্যাশবোর্ড ওভারভিউ",
+    articles: "সকল পোস্ট ও প্রবন্ধ (Posts)",
     import: "টুলস: পোস্ট ইমপোর্ট (Import Content)",
-    translations: "কুরআন আয়াত ও অনুবাদ ডেটাবেজ",
+    translations: "কুরআন আয়াত ও অনুবাদ পরিচালনা",
     "surah-audio": "সুরার অডিও কন্ট্রোল প্যানেল",
     "quran-export": "কুরআন PDF ও E-Book এক্সপোর্টার",
     posts: "লেখক ও গবেষকবৃন্দ (Authors)",
@@ -806,7 +806,7 @@ function AdminPage() {
     "settings-general": "সাধারণ সেটিংস (General Settings)",
     "settings-reading": "পঠন ও লেয়ার অনুমতি (Reading Settings)",
     "settings-audio": "অডিও ও মিডিয়া সেটিংস (Audio Settings)",
-    "settings-offline": "অফলাইন ও ক্যাশ ম্যানেজমেন্ট (Offline & Cache)",
+    "settings-offline": "ক্যাশ ও পারফরম্যান্স কন্ট্রোল (Cache & Speed)",
     "settings-discussion": "মন্তব্য ও যোগাযোগ সেটিংস (Discussion Settings)",
     turnstile: "ক্লাউডফ্লেয়ার টার্নস্টাইল সিকিউরিটি কী (Security Settings)",
     offline: "অফলাইন ডেটা সিঙ্ক ও ক্যাশ স্ট্যাটাস",

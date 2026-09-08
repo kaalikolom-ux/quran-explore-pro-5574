@@ -27,6 +27,7 @@ import { Route as AuthorsIndexRouteImport } from './routes/authors.index'
 import { Route as AuthorsIdRouteImport } from './routes/authors.$id'
 import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as SurahIdRouteImport } from './routes/surah.$id'
+import { Route as ApiAdminCacheRouteImport } from './routes/api/admin/cache'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicTtsRouteImport } from './routes/api/public/tts'
 import { Route as ApiPublicRecitationSurahAyahRouteImport } from './routes/api/public/recitation.$surah.$ayah'
@@ -121,6 +122,11 @@ const SurahIdRoute = SurahIdRouteImport.update({
   path: '/surah/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminCacheRoute = ApiAdminCacheRouteImport.update({
+  id: '/api/admin/cache',
+  path: '/api/admin/cache',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
   id: '/api/public/contact',
   path: '/api/public/contact',
@@ -157,6 +163,7 @@ export interface FileRoutesByFullPath {
   '/surah/$id': typeof SurahIdRoute
   '/articles/': typeof ArticlesIndexRoute
   '/authors/': typeof AuthorsIndexRoute
+  '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/api/public/recitation/$surah/$ayah': typeof ApiPublicRecitationSurahAyahRoute
@@ -180,6 +187,7 @@ export interface FileRoutesByTo {
   '/surah/$id': typeof SurahIdRoute
   '/articles': typeof ArticlesIndexRoute
   '/authors': typeof AuthorsIndexRoute
+  '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/api/public/recitation/$surah/$ayah': typeof ApiPublicRecitationSurahAyahRoute
@@ -204,6 +212,7 @@ export interface FileRoutesById {
   '/surah/$id': typeof SurahIdRoute
   '/articles/': typeof ArticlesIndexRoute
   '/authors/': typeof AuthorsIndexRoute
+  '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/api/public/recitation/$surah/$ayah': typeof ApiPublicRecitationSurahAyahRoute
@@ -229,6 +238,7 @@ export interface FileRouteTypes {
     | '/surah/$id'
     | '/articles/'
     | '/authors/'
+    | '/api/admin/cache'
     | '/api/public/contact'
     | '/api/public/tts'
     | '/api/public/recitation/$surah/$ayah'
@@ -252,6 +262,7 @@ export interface FileRouteTypes {
     | '/surah/$id'
     | '/articles'
     | '/authors'
+    | '/api/admin/cache'
     | '/api/public/contact'
     | '/api/public/tts'
     | '/api/public/recitation/$surah/$ayah'
@@ -275,6 +286,7 @@ export interface FileRouteTypes {
     | '/surah/$id'
     | '/articles/'
     | '/authors/'
+    | '/api/admin/cache'
     | '/api/public/contact'
     | '/api/public/tts'
     | '/api/public/recitation/$surah/$ayah'
@@ -299,6 +311,7 @@ export interface RootRouteChildren {
   SurahIdRoute: typeof SurahIdRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   AuthorsIndexRoute: typeof AuthorsIndexRoute
+  ApiAdminCacheRoute: typeof ApiAdminCacheRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicTtsRoute: typeof ApiPublicTtsRoute
   ApiPublicRecitationSurahAyahRoute: typeof ApiPublicRecitationSurahAyahRoute
@@ -432,6 +445,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SurahIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/cache': {
+      id: '/api/admin/cache'
+      path: '/api/admin/cache'
+      fullPath: '/api/admin/cache'
+      preLoaderRoute: typeof ApiAdminCacheRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/contact': {
       id: '/api/public/contact'
       path: '/api/public/contact'
@@ -475,6 +495,7 @@ const rootRouteChildren: RootRouteChildren = {
   SurahIdRoute: SurahIdRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
   AuthorsIndexRoute: AuthorsIndexRoute,
+  ApiAdminCacheRoute: ApiAdminCacheRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicTtsRoute: ApiPublicTtsRoute,
   ApiPublicRecitationSurahAyahRoute: ApiPublicRecitationSurahAyahRoute,
