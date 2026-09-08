@@ -20,6 +20,7 @@ import {
   Sparkles,
   Save,
   AlertCircle,
+  Database,
 } from "lucide-react";
 import { toast } from "sonner";
 
