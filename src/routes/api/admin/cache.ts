@@ -1,5 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { testRedisConnection, getRedisDbSize, flushRedisCache } from "@/lib/redis";
+import {
+  testRedisConnection,
+  getRedisDbSize,
+  flushRedisCache,
+  purgeCloudflareCache,
+} from "@/lib/redis";
 
 export const Route = createFileRoute("/api/admin/cache")({
   server: {
@@ -11,9 +16,12 @@ export const Route = createFileRoute("/api/admin/cache")({
             url?: string;
             token?: string;
             prefix?: string;
+            zoneId?: string;
+            apiToken?: string;
+            urls?: string[];
           };
 
-          const { action, url, token, prefix } = body;
+          const { action, url, token, prefix, zoneId, apiToken, urls } = body;
 
           if (!action) {
             return Response.json({ ok: false, error: "Missing action parameter" }, { status: 400 });
@@ -40,6 +48,17 @@ export const Route = createFileRoute("/api/admin/cache")({
               return Response.json({ ok: false, error: "Missing url or token" }, { status: 400 });
             }
             const result = await flushRedisCache(url, token, prefix || "quran_cache:");
+            return Response.json(result);
+          }
+
+          if (action === "cloudflare_purge") {
+            if (!zoneId || !apiToken) {
+              return Response.json(
+                { ok: false, error: "Cloudflare Zone ID এবং API Token প্রদান করা আবশ্যক" },
+                { status: 400 }
+              );
+            }
+            const result = await purgeCloudflareCache(zoneId, apiToken, urls);
             return Response.json(result);
           }
 

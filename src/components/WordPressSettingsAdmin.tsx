@@ -34,6 +34,11 @@ import {
   Key,
   Info,
   Gauge,
+  Cloud,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  HelpCircle,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -46,6 +51,9 @@ import {
   flushRedisCache,
   runMultiTierBenchmark,
   type BenchmarkResults,
+  type CloudflareCacheSettings,
+  DEFAULT_CLOUDFLARE_SETTINGS,
+  purgeCloudflareCache,
 } from "@/lib/redis";
 import {
   usePrefs,
@@ -428,6 +436,111 @@ export function WordPressSettingsAdmin({
   const handleInvalidateQueryCache = () => {
     queryClient.invalidateQueries();
     toast.success("ব্রাউজার মেমোরি ক্যাশ রিফ্রেশ করা হয়েছে (Query Cache Invalidated)");
+  };
+
+  // =========================================================================
+  // CLOUDFLARE CACHE STATE & HANDLERS
+  // =========================================================================
+  const [cfSettings, setCfSettings] = useState<CloudflareCacheSettings>(DEFAULT_CLOUDFLARE_SETTINGS);
+  const [savingCf, setSavingCf] = useState(false);
+  const [purgingCf, setPurgingCf] = useState(false);
+  const [showCfToken, setShowCfToken] = useState(false);
+  const [customPurgeUrls, setCustomPurgeUrls] = useState("");
+  const [cfPurgeResult, setCfPurgeResult] = useState<{ ok: boolean; message: string } | null>(null);
+  const [cfGuideOpen, setCfGuideOpen] = useState(false);
+  const [redisGuideOpen, setRedisGuideOpen] = useState(false);
+
+  // Fetch Cloudflare settings from site_settings
+  const cfSettingsQuery = useQuery({
+    queryKey: ["admin-cloudflare-cache-settings"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("site_settings")
+        .select("value")
+        .eq("key", "cloudflare_cache_settings")
+        .maybeSingle();
+      if (error) return null;
+      if (data?.value) {
+        return typeof data.value === "string" ? JSON.parse(data.value) : data.value;
+      }
+      return null;
+    },
+  });
+
+  useEffect(() => {
+    if (cfSettingsQuery.data) {
+      setCfSettings((prev) => ({
+        ...prev,
+        ...cfSettingsQuery.data,
+      }));
+    }
+  }, [cfSettingsQuery.data]);
+
+  const handleSaveCfSettings = async () => {
+    setSavingCf(true);
+    try {
+      const { error } = await supabase.from("site_settings").upsert(
+        {
+          key: "cloudflare_cache_settings",
+          value: cfSettings,
+        },
+        { onConflict: "key" }
+      );
+      if (error) throw error;
+      queryClient.invalidateQueries({ queryKey: ["admin-cloudflare-cache-settings"] });
+      toast.success("ক্লাউডফ্লেয়ার ক্যাশ সেটিংস সফলভাবে সংরক্ষণ করা হয়েছে!");
+    } catch (err: any) {
+      toast.error(err.message || "ক্লাউডফ্লেয়ার সেটিংস সংরক্ষণ ব্যর্থ হয়েছে");
+    } finally {
+      setSavingCf(false);
+    }
+  };
+
+  const handlePurgeCloudflare = async (purgeAll = true) => {
+    if (!cfSettings.zoneId || !cfSettings.apiToken) {
+      toast.error("অনুগ্রহ করে প্রথমে Cloudflare Zone ID এবং API Token প্রদান করুন");
+      return;
+    }
+
+    const urlsToPurge = !purgeAll && customPurgeUrls.trim()
+      ? customPurgeUrls
+          .split("\n")
+          .map((u) => u.trim())
+          .filter(Boolean)
+      : undefined;
+
+    if (!purgeAll && (!urlsToPurge || urlsToPurge.length === 0)) {
+      toast.error("নির্দিষ্ট URL পার্জ করতে অন্তত একটি সম্পূর্ণ URL লিখুন");
+      return;
+    }
+
+    if (
+      purgeAll &&
+      !confirm("আপনি কি নিশ্চিত যে ক্লাউডফ্লেয়ারের গ্লোবাল এজ ক্যাশ সম্পূর্ণরূপে খালি (Purge All) করতে চান?")
+    ) {
+      return;
+    }
+
+    setPurgingCf(true);
+    setCfPurgeResult(null);
+    try {
+      const res = await purgeCloudflareCache(cfSettings.zoneId, cfSettings.apiToken, urlsToPurge);
+      setCfPurgeResult(res);
+      if (res.ok) {
+        toast.success(res.message);
+        setCfSettings((prev) => ({
+          ...prev,
+          lastPurgedAt: new Date().toLocaleTimeString(),
+        }));
+      } else {
+        toast.error(res.message);
+      }
+    } catch (err: any) {
+      setCfPurgeResult({ ok: false, message: err?.message || "ক্যাশ খালি করতে সমস্যা হয়েছে" });
+      toast.error("ক্লাউডফ্লেয়ার ক্যাশ পার্জ করতে সমস্যা হয়েছে");
+    } finally {
+      setPurgingCf(false);
+    }
   };
 
   // 1. Bulk toggle admin's personal reading view
@@ -1459,6 +1572,76 @@ export function WordPressSettingsAdmin({
                 </div>
               </div>
 
+              {/* Upstash Setup Quick Guide Toggle */}
+              <div className="border border-border/80 rounded-lg overflow-hidden bg-slate-50 dark:bg-slate-800/20">
+                <button
+                  type="button"
+                  onClick={() => setRedisGuideOpen(!redisGuideOpen)}
+                  className="w-full flex items-center justify-between p-3 text-xs font-semibold text-[#2271b1] dark:text-[#72aee6] hover:bg-slate-100 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
+                >
+                  <span className="flex items-center gap-2">
+                    <HelpCircle className="size-4 text-[#2271b1]" />
+                    <span>Upstash Redis কীভাবে ১ মিনিটে ফ্রিতে সেটআপ করবেন? (স্টেপ-বাই-স্টেপ গাইড)</span>
+                  </span>
+                  {redisGuideOpen ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
+                </button>
+
+                {redisGuideOpen && (
+                  <div className="p-3.5 border-t border-border/60 text-xs space-y-2.5 text-muted-foreground bg-card">
+                    <div className="flex items-start gap-2">
+                      <span className="size-5 rounded-full bg-[#2271b1] text-white flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">১</span>
+                      <div>
+                        <strong className="text-foreground">Upstash কনসোলে প্রবেশ করুন:</strong>
+                        <p className="mt-0.5">
+                          ব্রাউজারে{" "}
+                          <a
+                            href="https://console.upstash.com"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[#2271b1] underline font-medium inline-flex items-center gap-1"
+                          >
+                            console.upstash.com
+                            <ExternalLink className="size-3" />
+                          </a>{" "}
+                          খুলুন এবং <strong>"Continue with GitHub"</strong> দিয়ে ১-ক্লিকে ফ্রি অ্যাকাউন্ট খুলুন (কোনো ক্রেডিট কার্ড লাগে না)।
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-2">
+                      <span className="size-5 rounded-full bg-[#2271b1] text-white flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">২</span>
+                      <div>
+                        <strong className="text-foreground">নতুন ডেটাবেজ তৈরি করুন (Create Database):</strong>
+                        <p className="mt-0.5">
+                          <strong>"Create Database"</strong> বাটনে ক্লিক করুন। নাম দিন <code className="font-mono bg-muted px-1 rounded">quran-cache</code> এবং রিজিয়ন হিসেবে <strong>ap-southeast-1 (Singapore)</strong> বা নিকটবর্তী রিজিয়ন নির্বাচন করে Create চাপুন।
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-2">
+                      <span className="size-5 rounded-full bg-[#2271b1] text-white flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">৩</span>
+                      <div>
+                        <strong className="text-foreground">REST API ক্রেডেনশিয়াল কপি করুন:</strong>
+                        <p className="mt-0.5">
+                          ডাটাবেজের বিবরণ পেজে নিচে স্ক্রল করে <strong>"REST API"</strong> ট্যাবে যান:
+                        </p>
+                        <ul className="list-disc pl-5 mt-1 space-y-1 font-mono text-[11px] text-foreground">
+                          <li><strong>UPSTASH_REDIS_REST_URL</strong> কপি করে নিচের "রেডিস REST URL" বক্সে দিন।</li>
+                          <li><strong>UPSTASH_REDIS_REST_TOKEN</strong> কপি করে নিচের "রেডিস REST Token" বক্সে দিন।</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="p-2.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-[11px] flex items-start gap-2">
+                      <AlertCircle className="size-4 shrink-0 text-amber-600 mt-0.5" />
+                      <span>
+                        <strong>জরুরি সতর্কতা:</strong> এখানে আপনার জিমেইল/ব্যক্তিগত ইমেইল বা পাসওয়ার্ড দেবেন না। Upstash কনসোল থেকে প্রাপ্ত <code className="font-mono bg-amber-500/20 px-1 rounded">https://...upstash.io</code> লিঙ্ক ও টোকেন পেস্ট করুন।
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               {/* Redis Configuration Inputs */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
@@ -1520,11 +1703,29 @@ export function WordPressSettingsAdmin({
                     onChange={(e) =>
                       setRedisSettings((prev) => ({ ...prev, url: e.target.value }))
                     }
-                    className="h-8 text-xs font-mono"
+                    className={`h-8 text-xs font-mono ${
+                      redisSettings.url && (redisSettings.url.includes("@") || !redisSettings.url.startsWith("http"))
+                        ? "border-amber-500 bg-amber-500/5 focus-visible:ring-amber-500"
+                        : ""
+                    }`}
                   />
                   <p className="text-[11px] text-muted-foreground mt-1">
                     Upstash Console থেকে প্রাপ্ত REST URL পেস্ট করুন।
                   </p>
+
+                  {/* Warning if URL is an email or doesn't start with http */}
+                  {redisSettings.url && (redisSettings.url.includes("@") || !redisSettings.url.startsWith("http")) && (
+                    <div className="mt-1.5 p-2 rounded bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-[11px] flex items-start gap-1.5">
+                      <AlertCircle className="size-3.5 shrink-0 text-amber-600 mt-0.5" />
+                      <div>
+                        <strong>সতর্কতা: এটি একটি ইমেইল ঠিকানা মনে হচ্ছে!</strong>
+                        <p className="mt-0.5">
+                          এখানে আপনার ইমেইল নয়, বরং Upstash-এর ডাটাবেজ লিংক দিন (যেমন:{" "}
+                          <code className="font-mono bg-amber-500/20 px-1 rounded">https://stirring-moth-12345.upstash.io</code>)।
+                        </p>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div>
@@ -1875,81 +2076,344 @@ export function WordPressSettingsAdmin({
               )}
             </div>
 
-            {/* CARD 3 & CARD 4: CLOUDFLARE EDGE CDN & CLIENT MEMORY SETTINGS */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Card 3: Cloudflare Edge CDN */}
-              <div className="p-4 rounded-xl border border-border bg-slate-50 dark:bg-slate-800/30 space-y-3">
-                <div className="flex items-start justify-between">
+            {/* CARD 3: CLOUDFLARE EDGE CDN CACHE SETTINGS & PURGE */}
+            <div className="p-4 sm:p-5 rounded-xl border border-[#c3c4c7] dark:border-[#3c434a] bg-card space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="size-8 rounded-lg bg-[#f38020]/10 flex items-center justify-center text-[#f38020]">
+                    <Cloud className="size-4" />
+                  </div>
                   <div>
-                    <h3 className="text-sm font-bold text-foreground">ক্লাউডফ্লেয়ার এজ CDN পলিসি</h3>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="text-sm font-bold text-foreground">
+                        ক্লাউডফ্লেয়ার এজ CDN ক্যাশ সেটিংস ও পার্জ (Cloudflare Edge Cache Controls)
+                      </h3>
+                      {cfSettings.zoneId && cfSettings.apiToken ? (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
+                          <span className="size-1.5 rounded-full bg-emerald-500" />
+                          API কনফিগারেশন সক্রিয়
+                        </span>
+                      ) : (
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
+                          API ক্রেডেনশিয়াল দিন (Purge এর জন্য)
+                        </span>
+                      )}
+                    </div>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      বিশ্বব্যাপী ৩০০+ ডেটা সেন্টারে স্ট্যাটিক ফাইল ও সুরার JSON ক্যাশ।
+                      বিশ্বব্যাপী ৩০০+ এজ ডেটা সেন্টারে ক্যাশ পলিসি নিয়ন্ত্রণ ও এক ক্লিকে গ্লোবাল ক্যাশ পার্জ (Purge Cache)।
                     </p>
                   </div>
-                  <Globe className="size-5 text-blue-600" />
                 </div>
 
-                <div className="space-y-2 text-xs">
-                  <div className="flex justify-between items-center py-1 border-b border-border/60">
-                    <span className="text-muted-foreground">এজ নেটওয়ার্ক:</span>
-                    <span className="font-semibold text-foreground">Cloudflare Workers Edge</span>
-                  </div>
-                  <div className="flex justify-between items-center py-1 border-b border-border/60">
-                    <span className="text-muted-foreground">Stale-While-Revalidate:</span>
-                    <span className="font-mono text-emerald-600">7 দিন (604,800s)</span>
-                  </div>
-                  <div className="flex justify-between items-center py-1 border-b border-border/60">
-                    <span className="text-muted-foreground">স্ট্যাটিক অ্যাসেট হেডার:</span>
-                    <span className="font-mono text-blue-600">1 বছর (Immutable)</span>
-                  </div>
-                  <div className="flex justify-between items-center py-1">
-                    <span className="text-muted-foreground">এজ ক্যাশ স্ট্যাটাস:</span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-emerald-600">
-                      <span className="size-1.5 rounded-full bg-emerald-500" />
-                      সক্রিয় (wooniche.com)
-                    </span>
-                  </div>
+                <div className="flex items-center gap-2 self-start sm:self-auto">
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#f38020]/10 text-[#f38020] border border-[#f38020]/20 flex items-center gap-1.5">
+                    <Globe className="size-3" />
+                    <span>wooniche.com Edge Active</span>
+                  </span>
                 </div>
               </div>
 
-              {/* Card 4: React Query Memory Cache */}
-              <div className="p-4 rounded-xl border border-border bg-slate-50 dark:bg-slate-800/30 space-y-3">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <h3 className="text-sm font-bold text-foreground">ব্রাউজার মেমোরি ও React Query</h3>
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                      ইউজার নেভিগেশনে নিমেষেই ০ms-এ পেজ ট্রানজিশন নিশ্চিতকরণ।
-                    </p>
+              {/* Cloudflare Setup Guide Accordion */}
+              <div className="border border-border/80 rounded-lg overflow-hidden bg-slate-50 dark:bg-slate-800/20">
+                <button
+                  type="button"
+                  onClick={() => setCfGuideOpen(!cfGuideOpen)}
+                  className="w-full flex items-center justify-between p-3 text-xs font-semibold text-[#f38020] hover:bg-slate-100 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
+                >
+                  <span className="flex items-center gap-2">
+                    <HelpCircle className="size-4 text-[#f38020]" />
+                    <span>Cloudflare Zone ID ও API Token কীভাবে সংগ্রহ করবেন? (সহায়িকা গাইড)</span>
+                  </span>
+                  {cfGuideOpen ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
+                </button>
+
+                {cfGuideOpen && (
+                  <div className="p-3.5 border-t border-border/60 text-xs space-y-2.5 text-muted-foreground bg-card">
+                    <div className="flex items-start gap-2">
+                      <span className="size-5 rounded-full bg-[#f38020] text-white flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">১</span>
+                      <div>
+                        <strong className="text-foreground">Cloudflare ড্যাশবোর্ডে প্রবেশ করুন:</strong>
+                        <p className="mt-0.5">
+                          <a
+                            href="https://dash.cloudflare.com"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[#f38020] underline font-medium inline-flex items-center gap-1"
+                          >
+                            dash.cloudflare.com
+                            <ExternalLink className="size-3" />
+                          </a>{" "}
+                          এ গিয়ে আপনার অ্যাকাউন্ট থেকে ডোমেন <strong>wooniche.com</strong> নির্বাচন করুন।
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-2">
+                      <span className="size-5 rounded-full bg-[#f38020] text-white flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">২</span>
+                      <div>
+                        <strong className="text-foreground">Zone ID কপি করুন:</strong>
+                        <p className="mt-0.5">
+                          <strong>Overview</strong> পেজে ডানে নিচের দিকে স্ক্রল করলে <strong>API</strong> সেকশনে <strong>Zone ID</strong> দেখতে পাবেন। সেটি কপি করে নিচের "Cloudflare Zone ID" ইনপুট ফিল্ডে দিন।
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-2">
+                      <span className="size-5 rounded-full bg-[#f38020] text-white flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">৩</span>
+                      <div>
+                        <strong className="text-foreground">Cache Purge API Token তৈরি করুন:</strong>
+                        <p className="mt-0.5">
+                          <a
+                            href="https://dash.cloudflare.com/profile/api-tokens"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-[#f38020] underline font-medium inline-flex items-center gap-1"
+                          >
+                            dash.cloudflare.com/profile/api-tokens
+                            <ExternalLink className="size-3" />
+                          </a>{" "}
+                          এ গিয়ে <strong>"Create Token"</strong> চাপুন। <strong>"Cache Purge"</strong> টেমপ্লেট নির্বাচন করে Zone হিসেবে <strong>wooniche.com</strong> সিলেক্ট করুন এবং টোকেনটি কপি করে এখানে পেস্ট করুন।
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <Cpu className="size-5 text-indigo-600" />
+                )}
+              </div>
+
+              {/* Cloudflare Configuration Inputs */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div>
+                  <Label className="font-semibold text-foreground text-xs block mb-1">
+                    Cloudflare Zone ID
+                  </Label>
+                  <Input
+                    placeholder="e.g. 023e105f4ecef8ad9ca31a8372d0c353"
+                    value={cfSettings.zoneId}
+                    onChange={(e) =>
+                      setCfSettings((prev) => ({ ...prev, zoneId: e.target.value }))
+                    }
+                    className="h-8 text-xs font-mono"
+                  />
+                  <p className="text-[11px] text-muted-foreground mt-1">
+                    Cloudflare Overview পেজের ডান সাইডবারে Zone ID পাওয়া যায়।
+                  </p>
                 </div>
 
-                <div className="space-y-2.5 text-xs">
-                  <div>
-                    <Label className="text-[11px] text-muted-foreground block mb-1">
-                      কুয়েরি স্টেল টাইম (Query StaleTime):
-                    </Label>
-                    <select
-                      className="w-full h-8 px-2.5 rounded-md border border-input bg-background text-foreground text-xs"
-                      defaultValue="300"
+                <div>
+                  <Label className="font-semibold text-foreground text-xs block mb-1">
+                    Cloudflare API Token (Cache Purge Permission)
+                  </Label>
+                  <div className="relative">
+                    <Input
+                      type={showCfToken ? "text" : "password"}
+                      placeholder="e.g. v6q7F_..."
+                      value={cfSettings.apiToken}
+                      onChange={(e) =>
+                        setCfSettings((prev) => ({ ...prev, apiToken: e.target.value }))
+                      }
+                      className="h-8 text-xs font-mono pr-8"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowCfToken(!showCfToken)}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
                     >
-                      <option value="0">০ সেকেন্ড (সর্বদা নতুন ডাটা ফেচ)</option>
-                      <option value="300">৫ মিনিট (ভারসাম্যপূর্ণ / স্ট্যান্ডার্ড)</option>
-                      <option value="1800">৩০ মিনিট (দ্রুত নেভিগেশন)</option>
-                      <option value="86400">২৪ ঘণ্টা (সর্বোচ্চ স্পিড ও লো-ব্যান্ডউইথ)</option>
-                    </select>
+                      {showCfToken ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
+                    </button>
                   </div>
+                  <p className="text-[11px] text-muted-foreground mt-1">
+                    টোকেনটিতে Cache Purge অনুমতি থাকতে হবে।
+                  </p>
+                </div>
 
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={handleInvalidateQueryCache}
-                    className="w-full h-8 text-xs border-indigo-500/40 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/10 cursor-pointer"
+                <div>
+                  <Label className="font-semibold text-foreground text-xs block mb-1">
+                    এজ ক্যাশ পলিসি (Cache Strategy)
+                  </Label>
+                  <select
+                    value={cfSettings.cacheLevel}
+                    onChange={(e) =>
+                      setCfSettings((prev) => ({
+                        ...prev,
+                        cacheLevel: e.target.value as any,
+                      }))
+                    }
+                    className="w-full h-8 px-2.5 rounded-md border border-input bg-background text-foreground text-xs"
                   >
-                    <RefreshCw className="size-3 mr-1.5" />
-                    মেমোরি ক্যাশ রিফ্রেশ করুন
+                    <option value="aggressive">Aggressive (Cache Everything - সর্বোচ্চ স্পিড ও লো-সার্ভার লোড)</option>
+                    <option value="standard">Standard (Query String সহ ক্যাশ)</option>
+                    <option value="bypass">Bypass (ক্যাশ সাময়িকভাবে বাইপাস / ডেভেলপমেন্ট মোড)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <Label className="font-semibold text-foreground text-xs block mb-1">
+                    ব্রাউজার ক্যাশ TTL (Browser Cache-Control Max-Age)
+                  </Label>
+                  <select
+                    value={cfSettings.browserTtl}
+                    onChange={(e) =>
+                      setCfSettings((prev) => ({
+                        ...prev,
+                        browserTtl: Number(e.target.value),
+                      }))
+                    }
+                    className="w-full h-8 px-2.5 rounded-md border border-input bg-background text-foreground text-xs"
+                  >
+                    <option value="14400">৪ ঘণ্টা (Fast changes)</option>
+                    <option value="86400">২৪ ঘণ্টা / ১ দিন (প্রস্তাবিত)</option>
+                    <option value="604800">৭ দিন (High performance)</option>
+                    <option value="2592000">৩০ দিন (ম্যাক্সিমাম স্পিড)</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Granular Purge Specific URLs */}
+              <div className="p-3 rounded-lg border border-border/70 bg-slate-50 dark:bg-slate-800/20 space-y-2">
+                <Label className="font-semibold text-foreground text-xs block">
+                  নির্দিষ্ট পেজের ক্যাশ মুছুন (Purge Specific URLs - ঐচ্ছিক):
+                </Label>
+                <textarea
+                  rows={2}
+                  value={customPurgeUrls}
+                  onChange={(e) => setCustomPurgeUrls(e.target.value)}
+                  placeholder={"https://wooniche.com/\nhttps://wooniche.com/download\nhttps://wooniche.com/api/public/tts"}
+                  className="w-full p-2 text-xs font-mono rounded-md border border-input bg-background text-foreground resize-y"
+                />
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <span className="text-[11px] text-muted-foreground">
+                    একাধিক URL থাকলে প্রতি লাইনে একটি করে সম্পূর্ণ URL লিখুন।
+                  </span>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    disabled={purgingCf || !customPurgeUrls.trim()}
+                    onClick={() => handlePurgeCloudflare(false)}
+                    className="h-7 text-xs border-[#f38020]/40 text-[#f38020] hover:bg-[#f38020]/10 cursor-pointer"
+                  >
+                    {purgingCf ? (
+                      <>
+                        <RefreshCw className="size-3 mr-1.5 animate-spin" />
+                        পার্জ হচ্ছে...
+                      </>
+                    ) : (
+                      <>
+                        <Trash2 className="size-3 mr-1.5" />
+                        চিহ্নিত URL ক্যাশ পার্জ করুন
+                      </>
+                    )}
                   </Button>
                 </div>
+              </div>
+
+              {/* Action Notification Banner */}
+              {cfPurgeResult && (
+                <div
+                  className={`p-3 rounded-lg border text-xs flex items-center justify-between gap-2 ${
+                    cfPurgeResult.ok
+                      ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300"
+                      : "bg-red-500/10 border-red-500/30 text-red-700 dark:text-red-300"
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    {cfPurgeResult.ok ? (
+                      <CheckCircle2 className="size-4 shrink-0 text-emerald-600" />
+                    ) : (
+                      <AlertCircle className="size-4 shrink-0 text-red-600" />
+                    )}
+                    <span>{cfPurgeResult.message}</span>
+                  </div>
+                  {cfSettings.lastPurgedAt && (
+                    <span className="text-[11px] text-muted-foreground shrink-0">
+                      সময়: {cfSettings.lastPurgedAt}
+                    </span>
+                  )}
+                </div>
+              )}
+
+              {/* Cloudflare Action Buttons Toolbar */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-border/60">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={purgingCf}
+                  onClick={() => handlePurgeCloudflare(true)}
+                  className="h-8 text-xs text-[#f38020] border-[#f38020]/30 hover:bg-[#f38020]/10 cursor-pointer"
+                >
+                  {purgingCf ? (
+                    <>
+                      <RefreshCw className="size-3 mr-1.5 animate-spin" />
+                      পার্জ হচ্ছে...
+                    </>
+                  ) : (
+                    <>
+                      <Trash2 className="size-3 mr-1.5" />
+                      ক্লাউডফ্লেয়ার এজ ক্যাশ সম্পূর্ণ খালি করুন (Purge Everything)
+                    </>
+                  )}
+                </Button>
+
+                <Button
+                  type="button"
+                  size="sm"
+                  disabled={savingCf}
+                  onClick={handleSaveCfSettings}
+                  className="h-8 text-xs bg-[#2271b1] hover:bg-[#135e96] text-white cursor-pointer"
+                >
+                  {savingCf ? (
+                    <>
+                      <RefreshCw className="size-3 mr-1.5 animate-spin" />
+                      সংরক্ষণ হচ্ছে...
+                    </>
+                  ) : (
+                    <>
+                      <Save className="size-3 mr-1.5" />
+                      ক্লাউডফ্লেয়ার ক্যাশ সেটিংস সংরক্ষণ করুন
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+
+            {/* CARD 4: REACT QUERY MEMORY CACHE CONTROLS */}
+            <div className="p-4 rounded-xl border border-border bg-slate-50 dark:bg-slate-800/30 space-y-3">
+              <div className="flex items-start justify-between">
+                <div>
+                  <h3 className="text-sm font-bold text-foreground">ব্রাউজার মেমোরি ও React Query ক্যাশ</h3>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    ইউজার নেভিগেশনে নিমেষেই ০ms-এ পেজ ট্রানজিশন ও মেমোরি রিফ্রেশ নিয়ন্ত্রণ।
+                  </p>
+                </div>
+                <Cpu className="size-5 text-indigo-600" />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end text-xs">
+                <div>
+                  <Label className="text-[11px] text-muted-foreground block mb-1">
+                    কুয়েরি স্টেল টাইম (Query StaleTime):
+                  </Label>
+                  <select
+                    className="w-full h-8 px-2.5 rounded-md border border-input bg-background text-foreground text-xs"
+                    defaultValue="300"
+                  >
+                    <option value="0">০ সেকেন্ড (সর্বদা নতুন ডাটা ফেচ)</option>
+                    <option value="300">৫ মিনিট (ভারসাম্যপূর্ণ / স্ট্যান্ডার্ড)</option>
+                    <option value="1800">৩০ মিনিট (দ্রুত নেভিগেশন)</option>
+                    <option value="86400">২৪ ঘণ্টা (সর্বোচ্চ স্পিড ও লো-ব্যান্ডউইথ)</option>
+                  </select>
+                </div>
+
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={handleInvalidateQueryCache}
+                  className="w-full h-8 text-xs border-indigo-500/40 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/10 cursor-pointer"
+                >
+                  <RefreshCw className="size-3 mr-1.5" />
+                  ব্রাউজার মেমোরি ক্যাশ রিফ্রেশ করুন (Invalidate)
+                </Button>
               </div>
             </div>
 

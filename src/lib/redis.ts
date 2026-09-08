@@ -344,3 +344,73 @@ export async function runMultiTierBenchmark(
     testedAt: new Date().toLocaleTimeString(),
   };
 }
+
+export interface CloudflareCacheSettings {
+  zoneId: string;
+  apiToken: string;
+  cacheLevel: "standard" | "aggressive" | "bypass";
+  browserTtl: number; // in seconds
+  edgeTtl: number; // in seconds
+  devMode: boolean;
+  lastPurgedAt: string | null;
+}
+
+export const DEFAULT_CLOUDFLARE_SETTINGS: CloudflareCacheSettings = {
+  zoneId: "",
+  apiToken: "",
+  cacheLevel: "aggressive",
+  browserTtl: 86400, // 1 day
+  edgeTtl: 604800, // 7 days
+  devMode: false,
+  lastPurgedAt: null,
+};
+
+/**
+ * Purge Cloudflare Edge Cache via Cloudflare Client API v4
+ */
+export async function purgeCloudflareCache(
+  zoneId: string,
+  apiToken: string,
+  urls?: string[]
+): Promise<{ ok: boolean; message: string; error?: string }> {
+  if (!zoneId || !apiToken) {
+    return { ok: false, message: "Cloudflare Zone ID এবং API Token প্রদান করা আবশ্যক" };
+  }
+
+  try {
+    const cleanZone = zoneId.trim();
+    const cleanToken = apiToken.trim();
+    const payload = urls && urls.length > 0 ? { files: urls } : { purge_everything: true };
+
+    const res = await fetch(`https://api.cloudflare.com/client/v4/zones/${cleanZone}/purge_cache`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${cleanToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const data = (await res.json().catch(() => ({}))) as {
+      success?: boolean;
+      errors?: { message: string }[];
+      messages?: string[];
+    };
+
+    if (data.success) {
+      return {
+        ok: true,
+        message:
+          urls && urls.length > 0
+            ? `${urls.length}টি নির্দিষ্ট URL-এর ক্লাউডফ্লেয়ার ক্যাশ সফলভাবে খালি করা হয়েছে!`
+            : "ক্লাউডফ্লেয়ার গ্লোবাল এজ ক্যাশ সম্পূর্ণরূপে খালি করা হয়েছে (Purge Everything Success)!",
+      };
+    }
+
+    const errMsg = data.errors?.[0]?.message || `HTTP_${res.status}`;
+    return { ok: false, message: `ক্যাশ খালি করতে ব্যর্থ: ${errMsg}`, error: errMsg };
+  } catch (err: any) {
+    return { ok: false, message: `ত্রুটি: ${err?.message || String(err)}`, error: String(err) };
+  }
+}
+
