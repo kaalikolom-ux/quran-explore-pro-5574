@@ -20,12 +20,13 @@ export const Route = createFileRoute("/api/public/settings")({
 
           const redisKey = `${redisConfig?.prefix || "quran_cache:"}public_settings`;
 
-          // 2. Try Redis Cache
-          if (redisConfig?.enabled && redisConfig?.url && redisConfig?.token) {
+          // 2. Try Redis Cache (if URL and token are configured)
+          const hasRedis = Boolean(redisConfig?.url && redisConfig?.token);
+          if (hasRedis) {
             try {
               const cached = await getRedisCache<Record<string, any>>(
-                redisConfig.url,
-                redisConfig.token,
+                redisConfig!.url!,
+                redisConfig!.token!,
                 redisKey
               );
               if (cached) {
@@ -33,6 +34,8 @@ export const Route = createFileRoute("/api/public/settings")({
                   headers: {
                     "X-Cache-Source": "REDIS",
                     "Cache-Control": "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800",
+                    "Cloudflare-CDN-Cache-Control": "max-age=86400",
+                    "CDN-Cache-Control": "max-age=86400",
                   },
                 });
               }
@@ -62,11 +65,13 @@ export const Route = createFileRoute("/api/public/settings")({
             }
           }
 
-          // 4. Save to Redis in background
-          if (redisConfig?.enabled && redisConfig?.url && redisConfig?.token) {
-            setRedisCache(redisConfig.url, redisConfig.token, redisKey, result, 86400).catch(
-              () => {}
-            );
+          // 4. Save to Redis for subsequent fast responses
+          if (hasRedis) {
+            try {
+              await setRedisCache(redisConfig!.url!, redisConfig!.token!, redisKey, result, 86400);
+            } catch {
+              // ignore redis write error
+            }
           }
 
           return Response.json(result, {

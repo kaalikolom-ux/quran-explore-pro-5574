@@ -60,9 +60,11 @@ export default {
           ? (caches as any).default
           : null;
 
+      const cacheKey = new Request(url.toString(), { method: "GET" });
+
       if (cfCache && isGet && !isDynamic) {
         try {
-          const cached = await cfCache.match(request);
+          const cached = await cfCache.match(cacheKey);
           if (cached) {
             const h = new Headers(cached.headers);
             h.set("CF-Cache-Status", "HIT");
@@ -106,21 +108,26 @@ export default {
           h.set("CDN-Cache-Control", "max-age=86400");
           h.set("X-Edge-Cache", "MISS");
 
-          const responseToReturn = new Response(normalized.body, {
-            status: normalized.status,
-            statusText: normalized.statusText,
-            headers: h,
-          });
+          const bodyBuffer = await normalized.arrayBuffer();
 
           if (cfCache && ctx && typeof (ctx as any).waitUntil === "function") {
             try {
-              (ctx as any).waitUntil(cfCache.put(request, responseToReturn.clone()));
+              const cacheResponse = new Response(bodyBuffer, {
+                status: normalized.status,
+                statusText: normalized.statusText,
+                headers: h,
+              });
+              (ctx as any).waitUntil(cfCache.put(cacheKey, cacheResponse));
             } catch {
               // ignore cache put error
             }
           }
 
-          return responseToReturn;
+          return new Response(bodyBuffer, {
+            status: normalized.status,
+            statusText: normalized.statusText,
+            headers: h,
+          });
         }
       }
 
