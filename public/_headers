@@ -14,7 +14,15 @@
   Content-Disposition: attachment
   Cache-Control: public, max-age=86400
 
-/downloads/*
-  Content-Type: application/vnd.android.package-archive
+/*.aab
+  Content-Type: application/octet-stream
   Content-Disposition: attachment
+  Cache-Control: public, max-age=86400
+
+/*.zip
+  Content-Type: application/zip
+  Content-Disposition: attachment
+  Cache-Control: public, max-age=86400
+
+/downloads/*
   Cache-Control: public, max-age=86400

@@ -31,6 +31,8 @@ dist-ssr
 *.sln
 *.sw?
 *.zip
+!public/**/*.zip
+!public/*.zip
 *.bundle
 backup/
 backups/
