@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getRedisCache, setRedisCache } from "@/lib/redis";
-import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/api/public/settings")({
   server: {
@@ -8,7 +8,7 @@ export const Route = createFileRoute("/api/public/settings")({
       GET: async () => {
         try {
           // 1. Check if Redis credentials are stored in Supabase site_settings
-          const { data: redisRow } = await supabaseAdmin
+          const { data: redisRow } = await supabase
             .from("site_settings")
             .select("value")
             .eq("key", "redis_cache_settings")
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/api/public/settings")({
           }
 
           // 3. Fallback to Supabase Database
-          const { data: rows } = await supabaseAdmin
+          const { data: rows } = await supabase
             .from("site_settings")
             .select("key, value")
             .in("key", [
