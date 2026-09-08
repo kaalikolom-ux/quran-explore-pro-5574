@@ -543,58 +543,31 @@ function QuranLexiconPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       
-      {/* ১. পেইজ হিরো ব্যানার (আগের অরিজিনাল সেন্টার্ড গ্লো স্টাইল) */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#030712] via-[#0b1a2d] to-[#030712] text-white py-14 sm:py-20">
+      {/* ১. পেইজ হিরো ব্যানার (কমপ্যাক্ট ও ক্লিন মার্জিন) */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#030712] via-[#0b1a2d] to-[#030712] text-white pt-6 pb-8 sm:pt-8 sm:pb-10">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute left-1/2 top-0 -translate-x-1/2 h-[350px] w-[700px] rounded-full bg-[#1d4ed8]/15 blur-[140px]" />
-          <div className="absolute -right-20 top-1/3 h-[300px] w-[300px] rounded-full bg-[#0284c7]/15 blur-[120px]" />
+          <div className="absolute left-1/2 top-0 -translate-x-1/2 h-[300px] w-[600px] rounded-full bg-[#1d4ed8]/15 blur-[120px]" />
+          <div className="absolute -right-20 top-1/3 h-[250px] w-[250px] rounded-full bg-[#0284c7]/15 blur-[100px]" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/40 px-3.5 py-1 text-xs font-semibold tracking-wide text-white/90 backdrop-blur-md mb-4 shadow-xs">
-            <BookA className="size-4 text-[#60a5fa]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/40 px-3 py-0.5 text-[11px] font-semibold tracking-wide text-white/90 backdrop-blur-md mb-2.5 shadow-xs">
+            <BookA className="size-3.5 text-[#60a5fa]" />
             {lang === "bn" ? "শব্দে শব্দে কুরআনিক অভিধান, উচ্চারণ ও বিজ্ঞান" : "Quranic Lexicon & Scientific Research"}
           </span>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-serif text-white leading-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-white leading-snug">
             {lang === "bn" ? "কুরআনিক আরবি শব্দকোষ ও বিজ্ঞানভিত্তিক অর্থ" : "Quranic Arabic Lexicon & Scientific Notes"}
           </h1>
 
-          <p className="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-white/80 leading-relaxed font-normal">
+          <p className="mt-2 max-w-2xl mx-auto text-xs sm:text-sm text-white/75 leading-relaxed font-normal">
             {lang === "bn"
               ? "পবিত্র কুরআনের ১,৬৪২টি মূল ধাতু (Roots) ও শব্দের সহজ বাংলা উচ্চারণ, অর্থ এবং আধুনিক বিজ্ঞানভিত্তিক গবেষণামূলক ব্যাখ্যা।"
               : "Explore 1,642 Quranic roots with Bengali phonetics, meanings, grammar, and modern scientific contextual research."}
           </p>
 
-          {/* প্রধান সার্চ ইনপুট */}
-          <div className="mt-8 max-w-2xl mx-auto">
-            <div className="relative flex items-center rounded-2xl border border-white/25 bg-black/40 px-4 py-2.5 backdrop-blur-md shadow-lg focus-within:border-[#60a5fa] focus-within:ring-2 focus-within:ring-[#60a5fa]/30 transition-all">
-              <Search className="size-5 text-[#60a5fa] shrink-0 mr-3" />
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={handleSearchChange}
-                placeholder={
-                  lang === "bn"
-                    ? "বাংলা উচ্চারণ (যেমন: রব্বি, রহমান), অর্থ, বিজ্ঞান বা আরবি রুট লিখুন..."
-                    : "Search by pronunciation, meaning, science, or Arabic root..."
-                }
-                className="w-full bg-transparent text-sm sm:text-base text-white placeholder:text-white/60 outline-none border-none font-medium"
-              />
-              {searchTerm && (
-                <button
-                  type="button"
-                  onClick={() => setSearchTerm("")}
-                  className="text-white/60 hover:text-white text-xs px-2 py-1 bg-white/10 rounded-md cursor-pointer"
-                >
-                  মুছুন
-                </button>
-              )}
-            </div>
-          </div>
-
           {/* পবিত্র কুরআনের বৈজ্ঞানিক পরিভাষা অভিধান — ফিচারড পোস্ট কার্ড ও ড্রপডাউন স্ক্রোলিং ভিউ */}
-          <div className="mt-8 max-w-4xl mx-auto text-left">
+          <div className="mt-4 sm:mt-5 max-w-4xl mx-auto text-left">
             {/* ১. পোস্ট হেডার কার্ড (ক্লিকযোগ্য হেডিং পোস্ট কার্ড) */}
             <div
               onClick={handleToggleGlossary}
@@ -781,10 +754,11 @@ function QuranLexiconPage() {
         </div>
       </section>
 
-      {/* ২. বর্ণানুক্রমিক ফিল্টার বার */}
-      <div className="sticky top-14 sm:top-16 z-30 border-b border-border/80 bg-background/95 backdrop-blur-md py-3 shadow-xs">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+      {/* ২. বর্ণানুক্রমিক ফিল্টার বার ও রুট সার্চ */}
+      <div className="sticky top-14 sm:top-16 z-30 border-b border-border/80 bg-background/95 backdrop-blur-md py-2.5 shadow-xs">
+        <div className="mx-auto max-w-6xl px-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+          {/* বর্ণ বাটনসমূহ */}
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 flex-1">
             <span className="text-xs font-semibold text-muted-foreground mr-1 flex items-center gap-1 shrink-0">
               <Filter className="size-3.5" /> বর্ণ:
             </span>
@@ -801,6 +775,27 @@ function QuranLexiconPage() {
                 <span className={letter !== "সব" ? "arabic text-sm" : ""}>{letter}</span>
               </button>
             ))}
+          </div>
+
+          {/* রুট সার্চ ইনপুট (কমপ্যাক্ট ও সহজে অ্যাক্সেসযোগ্য) */}
+          <div className="relative flex items-center rounded-xl border border-border/80 bg-card px-3 py-1.5 shadow-xs focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all min-w-[240px] md:max-w-xs shrink-0">
+            <Search className="size-4 text-muted-foreground shrink-0 mr-2" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={handleSearchChange}
+              placeholder={lang === "bn" ? "রুট, উচ্চারণ বা অর্থ খুঁজুন..." : "Search roots, pronunciation..."}
+              className="w-full bg-transparent text-xs sm:text-sm text-foreground placeholder:text-muted-foreground outline-none border-none font-medium"
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={() => setSearchTerm("")}
+                className="text-muted-foreground hover:text-foreground text-[11px] px-1.5 py-0.5 bg-muted rounded cursor-pointer"
+              >
+                মুছুন
+              </button>
+            )}
           </div>
         </div>
       </div>
