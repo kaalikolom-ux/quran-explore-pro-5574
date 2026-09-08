@@ -21,6 +21,9 @@ import {
   Save,
   AlertCircle,
   Database,
+  User,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -31,6 +34,8 @@ import {
   type ThemeMode,
   type TranslationAudioPermissions,
   type PublicDisplayPermissions,
+  savePrefs,
+  PUBLIC_PERMS_STORAGE_KEY,
 } from "@/lib/prefs";
 import { useSession } from "@/lib/auth";
 import { saveSurahOffline } from "@/lib/offline";
@@ -243,33 +248,41 @@ export function WordPressSettingsAdmin({
     }
   };
 
-  // Bulk allow/restrict display layers
+  // 1. Bulk toggle admin's personal reading view
+  const handleBulkMyView = (visible: boolean) => {
+    const updated: Prefs = { ...prefs };
+    displayLayersList.forEach((layer) => {
+      (updated as any)[layer.key] = visible;
+    });
+    savePrefs(updated);
+    toast.success(
+      visible
+        ? "আপনার পড়ার ভিউতে সকল ১৫টি লেয়ার সক্রিয় করা হয়েছে"
+        : "আপনার পড়ার ভিউতে সকল লেয়ার লুকানো/হাইড করা হয়েছে"
+    );
+  };
+
+  // 2. Bulk allow/restrict display layers for general public visitors
   const handleBulkLayerPermissions = async (allow: boolean) => {
-    const keys: (keyof PublicDisplayPermissions)[] = [
-      "showArabic",
-      "showWordByWord",
-      "showTransliteration",
-      "showConventionalBn",
-      "showConventionalEn",
-      "showCoreMeaningBn",
-      "showCoreMeaningEn",
-      "showModernBn",
-      "showModernEn",
-      "showLexicon",
-      "showLexiconScientific",
-      "showMetaData",
-      "showSurahScientificMeaning",
-      "showLogicalConsistency",
-      "showAudioPlayback",
-    ];
+    const updated: PublicDisplayPermissions = { ...(publicPermissions || {}) } as any;
+    displayLayersList.forEach((layer) => {
+      updated[layer.key] = allow;
+    });
+
+    if (typeof window !== "undefined") {
+      localStorage.setItem(PUBLIC_PERMS_STORAGE_KEY, JSON.stringify(updated));
+      window.dispatchEvent(new Event("public-perms-updated"));
+    }
 
     try {
-      for (const k of keys) {
-        await updatePublicPermission(k, allow);
-      }
+      await supabase.from("site_settings").upsert({
+        key: "public_display_permissions",
+        value: JSON.stringify(updated),
+        is_public: true,
+      }, { onConflict: "key" });
       toast.success(
         allow
-          ? "সকল ১৪টি ডিসপ্লে লেয়ার সাধারণ ভিজিটরদের জন্য উন্মুক্ত করা হয়েছে"
+          ? "সকল ১৫টি ডিসপ্লে লেয়ার সাধারণ ভিজিটরদের জন্য উন্মুক্ত করা হয়েছে"
           : "সকল ডিসপ্লে লেয়ার ভিজিটরদের জন্য সাময়িক স্থগিত করা হয়েছে"
       );
     } catch {
@@ -283,73 +296,78 @@ export function WordPressSettingsAdmin({
     desc: string;
   }[] = [
     {
+      key: "showArabic",
+      title: "১. মূল আরবি পাঠ (Original Arabic Text)",
+      desc: "প্রতিটি আয়াতের মূল নূরানী/উসমানি আরবি হরফ ও পাঠ প্রদর্শন",
+    },
+    {
       key: "showSurahScientificMeaning",
-      title: "১. সুরার নামের প্রচলিত ও আধুনিক অর্থ",
+      title: "২. সুরার নামের প্রচলিত ও আধুনিক অর্থ",
       desc: "প্রতিটি সুরার শীর্ষে প্রচলিত অর্থ ও সমসাময়িক বিজ্ঞানভিত্তিক গবেষণামূলক অর্থ প্রদর্শন",
     },
     {
       key: "showMetaData",
-      title: "২. আয়াত মেটাডাটা ও টপিক ট্যাগ (Meta Data)",
+      title: "৩. আয়াত মেটাডাটা ও টপিক ট্যাগ (Meta Data)",
       desc: "প্রতিটি আয়াতের নম্বরের পাশে বিষয়ভিত্তিক মেটা ডাটা ও টপিক ট্যাগ প্রদর্শন",
     },
     {
       key: "showWordByWord",
-      title: "৩. শব্দে শব্দে অর্থ (Word by Word)",
+      title: "৪. শব্দে শব্দে অর্থ (Word by Word)",
       desc: "প্রতিটি আরবি শব্দের নিচে স্বতন্ত্র বাংলা/ইংরেজি অর্থ ও উচ্চারণ",
     },
     {
       key: "showTransliteration",
-      title: "৪. আয়াত উচ্চারণ নির্দেশিকা (Transliteration)",
+      title: "৫. আয়াত উচ্চারণ নির্দেশিকা (Transliteration)",
       desc: "সহজে পড়ার জন্য সম্পূর্ণ আয়াতের বাংলা ফোনেটিক উচ্চারণ",
     },
     {
       key: "showConventionalBn",
-      title: "৫. আক্ষরিক বাংলা অনুবাদ (Literal Bengali)",
+      title: "৬. আক্ষরিক বাংলা অনুবাদ (Literal Bengali)",
       desc: "মুহিউদ্দীন খান / তাইসিরুল কুরআন স্ট্যান্ডার্ড অনুবাদ (Greentech)",
     },
     {
       key: "showConventionalEn",
-      title: "৬. Surface Translation (English)",
+      title: "৭. Surface Translation (English)",
       desc: "সহীহ ইন্টারন্যাশনাল স্ট্যান্ডার্ড ইংরেজি অনুবাদ",
     },
     {
       key: "showCoreMeaningBn",
-      title: "৭. অন্তর্গত ভাবার্থ (Interlinear Bangla)",
+      title: "৮. অন্তর্গত ভাবার্থ (Interlinear Bangla)",
       desc: "আয়াতের অন্তর্নিহিত ভাবার্থ, প্রেক্ষিত ও মূল শিক্ষা",
     },
     {
       key: "showCoreMeaningEn",
-      title: "৮. Interlinear Translation (English)",
+      title: "৯. Interlinear Translation (English)",
       desc: "Inherent contextual and interlinear translation in English",
     },
     {
       key: "showModernBn",
-      title: "৯. আধুনিক বৈজ্ঞানিক বাংলা অনুবাদ (Scientific Bengali)",
+      title: "১০. আধুনিক বৈজ্ঞানিক বাংলা অনুবাদ (Scientific Bengali)",
       desc: "আমাদের সমসাময়িক বিজ্ঞান ও মহাবিশ্ব গবেষণার আলোকে প্রস্তুতকৃত অনুবাদ",
     },
     {
       key: "showModernEn",
-      title: "১০. আধুনিক বৈজ্ঞানিক ইংরেজি অনুবাদ (Scientific English)",
+      title: "১১. আধুনিক বৈজ্ঞানিক ইংরেজি অনুবাদ (Scientific English)",
       desc: "Contemporary scientific English research translation",
     },
     {
       key: "showLexicon",
-      title: "১১. অভিধান / Lexicon Vocabulary",
+      title: "১২. অভিধান / Lexicon Vocabulary",
       desc: "শব্দকোষ, আরবি মূল ধাতু (Root Words) ও ব্যাকরণগত উপাদান",
     },
     {
       key: "showLexiconScientific",
-      title: "১২. লেক্সিকন নোট ও গভীর গবেষণা (Lexicon Notes)",
+      title: "১৩. লেক্সিকন নোট ও গভীর গবেষণা (Lexicon Notes)",
       desc: "অভিধানে বিজ্ঞানভিত্তিক গভীর ব্যাখ্যা, প্রেক্ষাপট ও গবেষণা নোট",
     },
     {
       key: "showLogicalConsistency",
-      title: "১৩. লজিক্যাল কন্সিসট্যান্সি ফ্রেমওয়ার্ক (৪:৮২)",
+      title: "১৪. লজিক্যাল কন্সিসট্যান্সি ফ্রেমওয়ার্ক (৪:৮২)",
       desc: "কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচার ও অভ্যন্তরীণ সামঞ্জস্য বিশ্লেষণ",
     },
     {
       key: "showAudioPlayback",
-      title: "১৪. সুরার অডিও প্লেব্যাক ও কন্ট্রোল",
+      title: "১৫. সুরার অডিও প্লেব্যাক ও কন্ট্রোল",
       desc: "আরবি তেলাওয়াত ও বহুভাষিক AI অনুবাদ পাঠের সার্বজনীন প্লেয়ার",
     },
   ];
@@ -691,62 +709,108 @@ export function WordPressSettingsAdmin({
       {activeSubTab === "reading" && (
         <div className="space-y-6">
           <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-5 md:p-6 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-4">
+            {/* Header & Dual Bulk Action Bars */}
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border/60 pb-4">
               <div>
                 <h2 className="text-base font-semibold text-[#1d2327] dark:text-white flex items-center gap-2">
                   <Layers className="size-4 text-[#2271b1]" />
-                  <span>পঠন ও প্রদর্শন লেয়ার অনুমতি (Reading & Display Layers)</span>
+                  <span>পঠন ও প্রদর্শন লেয়ার কন্ট্রোল (Reading & Display Layers)</span>
                 </h2>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  সাধারণ ভিজিটরদের জন্য সাইটে কোন কোন অনুবাদ, তাফসির বা মেটাডাটা লেয়ার দৃশ্যমান থাকবে তা কেন্দ্রীয়ভাবে নিয়ন্ত্রণ করুন।
+                <p className="text-xs text-muted-foreground mt-1 max-w-2xl leading-relaxed">
+                  এডমিন হিসেবে আপনার <strong>ব্যক্তিগত কুরআন পড়ার ভিউ</strong> (Personal Reading View) এবং সাধারণ ভিজিটরদের জন্য সাইটের <strong>সার্বজনীন এক্সেস পারমিশন</strong> (Public Visitor Access) উভয়ই এখান থেকে পৃথকভাবে নিয়ন্ত্রণ করুন।
                 </p>
               </div>
 
-              <div className="flex items-center gap-2">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => handleBulkLayerPermissions(true)}
-                  className="h-7 text-xs border-emerald-500/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 cursor-pointer"
-                >
-                  <Check className="size-3 mr-1 text-emerald-600" />
-                  সবগুলো উন্মুক্ত করুন
-                </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => handleBulkLayerPermissions(false)}
-                  className="h-7 text-xs border-amber-500/40 text-amber-700 dark:text-amber-300 hover:bg-amber-500/10 cursor-pointer"
-                >
-                  <Lock className="size-3 mr-1 text-amber-600" />
-                  সবগুলো স্থগিত করুন
-                </Button>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5 shrink-0">
+                {/* Bulk Personal Reading View Controls */}
+                <div className="flex items-center gap-1.5 p-1 bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/40 rounded-lg shadow-2xs">
+                  <span className="text-[10px] font-bold text-blue-950 dark:text-blue-300 px-1.5 flex items-center gap-1">
+                    <User className="size-3 text-blue-600 dark:text-blue-400" />
+                    <span>আমার ভিউ:</span>
+                  </span>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => handleBulkMyView(true)}
+                    className="h-6 text-[11px] px-2 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/40 cursor-pointer font-medium"
+                  >
+                    সব দেখান
+                  </Button>
+                  <span className="text-blue-300 dark:text-blue-700">|</span>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => handleBulkMyView(false)}
+                    className="h-6 text-[11px] px-2 text-slate-600 dark:text-slate-400 hover:bg-blue-100 dark:hover:bg-blue-900/40 cursor-pointer font-medium"
+                  >
+                    সব লুকান
+                  </Button>
+                </div>
+
+                {/* Bulk Public Permission Controls */}
+                <div className="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-800/60 border border-border/80 rounded-lg shadow-2xs">
+                  <span className="text-[10px] font-bold text-foreground px-1.5 flex items-center gap-1">
+                    <Globe className="size-3 text-emerald-600 dark:text-emerald-400" />
+                    <span>ভিজিটর এক্সেস:</span>
+                  </span>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => handleBulkLayerPermissions(true)}
+                    className="h-6 text-[11px] px-2 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10 cursor-pointer font-medium"
+                  >
+                    সব উন্মুক্ত
+                  </Button>
+                  <span className="text-border">|</span>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => handleBulkLayerPermissions(false)}
+                    className="h-6 text-[11px] px-2 text-amber-700 dark:text-amber-400 hover:bg-amber-500/10 cursor-pointer font-medium"
+                  >
+                    সব স্থগিত
+                  </Button>
+                </div>
               </div>
             </div>
 
-            {/* Master Layers Table */}
+            {/* Master Layers Table with Dual Controls */}
             <div className="divide-y divide-border/60 border border-border/70 rounded-lg overflow-hidden">
               {displayLayersList.map((layer) => {
+                const myPref = prefs[layer.key as keyof Prefs] ?? true;
                 const isAllowed = publicPermissions[layer.key] ?? true;
 
                 return (
                   <div
                     key={layer.key}
-                    className="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+                    className="p-3.5 sm:p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
                   >
-                    <div className="space-y-0.5 flex-1 pr-4">
+                    <div className="space-y-1.5 flex-1 pr-2">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-xs font-bold text-foreground">
                           {layer.title}
                         </span>
+                        {/* Status Badge 1: Admin's Personal View */}
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                            isAllowed
-                              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                              : "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1 ${
+                            myPref
+                              ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"
+                              : "bg-slate-500/10 text-slate-500 dark:text-slate-400 border border-slate-500/20"
                           }`}
                         >
-                          {isAllowed ? "✓ উন্মুক্ত (Allowed)" : "🔒 ভিজিটরদের জন্য লুকানো (Restricted)"}
+                          <User className="size-3" />
+                          {myPref ? "আমার ভিউ: সক্রিয়" : "আমার ভিউ: লুকানো"}
+                        </span>
+                        {/* Status Badge 2: Public Visitor Permission */}
+                        <span
+                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1 ${
+                            isAllowed
+                              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+                              : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20"
+                          }`}
+                        >
+                          <Globe className="size-3" />
+                          {isAllowed ? "ভিজিটর: উন্মুক্ত" : "ভিজিটর: স্থগিত"}
                         </span>
                       </div>
                       <p className="text-[11px] text-muted-foreground leading-relaxed">
@@ -754,39 +818,194 @@ export function WordPressSettingsAdmin({
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
-                      <span className="text-xs text-muted-foreground font-medium hidden md:inline">
-                        {isAllowed ? "সক্রিয়" : "নিষ্ক্রিয়"}
-                      </span>
-                      <Switch
-                        id={`wp-perm-${layer.key}`}
-                        checked={isAllowed}
-                        onCheckedChange={async (val) => {
-                          await updatePublicPermission(layer.key, val);
-                          toast.success(
-                            `"${layer.title}" ভিজিটরদের জন্য ${
-                              val ? "উন্মুক্ত" : "লুকানো/স্থগিত"
-                            } করা হয়েছে`
-                          );
-                        }}
-                      />
+                    <div className="flex items-center gap-2.5 shrink-0 flex-wrap sm:flex-nowrap self-start xl:self-center">
+                      {/* Control 1: Admin's Personal Reading Switch */}
+                      <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/40 min-w-[160px] shadow-2xs">
+                        <div className="flex flex-col">
+                          <span className="text-[11px] font-bold text-blue-950 dark:text-blue-200 flex items-center gap-1">
+                            <User className="size-3 text-blue-600 dark:text-blue-400" />
+                            <span>আমার পড়ার ভিউ</span>
+                          </span>
+                          <span className="text-[10px] text-blue-700/80 dark:text-blue-300/80 font-medium">
+                            {myPref ? "পড়তে চাই (দেখান)" : "হাইড (লুকান)"}
+                          </span>
+                        </div>
+                        <Switch
+                          id={`wp-mypref-${layer.key}`}
+                          checked={myPref}
+                          onCheckedChange={(val) => {
+                            updatePref(layer.key as keyof Prefs, val);
+                            toast.success(
+                              `আপনার পড়ার ভিউতে "${layer.title}" ${
+                                val ? "সক্রিয়" : "লুকানো"
+                              } করা হয়েছে`
+                            );
+                          }}
+                        />
+                      </div>
+
+                      {/* Control 2: Public Visitor Permission Switch */}
+                      <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-border/80 min-w-[160px] shadow-2xs">
+                        <div className="flex flex-col">
+                          <span className="text-[11px] font-bold text-foreground flex items-center gap-1">
+                            <Globe className="size-3 text-emerald-600 dark:text-emerald-400" />
+                            <span>ভিজিটর এক্সেস</span>
+                          </span>
+                          <span className="text-[10px] text-muted-foreground font-medium">
+                            {isAllowed ? "উন্মুক্ত (Public)" : "লুকানো (Locked)"}
+                          </span>
+                        </div>
+                        <Switch
+                          id={`wp-perm-${layer.key}`}
+                          checked={isAllowed}
+                          onCheckedChange={async (val) => {
+                            await updatePublicPermission(layer.key, val);
+                            toast.success(
+                              `ভিজিটরদের জন্য "${layer.title}" ${
+                                val ? "উন্মুক্ত" : "লুকানো/স্থগিত"
+                              } করা হয়েছে`
+                            );
+                          }}
+                        />
+                      </div>
                     </div>
                   </div>
                 );
               })}
             </div>
 
-            {/* Default Typography Settings for Readers */}
-            <div className="pt-4 border-t border-border space-y-4">
-              <h3 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
-                <Type className="size-4 text-[#2271b1]" />
-                <span>পাঠকদের জন্য ডিফল্ট ফন্ট স্কেল ও থিম কনফিগারেশন</span>
-              </h3>
+            {/* Eye-Comfort Themes & Typography Section */}
+            <div className="pt-5 border-t border-border space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+                  <Eye className="size-4 text-[#2271b1]" />
+                  <span>চক্ষু-বান্ধব থিম ও ফন্ট সাইজ কাস্টমাইজেশন</span>
+                </h3>
+                <span className="text-[11px] text-muted-foreground font-medium hidden sm:inline">
+                  আপনার ডিভাইস ও পড়ার সুবিধার জন্য ব্যক্তিগত থিম বেছে নিন
+                </span>
+              </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* 4 Eye Comfort Themes */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+                {/* Option 1: Mushaf Sepia */}
+                <button
+                  type="button"
+                  onClick={() => setThemeMode("sepia")}
+                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#fbf7ee] ${
+                    themeMode === "sepia"
+                      ? "border-[#1f6f43] ring-2 ring-[#1f6f43]/40 shadow-sm"
+                      : "border-[#e2d3bb] hover:border-[#1f6f43]/60 shadow-2xs"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#2c231b]">
+                      <span className="size-3 rounded-full bg-[#f4ecdc] border border-[#e2d3bb] inline-block shadow-2xs shrink-0" />
+                      মুসহাফ সেপিয়া
+                    </span>
+                    <span className="rounded-full bg-[#ede2cf] px-1.5 py-0.5 text-[8px] font-bold text-[#1f6f43] border border-[#e2d3bb]">
+                      চোখের প্রশান্তি
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-[10px] text-[#796c5c] leading-relaxed">
+                    মুদ্রিত কুরআনের মতো উষ্ণ ক্রিম টোন।
+                  </p>
+                  <div className="mt-2 border-t border-[#e2d3bb] pt-1.5 text-[10px]">
+                    <span className="font-mono text-[#1f6f43] font-bold">
+                      {themeMode === "sepia" ? "✓ সক্রিয়" : "নির্বাচন করুন"}
+                    </span>
+                  </div>
+                </button>
+
+                {/* Option 2: Soft Slate */}
+                <button
+                  type="button"
+                  onClick={() => setThemeMode("slate")}
+                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#0f172a] ${
+                    themeMode === "slate"
+                      ? "border-[#38bdf8] ring-2 ring-[#38bdf8]/40 shadow-sm"
+                      : "border-[#1e293b] hover:border-[#38bdf8]/60 shadow-2xs"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#e2e8f0]">
+                      <span className="size-3 rounded-full bg-[#334155] border border-cyan-500/30 inline-block shadow-2xs shrink-0" />
+                      সফট স্লেট
+                    </span>
+                    <span className="rounded-full bg-[#1e293b] px-1.5 py-0.5 text-[8px] font-bold text-[#38bdf8] border border-[#334155]">
+                      ব্লু-লাইট ফিল্টার
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-[10px] text-[#94a3b8] leading-relaxed">
+                    স্মুথ ডার্ক স্লেট ব্যাকগ্রাউন্ড।
+                  </p>
+                  <div className="mt-2 border-t border-cyan-900/40 pt-1.5 text-[10px]">
+                    <span className="font-mono text-[#38bdf8] font-bold">
+                      {themeMode === "slate" ? "✓ সক্রিয়" : "নির্বাচন করুন"}
+                    </span>
+                  </div>
+                </button>
+
+                {/* Option 3: Midnight Dark */}
+                <button
+                  type="button"
+                  onClick={() => setThemeMode("dark")}
+                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#121214] ${
+                    themeMode === "dark"
+                      ? "border-[#4a90e2] ring-2 ring-[#4a90e2]/40 shadow-sm"
+                      : "border-[#27272a] hover:border-[#4a90e2]/60 shadow-2xs"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#f4f4f5]">
+                      <span className="size-3 rounded-full bg-[#1c1c1f] border border-white/25 inline-block shadow-2xs shrink-0" />
+                      মিডনাইট ডার্ক
+                    </span>
+                    <Moon className="size-3 text-[#4a90e2]" />
+                  </div>
+                  <p className="mt-1.5 text-[10px] text-[#a1a1aa] leading-relaxed">
+                    ওলেড ডিসপ্লে ও রাতের জন্য উপযুক্ত।
+                  </p>
+                  <div className="mt-2 border-t border-white/15 pt-1.5 text-[10px]">
+                    <span className="font-mono text-[#4a90e2] font-bold">
+                      {themeMode === "dark" ? "✓ সক্রিয়" : "নির্বাচন করুন"}
+                    </span>
+                  </div>
+                </button>
+
+                {/* Option 4: Classic Light */}
+                <button
+                  type="button"
+                  onClick={() => setThemeMode("light")}
+                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#ffffff] ${
+                    themeMode === "light"
+                      ? "border-[#2a6f97] ring-2 ring-[#2a6f97]/40 shadow-sm"
+                      : "border-[#dee2e6] hover:border-[#2a6f97]/60 shadow-2xs"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#18181b]">
+                      <span className="size-3 rounded-full bg-[#f8f9fa] border border-[#dee2e6] inline-block shadow-2xs shrink-0" />
+                      স্বাভাবিক লাইট
+                    </span>
+                    <Sun className="size-3 text-[#f59e0b]" />
+                  </div>
+                  <p className="mt-1.5 text-[10px] text-[#52525b] leading-relaxed">
+                    দিনের আলো ও সর্বোচ্চ স্পষ্টতা।
+                  </p>
+                  <div className="mt-2 border-t border-[#dee2e6] pt-1.5 text-[10px]">
+                    <span className="font-mono text-[#2a6f97] font-bold">
+                      {themeMode === "light" ? "✓ সক্রিয়" : "নির্বাচন করুন"}
+                    </span>
+                  </div>
+                </button>
+              </div>
+
+              {/* Font Size Sliders */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="p-4 rounded-lg border border-border bg-slate-50 dark:bg-slate-800/30 space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium">আরবি ফন্ট সাইজ ডিফল্ট</span>
+                    <span className="font-medium text-foreground">আরবি ফন্ট সাইজ ডিফল্ট</span>
                     <span className="font-mono font-bold text-[#2271b1]">{prefs.arabicFontSize}px</span>
                   </div>
                   <Slider
@@ -796,11 +1015,16 @@ export function WordPressSettingsAdmin({
                     step={1}
                     onValueChange={(val) => updatePref("arabicFontSize", val[0])}
                   />
+                  <div className="text-center pt-2">
+                    <p className="arabic text-foreground font-normal leading-relaxed" style={{ fontSize: `${prefs.arabicFontSize}px` }}>
+                      بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                    </p>
+                  </div>
                 </div>
 
                 <div className="p-4 rounded-lg border border-border bg-slate-50 dark:bg-slate-800/30 space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium">অনুবাদ ফন্ট সাইজ ডিফল্ট</span>
+                    <span className="font-medium text-foreground">অনুবাদ ফন্ট সাইজ ডিফল্ট</span>
                     <span className="font-mono font-bold text-[#2271b1]">{prefs.translationFontSize}px</span>
                   </div>
                   <Slider
@@ -810,6 +1034,11 @@ export function WordPressSettingsAdmin({
                     step={1}
                     onValueChange={(val) => updatePref("translationFontSize", val[0])}
                   />
+                  <div className="text-center pt-2">
+                    <p className="text-muted-foreground leading-relaxed" style={{ fontSize: `${prefs.translationFontSize}px` }}>
+                      পরম করুণাময় অতি দয়ালু আল্লাহর নামে
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>

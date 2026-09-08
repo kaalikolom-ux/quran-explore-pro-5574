@@ -101,9 +101,9 @@ export const DEFAULT_PUBLIC_PERMISSIONS: PublicDisplayPermissions = {
   showAudioPlayback: true,
 };
 
-const STORAGE_KEY = "quran_explorer_unified_prefs_v1";
-const PUBLIC_PERMS_STORAGE_KEY = "quran_explorer_public_display_permissions_v1";
-const SURAH_AUDIO_PERMS_STORAGE_KEY = "quran_explorer_surah_audio_permissions_v1";
+export const STORAGE_KEY = "quran_explorer_unified_prefs_v1";
+export const PUBLIC_PERMS_STORAGE_KEY = "quran_explorer_public_display_permissions_v1";
+export const SURAH_AUDIO_PERMS_STORAGE_KEY = "quran_explorer_surah_audio_permissions_v1";
 
 export type SurahAudioPermissions = Record<number, boolean>;
 
@@ -127,7 +127,7 @@ export const DEFAULT_TRANSLATION_AUDIO_PERMISSIONS: TranslationAudioPermissions 
   arabic: true,
 };
 
-const TRANSLATION_AUDIO_PERMS_STORAGE_KEY = "quran_explorer_translation_audio_permissions_v1";
+export const TRANSLATION_AUDIO_PERMS_STORAGE_KEY = "quran_explorer_translation_audio_permissions_v1";
 
 export const TRACK_TO_LAYER_MAP: Record<TranslationAudioTrack | "arabic", keyof PublicDisplayPermissions> = {
   conventional_bn: "showConventionalBn",
