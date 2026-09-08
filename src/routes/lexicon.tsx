@@ -550,24 +550,26 @@ function QuranLexiconPage() {
           <div className="absolute -right-20 top-1/3 h-[250px] w-[250px] rounded-full bg-[#0284c7]/15 blur-[100px]" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-5xl px-4 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/40 px-3 py-0.5 text-[11px] font-semibold tracking-wide text-white/90 backdrop-blur-md mb-2.5 shadow-xs">
-            <BookA className="size-3.5 text-[#60a5fa]" />
-            {lang === "bn" ? "শব্দে শব্দে কুরআনিক অভিধান, উচ্চারণ ও বিজ্ঞান" : "Quranic Lexicon & Scientific Research"}
-          </span>
+        <div className={`relative z-10 mx-auto px-4 text-center transition-all duration-300 ${isGlossaryExpanded ? "max-w-7xl xl:max-w-[1450px]" : "max-w-5xl"}`}>
+          <div className="max-w-3xl mx-auto">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/40 px-3 py-0.5 text-[11px] font-semibold tracking-wide text-white/90 backdrop-blur-md mb-2.5 shadow-xs">
+              <BookA className="size-3.5 text-[#60a5fa]" />
+              {lang === "bn" ? "শব্দে শব্দে কুরআনিক অভিধান, উচ্চারণ ও বিজ্ঞান" : "Quranic Lexicon & Scientific Research"}
+            </span>
 
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-white leading-snug">
-            {lang === "bn" ? "কুরআনিক আরবি শব্দকোষ ও বিজ্ঞানভিত্তিক অর্থ" : "Quranic Arabic Lexicon & Scientific Notes"}
-          </h1>
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-white leading-snug">
+              {lang === "bn" ? "কুরআনিক আরবি শব্দকোষ ও বিজ্ঞানভিত্তিক অর্থ" : "Quranic Arabic Lexicon & Scientific Notes"}
+            </h1>
 
-          <p className="mt-2 max-w-2xl mx-auto text-xs sm:text-sm text-white/75 leading-relaxed font-normal">
-            {lang === "bn"
-              ? "পবিত্র কুরআনের ১,৬৪২টি মূল ধাতু (Roots) ও শব্দের সহজ বাংলা উচ্চারণ, অর্থ এবং আধুনিক বিজ্ঞানভিত্তিক গবেষণামূলক ব্যাখ্যা।"
-              : "Explore 1,642 Quranic roots with Bengali phonetics, meanings, grammar, and modern scientific contextual research."}
-          </p>
+            <p className="mt-2 text-xs sm:text-sm text-white/75 leading-relaxed font-normal">
+              {lang === "bn"
+                ? "পবিত্র কুরআনের ১,৬৪২টি মূল ধাতু (Roots) ও শব্দের সহজ বাংলা উচ্চারণ, অর্থ এবং আধুনিক বিজ্ঞানভিত্তিক গবেষণামূলক ব্যাখ্যা।"
+                : "Explore 1,642 Quranic roots with Bengali phonetics, meanings, grammar, and modern scientific contextual research."}
+            </p>
+          </div>
 
           {/* পবিত্র কুরআনের বৈজ্ঞানিক পরিভাষা অভিধান — ফিচারড পোস্ট কার্ড ও ড্রপডাউন স্ক্রোলিং ভিউ */}
-          <div className="mt-4 sm:mt-5 max-w-4xl mx-auto text-left">
+          <div className={`mt-4 sm:mt-5 mx-auto text-left transition-all duration-300 ${isGlossaryExpanded ? "w-full max-w-7xl xl:max-w-[1450px]" : "max-w-4xl sm:max-w-5xl"}`}>
             {/* ১. পোস্ট হেডার কার্ড (ক্লিকযোগ্য হেডিং পোস্ট কার্ড) */}
             <div
               onClick={handleToggleGlossary}
@@ -649,7 +651,18 @@ function QuranLexiconPage() {
 
             {/* ২. এক্সপ্যান্ডেড পোস্ট কন্টেন্ট (নিচের দিকে scrolling খুলে যাবে) */}
             {isGlossaryExpanded && (
-              <div className="mt-4 rounded-3xl border border-emerald-500/40 bg-card text-card-foreground shadow-2xl p-4 sm:p-7 backdrop-blur-xl transition-all animate-in fade-in-50 slide-in-from-top-4 duration-300">
+              <div className="mt-4 rounded-3xl border border-emerald-500/40 bg-card text-card-foreground shadow-2xl p-4 sm:p-6 lg:p-7 backdrop-blur-xl transition-all animate-in fade-in-50 slide-in-from-top-4 duration-300">
+                <style>{`
+                  @media (min-width: 1024px) {
+                    #article-content-root #master-glossary-table {
+                      table-layout: fixed !important;
+                      width: 100% !important;
+                    }
+                    #article-content-root .glossary-slim-scroll {
+                      overflow-x: hidden !important;
+                    }
+                  }
+                `}</style>
                 {/* টপ কন্ট্রোল টুলবার */}
                 <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-border/70">
                   <div className="flex items-center gap-2">

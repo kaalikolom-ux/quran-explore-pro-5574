@@ -614,9 +614,23 @@ function SingleArticlePage() {
     : null;
 
   const tagsList: string[] = Array.isArray(article.tags) ? article.tags : [];
+  const isWideArticle = article.slug === "quranic-scientific-glossary-master-lexicon" || article.id === "c7b5a1f2-4e89-4b21-9a3d-8e5f2a1b9c34";
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+    <article className={`mx-auto px-4 py-10 sm:py-14 transition-all duration-300 ${isWideArticle ? "max-w-7xl xl:max-w-[1450px]" : "max-w-3xl"}`}>
+      {isWideArticle && (
+        <style>{`
+          @media (min-width: 1024px) {
+            #article-content-root #master-glossary-table {
+              table-layout: fixed !important;
+              width: 100% !important;
+            }
+            #article-content-root .glossary-slim-scroll {
+              overflow-x: hidden !important;
+            }
+          }
+        `}</style>
+      )}
       {/* অ্যাডমিন কন্ট্রোল বার (শুধুমাত্র অ্যাডমিনদের জন্য দৃশ্যমান) */}
       {isAdmin && (
         <div className="relative z-30 mb-6 rounded-2xl border border-primary/30 bg-primary/5 p-3 sm:p-4 backdrop-blur-md shadow-sm transition-all">
