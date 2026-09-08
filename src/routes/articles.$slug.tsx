@@ -367,31 +367,59 @@ function SingleArticlePage() {
     },
   });
 
-  // ইন-আর্টিকেল ইন্টারঅ্যাক্টিভ উইজেট হ্যান্ডলার (Rules of Hooks মেনে টপ লেভেলে রাখা)
+  // ইন-আর্টিকেল ইন্টারঅ্যাক্টিভ উইজেট হ্যান্ডলার (ক্যাপচার ফেজ গ্লোবাল ডেলিগেশন)
   useEffect(() => {
-    const root = document.getElementById("article-content-root");
-    if (!root) return;
+    if (typeof window === "undefined") return;
 
-    const filterContainer = root.querySelector("#glossary-filter-container");
-    if (!filterContainer) return;
+    (window as any).__executeGlossaryFilter = (btn: HTMLButtonElement, cat: string) => {
+      const root = document.getElementById("article-content-root") || document;
+      const buttons = root.querySelectorAll<HTMLButtonElement>(".glossary-cat-btn, .cat-btn");
+      const searchInput = root.querySelector<HTMLInputElement>("#glossary-search-input");
+      const countEl = root.querySelector<HTMLElement>("#visible-term-count");
+      const rows = root.querySelectorAll<HTMLTableRowElement>(".glossary-row");
 
-    const searchInput = root.querySelector("#glossary-search-input") as HTMLInputElement | null;
-    const countEl = root.querySelector("#visible-term-count");
-    const catButtons = root.querySelectorAll<HTMLButtonElement>(".glossary-cat-btn, .cat-btn");
-    const rows = root.querySelectorAll<HTMLTableRowElement>(".glossary-row");
-    let currentCat = "all";
+      const targetCat = cat || btn?.getAttribute("data-cat") || "all";
 
-    function updateTable() {
+      buttons.forEach((b) => {
+        const bCat = b.getAttribute("data-cat") || "all";
+        if (bCat === targetCat) {
+          b.classList.add("active");
+          b.setAttribute("aria-pressed", "true");
+          b.style.setProperty("background", "linear-gradient(135deg, #065f46 0%, #059669 100%)", "important");
+          b.style.setProperty("color", "#ffffff", "important");
+          b.style.setProperty("border-color", "#047857", "important");
+          b.style.setProperty("box-shadow", "0 3px 8px rgba(5, 150, 105, 0.35)", "important");
+          const badge = b.querySelector<HTMLElement>(".badge-count");
+          if (badge) {
+            badge.style.setProperty("background-color", "rgba(255, 255, 255, 0.25)", "important");
+            badge.style.setProperty("color", "#ffffff", "important");
+          }
+        } else {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+          b.style.removeProperty("background");
+          b.style.removeProperty("color");
+          b.style.removeProperty("border-color");
+          b.style.removeProperty("box-shadow");
+          const badge = b.querySelector<HTMLElement>(".badge-count");
+          if (badge) {
+            badge.style.removeProperty("background-color");
+            badge.style.removeProperty("color");
+          }
+        }
+      });
+
       const query = (searchInput?.value || "").trim().toLowerCase();
       let visibleCount = 0;
 
-      rows.forEach((row) => {
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
         const rowCat = row.getAttribute("data-category");
-        const catMatches = currentCat === "all" || rowCat === currentCat;
+        const catMatches = targetCat === "all" || rowCat === targetCat;
 
         if (!catMatches) {
           row.style.display = "none";
-          return;
+          continue;
         }
 
         if (!query) {
@@ -399,53 +427,84 @@ function SingleArticlePage() {
           visibleCount++;
         } else {
           const text = (row.textContent || "").toLowerCase();
-          if (text.includes(query)) {
+          if (text.indexOf(query) !== -1) {
             row.style.display = "";
             visibleCount++;
           } else {
             row.style.display = "none";
           }
         }
-      });
+      }
 
       if (countEl) {
         countEl.textContent = visibleCount.toLocaleString("bn-BD");
       }
-    }
+    };
 
-    function handleCatClick(e: MouseEvent) {
-      const target = e.target as HTMLElement | null;
-      const btn = target?.closest(".glossary-cat-btn, .cat-btn") as HTMLButtonElement | null;
-      if (!btn) return;
-      e.preventDefault();
+    (window as any).__executeGlossarySearch = (queryStr: string) => {
+      const root = document.getElementById("article-content-root") || document;
+      const activeBtn = root.querySelector<HTMLButtonElement>(".glossary-cat-btn.active, .cat-btn.active");
+      const targetCat = activeBtn?.getAttribute("data-cat") || "all";
+      const rows = root.querySelectorAll<HTMLTableRowElement>(".glossary-row");
+      const countEl = root.querySelector<HTMLElement>("#visible-term-count");
 
-      catButtons.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-pressed", "false");
-      });
+      const q = (queryStr || "").trim().toLowerCase();
+      let visibleCount = 0;
 
-      btn.classList.add("active");
-      btn.setAttribute("aria-pressed", "true");
-      currentCat = btn.getAttribute("data-cat") || "all";
-      updateTable();
-    }
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const rowCat = row.getAttribute("data-category");
+        const catMatches = targetCat === "all" || rowCat === targetCat;
 
-    function handleSearchInput() {
-      updateTable();
-    }
+        if (!catMatches) {
+          row.style.display = "none";
+          continue;
+        }
 
-    filterContainer.addEventListener("click", handleCatClick);
-    if (searchInput) {
-      searchInput.addEventListener("input", handleSearchInput);
-    }
+        if (!q) {
+          row.style.display = "";
+          visibleCount++;
+        } else {
+          const text = (row.textContent || "").toLowerCase();
+          if (text.indexOf(q) !== -1) {
+            row.style.display = "";
+            visibleCount++;
+          } else {
+            row.style.display = "none";
+          }
+        }
+      }
 
-    return () => {
-      filterContainer.removeEventListener("click", handleCatClick);
-      if (searchInput) {
-        searchInput.removeEventListener("input", handleSearchInput);
+      if (countEl) {
+        countEl.textContent = visibleCount.toLocaleString("bn-BD");
       }
     };
-  }, [slug, article?.id, article?.content_bn]);
+
+    const onDocClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const btn = target?.closest<HTMLButtonElement>(".glossary-cat-btn, .cat-btn");
+      if (btn) {
+        e.preventDefault();
+        const cat = btn.getAttribute("data-cat") || "all";
+        (window as any).__executeGlossaryFilter(btn, cat);
+      }
+    };
+
+    const onDocInput = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.id === "glossary-search-input") {
+        (window as any).__executeGlossarySearch((target as HTMLInputElement).value);
+      }
+    };
+
+    document.addEventListener("click", onDocClick, { capture: true });
+    document.addEventListener("input", onDocInput, { capture: true });
+
+    return () => {
+      document.removeEventListener("click", onDocClick, { capture: true });
+      document.removeEventListener("input", onDocInput, { capture: true });
+    };
+  }, []);
 
   if (isLoading || accessLoading) {
     return (
@@ -815,6 +874,21 @@ function SingleArticlePage() {
       <div
         id="article-content-root"
         className="prose prose-base sm:prose-lg dark:prose-invert max-w-none leading-relaxed font-serif break-words mb-10"
+        onClick={(e) => {
+          const target = e.target as HTMLElement | null;
+          const btn = target?.closest<HTMLButtonElement>(".glossary-cat-btn, .cat-btn");
+          if (btn) {
+            e.preventDefault();
+            const cat = btn.getAttribute("data-cat") || "all";
+            (window as any).__executeGlossaryFilter?.(btn, cat);
+          }
+        }}
+        onInput={(e) => {
+          const target = e.target as HTMLElement | null;
+          if (target?.id === "glossary-search-input") {
+            (window as any).__executeGlossarySearch?.((target as HTMLInputElement).value);
+          }
+        }}
         dangerouslySetInnerHTML={{ __html: formatArticleContent(content || "") }}
       />
 
