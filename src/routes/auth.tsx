@@ -161,47 +161,65 @@ function AuthPage() {
     refreshCaptcha();
   }, [mode, refreshCaptcha]);
 
-  const redirectUrl = search.redirect || "/bookmarks";
+  const redirectUrl =
+    search.redirect &&
+    search.redirect !== "/auth" &&
+    search.redirect !== "/admin" &&
+    search.redirect !== "/bookmarks"
+      ? search.redirect
+      : "/";
 
-  async function checkAdminAndRedirect(userId: string) {
-    try {
-      const { data } = await supabase
-        .from("user_roles")
-        .select("role")
-        .eq("user_id", userId)
-        .eq("role", "admin")
-        .maybeSingle();
+  // যদি ইউজার আগেই লগইন অবস্থায় থাকে, তবে তাকে সরাসরি হোমপেজে রিডাইরেক্ট করা
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session?.user) {
+        navigate({ to: "/" });
+      }
+    });
+  }, [navigate]);
 
-      if (data) {
-        navigate({ to: "/admin" });
+  function handlePostLoginRedirect() {
+    // যদি নির্দিষ্ট কোনো আর্টিকেল বা কন্টেন্ট পেজ থেকে লগইনে এসে থাকে, তবে সেখানে ফেরত পাঠানো
+    // অন্যথায় অ্যাডমিন ও সাধারণ ভিজিটর উভয়ের জন্য হোমপেজ (/) ওপেন হবে
+    if (
+      search.redirect &&
+      search.redirect !== "/auth" &&
+      search.redirect !== "/admin" &&
+      search.redirect !== "/bookmarks"
+    ) {
+      if (search.redirect.startsWith("/")) {
+        navigate({ to: search.redirect as any });
         return;
       }
-    } catch {
-      // fallback
-    }
-
-    if (search.redirect) {
       window.location.href = search.redirect;
       return;
     }
-    navigate({ to: "/bookmarks" });
+    // অ্যাডমিন ও অন্যান্য সবার জন্য লগইনের পর হোমপেজ ওপেন হবে
+    navigate({ to: "/" });
   }
 
   async function handleOAuthLogin(provider: "google" | "apple") {
     try {
       setOauthBusy(provider);
-      const targetRedirect = search.redirect
-        ? `${window.location.origin}${search.redirect.startsWith('/') ? search.redirect : `/${search.redirect}`}`
-        : `${window.location.origin}/bookmarks`;
+      const targetRedirect =
+        search.redirect &&
+        search.redirect !== "/auth" &&
+        search.redirect !== "/admin" &&
+        search.redirect !== "/bookmarks"
+          ? `${window.location.origin}${search.redirect.startsWith("/") ? search.redirect : `/${search.redirect}`}`
+          : `${window.location.origin}/`;
 
       const { error } = await supabase.auth.signInWithOAuth({
         provider,
         options: {
           redirectTo: targetRedirect,
-          queryParams: provider === "google" ? {
-            access_type: "offline",
-            prompt: "consent",
-          } : undefined,
+          queryParams:
+            provider === "google"
+              ? {
+                  access_type: "offline",
+                  prompt: "consent",
+                }
+              : undefined,
         },
       });
 
@@ -246,11 +264,8 @@ function AuthPage() {
       if (mode === "in") {
         const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
         if (error) throw error;
-        if (data.user) {
-          await checkAdminAndRedirect(data.user.id);
-        } else {
-          navigate({ to: redirectUrl as any });
-        }
+        toast.success(lang === "bn" ? "লগইন সফল হয়েছে" : "Signed in successfully");
+        handlePostLoginRedirect();
       } else {
         const { data, error } = await supabase.auth.signUp({
           ...parsed.data,
@@ -258,7 +273,8 @@ function AuthPage() {
         });
         if (error) throw error;
         if (data.session && data.user) {
-          await checkAdminAndRedirect(data.user.id);
+          toast.success(lang === "bn" ? "অ্যাকাউন্ট তৈরি ও লগইন সফল হয়েছে" : "Account created and signed in successfully");
+          handlePostLoginRedirect();
         } else {
           setSent(true);
         }
