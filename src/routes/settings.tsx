@@ -9,6 +9,9 @@ import {
   Database,
   Sun,
   Moon,
+  Check,
+  Download,
+  Eye,
 } from "lucide-react";
 import { toast } from "sonner";
 
