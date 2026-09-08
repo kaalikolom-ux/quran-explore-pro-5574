@@ -24,6 +24,7 @@ import {
   User,
   Sun,
   Moon,
+  Smartphone,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -1265,6 +1266,96 @@ export function WordPressSettingsAdmin({
                     </>
                   )}
                 </Button>
+              </div>
+            </div>
+
+            {/* Card 3: Android App & Google Play Store Publishing Kit */}
+            <div className="p-4 sm:p-5 rounded-xl border border-emerald-500/30 bg-gradient-to-br from-emerald-50/40 via-card to-card dark:from-emerald-950/20 dark:via-[#1e1e1e] dark:to-[#1e1e1e] space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="size-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                    <Smartphone className="size-4" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="text-sm font-bold text-foreground">
+                        অ্যান্ড্রয়েড অ্যাপ ও গুগল প্লে স্টোর পাবলিশিং প্যাকেজ (v3.0.1)
+                      </h3>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                        Play Console Ready
+                      </span>
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      গুগল প্লে কনসোলে রিলিজের জন্য অফিসিয়াল .aab ফাইল, 1024x500 ব্যানার, 512px আইকন এবং সরাসরি ইনস্টলেশন .apk ফাইল।
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  href="/download"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs text-[#2271b1] hover:underline font-medium shrink-0 self-start sm:self-auto"
+                >
+                  <span>পাবলিক ডাউনলোড পেজ</span>
+                  <ExternalLink className="size-3" />
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {/* 1. Direct APK */}
+                <div className="p-3 rounded-lg border border-border/80 bg-card flex flex-col justify-between space-y-2">
+                  <div>
+                    <span className="text-xs font-bold text-foreground block">
+                      অফিসিয়াল APK (v3.0.1)
+                    </span>
+                    <span className="text-[11px] text-muted-foreground">
+                      সরাসরি ডিভাইসে ইনস্টলযোগ্য সাইজ ~৯৯ KB
+                    </span>
+                  </div>
+                  <Button asChild size="sm" variant="outline" className="h-7 text-xs border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10">
+                    <a href="/quran.apk" download="quran-v3.0.1.apk">
+                      <Download className="size-3 mr-1.5" />
+                      APK ডাউনলোড
+                    </a>
+                  </Button>
+                </div>
+
+                {/* 2. Play Store AAB */}
+                <div className="p-3 rounded-lg border border-border/80 bg-card flex flex-col justify-between space-y-2">
+                  <div>
+                    <span className="text-xs font-bold text-foreground block">
+                      Android App Bundle (.aab)
+                    </span>
+                    <span className="text-[11px] text-muted-foreground">
+                      গুগল প্লে কনসোলে আপলোডের ফাইল (~৮৮ KB)
+                    </span>
+                  </div>
+                  <Button asChild size="sm" className="h-7 text-xs bg-emerald-600 hover:bg-emerald-500 text-white">
+                    <a href="/quran.aab" download="quran-v3.0.1.aab">
+                      <Download className="size-3 mr-1.5" />
+                      AAB বান্ডেল ডাউনলোড
+                    </a>
+                  </Button>
+                </div>
+
+                {/* 3. Full Package ZIP */}
+                <div className="p-3 rounded-lg border border-border/80 bg-card flex flex-col justify-between space-y-2">
+                  <div>
+                    <span className="text-xs font-bold text-foreground block">
+                      সম্পূর্ণ পাবলিশিং কিট (.zip)
+                    </span>
+                    <span className="text-[11px] text-muted-foreground">
+                      AAB + ব্যানার + আইকন + লিস্টিং টেক্সট
+                    </span>
+                  </div>
+                  <Button asChild size="sm" variant="outline" className="h-7 text-xs border-blue-500/40 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10">
+                    <a href="/quran-playstore-package.zip" download="quran-playstore-package.zip">
+                      <Download className="size-3 mr-1.5" />
+                      সম্পূর্ণ কিট (.zip)
+                    </a>
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
