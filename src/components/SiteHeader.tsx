@@ -20,7 +20,8 @@ import {
   Sparkles,
   LogIn,
   LogOut,
-  LayoutGrid
+  LayoutGrid,
+  Compass
 } from "lucide-react";
 import { usePrefs, type ThemeMode } from "@/lib/prefs";
 import { useIsAdmin } from "@/lib/auth";
@@ -148,6 +149,7 @@ export function SiteHeader() {
       ? { to: "/admin", label: lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard", icon: LayoutGrid }
       : { to: "/settings", label: lang === "bn" ? "সেটিংস" : "Settings", icon: Settings },
     { to: "/about", label: lang === "bn" ? "পরিচিতি" : "About", icon: Info },
+    { to: "/readme", label: lang === "bn" ? "অন্বেষা" : "Readme", icon: Compass },
     { to: "/contact", label: lang === "bn" ? "যোগাযোগ" : "Contact", icon: Mail },
   ];
 

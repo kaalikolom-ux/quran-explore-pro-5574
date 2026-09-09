@@ -892,15 +892,13 @@ function AdminPage() {
                 >
                   আমাদের সম্পর্কে (About)
                 </Link>
-                <a
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  to="/readme"
                   className="block px-3 py-1.5 hover:bg-[#2271b1] hover:text-white transition-colors"
                   onClick={() => setWpMenuDropdown(false)}
                 >
-                  ডকুমেন্টেশন (Documentation)
-                </a>
+                  অন্বেষা ও বিবরণী (Readme)
+                </Link>
                 <Link
                   to="/contact"
                   className="block px-3 py-1.5 hover:bg-[#2271b1] hover:text-white transition-colors"

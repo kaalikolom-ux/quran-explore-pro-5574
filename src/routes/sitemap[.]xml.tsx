@@ -9,7 +9,15 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const urls: string[] = [`${BASE_URL}/`, `${BASE_URL}/articles`];
+        const urls: string[] = [
+          `${BASE_URL}/`,
+          `${BASE_URL}/about`,
+          `${BASE_URL}/readme`,
+          `${BASE_URL}/lexicon`,
+          `${BASE_URL}/articles`,
+          `${BASE_URL}/authors`,
+          `${BASE_URL}/contact`,
+        ];
 
         for (let i = 1; i <= 114; i += 1) urls.push(`${BASE_URL}/surah/${i}`);
 

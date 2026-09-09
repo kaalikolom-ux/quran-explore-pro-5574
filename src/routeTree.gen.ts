@@ -17,7 +17,9 @@ import { Route as BookmarksRouteImport } from './routes/bookmarks'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DownloadRouteImport } from './routes/download'
 import { Route as LexiconRouteImport } from './routes/lexicon'
+import { Route as OnneshaRouteImport } from './routes/onnesha'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ReadmeRouteImport } from './routes/readme'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -73,9 +75,19 @@ const LexiconRoute = LexiconRouteImport.update({
   path: '/lexicon',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OnneshaRoute = OnneshaRouteImport.update({
+  id: '/onnesha',
+  path: '/onnesha',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReadmeRoute = ReadmeRouteImport.update({
+  id: '/readme',
+  path: '/readme',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -159,7 +171,9 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/download': typeof DownloadRoute
   '/lexicon': typeof LexiconRoute
+  '/onnesha': typeof OnneshaRoute
   '/privacy': typeof PrivacyRoute
+  '/readme': typeof ReadmeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -184,7 +198,9 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/download': typeof DownloadRoute
   '/lexicon': typeof LexiconRoute
+  '/onnesha': typeof OnneshaRoute
   '/privacy': typeof PrivacyRoute
+  '/readme': typeof ReadmeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -210,7 +226,9 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/download': typeof DownloadRoute
   '/lexicon': typeof LexiconRoute
+  '/onnesha': typeof OnneshaRoute
   '/privacy': typeof PrivacyRoute
+  '/readme': typeof ReadmeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -237,7 +255,9 @@ export interface FileRouteTypes {
     | '/contact'
     | '/download'
     | '/lexicon'
+    | '/onnesha'
     | '/privacy'
+    | '/readme'
     | '/reset-password'
     | '/settings'
     | '/sitemap.xml'
@@ -262,7 +282,9 @@ export interface FileRouteTypes {
     | '/contact'
     | '/download'
     | '/lexicon'
+    | '/onnesha'
     | '/privacy'
+    | '/readme'
     | '/reset-password'
     | '/settings'
     | '/sitemap.xml'
@@ -287,7 +309,9 @@ export interface FileRouteTypes {
     | '/contact'
     | '/download'
     | '/lexicon'
+    | '/onnesha'
     | '/privacy'
+    | '/readme'
     | '/reset-password'
     | '/settings'
     | '/sitemap.xml'
@@ -313,7 +337,9 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DownloadRoute: typeof DownloadRoute
   LexiconRoute: typeof LexiconRoute
+  OnneshaRoute: typeof OnneshaRoute
   PrivacyRoute: typeof PrivacyRoute
+  ReadmeRoute: typeof ReadmeRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -388,11 +414,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LexiconRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/onnesha': {
+      id: '/onnesha'
+      path: '/onnesha'
+      fullPath: '/onnesha'
+      preLoaderRoute: typeof OnneshaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/readme': {
+      id: '/readme'
+      path: '/readme'
+      fullPath: '/readme'
+      preLoaderRoute: typeof ReadmeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -505,7 +545,9 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DownloadRoute: DownloadRoute,
   LexiconRoute: LexiconRoute,
+  OnneshaRoute: OnneshaRoute,
   PrivacyRoute: PrivacyRoute,
+  ReadmeRoute: ReadmeRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

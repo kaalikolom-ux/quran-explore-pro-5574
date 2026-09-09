@@ -132,6 +132,9 @@ export function SiteFooter() {
             <Link to="/about" className={footerLinkClass}>
               {lang === "en" ? "About Us" : "আমাদের সম্পর্কে"}
             </Link>
+            <Link to="/readme" className={footerLinkClass}>
+              {lang === "en" ? "Readme / Explore" : "অন্বেষা (Readme)"}
+            </Link>
             <Link to="/surah/$id" params={{ id: "1" }} className={footerLinkClass}>
               {t("readQuran")}
             </Link>
