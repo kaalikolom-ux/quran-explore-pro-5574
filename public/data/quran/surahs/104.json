@@ -61,21 +61,21 @@
       "translation_en": "Woe to every scorner and mocker",
       "conventional_en": "Woe to every scorner and mocker",
       "meta_bn": "টক্সিক নয়েজ ইনজেকশন ও ক্যারেক্টার অ্যাসাসিনেশন",
-      "modern_translation_bn": "তীব্র সিস্টেমিক বিপর্যয়, ব্ল্যাকআউট ও চিরন্তন ধ্বংস (وَيْلٌ) নির্ধারিত রয়েছে প্রতিটি সেই করাপ্টেড নোড বা ইউজারের জন্য—যা নেটওয়ার্ক গ্রিডে অন্য নোডের বিরুদ্ধে কন্টিনিউয়াসলি ছদ্মবেশী কুৎসা, টক্সিক নয়েজ ও চরিত্র হননের ক্ষতিকর সিগন্যাল (لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ) ইনজেক্ট করে;",
-      "lexicon_modern_notes": "وَيْلٌۭ لِّكُلِّ هُمَزَةٍۢ لُّمَزَةٍ — হিউম্যান ওওএসে সাইবার-বুলিং ও ব্যাকবাইটিং ম্যালওয়্যার: পেছনে পরনিন্দা ও সামনাসামনি তাচ্ছিল্যকারী ব্যক্তির সিস্টেমের চরম ধ্বংস।",
-      "modern_translation_en": "Severe systemic crash, blackout, and perpetual ruin (Waylun) are decreed for every corrupted node or user that persistently injects covert slander, toxic noise, and character-assassination signals (Likulli humazatin lumazah) against other nodes in the network grid;",
+      "modern_translation_bn": "চরম ধ্বংস ও দুর্ভোগ এমন প্রত্যেক ব্যক্তির জন্য, যে সম্মুখে গীবত-নিন্দা করে এবং পশ্চাতে কুৎসা রটনা করে চরিত্রহনন করে (ওয়াইলুল লি-কুল্লি হুমাযাতিল লুমাযাহ - waylul li-kulli humazatil lumazah),",
+      "lexicon_modern_notes": "Root ه-م-ز (h-m-z): direct verbal defamation; ل-م-ز (l-m-z): insidious indirect mocking and character assassination.",
+      "modern_translation_en": "Woe to every habitual slanderer who maliciously defames in person and backbites behind backs (waylul li-kulli humazatil lumazah),",
       "conventional_bn": "দুর্ভোগ এমন প্রত্যেক ব্যক্তির জন্য যে (সামনাসামনি) মানুষের নিন্দা করে আর (অসাক্ষাতে) দুর্নাম করে,",
       "meta_en": "Toxic Noise Injection & Character Assassination",
       "metadata": {
         "theme": "Toxic Noise Injection & Character Assassination",
-        "lexicon_modern_notes": "وَيْلٌۭ لِّكُلِّ هُمَزَةٍۢ لُّمَزَةٍ — হিউম্যান ওওএসে সাইবার-বুলিং ও ব্যাকবাইটিং ম্যালওয়্যার: পেছনে পরনিন্দা ও সামনাসামনি তাচ্ছিল্যকারী ব্যক্তির সিস্টেমের চরম ধ্বংস।",
-        "consistency_4_82": "৪:৮২ লজিক্যাল কনসিস্টেন্সি ও শব্দমূলের সার্বজনীন ফিল্টারে সম্পূর্ণ সামঞ্জস্যপূর্ণ।",
-        "core_meaning_bn": "চরম ধ্বংস ও অপমান প্রতিটি কূটভাষী, পরনিন্দুক ও মানুষের মানহানি প্রদর্শনকারীর জন্য,",
-        "core_meaning_en": "Woe and systemic ruin unto every malicious slanderer, defamer, and backbiter,",
+        "lexicon_modern_notes": "Root ه-م-ز (h-m-z): direct verbal defamation; ل-م-ز (l-m-z): insidious indirect mocking and character assassination.",
+        "consistency_4_82": true,
+        "core_meaning_bn": "দুর্ভোগ এমন প্রত্যেকের জন্য যে পেছনে নিন্দা করে ও সামনে কটাক্ষ করে,",
+        "core_meaning_en": "Woe to every scorner and mocker,",
         "meta_en": "Toxic Noise Injection & Character Assassination"
       },
-      "core_meaning_bn": "চরম ধ্বংস ও অপমান প্রতিটি কূটভাষী, পরনিন্দুক ও মানুষের মানহানি প্রদর্শনকারীর জন্য,",
-      "core_meaning_en": "Woe and systemic ruin unto every malicious slanderer, defamer, and backbiter,"
+      "core_meaning_bn": "দুর্ভোগ এমন প্রত্যেকের জন্য যে পেছনে নিন্দা করে ও সামনে কটাক্ষ করে,",
+      "core_meaning_en": "Woe to every scorner and mocker,"
     },
     {
       "surah": 104,
@@ -137,21 +137,21 @@
       "translation_en": "Who collects wealth and [continuously] counts it.",
       "conventional_en": "Who collects wealth and [continuously] counts it.",
       "meta_bn": "রিসোর্স লক ও ক্যাপিটাল স্ট্যাগনেশন",
-      "modern_translation_bn": "যে সমাজকে সচল রাখার মূল চালিকাশক্তি বা সম্পদকে কেবল নিজের স্বার্থে কুক্ষিগত ও স্তূপীকৃত (جَمَعَ مَالًا) করেছে, অতঃপর সিস্টেমের বৃহত্তর কল্যাণে তা সচল না রেখে একটি ক্লোজড লুপে বারবার গণনা ও লক (وَعَدَّدَهُ) করে রেখেছে;",
-      "lexicon_modern_notes": "ٱلَّذِى جَمَعَ مَالًۭا وَعَدَّدَهُۥ — ক্যাপিটাল হোর্ডিং ও প্যারাসাইটিক ওয়েলথ সিন্ড্রোম: সম্পদকে স্থবির করে রেখে বারবার গণনার মাধ্যমে তৈরি হওয়া মেগালোম্যানিয়া।",
-      "modern_translation_en": "Who hoards the vital resources and driving capital of society solely for selfish accumulation (Jama'a maalan), and instead of circulating them for systemic wellbeing, repeatedly counts and locks them in a closed recursive loop (Wa 'addadah);",
+      "modern_translation_bn": "যে ব্যক্তি অন্ধের মতো কেবল ধন-সম্পদ পুঞ্জীভূত করে এবং তা বারবার গণনা করে অহংকারে মত্ত থাকে (আল্লাযী জামা‘আ মা-লাওঁ ওয়া-‘আদ্দাদাহ - alladhī jama‘a mālaw wa-‘addadah),",
+      "lexicon_modern_notes": "Root ج-م-ع (j-m-'): hoarding capital; ع-د-د ('-d-d): repetitive counting, measuring human worth purely by numeric capital.",
+      "modern_translation_en": "Who continuously amasses wealth and obsessively tallies it in narcissistic hoarding (alladhī jama‘a mālaw wa-‘addadah),",
       "conventional_bn": "যে ধন-সম্পদ জমা করে আর বার বার গণনা করে,",
       "meta_en": "Resource Lock & Capital Stagnation",
       "metadata": {
         "theme": "Resource Lock & Capital Stagnation",
-        "lexicon_modern_notes": "ٱلَّذِى جَمَعَ مَالًۭا وَعَدَّدَهُۥ — ক্যাপিটাল হোর্ডিং ও প্যারাসাইটিক ওয়েলথ সিন্ড্রোম: সম্পদকে স্থবির করে রেখে বারবার গণনার মাধ্যমে তৈরি হওয়া মেগালোম্যানিয়া।",
-        "consistency_4_82": "৪:৮২ লজিক্যাল কনসিস্টেন্সি ও শব্দমূলের সার্বজনীন ফিল্টারে সম্পূর্ণ সামঞ্জস্যপূর্ণ।",
-        "core_meaning_bn": "যে ব্যক্তি কেবল সম্পদ পুঞ্জীভূত করে এবং তা বারবার গণনা করে অহংকার বোধ করে;",
-        "core_meaning_en": "Who obsessively accumulates wealth and counts it in self-delusion;",
+        "lexicon_modern_notes": "Root ج-م-ع (j-m-'): hoarding capital; ع-د-د ('-d-d): repetitive counting, measuring human worth purely by numeric capital.",
+        "consistency_4_82": true,
+        "core_meaning_bn": "যে সম্পদ পুঞ্জীভূত করে ও তা বারবার গণনা করে,",
+        "core_meaning_en": "Who collects wealth and [continuously] counts it.",
         "meta_en": "Resource Lock & Capital Stagnation"
       },
-      "core_meaning_bn": "যে ব্যক্তি কেবল সম্পদ পুঞ্জীভূত করে এবং তা বারবার গণনা করে অহংকার বোধ করে;",
-      "core_meaning_en": "Who obsessively accumulates wealth and counts it in self-delusion;"
+      "core_meaning_bn": "যে সম্পদ পুঞ্জীভূত করে ও তা বারবার গণনা করে,",
+      "core_meaning_en": "Who collects wealth and [continuously] counts it."
     },
     {
       "surah": 104,
@@ -213,21 +213,21 @@
       "translation_en": "He thinks that his wealth will make him immortal.",
       "conventional_en": "He thinks that his wealth will make him immortal.",
       "meta_bn": "কাল-স্থায়িত্বের বিভ্রম বা কগনিটিভ ইলিউশন",
-      "modern_translation_bn": "সে তার ওওএসে (OOS) এক গভীর মনস্তাত্ত্বিক বিভ্রম বা ভুল হিসাব (يَحْسَبُ) রান করে রেখেছে যে—তার এই পুঞ্জীভূত মেটেরিয়াল রিসোর্স ও শর্ট-টার্ম ডাটা তাকে এই ডাইমেনশনে চিরস্থায়ী বা অমর (أَخْلَدَهُ) করে রাখবে!",
-      "lexicon_modern_notes": "يَحْسَبُ أَنَّ مَالَهُۥٓ أَخْلَدَهُۥ — ইমমরটালিটি ইলুশন ও ফলস সিকিউরিটি: জড় সম্পদ মানুষকে চিরঞ্জীব বা অমর করে রাখবে এই অন্ধ মনস্তাত্ত্বিক ভ্রান্তি।",
-      "modern_translation_en": "Running a profound psychological delusion and miscalculation in its internal OS (Yahsabu) that its accumulated material resources and transient data packets will make it immortal and perpetual (Akhladah) in this dimension!",
+      "modern_translation_bn": "সে আত্মপ্রবঞ্চনায় ধারণা করে যে, তার পুঞ্জীভূত ধন-সম্পদ তাকে পার্থিব জীবনে চিরস্থায়ী ও অমর করে রাখবে (ইয়াহসাবু আন্না মা-লাহূ আখলাদাহ - yaḥsabu anna mālahū akhladah)!",
+      "lexicon_modern_notes": "Root خ-ل-د (kh-l-d): illusion of immortality through capital accumulation.",
+      "modern_translation_en": "He falsely presumes that his accumulated financial assets render him biologically immortal (yaḥsabu anna mālahū akhladah)!",
       "conventional_bn": "সে মনে করে যে, তার ধন-সম্পদ চিরকাল তার সাথে থাকবে,",
       "meta_en": "Cognitive Illusion of Temporal Permanence",
       "metadata": {
         "theme": "Cognitive Illusion of Temporal Permanence",
-        "lexicon_modern_notes": "يَحْسَبُ أَنَّ مَالَهُۥٓ أَخْلَدَهُۥ — ইমমরটালিটি ইলুশন ও ফলস সিকিউরিটি: জড় সম্পদ মানুষকে চিরঞ্জীব বা অমর করে রাখবে এই অন্ধ মনস্তাত্ত্বিক ভ্রান্তি।",
-        "consistency_4_82": "৪:৮২ লজিক্যাল কনসিস্টেন্সি ও শব্দমূলের সার্বজনীন ফিল্টারে সম্পূর্ণ সামঞ্জস্যপূর্ণ।",
-        "core_meaning_bn": "সে ভাবে তার এই পার্থিব ধনসম্পদ তাকে চিরস্থায়ী ও অমর করে রাখবে!",
-        "core_meaning_en": "Deluding himself into thinking that his riches will grant him immortality!",
+        "lexicon_modern_notes": "Root خ-ل-د (kh-l-d): illusion of immortality through capital accumulation.",
+        "consistency_4_82": true,
+        "core_meaning_bn": "সে ভাবে যে তার সম্পদ তাকে অমর করে রাখবে!",
+        "core_meaning_en": "He thinks that his wealth will make him immortal.",
         "meta_en": "Cognitive Illusion of Temporal Permanence"
       },
-      "core_meaning_bn": "সে ভাবে তার এই পার্থিব ধনসম্পদ তাকে চিরস্থায়ী ও অমর করে রাখবে!",
-      "core_meaning_en": "Deluding himself into thinking that his riches will grant him immortality!"
+      "core_meaning_bn": "সে ভাবে যে তার সম্পদ তাকে অমর করে রাখবে!",
+      "core_meaning_en": "He thinks that his wealth will make him immortal."
     },
     {
       "surah": 104,
@@ -289,21 +289,21 @@
       "translation_en": "No! He will surely be thrown into the Crusher.",
       "conventional_en": "No! He will surely be thrown into the Crusher.",
       "meta_bn": "থার্মাল কোলাপ্স ও হুতামাহ প্রটোকলে রি-রাউটিং",
-      "modern_translation_bn": "কখনই নয় (কড়া প্রটোকল লক)! সে অবশ্যই তার এই করাপ্টেড ডাটাবেজ ও অস্তিত্বসহ মেইন নেটওয়ার্ক থেকে রিজেক্ট হয়ে ধামাচাপা বা নিক্ষিপ্ত (لَيُنبَذَنَّ) হবে ‘আল-হুতামাহ’ (فِي الْحُطَمَةِ) — তথা একটি পরমাণু চূর্ণ-বিচূর্ণকারী অতি-উচ্চ শক্তির থার্মোডাইনামিক পার্মানেন্ট ক্র্যাশ-জোনে;",
-      "lexicon_modern_notes": "كَلَّا ۖ لَيُنۢبَذَنَّ فِى ٱلْحُطَمَةِ — হুতামাহ বা ক্রাশিং এনার্জি ট্র্যাপ: অহংকারী নোডকে চূর্ণবিচূর্ণকারী চরম অগ্নিচুল্লিতে নিক্ষেপ।",
-      "modern_translation_en": "By no means (strict protocol lock)! Such an entity, along with its corrupted database and entire existence, will be rejected and cast (Layumbadhanna) into 'Al-Hutamah' (Fil-hutamah)—an ultra-high-energy thermodynamic crash zone that shatters atomic structures to pieces;",
+      "modern_translation_bn": "কখনোই নয়! তাকে অবশ্যই চূর্ণবিচূর্ণকারী মহাপ্রজ্বলিত অগ্নিকুণ্ড ‘হুতামাহ’-তে নিক্ষেপ করা হবে (কাল্লা- লায়ুমবাযান্না ফিল-হুতামাহ - kallā la-yumbadhanna fī l-ḥuṭamah),",
+      "lexicon_modern_notes": "Root ن-ب-ذ (n-b-dh): contemptuous casting away; ح-ط-م (ḥ-ṭ-m): molecular crushing, disintegrating organic structure.",
+      "modern_translation_en": "Nay! He shall surely be violently hurled into the Crushing Disintegrator of Hutamah (kallā la-yumbadhanna fī l-ḥuṭamah),",
       "conventional_bn": "কক্ষনো না, তাকে অবশ্যই চূর্ণ-বিচূর্ণকারীর মধ্যে নিক্ষেপ করা হবে,",
       "meta_en": "Thermal Collapse & Re-Routing into the Hutamah Protocol",
       "metadata": {
         "theme": "Thermal Collapse & Re-Routing into the Hutamah Protocol",
-        "lexicon_modern_notes": "كَلَّا ۖ لَيُنۢبَذَنَّ فِى ٱلْحُطَمَةِ — হুতামাহ বা ক্রাশিং এনার্জি ট্র্যাপ: অহংকারী নোডকে চূর্ণবিচূর্ণকারী চরম অগ্নিচুল্লিতে নিক্ষেপ।",
-        "consistency_4_82": "৪:৮২ লজিক্যাল কনসিস্টেন্সি ও শব্দমূলের সার্বজনীন ফিল্টারে সম্পূর্ণ সামঞ্জস্যপূর্ণ।",
-        "core_meaning_bn": "কখনোই নয়! সে নিশ্চিতভাবেই চূর্ণবিচূর্ণকারী ধ্বংসের গহ্বরে (হুতামায়) নিক্ষিপ্ত হবে।",
-        "core_meaning_en": "Nay, but he shall surely be cast into the Crushing Chamber of torment (Al-Hutamah)!",
+        "lexicon_modern_notes": "Root ن-ب-ذ (n-b-dh): contemptuous casting away; ح-ط-م (ḥ-ṭ-m): molecular crushing, disintegrating organic structure.",
+        "consistency_4_82": true,
+        "core_meaning_bn": "কখনোই নয়! তাকে অবশ্যই চূর্ণকারী হুতামায় নিক্ষেপ করা হবে,",
+        "core_meaning_en": "No! He will surely be thrown into the Crusher.",
         "meta_en": "Thermal Collapse & Re-Routing into the Hutamah Protocol"
       },
-      "core_meaning_bn": "কখনোই নয়! সে নিশ্চিতভাবেই চূর্ণবিচূর্ণকারী ধ্বংসের গহ্বরে (হুতামায়) নিক্ষিপ্ত হবে।",
-      "core_meaning_en": "Nay, but he shall surely be cast into the Crushing Chamber of torment (Al-Hutamah)!"
+      "core_meaning_bn": "কখনোই নয়! তাকে অবশ্যই চূর্ণকারী হুতামায় নিক্ষেপ করা হবে,",
+      "core_meaning_en": "No! He will surely be thrown into the Crusher."
     },
     {
       "surah": 104,
@@ -365,21 +365,21 @@
       "translation_en": "And what can make you know what is the Crusher?",
       "conventional_en": "And what can make you know what is the Crusher?",
       "meta_bn": "হুতামাহ মেকানিজম ডিকোডিং",
-      "modern_translation_bn": "আর তোমার এই সীমিত ত্রিমাত্রিক কগনিটিভ প্রসেসর ও ডেটাবেজে (وَمَا أَدْرَاكَ) কীভাবে ডিকোড বা অনুধাবন করা সম্ভব—সেই মেগা-পার্টিক্যাল ক্র্যাশার বা ‘হুতামাহ’ (مَا الْحُطَمَةُ) প্রটোকলটির প্রকৃত তীব্রতা ও মেকানিজম কী?",
-      "lexicon_modern_notes": "وَمَآ أَدْرَىٰكَ مَا ٱلْحُطَمَةُ — সুপারহিট ক্লাউড ট্র্যাপের তীব্রতা: মানুষের ধারণাতীত উচ্চ-শক্তির কোয়ান্টাম দহন।",
-      "modern_translation_en": "And how could your limited three-dimensional cognitive processor and database decode or comprehend (Wa ma adraka) the true intensity, mechanism, and severity of the 'Hutamah' particle-crusher protocol (Mal-hutamah)?",
+      "modern_translation_bn": "এবং কিসে তোমাকে উপলব্ধি করাবে সেই চূর্ণবিচূর্ণকারী ‘হুতামাহ’ কী (ওয়া-মা- আদরা-কা মাল হুতামাহ - wa-mā adrāka ma l-ḥuṭamah)?",
+      "lexicon_modern_notes": "Cognitive prompt revealing the depth of judicial punishment.",
+      "modern_translation_en": "And what can convey to you what that Crushing Disintegrator truly is (wa-mā adrāka ma l-ḥuṭamah)?",
       "conventional_bn": "তুমি কি জান চূর্ণ-বিচূর্ণকারী কী?",
       "meta_en": "Decoding the Hutamah Mechanism",
       "metadata": {
         "theme": "Decoding the Hutamah Mechanism",
-        "lexicon_modern_notes": "وَمَآ أَدْرَىٰكَ مَا ٱلْحُطَمَةُ — সুপারহিট ক্লাউড ট্র্যাপের তীব্রতা: মানুষের ধারণাতীত উচ্চ-শক্তির কোয়ান্টাম দহন।",
-        "consistency_4_82": "৪:৮২ লজিক্যাল কনসিস্টেন্সি ও শব্দমূলের সার্বজনীন ফিল্টারে সম্পূর্ণ সামঞ্জস্যপূর্ণ।",
-        "core_meaning_bn": "আর কিসে তোমাকে জানাবে সেই চূর্ণবিচূর্ণকারী গহ্বরটি কী?",
-        "core_meaning_en": "And what can make you comprehend what that Crushing Chamber is?",
+        "lexicon_modern_notes": "Cognitive prompt revealing the depth of judicial punishment.",
+        "consistency_4_82": true,
+        "core_meaning_bn": "কিসে তোমাকে জানাবে হুতামা কী?",
+        "core_meaning_en": "And what can make you know what is the Crusher?",
         "meta_en": "Decoding the Hutamah Mechanism"
       },
-      "core_meaning_bn": "আর কিসে তোমাকে জানাবে সেই চূর্ণবিচূর্ণকারী গহ্বরটি কী?",
-      "core_meaning_en": "And what can make you comprehend what that Crushing Chamber is?"
+      "core_meaning_bn": "কিসে তোমাকে জানাবে হুতামা কী?",
+      "core_meaning_en": "And what can make you know what is the Crusher?"
     },
     {
       "surah": 104,
@@ -431,21 +431,21 @@
       "translation_en": "It is the fire of Allah, [eternally] fueled,",
       "conventional_en": "It is the fire of Allah, [eternally] fueled,",
       "meta_bn": "ডিভাইন থার্মাল এন্ট্রপি সোর্স",
-      "modern_translation_bn": "তা হলো মহাজাগতিক আদি সোর্স কোড বা আল্লাহর ডিফল্ট সিস্টেমে তৈরি করা অতি-উচ্চ শক্তির থার্মোডাইনামিক এন্ট্রপি গ্রিড বা প্রজ্বলিত পরম অগ্নিকুণ্ড (نَارُ اللَّهِ الْمُوقَدَةُ);",
-      "lexicon_modern_notes": "نَارُ ٱللَّهِ ٱلْمُوقَدَةُ — ডিভাইনলি প্রিকিন্ডলড এনার্জি গ্রিড: আল্লাহর প্রজ্জ্বলিত চিরন্তন অগ্নি যা কখনো নিভে না।",
-      "modern_translation_en": "It is the ignited cosmic thermodynamic entropy grid and blazing furnace established by the primordial Source Code and default system of Allah (Narullahil-mooqadah);",
+      "modern_translation_bn": "তা হলো আল্লাহরই প্রজ্বলিত পরম অগ্নিকুণ্ড (না-রুল্লা-হিল মূকাদাহ - nārullāhi l-mūqadah),",
+      "lexicon_modern_notes": "Root و-ق-د (w-q-d): fueled with inescapable intensity under divine law.",
+      "modern_translation_en": "It is the ignited thermodynamic Fire of Allah stoked to perpetual combustion (nārullāhi l-mūqadah),",
       "conventional_bn": "তা আল্লাহর প্রজ্জ্বলিত আগুন,",
       "meta_en": "Divine Thermal Entropy Source",
       "metadata": {
         "theme": "Divine Thermal Entropy Source",
-        "lexicon_modern_notes": "نَارُ ٱللَّهِ ٱلْمُوقَدَةُ — ডিভাইনলি প্রিকিন্ডলড এনার্জি গ্রিড: আল্লাহর প্রজ্জ্বলিত চিরন্তন অগ্নি যা কখনো নিভে না।",
-        "consistency_4_82": "৪:৮২ লজিক্যাল কনসিস্টেন্সি ও শব্দমূলের সার্বজনীন ফিল্টারে সম্পূর্ণ সামঞ্জস্যপূর্ণ।",
-        "core_meaning_bn": "তা হলো আল্লাহর প্রজ্বলিত কর্মফলের আগুন,",
-        "core_meaning_en": "It is the ignited cosmic fire of divine consequence,",
+        "lexicon_modern_notes": "Root و-ق-د (w-q-d): fueled with inescapable intensity under divine law.",
+        "consistency_4_82": true,
+        "core_meaning_bn": "তা আল্লাহর প্রজ্বলিত আগুন,",
+        "core_meaning_en": "It is the fire of Allah, [eternally] fueled,",
         "meta_en": "Divine Thermal Entropy Source"
       },
-      "core_meaning_bn": "তা হলো আল্লাহর প্রজ্বলিত কর্মফলের আগুন,",
-      "core_meaning_en": "It is the ignited cosmic fire of divine consequence,"
+      "core_meaning_bn": "তা আল্লাহর প্রজ্বলিত আগুন,",
+      "core_meaning_en": "It is the fire of Allah, [eternally] fueled,"
     },
     {
       "surah": 104,
@@ -507,21 +507,21 @@
       "translation_en": "Which mounts directed at the hearts.",
       "conventional_en": "Which mounts directed at the hearts.",
       "meta_bn": "চিন্তা প্রসেসিং সেন্টারে সরাসরি এনার্জি অ্যাটাক",
-      "modern_translation_bn": "যার তীব্র বিকিরণ ও এনার্জি-ডিসরপশন সরাসরি মানুষের মূল চিন্তা প্রসেসিং সেন্টার, স্মৃতিভাণ্ডার ও চেতনার কোর ডোমেইন বা হৃদয়সমূহে (عَلَى الْأَفْئِدَةِ) অনুপ্রবেশ করে ভেতরের সমস্ত ডেটা-লগ সেকেন্ডে বার্ন করে দেয়;",
-      "lexicon_modern_notes": "ٱلَّتِى تَطَّلِعُ عَلَى ٱلْأَفْـِٔدَةِ — নিউরাল হার্ট অডিট ও ডিরেক্ট হিট: যা মানুষের বুকের গভীরে লুকানো অহংকার ও হিংসার মূল সেন্টারকে সরাসরি গ্রাস করে।",
-      "modern_translation_en": "Whose penetrating radiation and energy-disruption breach directly into the core processing centers, memory repositories, and conscious hearts of human entities ('Alal-af'idah), incinerating all internal data logs in seconds;",
+      "modern_translation_bn": "যা মাংস ভেদ করে সরাসরি অন্তরের গভীরে—চিন্তা ও মানসিক সংবেদনের কেন্দ্রবিন্দু পর্যন্ত আরোহণ করে দগ্ধ করে (আল্লাতী তাত্তালি‘উ ‘আলাল আফ’ইদাহ - allatī taṭṭali‘u ‘alā l-af’idah),",
+      "lexicon_modern_notes": "Root ط-ل-ع (ṭ-l-'): mounting, penetrating deeply; ف-أ-د (f-'-d): the emotional, moral, and neural core of the soul.",
+      "modern_translation_en": "Which ascends penetratingly through physical tissue directly into the neural and emotional seats of consciousness (allatī taṭṭali‘u ‘alā l-af’idah),",
       "conventional_bn": "যা হৃদয় পর্যন্ত পৌঁছে যাবে।",
       "meta_en": "Direct Energy Penetration into the Core Processing Center",
       "metadata": {
         "theme": "Direct Energy Penetration into the Core Processing Center",
-        "lexicon_modern_notes": "ٱلَّتِى تَطَّلِعُ عَلَى ٱلْأَفْـِٔدَةِ — নিউরাল হার্ট অডিট ও ডিরেক্ট হিট: যা মানুষের বুকের গভীরে লুকানো অহংকার ও হিংসার মূল সেন্টারকে সরাসরি গ্রাস করে।",
-        "consistency_4_82": "৪:৮২ লজিক্যাল কনসিস্টেন্সি ও শব্দমূলের সার্বজনীন ফিল্টারে সম্পূর্ণ সামঞ্জস্যপূর্ণ।",
-        "core_meaning_bn": "যা মানুষের অন্তর, চেতনা ও মানসিক অনুভূতিকে সরাসরি দগ্ধ করে।",
-        "core_meaning_en": "Which penetrates deeply to scorch the innermost emotional core and psyche.",
+        "lexicon_modern_notes": "Root ط-ل-ع (ṭ-l-'): mounting, penetrating deeply; ف-أ-د (f-'-d): the emotional, moral, and neural core of the soul.",
+        "consistency_4_82": true,
+        "core_meaning_bn": "যা হৃদয় পর্যন্ত পৌঁছে যাবে,",
+        "core_meaning_en": "Which mounts directed at the hearts.",
         "meta_en": "Direct Energy Penetration into the Core Processing Center"
       },
-      "core_meaning_bn": "যা মানুষের অন্তর, চেতনা ও মানসিক অনুভূতিকে সরাসরি দগ্ধ করে।",
-      "core_meaning_en": "Which penetrates deeply to scorch the innermost emotional core and psyche."
+      "core_meaning_bn": "যা হৃদয় পর্যন্ত পৌঁছে যাবে,",
+      "core_meaning_en": "Which mounts directed at the hearts."
     },
     {
       "surah": 104,
@@ -573,21 +573,21 @@
       "translation_en": "Indeed, Hellfire will be closed down upon them",
       "conventional_en": "Indeed, Hellfire will be closed down upon them",
       "meta_bn": "পার্মানেন্ট ডাইমেনশনাল এনক্যাপসুলেশন",
-      "modern_translation_bn": "নিশ্চয়ই সেই এন্ট্রপি ক্র্যাশ-জোনটি এই পার্মানেন্ট এরর-যুক্ত নোডগুলোর চারপাশ থেকে সম্পূর্ণ সিলড্ বা ডাইমেনশনালি এনক্যাপসুলেট (مُّؤْصَدةٌ) করে লক করে দেওয়া হবে;",
-      "lexicon_modern_notes": "إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌۭ — হারমেটিক্যালি সিলড ফায়ারওয়াল চেম্বার: যার চারপাশ সম্পূর্ণরূপে বন্ধ এবং কোনো এক্সিট পোর্ট নেই।",
-      "modern_translation_en": "Verily, that entropy crash zone shall be dimensionally encapsulated, sealed, and locked around these permanently error-laden nodes (Mu'sadah);",
+      "modern_translation_bn": "নিশ্চয়ই তা তাদের উপর চতুর্দিক হতে অবরুদ্ধ ও সিলমোহর করে আবদ্ধ রাখা হবে (ইন্নাহা- ‘আলাইহিম মু’সাদাহ - innahā ‘alayhim mu’ṣadah),",
+      "lexicon_modern_notes": "Root أ-ص-দ ('-ṣ-d): sealed enclosure preventing escape of energy or entities.",
+      "modern_translation_en": "Indeed, it shall be vaulted closed and sealed over them on all perimeters (innahā ‘alayhim mu’ṣadah),",
       "conventional_bn": "তা তাদেরকে চতুর্দিক থেকে পরিবেষ্টন করে রাখবে,",
       "meta_en": "Permanent Dimensional Encapsulation",
       "metadata": {
         "theme": "Permanent Dimensional Encapsulation",
-        "lexicon_modern_notes": "إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌۭ — হারমেটিক্যালি সিলড ফায়ারওয়াল চেম্বার: যার চারপাশ সম্পূর্ণরূপে বন্ধ এবং কোনো এক্সিট পোর্ট নেই।",
-        "consistency_4_82": "৪:৮২ লজিক্যাল কনসিস্টেন্সি ও শব্দমূলের সার্বজনীন ফিল্টারে সম্পূর্ণ সামঞ্জস্যপূর্ণ।",
-        "core_meaning_bn": "নিশ্চয়ই তা তাদেরকে চারপাশ থেকে অবরুদ্ধ করে রাখবে,",
-        "core_meaning_en": "Verily, it shall be vaulted securely over them,",
+        "lexicon_modern_notes": "Root أ-ص-দ ('-ṣ-d): sealed enclosure preventing escape of energy or entities.",
+        "consistency_4_82": true,
+        "core_meaning_bn": "তা তাদের চতুর্দিক থেকে অবরুদ্ধ করে রাখবে,",
+        "core_meaning_en": "Indeed, Hellfire will be closed down upon them",
         "meta_en": "Permanent Dimensional Encapsulation"
       },
-      "core_meaning_bn": "নিশ্চয়ই তা তাদেরকে চারপাশ থেকে অবরুদ্ধ করে রাখবে,",
-      "core_meaning_en": "Verily, it shall be vaulted securely over them,"
+      "core_meaning_bn": "তা তাদের চতুর্দিক থেকে অবরুদ্ধ করে রাখবে,",
+      "core_meaning_en": "Indeed, Hellfire will be closed down upon them"
     },
     {
       "surah": 104,
@@ -639,21 +639,21 @@
       "translation_en": "In extended columns.",
       "conventional_en": "In extended columns.",
       "meta_bn": "অবিনশ্বর এনার্জি গ্রিড ও ক্লোজড লুপ",
-      "modern_translation_bn": "এক অতি-উচ্চ ঘনত্বের অবিনশ্বর এনার্জি গ্রিড, অভিকর্ষীয় আকর্ষণ বা সুদীর্ঘ অগ্নি-স্তম্ভসমূহের (فِي عَمَدٍ مُّمَدَّدَةٍ) বন্ধ লুপের ভেতর।",
-      "lexicon_modern_notes": "فِى عَمَدٍۢ مُّمَدَّدَةٍۭ — এক্সটেন্ডেড এনার্জি কলামস ও পার্মানেন্ট লক: সুউচ্চ স্তম্ভে আবদ্ধ করে চিরতরে বন্দি রাখার মেকানিজম।",
-      "modern_translation_en": "Confined within the closed loop of an ultra-dense indestructible energy grid, intense gravitational pull, or outstretched pillars of fire (Fi 'amadin mumaddadah).",
+      "modern_translation_bn": "সুদীর্ঘ, দুর্ভেদ্য ও সুউচ্চ অগ্নিস্তম্ভসমূহের মাঝে (ফী ‘আমাদিম মুমাদ্দাদাহ - fī ‘amadim mumaddadah)।",
+      "lexicon_modern_notes": "Root ع-م-দ ('-m-d): structural pillars; م-د-দ (m-d-d): extensively elongated containment.",
+      "modern_translation_en": "In extended, towering monolithic structural columns of punishment (fī ‘amadim mumaddadah).",
       "conventional_bn": "(লেলিহান অগ্নিশিখার) উঁচু উঁচু স্তম্ভে।",
       "meta_en": "Indestructible Energy Grid & Closed Loop Pillars",
       "metadata": {
         "theme": "Indestructible Energy Grid & Closed Loop Pillars",
-        "lexicon_modern_notes": "فِى عَمَدٍۢ مُّمَدَّدَةٍۭ — এক্সটেন্ডেড এনার্জি কলামস ও পার্মানেন্ট লক: সুউচ্চ স্তম্ভে আবদ্ধ করে চিরতরে বন্দি রাখার মেকানিজম।",
-        "consistency_4_82": "৪:৮২ লজিক্যাল কনসিস্টেন্সি ও শব্দমূলের সার্বজনীন ফিল্টারে সম্পূর্ণ সামঞ্জস্যপূর্ণ।",
-        "core_meaning_bn": "সুউচ্চ ও প্রলম্বিত স্তম্ভসমূহের সুরক্ষিত শৃঙ্খলে।",
-        "core_meaning_en": "Fastened in towering columns of unyielding confinement.",
+        "lexicon_modern_notes": "Root ع-م-দ ('-m-d): structural pillars; م-د-দ (m-d-d): extensively elongated containment.",
+        "consistency_4_82": true,
+        "core_meaning_bn": "উঁচু উঁচু বিস্তৃত স্তম্ভে।",
+        "core_meaning_en": "In extended columns.",
         "meta_en": "Indestructible Energy Grid & Closed Loop Pillars"
       },
-      "core_meaning_bn": "সুউচ্চ ও প্রলম্বিত স্তম্ভসমূহের সুরক্ষিত শৃঙ্খলে।",
-      "core_meaning_en": "Fastened in towering columns of unyielding confinement."
+      "core_meaning_bn": "উঁচু উঁচু বিস্তৃত স্তম্ভে।",
+      "core_meaning_en": "In extended columns."
     }
   ]
 }
