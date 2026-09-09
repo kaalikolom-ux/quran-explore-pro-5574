@@ -6,7 +6,7 @@ const rootDir = path.resolve(".");
 const backupsDir = path.join(rootDir, "backups");
 
 // 1. Determine Cloudflare build number and timestamps in BST (+06:00)
-const cfBuildNumber = "b0158893";
+const cfBuildNumber = "ba034f7b";
 const now = new Date();
 const nowBst = new Date(now.getTime() + (6 * 60 + now.getTimezoneOffset()) * 60000);
 const pad = (n) => String(n).padStart(2, "0");
@@ -108,7 +108,7 @@ const commitHashShort = commitHashFull.substring(0, 7);
 
 // 6. Write Comprehensive Backup Metadata
 const metadata = {
-  title: "Cloudflare Build Backup - Header & Footer Settings, Social Media Settings, Post Sharing & Footer Social Icons",
+  title: "Cloudflare Build Backup - 100% Full Quran Scientific Lexicon Notes, Enhanced Reader UI, Supabase DB Sync & Cloudflare Deployment",
   backup_name: backupName,
   backup_created_at_utc: now.toISOString(),
   backup_created_at_local: `${date} ${time.replace(/-/g, ":")} BST (+06:00)`,
@@ -129,13 +129,13 @@ const metadata = {
     worker_apex: {
       name: "quran-explore-pro-5574",
       domain: "https://wooniche.com",
-      deployment_version_id: "b0158893-f8b7-4843-bdb7-006182189229",
+      deployment_version_id: "ba034f7b-18a4-4941-9677-e742a929e6de",
       traffic: "100%",
     },
     worker_subdomain: {
       name: "kaalikolom-ux-quran-explore-pro-5574",
       domain: "https://www.wooniche.com",
-      deployment_version_id: "8ad75faa-406e-4159-b841-39c6021605bf",
+      deployment_version_id: "bf83585b-aa54-4858-9240-ec44064e825d",
       traffic: "100%",
     },
   },
@@ -149,20 +149,20 @@ const metadata = {
     zip_size_mb: `${zipSizeMb} MB`,
   },
   features_included: [
-    "Header Settings in Admin Dashboard (Site Title, Tagline, Sticky Header, Search Switch, Lang Switch, Announcement Bar)",
-    "Footer Settings in Admin Dashboard (About text, Copyright text, Left Column Social Switch, Menu Links Switch, Newsletter Switch)",
-    "Social Media Settings in Admin Dashboard (Post Sharing Switch, Footer Social Switch, 10-Platform Repeater Table)",
-    "1-Click Post Social Sharing Bar in Article Pages (Facebook, Twitter/X, WhatsApp, Telegram, LinkedIn, Native Share, Copy Link)",
-    "Footer Leftmost Column Social Media Icons Integration with high-contrast theme-adaptive colors & brand hovers",
+    "100% Scientific Lexicon & Root Analysis coverage for all 6,236 Ayahs across all 114 Surahs",
+    "Enhanced Reader UI with LexiconNotesCard (Microscope icon, teal accent, bold root/terms, badges, multilingual)",
+    "Supabase Database Sync for all 6,236 Ayahs with lexicon_modern_notes and metadata",
+    "Pre-generated instant initial Ayah bundles for all 114 Surahs in public/data/quran/surahs/init/",
+    "Dual Cloudflare Edge deployment to wooniche.com and www.wooniche.com",
+    "Header, Footer, and Social Media Settings in Admin Dashboard with 10-Platform Share Bar",
     "Redis in-memory caching and Cloudflare Edge CDN cache controls",
-    "Post-login redirect to homepage for both admin and regular users",
   ],
 };
 
 const metadataPath = path.join(targetDir, "BACKUP_METADATA.json");
 fs.writeFileSync(metadataPath, JSON.stringify(metadata, null, 2), "utf-8");
 
-const rootMetadataPath = path.join(backupsDir, "BACKUP_METADATA_2026-09-09.json");
+const rootMetadataPath = path.join(backupsDir, `BACKUP_METADATA_${date}.json`);
 fs.writeFileSync(rootMetadataPath, JSON.stringify(metadata, null, 2), "utf-8");
 
 console.log(`\n📋 4. Backup metadata written to:`);
