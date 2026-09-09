@@ -2906,6 +2906,17 @@ function TranslationsAdmin() {
         }
       }
 
+      // Check if dataset is already in memory
+      const memAyah = surahDatasetQuery.data?.ayahs?.find((x: any) => Number(x.ayah) === aNum);
+      if (memAyah && !cancelled) {
+        if (!localObj?.meta_bn || !hasBengali(localObj.meta_bn)) {
+          setMetaBn(memAyah.meta_bn || "");
+        }
+        if (!localObj?.meta_en || localObj.meta_en.includes("Root Directory Authentication")) {
+          setMetaEn(memAyah.meta_en || "");
+        }
+      }
+
       // 2. Check if a translation was saved in database for this surah, ayah & lng
       const matchedTrans = list.data?.find((t) => t.surah === sNum && t.ayah === aNum && t.lang === lng);
       if (matchedTrans && !cancelled) {
@@ -2930,15 +2941,19 @@ function TranslationsAdmin() {
         }
       }
 
-      // 4. Fetch from static surah JSON dataset
+      // 4. Fetch from static surah JSON dataset if not yet loaded in memory
       try {
         const r = await fetch(`/data/quran/surahs/${sNum}.json`);
         if (!r.ok || cancelled) return;
         const d = await r.json();
         const a = d?.ayahs?.find((x: any) => Number(x.ayah) === aNum);
         if (a && !cancelled) {
-          if (!metaBn || !hasBengali(metaBn)) setMetaBn(a.meta_bn || "");
-          if (!metaEn || metaEn.includes("Root Directory Authentication")) setMetaEn(a.meta_en || "");
+          if (!localObj?.meta_bn || !hasBengali(localObj.meta_bn)) {
+            setMetaBn(a.meta_bn || "");
+          }
+          if (!localObj?.meta_en || localObj.meta_en.includes("Root Directory Authentication")) {
+            setMetaEn(a.meta_en || "");
+          }
 
           let tVal = "";
           if (lng === "bn_std") tVal = a.conventional_bn || a.translation_bn || a.bn_text || "";
