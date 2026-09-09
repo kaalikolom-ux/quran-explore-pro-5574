@@ -14,6 +14,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 import { useSocialLinks } from "@/lib/site";
+import { useIsAdmin } from "@/lib/auth";
 
 const ICONS: Record<string, LucideIcon> = {
   facebook: Facebook,
@@ -51,11 +52,17 @@ export const SOCIAL_PLATFORMS = Object.keys(ICONS);
 
 export function SocialLinks({ className = "" }: { className?: string }) {
   const links = useSocialLinks();
-  if (!links.data?.length) return null;
+  const { isAdmin } = useIsAdmin();
+
+  const visibleLinks = (links.data || []).filter(
+    (l) => l.platform.toLowerCase().trim() !== "github" || isAdmin
+  );
+
+  if (!visibleLinks.length) return null;
 
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className}`}>
-      {links.data.map((l) => {
+      {visibleLinks.map((l) => {
         const platformKey = l.platform.toLowerCase().trim();
         const Icon = socialIconFor(platformKey);
         const label = l.label || l.platform;

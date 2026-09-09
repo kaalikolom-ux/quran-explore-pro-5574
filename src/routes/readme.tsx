@@ -267,16 +267,19 @@ function ReadmePage() {
               <BookA className="size-4 text-primary" />
               <span>{lang === "bn" ? "শব্দকোষ" : "Lexicon"}</span>
             </Link>
-            <a
-              href="https://github.com/kaalikolom-ux/quran-explore-pro-5574"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-secondary transition-all"
-            >
-              <Code2 className="size-4" />
-              <span>GitHub</span>
-              <ExternalLink className="size-3 opacity-60" />
-            </a>
+            {isAdmin && (
+              <a
+                href="https://github.com/kaalikolom-ux/quran-explore-pro-5574"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-primary/30 bg-card px-3 py-2 text-xs font-semibold text-primary hover:text-foreground hover:bg-secondary transition-all"
+                title={lang === "bn" ? "GitHub রিপোজিটরি (শুধুমাত্র অ্যাডমিন)" : "GitHub Repository (Admin Only)"}
+              >
+                <Code2 className="size-4 text-primary" />
+                <span>GitHub</span>
+                <ExternalLink className="size-3 opacity-60" />
+              </a>
+            )}
           </div>
         </div>
 
