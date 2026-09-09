@@ -39,6 +39,7 @@ import {
   ChevronDown,
   Lock,
   ShieldCheck,
+  Microscope,
 } from "lucide-react";
 import { usePrefs, type AudioPlaybackMode, type TranslationAudioTrack } from "@/lib/prefs";
 import { useBookmarks, type BookmarkTarget } from "@/lib/bookmarks";
@@ -60,6 +61,7 @@ import {
 } from "@/lib/offline";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -769,6 +771,82 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
   );
 });
 
+interface LexiconNotesCardProps {
+  notes: string | any[] | any;
+  lang: "bn" | "en";
+}
+
+const LexiconNotesCard = React.memo(({ notes, lang }: LexiconNotesCardProps) => {
+  if (!notes) return null;
+
+  let rawText = "";
+  if (typeof notes === "string") {
+    rawText = notes.trim();
+  } else if (Array.isArray(notes)) {
+    rawText = notes
+      .map((n) =>
+        typeof n === "string"
+          ? n
+          : `${n.word ? n.word + " — " : ""}${n.meaning ? n.meaning + ": " : ""}${n.scientific_note || ""}`
+      )
+      .join("; ");
+  } else {
+    rawText = String(notes).trim();
+  }
+
+  if (!rawText || rawText.length === 0) return null;
+  if (rawText.includes("Precision root-based semantic alignment") && rawText.length < 90) return null;
+
+  const segments = rawText
+    .split(/;\s*(?=[A-Za-z\u0600-\u06FF\u0980-\u09FF])|\n\n+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  return (
+    <div className="mt-3 rounded-xl border border-teal-500/25 bg-teal-500/[0.04] dark:bg-teal-500/[0.07] p-3 sm:p-4 space-y-2.5 transition-all">
+      <div className="flex items-center justify-between gap-2 border-b border-teal-500/15 pb-2">
+        <div className="flex items-center gap-1.5 text-xs font-bold text-teal-700 dark:text-teal-300">
+          <Microscope className="size-4 text-teal-600 dark:text-teal-400 shrink-0" />
+          <span>{lang === "bn" ? "শব্দমূল ও বিজ্ঞানভিত্তিক লেক্সিকন নোট" : "Root Analysis & Scientific Lexicon"}</span>
+        </div>
+        <Badge
+          variant="outline"
+          className="text-[10px] px-2 py-0.5 h-4.5 bg-teal-500/10 text-teal-700 dark:text-teal-300 border-teal-500/30 font-semibold tracking-wide"
+        >
+          {lang === "bn" ? "লেক্সিকন বিশ্লেষণ" : "Lexicon Note"}
+        </Badge>
+      </div>
+
+      <div className="space-y-2 text-xs leading-relaxed text-foreground/95">
+        {segments.map((seg, idx) => {
+          const dashIdx = seg.indexOf(" — ");
+          if (dashIdx !== -1) {
+            const wordPart = seg.slice(0, dashIdx).trim();
+            const notePart = seg.slice(dashIdx + 3).trim();
+            return (
+              <div key={idx} className="flex items-start gap-2 pt-0.5">
+                <span className="inline-flex items-center justify-center size-1.5 rounded-full bg-teal-500 shrink-0 mt-1.5" />
+                <div className="space-y-0.5">
+                  <span className="font-bold text-teal-900 dark:text-teal-200">{wordPart}</span>
+                  <span className="text-muted-foreground font-light mx-1">—</span>
+                  <span className="text-foreground/90">{notePart}</span>
+                </div>
+              </div>
+            );
+          }
+          return (
+            <div key={idx} className="flex items-start gap-2 pt-0.5">
+              <span className="inline-flex items-center justify-center size-1.5 rounded-full bg-teal-500 shrink-0 mt-1.5" />
+              <span className="text-foreground/90">{seg}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+});
+LexiconNotesCard.displayName = "LexiconNotesCard";
+
 interface AyahCardProps {
   ayah: QuranAyah;
   surahId: number;
@@ -1403,16 +1481,7 @@ const AyahCard = React.memo(function AyahCard({
           </div>
         ) : (
           showLexiconScientific && ayah.lexicon_modern_notes && (
-            <div className="mt-2 pt-2 border-t border-border/30 pl-5.5">
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                <span className="font-semibold text-foreground mr-1">লেক্সিকন নোট:</span>
-                {typeof ayah.lexicon_modern_notes === "string"
-                  ? ayah.lexicon_modern_notes
-                  : Array.isArray(ayah.lexicon_modern_notes)
-                  ? (ayah.lexicon_modern_notes as any[]).map((n) => typeof n === 'string' ? n : `${n.word ? n.word + ' — ' : ''}${n.meaning ? n.meaning + ': ' : ''}${n.scientific_note || ''}`).join('; ')
-                  : String(ayah.lexicon_modern_notes)}
-              </p>
-            </div>
+            <LexiconNotesCard notes={ayah.lexicon_modern_notes} lang={lang} />
           )
         )}
       </div>
