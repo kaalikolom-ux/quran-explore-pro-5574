@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getRedisCache, setRedisCache } from "@/lib/redis";
+import { getRedisCache, setRedisCache, deleteRedisCache, purgeCloudflareCache } from "@/lib/redis";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/api/public/settings")({
@@ -20,8 +20,8 @@ export const Route = createFileRoute("/api/public/settings")({
 
           const redisKey = `${redisConfig?.prefix || "quran_cache:"}public_settings`;
 
-          // 2. Try Redis Cache (if URL and token are configured)
-          const hasRedis = Boolean(redisConfig?.url && redisConfig?.token);
+          // 2. Try Redis Cache (if URL and token are configured and enabled)
+          const hasRedis = Boolean(redisConfig?.url && redisConfig?.token && redisConfig?.enabled !== false);
           if (hasRedis) {
             try {
               const cached = await getRedisCache<Record<string, any>>(
@@ -33,9 +33,9 @@ export const Route = createFileRoute("/api/public/settings")({
                 return Response.json(cached, {
                   headers: {
                     "X-Cache-Source": "REDIS",
-                    "Cache-Control": "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800",
-                    "Cloudflare-CDN-Cache-Control": "max-age=86400",
-                    "CDN-Cache-Control": "max-age=86400",
+                    "Cache-Control": "no-cache, no-store, must-revalidate, max-age=0",
+                    "Pragma": "no-cache",
+                    "Expires": "0",
                   },
                 });
               }
@@ -65,10 +65,10 @@ export const Route = createFileRoute("/api/public/settings")({
             }
           }
 
-          // 4. Save to Redis for subsequent fast responses
+          // 4. Save to Redis for short-term fast responses (60s TTL)
           if (hasRedis) {
             try {
-              await setRedisCache(redisConfig!.url!, redisConfig!.token!, redisKey, result, 86400);
+              await setRedisCache(redisConfig!.url!, redisConfig!.token!, redisKey, result, 60);
             } catch {
               // ignore redis write error
             }
@@ -77,11 +77,79 @@ export const Route = createFileRoute("/api/public/settings")({
           return Response.json(result, {
             headers: {
               "X-Cache-Source": "DATABASE",
-              "Cache-Control": "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800",
+              "Cache-Control": "no-cache, no-store, must-revalidate, max-age=0",
+              "Pragma": "no-cache",
+              "Expires": "0",
             },
           });
         } catch (err: any) {
           return Response.json({ error: err?.message || "Failed" }, { status: 500 });
+        }
+      },
+
+      POST: async ({ request }) => {
+        try {
+          const body = (await request.json().catch(() => ({}))) as {
+            action?: string;
+            key?: string;
+            value?: any;
+          };
+
+          const { key, value } = body;
+
+          // 1. If key and value provided, upsert to Supabase
+          if (key && value !== undefined) {
+            await supabase.from("site_settings").upsert({
+              key,
+              value: typeof value === "string" ? value : JSON.stringify(value),
+              is_public: true,
+              updated_at: new Date().toISOString(),
+            }, { onConflict: "key" });
+          }
+
+          // 2. Fetch Redis settings and invalidate Redis cache
+          const { data: redisRow } = await supabase
+            .from("site_settings")
+            .select("value")
+            .eq("key", "redis_cache_settings")
+            .maybeSingle();
+
+          const redisConfig = redisRow?.value as
+            | { url?: string; token?: string; enabled?: boolean; prefix?: string }
+            | undefined;
+
+          if (redisConfig?.url && redisConfig?.token) {
+            const redisKey = `${redisConfig.prefix || "quran_cache:"}public_settings`;
+            try {
+              await deleteRedisCache(redisConfig.url, redisConfig.token, redisKey);
+            } catch {}
+          }
+
+          // 3. Purge Cloudflare Edge cache for settings endpoint if configured
+          try {
+            const { data: cfRow } = await supabase
+              .from("site_settings")
+              .select("value")
+              .eq("key", "cloudflare_cache_settings")
+              .maybeSingle();
+            const cfConfig = cfRow?.value as { zoneId?: string; apiToken?: string } | undefined;
+            if (cfConfig?.zoneId && cfConfig?.apiToken) {
+              await purgeCloudflareCache(cfConfig.zoneId, cfConfig.apiToken, [
+                "https://wooniche.com/api/public/settings",
+                "https://www.wooniche.com/api/public/settings",
+              ]);
+            }
+          } catch {}
+
+          return Response.json({ ok: true, message: "Settings updated and cache invalidated" }, {
+            headers: {
+              "Cache-Control": "no-cache, no-store, must-revalidate, max-age=0",
+              "Pragma": "no-cache",
+              "Expires": "0",
+            },
+          });
+        } catch (err: any) {
+          return Response.json({ ok: false, error: err?.message || "Failed" }, { status: 500 });
         }
       },
     },

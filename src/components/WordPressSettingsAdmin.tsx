@@ -712,7 +712,15 @@ export function WordPressSettingsAdmin({
         key: "public_display_permissions",
         value: JSON.stringify(updated),
         is_public: true,
+        updated_at: new Date().toISOString(),
       }, { onConflict: "key" });
+
+      await fetch("/api/public/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key: "public_display_permissions", value: updated }),
+      }).catch(() => {});
+
       toast.success(
         allow
           ? "সকল ১৫টি ডিসপ্লে লেয়ার সাধারণ ভিজিটরদের জন্য উন্মুক্ত করা হয়েছে"

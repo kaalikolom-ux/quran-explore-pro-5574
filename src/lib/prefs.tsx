@@ -276,42 +276,58 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
 
   // Sync public permissions from fast Redis-backed /api/public/settings endpoint
   useEffect(() => {
-    fetch("/api/public/settings")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!data) return;
-        if (data.public_display_permissions) {
-          const merged = {
-            ...DEFAULT_PUBLIC_PERMISSIONS,
-            ...data.public_display_permissions,
-          };
-          setPublicPermissions(merged);
-          localStorage.setItem(PUBLIC_PERMS_STORAGE_KEY, JSON.stringify(merged));
-        }
-        if (data.surah_audio_permissions) {
-          setSurahAudioPermissions(data.surah_audio_permissions);
-          localStorage.setItem(
-            SURAH_AUDIO_PERMS_STORAGE_KEY,
-            JSON.stringify(data.surah_audio_permissions)
-          );
-        }
-        if (data.translation_audio_permissions) {
-          const merged = {
-            ...DEFAULT_TRANSLATION_AUDIO_PERMISSIONS,
-            ...data.translation_audio_permissions,
-          };
-          setTranslationAudioPermissions(merged);
-          localStorage.setItem(
-            TRANSLATION_AUDIO_PERMS_STORAGE_KEY,
-            JSON.stringify(merged)
-          );
-        }
-      })
-      .catch(() => {
-        // Silently keep localStorage cache on network errors
-      });
+    const syncPublicSettings = () => {
+      fetch(`/api/public/settings?_t=${Date.now()}`, { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data) return;
+          if (data.public_display_permissions) {
+            const merged = {
+              ...DEFAULT_PUBLIC_PERMISSIONS,
+              ...data.public_display_permissions,
+            };
+            setPublicPermissions(merged);
+            localStorage.setItem(PUBLIC_PERMS_STORAGE_KEY, JSON.stringify(merged));
+          }
+          if (data.surah_audio_permissions) {
+            setSurahAudioPermissions(data.surah_audio_permissions);
+            localStorage.setItem(
+              SURAH_AUDIO_PERMS_STORAGE_KEY,
+              JSON.stringify(data.surah_audio_permissions)
+            );
+          }
+          if (data.translation_audio_permissions) {
+            const merged = {
+              ...DEFAULT_TRANSLATION_AUDIO_PERMISSIONS,
+              ...data.translation_audio_permissions,
+            };
+            setTranslationAudioPermissions(merged);
+            localStorage.setItem(
+              TRANSLATION_AUDIO_PERMS_STORAGE_KEY,
+              JSON.stringify(merged)
+            );
+          }
+        })
+        .catch(() => {
+          // Silently keep localStorage cache on network errors
+        });
+    };
 
-    // 2. Individual user permissions if logged in
+    syncPublicSettings();
+
+    const handleVisibility = () => {
+      if (typeof document !== "undefined" && document.visibilityState === "visible") {
+        syncPublicSettings();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, []);
+
+  // 2. Individual user permissions if logged in
+  useEffect(() => {
     let authSub: any;
     import("@/integrations/supabase/client").then(({ supabase }) => {
       const syncUserPermissions = async () => {
@@ -374,6 +390,26 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     savePrefs(updated);
   };
 
+  const syncSettingsWithBackend = async (key: string, value: any) => {
+    try {
+      const { supabase } = await import("@/integrations/supabase/client");
+      await supabase.from("site_settings").upsert({
+        key,
+        value: typeof value === "string" ? value : JSON.stringify(value),
+        is_public: true,
+        updated_at: new Date().toISOString(),
+      }, { onConflict: "key" });
+    } catch {}
+
+    try {
+      await fetch("/api/public/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key, value }),
+      });
+    } catch {}
+  };
+
   const updatePublicPermission = async (key: keyof PublicDisplayPermissions, value: boolean) => {
     const current = getStoredPublicPermissions();
     const updated: PublicDisplayPermissions = { ...current, [key]: value };
@@ -382,15 +418,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem(PUBLIC_PERMS_STORAGE_KEY, JSON.stringify(updated));
       window.dispatchEvent(new Event("public-perms-updated"));
     }
-
-    try {
-      const { supabase } = await import("@/integrations/supabase/client");
-      await supabase.from("site_settings").upsert({
-        key: "public_display_permissions",
-        value: JSON.stringify(updated),
-        is_public: true,
-      }, { onConflict: "key" });
-    } catch {}
+    await syncSettingsWithBackend("public_display_permissions", updated);
   };
 
   const updateSurahAudioPermission = async (surahId: number, allowed: boolean) => {
@@ -401,15 +429,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem(SURAH_AUDIO_PERMS_STORAGE_KEY, JSON.stringify(updated));
       window.dispatchEvent(new Event("surah-audio-perms-updated"));
     }
-
-    try {
-      const { supabase } = await import("@/integrations/supabase/client");
-      await supabase.from("site_settings").upsert({
-        key: "surah_audio_permissions",
-        value: JSON.stringify(updated),
-        is_public: true,
-      }, { onConflict: "key" });
-    } catch {}
+    await syncSettingsWithBackend("surah_audio_permissions", updated);
   };
 
   const bulkUpdateSurahAudioPermissions = async (allowed: boolean) => {
@@ -422,15 +442,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem(SURAH_AUDIO_PERMS_STORAGE_KEY, JSON.stringify(updated));
       window.dispatchEvent(new Event("surah-audio-perms-updated"));
     }
-
-    try {
-      const { supabase } = await import("@/integrations/supabase/client");
-      await supabase.from("site_settings").upsert({
-        key: "surah_audio_permissions",
-        value: JSON.stringify(updated),
-        is_public: true,
-      }, { onConflict: "key" });
-    } catch {}
+    await syncSettingsWithBackend("surah_audio_permissions", updated);
   };
 
   const updateTranslationAudioPermission = async (
@@ -444,15 +456,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem(TRANSLATION_AUDIO_PERMS_STORAGE_KEY, JSON.stringify(updated));
       window.dispatchEvent(new Event("translation-audio-perms-updated"));
     }
-
-    try {
-      const { supabase } = await import("@/integrations/supabase/client");
-      await supabase.from("site_settings").upsert({
-        key: "translation_audio_permissions",
-        value: JSON.stringify(updated),
-        is_public: true,
-      }, { onConflict: "key" });
-    } catch {}
+    await syncSettingsWithBackend("translation_audio_permissions", updated);
   };
 
   const bulkUpdateTranslationAudioPermissions = async (allowed: boolean) => {
@@ -470,15 +474,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem(TRANSLATION_AUDIO_PERMS_STORAGE_KEY, JSON.stringify(updated));
       window.dispatchEvent(new Event("translation-audio-perms-updated"));
     }
-
-    try {
-      const { supabase } = await import("@/integrations/supabase/client");
-      await supabase.from("site_settings").upsert({
-        key: "translation_audio_permissions",
-        value: JSON.stringify(updated),
-        is_public: true,
-      }, { onConflict: "key" });
-    } catch {}
+    await syncSettingsWithBackend("translation_audio_permissions", updated);
   };
 
   const toggleLang = () => {

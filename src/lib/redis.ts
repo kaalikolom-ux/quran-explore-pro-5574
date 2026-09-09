@@ -260,6 +260,29 @@ export async function setRedisCache(
 }
 
 /**
+ * Delete item from Redis Cache
+ */
+export async function deleteRedisCache(
+  url: string,
+  token: string,
+  key: string
+): Promise<boolean> {
+  if (!url || !token || !key) return false;
+  const endpoint = normalizeUrl(url);
+
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: getHeaders(token),
+      body: JSON.stringify(["DEL", key]),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Live Speed & Latency Benchmark comparing:
  * 1. React Query RAM (In-Memory)
  * 2. Local IndexedDB (PWA Disk)

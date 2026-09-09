@@ -52,7 +52,9 @@ export default {
       const isDynamic =
         url.pathname.startsWith("/admin") ||
         url.pathname.startsWith("/auth") ||
-        url.pathname.startsWith("/api/admin");
+        url.pathname.startsWith("/api/admin") ||
+        url.pathname.startsWith("/api/public/settings") ||
+        url.pathname.startsWith("/api/public/contact");
 
       // Check Cloudflare Edge Worker Cache (caches.default) for sub-millisecond edge response
       const cfCache =
