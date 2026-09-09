@@ -26,22 +26,32 @@ export interface StaticArticleMeta {
   id: string;
   slug: string;
   title_bn: string;
-  title_en?: string;
+  title_en?: string | null;
   excerpt_bn: string;
-  excerpt_en?: string;
+  excerpt_en?: string | null;
   cover_image_url?: string | null;
   published: boolean;
   published_at: string;
   created_at: string;
   updated_at?: string;
-  author_id?: string;
-  category_id?: string;
+  author_id?: string | null;
+  category_id?: string | null;
   tags?: string[];
-  author?: StaticAuthor;
-  category?: StaticCategory;
+  author?: StaticAuthor | null;
+  category?: StaticCategory | null;
 }
 
 export const STATIC_CATEGORIES: StaticCategory[] = [
+  {
+    "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "name_bn": "গবেষণা",
+    "name_en": "Research",
+    "slug": "research",
+    "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+    "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+    "sort_order": 4,
+    "is_restricted": false
+  },
   {
   "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
   "name_bn": "কুরআন ও বিজ্ঞান",
@@ -86,6 +96,1042 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 };
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
+  {
+    "id": "art-gobeshona-sura-al-maidah-5-6-manob-prostuti-bebostha",
+    "slug": "sura-al-maidah-5-6-manob-prostuti-bebostha",
+    "title_bn": "কুরআনের আয়াত ৫:৬ — অজু কি কেবল শারীরিক, নাকি একটি সমন্বিত মানব প্রস্তুতি ও পরিশুদ্ধি ব্যবস্থা?",
+    "title_en": "Surah Al-Ma'idah 5:6 - Integrated Human Purification and Preparation Protocol",
+    "excerpt_bn": "সূরা আল-মায়েদা (৫:৬)-এর প্রচলিত অজু বিধির আড়ালে লুকিয়ে থাকা গভীর মেকানিজম: Surface, Core ও Underlying স্তরে চেতনা ও দেহের সমন্বিত প্রস্তুতি এবং ৪:৮২ ফিল্টারের আলোকে নিখুঁত বিশ্লেষণ।",
+    "excerpt_en": "A systemic linguistic breakdown of Surah 5:6 uncovering the multi-layered protocol of conscious preparation, purification, and alignment beyond mere ritual ablution.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "সূরা আল-মায়েদা ৫:৬",
+      "অজু",
+      "পরিশুদ্ধি",
+      "৪:৮২",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-sura-al-masad-ahongkarer-archetype-attobinashi-kormofol",
+    "slug": "sura-al-masad-ahongkarer-archetype-attobinashi-kormofol",
+    "title_bn": "সূরা আল-মাসাদ (লাহাব) — অহংকারের আর্কিটাইপ ও আত্মবিনাশী কর্মফল",
+    "title_en": "Surah Al-Masad - The Archetype of Ego and Self-Destructive Karmic Entropy",
+    "excerpt_bn": "সূরা আল-মাসাদ কেবল একজন নির্দিষ্ট ব্যক্তির ঐতিহাসিক অভিশাপ নয়, বরং অহংকার, ক্ষমতা ও পুঞ্জীভূত সম্পদের মাধ্যমে আত্মবিনাশী এন্ট্রপি সৃষ্টির এক চিরন্তন মহাজাগতিক আর্কিটাইপ।",
+    "excerpt_en": "A profound Quranic analysis of Surah 111 demonstrating how the narrative of Abu Lahab represents a universal archetype of self-annihilating ego and karmic feedback loops.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "সূরা আল-মাসাদ",
+      "আবু লাহাব",
+      "অহংকার",
+      "এন্ট্রপি",
+      "কর্মফল",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-sura-al-hajj-22-27-hajjer-sarbojoninota-o-ut-bitorko",
+    "slug": "sura-al-hajj-22-27-hajjer-sarbojoninota-o-ut-bitorko",
+    "title_bn": "সূরা আল-হাজ্জ ২২:২৭ — হজের সার্বজনীনতা ও উট-বিতর্ক নিরসন",
+    "title_en": "Surah Al-Hajj 22:27 - Universality of Hajj and Demystifying the Camel Assumption",
+    "excerpt_bn": "সূরা আল-হাজ্জ ২২:২৭-এ ব্যবহৃত \"রিজালান\" ও \"ধামির\" (ض-م-র) কি কেবল উটকে বোঝায়, নাকি দূর-দূরান্ত থেকে আগত যে কোনো হালকা, দ্রুতগামী ও অ্যারোডাইনামিক বাহনকে নির্দেশ করে? একটি ভাষাতাত্ত্বিক গবেষণা।",
+    "excerpt_en": "Root linguistic examination of Surah 22:27 proving that Dhamir refers to all streamlined, aerodynamic transport vehicles rather than being restricted to camels.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "সূরা আল-হাজ্জ ২২:২৭",
+      "হাজ্জ",
+      "ধামির",
+      "রুট বিশ্লেষণ",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "1a18fd79-75b2-4e43-b961-041b8f7a08b9",
+    "slug": "salat-bonam-procholito-namaz-quran-ki-bole",
+    "title_bn": "সালাত বনাম প্রচলিত নামাজ: কুরআন কী বলে?",
+    "title_en": "Salat vs Conventional Namaz: What Does the Quran Say?",
+    "excerpt_bn": "কুরআনে বর্ণিত ‘সালাত’ (صلاة) কি কেবল একটি নির্দিষ্ট আনুষ্ঠানিক উপাসনা, নাকি মহাজাগতিক সোর্সের সাথে সার্বক্ষণিক সংযোগ ও প্রতিরক্ষা শৃঙ্খলা? ৪:১০২ ও ৭০:২৩ আয়াতের আলোকে গভীর অনুসন্ধান।",
+    "excerpt_en": "Investigating the Quranic concept of Salat versus ritual namaz, exploring connection, tactical briefing in warfare, and perpetual conscious awareness.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "সালাত",
+      "নামাজ",
+      "ص-ل-و",
+      "কুরআনিক বিশ্লেষণ",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-manobdeher-ontim-shoyan-quranic-drishtibhongi",
+    "slug": "manobdeher-ontim-shoyan-quranic-drishtibhongi",
+    "title_bn": "মানবদেহের অন্তিম শয়ান — কুরআন-ভিত্তিক দৃষ্টিভঙ্গি ও অপচয় পরিহারের আহ্বান",
+    "title_en": "The Final Resting of Human Body: Quranic Perspective and Avoiding Extravagance",
+    "excerpt_bn": "মানবদেহের অন্তিম শয়ান নিয়ে সামাজিক অপচয় ও বাহ্যিক আড়ম্বর বনাম কুরআনের মৌলিক শিক্ষা: ৫:৩১ ও ২০:৫৫ আয়াতের আলোকে মাটিতে স্বাভাবিক ও নির্ভার প্রত্যাবর্তন।",
+    "excerpt_en": "A critique of post-mortem extravagance and embalming rituals, establishing the pure Quranic ethos of humble, eco-natural return to the soil.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "মৃত্যু",
+      "দাফন",
+      "অন্তিম শয়ান",
+      "২০:৫৫",
+      "৫:৩১",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-quraner-koshtipathore-rosul-ekmatro-utso",
+    "slug": "quraner-koshtipathore-rosul-ekmatro-utso",
+    "title_bn": "কুরআনের কষ্টিপাথরে রসূল (সা.): কেন রাসুলকে বুঝতে কুরআনই একমাত্র ও চূড়ান্ত উৎস?",
+    "title_en": "Rasul (pbuh) through the Touchstone of Quran: Why the Quran is the Ultimate Source",
+    "excerpt_bn": "রসূলুল্লাহর (সা.) প্রকৃত চরিত্র ও রিসালাত বুঝতে কেন পবিত্র কুরআনই একমাত্র নিরপেক্ষ ও চূড়ান্ত কষ্টিপাথর? ৪:৮২ সামঞ্জস্য, ৬৮:৪ ও ৩৩:২১ আয়াতের আলোকে এক অকাট্য গবেষণা।",
+    "excerpt_en": "Demonstrating why the Quran alone is the infallible, objective benchmark for understanding the character, mission, and exalted moral paradigm of Prophet Muhammad.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "রসূল",
+      "নবুওয়াত",
+      "খুলুক্বিন আযীম",
+      "৪:৮২",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-quraner-bhashay-surjo-poshchim-theke-udito-howar-ingit",
+    "slug": "quraner-bhashay-surjo-poshchim-theke-udito-howar-ingit",
+    "title_bn": "কুরআনের ভাষায় কি \"সূর্য পশ্চিম থেকে উদিত হওয়ার\" কোনো ইঙ্গিত আছে? একটি ভাষাতাত্ত্বিক গবেষণা",
+    "title_en": "Is There Any Indication in Quran of the Sun Rising from the West? A Linguistic Study",
+    "excerpt_bn": "৫৫:১৭ আয়াতে \"দুই পূর্ব ও দুই পশ্চিম\" (المشرقين والمغربين) এবং ৭০:৪০ আয়াতে \"বহু পূর্ব\" (المشارق)-এর ভাষাতাত্ত্বিক ও ভৌগোলিক বাস্তবতা। রূপক বনাম কসমিক মেকানিজম।",
+    "excerpt_en": "Deep linguistic and astronomical analysis of Quranic terms for East and West, examining cosmological axes and natural solar alignments without mythology.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "সূর্য পশ্চিম থেকে উদয়",
+      "৫৫:১৭",
+      "৭০:৪০",
+      "মাশরিকাইন",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-amra-ki-sottyi-quran-bujhi-ma-lam-takunu-talamun",
+    "slug": "amra-ki-sottyi-quran-bujhi-ma-lam-takunu-talamun",
+    "title_bn": "আমরা কি সত্যিই কুরআন বুঝি? — \"মা লাম তাকূনূ তা'লামূন\"",
+    "title_en": "Do We Truly Understand the Quran? - What You Did Not Know",
+    "excerpt_bn": "মধ্যযুগীয় সংকীর্ণ ফিকহের বৃত্ত ভেঙে মহাজাগতিক ও আধুনিক জ্ঞান-বিজ্ঞানের আলোকে কুরআনের অফুরন্ত গভীরতা উপলব্ধি করার ঐতিহাসিক আহ্বান: ৫১:৪৭, ২১:৩০ ও ৭৮:৭।",
+    "excerpt_en": "Challenging stagnant interpretive frameworks and calling for profound engagement with the cosmological, biological, and existential realities revealed in the Quran.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "কুরআন বুঝা",
+      "মা লাম তাকূনূ তালামূন",
+      "মহাবিশ্ব",
+      "বিজ্ঞান",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-sura-al-isra-17-79-tahajjud-system-synchronization",
+    "slug": "sura-al-isra-17-79-tahajjud-system-synchronization",
+    "title_bn": "সূরা আল-ইসরা ১৭:৭৯ — গভীর রাত্রি-জাগরণ ও সিস্টেম সিঙ্ক্রোনাইজেশন",
+    "title_en": "Surah Al-Isra 17:79 - Deep Night Awakening and Divine System Synchronization",
+    "excerpt_bn": "১৭:৭৯ আয়াতে \"ফাতাহাজ্জাদ বিহী\" (فَتَهَجَّدْ بِهِ)-এর মূল অর্থ: রাতের ডেটা-ডার্ক ফেজে ওহীর মূল কিতাবের সাথে মন ও চেতনার অপ্টিমাল সিঙ্ক্রোনাইজেশন ও \"মাক্বামাম মাহমূদা\"।",
+    "excerpt_en": "Unlocking the profound spiritual and cognitive mechanics of night vigil in Surah 17:79 as a conscious synchronization with Divine Revelation.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "তাহাজ্জুদ",
+      "সূরা আল-ইসরা ১৭:৭৯",
+      "রাত্রি জাগরণ",
+      "সিঙ্ক্রোনাইজেশন",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-sura-al-hashr-59-21-cosmic-user-manual-resonance",
+    "slug": "sura-al-hashr-59-21-cosmic-user-manual-resonance",
+    "title_bn": "সূরা আল-হাশর ৫৯:২১ — মহাজাগতিক ইউজার ম্যানুয়াল ও রেজোন্যান্স ব্রেকডাউন",
+    "title_en": "Surah Al-Hashr 59:21 - Cosmic User Manual and Resonance Breakdown",
+    "excerpt_bn": "কুরআন যদি কোনো পাহাড়ের ওপর অবতীর্ণ হতো তবে তা আল্লাহর ভয়ে চূর্ণবিচূর্ণ হয়ে যেত (৫৯:২১)—জড় পদার্থের এই কম্পন বনাম মানুষের চেতনার অসচেতনতার এক মহাজাগতিক তুলনা।",
+    "excerpt_en": "An existential contemplation of Surah 59:21: the shattering weight of Divine Truth upon geophysical matter contrasted with human cognitive indifference.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "সূরা আল-হাশর ৫৯:২১",
+      "পাহাড় চূর্ণবিচূর্ণ",
+      "রেজোন্যান্স",
+      "কুরআনের মহত্ত্ব",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-nobuwat-o-risalater-somapti-systemic-analysis",
+    "slug": "nobuwat-o-risalater-somapti-systemic-analysis",
+    "title_bn": "কুরআনের ভাষাগত কাঠামো ও টার্মিনোলজির আলোকে নবুওয়াত ও রিসালাতের সমাপ্তি: একটি সিস্টেমিক বিশ্লেষণ",
+    "title_en": "The Conclusion of Prophethood and Messengership: A Systemic Linguistic Analysis",
+    "excerpt_bn": "৩৩:৪০ আয়াতে \"খাতামান নাবিয়্যীন\" (خَاتَمَ النَّبِيِّينَ) ও ৫:৩ আয়াতে \"আকমালতু লাকুম দীনাকুম\"-এর সেট-থিওরিটিক্যাল বিশ্লেষণ: কেন নবী শেষ হলে স্বয়ংক্রিয়ভাবে নতুন রাসুল আসাও চিরতরে রুদ্ধ?",
+    "excerpt_en": "A mathematical set-theory and structural analysis of 33:40 and 5:3 proving why the finality of Prophethood fundamentally precludes any new messenger.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "খাতামান নাবিয়্যীন",
+      "নবুওয়াত",
+      "রিসালাত",
+      "৩৩:৪০",
+      "সেট থিওরি",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-quraner-nobi-rasulder-nam-aptronym-systemic-analysis",
+    "slug": "quraner-nobi-rasulder-nam-aptronym-systemic-analysis",
+    "title_bn": "কুরআনের নবী-রাসূলদের নাম: Aptronym ও সুক্ষ্ম ঐশী ডিজাইনের একটি সিস্টেমিক বিশ্লেষণ",
+    "title_en": "Names of Quranic Prophets: Aptronyms and Systemic Divine Onomastic Coding",
+    "excerpt_bn": "কুরআনে বর্ণিত আদম থেকে শুরু করে মুহাম্মদ (সা.) পর্যন্ত ২৬টি নবী-রাসূলের নাম কি কাকতালীয়? নাকি প্রতিটি নাম তাদের ঐতিহাসিক দায়িত্ব, কর্ম ও মিশনের সাথে শতভাগ সামঞ্জস্যপূর্ণ Aptronym? এক যুগান্তকারী অনোমাস্টিস গবেষণা।",
+    "excerpt_en": "A master onomastic study across 26 Quranic prophetic names, demonstrating how every prophet name is an aptronym precisely embodying their mission and cosmic role.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "নবী-রাসূলদের নাম",
+      "অ্যাপ্রোনিম",
+      "Aptronym",
+      "ঐশী ডিজাইন",
+      "২৬ জন নবী",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-ibadater-boigganik-punormulyayon-cosmic-os",
+    "slug": "ibadater-boigganik-punormulyayon-cosmic-os",
+    "title_bn": "ইবাদতের বৈজ্ঞানিক পুনঃমূল্যায়ন (কসমিক ওওএস ফ্রেমওয়ার্ক)",
+    "title_en": "Scientific Re-evaluation of Ibadah: The Cosmic OS Framework",
+    "excerpt_bn": "প্রচলিত উপাসনা বনাম কুরআনের মূল ধাতুমূল ع-ب-দ (আইন-বা-দাল): মহাজাগতিক নিয়মে নিখুঁত মসৃণ পথ নির্মাণ (طريق معبد), এন্ট্রপি নিরসন এবং পরম ডিজাইনারের সিস্টেমে সংহতি।",
+    "excerpt_en": "Revisiting the concept of Ibadah through Semitic root analysis and Information Theory, viewing it as optimal system alignment and entropy reduction.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "ইবাদত",
+      "কসমিক ওওএস",
+      "ع-ب-দ",
+      "সিস্টেমিক এলাইনমেন্ট",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-allahr-borotto-ghoshona-shobder-shimaboddhota",
+    "slug": "allahr-borotto-ghoshona-shobder-shimaboddhota",
+    "title_bn": "আল্লাহর বড়ত্ব ঘোষণা: শব্দের সীমাবদ্ধতা ও কুরআনের অসীম উপস্থাপনা",
+    "title_en": "Declaring the Greatness of Allah: Limitations of Human Words and Infinite Quranic Presentation",
+    "excerpt_bn": "কুরআনে কেন প্রচলিত \"আল্লাহু আকবার\" স্লোগানটি একবারও আসেনি? শব্দের সীমাবদ্ধতা পেরিয়ে পবিত্র কুরআন কীভাবে ৭টি অনন্য মহাজাগতিক উপায়ে পরম স্রষ্টার পরম মহিমা ও শ্রেষ্ঠত্ব প্রকাশ করেছে।",
+    "excerpt_en": "Investigating the absence of the formulaic slogan Allahu Akbar in Quranic text and unveiling the 7 sublime cosmic modes the Quran uses to manifest Divine Majesty.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "আল্লাহর বড়ত্ব",
+      "আল্লাহু আকবার",
+      "কুরআনের ভাষা",
+      "মহাজাগতিক প্রমাণ",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-jinn-iblis-shaytan-malaikah-rupkothar-fantasy",
+    "slug": "jinn-iblis-shaytan-malaikah-rupkothar-fantasy",
+    "title_bn": "জ্বীণ, ইবলিস, শয়তান, মালাইকা — রূপকথার ফ্যান্টাসি?",
+    "title_en": "Jinn, Iblis, Shaytan, Malaikah: Mythological Fantasy or Cosmic Realities?",
+    "excerpt_bn": "রূপকথার দানব-পরী বনাম ধ্রুপদী আরবির রুট ও ৪:৮২ ফিল্টার: অদৃশ্য প্লাজমা/অবচেতন (ج-ن-ন), ইগো-লক (ب-ল-স), ক্ষতিকর ম্যালওয়্যার (শ-ত-ন) ও মহাজাগতিক কার্যনির্বাহী শক্তি (ম-ল-ক)।",
+    "excerpt_en": "De-mythologizing unseen entities through Semitic root mechanics: Plasma/subconscious (Jinn), cognitive despair/ego-lock (Iblis), adversarial malware (Shaytan), and cosmic forces (Malaikah).",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "জ্বীন",
+      "ইবলিস",
+      "শয়তান",
+      "মালাইকা",
+      "৪:৮২ ফিল্টার",
+      "রুট বিশ্লেষণ",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-cosmic-physics-bio-software-ar-rahman-13-33",
+    "slug": "cosmic-physics-bio-software-ar-rahman-13-33",
+    "title_bn": "মহাজাগতিক ফিজিক্স ও বায়ো-সফটওয়্যার: সূরা আর-রাহমানের ১৩ ও ৩৩ নম্বর আয়াতের বিজ্ঞানভিত্তিক বিশ্লেষণ",
+    "title_en": "Cosmic Physics and Bio-Software: Scientific Analysis of Surah Ar-Rahman Verses 13 & 33",
+    "excerpt_bn": "পদার্থ ও শক্তি (ইনস ও জ্বীন), মহাবিশ্বের ব্যাস (أَقْطَارِ) এবং এস্কেপ ভেলোসিটি বা চূড়ান্ত সক্ষমতা (سُلْطَانٍ): সূরা আর-রাহমানের ১৩ ও ৩৩ নম্বর আয়াতের এক অসাধারণ মহাজাগতিক ব্যবচ্ছেদ।",
+    "excerpt_en": "Exploring matter and energy duality, cosmic horizons (Aqtār), and escape velocity authority (Sultan) in Surah Ar-Rahman verses 13 and 33.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "সূরা আর-রাহমান",
+      "পদার্থ ও শক্তি",
+      "সুলতান",
+      "এসকেপ ভেলোসিটি",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-sujud-bonam-ruku-oos-memory-two-rules-mechanism",
+    "slug": "sujud-bonam-ruku-oos-memory-two-rules-mechanism",
+    "title_bn": "সিজদা বনাম রুকু: ওওএস (OOS) মেমরির দুই রুলস মেকানিজম",
+    "title_en": "Sujud vs Ruku: Two Fundamental Rules of OOS Memory Mechanism",
+    "excerpt_bn": "সিজদা ও রুকু স্রেফ শারীরিক ওঠাবসা নয়—সিজদা হলো প্রি-ফ্রন্টাল কর্টেক্সের অহংবোধ শূন্যে নামিয়ে মাস্টার সোর্সের কাছে গ্রাউন্ডিং, আর রুকু হলো সামাজিক গ্রিডে সেই সত্যের প্রতি বাস্তব বিনম্র সংহতি।",
+    "excerpt_en": "A cognitive and systemic decoding of Sujud (prefrontal cortex grounding and ego erasure) and Ruku (social alignment and shared humility).",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "সিজদা",
+      "রুকু",
+      "ওওএস মেমরি",
+      "কসমিক গ্রাউন্ডিং",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-quraner-boiporityohinota-universal-architecture-data-logging",
+    "slug": "quraner-boiporityohinota-universal-architecture-data-logging",
+    "title_bn": "আল-কুরআনের বৈপরীত্যহীনতা: ইউনিভার্সাল সিস্টেম আর্কিটেকচার ও ডেটা লগিং",
+    "title_en": "Infallible Consistency of Quran: Universal System Architecture and Data Logging",
+    "excerpt_bn": "সূরা আন-নিসা ৪:৮২-এর বৈপরীত্যহীনতার গাণিতিক নীতি: লওহে মাহফুজ (৬:৩৮, ৮৫:২২)-এর অপরিবর্তনীয় মাস্টার সোর্স কোড বনাম রিয়েল-টাইম মানবিক আমলনামা (৫০:১৭) লগিং মেকানিজম।",
+    "excerpt_en": "Analyzing Quranic non-contradiction under Surah 4:82, distinguishing between the immutable master database (Lawh Mahfuz) and dynamic real-time human telemetry logging.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "৪:৮২",
+      "লওহে মাহফুজ",
+      "আমলনামা",
+      "ডাটা লগিং",
+      "সিস্টেম আর্কিটেকচার",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-huruful-muqattaat-metadata-system-identifiers",
+    "slug": "huruful-muqattaat-metadata-system-identifiers",
+    "title_bn": "বিচ্ছিন্ন অক্ষর (الحروف المقطعات): মেটাডাটা ও সিস্টেম নির্দেশক",
+    "title_en": "Disjointed Letters (Huruful Muqatta'at): System Identifiers and Metadata",
+    "excerpt_bn": "الم, حم, كهيعص, ن — বিচ্ছিন্ন অক্ষরগুলোকে কোনো রহস্যময় রূপক নয়, বরং আধুনিক টেলিকমিউনিকেশন ও ডেটাবেজ প্যাকেটের \"মেটাডাটা\" বা সিস্টেমিক প্রোটোকল হেডার হিসেবে ৪:৮২ ফিল্টারে অবিকৃত বিশ্লেষণ।",
+    "excerpt_en": "A systemic examination of Huruful Muqattaat as metadata protocol headers and transmission identifiers, preserving literal integrity under Surah 4:82.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "হুরূফুল মুকাত্তাআত",
+      "মেটাডাটা",
+      "প্রোটোকল হেডার",
+      "৪:৮২",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-quraner-cosmic-dictionary-jibreel-mikail-2-97-99",
+    "slug": "quraner-cosmic-dictionary-jibreel-mikail-2-97-99",
+    "title_bn": "কুরআনের মহাজাগতিক ডিকশনারি: জিব্রাইল মিকাইল (আয়াত ২:৯৭-৯৯)",
+    "title_en": "Quranic Cosmic Dictionary: Jibreel and Mikail (Verses 2:97-99)",
+    "excerpt_bn": "ওহী ট্র্যান্সমিশনের নিখুঁত সাইবারনেটিক্স এবং মহাজাগতিক ফোর্স ফিল্ড: ওহী বা মূল কোড ডাউনলোডের ফ্রিকোয়েন্সি অপারেটর ‘জিবরীল’ এবং শক্তির ভারসাম্য রক্ষাকারী ‘মিকাইল’-এর সিস্টেমিক ইন্টার-কানেক্টিভিটি।",
+    "excerpt_en": "Cybernetics of revelation transmission and cosmic force fields in Surah 2:97-99, decoding Jibreel as high-bandwidth protocol operator and Mikail as energy matrix sustainer.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "জিব্রাইল",
+      "মিকাইল",
+      "২:৯৭-৯৯",
+      "ওহী ট্রান্সমিশন",
+      "সাইবারনেটিক্স",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-quraner-cosmic-dictionary-theoretical-4-113",
+    "slug": "quraner-cosmic-dictionary-theoretical-4-113",
+    "title_bn": "কুরআনের মহাজাগতিক ডিকশনারি: বিশেষ তাত্ত্বিক পর্ব (আয়াত ৪:১১৩)",
+    "title_en": "Quranic Cosmic Dictionary: Theoretical Perspective (Verse 4:113)",
+    "excerpt_bn": "সূরা আন-নিসা ৪:১১৩-এর ইনফরমেশন মেকানিজম: 'আল-কিতাব' (The Core Code) ও 'আল-হিকমাহ' (The Operational Logic)-এর স্বরূপ এবং মানুষের সীমিত কগনিটিভ ডোমেইনে ঐশী ডেটাবেজের রিয়েল-টাইম ওভাররাইড।",
+    "excerpt_en": "Decoding Surah 4:113: The Core Code (Al-Kitab) and Operational Logic (Al-Hikmah) interfaced with limited human cognitive processing.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "সূরা আন-নিসা ৪:১১৩",
+      "আল-কিতাব",
+      "আল-হিকমাহ",
+      "ইনফরমেশন মেকানিজম",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-quraner-cosmic-dictionary-political-5-51",
+    "slug": "quraner-cosmic-dictionary-political-5-51",
+    "title_bn": "কুরআনের মহাজাগতিক ডিকশনারি: বিশেষ তাত্ত্বিক ও রাজনৈতিক পর্ব (আয়াত ৫:৫১)",
+    "title_en": "Quranic Cosmic Dictionary: Geopolitical Perspective (Verse 5:51)",
+    "excerpt_bn": "প্রচলিত \"বন্ধুত্ব\" বনাম কুরআনের সিস্টেমিক সিকিউরিটি প্রোটোকল ও জাতীয় সার্বভৌমত্ব: ‘আওলিয়া’ (أَوْلِيَاء), ‘আল-ইয়াহূদ’ ও ‘আন-নাসারা’-এর রুট মেকানিজম এবং ৪:৮২ অভ্যন্তরীণ সামঞ্জস্য।",
+    "excerpt_en": "A geopolitical and systemic linguistic deconstruction of Surah 5:51, clarifying Awliya as sovereign security alliances rather than individual social friendships.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "সূরা ৫:৫১",
+      "আওলিয়া",
+      "সিকিউরিটি প্রোটোকল",
+      "সার্বভৌমত্ব",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-quraner-cosmic-dictionary-hajj-mechanism",
+    "slug": "quraner-cosmic-dictionary-hajj-mechanism",
+    "title_bn": "কুরআনের মহাজাগতিক ডিকশনারি: বিশেষ পর্ব — হজের পূর্ণাঙ্গ মেকানিজম",
+    "title_en": "Quranic Cosmic Dictionary: The Complete Mechanism of Hajj",
+    "excerpt_bn": "প্রচলিত আনুষ্ঠানিকতা বনাম কুরআনের সিস্টেমিক 'হাজ্জ' (حَجّ): গ্লোবাল নেটওয়ার্কিং, ডাটা সিনক্রোনাইজেশন, তাওয়াফ, সাফা-মারওয়া এবং আরাফাতের মহাজাগতিক ও ভাষাতাত্ত্বিক পূর্ণাঙ্গ রূপরেখা।",
+    "excerpt_en": "A comprehensive systemic monograph on the cosmic architecture of Hajj, treating Tawaf, Safa-Marwa, and Arafat as profound global synchronization protocols.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "হাজ্জ",
+      "ح-ج-ج",
+      "তাওয়াফ",
+      "আরাফাত",
+      "গ্লোবাল সিনক্রোনাইজেশন",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-nikah-al-baqarah-2-220-221-social-integration",
+    "slug": "nikah-al-baqarah-2-220-221-social-integration",
+    "title_bn": "নিকাহ ( نكاح ) — সূরা আল-বাকারা ২:২২০-২২১: সামাজিক একীভূতকরণের ধারণা",
+    "title_en": "Nikah (2:220-221): Mere Marriage or Social Integration Framework?",
+    "excerpt_bn": "‘নিকাহ’ (ن-ك-ح) কি কেবল ব্যক্তিগত বিবাহ চুক্তি নাকি একটি ন্যায়ভিত্তিক সভ্যতা বিনির্মাণের গভীর সামাজিক একীভূতকরণ? সূরা আল-বাকারা ২:২২০-২২১ ও ৫:৫-এর মধ্যে ঐশী সামঞ্জস্যের ভাষাতাত্ত্বিক পর্যালোচনা।",
+    "excerpt_en": "Root linguistic study of Nikah in Surah 2:220-221 as deep social integration and ethical civilizational cohesion rather than mere commercial contract.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "নিকাহ",
+      "ن-ك-ح",
+      "সূরা আল-বাকারা ২:২২০-২২১",
+      "সামাজিক একীভূতকরণ",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
+    "id": "art-gobeshona-malak-malaika-o-rooh-fundamental-understanding",
+    "slug": "malak-malaika-o-rooh-fundamental-understanding",
+    "title_bn": "'মালাক', 'মালাইকা' এবং 'রূহ' — ফান্ডামেন্টাল থিওরেটিক্যাল আন্ডারস্ট্যান্ডিং",
+    "title_en": "Malak, Malaika and Rooh: Fundamental Theoretical and Mechanistic Understanding",
+    "excerpt_bn": "সূরা আন-নিসা ৪:৮২-এর বৈসাদৃশ্যহীনতার কষ্টিপাথরে মালাক, মালাইকা ও রূহ-এর বিজ্ঞানসম্মত স্বরূপ: মহাজাগতিক কার্যনির্বাহী প্রাকৃতিক বল (মালাইকা) বনাম ওহী ও চেতনার প্রাণবন্ত সফটওয়্যার পেলোড (রূহ)।",
+    "excerpt_en": "Establishing a coherent theoretical framework for Malak, Malaikah (cosmic operational hardware and forces) and Rooh (vitalizing software program and consciousness payload).",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-09T22:00:00.000Z",
+    "created_at": "2026-09-09T22:00:00.000Z",
+    "updated_at": "2026-09-09T22:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "মালাক",
+      "মালাইকা",
+      "রূহ",
+      "৪:৮২",
+      "কসমিক ফোর্সেস",
+      "সফটওয়্যার পেলোড",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
   {
     "id": "c7b5a1f2-4e89-4b21-9a3d-8e5f2a1b9c34",
     "slug": "quranic-scientific-glossary-master-lexicon",
@@ -133,94 +1179,94 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
       "is_restricted": false
     }
   },
-{
-  "id": "84fcc23f-7b57-4a74-92c8-87f4ff496b66",
-  "slug": "allah-onumoti-na-dile-keu-iman-ante-pare-na-10-100",
-  "title_bn": "আল্লাহ অনুমতি না দিলে কেউ ঈমান আনতে পারে না? — সূরা ইউনুস ১০:১০০-এর ভাষাতাত্ত্বিক ও কুরআনিক বিশ্লেষণ",
-  "title_en": "Can No Soul Believe Except by Allah's Permission? — Linguistic & Theological Analysis of Surah Yunus 10:100",
-  "excerpt_bn": "সূরা ইউনুস ১০:১০০-এর প্রচলিত “আল্লাহ অনুমতি না দিলে কেউ ঈমান আনতে পারে না” অনুবাদটি মানুষকে অবিশ্বাসে বাধ্য করা অর্থে নেওয়া হলে কুরআনের অন্যান্য বক্তব্যের সঙ্গে গভীর অসঙ্গতি তৈরি করে। ‘ইযন’-এর প্রকৃত অর্থক্ষেত্র, মানুষের ইচ্ছাশক্তি ও আকল প্রয়োগের প্রামাণ্য বিশ্লেষণ।",
-  "excerpt_en": "Linguistic and thematic study of Surah Yunus (10:100): unpacking the meaning of 'bi-idhnillah' (divine enabling order), human free will, and why the verse explicitly faults those who do not use reason.",
-  "cover_image_url": null,
-  "published": true,
-  "published_at": "2026-09-07T07:29:22.682Z",
-  "created_at": "2026-09-07T07:29:22.700Z",
-  "updated_at": "2026-09-07T07:29:22.700Z",
-  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
-  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
-  "tags": [
-    "কুরআনিক",
-    "সূরা ইউনুস",
-    "ইযন",
-    "ঈমান ও ইচ্ছা",
-    "আকল ও বিবেক",
-    "তাফসির",
-    "১০:১০০",
-    "আলম এম."
-  ],
-  "author": {
-    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
-    "name_bn": "আলম এম.",
-    "name_en": "Alam M",
-    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
-    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
-    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
-  },
-  "category": {
-    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
-    "name_bn": "কুরআনিক",
-    "name_en": "Quranic",
-    "slug": "quranic",
-    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
-    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
-    "sort_order": 2,
-    "is_restricted": false
-  }
-},
   {
-  "id": "a6694d2f-cfa4-4123-99bf-4f427505e229",
-  "slug": "dna-jiboner-char-okhkhor-o-nijer-moddhe-lukiye-thaka-ek-mohabissho",
-  "title_bn": "ডিএনএ: জীবনের চার অক্ষর এবং নিজের মধ্যে লুকিয়ে থাকা এক মহাবিশ্ব",
-  "title_en": "DNA: The Four Letters of Life and the Universe Within",
-  "excerpt_bn": "আমাদের শরীরের একটি মাত্র কোষ খালি চোখে দেখা যায় না। অথচ সেই ক্ষুদ্র কোষের ভেতরে রয়েছে এমন এক জগৎ, যার জটিলতা পৃথিবীর অসংখ্য গ্রন্থাগারকেও বিস্মিত করে। ৩.২ বিলিয়ন বেস পেয়ার ও কোটি কোটি নিদর্শনের এক জীবন্ত কোরআনিক অনুসন্ধান।",
-  "excerpt_en": "A single human cell invisible to the naked eye harbors an information universe that dwarfs great libraries. A reflective exploration of 3.2 billion base pairs and divine signs within.",
-  "cover_image_url": null,
-  "published": true,
-  "published_at": "2026-09-07T03:00:00.000Z",
-  "created_at": "2026-09-07T03:00:00.000Z",
-  "updated_at": "2026-09-07T03:00:00.000Z",
-  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
-  "category_id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
-  "tags": [
-    "কুরআন ও বিজ্ঞান",
-    "ডিএনএ",
-    "DNA",
-    "জীববিজ্ঞান",
-    "জিনোম",
-    "সূরা আয-যারিয়াত ৫১:২১",
-    "সূরা আল-ইনসান ৭৬:২",
-    "সূরা ফুসসিলাত ৪১:৫৩",
-    "সৃষ্টিতত্ত্ব",
-    "আলম এম."
-  ],
-  "author": {
-    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
-    "name_bn": "আলম এম.",
-    "name_en": "Alam M",
-    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
-    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
-    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    "id": "84fcc23f-7b57-4a74-92c8-87f4ff496b66",
+    "slug": "allah-onumoti-na-dile-keu-iman-ante-pare-na-10-100",
+    "title_bn": "আল্লাহ অনুমতি না দিলে কেউ ঈমান আনতে পারে না? — সূরা ইউনুস ১০:১০০-এর ভাষাতাত্ত্বিক ও কুরআনিক বিশ্লেষণ",
+    "title_en": "Can No Soul Believe Except by Allah's Permission? — Linguistic & Theological Analysis of Surah Yunus 10:100",
+    "excerpt_bn": "সূরা ইউনুস ১০:১০০-এর প্রচলিত “আল্লাহ অনুমতি না দিলে কেউ ঈমান আনতে পারে না” অনুবাদটি মানুষকে অবিশ্বাসে বাধ্য করা অর্থে নেওয়া হলে কুরআনের অন্যান্য বক্তব্যের সঙ্গে গভীর অসঙ্গতি তৈরি করে। ‘ইযন’-এর প্রকৃত অর্থক্ষেত্র, মানুষের ইচ্ছাশক্তি ও আকল প্রয়োগের প্রামাণ্য বিশ্লেষণ।",
+    "excerpt_en": "Linguistic and thematic study of Surah Yunus (10:100): unpacking the meaning of 'bi-idhnillah' (divine enabling order), human free will, and why the verse explicitly faults those who do not use reason.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-07T07:29:22.682Z",
+    "created_at": "2026-09-07T07:29:22.700Z",
+    "updated_at": "2026-09-07T07:29:22.700Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "tags": [
+      "কুরআনিক",
+      "সূরা ইউনুস",
+      "ইযন",
+      "ঈমান ও ইচ্ছা",
+      "আকল ও বিবেক",
+      "তাফসির",
+      "১০:১০০",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    }
   },
-  "category": {
-    "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
-    "name_bn": "কুরআন ও বিজ্ঞান",
-    "name_en": "Qur'an and Science",
-    "slug": "quran-and-science",
-    "description_bn": "পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।",
-    "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
-    "sort_order": 3,
-    "is_restricted": false
-  }
-},
+  {
+    "id": "a6694d2f-cfa4-4123-99bf-4f427505e229",
+    "slug": "dna-jiboner-char-okhkhor-o-nijer-moddhe-lukiye-thaka-ek-mohabissho",
+    "title_bn": "ডিএনএ: জীবনের চার অক্ষর এবং নিজের মধ্যে লুকিয়ে থাকা এক মহাবিশ্ব",
+    "title_en": "DNA: The Four Letters of Life and the Universe Within",
+    "excerpt_bn": "আমাদের শরীরের একটি মাত্র কোষ খালি চোখে দেখা যায় না। অথচ সেই ক্ষুদ্র কোষের ভেতরে রয়েছে এমন এক জগৎ, যার জটিলতা পৃথিবীর অসংখ্য গ্রন্থাগারকেও বিস্মিত করে। ৩.২ বিলিয়ন বেস পেয়ার ও কোটি কোটি নিদর্শনের এক জীবন্ত কোরআনিক অনুসন্ধান।",
+    "excerpt_en": "A single human cell invisible to the naked eye harbors an information universe that dwarfs great libraries. A reflective exploration of 3.2 billion base pairs and divine signs within.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-07T03:00:00.000Z",
+    "created_at": "2026-09-07T03:00:00.000Z",
+    "updated_at": "2026-09-07T03:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+    "tags": [
+      "কুরআন ও বিজ্ঞান",
+      "ডিএনএ",
+      "DNA",
+      "জীববিজ্ঞান",
+      "জিনোম",
+      "সূরা আয-যারিয়াত ৫১:২১",
+      "সূরা আল-ইনসান ৭৬:২",
+      "সূরা ফুসসিলাত ৪১:৫৩",
+      "সৃষ্টিতত্ত্ব",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+      "name_bn": "কুরআন ও বিজ্ঞান",
+      "name_en": "Qur'an and Science",
+      "slug": "quran-and-science",
+      "description_bn": "পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।",
+      "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
+      "sort_order": 3,
+      "is_restricted": false
+    }
+  },
   {
     "id": "fe7301e1-fee8-42fc-8e97-abf8353c640c",
     "slug": "zalika-dhalika-shobder-ortho-o-quranic-proyog",
@@ -383,48 +1429,6 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
       "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক বৈজ্ঞানিক বিশ্লেষণ, ইনফরমেশন থিওরি ও মহাজাগতিক অপারেটিং সিস্টেম ফ্রেমওয়ার্ক।",
       "description_en": "Scientific verse analysis, information theory, and Cosmic Operating System frameworks of the Holy Quran.",
       "sort_order": 1,
-      "is_restricted": false
-    }
-  },
-  {
-    "id": "1a18fd79-75b2-4e43-b961-041b8f7a08b9",
-    "slug": "salat-bonam-procholito-namaz-quran-ki-bole",
-    "title_bn": "সালাত বনাম প্রচলিত নামাজ: কুরআন কী বলে?",
-    "title_en": "Salat vs Conventional Namaz: What Does the Quran Really Say?",
-    "excerpt_bn": "কুরআনে বর্ণিত ‘সালাত’ কি কেবল একটি নির্দিষ্ট আনুষ্ঠানিক উপাসনা, নাকি এর চেয়ে বড় কোনো জীবনবিধান? যুদ্ধক্ষেত্রে সালাত (৪:১০২-১০৩), সার্বক্ষণিক সালাত (৭০:২৩), আল্লাহ ও ফেরেশতাদের সালাত (৩৩:৫৬) এবং ওহীর বাস্তব প্রতিফলনের গভীর কুরআনিক বিশ্লেষণ।",
-    "excerpt_en": "Is 'Salat' merely a ritual prayer or a comprehensive operational paradigm? A rigorous textual analysis of battlefield Salat (4:102), perpetual Salat (70:23), divine Salat (33:56), and moral execution under Surah 29:45.",
-    "published": true,
-    "published_at": "2026-09-06T07:15:00.000Z",
-    "created_at": "2026-09-06T07:15:00.000Z",
-    "updated_at": "2026-09-06T07:15:00.000Z",
-    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
-    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
-    "tags": [
-      "সালাত বনাম নামাজ",
-      "কুরআনিক সালাত",
-      "সূরা আন-নিসা ১০২",
-      "সার্বক্ষণিক সালাত",
-      "সূরা মা'আরিজ ২৩",
-      "সূরা আল-আহযাব ৫৬",
-      "আলম এম.",
-      "কুরআনিক"
-    ],
-    "author": {
-      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
-      "name_bn": "আলম এম.",
-      "name_en": "Alam M",
-      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
-      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
-      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
-    },
-    "category": {
-      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
-      "name_bn": "কুরআনিক",
-      "name_en": "Quranic",
-      "slug": "quranic",
-      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
-      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
-      "sort_order": 2,
       "is_restricted": false
     }
   },
