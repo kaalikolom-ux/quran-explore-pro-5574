@@ -38,6 +38,7 @@ import {
 import { usePrefs } from "@/lib/prefs";
 import { toast } from "sonner";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
+import { useIsAdmin } from "@/lib/auth";
 
 export const Route = createFileRoute("/readme")({
   head: () => ({
@@ -46,7 +47,7 @@ export const Route = createFileRoute("/readme")({
       {
         name: "description",
         content:
-          "কুরআন অন্বেষা প্ল্যাটফর্মের পূর্ণাঙ্গ রূপরেখা, বিজ্ঞানভিত্তিক অনুবাদ পদ্ধতি, ৫-স্তরের ক্যাশিং আর্কিটেকচার, টেক স্ট্যাক এবং স্বয়ংক্রিয় ব্যাকআপ ব্যবস্থা।",
+          "কুরআন অন্বেষা প্ল্যাটফর্মের পূর্ণাঙ্গ রূপরেখা, বিজ্ঞানভিত্তিক অনুবাদ পদ্ধতি, ৫-স্তরের ক্যাশিং আর্কিটেকচার ও আধুনিক টেক স্ট্যাক নির্দেশিকা।",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://wooniche.com/readme" },
@@ -74,6 +75,7 @@ export const Route = createFileRoute("/readme")({
 
 function ReadmePage() {
   const { lang } = usePrefs();
+  const { isAdmin } = useIsAdmin();
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [activeTier, setActiveTier] = useState<number>(1);
 
@@ -698,84 +700,98 @@ function ReadmePage() {
         </div>
       </div>
 
-      {/* ৮. লোকাল সেটআপ ও ব্যাকআপ পাইপলাইন (Developer & Backup Pipeline) */}
-      <div className="space-y-4">
-        <div className="border-b border-border pb-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
-              <Terminal className="size-5 text-primary" />
-              <span>{lang === "bn" ? "লোকাল রান ও স্বয়ংক্রিয় ব্যাকআপ পলিসি" : "Local Development & Backup Pipeline"}</span>
-            </h2>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">
-              Unified Backups (.bundle & .zip)
-            </span>
-          </div>
-        </div>
-
-        {/* টার্মিনাল কোড ব্লক */}
-        <div className="rounded-2xl border border-border bg-[#18181b] text-[#f4f4f5] p-4 sm:p-5 font-mono text-xs space-y-3 relative shadow-md">
-          <div className="flex items-center justify-between pb-2 border-b border-white/10">
+      {/* ৮. লোকাল সেটআপ ও ব্যাকআপ পাইপলাইন (Developer & Backup Pipeline - শুধুমাত্র অ্যাডমিনদের জন্য দৃশ্যমান, সাধারণ ভিজিটরদের থেকে সম্পূর্ণ লুকানো) */}
+      {isAdmin && (
+        <div className="space-y-4 rounded-3xl border border-primary/25 bg-card/60 p-5 sm:p-7 shadow-sm">
+          <div className="border-b border-border pb-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
+                  <Terminal className="size-5 text-primary" />
+                  <span>{lang === "bn" ? "লোকাল রান ও স্বয়ংক্রিয় ব্যাকআপ পলিসি" : "Local Development & Backup Pipeline"}</span>
+                </h2>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 inline-flex items-center gap-1">
+                  <Lock className="size-2.5" />
+                  <span>{lang === "bn" ? "শুধুমাত্র অ্যাডমিন ভিউ (ভিজিটরদের জন্য সম্পূর্ণ লুকানো)" : "Admin Privileged • Hidden from Visitors"}</span>
+                </span>
+              </div>
+            </div>
             <div className="flex items-center gap-2">
-              <span className="size-3 rounded-full bg-rose-500/80 inline-block" />
-              <span className="size-3 rounded-full bg-amber-500/80 inline-block" />
-              <span className="size-3 rounded-full bg-emerald-500/80 inline-block" />
-              <span className="text-[11px] text-white/50 ml-2">bash terminal</span>
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">
+                Unified Backups (.bundle & .zip)
+              </span>
             </div>
-            <button
-              type="button"
-              onClick={() => handleCopy(`git clone https://github.com/kaalikolom-ux/quran-explore-pro-5574.git\ncd quran-explore-pro-5574\nbun install\nbun run dev`, "setup-cmd")}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-[11px] transition-colors cursor-pointer"
-            >
-              {copiedKey === "setup-cmd" ? <Check className="size-3.5 text-emerald-400" /> : <Copy className="size-3.5" />}
-              <span>{copiedKey === "setup-cmd" ? "কপি হয়েছে" : "কমান্ড কপি"}</span>
-            </button>
           </div>
 
-          <div className="space-y-1.5 text-emerald-400">
-            <div><span className="text-white/40"># ১. রিপোজিটরি ক্লোন করুন</span></div>
-            <div className="text-white">git clone https://github.com/kaalikolom-ux/quran-explore-pro-5574.git</div>
-            <div className="text-white">cd quran-explore-pro-5574</div>
-            <div className="pt-2"><span className="text-white/40"># ২. ডিপেন্ডেন্সি ইনস্টল ও সার্ভার চালু করুন</span></div>
-            <div className="text-white">bun install</div>
-            <div className="text-white">bun run dev</div>
-            <div className="pt-2"><span className="text-white/40"># ৩. ক্লাউডফ্লেয়ার এজে ডেপ্লয় করুন</span></div>
-            <div className="text-white">node ./scripts/deploy-cloudflare.mjs</div>
-          </div>
-        </div>
+          {/* টার্মিনাল কোড ব্লক */}
+          <div className="rounded-2xl border border-border bg-[#18181b] text-[#f4f4f5] p-4 sm:p-5 font-mono text-xs space-y-3 relative shadow-md">
+            <div className="flex items-center justify-between pb-2 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <span className="size-3 rounded-full bg-rose-500/80 inline-block" />
+                <span className="size-3 rounded-full bg-amber-500/80 inline-block" />
+                <span className="size-3 rounded-full bg-emerald-500/80 inline-block" />
+                <span className="text-[11px] text-white/50 ml-2">bash terminal</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleCopy(`git clone https://github.com/kaalikolom-ux/quran-explore-pro-5574.git\ncd quran-explore-pro-5574\nbun install\nbun run dev`, "setup-cmd")}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-[11px] transition-colors cursor-pointer"
+              >
+                {copiedKey === "setup-cmd" ? <Check className="size-3.5 text-emerald-400" /> : <Copy className="size-3.5" />}
+                <span>{copiedKey === "setup-cmd" ? (lang === "bn" ? "কপি হয়েছে" : "Copied") : (lang === "bn" ? "কমান্ড কপি" : "Copy Command")}</span>
+              </button>
+            </div>
 
-        {/* ব্যাকআপ পলিসি কার্ড */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
-          <div className="rounded-xl border border-border bg-card p-4 space-y-1.5">
-            <div className="flex items-center gap-2 text-primary font-bold text-xs">
-              <GitBranch className="size-4" />
-              <span>Git Remote Branch</span>
+            <div className="space-y-1.5 text-emerald-400">
+              <div><span className="text-white/40"># ১. রিপোজিটরি ক্লোন করুন</span></div>
+              <div className="text-white">git clone https://github.com/kaalikolom-ux/quran-explore-pro-5574.git</div>
+              <div className="text-white">cd quran-explore-pro-5574</div>
+              <div className="pt-2"><span className="text-white/40"># ২. ডিপেন্ডেন্সি ইনস্টল ও সার্ভার চালু করুন</span></div>
+              <div className="text-white">bun install</div>
+              <div className="text-white">bun run dev</div>
+              <div className="pt-2"><span className="text-white/40"># ৩. ক্লাউডফ্লেয়ার এজে ডেপ্লয় করুন</span></div>
+              <div className="text-white">node ./scripts/deploy-cloudflare.mjs</div>
             </div>
-            <p className="text-[11px] text-muted-foreground">
-              প্রতিটি বিল্ডের সময় <code>cf-build-&lt;build&gt;-&lt;day&gt;-&lt;date&gt;_&lt;time&gt;</code> ফরম্যাটে রিমোট গিট ব্রাঞ্চ সংরক্ষণ।
-            </p>
           </div>
-          <div className="rounded-xl border border-border bg-card p-4 space-y-1.5">
-            <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-xs">
-              <Archive className="size-4" />
-              <span>Git Bundle Archive (.bundle)</span>
+
+          {/* ব্যাকআপ পলিসি কার্ড */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+            <div className="rounded-xl border border-border bg-card p-4 space-y-1.5">
+              <div className="flex items-center gap-2 text-primary font-bold text-xs">
+                <GitBranch className="size-4" />
+                <span>Git Remote Branch</span>
+              </div>
+              <p className="text-[11px] text-muted-foreground">
+                {lang === "bn"
+                  ? <>প্রতিটি বিল্ডের সময় <code>cf-build-&lt;build&gt;-&lt;day&gt;-&lt;date&gt;_&lt;time&gt;</code> ফরম্যাটে রিমোট গিট ব্রাঞ্চ সংরক্ষণ।</>
+                  : <>Remote git branch preserved on each build matching <code>cf-build-&lt;build&gt;-&lt;day&gt;-&lt;date&gt;_&lt;time&gt;</code>.</>}
+              </p>
             </div>
-            <p className="text-[11px] text-muted-foreground">
-              সম্পূর্ণ গিট ইতিহাস ও সব কমিট একক ফাইলেই অফলাইনে রিস্টোরযোগ্য বান্ডল হিসেবে ব্যাকআপ।
-            </p>
-          </div>
-          <div className="rounded-xl border border-border bg-card p-4 space-y-1.5">
-            <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-xs">
-              <Download className="size-4" />
-              <span>Source Code Zip (.zip)</span>
+            <div className="rounded-xl border border-border bg-card p-4 space-y-1.5">
+              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-xs">
+                <Archive className="size-4" />
+                <span>Git Bundle Archive (.bundle)</span>
+              </div>
+              <p className="text-[11px] text-muted-foreground">
+                {lang === "bn"
+                  ? "সম্পূর্ণ গিট ইতিহাস ও সব কমিট একক ফাইলেই অফলাইনে রিস্টোরযোগ্য বান্ডল হিসেবে ব্যাকআপ।"
+                  : "Full offline git bundle archive preserving all commit history in a single standalone file."}
+              </p>
             </div>
-            <p className="text-[11px] text-muted-foreground">
-              ডাটাবেজ স্কিমা, সিড ও সম্পূর্ণ সোর্স কোডের কম্প্রেসড পোর্টেবল জিপ আর্কাইভ।
-            </p>
+            <div className="rounded-xl border border-border bg-card p-4 space-y-1.5">
+              <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-xs">
+                <Download className="size-4" />
+                <span>Source Code Zip (.zip)</span>
+              </div>
+              <p className="text-[11px] text-muted-foreground">
+                {lang === "bn"
+                  ? "ডাটাবেজ স্কিমা, সিড ও সম্পূর্ণ সোর্স কোডের কম্প্রেসড পোর্টেবল জিপ আর্কাইভ।"
+                  : "Compressed portable ZIP archive of schema, seeds, and source code."}
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* ৯. ক্রেডিট ও ফুটার নোট */}
       <div className="rounded-3xl border border-border/80 bg-muted/30 p-6 sm:p-8 text-center space-y-3">
