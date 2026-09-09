@@ -22,11 +22,12 @@ function loadEnv() {
 
 loadEnv();
 
+const serviceKeyArg = process.argv.find(a => a.startsWith('--service-key='))?.split('=')[1];
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
-const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const SUPABASE_KEY = serviceKeyArg || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 if (!SUPABASE_URL || !SUPABASE_KEY) {
-  console.error('❌ Error: Supabase credentials missing in .env file!');
+  console.error('❌ Error: Supabase credentials missing in .env file or command arguments!');
   process.exit(1);
 }
 
@@ -66,6 +67,9 @@ async function syncQuranToSupabase() {
       const mBn = a.meta_bn || null;
       const mEn = a.meta_en || null;
 
+      const coreBn = a.core_meaning_bn || a.metadata?.core_meaning_bn || null;
+      const coreEn = a.core_meaning_en || a.metadata?.core_meaning_en || null;
+
       if (modBn || modEn) totalModernTranslationCount++;
       if (mBn || mEn) totalMetaCount++;
 
@@ -84,11 +88,12 @@ async function syncQuranToSupabase() {
         ayah: a.ayah,
         text_uthmani: a.text_uthmani || a.words?.map(w => w.text_uthmani).join(' ') || '',
         words: a.words || [],
-        transliteration: a.transliteration || '',
         bn_text: convBn,
         en_text: convEn,
         conventional_bn: convBn,
         conventional_en: convEn,
+        core_meaning_bn: coreBn,
+        core_meaning_en: coreEn,
         modern_translation_bn: modBn,
         modern_translation_en: modEn,
         meta_bn: mBn,
