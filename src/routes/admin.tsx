@@ -80,6 +80,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin, useSession } from "@/lib/auth";
 import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+import { SURAH_META_MAP } from "@/lib/surahMeta";
 import { useCategories } from "@/lib/menu";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -3235,12 +3236,90 @@ function TranslationsAdmin() {
     toast.info(`সূরা ${v.surah} : আয়াত ${v.ayah} (${TRANSLATION_LABELS[v.lang] || v.lang}) ফর্মে লোড করা হয়েছে`);
   };
 
-  const totalAyahsInSurah = surahDatasetQuery.data?.ayahs?.length || 0;
+  const currentSurahNum = Math.min(114, Math.max(1, Number(surah) || 1));
+  const currentSurahInfo = SURAH_META_MAP[currentSurahNum] || { name_bn: `সূরা ${currentSurahNum}`, name_ar: "", total: 7, type: "" };
+  const totalAyahsInSurah = surahDatasetQuery.data?.ayahs?.length || currentSurahInfo.total || 7;
   const cloudSyncedCount = cloudVersesQuery.data?.length || 0;
+
+  const handlePrevSurah = () => {
+    if (currentSurahNum > 1) {
+      setSurah(String(currentSurahNum - 1));
+      setAyah("1");
+    }
+  };
+
+  const handleNextSurah = () => {
+    if (currentSurahNum < 114) {
+      setSurah(String(currentSurahNum + 1));
+      setAyah("1");
+    }
+  };
 
   return (
     <div className="space-y-6">
-      {/* ১. ওভারভিউ ও সিস্টেম স্ট্যাটাস কার্ড */}
+      {/* ১. শীর্ষ সূরা নির্বাচন ও কুইক নেভিগেশন বার */}
+      <div className="rounded-xl border border-border bg-card p-3 sm:p-4 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-gradient-to-r from-primary/5 via-background to-emerald-500/5">
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handlePrevSurah}
+            disabled={currentSurahNum <= 1}
+            className="h-9 px-3 text-xs font-semibold cursor-pointer shrink-0"
+            title="পূর্ববর্তী সূরা"
+          >
+            <ChevronLeft className="size-4 mr-1" /> পূর্ববর্তী
+          </Button>
+
+          <div className="flex-1 md:flex-initial">
+            <select
+              aria-label="সূরা নির্বাচন করুন"
+              value={surah}
+              onChange={(e) => {
+                setSurah(e.target.value);
+                setAyah("1");
+              }}
+              className="h-9 w-full md:w-84 rounded-lg border border-primary/50 bg-background px-3 text-xs font-bold text-foreground shadow-2xs focus:ring-2 focus:ring-primary/30 cursor-pointer"
+            >
+              {Array.from({ length: 114 }, (_, i) => i + 1).map((num) => {
+                const info = SURAH_META_MAP[num];
+                return (
+                  <option key={num} value={num}>
+                    {num}. {info?.name_bn || `সূরা ${num}`} ({info?.name_ar || ""}) — {info?.total || 0}টি আয়াত ({info?.type || ""})
+                  </option>
+                );
+              })}
+            </select>
+          </div>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleNextSurah}
+            disabled={currentSurahNum >= 114}
+            className="h-9 px-3 text-xs font-semibold cursor-pointer shrink-0"
+            title="পরবর্তী সূরা"
+          >
+            পরবর্তী <ChevronRight className="size-4 ml-1" />
+          </Button>
+        </div>
+
+        <div className="flex items-center gap-2 flex-wrap text-xs">
+          <span className="bg-primary/10 text-primary font-bold px-2.5 py-1 rounded-md">
+            সূরা {currentSurahNum}: {currentSurahInfo.name_bn}
+          </span>
+          <span className="font-arabic text-sm text-foreground bg-muted px-2.5 py-0.5 rounded-md">
+            {currentSurahInfo.name_ar}
+          </span>
+          <span className="text-muted-foreground bg-muted/60 px-2 py-1 rounded-md font-medium">
+            {currentSurahInfo.type} · {totalAyahsInSurah}টি আয়াত
+          </span>
+        </div>
+      </div>
+
+      {/* ২. ওভারভিউ ও সিস্টেম স্ট্যাটাস কার্ড */}
       <div className="rounded-xl border border-border bg-card p-4 sm:p-5 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-3.5">
           <div className="flex items-start sm:items-center gap-3">
@@ -3251,11 +3330,11 @@ function TranslationsAdmin() {
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="text-base font-bold text-foreground">কুরআন অনুবাদ ও ডেটাসেট নিয়ন্ত্রণ কেন্দ্র</h2>
                 <Badge variant="outline" className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 text-[11px] font-semibold">
-                  ৬,২৩৬টি আয়াত সম্পূর্ণ সক্রিয়
+                  সম্পূর্ণ ১১৪টি সূরা ও ৬,২৩৬টি আয়াত সক্রিয়
                 </Badge>
               </div>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                মূল এজ ডেটাসেটে (Edge JSON) সকল ১১৪টি সূরার <strong>অন্তর্গত অনুবাদ (Interlinear)</strong> ও <strong>আধুনিক বৈজ্ঞানিক অনুবাদ (Scientific)</strong> ১০০% সংরক্ষিত ও লাইভ সাইটে সার্বক্ষণিক সক্রিয় রয়েছে।
+                মূল এজ ডেটাসেটে (Edge JSON) সম্পূর্ণ ১১৪টি সূরার <strong>অন্তর্গত অনুবাদ (Interlinear)</strong> ও <strong>আধুনিক বৈজ্ঞানিক অনুবাদ (Scientific)</strong> সংরক্ষিত রয়েছে। যেকোনো সূরা ব্রাউজ ও সম্পাদন করতে উপরের ড্রপডাউন ব্যবহার করুন।
               </p>
             </div>
           </div>
@@ -3277,7 +3356,7 @@ function TranslationsAdmin() {
               ) : (
                 <>
                   <RefreshCw className="size-3.5 mr-1.5 text-emerald-600 dark:text-emerald-400" />
-                  সূরা {surah} ক্লাউড ডাটাবেজে সিঙ্ক করুন
+                  সূরা {currentSurahNum} ক্লাউড ডাটাবেজে সিঙ্ক করুন
                 </>
               )}
             </Button>
@@ -3287,11 +3366,11 @@ function TranslationsAdmin() {
         {/* ৩টি মেজরিং কাউন্টার বক্স */}
         <div className="grid gap-2.5 sm:grid-cols-3 text-xs">
           <div className="flex items-center justify-between rounded-lg bg-muted/40 p-3 border border-border/60">
-            <span className="text-muted-foreground font-medium">মূল ডেটাসেট (Built-in Edge):</span>
-            <span className="font-bold text-emerald-600 dark:text-emerald-400">১০০% সম্পূর্ণ (১১৪ সূরা)</span>
+            <span className="text-muted-foreground font-medium">কুরআন কোর ইঞ্জিন:</span>
+            <span className="font-bold text-emerald-600 dark:text-emerald-400">১১৪ সূরা (৬,২৩৬ আয়াত)</span>
           </div>
           <div className="flex items-center justify-between rounded-lg bg-muted/40 p-3 border border-border/60">
-            <span className="text-muted-foreground font-medium">সূরা {surah} ডাটাবেজ সিঙ্ক:</span>
+            <span className="text-muted-foreground font-medium">সূরা {currentSurahNum} ক্লাউড স্ট্যাটাস:</span>
             <span className={`font-bold ${cloudSyncedCount > 0 ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}`}>
               {cloudSyncedCount} / {totalAyahsInSurah} আয়াত
             </span>
@@ -3305,13 +3384,13 @@ function TranslationsAdmin() {
         </div>
       </div>
 
-      {/* ২. বর্তমান নির্বাচিত আয়াতের মাল্টি-লেয়ার লাইভ প্রিভিউ কার্ড */}
+      {/* ৩. বর্তমান নির্বাচিত আয়াতের মাল্টি-লেয়ার লাইভ প্রিভিউ কার্ড */}
       {currentAyahData && (
         <div className="rounded-xl border border-border/80 bg-card p-4 sm:p-5 shadow-sm space-y-3.5">
           <div className="flex items-center justify-between flex-wrap gap-2 border-b border-border/50 pb-2.5">
             <div className="flex items-center gap-2">
               <span className="font-bold text-sm text-foreground">
-                সূরা {surah} : আয়াত {ayah} — মূল ডেটাসেটের অনুবাদসমূহ
+                সূরা {currentSurahNum} ({currentSurahInfo.name_bn}) : আয়াত {ayah} — মূল ডেটাসেটের অনুবাদসমূহ
               </span>
               {currentAyahData.meta_bn && (
                 <Badge variant="outline" className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30 text-[11px] font-medium">
@@ -3402,7 +3481,7 @@ function TranslationsAdmin() {
         </div>
       )}
 
-      {/* ৩. অনুবাদ ও মেটাডাটা সম্পাদনা ফর্ম */}
+      {/* ৪. অনুবাদ ও মেটাডাটা সম্পাদনা ফর্ম */}
       <form
         id="admin-translation-editor-form"
         className="rounded-xl border border-border bg-card p-5 shadow-sm space-y-4"
@@ -3414,7 +3493,7 @@ function TranslationsAdmin() {
         <div className="flex items-center justify-between border-b border-border/50 pb-2.5">
           <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
             <Pencil className="size-4 text-primary" />
-            <span>আয়াত ও অনুবাদ সম্পাদনা ফর্ম</span>
+            <span>আয়াত ও অনুবাদ সম্পাদনা ফর্ম — সূরা {currentSurahNum}: {currentSurahInfo.name_bn}</span>
           </h3>
           <span className="text-xs text-muted-foreground">
             যেকোনো স্তরের অনুবাদ পরিবর্তন করে ডাটাবেজে ওভাররাইড সংরক্ষণ করুন
@@ -3423,28 +3502,57 @@ function TranslationsAdmin() {
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="space-y-1.5">
-            <Label htmlFor="surah" className="text-xs font-semibold">সূরা নম্বর (১-১১৪)</Label>
-            <Input
+            <Label htmlFor="surah" className="text-xs font-semibold flex items-center justify-between">
+              <span>সূরা নির্বাচন (১১৪টি সূরা)</span>
+              <span className="text-[10px] text-muted-foreground font-normal">১-১১৪</span>
+            </Label>
+            <select
               id="surah"
-              type="number"
-              min={1}
-              max={114}
               value={surah}
-              onChange={(e) => setSurah(e.target.value)}
-              className="h-9 text-xs"
-            />
+              onChange={(e) => {
+                setSurah(e.target.value);
+                setAyah("1");
+              }}
+              className="h-9 w-full rounded border border-input bg-background px-3 text-xs font-semibold cursor-pointer"
+            >
+              {Array.from({ length: 114 }, (_, i) => i + 1).map((num) => {
+                const info = SURAH_META_MAP[num];
+                return (
+                  <option key={num} value={num}>
+                    {num}. {info?.name_bn || `সূরা ${num}`} ({info?.name_ar || ""}) — {info?.total || 0} আয়াত
+                  </option>
+                );
+              })}
+            </select>
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="ayah" className="text-xs font-semibold">আয়াত নম্বর</Label>
-            <Input
-              id="ayah"
-              type="number"
-              min={1}
-              max={300}
-              value={ayah}
-              onChange={(e) => setAyah(e.target.value)}
-              className="h-9 text-xs"
-            />
+            <Label htmlFor="ayah" className="text-xs font-semibold flex items-center justify-between">
+              <span>আয়াত নম্বর</span>
+              <span className="text-[10px] text-muted-foreground font-normal">মোট {totalAyahsInSurah}টি</span>
+            </Label>
+            <div className="flex items-center gap-1.5">
+              <Input
+                id="ayah"
+                type="number"
+                min={1}
+                max={totalAyahsInSurah}
+                value={ayah}
+                onChange={(e) => setAyah(e.target.value)}
+                className="h-9 text-xs flex-1"
+              />
+              <select
+                aria-label="আয়াত দ্রুত নির্বাচন"
+                value={ayah}
+                onChange={(e) => setAyah(e.target.value)}
+                className="h-9 rounded border border-input bg-background px-2 text-xs font-medium w-24 shrink-0 cursor-pointer"
+              >
+                {Array.from({ length: totalAyahsInSurah }, (_, i) => i + 1).map((aNum) => (
+                  <option key={aNum} value={aNum}>
+                    আয়াত {aNum}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="lng" className="text-xs font-semibold">অনুবাদ স্তর (৬টির যেকোনোটি)</Label>
@@ -3527,8 +3635,40 @@ function TranslationsAdmin() {
         </Button>
       </form>
 
-      {/* ৪. তালিকা সেকশন: ডুয়াল ট্যাব (কাস্টম ওভাররাইড বনাম মূল ডেটাসেট) */}
+      {/* ৫. তালিকা সেকশন: ডুয়াল ট্যাব (কাস্টম ওভাররাইড বনাম মূল ডেটাসেট) */}
       <div className="space-y-3 pt-1">
+        {/* তথ্য ও দ্রুত সূরা পরিভ্রমণ বার */}
+        <div className="flex items-center justify-between flex-wrap gap-2 text-xs bg-muted/40 p-2.5 rounded-lg border border-border/60">
+          <div className="flex items-center gap-1.5 text-muted-foreground">
+            <BookOpen className="size-4 text-primary shrink-0" />
+            <span>
+              কুরআনের মোট <strong>১১৪টি সূরা ও ৬,২৩৬টি আয়াত</strong> সিস্টেমে সংরক্ষিত। বর্তমানে <strong>সূরা {currentSurahNum}: {currentSurahInfo.name_bn} ({currentSurahInfo.name_ar})</strong>-এর {totalAyahsInSurah}টি আয়াত প্রদর্শিত হচ্ছে।
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="h-6 text-[11px] px-2.5 cursor-pointer"
+              disabled={currentSurahNum <= 1}
+              onClick={handlePrevSurah}
+            >
+              <ChevronLeft className="size-3 mr-0.5" /> পূর্ববর্তী সূরা
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="h-6 text-[11px] px-2.5 cursor-pointer"
+              disabled={currentSurahNum >= 114}
+              onClick={handleNextSurah}
+            >
+              পরবর্তী সূরা <ChevronRight className="size-3 ml-0.5" />
+            </Button>
+          </div>
+        </div>
+
         <div className="flex items-center justify-between border-b border-border/60 pb-2">
           <div className="flex items-center gap-2">
             <button
@@ -3551,11 +3691,11 @@ function TranslationsAdmin() {
                   : "text-muted-foreground hover:bg-muted"
               }`}
             >
-              মূল ডেটাসেটের আয়াতসমূহ ({totalAyahsInSurah})
+              সূরা {currentSurahNum} ({currentSurahInfo.name_bn})-এর আয়াতসমূহ ({totalAyahsInSurah})
             </button>
           </div>
-          <span className="text-[11px] text-muted-foreground font-medium">
-            সূরা {surah}
+          <span className="text-xs font-bold text-primary">
+            সূরা {currentSurahNum}: {currentSurahInfo.name_bn} ({currentSurahInfo.name_ar})
           </span>
         </div>
 
