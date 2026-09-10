@@ -6444,7 +6444,8 @@
           "translation_bn": "পেশ করেন",
           "root": "ضرب",
           "lemma": "ضَرَبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Presents"
         },
         {
           "id": 31464,
@@ -6454,7 +6455,8 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 31465,
@@ -6464,7 +6466,8 @@
           "translation_bn": "একটি দৃষ্টান্ত",
           "root": "مثل",
           "lemma": "مَثَل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "an example:"
         },
         {
           "id": 31466,
@@ -6474,7 +6477,8 @@
           "translation_bn": "এক ব্যক্তির",
           "root": "رجل",
           "lemma": "رَجُل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a man"
         },
         {
           "id": 31467,
@@ -6484,7 +6488,8 @@
           "translation_bn": "তার আছে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in whom are"
         },
         {
           "id": 31468,
@@ -6494,7 +6499,8 @@
           "translation_bn": "অনেক অংশীদার (মনিব)",
           "root": "شرك",
           "lemma": "شَرِيك",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "partners"
         },
         {
           "id": 31469,
@@ -6504,7 +6510,8 @@
           "translation_bn": "পরস্পরকে দেখতে পারে না",
           "root": "شكس",
           "lemma": "مُتَشَٰكِسُون",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "quarreling,"
         },
         {
           "id": 31470,
@@ -6514,7 +6521,8 @@
           "translation_bn": "এবং এক ব্যক্তি",
           "root": "رجل",
           "lemma": "رَجُل",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and a man"
         },
         {
           "id": 31471,
@@ -6524,7 +6532,8 @@
           "translation_bn": "সম্পূর্ণরূপে",
           "root": "سلم",
           "lemma": "سَلَم",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "belonging exclusively"
         },
         {
           "id": 31472,
@@ -6534,7 +6543,8 @@
           "translation_bn": "এক(জনের) (মালিকানায়)",
           "root": "رجل",
           "lemma": "رَجُل",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "to one man."
         },
         {
           "id": 31473,
@@ -6544,7 +6554,8 @@
           "translation_bn": "কি",
           "root": "—",
           "lemma": "هَل\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "Are"
         },
         {
           "id": 31474,
@@ -6554,7 +6565,8 @@
           "translation_bn": "দু'জনের (অবস্থা) সমান",
           "root": "سوي",
           "lemma": "ٱسْتَوَىٰ^",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "the two equal"
         },
         {
           "id": 31475,
@@ -6564,7 +6576,8 @@
           "translation_bn": "দৃষ্টান্তে",
           "root": "مثل",
           "lemma": "مَثَل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "in comparison?"
         },
         {
           "id": 31477,
@@ -6574,7 +6587,8 @@
           "translation_bn": "সব প্রশংসাই",
           "root": "حمد",
           "lemma": "حَمْد",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "All praise"
         },
         {
           "id": 31478,
@@ -6584,7 +6598,8 @@
           "translation_bn": "আল্লাহর জন্যে",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "is due to Allah!"
         },
         {
           "id": 31480,
@@ -6594,7 +6609,8 @@
           "translation_bn": "কিন্তু",
           "root": "—",
           "lemma": "بَل\r",
-          "grammar_bn": "প্রত্যাহার পদ (Retraction)"
+          "grammar_bn": "প্রত্যাহার পদ (Retraction)",
+          "translation_en": "Rather,"
         },
         {
           "id": 31481,
@@ -6604,7 +6620,8 @@
           "translation_bn": "অধিকাংশই তাদের",
           "root": "كثر",
           "lemma": "أَكْثَر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "most of them"
         },
         {
           "id": 31482,
@@ -6614,7 +6631,8 @@
           "translation_bn": "না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "do not"
         },
         {
           "id": 31483,
@@ -6624,7 +6642,8 @@
           "translation_bn": "জানে",
           "root": "علم",
           "lemma": "عَلِمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "know."
         },
         {
           "id": 31484,
@@ -6634,7 +6653,8 @@
           "translation_bn": "(২৯)",
           "root": "—",
           "lemma": "٢٩",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(29)"
         }
       ],
       "translation_en": "Allah presents an example: a slave owned by quarreling partners and another belonging exclusively to one man - are they equal in comparison? Praise be to Allah! But most of them do not know.",
@@ -6670,7 +6690,8 @@
           "translation_bn": "তুমি নিশ্চয়ই",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "Indeed, you"
         },
         {
           "id": 32426,
@@ -6680,7 +6701,8 @@
           "translation_bn": "মৃত্যুবরণ করবে",
           "root": "موت",
           "lemma": "مَّيِّت",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "will die,"
         },
         {
           "id": 32427,
@@ -6690,7 +6712,8 @@
           "translation_bn": "এবং তারা নিশ্চয়ই",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and indeed they"
         },
         {
           "id": 32428,
@@ -6700,7 +6723,8 @@
           "translation_bn": "মৃত্যুবরণ করবে",
           "root": "موت",
           "lemma": "مَّيِّت",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "will die."
         },
         {
           "id": 32429,
@@ -6710,7 +6734,8 @@
           "translation_bn": "(৩০)",
           "root": "—",
           "lemma": "٣٠",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(30)"
         }
       ],
       "translation_en": "Indeed, you are to die, and indeed, they are to die.",
@@ -6745,7 +6770,8 @@
           "translation_bn": "এরপর",
           "root": "—",
           "lemma": "ثُمّ\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "Then"
         },
         {
           "id": 33270,
@@ -6755,7 +6781,8 @@
           "translation_bn": "তোমরা নিশ্চয়ই",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "indeed you,"
         },
         {
           "id": 33271,
@@ -6765,7 +6792,8 @@
           "translation_bn": "দিনে",
           "root": "يوم",
           "lemma": "يَوْم",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "on the Day of"
         },
         {
           "id": 33272,
@@ -6775,7 +6803,8 @@
           "translation_bn": "ক্বিয়ামাতের",
           "root": "قوم",
           "lemma": "قِيَٰمَة",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "Resurrection,"
         },
         {
           "id": 33273,
@@ -6785,7 +6814,8 @@
           "translation_bn": "কাছে",
           "root": "عند",
           "lemma": "عِند",
-          "grammar_bn": "স্থানবাচক (Location)"
+          "grammar_bn": "স্থানবাচক (Location)",
+          "translation_en": "before"
         },
         {
           "id": 33274,
@@ -6795,7 +6825,8 @@
           "translation_bn": "তোমাদের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 33275,
@@ -6805,7 +6836,8 @@
           "translation_bn": "তর্কাতর্কি করবে",
           "root": "خصم",
           "lemma": "ٱخْتَصَمُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will dispute."
         },
         {
           "id": 33276,
@@ -6815,7 +6847,8 @@
           "translation_bn": "(৩১)",
           "root": "—",
           "lemma": "٣١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(31)"
         }
       ],
       "translation_en": "Then indeed you, on the Day of Resurrection, before your Lord, will dispute.",
@@ -6850,7 +6883,8 @@
           "translation_bn": "অতঃপর কে",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So who"
         },
         {
           "id": 34580,
@@ -6860,7 +6894,8 @@
           "translation_bn": "বড় সীমালঙ্ঘনকারী (হতে পারে)",
           "root": "ظلم",
           "lemma": "أَظْلَم",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is more unjust"
         },
         {
           "id": 34581,
@@ -6870,7 +6905,8 @@
           "translation_bn": "(তার) চেয়ে যে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "than one who"
         },
         {
           "id": 34582,
@@ -6880,7 +6916,8 @@
           "translation_bn": "মিথ্যা বলে",
           "root": "كذب",
           "lemma": "كَذَبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "lies"
         },
         {
           "id": 34583,
@@ -6890,7 +6927,8 @@
           "translation_bn": "সম্পর্কে",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "against"
         },
         {
           "id": 34584,
@@ -6900,7 +6938,8 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 34585,
@@ -6910,7 +6949,8 @@
           "translation_bn": "ও প্রত্যাখ্যান করে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and denies"
         },
         {
           "id": 34586,
@@ -6920,7 +6960,8 @@
           "translation_bn": "পরম সত্যকে",
           "root": "صدق",
           "lemma": "صِدْق",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "the truth"
         },
         {
           "id": 34587,
@@ -6930,7 +6971,8 @@
           "translation_bn": "যখন",
           "root": "—",
           "lemma": "إِذ\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "when"
         },
         {
           "id": 34588,
@@ -6940,7 +6982,8 @@
           "translation_bn": "তার কাছে এসেছে",
           "root": "جيا",
           "lemma": "جَا^ءَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "it comes to him?"
         },
         {
           "id": 34590,
@@ -6950,7 +6993,8 @@
           "translation_bn": "নয় কি",
           "root": "ليس",
           "lemma": "لَّيْسَ",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "Is not"
         },
         {
           "id": 34591,
@@ -6960,7 +7004,8 @@
           "translation_bn": "মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in"
         },
         {
           "id": 34592,
@@ -6970,7 +7015,8 @@
           "translation_bn": "জাহান্নামের",
           "root": "—",
           "lemma": "جَهَنَّم",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Hell"
         },
         {
           "id": 34593,
@@ -6980,7 +7026,8 @@
           "translation_bn": "আবাসস্থল",
           "root": "ثوي",
           "lemma": "مَثْوًى",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a residence"
         },
         {
           "id": 34594,
@@ -6990,7 +7037,8 @@
           "translation_bn": "(এমন সব) কাফেরদের জন্যে",
           "root": "كفر",
           "lemma": "كَٰفِرُون",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for the disbelievers?"
         },
         {
           "id": 34595,
@@ -7000,7 +7048,8 @@
           "translation_bn": "(৩২)",
           "root": "—",
           "lemma": "٣٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(32)"
         }
       ],
       "translation_en": "So who is more unjust than one who lies about Allah and denies the truth when it has come to him? Is there not in Hell a residence for the disbelievers?",
@@ -7036,7 +7085,8 @@
           "translation_bn": "এবং যে",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And the one who"
         },
         {
           "id": 35181,
@@ -7046,7 +7096,8 @@
           "translation_bn": "এসেছে",
           "root": "جيا",
           "lemma": "جَا^ءَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "brought"
         },
         {
           "id": 35182,
@@ -7056,7 +7107,8 @@
           "translation_bn": "পরম সত্যসহ",
           "root": "صدق",
           "lemma": "صِدْق",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "the truth"
         },
         {
           "id": 35183,
@@ -7066,7 +7118,8 @@
           "translation_bn": "এবং (যারা) সত্য বলে মেনে নিয়েছে",
           "root": "صدق",
           "lemma": "صَدَّقَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and confirmed"
         },
         {
           "id": 35184,
@@ -7076,7 +7129,8 @@
           "translation_bn": "তাঁকে",
           "root": "—",
           "lemma": "بِهِۦٓ ۙ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "it —"
         },
         {
           "id": 35186,
@@ -7086,7 +7140,8 @@
           "translation_bn": "ঐসব লোক",
           "root": "—",
           "lemma": "أُولَٰ^ئِك",
-          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)"
+          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)",
+          "translation_en": "those"
         },
         {
           "id": 35187,
@@ -7096,7 +7151,8 @@
           "translation_bn": "তারাই",
           "root": "—",
           "lemma": "هُمُ",
-          "grammar_bn": "সর্বনাম (Pronoun)"
+          "grammar_bn": "সর্বনাম (Pronoun)",
+          "translation_en": "they are"
         },
         {
           "id": 35188,
@@ -7106,7 +7162,8 @@
           "translation_bn": "মুত্তাকী",
           "root": "وقي",
           "lemma": "مُتَّقِين",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the righteous."
         },
         {
           "id": 35189,
@@ -7116,7 +7173,8 @@
           "translation_bn": "(৩৩)",
           "root": "—",
           "lemma": "٣٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(33)"
         }
       ],
       "translation_en": "And the one who has brought the truth and [they who] believed in it - those are the righteous.",
@@ -7151,7 +7209,8 @@
           "translation_bn": "তাদের জন্যে",
           "root": "—",
           "lemma": "لَهُم",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "For them"
         },
         {
           "id": 36102,
@@ -7161,7 +7220,8 @@
           "translation_bn": "(থাকবে) যা",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "is whatever"
         },
         {
           "id": 36103,
@@ -7171,7 +7231,8 @@
           "translation_bn": "তারা ইচ্ছে করবে",
           "root": "شيا",
           "lemma": "شَا^ءَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they wish"
         },
         {
           "id": 36104,
@@ -7181,7 +7242,8 @@
           "translation_bn": "কাছে",
           "root": "عند",
           "lemma": "عِند",
-          "grammar_bn": "স্থানবাচক (Location)"
+          "grammar_bn": "স্থানবাচক (Location)",
+          "translation_en": "with"
         },
         {
           "id": 36105,
@@ -7191,7 +7253,8 @@
           "translation_bn": "তাদের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "their Lord."
         },
         {
           "id": 36107,
@@ -7201,7 +7264,8 @@
           "translation_bn": "এটা",
           "root": "—",
           "lemma": "ذَٰلِك",
-          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)"
+          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)",
+          "translation_en": "That is"
         },
         {
           "id": 36108,
@@ -7211,7 +7275,8 @@
           "translation_bn": "পুরস্কার",
           "root": "جزي",
           "lemma": "جَزَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the reward of"
         },
         {
           "id": 36109,
@@ -7221,7 +7286,8 @@
           "translation_bn": "সৎকর্মপরায়ণদের",
           "root": "حسن",
           "lemma": "مُحْسِن",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the doers of good —"
         },
         {
           "id": 36110,
@@ -7231,7 +7297,8 @@
           "translation_bn": "(৩৪)",
           "root": "—",
           "lemma": "٣٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(34)"
         }
       ],
       "translation_en": "They will have whatever they desire with their Lord. That is the reward of the doers of good -",
@@ -7266,7 +7333,8 @@
           "translation_bn": "মোচন করেন যেন",
           "root": "كفر",
           "lemma": "كَفَّرَ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "That may remove"
         },
         {
           "id": 36886,
@@ -7276,7 +7344,8 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 36887,
@@ -7286,7 +7355,8 @@
           "translation_bn": "তাদের থেকে",
           "root": "—",
           "lemma": "عَن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from them"
         },
         {
           "id": 36888,
@@ -7296,7 +7366,8 @@
           "translation_bn": "মন্দকাজ",
           "root": "سوا",
           "lemma": "أَسْوَأ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the worst of"
         },
         {
           "id": 36889,
@@ -7306,7 +7377,8 @@
           "translation_bn": "যা",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "what"
         },
         {
           "id": 36890,
@@ -7316,7 +7388,8 @@
           "translation_bn": "তারা কাজ করেছিলো",
           "root": "عمل",
           "lemma": "عَمِلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they did"
         },
         {
           "id": 36891,
@@ -7326,7 +7399,8 @@
           "translation_bn": "এবং তাদের প্রতিফল দেন (যেন)",
           "root": "جزي",
           "lemma": "جَزَىٰ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and reward them"
         },
         {
           "id": 36892,
@@ -7336,7 +7410,8 @@
           "translation_bn": "পুরস্কার তাদের",
           "root": "اجر",
           "lemma": "أَجْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "their reward"
         },
         {
           "id": 36893,
@@ -7346,7 +7421,8 @@
           "translation_bn": "উত্তমভাবে",
           "root": "حسن",
           "lemma": "أَحْسَن",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for the best of"
         },
         {
           "id": 36894,
@@ -7356,7 +7432,8 @@
           "translation_bn": "(ঐ বিষয়ের) যা",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "what"
         },
         {
           "id": 36895,
@@ -7366,7 +7443,8 @@
           "translation_bn": "তারা",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they used to"
         },
         {
           "id": 36896,
@@ -7376,7 +7454,8 @@
           "translation_bn": "কাজ করেছিলো",
           "root": "عمل",
           "lemma": "عَمِلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "do."
         },
         {
           "id": 36897,
@@ -7386,7 +7465,8 @@
           "translation_bn": "(৩৫)",
           "root": "—",
           "lemma": "٣٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(35)"
         }
       ],
       "translation_en": "That Allah may remove from them the worst of what they did and reward them their due for the best of what they used to do.",
@@ -7422,7 +7502,8 @@
           "translation_bn": "কি নন",
           "root": "ليس",
           "lemma": "لَّيْسَ",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "Is not"
         },
         {
           "id": 37740,
@@ -7432,7 +7513,8 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 37741,
@@ -7442,7 +7524,8 @@
           "translation_bn": "যথেষ্ট",
           "root": "كفي",
           "lemma": "كَاف",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "sufficient for"
         },
         {
           "id": 37742,
@@ -7452,7 +7535,8 @@
           "translation_bn": "তাঁর দাসের (জন্যে)",
           "root": "عبد",
           "lemma": "عَبْد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "His servant?"
         },
         {
           "id": 37744,
@@ -7462,7 +7546,8 @@
           "translation_bn": "এবং তোমাকে  তারা ভয় দেখায়",
           "root": "خوف",
           "lemma": "يُخَوِّفُ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And they threaten you"
         },
         {
           "id": 37745,
@@ -7472,7 +7557,8 @@
           "translation_bn": "অন্যদের সম্পর্কে",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "with those"
         },
         {
           "id": 37746,
@@ -7482,7 +7568,8 @@
           "translation_bn": "মধ্য হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "[worshipped]"
         },
         {
           "id": 37747,
@@ -7492,7 +7579,8 @@
           "translation_bn": "তিনি ছাড়া",
           "root": "دون",
           "lemma": "دُون",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "besides Him."
         },
         {
           "id": 37749,
@@ -7502,7 +7590,8 @@
           "translation_bn": "অথচ যাকে",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And whoever"
         },
         {
           "id": 37750,
@@ -7512,7 +7601,8 @@
           "translation_bn": "পথভ্রষ্ট করেন",
           "root": "ضلل",
           "lemma": "أَضَلَّ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "sends astray"
         },
         {
           "id": 37751,
@@ -7522,7 +7612,8 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah,"
         },
         {
           "id": 37752,
@@ -7532,7 +7623,8 @@
           "translation_bn": "অতঃপর নেই",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "then not"
         },
         {
           "id": 37753,
@@ -7542,7 +7634,8 @@
           "translation_bn": "তার জন্যে",
           "root": "—",
           "lemma": "لَهُۥ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for him"
         },
         {
           "id": 37754,
@@ -7552,7 +7645,8 @@
           "translation_bn": "কোনো",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "any"
         },
         {
           "id": 37755,
@@ -7562,7 +7656,8 @@
           "translation_bn": "পথ প্রদর্শক",
           "root": "هدي",
           "lemma": "هَاد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "guide."
         },
         {
           "id": 37756,
@@ -7572,7 +7667,8 @@
           "translation_bn": "(৩৬)",
           "root": "—",
           "lemma": "٣٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(36)"
         }
       ],
       "translation_en": "Is not Allah sufficient for His Servant [Prophet Muhammad]? And [yet], they threaten you with those [they worship] other than Him. And whoever Allah leaves astray - for him there is no guide.",
@@ -7608,7 +7704,8 @@
           "translation_bn": "এবং যাকে",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And whoever"
         },
         {
           "id": 38599,
@@ -7618,7 +7715,8 @@
           "translation_bn": "পথ দেখান",
           "root": "هدي",
           "lemma": "هَدَى",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "guides"
         },
         {
           "id": 38600,
@@ -7628,7 +7726,8 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah,"
         },
         {
           "id": 38601,
@@ -7638,7 +7737,8 @@
           "translation_bn": "তখন নেই",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "then not"
         },
         {
           "id": 38602,
@@ -7648,7 +7748,8 @@
           "translation_bn": "তার জন্যে",
           "root": "—",
           "lemma": "لَهُۥ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for him"
         },
         {
           "id": 38603,
@@ -7658,7 +7759,8 @@
           "translation_bn": "কোনো",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "any"
         },
         {
           "id": 38604,
@@ -7668,7 +7770,8 @@
           "translation_bn": "বিভ্রান্তকারী",
           "root": "ضلل",
           "lemma": "مُّضِلّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "misleader."
         },
         {
           "id": 38606,
@@ -7678,7 +7781,8 @@
           "translation_bn": "নন কি",
           "root": "ليس",
           "lemma": "لَّيْسَ",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "Is not"
         },
         {
           "id": 38607,
@@ -7688,7 +7792,8 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 38608,
@@ -7698,7 +7803,8 @@
           "translation_bn": "মহাপরাক্রমশালী",
           "root": "عزز",
           "lemma": "عَزِيز",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "Exalted in Might,"
         },
         {
           "id": 38609,
@@ -7708,7 +7814,8 @@
           "translation_bn": "আছে",
           "root": "—",
           "lemma": "ذُو",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Owner of"
         },
         {
           "id": 38610,
@@ -7718,7 +7825,8 @@
           "translation_bn": "প্রতিশোধ গ্রহণকারী",
           "root": "نقم",
           "lemma": "ٱنتِقَام",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Retribution?"
         },
         {
           "id": 38611,
@@ -7728,7 +7836,8 @@
           "translation_bn": "(৩৭)",
           "root": "—",
           "lemma": "٣٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(37)"
         }
       ],
       "translation_en": "And whoever Allah guides - for him there is no misleader. Is not Allah Exalted in Might and Owner of Retribution?",
@@ -7764,7 +7873,8 @@
           "translation_bn": "এবং অবশ্যই যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And if"
         },
         {
           "id": 39477,
@@ -7774,7 +7884,8 @@
           "translation_bn": "তাদের তুমি প্রশ্ন করো",
           "root": "سال",
           "lemma": "سَأَلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you ask them,"
         },
         {
           "id": 39478,
@@ -7784,7 +7895,8 @@
           "translation_bn": "কে",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "\"Who"
         },
         {
           "id": 39479,
@@ -7794,7 +7906,8 @@
           "translation_bn": "সৃষ্টি করেছে",
           "root": "خلق",
           "lemma": "خَلَقَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "created"
         },
         {
           "id": 39480,
@@ -7804,7 +7917,8 @@
           "translation_bn": "আকাশকে",
           "root": "سمو",
           "lemma": "سَمَا^ء",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the heavens"
         },
         {
           "id": 39481,
@@ -7814,7 +7928,8 @@
           "translation_bn": "ও পৃথিবীকে",
           "root": "ارض",
           "lemma": "أَرْض",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and the earth?\""
         },
         {
           "id": 39482,
@@ -7824,7 +7939,8 @@
           "translation_bn": "অবশ্যই  তারা বলবে",
           "root": "قول",
           "lemma": "قَالَ",
-          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)"
+          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)",
+          "translation_en": "they will surely say,"
         },
         {
           "id": 39483,
@@ -7834,7 +7950,8 @@
           "translation_bn": "\"আল্লাহ\"",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "\"Allah.\""
         },
         {
           "id": 39485,
@@ -7844,7 +7961,8 @@
           "translation_bn": "বলো",
           "root": "قول",
           "lemma": "قَالَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Say,"
         },
         {
           "id": 39486,
@@ -7854,7 +7972,8 @@
           "translation_bn": "\"তবে তোমরা (ভেবে) দেখেছো কি",
           "root": "راي",
           "lemma": "رَءَا",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "\"Then have you considered"
         },
         {
           "id": 39487,
@@ -7864,7 +7983,8 @@
           "translation_bn": "যাদেরকে",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "what"
         },
         {
           "id": 39488,
@@ -7874,7 +7994,8 @@
           "translation_bn": "তোমরা ডাকো",
           "root": "دعو",
           "lemma": "دَعَا",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you invoke"
         },
         {
           "id": 39489,
@@ -7884,7 +8005,8 @@
           "translation_bn": "মধ্য হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 39490,
@@ -7894,7 +8016,8 @@
           "translation_bn": "ছাড়া",
           "root": "دون",
           "lemma": "دُون",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "besides"
         },
         {
           "id": 39491,
@@ -7904,7 +8027,8 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah?"
         },
         {
           "id": 39492,
@@ -7914,7 +8038,8 @@
           "translation_bn": "যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "শর্তবাচক (Conditional)"
+          "grammar_bn": "শর্তবাচক (Conditional)",
+          "translation_en": "If"
         },
         {
           "id": 39493,
@@ -7924,7 +8049,8 @@
           "translation_bn": "আমাকে চান",
           "root": "رود",
           "lemma": "أَرَادَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "intended for me"
         },
         {
           "id": 39494,
@@ -7934,7 +8060,8 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 39495,
@@ -7944,7 +8071,8 @@
           "translation_bn": "কোনো অনিষ্ট (করতে)",
           "root": "ضرر",
           "lemma": "ضُرّ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "any harm,"
         },
         {
           "id": 39496,
@@ -7954,7 +8082,8 @@
           "translation_bn": "কি",
           "root": "—",
           "lemma": "هَل\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "could"
         },
         {
           "id": 39497,
@@ -7964,7 +8093,8 @@
           "translation_bn": "তারা",
           "root": "—",
           "lemma": "هُنَّ",
-          "grammar_bn": "সর্বনাম (Pronoun)"
+          "grammar_bn": "সর্বনাম (Pronoun)",
+          "translation_en": "they"
         },
         {
           "id": 39498,
@@ -7974,7 +8104,8 @@
           "translation_bn": "রক্ষাকারী (হতে পারবে)",
           "root": "كشف",
           "lemma": "كَٰشِفَٰت",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "remove"
         },
         {
           "id": 39499,
@@ -7984,7 +8115,8 @@
           "translation_bn": "তার অনিষ্ট (হ'তে)",
           "root": "ضرر",
           "lemma": "ضُرّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "His harm;"
         },
         {
           "id": 39500,
@@ -7994,7 +8126,8 @@
           "translation_bn": "অথবা",
           "root": "—",
           "lemma": "أَو\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "or if"
         },
         {
           "id": 39501,
@@ -8004,7 +8137,8 @@
           "translation_bn": "তিনি আমাকে চান",
           "root": "رود",
           "lemma": "أَرَادَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "He intended for me"
         },
         {
           "id": 39502,
@@ -8014,7 +8148,8 @@
           "translation_bn": "অনুগ্রহ (করতে)",
           "root": "رحم",
           "lemma": "رَحْمَة",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "mercy,"
         },
         {
           "id": 39503,
@@ -8024,7 +8159,8 @@
           "translation_bn": "কি",
           "root": "—",
           "lemma": "هَل\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "could"
         },
         {
           "id": 39504,
@@ -8034,7 +8170,8 @@
           "translation_bn": "তারা",
           "root": "—",
           "lemma": "هُنَّ",
-          "grammar_bn": "সর্বনাম (Pronoun)"
+          "grammar_bn": "সর্বনাম (Pronoun)",
+          "translation_en": "they"
         },
         {
           "id": 39505,
@@ -8044,7 +8181,8 @@
           "translation_bn": "বাধাদানকারী (হতে পারবে)",
           "root": "مسك",
           "lemma": "مُمْسِكَٰت",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "withhold"
         },
         {
           "id": 39506,
@@ -8054,7 +8192,8 @@
           "translation_bn": "তার অনুগ্রহকে\"",
           "root": "رحم",
           "lemma": "رَحْمَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "His mercy?\""
         },
         {
           "id": 39508,
@@ -8064,7 +8203,8 @@
           "translation_bn": "বলো",
           "root": "قول",
           "lemma": "قَالَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Say,"
         },
         {
           "id": 39509,
@@ -8074,7 +8214,8 @@
           "translation_bn": "\"আমার জন্যে যথেষ্ট",
           "root": "حسب",
           "lemma": "حَسْب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "\"Sufficient for me is"
         },
         {
           "id": 39510,
@@ -8084,7 +8225,8 @@
           "translation_bn": "\"আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah;"
         },
         {
           "id": 39512,
@@ -8094,7 +8236,8 @@
           "translation_bn": "তাঁরই উপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon Him"
         },
         {
           "id": 39513,
@@ -8104,7 +8247,8 @@
           "translation_bn": "নির্ভর করে থাকে",
           "root": "وكل",
           "lemma": "تَوَكَّلْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "rely"
         },
         {
           "id": 39514,
@@ -8114,7 +8258,8 @@
           "translation_bn": "নির্ভরকারীরা\"",
           "root": "وكل",
           "lemma": "مُتَوَكِّلُون",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "those who rely.\""
         },
         {
           "id": 39515,
@@ -8124,7 +8269,8 @@
           "translation_bn": "(৩৮)",
           "root": "—",
           "lemma": "٣٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(38)"
         }
       ],
       "translation_en": "And if you asked them, \"Who created the heavens and the earth?\" they would surely say, \"Allah.\" Say, \"Then have you considered what you invoke besides Allah? If Allah intended me harm, are they removers of His harm; or if He intended me mercy, are they withholders of His mercy?\" Say, \"Sufficient for me is Allah; upon Him [alone] rely the [wise] reliers.\"",
@@ -8160,7 +8306,8 @@
           "translation_bn": "বলো",
           "root": "قول",
           "lemma": "قَالَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Say,"
         },
         {
           "id": 40297,
@@ -8170,7 +8317,8 @@
           "translation_bn": "\"হে আমার জাতি",
           "root": "قوم",
           "lemma": "قَوْم",
-          "grammar_bn": "সম্বোধন পদ (Vocative)"
+          "grammar_bn": "সম্বোধন পদ (Vocative)",
+          "translation_en": "\"O my people,"
         },
         {
           "id": 40298,
@@ -8180,7 +8328,8 @@
           "translation_bn": "তোমরা কাজ করো",
           "root": "عمل",
           "lemma": "عَمِلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "work"
         },
         {
           "id": 40299,
@@ -8190,7 +8339,8 @@
           "translation_bn": "উপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "according to"
         },
         {
           "id": 40300,
@@ -8200,7 +8350,8 @@
           "translation_bn": "তোমাদের অবস্থার",
           "root": "كون",
           "lemma": "مَكَانَت",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your position;"
         },
         {
           "id": 40301,
@@ -8210,7 +8361,8 @@
           "translation_bn": "নিশ্চয়ই আমি",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "indeed, I am"
         },
         {
           "id": 40302,
@@ -8220,7 +8372,8 @@
           "translation_bn": "কাজ করে যাচ্ছি",
           "root": "عمل",
           "lemma": "عَٰمِل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "working;"
         },
         {
           "id": 40304,
@@ -8230,7 +8383,8 @@
           "translation_bn": "শীঘ্রই অতঃপর",
           "root": "—",
           "lemma": "سَوْف\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and soon"
         },
         {
           "id": 40305,
@@ -8240,7 +8394,8 @@
           "translation_bn": "তোমরা জানবে",
           "root": "علم",
           "lemma": "عَلِمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you will know"
         },
         {
           "id": 40306,
@@ -8250,7 +8405,8 @@
           "translation_bn": "(৩৯)",
           "root": "—",
           "lemma": "٣٩",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(39)"
         }
       ],
       "translation_en": "Say, \"O my people, work according to your position, [for] indeed, I am working; and you are going to know",
@@ -8285,7 +8441,8 @@
           "translation_bn": "কার উপর",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "To whom"
         },
         {
           "id": 41019,
@@ -8295,7 +8452,8 @@
           "translation_bn": "আসবে",
           "root": "اتي",
           "lemma": "أَتَى",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will come"
         },
         {
           "id": 41020,
@@ -8305,7 +8463,8 @@
           "translation_bn": "শাস্তি",
           "root": "عذب",
           "lemma": "عَذَاب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a punishment"
         },
         {
           "id": 41021,
@@ -8315,7 +8474,8 @@
           "translation_bn": "তাকে লাঞ্ছিত করবে",
           "root": "خزي",
           "lemma": "أَخْزَيْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "disgracing him,"
         },
         {
           "id": 41022,
@@ -8325,7 +8485,8 @@
           "translation_bn": "ও আপতিত হবে",
           "root": "حلل",
           "lemma": "حَلَلْ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and will descend"
         },
         {
           "id": 41023,
@@ -8335,7 +8496,8 @@
           "translation_bn": "তার উপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon him"
         },
         {
           "id": 41024,
@@ -8345,7 +8507,8 @@
           "translation_bn": "শাস্তি",
           "root": "عذب",
           "lemma": "عَذَاب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a punishment"
         },
         {
           "id": 41025,
@@ -8355,7 +8518,8 @@
           "translation_bn": "স্থায়ী\"",
           "root": "قوم",
           "lemma": "مُّقِيم",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "lasting.\""
         },
         {
           "id": 41026,
@@ -8365,7 +8529,8 @@
           "translation_bn": "(৪০)",
           "root": "—",
           "lemma": "٤٠",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(40)"
         }
       ],
       "translation_en": "To whom will come a torment disgracing him and on whom will descend an enduring punishment.\"",
@@ -8400,7 +8565,8 @@
           "translation_bn": "নিশ্চয়ই আমরা",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "Indeed, We"
         },
         {
           "id": 41916,
@@ -8410,7 +8576,8 @@
           "translation_bn": "আমরা অবতীর্ণ করেছি",
           "root": "نزل",
           "lemma": "أَنزَلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "have sent down"
         },
         {
           "id": 41917,
@@ -8420,7 +8587,8 @@
           "translation_bn": "তোমার উপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon you"
         },
         {
           "id": 41918,
@@ -8430,7 +8598,8 @@
           "translation_bn": "(এই) কিতাব",
           "root": "كتب",
           "lemma": "كِتَٰب",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the Book"
         },
         {
           "id": 41919,
@@ -8440,7 +8609,8 @@
           "translation_bn": "মানুষের জন্যে",
           "root": "نوس",
           "lemma": "نَّاس",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for the people"
         },
         {
           "id": 41920,
@@ -8450,7 +8620,8 @@
           "translation_bn": "সত্যসহ",
           "root": "حقق",
           "lemma": "حَقّ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in truth."
         },
         {
           "id": 41922,
@@ -8460,7 +8631,8 @@
           "translation_bn": "অতঃপর যে",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So whoever"
         },
         {
           "id": 41923,
@@ -8470,7 +8642,8 @@
           "translation_bn": "সৎপথ গ্রহন করে",
           "root": "هدي",
           "lemma": "ٱهْتَدَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "is guided,"
         },
         {
           "id": 41924,
@@ -8480,7 +8653,8 @@
           "translation_bn": "তা তার নিজের জন্যে",
           "root": "نفس",
           "lemma": "نَفْس",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "it is for his own soul;"
         },
         {
           "id": 41926,
@@ -8490,7 +8664,8 @@
           "translation_bn": "এবং যে",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and whoever"
         },
         {
           "id": 41927,
@@ -8500,7 +8675,8 @@
           "translation_bn": "পথভ্রষ্ট হয়",
           "root": "ضلل",
           "lemma": "ضَلَّ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "goes astray,"
         },
         {
           "id": 41928,
@@ -8510,7 +8686,8 @@
           "translation_bn": "মূলতঃ তখন",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "only"
         },
         {
           "id": 41929,
@@ -8520,7 +8697,8 @@
           "translation_bn": "সে বিপথে চলে",
           "root": "ضلل",
           "lemma": "ضَلَّ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "he goes astray"
         },
         {
           "id": 41930,
@@ -8530,7 +8708,8 @@
           "translation_bn": "তার নিজের বিরুদ্ধে",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "against it."
         },
         {
           "id": 41932,
@@ -8540,7 +8719,8 @@
           "translation_bn": "এবং নও",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And not"
         },
         {
           "id": 41933,
@@ -8550,7 +8730,8 @@
           "translation_bn": "তুমি",
           "root": "—",
           "lemma": "أَنتَ",
-          "grammar_bn": "সর্বনাম (Pronoun)"
+          "grammar_bn": "সর্বনাম (Pronoun)",
+          "translation_en": "are you"
         },
         {
           "id": 41934,
@@ -8560,7 +8741,8 @@
           "translation_bn": "তাদের উপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "over them"
         },
         {
           "id": 41935,
@@ -8570,7 +8752,8 @@
           "translation_bn": "তত্ত্বাবধায়ক",
           "root": "وكل",
           "lemma": "وَكِيل",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "a trustee."
         },
         {
           "id": 41936,
@@ -8580,7 +8763,8 @@
           "translation_bn": "(৪১)",
           "root": "—",
           "lemma": "٤١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(41)"
         }
       ],
       "translation_en": "Indeed, We sent down to you the Book for the people in truth. So whoever is guided - it is for [the benefit of] his soul; and whoever goes astray only goes astray to its detriment. And you are not a manager over them.",
