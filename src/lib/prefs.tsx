@@ -526,7 +526,10 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       error: { bn: "কিছু সমস্যা হয়েছে, আবার চেষ্টা করুন", en: "Something went wrong, please try again" },
       darkMode: { bn: "ডার্ক মোড", en: "Dark Mode" },
       language: { bn: "ভাষা", en: "Language" },
-      tagline: { bn: "শব্দে শব্দে কুরআন ও প্রামাণ্য অনুবাদ", en: "Word by Word Quran & Authentic Translation" },
+      tagline: { 
+        bn: "কুরআনকে কুরআনের ভাষায় — অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড।", 
+        en: "The Qur’an in the Language of the Qur’an — Translation is our endeavor; the Qur’an is our standard." 
+      },
       heroSub: { bn: "কুরআনের প্রতিটি শব্দের ব্যাকরণগত ব্যুৎপত্তি, শাব্দিক ও ভাবানুবাদ একই পাতায়।", en: "Grammatical breakdown, word meaning, and translations in one place." },
       surahs: { bn: "সুরাসমূহ", en: "Surahs" },
       verses: { bn: "আয়াত", en: "Verses" },

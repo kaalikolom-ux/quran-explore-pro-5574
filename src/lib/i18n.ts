@@ -5,8 +5,8 @@ type Dict = Record<string, { bn: string; en: string }>;
 export const dict: Dict = {
   siteName: { bn: "কুরআন অন্বেষা", en: "Quran Explorer" },
   tagline: {
-    bn: "আধুনিক অনুদিত কুরআন",
-    en: "Modern Translations of the Qur’an",
+    bn: "কুরআনকে কুরআনের ভাষায় — অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড।",
+    en: "The Qur’an in the Language of the Qur’an — Translation is our endeavor; the Qur’an is our standard.",
   },
   heroSub: {
     bn: "পবিত্র কুরআনের প্রতিটি আয়াত পড়ুন আরবি, শব্দে শব্দে অর্থ, বাংলা ও ইংরেজি অনুবাদসহ। যেকোনো অংশ টগল করে দেখুন বা লুকান।",
