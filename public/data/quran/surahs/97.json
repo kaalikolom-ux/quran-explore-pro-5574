@@ -15,7 +15,8 @@
           "translation_bn": "নিশ্চয়ই",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "Indeed, We"
         },
         {
           "id": 170,
@@ -25,7 +26,8 @@
           "translation_bn": "তা আমরা অবতীর্ণ করেছি",
           "root": "نزل",
           "lemma": "أَنزَلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "revealed it [Quran]"
         },
         {
           "id": 171,
@@ -35,7 +37,8 @@
           "translation_bn": "মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in"
         },
         {
           "id": 172,
@@ -45,7 +48,8 @@
           "translation_bn": "রাতের",
           "root": "ليل",
           "lemma": "لَيْلَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the Night"
         },
         {
           "id": 173,
@@ -55,7 +59,8 @@
           "translation_bn": "কদরের/ মহিমার",
           "root": "قدر",
           "lemma": "قَدْر",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "of Decree [Power],"
         },
         {
           "id": 174,
@@ -65,7 +70,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "Indeed, We sent the Qur'an down during the Night of Decree.",
@@ -100,7 +106,8 @@
           "translation_bn": "এবং কিসে",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and what"
         },
         {
           "id": 1790,
@@ -110,7 +117,8 @@
           "translation_bn": "তোমাকে জানাবে",
           "root": "دري",
           "lemma": "أَدْرَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "can make you know"
         },
         {
           "id": 1791,
@@ -120,7 +128,8 @@
           "translation_bn": "কি সেই",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "what"
         },
         {
           "id": 1792,
@@ -130,7 +139,8 @@
           "translation_bn": "রাত",
           "root": "ليل",
           "lemma": "لَيْلَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the Night"
         },
         {
           "id": 1793,
@@ -140,7 +150,8 @@
           "translation_bn": "কদরের",
           "root": "قدر",
           "lemma": "قَدْر",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "of Decree is?"
         },
         {
           "id": 1794,
@@ -150,7 +161,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "And what can make you know what is the Night of Decree?",
@@ -185,7 +197,8 @@
           "translation_bn": "রাত",
           "root": "ليل",
           "lemma": "لَيْلَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "The Night"
         },
         {
           "id": 2901,
@@ -195,7 +208,8 @@
           "translation_bn": "কদরের",
           "root": "قدر",
           "lemma": "قَدْر",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "of Decree"
         },
         {
           "id": 2902,
@@ -205,7 +219,8 @@
           "translation_bn": "শ্রেষ্ঠ",
           "root": "خير",
           "lemma": "خَيْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is better"
         },
         {
           "id": 2903,
@@ -215,7 +230,8 @@
           "translation_bn": "হতেও",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "than"
         },
         {
           "id": 2904,
@@ -225,7 +241,8 @@
           "translation_bn": "হাজার",
           "root": "الف",
           "lemma": "أَلْف",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a thousand"
         },
         {
           "id": 2905,
@@ -235,7 +252,8 @@
           "translation_bn": "মাস",
           "root": "شهر",
           "lemma": "شَهْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "months."
         },
         {
           "id": 2906,
@@ -245,7 +263,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "The Night of Decree is better than a thousand months.",
@@ -280,7 +299,8 @@
           "translation_bn": "অবতীর্ণ হয়",
           "root": "نزل",
           "lemma": "تَنَزَّلَتْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Descend"
         },
         {
           "id": 4400,
@@ -290,7 +310,8 @@
           "translation_bn": "ফেরেশতারা",
           "root": "ملك",
           "lemma": "مَلَك",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the angels"
         },
         {
           "id": 4401,
@@ -300,7 +321,8 @@
           "translation_bn": "এবং রূহ (জিব্রাঈল)",
           "root": "روح",
           "lemma": "رُوح",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and the Spirit [Gabriel]"
         },
         {
           "id": 4402,
@@ -310,7 +332,8 @@
           "translation_bn": "তার মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "therein"
         },
         {
           "id": 4403,
@@ -320,7 +343,8 @@
           "translation_bn": "অনুমতিক্রমে",
           "root": "اذن",
           "lemma": "إِذْن",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "by permission"
         },
         {
           "id": 4404,
@@ -330,7 +354,8 @@
           "translation_bn": "তাদের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of their Lord"
         },
         {
           "id": 4405,
@@ -340,7 +365,8 @@
           "translation_bn": "প্রত্যেক",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for"
         },
         {
           "id": 4406,
@@ -350,7 +376,8 @@
           "translation_bn": "সব",
           "root": "كلل",
           "lemma": "كُلّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "every"
         },
         {
           "id": 4407,
@@ -360,7 +387,8 @@
           "translation_bn": "কাজে",
           "root": "امر",
           "lemma": "أَمْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "matter."
         },
         {
           "id": 4408,
@@ -370,7 +398,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "The angels and the Spirit descend therein by permission of their Lord for every matter.",
@@ -405,7 +434,8 @@
           "translation_bn": "শান্তির",
           "root": "سلم",
           "lemma": "سَلَٰم",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Peace"
         },
         {
           "id": 4985,
@@ -415,7 +445,8 @@
           "translation_bn": "সেই (রাত)",
           "root": "—",
           "lemma": "هِىَ",
-          "grammar_bn": "সর্বনাম (Pronoun)"
+          "grammar_bn": "সর্বনাম (Pronoun)",
+          "translation_en": "it is"
         },
         {
           "id": 4986,
@@ -425,7 +456,8 @@
           "translation_bn": "পর্যন্ত",
           "root": "—",
           "lemma": "حَتَّىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "until"
         },
         {
           "id": 4987,
@@ -435,7 +467,8 @@
           "translation_bn": "উদয়",
           "root": "طلع",
           "lemma": "مَطْلَع",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the emergence"
         },
         {
           "id": 4988,
@@ -445,7 +478,8 @@
           "translation_bn": "ঊষার",
           "root": "فجر",
           "lemma": "فَجْر",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "of dawn."
         },
         {
           "id": 4989,
@@ -455,7 +489,8 @@
           "translation_bn": "(৫)",
           "root": "—",
           "lemma": "٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(5)"
         }
       ],
       "translation_en": "Peace it is until the emergence of dawn.",
