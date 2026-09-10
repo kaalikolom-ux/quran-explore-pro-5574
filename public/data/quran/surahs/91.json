@@ -15,7 +15,8 @@
           "translation_bn": "শপথ সূর্যের",
           "root": "شمس",
           "lemma": "شَمْس",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "By the sun"
         },
         {
           "id": 794,
@@ -25,7 +26,8 @@
           "translation_bn": "এবং তার কিরণের",
           "root": "ضحو",
           "lemma": "ضُحًى",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and its brightness,"
         },
         {
           "id": 795,
@@ -35,7 +37,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "By the sun and its brightness",
@@ -72,7 +75,8 @@
           "translation_bn": "শপথ চাঁদের",
           "root": "قمر",
           "lemma": "قَمَر",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and by the moon"
         },
         {
           "id": 1782,
@@ -82,7 +86,8 @@
           "translation_bn": "যখন",
           "root": "—",
           "lemma": "إِذَا\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "when"
         },
         {
           "id": 1783,
@@ -92,7 +97,8 @@
           "translation_bn": "তার পিছে আসে",
           "root": "تلو",
           "lemma": "تَلَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "it follows it,"
         },
         {
           "id": 1784,
@@ -102,7 +108,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "And [by] the moon when it follows it",
@@ -139,7 +146,8 @@
           "translation_bn": "শপথ দিনের",
           "root": "نهر",
           "lemma": "نَهَار",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and by the day"
         },
         {
           "id": 2094,
@@ -149,7 +157,8 @@
           "translation_bn": "যখন",
           "root": "—",
           "lemma": "إِذَا\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "when"
         },
         {
           "id": 2095,
@@ -159,7 +168,8 @@
           "translation_bn": "তাকে প্রকাশ করে",
           "root": "جلو",
           "lemma": "جَلَّىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "it displays it,"
         },
         {
           "id": 2096,
@@ -169,7 +179,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "And [by] the day when it displays it",
@@ -206,7 +217,8 @@
           "translation_bn": "শপথ রাতের",
           "root": "ليل",
           "lemma": "لَيْل",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and by the night"
         },
         {
           "id": 4508,
@@ -216,7 +228,8 @@
           "translation_bn": "যখন",
           "root": "—",
           "lemma": "إِذَا\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "when"
         },
         {
           "id": 4509,
@@ -226,7 +239,8 @@
           "translation_bn": "তাকে ঢেকে ফেলে",
           "root": "غشو",
           "lemma": "غَشِيَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "it covers it,"
         },
         {
           "id": 4510,
@@ -236,7 +250,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "And [by] the night when it covers it",
@@ -273,7 +288,8 @@
           "translation_bn": "শপথ আকাশের",
           "root": "سمو",
           "lemma": "سَمَا^ء",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and by the sky"
         },
         {
           "id": 5743,
@@ -283,7 +299,8 @@
           "translation_bn": "এবং যিনি",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and Him Who"
         },
         {
           "id": 5744,
@@ -293,7 +310,8 @@
           "translation_bn": "তা তৈরি করেছেন",
           "root": "بني",
           "lemma": "بَنَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "constructed it,"
         },
         {
           "id": 5745,
@@ -303,7 +321,8 @@
           "translation_bn": "(৫)",
           "root": "—",
           "lemma": "٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(5)"
         }
       ],
       "translation_en": "And [by] the sky and He who constructed it",
@@ -340,7 +359,8 @@
           "translation_bn": "শপথ পৃথিবীর",
           "root": "ارض",
           "lemma": "أَرْض",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and by the earth"
         },
         {
           "id": 7078,
@@ -350,7 +370,8 @@
           "translation_bn": "এবং যিনি",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and Him Who"
         },
         {
           "id": 7079,
@@ -360,7 +381,8 @@
           "translation_bn": "তা বিস্তৃত করেছেন",
           "root": "طحو",
           "lemma": "طَحَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "spread it,"
         },
         {
           "id": 7080,
@@ -370,7 +392,8 @@
           "translation_bn": "(৬)",
           "root": "—",
           "lemma": "٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(6)"
         }
       ],
       "translation_en": "And [by] the earth and He who spread it",
@@ -407,7 +430,8 @@
           "translation_bn": "শপথ মানুষের",
           "root": "نفس",
           "lemma": "نَفْس",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and by the soul"
         },
         {
           "id": 8377,
@@ -417,7 +441,8 @@
           "translation_bn": "এবং যিনি",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and Him Who"
         },
         {
           "id": 8378,
@@ -427,7 +452,8 @@
           "translation_bn": "তাকে সুঠাম করেছেন",
           "root": "سوي",
           "lemma": "سَوَّىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "proportioned it,"
         },
         {
           "id": 8379,
@@ -437,7 +463,8 @@
           "translation_bn": "(৭)",
           "root": "—",
           "lemma": "٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(7)"
         }
       ],
       "translation_en": "And [by] the soul and He who proportioned it",
@@ -474,7 +501,8 @@
           "translation_bn": "অতঃপর তাকে জ্ঞান দিয়েছেন",
           "root": "لهم",
           "lemma": "أَلْهَمَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and inspired it [with discernment of]"
         },
         {
           "id": 9529,
@@ -484,7 +512,8 @@
           "translation_bn": "তার মন্দকাজ",
           "root": "فجر",
           "lemma": "فُجُور",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "its wickedness"
         },
         {
           "id": 9530,
@@ -494,7 +523,8 @@
           "translation_bn": "ও তার তাকওয়া (সম্পর্কে )",
           "root": "وقي",
           "lemma": "تَقْوَى",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and its righteousness,"
         },
         {
           "id": 9531,
@@ -504,7 +534,8 @@
           "translation_bn": "(৮)",
           "root": "—",
           "lemma": "٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(8)"
         }
       ],
       "translation_en": "And inspired it [with discernment of] its wickedness and its righteousness,",
@@ -541,7 +572,8 @@
           "translation_bn": "নিশ্চয়ই",
           "root": "—",
           "lemma": "قَد\r",
-          "grammar_bn": "নিশ্চয়তাবোধক (Certainty)"
+          "grammar_bn": "নিশ্চয়তাবোধক (Certainty)",
+          "translation_en": "Indeed,"
         },
         {
           "id": 10793,
@@ -551,7 +583,8 @@
           "translation_bn": "সফল হলো",
           "root": "فلح",
           "lemma": "أَفْلَحَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "has succeeded"
         },
         {
           "id": 10794,
@@ -561,7 +594,8 @@
           "translation_bn": "যে",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "whoever"
         },
         {
           "id": 10795,
@@ -571,7 +605,8 @@
           "translation_bn": "তাকে পবিত্র করলো",
           "root": "زكو",
           "lemma": "زَكَّىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "purifies it,"
         },
         {
           "id": 10796,
@@ -581,7 +616,8 @@
           "translation_bn": "(৯)",
           "root": "—",
           "lemma": "٩",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(9)"
         }
       ],
       "translation_en": "He has succeeded who purifies it,",
@@ -618,7 +654,8 @@
           "translation_bn": "এবং নিশ্চয়ই",
           "root": "—",
           "lemma": "قَد\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and indeed"
         },
         {
           "id": 12040,
@@ -628,7 +665,8 @@
           "translation_bn": "ব্যর্থ হলো",
           "root": "خيب",
           "lemma": "خَابَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "has failed"
         },
         {
           "id": 12041,
@@ -638,7 +676,8 @@
           "translation_bn": "যে",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "whoever"
         },
         {
           "id": 12042,
@@ -648,7 +687,8 @@
           "translation_bn": "তাকে কলুষিত করলো",
           "root": "دسو",
           "lemma": "دَسَّىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "corrupts it."
         },
         {
           "id": 12043,
@@ -658,7 +698,8 @@
           "translation_bn": "(১০)",
           "root": "—",
           "lemma": "١٠",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(10)"
         }
       ],
       "translation_en": "And he has failed who instills it [with corruption].",
@@ -695,7 +736,8 @@
           "translation_bn": "মিথ্যারোপ করেছিল",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Denied"
         },
         {
           "id": 13329,
@@ -705,7 +747,8 @@
           "translation_bn": "সামূদ জাতি",
           "root": "—",
           "lemma": "ثَمُود",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Thamud"
         },
         {
           "id": 13330,
@@ -715,7 +758,8 @@
           "translation_bn": "তার অবাধ্যতাবশতঃ",
           "root": "طغي",
           "lemma": "طَغْوَىٰ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "by their transgression,"
         },
         {
           "id": 13331,
@@ -725,7 +769,8 @@
           "translation_bn": "(১১)",
           "root": "—",
           "lemma": "١١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(11)"
         }
       ],
       "translation_en": "Thamud denied [their prophet] by reason of their transgression,",
@@ -762,7 +807,8 @@
           "translation_bn": "যখন",
           "root": "—",
           "lemma": "إِذ\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "when"
         },
         {
           "id": 14557,
@@ -772,7 +818,8 @@
           "translation_bn": "(তৎপর হয়ে)উঠলো",
           "root": "بعث",
           "lemma": "ٱن[بَعَثَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "was sent forth"
         },
         {
           "id": 14558,
@@ -782,7 +829,8 @@
           "translation_bn": "তার সবচেয়ে হতভাগা ব্যক্তি",
           "root": "شقو",
           "lemma": "أَشْقَى",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the most wretched of them."
         },
         {
           "id": 14559,
@@ -792,7 +840,8 @@
           "translation_bn": "(১২)",
           "root": "—",
           "lemma": "١٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(12)"
         }
       ],
       "translation_en": "When the most wretched of them was sent forth.",
@@ -829,7 +878,8 @@
           "translation_bn": "অতঃপর বললো",
           "root": "قول",
           "lemma": "قَالَ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "And said"
         },
         {
           "id": 15452,
@@ -839,7 +889,8 @@
           "translation_bn": "তাদেরকে",
           "root": "—",
           "lemma": "لَهُمْ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "to them"
         },
         {
           "id": 15453,
@@ -849,7 +900,8 @@
           "translation_bn": "রাসূল",
           "root": "رسل",
           "lemma": "رَسُول",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the messenger"
         },
         {
           "id": 15454,
@@ -859,7 +911,8 @@
           "translation_bn": "আল্লাহর",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "of Allah [Salih],"
         },
         {
           "id": 15455,
@@ -869,7 +922,8 @@
           "translation_bn": "\"(সাবধান)উষ্ট্রীকে",
           "root": "نوق",
           "lemma": "نَاقَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "\"[Do not harm] the she-camel"
         },
         {
           "id": 15456,
@@ -879,7 +933,8 @@
           "translation_bn": "আল্লাহর (স্পর্শ করো না)",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "of Allah"
         },
         {
           "id": 15457,
@@ -889,7 +944,8 @@
           "translation_bn": "ও তার পানি পান করায় (বাধা দিও না)\"",
           "root": "سقي",
           "lemma": "سُقْيَٰ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and her drink.\""
         },
         {
           "id": 15458,
@@ -899,7 +955,8 @@
           "translation_bn": "(১৩)",
           "root": "—",
           "lemma": "١٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(13)"
         }
       ],
       "translation_en": "And the messenger of Allah [Salih] said to them, \"[Do not harm] the she-camel of Allah or [prevent her from] her drink.\"",
@@ -936,7 +993,8 @@
           "translation_bn": "কিন্তু তারা তাকে  মিথ্যা ভাবলো",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "But they denied him"
         },
         {
           "id": 15842,
@@ -946,7 +1004,8 @@
           "translation_bn": "অতঃপর তারা তাকে  হত্যা করলো",
           "root": "عقر",
           "lemma": "عَقَرَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and hamstrung her."
         },
         {
           "id": 15843,
@@ -956,7 +1015,8 @@
           "translation_bn": "ফলে ধ্বংস করে দিলেন",
           "root": "دمدم",
           "lemma": "دَمْدَمَ",
-          "grammar_bn": "কারণবাচক (Cause)"
+          "grammar_bn": "কারণবাচক (Cause)",
+          "translation_en": "So crushed"
         },
         {
           "id": 15844,
@@ -966,7 +1026,8 @@
           "translation_bn": "তাদেরকে",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "down upon them"
         },
         {
           "id": 15845,
@@ -976,7 +1037,8 @@
           "translation_bn": "তাদের রব",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "their Lord"
         },
         {
           "id": 15846,
@@ -986,7 +1048,8 @@
           "translation_bn": "তাদের পাপের জন্য",
           "root": "ذنب",
           "lemma": "ذَنب",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for their sin"
         },
         {
           "id": 15847,
@@ -996,7 +1059,8 @@
           "translation_bn": "অতঃপর তাদেরকে (মাটি) সমান করে দিলেন",
           "root": "سوي",
           "lemma": "سَوَّىٰ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and leveled them [to the ground]."
         },
         {
           "id": 15848,
@@ -1006,7 +1070,8 @@
           "translation_bn": "(১৪)",
           "root": "—",
           "lemma": "١٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(14)"
         }
       ],
       "translation_en": "But they denied him and hamstrung her. So their Lord brought down upon them destruction for their sin and made it equal [upon all of them].",
@@ -1043,7 +1108,8 @@
           "translation_bn": "এবং না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And not"
         },
         {
           "id": 16869,
@@ -1053,7 +1119,8 @@
           "translation_bn": "ভয় করেন তিনি",
           "root": "خوف",
           "lemma": "خَافَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "does He fear"
         },
         {
           "id": 16870,
@@ -1063,7 +1130,8 @@
           "translation_bn": "তাঁর (কাজের) পরিণতির",
           "root": "عقب",
           "lemma": "عُقْبَى",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "its consequence."
         },
         {
           "id": 16871,
@@ -1073,7 +1141,8 @@
           "translation_bn": "(১৫)",
           "root": "—",
           "lemma": "١٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(15)"
         }
       ],
       "translation_en": "And He does not fear the consequence thereof.",
