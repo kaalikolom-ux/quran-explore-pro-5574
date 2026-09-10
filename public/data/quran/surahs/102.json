@@ -15,17 +15,19 @@
           "translation_bn": "তোমাদের মোহাচ্ছন্ন করে রেখেছে",
           "root": "لهو",
           "lemma": "أَلْهَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Diverted you"
         },
         {
           "id": 165,
           "position": 2,
           "text_uthmani": "ٱلتَّكَاثُرُ",
           "transliteration": "l-takāthuru",
-          "translation_bn": "প্রাচুর্যের প্রতিযোগিতা",
+          "translation_bn": "প্রাচুর্যের প্রতিযোগিতা,",
           "root": "كثر",
           "lemma": "تَّكَاثُر",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "competition in increase,"
         },
         {
           "id": 166,
@@ -35,7 +37,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "Competition in [worldly] increase diverts you",
@@ -70,7 +73,8 @@
           "translation_bn": "যতক্ষণ না",
           "root": "—",
           "lemma": "حَتَّىٰ\r",
-          "grammar_bn": "অসম্পূর্ণ (Inceptive)"
+          "grammar_bn": "অসম্পূর্ণ (Inceptive)",
+          "translation_en": "until"
         },
         {
           "id": 1096,
@@ -80,17 +84,19 @@
           "translation_bn": "তোমরা উপস্থিত হও",
           "root": "زور",
           "lemma": "زُرْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you visit"
         },
         {
           "id": 1097,
           "position": 3,
           "text_uthmani": "ٱلْمَقَابِرَ",
           "transliteration": "l-maqābira",
-          "translation_bn": "কবরসমূহে",
+          "translation_bn": "কবরসমূহে।",
           "root": "قبر",
           "lemma": "مَقَابِر",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the graves."
         },
         {
           "id": 1098,
@@ -100,7 +106,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "Until you visit the graveyards.",
@@ -132,10 +139,11 @@
           "position": 1,
           "text_uthmani": "كَلَّا",
           "transliteration": "kallā",
-          "translation_bn": "এটা সঙ্গত নয়",
+          "translation_bn": "কখনোই নয়,",
           "root": "—",
           "lemma": "كَلَّا\r",
-          "grammar_bn": "অনিচ্ছা পদ (Aversion)"
+          "grammar_bn": "অনিচ্ছা পদ (Aversion)",
+          "translation_en": "Nay,"
         },
         {
           "id": 2158,
@@ -145,17 +153,19 @@
           "translation_bn": "শীঘ্রই",
           "root": "—",
           "lemma": "سَوْف\r",
-          "grammar_bn": "ভবিষ্যদ্বাচক (Future)"
+          "grammar_bn": "ভবিষ্যদ্বাচক (Future)",
+          "translation_en": "soon"
         },
         {
           "id": 2159,
           "position": 3,
           "text_uthmani": "تَعْلَمُونَ",
           "transliteration": "taʿlamūna",
-          "translation_bn": "তোমরা জানবে",
+          "translation_bn": "তোমরা জানতে পারবে।",
           "root": "علم",
           "lemma": "عَلِمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you will know."
         },
         {
           "id": 2160,
@@ -165,7 +175,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "No! You are going to know.",
@@ -197,20 +208,22 @@
           "position": 1,
           "text_uthmani": "ثُمَّ",
           "transliteration": "thumma",
-          "translation_bn": "আবার বলি",
+          "translation_bn": "আবারও বলি",
           "root": "—",
           "lemma": "ثُمّ\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "Then"
         },
         {
           "id": 3511,
           "position": 2,
           "text_uthmani": "كَلَّا",
           "transliteration": "kallā",
-          "translation_bn": "এটা সঙ্গত নয়",
+          "translation_bn": "কখনোই নয়,",
           "root": "—",
           "lemma": "كَلَّا\r",
-          "grammar_bn": "অনিচ্ছা পদ (Aversion)"
+          "grammar_bn": "অনিচ্ছা পদ (Aversion)",
+          "translation_en": "nay,"
         },
         {
           "id": 3512,
@@ -220,17 +233,19 @@
           "translation_bn": "শীঘ্রই",
           "root": "—",
           "lemma": "سَوْف\r",
-          "grammar_bn": "ভবিষ্যদ্বাচক (Future)"
+          "grammar_bn": "ভবিষ্যদ্বাচক (Future)",
+          "translation_en": "soon"
         },
         {
           "id": 3513,
           "position": 4,
           "text_uthmani": "تَعْلَمُونَ",
           "transliteration": "taʿlamūna",
-          "translation_bn": "তোমরা জানবে",
+          "translation_bn": "তোমরা জানতে পারবে।",
           "root": "علم",
           "lemma": "عَلِمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you will know."
         },
         {
           "id": 3514,
@@ -240,7 +255,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "Then no! You are going to know.",
@@ -272,10 +288,11 @@
           "position": 1,
           "text_uthmani": "كَلَّا",
           "transliteration": "kallā",
-          "translation_bn": "সাবধান!",
+          "translation_bn": "কখনোই নয়,",
           "root": "—",
           "lemma": "كَلَّا\r",
-          "grammar_bn": "অনিচ্ছা পদ (Aversion)"
+          "grammar_bn": "অনিচ্ছা পদ (Aversion)",
+          "translation_en": "Nay,"
         },
         {
           "id": 4893,
@@ -285,7 +302,8 @@
           "translation_bn": "যদি",
           "root": "—",
           "lemma": "لَو\r",
-          "grammar_bn": "শর্তবাচক (Conditional)"
+          "grammar_bn": "শর্তবাচক (Conditional)",
+          "translation_en": "if"
         },
         {
           "id": 4894,
@@ -295,7 +313,8 @@
           "translation_bn": "তোমরা জানতে",
           "root": "علم",
           "lemma": "عَلِمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you knew"
         },
         {
           "id": 4895,
@@ -305,17 +324,19 @@
           "translation_bn": "জ্ঞানে",
           "root": "علم",
           "lemma": "عِلْم",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "with knowledge"
         },
         {
           "id": 4896,
           "position": 5,
           "text_uthmani": "ٱلْيَقِينِ",
           "transliteration": "l-yaqīni",
-          "translation_bn": "নিশ্চিত",
+          "translation_bn": "নিশ্চিত,",
           "root": "يقن",
           "lemma": "يَقِين",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "of certainty,"
         },
         {
           "id": 4897,
@@ -325,7 +346,8 @@
           "translation_bn": "(৫)",
           "root": "—",
           "lemma": "٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(5)"
         }
       ],
       "translation_en": "No! If you only knew with knowledge of certainty...",
@@ -357,20 +379,22 @@
           "position": 1,
           "text_uthmani": "لَتَرَوُنَّ",
           "transliteration": "latarawunna",
-          "translation_bn": "অবশ্যই তোমরা দেখবে",
+          "translation_bn": "অবশ্যই তোমরা দেখতে পাবে",
           "root": "راي",
           "lemma": "رَءَا",
-          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)"
+          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)",
+          "translation_en": "You will surely see"
         },
         {
           "id": 6142,
           "position": 2,
           "text_uthmani": "ٱلْجَحِيمَ",
           "transliteration": "l-jaḥīma",
-          "translation_bn": "দোযখ",
+          "translation_bn": "জাহান্নাম।",
           "root": "جحم",
           "lemma": "جَحِيم",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the Hellfire."
         },
         {
           "id": 6143,
@@ -380,7 +404,8 @@
           "translation_bn": "(৬)",
           "root": "—",
           "lemma": "٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(6)"
         }
       ],
       "translation_en": "You will surely see the Hellfire.",
@@ -412,40 +437,44 @@
           "position": 1,
           "text_uthmani": "ثُمَّ",
           "transliteration": "thumma",
-          "translation_bn": "আবার (শুনো)",
+          "translation_bn": "তারপর",
           "root": "—",
           "lemma": "ثُمّ\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "Then"
         },
         {
           "id": 7441,
           "position": 2,
           "text_uthmani": "لَتَرَوُنَّهَا",
           "transliteration": "latarawunnahā",
-          "translation_bn": "অবশ্যই তা তোমরা দেখবে",
+          "translation_bn": "অবশ্যই তোমরা তা দেখতে পাবে",
           "root": "راي",
           "lemma": "رَءَا",
-          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)"
+          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)",
+          "translation_en": "you will surely see it"
         },
         {
           "id": 7442,
           "position": 3,
           "text_uthmani": "عَيْنَ",
           "transliteration": "ʿayna",
-          "translation_bn": "চোখে",
+          "translation_bn": "চক্ষু দিয়ে",
           "root": "عين",
           "lemma": "عَيْن",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "with the eye"
         },
         {
           "id": 7443,
           "position": 4,
           "text_uthmani": "ٱلْيَقِينِ",
           "transliteration": "l-yaqīni",
-          "translation_bn": "প্রত্যয়",
+          "translation_bn": "দৃঢ় প্রত্যয়ে।",
           "root": "يقن",
           "lemma": "يَقِين",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "of certainty."
         },
         {
           "id": 7444,
@@ -455,7 +484,8 @@
           "translation_bn": "(৭)",
           "root": "—",
           "lemma": "٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(7)"
         }
       ],
       "translation_en": "Then you will surely see it with the eye of certainty.",
@@ -487,20 +517,22 @@
           "position": 1,
           "text_uthmani": "ثُمَّ",
           "transliteration": "thumma",
-          "translation_bn": "পরে",
+          "translation_bn": "তারপর",
           "root": "—",
           "lemma": "ثُمّ\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "Then"
         },
         {
           "id": 8679,
           "position": 2,
           "text_uthmani": "لَتُسْـَٔلُنَّ",
           "transliteration": "latus'alunna",
-          "translation_bn": "অবশ্যই তোমাদের জিজ্ঞেস করা হবেই",
+          "translation_bn": "অবশ্যই তোমাদের জিজ্ঞেস করা হবে",
           "root": "سال",
           "lemma": "سَأَلَ",
-          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)"
+          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)",
+          "translation_en": "you will surely be questioned"
         },
         {
           "id": 8680,
@@ -510,7 +542,8 @@
           "translation_bn": "সেদিন",
           "root": "—",
           "lemma": "يَوْمَئِذ\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "that Day"
         },
         {
           "id": 8681,
@@ -520,17 +553,19 @@
           "translation_bn": "সম্পর্কে",
           "root": "—",
           "lemma": "عَن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "about"
         },
         {
           "id": 8682,
           "position": 5,
           "text_uthmani": "ٱلنَّعِيمِ",
           "transliteration": "l-naʿīmi",
-          "translation_bn": "নিয়ামতসমূহ",
+          "translation_bn": "নেয়ামতসমূহ।",
           "root": "نعم",
           "lemma": "نَعِيم",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the pleasures/bounties."
         },
         {
           "id": 8683,
@@ -540,7 +575,8 @@
           "translation_bn": "(৮)",
           "root": "—",
           "lemma": "٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(8)"
         }
       ],
       "translation_en": "Then you will surely be asked that Day about pleasure.",
