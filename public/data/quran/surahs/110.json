@@ -15,7 +15,8 @@
           "translation_bn": "যখন",
           "root": "—",
           "lemma": "إِذَا\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "When"
         },
         {
           "id": 233,
@@ -25,7 +26,8 @@
           "translation_bn": "আসবে",
           "root": "جيا",
           "lemma": "جَا^ءَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "comes"
         },
         {
           "id": 234,
@@ -35,7 +37,8 @@
           "translation_bn": "সাহায্য",
           "root": "نصر",
           "lemma": "نَصْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the help"
         },
         {
           "id": 235,
@@ -45,17 +48,19 @@
           "translation_bn": "আল্লাহর",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "of Allah"
         },
         {
           "id": 236,
           "position": 5,
           "text_uthmani": "وَٱلْفَتْحُ",
           "transliteration": "wal-fatḥu",
-          "translation_bn": "ও বিজয়",
+          "translation_bn": "ও বিজয়,",
           "root": "فتح",
           "lemma": "فَتْح",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and the victory,"
         },
         {
           "id": 237,
@@ -65,7 +70,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "When the victory of Allah has come and the conquest,",
@@ -97,10 +103,11 @@
           "position": 1,
           "text_uthmani": "وَرَأَيْتَ",
           "transliteration": "wara-ayta",
-          "translation_bn": "এবং তুমি দেখবে",
+          "translation_bn": "এবং তুমি দেখতে পাবে",
           "root": "راي",
           "lemma": "رَءَا",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And you see"
         },
         {
           "id": 1065,
@@ -110,7 +117,8 @@
           "translation_bn": "মানুষকে",
           "root": "نوس",
           "lemma": "نَّاس",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the people"
         },
         {
           "id": 1066,
@@ -120,7 +128,8 @@
           "translation_bn": "প্রবেশ করছে",
           "root": "دخل",
           "lemma": "دَخَلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "entering"
         },
         {
           "id": 1067,
@@ -130,17 +139,19 @@
           "translation_bn": "মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "into"
         },
         {
           "id": 1068,
           "position": 5,
           "text_uthmani": "دِينِ",
           "transliteration": "dīni",
-          "translation_bn": "দীনের",
+          "translation_bn": "দীনে",
           "root": "دين",
           "lemma": "دِين",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the religion"
         },
         {
           "id": 1069,
@@ -150,17 +161,19 @@
           "translation_bn": "আল্লাহর",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "of Allah"
         },
         {
           "id": 1070,
           "position": 7,
           "text_uthmani": "أَفْوَاجًۭا",
           "transliteration": "afwājan",
-          "translation_bn": "দলে দলে",
+          "translation_bn": "দলে দলে,",
           "root": "فوج",
           "lemma": "فَوْج",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "in crowds,"
         },
         {
           "id": 1071,
@@ -170,7 +183,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "And you see the people entering into the religion of Allah in multitudes,",
@@ -202,10 +216,11 @@
           "position": 1,
           "text_uthmani": "فَسَبِّحْ",
           "transliteration": "fasabbiḥ",
-          "translation_bn": "তখন তুমি গুণগান করবে",
+          "translation_bn": "তখন তুমি তাসবীহ পাঠ করো",
           "root": "سبح",
           "lemma": "سَبَّحَ",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "Then glorify"
         },
         {
           "id": 2608,
@@ -215,57 +230,63 @@
           "translation_bn": "প্রশংসার সাথে",
           "root": "حمد",
           "lemma": "حَمْد",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "with praise"
         },
         {
           "id": 2609,
           "position": 3,
           "text_uthmani": "رَبِّكَ",
           "transliteration": "rabbika",
-          "translation_bn": "তোমার রবের",
+          "translation_bn": "তোমার প্রতিপালকের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of your Lord"
         },
         {
           "id": 2610,
           "position": 4,
           "text_uthmani": "وَٱسْتَغْفِرْهُ ۚ",
           "transliteration": "wa-is'taghfir'hu",
-          "translation_bn": "এবং তাঁর (নিকট) ক্ষমা চাও",
+          "translation_bn": "এবং তাঁর কাছে ক্ষমা প্রার্থনা করো।",
           "root": "غفر",
           "lemma": "ٱسْتَغْفَرَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and ask forgiveness of Him."
         },
         {
           "id": 2612,
           "position": 5,
           "text_uthmani": "إِنَّهُۥ",
           "transliteration": "innahu",
-          "translation_bn": "নিশ্চয়ই",
+          "translation_bn": "নিশ্চয়ই তিনি",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "Indeed, He"
         },
         {
           "id": 2613,
           "position": 6,
           "text_uthmani": "كَانَ",
           "transliteration": "kāna",
-          "translation_bn": "হলেন",
+          "translation_bn": "সর্বদা",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "is ever"
         },
         {
           "id": 2614,
           "position": 7,
           "text_uthmani": "تَوَّابًۢا",
           "transliteration": "tawwāban",
-          "translation_bn": "ক্ষমাপরবশ",
+          "translation_bn": "তওবা কবুলকারী।",
           "root": "توب",
           "lemma": "تَوَّاب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Accepting of repentance."
         },
         {
           "id": 2615,
@@ -275,7 +296,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "Then exalt [Him] with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of repentance.",
