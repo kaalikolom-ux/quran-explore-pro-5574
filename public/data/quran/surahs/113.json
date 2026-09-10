@@ -12,40 +12,44 @@
           "position": 1,
           "text_uthmani": "قُلْ",
           "transliteration": "qul",
-          "translation_bn": "বলো",
+          "translation_bn": "বলুন,",
           "root": "قول",
           "lemma": "قَالَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Say,"
         },
         {
           "id": 216,
           "position": 2,
           "text_uthmani": "أَعُوذُ",
           "transliteration": "aʿūdhu",
-          "translation_bn": "\"আমি আশ্রয় চাই",
+          "translation_bn": "\"আমি আশ্রয় চাই",
           "root": "عوذ",
           "lemma": "عُذْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "\"I seek refuge"
         },
         {
           "id": 217,
           "position": 3,
           "text_uthmani": "بِرَبِّ",
           "transliteration": "birabbi",
-          "translation_bn": "স্রষ্টার নিকট",
+          "translation_bn": "প্রতিপালকের নিকট",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in the Lord"
         },
         {
           "id": 218,
           "position": 4,
           "text_uthmani": "ٱلْفَلَقِ",
           "transliteration": "l-falaqi",
-          "translation_bn": "প্রভাতের",
+          "translation_bn": "প্রভাতের,",
           "root": "فلق",
           "lemma": "فَلَق",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "of daybreak,"
         },
         {
           "id": 219,
@@ -55,7 +59,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "Say, \"I seek refuge in the Lord of daybreak",
@@ -90,7 +95,8 @@
           "translation_bn": "হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "From"
         },
         {
           "id": 970,
@@ -100,7 +106,8 @@
           "translation_bn": "অনিষ্ট",
           "root": "شرر",
           "lemma": "شَرّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the evil"
         },
         {
           "id": 971,
@@ -110,17 +117,19 @@
           "translation_bn": "যা",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "of that which"
         },
         {
           "id": 972,
           "position": 4,
           "text_uthmani": "خَلَقَ",
           "transliteration": "khalaqa",
-          "translation_bn": "তিনি সৃষ্টি করেছেন",
+          "translation_bn": "তিনি সৃষ্টি করেছেন,",
           "root": "خلق",
           "lemma": "خَلَقَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "He created,"
         },
         {
           "id": 973,
@@ -130,7 +139,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "From the evil of that which He created",
@@ -162,20 +172,22 @@
           "position": 1,
           "text_uthmani": "وَمِن",
           "transliteration": "wamin",
-          "translation_bn": "এবং হতে",
+          "translation_bn": "এবং",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And from"
         },
         {
           "id": 2794,
           "position": 2,
           "text_uthmani": "شَرِّ",
           "transliteration": "sharri",
-          "translation_bn": "অনিষ্ট",
+          "translation_bn": "অনিষ্ট হতে",
           "root": "شرر",
           "lemma": "شَرّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the evil"
         },
         {
           "id": 2795,
@@ -185,7 +197,8 @@
           "translation_bn": "রাতের অন্ধকারের",
           "root": "غسق",
           "lemma": "غَاسِق",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of darkness"
         },
         {
           "id": 2796,
@@ -195,17 +208,19 @@
           "translation_bn": "যখন",
           "root": "—",
           "lemma": "إِذَا\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "when"
         },
         {
           "id": 2797,
           "position": 5,
           "text_uthmani": "وَقَبَ",
           "transliteration": "waqaba",
-          "translation_bn": "তা গভীর হয়",
+          "translation_bn": "তা গভীর হয়,",
           "root": "وقب",
           "lemma": "وَقَبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "it settles,"
         },
         {
           "id": 2798,
@@ -215,7 +230,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "And from the evil of darkness when it settles",
@@ -247,30 +263,33 @@
           "position": 1,
           "text_uthmani": "وَمِن",
           "transliteration": "wamin",
-          "translation_bn": "এবং হতে",
+          "translation_bn": "এবং",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And from"
         },
         {
           "id": 4182,
           "position": 2,
           "text_uthmani": "شَرِّ",
           "transliteration": "sharri",
-          "translation_bn": "অনিষ্ট",
+          "translation_bn": "অনিষ্ট হতে",
           "root": "شرر",
           "lemma": "شَرّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the evil"
         },
         {
           "id": 4183,
           "position": 3,
           "text_uthmani": "ٱلنَّفَّـٰثَـٰتِ",
           "transliteration": "l-nafāthāti",
-          "translation_bn": "ফুঁকদানকারীর (রাতের) অনিষ্ট",
+          "translation_bn": "ফুৎকারকারিণীদের",
           "root": "نفث",
           "lemma": "نَّفَّٰثَٰت",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "of the blowers"
         },
         {
           "id": 4184,
@@ -280,17 +299,19 @@
           "translation_bn": "মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in"
         },
         {
           "id": 4185,
           "position": 5,
           "text_uthmani": "ٱلْعُقَدِ",
           "transliteration": "l-ʿuqadi",
-          "translation_bn": "গিঁটগুলোর",
+          "translation_bn": "গিঁটসমূহের,",
           "root": "عقد",
           "lemma": "عُقْدَة",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "knots,"
         },
         {
           "id": 4186,
@@ -300,7 +321,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "And from the evil of the blowers in knots",
@@ -332,20 +354,22 @@
           "position": 1,
           "text_uthmani": "وَمِن",
           "transliteration": "wamin",
-          "translation_bn": "এবং হতে",
+          "translation_bn": "এবং",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And from"
         },
         {
           "id": 5474,
           "position": 2,
           "text_uthmani": "شَرِّ",
           "transliteration": "sharri",
-          "translation_bn": "অনিষ্ট",
+          "translation_bn": "অনিষ্ট হতে",
           "root": "شرر",
           "lemma": "شَرّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the evil"
         },
         {
           "id": 5475,
@@ -355,7 +379,8 @@
           "translation_bn": "হিংসুকের",
           "root": "حسد",
           "lemma": "حَاسِد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of an envier"
         },
         {
           "id": 5476,
@@ -365,17 +390,19 @@
           "translation_bn": "যখন",
           "root": "—",
           "lemma": "إِذَا\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "when"
         },
         {
           "id": 5477,
           "position": 5,
           "text_uthmani": "حَسَدَ",
           "transliteration": "ḥasada",
-          "translation_bn": "সে হিংসা করে\"",
+          "translation_bn": "সে হিংসা করে।\"",
           "root": "حسد",
           "lemma": "حَسَدَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "he envies.\""
         },
         {
           "id": 5478,
@@ -385,7 +412,8 @@
           "translation_bn": "(৫)",
           "root": "—",
           "lemma": "٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(5)"
         }
       ],
       "translation_en": "And from the evil of an envier when he envies.\"",
