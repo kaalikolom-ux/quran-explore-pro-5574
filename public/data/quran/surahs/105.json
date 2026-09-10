@@ -12,70 +12,77 @@
           "position": 1,
           "text_uthmani": "أَلَمْ",
           "transliteration": "alam",
-          "translation_bn": "নাই কি",
+          "translation_bn": "তুমি কি দেখনি",
           "root": "—",
           "lemma": "لَم\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "Have you not"
         },
         {
           "id": 138,
           "position": 2,
           "text_uthmani": "تَرَ",
           "transliteration": "tara",
-          "translation_bn": "তুমি দেখো",
+          "translation_bn": "(লক্ষ্য করনি)",
           "root": "راي",
           "lemma": "رَءَا",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "seen"
         },
         {
           "id": 139,
           "position": 3,
           "text_uthmani": "كَيْفَ",
           "transliteration": "kayfa",
-          "translation_bn": "কেমন",
+          "translation_bn": "কিভাবে",
           "root": "كيف\r",
           "lemma": "كَيْف",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "how"
         },
         {
           "id": 140,
           "position": 4,
           "text_uthmani": "فَعَلَ",
           "transliteration": "faʿala",
-          "translation_bn": "করেছেন",
+          "translation_bn": "আচরণ করেছেন",
           "root": "فعل",
           "lemma": "فَعَلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "dealt"
         },
         {
           "id": 141,
           "position": 5,
           "text_uthmani": "رَبُّكَ",
           "transliteration": "rabbuka",
-          "translation_bn": "তোমার রব",
+          "translation_bn": "তোমার প্রতিপালক",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 142,
           "position": 6,
           "text_uthmani": "بِأَصْحَـٰبِ",
           "transliteration": "bi-aṣḥābi",
-          "translation_bn": "বাহিনীর সাথে",
+          "translation_bn": "বাহিনী/সঙ্গীদের সাথে",
           "root": "صحب",
           "lemma": "أَصْحَٰب",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "with the companions"
         },
         {
           "id": 143,
           "position": 7,
           "text_uthmani": "ٱلْفِيلِ",
           "transliteration": "l-fīli",
-          "translation_bn": "হাতি",
+          "translation_bn": "হাতিওয়ালাদের?",
           "root": "فيل",
           "lemma": "فِيل",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "of the elephant?"
         },
         {
           "id": 144,
@@ -85,7 +92,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "Have you not considered, [O Muhammad], how your Lord dealt with the companions of the elephant?",
@@ -119,30 +127,33 @@
           "position": 1,
           "text_uthmani": "أَلَمْ",
           "transliteration": "alam",
-          "translation_bn": "নাই কি",
+          "translation_bn": "তিনি কি করেননি",
           "root": "—",
           "lemma": "لَم\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "Did He not"
         },
         {
           "id": 1020,
           "position": 2,
           "text_uthmani": "يَجْعَلْ",
           "transliteration": "yajʿal",
-          "translation_bn": "তিনি পরণত করে",
+          "translation_bn": "পরিণত",
           "root": "جعل",
           "lemma": "جَعَلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "make"
         },
         {
           "id": 1021,
           "position": 3,
           "text_uthmani": "كَيْدَهُمْ",
           "transliteration": "kaydahum",
-          "translation_bn": "তাদের ষড়যন্ত্রকে",
+          "translation_bn": "তাদের চক্রান্তকে",
           "root": "كيد",
           "lemma": "كَيْد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "their plot"
         },
         {
           "id": 1022,
@@ -152,17 +163,19 @@
           "translation_bn": "মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in"
         },
         {
           "id": 1023,
           "position": 5,
           "text_uthmani": "تَضْلِيلٍۢ",
           "transliteration": "taḍlīlin",
-          "translation_bn": "নিষ্ফলতার",
+          "translation_bn": "চরম ব্যর্থতার?",
           "root": "ضلل",
           "lemma": "تَضْلِيل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "total ruin?"
         },
         {
           "id": 1024,
@@ -172,7 +185,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "Did He not make their plan into misguidance?",
@@ -206,10 +220,11 @@
           "position": 1,
           "text_uthmani": "وَأَرْسَلَ",
           "transliteration": "wa-arsala",
-          "translation_bn": "এবং পাঠিয়েছেন",
+          "translation_bn": "এবং তিনি পাঠিয়েছিলেন",
           "root": "رسل",
           "lemma": "أَرْسَلَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And He sent"
         },
         {
           "id": 2362,
@@ -219,7 +234,8 @@
           "translation_bn": "তাদের বিরুদ্ধে",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "against them"
         },
         {
           "id": 2363,
@@ -229,17 +245,19 @@
           "translation_bn": "পাখি",
           "root": "طير",
           "lemma": "طَيْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "birds"
         },
         {
           "id": 2364,
           "position": 4,
           "text_uthmani": "أَبَابِيلَ",
           "transliteration": "abābīla",
-          "translation_bn": "ঝাঁকে ঝাঁকে",
+          "translation_bn": "ঝাঁকে ঝাঁকে,",
           "root": "ابل",
           "lemma": "أَبَابِيل",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "in flocks,"
         },
         {
           "id": 2365,
@@ -249,7 +267,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "And He sent against them birds in flocks,",
@@ -283,40 +302,44 @@
           "position": 1,
           "text_uthmani": "تَرْمِيهِم",
           "transliteration": "tarmīhim",
-          "translation_bn": "তাদের উপর নিক্ষেপ করে",
+          "translation_bn": "যা তাদের ওপর নিক্ষেপ করেছিল",
           "root": "رمي",
           "lemma": "رَمَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Striking them"
         },
         {
           "id": 3868,
           "position": 2,
           "text_uthmani": "بِحِجَارَةٍۢ",
           "transliteration": "biḥijāratin",
-          "translation_bn": "পাথরসমূহকে",
+          "translation_bn": "পাথরকণা",
           "root": "حجر",
           "lemma": "حِجَارَة",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "with stones"
         },
         {
           "id": 3869,
           "position": 3,
           "text_uthmani": "مِّن",
           "transliteration": "min",
-          "translation_bn": "হতে",
+          "translation_bn": "দ্বারা",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of"
         },
         {
           "id": 3870,
           "position": 4,
           "text_uthmani": "سِجِّيلٍۢ",
           "transliteration": "sijjīlin",
-          "translation_bn": "কংকরের",
+          "translation_bn": "পোড়ামাটির কঙ্কর,",
           "root": "سجل",
           "lemma": "سِجِّيل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "baked clay,"
         },
         {
           "id": 3871,
@@ -326,7 +349,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "Striking them with stones of hard clay,",
@@ -360,30 +384,33 @@
           "position": 1,
           "text_uthmani": "فَجَعَلَهُمْ",
           "transliteration": "fajaʿalahum",
-          "translation_bn": "অতঃপর তিনি তাদের করে দেন",
+          "translation_bn": "অতঃপর তিনি তাদের পরিণত করলেন",
           "root": "جعل",
           "lemma": "جَعَلَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And He made them"
         },
         {
           "id": 5093,
           "position": 2,
           "text_uthmani": "كَعَصْفٍۢ",
           "transliteration": "kaʿaṣfin",
-          "translation_bn": "ভুসির মতো",
+          "translation_bn": "ভূষির মতো",
           "root": "عصف",
           "lemma": "عَصْف",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "like straw"
         },
         {
           "id": 5094,
           "position": 3,
           "text_uthmani": "مَّأْكُولٍۭ",
           "transliteration": "makūlin",
-          "translation_bn": "খাওয়া/ভক্ষিত",
+          "translation_bn": "চিবানো/ভক্ষিত।",
           "root": "اكل",
           "lemma": "مَّأْكُول",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "eaten up."
         },
         {
           "id": 5095,
@@ -393,7 +420,8 @@
           "translation_bn": "(৫)",
           "root": "—",
           "lemma": "٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(5)"
         }
       ],
       "translation_en": "And He made them like eaten straw.",
