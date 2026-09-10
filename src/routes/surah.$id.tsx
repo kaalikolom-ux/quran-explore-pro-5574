@@ -239,6 +239,7 @@ export type QuranWord = {
   text_uthmani: string;
   transliteration?: string;
   translation_bn?: string;
+  translation_en?: string;
   root?: string;
   lemma?: string;
   grammar_bn?: string;
@@ -1196,12 +1197,12 @@ const AyahCard = React.memo(function AyahCard({
             </span>
             <span
               style={{
-                display: showWordByWord && word.translation_bn ? "block" : "none",
+                display: showWordByWord && (lang === "en" ? !!(word.translation_en || word.translation_bn) : !!word.translation_bn) ? "block" : "none",
                 fontSize: `${Math.max(11, translationFontSize - 3)}px`,
               }}
               className="text-muted-foreground font-medium transition-colors group-hover:text-foreground mt-0.5 text-center"
             >
-              {word.translation_bn}
+              {lang === "en" ? (word.translation_en || word.translation_bn) : word.translation_bn}
             </span>
           </div>
         ))}
@@ -1457,8 +1458,8 @@ const AyahCard = React.memo(function AyahCard({
                   {wordRoot && (
                     <span className="text-muted-foreground font-semibold">({wordRoot})</span>
                   )}
-                  {w.translation_bn && (
-                    <span className="text-muted-foreground/80 text-[10px]">· {w.translation_bn}</span>
+                  {(w.translation_bn || w.translation_en) && (
+                    <span className="text-muted-foreground/80 text-[10px]">· {lang === "en" && w.translation_en ? w.translation_en : w.translation_bn}</span>
                   )}
                 </span>
               );
@@ -3563,10 +3564,19 @@ function WordAndRootSearchDialog({
               [{word.transliteration}]
             </p>
           )}
-          {word.translation_bn && (
-            <p className="text-sm font-medium text-foreground/90 mt-1">
-              "{word.translation_bn}"
-            </p>
+          {(word.translation_bn || (word as any).translation_en) && (
+            <div className="mt-1 space-y-0.5">
+              {word.translation_bn && (
+                <p className="text-sm font-medium text-foreground/90">
+                  "{word.translation_bn}"
+                </p>
+              )}
+              {(word as any).translation_en && (
+                <p className="text-xs text-muted-foreground italic">
+                  "{(word as any).translation_en}"
+                </p>
+              )}
+            </div>
           )}
 
           <div className="grid grid-cols-2 gap-2 max-w-xs mx-auto mt-3">
