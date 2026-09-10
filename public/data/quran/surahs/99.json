@@ -15,7 +15,8 @@
           "translation_bn": "যখন",
           "root": "—",
           "lemma": "إِذَا\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "When"
         },
         {
           "id": 56,
@@ -25,7 +26,8 @@
           "translation_bn": "প্রকম্পিত হবে",
           "root": "زلزل",
           "lemma": "زُلْزِلُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "is shaken"
         },
         {
           "id": 57,
@@ -35,7 +37,8 @@
           "translation_bn": "পৃথিবী",
           "root": "ارض",
           "lemma": "أَرْض",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the earth"
         },
         {
           "id": 58,
@@ -45,7 +48,8 @@
           "translation_bn": "তার (ভীষণ) কম্পনে",
           "root": "زلزل",
           "lemma": "زِلْزَال",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "with its [final] earthquake,"
         },
         {
           "id": 59,
@@ -55,7 +59,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "When the earth is shaken with its [final] earthquake",
@@ -90,7 +95,8 @@
           "translation_bn": "এবং বের করবে",
           "root": "خرج",
           "lemma": "أَخْرَجَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and brings forth"
         },
         {
           "id": 1840,
@@ -100,7 +106,8 @@
           "translation_bn": "পৃথিবী",
           "root": "ارض",
           "lemma": "أَرْض",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the earth"
         },
         {
           "id": 1841,
@@ -110,7 +117,8 @@
           "translation_bn": "বোঝাগুলোকে তার",
           "root": "ثقل",
           "lemma": "ثَّقَلَان",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "its burdens,"
         },
         {
           "id": 1842,
@@ -120,7 +128,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "And the earth discharges its burdens",
@@ -155,7 +164,8 @@
           "translation_bn": "এবং বলবে",
           "root": "قول",
           "lemma": "قَالَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and says"
         },
         {
           "id": 2912,
@@ -165,7 +175,8 @@
           "translation_bn": "মানুষ",
           "root": "انس",
           "lemma": "إِنسَٰن",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "man,"
         },
         {
           "id": 2913,
@@ -175,7 +186,8 @@
           "translation_bn": "\"কি",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "\"What"
         },
         {
           "id": 2914,
@@ -185,7 +197,8 @@
           "translation_bn": "হয়েছে তার\"",
           "root": "—",
           "lemma": "لَهَا",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "is [wrong] with it?\" —"
         },
         {
           "id": 2915,
@@ -195,7 +208,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "And man says, \"What is [wrong] with it?\" -",
@@ -230,7 +244,8 @@
           "translation_bn": "সেদিন",
           "root": "—",
           "lemma": "يَوْمَئِذ\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "that Day,"
         },
         {
           "id": 4357,
@@ -240,7 +255,8 @@
           "translation_bn": "সে বর্ণনা করবে",
           "root": "حدث",
           "lemma": "تُحَدِّثُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "it will report"
         },
         {
           "id": 4358,
@@ -250,7 +266,8 @@
           "translation_bn": "তার বৃত্তান্ত",
           "root": "خبر",
           "lemma": "أَخْبَار",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "its news,"
         },
         {
           "id": 4359,
@@ -260,7 +277,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "That Day, it will report its news",
@@ -295,7 +313,8 @@
           "translation_bn": "কেননা",
           "root": "—",
           "lemma": "أَنّ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "because"
         },
         {
           "id": 5613,
@@ -305,7 +324,8 @@
           "translation_bn": "তোমার রব",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 5614,
@@ -315,7 +335,8 @@
           "translation_bn": "আদেশ করবেন (এইরূপ করার)",
           "root": "وحي",
           "lemma": "أَوْحَىٰ^",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "has commanded [inspired]"
         },
         {
           "id": 5615,
@@ -325,7 +346,8 @@
           "translation_bn": "তাকে",
           "root": "—",
           "lemma": "لَهَا",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "it."
         },
         {
           "id": 5616,
@@ -335,7 +357,8 @@
           "translation_bn": "(৫)",
           "root": "—",
           "lemma": "٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(5)"
         }
       ],
       "translation_en": "Because your Lord has commanded it.",
@@ -370,7 +393,8 @@
           "translation_bn": "সেদিন",
           "root": "—",
           "lemma": "يَوْمَئِذ\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "That Day,"
         },
         {
           "id": 6825,
@@ -380,7 +404,8 @@
           "translation_bn": "বের হবে",
           "root": "صدر",
           "lemma": "يَصْدُرُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will proceed"
         },
         {
           "id": 6826,
@@ -390,7 +415,8 @@
           "translation_bn": "মানুষ",
           "root": "نوس",
           "lemma": "نَّاس",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the people"
         },
         {
           "id": 6827,
@@ -400,7 +426,8 @@
           "translation_bn": "দলে দলে ভাগ হয়ে",
           "root": "شتت",
           "lemma": "أَشْتَات",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "in separated groups"
         },
         {
           "id": 6828,
@@ -410,7 +437,8 @@
           "translation_bn": "দেখানোর জন্য",
           "root": "راي",
           "lemma": "أَرَيْ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "to be shown"
         },
         {
           "id": 6829,
@@ -420,7 +448,8 @@
           "translation_bn": "তাদের কৃতকর্মকে",
           "root": "عمل",
           "lemma": "عَمَل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "their deeds."
         },
         {
           "id": 6830,
@@ -430,7 +459,8 @@
           "translation_bn": "(৬)",
           "root": "—",
           "lemma": "٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(6)"
         }
       ],
       "translation_en": "That Day, the people will depart separated [into categories] to be shown [the result of] their deeds.",
@@ -465,7 +495,8 @@
           "translation_bn": "অতঃপর যে",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So whoever"
         },
         {
           "id": 8355,
@@ -475,7 +506,8 @@
           "translation_bn": "করবে",
           "root": "عمل",
           "lemma": "عَمِلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "does"
         },
         {
           "id": 8356,
@@ -485,7 +517,8 @@
           "translation_bn": "পরিমাণ",
           "root": "ثقل",
           "lemma": "مِثْقَال",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "an atom's weight"
         },
         {
           "id": 8357,
@@ -495,7 +528,8 @@
           "translation_bn": "অণু",
           "root": "ذرر",
           "lemma": "ذَرَّة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of"
         },
         {
           "id": 8358,
@@ -505,7 +539,8 @@
           "translation_bn": "সৎকর্ম",
           "root": "خير",
           "lemma": "خَيْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "good"
         },
         {
           "id": 8359,
@@ -515,7 +550,8 @@
           "translation_bn": "সে তা দেখবে",
           "root": "راي",
           "lemma": "رَءَا",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will see it;"
         },
         {
           "id": 8360,
@@ -525,7 +561,8 @@
           "translation_bn": "(৭)",
           "root": "—",
           "lemma": "٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(7)"
         }
       ],
       "translation_en": "So whoever does an atom's weight of good will see it,",
@@ -560,7 +597,8 @@
           "translation_bn": "এবং যে",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and whoever"
         },
         {
           "id": 9504,
@@ -570,7 +608,8 @@
           "translation_bn": "করবে",
           "root": "عمل",
           "lemma": "عَمِلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "does"
         },
         {
           "id": 9505,
@@ -580,7 +619,8 @@
           "translation_bn": "পরিমাণ",
           "root": "ثقل",
           "lemma": "مِثْقَال",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "an atom's weight"
         },
         {
           "id": 9506,
@@ -590,7 +630,8 @@
           "translation_bn": "অণু",
           "root": "ذرر",
           "lemma": "ذَرَّة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of"
         },
         {
           "id": 9507,
@@ -600,7 +641,8 @@
           "translation_bn": "অসৎকর্ম",
           "root": "شرر",
           "lemma": "شَرّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "evil"
         },
         {
           "id": 9508,
@@ -610,7 +652,8 @@
           "translation_bn": "সে তা  দেখবে",
           "root": "راي",
           "lemma": "رَءَا",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will see it."
         },
         {
           "id": 9509,
@@ -620,7 +663,8 @@
           "translation_bn": "(৮)",
           "root": "—",
           "lemma": "٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(8)"
         }
       ],
       "translation_en": "And whoever does an atom's weight of evil will see it.",
