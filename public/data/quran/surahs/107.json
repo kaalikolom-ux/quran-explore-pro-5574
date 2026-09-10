@@ -15,7 +15,8 @@
           "translation_bn": "তুমি কি দেখেছ",
           "root": "راي",
           "lemma": "رَءَا",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "Have you seen"
         },
         {
           "id": 257,
@@ -25,27 +26,30 @@
           "translation_bn": "(তাকে) যে",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "the one who"
         },
         {
           "id": 258,
           "position": 3,
           "text_uthmani": "يُكَذِّبُ",
           "transliteration": "yukadhibu",
-          "translation_bn": "মিথ্যা অভিহিত করে",
+          "translation_bn": "মিথ্যা প্রতিপন্ন করে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "denies"
         },
         {
           "id": 259,
           "position": 4,
           "text_uthmani": "بِٱلدِّينِ",
           "transliteration": "bil-dīni",
-          "translation_bn": "বিচার দিনকে",
+          "translation_bn": "প্রতিদান/বিচার দিবসকে?",
           "root": "دين",
           "lemma": "دِين",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "the Judgment?"
         },
         {
           "id": 260,
@@ -55,7 +59,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "Have you seen the one who denies the Recompense?",
@@ -92,7 +97,8 @@
           "translation_bn": "সে তো সে-ই",
           "root": "—",
           "lemma": "ذَٰلِك",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "For that is"
         },
         {
           "id": 1008,
@@ -102,27 +108,30 @@
           "translation_bn": "যে",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "the one who"
         },
         {
           "id": 1009,
           "position": 3,
           "text_uthmani": "يَدُعُّ",
           "transliteration": "yaduʿʿu",
-          "translation_bn": "ধাক্কা দেয়",
+          "translation_bn": "ধাক্কা দিয়ে তাড়িয়ে দেয়",
           "root": "دعع",
           "lemma": "يَدُعُّ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "repulses/drives away"
         },
         {
           "id": 1010,
           "position": 4,
           "text_uthmani": "ٱلْيَتِيمَ",
           "transliteration": "l-yatīma",
-          "translation_bn": "ইয়াতিমকে",
+          "translation_bn": "এতিমকে,",
           "root": "يتم",
           "lemma": "يَتِيم",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the orphan,"
         },
         {
           "id": 1011,
@@ -132,7 +141,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "For that is the one who drives away the orphan",
@@ -169,7 +179,8 @@
           "translation_bn": "এবং না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and does not"
         },
         {
           "id": 2450,
@@ -179,7 +190,8 @@
           "translation_bn": "উৎসাহিত করে",
           "root": "حضض",
           "lemma": "يَحُضُّ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "encourage"
         },
         {
           "id": 2451,
@@ -189,7 +201,8 @@
           "translation_bn": "ব্যাপারে",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon"
         },
         {
           "id": 2452,
@@ -199,17 +212,19 @@
           "translation_bn": "খাদ্যদানের",
           "root": "طعم",
           "lemma": "طَعَام",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the feeding of"
         },
         {
           "id": 2453,
           "position": 5,
           "text_uthmani": "ٱلْمِسْكِينِ",
           "transliteration": "l-mis'kīni",
-          "translation_bn": "অভাবগ্রস্তকে",
+          "translation_bn": "অভাবগ্রস্তকে।",
           "root": "سكن",
           "lemma": "مِسْكِين",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the poor."
         },
         {
           "id": 2454,
@@ -219,7 +234,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "And does not encourage the feeding of the poor.",
@@ -256,17 +272,19 @@
           "translation_bn": "অতএব দুর্ভোগ",
           "root": "—",
           "lemma": "وَيْل",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So woe"
         },
         {
           "id": 3904,
           "position": 2,
           "text_uthmani": "لِّلْمُصَلِّينَ",
           "transliteration": "lil'muṣallīna",
-          "translation_bn": "(ঐসব) সালাত আদায়কারীদের জন্য",
+          "translation_bn": "(সেইসব) নামাজীদের জন্য,",
           "root": "صلو",
           "lemma": "مُصَلِّين",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "to those who pray,"
         },
         {
           "id": 3905,
@@ -276,7 +294,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "So woe to those who pray",
@@ -310,10 +329,11 @@
           "position": 1,
           "text_uthmani": "ٱلَّذِينَ",
           "transliteration": "alladhīna",
-          "translation_bn": "যাদের (বৈশিষ্ট্য হলো)",
+          "translation_bn": "যারা",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "[Those] who"
         },
         {
           "id": 5265,
@@ -323,7 +343,8 @@
           "translation_bn": "তারা",
           "root": "—",
           "lemma": "هُمْ",
-          "grammar_bn": "সর্বনাম (Pronoun)"
+          "grammar_bn": "সর্বনাম (Pronoun)",
+          "translation_en": "they"
         },
         {
           "id": 5266,
@@ -333,27 +354,30 @@
           "translation_bn": "সম্বন্ধে",
           "root": "—",
           "lemma": "عَن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of"
         },
         {
           "id": 5267,
           "position": 4,
           "text_uthmani": "صَلَاتِهِمْ",
           "transliteration": "ṣalātihim",
-          "translation_bn": "তাদের সালাত",
+          "translation_bn": "নিজেদের সালাত",
           "root": "صلو",
           "lemma": "صَلَوٰة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "their prayer"
         },
         {
           "id": 5268,
           "position": 5,
           "text_uthmani": "سَاهُونَ",
           "transliteration": "sāhūna",
-          "translation_bn": "উদাসীন",
+          "translation_bn": "উদাসীন,",
           "root": "سهو",
           "lemma": "سَاهُون",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "are heedless,"
         },
         {
           "id": 5269,
@@ -363,7 +387,8 @@
           "translation_bn": "(৫)",
           "root": "—",
           "lemma": "٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(5)"
         }
       ],
       "translation_en": "[But] who are heedless of their prayer -",
@@ -397,10 +422,11 @@
           "position": 1,
           "text_uthmani": "ٱلَّذِينَ",
           "transliteration": "alladhīna",
-          "translation_bn": "যাদের (বৈশিষ্ট্য হলো)",
+          "translation_bn": "যারা",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "Those who"
         },
         {
           "id": 6393,
@@ -410,17 +436,19 @@
           "translation_bn": "তারা",
           "root": "—",
           "lemma": "هُمْ",
-          "grammar_bn": "সর্বনাম (Pronoun)"
+          "grammar_bn": "সর্বনাম (Pronoun)",
+          "translation_en": "they"
         },
         {
           "id": 6394,
           "position": 3,
           "text_uthmani": "يُرَآءُونَ",
           "transliteration": "yurāūna",
-          "translation_bn": "লোকদেখানোর (কাজ করে)",
+          "translation_bn": "লোকদেখানো কাজ করে,",
           "root": "راي",
           "lemma": "يُرَا^ءُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "make display [show off],"
         },
         {
           "id": 6395,
@@ -430,7 +458,8 @@
           "translation_bn": "(৬)",
           "root": "—",
           "lemma": "٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(6)"
         }
       ],
       "translation_en": "Those who make show [of their deeds]",
@@ -464,20 +493,22 @@
           "position": 1,
           "text_uthmani": "وَيَمْنَعُونَ",
           "transliteration": "wayamnaʿūna",
-          "translation_bn": "এবং দেওয়া হতে বিরত থাকে",
+          "translation_bn": "এবং আটকে রাখে",
           "root": "منع",
           "lemma": "مَّنَعَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and withhold"
         },
         {
           "id": 7670,
           "position": 2,
           "text_uthmani": "ٱلْمَاعُونَ",
           "transliteration": "l-māʿūna",
-          "translation_bn": "সংসারের প্রয়োজনীয় ছোটখাটো জিনিসের",
+          "translation_bn": "প্রয়োজনীয় ছোটখাটো গৃহসামগ্রী।",
           "root": "معن",
           "lemma": "مَاعُون",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "[simple] assistance."
         },
         {
           "id": 7671,
@@ -487,7 +518,8 @@
           "translation_bn": "(৭)",
           "root": "—",
           "lemma": "٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(7)"
         }
       ],
       "translation_en": "And withhold [simple] assistance.",
