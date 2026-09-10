@@ -15,7 +15,8 @@
           "translation_bn": "শপথ ঊষার",
           "root": "فجر",
           "lemma": "فَجْر",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "By the dawn"
         },
         {
           "id": 730,
@@ -25,7 +26,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "By the dawn",
@@ -62,7 +64,8 @@
           "translation_bn": "শপথ রাতের",
           "root": "ليل",
           "lemma": "لَيْل",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and by the nights"
         },
         {
           "id": 1779,
@@ -72,7 +75,8 @@
           "translation_bn": "দশ",
           "root": "عشر",
           "lemma": "عَشْر",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "ten,"
         },
         {
           "id": 1780,
@@ -82,7 +86,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "And [by] ten nights",
@@ -119,7 +124,8 @@
           "translation_bn": "শপথ জোড়ের",
           "root": "شفع",
           "lemma": "شَّفْع",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and by the even"
         },
         {
           "id": 2409,
@@ -129,7 +135,8 @@
           "translation_bn": "ও বেজোড়ের",
           "root": "وتر",
           "lemma": "وَتْر",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and the odd,"
         },
         {
           "id": 2410,
@@ -139,7 +146,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "And [by] the even [number] and the odd",
@@ -176,7 +184,8 @@
           "translation_bn": "শপথ রাতের",
           "root": "ليل",
           "lemma": "لَيْل",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and by the night"
         },
         {
           "id": 3818,
@@ -186,7 +195,8 @@
           "translation_bn": "যখন",
           "root": "—",
           "lemma": "إِذَا\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "when"
         },
         {
           "id": 3819,
@@ -196,7 +206,8 @@
           "translation_bn": "তা যেতে থাকে",
           "root": "سري",
           "lemma": "يَسْرِ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "it passes,"
         },
         {
           "id": 3820,
@@ -206,7 +217,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "And [by] the night when it passes,",
@@ -243,7 +255,8 @@
           "translation_bn": "কি",
           "root": "—",
           "lemma": "هَل\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "Is [there]"
         },
         {
           "id": 5126,
@@ -253,7 +266,8 @@
           "translation_bn": "মধ্যে (আছে)",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in"
         },
         {
           "id": 5127,
@@ -263,7 +277,8 @@
           "translation_bn": "এর",
           "root": "—",
           "lemma": "ذَٰلِك",
-          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)"
+          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)",
+          "translation_en": "that"
         },
         {
           "id": 5128,
@@ -273,7 +288,8 @@
           "translation_bn": "কোনো শপথ (কোনো প্রমাণ)",
           "root": "قسم",
           "lemma": "قَسَم",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "an oath"
         },
         {
           "id": 5129,
@@ -283,7 +299,8 @@
           "translation_bn": "সম্পন্ন ব্যক্তির জন্য",
           "root": "—",
           "lemma": "ذُو",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for possessor of"
         },
         {
           "id": 5130,
@@ -293,7 +310,8 @@
           "translation_bn": "বোধশক্তি",
           "root": "حجر",
           "lemma": "حِجْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "sense [understanding]?"
         },
         {
           "id": 5131,
@@ -303,7 +321,8 @@
           "translation_bn": "(৫)",
           "root": "—",
           "lemma": "٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(5)"
         }
       ],
       "translation_en": "Is there [not] in [all] that an oath [sufficient] for one of perception?",
@@ -340,7 +359,8 @@
           "translation_bn": "নি কি",
           "root": "—",
           "lemma": "لَم\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "Have not"
         },
         {
           "id": 6347,
@@ -350,7 +370,8 @@
           "translation_bn": "তুমি দেখ",
           "root": "راي",
           "lemma": "رَءَا",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you seen"
         },
         {
           "id": 6348,
@@ -360,7 +381,8 @@
           "translation_bn": "কেমন",
           "root": "كيف\r",
           "lemma": "كَيْف",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "how"
         },
         {
           "id": 6349,
@@ -370,7 +392,8 @@
           "translation_bn": "করেছেন",
           "root": "فعل",
           "lemma": "فَعَلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "dealt"
         },
         {
           "id": 6350,
@@ -380,7 +403,8 @@
           "translation_bn": "তোমার রব",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 6351,
@@ -390,7 +414,8 @@
           "translation_bn": "আ'দ বংশের সাথে",
           "root": "عود",
           "lemma": "عَاد2",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "with 'Aad —"
         },
         {
           "id": 6352,
@@ -400,7 +425,8 @@
           "translation_bn": "(৬)",
           "root": "—",
           "lemma": "٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(6)"
         }
       ],
       "translation_en": "Have you not considered how your Lord dealt with 'Aad -",
@@ -437,7 +463,8 @@
           "translation_bn": "ইরাম গোত্রের (প্রতি)",
           "root": "—",
           "lemma": "إِرَم",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Iram —"
         },
         {
           "id": 7766,
@@ -447,7 +474,8 @@
           "translation_bn": "অধিকারী (ছিল)",
           "root": "—",
           "lemma": "ذُو",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "possessors of"
         },
         {
           "id": 7767,
@@ -457,7 +485,8 @@
           "translation_bn": "সুউচ্চ প্রাসাদের",
           "root": "عمد",
           "lemma": "عِمَاد",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "lofty pillars,"
         },
         {
           "id": 7768,
@@ -467,7 +496,8 @@
           "translation_bn": "(৭)",
           "root": "—",
           "lemma": "٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(7)"
         }
       ],
       "translation_en": "[With] Iram - who had lofty pillars,",
@@ -504,7 +534,8 @@
           "translation_bn": "যা (এমন ছিল যে)",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "the like of which"
         },
         {
           "id": 8856,
@@ -514,7 +545,8 @@
           "translation_bn": "নি",
           "root": "—",
           "lemma": "لَم\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "not"
         },
         {
           "id": 8857,
@@ -524,7 +556,8 @@
           "translation_bn": "নির্মিত হয়",
           "root": "خلق",
           "lemma": "خَلَقَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "was created"
         },
         {
           "id": 8858,
@@ -534,7 +567,8 @@
           "translation_bn": "তার সমতুল্য (কোন জাতি)",
           "root": "مثل",
           "lemma": "مِثْل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "like them"
         },
         {
           "id": 8859,
@@ -544,7 +578,8 @@
           "translation_bn": "হতে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in"
         },
         {
           "id": 8860,
@@ -554,7 +589,8 @@
           "translation_bn": "দেশ সমূহে",
           "root": "بلد",
           "lemma": "بَلَد",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the lands;"
         },
         {
           "id": 8861,
@@ -564,7 +600,8 @@
           "translation_bn": "(৮)",
           "root": "—",
           "lemma": "٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(8)"
         }
       ],
       "translation_en": "The likes of whom had never been created in the land?",
@@ -601,7 +638,8 @@
           "translation_bn": "এবং (কেমন করেছেন সামূদদের সাথে)",
           "root": "—",
           "lemma": "ثَمُود",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and [with] Thamud,"
         },
         {
           "id": 10278,
@@ -611,7 +649,8 @@
           "translation_bn": "যারা",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "who"
         },
         {
           "id": 10279,
@@ -621,7 +660,8 @@
           "translation_bn": "কেটেছিল",
           "root": "جوب",
           "lemma": "جَابُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "carved out"
         },
         {
           "id": 10280,
@@ -631,7 +671,8 @@
           "translation_bn": "পাথর (ভূমি সমূহ)",
           "root": "صخر",
           "lemma": "صَّخْر",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the rocks"
         },
         {
           "id": 10281,
@@ -641,7 +682,8 @@
           "translation_bn": "উপত্যকার",
           "root": "ودي",
           "lemma": "وَاد",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in the valley;"
         },
         {
           "id": 10282,
@@ -651,7 +693,8 @@
           "translation_bn": "(৯)",
           "root": "—",
           "lemma": "٩",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(9)"
         }
       ],
       "translation_en": "And [with] Thamud, who carved out the rocks in the valley?",
@@ -688,7 +731,8 @@
           "translation_bn": "এবং (কেমন করেছেন) ফিরআউনের সাথে",
           "root": "—",
           "lemma": "فِرْعَوْن",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and [with] Pharaoh,"
         },
         {
           "id": 11494,
@@ -698,7 +742,8 @@
           "translation_bn": "(যে ছিল) অধিপতি",
           "root": "—",
           "lemma": "ذُو",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "owner of"
         },
         {
           "id": 11495,
@@ -708,7 +753,8 @@
           "translation_bn": "কীলকসমূহের (সৈন্য শিবিরের)",
           "root": "وتد",
           "lemma": "أَوْتَاد",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the stakes [tent pegs / armies] —"
         },
         {
           "id": 11496,
@@ -718,7 +764,8 @@
           "translation_bn": "(১০)",
           "root": "—",
           "lemma": "١٠",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(10)"
         }
       ],
       "translation_en": "And [with] Pharaoh, owner of the stakes? -",
@@ -755,7 +802,8 @@
           "translation_bn": "যারা",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "who"
         },
         {
           "id": 12831,
@@ -765,7 +813,8 @@
           "translation_bn": "সীমালঙ্ঘন করেছিলো",
           "root": "طغي",
           "lemma": "طَغَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "transgressed"
         },
         {
           "id": 12832,
@@ -775,7 +824,8 @@
           "translation_bn": "মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "throughout"
         },
         {
           "id": 12833,
@@ -785,7 +835,8 @@
           "translation_bn": "(বিভিন্ন) দেশে",
           "root": "بلد",
           "lemma": "بَلَد",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the lands,"
         },
         {
           "id": 12834,
@@ -795,7 +846,8 @@
           "translation_bn": "(১১)",
           "root": "—",
           "lemma": "١١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(11)"
         }
       ],
       "translation_en": "[All of] whom oppressed within the lands",
@@ -832,7 +884,8 @@
           "translation_bn": "আর বৃদ্ধি করেছিল",
           "root": "كثر",
           "lemma": "أَكْثَرُ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and increased"
         },
         {
           "id": 14075,
@@ -842,7 +895,8 @@
           "translation_bn": "তার মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "therein"
         },
         {
           "id": 14076,
@@ -852,7 +906,8 @@
           "translation_bn": "বিপর্যয়/ অশান্তি",
           "root": "فسد",
           "lemma": "فَسَاد",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "corruption."
         },
         {
           "id": 14077,
@@ -862,7 +917,8 @@
           "translation_bn": "(১২)",
           "root": "—",
           "lemma": "١٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(12)"
         }
       ],
       "translation_en": "And increased therein the corruption.",
@@ -899,7 +955,8 @@
           "translation_bn": "তারপর আঘাত করলেন",
           "root": "صبب",
           "lemma": "صَبَّ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "So poured"
         },
         {
           "id": 15088,
@@ -909,7 +966,8 @@
           "translation_bn": "তাদের উপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon them"
         },
         {
           "id": 15089,
@@ -919,7 +977,8 @@
           "translation_bn": "তোমার রব",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 15090,
@@ -929,7 +988,8 @@
           "translation_bn": "চাবুকের",
           "root": "سوط",
           "lemma": "سَوْط",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a scourge"
         },
         {
           "id": 15091,
@@ -939,7 +999,8 @@
           "translation_bn": "শাস্তির",
           "root": "عذب",
           "lemma": "عَذَاب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of punishment."
         },
         {
           "id": 15092,
@@ -949,7 +1010,8 @@
           "translation_bn": "(১৩)",
           "root": "—",
           "lemma": "١٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(13)"
         }
       ],
       "translation_en": "So your Lord poured upon them a scourge of punishment.",
@@ -986,7 +1048,8 @@
           "translation_bn": "নিশ্চয়ই",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "Indeed,"
         },
         {
           "id": 16268,
@@ -996,7 +1059,8 @@
           "translation_bn": "তোমার রব",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 16269,
@@ -1006,7 +1070,8 @@
           "translation_bn": "অবশ্যই (ধরবেন) ঘাঁটিতে",
           "root": "رصد",
           "lemma": "مِرْصَاد",
-          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)"
+          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)",
+          "translation_en": "is ever in ambush [watchful]."
         },
         {
           "id": 16270,
@@ -1016,7 +1081,8 @@
           "translation_bn": "(১৪)",
           "root": "—",
           "lemma": "١٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(14)"
         }
       ],
       "translation_en": "Indeed, your Lord is in observation.",
