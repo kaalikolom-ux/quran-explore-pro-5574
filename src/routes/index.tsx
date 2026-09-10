@@ -193,44 +193,33 @@ function HomePage() {
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-16 sm:pt-24 md:pt-28 flex flex-col items-center text-center sm:items-start sm:text-left">
-          {/* 3D Hero Manifesto Section (ডেস্কটপ ও মোবাইল রেসপনসিভ) */}
-          <div className="hero-3d-card w-full max-w-2xl p-4 sm:p-5 mb-6 text-center sm:text-left">
+          {/* এক জায়গায় কম্প্যাক্ট 3D স্টাইল (ইউজারের স্ক্রিনশট রেফারেন্স অনুযায়ী) */}
+          <div className="hero-3d-compact-card w-full max-w-2xl p-4 sm:p-5 mb-6 text-center">
             {/* লাইন ১: কুরআনকে কুরআনের ভাষায় */}
-            <div className="flex items-center justify-center sm:justify-start gap-2 mb-2.5">
-              <Sparkles className="size-4 sm:size-5 text-emerald-400 shrink-0 drop-shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-              <h2 className="hero-3d-text-title text-base sm:text-lg md:text-xl font-serif">
-                {lang === "bn" ? "কুরআনকে কুরআনের ভাষায়" : "The Qur’an in the Language of the Qur’an"}
-              </h2>
+            <div className="flex items-center justify-center gap-2 mb-2 font-bold text-sm sm:text-base text-emerald-400 tracking-wide drop-shadow-[0_0_12px_rgba(52,211,153,0.5)] font-serif">
+              <Sparkles className="size-4 animate-pulse shrink-0 text-emerald-400" />
+              <span>{lang === "bn" ? "কুরআনকে কুরআনের ভাষায়" : "The Qur’an in the Language of the Qur’an"}</span>
+              <Sparkles className="size-4 animate-pulse shrink-0 text-cyan-400" />
             </div>
 
             {/* লাইন ২: শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • বৈজ্ঞানিক অনুবাদ */}
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1.5 mb-2.5 text-xs sm:text-sm font-medium">
-              {(lang === "bn"
-                ? ["শব্দমূল", "ব্যাকরণ", "শাব্দিক অর্থ", "ভাবানুবাদ", "বৈজ্ঞানিক অনুবাদ"]
-                : ["Roots", "Grammar", "Literal Meaning", "Interpretive Meaning", "Scientific Translation"]
-              ).map((dim, idx, arr) => (
-                <span key={dim} className="inline-flex items-center gap-2">
-                  <span className="hero-3d-chip px-2.5 py-0.5 text-[11px] sm:text-xs font-semibold cursor-default">
-                    {dim}
-                  </span>
-                  {idx < arr.length - 1 && (
-                    <span className="text-emerald-400 font-bold select-none text-xs">•</span>
-                  )}
-                </span>
-              ))}
-            </div>
+            <p className="text-xs sm:text-sm font-medium text-emerald-200/90 leading-relaxed mb-2">
+              {lang === "bn"
+                ? "শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • বৈজ্ঞানিক অনুবাদ"
+                : "Roots • Grammar • Literal Meaning • Interpretive Meaning • Scientific Translation"}
+            </p>
 
             {/* লাইন ৩: “তারা কি কুরআন নিয়ে চিন্তা করে না? এতে কোনো বৈপরীত্য থাকত না।” — ৪:৮২ */}
-            <blockquote className="hero-3d-quote text-xs sm:text-sm font-serif italic mb-2.5 leading-relaxed">
+            <p className="text-xs sm:text-sm font-serif italic text-amber-200/95 leading-relaxed mb-2.5">
               {lang === "bn"
                 ? "“তারা কি কুরআন নিয়ে চিন্তা করে না? এতে কোনো বৈপরীত্য থাকত না।” — ৪:৮২"
                 : "“Do they not reflect upon the Qur’an? Had it been from other than Allah, they would have found in it much inconsistency.” — 4:82"}
-            </blockquote>
+            </p>
 
             {/* লাইন ৪: অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড। */}
-            <div className="pt-2 border-t border-white/15 flex items-center justify-center sm:justify-start gap-2">
+            <div className="pt-2 border-t border-emerald-500/25 flex items-center justify-center gap-2">
               <span className="size-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)] shrink-0" />
-              <p className="hero-3d-motto text-xs sm:text-sm tracking-wide">
+              <p className="text-xs sm:text-sm font-semibold text-white/95 tracking-wide">
                 {lang === "bn"
                   ? "অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড।"
                   : "Translation is our endeavor; the Qur’an is our standard."}
