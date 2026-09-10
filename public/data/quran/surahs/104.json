@@ -15,37 +15,41 @@
           "translation_bn": "দুর্ভোগ",
           "root": "—",
           "lemma": "وَيْل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Woe"
         },
         {
           "id": 109,
           "position": 2,
           "text_uthmani": "لِّكُلِّ",
           "transliteration": "likulli",
-          "translation_bn": "প্রত্যেকের",
+          "translation_bn": "প্রত্যেক",
           "root": "كلل",
           "lemma": "كُلّ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "to every"
         },
         {
           "id": 110,
           "position": 3,
           "text_uthmani": "هُمَزَةٍۢ",
           "transliteration": "humazatin",
-          "translation_bn": "সামনে নিন্দাকারীর",
+          "translation_bn": "সামনে নিন্দাকারীর,",
           "root": "همز",
           "lemma": "هُمَزَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "scorner,"
         },
         {
           "id": 111,
           "position": 4,
           "text_uthmani": "لُّمَزَةٍ",
           "transliteration": "lumazatin",
-          "translation_bn": "পিছনে দোষ প্রচারকারীর",
+          "translation_bn": "পিছনে দোষ প্রচারকারীর,",
           "root": "لمز",
           "lemma": "لُّمَزَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "backbiter,"
         },
         {
           "id": 112,
@@ -55,7 +59,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "Woe to every scorner and mocker",
@@ -91,37 +96,41 @@
           "translation_bn": "যে",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "Who"
         },
         {
           "id": 1032,
           "position": 2,
           "text_uthmani": "جَمَعَ",
           "transliteration": "jamaʿa",
-          "translation_bn": "জমা করেছে",
+          "translation_bn": "পুঞ্জীভূত করেছে",
           "root": "جمع",
           "lemma": "جَمَعَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "collects"
         },
         {
           "id": 1033,
           "position": 3,
           "text_uthmani": "مَالًۭا",
           "transliteration": "mālan",
-          "translation_bn": "অর্থ",
+          "translation_bn": "ধন-সম্পদ",
           "root": "مول",
           "lemma": "مَال",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "wealth"
         },
         {
           "id": 1034,
           "position": 4,
           "text_uthmani": "وَعَدَّدَهُۥ",
           "transliteration": "waʿaddadahu",
-          "translation_bn": "এবং তা বারবার গণনা করে রেখেছে",
+          "translation_bn": "এবং তা বারবার গণনা করে রেখেছে,",
           "root": "عدد",
           "lemma": "عَدَّدَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and counts it,"
         },
         {
           "id": 1035,
@@ -131,7 +140,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "Who collects wealth and [continuously] counts it.",
@@ -164,10 +174,11 @@
           "position": 1,
           "text_uthmani": "يَحْسَبُ",
           "transliteration": "yaḥsabu",
-          "translation_bn": "সে ধারণা করে",
+          "translation_bn": "সে মনে করে",
           "root": "حسب",
           "lemma": "حَسِبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "He thinks"
         },
         {
           "id": 2235,
@@ -177,27 +188,30 @@
           "translation_bn": "যে",
           "root": "—",
           "lemma": "أَنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "that"
         },
         {
           "id": 2236,
           "position": 3,
           "text_uthmani": "مَالَهُۥٓ",
           "transliteration": "mālahu",
-          "translation_bn": "তার অর্থ",
+          "translation_bn": "তার ধন-সম্পদ",
           "root": "مول",
           "lemma": "مَال",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "his wealth"
         },
         {
           "id": 2237,
           "position": 4,
           "text_uthmani": "أَخْلَدَهُۥ",
           "transliteration": "akhladahu",
-          "translation_bn": "তাকে অমর করবে",
+          "translation_bn": "তাকে চিরজীবী করে রাখবে।",
           "root": "خلد",
           "lemma": "أَخْلَدَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will make him immortal."
         },
         {
           "id": 2238,
@@ -207,7 +221,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "He thinks that his wealth will make him immortal.",
@@ -240,20 +255,22 @@
           "position": 1,
           "text_uthmani": "كَلَّا ۖ",
           "transliteration": "kallā",
-          "translation_bn": "কখনও না",
+          "translation_bn": "কখনোই নয়!",
           "root": "—",
           "lemma": "كَلَّا\r",
-          "grammar_bn": "অনিচ্ছা পদ (Aversion)"
+          "grammar_bn": "অনিচ্ছা পদ (Aversion)",
+          "translation_en": "No!"
         },
         {
           "id": 3601,
           "position": 2,
           "text_uthmani": "لَيُنۢبَذَنَّ",
           "transliteration": "layunbadhanna",
-          "translation_bn": "সে নিক্ষিপ্ত হবে অবশ্যই",
+          "translation_bn": "অবশ্যই সে নিক্ষিপ্ত হবে",
           "root": "نبذ",
           "lemma": "نَبَذَ",
-          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)"
+          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)",
+          "translation_en": "He will surely be thrown"
         },
         {
           "id": 3602,
@@ -263,17 +280,19 @@
           "translation_bn": "মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "into"
         },
         {
           "id": 3603,
           "position": 4,
           "text_uthmani": "ٱلْحُطَمَةِ",
           "transliteration": "l-ḥuṭamati",
-          "translation_bn": "বিচূর্ণকারী স্থানের",
+          "translation_bn": "হুতামাহ্-র (বিচূর্ণকারী দোযখের)।",
           "root": "حطم",
           "lemma": "حُطَمَة",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the Crusher [Hutamah]."
         },
         {
           "id": 3604,
@@ -283,7 +302,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "No! He will surely be thrown into the Crusher.",
@@ -316,10 +336,11 @@
           "position": 1,
           "text_uthmani": "وَمَآ",
           "transliteration": "wamā",
-          "translation_bn": "এবং কি",
+          "translation_bn": "এবং কিসে",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And what"
         },
         {
           "id": 4914,
@@ -329,27 +350,30 @@
           "translation_bn": "তোমাকে জানাবে",
           "root": "دري",
           "lemma": "أَدْرَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "can make you know"
         },
         {
           "id": 4915,
           "position": 3,
           "text_uthmani": "مَا",
           "transliteration": "mā",
-          "translation_bn": "কি",
+          "translation_bn": "কি সেই",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "what is"
         },
         {
           "id": 4916,
           "position": 4,
           "text_uthmani": "ٱلْحُطَمَةُ",
           "transliteration": "l-ḥuṭamatu",
-          "translation_bn": "বিচূর্ণকারী স্থান",
+          "translation_bn": "হুতামাহ্ (বিচূর্ণকারী আগুন)?",
           "root": "حطم",
           "lemma": "حُطَمَة",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the Crusher?"
         },
         {
           "id": 4917,
@@ -359,7 +383,8 @@
           "translation_bn": "(৫)",
           "root": "—",
           "lemma": "٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(5)"
         }
       ],
       "translation_en": "And what can make you know what is the Crusher?",
@@ -392,30 +417,33 @@
           "position": 1,
           "text_uthmani": "نَارُ",
           "transliteration": "nāru",
-          "translation_bn": "আগুন",
+          "translation_bn": "(তা হলো) আগুন",
           "root": "نور",
           "lemma": "نَار",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "[It is] the Fire"
         },
         {
           "id": 6149,
           "position": 2,
           "text_uthmani": "ٱللَّهِ",
           "transliteration": "l-lahi",
-          "translation_bn": "আল্লাহর",
+          "translation_bn": "আল্লাহর,",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "of Allah,"
         },
         {
           "id": 6150,
           "position": 3,
           "text_uthmani": "ٱلْمُوقَدَةُ",
           "transliteration": "l-mūqadatu",
-          "translation_bn": "প্রজ্জ্বলিত",
+          "translation_bn": "প্রজ্জ্বলিত,",
           "root": "وقد",
           "lemma": "مُوقَدَة",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "[eternally] fueled,"
         },
         {
           "id": 6151,
@@ -425,7 +453,8 @@
           "translation_bn": "(৬)",
           "root": "—",
           "lemma": "٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(6)"
         }
       ],
       "translation_en": "It is the fire of Allah, [eternally] fueled,",
@@ -461,17 +490,19 @@
           "translation_bn": "যা",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "Which"
         },
         {
           "id": 7379,
           "position": 2,
           "text_uthmani": "تَطَّلِعُ",
           "transliteration": "taṭṭaliʿu",
-          "translation_bn": "পৌঁছে যাবে",
+          "translation_bn": "পৌঁছে গ্রাস করবে",
           "root": "طلع",
           "lemma": "طَّلَعَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "mounts up"
         },
         {
           "id": 7380,
@@ -481,17 +512,19 @@
           "translation_bn": "উপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "over"
         },
         {
           "id": 7381,
           "position": 4,
           "text_uthmani": "ٱلْأَفْـِٔدَةِ",
           "transliteration": "l-afidati",
-          "translation_bn": "অন্তরসমূহের",
+          "translation_bn": "অন্তরসমূহের।",
           "root": "فاد",
           "lemma": "فُؤَاد",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the hearts."
         },
         {
           "id": 7382,
@@ -501,7 +534,8 @@
           "translation_bn": "(৭)",
           "root": "—",
           "lemma": "٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(7)"
         }
       ],
       "translation_en": "Which mounts directed at the hearts.",
@@ -537,7 +571,8 @@
           "translation_bn": "নিশ্চয়ই তা",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "Indeed, it"
         },
         {
           "id": 8483,
@@ -547,17 +582,19 @@
           "translation_bn": "তাদের উপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon them"
         },
         {
           "id": 8484,
           "position": 3,
           "text_uthmani": "مُّؤْصَدَةٌۭ",
           "transliteration": "mu'ṣadatun",
-          "translation_bn": "অবরুদ্ধ করে দেয়া হবে",
+          "translation_bn": "রুদ্ধ করে দেওয়া হবে,",
           "root": "وصد",
           "lemma": "مُّؤْصَدَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "will be closed over,"
         },
         {
           "id": 8485,
@@ -567,7 +604,8 @@
           "translation_bn": "(৮)",
           "root": "—",
           "lemma": "٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(8)"
         }
       ],
       "translation_en": "Indeed, Hellfire will be closed down upon them",
@@ -603,7 +641,8 @@
           "translation_bn": "মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "In"
         },
         {
           "id": 10160,
@@ -613,17 +652,19 @@
           "translation_bn": "স্তম্ভসমূহের",
           "root": "عمد",
           "lemma": "عَمَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "columns"
         },
         {
           "id": 10161,
           "position": 3,
           "text_uthmani": "مُّمَدَّدَةٍۭ",
           "transliteration": "mumaddadatin",
-          "translation_bn": "দীর্ঘায়িত",
+          "translation_bn": "সুদীর্ঘ।",
           "root": "مدد",
           "lemma": "مُّمَدَّدَة",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "extended."
         },
         {
           "id": 10162,
@@ -633,7 +674,8 @@
           "translation_bn": "(৯)",
           "root": "—",
           "lemma": "٩",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(9)"
         }
       ],
       "translation_en": "In extended columns.",
