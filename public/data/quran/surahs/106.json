@@ -12,20 +12,22 @@
           "position": 1,
           "text_uthmani": "لِإِيلَـٰفِ",
           "transliteration": "liīlāfi",
-          "translation_bn": "যেহেতু আসক্তি আছে",
+          "translation_bn": "আসক্তির কারণে",
           "root": "الف",
           "lemma": "إِلَٰف",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "For the familiarity/security"
         },
         {
           "id": 267,
           "position": 2,
           "text_uthmani": "قُرَيْشٍ",
           "transliteration": "qurayshin",
-          "translation_bn": "কুরাইশদের",
+          "translation_bn": "কুরাইশদের —",
           "root": "—",
           "lemma": "قُرَيْش",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "of Quraysh —"
         },
         {
           "id": 268,
@@ -35,7 +37,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "For the accustomed security of the Quraysh -",
@@ -69,40 +72,44 @@
           "position": 1,
           "text_uthmani": "إِۦلَـٰفِهِمْ",
           "transliteration": "īlāfihim",
-          "translation_bn": "আসক্তি আছে",
+          "translation_bn": "তাদের আসক্তির দরুন",
           "root": "الف",
           "lemma": "إِلَٰف",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Their familiarity with"
         },
         {
           "id": 962,
           "position": 2,
           "text_uthmani": "رِحْلَةَ",
           "transliteration": "riḥ'lata",
-          "translation_bn": "ভ্রমণে",
+          "translation_bn": "সফরে",
           "root": "رحل",
           "lemma": "رِحْلَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the journey"
         },
         {
           "id": 963,
           "position": 3,
           "text_uthmani": "ٱلشِّتَآءِ",
           "transliteration": "l-shitāi",
-          "translation_bn": "শীতের",
+          "translation_bn": "শীতকালে",
           "root": "شتو",
           "lemma": "شِّتَا^ء",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "of winter"
         },
         {
           "id": 964,
           "position": 4,
           "text_uthmani": "وَٱلصَّيْفِ",
           "transliteration": "wal-ṣayfi",
-          "translation_bn": "ও গ্রীষ্মের",
+          "translation_bn": "ও গ্রীষ্মকালে —",
           "root": "صيف",
           "lemma": "صَّيْف",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and summer —"
         },
         {
           "id": 965,
@@ -112,7 +119,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "Their accustomed security [in] the caravan of winter and summer -",
@@ -146,10 +154,11 @@
           "position": 1,
           "text_uthmani": "فَلْيَعْبُدُوا۟",
           "transliteration": "falyaʿbudū",
-          "translation_bn": "অতএব তারা ইবাদত করুক",
+          "translation_bn": "অতএব তারা যেন ইবাদত করে",
           "root": "عبد",
           "lemma": "عَبَدَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "So let them worship"
         },
         {
           "id": 2412,
@@ -159,7 +168,8 @@
           "translation_bn": "রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the Lord"
         },
         {
           "id": 2413,
@@ -169,17 +179,19 @@
           "translation_bn": "এই",
           "root": "—",
           "lemma": "هَٰذَا",
-          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)"
+          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)",
+          "translation_en": "of this"
         },
         {
           "id": 2414,
           "position": 4,
           "text_uthmani": "ٱلْبَيْتِ",
           "transliteration": "l-bayti",
-          "translation_bn": "ঘরের",
+          "translation_bn": "গৃহের (কা'বার), ",
           "root": "بيت",
           "lemma": "بَيْت",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "House [the Ka'bah],"
         },
         {
           "id": 2415,
@@ -189,7 +201,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "Let them worship the Lord of this House,",
@@ -226,27 +239,30 @@
           "translation_bn": "যিনি",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "Who"
         },
         {
           "id": 3907,
           "position": 2,
           "text_uthmani": "أَطْعَمَهُم",
           "transliteration": "aṭʿamahum",
-          "translation_bn": "তাদেরকে খাবার দিয়েছেন",
+          "translation_bn": "তাদের আহার দিয়েছেন",
           "root": "طعم",
           "lemma": "أَطْعَمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "fed them"
         },
         {
           "id": 3908,
           "position": 3,
           "text_uthmani": "مِّن",
           "transliteration": "min",
-          "translation_bn": "হতে",
+          "translation_bn": "থেকে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "against"
         },
         {
           "id": 3909,
@@ -256,17 +272,19 @@
           "translation_bn": "ক্ষুধা",
           "root": "جوع",
           "lemma": "جُوع",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "hunger"
         },
         {
           "id": 3910,
           "position": 5,
           "text_uthmani": "وَءَامَنَهُم",
           "transliteration": "waāmanahum",
-          "translation_bn": "এবং তাদের নিরাপত্তা দিয়েছেন",
+          "translation_bn": "এবং তাদের নিরাপদ করেছেন",
           "root": "امن",
           "lemma": "ءَامَنَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and gave them security"
         },
         {
           "id": 3911,
@@ -276,17 +294,19 @@
           "translation_bn": "হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 3912,
           "position": 7,
           "text_uthmani": "خَوْفٍۭ",
           "transliteration": "khawfin",
-          "translation_bn": "ভয়",
+          "translation_bn": "ভয়ভীতি।",
           "root": "خوف",
           "lemma": "خَوْف",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "fear."
         },
         {
           "id": 3913,
@@ -296,7 +316,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "Who has fed them, [saving them] from hunger and made them safe, [saving them] from fear.",
