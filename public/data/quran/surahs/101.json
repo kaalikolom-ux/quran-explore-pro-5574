@@ -15,7 +15,8 @@
           "translation_bn": "মহাপ্রলয়",
           "root": "قرع",
           "lemma": "قَارِعَة",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "The Striking Calamity —"
         },
         {
           "id": 273,
@@ -25,7 +26,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "The Striking Calamity -",
@@ -62,17 +64,19 @@
           "translation_bn": "কি সেই",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "What is"
         },
         {
           "id": 978,
           "position": 2,
           "text_uthmani": "ٱلْقَارِعَةُ",
           "transliteration": "l-qāriʿatu",
-          "translation_bn": "মহাপ্রলয়",
+          "translation_bn": "মহাপ্রলয়?",
           "root": "قرع",
           "lemma": "قَارِعَة",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the Striking Calamity?"
         },
         {
           "id": 979,
@@ -82,7 +86,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "What is the Striking Calamity?",
@@ -119,7 +124,8 @@
           "translation_bn": "এবং কিসে",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And what"
         },
         {
           "id": 2068,
@@ -129,27 +135,30 @@
           "translation_bn": "তোমাকে জানাবে",
           "root": "دري",
           "lemma": "أَدْرَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "can make you know"
         },
         {
           "id": 2069,
           "position": 3,
           "text_uthmani": "مَا",
           "transliteration": "mā",
-          "translation_bn": "মহাপ্রলয়",
+          "translation_bn": "কি সেই",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "what is"
         },
         {
           "id": 2070,
           "position": 4,
           "text_uthmani": "ٱلْقَارِعَةُ",
           "transliteration": "l-qāriʿatu",
-          "translation_bn": "ভয়াবহ দুর্ঘটনা",
+          "translation_bn": "মহাপ্রলয়?",
           "root": "قرع",
           "lemma": "قَارِعَة",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the Striking Calamity?"
         },
         {
           "id": 2071,
@@ -159,7 +168,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "And what can make you know what is the Striking Calamity?",
@@ -196,7 +206,8 @@
           "translation_bn": "সেদিন",
           "root": "يوم",
           "lemma": "يَوْم",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "It is the Day"
         },
         {
           "id": 3358,
@@ -206,7 +217,8 @@
           "translation_bn": "হবে",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will be"
         },
         {
           "id": 3359,
@@ -216,7 +228,8 @@
           "translation_bn": "মানুষ",
           "root": "نوس",
           "lemma": "نَّاس",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the people"
         },
         {
           "id": 3360,
@@ -226,17 +239,19 @@
           "translation_bn": "পতঙ্গের মতো",
           "root": "فرش",
           "lemma": "فَرَاش",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "like moths"
         },
         {
           "id": 3361,
           "position": 5,
           "text_uthmani": "ٱلْمَبْثُوثِ",
           "transliteration": "l-mabthūthi",
-          "translation_bn": "বিক্ষিপ্ত",
+          "translation_bn": "বিক্ষিপ্ত,",
           "root": "بثث",
           "lemma": "مَبْثُوث",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "dispersed,"
         },
         {
           "id": 3362,
@@ -246,7 +261,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "It is the Day when people will be like moths, dispersed,",
@@ -283,7 +299,8 @@
           "translation_bn": "এবং হবে",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and will be"
         },
         {
           "id": 4792,
@@ -293,7 +310,8 @@
           "translation_bn": "পাহাড়সমূহ",
           "root": "جبل",
           "lemma": "جَبَل",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the mountains"
         },
         {
           "id": 4793,
@@ -303,17 +321,19 @@
           "translation_bn": "রঙিন পশমের মতো",
           "root": "عهن",
           "lemma": "عِهْن",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "like wool,"
         },
         {
           "id": 4794,
           "position": 4,
           "text_uthmani": "ٱلْمَنفُوشِ",
           "transliteration": "l-manfūshi",
-          "translation_bn": "ধুনিত",
+          "translation_bn": "ধুনিত।",
           "root": "نفش",
           "lemma": "مَنفُوش",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "carded."
         },
         {
           "id": 4795,
@@ -323,7 +343,8 @@
           "translation_bn": "(৫)",
           "root": "—",
           "lemma": "٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(5)"
         }
       ],
       "translation_en": "And the mountains will be like wool, fluffed up.",
@@ -357,20 +378,22 @@
           "position": 1,
           "text_uthmani": "فَأَمَّا",
           "transliteration": "fa-ammā",
-          "translation_bn": "অতঃপর তার (ব্যাপার)",
+          "translation_bn": "অতঃপর যার",
           "root": "—",
           "lemma": "أَمَّا\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "Then as for"
         },
         {
           "id": 6038,
           "position": 2,
           "text_uthmani": "مَن",
           "transliteration": "man",
-          "translation_bn": "যার",
+          "translation_bn": "পাল্লা",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "শর্তবাচক (Conditional)"
+          "grammar_bn": "শর্তবাচক (Conditional)",
+          "translation_en": "him whose"
         },
         {
           "id": 6039,
@@ -380,17 +403,19 @@
           "translation_bn": "ভারী হবে",
           "root": "ثقل",
           "lemma": "ثَقُلَتْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "are heavy"
         },
         {
           "id": 6040,
           "position": 4,
           "text_uthmani": "مَوَٰزِينُهُۥ",
           "transliteration": "mawāzīnuhu",
-          "translation_bn": "তার (পূণ্যের) পাল্লাসমূহ",
+          "translation_bn": "তার (নেকীর) পাল্লাসমূহ,",
           "root": "وزن",
           "lemma": "مِيزَان",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "his scales,"
         },
         {
           "id": 6041,
@@ -400,7 +425,8 @@
           "translation_bn": "(৬)",
           "root": "—",
           "lemma": "٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(6)"
         }
       ],
       "translation_en": "Then as for one whose scales are heavy [with good deeds],",
@@ -437,7 +463,8 @@
           "translation_bn": "সে অতঃপর থাকবে",
           "root": "—",
           "lemma": "فَهُوَ",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "he [will be]"
         },
         {
           "id": 7351,
@@ -447,7 +474,8 @@
           "translation_bn": "মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in"
         },
         {
           "id": 7352,
@@ -457,17 +485,19 @@
           "translation_bn": "জীবনের",
           "root": "عيش",
           "lemma": "عِيشَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a life"
         },
         {
           "id": 7353,
           "position": 4,
           "text_uthmani": "رَّاضِيَةٍۢ",
           "transliteration": "rāḍiyatin",
-          "translation_bn": "সন্তোষজনক",
+          "translation_bn": "সন্তোষজনক।",
           "root": "رضو",
           "lemma": "رَاضِيَة",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "pleasant."
         },
         {
           "id": 7354,
@@ -477,7 +507,8 @@
           "translation_bn": "(৭)",
           "root": "—",
           "lemma": "٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(7)"
         }
       ],
       "translation_en": "He will be in a pleasant life.",
@@ -511,20 +542,22 @@
           "position": 1,
           "text_uthmani": "وَأَمَّا",
           "transliteration": "wa-ammā",
-          "translation_bn": "আর (তার) ব্যাপার",
+          "translation_bn": "আর যার",
           "root": "—",
           "lemma": "أَمَّا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "But as for"
         },
         {
           "id": 8591,
           "position": 2,
           "text_uthmani": "مَنْ",
           "transliteration": "man",
-          "translation_bn": "যার",
+          "translation_bn": "পাল্লা",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "শর্তবাচক (Conditional)"
+          "grammar_bn": "শর্তবাচক (Conditional)",
+          "translation_en": "him whose"
         },
         {
           "id": 8592,
@@ -534,17 +567,19 @@
           "translation_bn": "হালকা হবে",
           "root": "خفف",
           "lemma": "خَفَّتْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "are light"
         },
         {
           "id": 8593,
           "position": 4,
           "text_uthmani": "مَوَٰزِينُهُۥ",
           "transliteration": "mawāzīnuhu",
-          "translation_bn": "তার পাল্লাসমূহ নেকীর",
+          "translation_bn": "তার (নেকীর) পাল্লাসমূহ,",
           "root": "وزن",
           "lemma": "مِيزَان",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "his scales,"
         },
         {
           "id": 8594,
@@ -554,7 +589,8 @@
           "translation_bn": "(৮)",
           "root": "—",
           "lemma": "٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(8)"
         }
       ],
       "translation_en": "But as for one whose scales are light,",
@@ -588,20 +624,22 @@
           "position": 1,
           "text_uthmani": "فَأُمُّهُۥ",
           "transliteration": "fa-ummuhu",
-          "translation_bn": "অতঃপর তার বাসস্থান",
+          "translation_bn": "তার বাসস্থান হবে",
           "root": "امم",
           "lemma": "أُمّ",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "his mother [refuge]"
         },
         {
           "id": 9783,
           "position": 2,
           "text_uthmani": "هَاوِيَةٌۭ",
           "transliteration": "hāwiyatun",
-          "translation_bn": "গভীর গর্ত হবে",
+          "translation_bn": "হাবিয়া (জাহান্নামের গভীর খাদ)।",
           "root": "هوي",
           "lemma": "هَاوِيَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "will be an abyss [Hawiyah]."
         },
         {
           "id": 9784,
@@ -611,7 +649,8 @@
           "translation_bn": "(৯)",
           "root": "—",
           "lemma": "٩",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(9)"
         }
       ],
       "translation_en": "His refuge will be an abyss.",
@@ -648,7 +687,8 @@
           "translation_bn": "এবং কিসে",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And what"
         },
         {
           "id": 10825,
@@ -658,7 +698,8 @@
           "translation_bn": "তোমাকে জানাবে",
           "root": "دري",
           "lemma": "أَدْرَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "can make you know"
         },
         {
           "id": 10826,
@@ -668,17 +709,19 @@
           "translation_bn": "কি",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "what"
         },
         {
           "id": 10827,
           "position": 4,
           "text_uthmani": "هِيَهْ",
           "transliteration": "hiyah",
-          "translation_bn": "সেটা",
+          "translation_bn": "সেটা?",
           "root": "—",
           "lemma": "هِيَهْ",
-          "grammar_bn": "সর্বনাম (Pronoun)"
+          "grammar_bn": "সর্বনাম (Pronoun)",
+          "translation_en": "it is?"
         },
         {
           "id": 10828,
@@ -688,7 +731,8 @@
           "translation_bn": "(১০)",
           "root": "—",
           "lemma": "١٠",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(10)"
         }
       ],
       "translation_en": "And what can make you know what that is?",
@@ -722,20 +766,22 @@
           "position": 1,
           "text_uthmani": "نَارٌ",
           "transliteration": "nārun",
-          "translation_bn": "(সেটা হলো) আগুন",
+          "translation_bn": "(সেটা হলো) আগুন,",
           "root": "نور",
           "lemma": "نَار",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "[It is] a Fire,"
         },
         {
           "id": 12438,
           "position": 2,
           "text_uthmani": "حَامِيَةٌۢ",
           "transliteration": "ḥāmiyatun",
-          "translation_bn": "গণগণে",
+          "translation_bn": "উত্তপ্ত।",
           "root": "حمي",
           "lemma": "حَامِيَة",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "intensely hot."
         },
         {
           "id": 12439,
@@ -745,7 +791,8 @@
           "translation_bn": "(১১)",
           "root": "—",
           "lemma": "١١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(11)"
         }
       ],
       "translation_en": "It is a Fire, intensely hot.",
