@@ -15,7 +15,8 @@
           "translation_bn": "করি দিই নি?",
           "root": "—",
           "lemma": "لَم\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "Did We not"
         },
         {
           "id": 189,
@@ -25,7 +26,8 @@
           "translation_bn": "আমরা উন্মুক্ত",
           "root": "شرح",
           "lemma": "شَرَحَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "expand"
         },
         {
           "id": 190,
@@ -35,7 +37,8 @@
           "translation_bn": "তোমার জন্যে",
           "root": "—",
           "lemma": "لَكَ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for you"
         },
         {
           "id": 191,
@@ -45,7 +48,8 @@
           "translation_bn": "তোমার বক্ষকে",
           "root": "صدر",
           "lemma": "صَدْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your breast,"
         },
         {
           "id": 192,
@@ -55,7 +59,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "Did We not expand for you, [O Muhammad], your breast?",
@@ -90,7 +95,8 @@
           "translation_bn": "এবং আমরা নামিয়েছি",
           "root": "وضع",
           "lemma": "وَضَعَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and We removed"
         },
         {
           "id": 1362,
@@ -100,7 +106,8 @@
           "translation_bn": "তোমার থেকে",
           "root": "—",
           "lemma": "عَن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from you"
         },
         {
           "id": 1363,
@@ -110,7 +117,8 @@
           "translation_bn": "তোমার ভার",
           "root": "وزر",
           "lemma": "وِزْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your burden,"
         },
         {
           "id": 1364,
@@ -120,7 +128,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "And We removed from you your burden",
@@ -155,7 +164,8 @@
           "translation_bn": "যা",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "which"
         },
         {
           "id": 2547,
@@ -165,7 +175,8 @@
           "translation_bn": "ভেঙ্গে দিচ্ছিলো",
           "root": "نقض",
           "lemma": "أَنقَضَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "weighed down"
         },
         {
           "id": 2548,
@@ -175,7 +186,8 @@
           "translation_bn": "তোমার পিঠ",
           "root": "ظهر",
           "lemma": "ظَهْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your back,"
         },
         {
           "id": 2549,
@@ -185,7 +197,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "Which had weighed upon your back",
@@ -220,7 +233,8 @@
           "translation_bn": "ও আমরা সুউচ্চ করেছি",
           "root": "رفع",
           "lemma": "رَفَعَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and We raised high"
         },
         {
           "id": 3915,
@@ -230,7 +244,8 @@
           "translation_bn": "তোমার জন্যে",
           "root": "—",
           "lemma": "لَكَ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for you"
         },
         {
           "id": 3916,
@@ -240,7 +255,8 @@
           "translation_bn": "তোমার খ্যাতি/ স্মরণকে",
           "root": "ذكر",
           "lemma": "ذِكْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your renown?"
         },
         {
           "id": 3917,
@@ -250,7 +266,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "And raised high for you your repute.",
@@ -285,7 +302,8 @@
           "translation_bn": "অতএব নিশ্চয়ই",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "For indeed,"
         },
         {
           "id": 5271,
@@ -295,7 +313,8 @@
           "translation_bn": "সাথে",
           "root": "—",
           "lemma": "مَع2\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "with"
         },
         {
           "id": 5272,
@@ -305,7 +324,8 @@
           "translation_bn": "কষ্টের",
           "root": "عسر",
           "lemma": "عُسْر",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "hardship"
         },
         {
           "id": 5273,
@@ -315,7 +335,8 @@
           "translation_bn": "স্বস্তি (আছে)",
           "root": "يسر",
           "lemma": "يُسْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "[comes] ease."
         },
         {
           "id": 5274,
@@ -325,7 +346,8 @@
           "translation_bn": "(৫)",
           "root": "—",
           "lemma": "٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(5)"
         }
       ],
       "translation_en": "For indeed, with hardship [will be] ease.",
@@ -360,7 +382,8 @@
           "translation_bn": "নিশ্চয়ই",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "Indeed,"
         },
         {
           "id": 6457,
@@ -370,7 +393,8 @@
           "translation_bn": "সাথে",
           "root": "—",
           "lemma": "مَع2\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "with"
         },
         {
           "id": 6458,
@@ -380,7 +404,8 @@
           "translation_bn": "কষ্টের",
           "root": "عسر",
           "lemma": "عُسْر",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "hardship"
         },
         {
           "id": 6459,
@@ -390,7 +415,8 @@
           "translation_bn": "স্বস্তি (আছে)",
           "root": "يسر",
           "lemma": "يُسْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "[comes] ease."
         },
         {
           "id": 6460,
@@ -400,7 +426,8 @@
           "translation_bn": "(৬)",
           "root": "—",
           "lemma": "٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(6)"
         }
       ],
       "translation_en": "Indeed, with hardship [will be] ease.",
@@ -435,7 +462,8 @@
           "translation_bn": "অতএব যখনই",
           "root": "—",
           "lemma": "إِذَا\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So when"
         },
         {
           "id": 7615,
@@ -445,7 +473,8 @@
           "translation_bn": "তুমি অবসর হও",
           "root": "فرغ",
           "lemma": "فَرَغْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you have finished [your duties],"
         },
         {
           "id": 7616,
@@ -455,7 +484,8 @@
           "translation_bn": "তুমি তখন ইবাদাত করো",
           "root": "نصب",
           "lemma": "نُصِبَتْ",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "then labor [in worship],"
         },
         {
           "id": 7617,
@@ -465,7 +495,8 @@
           "translation_bn": "(৭)",
           "root": "—",
           "lemma": "٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(7)"
         }
       ],
       "translation_en": "So when you have finished [your duties], then stand up [for worship].",
@@ -500,7 +531,8 @@
           "translation_bn": "এবং প্রতি",
           "root": "—",
           "lemma": "إِلَىٰ\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and to"
         },
         {
           "id": 9078,
@@ -510,7 +542,8 @@
           "translation_bn": "তোমার রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 9079,
@@ -520,7 +553,8 @@
           "translation_bn": "তখন মনোনিবেশ করো",
           "root": "رغب",
           "lemma": "يَرْغَبُ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "direct [your] longing."
         },
         {
           "id": 9080,
@@ -530,7 +564,8 @@
           "translation_bn": "(৮)",
           "root": "—",
           "lemma": "٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(8)"
         }
       ],
       "translation_en": "And to your Lord direct [your] longing.",
