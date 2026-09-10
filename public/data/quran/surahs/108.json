@@ -15,27 +15,30 @@
           "translation_bn": "নিশ্চয়ই আমরা",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "Indeed, We"
         },
         {
           "id": 277,
           "position": 2,
           "text_uthmani": "أَعْطَيْنَـٰكَ",
           "transliteration": "aʿṭaynāka",
-          "translation_bn": "আমরা তোমাকে দিয়েছি",
+          "translation_bn": "তোমাকে দান করেছি",
           "root": "عطو",
           "lemma": "أَعْطَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "have granted you"
         },
         {
           "id": 278,
           "position": 3,
           "text_uthmani": "ٱلْكَوْثَرَ",
           "transliteration": "l-kawthara",
-          "translation_bn": "কাউসার",
+          "translation_bn": "কাওসার (প্রচুর কল্যাণ)।",
           "root": "كثر",
           "lemma": "كَوْثَر",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "al-Kawthar [abundant goodness]."
         },
         {
           "id": 279,
@@ -45,7 +48,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "Indeed, We have granted you, [O Muhammad], al-Kawthar.",
@@ -79,30 +83,33 @@
           "position": 1,
           "text_uthmani": "فَصَلِّ",
           "transliteration": "faṣalli",
-          "translation_bn": "সুতরাং তুমি সালাত পড়ো",
+          "translation_bn": "সুতরাং সালাত আদায় করো",
           "root": "صلو",
           "lemma": "صَلَّىٰ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So pray"
         },
         {
           "id": 997,
           "position": 2,
           "text_uthmani": "لِرَبِّكَ",
           "transliteration": "lirabbika",
-          "translation_bn": "তোমার রবের উদ্দেশ্যে",
+          "translation_bn": "তোমার প্রতিপালকের উদ্দেশ্যে",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "to your Lord"
         },
         {
           "id": 998,
           "position": 3,
           "text_uthmani": "وَٱنْحَرْ",
           "transliteration": "wa-in'ḥar",
-          "translation_bn": "এবং তুমি কুরবানী করো",
+          "translation_bn": "এবং কুরবানী করো।",
           "root": "نحر",
           "lemma": "ٱنْحَرْ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and sacrifice."
         },
         {
           "id": 999,
@@ -112,7 +119,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "So pray to your Lord and sacrifice [to Him alone].",
@@ -149,17 +157,19 @@
           "translation_bn": "নিশ্চয়ই",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "Indeed,"
         },
         {
           "id": 2557,
           "position": 2,
           "text_uthmani": "شَانِئَكَ",
           "transliteration": "shāni-aka",
-          "translation_bn": "তোমার দুশমন",
+          "translation_bn": "তোমার প্রতি শত্রুতা পোষণকারীই —",
           "root": "شنا",
           "lemma": "شَانِئ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your enemy —"
         },
         {
           "id": 2558,
@@ -169,17 +179,19 @@
           "translation_bn": "সে-ই তো",
           "root": "—",
           "lemma": "هُوَ",
-          "grammar_bn": "সর্বনাম (Pronoun)"
+          "grammar_bn": "সর্বনাম (Pronoun)",
+          "translation_en": "he is"
         },
         {
           "id": 2559,
           "position": 4,
           "text_uthmani": "ٱلْأَبْتَرُ",
           "transliteration": "l-abtaru",
-          "translation_bn": "নির্বংশ",
+          "translation_bn": "নির্বংশ/শিকড়হীন।",
           "root": "بتر",
           "lemma": "أَبْتَر",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the one cut off."
         },
         {
           "id": 2560,
@@ -189,7 +201,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "Indeed, your enemy is the one cut off.",
