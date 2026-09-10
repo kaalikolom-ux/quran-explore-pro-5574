@@ -12,10 +12,11 @@
           "position": 1,
           "text_uthmani": "وَٱلْعَصْرِ",
           "transliteration": "wal-ʿaṣri",
-          "translation_bn": "শপথ মহাকালের",
+          "translation_bn": "মহাকালের শপথ,",
           "root": "عصر",
           "lemma": "عَصْر",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "By time,"
         },
         {
           "id": 178,
@@ -25,7 +26,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "By time,",
@@ -59,10 +61,11 @@
           "position": 1,
           "text_uthmani": "إِنَّ",
           "transliteration": "inna",
-          "translation_bn": "নিশ্চয়ই",
+          "translation_bn": "নিশ্চয়",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "Indeed,"
         },
         {
           "id": 1057,
@@ -72,27 +75,30 @@
           "translation_bn": "মানুষ",
           "root": "انس",
           "lemma": "إِنسَٰن",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "mankind"
         },
         {
           "id": 1058,
           "position": 3,
           "text_uthmani": "لَفِى",
           "transliteration": "lafī",
-          "translation_bn": "অবশ্যই মধ্যে",
+          "translation_bn": "অবশ্যই নিমজ্জিত",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)"
+          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)",
+          "translation_en": "is in"
         },
         {
           "id": 1059,
           "position": 4,
           "text_uthmani": "خُسْرٍ",
           "transliteration": "khus'rin",
-          "translation_bn": "ক্ষতির",
+          "translation_bn": "ক্ষতির মধ্যে,",
           "root": "خسر",
           "lemma": "خُسْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "loss,"
         },
         {
           "id": 1060,
@@ -102,7 +108,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "Indeed, mankind is in loss,",
@@ -136,10 +143,11 @@
           "position": 1,
           "text_uthmani": "إِلَّا",
           "transliteration": "illā",
-          "translation_bn": "(তাদের) ছাড়া",
+          "translation_bn": "তারা ছাড়া",
           "root": "—",
           "lemma": "إِلَّا\r",
-          "grammar_bn": "ব্যাখ্যামূলক (Explanation)"
+          "grammar_bn": "ব্যাখ্যামূলক (Explanation)",
+          "translation_en": "Except"
         },
         {
           "id": 2214,
@@ -149,7 +157,8 @@
           "translation_bn": "যারা",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "those who"
         },
         {
           "id": 2215,
@@ -159,27 +168,30 @@
           "translation_bn": "ঈমান এনেছে",
           "root": "امن",
           "lemma": "ءَامَنَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "have believed"
         },
         {
           "id": 2216,
           "position": 4,
           "text_uthmani": "وَعَمِلُوا۟",
           "transliteration": "waʿamilū",
-          "translation_bn": "এবং করেছে",
+          "translation_bn": "ও করেছে",
           "root": "عمل",
           "lemma": "عَمِلَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and done"
         },
         {
           "id": 2217,
           "position": 5,
           "text_uthmani": "ٱلصَّـٰلِحَـٰتِ",
           "transliteration": "l-ṣāliḥāti",
-          "translation_bn": "সৎকর্মের",
+          "translation_bn": "সৎকর্মসমূহ",
           "root": "صلح",
           "lemma": "صَّٰلِحَٰت",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "righteous deeds"
         },
         {
           "id": 2218,
@@ -189,7 +201,8 @@
           "translation_bn": "এবং পরস্পরকে উপদেশ দিয়েছে",
           "root": "وصي",
           "lemma": "تَوَاصَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and advised each other"
         },
         {
           "id": 2219,
@@ -199,7 +212,8 @@
           "translation_bn": "সত্যের",
           "root": "حقق",
           "lemma": "حَقّ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "to truth"
         },
         {
           "id": 2220,
@@ -209,17 +223,19 @@
           "translation_bn": "ও পরস্পরকে উপদেশ দিয়েছে",
           "root": "وصي",
           "lemma": "تَوَاصَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and advised each other"
         },
         {
           "id": 2221,
           "position": 9,
           "text_uthmani": "بِٱلصَّبْرِ",
           "transliteration": "bil-ṣabri",
-          "translation_bn": "ধৈর্যের",
+          "translation_bn": "ধৈর্যের।",
           "root": "صبر",
           "lemma": "صَبْر",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "to patience."
         },
         {
           "id": 2222,
@@ -229,7 +245,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience.",
