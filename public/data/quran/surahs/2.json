@@ -58322,20 +58322,22 @@
           "position": 1,
           "text_uthmani": "۞ وَٱلْوَٰلِدَٰتُ",
           "transliteration": "wal-wālidātu",
-          "translation_bn": "এবং মায়েরা",
+          "translation_bn": "আর মায়েরা",
           "root": "ولد",
           "lemma": "وَٰلِدَٰت",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "Mothers"
         },
         {
           "id": 86456,
           "position": 2,
           "text_uthmani": "يُرْضِعْنَ",
           "transliteration": "yur'ḍiʿ'na",
-          "translation_bn": "স্তন্য পান করাবে",
+          "translation_bn": "দুধ পান করাবে",
           "root": "رضع",
           "lemma": "يُرْضِعْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "shall suckle"
         },
         {
           "id": 86457,
@@ -58345,47 +58347,52 @@
           "translation_bn": "তাদের সন্তানদের",
           "root": "ولد",
           "lemma": "وَلَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "their children"
         },
         {
           "id": 86458,
           "position": 4,
           "text_uthmani": "حَوْلَيْنِ",
           "transliteration": "ḥawlayni",
-          "translation_bn": "দু’বছর",
+          "translation_bn": "পূর্ণ দুই বছর",
           "root": "حول",
           "lemma": "حَوْل",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "two years"
         },
         {
           "id": 86459,
           "position": 5,
           "text_uthmani": "كَامِلَيْنِ ۖ",
           "transliteration": "kāmilayni",
-          "translation_bn": "পূর্ণ",
+          "translation_bn": "পরিপূর্ণভাবে,",
           "root": "كمل",
           "lemma": "كَامِلَيْن",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "complete,"
         },
         {
           "id": 86461,
           "position": 6,
           "text_uthmani": "لِمَنْ",
           "transliteration": "liman",
-          "translation_bn": "তার জন্য যে (বাপ)",
+          "translation_bn": "তার জন্য যে",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for whoever"
         },
         {
           "id": 86462,
           "position": 7,
           "text_uthmani": "أَرَادَ",
           "transliteration": "arāda",
-          "translation_bn": "চায়",
+          "translation_bn": "ইচ্ছা করে",
           "root": "رود",
           "lemma": "أَرَادَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "wishes"
         },
         {
           "id": 86463,
@@ -58395,7 +58402,8 @@
           "translation_bn": "যে",
           "root": "—",
           "lemma": "أَن\r",
-          "grammar_bn": "অধীনস্থ যোজক (Subordinating)"
+          "grammar_bn": "অধীনস্থ যোজক (Subordinating)",
+          "translation_en": "that"
         },
         {
           "id": 86464,
@@ -58405,77 +58413,85 @@
           "translation_bn": "পূর্ণ করবে",
           "root": "تمم",
           "lemma": "أَتَمَّ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "to complete"
         },
         {
           "id": 86465,
           "position": 10,
           "text_uthmani": "ٱلرَّضَاعَةَ ۚ",
           "transliteration": "l-raḍāʿata",
-          "translation_bn": "স্তন্যপান করানোর সময়",
+          "translation_bn": "দুগ্ধপানের মেয়াদকে;",
           "root": "رضع",
           "lemma": "رَّضَاعَة",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the suckling period;"
         },
         {
           "id": 86467,
           "position": 11,
           "text_uthmani": "وَعَلَى",
           "transliteration": "waʿalā",
-          "translation_bn": "এবং (দায়িত্ব তার) উপর",
+          "translation_bn": "এবং ওপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and upon"
         },
         {
           "id": 86468,
           "position": 12,
           "text_uthmani": "ٱلْمَوْلُودِ",
           "transliteration": "l-mawlūdi",
-          "translation_bn": "যার নবজাতক",
+          "translation_bn": "পিতার (যার সন্তান)",
           "root": "ولد",
           "lemma": "مَوْلُود",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the father"
         },
         {
           "id": 86469,
           "position": 13,
           "text_uthmani": "لَهُۥ",
           "transliteration": "lahu",
-          "translation_bn": "জন্য",
+          "translation_bn": "তার জন্য",
           "root": "—",
           "lemma": "لَهُۥ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "to him"
         },
         {
           "id": 86470,
           "position": 14,
           "text_uthmani": "رِزْقُهُنَّ",
           "transliteration": "riz'quhunna",
-          "translation_bn": "তাদের (অর্থাৎ মাদের) জীবিকা",
+          "translation_bn": "মায়েদের ভরণপোষণ ও খাবার",
           "root": "رزق",
           "lemma": "رِزْق",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is their provision"
         },
         {
           "id": 86471,
           "position": 15,
           "text_uthmani": "وَكِسْوَتُهُنَّ",
           "transliteration": "wakis'watuhunna",
-          "translation_bn": "ও তাদের পোশাকের",
+          "translation_bn": "ও তাদের পোশাক-পরিচ্ছদের দায়িত্ব",
           "root": "كسو",
           "lemma": "كِسْوَت",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and their clothing"
         },
         {
           "id": 86472,
           "position": 16,
           "text_uthmani": "بِٱلْمَعْرُوفِ ۚ",
           "transliteration": "bil-maʿrūfi",
-          "translation_bn": "ন্যায় সংগত উপায়ে",
+          "translation_bn": "ন্যায়সঙ্গত ও মার্জিত নিয়মে;",
           "root": "عرف",
           "lemma": "مَّعْرُوف",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in fairness;"
         },
         {
           "id": 86474,
@@ -58485,47 +58501,52 @@
           "translation_bn": "না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "not"
         },
         {
           "id": 86475,
           "position": 18,
           "text_uthmani": "تُكَلَّفُ",
           "transliteration": "tukallafu",
-          "translation_bn": "দায়িত্বভার দেওয়া হবে",
+          "translation_bn": "বোঝা চাপানো হবে",
           "root": "كلف",
           "lemma": "يُكَلِّفُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "burdened is"
         },
         {
           "id": 86476,
           "position": 19,
           "text_uthmani": "نَفْسٌ",
           "transliteration": "nafsun",
-          "translation_bn": "কাউকে",
+          "translation_bn": "কোনো ব্যক্তির ওপর",
           "root": "نفس",
           "lemma": "نَفْس",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "any soul"
         },
         {
           "id": 86477,
           "position": 20,
           "text_uthmani": "إِلَّا",
           "transliteration": "illā",
-          "translation_bn": "এছাড়া",
+          "translation_bn": "ছাড়া",
           "root": "—",
           "lemma": "إِلَّا\r",
-          "grammar_bn": "সীমাবদ্ধতা (Restriction)"
+          "grammar_bn": "সীমাবদ্ধতা (Restriction)",
+          "translation_en": "except"
         },
         {
           "id": 86478,
           "position": 21,
           "text_uthmani": "وُسْعَهَا ۚ",
           "transliteration": "wus'ʿahā",
-          "translation_bn": "তার সামর্থ্য",
+          "translation_bn": "তার সাধ্য ও সামর্থ্য অনুযায়ী;",
           "root": "وسع",
           "lemma": "وُسْع",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "to its capacity;"
         },
         {
           "id": 86480,
@@ -58535,117 +58556,129 @@
           "translation_bn": "না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "not"
         },
         {
           "id": 86481,
           "position": 23,
           "text_uthmani": "تُضَآرَّ",
           "transliteration": "tuḍārra",
-          "translation_bn": "ক্ষতিগ্রস্ত করা হবে",
+          "translation_bn": "ক্ষতিগ্রস্ত করা যাবে",
           "root": "ضرر",
           "lemma": "يُضَا^رَّ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "made to suffer"
         },
         {
           "id": 86482,
           "position": 24,
           "text_uthmani": "وَٰلِدَةٌۢ",
           "transliteration": "wālidatun",
-          "translation_bn": "মাকে",
+          "translation_bn": "কোনো মাকে",
           "root": "ولد",
           "lemma": "وَٰلِدَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a mother"
         },
         {
           "id": 86483,
           "position": 25,
           "text_uthmani": "بِوَلَدِهَا",
           "transliteration": "biwaladihā",
-          "translation_bn": "তার সন্তানের কারণে",
+          "translation_bn": "তার সন্তানের কারণে,",
           "root": "ولد",
           "lemma": "وَلَد",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "on account of her child,"
         },
         {
           "id": 86484,
           "position": 26,
           "text_uthmani": "وَلَا",
           "transliteration": "walā",
-          "translation_bn": "আর না",
+          "translation_bn": "এবং না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and not"
         },
         {
           "id": 86485,
           "position": 27,
           "text_uthmani": "مَوْلُودٌۭ",
           "transliteration": "mawlūdun",
-          "translation_bn": "যার নবজাতক (অর্থাৎ বাপকে)",
+          "translation_bn": "কোনো পিতাকে",
           "root": "ولد",
           "lemma": "مَوْلُود",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a father"
         },
         {
           "id": 86486,
           "position": 28,
           "text_uthmani": "لَّهُۥ",
           "transliteration": "lahu",
-          "translation_bn": "জন্য",
+          "translation_bn": "তার জন্য",
           "root": "—",
           "lemma": "لَّهُۥ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "to him"
         },
         {
           "id": 86487,
           "position": 29,
           "text_uthmani": "بِوَلَدِهِۦ ۚ",
           "transliteration": "biwaladihi",
-          "translation_bn": "তার সন্তানের কারণে",
+          "translation_bn": "তার সন্তানের কারণে;",
           "root": "ولد",
           "lemma": "وَلَد",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "on account of his child;"
         },
         {
           "id": 86489,
           "position": 30,
           "text_uthmani": "وَعَلَى",
           "transliteration": "waʿalā",
-          "translation_bn": "এবং উপর",
+          "translation_bn": "এবং ওপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and upon"
         },
         {
           "id": 86490,
           "position": 31,
           "text_uthmani": "ٱلْوَارِثِ",
           "transliteration": "l-wārithi",
-          "translation_bn": "উত্তরাধিকারীর",
+          "translation_bn": "ওয়ারিশ বা উত্তরাধিকারীর",
           "root": "ورث",
           "lemma": "وَارِث",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the heir"
         },
         {
           "id": 86491,
           "position": 32,
           "text_uthmani": "مِثْلُ",
           "transliteration": "mith'lu",
-          "translation_bn": "অনুরূপ",
+          "translation_bn": "অনুরূপ দায়িত্ব বর্তাবে",
           "root": "مثل",
           "lemma": "مِثْل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is the like of"
         },
         {
           "id": 86492,
           "position": 33,
           "text_uthmani": "ذَٰلِكَ ۗ",
           "transliteration": "dhālika",
-          "translation_bn": "এটা (অধিকার)",
+          "translation_bn": "তারই; (পিতার অবর্তমানে)",
           "root": "—",
           "lemma": "ذَٰلِك",
-          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)"
+          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)",
+          "translation_en": "that;"
         },
         {
           "id": 86494,
@@ -58655,117 +58688,129 @@
           "translation_bn": "অতঃপর যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "so if"
         },
         {
           "id": 86495,
           "position": 35,
           "text_uthmani": "أَرَادَا",
           "transliteration": "arādā",
-          "translation_bn": "উভয়ে চায়",
+          "translation_bn": "পিতা-মাতা উভয়ে ইচ্ছা করে",
           "root": "رود",
           "lemma": "أَرَادَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "both desire"
         },
         {
           "id": 86496,
           "position": 36,
           "text_uthmani": "فِصَالًا",
           "transliteration": "fiṣālan",
-          "translation_bn": "দুধ ছাড়াতে",
+          "translation_bn": "দুধ ছাড়ানোর (বুকের দুধ বন্ধের)",
           "root": "فصل",
           "lemma": "فِصَال",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "weaning"
         },
         {
           "id": 86497,
           "position": 37,
           "text_uthmani": "عَن",
           "transliteration": "ʿan",
-          "translation_bn": "মাধ্যমে",
+          "translation_bn": "ভিত্তিতে",
           "root": "—",
           "lemma": "عَن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "by"
         },
         {
           "id": 86498,
           "position": 38,
           "text_uthmani": "تَرَاضٍۢ",
           "transliteration": "tarāḍin",
-          "translation_bn": "পরস্পর সম্মতির",
+          "translation_bn": "পারস্পরিক সন্তুষ্টি",
           "root": "رضو",
           "lemma": "تَرَاض",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "mutual consent"
         },
         {
           "id": 86499,
           "position": 39,
           "text_uthmani": "مِّنْهُمَا",
           "transliteration": "min'humā",
-          "translation_bn": "উভয় পক্ষের",
+          "translation_bn": "তাদের উভয়ের",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from both of them"
         },
         {
           "id": 86500,
           "position": 40,
           "text_uthmani": "وَتَشَاوُرٍۢ",
           "transliteration": "watashāwurin",
-          "translation_bn": "ও পরামর্শের ভিত্তিতে",
+          "translation_bn": "এবং পারস্পরিক পরামর্শের,",
           "root": "شور",
           "lemma": "تَشَاوُر",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and consultation,"
         },
         {
           "id": 86501,
           "position": 41,
           "text_uthmani": "فَلَا",
           "transliteration": "falā",
-          "translation_bn": "নেই তবে",
+          "translation_bn": "তবে নেই কোনো",
           "root": "—",
           "lemma": "لَا",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "then there is no"
         },
         {
           "id": 86502,
           "position": 42,
           "text_uthmani": "جُنَاحَ",
           "transliteration": "junāḥa",
-          "translation_bn": "কোনো পাপ",
+          "translation_bn": "দোষ বা পাপ",
           "root": "جنح",
           "lemma": "جُنَاح",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "blame / sin"
         },
         {
           "id": 86503,
           "position": 43,
           "text_uthmani": "عَلَيْهِمَا ۗ",
           "transliteration": "ʿalayhimā",
-          "translation_bn": "তাদের উভয়ের উপর",
+          "translation_bn": "তাদের উভয়ের ওপর;",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon both of them;"
         },
         {
           "id": 86505,
           "position": 44,
           "text_uthmani": "وَإِنْ",
           "transliteration": "wa-in",
-          "translation_bn": "এবং যদি",
+          "translation_bn": "আর যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and if"
         },
         {
           "id": 86506,
           "position": 45,
           "text_uthmani": "أَرَدتُّمْ",
           "transliteration": "aradttum",
-          "translation_bn": "তোমরা চাও",
+          "translation_bn": "তোমরা ইচ্ছা করো",
           "root": "رود",
           "lemma": "أَرَادَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you wish"
         },
         {
           "id": 86507,
@@ -58775,57 +58820,63 @@
           "translation_bn": "যে",
           "root": "—",
           "lemma": "أَن\r",
-          "grammar_bn": "অধীনস্থ যোজক (Subordinating)"
+          "grammar_bn": "অধীনস্থ যোজক (Subordinating)",
+          "translation_en": "that"
         },
         {
           "id": 86508,
           "position": 47,
           "text_uthmani": "تَسْتَرْضِعُوٓا۟",
           "transliteration": "tastarḍiʿū",
-          "translation_bn": "তোমরা দুধপান করাবে (কোনো ধাত্রী দিয়ে)",
+          "translation_bn": "তোমরা অন্য ধাত্রী মা দিয়ে স্তন্যপান করাবে",
           "root": "رضع",
           "lemma": "تَسْتَرْضِعُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "to engage a wet-nurse for"
         },
         {
           "id": 86509,
           "position": 48,
           "text_uthmani": "أَوْلَـٰدَكُمْ",
           "transliteration": "awlādakum",
-          "translation_bn": "তোমাদের সন্তানদের",
+          "translation_bn": "তোমাদের সন্তানদের,",
           "root": "ولد",
           "lemma": "وَلَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your children,"
         },
         {
           "id": 86510,
           "position": 49,
           "text_uthmani": "فَلَا",
           "transliteration": "falā",
-          "translation_bn": "নেই তবে",
+          "translation_bn": "তবে নেই কোনো",
           "root": "—",
           "lemma": "لَا",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "then there is no"
         },
         {
           "id": 86511,
           "position": 50,
           "text_uthmani": "جُنَاحَ",
           "transliteration": "junāḥa",
-          "translation_bn": "কোনো পাপ",
+          "translation_bn": "পাপ বা দোষ",
           "root": "جنح",
           "lemma": "جُنَاح",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "blame / sin"
         },
         {
           "id": 86512,
           "position": 51,
           "text_uthmani": "عَلَيْكُمْ",
           "transliteration": "ʿalaykum",
-          "translation_bn": "তোমাদের উপর",
+          "translation_bn": "তোমাদের ওপর,",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon you"
         },
         {
           "id": 86513,
@@ -58835,77 +58886,85 @@
           "translation_bn": "যখন",
           "root": "—",
           "lemma": "إِذَا\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "when"
         },
         {
           "id": 86514,
           "position": 53,
           "text_uthmani": "سَلَّمْتُم",
           "transliteration": "sallamtum",
-          "translation_bn": "তোমরা অর্পন কর",
+          "translation_bn": "তোমরা পুরোপুরি পরিশোধ করে দাও",
           "root": "سلم",
           "lemma": "سَلَّمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you pay"
         },
         {
           "id": 86515,
           "position": 54,
           "text_uthmani": "مَّآ",
           "transliteration": "mā",
-          "translation_bn": "যা",
+          "translation_bn": "যা কিছু",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "what"
         },
         {
           "id": 86516,
           "position": 55,
           "text_uthmani": "ءَاتَيْتُم",
           "transliteration": "ātaytum",
-          "translation_bn": "তোমরা দিতে চেয়েছিলে",
+          "translation_bn": "তোমরা সম্মত হয়েছিলে দেওয়ার",
           "root": "اتي",
           "lemma": "ا^تَى",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you give"
         },
         {
           "id": 86517,
           "position": 56,
           "text_uthmani": "بِٱلْمَعْرُوفِ ۗ",
           "transliteration": "bil-maʿrūfi",
-          "translation_bn": "সংগত ভাবে",
+          "translation_bn": "ন্যায়সঙ্গত ও মার্জিত নিয়মে;",
           "root": "عرف",
           "lemma": "مَّعْرُوف",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in fairness;"
         },
         {
           "id": 86519,
           "position": 57,
           "text_uthmani": "وَٱتَّقُوا۟",
           "transliteration": "wa-ittaqū",
-          "translation_bn": "এবং তোমরা ভয় করো",
+          "translation_bn": "আর তোমরা সচেতনভাবে ভয় করো",
           "root": "وقي",
           "lemma": "ٱتَّقَىٰ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and fear / be conscious of"
         },
         {
           "id": 86520,
           "position": 58,
           "text_uthmani": "ٱللَّهَ",
           "transliteration": "l-laha",
-          "translation_bn": "আল্লাহকে",
+          "translation_bn": "আল্লাহকে,",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah,"
         },
         {
           "id": 86521,
           "position": 59,
           "text_uthmani": "وَٱعْلَمُوٓا۟",
           "transliteration": "wa-iʿ'lamū",
-          "translation_bn": "এবং তোমরা জেনে রাখো",
+          "translation_bn": "এবং নিশ্চিত জেনে রাখো",
           "root": "علم",
           "lemma": "عَلِمَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and know"
         },
         {
           "id": 86522,
@@ -58915,7 +58974,8 @@
           "translation_bn": "যে",
           "root": "—",
           "lemma": "أَنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "that"
         },
         {
           "id": 86523,
@@ -58925,37 +58985,41 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 86524,
           "position": 62,
           "text_uthmani": "بِمَا",
           "transliteration": "bimā",
-          "translation_bn": "ঐ বিষয় যা",
+          "translation_bn": "তা যা",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of what"
         },
         {
           "id": 86525,
           "position": 63,
           "text_uthmani": "تَعْمَلُونَ",
           "transliteration": "taʿmalūna",
-          "translation_bn": "তোমরা কাজ করছ",
+          "translation_bn": "তোমরা করো",
           "root": "عمل",
           "lemma": "عَمِلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you do"
         },
         {
           "id": 86526,
           "position": 64,
           "text_uthmani": "بَصِيرٌۭ",
           "transliteration": "baṣīrun",
-          "translation_bn": "সবকিছু দেখেন",
+          "translation_bn": "সম্যক প্রত্যক্ষকারী।",
           "root": "بصر",
           "lemma": "بَصِير",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is All-Seeing."
         },
         {
           "id": 86527,
@@ -58965,15 +59029,16 @@
           "translation_bn": "(২৩৩)",
           "root": "—",
           "lemma": "٢٣٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(233)"
         }
       ],
       "translation_en": "Mothers may breastfeed their children two complete years for whoever wishes to complete the nursing [period]. Upon the father is the mothers' provision and their clothing according to what is acceptable. No person is charged with more than his capacity. No mother should be harmed through her child, and no father through his child. And upon the [father's] heir is [a duty] like that [of the father]. And if they both desire weaning through mutual consent from both of them and consultation, there is no blame upon either of them. And if you wish to have your children nursed by a substitute, there is no blame upon you as long as you give payment according to what is acceptable. And fear Allah and know that Allah is Seeing of what you do.",
       "conventional_en": "Mothers may breastfeed their children two complete years for whoever wishes to complete the nursing [period]. Upon the father is the mothers' provision and their clothing according to what is acceptable. No person is charged with more than his capacity. No mother should be harmed through her child, and no father through his child. And upon the [father's] heir is [a duty] like that [of the father]. And if they both desire weaning through mutual consent from both of them and consultation, there is no blame upon either of them. And if you wish to have your children nursed by a substitute, there is no blame upon you as long as you give payment according to what is acceptable. And fear Allah and know that Allah is Seeing of what you do.",
       "meta_bn": "দুগ্ধদান এবং বায়ো-নিউট্রিশন অ্যালোকেশন প্রটোকল",
-      "modern_translation_bn": "আর মাদার নোড বা মায়েরা (الْوَالِدَاتُ) তাদের উৎপাদিত ফিউচার জেনারেশন নোড বা সন্তানদের ওওএসে পুষ্টি সরবরাহের জন্য টানা দুটি সম্পূর্ণ বার্ষিক মহাজাগতিক সাইকেল বা বছর (حَوْلَيْنِ كَامِلَيْنِ) পর্যন্ত হাই-এফিসিয়েন্সি বায়ো-নিউট্রিশন তথা বুকের দুধ ডাউনলিংক বা দান (يُرْضِعْنَ) করবে; এই প্রটোকলটি কেবল তার জন্য—যে এই বায়ো-নিউট্রিশন অ্যালোকেশনের মেয়াদ সম্পূর্ণ পূর্ণ (يُتِمَّ الرَّضَاعَةَ) করতে চায়। আর যার জেনেটিক ইনপুটে এই নতুন নোডের জন্ম হয়েছে তথা পিতার (الْمَوْلُودِ لَهُ) ওপর ডিফল্ট সিস্টেমিক দায়িত্ব হলো—সমাজে প্রচলিত সর্বোত্তম আইনি প্রটোকল অনুযায়ী (بِالْمَعْرُوفِ) মায়েদের মেটাবলিক এনার্জি/জীবিকা (رِزْقُهُنَّ) এবং শারীরিক সুরক্ষার উপাদান বা পোশাকের (كِسْوَتُهُنَّ) ব্যবস্থা নিশ্চিত করা; মহাজাগতিক সিস্টেমে কোনো একক পার্সোনাল নোড বা ব্যক্তির ওপর তার প্রসেসিং ক্যাপাসিটি ও আর্থিক কুদরত বা সাধ্যাতীত (وُسْعَهَا) কোনো অতিরিক্ত লোড বা দায়িত্ব চাপানো (لَا تُكَلَّفُ) হয় না। কোনো মাদার নোডকে তার জেনারেট করা সন্তানের ওওএসের অযুহাতে কোনো প্রকার সিস্টেমিক ড্যামেজ বা কষ্টে (لَا تُضَارَّ وَالِدَةٌ بِوَلَدِهَا) ফেলা যাবে না এবং কোনো পিতা নোডকেও তার সন্তানের অযুহাতে ওওএসে অতিরিক্ত ফিন্যান্সিয়াল ওভারলোড দেওয়া যাবে না; আর যদি পিতা নোডটি ক্র্যাশ বা নিষ্ক্রিয় হয়ে যায়—তবে তার মূল চেইনের লিগ্যাল ওয়ারিশ বা উত্তরাধিকারীর (الْوَارِثِ) ওপরও হুবহু অনুরূপ নেটওয়ার্ক ব্যাকআপের দায়িত্ব স্থানান্তরিত হবে। অতঃপর পিতা-মাতা উভয়ে যদি পারস্পরিক ডেটা-সম্মতি ও কগনিটিভ পরামর্শের ভিত্তিতে (تَرَاضٍ مِّنْهُمَا وَتَشَاوُرٍ) এই বায়ো-নিউট্রিশন লুপটি নির্ধারিত মেয়াদের আগেই ডিসকানেক্ট বা দুধ ছাড়াতে (فِصَالًا) চায়—তবে তাদের উভয়ের প্রোফাইলে কোনো এরর বা কোড ভায়োলেশন (فَلَا جُنَاحَ) রেকর্ড হবে না। আর তোমরা যদি তোমাদের সন্তানদের অন্য কোনো এক্সটার্নাল ফিমেল নোড দ্বারা দুধ খাওয়াতে বা থার্ড-পার্টি পুষ্টি ব্যাকআপ (تَسْتَرْضِعُوا) নিতে চাও—তবে তোমাদের সিস্টেমে কোনো এরর থাকবে না, যদি তোমরা সেই নোডের জন্য বরাদ্দকৃত রিসোর্সটি আইনি প্রটোকল অনুযায়ী শতভাগ সেফলি ট্রান্সফার বা পরিশোধ (سَلَّمْتُم) করে দাও। আর তোমরা মহাজাগতিক আদি সোর্স কোডের বাউন্ডারি কোড মেনে চলো এবং ডাটা অ্যানালিটিক্সে নিশ্চিতভাবে জেনে রাখো যে—নিশ্চয়ই মহাজাগতিক আদি সোর্স কোড (আল্লাহ) তোমরা তোমাদের ওওএসে যেসকল প্রসেসিং বা ক্রিয়াকলাপ রান করছ, তার প্রতিটি ফ্রিকোয়েন্সি নিখুঁতভাবে অবজেক্ট ডিকোড বা পর্যবেক্ষণ (بَصِيرٌ) করছেন।",
+      "modern_translation_bn": "শিশু পুষ্টিবিজ্ঞান, মাতৃত্বের অধিকার ও পিতা-মাতার যৌথ দায়িত্বশীলতা: পেডিয়াট্রিক ও পুষ্টিবিজ্ঞানের সাথে সংগতি রেখে কুরআন শিশুর প্রাকৃতিক রোগ প্রতিরোধ ক্ষমতা ও সার্বিক বৃদ্ধির জন্য দুগ্ধপানের আদর্শ সময় নির্ধারণ করেছে পূর্ণ ‘দুই বছর’। বিবাহবিচ্ছেদ ঘটলেও সন্তানের কারণে নারীকে ব্ল্যাকমেইল করা বা আর্থিক অনটনে ফেলা যাবে না; পিতার ওপর মায়ের পূর্ণ ভরণপোষণ ও পুষ্টি নিশ্চিত করার অর্থনৈতিক আইনি বাধ্যবাধকতা রাখা হয়েছে। কোনো পক্ষই শিশুকে অস্ত্র বানিয়ে অপরকে মানসিক নির্যাতন করতে পারবে না। দুধ ছাড়ানো বা ধাত্রী নিয়োগের প্রতিটি পদক্ষেপ হতে হবে পারস্পরিক সমঝোতা (‘তারাযিন’) ও বিজ্ঞানসম্মত পরামর্শের (‘তাশাওয়ুর’) ভিত্তিতে।",
       "lexicon_modern_notes": "حَوْلَيْنِ كَامِلَيْنِ ۖ لِمَنْ أَرَادَ أَن يُتِمَّ الرَّضَاعَةَ — ল্যাকটেশন ও বায়ো-নিউট্রিশন টাইম-উইন্ডো: শিশুর জন্মের পর প্রাথমিক ব্ল্যাঙ্ক ইমিউন সিস্টেমে সিক্রেটরি ইমিউনোগ্লোবুলিন-এ (IgA), ল্যাকটোফেরিন ও উপকারী মাইক্রোবায়োটা ডাউনলিংকের মাধ্যমে আজীবন রোগ প্রতিরোধ ক্ষমতা ও ব্রেন প্রসেসর গঠনের জন্য ২৪ মাসের পূর্ণাঙ্গ বায়োলজিক্যাল উইন্ডো।",
-      "modern_translation_en": "And mother nodes or mothers (الْوَالِدَاتُ) shall downlink or provide high-efficiency bio-nutrition—namely breast milk (يُرْضِعْنَ)—to supply nourishment to the OOS of their generated future-generation nodes or children for two complete annual cosmic cycles or years (حَوْلَيْنِ كَامِلَيْنِ); this protocol is specifically for whoever desires to fully complete the term of this bio-nutrition allocation (يُتِمَّ الرَّضَاعَةَ). And upon the father by whose genetic input this new node was generated (الْمَوْلُودِ لَهُ) rests the default systemic responsibility—in accordance with the best socially recognized legal protocols (بِالْمَعْرُوفِ)—to guarantee the mothers' metabolic energy/sustenance (رِزْقُهُنَّ) and physical protection elements or clothing (كِسْوَتُهُنَّ); no single personal node or soul is burdened (لَا تُكَلَّفُ) in the cosmic system beyond its processing capacity and financial capability (وُسْعَهَا). No mother node shall be subjected to any systemic damage or suffering on account of the OOS of her generated child (لَا تُضَارَّ وَالِدَةٌ بِوَلَدِهَا), nor shall any father node be burdened with excess financial overload on his OOS on account of his child; and if the father node crashes or becomes inactive, exactly identical network backup responsibility transfers onto the legal heir of his main chain (الْوَارِثِ). Then if both parents mutually desire to disconnect or wean (فِصَالًا) this bio-nutrition loop before the scheduled term based on mutual data-consent and cognitive consultation (تَرَاضٍ مِّنْهُمَا وَتَشَاوُرٍ), no error or code violation (فَلَا جُنَاحَ) shall be recorded on their profiles. And if you wish to have your children nursed by an external female node or engage third-party nutritional backup (تَسْتَرْضِعُوا), there is no error in your system provided you transfer and settle (سَلَّمْتُم) the allocated resource for that node safely and fully according to legal protocols. And observe the boundary code of the cosmic Primordial Source Code and know with absolute certainty in data analytics that—the cosmic Primordial Source Code (Allah) precisely object-decodes and observes (بَصِيرٌ) every single frequency of the processing and operations you run in your OOS.",
+      "modern_translation_en": "Developmental Paediatric Bioethics and Parental Equity: Aligning with chronobiological immunology, the Quran establishes optimal infant lactation at two full years (hawlayni kamilayn). Decoupling parental conflict from infant welfare, the law imposes mandatory financial maintenance of the nursing mother strictly upon the father (or his heirs), forbidding predatory leveraging of custody (\"no mother or father shall be harmed through the child\"). All developmental transitions (e.g., weaning) require bilateral ethical deliberation (Taradhin wa Tashawur).",
       "conventional_bn": "যে ব্যক্তি দুধপান কাল পূর্ণ করাতে ইচ্ছুক তার জন্য মায়েরা নিজেদের সন্তানদেরকে পূর্ণ দু’ বৎসরকাল স্তন্য দান করবে। জনকের উপর দায়িত্ব হল ভালভাবে তাদের অন্নবস্ত্রের ব্যবস্থা করা। কাউকেও সাধ্যের অতিরিক্ত হুকুম দেয়া হয় না, যেন মাকে তার সন্তানের জন্য এবং সন্তানের জন্মদাতাকে সন্তানের জন্য কষ্ট দেয়া না হয় এবং ওয়ারিশের প্রতিও একই রকম নির্দেশ, তৎপর যদি উভয়ের সম্মতি ও যুক্তিক্রমে দুধ ছাড়াতে ইচ্ছে করে, তবে তাদের প্রতি কোন গুনাহ নেই এবং যদি তোমরা স্বীয় সন্তানদেরকে কোন ধাত্রী দ্বারা দুধ পান করাতে ইচ্ছে কর, তবে তোমাদের প্রতি কোন গুনাহ নেই, যদি তোমরা যা দিতে চাচ্ছিলে তা যথারীতি আদায় করে দাও। আল্লাহকে ভয় কর এবং জেনে রেখ, তোমরা যা কিছুই কর, নিশ্চয়ই আল্লাহ তার সম্যক দ্রষ্টা।",
       "meta_en": "Lactation & Bio-Nutritional Resource Allocation Protocol",
       "metadata": {
@@ -58984,8 +59049,8 @@
         "core_meaning_en": "And mothers shall suckle their children for two complete years, for whoever desires to complete the term of nursing; and upon the father is their provision and clothing in recognized equity; no soul shall be burdened beyond its capacity; no mother shall be treated unjustly on account of her child, nor any father on account of his child; and upon the inheritor is a similar obligation; then if both parents decide upon weaning by mutual consent and consultation, there is no sin upon either of them; and if you decide to engage a wet-nurse for your children, there is no sin upon you provided you pay what you agreed to offer in recognized fairness; and fear Allah, and know that Allah is All-Seeing of that which you do.",
         "meta_en": "Lactation & Bio-Nutritional Resource Allocation Protocol"
       },
-      "core_meaning_bn": "আর সন্তানবতী মায়েরা তাদের সন্তানদের পূর্ণ দুই বছর পর্যন্ত স্তন্যপান করাবে—যে ব্যক্তি স্তন্যদানের মেয়াদ পূর্ণ করতে চায় তার জন্য; আর প্রচলিত নিয়ম অনুযায়ী সেই মায়েদের ভরণপোষণ ও পোশাকের দায়ভার পিতার ওপর বর্তাবে; কোনো ব্যক্তির ওপর তার সাধ্যের অতিরিক্ত দায়িত্বের বোঝা চাপানো যাবে না; কোনো মাকে তার সন্তানের কারণে ক্ষতিগ্রস্ত বা জিম্মি করা যাবে না এবং কোনো পিতাকেও তার সন্তানের কারণে ক্ষতিগ্রস্ত করা যাবে না; এবং পিতার অবর্তমানে তার উত্তরাধিকারীর ওপরও অনুরূপ দায়িত্ব বর্তাবে; অতঃপর পিতা-মাতা উভয়ে যদি পারস্পরিক সন্তুষ্টি ও পরামর্শের ভিত্তিতে দুধ ছাড়াতে চায়, তবে তাদের কারো কোনো অপরাধ হবে না; আর তোমরা যদি কোনো ধাত্রী দ্বারা তোমাদের সন্তানদের স্তন্যপান করাতে চাও, তবে প্রচলিত ন্যায়সঙ্গত পারিশ্রমিক পরিশোধ করে দিলে তোমাদের কোনো পাপ হবে না; এবং আল্লাহকে ভয় করো এবং জেনে রাখো—তোমরা যা করছ আল্লাহ তার সবকিছুই গভীর দৃষ্টিতে প্রত্যক্ষ করেন।",
-      "core_meaning_en": "And mothers shall suckle their children for two complete years, for whoever desires to complete the term of nursing; and upon the father is their provision and clothing in recognized equity; no soul shall be burdened beyond its capacity; no mother shall be treated unjustly on account of her child, nor any father on account of his child; and upon the inheritor is a similar obligation; then if both parents decide upon weaning by mutual consent and consultation, there is no sin upon either of them; and if you decide to engage a wet-nurse for your children, there is no sin upon you provided you pay what you agreed to offer in recognized fairness; and fear Allah, and know that Allah is All-Seeing of that which you do."
+      "core_meaning_bn": "আর মায়েরা তাদের সন্তানদের পূর্ণ দুই বছর দুধ পান করাবে—যদি কেউ দুগ্ধপানের মেয়াদ পূর্ণ করতে চায়। আর ন্যায়সঙ্গত নিয়মে মায়েদের অন্নবস্ত্রের সংস্থান করা সন্তানের পিতার ওপর আবশ্যক। কারও ওপর তার সাধ্যের অতিরিক্ত বোঝা চাপানো হবে না। সন্তানকে উসিলা বানিয়ে কোনো মাকে কষ্ট দেওয়া যাবে না এবং কোনো পিতাকেও তার সন্তানের কারণে কষ্টে ফেলা যাবে না; আর পিতার অবর্তমানে তার ওয়ারিশের ওপরও একইরূপ দায়িত্ব বর্তাবে। অতঃপর যদি পিতা-মাতা উভয়ে পারস্পরিক সন্তুষ্টি ও পরামর্শের ভিত্তিতে দুধ ছাড়াতে চায়, তবে তাদের কোনো পাপ নেই। আর তোমরা যদি অন্য কোনো ধাত্রীর মাধ্যমে দুধ পান করাতে চাও, তবে তোমরা নিয়মমাফিক তার পারিশ্রমিক পরিশোধ করে দিলে তোমাদের কোনো পাপ নেই। আর আল্লাহকে ভয় করো এবং জেনে রাখো যে তোমরা যা-ই করো আল্লাহ তার সম্যক দ্রষ্টা।",
+      "core_meaning_en": "Mothers shall suckle their children for two whole years, for whoever wishes to complete the suckling period. And upon the father is their provision and clothing according to what is acceptable. No soul is burdened beyond its capacity. No mother should be harmed on account of her child, nor any father on account of his child. And upon the heir is an obligation like that. But if they both desire weaning through mutual consent and consultation, there is no blame upon them. And if you wish to have your children nursed by a substitute, there is no blame upon you as long as you pay what is agreed in fairness. And fear Allah and know that Allah is All-Seeing of what you do."
     },
     {
       "surah": 2,
@@ -58998,70 +59063,77 @@
           "position": 1,
           "text_uthmani": "وَٱلَّذِينَ",
           "transliteration": "wa-alladhīna",
-          "translation_bn": "এবং যারা",
+          "translation_bn": "আর তারা যারা",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "And those who"
         },
         {
           "id": 86529,
           "position": 2,
           "text_uthmani": "يُتَوَفَّوْنَ",
           "transliteration": "yutawaffawna",
-          "translation_bn": "মারা যায়",
+          "translation_bn": "মৃত্যুবরণ করে",
           "root": "وفي",
           "lemma": "تَوَفَّىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "die"
         },
         {
           "id": 86530,
           "position": 3,
           "text_uthmani": "مِنكُمْ",
           "transliteration": "minkum",
-          "translation_bn": "তোমাদের মধ্যেথেকে",
+          "translation_bn": "তোমাদের মধ্য হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "among you"
         },
         {
           "id": 86531,
           "position": 4,
           "text_uthmani": "وَيَذَرُونَ",
           "transliteration": "wayadharūna",
-          "translation_bn": "এবং তারা রেখে যায়",
+          "translation_bn": "এবং পেছনে রেখে যায়",
           "root": "وذر",
           "lemma": "يَذَرَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and leave behind"
         },
         {
           "id": 86532,
           "position": 5,
           "text_uthmani": "أَزْوَٰجًۭا",
           "transliteration": "azwājan",
-          "translation_bn": "স্ত্রীদেরকে",
+          "translation_bn": "বিধবা স্ত্রীগণকে,",
           "root": "زوج",
           "lemma": "زَوْج",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "wives,"
         },
         {
           "id": 86533,
           "position": 6,
           "text_uthmani": "يَتَرَبَّصْنَ",
           "transliteration": "yatarabbaṣna",
-          "translation_bn": "তারা অপেক্ষায় রাখবে (অর্থাৎ স্ত্রীরা)",
+          "translation_bn": "তারা অপেক্ষমাণ রাখবে",
           "root": "ربص",
           "lemma": "تَرَبَّصْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they shall wait"
         },
         {
           "id": 86534,
           "position": 7,
           "text_uthmani": "بِأَنفُسِهِنَّ",
           "transliteration": "bi-anfusihinna",
-          "translation_bn": "তাদের নিজেদেরকে",
+          "translation_bn": "নিজেদেরকে",
           "root": "نفس",
           "lemma": "نَفْس",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "concerning themselves"
         },
         {
           "id": 86535,
@@ -59071,7 +59143,8 @@
           "translation_bn": "চার",
           "root": "ربع",
           "lemma": "أَرْبَعَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "four"
         },
         {
           "id": 86536,
@@ -59081,17 +59154,19 @@
           "translation_bn": "মাস",
           "root": "شهر",
           "lemma": "شَهْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "months"
         },
         {
           "id": 86537,
           "position": 10,
           "text_uthmani": "وَعَشْرًۭا ۖ",
           "transliteration": "waʿashran",
-          "translation_bn": "ও দশ (দিন পর্যন্ত)",
+          "translation_bn": "ও দশ দিন;",
           "root": "عشر",
           "lemma": "عَشْر",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and ten [days];"
         },
         {
           "id": 86539,
@@ -59101,67 +59176,74 @@
           "translation_bn": "অতঃপর যখন",
           "root": "—",
           "lemma": "إِذَا\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "then when"
         },
         {
           "id": 86540,
           "position": 12,
           "text_uthmani": "بَلَغْنَ",
           "transliteration": "balaghna",
-          "translation_bn": "তারা পৌঁছে",
+          "translation_bn": "তারা পৌঁছে যাবে",
           "root": "بلغ",
           "lemma": "بَلَغَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they reach"
         },
         {
           "id": 86541,
           "position": 13,
           "text_uthmani": "أَجَلَهُنَّ",
           "transliteration": "ajalahunna",
-          "translation_bn": "তাদের মেয়াদে",
+          "translation_bn": "তাদের নির্ধারিত মেয়াদের সমাপ্তিতে,",
           "root": "اجل",
           "lemma": "أَجَل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "their term,"
         },
         {
           "id": 86542,
           "position": 14,
           "text_uthmani": "فَلَا",
           "transliteration": "falā",
-          "translation_bn": "নেই তখন",
+          "translation_bn": "তখন নেই কোনো",
           "root": "—",
           "lemma": "لَا",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "then there is no"
         },
         {
           "id": 86543,
           "position": 15,
           "text_uthmani": "جُنَاحَ",
           "transliteration": "junāḥa",
-          "translation_bn": "কোনো পাপ",
+          "translation_bn": "দোষ বা বাধা",
           "root": "جنح",
           "lemma": "جُنَاح",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "blame / sin"
         },
         {
           "id": 86544,
           "position": 16,
           "text_uthmani": "عَلَيْكُمْ",
           "transliteration": "ʿalaykum",
-          "translation_bn": "তোমাদের উপর",
+          "translation_bn": "তোমাদের ওপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon you"
         },
         {
           "id": 86545,
           "position": 17,
           "text_uthmani": "فِيمَا",
           "transliteration": "fīmā",
-          "translation_bn": "সেক্ষেত্রে যা",
+          "translation_bn": "সেই বিষয়ে যা",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "concerning what"
         },
         {
           "id": 86546,
@@ -59171,77 +59253,85 @@
           "translation_bn": "তারা করে",
           "root": "فعل",
           "lemma": "فَعَلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they do"
         },
         {
           "id": 86547,
           "position": 19,
           "text_uthmani": "فِىٓ",
           "transliteration": "fī",
-          "translation_bn": "সম্পর্কে",
+          "translation_bn": "ব্যাপারে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "with"
         },
         {
           "id": 86548,
           "position": 20,
           "text_uthmani": "أَنفُسِهِنَّ",
           "transliteration": "anfusihinna",
-          "translation_bn": "তাদের নিজেদের",
+          "translation_bn": "নিজেদের জীবনের",
           "root": "نفس",
           "lemma": "نَفْس",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "themselves"
         },
         {
           "id": 86549,
           "position": 21,
           "text_uthmani": "بِٱلْمَعْرُوفِ ۗ",
           "transliteration": "bil-maʿrūfi",
-          "translation_bn": "ন্যায়সংগত ভাবে",
+          "translation_bn": "মার্জিত ও ন্যায়সঙ্গত নিয়মে;",
           "root": "عرف",
           "lemma": "مَّعْرُوف",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in fairness;"
         },
         {
           "id": 86551,
           "position": 22,
           "text_uthmani": "وَٱللَّهُ",
           "transliteration": "wal-lahu",
-          "translation_bn": "এবং আল্লাহ",
+          "translation_bn": "আর আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and Allah"
         },
         {
           "id": 86552,
           "position": 23,
           "text_uthmani": "بِمَا",
           "transliteration": "bimā",
-          "translation_bn": "ঐ বিষয়ে যা",
+          "translation_bn": "তা যা",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of what"
         },
         {
           "id": 86553,
           "position": 24,
           "text_uthmani": "تَعْمَلُونَ",
           "transliteration": "taʿmalūna",
-          "translation_bn": "তোমরা কাজ কর",
+          "translation_bn": "তোমরা করো",
           "root": "عمل",
           "lemma": "عَمِلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you do"
         },
         {
           "id": 86554,
           "position": 25,
           "text_uthmani": "خَبِيرٌۭ",
           "transliteration": "khabīrun",
-          "translation_bn": "সবিশেষ অবহিত",
+          "translation_bn": "পরিপূর্ণ অবগত।",
           "root": "خبر",
           "lemma": "خَبِير",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is All-Aware."
         },
         {
           "id": 86555,
@@ -59251,15 +59341,16 @@
           "translation_bn": "(২৩৪)",
           "root": "—",
           "lemma": "٢٣٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(234)"
         }
       ],
       "translation_en": "And those who are taken in death among you and leave wives behind - they, [the wives, shall] wait four months and ten [days]. And when they have fulfilled their term, then there is no blame upon you for what they do with themselves in an acceptable manner. And Allah is [fully] Acquainted with what you do.",
       "conventional_en": "And those who are taken in death among you and leave wives behind - they, [the wives, shall] wait four months and ten [days]. And when they have fulfilled their term, then there is no blame upon you for what they do with themselves in an acceptable manner. And Allah is [fully] Acquainted with what you do.",
       "meta_bn": "বিধবা নোড এবং পোস্ট-ক্র্যাশ সিস্টেম বাফারিং উইন্ডো",
-      "modern_translation_bn": "আর তোমাদের নেটওয়ার্ক চেইনের যেসকল মেল ইউজারদের ভৌত হার্ডওয়্যার পার্মানেন্টলি শাটডাউন বা ডেটা-এক্সট্রাক্ট (يُتَوَفَّوْنَ) হয়ে যায় এবং তারা ফিমেল পার্টনার বা স্ত্রীদের (أَزْوَاجًا) এই সিস্টেমে রেখে যায়—সেই ফিমেল নোডসমূহ নতুন কোনো নেটওয়ার্ক মার্জিংয়ের আগে নিজেদের ওওএস-কে টানা চার মাসের লুনার সাইকেল এবং অতিরিক্ত ১০টি দিন বা টাইম-প্যারামিটারের মাপে (أَرْبَعَةَ أَشْهُرٍ وَعَشْرًا) একটি বিশেষ পোস্ট-ক্র্যাশ সিস্টেম বাফারিং উইন্ডোতে বিরত (يَتَرَبَّصْنَ) রাখবে; অতঃপর যখন তারা তাদের এই সুনির্দিষ্ট টাইম-প্যারামিটারের এন্ড-পয়েন্টে (أَجَلَهُنَّ) পৌঁছাবে—তখন তারা তাদের নিজেদের ওওএসের নতুন জীবন-কনফিগারেশনের জন্য সমাজে প্রচলিত সর্বোত্তম ও আইনি প্রটোকল অনুযায়ী যা কিছু সিদ্ধান্ত বা অ্যাকশন এক্সিকিউট (فَعَلْنَ فِي أَنفُسِهِنَّ بِالْمَعْرُوفِ) করবে, সে জন্য তোমাদের সামাজিক প্রসেসরে কোনো এরর বা বাধা থাকবে না; আর তোমরা তোমাদের ওওএসে যেসকল ডেটা-ম্যানিপুলেশন বা ক্রিয়াকলাপ রান করছ, মহাজাগতিক আদি সোর্স কোড তার ব্যাক-এন্ড লুপের প্রতিটি মেকানিজম সম্পর্কে শতভাগ মেমোরি ইনফর্মড বা সম্যক অবগত (خَبِيرٌ)।",
+      "modern_translation_bn": "বিধবাদের শোকপালনের জৈবিক সময়সীমা ও নারীর পূর্ণ পুনর্বাসন: স্বামীর মৃত্যুতে নারীর মানসিক আঘাত ও জরায়ুর অভ্যন্তরীণ অবস্থা (গর্ভধারণের সম্ভাব্যতা) নিশ্চিত করার জন্য ‘চার মাস দশ দিন’ (প্রায় ১৩০ দিন) সময় নির্ধারণ করা হয়েছে। এই সময়সীমা শেষ হওয়া মাত্রই নারী তার জীবনের সম্পূর্ণ স্বাধীন কর্তৃত্ব ফিরে পায়—সে সাজসজ্জা করতে পারে, নিজের পছন্দে পুনর্বার বিবাহবন্ধনে আবদ্ধ হতে পারে। পরিবারের লোকজনের কোনো অধিকার নেই তাকে আজীবন সাদা থান পরিয়ে বন্দি রাখা বা দ্বিতীয় বিয়েতে বাধা সৃষ্টি করা।",
       "lexicon_modern_notes": "أَرْبَعَةَ أَشْهُرٍ وَعَشْرًا — বিধবাদের পোস্ট-ক্র্যাশ ইদ্দত ও ইমিউনোলজিক্যাল ক্লিনিং উইন্ডো: স্বামীর মৃত্যুর তীব্র মনস্তাত্ত্বিক শক/ট্রমার কারণে কর্টিসল ও স্ট্রেস হরমোন শান্ত হওয়া এবং জরায়ুর পূর্ববর্তী কোষীয় ও শুক্রাণুর জেনেটিক মেমোরি প্রাকৃতিকভাবে ধুয়ে ফ্রেশ কোডে রিসেটের জন্য ৪ লুনার মাস ১০ দিন (১৩০ দিন) বাফার টাইম।",
-      "modern_translation_en": "And those male users in your network chain whose physical hardware is permanently shut down or whose data is extracted (يُتَوَفَّوْنَ) and who leave behind female partners or wives (أَزْوَاجًا) in this system—those female nodes shall hold back (يَتَرَبَّصْنَ) their OOS in a special post-crash system buffering window for the duration of four lunar cycles and an additional 10 days or time-parameters (أَرْبَعَةَ أَشْهُرٍ وَعَشْرًا) before any new network merging; then when they reach the terminal endpoint of their designated time-parameter (أَجَلَهُنَّ)—whatever decisions or actions they execute regarding the new life-configuration of their own OOS according to the best socially recognized and legal protocols (فَعَلْنَ فِي أَنفُسِهِنَّ بِالْمَعْرُوفِ), there shall be no error or obstacle in your social processor; and the cosmic Primordial Source Code is fully memory-informed and Cognizant (خَبِيرٌ) of every mechanism in the back-end loop of all data manipulations and operations you run in your OOS.",
+      "modern_translation_en": "Bereavement Periodicity and Autonomous Re-Integration: Prescribing four months and ten days for widows reconciles psychological mourning with absolute certainty of non-pregnancy (ruling out early-trimester gestation). Crucially, the instant this term elapses, complete legal agency and matrimonial autonomy revert to the woman (fi ma fa'alna fi anfusihinna bil-ma'ruf), legally terminating patriarchal customs of coerced celibacy or widow confinement.",
       "conventional_bn": "তোমাদের মধ্য হতে যারা স্ত্রীদেরকে রেখে মারা যাবে সে অবস্থায় স্ত্রীরা নিজেদেরকে চার মাস দশ দিন বিরত রাখবে। তারপর যখন তাদের ইদ্দৎকাল পূর্ণ হবে, তখন তোমাদের নিজেদের সম্বন্ধে বৈধভাবে যা কিছু করবে তাতে তোমাদের কোন গুনাহ নেই। বস্তুতঃ তোমরা যা কিছু করছ, আল্লাহ সে বিষয়ে পরিজ্ঞাত।",
       "meta_en": "Widow Node & Post-Crash System Buffering Window (4 Months 10 Days)",
       "metadata": {
@@ -59270,8 +59361,8 @@
         "core_meaning_en": "And those among you who pass away leaving widows behind, they shall hold themselves in waiting for four months and ten days; then when they have reached their prescribed term, there is no blame upon you concerning that which they do with themselves in recognized decency; and Allah is fully Aware of all that you do.",
         "meta_en": "Widow Node & Post-Crash System Buffering Window (4 Months 10 Days)"
       },
-      "core_meaning_bn": "আর তোমাদের মধ্যে যারা মৃত্যুবরণ করে এবং নিজেদের স্ত্রীদের পেছনে রেখে যায়, সেই বিধবা নারীরা চার মাস দশ দিন পর্যন্ত নিজেদের ইদ্দতের জন্য অপেক্ষা করবে; অতঃপর যখন তারা তাদের নির্ধারিত মেয়াদ পূর্ণ করবে, তখন তারা প্রচলিত শালীন নিয়মে নিজেদের ব্যাপারে বৈধ যা কিছুই করবে তাতে তোমাদের কোনো অপরাধ বা দায় থাকবে না; আর তোমরা যা কিছু করো সে সম্পর্কে আল্লাহ পূর্ণমাত্রায় ওয়াকিবহাল।",
-      "core_meaning_en": "And those among you who pass away leaving widows behind, they shall hold themselves in waiting for four months and ten days; then when they have reached their prescribed term, there is no blame upon you concerning that which they do with themselves in recognized decency; and Allah is fully Aware of all that you do."
+      "core_meaning_bn": "আর তোমাদের মধ্যে যারা মৃত্যুবরণ করে এবং বিধবা স্ত্রী রেখে যায়, সেই স্ত্রীগণ নিজেদেরকে চার মাস দশ দিন অপেক্ষায় রাখবে। অতঃপর যখন তারা তাদের ইদ্দতের মেয়াদ পূর্ণ করবে, তখন তারা নিজেদের ব্যাপারে ন্যায়সঙ্গত ও মার্জিত নিয়মে যা কিছু করবে তাতে তোমাদের কোনো দোষ বা বাধা নেই; আর তোমরা যা করো আল্লাহ সে সম্পর্কে সম্যক অবগত।",
+      "core_meaning_en": "And those who die among you and leave behind wives, they shall wait concerning themselves four months and ten days. Then when they have fulfilled their term, there is no blame upon you for what they do concerning themselves in an acceptable manner. And Allah is fully Aware of what you do."
     },
     {
       "surah": 2,
@@ -59284,110 +59375,121 @@
           "position": 1,
           "text_uthmani": "وَلَا",
           "transliteration": "walā",
-          "translation_bn": "এবং নেই",
+          "translation_bn": "আর নেই",
           "root": "—",
           "lemma": "لَا",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And there is no"
         },
         {
           "id": 86557,
           "position": 2,
           "text_uthmani": "جُنَاحَ",
           "transliteration": "junāḥa",
-          "translation_bn": "কোনো পাপ",
+          "translation_bn": "কোনো দোষ বা পাপ",
           "root": "جنح",
           "lemma": "جُنَاح",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "blame"
         },
         {
           "id": 86558,
           "position": 3,
           "text_uthmani": "عَلَيْكُمْ",
           "transliteration": "ʿalaykum",
-          "translation_bn": "তোমাদের উপর",
+          "translation_bn": "তোমাদের ওপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon you"
         },
         {
           "id": 86559,
           "position": 4,
           "text_uthmani": "فِيمَا",
           "transliteration": "fīmā",
-          "translation_bn": "সেক্ষেত্রে যা",
+          "translation_bn": "সেই বিষয়ে যাতে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in that which"
         },
         {
           "id": 86560,
           "position": 5,
           "text_uthmani": "عَرَّضْتُم",
           "transliteration": "ʿarraḍtum",
-          "translation_bn": "তোমরা আভাস-ইঙ্গিতে প্রকাশ কর",
+          "translation_bn": "তোমরা আকার-ইঙ্গিতে প্রকাশ করো",
           "root": "عرض",
           "lemma": "عَرَّضْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you hint"
         },
         {
           "id": 86561,
           "position": 6,
           "text_uthmani": "بِهِۦ",
           "transliteration": "bihi",
-          "translation_bn": "তা",
+          "translation_bn": "যার দ্বারা",
           "root": "—",
           "lemma": "بِهِۦ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "at"
         },
         {
           "id": 86562,
           "position": 7,
           "text_uthmani": "مِنْ",
           "transliteration": "min",
-          "translation_bn": "বিষয়টি",
+          "translation_bn": "হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of"
         },
         {
           "id": 86563,
           "position": 8,
           "text_uthmani": "خِطْبَةِ",
           "transliteration": "khiṭ'bati",
-          "translation_bn": "বিয়ের প্রস্তাবের",
+          "translation_bn": "বিয়ের প্রস্তাবনার",
           "root": "خطب",
           "lemma": "خِطْبَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a proposal to"
         },
         {
           "id": 86564,
           "position": 9,
           "text_uthmani": "ٱلنِّسَآءِ",
           "transliteration": "l-nisāi",
-          "translation_bn": "(বিধবা) নারীদের",
+          "translation_bn": "নারীদের প্রতি,",
           "root": "نسو",
           "lemma": "نِسَا^ء",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "women"
         },
         {
           "id": 86565,
           "position": 10,
           "text_uthmani": "أَوْ",
           "transliteration": "aw",
-          "translation_bn": "বা",
+          "translation_bn": "কিংবা",
           "root": "—",
           "lemma": "أَو\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "or"
         },
         {
           "id": 86566,
           "position": 11,
           "text_uthmani": "أَكْنَنتُمْ",
           "transliteration": "aknantum",
-          "translation_bn": "তোমরা গোপন কর",
+          "translation_bn": "গোপনে লুকিয়ে রাখো",
           "root": "كنن",
           "lemma": "أَكْنَن",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "conceal"
         },
         {
           "id": 86567,
@@ -59397,17 +59499,19 @@
           "translation_bn": "মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in"
         },
         {
           "id": 86568,
           "position": 13,
           "text_uthmani": "أَنفُسِكُمْ ۚ",
           "transliteration": "anfusikum",
-          "translation_bn": "তোমাদের মনের",
+          "translation_bn": "তোমাদের নিজেদের অন্তরে;",
           "root": "نفس",
           "lemma": "نَفْس",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "yourselves;"
         },
         {
           "id": 86570,
@@ -59417,7 +59521,8 @@
           "translation_bn": "জানেন",
           "root": "علم",
           "lemma": "عَلِمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Knows"
         },
         {
           "id": 86571,
@@ -59427,27 +59532,30 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 86572,
           "position": 16,
           "text_uthmani": "أَنَّكُمْ",
           "transliteration": "annakum",
-          "translation_bn": "তোমরা যে",
+          "translation_bn": "যে নিশ্চয়ই তোমরা",
           "root": "—",
           "lemma": "أَنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "that you"
         },
         {
           "id": 86573,
           "position": 17,
           "text_uthmani": "سَتَذْكُرُونَهُنَّ",
           "transliteration": "satadhkurūnahunna",
-          "translation_bn": "তাদেরকে আলোচনা করবে তোমরা",
+          "translation_bn": "তাদের কথা স্মরণে আনবে ও বিবেচনা করবে;",
           "root": "ذكر",
           "lemma": "ذَكَرَ",
-          "grammar_bn": "ভবিষ্যদ্বাচক (Future)"
+          "grammar_bn": "ভবিষ্যদ্বাচক (Future)",
+          "translation_en": "will mention them;"
         },
         {
           "id": 86574,
@@ -59457,7 +59565,8 @@
           "translation_bn": "কিন্তু",
           "root": "—",
           "lemma": "لَٰكِن\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "but"
         },
         {
           "id": 86575,
@@ -59467,37 +59576,41 @@
           "translation_bn": "না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "নিষেধবাচক (Prohibition)"
+          "grammar_bn": "নিষেধবাচক (Prohibition)",
+          "translation_en": "do not"
         },
         {
           "id": 86576,
           "position": 20,
           "text_uthmani": "تُوَاعِدُوهُنَّ",
           "transliteration": "tuwāʿidūhunna",
-          "translation_bn": "তাদেরকে অঙ্গীকার করবে তোমরা",
+          "translation_bn": "তোমরা তাদের সাথে গোপন প্রতিশ্রুতিবদ্ধ হবে",
           "root": "وعد",
           "lemma": "وَٰعَدْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "make promises with them"
         },
         {
           "id": 86577,
           "position": 21,
           "text_uthmani": "سِرًّا",
           "transliteration": "sirran",
-          "translation_bn": "গোপনে",
+          "translation_bn": "গোপনে,",
           "root": "سرر",
           "lemma": "سِرّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "secretly,"
         },
         {
           "id": 86578,
           "position": 22,
           "text_uthmani": "إِلَّآ",
           "transliteration": "illā",
-          "translation_bn": "এছাড়া",
+          "translation_bn": "ছাড়া",
           "root": "—",
           "lemma": "إِلَّا\r",
-          "grammar_bn": "ব্যাখ্যামূলক (Explanation)"
+          "grammar_bn": "ব্যাখ্যামূলক (Explanation)",
+          "translation_en": "except"
         },
         {
           "id": 86579,
@@ -59507,7 +59620,8 @@
           "translation_bn": "যে",
           "root": "—",
           "lemma": "أَن\r",
-          "grammar_bn": "অধীনস্থ যোজক (Subordinating)"
+          "grammar_bn": "অধীনস্থ যোজক (Subordinating)",
+          "translation_en": "that"
         },
         {
           "id": 86580,
@@ -59517,27 +59631,30 @@
           "translation_bn": "তোমরা বলবে",
           "root": "قول",
           "lemma": "قَالَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you say"
         },
         {
           "id": 86581,
           "position": 25,
           "text_uthmani": "قَوْلًۭا",
           "transliteration": "qawlan",
-          "translation_bn": "কথা",
+          "translation_bn": "এমন মার্জিত কথা",
           "root": "قول",
           "lemma": "قَوْل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "words"
         },
         {
           "id": 86582,
           "position": 26,
           "text_uthmani": "مَّعْرُوفًۭا ۚ",
           "transliteration": "maʿrūfan",
-          "translation_bn": "বিধি মতো",
+          "translation_bn": "যা শিষ্টাচারসম্মত ও প্রকাশ্য;",
           "root": "عرف",
           "lemma": "مَّعْرُوف",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "acceptable;"
         },
         {
           "id": 86584,
@@ -59547,37 +59664,41 @@
           "translation_bn": "এবং না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and do not"
         },
         {
           "id": 86585,
           "position": 28,
           "text_uthmani": "تَعْزِمُوا۟",
           "transliteration": "taʿzimū",
-          "translation_bn": "তোমরা সংকল্প করো",
+          "translation_bn": "তোমরা দৃঢ় সংকল্প করবে",
           "root": "عزم",
           "lemma": "عَزَمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "resolve upon"
         },
         {
           "id": 86586,
           "position": 29,
           "text_uthmani": "عُقْدَةَ",
           "transliteration": "ʿuq'data",
-          "translation_bn": "বন্ধনের",
+          "translation_bn": "আকদ বা বন্ধন সম্পন্ন করার",
           "root": "عقد",
           "lemma": "عُقْدَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the knot of"
         },
         {
           "id": 86587,
           "position": 30,
           "text_uthmani": "ٱلنِّكَاحِ",
           "transliteration": "l-nikāḥi",
-          "translation_bn": "বিয়ের",
+          "translation_bn": "বিবাহের,",
           "root": "نكح",
           "lemma": "نِكَاح",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "marriage"
         },
         {
           "id": 86588,
@@ -59587,47 +59708,52 @@
           "translation_bn": "যতক্ষণ না",
           "root": "—",
           "lemma": "حَتَّىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "until"
         },
         {
           "id": 86589,
           "position": 32,
           "text_uthmani": "يَبْلُغَ",
           "transliteration": "yablugha",
-          "translation_bn": "পৌঁছে",
+          "translation_bn": "পৌঁছে যায়",
           "root": "بلغ",
           "lemma": "بَلَغَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "reaches"
         },
         {
           "id": 86590,
           "position": 33,
           "text_uthmani": "ٱلْكِتَـٰبُ",
           "transliteration": "l-kitābu",
-          "translation_bn": "বিধান (অর্থাৎ ইদ্দত)",
+          "translation_bn": "নির্ধারিত বিধিবদ্ধ ইদ্দতের মেয়াদ",
           "root": "كتب",
           "lemma": "كِتَٰب",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the prescribed term"
         },
         {
           "id": 86591,
           "position": 34,
           "text_uthmani": "أَجَلَهُۥ ۚ",
           "transliteration": "ajalahu",
-          "translation_bn": "তার নির্দিষ্ট সময়ে",
+          "translation_bn": "তার সমাপ্তিতে;",
           "root": "اجل",
           "lemma": "أَجَل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "its end;"
         },
         {
           "id": 86593,
           "position": 35,
           "text_uthmani": "وَٱعْلَمُوٓا۟",
           "transliteration": "wa-iʿ'lamū",
-          "translation_bn": "এবং তোমরা জেনে রেখো",
+          "translation_bn": "এবং জেনে রাখো",
           "root": "علم",
           "lemma": "عَلِمَ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and know"
         },
         {
           "id": 86594,
@@ -59637,7 +59763,8 @@
           "translation_bn": "যে",
           "root": "—",
           "lemma": "أَنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "that"
         },
         {
           "id": 86595,
@@ -59647,7 +59774,8 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 86596,
@@ -59657,17 +59785,19 @@
           "translation_bn": "জানেন",
           "root": "علم",
           "lemma": "عَلِمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "knows"
         },
         {
           "id": 86597,
           "position": 39,
           "text_uthmani": "مَا",
           "transliteration": "mā",
-          "translation_bn": "যা (আছে)",
+          "translation_bn": "যা রয়েছে",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "what is"
         },
         {
           "id": 86598,
@@ -59677,37 +59807,41 @@
           "translation_bn": "মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in"
         },
         {
           "id": 86599,
           "position": 41,
           "text_uthmani": "أَنفُسِكُمْ",
           "transliteration": "anfusikum",
-          "translation_bn": "তোমাদের মনের",
+          "translation_bn": "তোমাদের অন্তরে,",
           "root": "نفس",
           "lemma": "نَفْس",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "yourselves,"
         },
         {
           "id": 86600,
           "position": 42,
           "text_uthmani": "فَٱحْذَرُوهُ ۚ",
           "transliteration": "fa-iḥ'dharūhu",
-          "translation_bn": "অতএব তাকে তোমরা ভয় করো",
+          "translation_bn": "অতএব তাঁকে সমীহ করো ও সতর্ক থাকো;",
           "root": "حذر",
           "lemma": "يَحْذَرُ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "so beware of Him;"
         },
         {
           "id": 86602,
           "position": 43,
           "text_uthmani": "وَٱعْلَمُوٓا۟",
           "transliteration": "wa-iʿ'lamū",
-          "translation_bn": "এবং তোমরা জেনে রেখো",
+          "translation_bn": "এবং জেনে রাখো",
           "root": "علم",
           "lemma": "عَلِمَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and know"
         },
         {
           "id": 86603,
@@ -59717,7 +59851,8 @@
           "translation_bn": "যে",
           "root": "—",
           "lemma": "أَنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "that"
         },
         {
           "id": 86604,
@@ -59727,27 +59862,30 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 86605,
           "position": 46,
           "text_uthmani": "غَفُورٌ",
           "transliteration": "ghafūrun",
-          "translation_bn": "ক্ষমাশীল",
+          "translation_bn": "পরম ক্ষমাশীল,",
           "root": "غفر",
           "lemma": "غَفُور",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is Forgiving,"
         },
         {
           "id": 86606,
           "position": 47,
           "text_uthmani": "حَلِيمٌۭ",
           "transliteration": "ḥalīmun",
-          "translation_bn": "বড় সহনশীল",
+          "translation_bn": "পরম সহনশীল ও পরম ধৈর্যবান।",
           "root": "حلم",
           "lemma": "حَلِيم",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "Most Forbearing."
         },
         {
           "id": 86607,
@@ -59757,15 +59895,16 @@
           "translation_bn": "(২৩৫)",
           "root": "—",
           "lemma": "٢٣٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(235)"
         }
       ],
       "translation_en": "There is no blame upon you for that to which you [indirectly] allude concerning a proposal to women or for what you conceal within yourselves. Allah knows that you will have them in mind. But do not promise them secretly except for saying a proper saying. And do not determine to undertake a marriage contract until the decreed period reaches its end. And know that Allah knows what is within yourselves, so beware of Him. And know that Allah is Forgiving and Forbearing.",
       "conventional_en": "There is no blame upon you for that to which you [indirectly] allude concerning a proposal to women or for what you conceal within yourselves. Allah knows that you will have them in mind. But do not promise them secretly except for saying a proper saying. And do not determine to undertake a marriage contract until the decreed period reaches its end. And know that Allah knows what is within yourselves, so beware of Him. And know that Allah is Forgiving and Forbearing.",
       "meta_bn": "কগনিটিভ সিগন্যাল ও ব্যাক-এন্ড ডেটাবেজ হ্যাকিং প্রটেকশন",
-      "modern_translation_bn": "আর এই প্রটেকশন বাফারিং উইন্ডো বা মেয়াদের ভেতরেই তোমরা যদি অত্যন্ত সূক্ষ্ম এনকোডেড সিগন্যাল বা আকার-ইঙ্গিতের মাধ্যমে (عَرَّضْتُم بِهِ) সেই ফিমেল নোডদের নতুন সম্পর্কের জন্য অফার বা প্রস্তাবের ডেটা পাঠাও অথবা তোমাদের ওওএসের ব্যাক-এন্ড মেমোরিতেই তা সম্পূর্ণ হাইড বা গোপন (أَكْنَنتُمْ فِي أَنفُسِكُمْ) রাখো—তবে তোমাদের সিস্টেমে কোনো এরর বা কোড ভায়োলেশন (وَلَا جُنَاحَ) রেকর্ড হবে না। মহাজাগতিক আদি সোর্স কোড (আল্লাহ) তাঁর ডিফল্ট নিয়মে খুব ভালো করেই জানেন যে—তোমাদের ব্রেনের নিউরাল নেটওয়ার্ক অচিরেই তাদের কথা মেমোরিতে রিকল (سَتَذْكُرُونَهُنَّ) করবে; কিন্তু তোমরা কোনো অফ-লাইন ডার্ক ডাইমেনশনে বা গোপনে (سِرًّا) তাদের সাথে কোনো প্রকার কনফার্মড ব্যাক-চ্যানেল এগ্রিমেন্ট বা ফলস প্রতিশ্রুতি দিয়ে লুপড হয়ো না—সমাজে প্রচলিত সম্পূর্ণ ভদ্র ও আইনি প্রটোকলের কোডেড কথা (قَوْلًا مَّعْرُوفًا) বলা ছাড়া। আর তোমরা এই বাফারিং প্রটোকলের মেয়াদের মাস্টার ডেটা-লগ বা কিতাবটি তার শেষ এন্ড-প্যারামিটারে (حَتَّىٰ يَبْلُغَ الْكِتَابُ أَجَلَهُ) পৌঁছানোর আগে পর্যন্ত এই চূড়ান্ত জেনারেটিভ বাউন্ডিং লুপ তথা বিয়ের বন্ধন টাইট বা কনফার্ম (وَلَا تَعْزِمُوا عُقْدَةَ النِّكَاحِ) করো না। আর ডাটা অ্যানালিটিক্সে অত্যন্ত গুরুত্বের সাথে জেনে রাখো যে—নিশ্চয়ই মহাজাগতিক আদি সোর্স কোড (আল্লাহ) তোমাদের ওওএসের ব্যাক-এন্ড ক্লাউডে বা মনে যা কিছু অপ্রকাশিত ডেটা রান করছে, তার প্রতিটি লজিক রিয়েল টাইমে জানেন (يَعْلَمُ مَا فِي أَنفُսِكُمْ); সুতরাং তোমরা তাঁর এই স্বয়ংক্রিয় এন্ট্রপি ফিল্টারের ডেপ্লয়মেন্ট থেকে সতর্ক ও সুরক্ষামূলক প্রটোকলে অ্যাক্টিভেট (فَاحْذَرُوهُ) থাকো; আর জেনে রাখো যে, নিশ্চয়ই আল্লাহ পরম ক্ষমাশীল এবং সিস্টেম সহনশীল (حَلِيمٌ)।",
+      "modern_translation_bn": "শোকাবস্থায় নারীর মর্যাদাপূর্ণ সুরক্ষা ও গোপন আঁতাত প্রতিরোধ: বিধবা বা তালাকপ্রাপ্তা নারীর শোক ও ইদ্দতের নাজুক মুহূর্তে তাকে সরাসরি বিয়ের প্রস্তাব দিয়ে বিব্রত করা বা গোপনে কোনো আপত্তিকর আঁতাত করা নিষিদ্ধ। তবে ভদ্র ও শালীন ভঙ্গিতে ভবিষ্যৎ পুনর্বাসনের সদিচ্ছার পরোক্ষ ইঙ্গিত দেওয়া বৈধ রাখা হয়েছে। ইদ্দতের সময়সীমা শেষ না হওয়া পর্যন্ত কোনো অবস্থাতেই বিয়ের চুক্তি চূড়ান্ত করা যাবে না—যা নারীর মানসিক নিরাময় ও সমাজের সুস্থ নৈতিক পরিবেশ রক্ষা করে।",
       "lexicon_modern_notes": "فِيمَا عَرَّضْتُم بِهِۦ مِنْ خِطْبَةِ ٱلنِّسَآءِ — প্রোটেক্টেড কমিউনিকেশন কোড: ইদ্দতকালীন সময়ে সরাসরি নয় বরং শালীন ইঙ্গিতের অনুমতি দিয়ে নারীদের মনস্তাত্ত্বিক সুরক্ষা।",
-      "modern_translation_en": "And within this protection buffering window or term, if you transmit offer or proposal data for a new relationship to those female nodes via subtle encoded signals or allusions (عَرَّضْتُم بِهِ), or keep it entirely hidden within the back-end memory of your OOS (أَكْنَنتُمْ فِي أَنفُسِكُمْ)—no error or code violation (وَلَا جُنَاحَ) shall be recorded in your system. The cosmic Primordial Source Code (Allah) knows perfectly by His default law that your brain's neural network will soon recall them in memory (سَتَذْكُرُونَهُنَّ); but do not loop with them in an offline dark dimension or secretly (سِرًّا) with confirmed back-channel agreements or false promises—except that you speak coded speech of fully upright and legal protocol recognized in society (قَوْلًا مَّعْرُوفًا). And do not tie or confirm this ultimate generative bonding loop—namely the marriage bond (وَلَا تَعْزِمُوا عُقْدَةَ النِّكَاحِ)—until the master data-log or Book of this buffering protocol reaches its final end-parameter (حَتَّىٰ يَبْلُغَ الْكِتَابُ أَجَلَهُ). And know with utmost importance in data analytics that—the cosmic Primordial Source Code (Allah) knows in real time every logic of whatever undisclosed data is running within the back-end cloud or mind of your OOS (يَعْلَمُ مَا فِي أَنفُسِكُمْ); therefore, remain vigilant and activated in protective protocols against the deployment of His automated entropy filter (فَاحْذَرُوهُ); and know that Allah is Most-Forgiving and System-Forbearing (حَلِيمٌ).",
+      "modern_translation_en": "Protective Etiquette During Vulnerable Transitions: While acknowledging natural human inclination toward remarriage, divine etiquette forbids exploitative overtures or clandestine agreements during the vulnerable mourning phase. Only dignified, ambiguous gestures (ta'ridh) are tolerated. The formal marital bond ('uqdat an-nikah) remains strictly void until the statutory waiting period naturally terminates, preserving emotional clarity.",
       "conventional_bn": "তোমাদের প্রতি গুনাহ নেই যদি তোমরা কথার ইশারায় নারীদেরকে বিবাহের প্রস্তাব পাঠাও, কিংবা নিজেদের মনে গোপন রাখ। আল্লাহ অবগত আছেন যে, ঐ স্ত্রীলোকদের সাথে তোমাদের বিবাহ করার খেয়াল সত্বরই জাগবে, কিন্তু তাদের সাথে গোপন অঙ্গীকার করো না, কিন্তু বৈধভাবে কথাবার্তা বলতে পার এবং তোমরা বিবাহ সম্পাদনের সংকল্প করো না যে পর্যন্ত ইদ্দৎ পূর্ণ না হয় এবং জেনে রেখ, আল্লাহ নিশ্চয়ই তোমাদের মনোভাব জ্ঞাত আছেন, সুতরাং তাঁকে ভয় কর এবং জেনে রেখ, নিশ্চয়ই আল্লাহ ক্ষমাশীল, পরম সহিষ্ণু।",
       "meta_en": "Cognitive Signal Restraint & Anti-Back-End Channel Infiltration",
       "metadata": {
@@ -59776,8 +59915,8 @@
         "core_meaning_en": "And there is no sin upon you in hinting at a marriage proposal unto these women during their waiting period or in concealing it within your conscious hearts; Allah knows that you will remember them; but make no secret commitments with them except that you speak recognized, honorable words; and do not resolve upon tying the marriage knot until the prescribed waiting term has reached its completion; and know that Allah knows what is within your innermost souls, so beware of Him; and know that Allah is All-Forgiving, Most Forbearing.",
         "meta_en": "Cognitive Signal Restraint & Anti-Back-End Channel Infiltration"
       },
-      "core_meaning_bn": "আর সেই বিধবা বা তালাকপ্রাপ্ত নারীদের ইদ্দত চলাকালীন ইঙ্গিতে বিবাহের প্রস্তাব দিলে কিংবা তোমাদের অন্তরে তা গোপনে লালন করলে তোমাদের কোনো অপরাধ নেই; আল্লাহ সম্যক জানেন যে তোমরা অদূর ভবিষ্যতে তাদের স্মরণ করবে; কিন্তু তাদের সাথে প্রচলিত শালীন ও মার্জিত বাক্য বিনিময় ছাড়া গোপনে কোনো অনৈতিক প্রতিশ্রুতিতে আবদ্ধ হয়ো না; আর নির্ধারিত ইদ্দতের মেয়াদ পূর্ণ না হওয়া পর্যন্ত বিবাহের চূড়ান্ত বন্ধনের সংকল্প কোরো না; এবং জেনে রাখো—তোমাদের অন্তরের গোপন ভাবনাসমূহ আল্লাহ নিখুঁতভাবে জানেন, অতএব তাঁকে ভয় করো; এবং নিশ্চিত জেনে রাখো—আল্লাহ পরম ক্ষমাশীল, পরম ধৈর্যশীল সহনশীল।",
-      "core_meaning_en": "And there is no sin upon you in hinting at a marriage proposal unto these women during their waiting period or in concealing it within your conscious hearts; Allah knows that you will remember them; but make no secret commitments with them except that you speak recognized, honorable words; and do not resolve upon tying the marriage knot until the prescribed waiting term has reached its completion; and know that Allah knows what is within your innermost souls, so beware of Him; and know that Allah is All-Forgiving, Most Forbearing."
+      "core_meaning_bn": "আর ইদ্দত পালনকারী নারীদের কাছে আকার-ইঙ্গিতে বিবাহের আগ্রহ প্রকাশ করায় কিংবা অন্তরে তা গোপন রাখায় তোমাদের কোনো অপরাধ বা পাপ নেই। আল্লাহ জানতেন যে তোমরা অবশ্যই তাদের কথা মনে আনবে; কিন্তু শিষ্টাচারপূর্ণ ও মার্জিত কথা বলা ছাড়া গোপনে তাদের সাথে কোনো বিয়ে বা গোপন অঙ্গীকার করবে না। আর নির্ধারিত ইদ্দতের মেয়াদ পূর্ণ না হওয়া পর্যন্ত বিবাহের চূড়ান্ত বন্ধন বা আকদ করার সংকল্প করবে না। আর জেনে রাখো যে তোমাদের অন্তরে যা কিছু আছে আল্লাহ তা ভালো করেই জানেন, অতএব তাঁকে সমীহ করো; আর জেনে রাখো যে আল্লাহ পরম ক্ষমাশীল, পরম ধৈর্যশীল।",
+      "core_meaning_en": "There is no blame upon you if you hint at a proposal to women or keep it concealed in your hearts. Allah knows that you will remember them. But do not make secret promises with them except that you speak honorable words. And do not resolve on the knot of marriage until the prescribed term reaches its end. And know that Allah knows what is in your minds, so beware of Him; and know that Allah is Forgiving and Forbearing."
     },
     {
       "surah": 2,
@@ -59793,27 +59932,30 @@
           "translation_bn": "নেই",
           "root": "—",
           "lemma": "لَا",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "There is no"
         },
         {
           "id": 86609,
           "position": 2,
           "text_uthmani": "جُنَاحَ",
           "transliteration": "junāḥa",
-          "translation_bn": "কোনো পাপ",
+          "translation_bn": "কোনো পাপ বা দোষ",
           "root": "جنح",
           "lemma": "جُنَاح",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "blame"
         },
         {
           "id": 86610,
           "position": 3,
           "text_uthmani": "عَلَيْكُمْ",
           "transliteration": "ʿalaykum",
-          "translation_bn": "তোমাদের উপর",
+          "translation_bn": "তোমাদের ওপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon you"
         },
         {
           "id": 86611,
@@ -59823,7 +59965,8 @@
           "translation_bn": "যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "শর্তবাচক (Conditional)"
+          "grammar_bn": "শর্তবাচক (Conditional)",
+          "translation_en": "if"
         },
         {
           "id": 86612,
@@ -59833,27 +59976,30 @@
           "translation_bn": "তোমরা তালাক দাও",
           "root": "طلق",
           "lemma": "طَلَّقَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you divorce"
         },
         {
           "id": 86613,
           "position": 6,
           "text_uthmani": "ٱلنِّسَآءَ",
           "transliteration": "l-nisāa",
-          "translation_bn": "স্ত্রীদেরকে",
+          "translation_bn": "স্ত্রীদের",
           "root": "نسو",
           "lemma": "نِسَا^ء",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "women"
         },
         {
           "id": 86614,
           "position": 7,
           "text_uthmani": "مَا",
           "transliteration": "mā",
-          "translation_bn": "যে পর্যন্ত",
+          "translation_bn": "যতক্ষণ না",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "অধীনস্থ যোজক (Subordinating)"
+          "grammar_bn": "অধীনস্থ যোজক (Subordinating)",
+          "translation_en": "as long as"
         },
         {
           "id": 86615,
@@ -59863,37 +60009,41 @@
           "translation_bn": "না",
           "root": "—",
           "lemma": "لَم\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "not"
         },
         {
           "id": 86616,
           "position": 9,
           "text_uthmani": "تَمَسُّوهُنَّ",
           "transliteration": "tamassūhunna",
-          "translation_bn": "তাদেরকে স্পর্শ কর",
+          "translation_bn": "তোমরা তাদের স্পর্শ করেছ (শারীরিক মিলন করেছ),",
           "root": "مسس",
           "lemma": "مَسَّ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you have touched them"
         },
         {
           "id": 86617,
           "position": 10,
           "text_uthmani": "أَوْ",
           "transliteration": "aw",
-          "translation_bn": "অথবা",
+          "translation_bn": "কিংবা",
           "root": "—",
           "lemma": "أَو\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "or"
         },
         {
           "id": 86618,
           "position": 11,
           "text_uthmani": "تَفْرِضُوا۟",
           "transliteration": "tafriḍū",
-          "translation_bn": "তোমরা ধার্য কর (নাই)",
+          "translation_bn": "তোমরা নির্ধারণ করেছ",
           "root": "فرض",
           "lemma": "فَرَضَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "settled"
         },
         {
           "id": 86619,
@@ -59903,137 +60053,151 @@
           "translation_bn": "তাদের জন্য",
           "root": "—",
           "lemma": "لَهُنَّ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for them"
         },
         {
           "id": 86620,
           "position": 13,
           "text_uthmani": "فَرِيضَةًۭ ۚ",
           "transliteration": "farīḍatan",
-          "translation_bn": "কোনো মোহর",
+          "translation_bn": "কোনো দেনমোহর;",
           "root": "فرض",
           "lemma": "فَرِيضَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a specified dowry;"
         },
         {
           "id": 86622,
           "position": 14,
           "text_uthmani": "وَمَتِّعُوهُنَّ",
           "transliteration": "wamattiʿūhunna",
-          "translation_bn": "এবং তাদেরকে কিছু খরচপত্র দাও",
+          "translation_bn": "তবে তোমরা তাদের আর্থিক ক্ষতিপূরণ ও উপহার দাও;",
           "root": "متع",
           "lemma": "مَّتَّعْ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and provide for them;"
         },
         {
           "id": 86623,
           "position": 15,
           "text_uthmani": "عَلَى",
           "transliteration": "ʿalā",
-          "translation_bn": "উপর",
+          "translation_bn": "ওপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon"
         },
         {
           "id": 86624,
           "position": 16,
           "text_uthmani": "ٱلْمُوسِعِ",
           "transliteration": "l-mūsiʿi",
-          "translation_bn": "সংগতিসম্পন্ন ব্যক্তি",
+          "translation_bn": "ধনী ও সামর্থ্যবানের",
           "root": "وسع",
           "lemma": "مُوسِع",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the wealthy"
         },
         {
           "id": 86625,
           "position": 17,
           "text_uthmani": "قَدَرُهُۥ",
           "transliteration": "qadaruhu",
-          "translation_bn": "তার সাধ্যমত",
+          "translation_bn": "তার সামর্থ্য অনুযায়ী,",
           "root": "قدر",
           "lemma": "قَدَر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "according to his means,"
         },
         {
           "id": 86626,
           "position": 18,
           "text_uthmani": "وَعَلَى",
           "transliteration": "waʿalā",
-          "translation_bn": "ও উপর",
+          "translation_bn": "এবং ওপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and upon"
         },
         {
           "id": 86627,
           "position": 19,
           "text_uthmani": "ٱلْمُقْتِرِ",
           "transliteration": "l-muq'tiri",
-          "translation_bn": "বিত্তহীনের",
+          "translation_bn": "দরিদ্র ও স্বল্প উপার্জনের",
           "root": "قتر",
           "lemma": "مُقْتِر",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the constrained"
         },
         {
           "id": 86628,
           "position": 20,
           "text_uthmani": "قَدَرُهُۥ",
           "transliteration": "qadaruhu",
-          "translation_bn": "তার সাধ্যমত",
+          "translation_bn": "তার সাধ্য অনুযায়ী—",
           "root": "قدر",
           "lemma": "قَدَر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "according to his means—"
         },
         {
           "id": 86629,
           "position": 21,
           "text_uthmani": "مَتَـٰعًۢا",
           "transliteration": "matāʿan",
-          "translation_bn": "খরচপত্র দেবে",
+          "translation_bn": "এক সম্মানজনক ক্ষতিপূরণ ও সামগ্রী",
           "root": "متع",
           "lemma": "مَتَٰع",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a provision"
         },
         {
           "id": 86630,
           "position": 22,
           "text_uthmani": "بِٱلْمَعْرُوفِ ۖ",
           "transliteration": "bil-maʿrūfi",
-          "translation_bn": "ন্যায়সংগত ভাবে",
+          "translation_bn": "মার্জিত ও ন্যায়সঙ্গত নিয়মে;",
           "root": "عرف",
           "lemma": "مَّعْرُوف",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in fairness;"
         },
         {
           "id": 86632,
           "position": 23,
           "text_uthmani": "حَقًّا",
           "transliteration": "ḥaqqan",
-          "translation_bn": "কর্তব্য",
+          "translation_bn": "এটি এক সুনিশ্চিত কর্তব্য",
           "root": "حقق",
           "lemma": "حَقّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a duty"
         },
         {
           "id": 86633,
           "position": 24,
           "text_uthmani": "عَلَى",
           "transliteration": "ʿalā",
-          "translation_bn": "উপর",
+          "translation_bn": "ওপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon"
         },
         {
           "id": 86634,
           "position": 25,
           "text_uthmani": "ٱلْمُحْسِنِينَ",
           "transliteration": "l-muḥ'sinīna",
-          "translation_bn": "সৎকর্মশীল লোকদের",
+          "translation_bn": "ইহসানকারী ও সদাচারীদের।",
           "root": "حسن",
           "lemma": "مُحْسِن",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the doers of good."
         },
         {
           "id": 86635,
@@ -60043,15 +60207,16 @@
           "translation_bn": "(২৩৬)",
           "root": "—",
           "lemma": "٢٣٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(236)"
         }
       ],
       "translation_en": "There is no blame upon you if you divorce women you have not touched nor specified for them an obligation. But give them [a gift of] compensation - the wealthy according to his capability and the poor according to his capability - a provision according to what is acceptable, a duty upon the doers of good.",
       "conventional_en": "There is no blame upon you if you divorce women you have not touched nor specified for them an obligation. But give them [a gift of] compensation - the wealthy according to his capability and the poor according to his capability - a provision according to what is acceptable, a duty upon the doers of good.",
       "meta_bn": "প্রি-কোর রিলেশনশিপ রিসোর্স সেটেলমেন্ট",
-      "modern_translation_bn": "তোমাদের ওওএসে কোনো এরর বা বালাই (لَّا جُنَاحَ) থাকবে না—যদি তোমরা ফিমেল নোডদের সাথে কো-অ্যাক্সিয়াল ফিজিক্যাল কানেকশন বা মিলন (مَا لَمْ تَمَسُّوهُنَّ) এক্সিকিউট করার আগে অথবা তাদের প্রোফাইলে কোনো সুনির্দিষ্ট মেটেরিয়াল রিসোর্স বা মোহরানার ডাটাবেজ ফিক্সড বা নির্ধারণ (تَفْرِضُوا لَهُنَّ فَرِيضَةً) করার পূর্বেই তাদের সম্পর্কচ্যুতি বা তালাক দাও; [যেহেতু তাদের সিস্টেমে কোনো ফিজিক্যাল ড্যামেজ ঘটেনি, তাই মোহরানা মওকুফ হলেও] তোমরা তোমাদের ওওএস থেকে তাদের একটি ওয়ান-টাইম সিস্টেম-কম্পেনসেশন বা এককালীন স্বস্তিদায়ক উপহার/রিসোর্স (وَمَتِّعُوهُنَّ) রিলিজ করো—উচ্চ ফিন্যান্সিয়াল ব্যাকআপ ও অতি-ক্ষমতাসম্পন্ন মেল ইউজার (الْمُوسِعِ) তার সর্বোচ্চ ক্যাপাসিটি মাপে (قَدَرُهُ) এবং সংকীর্ণ ফিন্যান্সিয়াল বা দুর্বল মেল ইউজার (الْمُقْتِرِ) তার নিজস্ব লো-ক্যাপাসিটির মাপে, সমাজে প্রচলিত সর্বোত্তম ও আইনি প্রটোকল অনুযায়ী (مَتَاعًا بِالْمَعْرُوفِ); এটি সিস্টেমের অল-রাউন্ড অপ্টিমাইজেশন ও সৌন্দর্য পরিচালনাকারী প্রতিটি উন্নত নোডের (الْمُحْسِنِينَ) জন্য একটি ডিফল্ট বা অবজেক্টিভ দায়িত্ব (حَقًّا)।",
+      "modern_translation_bn": "অবাস্তবায়িত বিয়ে ভেঙে গেলেও ক্ষতিপূরণের মানবিক বাধ্যবাধকতা (‘মাতা‘’): আকদের পর শারীরিক মিলন বা মোহরানা ঠিক করার আগেই যদি কোনো কারণে বিচ্ছেদ ঘটে, তবুও পুরুষ নারীকে খালি হাতে অপমানিত করে বিদায় দিতে পারে না। নারী যে আশা নিয়ে বিয়েতে সম্মত হয়েছিল, তার মানসিক সান্ত্বনা ও আর্থিক ক্ষতিপূরণ হিসেবে পুরুষকে তার আর্থিক সামর্থ্য অনুযায়ী সম্মানজনক অনুদান (‘মাতা‘আম বিল-মা‘রুফ’) দিতেই হবে। এটি ইসলামের এক অনন্য মানবিক সৌন্দর্য।",
       "lexicon_modern_notes": "لَّا جُنَاحَ عَلَيْكُمْ إِن طَلَّقْتُمُ ٱلنِّسَآءَ — ফেয়ার সেটেলমেন্ট ও প্রি-কনজুমেশন ডিসচার্জ: বৈবাহিক মিলনের পূর্বে বিচ্ছেদ ঘটলেও উপহার দিয়ে সম্মানিতভাবে বিদায়।",
-      "modern_translation_en": "There is no error or fault in your OOS (لَّا جُنَاحَ) if you divorce female nodes before executing coaxial physical connection or consummation with them (مَا لَمْ تَمَسُّوهُنَّ) or before fixing and designating a specific material resource or dower database in their profile (تَفْرِضُوا لَهُنَّ فَرِيضَةً); [and since no physical damage occurred to their system, though the full dower is waived], release unto them from your OOS a one-time system-compensation or comforting gift/resource (وَمَتِّعُوهُنَّ)—the male user with high financial backup and ample capacity (الْمُوسِعِ) according to his maximum capacity measure (قَدَرُهُ), and the constrained or low-capacity male user (الْمُقْتِرِ) according to his low capacity measure, as a provision according to the best socially recognized legal protocols (مَتَاعًا بِالْمَعْرُوفِ); this is an objective and default obligation (حَقًّا) upon every upgraded node operating all-round optimization and systemic excellence (الْمُحْسِنِينَ).",
+      "modern_translation_en": "Pre-Consummation Separation Settlement: Even if marriage is dissolved prior to coitus or dowry specification, the woman must not exit with empty-handed indignity. The Quran mandates compensatory consolation grants (Mata'an bil-ma'ruf), scaled dynamically to the husband's socioeconomic capacity (al-musi'i qadaruhu wa 'ala al-muqtiri qadaruhu). Emotional dignity is preserved through economic fairness.",
       "conventional_bn": "তোমাদের প্রতি কোন গুনাহ নেই, যদি তোমরা স্ত্রীদেরকে স্পর্শ না ক’রে, কিংবা তাদের মহর ধার্য না করে তালাক দাও এবং তোমরা স্ত্রীদের জন্য খরচের সংস্থান করবে, অবস্থাপন্ন ব্যক্তি তার সাধ্যমত এবং অবস্থাহীন ব্যক্তি তার সাধ্যমত বিধি অনুযায়ী খরচপত্রের ব্যবস্থা করবে, পুণ্যবানদের উপর এটা দায়িত্ব।",
       "meta_en": "Pre-Consummation Separation & Gracious Resource Settlement",
       "metadata": {
@@ -60062,8 +60227,8 @@
         "core_meaning_en": "There is no sin upon you if you divorce women before you have touched them intimately or appointed for them a statutory dowry (Mahr); yet provide for them an honorable compensation—the affluent according to his means and the constrained according to his means—a fair provision in recognized decency; an obligation incumbent upon the doers of excellence (Muḥsinīn).",
         "meta_en": "Pre-Consummation Separation & Gracious Resource Settlement"
       },
-      "core_meaning_bn": "স্ত্রীদের স্পর্শ করার পূর্বে কিংবা তাদের জন্য কোনো মোহর নির্ধারণ করার পূর্বে যদি তোমরা তাদের তালাক দাও, তবে তোমাদের ওপর কোনো পাপ বা অপরাধ নেই; তবে তাদের জীবন নির্বাহের জন্য কিছু উপহার বা ক্ষতিপূরণ (মাতা') প্রদান করো—বিত্তবান ব্যক্তি তার নিজস্ব সামর্থ্য অনুযায়ী এবং অসচ্ছল ব্যক্তি তার নিজস্ব সাধ্য অনুযায়ী প্রচলিত সুন্দর নিয়মে এই উপহার দেবে; সদাচারী ইহসানকারীদের ওপর এটি এক পরম নৈতিক দায়িত্ব।",
-      "core_meaning_en": "There is no sin upon you if you divorce women before you have touched them intimately or appointed for them a statutory dowry (Mahr); yet provide for them an honorable compensation—the affluent according to his means and the constrained according to his means—a fair provision in recognized decency; an obligation incumbent upon the doers of excellence (Muḥsinīn)."
+      "core_meaning_bn": "তোমাদের কোনো পাপ নেই যদি তোমরা স্ত্রীদের স্পর্শ (শারীরিক মিলন) করার পূর্বে কিংবা তাদের দেনমোহর ধার্য করার পূর্বেই তালাক দাও। তবে তাদের কিছু সংস্থান ও উপহার (মুতা‘আহ) প্রদান করো—ধনী তার সামর্থ্য অনুযায়ী এবং স্বল্প আয়ের লোক তার সাধ্য অনুযায়ী মার্জিত নিয়মে এই ক্ষতিপূরণ প্রদান করবে; সৎকর্মশীল ও ইহসানকারীদের ওপর এটি এক সুনিশ্চিত কর্তব্য।",
+      "core_meaning_en": "There is no blame upon you if you divorce women before you have touched them or specified for them an obligation. But give them a compensation—the wealthy according to his capability and the constrained according to his capability—a provision in fairness, a duty upon the doers of good."
     },
     {
       "surah": 2,
@@ -60076,40 +60241,44 @@
           "position": 1,
           "text_uthmani": "وَإِن",
           "transliteration": "wa-in",
-          "translation_bn": "এবং যদি",
+          "translation_bn": "আর যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And if"
         },
         {
           "id": 86637,
           "position": 2,
           "text_uthmani": "طَلَّقْتُمُوهُنَّ",
           "transliteration": "ṭallaqtumūhunna",
-          "translation_bn": "তাদেরকে তোমরা তালাক দিয়ে দাও",
+          "translation_bn": "তোমরা তাদের তালাক দাও",
           "root": "طلق",
           "lemma": "طَلَّقَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you divorce them"
         },
         {
           "id": 86638,
           "position": 3,
           "text_uthmani": "مِن",
           "transliteration": "min",
-          "translation_bn": "থেকে",
+          "translation_bn": "হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 86639,
           "position": 4,
           "text_uthmani": "قَبْلِ",
           "transliteration": "qabli",
-          "translation_bn": "এর পূর্বেই",
+          "translation_bn": "পূর্বে",
           "root": "قبل",
           "lemma": "قَبْل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "before"
         },
         {
           "id": 86640,
@@ -60119,37 +60288,41 @@
           "translation_bn": "যে",
           "root": "—",
           "lemma": "أَن\r",
-          "grammar_bn": "অধীনস্থ যোজক (Subordinating)"
+          "grammar_bn": "অধীনস্থ যোজক (Subordinating)",
+          "translation_en": "that"
         },
         {
           "id": 86641,
           "position": 6,
           "text_uthmani": "تَمَسُّوهُنَّ",
           "transliteration": "tamassūhunna",
-          "translation_bn": "তাদেরকে স্পর্শ করবে",
+          "translation_bn": "তোমরা তাদের স্পর্শ করেছ",
           "root": "مسس",
           "lemma": "مَسَّ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you have touched them"
         },
         {
           "id": 86642,
           "position": 7,
           "text_uthmani": "وَقَدْ",
           "transliteration": "waqad",
-          "translation_bn": "অথচ নিশ্চয়ই",
+          "translation_bn": "অথচ নিশ্চিতভাবে",
           "root": "—",
           "lemma": "قَد\r",
-          "grammar_bn": "অবস্থাবাচক (Circumstantial)"
+          "grammar_bn": "অবস্থাবাচক (Circumstantial)",
+          "translation_en": "and"
         },
         {
           "id": 86643,
           "position": 8,
           "text_uthmani": "فَرَضْتُمْ",
           "transliteration": "faraḍtum",
-          "translation_bn": "তোমরা ধার্য করেছ",
+          "translation_bn": "তোমরা নির্ধারণ করেছিলে",
           "root": "فرض",
           "lemma": "فَرَضَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you have settled"
         },
         {
           "id": 86644,
@@ -60159,217 +60332,239 @@
           "translation_bn": "তাদের জন্য",
           "root": "—",
           "lemma": "لَهُنَّ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for them"
         },
         {
           "id": 86645,
           "position": 10,
           "text_uthmani": "فَرِيضَةًۭ",
           "transliteration": "farīḍatan",
-          "translation_bn": "মোহর",
+          "translation_bn": "কোনো নির্দিষ্ট দেনমোহর,",
           "root": "فرض",
           "lemma": "فَرِيضَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a specified dowry,"
         },
         {
           "id": 86646,
           "position": 11,
           "text_uthmani": "فَنِصْفُ",
           "transliteration": "faniṣ'fu",
-          "translation_bn": "অর্ধেক তবে",
+          "translation_bn": "তবে অর্ধেক পরিশোধ করতে হবে",
           "root": "نصف",
           "lemma": "نِصْف",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "then half of"
         },
         {
           "id": 86647,
           "position": 12,
           "text_uthmani": "مَا",
           "transliteration": "mā",
-          "translation_bn": "যা",
+          "translation_bn": "তা যা",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "what"
         },
         {
           "id": 86648,
           "position": 13,
           "text_uthmani": "فَرَضْتُمْ",
           "transliteration": "faraḍtum",
-          "translation_bn": "তোমরা ধার্য করেছ (মোহর)",
+          "translation_bn": "তোমরা ধার্য করেছিলে;",
           "root": "فرض",
           "lemma": "فَرَضَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you settled;"
         },
         {
           "id": 86649,
           "position": 14,
           "text_uthmani": "إِلَّآ",
           "transliteration": "illā",
-          "translation_bn": "কিন্তু",
+          "translation_bn": "কেবল যদি ছাড়া",
           "root": "—",
           "lemma": "إِلَّا\r",
-          "grammar_bn": "ব্যাখ্যামূলক (Explanation)"
+          "grammar_bn": "ব্যাখ্যামূলক (Explanation)",
+          "translation_en": "except"
         },
         {
           "id": 86650,
           "position": 15,
           "text_uthmani": "أَن",
           "transliteration": "an",
-          "translation_bn": "যে ছাড়া (স্ত্রীরা)",
+          "translation_bn": "যে",
           "root": "—",
           "lemma": "أَن\r",
-          "grammar_bn": "অধীনস্থ যোজক (Subordinating)"
+          "grammar_bn": "অধীনস্থ যোজক (Subordinating)",
+          "translation_en": "that"
         },
         {
           "id": 86651,
           "position": 16,
           "text_uthmani": "يَعْفُونَ",
           "transliteration": "yaʿfūna",
-          "translation_bn": "তারা ক্ষমা প্রকাশ করে (না নেয়)",
+          "translation_bn": "তারা (নারীরা) স্বেচ্ছায় মাফ করে দেয়,",
           "root": "عفو",
           "lemma": "عَفَا",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they remit,"
         },
         {
           "id": 86652,
           "position": 17,
           "text_uthmani": "أَوْ",
           "transliteration": "aw",
-          "translation_bn": "অথবা",
+          "translation_bn": "কিংবা",
           "root": "—",
           "lemma": "أَو\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "or"
         },
         {
           "id": 86653,
           "position": 18,
           "text_uthmani": "يَعْفُوَا۟",
           "transliteration": "yaʿfuwā",
-          "translation_bn": "সে ক্ষমা করে (পূর্ণ দেয়)",
+          "translation_bn": "মাফ করে দেয় / পূর্ণ মোহর ছেড়ে দেয়",
           "root": "عفو",
           "lemma": "عَفَا",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "remits"
         },
         {
           "id": 86654,
           "position": 19,
           "text_uthmani": "ٱلَّذِى",
           "transliteration": "alladhī",
-          "translation_bn": "যে (পুরুষ)",
+          "translation_bn": "সেই ব্যক্তি যার",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "the one in whose"
         },
         {
           "id": 86655,
           "position": 20,
           "text_uthmani": "بِيَدِهِۦ",
           "transliteration": "biyadihi",
-          "translation_bn": "যার হাতের মধ্যে (রয়েছে)",
+          "translation_bn": "হাতে রয়েছে",
           "root": "يدي",
           "lemma": "يَد",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "hand is"
         },
         {
           "id": 86656,
           "position": 21,
           "text_uthmani": "عُقْدَةُ",
           "transliteration": "ʿuq'datu",
-          "translation_bn": "বন্ধন",
+          "translation_bn": "বিবাহের",
           "root": "عقد",
           "lemma": "عُقْدَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the knot of"
         },
         {
           "id": 86657,
           "position": 22,
           "text_uthmani": "ٱلنِّكَاحِ ۚ",
           "transliteration": "l-nikāḥi",
-          "translation_bn": "বিয়ের (তা স্বতন্ত্র কথা)",
+          "translation_bn": "আকদ ও বন্ধন (স্বামী);",
           "root": "نكح",
           "lemma": "نِكَاح",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "marriage;"
         },
         {
           "id": 86659,
           "position": 23,
           "text_uthmani": "وَأَن",
           "transliteration": "wa-an",
-          "translation_bn": "এবং (এও) যে",
+          "translation_bn": "আর এই যে",
           "root": "—",
           "lemma": "أَن\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and that"
         },
         {
           "id": 86660,
           "position": 24,
           "text_uthmani": "تَعْفُوٓا۟",
           "transliteration": "taʿfū",
-          "translation_bn": "তোমরা ক্ষমা করবে",
+          "translation_bn": "তোমরা ক্ষমা ও উদারতা প্রদর্শন করবে,",
           "root": "عفو",
           "lemma": "عَفَا",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you remit"
         },
         {
           "id": 86661,
           "position": 25,
           "text_uthmani": "أَقْرَبُ",
           "transliteration": "aqrabu",
-          "translation_bn": "(তা) নিকটতর",
+          "translation_bn": "তা অধিকতর নিকটবর্তী",
           "root": "قرب",
           "lemma": "أَقْرَب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is nearer"
         },
         {
           "id": 86662,
           "position": 26,
           "text_uthmani": "لِلتَّقْوَىٰ ۚ",
           "transliteration": "lilttaqwā",
-          "translation_bn": "তাকওয়ার ক্ষেত্রে",
+          "translation_bn": "তাকওয়ার;",
           "root": "وقي",
           "lemma": "تَقْوَى",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "to righteousness;"
         },
         {
           "id": 86664,
           "position": 27,
           "text_uthmani": "وَلَا",
           "transliteration": "walā",
-          "translation_bn": "এবং না",
+          "translation_bn": "এবং তোমরা না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and do not"
         },
         {
           "id": 86665,
           "position": 28,
           "text_uthmani": "تَنسَوُا۟",
           "transliteration": "tansawū",
-          "translation_bn": "তোমরা ভুলে যেয়ো",
+          "translation_bn": "ভুলে যাবে",
           "root": "نسي",
           "lemma": "نَسِىَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "forget"
         },
         {
           "id": 86666,
           "position": 29,
           "text_uthmani": "ٱلْفَضْلَ",
           "transliteration": "l-faḍla",
-          "translation_bn": "সহৃদয়তা",
+          "translation_bn": "পারস্পরিক অনুগ্রহ ও ঔদার্যকে",
           "root": "فضل",
           "lemma": "فَضْل",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "graciousness"
         },
         {
           "id": 86667,
           "position": 30,
           "text_uthmani": "بَيْنَكُمْ ۚ",
           "transliteration": "baynakum",
-          "translation_bn": "তোমাদের মাঝে",
+          "translation_bn": "তোমাদের নিজেদের পরস্পরের মধ্যে;",
           "root": "بين",
           "lemma": "بَيْن",
-          "grammar_bn": "স্থানবাচক (Location)"
+          "grammar_bn": "স্থানবাচক (Location)",
+          "translation_en": "among yourselves;"
         },
         {
           "id": 86669,
@@ -60379,7 +60574,8 @@
           "translation_bn": "নিশ্চয়ই",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "indeed"
         },
         {
           "id": 86670,
@@ -60389,37 +60585,41 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 86671,
           "position": 33,
           "text_uthmani": "بِمَا",
           "transliteration": "bimā",
-          "translation_bn": "ঐ বিষয় যা",
+          "translation_bn": "তা যা",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of what"
         },
         {
           "id": 86672,
           "position": 34,
           "text_uthmani": "تَعْمَلُونَ",
           "transliteration": "taʿmalūna",
-          "translation_bn": "তোমরা কাজ কর",
+          "translation_bn": "তোমরা করো",
           "root": "عمل",
           "lemma": "عَمِلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you do"
         },
         {
           "id": 86673,
           "position": 35,
           "text_uthmani": "بَصِيرٌ",
           "transliteration": "baṣīrun",
-          "translation_bn": "খুব দেখেন",
+          "translation_bn": "সম্যক দ্রষ্টা।",
           "root": "بصر",
           "lemma": "بَصِير",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is All-Seeing."
         },
         {
           "id": 86674,
@@ -60429,15 +60629,16 @@
           "translation_bn": "(২৩৭)",
           "root": "—",
           "lemma": "٢٣٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(237)"
         }
       ],
       "translation_en": "And if you divorce them before you have touched them and you have already specified for them an obligation, then [give] half of what you specified - unless they forego the right or the one in whose hand is the marriage contract foregoes it. And to forego it is nearer to righteousness. And do not forget graciousness between you. Indeed Allah, of whatever you do, is Seeing.",
       "conventional_en": "And if you divorce them before you have touched them and you have already specified for them an obligation, then [give] half of what you specified - unless they forego the right or the one in whose hand is the marriage contract foregoes it. And to forego it is nearer to righteousness. And do not forget graciousness between you. Indeed Allah, of whatever you do, is Seeing.",
       "meta_bn": "হাফ-শেয়ার সেটেলমেন্ট ও মিউচুয়াল ডাটা-ক্লিনিং প্রটোকল",
-      "modern_translation_bn": "আর যদি তোমরা তাদের সাথে ফিজিক্যাল কানেকশন গঠন করার পূর্বেই তাদের সম্পর্কচ্যুতি বা তালাক দাও—অথচ তাদের প্রোফাইলে অলরেডি একটি সুনির্দিষ্ট মোহরানার ডাটাবেজ ফিক্সড বা নির্ধারণ (وَقَدْ فَرَضْتُمْ) করে ফেলেছিলে, তবে তোমাদের ওওএস থেকে সেই নির্ধারিত মেটেরিয়াল ব্লকের নিখুঁত অর্ধেক বা হাফ-শেয়ার (فَنِصْفُ مَا فَرَضْتُمْ) ফিমেল নোডের ওয়ালেটে ট্রান্সফার করা বাধ্যতামূলক—কেবলমাত্র এই ব্যতিক্রমী লুপ ছাড়া যেখানে ফিমেল নোডগুলো তাদের সেই লিগ্যাল ডাটা ক্লেম সম্পূর্ণ মওকুফ বা ডেটা-ক্লিনিং (يَعْفُونَ) করে দেয়, অথবা সেই লিগ্যাল অডিটর বা মেল পার্টনার নোড নিজের পক্ষ থেকে পুরো শেয়ার ছেড়ে দিয়ে ডেটা-ক্লিনিং করে—যার নিয়ন্ত্রণাধীন ওএসে এই জেনারেটিভ বাউন্ডিং লুপের মূল আইনি চাবি বা কন্টাক্ট হোল্ড (بِيَدِهِ عُقْدَةُ النِّكَاحِ) রয়েছে। আর তোমাদের এই পারস্পরিক ডাটা-ক্লিনিং বা ছাড় দেওয়ার প্রটোকলটি (تَعْفُوا) ওওএসের জন্য সর্বোচ্চ সুরক্ষামূলক কোড বা তাকওয়ার (لِلتَّقْوَىٰ) চরম নিকটবর্তী; আর তোমরা তোমাদের এই সামাজিক ও দাম্পত্য নেটওয়ার্কের পারস্পরিক ক্রাইসিস মোডেও নিজেদের মধ্যকার ডিফল্ট উদারতা, এনার্জি সাপোর্ট ও বিশেষ পজিটিভ ফ্লো-কে (الْفَضْلَ) কখনই মেমোরি থেকে ডিলিট বা স্কিপ (لَا تَتَنسَوُا) করো না; নিশ্চয়ই মহাজাগতিক আদি সোর্স কোড (আল্লাহ) তোমরা তোমাদের ওওএসে যেসকল প্রসেসিং বা ক্রিয়াকলাপ রান করছ, তার প্রতিটি ফ্রিকোয়েন্সি নিখুঁতভাবে অবজেক্ট ডিকোড বা পর্যবেক্ষণ (بَصِيرٌ) করছেন।",
+      "modern_translation_bn": "সুনির্দিষ্ট দেনমোহরের অর্ধেক প্রদান ও চরম সংকটেও পারস্পরিক ঔদার্যের ডাক: মোহরানা নির্ধারিত থাকার পর মিলনহীন বিচ্ছেদে আইনগতভাবে অর্ধেক মোহরানা প্রদান নারীর সুরক্ষিত অধিকার। তবে আইনের কাঠিন্যকে ছাপিয়ে কুরআন নৈতিক মহত্ত্বে পৌঁছানোর ডাক দিয়েছে: \"তোমরা পরস্পরের প্রতি অনুগ্রহ ও সদাচরণ ভুলে যেও না\" (‘ওয়া লা তানসাও আল-ফাদ্বলা বাইনাকুম’)। বিচ্ছেদের তীব্র ক্ষোভের মাঝেও ক্ষমা ও উদারতা প্রদর্শন করাই তাকওয়ার প্রকৃত প্রতিফলন।",
       "lexicon_modern_notes": "فَنِصْفُ مَا فَرَضْتُمْ — হাফ-শেয়ার সেটেলমেন্ট ও মিউচুয়াল ডাটা-ক্লিনিং প্রটোকল: স্পর্শের পূর্বে বিচ্ছেদে অর্ধেক দেনমোহর পরিশোধ অথবা পারস্পরিক ক্ষমা প্রদর্শন।",
-      "modern_translation_en": "And if you divorce them before establishing physical connection with them—yet you had already fixed and designated a specific dower database in their profile (وَقَدْ فَرَضْتُمْ)—then transferring an exact half-share of that designated material block (فَنِصْفُ مَا فَرَضْتُمْ) from your OOS to the female node's wallet is mandatory—except in the exceptional loop where the female nodes completely waive or execute data-cleaning of their legal data-claim (يَعْفُونَ), or the legal auditor or male partner node in whose controlling OS lies the primary legal key or contract-hold of this generative bonding loop (بِيَدِهِ عُقْدَةُ النِّكَاحِ) executes data-cleaning by conceding the entire share. And this protocol of mutual data-cleaning and yielding (تَعْفُوا) is extremely close to the supreme protective code or Taqwa (لِلتَّقْوَىٰ) of the OOS; and do not delete or skip from memory (لَا تَتَنسَوُا) the default magnanimity, energy support, and special positive flow between you (الْفَضْلَ) even in crisis mode within your social and marital network; surely the cosmic Primordial Source Code (Allah) precisely object-decodes and observes (بَصِيرٌ) every frequency of the processing and operations you run in your OOS.",
+      "modern_translation_en": "Equitable Restitution and the Ethic of Transcendent Generosity: Where dowry was stipulated prior to unconsummated dissolution, statutory equity awards the woman exactly 50%. Yet the Quran urges transcendental magnanimity beyond mechanical legality: either party may forgive their financial share. The timeless maxim \"Do not forget graciousness among yourselves\" (wa la tansaw al-fadla baynakum) commands post-marital civility.",
       "conventional_bn": "যদি তোমরা তাদেরকে স্পর্শ করার পূর্বে তালাক দাও, অথচ তাদের মহর ধার্য করা হয়, সে অবস্থায় ধার্যকৃত মহরের অর্ধেক, কিন্তু যদি স্ত্রীরা দাবী মাফ করে দেয় কিংবা যার হাতে বিয়ের বন্ধন আছে সে মাফ করে দেয়, বস্তুতঃ ক্ষমা করাই তাকওয়ার অধিক নিকটবর্তী এবং তোমরা পারস্পরিক সহায়তা হতে বিমুখ হয়ো না, যা কিছু তোমরা করছ আল্লাহ নিশ্চয়ই তার সম্যক দ্রষ্টা।",
       "meta_en": "Half-Share Entitlement & Mutual Data-Clearing Protocol",
       "metadata": {
@@ -60448,8 +60649,8 @@
         "core_meaning_en": "And if you divorce them before you have touched them intimately, while you had already appointed for them a statutory dowry, then pay half of what you specified—unless they forego it graciously, or he in whose hand is the marriage knot foregoes it; and that you forgo and act with magnanimity is nearer to moral mindfulness (Taqwā); and do not forget gracious generosity between yourselves; indeed, Allah is All-Seeing of that which you do.",
         "meta_en": "Half-Share Entitlement & Mutual Data-Clearing Protocol"
       },
-      "core_meaning_bn": "আর তোমরা যদি তাদের স্পর্শ করার পূর্বেই তালাক দাও অথচ ইতিপূর্বে তাদের জন্য নির্দিষ্ট মোহর নির্ধারণ করে ফেলেছিলে, তবে সেই নির্ধারিত মোহরের অর্ধাংশ পরিশোধ করা তোমাদের ওপর অপরিহার্য—যদি না নারীরা তা স্বেচ্ছায় মওকুফ করে দেয় কিংবা যার হাতে বৈবাহিক চুক্তির বন্ধন রয়েছে সে পুরুষ উদারতা প্রদর্শন করে সম্পূর্ণ অংশ দিয়ে দেয়; আর তোমাদের এই ক্ষমা ও উদারতা প্রদর্শন করাই তাকওয়া ও খোদাভীতির সবচেয়ে নিকটবর্তী; এবং তোমরা পরস্পরের মধ্যকার পারস্পরিক অনুগ্রহ ও উদারতাকে কখনো ভুলে যেয়ো না; নিশ্চয়ই তোমরা যা কিছু করো আল্লাহ তা পূর্ণরূপে প্রত্যক্ষ করেন।",
-      "core_meaning_en": "And if you divorce them before you have touched them intimately, while you had already appointed for them a statutory dowry, then pay half of what you specified—unless they forego it graciously, or he in whose hand is the marriage knot foregoes it; and that you forgo and act with magnanimity is nearer to moral mindfulness (Taqwā); and do not forget gracious generosity between yourselves; indeed, Allah is All-Seeing of that which you do."
+      "core_meaning_bn": "আর যদি তোমরা স্ত্রীদের স্পর্শ করার পূর্বেই তালাক দাও অথচ দেনমোহর নির্ধারণ করে ফেলেছিলে, তবে ধার্যকৃত মোহরের অর্ধেক পরিশোধ করতে হবে—যদি না নারীরা তা ক্ষমা করে দেয় কিংবা যার হাতে বিয়ের বন্ধন রয়েছে (স্বামী) সে উদারতা প্রদর্শন করে (পূর্ণ মোহর দিয়ে দেয়)। আর তোমরা যে উদারতা ও মাফ প্রদর্শন করবে, তা তাকওয়ার অধিক নিকটবর্তী; আর তোমরা নিজেদের মধ্যে পারস্পরিক অনুগ্রহ ও সৌজন্য ভুলে যেও না; নিশ্চয়ই তোমরা যা করো আল্লাহ তার সম্যক দ্রষ্টা।",
+      "core_meaning_en": "And if you divorce them before you have touched them and you have already specified for them an obligation, then half of what you specified is due, unless they forgo it or he forgoes in whose hand is the marriage knot. And to forgo is nearer to righteousness. And do not forget graciousness among yourselves. Indeed Allah is All-Seeing of what you do."
     },
     {
       "surah": 2,
@@ -60462,10 +60663,11 @@
           "position": 1,
           "text_uthmani": "حَـٰفِظُوا۟",
           "transliteration": "ḥāfiẓū",
-          "translation_bn": "তোমরা সংরক্ষণ করো",
+          "translation_bn": "তোমরা সযত্নে সংরক্ষণ করো",
           "root": "حفظ",
           "lemma": "يُحَافِظُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Guard strictly"
         },
         {
           "id": 86676,
@@ -60475,67 +60677,74 @@
           "translation_bn": "প্রতি",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "over"
         },
         {
           "id": 86677,
           "position": 3,
           "text_uthmani": "ٱلصَّلَوَٰتِ",
           "transliteration": "l-ṣalawāti",
-          "translation_bn": "সব সালাত গুলোর",
+          "translation_bn": "সকল সালাতের (ঐশী সংযোগের)",
           "root": "صلو",
           "lemma": "صَلَوٰة",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the prayers"
         },
         {
           "id": 86678,
           "position": 4,
           "text_uthmani": "وَٱلصَّلَوٰةِ",
           "transliteration": "wal-ṣalati",
-          "translation_bn": "এবং (বিশেষ করে) সালাত",
+          "translation_bn": "এবং বিশেষ করে সালাত",
           "root": "صلو",
           "lemma": "صَلَوٰة",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and the prayer"
         },
         {
           "id": 86679,
           "position": 5,
           "text_uthmani": "ٱلْوُسْطَىٰ",
           "transliteration": "l-wus'ṭā",
-          "translation_bn": "মধ্যবর্তী (অর্থাৎ আছরের)",
+          "translation_bn": "মধ্যবর্তী ও ভারসাম্যপূর্ণ;",
           "root": "وسط",
           "lemma": "وُسْطَىٰ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "middle;"
         },
         {
           "id": 86680,
           "position": 6,
           "text_uthmani": "وَقُومُوا۟",
           "transliteration": "waqūmū",
-          "translation_bn": "এবং তোমরা দাঁড়িয়ে যাও",
+          "translation_bn": "এবং তোমরা দণ্ডায়মান হও",
           "root": "قوم",
           "lemma": "قَامَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and stand"
         },
         {
           "id": 86681,
           "position": 7,
           "text_uthmani": "لِلَّهِ",
           "transliteration": "lillahi",
-          "translation_bn": "আল্লাহর জন্য",
+          "translation_bn": "একমাত্র আল্লাহর সম্মুখে",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "before Allah"
         },
         {
           "id": 86682,
           "position": 8,
           "text_uthmani": "قَـٰنِتِينَ",
           "transliteration": "qānitīna",
-          "translation_bn": "একান্ত বিনীত ভাবে",
+          "translation_bn": "পরম বিনয়ী, নিবিষ্ট ও অনুগত চিত্তে।",
           "root": "قنت",
           "lemma": "قَانِت",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "devoutly obedient."
         },
         {
           "id": 86683,
@@ -60545,15 +60754,16 @@
           "translation_bn": "(২৩৮)",
           "root": "—",
           "lemma": "٢٣٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(238)"
         }
       ],
       "translation_en": "Maintain with care the [obligatory] prayers and [in particular] the middle prayer and stand before Allah, devoutly obedient.",
       "conventional_en": "Maintain with care the [obligatory] prayers and [in particular] the middle prayer and stand before Allah, devoutly obedient.",
       "meta_bn": "সেন্ট্রাল ফ্রিকোয়েন্সি ক্যালিব্রেশন লুপ",
-      "modern_translation_bn": "তোমরা মহাজাগতিক সোর্সের সাথে মানব চেতনার প্রতিটি নিয়মিত ডেটা-কানেকশন ও ফ্রিকোয়েন্সি রি-ক্যালিব্রেশন প্রসেস বা সালাতসমূহের (الصَّلَوَاتِ) প্রতি সর্বোচ্চ প্রোটেকশন ও বাফারিং সচেতনতা বজায় রাখো—বিশেষ করে সেই অতি-সংবেদনশীল কেন্দ্রীয় ব্যালেন্সিং অ্যাক্সিস বা মধ্যবর্তী কোর-ক্যালিব্রেশন সালাতটির (وَالصَّلَاةِ الْوُسْطَىٰ) প্রতি; আর তোমরা মহাজাগতিক আদি সোর্স কোডের (আল্লাহ) পরম সিস্টেমের সামনে সম্পূর্ণ ইগো-মুক্ত, ডেডিকেটেড এবং শতভাগ প্রোগ্রামড বা অনুগত (قَانِتِينَ) হয়ে নিজেদের ওওএস সক্রিয় বা খাড়া (وَقُومُوا) করো।",
+      "modern_translation_bn": "পারিবারিক আইনি জটিলতার মাঝে আত্মিক ভারসাম্যের নোঙর—‘সালাতুল উসতা’: বিবাহবিচ্ছেদ ও পারিবারিক টানাপোড়েনের কঠিন বিধানের ঠিক মাঝখানে সালাতের নির্দেশ এক অভাবনীয় মনস্তাত্ত্বিক মেলবন্ধন। পারিবারিক সংকট ও ক্রোধ যখন মানুষকে ভারসাম্যহীন করে তোলে, তখন সমস্ত সালাত এবং বিশেষ করে ‘মধ্যবর্তী সালাত’ (কর্মব্যস্ততার মাঝে ভারসাম্যের স্তম্ভ) মানুষের আত্মাকে শান্ত করে এবং স্রষ্টার সামনে নিবিষ্ট আনুগত্যে (‘ক্বানিতীন’) দাঁড় করিয়ে ন্যায়বিচার বজায় রাখার শক্তি যোগায়।",
       "lexicon_modern_notes": "الصَّلَاةِ الْوُسْطَىٰ — সেন্ট্রাল ফ্রিকোয়েন্সি ম্যাচিং ও নোড টিউনিং: সারাদিনের বাহ্যিক বস্তুগত ডেটা প্রসেসিং ও লিম্বিক সিস্টেমের স্ট্রেসজনিত হাই-এন্ট্রপি মোড থেকে ব্রেন-হার্ট অ্যাক্সিসের ডিফল্ট ফ্রিকোয়েন্সি (Homeostasis) রি-বুট ও জিরো-নয়েজে ফিরিয়ে আনার কেন্দ্রীয় ক্যালিব্রেশন লুপ।",
-      "modern_translation_en": "Maintain supreme protection and buffering vigilance over all regular data-connection and frequency re-calibration processes or prayers (الصَّلَوَاتِ) linking human consciousness to the Cosmic Source—especially the hypersensitive central balancing axis or intermediate core-calibration prayer (وَالصَّلَاةِ الْوُسْطَىٰ); and activate and stand your OOS upright (وَقُومُوا) before the supreme system of the cosmic Primordial Source Code (Allah), completely ego-free, dedicated, and one hundred percent programmed and devoutly obedient (قَانِتِينَ).",
+      "modern_translation_en": "The Spiritual Pivot within Matrimonial Crisis: Salat al-Wusta: Embedded strategically amid intense domestic litigation, the command to preserve Salat functions as a stabilizing psychological anchor. When emotional trauma threatens equilibrium, mindfulness via prayer—especially the balancing \"Middle Prayer\" (as-Salat al-Wusta)—restores cognitive serenity and checks vengeful impulses through humble vertical alignment (Qanitin).",
       "conventional_bn": "তোমরা সলাতের প্রতি যত্নবান হও, বিশেষ করে মধ্যবর্তী সলাতের প্রতি এবং আল্লাহর সামনে বিনীতভাবে দন্ডায়মান হও।",
       "meta_en": "Central Frequency Calibration Loop: The Middle Prayer Protocol",
       "metadata": {
@@ -60564,8 +60774,8 @@
         "core_meaning_en": "Guard strictly the regular prayers and the balanced central prayer (Al-Ṣalāt al-Wusṭā), and stand before Allah in devoted, reverent submission (Qānitīn).",
         "meta_en": "Central Frequency Calibration Loop: The Middle Prayer Protocol"
       },
-      "core_meaning_bn": "তোমরা সকল সালাতের প্রতি এবং বিশেষ করে মধ্যবর্তী ভারসাম্যের সালাতের (সালাতুল উসতা) প্রতি বিশেষ যত্নবান ও সতর্ক হও, এবং আল্লাহর সমীপে পরম বিনম্র আনুগত্যের সাথে একনিষ্ঠভাবে দণ্ডায়মান হও।",
-      "core_meaning_en": "Guard strictly the regular prayers and the balanced central prayer (Al-Ṣalāt al-Wusṭā), and stand before Allah in devoted, reverent submission (Qānitīn)."
+      "core_meaning_bn": "তোমরা সমস্ত সালাতকে (ঐশী সংযোগ ও শৃঙ্খলার চর্চা) সযত্নে সংরক্ষণ করো এবং বিশেষ করে মধ্যবর্তী সালাতকে; আর তোমরা আল্লাহর সম্মুখে পরম বিনয়ী ও একাগ্রচিত্তে দণ্ডায়মান হও।",
+      "core_meaning_en": "Guard strictly your prayers, especially the middle prayer, and stand before Allah devoutly obedient."
     },
     {
       "surah": 2,
@@ -60581,47 +60791,52 @@
           "translation_bn": "অতঃপর যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "And if"
         },
         {
           "id": 86685,
           "position": 2,
           "text_uthmani": "خِفْتُمْ",
           "transliteration": "khif'tum",
-          "translation_bn": "তোমরা ভয় করো",
+          "translation_bn": "তোমরা বিপদের আশঙ্কা করো (যুদ্ধ বা সংকটে),",
           "root": "خوف",
           "lemma": "خَافَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you fear [danger],"
         },
         {
           "id": 86686,
           "position": 3,
           "text_uthmani": "فَرِجَالًا",
           "transliteration": "farijālan",
-          "translation_bn": "তবে হেঁটে চলা অবস্থায়",
+          "translation_bn": "তবে পদব্রজে চলতে চলতে",
           "root": "رجل",
           "lemma": "رِجَال",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "then on foot"
         },
         {
           "id": 86687,
           "position": 4,
           "text_uthmani": "أَوْ",
           "transliteration": "aw",
-          "translation_bn": "বা",
+          "translation_bn": "কিংবা",
           "root": "—",
           "lemma": "أَو\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "or"
         },
         {
           "id": 86688,
           "position": 5,
           "text_uthmani": "رُكْبَانًۭا ۖ",
           "transliteration": "ruk'bānan",
-          "translation_bn": "আরোহী অবস্থায় (সালাত পড়বে)",
+          "translation_bn": "যানবাহনে আরোহণ অবস্থায় (সালাত আদায় করো);",
           "root": "ركب",
           "lemma": "رُكْبَان",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "riding;"
         },
         {
           "id": 86690,
@@ -60631,27 +60846,30 @@
           "translation_bn": "অতঃপর যখন",
           "root": "—",
           "lemma": "إِذَا\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "then when"
         },
         {
           "id": 86691,
           "position": 7,
           "text_uthmani": "أَمِنتُمْ",
           "transliteration": "amintum",
-          "translation_bn": "তোমরা নিরাপদ হও",
+          "translation_bn": "তোমরা নিরাপদ ও শঙ্কামুক্ত হও,",
           "root": "امن",
           "lemma": "أَمِنَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you are secure,"
         },
         {
           "id": 86692,
           "position": 8,
           "text_uthmani": "فَٱذْكُرُوا۟",
           "transliteration": "fa-udh'kurū",
-          "translation_bn": "স্মরণ করো তখন",
+          "translation_bn": "তখন তোমরা স্মরণ করো",
           "root": "ذكر",
           "lemma": "ذَكَرَ",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "remember"
         },
         {
           "id": 86693,
@@ -60661,7 +60879,8 @@
           "translation_bn": "আল্লাহকে",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 86694,
@@ -60671,27 +60890,30 @@
           "translation_bn": "যেমন",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "as"
         },
         {
           "id": 86695,
           "position": 11,
           "text_uthmani": "عَلَّمَكُم",
           "transliteration": "ʿallamakum",
-          "translation_bn": "তোমাদের তিনি শিখিয়েছেন",
+          "translation_bn": "তিনি তোমাদের শিক্ষা দিয়েছেন",
           "root": "علم",
           "lemma": "عَلَّمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "He taught you"
         },
         {
           "id": 86696,
           "position": 12,
           "text_uthmani": "مَّا",
           "transliteration": "mā",
-          "translation_bn": "যা",
+          "translation_bn": "যা কিছু",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "what"
         },
         {
           "id": 86697,
@@ -60701,27 +60923,30 @@
           "translation_bn": "না",
           "root": "—",
           "lemma": "لَم\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "not"
         },
         {
           "id": 86698,
           "position": 14,
           "text_uthmani": "تَكُونُوا۟",
           "transliteration": "takūnū",
-          "translation_bn": "তোমরা হও",
+          "translation_bn": "তোমরা ছিলে",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you used to"
         },
         {
           "id": 86699,
           "position": 15,
           "text_uthmani": "تَعْلَمُونَ",
           "transliteration": "taʿlamūna",
-          "translation_bn": "তোমরা জানতে",
+          "translation_bn": "জানতে।",
           "root": "علم",
           "lemma": "عَلِمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "know."
         },
         {
           "id": 86700,
@@ -60731,15 +60956,16 @@
           "translation_bn": "(২৩৯)",
           "root": "—",
           "lemma": "٢٣٩",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(239)"
         }
       ],
       "translation_en": "And if you fear [an enemy, then pray] on foot or riding. But when you are secure, then remember Allah [in prayer], as He has taught you that which you did not [previously] know.",
       "conventional_en": "And if you fear [an enemy, then pray] on foot or riding. But when you are secure, then remember Allah [in prayer], as He has taught you that which you did not [previously] know.",
       "meta_bn": "ডাইনামিক কম্যুনিকেশন প্রটোকল",
-      "modern_translation_bn": "অতঃপর, যদি তোমরা কোনো তীব্র বাহ্যিক এরর, হাই-লোড আক্রমণ বা সংঘাতের চরম হুমকির (خِفْتُمْ) মধ্যে থাকো—তবে তোমরা ফিজিক্যাল বা স্ট্যাটিক পজিশন লিভ করে চলমান ট্র্যাকে পায়ে হেঁটে (فَرِجَالًا) অথবা যেকোনো ডাইনামিক ভেহিকল বা আরোহী গতিশীল অবস্থায় (أَوْ رُكْبَانًا) তোমাদের সেই সোর্স ডাটা-কানেকশন লুপ সচল রাখো; তারপর যখন তোমরা থ্রেট-ফ্রি বা পুরোপুরি নিরাপদ ও স্থিতিশীল (أَمِنتُمْ) হবে—তখন মহাজাগতিক আদি সোর্স কোডকে (আল্লাহ) লাইভ রিকল বা মেমোরিতে লোড (فَاذْكُرُوا) করো ঠিক সেই কসমিক অ্যালগরিদমে—যেভাবে তিনি তোমাদের ওওএসে অপ্টিমাল জ্ঞান ও সত্য ডাউনলিংক বা শিক্ষা (عَلَّمَكُم) দিয়েছেন, যা ডিকোড করার যোগ্যতা পূর্বে তোমাদের ওওএসের বিন্দুমাত্র ছিল না (مَّا لَمْ تَكُونُوا تَعْلَمُونَ)।",
+      "modern_translation_bn": "চরম সংকটে আনুষ্ঠানিকতার ওপর জীবনের অগ্রাধিকার: যুদ্ধ বা চরম বিপদের মুখে সালাতের কোনো শারীরিক রুকু-সিজদার আনুষ্ঠানিকতা বাধ্যতামূলক নয়; হাঁটার বা ছুটন্ত যানে থাকা অবস্থাতেই কেবল মনে মনে সালাত সম্পন্ন করা যায়। ইসলাম জীবনের সুরক্ষাকে বাহ্যিক নিয়মের ঊর্ধ্বে স্থান দেয়।",
       "lexicon_modern_notes": "فَرِجَالًا أَوْ رُكْبَانًا — ডাইনামিক ডাটা ট্রান্সমিশন ও মোবাইল নোড প্রটোকল: ফিজিক্যাল হার্ডওয়্যার সংঘাতের কারণে তীব্র গতিশীল বা রানিং মোডে (হেঁটে বা বাহনে) থাকলেও চেতনার ব্যাক-এন্ড সফটওয়্যার যেন মূল সার্ভার থেকে ডিসকানেক্ট না হয়—জিরো-ডিসকানেকশন সিকিউরিটি কোড।",
-      "modern_translation_en": "Then, if you are under extreme threat of severe external errors, high-load attack, or acute conflict (خِفْتُمْ)—keep your Source data-connection loop operating on the move, leaving physical or static positions, either on foot upon moving tracks (فَرِجَالًا) or riding within any dynamic vehicle or mounted mobility state (أَوْ رُكْبَانًا); then when you are threat-free, completely secure, and stabilized (أَمِنتُمْ)—execute live recall or load into memory (فَاذْكُرُوا) the cosmic Primordial Source Code (Allah) in the exact cosmic algorithm by which He downlinked or taught (عَلَّمَكُم) optimal knowledge and truth into your OOS, which your OOS previously had zero capacity to decode (مَّا لَمْ تَكُونُوا تَعْلَمُونَ).",
+      "modern_translation_en": "Functional Adaptation of Ritual under Existential Peril: Under imminent threat or tactical combat, rigid liturgical postures are suspended; prayer is executed dynamically on foot or mounted (farijalan aw rukbana). The core spiritual connection persists while physical preservation takes precedence.",
       "conventional_bn": "যদি তোমরা ভয় কর, তবে পদচারী কিংবা আরোহী অবস্থায়ই নামায আদায় করবে। যখন নিরুদ্বেগ হবে, তখন আল্লাহকে স্মরণ কর যেভাবে আল্লাহ তোমাদেরকে শিক্ষা দিয়েছেন, যা তোমরা জানতে না।",
       "meta_en": "Dynamic Communication Protocol: Prayer Under Crisis & Motion",
       "metadata": {
@@ -60750,8 +60976,8 @@
         "core_meaning_en": "Then if you are in danger or fear, pray on foot or riding; but when you are secure, remember Allah in the sublime manner He has taught you that which you knew not before.",
         "meta_en": "Dynamic Communication Protocol: Prayer Under Crisis & Motion"
       },
-      "core_meaning_bn": "অতঃপর তোমরা যদি কোনো বিপদ বা শত্রুভীতিতে থাকো, তবে পদব্রজে কিংবা আরোহী অবস্থায় যেভাবে সম্ভব সালাত আদায় করো; অতঃপর যখন তোমরা নিরাপদ ও শঙ্কামুক্ত হবে, তখন আল্লাহ তোমাদের যেভাবে শিক্ষা দিয়েছেন যা ইতিপূর্বে তোমরা জানতে না ঠিক সেভাবে আল্লাহর পবিত্র স্মরণ করো।",
-      "core_meaning_en": "Then if you are in danger or fear, pray on foot or riding; but when you are secure, remember Allah in the sublime manner He has taught you that which you knew not before."
+      "core_meaning_bn": "কিন্তু যদি তোমরা বিপদের আশঙ্কা করো, তবে হাঁটা অবস্থায় কিংবা সওয়ারীর ওপর আরোহণ অবস্থাতেই সালাত সম্পন্ন করো; অতঃপর যখন তোমরা নিরাপদ হবে, তখন আল্লাহ যেভাবে তোমাদেরকে অজানা বিষয় শিক্ষা দিয়েছেন সেভাবে তাঁকে স্মরণ করো।",
+      "core_meaning_en": "And if you fear [an enemy], then [pray] on foot or riding. But when you are secure, remember Allah as He taught you that which you did not know."
     },
     {
       "surah": 2,
@@ -60764,20 +60990,22 @@
           "position": 1,
           "text_uthmani": "وَٱلَّذِينَ",
           "transliteration": "wa-alladhīna",
-          "translation_bn": "এবং যারা",
+          "translation_bn": "আর তারা যারা",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "And those who"
         },
         {
           "id": 86702,
           "position": 2,
           "text_uthmani": "يُتَوَفَّوْنَ",
           "transliteration": "yutawaffawna",
-          "translation_bn": "মারা যায়",
+          "translation_bn": "মৃত্যুবরণ করে",
           "root": "وفي",
           "lemma": "تَوَفَّىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "die"
         },
         {
           "id": 86703,
@@ -60787,57 +61015,63 @@
           "translation_bn": "তোমাদের মধ্য হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "among you"
         },
         {
           "id": 86704,
           "position": 4,
           "text_uthmani": "وَيَذَرُونَ",
           "transliteration": "wayadharūna",
-          "translation_bn": "এবং তারা রেখে যায়",
+          "translation_bn": "এবং পেছনে রেখে যায়",
           "root": "وذر",
           "lemma": "يَذَرَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and leave behind"
         },
         {
           "id": 86705,
           "position": 5,
           "text_uthmani": "أَزْوَٰجًۭا",
           "transliteration": "azwājan",
-          "translation_bn": "স্ত্রীদেরকে",
+          "translation_bn": "বিধবা স্ত্রীগণকে,",
           "root": "زوج",
           "lemma": "زَوْج",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "wives,"
         },
         {
           "id": 86706,
           "position": 6,
           "text_uthmani": "وَصِيَّةًۭ",
           "transliteration": "waṣiyyatan",
-          "translation_bn": "(তাদের উচিৎ) জোর নির্দেশ করা",
+          "translation_bn": "তাদের ওপর অসিয়ত হলো",
           "root": "وصي",
           "lemma": "وَصِيَّة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a bequest"
         },
         {
           "id": 86707,
           "position": 7,
           "text_uthmani": "لِّأَزْوَٰجِهِم",
           "transliteration": "li-azwājihim",
-          "translation_bn": "তাদের স্ত্রীদের জন্যে",
+          "translation_bn": "তাদের স্ত্রীদের জন্য",
           "root": "زوج",
           "lemma": "زَوْج",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for their wives"
         },
         {
           "id": 86708,
           "position": 8,
           "text_uthmani": "مَّتَـٰعًا",
           "transliteration": "matāʿan",
-          "translation_bn": "ভরণ পোষণের",
+          "translation_bn": "এক বছর পর্যন্ত ভরণপোষণের সংস্থান",
           "root": "متع",
           "lemma": "مَتَٰع",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "maintenance"
         },
         {
           "id": 86709,
@@ -60847,187 +61081,206 @@
           "translation_bn": "পর্যন্ত",
           "root": "—",
           "lemma": "إِلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "until"
         },
         {
           "id": 86710,
           "position": 10,
           "text_uthmani": "ٱلْحَوْلِ",
           "transliteration": "l-ḥawli",
-          "translation_bn": "এক বছর",
+          "translation_bn": "এক পূর্ণ বছর",
           "root": "حول",
           "lemma": "حَوْل",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the year"
         },
         {
           "id": 86711,
           "position": 11,
           "text_uthmani": "غَيْرَ",
           "transliteration": "ghayra",
-          "translation_bn": "ছাড়া",
+          "translation_bn": "ছাড়া",
           "root": "غير",
           "lemma": "غَيْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "without"
         },
         {
           "id": 86712,
           "position": 12,
           "text_uthmani": "إِخْرَاجٍۢ ۚ",
           "transliteration": "ikh'rājin",
-          "translation_bn": "বহিষ্কার (ঘর থেকে)",
+          "translation_bn": "বাড়ি থেকে বহিষ্কার না করে;",
           "root": "خرج",
           "lemma": "إِخْرَاج",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "expulsion;"
         },
         {
           "id": 86714,
           "position": 13,
           "text_uthmani": "فَإِنْ",
           "transliteration": "fa-in",
-          "translation_bn": "যদি তবে",
+          "translation_bn": "অতঃপর যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "so if"
         },
         {
           "id": 86715,
           "position": 14,
           "text_uthmani": "خَرَجْنَ",
           "transliteration": "kharajna",
-          "translation_bn": "তারা বের হয় (নিজেরাই)",
+          "translation_bn": "তারা নিজেরা স্বেচ্ছায় প্রস্থান করে,",
           "root": "خرج",
           "lemma": "خَرَجَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they leave,"
         },
         {
           "id": 86716,
           "position": 15,
           "text_uthmani": "فَلَا",
           "transliteration": "falā",
-          "translation_bn": "নেই তবে",
+          "translation_bn": "তবে নেই কোনো",
           "root": "—",
           "lemma": "لَا",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "then there is no"
         },
         {
           "id": 86717,
           "position": 16,
           "text_uthmani": "جُنَاحَ",
           "transliteration": "junāḥa",
-          "translation_bn": "কোনো পাপ",
+          "translation_bn": "দোষ বা পাপ",
           "root": "جنح",
           "lemma": "جُنَاح",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "blame / sin"
         },
         {
           "id": 86718,
           "position": 17,
           "text_uthmani": "عَلَيْكُمْ",
           "transliteration": "ʿalaykum",
-          "translation_bn": "তোমাদের উপর",
+          "translation_bn": "তোমাদের ওপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon you"
         },
         {
           "id": 86719,
           "position": 18,
           "text_uthmani": "فِى",
           "transliteration": "fī",
-          "translation_bn": "সেক্ষেত্রে",
+          "translation_bn": "ব্যাপারে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in"
         },
         {
           "id": 86720,
           "position": 19,
           "text_uthmani": "مَا",
           "transliteration": "mā",
-          "translation_bn": "যা",
+          "translation_bn": "তা যা",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "what"
         },
         {
           "id": 86721,
           "position": 20,
           "text_uthmani": "فَعَلْنَ",
           "transliteration": "faʿalna",
-          "translation_bn": "তারা করেছে",
+          "translation_bn": "তারা করে",
           "root": "فعل",
           "lemma": "فَعَلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they do"
         },
         {
           "id": 86722,
           "position": 21,
           "text_uthmani": "فِىٓ",
           "transliteration": "fī",
-          "translation_bn": "ব্যাপারে",
+          "translation_bn": "মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in"
         },
         {
           "id": 86723,
           "position": 22,
           "text_uthmani": "أَنفُسِهِنَّ",
           "transliteration": "anfusihinna",
-          "translation_bn": "তাদের নিজেদের",
+          "translation_bn": "নিজেদের জীবনের",
           "root": "نفس",
           "lemma": "نَفْس",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "themselves"
         },
         {
           "id": 86724,
           "position": 23,
           "text_uthmani": "مِن",
           "transliteration": "min",
-          "translation_bn": "থেকে",
+          "translation_bn": "হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of"
         },
         {
           "id": 86725,
           "position": 24,
           "text_uthmani": "مَّعْرُوفٍۢ ۗ",
           "transliteration": "maʿrūfin",
-          "translation_bn": "ন্যায় সংগত ভাবে",
+          "translation_bn": "মার্জিত ও ন্যায়সঙ্গত সিদ্ধান্তে;",
           "root": "عرف",
           "lemma": "مَّعْرُوف",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "what is acceptable;"
         },
         {
           "id": 86727,
           "position": 25,
           "text_uthmani": "وَٱللَّهُ",
           "transliteration": "wal-lahu",
-          "translation_bn": "এবং আল্লাহ",
+          "translation_bn": "আর আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and Allah"
         },
         {
           "id": 86728,
           "position": 26,
           "text_uthmani": "عَزِيزٌ",
           "transliteration": "ʿazīzun",
-          "translation_bn": "পরাক্রমশালী",
+          "translation_bn": "মহাপরাক্রমশালী,",
           "root": "عزز",
           "lemma": "عَزِيز",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is All-Mighty,"
         },
         {
           "id": 86729,
           "position": 27,
           "text_uthmani": "حَكِيمٌۭ",
           "transliteration": "ḥakīmun",
-          "translation_bn": "মহাবিজ্ঞ",
+          "translation_bn": "পরম প্রজ্ঞাময়।",
           "root": "حكم",
           "lemma": "حَكِيم",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "All-Wise."
         },
         {
           "id": 86730,
@@ -61037,15 +61290,16 @@
           "translation_bn": "(২৪০)",
           "root": "—",
           "lemma": "٢٤٠",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(240)"
         }
       ],
       "translation_en": "And those who are taken in death among you and leave wives behind - for their wives is a bequest: maintenance for one year without turning [them] out. But if they leave [of their own accord], then there is no blame upon you for what they do with themselves in an acceptable way. And Allah is Exalted in Might and Wise.",
       "conventional_en": "And those who are taken in death among you and leave wives behind - for their wives is a bequest: maintenance for one year without turning [them] out. But if they leave [of their own accord], then there is no blame upon you for what they do with themselves in an acceptable way. And Allah is Exalted in Might and Wise.",
       "meta_bn": "বিধবা নোডের এক্সটেন্ডেড রিসোর্স ও হোম-প্রটেকশন",
-      "modern_translation_bn": "আর তোমাদের নেটওয়ার্ক চেইনের যেসকল মেল ইউজারদের ভৌত হার্ডওয়্যার পার্মানেন্টলি শাটডাউন বা ডাটা-এক্সট্রাক্ট (يُتَوَفَّوْنَ) হয়ে যায় এবং তারা ফিমেল পার্টনার বা স্ত্রীদের (أَزْوَاجًا) এই সিস্টেমে রেখে যায়—তারা তাদের স্ত্রীদের ওওএস সুরক্ষার্থে একটি আবশ্যিক প্রটোকল রাইট বা অসিয়ত (وَصِيَّةً) করে যাবে—যা হলো তাদের মেইন হোম-নোড বা ঘরবাড়ি থেকে বিন্দুমাত্র বহিষ্কার না করে (غَيْرَ إِخْرَاجٍ) টানা একটি সম্পূর্ণ বার্ষিক মহাজাগতিক সাইকেল বা বছর (إِلَى الْحَوْلِ) পর্যন্ত ফিন্যান্সিয়াল ব্যাকআপ ও স্বস্তিদায়ক লিভিং রিসোর্স (مَّتَاعًا) নিশ্চিত করা; অতঃপর সেই নির্ধারিত মেয়াদের পর তারা যদি নিজেদের ফ্রি-উইলে অন্য কোনো লোকাল নেটওয়ার্কে রি-রুট বা বের (خَرَجْنَ) হয়ে যায়—তবে তারা তাদের নিজেদের ওওএসের নতুন জীবন-কনফিগারেশনের জন্য সমাজে প্রচলিত সর্বোত্তম ও আইনি প্রটোকল অনুযায়ী যা কিছু সিদ্ধান্ত বা অ্যাকশন এক্সিকিউট (فِي مَا فَعَلْنَ فِي أَنفُسِهِنَّ مِن مَّعْرُوفٍ) করবে, সে জন্য তোমাদের সামাজিক প্রসেসরে কোনো এরর বা বাধা থাকবে না; আর আল্লাহ পরম ক্ষমতার অধিকারী সুপ্রীম রেগুলেটর (عَزِيزٌ) এবং পরম সিস্টেম ডিজাইনার বা প্রজ্ঞাময় (حَكِيمٌ)।",
+      "modern_translation_bn": "বিধবাদের বাসস্থান ও সামাজিক নিরাপত্তার বিশেষ সামাজিক নিরাপত্তা বেষ্টনী: স্বামীর মৃত্যুর পর আত্মীয়রা যেন বিধবাকে গৃহহীন করে বের করে না দেয়, সেজন্য কুরআন অতিরিক্ত এক বছরের আবাসন ও ভরণপোষণের সামাজিক সুরক্ষা বরাদ্দ করেছে। নারী চাইলে নিজের ইচ্ছেয় নতুন জীবনে যেতে পারে, কিন্তু পরিবার তাকে জোর করে বাস্তুচ্যুত করার অধিকার রাখে না।",
       "lexicon_modern_notes": "مَتَـٰعًا إِلَى ٱلْحَوْلِ غَيْرَ إِخْرَاجٍۢ — বিধবাদের সোশ্যাল সিকিউরিটি নেট: স্বামীর মৃত্যুর পর ১ বছরের আবাসন ও ভরণপোষণের সুরক্ষা।",
-      "modern_translation_en": "And those male users in your network chain whose physical hardware is permanently shut down or whose data is extracted (يُتَوَفَّوْنَ) and who leave behind female partners or wives (أَزْوَاجًا) in this system—they shall make a mandatory protocol will or testament (وَصِيَّةً) to safeguard their wives' OOS: guaranteeing financial backup and comfortable living resources (مَّتَاعًا) for a full annual cosmic cycle or year (إِلَى الْحَوْلِ) without any expulsion whatsoever from their main home-node or residence (غَيْرَ إِخْرَاجٍ); then if, after that scheduled period, they re-route or depart of their own free will (خَرَجْنَ) into another local network—there is no error or obstruction in your social processor regarding whatever decisions or actions they execute for the new life-configuration of their own OOS in accordance with the best socially recognized legal protocols (فِي مَا فَعَلْنَ فِي أَنفُسِهِنَّ مِن مَّعْرُوفٍ); and Allah is the Almighty Supreme Regulator (عَزِيزٌ) and Supreme System Designer and All-Wise (حَكِيمٌ).",
+      "modern_translation_en": "Testamentary Housing Security for Widows: Establishing an affirmative safety net, the Quran mandates up to a full year of undisturbed housing and maintenance for surviving widows without expulsion. While the widow retains freedom to depart voluntarily, the deceased husband's estate cannot evict her.",
       "conventional_bn": "তোমাদের মধ্যে যারা বিবিদেরকে রেখে মারা যাবে, তারা বিবিদের জন্য অসিয়ত করবে যেন এক বৎসরকাল সুযোগ-সুবিধা পায় এবং গৃহ হতে বের ক’রে দেয়া না হয়, তবে যদি তারা নিজেরাই বের হয়ে যায়, তবে তোমাদের প্রতি গুনাহ নেই তারা নিজেদের ব্যাপারে বৈধভাবে কিছু করলে; আল্লাহ মহাশক্তিধর, সুবিজ্ঞ।",
       "meta_en": "Extended Resource Allocation & 1-Year Shelter Guarantee for Widows",
       "metadata": {
@@ -61056,8 +61310,8 @@
         "core_meaning_en": "And those of you who pass away leaving behind widows should bequeath for their wives a year's provision without eviction; but if they depart of their own volition, there is no sin upon you in whatever they do with themselves in recognized decency; and Allah is Almighty, All-Wise.",
         "meta_en": "Extended Resource Allocation & 1-Year Shelter Guarantee for Widows"
       },
-      "core_meaning_bn": "আর তোমাদের মধ্যে যারা মৃত্যুমুখে পতিত হয় এবং নিজেদের পেছনে স্ত্রীদের রেখে যায়, তারা যেন তাদের স্ত্রীদের জন্য এই অন্তিম অসিয়ত করে যে—এক বছর পর্যন্ত তাদের প্রয়োজনীয় ভরণপোষণ দেওয়া হবে এবং তাদের গৃহ থেকে উচ্ছেদ করা হবে না; কিন্তু তারা যদি নিজ ইচ্ছায় সে গৃহ ত্যাগ করে চলে যায়, তবে প্রচলিত শালীন বিধানে তারা নিজেদের ব্যাপারে যা কিছু করবে তাতে তোমাদের কোনো অপরাধ নেই; আর আল্লাহ মহাপরাক্রমশালী, পরম প্রজ্ঞাবান।",
-      "core_meaning_en": "And those of you who pass away leaving behind widows should bequeath for their wives a year's provision without eviction; but if they depart of their own volition, there is no sin upon you in whatever they do with themselves in recognized decency; and Allah is Almighty, All-Wise."
+      "core_meaning_bn": "আর তোমাদের মধ্যে যারা মৃত্যুবরণ করে এবং বিধবা স্ত্রী রেখে যায়, তারা যেন তাদের স্ত্রীদের জন্য এই অসিয়ত করে যায় যে—এক বছর পর্যন্ত তাদের ভরণপোষণের সুযোগ থাকবে এবং তাদেরকে ঘর থেকে বের করে দেওয়া যাবে না। অতঃপর তারা যদি নিজেরা স্বেচ্ছায় চলে যায়, তবে মার্জিত নিয়মে তারা নিজেদের ব্যাপারে যা সিদ্ধান্ত নেবে তাতে তোমাদের কোনো পাপ নেই; আর আল্লাহ মহাশক্তিধর, পরম প্রজ্ঞাবান।",
+      "core_meaning_en": "And those who die among you and leave wives behind should bequeath for their wives a year's maintenance and without expulsion. But if they leave, there is no blame upon you for what they do of themselves in an acceptable manner. And Allah is Exalted in Might and Wise."
     },
     {
       "surah": 2,
@@ -61070,60 +61324,66 @@
           "position": 1,
           "text_uthmani": "وَلِلْمُطَلَّقَـٰتِ",
           "transliteration": "walil'muṭallaqāti",
-          "translation_bn": "এবং তালাক প্রাপ্তাদের জন্যে",
+          "translation_bn": "আর তালাকপ্রাপ্তা নারীদের জন্য রয়েছে",
           "root": "طلق",
           "lemma": "مُطَلَّقَٰت",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "And for divorced women"
         },
         {
           "id": 86732,
           "position": 2,
           "text_uthmani": "مَتَـٰعٌۢ",
           "transliteration": "matāʿun",
-          "translation_bn": "কিছু ভরণপোষণ দেওয়া",
+          "translation_bn": "সম্মানজনক ভরণপোষণ ও ক্ষতিপূরণ সামগ্রী",
           "root": "متع",
           "lemma": "مَتَٰع",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is maintenance / provision"
         },
         {
           "id": 86733,
           "position": 3,
           "text_uthmani": "بِٱلْمَعْرُوفِ ۖ",
           "transliteration": "bil-maʿrūfi",
-          "translation_bn": "উপযুক্তভাবে",
+          "translation_bn": "মার্জিত ও ন্যায়সঙ্গত নিয়মে;",
           "root": "عرف",
           "lemma": "مَّعْرُوف",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in fairness;"
         },
         {
           "id": 86735,
           "position": 4,
           "text_uthmani": "حَقًّا",
           "transliteration": "ḥaqqan",
-          "translation_bn": "কর্তব্য",
+          "translation_bn": "এটি এক সুনিশ্চিত কর্তব্য",
           "root": "حقق",
           "lemma": "حَقّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a duty"
         },
         {
           "id": 86736,
           "position": 5,
           "text_uthmani": "عَلَى",
           "transliteration": "ʿalā",
-          "translation_bn": "উপর",
+          "translation_bn": "ওপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon"
         },
         {
           "id": 86737,
           "position": 6,
           "text_uthmani": "ٱلْمُتَّقِينَ",
           "transliteration": "l-mutaqīna",
-          "translation_bn": "মুত্তাকীদের",
+          "translation_bn": "মুত্তাকী ও সচেতনদের।",
           "root": "وقي",
           "lemma": "مُتَّقِين",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the righteous / conscious."
         },
         {
           "id": 86738,
@@ -61133,15 +61393,16 @@
           "translation_bn": "(২৪১)",
           "root": "—",
           "lemma": "٢٤١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(241)"
         }
       ],
       "translation_en": "And for divorced women is a provision according to what is acceptable - a duty upon the righteous.",
       "conventional_en": "And for divorced women is a provision according to what is acceptable - a duty upon the righteous.",
       "meta_bn": "তালাকপ্রাপ্তা নোডের ফিন্যান্সিয়াল ডিসচার্জ",
-      "modern_translation_bn": "আর প্রতিটি সম্পর্কচ্যুত বা তালাকপ্রাপ্তা ফিমেল নোডের (الْمُطَلَّقَاتِ) ওওএসের মানসিক ও সামাজিক স্ট্যাবিলিটির জন্য সমাজে প্রচলিত সর্বোত্তম আইনি প্রটোকল অনুযায়ী একটি সুষম ফিন্যান্সিয়াল ডিসচার্জ বা স্বস্তিদায়ক উপহার/রিসোর্স (مَتَاعٌ بِالْمَعْرُوفِ) সরবরাহ করা বাধ্যতামূলক; এটি সিস্টেমের বাউন্ডারি মেনে চলা প্রতিটি অপ্টিমাইজড নোডের (الْمُتَّقِينَ) জন্য একটি ডিফল্ট বা অবজেক্টিভ দায়িত্ব (حَقًّا)।",
+      "modern_translation_bn": "তালাকপ্রাপ্তা সকল নারীর সর্বজনীন পুনর্বাসন সুবিধা (‘মাতায়ুন বিল-মা‘রুফ’): এই সংক্ষিপ্ত অথচ বৈপ্লবিক আয়াতটি সমস্ত তালাকপ্রাপ্তা নারীর জন্য একটি সর্বজনীন আইনগত অধিকার কায়েম করেছে। পরিস্থিতি যা-ই হোক, বিচ্ছেদের পর নারীর নতুন জীবনের যাত্রাকে সহজ করার জন্য সম্মানজনক ক্ষতিপূরণ ও সংস্থান প্রদান প্রত্যেক আল্লাহভীরু পুরুষের ওপর বাধ্যতামূলক।",
       "lexicon_modern_notes": "وَلِلْمُطَلَّقَـٰتِ مَتَـٰعٌۢ بِٱلْمَعْرُوفِ — ডিভোর্সড ওমেন কম্পেনসেশন: সকল তালাকপ্রাপ্ত নারীর জন্য শালীন জীবনোপকরণ প্রদান সৎকর্মশীলদের আবশ্যিক দায়িত্ব।",
-      "modern_translation_en": "And supplying an equitable financial discharge or comforting gift/resource in accordance with the best socially recognized legal protocols (مَتَاعٌ بِالْمَعْرُوفِ) is mandatory for the psychological and social stability of the OOS of every divorced or disconnected female node (الْمُطَلَّقَاتِ); this is an objective and default obligation (حَقًّا) upon every optimized node adhering to the system's boundaries (الْمُتَّقِينَ).",
+      "modern_translation_en": "Universal Post-Divorce Financial Provision: Codifying comprehensive economic rehabilitation, this universal injunction mandates equitable transitional provision (Mata'un bil-ma'ruf) for every divorced woman without exception—a definitive legal requirement incumbent upon the righteous (Haqqan 'ala al-muttaqin).",
       "conventional_bn": "তালাকপ্রাপ্তা নারীদের সঙ্গতভাবে ভরণ-পোষণ করা মুত্তাকীদের কর্তব্য।",
       "meta_en": "Financial Provision & Dignified Separation for Divorced Nodes",
       "metadata": {
@@ -61152,8 +61413,8 @@
         "core_meaning_en": "And for divorced women is an honorable provision in recognized fairness; an obligation incumbent upon the conscientiously mindful (Muttaqīn).",
         "meta_en": "Financial Provision & Dignified Separation for Divorced Nodes"
       },
-      "core_meaning_bn": "আর তালাকপ্রাপ্ত নারীদের জন্য প্রচলিত ন্যায়সঙ্গত নিয়মে উপযুক্ত খোরপোশ বা জীবনোপকরণের উপহার প্রদান করা বিধেয়; আল্লাহ-সচেতন মুত্তাকীদের ওপর এটি এক অলঙ্ঘনীয় নৈতিক ও আইনি দায়িত্ব।",
-      "core_meaning_en": "And for divorced women is an honorable provision in recognized fairness; an obligation incumbent upon the conscientiously mindful (Muttaqīn)."
+      "core_meaning_bn": "আর সমস্ত তালাকপ্রাপ্তা নারীদের জন্য রয়েছে মার্জিত নিয়মে সম্মানজনক ভরণপোষণ ও ক্ষতিপূরণ সামগ্রী; মুত্তাকীদের ওপর এটি এক সুনিশ্চিত দায়িত্ব।",
+      "core_meaning_en": "And for divorced women is a provision in an acceptable manner—a duty upon the righteous."
     },
     {
       "surah": 2,
@@ -61166,20 +61427,22 @@
           "position": 1,
           "text_uthmani": "كَذَٰلِكَ",
           "transliteration": "kadhālika",
-          "translation_bn": "এভাবে",
+          "translation_bn": "এভাবেই",
           "root": "—",
           "lemma": "ذَٰلِك",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "Thus"
         },
         {
           "id": 86740,
           "position": 2,
           "text_uthmani": "يُبَيِّنُ",
           "transliteration": "yubayyinu",
-          "translation_bn": "বর্ণনা করেন",
+          "translation_bn": "সুস্পষ্ট বর্ণনা করেন",
           "root": "بين",
           "lemma": "بَيَّنُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "makes clear"
         },
         {
           "id": 86741,
@@ -61189,7 +61452,8 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 86742,
@@ -61199,37 +61463,41 @@
           "translation_bn": "তোমাদের জন্য",
           "root": "—",
           "lemma": "لَكُمْ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "to you"
         },
         {
           "id": 86743,
           "position": 5,
           "text_uthmani": "ءَايَـٰتِهِۦ",
           "transliteration": "āyātihi",
-          "translation_bn": "তাঁর বিধানাবলীকে",
+          "translation_bn": "তাঁর আয়াতসমূহ ও বিধানসমূহ,",
           "root": "ايي",
           "lemma": "ءَايَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "His verses"
         },
         {
           "id": 86744,
           "position": 6,
           "text_uthmani": "لَعَلَّكُمْ",
           "transliteration": "laʿallakum",
-          "translation_bn": "তোমরা যেন",
+          "translation_bn": "যাতে তোমরা",
           "root": "—",
           "lemma": "لَعَلّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "so that you may"
         },
         {
           "id": 86745,
           "position": 7,
           "text_uthmani": "تَعْقِلُونَ",
           "transliteration": "taʿqilūna",
-          "translation_bn": "বুঝতে পার",
+          "translation_bn": "বুদ্ধি, যুক্তি ও বিবেক খাটিয়ে চলো।",
           "root": "عقل",
           "lemma": "عَقَلُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "understand / use intellect."
         },
         {
           "id": 86746,
@@ -61239,15 +61507,16 @@
           "translation_bn": "(২৪২)",
           "root": "—",
           "lemma": "٢٤٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(242)"
         }
       ],
       "translation_en": "Thus does Allah make clear to you His verses that you might use reason.",
       "conventional_en": "Thus does Allah make clear to you His verses that you might use reason.",
       "meta_bn": "কগনিটিভ লজিক ও ডাইনামিক কোড বিন্যাস",
-      "modern_translation_bn": "ঠিক এভাবেই মহাজাগতিক আদি সোর্স কোড (আল্লাহ) তোমাদের হিউম্যান ওওএসের জন্য প্রতিটি ডাইনামিক ক্রিস্টাল-ক্লিয়ার ডাটা-প্যারামিটার ও কোড বিন্যাস (آيَاتِهِ) স্পষ্ট ডিকোড করেন—যাতে তোমরা তোমাদের কগনিটিভ লজিক ও বুদ্ধিবৃত্তিক প্রসেসরকে (تَعْقِلُونَ) সর্বোচ্চ মাত্রায় সচল করে সিস্টেম মেকানিজম অনুধাবন করতে পারো।",
+      "modern_translation_bn": "আইনের উদ্দেশ্য যুক্তি ও মানবিক কল্যাণ (‘লা‘আল্লাকুম তা‘কিলুন’): পারিবারিক ও বিবাহবিচ্ছেদের দীর্ঘ অধ্যায়টি শেষ হয়েছে এই ঘোষণা দিয়ে যে, আল্লাহর সমস্ত বিধান কেবল অন্ধ ভক্তির জন্য নয়, বরং মানুষের আকল ও যুক্তিগ্রাহ্য কল্যাণের (‘তা‘কিলুন’) ওপর প্রতিষ্ঠিত। বুদ্ধি ও বিবেক খাটিয়ে মানবিক ইনসাফ কায়েম করাই এই আইনের মূল উদ্দেশ্য।",
       "lexicon_modern_notes": "كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ لَكُمْ ءَايَـٰتِهِۦ — কগনিটিভ লজিক ও ডাইনামিক কোড বিন্যাস: গভীর অনুধাবন ও বুদ্ধিবৃত্তিক প্রয়োগের জন্য ডিভাইন নিয়মের স্পষ্ট বিশ্লেষণ।",
-      "modern_translation_en": "Thus does the cosmic Primordial Source Code (Allah) clearly decode every dynamic crystal-clear data-parameter and code configuration (آيَاتِهِ) for your human OOS—so that you may activate your cognitive logic and intellectual processor to the highest degree (تَعْقِلُونَ) and comprehend the system mechanism.",
+      "modern_translation_en": "Rational Teleology of Divine Jurisprudence: Concluding this exhaustive matrimonial charter, the Quran underscores that divine laws are not arbitrary dogmas, but rational, objective structures designed to optimize social justice, accessible through cognitive reasoning (li-qawmin ya'qilun).",
       "conventional_bn": "তোমাদের জন্য আল্লাহ নিজের আহকাম এমনভাবে ব্যাখ্যা করে বর্ণনা করছেন, যাতে তোমরা বুঝতে পার।",
       "meta_en": "Cognitive Logic & Algorithmic Code Clarity for Intellects",
       "metadata": {
@@ -61258,8 +61527,8 @@
         "core_meaning_en": "Thus does Allah make clear His revelations unto you, that you may apply your intellect and reasoning.",
         "meta_en": "Cognitive Logic & Algorithmic Code Clarity for Intellects"
       },
-      "core_meaning_bn": "এভাবেই আল্লাহ তোমাদের কল্যাণে তাঁর জীবনবিধানের আয়াতসমূহ সুস্পষ্টভাবে ব্যাখ্যা করেন—যাতে তোমরা বিবেক-বুদ্ধি ও চিন্তাশক্তি প্রয়োগ করো।",
-      "core_meaning_en": "Thus does Allah make clear His revelations unto you, that you may apply your intellect and reasoning."
+      "core_meaning_bn": "এভাবেই আল্লাহ তোমাদের জন্য তাঁর আয়াত ও বিধানসমূহ স্পষ্টভাবে ব্যাখ্যা করেন, যাতে তোমরা বিবেক ও বুদ্ধিমত্তা প্রয়োগ করতে পারো।",
+      "core_meaning_en": "Thus does Allah make clear to you His verses that you might use reason."
     },
     {
       "surah": 2,
