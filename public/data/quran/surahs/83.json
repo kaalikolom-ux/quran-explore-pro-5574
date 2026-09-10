@@ -15,7 +15,8 @@
           "translation_bn": "দুর্ভোগ",
           "root": "—",
           "lemma": "وَيْل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Woe"
         },
         {
           "id": 704,
@@ -25,7 +26,8 @@
           "translation_bn": "যারা ওজনে/ মাপে কম দেয়",
           "root": "طفف",
           "lemma": "مُطَفِّفِين",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "to those who give short measure,"
         },
         {
           "id": 705,
@@ -35,7 +37,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "Woe to those who give less [than due],",
@@ -71,7 +74,8 @@
           "translation_bn": "যারা",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "who,"
         },
         {
           "id": 1731,
@@ -81,7 +85,8 @@
           "translation_bn": "যখন",
           "root": "—",
           "lemma": "إِذَا\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "when"
         },
         {
           "id": 1732,
@@ -91,7 +96,8 @@
           "translation_bn": "মেপে নেয়",
           "root": "كيل",
           "lemma": "ٱكْتَالُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they take by measure"
         },
         {
           "id": 1733,
@@ -101,7 +107,8 @@
           "translation_bn": "থেকে",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 1734,
@@ -111,7 +118,8 @@
           "translation_bn": "লোকদের",
           "root": "نوس",
           "lemma": "نَّاس",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "people,"
         },
         {
           "id": 1735,
@@ -121,7 +129,8 @@
           "translation_bn": "তারা পূর্ণমাত্রায় নেয়",
           "root": "وفي",
           "lemma": "يَسْتَوْفُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "take in full;"
         },
         {
           "id": 1736,
@@ -131,7 +140,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "Who, when they take a measure from people, take in full.",
@@ -167,7 +177,8 @@
           "translation_bn": "কিন্তু যখন",
           "root": "—",
           "lemma": "إِذَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "but when"
         },
         {
           "id": 2854,
@@ -177,7 +188,8 @@
           "translation_bn": "তাদের মেপে দেয়",
           "root": "كيل",
           "lemma": "كَالُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they measure for them"
         },
         {
           "id": 2855,
@@ -187,7 +199,8 @@
           "translation_bn": "বা",
           "root": "—",
           "lemma": "أَو\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "or"
         },
         {
           "id": 2856,
@@ -197,7 +210,8 @@
           "translation_bn": "তাদের ওজন করে দেয়",
           "root": "وزن",
           "lemma": "وَّزَنُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "weigh for them,"
         },
         {
           "id": 2857,
@@ -207,7 +221,8 @@
           "translation_bn": "তারা কম করে দেয়",
           "root": "خسر",
           "lemma": "يُخْسِرُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they cause loss [give less]."
         },
         {
           "id": 2858,
@@ -217,7 +232,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "But if they give by measure or by weight to them, they cause loss.",
@@ -253,7 +269,8 @@
           "translation_bn": "না কি",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "Do not"
         },
         {
           "id": 4219,
@@ -263,7 +280,8 @@
           "translation_bn": "চিন্তা করে",
           "root": "ظنن",
           "lemma": "ظَنَّ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "think"
         },
         {
           "id": 4220,
@@ -273,7 +291,8 @@
           "translation_bn": "ঐসব লোকেরা",
           "root": "—",
           "lemma": "أُولَٰ^ئِك",
-          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)"
+          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)",
+          "translation_en": "those"
         },
         {
           "id": 4221,
@@ -283,7 +302,8 @@
           "translation_bn": "যে তারা",
           "root": "—",
           "lemma": "أَنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "that they"
         },
         {
           "id": 4222,
@@ -293,7 +313,8 @@
           "translation_bn": "আবার ওঠানো হবে",
           "root": "بعث",
           "lemma": "مَّبْعُوثُون",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "will be resurrected,"
         },
         {
           "id": 4223,
@@ -303,7 +324,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "Do they not think that they will be resurrected",
@@ -339,7 +361,8 @@
           "translation_bn": "দিনের জন্যে",
           "root": "يوم",
           "lemma": "يَوْم",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for a Day"
         },
         {
           "id": 5486,
@@ -349,7 +372,8 @@
           "translation_bn": "এক মহা",
           "root": "عظم",
           "lemma": "عَظِيم",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "momentous —"
         },
         {
           "id": 5487,
@@ -359,7 +383,8 @@
           "translation_bn": "(৫)",
           "root": "—",
           "lemma": "٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(5)"
         }
       ],
       "translation_en": "For a tremendous Day -",
@@ -395,7 +420,8 @@
           "translation_bn": "যেদিন",
           "root": "يوم",
           "lemma": "يَوْم",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "the Day"
         },
         {
           "id": 6715,
@@ -405,7 +431,8 @@
           "translation_bn": "দাঁড়াবে",
           "root": "قوم",
           "lemma": "قَامَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will stand"
         },
         {
           "id": 6716,
@@ -415,7 +442,8 @@
           "translation_bn": "মানুষ",
           "root": "نوس",
           "lemma": "نَّاس",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "mankind"
         },
         {
           "id": 6717,
@@ -425,7 +453,8 @@
           "translation_bn": "রবের সামনে",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "before the Lord"
         },
         {
           "id": 6718,
@@ -435,7 +464,8 @@
           "translation_bn": "বিশ্বজগতের",
           "root": "علم",
           "lemma": "عَٰلَمِين",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "of the worlds?"
         },
         {
           "id": 6719,
@@ -445,7 +475,8 @@
           "translation_bn": "(৬)",
           "root": "—",
           "lemma": "٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(6)"
         }
       ],
       "translation_en": "The Day when mankind will stand before the Lord of the worlds?",
@@ -481,7 +512,8 @@
           "translation_bn": "কখনও না",
           "root": "—",
           "lemma": "كَلَّا\r",
-          "grammar_bn": "অনিচ্ছা পদ (Aversion)"
+          "grammar_bn": "অনিচ্ছা পদ (Aversion)",
+          "translation_en": "No!"
         },
         {
           "id": 8062,
@@ -491,7 +523,8 @@
           "translation_bn": "নিশ্চয়ই",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "Indeed,"
         },
         {
           "id": 8063,
@@ -501,7 +534,8 @@
           "translation_bn": "আমলনামা",
           "root": "كتب",
           "lemma": "كِتَٰب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the record"
         },
         {
           "id": 8064,
@@ -511,7 +545,8 @@
           "translation_bn": "পাপীদের",
           "root": "فجر",
           "lemma": "فُجَّار",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "of the wicked"
         },
         {
           "id": 8065,
@@ -521,7 +556,8 @@
           "translation_bn": "অবশ্যই মধ্যে (আছে)",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)"
+          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)",
+          "translation_en": "is surely in"
         },
         {
           "id": 8066,
@@ -531,7 +567,8 @@
           "translation_bn": "কয়েদখানার",
           "root": "سجن",
           "lemma": "سِجِّين",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Sijjeen."
         },
         {
           "id": 8067,
@@ -541,7 +578,8 @@
           "translation_bn": "(৭)",
           "root": "—",
           "lemma": "٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(7)"
         }
       ],
       "translation_en": "No! Indeed, the record of the wicked is in sijjeen.",
@@ -577,7 +615,8 @@
           "translation_bn": "এবং কিসে",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And what"
         },
         {
           "id": 9234,
@@ -587,7 +626,8 @@
           "translation_bn": "তোমাকে বুঝাবে/ জানাবে",
           "root": "دري",
           "lemma": "أَدْرَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "can make you know"
         },
         {
           "id": 9235,
@@ -597,7 +637,8 @@
           "translation_bn": "(কি) সেই",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "what"
         },
         {
           "id": 9236,
@@ -607,7 +648,8 @@
           "translation_bn": "কয়েদখানা",
           "root": "سجن",
           "lemma": "سِجِّين",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Sijjeen is?"
         },
         {
           "id": 9237,
@@ -617,7 +659,8 @@
           "translation_bn": "(৮)",
           "root": "—",
           "lemma": "٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(8)"
         }
       ],
       "translation_en": "And what can make you know what is sijjeen?",
@@ -653,7 +696,8 @@
           "translation_bn": "খাতা/ আমলনামা",
           "root": "كتب",
           "lemma": "كِتَٰب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "A register"
         },
         {
           "id": 10431,
@@ -663,7 +707,8 @@
           "translation_bn": "চিহ্নিত",
           "root": "رقم",
           "lemma": "مَّرْقُوم",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "inscribed [sealed]."
         },
         {
           "id": 10432,
@@ -673,7 +718,8 @@
           "translation_bn": "(৯)",
           "root": "—",
           "lemma": "٩",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(9)"
         }
       ],
       "translation_en": "It is [their destination recorded in] a register inscribed.",
@@ -709,7 +755,8 @@
           "translation_bn": "ধ্বংস",
           "root": "—",
           "lemma": "وَيْل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Woe,"
         },
         {
           "id": 11661,
@@ -719,7 +766,8 @@
           "translation_bn": "সেদিন",
           "root": "—",
           "lemma": "يَوْمَئِذ\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "that Day,"
         },
         {
           "id": 11662,
@@ -729,7 +777,8 @@
           "translation_bn": "মিথ্যারোপকারীদের জন্যে",
           "root": "كذب",
           "lemma": "مُّكَذِّبِين",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "to the deniers,"
         },
         {
           "id": 11663,
@@ -739,7 +788,8 @@
           "translation_bn": "(১০)",
           "root": "—",
           "lemma": "١٠",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(10)"
         }
       ],
       "translation_en": "Woe, that Day, to the deniers,",
@@ -775,7 +825,8 @@
           "translation_bn": "যারা",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "who"
         },
         {
           "id": 13010,
@@ -785,7 +836,8 @@
           "translation_bn": "মিথ্যারোপ করে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "deny"
         },
         {
           "id": 13011,
@@ -795,7 +847,8 @@
           "translation_bn": "দিন সম্পর্কে",
           "root": "يوم",
           "lemma": "يَوْم",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "the Day"
         },
         {
           "id": 13012,
@@ -805,7 +858,8 @@
           "translation_bn": "বিচারের",
           "root": "دين",
           "lemma": "دِين",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "of Recompense."
         },
         {
           "id": 13013,
@@ -815,7 +869,8 @@
           "translation_bn": "(১১)",
           "root": "—",
           "lemma": "١١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(11)"
         }
       ],
       "translation_en": "Who deny the Day of Recompense.",
@@ -851,7 +906,8 @@
           "translation_bn": "এবং না",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "And none"
         },
         {
           "id": 14272,
@@ -861,7 +917,8 @@
           "translation_bn": "মিথ্যারোপ করে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "denies"
         },
         {
           "id": 14273,
@@ -871,7 +928,8 @@
           "translation_bn": "এতে",
           "root": "—",
           "lemma": "بِهِۦٓ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "it"
         },
         {
           "id": 14274,
@@ -881,7 +939,8 @@
           "translation_bn": "এ ছাড়া",
           "root": "—",
           "lemma": "إِلَّا\r",
-          "grammar_bn": "সীমাবদ্ধতা (Restriction)"
+          "grammar_bn": "সীমাবদ্ধতা (Restriction)",
+          "translation_en": "except"
         },
         {
           "id": 14275,
@@ -891,7 +950,8 @@
           "translation_bn": "প্রত্যেক",
           "root": "كلل",
           "lemma": "كُلّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "every"
         },
         {
           "id": 14276,
@@ -901,7 +961,8 @@
           "translation_bn": "সীমালঙ্ঘনকারী",
           "root": "عدو",
           "lemma": "مُعْتَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "transgressor,"
         },
         {
           "id": 14277,
@@ -911,7 +972,8 @@
           "translation_bn": "পাপী",
           "root": "اثم",
           "lemma": "أَثِيم",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "sinful."
         },
         {
           "id": 14278,
@@ -921,7 +983,8 @@
           "translation_bn": "(১২)",
           "root": "—",
           "lemma": "١٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(12)"
         }
       ],
       "translation_en": "And none deny it except every sinful transgressor.",
@@ -957,7 +1020,8 @@
           "translation_bn": "যখন",
           "root": "—",
           "lemma": "إِذَا\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "When"
         },
         {
           "id": 15384,
@@ -967,7 +1031,8 @@
           "translation_bn": "পাঠ করা হয়",
           "root": "تلو",
           "lemma": "تَلَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "are recited"
         },
         {
           "id": 15385,
@@ -977,7 +1042,8 @@
           "translation_bn": "তার উপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "to him"
         },
         {
           "id": 15386,
@@ -987,7 +1053,8 @@
           "translation_bn": "আমাদের আয়াতসমূহ",
           "root": "ايي",
           "lemma": "ءَايَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Our verses,"
         },
         {
           "id": 15387,
@@ -997,7 +1064,8 @@
           "translation_bn": "সে বলে",
           "root": "قول",
           "lemma": "قَالَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "he says,"
         },
         {
           "id": 15388,
@@ -1007,7 +1075,8 @@
           "translation_bn": "\"(এসব) উপকথা",
           "root": "سطر",
           "lemma": "أَسَٰطِير",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "\"Fables"
         },
         {
           "id": 15389,
@@ -1017,7 +1086,8 @@
           "translation_bn": "পূর্ববর্তীদের\"",
           "root": "اول",
           "lemma": "أَوَّل",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "of the ancients.\""
         },
         {
           "id": 15390,
@@ -1027,7 +1097,8 @@
           "translation_bn": "(১৩)",
           "root": "—",
           "lemma": "١٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(13)"
         }
       ],
       "translation_en": "When Our verses are recited to him, he says, \"Legends of the former peoples.\"",
@@ -1063,7 +1134,8 @@
           "translation_bn": "কখনও না",
           "root": "—",
           "lemma": "كَلَّا\r",
-          "grammar_bn": "অনিচ্ছা পদ (Aversion)"
+          "grammar_bn": "অনিচ্ছা পদ (Aversion)",
+          "translation_en": "No!"
         },
         {
           "id": 16388,
@@ -1073,7 +1145,8 @@
           "translation_bn": "বরং",
           "root": "—",
           "lemma": "بَل\r",
-          "grammar_bn": "প্রত্যাহার পদ (Retraction)"
+          "grammar_bn": "প্রত্যাহার পদ (Retraction)",
+          "translation_en": "Rather,"
         },
         {
           "id": 16390,
@@ -1083,7 +1156,8 @@
           "translation_bn": "মরচে ধরিয়েছে",
           "root": "رين",
           "lemma": "رَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "has covered [like rust]"
         },
         {
           "id": 16391,
@@ -1093,7 +1167,8 @@
           "translation_bn": "উপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "over"
         },
         {
           "id": 16392,
@@ -1103,7 +1178,8 @@
           "translation_bn": "তাদের অন্তরগুলোর",
           "root": "قلب",
           "lemma": "قَلْب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "their hearts"
         },
         {
           "id": 16393,
@@ -1113,7 +1189,8 @@
           "translation_bn": "যা",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "that which"
         },
         {
           "id": 16394,
@@ -1123,7 +1200,8 @@
           "translation_bn": "করছিল",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they used to"
         },
         {
           "id": 16395,
@@ -1133,7 +1211,8 @@
           "translation_bn": "তারা অর্জন",
           "root": "كسب",
           "lemma": "كَسَبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "earn."
         },
         {
           "id": 16396,
@@ -1143,7 +1222,8 @@
           "translation_bn": "(১৪)",
           "root": "—",
           "lemma": "١٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(14)"
         }
       ],
       "translation_en": "No! Rather, the stain has covered their hearts of that which they were earning.",
@@ -1179,7 +1259,8 @@
           "translation_bn": "কখনও না",
           "root": "—",
           "lemma": "كَلَّا\r",
-          "grammar_bn": "অনিচ্ছা পদ (Aversion)"
+          "grammar_bn": "অনিচ্ছা পদ (Aversion)",
+          "translation_en": "No!"
         },
         {
           "id": 17590,
@@ -1189,7 +1270,8 @@
           "translation_bn": "নিশ্চয়ই তারা",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "Indeed, they,"
         },
         {
           "id": 17591,
@@ -1199,7 +1281,8 @@
           "translation_bn": "থেকে",
           "root": "—",
           "lemma": "عَن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 17592,
@@ -1209,7 +1292,8 @@
           "translation_bn": "তাদের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "their Lord,"
         },
         {
           "id": 17593,
@@ -1219,7 +1303,8 @@
           "translation_bn": "সেদিন",
           "root": "—",
           "lemma": "يَوْمَئِذ\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "that Day,"
         },
         {
           "id": 17594,
@@ -1229,7 +1314,8 @@
           "translation_bn": "তারা দর্শন বঞ্চিত হবেই",
           "root": "حجب",
           "lemma": "مَحْجُوبُون",
-          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)"
+          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)",
+          "translation_en": "will surely be partitioned [screened]."
         },
         {
           "id": 17595,
@@ -1239,7 +1325,8 @@
           "translation_bn": "(১৫)",
           "root": "—",
           "lemma": "١٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(15)"
         }
       ],
       "translation_en": "No! Indeed, from their Lord, that Day, they will be partitioned.",
@@ -1275,7 +1362,8 @@
           "translation_bn": "অতঃপর",
           "root": "—",
           "lemma": "ثُمّ\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "Then"
         },
         {
           "id": 18634,
@@ -1285,7 +1373,8 @@
           "translation_bn": "নিশ্চয়ই তারা",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "indeed, they"
         },
         {
           "id": 18635,
@@ -1295,7 +1384,8 @@
           "translation_bn": "অবশ্যই প্রবেশ করবে",
           "root": "صلي",
           "lemma": "صَالُوا",
-          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)"
+          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)",
+          "translation_en": "will surely burn in"
         },
         {
           "id": 18636,
@@ -1305,7 +1395,8 @@
           "translation_bn": "জাহান্নামে",
           "root": "جحم",
           "lemma": "جَحِيم",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "Hellfire."
         },
         {
           "id": 18637,
@@ -1315,7 +1406,8 @@
           "translation_bn": "(১৬)",
           "root": "—",
           "lemma": "١٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(16)"
         }
       ],
       "translation_en": "Then indeed, they will [enter and] burn in Hellfire.",
@@ -1351,7 +1443,8 @@
           "translation_bn": "অতঃপর",
           "root": "—",
           "lemma": "ثُمّ\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "Then"
         },
         {
           "id": 19688,
@@ -1361,7 +1454,8 @@
           "translation_bn": "(তাদেরকে) বলা হবে",
           "root": "قول",
           "lemma": "قَالَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "it will be said,"
         },
         {
           "id": 19689,
@@ -1371,7 +1465,8 @@
           "translation_bn": "\"এই",
           "root": "—",
           "lemma": "هَٰذَا",
-          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)"
+          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)",
+          "translation_en": "\"This is"
         },
         {
           "id": 19690,
@@ -1381,7 +1476,8 @@
           "translation_bn": "সেই (দিন)",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "that which"
         },
         {
           "id": 19691,
@@ -1391,7 +1487,8 @@
           "translation_bn": "তোমরা ছিলে",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you used to"
         },
         {
           "id": 19692,
@@ -1401,7 +1498,8 @@
           "translation_bn": "যে ব্যাপারে",
           "root": "—",
           "lemma": "بِهِۦ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "concerning it"
         },
         {
           "id": 19693,
@@ -1411,7 +1509,8 @@
           "translation_bn": "মিথ্যারোপ করতে\"",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "deny.\""
         },
         {
           "id": 19694,
@@ -1421,7 +1520,8 @@
           "translation_bn": "(১৭)",
           "root": "—",
           "lemma": "١٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(17)"
         }
       ],
       "translation_en": "Then it will be said [to them], \"This is what you used to deny.\"",
@@ -1457,7 +1557,8 @@
           "translation_bn": "কখনও না",
           "root": "—",
           "lemma": "كَلَّا\r",
-          "grammar_bn": "অনিচ্ছা পদ (Aversion)"
+          "grammar_bn": "অনিচ্ছা পদ (Aversion)",
+          "translation_en": "No!"
         },
         {
           "id": 20634,
@@ -1467,7 +1568,8 @@
           "translation_bn": "নিশ্চয়ই",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "Indeed,"
         },
         {
           "id": 20635,
@@ -1477,7 +1579,8 @@
           "translation_bn": "আমলনামা",
           "root": "كتب",
           "lemma": "كِتَٰب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the record"
         },
         {
           "id": 20636,
@@ -1487,7 +1590,8 @@
           "translation_bn": "সৎ লোকদের",
           "root": "برر",
           "lemma": "بَرّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "of the righteous"
         },
         {
           "id": 20637,
@@ -1497,7 +1601,8 @@
           "translation_bn": "অবশ্যই মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)"
+          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)",
+          "translation_en": "is surely in"
         },
         {
           "id": 20638,
@@ -1507,7 +1612,8 @@
           "translation_bn": "উচ্চ মর্যাদাসম্পন্ন (দফতরে)",
           "root": "علو",
           "lemma": "عِلِّيِّين",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "'Illiyyeen."
         },
         {
           "id": 20639,
@@ -1517,7 +1623,8 @@
           "translation_bn": "(১৮)",
           "root": "—",
           "lemma": "١٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(18)"
         }
       ],
       "translation_en": "No! Indeed, the record of the righteous is in 'illiyyun.",
