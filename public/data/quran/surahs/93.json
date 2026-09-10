@@ -15,7 +15,8 @@
           "translation_bn": "শপথ প্রথম প্রহরের",
           "root": "ضحو",
           "lemma": "ضُحًى",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "By the morning brightness,"
         },
         {
           "id": 71,
@@ -25,7 +26,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "By the morning brightness",
@@ -60,7 +62,8 @@
           "translation_bn": "শপথ রাতের",
           "root": "ليل",
           "lemma": "لَيْل",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and by the night"
         },
         {
           "id": 1192,
@@ -70,7 +73,8 @@
           "translation_bn": "যখন",
           "root": "—",
           "lemma": "إِذَا\r",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "when"
         },
         {
           "id": 1193,
@@ -80,7 +84,8 @@
           "translation_bn": "নিঝুম হয়",
           "root": "سجو",
           "lemma": "سَجَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "it covers with darkness [grows still],"
         },
         {
           "id": 1194,
@@ -90,7 +95,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "And [by] the night when it covers with darkness,",
@@ -125,7 +131,8 @@
           "translation_bn": "না",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "Not"
         },
         {
           "id": 2252,
@@ -135,7 +142,8 @@
           "translation_bn": "তোমাকে ত্যাগ করেছেন",
           "root": "ودع",
           "lemma": "وَدَّعَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "has forsaken you"
         },
         {
           "id": 2253,
@@ -145,7 +153,8 @@
           "translation_bn": "তোমার রব",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord,"
         },
         {
           "id": 2254,
@@ -155,7 +164,8 @@
           "translation_bn": "আর না",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "nor"
         },
         {
           "id": 2255,
@@ -165,7 +175,8 @@
           "translation_bn": "অসন্তুষ্ট হয়েছেন",
           "root": "قلي",
           "lemma": "قَلَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "is He displeased."
         },
         {
           "id": 2256,
@@ -175,7 +186,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "Your Lord has not taken leave of you, [O Muhammad], nor has He detested [you].",
@@ -210,7 +222,8 @@
           "translation_bn": "এবং পরবর্তী (পরকাল) নিশ্চয়ই",
           "root": "اخر",
           "lemma": "ا^خِر",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "And surely the Hereafter"
         },
         {
           "id": 3556,
@@ -220,7 +233,8 @@
           "translation_bn": "উত্তম",
           "root": "خير",
           "lemma": "خَيْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is better"
         },
         {
           "id": 3557,
@@ -230,7 +244,8 @@
           "translation_bn": "তোমার জন্য",
           "root": "—",
           "lemma": "لَّكَ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for you"
         },
         {
           "id": 3558,
@@ -240,7 +255,8 @@
           "translation_bn": "অপেক্ষা (সময়)",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "than"
         },
         {
           "id": 3559,
@@ -250,7 +266,8 @@
           "translation_bn": "পূর্ববর্তী (ইহকাল)",
           "root": "اول",
           "lemma": "أَوَّل",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the first [life]."
         },
         {
           "id": 3560,
@@ -260,7 +277,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "And the Hereafter is better for you than the first [life].",
@@ -295,7 +313,8 @@
           "translation_bn": "এবং শীঘ্রই অবশ্য",
           "root": "—",
           "lemma": "سَوْف\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "And surely will"
         },
         {
           "id": 4815,
@@ -305,7 +324,8 @@
           "translation_bn": "তোমাকে দান করবেন",
           "root": "عطو",
           "lemma": "أَعْطَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "give you"
         },
         {
           "id": 4816,
@@ -315,7 +335,8 @@
           "translation_bn": "তোমার রব",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord,"
         },
         {
           "id": 4817,
@@ -325,7 +346,8 @@
           "translation_bn": "ফলে তুমি খুশী হবে",
           "root": "رضو",
           "lemma": "رَّضِىَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and you will be satisfied."
         },
         {
           "id": 4818,
@@ -335,7 +357,8 @@
           "translation_bn": "(৫)",
           "root": "—",
           "lemma": "٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(5)"
         }
       ],
       "translation_en": "And your Lord is going to give you, and you will be satisfied.",
@@ -370,7 +393,8 @@
           "translation_bn": "পান নি কি",
           "root": "—",
           "lemma": "لَم\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "Did He not"
         },
         {
           "id": 5890,
@@ -380,7 +404,8 @@
           "translation_bn": "তিনি তোমাকে",
           "root": "وجد",
           "lemma": "وَجَدَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "find you"
         },
         {
           "id": 5891,
@@ -390,7 +415,8 @@
           "translation_bn": "ইয়াতীমরূপে",
           "root": "يتم",
           "lemma": "يَتِيم",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "an orphan"
         },
         {
           "id": 5892,
@@ -400,7 +426,8 @@
           "translation_bn": "অতঃপর আশ্রয় দিয়েছেন",
           "root": "اوي",
           "lemma": "ءَاوَىٰ^",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and give [you] refuge?"
         },
         {
           "id": 5893,
@@ -410,7 +437,8 @@
           "translation_bn": "(৬)",
           "root": "—",
           "lemma": "٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(6)"
         }
       ],
       "translation_en": "Did He not find you an orphan and give [you] refuge?",
@@ -445,7 +473,8 @@
           "translation_bn": "এবং  তিনি তোমাকে পেয়েছিলেন",
           "root": "وجد",
           "lemma": "وَجَدَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And He found you"
         },
         {
           "id": 7733,
@@ -455,7 +484,8 @@
           "translation_bn": "পথ অনবহিত (রূপে)",
           "root": "ضلل",
           "lemma": "ضَا^لّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "lost [unaware of the Way]"
         },
         {
           "id": 7734,
@@ -465,7 +495,8 @@
           "translation_bn": "অতঃপর তিনি পথের দিশা দেন",
           "root": "هدي",
           "lemma": "هَدَى",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and guided [you]."
         },
         {
           "id": 7735,
@@ -475,7 +506,8 @@
           "translation_bn": "(৭)",
           "root": "—",
           "lemma": "٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(7)"
         }
       ],
       "translation_en": "And He found you lost and guided [you],",
@@ -510,7 +542,8 @@
           "translation_bn": "এবং তোমাকে পেয়েছিলেন",
           "root": "وجد",
           "lemma": "وَجَدَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And He found you"
         },
         {
           "id": 8972,
@@ -520,7 +553,8 @@
           "translation_bn": "অভাবী",
           "root": "عيل",
           "lemma": "عَا^ئِل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "in need"
         },
         {
           "id": 8973,
@@ -530,7 +564,8 @@
           "translation_bn": "অতঃপর অভাবমুক্ত করলেন",
           "root": "غني",
           "lemma": "أَغْنَىٰ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and made [you] self-sufficient."
         },
         {
           "id": 8974,
@@ -540,7 +575,8 @@
           "translation_bn": "(৮)",
           "root": "—",
           "lemma": "٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(8)"
         }
       ],
       "translation_en": "And He found you poor and made [you] self-sufficient.",
@@ -575,7 +611,8 @@
           "translation_bn": "সুতরাং ক্ষেত্রে",
           "root": "—",
           "lemma": "أَمَّا\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So as for"
         },
         {
           "id": 10183,
@@ -585,7 +622,8 @@
           "translation_bn": "ইয়াতীমের",
           "root": "يتم",
           "lemma": "يَتِيم",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the orphan,"
         },
         {
           "id": 10184,
@@ -595,7 +633,8 @@
           "translation_bn": "তাই না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "do not"
         },
         {
           "id": 10185,
@@ -605,7 +644,8 @@
           "translation_bn": "কঠোর হয়ো",
           "root": "قهر",
           "lemma": "تَقْهَرْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "oppress [him]."
         },
         {
           "id": 10186,
@@ -615,7 +655,8 @@
           "translation_bn": "(৯)",
           "root": "—",
           "lemma": "٩",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(9)"
         }
       ],
       "translation_en": "So as for the orphan, do not oppress [him].",
@@ -650,7 +691,8 @@
           "translation_bn": "আর ক্ষেত্রে",
           "root": "—",
           "lemma": "أَمَّا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And as for"
         },
         {
           "id": 11377,
@@ -660,7 +702,8 @@
           "translation_bn": "প্রার্থীর",
           "root": "سال",
           "lemma": "سَا^ئِل",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the petitioner [asker],"
         },
         {
           "id": 11378,
@@ -670,7 +713,8 @@
           "translation_bn": "তাই না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "do not"
         },
         {
           "id": 11379,
@@ -680,7 +724,8 @@
           "translation_bn": "তিরস্কার করো",
           "root": "نهر",
           "lemma": "تَنْهَرْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "repel [him]."
         },
         {
           "id": 11380,
@@ -690,7 +735,8 @@
           "translation_bn": "(১০)",
           "root": "—",
           "lemma": "١٠",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(10)"
         }
       ],
       "translation_en": "And as for the petitioner, do not repel [him].",
@@ -725,7 +771,8 @@
           "translation_bn": "আর প্রসঙ্গ",
           "root": "—",
           "lemma": "أَمَّا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And as for"
         },
         {
           "id": 12599,
@@ -735,7 +782,8 @@
           "translation_bn": "অনুগ্রহের",
           "root": "نعم",
           "lemma": "نِعْمَة",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "the favor"
         },
         {
           "id": 12600,
@@ -745,7 +793,8 @@
           "translation_bn": "তোমার রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of your Lord,"
         },
         {
           "id": 12601,
@@ -755,7 +804,8 @@
           "translation_bn": "অতঃপর বর্ণনা করো",
           "root": "حدث",
           "lemma": "تُحَدِّثُ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "proclaim [report]."
         },
         {
           "id": 12602,
@@ -765,7 +815,8 @@
           "translation_bn": "(১১)",
           "root": "—",
           "lemma": "١١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(11)"
         }
       ],
       "translation_en": "But as for the favor of your Lord, report [it].",
