@@ -12,10 +12,11 @@
           "position": 1,
           "text_uthmani": "قُلْ",
           "transliteration": "qul",
-          "translation_bn": "বলো",
+          "translation_bn": "বলুন,",
           "root": "قول",
           "lemma": "قَالَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Say,"
         },
         {
           "id": 159,
@@ -25,17 +26,19 @@
           "translation_bn": "\"হে",
           "root": "—",
           "lemma": "أَيُّهَا",
-          "grammar_bn": "সম্বোধন পদ (Vocative)"
+          "grammar_bn": "সম্বোধন পদ (Vocative)",
+          "translation_en": "\"O"
         },
         {
           "id": 160,
           "position": 3,
           "text_uthmani": "ٱلْكَـٰفِرُونَ",
           "transliteration": "l-kāfirūna",
-          "translation_bn": "কাফিররা",
+          "translation_bn": "কাফেররা,",
           "root": "كفر",
           "lemma": "كَٰفِرُون",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "disbelievers,"
         },
         {
           "id": 161,
@@ -45,7 +48,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "Say, \"O disbelievers,",
@@ -79,20 +83,22 @@
           "position": 1,
           "text_uthmani": "لَآ",
           "transliteration": "lā",
-          "translation_bn": "না",
+          "translation_bn": "না,",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "I do not"
         },
         {
           "id": 943,
           "position": 2,
           "text_uthmani": "أَعْبُدُ",
           "transliteration": "aʿbudu",
-          "translation_bn": "আমি ইবাদাত করি",
+          "translation_bn": "আমি ইবাদত করি",
           "root": "عبد",
           "lemma": "عَبَدَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "worship"
         },
         {
           "id": 944,
@@ -102,17 +108,19 @@
           "translation_bn": "যার",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "what"
         },
         {
           "id": 945,
           "position": 4,
           "text_uthmani": "تَعْبُدُونَ",
           "transliteration": "taʿbudūna",
-          "translation_bn": "তোমরা ইবাদাত কর",
+          "translation_bn": "তোমরা ইবাদত কর।",
           "root": "عبد",
           "lemma": "عَبَدَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you worship."
         },
         {
           "id": 946,
@@ -122,7 +130,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "I do not worship what you worship.",
@@ -159,7 +168,8 @@
           "translation_bn": "এবং না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "Nor"
         },
         {
           "id": 2571,
@@ -169,17 +179,19 @@
           "translation_bn": "তোমরা",
           "root": "—",
           "lemma": "أَنتُمْ",
-          "grammar_bn": "সর্বনাম (Pronoun)"
+          "grammar_bn": "সর্বনাম (Pronoun)",
+          "translation_en": "are you"
         },
         {
           "id": 2572,
           "position": 3,
           "text_uthmani": "عَـٰبِدُونَ",
           "transliteration": "ʿābidūna",
-          "translation_bn": "ইবাদাতকারী",
+          "translation_bn": "ইবাদতকারী",
           "root": "عبد",
           "lemma": "عَابِد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "worshippers of"
         },
         {
           "id": 2573,
@@ -189,17 +201,19 @@
           "translation_bn": "যার",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "what"
         },
         {
           "id": 2574,
           "position": 5,
           "text_uthmani": "أَعْبُدُ",
           "transliteration": "aʿbudu",
-          "translation_bn": "আমি ইবাদাত করি",
+          "translation_bn": "আমি ইবাদত করি।",
           "root": "عبد",
           "lemma": "عَبَدَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "I worship."
         },
         {
           "id": 2575,
@@ -209,7 +223,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "Nor are you worshippers of what I worship.",
@@ -246,7 +261,8 @@
           "translation_bn": "আর না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "Nor"
         },
         {
           "id": 3993,
@@ -256,17 +272,19 @@
           "translation_bn": "আমি",
           "root": "—",
           "lemma": "أَنَا۠",
-          "grammar_bn": "সর্বনাম (Pronoun)"
+          "grammar_bn": "সর্বনাম (Pronoun)",
+          "translation_en": "am I"
         },
         {
           "id": 3994,
           "position": 3,
           "text_uthmani": "عَابِدٌۭ",
           "transliteration": "ʿābidun",
-          "translation_bn": "ইবাদাতকারী",
+          "translation_bn": "ইবাদতকারী",
           "root": "عبد",
           "lemma": "عَابِد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a worshipper of"
         },
         {
           "id": 3995,
@@ -276,17 +294,19 @@
           "translation_bn": "যার",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "what"
         },
         {
           "id": 3996,
           "position": 5,
           "text_uthmani": "عَبَدتُّمْ",
           "transliteration": "ʿabadttum",
-          "translation_bn": "তোমরা ইবাদাত করেছ",
+          "translation_bn": "তোমরা পূজা/ইবাদত করেছ।",
           "root": "عبد",
           "lemma": "عَبَدَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you worshipped."
         },
         {
           "id": 3997,
@@ -296,7 +316,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "Nor will I be a worshipper of what you worship.",
@@ -333,7 +354,8 @@
           "translation_bn": "আর না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "Nor"
         },
         {
           "id": 5291,
@@ -343,17 +365,19 @@
           "translation_bn": "তোমরা",
           "root": "—",
           "lemma": "أَنتُمْ",
-          "grammar_bn": "সর্বনাম (Pronoun)"
+          "grammar_bn": "সর্বনাম (Pronoun)",
+          "translation_en": "are you"
         },
         {
           "id": 5292,
           "position": 3,
           "text_uthmani": "عَـٰبِدُونَ",
           "transliteration": "ʿābidūna",
-          "translation_bn": "ইবাদাতকারী",
+          "translation_bn": "ইবাদতকারী",
           "root": "عبد",
           "lemma": "عَابِد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "worshippers of"
         },
         {
           "id": 5293,
@@ -363,17 +387,19 @@
           "translation_bn": "যার",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "what"
         },
         {
           "id": 5294,
           "position": 5,
           "text_uthmani": "أَعْبُدُ",
           "transliteration": "aʿbudu",
-          "translation_bn": "আমি ইবাদাত করি",
+          "translation_bn": "আমি ইবাদত করি।",
           "root": "عبد",
           "lemma": "عَبَدَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "I worship."
         },
         {
           "id": 5295,
@@ -383,7 +409,8 @@
           "translation_bn": "(৫)",
           "root": "—",
           "lemma": "٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(5)"
         }
       ],
       "translation_en": "Nor will you be worshippers of what I worship.",
@@ -420,17 +447,19 @@
           "translation_bn": "তোমাদের জন্য",
           "root": "—",
           "lemma": "لَكُمْ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "For you"
         },
         {
           "id": 6551,
           "position": 2,
           "text_uthmani": "دِينُكُمْ",
           "transliteration": "dīnukum",
-          "translation_bn": "তোমার ধর্ম",
+          "translation_bn": "তোমাদের দ্বীন,",
           "root": "دين",
           "lemma": "دِين",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is your religion,"
         },
         {
           "id": 6552,
@@ -440,17 +469,19 @@
           "translation_bn": "এবং আমার জন্য",
           "root": "—",
           "lemma": "وَلِىَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and for me"
         },
         {
           "id": 6553,
           "position": 4,
           "text_uthmani": "دِينِ",
           "transliteration": "dīni",
-          "translation_bn": "আমার ধর্ম\"",
+          "translation_bn": "আমার দ্বীন।\"",
           "root": "دين",
           "lemma": "دِين",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is my religion.\""
         },
         {
           "id": 6554,
@@ -460,7 +491,8 @@
           "translation_bn": "(৬)",
           "root": "—",
           "lemma": "٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(6)"
         }
       ],
       "translation_en": "For you is your religion, and for me is my religion.\"",
