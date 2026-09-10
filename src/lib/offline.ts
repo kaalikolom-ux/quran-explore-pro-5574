@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 /** Cache Storage buckets */
 export const AUDIO_CACHE = "quran-audio-v1";
-export const SURAH_TEXT_CACHE = "quran-text-v4";
+export const SURAH_TEXT_CACHE = "quran-text-v5";
 const IDB_NAME = "quran_offline_storage_v1";
 const AUDIO_STORE = "offline_audio";
 const SURAH_STORE = "offline_surahs";

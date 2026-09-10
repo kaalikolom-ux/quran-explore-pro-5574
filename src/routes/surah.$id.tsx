@@ -622,7 +622,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
   return data;
 };
 
-const APP_DATA_VERSION = "20260911_v6_interlinear_articles";
+const APP_DATA_VERSION = "20260911_v7_deep_core_meanings";
 
 const fetchSurahData = async (sId: number): Promise<SurahData> => {
   // 1. Fetch directly from local static JSON (Cloudflare Edge CDN / ServiceWorker Cache)
