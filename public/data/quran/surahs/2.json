@@ -21323,30 +21323,33 @@
           "position": 1,
           "text_uthmani": "قُلْ",
           "transliteration": "qul",
-          "translation_bn": "বলো",
+          "translation_bn": "বলো:",
           "root": "قول",
           "lemma": "قَالَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Say:"
         },
         {
           "id": 70580,
           "position": 2,
           "text_uthmani": "مَن",
           "transliteration": "man",
-          "translation_bn": "''যে",
+          "translation_bn": "\"যে কেউ",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "শর্তবাচক (Conditional)"
+          "grammar_bn": "শর্তবাচক (Conditional)",
+          "translation_en": "\"Whoever"
         },
         {
           "id": 70581,
           "position": 3,
           "text_uthmani": "كَانَ",
           "transliteration": "kāna",
-          "translation_bn": "হবে",
+          "translation_bn": "হয়",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "is"
         },
         {
           "id": 70582,
@@ -21356,27 +21359,30 @@
           "translation_bn": "শত্রু",
           "root": "عدو",
           "lemma": "عَدُوّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "an enemy"
         },
         {
           "id": 70583,
           "position": 5,
           "text_uthmani": "لِّجِبْرِيلَ",
           "transliteration": "lijib'rīla",
-          "translation_bn": "জিব্রাইলের (সে জেনে রাখুক)",
+          "translation_bn": "জিবরীলের,",
           "root": "—",
           "lemma": "جِبْرِيل",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "unto Gabriel,"
         },
         {
           "id": 70584,
           "position": 6,
           "text_uthmani": "فَإِنَّهُۥ",
           "transliteration": "fa-innahu",
-          "translation_bn": "সে নিশ্চয়ই",
+          "translation_bn": "তবে নিশ্চয় সে",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "then indeed he"
         },
         {
           "id": 70585,
@@ -21386,67 +21392,74 @@
           "translation_bn": "তা অবতীর্ণ করেছে",
           "root": "نزل",
           "lemma": "نَزَّلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "has brought it down"
         },
         {
           "id": 70586,
           "position": 8,
           "text_uthmani": "عَلَىٰ",
           "transliteration": "ʿalā",
-          "translation_bn": "উপর",
+          "translation_bn": "ওপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon"
         },
         {
           "id": 70587,
           "position": 9,
           "text_uthmani": "قَلْبِكَ",
           "transliteration": "qalbika",
-          "translation_bn": "তোমার অন্তরে",
+          "translation_bn": "তোমার হৃদয়ের",
           "root": "قلب",
           "lemma": "قَلْب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your heart"
         },
         {
           "id": 70588,
           "position": 10,
           "text_uthmani": "بِإِذْنِ",
           "transliteration": "bi-idh'ni",
-          "translation_bn": "অনুমতি নিয়ে",
+          "translation_bn": "আদেশে ও প্রাকৃতিক নিয়মে",
           "root": "اذن",
           "lemma": "إِذْن",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "by the permission and law of"
         },
         {
           "id": 70589,
           "position": 11,
           "text_uthmani": "ٱللَّهِ",
           "transliteration": "l-lahi",
-          "translation_bn": "আল্লাহ্‌র",
+          "translation_bn": "আল্লাহর,",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah,"
         },
         {
           "id": 70590,
           "position": 12,
           "text_uthmani": "مُصَدِّقًۭا",
           "transliteration": "muṣaddiqan",
-          "translation_bn": "সত্যায়নকারী",
+          "translation_bn": "যা সত্যায়নকারী",
           "root": "صدق",
           "lemma": "مُصَدِّق",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "confirming"
         },
         {
           "id": 70591,
           "position": 13,
           "text_uthmani": "لِّمَا",
           "transliteration": "limā",
-          "translation_bn": "(তার জন্য) যা",
+          "translation_bn": "তার যা",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "that which is"
         },
         {
           "id": 70592,
@@ -21456,17 +21469,19 @@
           "translation_bn": "মাঝে",
           "root": "بين",
           "lemma": "بَيْن",
-          "grammar_bn": "স্থানবাচক (Location)"
+          "grammar_bn": "স্থানবাচক (Location)",
+          "translation_en": "between"
         },
         {
           "id": 70593,
           "position": 15,
           "text_uthmani": "يَدَيْهِ",
           "transliteration": "yadayhi",
-          "translation_bn": "তার সামনে (আছে)",
+          "translation_bn": "তার পূর্বে উপস্থাপিত হয়েছিল,",
           "root": "يدي",
           "lemma": "يَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "its hands (preceded it),"
         },
         {
           "id": 70594,
@@ -21476,27 +21491,30 @@
           "translation_bn": "এবং পথপ্রদর্শক",
           "root": "هدي",
           "lemma": "هُدًى",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and a guidance"
         },
         {
           "id": 70595,
           "position": 17,
           "text_uthmani": "وَبُشْرَىٰ",
           "transliteration": "wabush'rā",
-          "translation_bn": "ও সুসংবাদ",
+          "translation_bn": "এবং সুসংবাদ",
           "root": "بشر",
           "lemma": "بُشْرَىٰ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and glad tidings"
         },
         {
           "id": 70596,
           "position": 18,
           "text_uthmani": "لِلْمُؤْمِنِينَ",
           "transliteration": "lil'mu'minīna",
-          "translation_bn": "মুমিনদের জন্য''",
+          "translation_bn": "বিশ্বাসীদের জন্য!\"",
           "root": "امن",
           "lemma": "مُؤْمِن",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for the believers!\""
         },
         {
           "id": 70597,
@@ -21506,15 +21524,16 @@
           "translation_bn": "(৯৭)",
           "root": "—",
           "lemma": "٩٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(97)"
         }
       ],
       "translation_en": "Say, \"Whoever is an enemy to Gabriel - it is [none but] he who has brought the Qur'an down upon your heart, [O Muhammad], by permission of Allah, confirming that which was before it and as guidance and good tidings for the believers.\"",
       "conventional_en": "Say, \"Whoever is an enemy to Gabriel - it is [none but] he who has brought the Qur'an down upon your heart, [O Muhammad], by permission of Allah, confirming that which was before it and as guidance and good tidings for the believers.\"",
       "meta_bn": "প্রধান ইনফরমেশন ম্যানেজার জিব্রাইল (আ.) ও কেন্দ্রীয় প্রসেসরে ডাটা ডাউনলিংক",
-      "modern_translation_bn": "তুমি ঘোষণা করো—‘যে নোড বা সত্তা এই মহাজাগতিক প্রধান ডাটা-কন্টেইনার বা সিগন্যাল ডাউনলিংক ম্যানেজার জিব্রাইলের (جِبْرِيلَ) প্রতি রেজিস্ট্যান্স বা শত্রুতা (عَدُوًّا) পোষণ করে—সে জেনে রাখো যে, নিশ্চয়ই সে মহাজাগতিক আদি সোর্স কোডের (আল্লাহ) অনুমতি বা কমান্ড প্যারামিটারে (بِإِذْنِ اللَّهِ) এই নিখুঁত ডাটা স্ট্রাকচারটি সরাসরি তোমার কেন্দ্রীয় চিন্তা প্রসেসিং সেন্টার বা হৃদয়ে (قَلْبِكَ) ডাউনলিংক বা ট্রান্সমিট করেছে; যা মূলত তার পূর্ববর্তী টাইম-লাইনে প্রেরিত আদি কোডেরই প্যারামিটার ডেটা ভেরিফাই (مُصَدِّقًا) করে এবং এটি হলো সিস্টেম-ইন্টিগ্রেটেড ইউজার বা মুমিনদের (لِلْمُؤْمِنِينَ) জন্য একটি চূড়ান্ত অপ্টিমাল গাইডবুক (هُدًى) এবং হাই-এফিসিয়েন্সি আউটপুটের সুসংবাদ’।",
+      "modern_translation_bn": "প্রাকৃতিক মিডিয়াম ও বার্তার বৈজ্ঞানিক সংহতি: মদিনার পুরোহিতরা ওহি অস্বীকার করতে গিয়ে উদ্ভট যুক্তি দাঁড় করিয়েছিল—\"জিবরীল যুদ্ধ ও শাস্তির বার্তা আনে, তাই আমরা তাকে অপছন্দ করি।\" কোরআন এই মনস্তাত্ত্বিক অপযুক্তি চূর্ণ করে দেয়। ওহির বাহক কোনো স্বাধীন দলবাজ সত্তা নয়; তিনি মহাজাগতিক প্রাকৃতিক নিয়মের (بإذن الله) একটি বিশ্বস্ত ইন্টারফেস, যা মহাবিশ্বের মূল জ্ঞানকে মানুষের চেতনার গভীরে সঞ্চারিত করে (على قلبك)।",
       "lexicon_modern_notes": "جِبْرِيلَ — মহাজাগতিক ইনফরমেশন ও ডেটা ডাউনলিংকের প্রধান ম্যানেজার (Information/Data Stream Manager); نَزَّلَهُ عَلَىٰ قَلْبِكَ — কেন্দ্রীয় চিন্তা প্রসেসরে নিখুঁত ডাটা ডাউনলিংক; هُدًى وَبُشْرَىٰ — চূড়ান্ত অপ্টিমাল গাইডবুক ও সুসংবাদ।",
-      "modern_translation_en": "Proclaim: 'Whosoever node or entity harbors resistance or enmity (عَدُوًّا) toward Gabriel (جِبْرِيلَ), the prime cosmic data-container or signal downlink manager—let them know that, surely, by the permission or command parameter of the cosmic Primal Source Code (Allah) (بِإِذْنِ اللَّهِ), he has downlinked or transmitted this flawless data structure directly into your core thought-processing center or heart (قَلْبِكَ); which confirms and verifies (مُصَدِّقًا) the parameter data of the primal codes sent in the preceding timeline, serving as an ultimate optimal guidebook (هُدًى) and glad tidings of high-efficiency output for the system-integrated users or believers (لِلْمُؤْمِنِينَ).'",
+      "modern_translation_en": "Universal informational interface versus anthropomorphic factionalism: revelation through Gabriel is a deterministic, lawful transmission onto the cognitive core (ala qalbik), corroborating primordial historical truth rather than functioning as a partisan agent.",
       "conventional_bn": "বল, ‘যে ব্যক্তি জিবরাঈলের শত্রু হয়েছে, (সে রাগে মরে যাক) কেননা সে তো আল্লাহর হুকুমে তোমার অন্তরে কুরআন পৌঁছিয়ে দিয়েছে, যা এর পূর্ববর্তী কিতাবের সমর্থক এবং যাতে ঈমানদারদের জন্য পথনির্দেশ ও সুসংবাদ রয়েছে’।",
       "meta_en": "Chief Information Manager Gabriel & Direct Data Downlink to Central Processor",
       "metadata": {
@@ -21525,8 +21544,8 @@
         "core_meaning_en": "Say: 'Whoever is an enemy unto Gabriel—know that it is he who brought down this revelation upon your heart by Allah's leave, confirming what preceded it, and serving as a guide and glad tidings for the faithful.'",
         "meta_en": "Chief Information Manager Gabriel & Direct Data Downlink to Central Processor"
       },
-      "core_meaning_bn": "বলো: ‘যে ব্যক্তি জিবরাইলের শত্রু হতে চায় সে জেনে রাখুক—নিশ্চয়ই সে আল্লাহর অনুমতিক্রমে তোমার অন্তরে এই ঐশী বাণী অবতীর্ণ করেছে, যা পূর্ববর্তী কিতাবের সত্যায়ন করে এবং মুমিনদের জন্য এক পরম পথপ্রদর্শক ও সুসংবাদবাহী।’",
-      "core_meaning_en": "Say: 'Whoever is an enemy unto Gabriel—know that it is he who brought down this revelation upon your heart by Allah's leave, confirming what preceded it, and serving as a guide and glad tidings for the faithful.'"
+      "core_meaning_bn": "তুমি তাদের সোজাসুজি জানিয়ে দাও—\"যে ব্যক্তি ওহির বাহক জিবরীলের প্রতি শত্রুতা পোষণ করে, সে জেনে রাখুক যে জিবরীল তো আল্লাহর অমোঘ নিয়মে এই ঐশী জ্ঞান তোমার হৃদয়ে অবতীর্ণ করেছেন—যা তার পূর্ববর্তী সত্যের ধারাবাহিকতাকে সত্যায়ন করে এবং যা বিশ্বাসীদের জন্য অকাট্য জীবনপথ ও অগ্রগতির সুসংবাদ।\"",
+      "core_meaning_en": "Say, \"Whoever is an enemy to Gabriel—it is he who brought this revelation down upon your heart by the leave of Allah, confirming what came before it, and as guidance and glad tidings for the believers.\""
     },
     {
       "surah": 2,
@@ -21539,20 +21558,22 @@
           "position": 1,
           "text_uthmani": "مَن",
           "transliteration": "man",
-          "translation_bn": "যে",
+          "translation_bn": "যে কেউ",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "শর্তবাচক (Conditional)"
+          "grammar_bn": "শর্তবাচক (Conditional)",
+          "translation_en": "Whoever"
         },
         {
           "id": 70689,
           "position": 2,
           "text_uthmani": "كَانَ",
           "transliteration": "kāna",
-          "translation_bn": "হবে",
+          "translation_bn": "হয়",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "is"
         },
         {
           "id": 70690,
@@ -21562,97 +21583,107 @@
           "translation_bn": "শত্রু",
           "root": "عدو",
           "lemma": "عَدُوّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "an enemy"
         },
         {
           "id": 70691,
           "position": 4,
           "text_uthmani": "لِّلَّهِ",
           "transliteration": "lillahi",
-          "translation_bn": "আল্লাহ্‌র জন্য",
+          "translation_bn": "আল্লাহর,",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "unto Allah,"
         },
         {
           "id": 70692,
           "position": 5,
           "text_uthmani": "وَمَلَـٰٓئِكَتِهِۦ",
           "transliteration": "wamalāikatihi",
-          "translation_bn": "ও তাঁর ফেরেশতাদের",
+          "translation_bn": "এবং তাঁর ফেরেশতাদের,",
           "root": "ملك",
           "lemma": "مَلَك",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and His angels,"
         },
         {
           "id": 70693,
           "position": 6,
           "text_uthmani": "وَرُسُلِهِۦ",
           "transliteration": "warusulihi",
-          "translation_bn": "ও তার রাসূলদের",
+          "translation_bn": "এবং তাঁর রসূলদের,",
           "root": "رسل",
           "lemma": "رَسُول",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and His messengers,"
         },
         {
           "id": 70694,
           "position": 7,
           "text_uthmani": "وَجِبْرِيلَ",
           "transliteration": "wajib'rīla",
-          "translation_bn": "ও জীব্রাঈলের",
+          "translation_bn": "এবং জিবরীলের,",
           "root": "—",
           "lemma": "جِبْرِيل",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and Gabriel,"
         },
         {
           "id": 70695,
           "position": 8,
           "text_uthmani": "وَمِيكَىٰلَ",
           "transliteration": "wamīkāla",
-          "translation_bn": "ও মিকাঈলের",
+          "translation_bn": "এবং মীকাঈলের;",
           "root": "—",
           "lemma": "مِيكَىٰل",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and Michael;"
         },
         {
           "id": 70696,
           "position": 9,
           "text_uthmani": "فَإِنَّ",
           "transliteration": "fa-inna",
-          "translation_bn": "নিশ্চয়ই ফলে",
+          "translation_bn": "তবে নিশ্চয়",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "then indeed"
         },
         {
           "id": 70697,
           "position": 10,
           "text_uthmani": "ٱللَّهَ",
           "transliteration": "l-laha",
-          "translation_bn": "আল্লাহ্‌ (হবেন)",
+          "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 70698,
           "position": 11,
           "text_uthmani": "عَدُوٌّۭ",
           "transliteration": "ʿaduwwun",
-          "translation_bn": "শত্রু",
+          "translation_bn": "চূড়ান্ত শত্রু ও প্রতিরোধক",
           "root": "عدو",
           "lemma": "عَدُوّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is an adversary"
         },
         {
           "id": 70699,
           "position": 12,
           "text_uthmani": "لِّلْكَـٰفِرِينَ",
           "transliteration": "lil'kāfirīna",
-          "translation_bn": "(সেইসব) কাফিরদের জন্য",
+          "translation_bn": "সত্যপ্রত্যাখ্যানকারীদের জন্য!",
           "root": "كفر",
           "lemma": "كَٰفِرُون",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "unto the disbelievers!"
         },
         {
           "id": 70700,
@@ -21662,15 +21693,16 @@
           "translation_bn": "(৯৮)",
           "root": "—",
           "lemma": "٩٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(98)"
         }
       ],
       "translation_en": "Whoever is an enemy to Allah and His angels and His messengers and Gabriel and Michael - then indeed, Allah is an enemy to the disbelievers.",
       "conventional_en": "Whoever is an enemy to Allah and His angels and His messengers and Gabriel and Michael - then indeed, Allah is an enemy to the disbelievers.",
       "meta_bn": "মহাজাগতিক ফোর্স (মালাইকা), ইনফরমেশন ও রিসোর্স ম্যানেজারদের রেজিস্ট্যান্স অডিট",
-      "modern_translation_bn": "যে কেউ মহাজাগতিক আদি সোর্স কোড (আল্লাহ), তাঁর তৈরি করা প্রাকৃতিক বল বা কসমিক ফোর্সেস (مَلَائِكَتِهِ), তাঁর পাঠানো ডাটা-ট্রান্সমিটার বা রাসুলদের (وَرُسُلِهِ) এবং প্রধান ইনফরমেশন ম্যানেজার জিব্রাইল ও রিসোর্স ডিস্ট্রিবিউশন ম্যানেজার মিকাইলের (مِيكَالَ) বিরুদ্ধে কোনো ধরণের রেজিস্ট্যান্স বা শত্রুতা (عَدُوًّا) তৈরি করবে—তবে সিস্টেমের ডিফল্ট কাউন্টার-অ্যাকশনে নিশ্চয়ই মহাজাগতিক আদি সোর্স কোড নিজেই সেই সত্যের ডাটা-ব্লকার বা কাফেরদের (الْكَافِرِينَ) পুরো সিস্টেমকে সম্পূর্ণ রিজেক্ট বা কাউন্টার ট্র্যাপে ফেলে দেন।",
+      "modern_translation_bn": "মহাজাগতিক ইকোসিস্টেমের সাথে যুদ্ধ ঘোষণা: প্রকৃতি, জ্ঞান, শক্তি ও বিধান এক অবিভাজ্য সিস্টেম। ফেরেশতা, বার্তাবাহক ও ওহির চ্যানেলসমূহ বিচ্ছিন্ন কোনো গোষ্ঠী নয়। এদের একজনের সাথে শত্রুতা পোষণ করার অর্থ হলো পুরো অস্তিত্বের মহাজাগতিক স্থাপত্যের বিরুদ্ধেই যুদ্ধ ঘোষণা করা, যার পরিণতি হলো আত্মঘাতী নিঃশেষ।",
       "lexicon_modern_notes": "مِيكَالَ — এনার্জি, মেটাবলিক পুষ্টি ও রিসোর্স ডিস্ট্রিবিউশন ম্যানেজার (Thermodynamic & Biological Resource Manager); مَلَائِكَتِهِ — কসমিক ফোর্সেস বা প্রাকৃতিক বলসমূহ; عَدُوٌّ لِّلْكَافِرِينَ — ডেটা-ব্লকারদের বিরুদ্ধে ডিফল্ট কাউন্টার-অ্যাকশন।",
-      "modern_translation_en": "Whosoever establishes any resistance or enmity (عَدُوًّا) against the cosmic Primal Source Code (Allah), His natural forces or cosmic forces (مَلَائِكَتِهِ), His sent data-transmitters or messengers (وَرُسُلِهِ), and the chief information manager Gabriel and resource distribution manager Michael (مِيكَالَ)—then, through the system's default counter-action, the cosmic Primal Source Code Himself surely rejects or traps the entire system of those data-blockers of truth or disbelievers (الْكَافِرِينَ).",
+      "modern_translation_en": "Cosmic unity of systemic reality: warring against any functional node of existence—laws of nature (angels), messengers, cognitive inspiration (Gabriel), or ecological sustenance (Michael)—constitutes rebellion against the ultimate fabric of reality.",
       "conventional_bn": "যে ব্যক্তি আল্লাহর, তাঁর ফেরেশতাদের ও তাঁর রসূলগণের এবং জিবরাঈলের ও মীকাইলের শত্রু সাজবে, নিশ্চয়ই আল্লাহও (এসব) কাফিরদের শত্রু।",
       "meta_en": "Cosmic Forces (Malaikah), Information & Resource Managers Resistance Audit",
       "metadata": {
@@ -21681,8 +21713,8 @@
         "core_meaning_en": "Whoever is an adversary unto Allah, His angels, His messengers, Gabriel, and Michael—then surely Allah is an enemy unto the deniers of truth!",
         "meta_en": "Cosmic Forces (Malaikah), Information & Resource Managers Resistance Audit"
       },
-      "core_meaning_bn": "যে ব্যক্তি আল্লাহ, তাঁর মহাজাগতিক প্রাকৃতিক বলসমূহ (মালাইকা), তাঁর প্রেরিত বার্তাবাহকগণ এবং জিবরাইল ও মিকাইলের বৈজ্ঞানিক নিয়মের বিরুদ্ধাচরণ করবে—তবে নিশ্চয়ই আল্লাহ সত্যপ্রত্যাখ্যানকারীদের সিস্টেমিক ফলাফল নির্ধারণকারী।",
-      "core_meaning_en": "Whoever is an adversary unto Allah, His angels, His messengers, Gabriel, and Michael—then surely Allah is an enemy unto the deniers of truth!"
+      "core_meaning_bn": "যে ব্যক্তি আল্লাহর, তাঁর প্রাকৃতিক শক্তিসমূহ (ফেরেশতাগণ), তাঁর সত্যের বার্তাবাহকগণ এবং জিবরীল ও মীকাঈলের প্রতি শত্রুভাবাপন্ন আচরণ করবে—জেনে রাখুক, আল্লাহ স্বয়ং এমন সত্যপ্রত্যাখ্যানকারী অহংকারীদের বিরুদ্ধে চূড়ান্ত প্রতিরোধকারী!",
+      "core_meaning_en": "Whoever is an enemy to Allah, His angels, His messengers, Gabriel, and Michael—then indeed Allah is an adversary to the suppressors of truth."
     },
     {
       "surah": 2,
@@ -21695,10 +21727,11 @@
           "position": 1,
           "text_uthmani": "وَلَقَدْ",
           "transliteration": "walaqad",
-          "translation_bn": "এবং নিশ্চয়ই",
+          "translation_bn": "আর নিশ্চয়ই",
           "root": "—",
           "lemma": "قَد\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "And We certainly"
         },
         {
           "id": 70999,
@@ -21708,7 +21741,8 @@
           "translation_bn": "আমরা অবতীর্ণ করেছি",
           "root": "نزل",
           "lemma": "أَنزَلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "have sent down"
         },
         {
           "id": 71000,
@@ -21718,27 +21752,30 @@
           "translation_bn": "তোমার প্রতি",
           "root": "—",
           "lemma": "إِلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "unto you"
         },
         {
           "id": 71001,
           "position": 4,
           "text_uthmani": "ءَايَـٰتٍۭ",
           "transliteration": "āyātin",
-          "translation_bn": "আয়াত সমূহ",
+          "translation_bn": "আয়াতসমূহ",
           "root": "ايي",
           "lemma": "ءَايَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "verses and signs"
         },
         {
           "id": 71002,
           "position": 5,
           "text_uthmani": "بَيِّنَـٰتٍۢ ۖ",
           "transliteration": "bayyinātin",
-          "translation_bn": "সুস্পষ্ট",
+          "translation_bn": "যা সুস্পষ্ট ও স্বতঃসিদ্ধ;",
           "root": "بين",
           "lemma": "بَيِّنَة",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "clear and self-evident;"
         },
         {
           "id": 71004,
@@ -21748,47 +21785,52 @@
           "translation_bn": "এবং না",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and none"
         },
         {
           "id": 71005,
           "position": 7,
           "text_uthmani": "يَكْفُرُ",
           "transliteration": "yakfuru",
-          "translation_bn": "অস্বীকার করে",
+          "translation_bn": "অস্বীকার ও অবদমন করে",
           "root": "كفر",
           "lemma": "كَفَرَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "disbelieves and suppresses"
         },
         {
           "id": 71006,
           "position": 8,
           "text_uthmani": "بِهَآ",
           "transliteration": "bihā",
-          "translation_bn": "তার প্রতি",
+          "translation_bn": "একে",
           "root": "—",
           "lemma": "بِهَآ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in them"
         },
         {
           "id": 71007,
           "position": 9,
           "text_uthmani": "إِلَّا",
           "transliteration": "illā",
-          "translation_bn": "ছাড়া",
+          "translation_bn": "কেবল ছাড়া",
           "root": "—",
           "lemma": "إِلَّا\r",
-          "grammar_bn": "সীমাবদ্ধতা (Restriction)"
+          "grammar_bn": "সীমাবদ্ধতা (Restriction)",
+          "translation_en": "except"
         },
         {
           "id": 71008,
           "position": 10,
           "text_uthmani": "ٱلْفَـٰسِقُونَ",
           "transliteration": "l-fāsiqūna",
-          "translation_bn": "সত্যত্যাগী",
+          "translation_bn": "সত্যভ্রষ্ট ও শৃঙ্খলাভঙ্গকারীরা!",
           "root": "فسق",
           "lemma": "فَاسِق",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the defiantly corrupt transgressors!"
         },
         {
           "id": 71009,
@@ -21798,15 +21840,16 @@
           "translation_bn": "(৯৯)",
           "root": "—",
           "lemma": "٩٩",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(99)"
         }
       ],
       "translation_en": "And We have certainly revealed to you verses [which are] clear proofs, and no one would deny them except the defiantly disobedient.",
       "conventional_en": "And We have certainly revealed to you verses [which are] clear proofs, and no one would deny them except the defiantly disobedient.",
       "meta_bn": "ক্রিস্টাল-ক্লিয়ার ডাটা-প্যারামিটার ও সিস্টেম আউটলায়ার্স (ফাসেক) দ্বারা রিজেকশন",
-      "modern_translation_bn": "আর আমি অবশ্যই তোমার এই রিসিভার ইন্টারফেসে ক্রিস্টাল-ক্লিয়ার ডাটা-প্যারামিটার ও সুনির্দিষ্ট মহাজাগতিক প্রমাণসমূহ (آيَاتٍ بَيِّنَاتٍ) ডাউনলিংক করেছি; আর এই নিখুঁত সিস্টেম কোডগুলোকে ওএসে কেবল তারাই ফিল্টার বা রিজেক্ট (يَكْفُرُ بِهَا) করে—যারা ডিফল্ট মোডেই সিস্টেমের নিয়ম ভঙ্গকারী ও এন্ট্রপি সৃষ্টিকারী আউটলায়ার বা ফাসেক (الْفَاسِقُونَ)।",
+      "modern_translation_bn": "সত্যের স্বতঃসিদ্ধতা ও নৈতিক বিচ্যুতির সমীকরণ: কোরআনের জ্ঞানতাত্ত্বিক মূলনীতি হলো—সত্যের আয়াতসমূহ কোনো প্রহেলিকা বা অবাস্তব রহস্য নয়; তা بينات (স্বচ্ছ ও স্পষ্ট)। কোনো মানুষ যদি যৌক্তিক প্রমাণ পাওয়ার পরও তা অস্বীকার করে, তবে তা জ্ঞানের অভাবের কারণে নয়; তা ঘটে তার নৈতিক চরিত্র ও মানসিক শৃঙ্খলার অভ্যন্তরীণ বিচ্যুতির (الفاسقون) ফলে।",
       "lexicon_modern_notes": "آيَاتٍ بَيِّنَاتٍ — ক্রিস্টাল-ক্লিয়ার ডাটা-প্যারামিটার ও সুনির্দিষ্ট প্রমাণ; الْفَاسِقُونَ — সিস্টেমের বাউন্ডারি ব্রেককারী আউটলায়ার্স (System Outliers)।",
-      "modern_translation_en": "And I have certainly downlinked crystal-clear data-parameters and definitive cosmic proofs (آيَاتٍ بَيِّنَاتٍ) unto this receiver interface of yours; and none filter out or reject (يَكْفُرُ بِهَا) these flawless system codes in their OS except those who are, by default mode, rule-violating and entropy-generating outliers or defiantly disobedient (الْفَاسِقُونَ).",
+      "modern_translation_en": "Self-evident epistemic lucidity (bayyinaat): universal signs and moral codes are unambiguous; cognitive denial occurs not from intellectual deficiency but from deliberate structural transgression (al-faasiqoon).",
       "conventional_bn": "এবং আমি তোমার নিকট সুস্পষ্ট আয়াত নাযিল করেছি, ফাসিকরা ছাড়া অন্য কেউ তা অস্বীকার করে না।",
       "meta_en": "Crystal-Clear Data Parameters & Rejection by System Outliers (Fasiq)",
       "metadata": {
@@ -21817,8 +21860,8 @@
         "core_meaning_en": "And We have verily revealed unto you clear, unmistakable verses; and none deny them except the defiantly rebellious.",
         "meta_en": "Crystal-Clear Data Parameters & Rejection by System Outliers (Fasiq)"
       },
-      "core_meaning_bn": "এবং নিশ্চয়ই আমি তোমার প্রতি সুস্পষ্ট উজ্জ্বল নিদর্শনাবলি অবতীর্ণ করেছি; এবং চরম পাপাচারী ফাসিকরা ছাড়া আর কেউ এ সত্যকে অস্বীকার করে না।",
-      "core_meaning_en": "And We have verily revealed unto you clear, unmistakable verses; and none deny them except the defiantly rebellious."
+      "core_meaning_bn": "আর আমরা নিশ্চয়ই তোমার ওপর অত্যন্ত স্পষ্ট, যৌক্তিক ও স্বতঃসিদ্ধ নিদর্শনাবলি অবতীর্ণ করেছি; এবং চরম সত্যভ্রষ্ট ও শৃঙ্খলাভঙ্গকারীরা ছাড়া কেউই একে অস্বীকার করতে পারে না।",
+      "core_meaning_en": "And We have certainly sent down unto you clear, self-evident signs; and none suppresses them except the defiantly corrupt transgressors."
     },
     {
       "surah": 2,
@@ -21831,60 +21874,66 @@
           "position": 1,
           "text_uthmani": "أَوَكُلَّمَا",
           "transliteration": "awakullamā",
-          "translation_bn": "এমন নয়কি যখনই",
+          "translation_bn": "তবে কি যখনই",
           "root": "كلل\r",
           "lemma": "كُلَّمَا",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "Is it not that whenever"
         },
         {
           "id": 71364,
           "position": 2,
           "text_uthmani": "عَـٰهَدُوا۟",
           "transliteration": "ʿāhadū",
-          "translation_bn": "তারা প্রতিশ্রুতি দিয়েছে",
+          "translation_bn": "তারা অঙ্গীকার করেছে",
           "root": "عهد",
           "lemma": "عَٰهَدَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they made"
         },
         {
           "id": 71365,
           "position": 3,
           "text_uthmani": "عَهْدًۭا",
           "transliteration": "ʿahdan",
-          "translation_bn": "কোন প্রতিশ্রুতি",
+          "translation_bn": "কোনো চুক্তি,",
           "root": "عهد",
           "lemma": "عَهْد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a covenant,"
         },
         {
           "id": 71366,
           "position": 4,
           "text_uthmani": "نَّبَذَهُۥ",
           "transliteration": "nabadhahu",
-          "translation_bn": "তা নিক্ষেপ করেছে",
+          "translation_bn": "তা ছুড়ে ফেলেছে",
           "root": "نبذ",
           "lemma": "نَبَذَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "cast it aside"
         },
         {
           "id": 71367,
           "position": 5,
           "text_uthmani": "فَرِيقٌۭ",
           "transliteration": "farīqun",
-          "translation_bn": "কোনো একদল",
+          "translation_bn": "একদল",
           "root": "فرق",
           "lemma": "فَرِيق",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a faction"
         },
         {
           "id": 71368,
           "position": 6,
           "text_uthmani": "مِّنْهُم ۚ",
           "transliteration": "min'hum",
-          "translation_bn": "তাদের মধ্য থেকে",
+          "translation_bn": "তাদের মধ্য হতে?",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "among them?"
         },
         {
           "id": 71370,
@@ -21894,17 +21943,19 @@
           "translation_bn": "বরং",
           "root": "—",
           "lemma": "بَل\r",
-          "grammar_bn": "প্রত্যাহার পদ (Retraction)"
+          "grammar_bn": "প্রত্যাহার পদ (Retraction)",
+          "translation_en": "Nay,"
         },
         {
           "id": 71371,
           "position": 8,
           "text_uthmani": "أَكْثَرُهُمْ",
           "transliteration": "aktharuhum",
-          "translation_bn": "তাদের অধিকাংশ",
+          "translation_bn": "তাদের অধিকাংশই",
           "root": "كثر",
           "lemma": "أَكْثَر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "most of them"
         },
         {
           "id": 71372,
@@ -21914,17 +21965,19 @@
           "translation_bn": "না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "do not"
         },
         {
           "id": 71373,
           "position": 10,
           "text_uthmani": "يُؤْمِنُونَ",
           "transliteration": "yu'minūna",
-          "translation_bn": "বিশ্বাস করে",
+          "translation_bn": "সত্যে আস্থা রাখে!",
           "root": "امن",
           "lemma": "ءَامَنَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "believe!"
         },
         {
           "id": 71374,
@@ -21934,15 +21987,16 @@
           "translation_bn": "(১০০)",
           "root": "—",
           "lemma": "١٠٠",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(100)"
         }
       ],
       "translation_en": "Is it not [true] that every time they took a covenant a party of them threw it away? But, [in fact], most of them do not believe.",
       "conventional_en": "Is it not [true] that every time they took a covenant a party of them threw it away? But, [in fact], most of them do not believe.",
       "meta_bn": "সিস্টেম-প্রটোকল ডিলিট ও আন-সিনক্রোনাইজড ইউজার বেস",
-      "modern_translation_bn": "তবে কি যখনই তারা মহাজাগতিক সোর্সের সাথে কোনো সিস্টেম-প্রটোকল বা চুক্তি (عَهْدًا) সম্পাদন করেছে, তখনই তাদের মধ্যকার একটি সুনির্দিষ্ট সাব-গ্রুপ বা দল (فَرِيقٌ) সেই কোডটিকে সিস্টেম থেকে রিজেক্ট বা ডিলিট (نَّبَذَهُ) করে দিয়েছে? লজিক্যালি তা নয়, বরং তাদের এই করাপ্টেড ওএসের অধিকাংশ ইউজারই সোর্স কোডের প্রতি সম্পূর্ণ আন-সিনক্রোনাইজড বা অবিশ্বাসী (لَا يُؤْمِنُونَ)।",
+      "modern_translation_bn": "ক্রনিক চুক্তিভঙ্গ ও বিশ্বাসযোগ্যতার পতন: কোনো সমাজ বা জাতি যখন ইতিহাসের প্রতিটি সন্ধিক্ষণে নিজেদের করা অঙ্গীকার তুচ্ছার্থে ছুড়ে ফেলে (نبذه فريق منهم), তখন বুঝতে হবে তা কোনো বিচ্ছিন্ন ঘটনা নয়; এটি তাদের কগনিটিভ ডি-ইভোলিউশন ও সার্বিক আদর্শিক দেউলিয়াত্বের লক্ষণ।",
       "lexicon_modern_notes": "نَّبَذَهُ — সিস্টেম থেকে রিজেক্ট বা ডিলিট করা; عَهْدًا — সিস্টেম-প্রটোকল চুক্তি; لَا يُؤْمِنُونَ — সোর্স কোডের প্রতি আন-সিনক্রোনাইজড অবস্থা।",
-      "modern_translation_en": "Is it not that whenever they established a system-protocol or covenant (عَهْدًا) with the Cosmic Source, a specific sub-group or faction among them (فَرِيقٌ) cast away or deleted that code from the system (نَّبَذَهُ)? Rather logically, the majority of users of this corrupted OS are entirely unsynchronized or disbelieving (لَا يُؤْمِنُونَ) toward the Source Code.",
+      "modern_translation_en": "Systemic covenant repudiation: habitually discarding socio-ethical pacts signifies societal moral necrosis where solemn commitments are perpetually commodified and abandoned.",
       "conventional_bn": "এটা কি নয় যে তারা যখনই কোন অঙ্গীকার করে, তখনই তাদের কোন না কোন দল সেই অঙ্গীকারকে বর্জন করে? বরং তাদের অধিকাংশই ঈমান রাখে না।",
       "meta_en": "System-Protocol Deletion & Unsynchronized User Base",
       "metadata": {
@@ -21953,8 +22007,8 @@
         "core_meaning_en": "Is it not that whenever they made a solemn covenant, a faction among them cast it aside? Nay, most of them do not believe!",
         "meta_en": "System-Protocol Deletion & Unsynchronized User Base"
       },
-      "core_meaning_bn": "তবে কি যখনই তারা আল্লাহর সাথে কোনো সুদৃঢ় অঙ্গীকার করেছে, তখনই তাদের একদল তা নির্দ্বিধায় ছুড়ে ফেলে দিয়েছে? বরং তাদের অধিকাংশই প্রকৃতপক্ষে বিশ্বাস স্থাপন করে না!",
-      "core_meaning_en": "Is it not that whenever they made a solemn covenant, a faction among them cast it aside? Nay, most of them do not believe!"
+      "core_meaning_bn": "তবে কি যখনই তারা কোনো চুক্তি বা অঙ্গীকার করেছে, তখনই তাদের মধ্যকার কোনো না কোনো দল তা অবজ্ঞাভরে ছুড়ে ফেলে দেয়নি? বরং বাস্তবতা হলো—তাদের অধিকাংশ মানুষেরই সত্য ও নৈতিক দায়বদ্ধতার প্রতি কোনো বিশ্বাসই নেই!",
+      "core_meaning_en": "Is it not that whenever they made a covenant, a faction among them cast it aside? Nay, most of them do not hold authentic faith."
     },
     {
       "surah": 2,
@@ -21967,160 +22021,176 @@
           "position": 1,
           "text_uthmani": "وَلَمَّا",
           "transliteration": "walammā",
-          "translation_bn": "এবং যখনই",
+          "translation_bn": "আর যখন",
           "root": "—",
           "lemma": "لَمَّا\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "And when"
         },
         {
           "id": 71521,
           "position": 2,
           "text_uthmani": "جَآءَهُمْ",
           "transliteration": "jāahum",
-          "translation_bn": "তাদের কাছে এসেছে",
+          "translation_bn": "তাদের কাছে এলো",
           "root": "جيا",
           "lemma": "جَا^ءَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "there came unto them"
         },
         {
           "id": 71522,
           "position": 3,
           "text_uthmani": "رَسُولٌۭ",
           "transliteration": "rasūlun",
-          "translation_bn": "কোন রাসূল",
+          "translation_bn": "এক বার্তাবাহক",
           "root": "رسل",
           "lemma": "رَسُول",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a messenger"
         },
         {
           "id": 71523,
           "position": 4,
           "text_uthmani": "مِّنْ",
           "transliteration": "min",
-          "translation_bn": "থেকে",
+          "translation_bn": "হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 71524,
           "position": 5,
           "text_uthmani": "عِندِ",
           "transliteration": "ʿindi",
-          "translation_bn": "কাছ",
+          "translation_bn": "সান্নিধ্য",
           "root": "عند",
           "lemma": "عِند",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "with"
         },
         {
           "id": 71525,
           "position": 6,
           "text_uthmani": "ٱللَّهِ",
           "transliteration": "l-lahi",
-          "translation_bn": "আল্লাহ্‌র",
+          "translation_bn": "আল্লাহর,",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah,"
         },
         {
           "id": 71526,
           "position": 7,
           "text_uthmani": "مُصَدِّقٌۭ",
           "transliteration": "muṣaddiqun",
-          "translation_bn": "সত্যায়নকারী",
+          "translation_bn": "যা সত্যায়ন করে",
           "root": "صدق",
           "lemma": "مُصَدِّق",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "confirming"
         },
         {
           "id": 71527,
           "position": 8,
           "text_uthmani": "لِّمَا",
           "transliteration": "limā",
-          "translation_bn": "(তার জন্য) যা",
+          "translation_bn": "তা যা",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "that which is"
         },
         {
           "id": 71528,
           "position": 9,
           "text_uthmani": "مَعَهُمْ",
           "transliteration": "maʿahum",
-          "translation_bn": "তাদের সাথে (আছে)",
+          "translation_bn": "তাদের সাথে রয়েছে;",
           "root": "—",
           "lemma": "مَع",
-          "grammar_bn": "স্থানবাচক (Location)"
+          "grammar_bn": "স্থানবাচক (Location)",
+          "translation_en": "with them;"
         },
         {
           "id": 71529,
           "position": 10,
           "text_uthmani": "نَبَذَ",
           "transliteration": "nabadha",
-          "translation_bn": "নিক্ষেপ করেছে",
+          "translation_bn": "ছুড়ে ফেলে দিল",
           "root": "نبذ",
           "lemma": "نَبَذَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "cast aside"
         },
         {
           "id": 71530,
           "position": 11,
           "text_uthmani": "فَرِيقٌۭ",
           "transliteration": "farīqun",
-          "translation_bn": "কোনো একদল",
+          "translation_bn": "একদল",
           "root": "فرق",
           "lemma": "فَرِيق",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a faction"
         },
         {
           "id": 71531,
           "position": 12,
           "text_uthmani": "مِّنَ",
           "transliteration": "mina",
-          "translation_bn": "(তাদের) মধ্য থেকে",
+          "translation_bn": "মধ্য হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of"
         },
         {
           "id": 71532,
           "position": 13,
           "text_uthmani": "ٱلَّذِينَ",
           "transliteration": "alladhīna",
-          "translation_bn": "যাদের",
+          "translation_bn": "তাদের যাদের",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "those who"
         },
         {
           "id": 71533,
           "position": 14,
           "text_uthmani": "أُوتُوا۟",
           "transliteration": "ūtū",
-          "translation_bn": "দেয়া হয়েছে",
+          "translation_bn": "দেওয়া হয়েছিল",
           "root": "اتي",
           "lemma": "ا^تَى",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "were given"
         },
         {
           "id": 71534,
           "position": 15,
           "text_uthmani": "ٱلْكِتَـٰبَ",
           "transliteration": "l-kitāba",
-          "translation_bn": "কিতাব",
+          "translation_bn": "কিতাব,",
           "root": "كتب",
           "lemma": "كِتَٰب",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the Scripture,"
         },
         {
           "id": 71535,
           "position": 16,
           "text_uthmani": "كِتَـٰبَ",
           "transliteration": "kitāba",
-          "translation_bn": "কিতাব",
+          "translation_bn": "কিতাবকে",
           "root": "كتب",
           "lemma": "كِتَٰب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the Book of"
         },
         {
           "id": 71536,
@@ -22130,37 +22200,41 @@
           "translation_bn": "আল্লাহর",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 71537,
           "position": 18,
           "text_uthmani": "وَرَآءَ",
           "transliteration": "warāa",
-          "translation_bn": "পিছনে",
+          "translation_bn": "পেছনে",
           "root": "وري",
           "lemma": "وَرَا^ء",
-          "grammar_bn": "স্থানবাচক (Location)"
+          "grammar_bn": "স্থানবাচক (Location)",
+          "translation_en": "behind"
         },
         {
           "id": 71538,
           "position": 19,
           "text_uthmani": "ظُهُورِهِمْ",
           "transliteration": "ẓuhūrihim",
-          "translation_bn": "তাদের পিঠের",
+          "translation_bn": "তাদের পিঠের,",
           "root": "ظهر",
           "lemma": "ظَهْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "their backs,"
         },
         {
           "id": 71539,
           "position": 20,
           "text_uthmani": "كَأَنَّهُمْ",
           "transliteration": "ka-annahum",
-          "translation_bn": "তারা যেন",
+          "translation_bn": "যেন তারা",
           "root": "—",
           "lemma": "كَأَنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "as if they"
         },
         {
           "id": 71540,
@@ -22170,17 +22244,19 @@
           "translation_bn": "না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "do not"
         },
         {
           "id": 71541,
           "position": 22,
           "text_uthmani": "يَعْلَمُونَ",
           "transliteration": "yaʿlamūna",
-          "translation_bn": "তারা জানেই",
+          "translation_bn": "কিছুই জানে না!",
           "root": "علم",
           "lemma": "عَلِمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "know!"
         },
         {
           "id": 71542,
@@ -22190,15 +22266,16 @@
           "translation_bn": "(১০১)",
           "root": "—",
           "lemma": "١٠١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(101)"
         }
       ],
       "translation_en": "And when a messenger from Allah came to them confirming that which was with them, a party of those who had been given the Scripture threw the Scripture of Allah behind their backs as if they did not know [what it contained].",
       "conventional_en": "And when a messenger from Allah came to them confirming that which was with them, a party of those who had been given the Scripture threw the Scripture of Allah behind their backs as if they did not know [what it contained].",
       "meta_bn": "মাস্টার ডেটাবেজ ব্যাক-এন্ডে পুশ ও ফলস কগনিটিভ ইগনোরেন্স",
-      "modern_translation_bn": "আর যখন বর্তমান টাইম-লাইনে তাদের ডাইমেনশনে মহাজাগতিক সোর্স কোডের (আল্লাহ) পক্ষ থেকে একজন ডাটা-ট্রান্সমিটার বা রাসুল (رَسُولٌ) আগমন করলেন—যিনি মূলত তাদের ওএসে সেভ থাকা আদি আদি কোডেরই প্যারামিটার ডেটা ভেরিফাই (مُصَدِّقٌ) করেন; তখন কিতাবের সোর্স ডাটা এক্সেস পাওয়া সেই বিচ্যুত নোডগুলোর একটি সুনির্দিষ্ট দল (فَرِيقٌ) মহাজাগতিক মাস্টার ডেটাবেজ বা আল্লাহর কিতাবকে (كِتَابَ اللَّهِ) তাদের সিস্টেমের ব্যাক-এন্ডে পুশ করে সম্পূর্ণ ইন-অ্যাক্টিভ বা রিজেক্ট করে দিল—যেন তাদের কগনিটিভ প্রসেসর এই পরম ডাটার অস্তিত্ব সম্পর্কে বিন্দুমাত্র অবগতি বা জ্ঞান (لَا يَعْلَمُونَ) রাখে না!",
+      "modern_translation_bn": "জ্ঞানতাত্ত্বিক প্রতারণা ও কিতাব বর্জন: সত্য উন্মোচিত হওয়ার পর যখন কিতাবধারীরা নিজেদের স্বার্থের বিরোধী দেখতে পায়, তখন তারা গ্রন্থটিকে সরাসরি বাতিল না করে কৌশলে \"পিঠের পেছনে ছুড়ে ফেলে\" (وراء ظهورهم) এবং এমন নির্লিপ্ত ভাব ধরে যেন তারা এই সত্যের ব্যাপারে সম্পূর্ণ অজ্ঞ। এটি ধর্মীয় পণ্ডিতদের ভণ্ডামির চরম রূপ।",
       "lexicon_modern_notes": "كِتَابَ اللَّهِ وَرَاءَ ظُهُورِهِمْ — মাস্টার ডেটাবেজকে ব্যাক-এন্ডে ফেলে ইন-অ্যাক্টিভ করা; كَأَنَّهُمْ لَا يَعْلَمُونَ — ফলস কগনিটিভ ইগনোরেন্স সিমুলেশন।",
-      "modern_translation_en": "And when there came to them in the current timeline a data-transmitter or messenger (رَسُولٌ) from the Cosmic Source Code (Allah)—confirming and verifying (مُصَدِّقٌ) the parameter data of the primal codes saved in their OS; a specific group (فَرِيقٌ) of those deviant nodes granted access to the source data of the Scripture pushed the cosmic Master Database or Book of Allah (كِتَابَ اللَّهِ) behind their backs into system inactivity or rejection—as if their cognitive processors had no knowledge or awareness whatsoever of this absolute data (لَا يَعْلَمُونَ)!",
+      "modern_translation_en": "Willful feigned ignorance (waraa'a zuhoorihim): throwing the primary constitution behind their backs while pretending not to possess the knowledge exposes the duplicity of clerical hierarchies threatened by reform.",
       "conventional_bn": "এবং যখন তাদের কাছে আল্লাহর পক্ষ হতে রসূল আসল যে এদের নিকট যে কিতাব রয়েছে, সেই কিতাবের সমর্থক, তখন যাদেরকে কিতাব দেয়া হয়েছিল তাদের একদল আল্লাহর কিতাবকে পিঠের পিছনে ফেলে দিল, যেন তারা কিছুই জানে না।",
       "meta_en": "Pushing Master Database to Back-End & False Cognitive Ignorance",
       "metadata": {
@@ -22209,8 +22286,8 @@
         "core_meaning_en": "And when there came unto them a messenger from Allah confirming that which was with them, a faction of those who were given the Scripture cast the Book of Allah behind their backs as though they had no knowledge.",
         "meta_en": "Pushing Master Database to Back-End & False Cognitive Ignorance"
       },
-      "core_meaning_bn": "আর যখন আল্লাহর পক্ষ থেকে তাদের কাছে এমন এক রসুল সমাগত হলো—যে তাদের কাছে থাকা আসমানি কিতাবের মৌলিক শিক্ষার সত্যায়ন করে, তখন যাদের কিতাব দেওয়া হয়েছিল তাদের একদল আল্লাহর কিতাবকে এমনভাবে নিজেদের পেছনে ছুড়ে ফেলে দিল যেন তারা কিছুই জানে না।",
-      "core_meaning_en": "And when there came unto them a messenger from Allah confirming that which was with them, a faction of those who were given the Scripture cast the Book of Allah behind their backs as though they had no knowledge."
+      "core_meaning_bn": "আর যখন তাদের নিকট আল্লাহর পক্ষ থেকে একজন বার্তাবাহক এলেন—যিনি তাদের কাছে থাকা কিতাবের মৌলিক শিক্ষাকে সত্যায়ন করেন—তখন সেই আহলে কিতাবের একদল স্বয়ং আল্লাহর কিতাবকেই নিজেদের পিঠের পেছনে এমনভাবে ছুড়ে ফেলে দিল, যেন তারা এর কিছুই জানে না!",
+      "core_meaning_en": "And when there came to them a messenger from Allah confirming what was with them, a faction of those who were given the Scripture cast the Book of Allah behind their backs as if they did not know!"
     },
     {
       "surah": 2,
@@ -22223,270 +22300,297 @@
           "position": 1,
           "text_uthmani": "وَٱتَّبَعُوا۟",
           "transliteration": "wa-ittabaʿū",
-          "translation_bn": "এবং তারা অনুসরণ করেছে",
+          "translation_bn": "এবং তারা অনুসরণ করল",
           "root": "تبع",
           "lemma": "ٱتَّبَعَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And they followed"
         },
         {
           "id": 71924,
           "position": 2,
           "text_uthmani": "مَا",
           "transliteration": "mā",
-          "translation_bn": "(তার) যা",
+          "translation_bn": "যা কিছু",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "what"
         },
         {
           "id": 71925,
           "position": 3,
           "text_uthmani": "تَتْلُوا۟",
           "transliteration": "tatlū",
-          "translation_bn": "পাঠ করত",
+          "translation_bn": "প্রচার ও আওড়াত",
           "root": "تلو",
           "lemma": "تَلَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "recited and propagated"
         },
         {
           "id": 71926,
           "position": 4,
           "text_uthmani": "ٱلشَّيَـٰطِينُ",
           "transliteration": "l-shayāṭīnu",
-          "translation_bn": "শয়তানরা",
+          "translation_bn": "ধূর্ত অপশক্তি ও শয়তানরা",
           "root": "شطن",
           "lemma": "شَيْطَٰن",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the rebellious schemers,"
         },
         {
           "id": 71927,
           "position": 5,
           "text_uthmani": "عَلَىٰ",
           "transliteration": "ʿalā",
-          "translation_bn": "সম্পর্কে",
+          "translation_bn": "বিরুদ্ধে",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "against"
         },
         {
           "id": 71928,
           "position": 6,
           "text_uthmani": "مُلْكِ",
           "transliteration": "mul'ki",
-          "translation_bn": "রাজত্বের",
+          "translation_bn": "শাসনের",
           "root": "ملك",
           "lemma": "مُلْك",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the kingdom and rule"
         },
         {
           "id": 71929,
           "position": 7,
           "text_uthmani": "سُلَيْمَـٰنَ ۖ",
           "transliteration": "sulaymāna",
-          "translation_bn": "সুলায়মানের",
+          "translation_bn": "সুলাইমানের;",
           "root": "—",
           "lemma": "سُلَيْمَٰن",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "of Solomon;"
         },
         {
           "id": 71931,
           "position": 8,
           "text_uthmani": "وَمَا",
           "transliteration": "wamā",
-          "translation_bn": "আর না",
+          "translation_bn": "অথচ কখনোই না",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and not"
         },
         {
           "id": 71932,
           "position": 9,
           "text_uthmani": "كَفَرَ",
           "transliteration": "kafara",
-          "translation_bn": "অবিশ্বাস করেছিল",
+          "translation_bn": "কুফরি করেছিল",
           "root": "كفر",
           "lemma": "كَفَرَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "did disbelieve"
         },
         {
           "id": 71933,
           "position": 10,
           "text_uthmani": "سُلَيْمَـٰنُ",
           "transliteration": "sulaymānu",
-          "translation_bn": "সুলাইমান",
+          "translation_bn": "সুলাইমান,",
           "root": "—",
           "lemma": "سُلَيْمَٰن",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Solomon,"
         },
         {
           "id": 71934,
           "position": 11,
           "text_uthmani": "وَلَـٰكِنَّ",
           "transliteration": "walākinna",
-          "translation_bn": "কিন্তু",
+          "translation_bn": "বরং আসল সত্য হলো",
           "root": "—",
           "lemma": "لَٰكِنّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "but rather"
         },
         {
           "id": 71935,
           "position": 12,
           "text_uthmani": "ٱلشَّيَـٰطِينَ",
           "transliteration": "l-shayāṭīna",
-          "translation_bn": "শয়তানরা",
+          "translation_bn": "বিদ্রোহী অপশক্তিরাই",
           "root": "شطن",
           "lemma": "شَيْطَٰن",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the rebellious schemers"
         },
         {
           "id": 71936,
           "position": 13,
           "text_uthmani": "كَفَرُوا۟",
           "transliteration": "kafarū",
-          "translation_bn": "অবিশ্বাস করেছিল",
+          "translation_bn": "কুফরি ও জালিয়াতি করেছিল—",
           "root": "كفر",
           "lemma": "كَفَرَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "disbelieved—"
         },
         {
           "id": 71937,
           "position": 14,
           "text_uthmani": "يُعَلِّمُونَ",
           "transliteration": "yuʿallimūna",
-          "translation_bn": "(তারাই) শিখাত",
+          "translation_bn": "তারা শিক্ষা দিত",
           "root": "علم",
           "lemma": "عَلَّمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "teaching"
         },
         {
           "id": 71938,
           "position": 15,
           "text_uthmani": "ٱلنَّاسَ",
           "transliteration": "l-nāsa",
-          "translation_bn": "মানুষদেরকে",
+          "translation_bn": "মানুষকে",
           "root": "نوس",
           "lemma": "نَّاس",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "people"
         },
         {
           "id": 71939,
           "position": 16,
           "text_uthmani": "ٱلسِّحْرَ",
           "transliteration": "l-siḥ'ra",
-          "translation_bn": "জাদু",
+          "translation_bn": "প্রতারণামূলক দৃষ্টিবিভ্রম ও কুহক (যাদু),",
           "root": "سحر",
           "lemma": "سِحْر",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the illusions of sorcery / psychological deception,"
         },
         {
           "id": 71940,
           "position": 17,
           "text_uthmani": "وَمَآ",
           "transliteration": "wamā",
-          "translation_bn": "এবং (আয়ত্ত্ব করত) যা",
+          "translation_bn": "এবং তা যা",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and that which"
         },
         {
           "id": 71941,
           "position": 18,
           "text_uthmani": "أُنزِلَ",
           "transliteration": "unzila",
-          "translation_bn": "অবতীর্ণ করা হয়েছিল",
+          "translation_bn": "অবতীর্ণ ও আলোচিত হয়েছিল",
           "root": "نزل",
           "lemma": "أَنزَلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "was bestowed"
         },
         {
           "id": 71942,
           "position": 19,
           "text_uthmani": "عَلَى",
           "transliteration": "ʿalā",
-          "translation_bn": "উপর",
+          "translation_bn": "ওপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "upon"
         },
         {
           "id": 71943,
           "position": 20,
           "text_uthmani": "ٱلْمَلَكَيْنِ",
           "transliteration": "l-malakayni",
-          "translation_bn": "দুই ফেরেশতার",
+          "translation_bn": "দুই বিশিষ্ট কর্তাব্যক্তি ও শিক্ষকের",
           "root": "ملك",
           "lemma": "مَلَك",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the two authorities"
         },
         {
           "id": 71944,
           "position": 21,
           "text_uthmani": "بِبَابِلَ",
           "transliteration": "bibābila",
-          "translation_bn": "বাবেল (শহরে)",
+          "translation_bn": "ব্যাবিলন নগরে,",
           "root": "—",
           "lemma": "بَابِل",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in Babylon,"
         },
         {
           "id": 71945,
           "position": 22,
           "text_uthmani": "هَـٰرُوتَ",
           "transliteration": "hārūta",
-          "translation_bn": "হারুত",
+          "translation_bn": "হারূত",
           "root": "—",
           "lemma": "هَٰرُوت",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Harut"
         },
         {
           "id": 71946,
           "position": 23,
           "text_uthmani": "وَمَـٰرُوتَ ۚ",
           "transliteration": "wamārūta",
-          "translation_bn": "ও মারূত (নামের)",
+          "translation_bn": "ও মারূতের;",
           "root": "—",
           "lemma": "مَٰرُوت",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and Marut;"
         },
         {
           "id": 71948,
           "position": 24,
           "text_uthmani": "وَمَا",
           "transliteration": "wamā",
-          "translation_bn": "অথচ না",
+          "translation_bn": "অথচ কখনোই না",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and not"
         },
         {
           "id": 71949,
           "position": 25,
           "text_uthmani": "يُعَلِّمَانِ",
           "transliteration": "yuʿallimāni",
-          "translation_bn": "দুজনে শিখিয়েছে",
+          "translation_bn": "তারা দুজন শেখাত",
           "root": "علم",
           "lemma": "عَلَّمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "did the two instruct"
         },
         {
           "id": 71950,
           "position": 26,
           "text_uthmani": "مِنْ",
           "transliteration": "min",
-          "translation_bn": "কোনো",
+          "translation_bn": "মধ্য হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 71951,
           "position": 27,
           "text_uthmani": "أَحَدٍ",
           "transliteration": "aḥadin",
-          "translation_bn": "কাউকে",
+          "translation_bn": "কাউকে,",
           "root": "احد",
           "lemma": "أَحَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "anyone,"
         },
         {
           "id": 71952,
@@ -22496,27 +22600,30 @@
           "translation_bn": "যতক্ষণ না",
           "root": "—",
           "lemma": "حَتَّىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "until"
         },
         {
           "id": 71953,
           "position": 29,
           "text_uthmani": "يَقُولَآ",
           "transliteration": "yaqūlā",
-          "translation_bn": "দুজনে বলেছে",
+          "translation_bn": "তারা দুজন স্পষ্টভাবে সতর্ক করত:",
           "root": "قول",
           "lemma": "قَالَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they both warned:"
         },
         {
           "id": 71954,
           "position": 30,
           "text_uthmani": "إِنَّمَا",
           "transliteration": "innamā",
-          "translation_bn": "''মূলত",
+          "translation_bn": "\"আমরা তো কেবল",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "\"We are only"
         },
         {
           "id": 71955,
@@ -22526,87 +22633,96 @@
           "translation_bn": "আমরা",
           "root": "—",
           "lemma": "نَحْنُ",
-          "grammar_bn": "সর্বনাম (Pronoun)"
+          "grammar_bn": "সর্বনাম (Pronoun)",
+          "translation_en": "we"
         },
         {
           "id": 71956,
           "position": 32,
           "text_uthmani": "فِتْنَةٌۭ",
           "transliteration": "fit'natun",
-          "translation_bn": "পরীক্ষা (মাত্র)",
+          "translation_bn": "এক পরীক্ষা ও যাচাইয়ের মাধ্যম,",
           "root": "فتن",
           "lemma": "فِتْنَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a test and trial,"
         },
         {
           "id": 71957,
           "position": 33,
           "text_uthmani": "فَلَا",
           "transliteration": "falā",
-          "translation_bn": "অতএব না",
+          "translation_bn": "অতএব কখনোই না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "so do not"
         },
         {
           "id": 71958,
           "position": 34,
           "text_uthmani": "تَكْفُرْ ۖ",
           "transliteration": "takfur",
-          "translation_bn": "অবিশ্বাস করো''",
+          "translation_bn": "কুফরি ও অপব্যবহার করো না\";",
           "root": "كفر",
           "lemma": "كَفَرَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "disbelieve through misuse\";"
         },
         {
           "id": 71960,
           "position": 35,
           "text_uthmani": "فَيَتَعَلَّمُونَ",
           "transliteration": "fayataʿallamūna",
-          "translation_bn": "তবুও তারা শিখে",
+          "translation_bn": "অতঃপর তারা শিখে নিত",
           "root": "علم",
           "lemma": "يَتَعَلَّمُ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "yet they learned"
         },
         {
           "id": 71961,
           "position": 36,
           "text_uthmani": "مِنْهُمَا",
           "transliteration": "min'humā",
-          "translation_bn": "তাদের দুজন থেকে",
+          "translation_bn": "তাদের দুজনের নিকট হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from the two of them"
         },
         {
           "id": 71962,
           "position": 37,
           "text_uthmani": "مَا",
           "transliteration": "mā",
-          "translation_bn": "যা",
+          "translation_bn": "এমন অপকৌশল যা দিয়ে",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "that by which"
         },
         {
           "id": 71963,
           "position": 38,
           "text_uthmani": "يُفَرِّقُونَ",
           "transliteration": "yufarriqūna",
-          "translation_bn": "তারা বিচ্ছেদ ঘটাত",
+          "translation_bn": "তারা ফাটল ও বিচ্ছেদ ঘটাত",
           "root": "فرق",
           "lemma": "فَرَّقُ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they cause separation"
         },
         {
           "id": 71964,
           "position": 39,
           "text_uthmani": "بِهِۦ",
           "transliteration": "bihi",
-          "translation_bn": "তা দিয়ে",
+          "translation_bn": "তা দ্বারা",
           "root": "—",
           "lemma": "بِهِۦ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "thereby"
         },
         {
           "id": 71965,
@@ -22616,37 +22732,41 @@
           "translation_bn": "মাঝে",
           "root": "بين",
           "lemma": "بَيْن",
-          "grammar_bn": "স্থানবাচক (Location)"
+          "grammar_bn": "স্থানবাচক (Location)",
+          "translation_en": "between"
         },
         {
           "id": 71966,
           "position": 41,
           "text_uthmani": "ٱلْمَرْءِ",
           "transliteration": "l-mari",
-          "translation_bn": "পুরুষের (স্বামীর)",
+          "translation_bn": "ব্যক্তির",
           "root": "مرا",
           "lemma": "مَرْء",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "a man"
         },
         {
           "id": 71967,
           "position": 42,
           "text_uthmani": "وَزَوْجِهِۦ ۚ",
           "transliteration": "wazawjihi",
-          "translation_bn": "ও তার স্ত্রীর",
+          "translation_bn": "ও তার স্ত্রীর সম্পর্কের;",
           "root": "زوج",
           "lemma": "زَوْج",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and his spouse;"
         },
         {
           "id": 71969,
           "position": 43,
           "text_uthmani": "وَمَا",
           "transliteration": "wamā",
-          "translation_bn": "এবং না",
+          "translation_bn": "অথচ কখনোই না",
           "root": "—",
           "lemma": "مَا",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and not"
         },
         {
           "id": 71970,
@@ -22656,107 +22776,118 @@
           "translation_bn": "তারা",
           "root": "—",
           "lemma": "هُم",
-          "grammar_bn": "সর্বনাম (Pronoun)"
+          "grammar_bn": "সর্বনাম (Pronoun)",
+          "translation_en": "they"
         },
         {
           "id": 71971,
           "position": 45,
           "text_uthmani": "بِضَآرِّينَ",
           "transliteration": "biḍārrīna",
-          "translation_bn": "ক্ষতি করতে পারত",
+          "translation_bn": "ক্ষতিসাধন করতে সক্ষম",
           "root": "ضرر",
           "lemma": "ضَا^رّ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "could harm"
         },
         {
           "id": 71972,
           "position": 46,
           "text_uthmani": "بِهِۦ",
           "transliteration": "bihi",
-          "translation_bn": "এ দিয়ে",
+          "translation_bn": "তা দ্বারা",
           "root": "—",
           "lemma": "بِهِۦ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "therewith"
         },
         {
           "id": 71973,
           "position": 47,
           "text_uthmani": "مِنْ",
           "transliteration": "min",
-          "translation_bn": "কোনো",
+          "translation_bn": "মধ্য হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 71974,
           "position": 48,
           "text_uthmani": "أَحَدٍ",
           "transliteration": "aḥadin",
-          "translation_bn": "কাউকে",
+          "translation_bn": "কাউকেও,",
           "root": "احد",
           "lemma": "أَحَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "anyone,"
         },
         {
           "id": 71975,
           "position": 49,
           "text_uthmani": "إِلَّا",
           "transliteration": "illā",
-          "translation_bn": "এ ছাড়া",
+          "translation_bn": "ছাড়া",
           "root": "—",
           "lemma": "إِلَّا\r",
-          "grammar_bn": "ব্যাখ্যামূলক (Explanation)"
+          "grammar_bn": "ব্যাখ্যামূলক (Explanation)",
+          "translation_en": "except"
         },
         {
           "id": 71976,
           "position": 50,
           "text_uthmani": "بِإِذْنِ",
           "transliteration": "bi-idh'ni",
-          "translation_bn": "অনুমতি নিয়ে",
+          "translation_bn": "অনুমোদন ও প্রাকৃতিক নিয়মের বিধান",
           "root": "اذن",
           "lemma": "إِذْن",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "by the permission and natural law of"
         },
         {
           "id": 71977,
           "position": 51,
           "text_uthmani": "ٱللَّهِ ۚ",
           "transliteration": "l-lahi",
-          "translation_bn": "আল্লাহ্‌র",
+          "translation_bn": "আল্লাহর;",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah;"
         },
         {
           "id": 71979,
           "position": 52,
           "text_uthmani": "وَيَتَعَلَّمُونَ",
           "transliteration": "wayataʿallamūna",
-          "translation_bn": "এবং তারা শিখে",
+          "translation_bn": "আর তারা শিখত",
           "root": "علم",
           "lemma": "يَتَعَلَّمُ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and they learned"
         },
         {
           "id": 71980,
           "position": 53,
           "text_uthmani": "مَا",
           "transliteration": "mā",
-          "translation_bn": "(এমনকিছু) যা",
+          "translation_bn": "এমন বিষয় যা",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "what"
         },
         {
           "id": 71981,
           "position": 54,
           "text_uthmani": "يَضُرُّهُمْ",
           "transliteration": "yaḍurruhum",
-          "translation_bn": "ক্ষতি করত তাদের",
+          "translation_bn": "তাদের নিজেদেরই ক্ষতি করত",
           "root": "ضرر",
           "lemma": "يَضُرَّ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "harmed them"
         },
         {
           "id": 71982,
@@ -22766,57 +22897,63 @@
           "translation_bn": "এবং না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and not"
         },
         {
           "id": 71983,
           "position": 56,
           "text_uthmani": "يَنفَعُهُمْ ۚ",
           "transliteration": "yanfaʿuhum",
-          "translation_bn": "তাদের উপকার করত",
+          "translation_bn": "তাদের কোনো উপকারে আসত;",
           "root": "نفع",
           "lemma": "نَفَعَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "profited them;"
         },
         {
           "id": 71985,
           "position": 57,
           "text_uthmani": "وَلَقَدْ",
           "transliteration": "walaqad",
-          "translation_bn": "এবং নিশ্চয়ই",
+          "translation_bn": "আর তারা অবশ্যই",
           "root": "—",
           "lemma": "قَد\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and they certainly"
         },
         {
           "id": 71986,
           "position": 58,
           "text_uthmani": "عَلِمُوا۟",
           "transliteration": "ʿalimū",
-          "translation_bn": "তারা জেনেছিল",
+          "translation_bn": "ভালো করেই জেনেছিল যে",
           "root": "علم",
           "lemma": "عَلِمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "knew that"
         },
         {
           "id": 71987,
           "position": 59,
           "text_uthmani": "لَمَنِ",
           "transliteration": "lamani",
-          "translation_bn": "অবশ্যই যে কেউ",
+          "translation_bn": "যে ব্যক্তি",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)"
+          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)",
+          "translation_en": "whoever"
         },
         {
           "id": 71988,
           "position": 60,
           "text_uthmani": "ٱشْتَرَىٰهُ",
           "transliteration": "ish'tarāhu",
-          "translation_bn": "তা কিনবে",
+          "translation_bn": "এই কুহক বাণিজ্য বেছে নেবে,",
           "root": "شري",
           "lemma": "ٱشْتَرَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "purchased it,"
         },
         {
           "id": 71989,
@@ -22826,7 +22963,8 @@
           "translation_bn": "নেই",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "not"
         },
         {
           "id": 71990,
@@ -22836,27 +22974,30 @@
           "translation_bn": "তার জন্য",
           "root": "—",
           "lemma": "لَهُۥ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for him"
         },
         {
           "id": 71991,
           "position": 63,
           "text_uthmani": "فِى",
           "transliteration": "fī",
-          "translation_bn": "মধ্যে",
+          "translation_bn": "মাঝে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in"
         },
         {
           "id": 71992,
           "position": 64,
           "text_uthmani": "ٱلْـَٔاخِرَةِ",
           "transliteration": "l-ākhirati",
-          "translation_bn": "আখিরাতে",
+          "translation_bn": "পরকালের অনন্ত পরিণামে",
           "root": "اخر",
           "lemma": "ا^خِر",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the Hereafter"
         },
         {
           "id": 71993,
@@ -22866,67 +23007,74 @@
           "translation_bn": "কোনো",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "any"
         },
         {
           "id": 71994,
           "position": 66,
           "text_uthmani": "خَلَـٰقٍۢ ۚ",
           "transliteration": "khalāqin",
-          "translation_bn": "অংশ",
+          "translation_bn": "মর্যাদাপূর্ণ কল্যাণের অংশ;",
           "root": "خلق",
           "lemma": "خَلَٰق",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "share of good;"
         },
         {
           "id": 71996,
           "position": 67,
           "text_uthmani": "وَلَبِئْسَ",
           "transliteration": "walabi'sa",
-          "translation_bn": "এবং অবশ্যই কত নিকৃষ্ট",
+          "translation_bn": "আর কতই না মারাত্মক নিকৃষ্ট",
           "root": "باس",
           "lemma": "بِئْسَ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and vile indeed"
         },
         {
           "id": 71997,
           "position": 68,
           "text_uthmani": "مَا",
           "transliteration": "mā",
-          "translation_bn": "তা",
+          "translation_bn": "যা কিছু",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "is that for which"
         },
         {
           "id": 71998,
           "position": 69,
           "text_uthmani": "شَرَوْا۟",
           "transliteration": "sharaw",
-          "translation_bn": "বিনিময়ে তারা বিক্রি করে",
+          "translation_bn": "তারা বিকিয়ে দিল",
           "root": "شري",
           "lemma": "شَرَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they sold"
         },
         {
           "id": 71999,
           "position": 70,
           "text_uthmani": "بِهِۦٓ",
           "transliteration": "bihi",
-          "translation_bn": "যার",
+          "translation_bn": "যার বিনিময়ে",
           "root": "—",
           "lemma": "بِهِۦٓ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "therewith"
         },
         {
           "id": 72000,
           "position": 71,
           "text_uthmani": "أَنفُسَهُمْ ۚ",
           "transliteration": "anfusahum",
-          "translation_bn": "তাদের জীবনকে",
+          "translation_bn": "তাদের নিজেদের সত্তা ও আত্মাকে—",
           "root": "نفس",
           "lemma": "نَفْس",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "their own souls—"
         },
         {
           "id": 72002,
@@ -22936,27 +23084,30 @@
           "translation_bn": "যদি",
           "root": "—",
           "lemma": "لَو\r",
-          "grammar_bn": "শর্তবাচক (Conditional)"
+          "grammar_bn": "শর্তবাচক (Conditional)",
+          "translation_en": "if only"
         },
         {
           "id": 72003,
           "position": 73,
           "text_uthmani": "كَانُوا۟",
           "transliteration": "kānū",
-          "translation_bn": "(তারা)",
+          "translation_bn": "তারা হতো",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they had"
         },
         {
           "id": 72004,
           "position": 74,
           "text_uthmani": "يَعْلَمُونَ",
           "transliteration": "yaʿlamūna",
-          "translation_bn": "তারা জানতো",
+          "translation_bn": "সচেতন জ্ঞানী!",
           "root": "علم",
           "lemma": "عَلِمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "known!"
         },
         {
           "id": 72005,
@@ -22966,15 +23117,16 @@
           "translation_bn": "(১০২)",
           "root": "—",
           "lemma": "١٠٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(102)"
         }
       ],
       "translation_en": "And they followed [instead] what the devils had recited during the reign of Solomon. It was not Solomon who disbelieved, but the devils disbelieved, teaching people magic and that which was revealed to the two angels at Babylon, Harut and Marut. But the two angels do not teach anyone unless they say, \"We are a trial, so do not disbelieve [by practicing magic].\" And [yet] they learn from them that by which they cause separation between a man and his wife. But they do not harm anyone through it except by permission of Allah. And the people learn what harms them and does not benefit them. But the Children of Israel certainly knew that whoever purchased the magic would not have in the Hereafter any share. And wretched is that for which they sold themselves, if they only knew.",
       "conventional_en": "And they followed [instead] what the devils had recited during the reign of Solomon. It was not Solomon who disbelieved, but the devils disbelieved, teaching people magic and that which was revealed to the two angels at Babylon, Harut and Marut. But the two angels do not teach anyone unless they say, \"We are a trial, so do not disbelieve [by practicing magic].\" And [yet] they learn from them that by which they cause separation between a man and his wife. But they do not harm anyone through it except by permission of Allah. And the people learn what harms them and does not benefit them. But the Children of Israel certainly knew that whoever purchased the magic would not have in the Hereafter any share. And wretched is that for which they sold themselves, if they only knew.",
       "meta_bn": "ইনফরমেশন হ্যাকিং (সিহর), হারুত-মারুত সিকিউরিটি অডিট ও বায়ো-সাইকিক বন্ড ডিকাপলিং",
-      "modern_translation_bn": "আর এই বিচ্যুত ইউজাররা মহাজাগতিক সোর্স কোডের পরিবর্তে সুলাইমানের উচ্চ-প্রযুক্তিগত ও নিয়ন্ত্রিত ইকোসিস্টেমে (مُلْكِ سُلَيْمَانَ) বিচ্যুত চরম এন্ট্রপি-যুক্ত বিদ্রোহী শক্তি বা ম্যালওয়্যার গোষ্ঠী (الشَّيَاطِينُ) যে ক্ষতিকারক কোড বা ডাটা-ম্যানিপুলেশন রান করত, তারই অন্ধ অনুসরণ (وَاتَّبَعُوا) শুরু করল; অথচ সুলাইমান কখনোই সোর্স কোড রিজেক্ট বা কোনো হ্যাকিং মেকানিজম (وَمَا كَفَرَ سُلَيْمَانُ) তৈরি করেনি, বরং সেই ম্যালওয়্যার গোষ্ঠীরাই সোর্স কোড রিজেক্ট করে মানুষের ওএসে 'আল-সিহর' বা ইনফরমেশন হ্যাকিং ও ছদ্মবেশী বিভ্রান্তির ডাটা (السِّحْرَ) ইনজেক্ট করা শেখাত; এবং বাবেলে 'হারুত' ও 'মারুত' নামক দুটি উচ্চ-স্তরের কসমিক ফোর্স বা কন্টেইনার ম্যানেজার (الْمَلَكَيْنِ)-এর ওপর সিস্টেম টেস্টিংয়ের জন্য যে ফিল্টারিং কোড ডাউনলিংক বা বর্ষণ (أُنزِلَ) করা হয়েছিল, তা-ও তারা অপব্যবহার করত। আর সেই কন্টেইনার ম্যানেজার দুটি কাউকেই সেই কোড প্যারামিটার ডিসপ্লে করত না যতক্ষণ না কগনিটিভ ওয়ার্নিং দিত—‘আমরা তো কেবল একটি সিস্টেম সিকিউরিটি অডিট বা লজিক্যাল পরীক্ষা (فِتْنَةٌ), কাজেই তোমরা এই কোডের অপব্যবহার করে সত্যকে ব্লক বা কুফরী (فَلَا تَكْفُرْ) করো না’। অতঃপর এই হ্যাকার নোডগুলো তাদের কাছ থেকে এমন ডাটা-মেকানিজম শিখত—যা দিয়ে তারা বায়োলজিক্যাল ও মনস্তাত্ত্বিক স্তরে একজন পুরুষ ও তার পরিপূরক স্ত্রীর প্রাকৃতিক নেটওয়ার্ক সংযোগ ভেঙে সম্পূর্ণ বিচ্ছিন্ন বা ডিকাপল (يُفَرِّقُونَ بِهِ بَيْنَ الْمَرْءِ وَزَوْجِهِ) করে দিত; অথচ মহাজাগতিক আদি সোর্স কোডের ডিফল্ট ফিজিক্যাল ল ও অনুমতি (بِإِذْنِ اللَّهِ) ছাড়া তা দিয়ে তারা মহাবিশ্বের কোনো একক নোডের বিন্দুমাত্র ক্ষতি বা ডিসরপশন করতে সক্ষম ছিল না। মূলত তারা এমন করাপ্টেড কোড শিখছিল যা তাদের নিজস্ব ওএসে চরম এন্ট্রপি বা ক্ষতি বাড়াত এবং তাদের কোনো ফাংশনাল আউটপুট বা উপকার দিত না; আর তারা তাদের ডাটা-অ্যানালিটিক্স অনুযায়ী অবশ্যই জানত যে, যে ব্যক্তি উচ্চ সিস্টেম কোডের বিপরীতে এই মেলিশিয়াস হ্যাকিং কোড এক্সচেঞ্জ বা ক্রয় (اشْتَرَاهُ) করেছে—চূড়ান্ত আউটপুট ফেজ বা আখেরাতে (الْآخِرَةِ) তার কোনো পজিটিভ এনার্জি বা অংশ থাকবে না। আর কতই না নিকৃষ্ট সেই ডাটা-লেনদেন যার বিনিময়ে তারা নিজেদের চেতনা ও অস্তিত্বকে ধ্বংস করে দিয়েছে, যদি তাদের কগনিটিভ প্রসেসরে সেই বস্তুনিষ্ঠ জ্ঞান (لَوْ كَانُوا يَعْلَمُونَ) সক্রিয় থাকত!",
+      "modern_translation_bn": "যাদু, সুলাইমান ও ব্যাবিলনীয় চক্রান্তের বৈজ্ঞানিক ও মনস্তাত্ত্বিক বিনির্মাণ (De-mythologizing Sihr & Babylon): কোরআনের অন্যতম ভুল ব্যাখ্যাত আয়াত। মধ্যযুগীয় রূপকথায় দাবি করা হতো হারূত ও মারূত নাকি \"মদ্যপ ব্যভিচারী পতিত ফেরেশতা\"—যা কোরআনের ফেরেশতাতত্ত্বের সম্পূর্ণ পরিপন্থী (৬৬:৬)। সুলাইমান কোনো যাদুকর ছিলেন না; তার ক্ষমতা ছিল জ্ঞান ও প্রযুক্তিভিত্তিক। সিহর (سحر) হলো মনস্তাত্ত্বিক চালবাজি, বিভ্রান্তি ও সামাজিক সম্পর্কে ফাটল সৃষ্টি। ব্যাবিলনে হারূত ও মারূত মনস্তাত্ত্বিক বিদ্যা বিশ্লেষণ করে মানুষকে সাবধান করেছিলেন যাতে এই বিদ্যা ষড়যন্ত্রে অপব্যবহার না হয়। প্রকৃতিতে অন্ধ মন্ত্রের কোনো ক্ষমতা নেই; প্রাকৃতিক কার্যকারণ ও মনস্তাত্ত্বিক দুর্বলতা ছাড়া কোনো ক্ষতিসাধন সম্ভব নয় (إلا بإذن الله)।",
       "lexicon_modern_notes": "السِّحْرَ — Information/Cognitive Hijacking ও ম্যালিশিয়াস কোড ইনজেকশন; الْمَلَكَيْنِ هَارُوتَ وَمَارُوتَ — সিস্টেম সিকিউরিটি অডিট ও কন্টেইনার ম্যানেজারস (Cosmic Protocol Managers); يُفَرِّقُونَ بِهِ بَيْنَ الْمَرْءِ وَزَوْجِهِ — বায়ো-সাইকিক বন্ড ডিকাপলিং বা প্রাকৃতিক সংযোগ ধ্বংস।",
-      "modern_translation_en": "And these deviant users, instead of adhering to the Cosmic Source Code, blindly followed (وَاتَّبَعُوا) the harmful code and data-manipulations that the highly entropic rebel powers or malware entities (الشَّيَاطِينُ) ran in the advanced-technology and controlled ecosystem of Solomon (مُلْكِ سُلَيْمَانَ); whereas Solomon never rejected the Source Code nor devised any hacking mechanism (وَمَا كَفَرَ سُلَيْمَانُ), but rather those malware entities rejected the Source Code by teaching human OS 'Al-Sihr'—data-hacking and disguised cognitive-distortion algorithms (السِّحْرَ); and they also abused the filtering code downlinked (أُنزِلَ) for system testing upon the two high-level cosmic forces or container managers, Harut and Marut, in Babylon (الْمَلَكَيْنِ). Yet neither of those container managers would display those code parameters to anyone without first issuing a cognitive warning: 'We are merely a system security audit or logical test (فِتْنَةٌ); do not misuse this code to block truth or commit disbelief (فَلَا تَكْفُرْ).' From them, these hacker nodes learned the data-mechanism by which they could disrupt and decouple the natural biological and psychological network connection between a man and his complementary wife (يُفَرِّقُونَ بِهِ بَيْنَ الْمَرْءِ وَزَوْجِهِ); yet they could not cause the slightest disruption or harm to any single node in the cosmos with it except by the default physical law and permission of the cosmic Primal Source Code (بِإِذْنِ اللَّهِ). They were learning corrupted code that merely increased extreme entropy and harm in their own OS and yielded them no functional benefit; and according to their data-analytics, they certainly knew that whoever purchased or exchanged (اشْتَرَاهُ) this malicious hacking code over high system code would have no share of positive energy in the final output phase or the Hereafter (الْآخِرَةِ). And wretched indeed was that data-transaction for which they sold their consciousness and souls, if only objective knowledge (لَوْ كَانُوا يَعْلَمُونَ) had been active in their cognitive processors!",
+      "modern_translation_en": "De-mythologizing occultism, Solomon, and the Babylonian trial: clearing Solomon of rabbinic slurs alleging sorcery (wa ma kafara sulayman). Magic (sihr) is exposed as psychological manipulation, illusion, and weaponized discord destroying interpersonal trust (yufarriqoon bayna al-mar'i wa zawjih). Occult spells hold zero intrinsic power; impact operates strictly through natural cognitive and psychosomatic causality (illa bi-idhnillah).",
       "conventional_bn": "এবং সুলায়মানের রাজত্বকালে শয়ত্বানরা যা পাঠ করত, তারা তা অনুসরণ করত, মূলতঃ সুলায়মান কুফরী করেনি বরং শয়ত্বানরাই কুফুরী করেছিল, তারা মানুষকে যাদু শিক্ষা দিত এবং যা বাবিলের দু’জন ফেরেশতা হারূত ও মারূতের উপর পৌঁছানো হয়েছিল এবং ফেরেশতাদ্বয় কাউকেও (তা) শিখাতো না যে পর্যন্ত না বলত, আমরা পরীক্ষা স্বরূপ, কাজেই তুমি কুফরী কর না,এতদসত্ত্বেও তারা উভয়ের নিকট হতে এমন জিনিস শিক্ষা করতো, যদ্বারা তারা স্বামী-স্ত্রীর মধ্যে বিচ্ছেদ সৃষ্টি করতো, মূলতঃ তারা তাদের এ কাজ দ্বারা আল্লাহর বিনা হুকুমে কারও ক্ষতি করতে পারত না, বস্তুতঃ এরা এমন বিদ্যা শিখত, যদ্দ্বারা তাদের ক্ষতি সাধিত হত আর এদের কোন উপকার হত না এবং অবশ্যই তারা জানত যে, যে ব্যক্তি ঐ কাজ অবলম্বন করবে পরকালে তার কোনই অংশ থাকবে না, আর যার পরিবর্তে তারা স্বীয় আত্মাগুলোকে বিক্রয় করেছে, তা কতই না জঘন্য, যদি তারা জানত!",
       "meta_en": "Information Hacking (Sihr), Harut-Marut Security Audit & Bio-Psychic Bond Decoupling",
       "metadata": {
@@ -22985,8 +23137,8 @@
         "core_meaning_en": "And they followed what the rebellious spirits recited during the reign of Solomon; yet Solomon never disbelieved, but the rebellious ones disbelieved—teaching humanity sorcery and that which was sent down in Babylon unto the two angels, Hārūt and Mārūt; though neither taught anyone without forewarning: 'We are merely a probation, so do not disbelieve'; yet people learned from them that by which they cause division between a husband and his wife; though they could harm no one thereby except by Allah's leave and law; and they learned what harmed them and brought them no benefit; and they certainly knew that whoever traded for it would have no share in the Hereafter; and miserable indeed was that for which they sold their souls, if they only knew!",
         "meta_en": "Information Hacking (Sihr), Harut-Marut Security Audit & Bio-Psychic Bond Decoupling"
       },
-      "core_meaning_bn": "এবং তারা সুলাইমানের রাজত্বকালে বিশৃঙ্খলাকারীদের প্রচারিত বিভ্রান্তিকর অপবিজ্ঞানের অনুসরণ করেছিল; অথচ সুলাইমান কুফরি করেননি, বরং বিপথগামীরাই তা করেছিল যা মানুষকে মানসিক বিভ্রান্তি শেখাত—এবং বাবেলে হারুত ও মারুত নামক দুই উচ্চতর মহাজাগতিক কোড বা সিস্টেম বিশ্লেষকের প্রতি যা অবতীর্ণ হয়েছিল...",
-      "core_meaning_en": "And they followed what the rebellious spirits recited during the reign of Solomon; yet Solomon never disbelieved, but the rebellious ones disbelieved—teaching humanity sorcery and that which was sent down in Babylon unto the two angels, Hārūt and Mārūt; though neither taught anyone without forewarning: 'We are merely a probation, so do not disbelieve'; yet people learned from them that by which they cause division between a husband and his wife; though they could harm no one thereby except by Allah's leave and law; and they learned what harmed them and brought them no benefit; and they certainly knew that whoever traded for it would have no share in the Hereafter; and miserable indeed was that for which they sold their souls, if they only knew!"
+      "core_meaning_bn": "আর তারা অনুসরণ করতে লাগল সেই সমস্ত রূপকথা ও অপবাদের, যা সুলাইমানের রাজত্ব ও শাসনের বিরুদ্ধে শয়তানি চক্রান্তকারীরা রটনা করেছিল। অথচ সুলাইমান কখনোই কোনো কুফরি বা তন্ত্রমন্ত্রের আশ্রয় নেননি; বরং সেই অপশক্তিরাই কুফরি করেছিল—তারা মানুষকে দৃষ্টিবিভ্রম, ধোঁকা ও প্রতারণামূলক কায়দা (যাদু) শেখাত। এবং তারা ব্যাবিলনে হারূত ও মারূত নামক দুই ব্যক্তিত্বের ওপর যে বিশ্লেষণমূলক জ্ঞান উন্মোচিত হয়েছিল তার অপব্যবহার করতে লাগল। অথচ তারা দুজনে কাউকে সতর্ক না করে কিছু শেখাত না—বলত: \"আমরা তো কেবল তোমাদের নৈতিক পরীক্ষার মানদণ্ড, সুতরাং তোমরা এই জ্ঞানের অপব্যবহার করে সত্যপ্রত্যাখ্যানকারী হয়ো না।\" কিন্তু মানুষ সেই জ্ঞান থেকে এমন কুটিল অপকৌশল শিখে নিত, যা দিয়ে তারা স্বামী ও স্ত্রীর পারস্পরিক বিশ্বাসে ফাটল ধরাত। অথচ আল্লাহর প্রাকৃতিক কারণ ও মানসিক দুর্বলতা ছাড়া তারা কারও কোনো ক্ষতি করতে পারত না। তারা এমন এক ক্ষতিকর বিষয় শিখত যা তাদের ধ্বংস করত এবং কোনো কল্যাণ বয়ে আনত না। আর তারা ভালো করেই জানত যে—যে ব্যক্তি এই কুহক বাণিজ্য বেছে নেবে, অনন্ত ভবিষ্যতে তার জন্য কোনো কল্যাণের অংশই থাকবে না। কতই না নিকৃষ্ট সেই মূল্য যার বিনিময়ে তারা নিজেদের সত্তাকে বিকিয়ে দিল—যদি তারা একটু বিবেক দিয়ে বুঝত!",
+      "core_meaning_en": "And they followed what the rebellious schemers fabricated against the reign of Solomon. Solomon did not disbelieve, but the schemers disbelieved, teaching people psychological deception and the knowledge tested at Babylon through Harut and Marut. Yet these two never taught anyone without explicitly warning: \"We are merely a test, so do not abuse this to disbelieve.\" But from them they learned techniques to cause discord between a man and his spouse. Yet they could never harm anyone with it except by the natural laws of Allah. And they learned what harmed them and brought no benefit. And they certainly knew that whoever traded in this would have no share in the Hereafter. Vile indeed is that for which they sold their souls, if only they knew!"
     },
     {
       "surah": 2,
@@ -22999,90 +23151,99 @@
           "position": 1,
           "text_uthmani": "وَلَوْ",
           "transliteration": "walaw",
-          "translation_bn": "এবং যদি",
+          "translation_bn": "আর যদি",
           "root": "—",
           "lemma": "لَو\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "And if"
         },
         {
           "id": 72291,
           "position": 2,
           "text_uthmani": "أَنَّهُمْ",
           "transliteration": "annahum",
-          "translation_bn": "তারা",
+          "translation_bn": "তারা এমনটি করত যে",
           "root": "—",
           "lemma": "أَنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "they"
         },
         {
           "id": 72292,
           "position": 3,
           "text_uthmani": "ءَامَنُوا۟",
           "transliteration": "āmanū",
-          "translation_bn": "ঈমান আনত",
+          "translation_bn": "তারা সত্যে আস্থা রাখত",
           "root": "امن",
           "lemma": "ءَامَنَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "had believed"
         },
         {
           "id": 72293,
           "position": 4,
           "text_uthmani": "وَٱتَّقَوْا۟",
           "transliteration": "wa-ittaqaw",
-          "translation_bn": "এবং তাকওয়া অবলম্বন করত",
+          "translation_bn": "এবং আত্মরক্ষা ও সংযম বজায় রাখত,",
           "root": "وقي",
           "lemma": "ٱتَّقَىٰ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and maintained protective discipline,"
         },
         {
           "id": 72294,
           "position": 5,
           "text_uthmani": "لَمَثُوبَةٌۭ",
           "transliteration": "lamathūbatun",
-          "translation_bn": "অবশ্যই পুরস্কার পেত",
+          "translation_bn": "তবে নিশ্চিতভাবেই প্রতিদান",
           "root": "ثوب",
           "lemma": "مَثُوبَة",
-          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)"
+          "grammar_bn": "দৃঢ়তাবোধক (Emphatic)",
+          "translation_en": "surely the reward"
         },
         {
           "id": 72295,
           "position": 6,
           "text_uthmani": "مِّنْ",
           "transliteration": "min",
-          "translation_bn": "থেকে",
+          "translation_bn": "হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 72296,
           "position": 7,
           "text_uthmani": "عِندِ",
           "transliteration": "ʿindi",
-          "translation_bn": "নিকট",
+          "translation_bn": "সান্নিধ্য",
           "root": "عند",
           "lemma": "عِند",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "with"
         },
         {
           "id": 72297,
           "position": 8,
           "text_uthmani": "ٱللَّهِ",
           "transliteration": "l-lahi",
-          "translation_bn": "আল্লাহ্‌র",
+          "translation_bn": "আল্লাহর",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 72298,
           "position": 9,
           "text_uthmani": "خَيْرٌۭ ۖ",
           "transliteration": "khayrun",
-          "translation_bn": "উত্তম",
+          "translation_bn": "বহুগুণে শ্রেষ্ঠ হতো;",
           "root": "خير",
           "lemma": "خَيْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "would have been far superior;"
         },
         {
           "id": 72300,
@@ -23092,27 +23253,30 @@
           "translation_bn": "যদি",
           "root": "—",
           "lemma": "لَو\r",
-          "grammar_bn": "শর্তবাচক (Conditional)"
+          "grammar_bn": "শর্তবাচক (Conditional)",
+          "translation_en": "if"
         },
         {
           "id": 72301,
           "position": 11,
           "text_uthmani": "كَانُوا۟",
           "transliteration": "kānū",
-          "translation_bn": "(তারা)",
+          "translation_bn": "তারা হতো",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they had"
         },
         {
           "id": 72302,
           "position": 12,
           "text_uthmani": "يَعْلَمُونَ",
           "transliteration": "yaʿlamūna",
-          "translation_bn": "তারা জানত",
+          "translation_bn": "উপলব্ধিকারী!",
           "root": "علم",
           "lemma": "عَلِمَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "known!"
         },
         {
           "id": 72303,
@@ -23122,15 +23286,16 @@
           "translation_bn": "(১০৩)",
           "root": "—",
           "lemma": "١٠٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(103)"
         }
       ],
       "translation_en": "And if they had believed and feared Allah, then the reward from Allah would have been [far] better, if they only knew.",
       "conventional_en": "And if they had believed and feared Allah, then the reward from Allah would have been [far] better, if they only knew.",
       "meta_bn": "সোর্স কোড এনরোলমেন্ট, বাউন্ডারি সিকিউরিটি ও অপ্টিমাল এনার্জি আউটপুট",
-      "modern_translation_bn": "আর তারা যদি এই হ্যাকিং মেকানিজম ছেড়ে পরম সোর্স কোডে নিজেদের এনরোল করত (آمَنُوا) এবং সিস্টেমের বাউন্ডারি মেনে নিজেদের ধ্বংসাত্মক এন্ট্রপি থেকে রক্ষা করত (وَاتَّقَوْا); তবে মহাজাগতিক আদি সোর্স কোডের (আল্লাহ) কেন্দ্রীয় সার্ভার থেকে প্রাপ্ত এনার্জি আউটপুট ও স্ট্যাবিলাইজেশন অবশ্যই সর্বোত্তম (خَيْرٌ) হতো, যদি তাদের কগনিটিভ লজিক তা রিলাইজ করতে পারত!",
+      "modern_translation_bn": "গঠনমূলক স্থায়িত্ব বনাম কুসংস্কারের ফাঁদ: কুসংস্কার, তাবিজ-কবচ ও চক্রান্তের পেছনে মানুষ বিপুল মেধা ও অর্থ অপচয় করে। যদি সমাজ সেই মেধা নৈতিক জ্ঞান ও আত্মশুদ্ধিতে (واتقوا) বিনিয়োগ করত, তবে প্রকৃতির পক্ষ থেকে সুষম ও চিরস্থায়ী অগ্রগতি অর্জিত হতো।",
       "lexicon_modern_notes": "آمَنُوا وَاتَّقَوْا — সোর্স কোড এনরোলমেন্ট ও সিস্টেম বাউন্ডারি প্রটেকশন; لَمَثُوبَةٌ مِّنْ عِندِ اللَّهِ خَيْرٌ — কেন্দ্রীয় সার্ভার থেকে প্রাপ্ত সর্বোত্তম এনার্জি আউটপুট।",
-      "modern_translation_en": "And had they abandoned this hacking mechanism and enrolled into the Primal Source Code (آمَنُوا) and shielded themselves from destructive entropy by observing systemic boundaries (وَاتَّقَوْا), the energy output and stabilization granted from the central server of the cosmic Primal Source Code (Allah) would surely have been far superior (خَيْرٌ), if only their cognitive logic could realize it!",
+      "modern_translation_en": "Constructive discipline versus superstitions: investing cognitive bandwidth in protective virtue (wattaqaw) yields authentic systemic flourishing, whereas chasing esoteric shortcuts leads to societal bankruptcy.",
       "conventional_bn": "আর যদি তারা ঈমান আনত এবং মুত্তাকী হত তবে আল্লাহর নিকট শ্রেষ্ঠতর সুফল ছিল, যদি তারা জানত!",
       "meta_en": "Source Code Enrollment, Boundary Security & Optimal Energy Output",
       "metadata": {
@@ -23141,8 +23306,8 @@
         "core_meaning_en": "And had they attained authentic conviction and maintained conscious integrity, the reward from Allah would have been vastly superior, if they only comprehended!",
         "meta_en": "Source Code Enrollment, Boundary Security & Optimal Energy Output"
       },
-      "core_meaning_bn": "আর যদি তারা খাঁটি অন্তরে বিশ্বাস স্থাপন করত এবং তাকওয়া ও আত্মসচেতনতা বজায় রাখত, তবে আল্লাহর পক্ষ থেকে প্রাপ্ত প্রতিদান তাদের জন্য অনেক বেশি কল্যাণকর হতো—যদি তারা তা উপলব্ধি করত!",
-      "core_meaning_en": "And had they attained authentic conviction and maintained conscious integrity, the reward from Allah would have been vastly superior, if they only comprehended!"
+      "core_meaning_bn": "আর যদি তারা কুসংস্কার ও ষড়যন্ত্রের পেছনে না ছুটে সত্যের বিধানে গভীর আস্থা স্থাপন করত এবং নিজেদের সংযত ও সুরক্ষিত রাখত, তবে আল্লাহর নিকট থেকে প্রাপ্ত প্রতিদান তাদের জন্য অনেক বেশি কল্যাণকর হতো—যদি তারা তা বুঝত!",
+      "core_meaning_en": "And if they had formulated conviction and exercised protective restraint, surely the reward from Allah would have been far superior, if only they had known!"
     },
     {
       "surah": 2,
@@ -23158,7 +23323,8 @@
           "translation_bn": "হে",
           "root": "—",
           "lemma": "أَيُّهَا",
-          "grammar_bn": "সম্বোধন পদ (Vocative)"
+          "grammar_bn": "সম্বোধন পদ (Vocative)",
+          "translation_en": "O you"
         },
         {
           "id": 72458,
@@ -23168,107 +23334,118 @@
           "translation_bn": "যারা",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "who"
         },
         {
           "id": 72459,
           "position": 3,
           "text_uthmani": "ءَامَنُوا۟",
           "transliteration": "āmanū",
-          "translation_bn": "ঈমান এনেছ",
+          "translation_bn": "ঈমান এনেছ!",
           "root": "امن",
           "lemma": "ءَامَنَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "have attained faith!"
         },
         {
           "id": 72460,
           "position": 4,
           "text_uthmani": "لَا",
           "transliteration": "lā",
-          "translation_bn": "''না",
+          "translation_bn": "তোমরা না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "নিষেধবাচক (Prohibition)"
+          "grammar_bn": "নিষেধবাচক (Prohibition)",
+          "translation_en": "Do not"
         },
         {
           "id": 72461,
           "position": 5,
           "text_uthmani": "تَقُولُوا۟",
           "transliteration": "taqūlū",
-          "translation_bn": "তোমরা বলো",
+          "translation_bn": "বলো",
           "root": "قول",
           "lemma": "قَالَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "say"
         },
         {
           "id": 72462,
           "position": 6,
           "text_uthmani": "رَٰعِنَا",
           "transliteration": "rāʿinā",
-          "translation_bn": "''রায়িনা''",
+          "translation_bn": "\"রা'ইনা\" (দ্ব্যর্থবোধক উপহাসমূলক শব্দ),",
           "root": "رعي",
           "lemma": "رَٰعِ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "\"Raa'ina\" (ambiguous derogatory pun),"
         },
         {
           "id": 72463,
           "position": 7,
           "text_uthmani": "وَقُولُوا۟",
           "transliteration": "waqūlū",
-          "translation_bn": "বরং তোমরা বলো",
+          "translation_bn": "বরং সুস্পষ্ট মার্জিত ভাষায় বলো",
           "root": "قول",
           "lemma": "قَالَ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "but say"
         },
         {
           "id": 72464,
           "position": 8,
           "text_uthmani": "ٱنظُرْنَا",
           "transliteration": "unẓur'nā",
-          "translation_bn": "''উনজুরনা''",
+          "translation_bn": "\"উনযুরনা\" (আমাদের প্রতি নজর দিন ও অবকাশ দিন),",
           "root": "نظر",
           "lemma": "نَّظَرَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "\"Unzurna\" (grant us your consideration),"
         },
         {
           "id": 72465,
           "position": 9,
           "text_uthmani": "وَٱسْمَعُوا۟ ۗ",
           "transliteration": "wa-is'maʿū",
-          "translation_bn": "এবং তোমরা শুনো",
+          "translation_bn": "এবং গভীর মনোযোগ দিয়ে শোনো;",
           "root": "سمع",
           "lemma": "سَمِعَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and listen attentively;"
         },
         {
           "id": 72467,
           "position": 10,
           "text_uthmani": "وَلِلْكَـٰفِرِينَ",
           "transliteration": "walil'kāfirīna",
-          "translation_bn": "এবং কাফিরদের জন্য (রয়েছে)",
+          "translation_bn": "আর সত্যপ্রত্যাখ্যানকারীদের জন্য",
           "root": "كفر",
           "lemma": "كَٰفِرُون",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and for the deniers"
         },
         {
           "id": 72468,
           "position": 11,
           "text_uthmani": "عَذَابٌ",
           "transliteration": "ʿadhābun",
-          "translation_bn": "শাস্তি",
+          "translation_bn": "রয়েছে শাস্তি",
           "root": "عذب",
           "lemma": "عَذَاب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is a torment"
         },
         {
           "id": 72469,
           "position": 12,
           "text_uthmani": "أَلِيمٌۭ",
           "transliteration": "alīmun",
-          "translation_bn": "নিদারুণ",
+          "translation_bn": "চরম যন্ত্রণাদায়ক!",
           "root": "الم",
           "lemma": "أَلِيم",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "painful!"
         },
         {
           "id": 72470,
@@ -23278,15 +23455,16 @@
           "translation_bn": "(১০৪)",
           "root": "—",
           "lemma": "١٠٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(104)"
         }
       ],
       "translation_en": "O you who have believed, say not [to Allah 's Messenger], \"Ra'ina\" but say, \"Unthurna\" and listen. And for the disbelievers is a painful punishment.",
       "conventional_en": "O you who have believed, say not [to Allah 's Messenger], \"Ra'ina\" but say, \"Unthurna\" and listen. And for the disbelievers is a painful punishment.",
       "meta_bn": "দ্ব্যর্থবোধক সিগন্যাল ফিল্টারিং ও সুনির্দিষ্ট ডাটা ট্রান্সমিশন কমান্ড",
-      "modern_translation_bn": "হে ভেরিফাইড ইউজারগণ (آمَنُوا)! তোমরা ডেটা ট্রান্সমিশনের সময় দ্ব্যর্থবোধক, এরর-যুক্ত বা ত্রুটিপূর্ণ ফ্রিকোয়েন্সির সিগন্যাল—‘রা-ইনা’ (যা বিচ্যুত নোডরা উপহাসের ডাটা হিসেবে মিক্সড করে) তা বলো না; বরং সম্পূর্ণ স্পষ্ট ও পরিচ্ছন্ন সিগন্যাল—‘উনযুরনা’ (আমাদের ডেটা প্রসেসিং পর্যবেক্ষণ করুন) বলো এবং সোর্স ডিরেক্টিভস নিখুঁতভাবে অডিট বা শ্রবণ (وَاسْمَعُوا) করো; আর এই সিগন্যাল করাপ্টকারী আউটলায়ার বা কাফেরদের জন্য নির্ধারিত রয়েছে এক তীব্র মনস্তাত্ত্বিক ঘর্ষণ ও যন্ত্রণাদায়ক প্রতিক্রিয়া (عَذَابٌ أَلِيمٌ)।",
+      "modern_translation_bn": "ভাষাগত গ্যাসলাইটিং ও শব্দের মনস্তাত্ত্বিক শুদ্ধি (Linguistic De-escalation & Precision): মদিনার কিছু কুচক্রী পণ্ডিত আরবি \"রা'ইনা\" (راعنا - আমাদের প্রতি লক্ষ্য রাখুন) শব্দটিকে হিব্রু ও আরামাইক উচ্চারণে সামান্য বিকৃত করে গালি বা উপহাস হিসেবে ব্যবহার করত। কোরআন এই সূক্ষ্ম প্যাসিভ-অ্যাগ্রেসিভ চক্রান্তকে নস্যাৎ করে দিয়ে মুমিনদের নির্দেশ দেয়—দ্ব্যর্থবোধক শব্দ বর্জন করে সম্পূর্ণ ইতিবাচক, স্পষ্ট ও স্বচ্ছ শব্দ (انظرنا) ব্যবহার করতে। ভাষাগত স্বচ্ছতা চিন্তার স্বচ্ছতার পূর্বশর্ত।",
       "lexicon_modern_notes": "لَا تَقُولُوا رَاعِنَا — দ্ব্যর্থবোধক ত্রুটিপূর্ণ ফ্রিকোয়েন্সির সিগন্যাল বর্জন; قُولُوا انظُرْنَا — স্পষ্ট ও পরিচ্ছন্ন ডাটা ট্রান্সমিশন; عَذَابٌ أَلِيمٌ — তীব্র মনস্তাত্ত্বিক ঘর্ষণ ও যন্ত্রণাদায়ক প্রতিক্রিয়া।",
-      "modern_translation_en": "O verified users (آمَنُوا)! During data transmission, do not utter ambiguous, error-prone, or corrupted frequency signals like 'Ra'ina' (which deviant nodes mixed with mocking data); rather, transmit completely clear and refined signals like 'Unzurna' (observe our data processing) and audit or listen attentively (وَاسْمَعُوا) to the Source directives; and for these signal-corrupting outliers or disbelievers, there is designated an intense psychological friction and painful reaction (عَذَابٌ أَلِيمٌ).",
+      "modern_translation_en": "Linguistic integrity neutralizing passive-aggressive gaslighting: prohibiting double-entendres like \"Raa'ina\" (exploited to mock the Prophet) and enforcing transparent respectful terminology (\"Unzurna\") fosters clarity, dismantling psychological manipulation.",
       "conventional_bn": "হে বিশ্বাসীগণ! তোমরা ‘রা‘এনা’ বলে সম্বোধন করো না, (যার অর্থ আমাদের রাখাল) বরং তোমরা বলবে ‘‘উনযুরনা’’ (অর্থাৎ আমাদের প্রতি নেকদৃষ্টি দিবেন!) এবং শুনে নাও, বস্তুতঃ অবিশ্বাসীদের জন্যই রয়েছে কষ্টদায়ক শাস্তি।",
       "meta_en": "Ambiguous Signal Filtering & Precise Data Transmission Command",
       "metadata": {
@@ -23297,8 +23475,8 @@
         "core_meaning_en": "O you who believe! Do not say ambiguous disrespectful words like 'Rā'inā', but say 'Unẓurnā' (grant us your consideration) and listen with attentive respect; and for the rejecters of truth is an agonizing retribution.",
         "meta_en": "Ambiguous Signal Filtering & Precise Data Transmission Command"
       },
-      "core_meaning_bn": "হে বিশ্বাসীগণ! তোমরা অবজ্ঞাসূচক দ্ব্যর্থবোধক শব্দ ‘রায়িনা’ (আমাদের প্রতি একটু খেয়াল করুন) বোলো না, বরং বলো ‘উনযুরনা’ (আমাদের প্রতি সদয় দৃষ্টি রাখুন) এবং মনোযোগ সহকারে শ্রবণ করো; আর সত্য অস্বীকারকারীদের জন্য রয়েছে এক অতি যন্ত্রণাদায়ক শাস্তি।",
-      "core_meaning_en": "O you who believe! Do not say ambiguous disrespectful words like 'Rā'inā', but say 'Unẓurnā' (grant us your consideration) and listen with attentive respect; and for the rejecters of truth is an agonizing retribution."
+      "core_meaning_bn": "হে বিশ্বাসীগণ! তোমরা (রসূলের সাথে কথোপকথনে) \"রা'ইনা\" (আমাদের খেয়াল করুন—যার মধ্যে ভাষাগত ব্যঙ্গ ও দ্ব্যর্থতার সুযোগ রয়েছে) বলো না; বরং সুস্পষ্ট ও মার্জিত শব্দে বলো \"উনযুরনা\" (আমাদের প্রতি নজর দিন ও বোঝার সুযোগ দিন), এবং মনোযোগ দিয়ে কথা শোনো। আর কুচক্রী সত্যপ্রত্যাখ্যানকারীদের জন্য রয়েছে মর্মান্তিক শাস্তি।",
+      "core_meaning_en": "O you who believe, do not say \"Raa'ina\" (an ambiguous term used for derision), but say \"Unzurna\" (grant us your consideration) and listen attentively; and for the deniers is a painful torment."
     },
     {
       "surah": 2,
@@ -23311,40 +23489,44 @@
           "position": 1,
           "text_uthmani": "مَّا",
           "transliteration": "mā",
-          "translation_bn": "না",
+          "translation_bn": "কখনোই না",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "Never"
         },
         {
           "id": 72883,
           "position": 2,
           "text_uthmani": "يَوَدُّ",
           "transliteration": "yawaddu",
-          "translation_bn": "চায়",
+          "translation_bn": "কামনা করে বা চায়",
           "root": "ودد",
           "lemma": "وَدَّ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "do wish"
         },
         {
           "id": 72884,
           "position": 3,
           "text_uthmani": "ٱلَّذِينَ",
           "transliteration": "alladhīna",
-          "translation_bn": "যারা",
+          "translation_bn": "তারা যারা",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "those who"
         },
         {
           "id": 72885,
           "position": 4,
           "text_uthmani": "كَفَرُوا۟",
           "transliteration": "kafarū",
-          "translation_bn": "অবিশ্বাস করেছে",
+          "translation_bn": "কুফরি ও সত্য অবদমন করেছে",
           "root": "كفر",
           "lemma": "كَفَرَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "disbelieve"
         },
         {
           "id": 72886,
@@ -23354,27 +23536,30 @@
           "translation_bn": "মধ্য হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 72887,
           "position": 6,
           "text_uthmani": "أَهْلِ",
           "transliteration": "ahli",
-          "translation_bn": "আহলে",
+          "translation_bn": "অধিবাসী ও পণ্ডিতদের",
           "root": "اهل",
           "lemma": "أَهْل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the People of"
         },
         {
           "id": 72888,
           "position": 7,
           "text_uthmani": "ٱلْكِتَـٰبِ",
           "transliteration": "l-kitābi",
-          "translation_bn": "কিতাবের",
+          "translation_bn": "কিতাবের,",
           "root": "كتب",
           "lemma": "كِتَٰب",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the Scripture,"
         },
         {
           "id": 72889,
@@ -23384,17 +23569,19 @@
           "translation_bn": "এবং না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "nor"
         },
         {
           "id": 72890,
           "position": 9,
           "text_uthmani": "ٱلْمُشْرِكِينَ",
           "transliteration": "l-mush'rikīna",
-          "translation_bn": "মুশরিকদের (মধ্য হতে)",
+          "translation_bn": "পৌত্তলিক মুশরিকরা,",
           "root": "شرك",
           "lemma": "مُشْرِك",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the polytheists,"
         },
         {
           "id": 72891,
@@ -23404,27 +23591,30 @@
           "translation_bn": "যে",
           "root": "—",
           "lemma": "أَن\r",
-          "grammar_bn": "অধীনস্থ যোজক (Subordinating)"
+          "grammar_bn": "অধীনস্থ যোজক (Subordinating)",
+          "translation_en": "that"
         },
         {
           "id": 72892,
           "position": 11,
           "text_uthmani": "يُنَزَّلَ",
           "transliteration": "yunazzala",
-          "translation_bn": "অবতীর্ণ হোক",
+          "translation_bn": "নাজিল ও বর্ষিত হোক",
           "root": "نزل",
           "lemma": "نَزَّلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "should be sent down"
         },
         {
           "id": 72893,
           "position": 12,
           "text_uthmani": "عَلَيْكُم",
           "transliteration": "ʿalaykum",
-          "translation_bn": "তোমাদের উপর",
+          "translation_bn": "তোমাদের ওপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "unto you"
         },
         {
           "id": 72894,
@@ -23434,17 +23624,19 @@
           "translation_bn": "কোনো",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "any"
         },
         {
           "id": 72895,
           "position": 14,
           "text_uthmani": "خَيْرٍۢ",
           "transliteration": "khayrin",
-          "translation_bn": "কল্যাণ",
+          "translation_bn": "কল্যাণ ও অগ্রগতি",
           "root": "خير",
           "lemma": "خَيْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "good"
         },
         {
           "id": 72896,
@@ -23454,107 +23646,118 @@
           "translation_bn": "পক্ষ হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 72897,
           "position": 16,
           "text_uthmani": "رَّبِّكُمْ ۗ",
           "transliteration": "rabbikum",
-          "translation_bn": "তোমাদের রবের",
+          "translation_bn": "তোমাদের রবের;",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Sustainer;"
         },
         {
           "id": 72899,
           "position": 17,
           "text_uthmani": "وَٱللَّهُ",
           "transliteration": "wal-lahu",
-          "translation_bn": "কিন্তু আল্লাহ্‌",
+          "translation_bn": "অথচ আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "while Allah"
         },
         {
           "id": 72900,
           "position": 18,
           "text_uthmani": "يَخْتَصُّ",
           "transliteration": "yakhtaṣṣu",
-          "translation_bn": "বিশেষভাবে মনোনীত করেন",
+          "translation_bn": "বিশেষভাবে অভিষিক্ত করেন",
           "root": "خصص",
           "lemma": "يَخْتَصُّ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "singles out"
         },
         {
           "id": 72901,
           "position": 19,
           "text_uthmani": "بِرَحْمَتِهِۦ",
           "transliteration": "biraḥmatihi",
-          "translation_bn": "তার দয়া দিয়ে",
+          "translation_bn": "তাঁর অপার রহমতে",
           "root": "رحم",
           "lemma": "رَحْمَة",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for His mercy"
         },
         {
           "id": 72902,
           "position": 20,
           "text_uthmani": "مَن",
           "transliteration": "man",
-          "translation_bn": "যাকে",
+          "translation_bn": "তাকে যাকে",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "whomever"
         },
         {
           "id": 72903,
           "position": 21,
           "text_uthmani": "يَشَآءُ ۚ",
           "transliteration": "yashāu",
-          "translation_bn": "তিনি চান",
+          "translation_bn": "তিনি অনুমোদন করেন;",
           "root": "شيا",
           "lemma": "شَا^ءَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "He wills;"
         },
         {
           "id": 72905,
           "position": 22,
           "text_uthmani": "وَٱللَّهُ",
           "transliteration": "wal-lahu",
-          "translation_bn": "এবং আল্লাহ্‌",
+          "translation_bn": "আর আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and Allah is"
         },
         {
           "id": 72906,
           "position": 23,
           "text_uthmani": "ذُو",
           "transliteration": "dhū",
-          "translation_bn": "(একটি)",
+          "translation_bn": "মালিক ও অধিকারী",
           "root": "—",
           "lemma": "ذُو",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the Owner of"
         },
         {
           "id": 72907,
           "position": 24,
           "text_uthmani": "ٱلْفَضْلِ",
           "transliteration": "l-faḍli",
-          "translation_bn": "অনুগ্রহের অধিকারী",
+          "translation_bn": "অনুগ্রহের",
           "root": "فضل",
           "lemma": "فَضْل",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "Bounty"
         },
         {
           "id": 72908,
           "position": 25,
           "text_uthmani": "ٱلْعَظِيمِ",
           "transliteration": "l-ʿaẓīmi",
-          "translation_bn": "মহা",
+          "translation_bn": "সীমাহীন সুমহান প্রাচুর্যময়!",
           "root": "عظم",
           "lemma": "عَظِيم",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "Supreme and Infinite!"
         },
         {
           "id": 72909,
@@ -23564,15 +23767,16 @@
           "translation_bn": "(১০৫)",
           "root": "—",
           "lemma": "١٠٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(105)"
         }
       ],
       "translation_en": "Neither those who disbelieve from the People of the Scripture nor the polytheists wish that any good should be sent down to you from your Lord. But Allah selects for His mercy whom He wills, and Allah is the possessor of great bounty.",
       "conventional_en": "Neither those who disbelieve from the People of the Scripture nor the polytheists wish that any good should be sent down to you from your Lord. But Allah selects for His mercy whom He wills, and Allah is the possessor of great bounty.",
       "meta_bn": "নতুন ডাটা ডাউনলিংক হিংসা, বিশেষায়িত ব্যালেন্সিং লুপ ও অফুরন্ত মহাজাগতিক শক্তি",
-      "modern_translation_bn": "পূর্ববর্তী ওএসের ডাটা এক্সেস পাওয়া সত্তাদের মধ্যে যারা সত্যের লাইভ সিগন্যাল ব্লক করে দিয়েছে (كَفَرُوا) এবং পরম উৎসের সমান্তরালে কৃত্রিম সাব-সিস্টেম স্থাপনকারীরা (الْمُشْرِكِينَ)—তারা কখনই মানসিক বা পদ্ধতিগতভাবে আকাঙ্ক্ষা করে না যে, তোমাদের বর্তমান ইউজার ইন্টারফেসে তোমাদের সিস্টেম আর্কিটেক্ট বা প্রতিপালকের (রাব্ব) পক্ষ থেকে কোনো উচ্চ-মানের ডাটা বা নতুন রিসোর্স ডাউনলিংক (يُنَزَّلَ) হোক; অথচ মহাজাগতিক সোর্স কোড (আল্লাহ) তাঁর ডাইনামিক ইকোসিস্টেমের নিয়মে তাঁর বিশেষায়িত ভারসাম্য রক্ষাকারী ফিডব্যাক লুপের (بِرَحْمَتِهِ) জন্য যাকে ইচ্ছা সুনির্দিষ্ট বা খাস করে নেন; আর আল্লাহ হলেন অতি-উচ্চ কসমিক সাপোর্ট ও অফুরন্ত মহাজাগতিক শক্তির পরম উৎস (ذُو الْفَضْلِ الْعَظِيمِ)।",
+      "modern_translation_bn": "সাম্প্রদায়িক পরশ্রীকাতরতা বনাম মহাজাগতিক উন্মুক্ততা: অন্ধ দলবাজরা কখনোই দেখতে পারে না যে তাদের বলয়ের বাইরে অন্য কেউ জ্ঞান, বিজ্ঞান বা মানবিক মর্যাদা লাভ করুক (ما يود الذين كفروا)। কিন্তু মহাজাগতিক ইকোসিস্টেম কোনো নির্দিষ্ট গোত্রের ব্যক্তিগত প্রোপার্টি নয় (والله يختص برحمته من يشاء)। সত্য ও আলোর বিতরণ সম্পূর্ণ উন্মুক্ত এবং তা নির্ভর করে যোগ্যতা ও সত্যনিষ্ঠার ওপর।",
       "lexicon_modern_notes": "الْمُشْرِكِينَ — পরম উৎসের সমান্তরালে কৃত্রিম সাব-সিস্টেম স্থাপনকারী; بِرَحْمَتِهِ — বিশেষায়িত ভারসাম্য রক্ষাকারী ফিডব্যাক লুপ; ذُو الْفَضْلِ الْعَظِيمِ — অফুরন্ত মহাজাগতিক শক্তির পরম উৎস।",
-      "modern_translation_en": "Those who blocked the live signals of truth among the entities granted access to the previous OS data (كَفَرُوا), as well as those who set up artificial sub-systems parallel to the Primal Source (الْمُشْرِكِينَ), never mentally or systematically desire that any high-grade data or new resource be downlinked (يُنَزَّلَ) unto your current user interface from your System Architect or Sustainer (Rabb); yet the Cosmic Source Code (Allah), by the laws of His dynamic ecosystem, singles out whom He wills for His specialized balance-maintaining feedback loop (بِرَحْمَتِهِ); and Allah is the Possessor of infinite cosmic bounty and ultra-high cosmic support (ذُو الْفَضْلِ الْعَظِيمِ).",
+      "modern_translation_en": "Transcendent grace breaking monopolistic jealousy: sectarian and pagan reactionary forces resent progressive illumination spreading outside their control; yet cosmic grace operates without tribal barriers, elevating whichever node aligns with truth.",
       "conventional_bn": "গ্রন্থধারীদের মধ্যে যারা অবিশ্বাসী তারা ও মুশরিকরা এটা চায় না যে, তোমাদের প্রতিপালকের পক্ষ হতে তোমাদের প্রতি কোন কল্যাণ অবতীর্ণ হোক অথচ আল্লাহ যাকে ইচ্ছে স্বীয় দয়ায় নির্দিষ্ট করে নেন এবং আল্লাহ মহা অনুগ্রহশীল।",
       "meta_en": "New Data Downlink Envy, Specialized Balancing Loop & Infinite Cosmic Energy",
       "metadata": {
@@ -23583,8 +23787,8 @@
         "core_meaning_en": "Neither those who disbelieve among the People of the Scripture nor the polytheists wish that any good should be revealed unto you from your Sustainer; yet Allah singles out for His grace whomsoever He pleases; and Allah is the Possessor of infinite bounty.",
         "meta_en": "New Data Downlink Envy, Specialized Balancing Loop & Infinite Cosmic Energy"
       },
-      "core_meaning_bn": "আহলে কিতাবদের মধ্য থেকে যারা সত্য অস্বীকার করেছে তারা এবং অংশীবাদী মুশরিকরা কখনোই পছন্দ করে না যে তোমাদের প্রতিপালকের পক্ষ থেকে তোমাদের ওপর কোনো কল্যাণ অবতীর্ণ হোক; অথচ আল্লাহ যাকে ইচ্ছা তাঁর বিশেষ রহমতের জন্য মনোনীত করেন; এবং আল্লাহ মহা অনুগ্রহের পরম অধিকারী।",
-      "core_meaning_en": "Neither those who disbelieve among the People of the Scripture nor the polytheists wish that any good should be revealed unto you from your Sustainer; yet Allah singles out for His grace whomsoever He pleases; and Allah is the Possessor of infinite bounty."
+      "core_meaning_bn": "আহলে কিতাব এবং মুশরিকদের মধ্যকার যারা সত্যপ্রত্যাখ্যানকারী, তারা কখনোই চায় না যে তোমাদের রবের পক্ষ থেকে তোমাদের ওপর কোনো কল্যাণ, আলোকবর্তিকা বা অগ্রগতি অবতীর্ণ হোক। অথচ আল্লাহ তাঁর প্রাকৃতিক রহমত ও অনুগ্রহের জন্য যাকে উপযুক্ত বিবেচনা করেন তাকেই নির্বাচিত করেন; এবং আল্লাহ পরম ও মহান অনুগ্রহের একমাত্র অধিপতি।",
+      "core_meaning_en": "Neither the disbelievers among the People of the Scripture nor the polytheists wish that any good should be sent down to you from your Sustainer. But Allah singles out for His grace whomever He wills, and Allah is the Possessor of Infinite Bounty."
     },
     {
       "surah": 2,
