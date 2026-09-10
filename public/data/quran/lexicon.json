@@ -41683,14 +41683,36 @@
     "first_letter": "ب",
     "total_occurrences": 5,
     "ayahs_count": 5,
-    "primary_meanings_bn": "নিরাশ হয়ে পড়লো, হতাশ হয়ে পড়বে, হতাশ হয়ে যাবে, অবশ্যই নিরাশ, হতাশ হয়ে পড়ে থাকবে",
+    "primary_meanings_bn": "লজিক্যাল ফ্রাস্ট্রেশন, অহংকার ও কোর রেজিস্ট্যান্স মডিউল (ইবলিস); অহংকারে সত্য অস্বীকার করে চরম নিরাশ ও হতাশ হয়ে পড়া",
     "grammar_types": [
       "বিশেষ্য (Noun)",
       "ক্রিয়া (Verb)",
       "দৃঢ়তাবোধক (Emphatic)"
     ],
-    "unique_words_count": 4,
+    "unique_words_count": 5,
     "derived_words": [
+      {
+        "text_uthmani": "إِبْلِيسَ",
+        "lemma": "إِبْلِيس",
+        "transliteration": "Iblīsa",
+        "pronunciation_bn": "ইবলীসা",
+        "meaning_bn": "ইবলিস (লজিক্যাল ফ্রাস্ট্রেশন, অহংকার ও কোর রেজিস্ট্যান্স মডিউল - Core Egoistic Lockdown)",
+        "count": 11,
+        "sampleAyahs": [
+          {
+            "surah": 2,
+            "ayah": 34
+          },
+          {
+            "surah": 7,
+            "ayah": 11
+          },
+          {
+            "surah": 18,
+            "ayah": 50
+          }
+        ]
+      },
       {
         "text_uthmani": "مُبْلِسُونَ",
         "lemma": "مُبْلِسُون",
@@ -119428,7 +119450,7 @@
     "first_letter": "ر",
     "total_occurrences": 57,
     "ayahs_count": 52,
-    "primary_meanings_bn": "আত্মা দিয়ে, বাতাসের, বায়ু, ও রূহ, দিয়ে আত্মা",
+    "primary_meanings_bn": "আল্লাহর পরম আদেশের বিশুদ্ধ ইনফরমেশন কোড বা চেতনার উৎস-তরঙ্গ (Divine Command Code / Core Lifeforce Information), ওহী ও প্রাণপ্রবাহ",
     "grammar_types": [
       "অব্যয় (Preposition)",
       "শব্দ",
@@ -119507,7 +119529,7 @@
         "lemma": "رُوح",
         "transliteration": "birūḥi",
         "pronunciation_bn": "বিরূহি",
-        "meaning_bn": "আত্মা দিয়ে",
+        "meaning_bn": "রূহ (আল্লাহর পরম আদেশের বিশুদ্ধ ইনফরমেশন কোড ও চেতনার ফ্রিকোয়েন্সি)",
         "count": 3,
         "sampleAyahs": [
           {
@@ -119529,7 +119551,7 @@
         "lemma": "رُوح",
         "transliteration": "l-rūḥu",
         "pronunciation_bn": "ল-রূহু",
-        "meaning_bn": "\"রুহ (আসে)",
+        "meaning_bn": "রূহ (আল্লাহর পরম আদেশের বিশুদ্ধ ইনফরমেশন কোড ও চেতনার ফ্রিকোয়েন্সি)",
         "count": 3,
         "sampleAyahs": [
           {
@@ -145965,7 +145987,7 @@
     "first_letter": "ش",
     "total_occurrences": 88,
     "ayahs_count": 78,
-    "primary_meanings_bn": "তাদের শয়তান বন্ধুদের, শয়তান, শয়তানরা, শয়তানের, শয়তানই",
+    "primary_meanings_bn": "ডিসট্যান্ট ভাইরাসবাহক ও ম্যালওয়্যার প্রটোকল (শয়তান); সত্য ও প্রাকৃতিক ভারসাম্য থেকে বিচ্যুত বিভ্রান্তিকর অবস্থা",
     "grammar_types": [
       "বিশেষ্য (Noun)",
       "শব্দ",
@@ -145978,7 +146000,7 @@
         "lemma": "شَيْطَٰن",
         "transliteration": "l-shayṭānu",
         "pronunciation_bn": "ল-শাইতানু",
-        "meaning_bn": "শয়তান",
+        "meaning_bn": "শয়তান (ডিসট্যান্ট ভাইরাসবাহক ও ম্যালওয়্যার প্রটোকল - Malicious State / Systemic Malware)",
         "count": 33,
         "sampleAyahs": [
           {
@@ -146000,7 +146022,7 @@
         "lemma": "شَيْطَٰن",
         "transliteration": "l-shayṭāni",
         "pronunciation_bn": "ল-শাইতানি",
-        "meaning_bn": "শয়তান",
+        "meaning_bn": "শয়তান (ডিসট্যান্ট ভাইরাসবাহক ও ম্যালওয়্যার প্রটোকল - Malicious State / Systemic Malware)",
         "count": 12,
         "sampleAyahs": [
           {
@@ -146022,7 +146044,7 @@
         "lemma": "شَيْطَٰن",
         "transliteration": "l-shayṭāna",
         "pronunciation_bn": "ল-শাইতানা",
-        "meaning_bn": "শয়তানের",
+        "meaning_bn": "শয়তান (ডিসট্যান্ট ভাইরাসবাহক ও ম্যালওয়্যার প্রটোকল - Malicious State / Systemic Malware)",
         "count": 8,
         "sampleAyahs": [
           {
@@ -146066,7 +146088,7 @@
         "lemma": "شَيْطَٰن",
         "transliteration": "l-shayṭāni",
         "pronunciation_bn": "ল-শাইতানি",
-        "meaning_bn": "শয়তানের",
+        "meaning_bn": "শয়তান (ডিসট্যান্ট ভাইরাসবাহক ও ম্যালওয়্যার প্রটোকল - Malicious State / Systemic Malware)",
         "count": 5,
         "sampleAyahs": [
           {
@@ -265340,7 +265362,7 @@
     "first_letter": "م",
     "total_occurrences": 206,
     "ayahs_count": 191,
-    "primary_meanings_bn": "মহাজাগতিক মৌলিক প্রাকৃতিক বলসমূহ ও কোয়ান্টাম চালিকাশক্তি, সার্বভৌম কসমিক শাসন কর্তৃত্ব, পরম নিয়ন্ত্রক ও কার্যকর এখতিয়ার",
+    "primary_meanings_bn": "মহাজাগতিক মৌলিক প্রাকৃতিক বলসমূহ ও কোয়ান্টাম চালিকাশক্তি, সিস্টেমিক মেকানিজম (মালাইকা); সার্বভৌমত্ব ও কার্যকর এখতিয়ার",
     "grammar_types": [
       "বিশেষ্য (Noun)",
       "অব্যয় (Preposition)",
@@ -265353,7 +265375,7 @@
         "lemma": "مَلَك",
         "transliteration": "l-malāikatu",
         "pronunciation_bn": "ল-মালািকাতু",
-        "meaning_bn": "প্রাকৃতিক বলসমূহ (মালাইকা)",
+        "meaning_bn": "প্রাকৃতিক চালিকাশক্তি ও এক্সিকিউটিভ বলসমূহ (মালাইকা - Cosmic Forces / Laws of Nature)",
         "count": 20,
         "sampleAyahs": [
           {
@@ -265419,7 +265441,7 @@
         "lemma": "مَلَك",
         "transliteration": "wal-malāikatu",
         "pronunciation_bn": "ওআল-মালািকাতু",
-        "meaning_bn": "এবং প্রাকৃতিক বলসমূহও",
+        "meaning_bn": "প্রাকৃতিক চালিকাশক্তি ও এক্সিকিউটিভ বলসমূহ (মালাইকা - Cosmic Forces / Laws of Nature)",
         "count": 10,
         "sampleAyahs": [
           {
@@ -265463,7 +265485,7 @@
         "lemma": "مَلَك",
         "transliteration": "lil'malāikati",
         "pronunciation_bn": "লিল'মালািকাতি",
-        "meaning_bn": "প্রাকৃতিক বলসমূহের প্রতি",
+        "meaning_bn": "প্রাকৃতিক চালিকাশক্তি ও এক্সিকিউটিভ বলসমূহ (মালাইকা - Cosmic Forces / Laws of Nature)",
         "count": 9,
         "sampleAyahs": [
           {
@@ -307448,7 +307470,7 @@
     "first_letter": "ي",
     "total_occurrences": 11,
     "ayahs_count": 10,
-    "primary_meanings_bn": "তোমরা সংকল্প করো, তোমরা তবে তায়াম্মুম কর, তবে তোমরা তায়াম্মুম করবে, সাগরের, নদীর",
+    "primary_meanings_bn": "দৃঢ় সংকল্প, লক্ষ্য নির্ধারণ ও সঠিক পথে প্রত্যাবর্তনের মানসিক প্রস্তুতি (তায়াম্মুম); নদী/সমুদ্র",
     "grammar_types": [
       "ক্রিয়া (Verb)",
       "ফলাফল পদ (Result)",
@@ -307483,7 +307505,7 @@
         "lemma": "تَيَمَّمُ",
         "transliteration": "fatayammamū",
         "pronunciation_bn": "ফাতাইামমামূ",
-        "meaning_bn": "তোমরা তবে তায়াম্মুম কর",
+        "meaning_bn": "পবিত্র ও দৃঢ় সংকল্প গ্রহণ করো (তায়াম্মুম - Determined Resolution)",
         "count": 2,
         "sampleAyahs": [
           {
@@ -307501,7 +307523,7 @@
         "lemma": "تَيَمَّمُ",
         "transliteration": "tayammamū",
         "pronunciation_bn": "তাইামমামূ",
-        "meaning_bn": "তোমরা সংকল্প করো",
+        "meaning_bn": "পবিত্র ও দৃঢ় সংকল্প গ্রহণ করো (তায়াম্মুম - Determined Resolution)",
         "count": 1,
         "sampleAyahs": [
           {
