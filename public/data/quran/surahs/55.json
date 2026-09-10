@@ -3528,7 +3528,8 @@
           "translation_bn": "চেনা যাবে",
           "root": "عرف",
           "lemma": "عَرَفَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Will be recognized"
         },
         {
           "id": 42123,
@@ -3538,7 +3539,8 @@
           "translation_bn": "অপরাধীদেরকে",
           "root": "جرم",
           "lemma": "مُجْرِم",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the criminals"
         },
         {
           "id": 42124,
@@ -3548,7 +3550,8 @@
           "translation_bn": "তাদের লক্ষণ দ্বারা",
           "root": "سوم",
           "lemma": "سِيمَٰ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "by their marks,"
         },
         {
           "id": 42125,
@@ -3558,7 +3561,8 @@
           "translation_bn": "পাকড়াও করা হবে অতঃপর",
           "root": "اخذ",
           "lemma": "أَخَذَ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and they will be seized"
         },
         {
           "id": 42126,
@@ -3568,7 +3572,8 @@
           "translation_bn": "সামনের চুল ধরে",
           "root": "نصي",
           "lemma": "نَّوَٰصِى",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "by the forelocks"
         },
         {
           "id": 42127,
@@ -3578,7 +3583,8 @@
           "translation_bn": "ও পা সমূহকে",
           "root": "قدم",
           "lemma": "قَدَم",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and the feet."
         },
         {
           "id": 42128,
@@ -3588,7 +3594,8 @@
           "translation_bn": "(৪১)",
           "root": "—",
           "lemma": "٤١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(41)"
         }
       ],
       "translation_en": "The criminals will be known by their marks, and they will be seized by the forelocks and the feet.",
@@ -3624,7 +3631,8 @@
           "translation_bn": "তখন কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 42953,
@@ -3634,7 +3642,8 @@
           "translation_bn": "অনুগ্রহ",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 42954,
@@ -3644,7 +3653,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 42955,
@@ -3654,7 +3664,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 42956,
@@ -3664,7 +3675,8 @@
           "translation_bn": "(৪২)",
           "root": "—",
           "lemma": "٤٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(42)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny?",
@@ -3700,7 +3712,8 @@
           "translation_bn": "(বলা হবে) এই সেই",
           "root": "—",
           "lemma": "هَٰذَا",
-          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)"
+          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)",
+          "translation_en": "\"This is"
         },
         {
           "id": 43642,
@@ -3710,7 +3723,8 @@
           "translation_bn": "জাহান্নাম",
           "root": "—",
           "lemma": "جَهَنَّم",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Hell"
         },
         {
           "id": 43643,
@@ -3720,7 +3734,8 @@
           "translation_bn": "যা",
           "root": "—",
           "lemma": "ٱلَّذِى",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "which"
         },
         {
           "id": 43644,
@@ -3730,7 +3745,8 @@
           "translation_bn": "মিথ্যা মনে করত",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "used to deny"
         },
         {
           "id": 43645,
@@ -3740,7 +3756,8 @@
           "translation_bn": "যাকে",
           "root": "—",
           "lemma": "بِهَا",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "[of it]"
         },
         {
           "id": 43646,
@@ -3750,7 +3767,8 @@
           "translation_bn": "অপরাধীরা",
           "root": "جرم",
           "lemma": "مُجْرِم",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the criminals.\""
         },
         {
           "id": 43647,
@@ -3760,7 +3778,8 @@
           "translation_bn": "(৪৩)",
           "root": "—",
           "lemma": "٤٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(43)"
         }
       ],
       "translation_en": "This is Hell, which the criminals deny.",
@@ -3796,7 +3815,8 @@
           "translation_bn": "তারা ছুটোছুটি করবে",
           "root": "طوف",
           "lemma": "طَافَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "They will go around"
         },
         {
           "id": 44391,
@@ -3806,7 +3826,8 @@
           "translation_bn": "তার মাঝে",
           "root": "بين",
           "lemma": "بَيْن",
-          "grammar_bn": "স্থানবাচক (Location)"
+          "grammar_bn": "স্থানবাচক (Location)",
+          "translation_en": "between it"
         },
         {
           "id": 44392,
@@ -3816,7 +3837,8 @@
           "translation_bn": "ও মাঝে",
           "root": "بين",
           "lemma": "بَيْن",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and between"
         },
         {
           "id": 44393,
@@ -3826,7 +3848,8 @@
           "translation_bn": "গরম পানির",
           "root": "حمم",
           "lemma": "حَمِيم",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "scalding water,"
         },
         {
           "id": 44394,
@@ -3836,7 +3859,8 @@
           "translation_bn": "ফুটন্ত",
           "root": "اني",
           "lemma": "ءَان",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "boiling intensely."
         },
         {
           "id": 44395,
@@ -3846,7 +3870,8 @@
           "translation_bn": "(৪৪)",
           "root": "—",
           "lemma": "٤٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(44)"
         }
       ],
       "translation_en": "They will go around between it and scalding water, heated [to the utmost degree].",
@@ -3881,7 +3906,8 @@
           "translation_bn": "তখন কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 45151,
@@ -3891,7 +3917,8 @@
           "translation_bn": "অনুগ্রহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 45152,
@@ -3901,7 +3928,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 45153,
@@ -3911,7 +3939,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 45154,
@@ -3921,7 +3950,8 @@
           "translation_bn": "(৪৫)",
           "root": "—",
           "lemma": "٤٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(45)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny?",
@@ -3957,7 +3987,8 @@
           "translation_bn": "এবং তার জন্যে যে",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And for him who"
         },
         {
           "id": 45872,
@@ -3967,7 +3998,8 @@
           "translation_bn": "ভয় করে",
           "root": "خوف",
           "lemma": "خَافَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "fears"
         },
         {
           "id": 45873,
@@ -3977,7 +4009,8 @@
           "translation_bn": "দাঁড়াতে",
           "root": "قوم",
           "lemma": "مَقَام",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the standing before"
         },
         {
           "id": 45874,
@@ -3987,7 +4020,8 @@
           "translation_bn": "তার রবের (সামনে)",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "his Lord [are]"
         },
         {
           "id": 45875,
@@ -3997,7 +4031,8 @@
           "translation_bn": "দুটো বাগান (রয়েছে)",
           "root": "جنن",
           "lemma": "جَنَّة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "two gardens —"
         },
         {
           "id": 45876,
@@ -4007,7 +4042,8 @@
           "translation_bn": "(৪৬)",
           "root": "—",
           "lemma": "٤٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(46)"
         }
       ],
       "translation_en": "But for he who has feared the position of his Lord are two gardens -",
@@ -4042,7 +4078,8 @@
           "translation_bn": "সুতরাং কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 46667,
@@ -4052,7 +4089,8 @@
           "translation_bn": "অনুগ্রহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 46668,
@@ -4062,7 +4100,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 46669,
@@ -4072,7 +4111,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 46670,
@@ -4082,7 +4122,8 @@
           "translation_bn": "(৪৭)",
           "root": "—",
           "lemma": "٤٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(47)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny? -",
@@ -4118,7 +4159,8 @@
           "translation_bn": "(উভয়ে) বিশিষ্ট",
           "root": "—",
           "lemma": "ذُو",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Both having"
         },
         {
           "id": 47270,
@@ -4128,7 +4170,8 @@
           "translation_bn": "ঘন শাখা পল্লব",
           "root": "فنن",
           "lemma": "أَفْنَان",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "spreading branches [and delights]."
         },
         {
           "id": 47271,
@@ -4138,7 +4181,8 @@
           "translation_bn": "(৪৮)",
           "root": "—",
           "lemma": "٤٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(48)"
         }
       ],
       "translation_en": "Having [spreading] branches.",
@@ -4174,7 +4218,8 @@
           "translation_bn": "সুতরাং কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 47881,
@@ -4184,7 +4229,8 @@
           "translation_bn": "অনুগ্রহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 47882,
@@ -4194,7 +4240,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 47883,
@@ -4204,7 +4251,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 47884,
@@ -4214,7 +4262,8 @@
           "translation_bn": "(৪৯)",
           "root": "—",
           "lemma": "٤٩",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(49)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny?",
@@ -4250,7 +4299,8 @@
           "translation_bn": "উভয়ের মধ্যে থাকবে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "In them both are"
         },
         {
           "id": 48666,
@@ -4260,7 +4310,8 @@
           "translation_bn": "দুটো ঝরনা",
           "root": "عين",
           "lemma": "عَيْن",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "two springs,"
         },
         {
           "id": 48667,
@@ -4270,7 +4321,8 @@
           "translation_bn": "প্রবহমান (উভয়ে)",
           "root": "جري",
           "lemma": "جَرَيْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "flowing."
         },
         {
           "id": 48668,
@@ -4280,7 +4332,8 @@
           "translation_bn": "(৫০)",
           "root": "—",
           "lemma": "٥٠",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(50)"
         }
       ],
       "translation_en": "In both of them are two springs, flowing.",
@@ -4315,7 +4368,8 @@
           "translation_bn": "সুতরাং কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 49320,
@@ -4325,7 +4379,8 @@
           "translation_bn": "অনুগ্রহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 49321,
@@ -4335,7 +4390,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 49322,
@@ -4345,7 +4401,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 49323,
@@ -4355,7 +4412,8 @@
           "translation_bn": "(৫১)",
           "root": "—",
           "lemma": "٥١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(51)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny?",
@@ -4391,7 +4449,8 @@
           "translation_bn": "উভয়ের মধ্যে রয়েছে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "In them both are"
         },
         {
           "id": 49885,
@@ -4401,7 +4460,8 @@
           "translation_bn": "ধরনের",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of"
         },
         {
           "id": 49886,
@@ -4411,7 +4471,8 @@
           "translation_bn": "প্রত্যেক",
           "root": "كلل",
           "lemma": "كُلّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "every"
         },
         {
           "id": 49887,
@@ -4421,7 +4482,8 @@
           "translation_bn": "ফল",
           "root": "فكه",
           "lemma": "فَٰكِهَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "fruit"
         },
         {
           "id": 49888,
@@ -4431,7 +4493,8 @@
           "translation_bn": "দুই রকম",
           "root": "زوج",
           "lemma": "زَوْج",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "two kinds."
         },
         {
           "id": 49889,
@@ -4441,7 +4504,8 @@
           "translation_bn": "(৫২)",
           "root": "—",
           "lemma": "٥٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(52)"
         }
       ],
       "translation_en": "In both of them are of every fruit, two kinds.",
@@ -4477,7 +4541,8 @@
           "translation_bn": "সুতরাং কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 50594,
@@ -4487,7 +4552,8 @@
           "translation_bn": "অনুগ্রহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 50595,
@@ -4497,7 +4563,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 50596,
@@ -4507,7 +4574,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 50597,
@@ -4517,7 +4585,8 @@
           "translation_bn": "(৫৩)",
           "root": "—",
           "lemma": "٥٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(53)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny?",
@@ -4553,7 +4622,8 @@
           "translation_bn": "হেলান দিয়ে বসবে",
           "root": "وكا",
           "lemma": "مُتَّكِـ#ِين",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Reclining"
         },
         {
           "id": 51154,
@@ -4563,7 +4633,8 @@
           "translation_bn": "উপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "on"
         },
         {
           "id": 51155,
@@ -4573,7 +4644,8 @@
           "translation_bn": "বিছানা সমূহের",
           "root": "فرش",
           "lemma": "فِرَٰش",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "couches"
         },
         {
           "id": 51156,
@@ -4583,7 +4655,8 @@
           "translation_bn": "তার আস্তরণ (হবে)",
           "root": "بطن",
           "lemma": "بِطَانَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "whose linings are"
         },
         {
           "id": 51157,
@@ -4593,7 +4666,8 @@
           "translation_bn": "তৈরি",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of"
         },
         {
           "id": 51158,
@@ -4603,7 +4677,8 @@
           "translation_bn": "মোটা রেশমের",
           "root": "—",
           "lemma": "إِسْتَبْرَق",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "rich brocade,"
         },
         {
           "id": 51160,
@@ -4613,7 +4688,8 @@
           "translation_bn": "এবং ফল সমূহ",
           "root": "جني",
           "lemma": "جَنَى",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and the fruit of"
         },
         {
           "id": 51161,
@@ -4623,7 +4699,8 @@
           "translation_bn": "দুই বাগানের",
           "root": "جنن",
           "lemma": "جَنَّة",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "both gardens"
         },
         {
           "id": 51162,
@@ -4633,7 +4710,8 @@
           "translation_bn": "নিকটে (ঝুঁকে পড়বে)",
           "root": "دنو",
           "lemma": "دَان",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "[is] near [hanging low]."
         },
         {
           "id": 51163,
@@ -4643,7 +4721,8 @@
           "translation_bn": "(৫৪)",
           "root": "—",
           "lemma": "٥٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(54)"
         }
       ],
       "translation_en": "[They are] reclining on beds whose linings are of silk brocade, and the fruit of the two gardens is hanging low.",
@@ -4679,7 +4758,8 @@
           "translation_bn": "সুতরাং কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 51791,
@@ -4689,7 +4769,8 @@
           "translation_bn": "অনুগ্রহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 51792,
@@ -4699,7 +4780,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 51793,
@@ -4709,7 +4791,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 51794,
@@ -4719,7 +4802,8 @@
           "translation_bn": "(৫৫)",
           "root": "—",
           "lemma": "٥٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(55)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny?",
@@ -4755,7 +4839,8 @@
           "translation_bn": "তাদের মধ্যে (থাকবে)",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "In them are"
         },
         {
           "id": 52189,
@@ -4765,7 +4850,8 @@
           "translation_bn": "লজ্জাবনত",
           "root": "قصر",
           "lemma": "قَٰصِرَٰت",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "maidens restraining"
         },
         {
           "id": 52190,
@@ -4775,7 +4861,8 @@
           "translation_bn": "দৃষ্টির (রমণী)",
           "root": "طرف",
           "lemma": "طَرْف",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "their glances,"
         },
         {
           "id": 52191,
@@ -4785,7 +4872,8 @@
           "translation_bn": "নি",
           "root": "—",
           "lemma": "لَم\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "not"
         },
         {
           "id": 52192,
@@ -4795,7 +4883,8 @@
           "translation_bn": "তাদেরকে স্পর্শ করেছে",
           "root": "طمث",
           "lemma": "يَطْمِثْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "has touched them"
         },
         {
           "id": 52193,
@@ -4805,7 +4894,8 @@
           "translation_bn": "কোনো মানুষ",
           "root": "انس",
           "lemma": "إِنس",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "any man"
         },
         {
           "id": 52194,
@@ -4815,7 +4905,8 @@
           "translation_bn": "তাদের পূর্বে",
           "root": "قبل",
           "lemma": "قَبْل",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "before them"
         },
         {
           "id": 52195,
@@ -4825,7 +4916,8 @@
           "translation_bn": "আর না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and nor"
         },
         {
           "id": 52196,
@@ -4835,7 +4927,8 @@
           "translation_bn": "কোনো জিন",
           "root": "جنن",
           "lemma": "جَا^نّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "any jinn —"
         },
         {
           "id": 52197,
@@ -4845,7 +4938,8 @@
           "translation_bn": "(৫৬)",
           "root": "—",
           "lemma": "٥٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(56)"
         }
       ],
       "translation_en": "In them are women limiting [their] glances, untouched before them by man or jinni -",
@@ -4881,7 +4975,8 @@
           "translation_bn": "অতএব কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 52807,
@@ -4891,7 +4986,8 @@
           "translation_bn": "অনুগ্রহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 52808,
@@ -4901,7 +4997,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 52809,
@@ -4911,7 +5008,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 52810,
@@ -4921,7 +5019,8 @@
           "translation_bn": "(৫৭)",
           "root": "—",
           "lemma": "٥٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(57)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny? -",
@@ -4957,7 +5056,8 @@
           "translation_bn": "তারা যেন",
           "root": "—",
           "lemma": "كَأَنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "As if they were"
         },
         {
           "id": 53398,
@@ -4967,7 +5067,8 @@
           "translation_bn": "হীরা",
           "root": "—",
           "lemma": "يَاقُوت",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "rubies"
         },
         {
           "id": 53399,
@@ -4977,7 +5078,8 @@
           "translation_bn": "ও মুক্তার (মত সুন্দরী)",
           "root": "مرج",
           "lemma": "مَرْجَان",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and coral."
         },
         {
           "id": 53400,
@@ -4987,7 +5089,8 @@
           "translation_bn": "(৫৮)",
           "root": "—",
           "lemma": "٥٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(58)"
         }
       ],
       "translation_en": "As if they were rubies and coral.",
@@ -5023,7 +5126,8 @@
           "translation_bn": "অতএব কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 53853,
@@ -5033,7 +5137,8 @@
           "translation_bn": "নিয়ামত সমূহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 53854,
@@ -5043,7 +5148,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 53855,
@@ -5053,7 +5159,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 53856,
@@ -5063,7 +5170,8 @@
           "translation_bn": "(৫৯)",
           "root": "—",
           "lemma": "٥٩",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(59)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny?",
@@ -5099,7 +5207,8 @@
           "translation_bn": "কি (হতে পারে)",
           "root": "—",
           "lemma": "هَل\r",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "Is"
         },
         {
           "id": 54425,
@@ -5109,7 +5218,8 @@
           "translation_bn": "পুরস্কার",
           "root": "جزي",
           "lemma": "جَزَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the reward of"
         },
         {
           "id": 54426,
@@ -5119,7 +5229,8 @@
           "translation_bn": "উত্তম (কাজের)",
           "root": "حسن",
           "lemma": "إِحْسَٰن",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "good"
         },
         {
           "id": 54427,
@@ -5129,7 +5240,8 @@
           "translation_bn": "ব্যতীত",
           "root": "—",
           "lemma": "إِلَّا\r",
-          "grammar_bn": "সীমাবদ্ধতা (Restriction)"
+          "grammar_bn": "সীমাবদ্ধতা (Restriction)",
+          "translation_en": "except"
         },
         {
           "id": 54428,
@@ -5139,7 +5251,8 @@
           "translation_bn": "উত্তম",
           "root": "حسن",
           "lemma": "إِحْسَٰن",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "good?"
         },
         {
           "id": 54429,
@@ -5149,7 +5262,8 @@
           "translation_bn": "(৬০)",
           "root": "—",
           "lemma": "٦٠",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(60)"
         }
       ],
       "translation_en": "Is the reward for good [anything] but good?",
@@ -5185,7 +5299,8 @@
           "translation_bn": "সুতরাং কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 55098,
@@ -5195,7 +5310,8 @@
           "translation_bn": "অনুগ্রহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 55099,
@@ -5205,7 +5321,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 55100,
@@ -5215,7 +5332,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 55101,
@@ -5225,7 +5343,8 @@
           "translation_bn": "(৬১)",
           "root": "—",
           "lemma": "٦١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(61)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny?",
@@ -5261,7 +5380,8 @@
           "translation_bn": "এবং",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And besides"
         },
         {
           "id": 55720,
@@ -5271,7 +5391,8 @@
           "translation_bn": "সে দুটো ছাড়াও",
           "root": "دون",
           "lemma": "دُون",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "both of them [are]"
         },
         {
           "id": 55721,
@@ -5281,7 +5402,8 @@
           "translation_bn": "দুটো বাগান (থাকবে)",
           "root": "جنن",
           "lemma": "جَنَّة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "two [other] gardens —"
         },
         {
           "id": 55722,
@@ -5291,7 +5413,8 @@
           "translation_bn": "(৬২)",
           "root": "—",
           "lemma": "٦٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(62)"
         }
       ],
       "translation_en": "And below them both [in excellence] are two [other] gardens -",
@@ -5327,7 +5450,8 @@
           "translation_bn": "অতএব কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 56168,
@@ -5337,7 +5461,8 @@
           "translation_bn": "অনুগ্রহ সমূহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 56169,
@@ -5347,7 +5472,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 56170,
@@ -5357,7 +5483,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 56171,
@@ -5367,7 +5494,8 @@
           "translation_bn": "(৬৩)",
           "root": "—",
           "lemma": "٦٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(63)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny? -",
@@ -5403,7 +5531,8 @@
           "translation_bn": "(এ দুই) ঘন সবুজ বাগান",
           "root": "دهم",
           "lemma": "مُدْهَا^مَّتَان",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Dark green in color."
         },
         {
           "id": 56582,
@@ -5413,7 +5542,8 @@
           "translation_bn": "(৬৪)",
           "root": "—",
           "lemma": "٦٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(64)"
         }
       ],
       "translation_en": "Dark green [in color].",
@@ -5449,7 +5579,8 @@
           "translation_bn": "অতএব কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 57227,
@@ -5459,7 +5590,8 @@
           "translation_bn": "অনুগ্রহ সমূহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 57228,
@@ -5469,7 +5601,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 57229,
@@ -5479,7 +5612,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 57230,
@@ -5489,7 +5623,8 @@
           "translation_bn": "(৬৫)",
           "root": "—",
           "lemma": "٦٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(65)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny?",
@@ -5525,7 +5660,8 @@
           "translation_bn": "উভয়ের মধ্যে রয়েছে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "In both of them are"
         },
         {
           "id": 57767,
@@ -5535,7 +5671,8 @@
           "translation_bn": "দুটো ঝরনা",
           "root": "عين",
           "lemma": "عَيْن",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "two springs,"
         },
         {
           "id": 57768,
@@ -5545,7 +5682,8 @@
           "translation_bn": "উচ্ছলিত উভয়েই",
           "root": "نضخ",
           "lemma": "نَضَّاخَتَان",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "gushing forth."
         },
         {
           "id": 57769,
@@ -5555,7 +5693,8 @@
           "translation_bn": "(৬৬)",
           "root": "—",
           "lemma": "٦٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(66)"
         }
       ],
       "translation_en": "In both of them are two springs, spouting.",
@@ -5591,7 +5730,8 @@
           "translation_bn": "অতএব কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 58088,
@@ -5601,7 +5741,8 @@
           "translation_bn": "অনুগ্রহ সমূহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 58089,
@@ -5611,7 +5752,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 58090,
@@ -5621,7 +5763,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 58091,
@@ -5631,7 +5774,8 @@
           "translation_bn": "(৬৭)",
           "root": "—",
           "lemma": "٦٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(67)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny?",
@@ -5667,7 +5811,8 @@
           "translation_bn": "তাদের উভয়ের মধ্যে রয়েছে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "In both of them are"
         },
         {
           "id": 58643,
@@ -5677,7 +5822,8 @@
           "translation_bn": "ফলমূল",
           "root": "فكه",
           "lemma": "فَٰكِهَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "fruit"
         },
         {
           "id": 58644,
@@ -5687,7 +5833,8 @@
           "translation_bn": "ও খেজুর",
           "root": "نخل",
           "lemma": "نَخْل",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and date-palms"
         },
         {
           "id": 58645,
@@ -5697,7 +5844,8 @@
           "translation_bn": "ও ডালিম",
           "root": "رمن",
           "lemma": "رُّمَّان",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and pomegranates."
         },
         {
           "id": 58646,
@@ -5707,7 +5855,8 @@
           "translation_bn": "(৬৮)",
           "root": "—",
           "lemma": "٦٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(68)"
         }
       ],
       "translation_en": "In both of them are fruit and palm trees and pomegranates.",
@@ -5743,7 +5892,8 @@
           "translation_bn": "অতএব কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 59040,
@@ -5753,7 +5903,8 @@
           "translation_bn": "অনুগ্রহ সমূহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 59041,
@@ -5763,7 +5914,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 59042,
@@ -5773,7 +5925,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 59043,
@@ -5783,7 +5936,8 @@
           "translation_bn": "(৬৯)",
           "root": "—",
           "lemma": "٦٩",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(69)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny?",
@@ -5819,7 +5973,8 @@
           "translation_bn": "তাদের মধ্যে (থাকবে)",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "In them are"
         },
         {
           "id": 59466,
@@ -5829,7 +5984,8 @@
           "translation_bn": "সচ্চরিত্রা (স্ত্রীরা)",
           "root": "خير",
           "lemma": "خَيْرَٰت",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "good [and virtuous],"
         },
         {
           "id": 59467,
@@ -5839,7 +5995,8 @@
           "translation_bn": "সুদর্শনা",
           "root": "حسن",
           "lemma": "حَسَن",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "beautiful companions —"
         },
         {
           "id": 59468,
@@ -5849,7 +6006,8 @@
           "translation_bn": "(৭০)",
           "root": "—",
           "lemma": "٧٠",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(70)"
         }
       ],
       "translation_en": "In them are good and beautiful women -",
@@ -5885,7 +6043,8 @@
           "translation_bn": "অতএব কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 60059,
@@ -5895,7 +6054,8 @@
           "translation_bn": "অনুগ্রহ সমূহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 60060,
@@ -5905,7 +6065,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 60061,
@@ -5915,7 +6076,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 60062,
@@ -5925,7 +6087,8 @@
           "translation_bn": "(৭১)",
           "root": "—",
           "lemma": "٧١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(71)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny? -",
@@ -5961,7 +6124,8 @@
           "translation_bn": "হুর সমূহ (থাকবে)",
           "root": "حور",
           "lemma": "حُور",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Fair companions"
         },
         {
           "id": 60463,
@@ -5971,7 +6135,8 @@
           "translation_bn": "সুরক্ষিতা",
           "root": "قصر",
           "lemma": "مَّقْصُورَٰت",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "reserved"
         },
         {
           "id": 60464,
@@ -5981,7 +6146,8 @@
           "translation_bn": "মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in"
         },
         {
           "id": 60465,
@@ -5991,7 +6157,8 @@
           "translation_bn": "তাঁবু সমূহের",
           "root": "خيم",
           "lemma": "خِيَام",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "pavilions —"
         },
         {
           "id": 60466,
@@ -6001,7 +6168,8 @@
           "translation_bn": "(৭২)",
           "root": "—",
           "lemma": "٧٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(72)"
         }
       ],
       "translation_en": "Fair ones reserved in pavilions -",
@@ -6037,7 +6205,8 @@
           "translation_bn": "অতএব কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 61063,
@@ -6047,7 +6216,8 @@
           "translation_bn": "অনুগ্রহ সমূহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 61064,
@@ -6057,7 +6227,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 61065,
@@ -6067,7 +6238,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 61066,
@@ -6077,7 +6249,8 @@
           "translation_bn": "(৭৩)",
           "root": "—",
           "lemma": "٧٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(73)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny? -",
@@ -6113,7 +6286,8 @@
           "translation_bn": "নি",
           "root": "—",
           "lemma": "لَم\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "Not"
         },
         {
           "id": 61473,
@@ -6123,7 +6297,8 @@
           "translation_bn": "তাদের স্পর্শ করেছে",
           "root": "طمث",
           "lemma": "يَطْمِثْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "has touched them"
         },
         {
           "id": 61474,
@@ -6133,7 +6308,8 @@
           "translation_bn": "কোন মানুষ",
           "root": "انس",
           "lemma": "إِنس",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "any man"
         },
         {
           "id": 61475,
@@ -6143,7 +6319,8 @@
           "translation_bn": "তাদের পূর্বে",
           "root": "قبل",
           "lemma": "قَبْل",
-          "grammar_bn": "কালবাচক (Time)"
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "before them"
         },
         {
           "id": 61476,
@@ -6153,7 +6330,8 @@
           "translation_bn": "আর না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and nor"
         },
         {
           "id": 61477,
@@ -6163,7 +6341,8 @@
           "translation_bn": "কোন জিন",
           "root": "جنن",
           "lemma": "جَا^نّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "any jinn."
         },
         {
           "id": 61478,
@@ -6173,7 +6352,8 @@
           "translation_bn": "(৭৪)",
           "root": "—",
           "lemma": "٧٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(74)"
         }
       ],
       "translation_en": "Untouched before them by man or jinni -",
@@ -6208,7 +6388,8 @@
           "translation_bn": "অতএব কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 61985,
@@ -6218,7 +6399,8 @@
           "translation_bn": "অনুগ্রহ সমূহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 61986,
@@ -6228,7 +6410,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 61987,
@@ -6238,7 +6421,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 61988,
@@ -6248,7 +6432,8 @@
           "translation_bn": "(৭৫)",
           "root": "—",
           "lemma": "٧٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(75)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny? -",
@@ -6284,7 +6469,8 @@
           "translation_bn": "(জান্নাতীরা) হেলান দিয়ে বসবে",
           "root": "وكا",
           "lemma": "مُتَّكِـ#ِين",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Reclining"
         },
         {
           "id": 62451,
@@ -6294,7 +6480,8 @@
           "translation_bn": "উপর",
           "root": "—",
           "lemma": "عَلَىٰ\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "on"
         },
         {
           "id": 62452,
@@ -6304,7 +6491,8 @@
           "translation_bn": "গালিচার",
           "root": "رفرف",
           "lemma": "رَفْرَف",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "cushions"
         },
         {
           "id": 62453,
@@ -6314,7 +6502,8 @@
           "translation_bn": "সবুজ",
           "root": "خضر",
           "lemma": "خُضْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "green"
         },
         {
           "id": 62454,
@@ -6324,7 +6513,8 @@
           "translation_bn": "ও অমূল্য চাদরের (উপর)",
           "root": "عبقر",
           "lemma": "عَبْقَرِىّ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and rich carpets"
         },
         {
           "id": 62455,
@@ -6334,7 +6524,8 @@
           "translation_bn": "সুন্দর",
           "root": "حسن",
           "lemma": "حَسَن",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "beautiful."
         },
         {
           "id": 62456,
@@ -6344,7 +6535,8 @@
           "translation_bn": "(৭৬)",
           "root": "—",
           "lemma": "٧٦",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(76)"
         }
       ],
       "translation_en": "Reclining on green cushions and beautiful fine carpets.",
@@ -6379,7 +6571,8 @@
           "translation_bn": "অতএব কোন কোন",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "So which"
         },
         {
           "id": 62939,
@@ -6389,7 +6582,8 @@
           "translation_bn": "অনুগ্রহ সমূহকে",
           "root": "الو",
           "lemma": "ءَالَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of the favors of"
         },
         {
           "id": 62940,
@@ -6399,7 +6593,8 @@
           "translation_bn": "তোমাদের উভয়ের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord"
         },
         {
           "id": 62941,
@@ -6409,7 +6604,8 @@
           "translation_bn": "উভয়ে অস্বীকার করবে",
           "root": "كذب",
           "lemma": "كَذَّبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "will you both deny?"
         },
         {
           "id": 62942,
@@ -6419,7 +6615,8 @@
           "translation_bn": "(৭৭)",
           "root": "—",
           "lemma": "٧٧",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(77)"
         }
       ],
       "translation_en": "So which of the favors of your Lord would you deny?",
@@ -6455,7 +6652,8 @@
           "translation_bn": "বড়ই মহান",
           "root": "برك",
           "lemma": "تَبَارَكَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Blessed is"
         },
         {
           "id": 63261,
@@ -6465,7 +6663,8 @@
           "translation_bn": "নাম",
           "root": "سمو",
           "lemma": "ٱسْم",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the name of"
         },
         {
           "id": 63262,
@@ -6475,7 +6674,8 @@
           "translation_bn": "তোমাদের রবের",
           "root": "ربب",
           "lemma": "رَبّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord,"
         },
         {
           "id": 63263,
@@ -6485,7 +6685,8 @@
           "translation_bn": "সম্পন্ন",
           "root": "—",
           "lemma": "ذُو",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Owner of"
         },
         {
           "id": 63264,
@@ -6495,7 +6696,8 @@
           "translation_bn": "মহিম",
           "root": "جلل",
           "lemma": "جَلَٰل",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "Majesty"
         },
         {
           "id": 63265,
@@ -6505,7 +6707,8 @@
           "translation_bn": "ও মর্যাদা",
           "root": "كرم",
           "lemma": "إِكْرَام",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and Honor."
         },
         {
           "id": 63266,
@@ -6515,7 +6718,8 @@
           "translation_bn": "(৭৮)",
           "root": "—",
           "lemma": "٧٨",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(78)"
         }
       ],
       "translation_en": "Blessed is the name of your Lord, Owner of Majesty and Honor.",
