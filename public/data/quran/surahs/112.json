@@ -12,10 +12,11 @@
           "position": 1,
           "text_uthmani": "قُلْ",
           "transliteration": "qul",
-          "translation_bn": "বলো",
+          "translation_bn": "বলুন,",
           "root": "قول",
           "lemma": "قَالَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Say,"
         },
         {
           "id": 7,
@@ -25,27 +26,30 @@
           "translation_bn": "\"তিনি",
           "root": "—",
           "lemma": "هُوَ",
-          "grammar_bn": "সর্বনাম (Pronoun)"
+          "grammar_bn": "সর্বনাম (Pronoun)",
+          "translation_en": "\"He is"
         },
         {
           "id": 8,
           "position": 3,
           "text_uthmani": "ٱللَّهُ",
           "transliteration": "l-lahu",
-          "translation_bn": "আল্লাহ",
+          "translation_bn": "আল্লাহ,",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah,"
         },
         {
           "id": 9,
           "position": 4,
           "text_uthmani": "أَحَدٌ",
           "transliteration": "aḥadun",
-          "translation_bn": "এক-অদ্বিতীয়",
+          "translation_bn": "একক ও অদ্বিতীয়,",
           "root": "احد",
           "lemma": "أَحَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "[who is] One,"
         },
         {
           "id": 10,
@@ -55,7 +59,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "Say, \"He is Allah, [who is] One,",
@@ -88,20 +93,22 @@
           "position": 1,
           "text_uthmani": "ٱللَّهُ",
           "transliteration": "al-lahu",
-          "translation_bn": "আল্লাহ",
+          "translation_bn": "আল্লাহ,",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah,"
         },
         {
           "id": 917,
           "position": 2,
           "text_uthmani": "ٱلصَّمَدُ",
           "transliteration": "l-ṣamadu",
-          "translation_bn": "অমুখাপেক্ষী",
+          "translation_bn": "কারো মুখাপেক্ষী নন (অমুখাপেক্ষী)।",
           "root": "صمد",
           "lemma": "صَّمَد",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "the Eternal Refuge [as-Samad]."
         },
         {
           "id": 918,
@@ -111,7 +118,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "Allah, the Eternal Refuge.",
@@ -143,40 +151,44 @@
           "position": 1,
           "text_uthmani": "لَمْ",
           "transliteration": "lam",
-          "translation_bn": "নি",
+          "translation_bn": "তিনি না",
           "root": "—",
           "lemma": "لَم\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "He neither"
         },
         {
           "id": 2747,
           "position": 2,
           "text_uthmani": "يَلِدْ",
           "transliteration": "yalid",
-          "translation_bn": "তিনি (কাউকে) জন্ম দেন",
+          "translation_bn": "কাউকে জন্ম দিয়েছেন",
           "root": "ولد",
           "lemma": "وَلَدَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "begets"
         },
         {
           "id": 2748,
           "position": 3,
           "text_uthmani": "وَلَمْ",
           "transliteration": "walam",
-          "translation_bn": "এবং নি",
+          "translation_bn": "আর না",
           "root": "—",
           "lemma": "لَم\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "nor"
         },
         {
           "id": 2749,
           "position": 4,
           "text_uthmani": "يُولَدْ",
           "transliteration": "yūlad",
-          "translation_bn": "তাঁকে জন্ম দেয়া হয়",
+          "translation_bn": "তিনি কারো থেকে জন্ম নিয়েছেন,",
           "root": "ولد",
           "lemma": "وَلَدَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "is begotten,"
         },
         {
           "id": 2750,
@@ -186,7 +198,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "He neither begets nor is born,",
@@ -219,20 +232,22 @@
           "position": 1,
           "text_uthmani": "وَلَمْ",
           "transliteration": "walam",
-          "translation_bn": "এবং নাই",
+          "translation_bn": "এবং",
           "root": "—",
           "lemma": "لَم\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And not"
         },
         {
           "id": 4137,
           "position": 2,
           "text_uthmani": "يَكُن",
           "transliteration": "yakun",
-          "translation_bn": "(হয়)",
+          "translation_bn": "নেই",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "is"
         },
         {
           "id": 4138,
@@ -242,27 +257,30 @@
           "translation_bn": "তাঁর",
           "root": "—",
           "lemma": "لَّهُۥ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "unto Him"
         },
         {
           "id": 4139,
           "position": 4,
           "text_uthmani": "كُفُوًا",
           "transliteration": "kufuwan",
-          "translation_bn": "সমতুল্য/ সমান",
+          "translation_bn": "সমতুল্য",
           "root": "كفا",
           "lemma": "كُفُو",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "equal"
         },
         {
           "id": 4140,
           "position": 5,
           "text_uthmani": "أَحَدٌۢ",
           "transliteration": "aḥadun",
-          "translation_bn": "কেউই\"",
+          "translation_bn": "কেউই।\"",
           "root": "احد",
           "lemma": "أَحَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "anyone.\""
         },
         {
           "id": 4141,
@@ -272,7 +290,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "Nor is there to Him any equivalent.\"",
