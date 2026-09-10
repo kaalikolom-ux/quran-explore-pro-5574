@@ -2554,7 +2554,8 @@
           "translation_bn": "তোমাদের নির্দেশ দিচ্ছেন",
           "root": "وصي",
           "lemma": "أَوْصَٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "ordains / enjoins upon you"
         },
         {
           "id": 12106,
@@ -2564,17 +2565,19 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 12107,
           "position": 3,
           "text_uthmani": "فِىٓ",
           "transliteration": "fī",
-          "translation_bn": "সম্বন্ধে",
+          "translation_bn": "বিষয়ে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "concerning"
         },
         {
           "id": 12108,
@@ -2584,27 +2587,30 @@
           "translation_bn": "তোমাদের সন্তানদের",
           "root": "ولد",
           "lemma": "وَلَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your children"
         },
         {
           "id": 12110,
           "position": 5,
           "text_uthmani": "لِلذَّكَرِ",
           "transliteration": "lildhakari",
-          "translation_bn": "এক পুত্রের জন্য",
+          "translation_bn": "পুরুষের জন্য",
           "root": "ذكر",
           "lemma": "ذَكَر",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for the male"
         },
         {
           "id": 12111,
           "position": 6,
           "text_uthmani": "مِثْلُ",
           "transliteration": "mith'lu",
-          "translation_bn": "বরাবর",
+          "translation_bn": "সমতুল্য",
           "root": "مثل",
           "lemma": "مِثْل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the equal of"
         },
         {
           "id": 12112,
@@ -2614,27 +2620,30 @@
           "translation_bn": "অংশ",
           "root": "حظظ",
           "lemma": "حَظّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the share of"
         },
         {
           "id": 12113,
           "position": 8,
           "text_uthmani": "ٱلْأُنثَيَيْنِ ۚ",
           "transliteration": "l-unthayayni",
-          "translation_bn": "দুই কন্যার",
+          "translation_bn": "দুই নারীর",
           "root": "انث",
           "lemma": "أُنثَيَيْن",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "two females"
         },
         {
           "id": 12115,
           "position": 9,
           "text_uthmani": "فَإِن",
           "transliteration": "fa-in",
-          "translation_bn": "যদি অতএব",
+          "translation_bn": "অতঃপর যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "but if"
         },
         {
           "id": 12116,
@@ -2644,37 +2653,41 @@
           "translation_bn": "তারা হয়",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they are"
         },
         {
           "id": 12117,
           "position": 11,
           "text_uthmani": "نِسَآءًۭ",
           "transliteration": "nisāan",
-          "translation_bn": "কন্যা",
+          "translation_bn": "নারী বা কন্যা",
           "root": "نسو",
           "lemma": "نِسَا^ء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "women / daughters"
         },
         {
           "id": 12118,
           "position": 12,
           "text_uthmani": "فَوْقَ",
           "transliteration": "fawqa",
-          "translation_bn": "উর্ধ্বে",
+          "translation_bn": "অধিক",
           "root": "فوق",
           "lemma": "فَوْق",
-          "grammar_bn": "স্থানবাচক (Location)"
+          "grammar_bn": "স্থানবাচক (Location)",
+          "translation_en": "more than"
         },
         {
           "id": 12119,
           "position": 13,
           "text_uthmani": "ٱثْنَتَيْنِ",
           "transliteration": "ith'natayni",
-          "translation_bn": "দুই এর",
+          "translation_bn": "দুজনের",
           "root": "ثني",
           "lemma": "ٱثْنَتَيْن",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "two"
         },
         {
           "id": 12120,
@@ -2684,7 +2697,8 @@
           "translation_bn": "তবে তাদের জন্য",
           "root": "—",
           "lemma": "فَلَهُنَّ",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "then for them is"
         },
         {
           "id": 12121,
@@ -2694,7 +2708,8 @@
           "translation_bn": "দুই-তৃতীয়াংশ",
           "root": "ثلث",
           "lemma": "ثُّلُث",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "two-thirds of"
         },
         {
           "id": 12122,
@@ -2704,47 +2719,52 @@
           "translation_bn": "যা",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "what"
         },
         {
           "id": 12123,
           "position": 17,
           "text_uthmani": "تَرَكَ ۖ",
           "transliteration": "taraka",
-          "translation_bn": "ছেড়ে গিয়েছে",
+          "translation_bn": "সে রেখে গেছে",
           "root": "ترك",
           "lemma": "تَرَكَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "he left"
         },
         {
           "id": 12125,
           "position": 18,
           "text_uthmani": "وَإِن",
           "transliteration": "wa-in",
-          "translation_bn": "এবং যদি",
+          "translation_bn": "আর যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and if"
         },
         {
           "id": 12126,
           "position": 19,
           "text_uthmani": "كَانَتْ",
           "transliteration": "kānat",
-          "translation_bn": "হয়",
+          "translation_bn": "সে হয়",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "she is"
         },
         {
           "id": 12127,
           "position": 20,
           "text_uthmani": "وَٰحِدَةًۭ",
           "transliteration": "wāḥidatan",
-          "translation_bn": "একজন (কন্যা)",
+          "translation_bn": "একজন মাত্র কন্যা",
           "root": "وحد",
           "lemma": "وَٰحِدَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "only one"
         },
         {
           "id": 12128,
@@ -2754,7 +2774,8 @@
           "translation_bn": "তবে তার জন্য",
           "root": "—",
           "lemma": "فَلَهَا",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "then for her is"
         },
         {
           "id": 12129,
@@ -2764,57 +2785,63 @@
           "translation_bn": "অর্ধেক",
           "root": "نصف",
           "lemma": "نِصْف",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "one-half"
         },
         {
           "id": 12131,
           "position": 23,
           "text_uthmani": "وَلِأَبَوَيْهِ",
           "transliteration": "wali-abawayhi",
-          "translation_bn": "এবং তারা মা বাপের জন্য",
+          "translation_bn": "এবং তার পিতামাতার জন্য",
           "root": "ابو",
           "lemma": "أَبَوَان",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and for his parents"
         },
         {
           "id": 12132,
           "position": 24,
           "text_uthmani": "لِكُلِّ",
           "transliteration": "likulli",
-          "translation_bn": "জন্য",
+          "translation_bn": "প্রত্যেকের জন্য",
           "root": "كلل",
           "lemma": "كُلّ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for each"
         },
         {
           "id": 12133,
           "position": 25,
           "text_uthmani": "وَٰحِدٍۢ",
           "transliteration": "wāḥidin",
-          "translation_bn": "প্রত্যেকের",
+          "translation_bn": "এক",
           "root": "وحد",
           "lemma": "وَٰحِد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "one"
         },
         {
           "id": 12134,
           "position": 26,
           "text_uthmani": "مِّنْهُمَا",
           "transliteration": "min'humā",
-          "translation_bn": "দুজনের মধ্য হতে",
+          "translation_bn": "উভয়ের মধ্য হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of them"
         },
         {
           "id": 12135,
           "position": 27,
           "text_uthmani": "ٱلسُّدُسُ",
           "transliteration": "l-sudusu",
-          "translation_bn": "ষষ্ঠাংশ",
+          "translation_bn": "এক-ষষ্ঠাংশ",
           "root": "سدس",
           "lemma": "سُّدُس",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "one-sixth of"
         },
         {
           "id": 12136,
@@ -2824,17 +2851,19 @@
           "translation_bn": "তা হতে যা",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of what"
         },
         {
           "id": 12137,
           "position": 29,
           "text_uthmani": "تَرَكَ",
           "transliteration": "taraka",
-          "translation_bn": "ছেড়ে গেছে",
+          "translation_bn": "সে রেখে গেছে",
           "root": "ترك",
           "lemma": "تَرَكَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "he left"
         },
         {
           "id": 12138,
@@ -2844,7 +2873,8 @@
           "translation_bn": "যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "শর্তবাচক (Conditional)"
+          "grammar_bn": "শর্তবাচক (Conditional)",
+          "translation_en": "if"
         },
         {
           "id": 12139,
@@ -2854,27 +2884,30 @@
           "translation_bn": "থাকে",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "there is"
         },
         {
           "id": 12140,
           "position": 32,
           "text_uthmani": "لَهُۥ",
           "transliteration": "lahu",
-          "translation_bn": "তার জন্য",
+          "translation_bn": "তার",
           "root": "—",
           "lemma": "لَهُۥ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for him"
         },
         {
           "id": 12141,
           "position": 33,
           "text_uthmani": "وَلَدٌۭ ۚ",
           "transliteration": "waladun",
-          "translation_bn": "ছেলে সন্তান",
+          "translation_bn": "কোনো সন্তান",
           "root": "ولد",
           "lemma": "وَلَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a child"
         },
         {
           "id": 12143,
@@ -2884,7 +2917,8 @@
           "translation_bn": "অতঃপর যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and if"
         },
         {
           "id": 12144,
@@ -2894,7 +2928,8 @@
           "translation_bn": "না",
           "root": "—",
           "lemma": "لَم\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "not"
         },
         {
           "id": 12145,
@@ -2904,67 +2939,74 @@
           "translation_bn": "থাকে",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "there is"
         },
         {
           "id": 12146,
           "position": 37,
           "text_uthmani": "لَّهُۥ",
           "transliteration": "lahu",
-          "translation_bn": "তার জন্য",
+          "translation_bn": "তার",
           "root": "—",
           "lemma": "لَّهُۥ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for him"
         },
         {
           "id": 12147,
           "position": 38,
           "text_uthmani": "وَلَدٌۭ",
           "transliteration": "waladun",
-          "translation_bn": "ছেলে সন্তান",
+          "translation_bn": "কোনো সন্তান",
           "root": "ولد",
           "lemma": "وَلَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "any child"
         },
         {
           "id": 12148,
           "position": 39,
           "text_uthmani": "وَوَرِثَهُۥٓ",
           "transliteration": "wawarithahu",
-          "translation_bn": "ও তার উত্তরাধিকারী",
+          "translation_bn": "এবং তার ওয়ারিশ হয়",
           "root": "ورث",
           "lemma": "وَرِثَ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and inherit from him"
         },
         {
           "id": 12149,
           "position": 40,
           "text_uthmani": "أَبَوَاهُ",
           "transliteration": "abawāhu",
-          "translation_bn": "তার মা-বাপ",
+          "translation_bn": "কেবল তার পিতামাতা",
           "root": "ابو",
           "lemma": "أَبَوَان",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "his parents"
         },
         {
           "id": 12150,
           "position": 41,
           "text_uthmani": "فَلِأُمِّهِ",
           "transliteration": "fali-ummihi",
-          "translation_bn": "তার মার তবে জন্য",
+          "translation_bn": "তবে তার মায়ের জন্য",
           "root": "امم",
           "lemma": "أُمّ",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "then for his mother is"
         },
         {
           "id": 12151,
           "position": 42,
           "text_uthmani": "ٱلثُّلُثُ ۚ",
           "transliteration": "l-thuluthu",
-          "translation_bn": "এক তৃতীয়াংশ",
+          "translation_bn": "এক-তৃতীয়াংশ",
           "root": "ثلث",
           "lemma": "ثُّلُث",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "one-third"
         },
         {
           "id": 12153,
@@ -2974,27 +3016,30 @@
           "translation_bn": "অতঃপর যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and if"
         },
         {
           "id": 12154,
           "position": 44,
           "text_uthmani": "كَانَ",
           "transliteration": "kāna",
-          "translation_bn": "হয়",
+          "translation_bn": "থাকে",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "there are"
         },
         {
           "id": 12155,
           "position": 45,
           "text_uthmani": "لَهُۥٓ",
           "transliteration": "lahu",
-          "translation_bn": "তার জন্য",
+          "translation_bn": "তার",
           "root": "—",
           "lemma": "لَهُۥٓ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for him"
         },
         {
           "id": 12156,
@@ -3004,37 +3049,41 @@
           "translation_bn": "ভাইবোন",
           "root": "اخو",
           "lemma": "إِخْوَةٌ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "brothers / siblings"
         },
         {
           "id": 12157,
           "position": 47,
           "text_uthmani": "فَلِأُمِّهِ",
           "transliteration": "fali-ummihi",
-          "translation_bn": "তার মার জন্য তবে",
+          "translation_bn": "তবে তার মায়ের জন্য",
           "root": "امم",
           "lemma": "أُمّ",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "then for his mother is"
         },
         {
           "id": 12158,
           "position": 48,
           "text_uthmani": "ٱلسُّدُسُ ۚ",
           "transliteration": "l-sudusu",
-          "translation_bn": "এক ষষ্ঠাংশ",
+          "translation_bn": "এক-ষষ্ঠাংশ",
           "root": "سدس",
           "lemma": "سُّدُس",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "one-sixth"
         },
         {
           "id": 12160,
           "position": 49,
           "text_uthmani": "مِنۢ",
           "transliteration": "min",
-          "translation_bn": "(থেকে)",
+          "translation_bn": "এর",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 12161,
@@ -3044,77 +3093,85 @@
           "translation_bn": "পরে",
           "root": "بعد",
           "lemma": "بَعْد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "after"
         },
         {
           "id": 12162,
           "position": 51,
           "text_uthmani": "وَصِيَّةٍۢ",
           "transliteration": "waṣiyyatin",
-          "translation_bn": "অসীয়ত (পূর্ণ করার )",
+          "translation_bn": "অসিয়ত",
           "root": "وصي",
           "lemma": "وَصِيَّة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a bequest"
         },
         {
           "id": 12163,
           "position": 52,
           "text_uthmani": "يُوصِى",
           "transliteration": "yūṣī",
-          "translation_bn": "সে অসীয়ত করেছে (যা)",
+          "translation_bn": "যা সে করে গেছে",
           "root": "وصي",
           "lemma": "أَوْصَٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "he may have made"
         },
         {
           "id": 12164,
           "position": 53,
           "text_uthmani": "بِهَآ",
           "transliteration": "bihā",
-          "translation_bn": "এ সম্পর্কে",
+          "translation_bn": "তা দ্বারা",
           "root": "—",
           "lemma": "بِهَآ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of it"
         },
         {
           "id": 12165,
           "position": 54,
           "text_uthmani": "أَوْ",
           "transliteration": "aw",
-          "translation_bn": "বা",
+          "translation_bn": "অথবা",
           "root": "—",
           "lemma": "أَو\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "or"
         },
         {
           "id": 12166,
           "position": 55,
           "text_uthmani": "دَيْنٍ ۗ",
           "transliteration": "daynin",
-          "translation_bn": "ঋণ (পরিশোধের)",
+          "translation_bn": "ঋণ পরিশোধের",
           "root": "دين",
           "lemma": "دَيْن",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a debt"
         },
         {
           "id": 12168,
           "position": 56,
           "text_uthmani": "ءَابَآؤُكُمْ",
           "transliteration": "ābāukum",
-          "translation_bn": "তোমাদের মা-বাপ",
+          "translation_bn": "তোমাদের পিতা",
           "root": "ابو",
           "lemma": "ا^بَاء",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your fathers"
         },
         {
           "id": 12169,
           "position": 57,
           "text_uthmani": "وَأَبْنَآؤُكُمْ",
           "transliteration": "wa-abnāukum",
-          "translation_bn": "বা তোমাদের সন্তান-সন্ততি",
+          "translation_bn": "ও তোমাদের পুত্রগণ",
           "root": "بني",
           "lemma": "ٱبْن",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and your sons"
         },
         {
           "id": 12170,
@@ -3124,17 +3181,19 @@
           "translation_bn": "না",
           "root": "—",
           "lemma": "لَا\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "not"
         },
         {
           "id": 12171,
           "position": 59,
           "text_uthmani": "تَدْرُونَ",
           "transliteration": "tadrūna",
-          "translation_bn": "তোমরা জান",
+          "translation_bn": "তোমরা জানো",
           "root": "دري",
           "lemma": "تَدْرِى",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you know"
         },
         {
           "id": 12172,
@@ -3144,47 +3203,52 @@
           "translation_bn": "তাদের মধ্যে কে",
           "root": "—",
           "lemma": "أَىّ",
-          "grammar_bn": "প্রশ্নবোধক (Interrogative)"
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "which of them"
         },
         {
           "id": 12173,
           "position": 61,
           "text_uthmani": "أَقْرَبُ",
           "transliteration": "aqrabu",
-          "translation_bn": "নিকটতর",
+          "translation_bn": "অধিক নিকটবর্তী",
           "root": "قرب",
           "lemma": "أَقْرَب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is nearer"
         },
         {
           "id": 12174,
           "position": 62,
           "text_uthmani": "لَكُمْ",
           "transliteration": "lakum",
-          "translation_bn": "তোমাদের জন্য",
+          "translation_bn": "তোমাদের",
           "root": "—",
           "lemma": "لَكُمْ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "to you"
         },
         {
           "id": 12175,
           "position": 63,
           "text_uthmani": "نَفْعًۭا ۚ",
           "transliteration": "nafʿan",
-          "translation_bn": "উপকারে",
+          "translation_bn": "উপকারের দিক থেকে",
           "root": "نفع",
           "lemma": "نَفْع",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "in benefit"
         },
         {
           "id": 12177,
           "position": 64,
           "text_uthmani": "فَرِيضَةًۭ",
           "transliteration": "farīḍatan",
-          "translation_bn": "নির্দিষ্ট",
+          "translation_bn": "এক সুনির্দিষ্ট বিধান বা অংশ",
           "root": "فرض",
           "lemma": "فَرِيضَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "an ordained obligation"
         },
         {
           "id": 12178,
@@ -3194,17 +3258,19 @@
           "translation_bn": "পক্ষ হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 12179,
           "position": 66,
           "text_uthmani": "ٱللَّهِ ۗ",
           "transliteration": "l-lahi",
-          "translation_bn": "আল্লাহ",
+          "translation_bn": "আল্লাহর",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 12181,
@@ -3214,7 +3280,8 @@
           "translation_bn": "নিশ্চয়ই",
           "root": "—",
           "lemma": "إِنّ",
-          "grammar_bn": "অভিঘাত পদ (Accusative)"
+          "grammar_bn": "অভিঘাত পদ (Accusative)",
+          "translation_en": "indeed"
         },
         {
           "id": 12182,
@@ -3224,17 +3291,19 @@
           "translation_bn": "আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 12183,
           "position": 69,
           "text_uthmani": "كَانَ",
           "transliteration": "kāna",
-          "translation_bn": "হলেন",
+          "translation_bn": "হয়েছেন",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "is ever"
         },
         {
           "id": 12184,
@@ -3244,27 +3313,30 @@
           "translation_bn": "সর্বজ্ঞ",
           "root": "علم",
           "lemma": "عَلِيم",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "All-Knowing"
         },
         {
           "id": 12185,
           "position": 71,
           "text_uthmani": "حَكِيمًۭا",
           "transliteration": "ḥakīman",
-          "translation_bn": "প্রজ্ঞাময়",
+          "translation_bn": "পরম প্রজ্ঞাময়",
           "root": "حكم",
           "lemma": "حَكِيم",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "All-Wise"
         },
         {
           "id": 12186,
           "position": 72,
           "text_uthmani": "١١",
           "transliteration": "",
-          "translation_bn": "(১১)",
+          "translation_bn": "১১",
           "root": "—",
           "lemma": "١١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "11"
         }
       ],
       "translation_en": "Allah instructs you concerning your children: for the male, what is equal to the share of two females. But if there are only daughters, two or more, for them is two thirds of one's estate. And if there is only one, for her is half. And for one's parents, to each one of them is a sixth of his estate if he used to have a child. But if he had no child and the parents are his heirs, then for his mother is one third. And if he had siblings, then for his mother is a sixth, after any bequest he may have made or debt. Your parents or your children - you know not which of them are nearest to you in benefit. These are ordained by Allah. Indeed, Allah is ever Knowing and Wise.",
@@ -3272,11 +3344,11 @@
       "meta_bn": "মিরাশ ফ্র্যাকশনাল ডিস্ট্রিবিউশন অ্যালগরিদম — পার্ট ১",
       "meta_en": "The Divine Inheritance Fractional Algorithm — Part 1",
       "conventional_bn": "আল্লাহ তোমাদের সন্তানদের (উত্তরাধিকার) সম্বন্ধে নির্দেশ দিচ্ছেন—এক পুত্রের অংশ দুই কন্যার অংশের সমান। কিন্তু তারা যদি কেবল নারী (কন্যা) হয়—দুই জনের অধিক, তবে তাদের জন্য থাকবে পরিত্যক্ত সম্পত্তির দুই-তৃতীয়াংশ; আর যদি সে একাকী (এক কন্যা) হয়, তবে তার জন্য অর্ধেক। আর মৃতের যদি সন্তান থাকে, তবে তার পিতা-মাতা উভয়ের প্রত্যেকের জন্য পরিত্যক্ত সম্পত্তির এক-ষষ্ঠাংশ। আর যদি তার সন্তান না থাকে এবং তার পিতা-মাতাই তার উত্তরাধিকারী হয়, তবে তার মায়ের জন্য এক-তৃতীয়াংশ। আর যদি তার ভাই-বোন থাকে, তবে তার মায়ের জন্য এক-ষষ্ঠাংশ; (এসব বণ্টন হবে) তার করা অসিয়ত কিংবা ঋণ পরিশোধের পর। তোমাদের পিতা ও সন্তানদের মধ্যে কে তোমাদের উপকারে অধিক নিকটবর্তী, তা তোমরা জানো না। এটি আল্লাহর পক্ষ থেকে সুনির্দিষ্ট নির্ধারিত বিধান; নিশ্চয়ই আল্লাহ সর্বজ্ঞ, প্রজ্ঞাময়।",
-      "modern_translation_bn": "Allah তোমাদের ফিউচার জেনারেশন নোড বা সন্তানদের (أَوْلَادِكُمْ) পুঞ্জীভূত মেটেরিয়াল এনার্জি বা সম্পদ ডিস্ট্রিবিউশন লুপে এই সুনির্দিষ্ট ফ্র্যাকশনাল নির্দেশ দিচ্ছেন—একটি মেল নোড বা পুত্রের জন্য এনকোড করা অংশ হবে দু’টি ফিমেল নোড বা কন্যার সামষ্টিক ভাগের (لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ) গাণিতিক সমতুল্য [কারণ পুরুষের ওওএসে সমাজের পিছিয়ে পড়া ‘নিসা’ অংশের পুনর্বাসন ও বিয়ের ফিন্যান্সিয়াল ব্যাকআপ লোড বেশি দেওয়া হয়েছে]; কিন্তু সেই রি-লোকেশন চেইনে যদি তারা কেবল সমাজের দুর্বল, পরনির্ভরশীল অংশ বা Nisa (النِّسَاءِ) ক্যাটাগরির নোড হয়—দুই জনের অধিক, তবে তাদের সামগ্রিক সাব-গ্রিডের জন্য লকিং এক্সেস থাকবে পিতা-মাতা যা লিভ বা রেখে (تَرَكَ) গেছে সেই মূলধনের নিখুঁত দুই-তৃতীয়াংশ (ثُلُثَا); আর যদি সে একটি একক আইসোলেটেড ফিমেল নোড বা এক কন্যা হয়, তবে তার জন্য ডেটা লেজারে ফিক্সড থাকবে ঠিক অর্ধেক বা হাফ (النِّصْفُ)। আর মৃতের যদি নিজস্ব জেনারেশন নোড বা সন্তান থাকে, তবে তার কোল্যাটারাল নোড—তথা পিতা-মাতা উভয়ের প্রত্যেকের জন্য সেই রেখে যাওয়া মূলধনের এক-ষষ্ঠাংশ বা ওয়ান-সিক্সথ (السُّدُوسُ)। আর যদি তার কোনো সন্তান না থাকে এবং কেবল পিতা-মাতাই তার মেইন উত্তরাধিকারী বা ডেটা-রিসিভার হয়, তবে তার মাদার নোড বা মায়ের জন্য ফিক্সড হবে এক-তৃতীয়াংশ বা ওয়ান-থার্ড (الثُّلُثُ)। আর যদি মৃতের একাধিক ভাই-বোন বা কো-নোড থাকে, তবে তার মায়ের জন্য বরাদ্দ শিফট হয়ে হবে এক-ষষ্ঠাংশ; (এই পুরো ফ্র্যাকশনাল ক্যালকুলেশন ম্যাট্রিক্সটি মেনিফেস্ট বা এক্সিকিউট হবে) মৃতের পূর্বে সেট করা কোনো আইনি কন্টাক্ট বা অসিয়ত কিংবা সিস্টেমে বাকি থাকা ব্যাক-লগ এনার্জি বা ঋণ (دَيْنٍ) পরিশোধের ফাইনাল ডিডিউসিং ফেজের পর। তোমাদের প্রাতঃস্মরণীয় রুট বা পিতা এবং ফিউচার আউটপুট বা সন্তানরা—তোমাদের কার্বন ওওএসের (OOS) লোকাল লজিকে তোমরা বিন্দুমাত্র ক্যালকুলেট বা জানতে পারো না (لَا تَدْرُونَ) যে নেটওয়ার্ক গ্রিডে কে তোমাদের সিস্টেমিক উপকারে বা কল্যাণে অধিক নিকটবর্তী; এটি সরাসরি মহাজাগতিক আদি সোর্স Allah-এর সার্ভার থেকে এনক্রিপ্ট করা চিরন্তন গাণিতিক ও আইনি বাধ্যতামূলক ফরমান বা বিধান (فَرِيضَةً مِّنَ اللَّهِ); নিশ্চয়ই Allah প্রতিটি ডেটাবেজ সম্পর্কে সম্পূর্ণ ইনফর্মড বা সর্বজ্ঞ এবং নিখুঁত রেগুলেটর বা প্রজ্ঞাময়;",
-      "modern_translation_en": "Allah instructs you regarding your future generation nodes or children (أَوْلَادِكُمْ) in the resource distribution matrix: for a male node, the allocated share shall be mathematically equivalent to the combined portion of two female nodes (لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ) [due to the heavier systemic burden of rehabilitation and socio-economic support placed on male nodes]; but if the heirs are exclusively of the dependent or vulnerable sector (Nisa), numbering more than two, then for their collective grid is two-thirds (ثُلُثَا) of the left estate (تَرَكَ); and if there is only a single isolated female node, her allocation in the data ledger is fixed at exactly one-half (النِّصْفُ). And for the decedent's parental root nodes, to each of them belongs one-sixth (السُّدُوسُ) of the estate if there is an offspring node; but if there is no offspring and the parents are the sole heirs, then for the mother node is one-third (الثُّلُثُ); and if the decedent leaves siblings, the mother's allocation shifts to one-sixth—all executing after deducting any legally declared bequest or pending backlog debt (دَيْنٍ). As for your parental roots and offspring outputs, your local cognitive logic cannot calculate which of them is nearer to you in systemic benefit; this is an immutable mathematical ordinance from Allah (فَرِيضَةً مِّنَ اللَّهِ); indeed, Allah is All-Knowing and Perfectly Wise.",
+      "modern_translation_bn": "আল্লাহ তোমাদের সন্তানদের ব্যাপারে নির্দেশ দিচ্ছেন: এক পুরুষের অংশ দুই নারীর অংশের সমান। কিন্তু যদি কেবল দুইয়ের অধিক নারী বা কন্যা থাকে, তবে তারা পরিত্যক্ত সম্পত্তির দুই-তৃতীয়াংশ পাবে; আর যদি কেবল একজন কন্যা থাকে, তবে সে পাবে অর্ধেক। আর মৃতের কোনো সন্তান থাকলে তার পিতামাতা প্রত্যেকের জন্য পরিত্যক্ত সম্পত্তির এক-ষষ্ঠাংশ নির্ধারিত; কিন্তু যদি তার কোনো সন্তান না থাকে এবং কেবল পিতামাতাই তার ওয়ারিশ হয়, তবে তার মায়ের জন্য এক-তৃতীয়াংশ। আর যদি মৃতের ভাইবোন থাকে, তবে তার মা পাবে এক-ষষ্ঠাংশ—এ সবই কার্যকর হবে মৃতের অসিয়ত পূরণ এবং ঋণ পরিশোধের পর। তোমাদের পিতা ও সন্তানদের মধ্যে উপকারের দিক থেকে কে তোমাদের অধিক নিকটবর্তী তা তোমরা জানো না। এ হলো আল্লাহর পক্ষ থেকে নির্ধারিত অলঙ্ঘনীয় বিধান; নিশ্চয়ই আল্লাহ সর্বজ্ঞ ও পরম প্রজ্ঞাময়।",
+      "modern_translation_en": "Allah commands you concerning your children: for the male is what is equal to the share of two females. But if there are only daughters numbering more than two, they shall have two-thirds of the estate; and if there is only one, she shall have one-half. And for each of his parents is one-sixth of what he leaves behind if he has a child; but if he has no child and his parents are his only heirs, then for his mother is one-third. And if he leaves siblings, then for his mother is one-sixth—all this after the payment of any bequest he may have made or any outstanding debt. Your parents and your children—you do not know which of them is nearer to you in practical benefit. This is an obligatory statute from Allah; indeed, Allah is All-Knowing, All-Wise.",
       "lexicon_modern_notes": "মিরাশ ফ্র্যাকশনাল ডিস্ট্রিবিউশন অ্যালগরিদম (The Inheritance Fractional Distribution Grid): ১১ ও ১২ নম্বর আয়াত দুটি মানব ইতিহাসের সবচেয়ে নিখুঁত গাণিতিক ও ডিজিটাল ম্যাট্রিক্স বিন্যাস, যা আধুনিক 'Fractional Quantum Computing Algorithms & Zero-Loss Asset Allocation Models'-এর গাণিতিক ভিত্তির সাথে শতভাগ সিঙ্কড। এই দুটি আয়াতে একটি নোডের ফিজিক্যাল শাটডাউনের (মৃত্যু) পর তার পুঞ্জীভূত মেটেরিয়াল এনার্জি বা সম্পদকে তার সারভাইভিং কোল্যাটারাল নেটওয়ার্কের (সন্তান, স্ত্রী, পিতা, মাতা, ভাই, বোন) মধ্যে বণ্টন করার জন্য 1/2 (অর্ধেক), 1/3 (এক-তৃতীয়াংশ), 1/4 (এক-চতুর্থাংশ), 1/6 (এক-ষষ্ঠাংশ), 1/8 (এক-অষ্টমাংশ) এবং 2/3 (দুই-তৃতীয়াংশ)-এর মতো নিখুঁত ভগ্নাংশ এনকোড করা হয়েছে। এই বণ্টনের গাণিতিক ব্যালেন্স চেক করতে আধুনিক ডাটা সায়েন্সের ভাষায় 'Linear Programming & Matrix Balancing' মেথড ব্যবহার করা হয়। এখানে সবচেয়ে বড় বৈজ্ঞানিক বিউটি হলো—এই ফ্র্যাকশনাল রাউটিং মানুষের তৈরি করা কোনো রৈখিক সামাজিক পক্ষপাতের ওপর বাউন্ডেড নয়, এটি সরাসরি আল্লাহর তৈরি ইউনিভার্সাল সিস্টেমের ডিফল্ট কোড (ফরমিদাতাম মিনাল্লাহ), যা সমাজে পুঞ্জীভূত ক্যাপিটালের অবিরত ও সুষম প্রবাহ (Resource Fluidity) নিশ্চিত করে ইকোনমিক গ্রিডকে ক্র্যাশ হওয়া থেকে শতভাগ প্রটেক্ট করে।",
-      "core_meaning_bn": "সন্তান ও পিতা-মাতার উত্তরাধিকার বণ্টনের সুষম, সুনির্দিষ্ট ও স্রষ্টানির্ধারিত অখণ্ড ভারসাম্য।",
-      "core_meaning_en": "Divinely ordained, precise, and equitable distribution of inheritance among children and parents.",
+      "core_meaning_bn": "সন্তানদের ত্যাজ্য সম্পত্তিতে পুরুষের হিস্যা দুই নারীর সমান, দুইয়ের অধিক কন্যা হলে দুই-তৃতীয়াংশ এবং একমাত্র কন্যা হলে অর্ধেক; সন্তান থাকলে পিতামাতার প্রত্যেকে এক-ষষ্ঠাংশ, নিঃসন্তান হলে মায়ের এক-তৃতীয়াংশ, ভাইবোন থাকলে মায়ের এক-ষষ্ঠাংশ—সবই অসিয়ত ও ঋণ পরিশোধের পর কার্যকর।",
+      "core_meaning_en": "Allah ordains for your children: the male receives the share of two females; if there are more than two females, they receive two-thirds, and if one, she receives half. Parents each get one-sixth if a child exists; if no child and parents inherit, mother gets one-third; if deceased has siblings, mother gets one-sixth—all distributed after executing bequests and settling debts.",
       "metadata": {
         "core_meaning_bn": "সন্তান ও পিতা-মাতার উত্তরাধিকার বণ্টনের সুষম, সুনির্দিষ্ট ও স্রষ্টানির্ধারিত অখণ্ড ভারসাম্য।",
         "core_meaning_en": "Divinely ordained, precise, and equitable distribution of inheritance among children and parents.",
@@ -3298,7 +3370,8 @@
           "translation_bn": "এবং তোমাদের জন্য",
           "root": "—",
           "lemma": "۞ وَلَكُمْ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and for you is"
         },
         {
           "id": 13439,
@@ -3308,7 +3381,8 @@
           "translation_bn": "অর্ধেক",
           "root": "نصف",
           "lemma": "نِصْف",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "one-half of"
         },
         {
           "id": 13440,
@@ -3318,17 +3392,19 @@
           "translation_bn": "যা",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)"
+          "grammar_bn": "সাপেক্ষ সর্বনাম (Relative)",
+          "translation_en": "what"
         },
         {
           "id": 13441,
           "position": 4,
           "text_uthmani": "تَرَكَ",
           "transliteration": "taraka",
-          "translation_bn": "ছেড়ে গিয়েছে",
+          "translation_bn": "রেখে যায়",
           "root": "ترك",
           "lemma": "تَرَكَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "leave"
         },
         {
           "id": 13442,
@@ -3338,7 +3414,8 @@
           "translation_bn": "তোমাদের স্ত্রীগণ",
           "root": "زوج",
           "lemma": "زَوْج",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your wives"
         },
         {
           "id": 13443,
@@ -3348,7 +3425,8 @@
           "translation_bn": "যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "শর্তবাচক (Conditional)"
+          "grammar_bn": "শর্তবাচক (Conditional)",
+          "translation_en": "if"
         },
         {
           "id": 13444,
@@ -3358,7 +3436,8 @@
           "translation_bn": "না",
           "root": "—",
           "lemma": "لَم\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "not"
         },
         {
           "id": 13445,
@@ -3368,27 +3447,30 @@
           "translation_bn": "থাকে",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "there is"
         },
         {
           "id": 13446,
           "position": 9,
           "text_uthmani": "لَّهُنَّ",
           "transliteration": "lahunna",
-          "translation_bn": "তাদের জন্য",
+          "translation_bn": "তাদের",
           "root": "—",
           "lemma": "لَّهُنَّ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for them"
         },
         {
           "id": 13447,
           "position": 10,
           "text_uthmani": "وَلَدٌۭ ۚ",
           "transliteration": "waladun",
-          "translation_bn": "কোন সন্তান",
+          "translation_bn": "কোনো সন্তান",
           "root": "ولد",
           "lemma": "وَلَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a child"
         },
         {
           "id": 13449,
@@ -3398,7 +3480,8 @@
           "translation_bn": "অতঃপর যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "but if"
         },
         {
           "id": 13450,
@@ -3408,77 +3491,85 @@
           "translation_bn": "থাকে",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "there is"
         },
         {
           "id": 13451,
           "position": 13,
           "text_uthmani": "لَهُنَّ",
           "transliteration": "lahunna",
-          "translation_bn": "তাদের জন্য",
+          "translation_bn": "তাদের",
           "root": "—",
           "lemma": "لَهُنَّ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for them"
         },
         {
           "id": 13452,
           "position": 14,
           "text_uthmani": "وَلَدٌۭ",
           "transliteration": "waladun",
-          "translation_bn": "সন্তান",
+          "translation_bn": "কোনো সন্তান",
           "root": "ولد",
           "lemma": "وَلَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a child"
         },
         {
           "id": 13453,
           "position": 15,
           "text_uthmani": "فَلَكُمُ",
           "transliteration": "falakumu",
-          "translation_bn": "তোমাদের তবে জন্য",
+          "translation_bn": "তবে তোমাদের জন্য",
           "root": "—",
           "lemma": "فَلَكُمُ",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "then for you is"
         },
         {
           "id": 13454,
           "position": 16,
           "text_uthmani": "ٱلرُّبُعُ",
           "transliteration": "l-rubuʿu",
-          "translation_bn": "এক চতুর্থাংশ",
+          "translation_bn": "এক-চতুর্থাংশ",
           "root": "ربع",
           "lemma": "رُّبُع",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "one-fourth of"
         },
         {
           "id": 13455,
           "position": 17,
           "text_uthmani": "مِمَّا",
           "transliteration": "mimmā",
-          "translation_bn": "তা হতে",
+          "translation_bn": "তা হতে যা",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of what"
         },
         {
           "id": 13456,
           "position": 18,
           "text_uthmani": "تَرَكْنَ ۚ",
           "transliteration": "tarakna",
-          "translation_bn": "তারা ছেড়েছে",
+          "translation_bn": "তারা রেখে গেছে",
           "root": "ترك",
           "lemma": "تَرَكَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they leave"
         },
         {
           "id": 13458,
           "position": 19,
           "text_uthmani": "مِنۢ",
           "transliteration": "min",
-          "translation_bn": "(থেকে)",
+          "translation_bn": "এর",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 13459,
@@ -3488,37 +3579,41 @@
           "translation_bn": "পরে",
           "root": "بعد",
           "lemma": "بَعْد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "after"
         },
         {
           "id": 13460,
           "position": 21,
           "text_uthmani": "وَصِيَّةٍۢ",
           "transliteration": "waṣiyyatin",
-          "translation_bn": "অসীয়াত (পূর্ণ করার)",
+          "translation_bn": "অসিয়তের",
           "root": "وصي",
           "lemma": "وَصِيَّة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a bequest"
         },
         {
           "id": 13461,
           "position": 22,
           "text_uthmani": "يُوصِينَ",
           "transliteration": "yūṣīna",
-          "translation_bn": "তারা অসীয়ত করেছে (যা)",
+          "translation_bn": "যা তারা করে গেছে",
           "root": "وصي",
           "lemma": "يُوصِي",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they may have made"
         },
         {
           "id": 13462,
           "position": 23,
           "text_uthmani": "بِهَآ",
           "transliteration": "bihā",
-          "translation_bn": "এ সম্পর্কে",
+          "translation_bn": "তা দ্বারা",
           "root": "—",
           "lemma": "بِهَآ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of it"
         },
         {
           "id": 13463,
@@ -3528,7 +3623,8 @@
           "translation_bn": "অথবা",
           "root": "—",
           "lemma": "أَو\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "or"
         },
         {
           "id": 13464,
@@ -3538,27 +3634,30 @@
           "translation_bn": "ঋণ পরিশোধের",
           "root": "دين",
           "lemma": "دَيْن",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a debt"
         },
         {
           "id": 13466,
           "position": 26,
           "text_uthmani": "وَلَهُنَّ",
           "transliteration": "walahunna",
-          "translation_bn": "এবং তাদের জন্য",
+          "translation_bn": "এবং স্ত্রীদের জন্য",
           "root": "—",
           "lemma": "وَلَهُنَّ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and for them is"
         },
         {
           "id": 13467,
           "position": 27,
           "text_uthmani": "ٱلرُّبُعُ",
           "transliteration": "l-rubuʿu",
-          "translation_bn": "এক চতুর্থাংশ",
+          "translation_bn": "এক-চতুর্থাংশ",
           "root": "ربع",
           "lemma": "رُّبُع",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "one-fourth of"
         },
         {
           "id": 13468,
@@ -3568,17 +3667,19 @@
           "translation_bn": "তা হতে যা",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of what"
         },
         {
           "id": 13469,
           "position": 29,
           "text_uthmani": "تَرَكْتُمْ",
           "transliteration": "taraktum",
-          "translation_bn": "তোমরা ছেড়েছ",
+          "translation_bn": "তোমরা রেখে যাও",
           "root": "ترك",
           "lemma": "تَرَكَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you leave"
         },
         {
           "id": 13470,
@@ -3588,7 +3689,8 @@
           "translation_bn": "যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "শর্তবাচক (Conditional)"
+          "grammar_bn": "শর্তবাচক (Conditional)",
+          "translation_en": "if"
         },
         {
           "id": 13471,
@@ -3598,7 +3700,8 @@
           "translation_bn": "না",
           "root": "—",
           "lemma": "لَم\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "not"
         },
         {
           "id": 13472,
@@ -3608,27 +3711,30 @@
           "translation_bn": "থাকে",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "there is"
         },
         {
           "id": 13473,
           "position": 33,
           "text_uthmani": "لَّكُمْ",
           "transliteration": "lakum",
-          "translation_bn": "তোমাদের জন্য",
+          "translation_bn": "তোমাদের",
           "root": "—",
           "lemma": "لَّكُمْ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for you"
         },
         {
           "id": 13474,
           "position": 34,
           "text_uthmani": "وَلَدٌۭ ۚ",
           "transliteration": "waladun",
-          "translation_bn": "কোন সন্তান",
+          "translation_bn": "কোনো সন্তান",
           "root": "ولد",
           "lemma": "وَلَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a child"
         },
         {
           "id": 13476,
@@ -3638,7 +3744,8 @@
           "translation_bn": "অতঃপর যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "but if"
         },
         {
           "id": 13477,
@@ -3648,47 +3755,52 @@
           "translation_bn": "থাকে",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "there is"
         },
         {
           "id": 13478,
           "position": 37,
           "text_uthmani": "لَكُمْ",
           "transliteration": "lakum",
-          "translation_bn": "তোমাদের জন্য",
+          "translation_bn": "তোমাদের",
           "root": "—",
           "lemma": "لَكُمْ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for you"
         },
         {
           "id": 13479,
           "position": 38,
           "text_uthmani": "وَلَدٌۭ",
           "transliteration": "waladun",
-          "translation_bn": "কোন সন্তান",
+          "translation_bn": "কোনো সন্তান",
           "root": "ولد",
           "lemma": "وَلَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a child"
         },
         {
           "id": 13480,
           "position": 39,
           "text_uthmani": "فَلَهُنَّ",
           "transliteration": "falahunna",
-          "translation_bn": "তাদের জন্য তবে",
+          "translation_bn": "তবে তাদের জন্য",
           "root": "—",
           "lemma": "فَلَهُنَّ",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "then for them is"
         },
         {
           "id": 13481,
           "position": 40,
           "text_uthmani": "ٱلثُّمُنُ",
           "transliteration": "l-thumunu",
-          "translation_bn": "এক অষ্টমাংশ",
+          "translation_bn": "এক-অষ্টমাংশ",
           "root": "ثمن",
           "lemma": "ثُّمُن",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "one-eighth of"
         },
         {
           "id": 13482,
@@ -3698,27 +3810,30 @@
           "translation_bn": "তা হতে যা",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of what"
         },
         {
           "id": 13483,
           "position": 42,
           "text_uthmani": "تَرَكْتُم ۚ",
           "transliteration": "taraktum",
-          "translation_bn": "তোমরা ছেড়ে গিয়েছ",
+          "translation_bn": "তোমরা রেখে গেছ",
           "root": "ترك",
           "lemma": "تَرَكَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you leave"
         },
         {
           "id": 13485,
           "position": 43,
           "text_uthmani": "مِّنۢ",
           "transliteration": "min",
-          "translation_bn": "(থেকে)",
+          "translation_bn": "এর",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 13486,
@@ -3728,67 +3843,74 @@
           "translation_bn": "পরে",
           "root": "بعد",
           "lemma": "بَعْد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "after"
         },
         {
           "id": 13487,
           "position": 45,
           "text_uthmani": "وَصِيَّةٍۢ",
           "transliteration": "waṣiyyatin",
-          "translation_bn": "অসীয়তের (যা)",
+          "translation_bn": "অসিয়তের",
           "root": "وصي",
           "lemma": "وَصِيَّة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a bequest"
         },
         {
           "id": 13488,
           "position": 46,
           "text_uthmani": "تُوصُونَ",
           "transliteration": "tūṣūna",
-          "translation_bn": "তোমরা অসীয়ত করেছ",
+          "translation_bn": "যা তোমরা করেছ",
           "root": "وصي",
           "lemma": "أَوْصَٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "you may have made"
         },
         {
           "id": 13489,
           "position": 47,
           "text_uthmani": "بِهَآ",
           "transliteration": "bihā",
-          "translation_bn": "সে সম্পর্কে",
+          "translation_bn": "তা দ্বারা",
           "root": "—",
           "lemma": "بِهَآ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of it"
         },
         {
           "id": 13490,
           "position": 48,
           "text_uthmani": "أَوْ",
           "transliteration": "aw",
-          "translation_bn": "বা",
+          "translation_bn": "অথবা",
           "root": "—",
           "lemma": "أَو\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "or"
         },
         {
           "id": 13491,
           "position": 49,
           "text_uthmani": "دَيْنٍۢ ۗ",
           "transliteration": "daynin",
-          "translation_bn": "ঋণ (পরিশোধের পরে)",
+          "translation_bn": "ঋণ পরিশোধের",
           "root": "دين",
           "lemma": "دَيْن",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a debt"
         },
         {
           "id": 13493,
           "position": 50,
           "text_uthmani": "وَإِن",
           "transliteration": "wa-in",
-          "translation_bn": "এবং যদি",
+          "translation_bn": "আর যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and if"
         },
         {
           "id": 13494,
@@ -3798,37 +3920,41 @@
           "translation_bn": "হয়",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "there is"
         },
         {
           "id": 13495,
           "position": 52,
           "text_uthmani": "رَجُلٌۭ",
           "transliteration": "rajulun",
-          "translation_bn": "কোন পুরুষ (যার)",
+          "translation_bn": "এমন কোনো পুরুষ",
           "root": "رجل",
           "lemma": "رَجُل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a man"
         },
         {
           "id": 13496,
           "position": 53,
           "text_uthmani": "يُورَثُ",
           "transliteration": "yūrathu",
-          "translation_bn": "মিরাস বণ্টন করা হবে",
+          "translation_bn": "যার উত্তরাধিকার বণ্টন করা হয়",
           "root": "ورث",
           "lemma": "وَرِثَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "whose estate is inherited"
         },
         {
           "id": 13497,
           "position": 54,
           "text_uthmani": "كَلَـٰلَةً",
           "transliteration": "kalālatan",
-          "translation_bn": "পিতামাতা ও সন্তানহীন",
+          "translation_bn": "কালালাহ্‌ হিসেবে—যার পিতা বা সন্তান নেই",
           "root": "كلل",
           "lemma": "كَلَٰلَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "as Kalalah (without ascendants or descendants)"
         },
         {
           "id": 13498,
@@ -3838,17 +3964,19 @@
           "translation_bn": "অথবা",
           "root": "—",
           "lemma": "أَو\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "or"
         },
         {
           "id": 13499,
           "position": 56,
           "text_uthmani": "ٱمْرَأَةٌۭ",
           "transliteration": "im'ra-atun",
-          "translation_bn": "মহিলা (পিতামাতা ও সন্তানহীন)",
+          "translation_bn": "এমন কোনো নারী",
           "root": "مرا",
           "lemma": "ٱمْرَأَت",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a woman"
         },
         {
           "id": 13500,
@@ -3858,17 +3986,19 @@
           "translation_bn": "এবং তার থাকে",
           "root": "—",
           "lemma": "وَلَهُۥٓ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and he has"
         },
         {
           "id": 13501,
           "position": 58,
           "text_uthmani": "أَخٌ",
           "transliteration": "akhun",
-          "translation_bn": "এক ভাই (বৈপিত্রেয়)",
+          "translation_bn": "একজন ভাই",
           "root": "اخو",
           "lemma": "أَخ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a brother"
         },
         {
           "id": 13502,
@@ -3878,67 +4008,74 @@
           "translation_bn": "অথবা",
           "root": "—",
           "lemma": "أَو\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "or"
         },
         {
           "id": 13503,
           "position": 60,
           "text_uthmani": "أُخْتٌۭ",
           "transliteration": "ukh'tun",
-          "translation_bn": "একবোন (বৈপিত্রেয়)",
+          "translation_bn": "একজন বোন",
           "root": "اخو",
           "lemma": "أُخْت",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a sister"
         },
         {
           "id": 13504,
           "position": 61,
           "text_uthmani": "فَلِكُلِّ",
           "transliteration": "falikulli",
-          "translation_bn": "তবে",
+          "translation_bn": "তবে প্রত্যেকের জন্য",
           "root": "كلل",
           "lemma": "كُلّ",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "then for each"
         },
         {
           "id": 13505,
           "position": 62,
           "text_uthmani": "وَٰحِدٍۢ",
           "transliteration": "wāḥidin",
-          "translation_bn": "প্রত্যেকের জন্য",
+          "translation_bn": "এক",
           "root": "وحد",
           "lemma": "وَٰحِد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "one"
         },
         {
           "id": 13506,
           "position": 63,
           "text_uthmani": "مِّنْهُمَا",
           "transliteration": "min'humā",
-          "translation_bn": "তাদের দুজনের (মধ্যকার)",
+          "translation_bn": "উভয়ের মধ্য হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of the two"
         },
         {
           "id": 13507,
           "position": 64,
           "text_uthmani": "ٱلسُّدُسُ ۚ",
           "transliteration": "l-sudusu",
-          "translation_bn": "এক ষষ্ঠাংশ (পাবে)",
+          "translation_bn": "এক-ষষ্ঠাংশ",
           "root": "سدس",
           "lemma": "سُّدُس",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "one-sixth"
         },
         {
           "id": 13509,
           "position": 65,
           "text_uthmani": "فَإِن",
           "transliteration": "fa-in",
-          "translation_bn": "যদি অতঃপর",
+          "translation_bn": "অতঃপর যদি",
           "root": "—",
           "lemma": "إِن\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "but if"
         },
         {
           "id": 13510,
@@ -3948,7 +4085,8 @@
           "translation_bn": "তারা হয়",
           "root": "كون",
           "lemma": "كَانَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "they are"
         },
         {
           "id": 13511,
@@ -3958,47 +4096,52 @@
           "translation_bn": "অধিক",
           "root": "كثر",
           "lemma": "أَكْثَر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "more"
         },
         {
           "id": 13512,
           "position": 68,
           "text_uthmani": "مِن",
           "transliteration": "min",
-          "translation_bn": "থেকে",
+          "translation_bn": "এর চেয়ে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "than"
         },
         {
           "id": 13513,
           "position": 69,
           "text_uthmani": "ذَٰلِكَ",
           "transliteration": "dhālika",
-          "translation_bn": "এর",
+          "translation_bn": "তার",
           "root": "—",
           "lemma": "ذَٰلِك",
-          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)"
+          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)",
+          "translation_en": "that"
         },
         {
           "id": 13514,
           "position": 70,
           "text_uthmani": "فَهُمْ",
           "transliteration": "fahum",
-          "translation_bn": "তারা তবে",
+          "translation_bn": "তবে তারা",
           "root": "—",
           "lemma": "فَهُمْ",
-          "grammar_bn": "ফলাফল পদ (Result)"
+          "grammar_bn": "ফলাফল পদ (Result)",
+          "translation_en": "then they"
         },
         {
           "id": 13515,
           "position": 71,
           "text_uthmani": "شُرَكَآءُ",
           "transliteration": "shurakāu",
-          "translation_bn": "(সমান হবে) অংশীদার",
+          "translation_bn": "সমান অংশীদার হবে",
           "root": "شرك",
           "lemma": "شَرِيك",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "are partners"
         },
         {
           "id": 13516,
@@ -4008,27 +4151,30 @@
           "translation_bn": "মধ্যে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "in"
         },
         {
           "id": 13517,
           "position": 73,
           "text_uthmani": "ٱلثُّلُثِ ۚ",
           "transliteration": "l-thuluthi",
-          "translation_bn": "এক তৃতীয়াংশের",
+          "translation_bn": "এক-তৃতীয়াংশের",
           "root": "ثلث",
           "lemma": "ثُّلُث",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "one-third"
         },
         {
           "id": 13519,
           "position": 74,
           "text_uthmani": "مِنۢ",
           "transliteration": "min",
-          "translation_bn": "(থেকে)",
+          "translation_bn": "এর",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 13520,
@@ -4038,37 +4184,41 @@
           "translation_bn": "পরে",
           "root": "بعد",
           "lemma": "بَعْد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "after"
         },
         {
           "id": 13521,
           "position": 76,
           "text_uthmani": "وَصِيَّةٍۢ",
           "transliteration": "waṣiyyatin",
-          "translation_bn": "অসীয়তের",
+          "translation_bn": "অসিয়ত",
           "root": "وصي",
           "lemma": "وَصِيَّة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a bequest"
         },
         {
           "id": 13522,
           "position": 77,
           "text_uthmani": "يُوصَىٰ",
           "transliteration": "yūṣā",
-          "translation_bn": "(যা) অসীয়ত করেছে",
+          "translation_bn": "যা করা হয়েছে",
           "root": "وصي",
           "lemma": "أَوْصَٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "made"
         },
         {
           "id": 13523,
           "position": 78,
           "text_uthmani": "بِهَآ",
           "transliteration": "bihā",
-          "translation_bn": "তা সম্পর্কে",
+          "translation_bn": "তা দ্বারা",
           "root": "—",
           "lemma": "بِهَآ",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of it"
         },
         {
           "id": 13524,
@@ -4078,47 +4228,52 @@
           "translation_bn": "অথবা",
           "root": "—",
           "lemma": "أَو\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "or"
         },
         {
           "id": 13525,
           "position": 80,
           "text_uthmani": "دَيْنٍ",
           "transliteration": "daynin",
-          "translation_bn": "ঋণ (পরিশোধের পরে)",
+          "translation_bn": "ঋণ পরিশোধের",
           "root": "دين",
           "lemma": "دَيْن",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a debt"
         },
         {
           "id": 13526,
           "position": 81,
           "text_uthmani": "غَيْرَ",
           "transliteration": "ghayra",
-          "translation_bn": "ব্যতীত",
+          "translation_bn": "ব্যতিরেকে",
           "root": "غير",
           "lemma": "غَيْر",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "without"
         },
         {
           "id": 13527,
           "position": 82,
           "text_uthmani": "مُضَآرٍّۢ ۚ",
           "transliteration": "muḍārrin",
-          "translation_bn": "(কাউকে) ক্ষতি করা",
+          "translation_bn": "ক্ষতিসাধন না করে",
           "root": "ضرر",
           "lemma": "مُضَا^رّ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "causing harm / prejudice"
         },
         {
           "id": 13529,
           "position": 83,
           "text_uthmani": "وَصِيَّةًۭ",
           "transliteration": "waṣiyyatan",
-          "translation_bn": "এ নির্দেশ",
+          "translation_bn": "এক অলঙ্ঘনীয় বিধান",
           "root": "وصي",
           "lemma": "وَصِيَّة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "an injunction"
         },
         {
           "id": 13530,
@@ -4128,7 +4283,8 @@
           "translation_bn": "পক্ষ হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 13531,
@@ -4138,17 +4294,19 @@
           "translation_bn": "আল্লাহর",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 13533,
           "position": 86,
           "text_uthmani": "وَٱللَّهُ",
           "transliteration": "wal-lahu",
-          "translation_bn": "এবং আল্লাহ",
+          "translation_bn": "আর আল্লাহ",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and Allah"
         },
         {
           "id": 13534,
@@ -4158,27 +4316,30 @@
           "translation_bn": "সর্বজ্ঞ",
           "root": "علم",
           "lemma": "عَلِيم",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is All-Knowing"
         },
         {
           "id": 13535,
           "position": 88,
           "text_uthmani": "حَلِيمٌۭ",
           "transliteration": "ḥalīmun",
-          "translation_bn": "সহনশীল",
+          "translation_bn": "পরম ধৈর্যশীল ও সহনশীল",
           "root": "حلم",
           "lemma": "حَلِيم",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "Forbearing"
         },
         {
           "id": 13536,
           "position": 89,
           "text_uthmani": "١٢",
           "transliteration": "",
-          "translation_bn": "(১২)",
+          "translation_bn": "১২",
           "root": "—",
           "lemma": "١٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "12"
         }
       ],
       "translation_en": "And for you is half of what your wives leave if they have no child. But if they have a child, for you is a fourth of what they leave, after any bequest they may have made or debt. And for the wives is a fourth if you leave no child. But if you leave a child, for them is an eighth of what you leave, after any bequest you may have made or debt. And if a man or woman leaves neither ascendants nor descendants, but has a brother or a sister, then for each one of them is a sixth. But if they are more than two, they share a third, after any bequest which was made or debt, as long as there is no harm caused. This is an ordinance from Allah, and Allah is Knowing and Forbearing.",
@@ -4186,10 +4347,10 @@
       "meta_bn": "মিরাশ ফ্র্যাকশনাল ডিস্ট্রিবিউশন অ্যালগরিদম — পার্ট ২",
       "meta_en": "The Divine Inheritance Fractional Algorithm — Part 2",
       "conventional_bn": "আর তোমাদের জন্য তোমাদের স্ত্রীদের পরিত্যক্ত সম্পত্তির অর্ধেক—যদি তাদের কোনো সন্তান না থাকে; আর যদি তাদের সন্তান থাকে, তবে তারা যা রেখে গেছে তা থেকে তোমাদের জন্য এক-চতুর্থাংশ; তারা যে অসিয়ত করে তা পূরণ করার কিংবা ঋণ পরিশোধের পর। আর তোমাদের স্ত্রীদের জন্য তোমাদের পরিত্যক্ত সম্পত্তির এক-চতুর্থাংশ—যদি তোমাদের কোনো সন্তান না থাকে; আর তোমাদের যদি সন্তান থাকে, তবে তোমরা যা রেখে গেছে তা থেকে তাদের জন্য এক-অষ্টমাংশ; তোমরা যে অসিয়ত করো তা পূরণ করার কিংবা ঋণ পরিশোধের পর। আর যদি কোনো পুরুষ বা নারীর ‘কলালাহ’ (পিতা-মাতাহীন ও সন্তানহীন) অবস্থায় উত্তরাধিকার বণ্টন করা হয় এবং তার এক ভাই বা এক বোন থাকে, তবে তাদের প্রত্যেকের জন্য এক-ষষ্ঠাংশ; আর যদি তারা এর চেয়ে অধিক হয়, তবে তারা সবাই এক-তৃতীয়াংশের মধ্যে শরিক হবে; অসিয়ত পূরণ কিংবা ঋণ পরিশোধের পর—কারও ক্ষতি না করে। এটি আল্লাহর পক্ষ থেকে নির্দেশ; আর আল্লাহ সর্বজ্ঞ, পরম সহনশীল।",
-      "modern_translation_bn": "আর তোমাদের মেল নোডগুলোর জন্য ফিক্সড থাকবে তোমাদের আইনি কো-পার্টনার বা স্ত্রীদের রেখে যাওয়া মূলধনের নিখুঁত অর্ধেক বা হাফ (نِصْفُ)—যদি তাদের প্রোফাইলে কোনো জেনারেশন নোড বা সন্তান না থাকে; আর যদি তাদের সন্তান থাকে, তবে তারা যা লিভ বা রেখে গেছে তা থেকে তোমাদের ওয়ালেটে রাউট হবে এক-চতুর্থাংশ বা ওয়ান-ফোর্থ (الرُّبُعُ); তাদের সেট করা অসিয়ত কিংবা ব্যাক-লগ ঋণ পরিশোধের ফাইনাল ডিডিউসিং ফেজের পর। আর তোমাদের সেই কো-পার্টনার বা স্ত্রীদের জন্য ফিক্সড থাকবে তোমাদের রেখে যাওয়া মেটেরিয়াল এনার্জির এক-চতুর্থাংশ—যদি তোমাদের চেইনে কোনো সন্তান না থাকে; আর তোমাদের যদি সন্তান থাকে, তবে তোমরা যা রেখে গেছ তা থেকে তাদের শেয়ার হবে এক-অষ্টমাংশ বা ওয়ান-এইটথ (الثُّمُنُ); তোমরা যে অসিয়ত করো তা পূরণ কিংবা ঋণ পরিশোধের পর। আর যদি কোনো মেল নোড বা ফিমেল নোডের ‘Kalalah’ [পিতা-মাতা এবং সন্তান—উভয় রুট ও আউটপুটহীন আইসোলেটেড নোড স্টেট] অবস্থায় উত্তরাধিকার ডেটা প্রসেস করা হয় এবং তার একটি কো-লিঙ্কড ভাই বা বোন (أَخٌ أَوْ أُخْتٌ) থাকে, তবে তাদের প্রত্যেকের জন্য ডেটা লেজারে লক হবে এক-ষষ্ঠাংশ বা ওয়ান-সিক্সথ; আর যদি তারা সংখ্যায় এর চেয়ে অধিক বা মাল্টিপল হয়, তবে তারা সবাই সামষ্টিক উপায়ে এক-তৃতীয়াংশ বা ওয়ান-থার্ড (الثُّلُثِ) টোটাল ভলিউমের মধ্যে সমান অংশীদার বা শরিক (شُرَكَاءُ) হবে; অসিয়ত পূরণ কিংবা ঋণ পরিশোধের পর—সিস্টেমের অন্য কোনো ভেরিফাইড নোডের ফাইনান্সিয়াল ওয়ালেটে কোনো প্রকার কৃত্রিম এরর বা ক্ষতি না করে (غَيْرَ مُضَارٍّ)। এটি সরাসরি Allah-এর সার্ভার থেকে ডেপ্লয়কৃত পরম কসমিক ডিরেক্টিভ বা নির্দেশ; আর Allah সর্বজ্ঞ, পরম সহনশীল।",
-      "modern_translation_en": "And for your male nodes is half (نِصْفُ) of what your legal spouses leave behind if they have no offspring node; but if they have offspring, your wallet receives one-fourth (الرُّبُعُ) of what they leave, after executing any declared bequests or debt settlements. And for your spouses is one-fourth of what you leave if you have no offspring; but if you have offspring, their portion is one-eighth (الثُّمُنُ) of what you leave, after executing bequests or debts. And if a male or female node passes away in the state of 'Kalalah' [having neither parental roots nor direct offspring outputs] and leaves a brother or sister node (أَخٌ أَوْ أُخْتٌ), then for each of them is one-sixth; but if they are more numerous, they shall be equal co-partners (شُرَكَاءُ) in one-third (الثُّلُثِ) of the total volume, after bequests and debts—without inflicting any artificial harm or liability (غَيْرَ مُضَارٍّ). This is an immutable directive from Allah; and Allah is All-Knowing, Most Forbearing.",
-      "core_meaning_bn": "দম্পতি ও দূরবর্তী আত্মীয়দের মধ্যে উত্তরাধিকার বণ্টনের পুঙ্খানুপুঙ্খ নীতি ও ঋণের অগ্রাধিকার।",
-      "core_meaning_en": "Detailed parameters of spousal and collateral inheritance, prioritizing debts and non-harmful bequests.",
+      "modern_translation_bn": "আর তোমাদের স্ত্রীদের পরিত্যক্ত সম্পত্তিতে তোমাদের অংশ হলো অর্ধেক—যদি তাদের কোনো সন্তান না থাকে। কিন্তু তাদের কোনো সন্তান থাকলে তোমরা পাবে পরিত্যক্ত সম্পত্তির এক-চতুর্থাংশ; তাদের অসিয়ত পূরণ ও ঋণ পরিশোধের পর। আর তোমাদের পরিত্যক্ত সম্পত্তিতে স্ত্রীদের হিস্যা হলো এক-চতুর্থাংশ—যদি তোমাদের কোনো সন্তান না থাকে। কিন্তু তোমাদের কোনো সন্তান থাকলে তারা পাবে এক-অষ্টমাংশ; তোমাদের অসিয়ত পূরণ ও ঋণ পরিশোধের পর। আর যদি কোনো ব্যক্তি—পুরুষ হোক বা নারী—কালালাহ্‌ হয় (অর্থাৎ তার কোনো পিতামাতা বা সন্তানাদি নেই) এবং তার একজন (বৈমাত্রেয়) ভাই বা বোন থাকে, তবে তাদের প্রত্যেকের জন্য এক-ষষ্ঠাংশ। আর যদি তারা এর চেয়ে বেশি হয়, তবে তারা সকলে এক-তৃতীয়াংশের সমান অংশীদার হবে; অসিয়ত পূরণ ও ঋণ পরিশোধের পর—কারো কোনো আর্থিক ক্ষতিসাধন না করে। এ হলো আল্লাহর পক্ষ থেকে অলঙ্ঘনীয় অনুশাসন; আর আল্লাহ সর্বজ্ঞ ও পরম সহনশীল।",
+      "modern_translation_en": "And for you is one-half of what your wives leave behind if they have no child. But if they have a child, then for you is one-fourth of what they leave, after the payment of any bequest they may have made or any debt. And for your wives is one-fourth of what you leave if you have no child; but if you have a child, then for them is one-eighth of what you leave, after any bequest you may have made or any debt. And if a man or woman leaves an estate as Kalalah (having neither ascendants nor descendants) and has a brother or a sister, then for each of them is one-sixth. But if they are more than two, they shall share equally in one-third, after any bequest that is made or any debt—without causing financial injury or prejudice to the heirs. An ordinance from Allah; and Allah is All-Knowing, Most Forbearing.",
+      "core_meaning_bn": "স্ত্রী নিঃসন্তান হলে স্বামীর অর্ধেক এবং সন্তান থাকলে এক-চতুর্থাংশ; স্বামী নিঃসন্তান হলে স্ত্রীর এক-চতুর্থাংশ এবং সন্তান থাকলে এক-অষ্টমাংশ; কালালাহ্‌র ক্ষেত্রে বৈমাত্রেয় ভাইবোনের প্রত্যেকে এক-ষষ্ঠাংশ এবং একাধিক হলে এক-তৃতীয়াংশে সমঅংশীদার—অসিয়ত ও ঋণ পরিশোধের পর কারো ক্ষতিসাধন না করে।",
+      "core_meaning_en": "Husbands receive half of what wives leave if childless, or one-fourth if they have a child; wives receive one-fourth if husbands are childless, or one-eighth if they have a child. In Kalalah (no direct ascendants or descendants), a single uterine sibling receives one-sixth, and if multiple, they share equally in one-third—all after bequests and debts, without causing prejudice or injury.",
       "metadata": {
         "core_meaning_bn": "দম্পতি ও দূরবর্তী আত্মীয়দের মধ্যে উত্তরাধিকার বণ্টনের পুঙ্খানুপুঙ্খ নীতি ও ঋণের অগ্রাধিকার।",
         "core_meaning_en": "Detailed parameters of spousal and collateral inheritance, prioritizing debts and non-harmful bequests.",
@@ -4209,20 +4370,22 @@
           "position": 1,
           "text_uthmani": "تِلْكَ",
           "transliteration": "til'ka",
-          "translation_bn": "এইসব",
+          "translation_bn": "এ হলো",
           "root": "—",
           "lemma": "ذَٰلِك",
-          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)"
+          "grammar_bn": "নির্দেশক সর্বনাম (Demonstrative)",
+          "translation_en": "these are"
         },
         {
           "id": 14695,
           "position": 2,
           "text_uthmani": "حُدُودُ",
           "transliteration": "ḥudūdu",
-          "translation_bn": "সীমাসমূহ",
+          "translation_bn": "সীমারেখা",
           "root": "حدد",
           "lemma": "حُدُود",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the statutory limits of"
         },
         {
           "id": 14696,
@@ -4232,27 +4395,30 @@
           "translation_bn": "আল্লাহর",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 14698,
           "position": 4,
           "text_uthmani": "وَمَن",
           "transliteration": "waman",
-          "translation_bn": "এবং যে",
+          "translation_bn": "আর যে কেউ",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and whoever"
         },
         {
           "id": 14699,
           "position": 5,
           "text_uthmani": "يُطِعِ",
           "transliteration": "yuṭiʿi",
-          "translation_bn": "আনুগত্য করবে",
+          "translation_bn": "আনুগত্য করে",
           "root": "طوع",
           "lemma": "أَطَاعَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "obeys"
         },
         {
           "id": 14700,
@@ -4262,17 +4428,19 @@
           "translation_bn": "আল্লাহর",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 14701,
           "position": 7,
           "text_uthmani": "وَرَسُولَهُۥ",
           "transliteration": "warasūlahu",
-          "translation_bn": "ও তাঁর রাসূলের",
+          "translation_bn": "এবং তাঁর রাসূলের",
           "root": "رسل",
           "lemma": "رَسُول",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and His Messenger"
         },
         {
           "id": 14702,
@@ -4282,17 +4450,19 @@
           "translation_bn": "তিনি তাকে প্রবেশ করাবেন",
           "root": "دخل",
           "lemma": "أُدْخِلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "He will admit him"
         },
         {
           "id": 14703,
           "position": 9,
           "text_uthmani": "جَنَّـٰتٍۢ",
           "transliteration": "jannātin",
-          "translation_bn": "জান্নাতে",
+          "translation_bn": "এমন জান্নাতে",
           "root": "جنن",
           "lemma": "جَنَّة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "into gardens"
         },
         {
           "id": 14704,
@@ -4302,97 +4472,107 @@
           "translation_bn": "প্রবাহিত হয়",
           "root": "جري",
           "lemma": "جَرَيْ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "flows"
         },
         {
           "id": 14705,
           "position": 11,
           "text_uthmani": "مِن",
           "transliteration": "min",
-          "translation_bn": "(থেকে)",
+          "translation_bn": "এর",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "from"
         },
         {
           "id": 14706,
           "position": 12,
           "text_uthmani": "تَحْتِهَا",
           "transliteration": "taḥtihā",
-          "translation_bn": "তার পাদদেশে",
+          "translation_bn": "তলদেশ দিয়ে",
           "root": "تحت",
           "lemma": "تَحْت",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "beneath which"
         },
         {
           "id": 14707,
           "position": 13,
           "text_uthmani": "ٱلْأَنْهَـٰرُ",
           "transliteration": "l-anhāru",
-          "translation_bn": "ঝর্ণাধারা",
+          "translation_bn": "নদীসমূহ",
           "root": "نهر",
           "lemma": "نَهَر",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "rivers"
         },
         {
           "id": 14708,
           "position": 14,
           "text_uthmani": "خَـٰلِدِينَ",
           "transliteration": "khālidīna",
-          "translation_bn": "তারা স্থায়ী হবে",
+          "translation_bn": "চিরস্থায়ী হয়ে",
           "root": "خلد",
           "lemma": "خَٰلِد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "abiding eternally"
         },
         {
           "id": 14709,
           "position": 15,
           "text_uthmani": "فِيهَا ۚ",
           "transliteration": "fīhā",
-          "translation_bn": "তার মধ্যে",
+          "translation_bn": "সেখানে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "therein"
         },
         {
           "id": 14711,
           "position": 16,
           "text_uthmani": "وَذَٰلِكَ",
           "transliteration": "wadhālika",
-          "translation_bn": "এবং এটাই",
+          "translation_bn": "আর তা",
           "root": "—",
           "lemma": "ذَٰلِك",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and that"
         },
         {
           "id": 14712,
           "position": 17,
           "text_uthmani": "ٱلْفَوْزُ",
           "transliteration": "l-fawzu",
-          "translation_bn": "সাফল্য",
+          "translation_bn": "মহাসাফল্য",
           "root": "فوز",
           "lemma": "فَوْز",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "is the triumph"
         },
         {
           "id": 14713,
           "position": 18,
           "text_uthmani": "ٱلْعَظِيمُ",
           "transliteration": "l-ʿaẓīmu",
-          "translation_bn": "বিরাট",
+          "translation_bn": "পরম",
           "root": "عظم",
           "lemma": "عَظِيم",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "supreme / great"
         },
         {
           "id": 14714,
           "position": 19,
           "text_uthmani": "١٣",
           "transliteration": "",
-          "translation_bn": "(১৩)",
+          "translation_bn": "১৩",
           "root": "—",
           "lemma": "١٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "13"
         }
       ],
       "translation_en": "These are the limits set by Allah, and whoever obeys Allah and His Messenger will be admitted by Him to gardens under which rivers flow, abiding eternally therein; and that is the great achievement.",
@@ -4400,10 +4580,10 @@
       "meta_bn": "কসমিক বাউন্ডারি ও চিরস্থায়ী অপ্টিমাইজেশন আউটপুট",
       "meta_en": "Cosmic Boundaries and Permanent System Optimization",
       "conventional_bn": "এগুলো আল্লাহর নির্ধারিত সীমানা। আর যে কেউ আল্লাহ ও তাঁর রাসূলের আনুগত্য করবে, তিনি তাকে প্রবেশ করাবেন জান্নাতসমূহে, যার তলদেশ দিয়ে নদী প্রবাহিত, সেখানে তারা চিরকাল থাকবে; আর এটিই মহা সাফল্য।",
-      "modern_translation_bn": "এই প্রতিটি ফ্র্যাকশনাল রুল ও ইনসাফ ম্যাট্রিক্স হলো Allah-এর নির্ধারিত পরম কসমিক বাউন্ডারি ও সিস্টেমের শেষ সীমানা (حُدُودُ اللَّهِ)। আর যে কোনো ইউজার নোড পরম সোর্স Allah এবং তাঁর ডেপ্লয়কৃত প্রধান ডাটা-ট্রান্সমিশন চেইনের (وَرَسُولَهُ) সুনির্দিষ্ট কমান্ড এক্সিকিউট বা আনুগত্য করবে—তিনি তার ওওএস-কে সরাসরি এক্সেস দেবেন জান্নাতের সেই হাই-ব্যান্ডউইথ চিরসবুজ ইকোসিস্টেমে, যার ব্যাক-এন্ডে অবিরত প্রবাহিত রয়েছে জীবনদায়ী এনার্জি চ্যানেল বা নদীসমূহ, সেখানে তারা চিরকাল পার্মানেন্টলি বাউন্ড বা ট্র্যাপড (خَالِدِينَ) থাকবে; আর এটিই মহাজাগতিক অডিটে ওওএসের জন্য পরম উত্তীর্ণ ও মহা সাফল্য (الْفَوْزُ الْعَظِيمُ)।",
-      "modern_translation_en": "These fractional distribution rules constitute the divine cosmic boundaries of Allah (حُدُودُ اللَّهِ). And whoever executes complete compliance with Allah and His designated Data-Transmission Messenger (وَرَسُولَهُ), He will admit their operating system into the mega-bandwidth ecosystems of Jannat beneath which rivers of vitality flow, abiding permanently therein (خَالِدِينَ); and that is the ultimate systemic success (الْفَوْزُ الْعَظِيمُ).",
-      "core_meaning_bn": "স্রষ্টার নির্ধারিত ভারসাম্যপূর্ণ সীমার প্রতি আনুগত্যের ফলস্বরূপ চিরন্তন সাফল্য ও আত্মিক মুক্তি।",
-      "core_meaning_en": "Abiding by divine boundaries leads to enduring fulfillment and spiritual elevation.",
+      "modern_translation_bn": "এ হলো আল্লাহ কর্তৃক নির্ধারিত অলঙ্ঘনীয় সীমারেখা। আর যে কেউ আল্লাহ ও তাঁর রাসূলের আনুগত্য করবে, তিনি তাকে এমন সব জান্নাতে প্রবেশ করাবেন যার তলদেশ দিয়ে নদীমালা প্রবাহিত, যেখানে তারা চিরকাল থাকবে; আর এটাই হলো মহাসাফল্য।",
+      "modern_translation_en": "These are the precise limits set by Allah. Whoever obeys Allah and His Messenger will be admitted into gardens graced with flowing streams, to abide therein forever; and that is the supreme triumph.",
+      "core_meaning_bn": "এগুলো আল্লাহর সুনির্দিষ্ট ও পবিত্র বিধানের সীমারেখা; যে ব্যক্তি আল্লাহ ও তাঁর রাসূলের আনুগত্য করে এই বণ্টনব্যবস্থা মেনে চলে, সে চিরস্থায়ী জান্নাত ও মহাসাফল্য লাভ করবে।",
+      "core_meaning_en": "These legal shares are the sacred statutory limits of Allah; whoever obeys Allah and His Messenger in observing them will be admitted into eternal gardens beneath which rivers flow—and that is the supreme triumph.",
       "metadata": {
         "core_meaning_bn": "স্রষ্টার নির্ধারিত ভারসাম্যপূর্ণ সীমার প্রতি আনুগত্যের ফলস্বরূপ চিরন্তন সাফল্য ও আত্মিক মুক্তি।",
         "core_meaning_en": "Abiding by divine boundaries leads to enduring fulfillment and spiritual elevation.",
@@ -4423,20 +4603,22 @@
           "position": 1,
           "text_uthmani": "وَمَن",
           "transliteration": "waman",
-          "translation_bn": "এবং যে",
+          "translation_bn": "আর যে কেউ",
           "root": "—",
           "lemma": "مَن\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and whoever"
         },
         {
           "id": 15770,
           "position": 2,
           "text_uthmani": "يَعْصِ",
           "transliteration": "yaʿṣi",
-          "translation_bn": "অবাধ্য হবে",
+          "translation_bn": "অবাধ্য হয়",
           "root": "عصي",
           "lemma": "عَصَا",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "disobeys"
         },
         {
           "id": 15771,
@@ -4446,117 +4628,129 @@
           "translation_bn": "আল্লাহর",
           "root": "اله",
           "lemma": "ٱللَّه",
-          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)"
+          "grammar_bn": "নামবাচক বিশেষ্য (Proper Noun)",
+          "translation_en": "Allah"
         },
         {
           "id": 15772,
           "position": 4,
           "text_uthmani": "وَرَسُولَهُۥ",
           "transliteration": "warasūlahu",
-          "translation_bn": "ও তাঁর রাসূলের",
+          "translation_bn": "এবং তাঁর রাসূলের",
           "root": "رسل",
           "lemma": "رَسُول",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and His Messenger"
         },
         {
           "id": 15773,
           "position": 5,
           "text_uthmani": "وَيَتَعَدَّ",
           "transliteration": "wayataʿadda",
-          "translation_bn": "এবং লঙ্ঘন করবে",
+          "translation_bn": "এবং লঙ্ঘন করে",
           "root": "عدو",
           "lemma": "يَتَعَدَّ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and transgresses"
         },
         {
           "id": 15774,
           "position": 6,
           "text_uthmani": "حُدُودَهُۥ",
           "transliteration": "ḥudūdahu",
-          "translation_bn": "সীমাসমূহের তাঁর",
+          "translation_bn": "তাঁর সীমারেখা",
           "root": "حدد",
           "lemma": "حُدُود",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "His limits"
         },
         {
           "id": 15775,
           "position": 7,
           "text_uthmani": "يُدْخِلْهُ",
           "transliteration": "yud'khil'hu",
-          "translation_bn": "তাকে তিনি প্রবেশ করাবেন",
+          "translation_bn": "তিনি তাকে প্রবেশ করাবেন",
           "root": "دخل",
           "lemma": "أُدْخِلَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "He will admit him"
         },
         {
           "id": 15776,
           "position": 8,
           "text_uthmani": "نَارًا",
           "transliteration": "nāran",
-          "translation_bn": "(জাহান্নামের) আগুনে",
+          "translation_bn": "আগুনে",
           "root": "نور",
           "lemma": "نَار",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "into a Fire"
         },
         {
           "id": 15777,
           "position": 9,
           "text_uthmani": "خَـٰلِدًۭا",
           "transliteration": "khālidan",
-          "translation_bn": "সে স্থায়ী হবে",
+          "translation_bn": "চিরস্থায়ী হয়ে",
           "root": "خلد",
           "lemma": "خَٰلِد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "abiding eternally"
         },
         {
           "id": 15778,
           "position": 10,
           "text_uthmani": "فِيهَا",
           "transliteration": "fīhā",
-          "translation_bn": "তার মধ্যে",
+          "translation_bn": "সেখানে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "therein"
         },
         {
           "id": 15779,
           "position": 11,
           "text_uthmani": "وَلَهُۥ",
           "transliteration": "walahu",
-          "translation_bn": "এবং তার জন্য (রয়েছে)",
+          "translation_bn": "এবং তার জন্য",
           "root": "—",
           "lemma": "وَلَهُۥ",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "and for him"
         },
         {
           "id": 15780,
           "position": 12,
           "text_uthmani": "عَذَابٌۭ",
           "transliteration": "ʿadhābun",
-          "translation_bn": "শাস্তি",
+          "translation_bn": "রয়েছে শাস্তি",
           "root": "عذب",
           "lemma": "عَذَاب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is a punishment"
         },
         {
           "id": 15781,
           "position": 13,
           "text_uthmani": "مُّهِينٌۭ",
           "transliteration": "muhīnun",
-          "translation_bn": "অপমানকর",
+          "translation_bn": "লাঞ্ছনাকর",
           "root": "هون",
           "lemma": "مُّهِين",
-          "grammar_bn": "বিশেষণ (Adjective)"
+          "grammar_bn": "বিশেষণ (Adjective)",
+          "translation_en": "humiliating"
         },
         {
           "id": 15782,
           "position": 14,
           "text_uthmani": "١٤",
           "transliteration": "",
-          "translation_bn": "(১৪)",
+          "translation_bn": "১৪",
           "root": "—",
           "lemma": "١٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "14"
         }
       ],
       "translation_en": "And whoever disobeys Allah and His Messenger and transgresses His limits - He will put him into the Fire to abide eternally therein, and he will have a humiliating punishment.",
@@ -4564,10 +4758,10 @@
       "meta_bn": "বাউন্ডারি ব্রেক ও পার্মানেন্ট সিস্টেম ক্র্যাশ মোড",
       "meta_en": "Boundary Violation and Permanent System Crash",
       "conventional_bn": "আর যে কেউ আল্লাহ ও তাঁর রাসূলের অবাধ্য হবে এবং তাঁর সীমানা লঙ্ঘন করবে, তিনি তাকে আগুনে প্রবেশ করাবেন, সেখানে সে চিরকাল থাকবে; আর তার জন্য রয়েছে লাঞ্ছনাদায়ক শাস্তি।",
-      "modern_translation_bn": "আর যে কেউ পরম সোর্স Allah এবং তাঁর রাসূলের চেইন অব কমান্ড ভায়োলেশন বা অবাধ্যতা (يَعْصِ) করবে এবং তাঁর তৈরি করা এই গাণিতিক বাউন্ডারি লাইন ব্রেক বা সীমালঙ্ঘন (وَيَتَعَدَّ حُدُودَهُ) করবে—তিনি তার করাপ্টেড ওওএস-কে সরাসরি রি-রুট বা নিক্ষেপ করবেন সেই তীব্র থার্মোডাইনামিক ক্র্যাশ-জোন বা আগুনে (نَارًا), সেখানে সে চিরকাল স্থায়ীভাবে ট্র্যাপড থাকবে; আর তার জন্য নির্ধারিত রয়েছে এক চূড়ান্ত কগনিটিভ অপমান ও লাঞ্ছনাদায়ক ক্র্যাশ (عَذَابٌ مُّهِينٌ)।",
-      "modern_translation_en": "And whoever defies Allah and His Messenger and transgresses His mathematical boundaries (وَيَتَعَدَّ حُدُودَهُ), He will cast their corrupted OOS into the high-entropy thermal crash zone of Fire (نَارًا), abiding permanently therein; and for them is a humiliating and degrading punishment (عَذَابٌ مُّهِينٌ).",
-      "core_meaning_bn": "ঐশী নৈতিক সীমা লঙ্ঘন এবং অন্যের অধিকার হরণের অবধারিত অপমানজনক শাস্তি।",
-      "core_meaning_en": "The humiliating penalty awaiting those who transgress moral limits and violate rights.",
+      "modern_translation_bn": "পক্ষান্তরে যে কেউ আল্লাহ ও তাঁর রাসূলের অবাধ্য হবে এবং তাঁর নির্ধারিত সীমারেখাগুলো লঙ্ঘন করবে, তিনি তাকে আগুনে নিক্ষেপ করবেন যেখানে সে চিরকাল থাকবে; এবং তার জন্য অপেক্ষা করছে এক চরম লাঞ্ছনাকর শাস্তি।",
+      "modern_translation_en": "But whoever disobeys Allah and His Messenger and transgresses His set boundaries, He will cast into a Fire to abide therein perpetually; and for them is a humiliating punishment.",
+      "core_meaning_bn": "যে ব্যক্তি আল্লাহ ও তাঁর রাসূলের অবাধ্য হয়ে উত্তরাধিকারের এই সীমারেখা লঙ্ঘন করবে, সে চিরস্থায়ী জাহান্নামের লাঞ্ছনাকর শাস্তির মুখোমুখি হবে।",
+      "core_meaning_en": "Whoever disobeys Allah and His Messenger and transgresses His ordained boundaries of inheritance will be cast into the Fire to abide therein, suffering a degrading punishment.",
       "metadata": {
         "core_meaning_bn": "ঐশী নৈতিক সীমা লঙ্ঘন এবং অন্যের অধিকার হরণের অবধারিত অপমানজনক শাস্তি।",
         "core_meaning_en": "The humiliating penalty awaiting those who transgress moral limits and violate rights.",
