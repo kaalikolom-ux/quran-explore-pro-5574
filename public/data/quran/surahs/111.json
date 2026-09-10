@@ -15,7 +15,8 @@
           "translation_bn": "ধ্বংস হোক",
           "root": "تبب",
           "lemma": "تَبَّ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "Perish"
         },
         {
           "id": 19,
@@ -25,7 +26,8 @@
           "translation_bn": "দু'হাত",
           "root": "يدي",
           "lemma": "يَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "the two hands"
         },
         {
           "id": 20,
@@ -35,27 +37,30 @@
           "translation_bn": "আবু",
           "root": "ابو",
           "lemma": "أَبٌ",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of Abu"
         },
         {
           "id": 21,
           "position": 4,
           "text_uthmani": "لَهَبٍۢ",
           "transliteration": "lahabin",
-          "translation_bn": "লাহাবের",
+          "translation_bn": "লাহাবের,",
           "root": "لهب",
           "lemma": "لَهَب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "Lahab,"
         },
         {
           "id": 22,
           "position": 5,
           "text_uthmani": "وَتَبَّ",
           "transliteration": "watabba",
-          "translation_bn": "এবং সেও ধ্বংস হোক",
+          "translation_bn": "এবং সে নিজেও ধ্বংস হোক।",
           "root": "تبب",
           "lemma": "تَبَّ",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and ruined is he."
         },
         {
           "id": 23,
@@ -65,7 +70,8 @@
           "translation_bn": "(১)",
           "root": "—",
           "lemma": "١",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
         }
       ],
       "translation_en": "May the hands of Abu Lahab be ruined, and ruined is he.",
@@ -102,40 +108,44 @@
           "position": 1,
           "text_uthmani": "مَآ",
           "transliteration": "mā",
-          "translation_bn": "না",
+          "translation_bn": "কোনো কাজে আসেনি",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "না-বোধক (Negative)"
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "Not"
         },
         {
           "id": 950,
           "position": 2,
           "text_uthmani": "أَغْنَىٰ",
           "transliteration": "aghnā",
-          "translation_bn": "কাজে আসলো",
+          "translation_bn": "উপকারে আসল",
           "root": "غني",
           "lemma": "أَغْنَىٰ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "availed"
         },
         {
           "id": 951,
           "position": 3,
           "text_uthmani": "عَنْهُ",
           "transliteration": "ʿanhu",
-          "translation_bn": "তার পক্ষে",
+          "translation_bn": "তার",
           "root": "—",
           "lemma": "عَن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "him"
         },
         {
           "id": 952,
           "position": 4,
           "text_uthmani": "مَالُهُۥ",
           "transliteration": "māluhu",
-          "translation_bn": "তার সম্পদ",
+          "translation_bn": "তার ধন-সম্পদ",
           "root": "مول",
           "lemma": "مَال",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "his wealth"
         },
         {
           "id": 953,
@@ -145,17 +155,19 @@
           "translation_bn": "আর যা",
           "root": "—",
           "lemma": "مَا\r",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and what"
         },
         {
           "id": 954,
           "position": 6,
           "text_uthmani": "كَسَبَ",
           "transliteration": "kasaba",
-          "translation_bn": "সে  উপার্জন করেছিল",
+          "translation_bn": "সে উপার্জন করেছিল।",
           "root": "كسب",
           "lemma": "كَسَبَ",
-          "grammar_bn": "ক্রিয়া (Verb)"
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "he earned."
         },
         {
           "id": 955,
@@ -165,7 +177,8 @@
           "translation_bn": "(২)",
           "root": "—",
           "lemma": "٢",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
         }
       ],
       "translation_en": "His wealth will not avail him or that which he gained.",
@@ -202,40 +215,44 @@
           "position": 1,
           "text_uthmani": "سَيَصْلَىٰ",
           "transliteration": "sayaṣlā",
-          "translation_bn": "শীঘ্রই জ্বলবে",
+          "translation_bn": "শীঘ্রই সে প্রবেশ করবে",
           "root": "صلي",
           "lemma": "يَصْلَى",
-          "grammar_bn": "ভবিষ্যদ্বাচক (Future)"
+          "grammar_bn": "ভবিষ্যদ্বাচক (Future)",
+          "translation_en": "He will burn in"
         },
         {
           "id": 2626,
           "position": 2,
           "text_uthmani": "نَارًۭا",
           "transliteration": "nāran",
-          "translation_bn": "আগুনে",
+          "translation_bn": "আগুনে,",
           "root": "نور",
           "lemma": "نَار",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "a Fire"
         },
         {
           "id": 2627,
           "position": 3,
           "text_uthmani": "ذَاتَ",
           "transliteration": "dhāta",
-          "translation_bn": "সমন্বিত",
+          "translation_bn": "লেলিহান",
           "root": "—",
           "lemma": "ذُو",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of blazing"
         },
         {
           "id": 2628,
           "position": 4,
           "text_uthmani": "لَهَبٍۢ",
           "transliteration": "lahabin",
-          "translation_bn": "শিখা",
+          "translation_bn": "শিখাবিশিষ্ট,",
           "root": "لهب",
           "lemma": "لَهَب",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "flames,"
         },
         {
           "id": 2629,
@@ -245,7 +262,8 @@
           "translation_bn": "(৩)",
           "root": "—",
           "lemma": "٣",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
         }
       ],
       "translation_en": "He will [enter to] burn in a Fire of [blazing] flame",
@@ -282,10 +300,11 @@
           "position": 1,
           "text_uthmani": "وَٱمْرَأَتُهُۥ",
           "transliteration": "wa-im'ra-atuhu",
-          "translation_bn": "এবং তার স্ত্রীও",
+          "translation_bn": "এবং তার স্ত্রীও,",
           "root": "مرا",
           "lemma": "ٱمْرَأَت",
-          "grammar_bn": "সংযোজক অব্যয় (Conjunction)"
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And his wife,"
         },
         {
           "id": 4042,
@@ -295,17 +314,19 @@
           "translation_bn": "বহনকারিণী",
           "root": "حمل",
           "lemma": "حَمَّالَة",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "carrier of"
         },
         {
           "id": 4043,
           "position": 3,
           "text_uthmani": "ٱلْحَطَبِ",
           "transliteration": "l-ḥaṭabi",
-          "translation_bn": "কাঠের",
+          "translation_bn": "লাকড়ির (কাঁটার),",
           "root": "حطب",
           "lemma": "حَطَب",
-          "grammar_bn": "শব্দ"
+          "grammar_bn": "শব্দ",
+          "translation_en": "firewood,"
         },
         {
           "id": 4044,
@@ -315,7 +336,8 @@
           "translation_bn": "(৪)",
           "root": "—",
           "lemma": "٤",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
         }
       ],
       "translation_en": "And his wife [as well] - the carrier of firewood.",
@@ -352,20 +374,22 @@
           "position": 1,
           "text_uthmani": "فِى",
           "transliteration": "fī",
-          "translation_bn": "মধ্যে",
+          "translation_bn": "থাকবে",
           "root": "—",
           "lemma": "فِى\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "Around"
         },
         {
           "id": 5281,
           "position": 2,
           "text_uthmani": "جِيدِهَا",
           "transliteration": "jīdihā",
-          "translation_bn": "তার গলার",
+          "translation_bn": "তার গলায়",
           "root": "جيد",
           "lemma": "جِيد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "her neck"
         },
         {
           "id": 5282,
@@ -375,27 +399,30 @@
           "translation_bn": "দড়ি",
           "root": "حبل",
           "lemma": "حَبْل",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is a rope"
         },
         {
           "id": 5283,
           "position": 4,
           "text_uthmani": "مِّن",
           "transliteration": "min",
-          "translation_bn": "থেকে",
+          "translation_bn": "হতে",
           "root": "—",
           "lemma": "مِن\r",
-          "grammar_bn": "অব্যয় (Preposition)"
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "of"
         },
         {
           "id": 5284,
           "position": 5,
           "text_uthmani": "مَّسَدٍۭ",
           "transliteration": "masadin",
-          "translation_bn": "পাকানো",
+          "translation_bn": "পাকানো খেজুরের আঁশের।",
           "root": "مسد",
           "lemma": "مَّسَد",
-          "grammar_bn": "বিশেষ্য (Noun)"
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "twisted palm-fiber."
         },
         {
           "id": 5285,
@@ -405,7 +432,8 @@
           "translation_bn": "(৫)",
           "root": "—",
           "lemma": "٥",
-          "grammar_bn": "মার্কার"
+          "grammar_bn": "মার্কার",
+          "translation_en": "(5)"
         }
       ],
       "translation_en": "Around her neck is a rope of [twisted] fiber.",
