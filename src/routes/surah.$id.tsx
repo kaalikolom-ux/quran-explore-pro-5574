@@ -633,9 +633,9 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
     if (res.ok) {
       const freshData: SurahData = await res.json();
       applyLocalMetaOverrides(sId, freshData);
-      saveSurahOffline(sId, freshData).catch(() => {});
-      // Cloud overrides run in parallel
+      // Cloud overrides run first, then save to offline storage!
       await applyCloudOverrides(sId, freshData);
+      saveSurahOffline(sId, freshData).catch(() => {});
       return freshData;
     }
   } catch (err) {
@@ -646,7 +646,8 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
   const offlineData = await getSurahOffline(sId);
   if (offlineData?.ayahs && offlineData.ayahs.length > 0) {
     applyLocalMetaOverrides(sId, offlineData);
-    applyCloudOverrides(sId, offlineData).catch(() => {});
+    await applyCloudOverrides(sId, offlineData);
+    saveSurahOffline(sId, offlineData).catch(() => {});
     return offlineData;
   }
 
@@ -655,8 +656,8 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
   if (fallbackRes.ok) {
     const freshData: SurahData = await fallbackRes.json();
     applyLocalMetaOverrides(sId, freshData);
-    saveSurahOffline(sId, freshData).catch(() => {});
     await applyCloudOverrides(sId, freshData);
+    saveSurahOffline(sId, freshData).catch(() => {});
     return freshData;
   }
 
@@ -669,6 +670,10 @@ const fetchSurahInitData = async (sId: number): Promise<SurahData> => {
     const offlineData = await getSurahOffline(sId);
     if (offlineData?.ayahs && offlineData.ayahs.length > 0) {
       applyLocalMetaOverrides(sId, offlineData);
+      // Non-blocking background sync of cloud overrides to offline storage
+      applyCloudOverrides(sId, offlineData).then((updated) => {
+        saveSurahOffline(sId, updated).catch(() => {});
+      }).catch(() => {});
       return offlineData;
     }
   } catch {}
@@ -680,8 +685,10 @@ const fetchSurahInitData = async (sId: number): Promise<SurahData> => {
     if (res.ok) {
       const initData: SurahData = await res.json();
       applyLocalMetaOverrides(sId, initData);
-      // Run cloud overrides in background asynchronously without blocking instant initial render!
-      applyCloudOverrides(sId, initData).catch(() => {});
+      // Run cloud overrides and persist to offline storage when ready
+      applyCloudOverrides(sId, initData).then((updated) => {
+        saveSurahOffline(sId, updated).catch(() => {});
+      }).catch(() => {});
       return initData;
     }
   } catch (err) {

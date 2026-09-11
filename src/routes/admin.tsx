@@ -111,6 +111,7 @@ import { QuranExportAdmin } from "@/components/QuranExportAdmin";
 import { SurahAudioAdmin } from "@/components/SurahAudioAdmin";
 import { WordPressDashboardOverview } from "@/components/WordPressDashboardOverview";
 import { WordPressSettingsAdmin } from "@/components/WordPressSettingsAdmin";
+import { saveSurahOffline } from "@/lib/offline";
 
 export const Route = createFileRoute("/admin")({
   validateSearch: (search: Record<string, unknown>) => {
@@ -2844,6 +2845,7 @@ function TranslationsAdmin() {
   const [note, setNote] = useState("");
   const [refUrl, setRefUrl] = useState("");
   const [refMarker, setRefMarker] = useState("১");
+  const [editingTranslationId, setEditingTranslationId] = useState<string | null>(null);
 
   const [activeListTab, setActiveListTab] = useState<"overrides" | "dataset">("dataset");
   const [isSyncingSurah, setIsSyncingSurah] = useState(false);
@@ -3208,8 +3210,25 @@ function TranslationsAdmin() {
           console.warn("Failed to sync quran_verses in admin:", qvErr);
         }
 
-        // ৪. Sync to verse_translations overrides table (safe lookup + update/insert)
-        try {
+        // ৪. Sync to verse_translations overrides table
+        if (editingTranslationId) {
+          const { error: updErr } = await supabase
+            .from("verse_translations")
+            .update({
+              surah: parsed.data.surah,
+              ayah: parsed.data.ayah,
+              lang: parsed.data.lang,
+              text: parsed.data.text,
+              note: parsed.data.note || null,
+              created_by: user?.id || null,
+              updated_at: new Date().toISOString(),
+            })
+            .eq("id", editingTranslationId);
+          if (updErr) {
+            console.error("verse_translations update error:", updErr);
+            throw new Error(`অনুবাদ আপডেট ব্যর্থ হয়েছে: ${updErr.message}`);
+          }
+        } else {
           const { data: existingTrans } = await supabase
             .from("verse_translations")
             .select("id")
@@ -3219,7 +3238,7 @@ function TranslationsAdmin() {
             .maybeSingle();
 
           if (existingTrans?.id) {
-            await supabase
+            const { error: updErr } = await supabase
               .from("verse_translations")
               .update({
                 text: parsed.data.text,
@@ -3228,8 +3247,12 @@ function TranslationsAdmin() {
                 updated_at: new Date().toISOString(),
               })
               .eq("id", existingTrans.id);
+            if (updErr) {
+              console.error("verse_translations update error:", updErr);
+              throw new Error(`অনুবাদ আপডেট ব্যর্থ হয়েছে: ${updErr.message}`);
+            }
           } else {
-            await supabase
+            const { error: insErr } = await supabase
               .from("verse_translations")
               .insert({
                 surah: parsed.data.surah,
@@ -3240,12 +3263,14 @@ function TranslationsAdmin() {
                 created_by: user?.id || null,
                 updated_at: new Date().toISOString(),
               });
+            if (insErr) {
+              console.error("verse_translations insert error:", insErr);
+              throw new Error(`অনুবাদ সংরক্ষণ ব্যর্থ হয়েছে: ${insErr.message}`);
+            }
           }
-        } catch (vtErr) {
-          console.warn("verse_translations sync notice:", vtErr);
         }
 
-        // ৪. Local storage sync with full translation fields
+        // ৫. Local storage sync with full translation fields
         try {
           const existingSaved = localStorage.getItem(`quran_ayah_meta_${sNum}_${aNum}`);
           const currentObj = existingSaved ? JSON.parse(existingSaved) : {};
@@ -3274,6 +3299,49 @@ function TranslationsAdmin() {
     },
     onSuccess: () => {
       const sNum = Number(surah);
+      const aNum = Number(ayah);
+      setEditingTranslationId(null);
+
+      // React Query ও অফলাইন ক্যাশে তাৎক্ষণিক সিঙ্ক যাতে রিডার পেজ ০ মিলিসেকেন্ডে আপডেট পায়
+      try {
+        const updateSurahImmutably = (old: any) => {
+          if (!old?.ayahs) return old;
+          return {
+            ...old,
+            ayahs: old.ayahs.map((a: any) => {
+              if (a.ayah !== aNum) return a;
+              const updated = { ...a };
+              if (lng === "core_bn") updated.core_meaning_bn = text.trim();
+              else if (lng === "core_en") updated.core_meaning_en = text.trim();
+              else if (lng === "bn" || lng === "modern_bn") updated.modern_translation_bn = text.trim();
+              else if (lng === "en" || lng === "modern_en") updated.modern_translation_en = text.trim();
+              else if (lng === "bn_std") {
+                updated.conventional_bn = text.trim();
+                updated.translation_bn = text.trim();
+                updated.bn_text = text.trim();
+              } else if (lng === "en_std") {
+                updated.conventional_en = text.trim();
+                updated.translation_en = text.trim();
+                updated.en_text = text.trim();
+              }
+              if (metaBn.trim()) updated.meta_bn = metaBn.trim();
+              if (metaEn.trim()) updated.meta_en = metaEn.trim();
+              return updated;
+            }),
+          };
+        };
+
+        queryClient.setQueryData(["local-surah-cache", sNum], updateSurahImmutably);
+        queryClient.setQueryData(["local-surah-init", sNum], updateSurahImmutably);
+
+        const updatedFull = queryClient.getQueryData(["local-surah-cache", sNum]);
+        if (updatedFull) {
+          saveSurahOffline(sNum, updatedFull).catch(() => {});
+        }
+      } catch (cacheErr) {
+        console.warn("Direct cache update notice:", cacheErr);
+      }
+
       queryClient.invalidateQueries({ queryKey: ["admin-verse-translations", surah] });
       queryClient.invalidateQueries({ queryKey: ["verse-translations"] });
       queryClient.invalidateQueries({ queryKey: ["admin-cloud-verses-status", surah] });
@@ -3299,6 +3367,7 @@ function TranslationsAdmin() {
   });
 
   const handleEditRow = (v: any) => {
+    setEditingTranslationId(v.id);
     setSurah(String(v.surah));
     setAyah(String(v.ayah));
     setLng(v.lang as any);
@@ -3306,7 +3375,14 @@ function TranslationsAdmin() {
     setNote(v.note || "");
     const formElement = document.getElementById("admin-translation-editor-form");
     if (formElement) formElement.scrollIntoView({ behavior: "smooth" });
-    toast.info(`সূরা ${v.surah} : আয়াত ${v.ayah} (${TRANSLATION_LABELS[v.lang] || v.lang}) ফর্মে লোড করা হয়েছে`);
+    toast.info(`সূরা ${v.surah} : আয়াত ${v.ayah} (${TRANSLATION_LABELS[v.lang] || v.lang}) সম্পাদনার জন্য লোড করা হয়েছে`);
+  };
+
+  const handleCancelEditRow = () => {
+    setEditingTranslationId(null);
+    setText("");
+    setNote("");
+    toast.info("সম্পাদনা মোড বাতিল করা হয়েছে");
   };
 
   const currentSurahNum = Math.min(114, Math.max(1, Number(surah) || 1));
@@ -3573,6 +3649,24 @@ function TranslationsAdmin() {
           </span>
         </div>
 
+        {editingTranslationId && (
+          <div className="rounded-lg bg-amber-500/10 border border-amber-500/30 p-2.5 flex items-center justify-between text-xs text-amber-700 dark:text-amber-400">
+            <div className="flex items-center gap-1.5 font-semibold">
+              <Pencil className="size-3.5" />
+              <span>বিদ্যমান অনুবাদ সম্পাদনা মোড সক্রিয় (আয়াত নম্বর বা টেক্সট সংশোধন করে সংরক্ষণ করুন)</span>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleCancelEditRow}
+              className="h-6 text-[11px] border-amber-500/40 hover:bg-amber-500/15 cursor-pointer"
+            >
+              বাতিল / নতুন এন্ট্রি মোড
+            </Button>
+          </div>
+        )}
+
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="space-y-1.5">
             <Label htmlFor="surah" className="text-xs font-semibold flex items-center justify-between">
@@ -3678,6 +3772,31 @@ function TranslationsAdmin() {
             </div>
           </div>
         </div>
+
+        {/* নির্বাচিত আয়াতের লাইভ প্রিভিউ কার্ড (এডমিন নিশ্চিতভাবে দেখতে পাবেন কোন আয়াতটি এডিট করছেন) */}
+        {currentAyahData && (
+          <div className="rounded-lg bg-muted/40 border border-border/70 p-3 space-y-1.5">
+            <div className="flex items-center justify-between text-xs font-bold text-foreground">
+              <span className="text-primary font-bold">
+                চলতি নির্বাচিত আয়াত: সূরা {currentSurahNum} : আয়াত {ayah}
+              </span>
+              {currentAyahData.meta_bn && (
+                <span className="text-[11px] font-normal text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                  {currentAyahData.meta_bn}
+                </span>
+              )}
+            </div>
+            <p className="font-arabic text-right text-base text-foreground leading-relaxed" dir="rtl">
+              {currentAyahData.text_uthmani || currentAyahData.words?.map((w: any) => w.text_uthmani).join(" ")}
+            </p>
+            {(currentAyahData.conventional_bn || currentAyahData.translation_bn) && (
+              <p className="text-[11px] text-muted-foreground line-clamp-2">
+                <span className="font-semibold text-foreground/80">আক্ষরিক: </span>
+                {currentAyahData.conventional_bn || currentAyahData.translation_bn}
+              </p>
+            )}
+          </div>
+        )}
 
         <div className="space-y-1.5">
           <Label htmlFor="text" className="text-xs font-semibold">
