@@ -2862,20 +2862,20 @@ function TranslationsAdmin() {
   });
 
   const handleInsertReference = () => {
-    if (!refUrl.trim()) {
-      toast.error("অনুগ্রহ করে একটি রেফারেন্স লিঙ্ক (URL) দিন");
-      return;
-    }
-    const cleanUrl = refUrl.trim();
     const cleanMarker = refMarker.trim() || "১";
-    const snippet = ` [${cleanMarker}](${cleanUrl})`;
+    const cleanUrl = refUrl.trim();
+    const snippet = cleanUrl ? ` [${cleanMarker}](${cleanUrl})` : ` [${cleanMarker}]`;
 
     setText((prev) => (prev ? prev.trimEnd() + snippet : snippet.trim()));
-    if (!note.trim()) {
+    if (cleanUrl && !note.trim()) {
       setNote(`রেফারেন্স: [${cleanMarker}] ${cleanUrl}`);
     }
 
-    toast.success(`রেফারেন্স [${cleanMarker}] অনুবাদ টেক্সটে যুক্ত হয়েছে!`);
+    toast.success(
+      cleanUrl
+        ? `রেফারেন্স লিঙ্ক [${cleanMarker}] অনুবাদ টেক্সটে যুক্ত হয়েছে!`
+        : `রেফারেন্স মার্কার [${cleanMarker}] অনুবাদ টেক্সটে যুক্ত হয়েছে!`
+    );
 
     // Auto increment marker for next reference
     const banglaNums = ["১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯", "১০"];
@@ -3735,7 +3735,7 @@ function TranslationsAdmin() {
             {/* ২. রেফারেন্স URL / পোস্ট নির্বাচন */}
             <div className="sm:col-span-8 space-y-1.5">
               <Label className="text-[11px] font-semibold text-muted-foreground flex items-center justify-between">
-                <span>রেফারেন্স পোস্টের লিংক / URL</span>
+                <span>রেফারেন্স পোস্টের লিংক / URL <span className="font-normal text-muted-foreground/70">(ঐচ্ছিক)</span></span>
                 {articlesQuery.data && articlesQuery.data.length > 0 && (
                   <span className="text-[10px] text-primary/80 font-normal">
                     ড্রপডাউন থেকে আর্টিকেলের লিংক সহজে নিতে পারেন
@@ -3746,7 +3746,7 @@ function TranslationsAdmin() {
                 <Input
                   value={refUrl}
                   onChange={(e) => setRefUrl(e.target.value)}
-                  placeholder="https://example.com/post অথবা /articles/slug"
+                  placeholder="ঐচ্ছিক: https://example.com/post অথবা /articles/slug"
                   className="h-8.5 text-xs flex-1 bg-background"
                 />
                 {articlesQuery.data && articlesQuery.data.length > 0 && (
