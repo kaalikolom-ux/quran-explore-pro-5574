@@ -3937,10 +3937,29 @@ function TranslationsAdmin() {
                   <p className="font-arabic text-base text-foreground text-right" dir="rtl">
                     {a.text_uthmani || a.words?.map((w: any) => w.text_uthmani).join(" ")}
                   </p>
-                  {a.core_meaning_bn && (
+                  {a.core_meaning_bn ? (
                     <p className="text-muted-foreground leading-relaxed">
                       <span className="font-bold text-sky-700 dark:text-sky-400">অন্তর্গত: </span>
                       {a.core_meaning_bn}
+                    </p>
+                  ) : (
+                    <p className="text-amber-600/90 dark:text-amber-400/90 text-[11px] italic flex items-center gap-1.5 flex-wrap">
+                      <span className="font-semibold not-italic text-sky-700/80 dark:text-sky-400/80">অন্তর্গত: </span>
+                      <span>(খালি — এখনও যোগ করা হয়নি)</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSurah(String(currentSurahNum));
+                          setAyah(String(a.ayah));
+                          setLng("core_bn");
+                          setText("");
+                          const formElement = document.getElementById("admin-translation-editor-form");
+                          if (formElement) formElement.scrollIntoView({ behavior: "smooth" });
+                        }}
+                        className="text-primary underline not-italic font-bold cursor-pointer hover:text-primary/80 ml-1"
+                      >
+                        + অনুবাদ লিখুন
+                      </button>
                     </p>
                   )}
                   {a.modern_translation_bn && (

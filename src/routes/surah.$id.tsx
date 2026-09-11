@@ -1320,12 +1320,25 @@ const AyahCard = React.memo(function AyahCard({
 
         {/* ৩. অন্তর্গত অনুবাদ */}
         <div
-          style={{ display: isEditing || (showCoreMeaningBn && hasCoreMeaningBnData) ? "block" : "none" }}
+          style={{ display: isEditing || showCoreMeaningBn ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
         >
-          <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-            <Compass className="size-3.5 text-primary" />
-            <span>৩. অন্তর্গত অনুবাদ</span>
+          <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <Compass className="size-3.5 text-primary" />
+              <span>৩. অন্তর্গত অনুবাদ</span>
+            </div>
+            {!isEditing && isAdmin && !hasCoreMeaningBnData && (
+              <button
+                type="button"
+                onClick={() => onStartEdit(ayah)}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
+                title="এই আয়াতের অন্তর্গত অনুবাদ লিখুন"
+              >
+                <Edit3 className="size-2.5" />
+                <span>লিখুন</span>
+              </button>
+            )}
           </div>
           {isEditing ? (
             <Textarea
@@ -1337,24 +1350,43 @@ const AyahCard = React.memo(function AyahCard({
               style={{ fontSize: `${translationFontSize}px` }}
               placeholder="আয়াতের অন্তর্গত ভাবার্থ বা অনুবাদ লিখুন..."
             />
-          ) : (
+          ) : hasCoreMeaningBnData ? (
             <p
               className="text-xs sm:text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
               style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
             >
               <FormattedTranslation text={ayah.core_meaning_bn} />
             </p>
+          ) : (
+            <p className="text-xs text-muted-foreground/70 italic leading-relaxed pl-5.5">
+              {lang === "bn"
+                ? "এই আয়াতের অন্তর্গত অনুবাদ প্রস্তুত হচ্ছে..."
+                : "Interlinear translation in progress..."}
+            </p>
           )}
         </div>
 
         {/* ৪. Interlinear Translation */}
         <div
-          style={{ display: isEditing || (showCoreMeaningEn && hasCoreMeaningEnData) ? "block" : "none" }}
+          style={{ display: isEditing || showCoreMeaningEn ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
         >
-          <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-            <Compass className="size-3.5 text-primary" />
-            <span>৪. Interlinear Translation</span>
+          <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <Compass className="size-3.5 text-primary" />
+              <span>৪. Interlinear Translation</span>
+            </div>
+            {!isEditing && isAdmin && !hasCoreMeaningEnData && (
+              <button
+                type="button"
+                onClick={() => onStartEdit(ayah)}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
+                title="Edit interlinear English translation"
+              >
+                <Edit3 className="size-2.5" />
+                <span>{lang === "bn" ? "লিখুন" : "Write"}</span>
+              </button>
+            )}
           </div>
           {isEditing ? (
             <Textarea
@@ -1366,24 +1398,41 @@ const AyahCard = React.memo(function AyahCard({
               style={{ fontSize: `${translationFontSize}px` }}
               placeholder="Interlinear English translation..."
             />
-          ) : (
+          ) : hasCoreMeaningEnData ? (
             <p
               className="text-xs sm:text-sm font-normal text-muted-foreground font-serif italic leading-relaxed pl-5.5"
               style={{ fontSize: `${Math.max(12, translationFontSize - 1)}px`, fontWeight: 400 }}
             >
               <FormattedTranslation text={ayah.core_meaning_en} />
             </p>
+          ) : (
+            <p className="text-xs text-muted-foreground/70 font-serif italic leading-relaxed pl-5.5">
+              Interlinear translation in progress...
+            </p>
           )}
         </div>
 
         {/* ৫. আধুনিক অনুবাদ */}
         <div
-          style={{ display: isEditing || (showModernBn && hasModernBnData) ? "block" : "none" }}
+          style={{ display: isEditing || showModernBn ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
         >
-          <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-            <BookMarked className="size-3.5 text-primary" />
-            <span>৫. {lang === "bn" ? "আধুনিক অনুবাদ" : "Modern Translation (Bangla)"}</span>
+          <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <BookMarked className="size-3.5 text-primary" />
+              <span>৫. {lang === "bn" ? "আধুনিক অনুবাদ" : "Modern Translation (Bangla)"}</span>
+            </div>
+            {!isEditing && isAdmin && !hasModernBnData && (
+              <button
+                type="button"
+                onClick={() => onStartEdit(ayah)}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
+                title="এই আয়াতের আধুনিক অনুবাদ লিখুন"
+              >
+                <Edit3 className="size-2.5" />
+                <span>লিখুন</span>
+              </button>
+            )}
           </div>
           {isEditing ? (
             <Textarea
@@ -1395,24 +1444,43 @@ const AyahCard = React.memo(function AyahCard({
               style={{ fontSize: `${translationFontSize}px` }}
               placeholder="আমাদের আধুনিক বাংলা অনুবাদ ইনপুট দিন..."
             />
-          ) : (
+          ) : hasModernBnData ? (
             <p
               className="text-xs sm:text-sm font-normal italic text-muted-foreground leading-relaxed pl-5.5"
               style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
             >
               <FormattedTranslation text={ayah.modern_translation_bn} />
             </p>
+          ) : (
+            <p className="text-xs text-muted-foreground/70 italic leading-relaxed pl-5.5">
+              {lang === "bn"
+                ? "এই আয়াতের আধুনিক অনুবাদ প্রস্তুত হচ্ছে..."
+                : "Modern translation in progress..."}
+            </p>
           )}
         </div>
 
         {/* ৬. Modern Translation */}
         <div
-          style={{ display: isEditing || (showModernEn && hasModernEnData) ? "block" : "none" }}
+          style={{ display: isEditing || showModernEn ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
         >
-          <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-            <BookmarkCheck className="size-3.5 text-primary" />
-            <span>{lang === "bn" ? "৬. Modern Translation" : "6. Modern Translation"}</span>
+          <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <BookmarkCheck className="size-3.5 text-primary" />
+              <span>{lang === "bn" ? "৬. Modern Translation" : "6. Modern Translation"}</span>
+            </div>
+            {!isEditing && isAdmin && !hasModernEnData && (
+              <button
+                type="button"
+                onClick={() => onStartEdit(ayah)}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
+                title="Edit modern English translation"
+              >
+                <Edit3 className="size-2.5" />
+                <span>{lang === "bn" ? "লিখুন" : "Write"}</span>
+              </button>
+            )}
           </div>
           {isEditing ? (
             <Textarea
@@ -1424,12 +1492,16 @@ const AyahCard = React.memo(function AyahCard({
               style={{ fontSize: `${translationFontSize}px` }}
               placeholder="Modern contemporary English translation..."
             />
-          ) : (
+          ) : hasModernEnData ? (
             <p
               className="text-xs sm:text-sm font-normal text-muted-foreground font-serif italic leading-relaxed pl-5.5"
               style={{ fontSize: `${Math.max(12, translationFontSize - 1)}px`, fontWeight: 400 }}
             >
               <FormattedTranslation text={ayah.modern_translation_en} />
+            </p>
+          ) : (
+            <p className="text-xs text-muted-foreground/70 font-serif italic leading-relaxed pl-5.5">
+              Modern translation in progress...
             </p>
           )}
         </div>
