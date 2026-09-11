@@ -192,11 +192,11 @@ function HomePage() {
           />
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-10 sm:pt-14 md:pt-16 flex flex-col items-start text-left">
-          {/* লেফট-অ্যালাইন্ড কম্প্যাক্ট 3D ট্রান্সপারেন্ট ম্যানিফেস্টো */}
-          <div className="hero-3d-compact-card w-full max-w-xl p-3 sm:py-2.5 sm:px-4 mb-3 sm:mb-4 text-left">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-10 sm:pt-14 md:pt-16 flex flex-col items-center text-center sm:items-start sm:text-left">
+          {/* কম্প্যাক্ট 3D ট্রান্সপারেন্ট ম্যানিফেস্টো (মোবাইলে সেন্ট্রাল, ডেস্কটপে লেফট-অ্যালাইন্ড) */}
+          <div className="hero-3d-compact-card w-full max-w-xl p-3 sm:py-2.5 sm:px-4 mb-3 sm:mb-4 text-center sm:text-left mx-auto sm:mx-0">
             {/* লাইন ১: কুরআনকে কুরআনের ভাষায় */}
-            <div className="flex items-center justify-start gap-1.5 mb-1 font-bold text-xs sm:text-sm text-emerald-400 tracking-wide drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] font-serif">
+            <div className="flex items-center justify-center sm:justify-start gap-1.5 mb-1 font-bold text-xs sm:text-sm text-emerald-400 tracking-wide drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] font-serif">
               <Sparkles className="size-3.5 sm:size-4 animate-pulse shrink-0 text-emerald-400" />
               <span>{lang === "bn" ? "কুরআনকে কুরআনের ভাষায়" : "The Qur’an in the Language of the Qur’an"}</span>
               <Sparkles className="size-3.5 sm:size-4 animate-pulse shrink-0 text-cyan-400" />
@@ -217,7 +217,7 @@ function HomePage() {
             </p>
 
             {/* লাইন ৪: অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড। */}
-            <div className="pt-1.5 border-t border-white/15 flex items-center justify-start gap-1.5">
+            <div className="pt-1.5 border-t border-white/15 flex items-center justify-center sm:justify-start gap-1.5">
               <span className="size-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)] shrink-0" />
               <p className="text-[11px] sm:text-xs font-semibold text-white/95 tracking-wide drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
                 {lang === "bn"
@@ -240,7 +240,7 @@ function HomePage() {
             </h1>
 
             {/* ফিক্সড মিনিমাম হাইট দিয়ে লেআউট শিফট প্রতিরোধ */}
-            <div className="mt-3 sm:mt-4 min-h-[40px] sm:min-h-[48px] text-xl font-semibold sm:text-2xl md:text-3xl font-serif flex items-center justify-start">
+            <div className="mt-3 sm:mt-4 min-h-[40px] sm:min-h-[48px] text-xl font-semibold sm:text-2xl md:text-3xl font-serif flex items-center justify-center sm:justify-start">
               <Typewriter
                 words={
                   lang === "bn"
@@ -265,7 +265,7 @@ function HomePage() {
           <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-white/80">{t("heroSub")}</p>
           
           {/* ৪টি সমান সাইজের বাটন */}
-          <div className="mt-5 sm:mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-xl w-full">
+          <div className="mt-5 sm:mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-xl w-full mx-auto sm:mx-0">
             <Button
               asChild
               size="lg"
@@ -325,7 +325,7 @@ function HomePage() {
           </div>
 
           {/* CTA বাটনগুলোর নীচে ১.৫ সেকেন্ড পরপর বার্স্ট করা অ্যানিমেটেড তারাবাত্তি বক্স CTA */}
-          <div className="mt-3 max-w-xl w-full">
+          <div className="mt-3 max-w-xl w-full mx-auto sm:mx-0">
             <SparkleCtaNotice variant="hero" />
           </div>
         </div>
