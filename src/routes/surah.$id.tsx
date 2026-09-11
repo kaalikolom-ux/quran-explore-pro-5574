@@ -1375,14 +1375,14 @@ const AyahCard = React.memo(function AyahCard({
           )}
         </div>
 
-        {/* ৫. বৈজ্ঞানিক অনুবাদ */}
+        {/* ৫. আধুনিক অনুবাদ */}
         <div
           style={{ display: isEditing || (showModernBn && hasModernBnData) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
         >
           <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
             <BookMarked className="size-3.5 text-primary" />
-            <span>৫. {lang === "bn" ? "বৈজ্ঞানিক অনুবাদ" : "Scientific Translation (Bangla)"}</span>
+            <span>৫. {lang === "bn" ? "আধুনিক অনুবাদ" : "Modern Translation (Bangla)"}</span>
           </div>
           {isEditing ? (
             <Textarea
@@ -1392,7 +1392,7 @@ const AyahCard = React.memo(function AyahCard({
               }
               className="mt-1 bg-background font-normal text-muted-foreground"
               style={{ fontSize: `${translationFontSize}px` }}
-              placeholder="আমাদের বৈজ্ঞানিক বাংলা অনুবাদ ইনপুট দিন..."
+              placeholder="আমাদের আধুনিক বাংলা অনুবাদ ইনপুট দিন..."
             />
           ) : (
             <p
@@ -1404,14 +1404,14 @@ const AyahCard = React.memo(function AyahCard({
           )}
         </div>
 
-        {/* ৬. Scientific Translation */}
+        {/* ৬. Modern Translation */}
         <div
           style={{ display: isEditing || (showModernEn && hasModernEnData) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
         >
           <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
             <BookmarkCheck className="size-3.5 text-primary" />
-            <span>{lang === "bn" ? "৬. Scientific Translation" : "6. Scientific Translation"}</span>
+            <span>{lang === "bn" ? "৬. Modern Translation" : "6. Modern Translation"}</span>
           </div>
           {isEditing ? (
             <Textarea
@@ -1421,7 +1421,7 @@ const AyahCard = React.memo(function AyahCard({
               }
               className="font-serif italic mt-1 bg-background font-normal text-muted-foreground"
               style={{ fontSize: `${translationFontSize}px` }}
-              placeholder="Scientific contemporary English translation..."
+              placeholder="Modern contemporary English translation..."
             />
           ) : (
             <p

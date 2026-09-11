@@ -139,13 +139,13 @@ function SettingsPage() {
     },
     {
       key: "showModernBn",
-      title: lang === "bn" ? "৯. বৈজ্ঞানিক অনুবাদ" : "9. Scientific Translation (Bangla)",
-      desc: lang === "bn" ? "আমাদের আধুনিক ও সমসাময়িক বিজ্ঞানভিত্তিক বাংলা অনুবাদ" : "Contemporary scientific Bengali translation",
+      title: lang === "bn" ? "৯. আধুনিক অনুবাদ" : "9. Modern Translation (Bangla)",
+      desc: lang === "bn" ? "আমাদের সমসাময়িক আধুনিক বাংলা অনুবাদ" : "Contemporary modern Bengali translation",
     },
     {
       key: "showModernEn",
-      title: lang === "bn" ? "১০. Scientific Translation" : "10. Scientific Translation",
-      desc: lang === "bn" ? "আমাদের সমসাময়িক বিজ্ঞানভিত্তিক ইংরেজি অনুবাদ" : "Contemporary scientific English translation",
+      title: lang === "bn" ? "১০. Modern Translation" : "10. Modern Translation",
+      desc: lang === "bn" ? "আমাদের সমসাময়িক আধুনিক ইংরেজি অনুবাদ" : "Contemporary modern English translation",
     },
     {
       key: "showLexicon",

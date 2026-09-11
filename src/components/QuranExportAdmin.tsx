@@ -70,8 +70,8 @@ export function QuranExportAdmin() {
   const [showConventionalEn, setShowConventionalEn] = useState(false);                // ৬. Surface Translation
   const [showCoreMeaningBn, setShowCoreMeaningBn] = useState(true);                   // ৭. অন্তর্গত অনুবাদ
   const [showCoreMeaningEn, setShowCoreMeaningEn] = useState(false);                  // ৮. Interlinear Translation
-  const [showModernBn, setShowModernBn] = useState(true);                             // ৯. বৈজ্ঞানিক অনুবাদ
-  const [showModernEn, setShowModernEn] = useState(false);                            // ১০. Scientific Translation
+  const [showModernBn, setShowModernBn] = useState(true);                             // ৯. আধুনিক অনুবাদ
+  const [showModernEn, setShowModernEn] = useState(false);                            // ১০. Modern Translation
   const [showLexicon, setShowLexicon] = useState(false);                              // ১১. অভিধান / Lexicon
   const [showLexiconScientific, setShowLexiconScientific] = useState(true);          // ১২. লেক্সিকন নোট (Lexicon Notes)
   const [showLogicalConsistency, setShowLogicalConsistency] = useState(true);        // ১৩. লজিক্যাল কনসিস্ট্যান্সি (৪:৮২)
@@ -772,8 +772,8 @@ export function QuranExportAdmin() {
               {/* Layer 9 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-primary/40 bg-primary/5 hover:bg-primary/10 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-primary">৯. বৈজ্ঞানিক অনুবাদ</span>
-                  <p className="text-[11px] text-muted-foreground">মহাজাগতিক ও বিজ্ঞানভিত্তিক রূপান্তর</p>
+                  <span className="font-bold text-primary">৯. আধুনিক অনুবাদ</span>
+                  <p className="text-[11px] text-muted-foreground">মহাজাগতিক ও আধুনিক রূপান্তর</p>
                 </div>
                 <Switch checked={showModernBn} onCheckedChange={setShowModernBn} />
               </label>
@@ -781,8 +781,8 @@ export function QuranExportAdmin() {
               {/* Layer 10 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-primary/40 bg-primary/5 hover:bg-primary/10 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-primary">১০. Scientific Translation</span>
-                  <p className="text-[11px] text-muted-foreground">Scientific & Cosmic Translation</p>
+                  <span className="font-bold text-primary">১০. Modern Translation</span>
+                  <p className="text-[11px] text-muted-foreground">Modern & Cosmic Translation</p>
                 </div>
                 <Switch checked={showModernEn} onCheckedChange={setShowModernEn} />
               </label>

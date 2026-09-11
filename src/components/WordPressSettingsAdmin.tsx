@@ -1319,7 +1319,7 @@ export function WordPressSettingsAdmin({
                             },
                           })
                         }
-                        placeholder="যেমন: পবিত্র রমজান উপলক্ষ্যে নতুন বৈজ্ঞানিক অনুবাদ উন্মুক্ত করা হয়েছে!"
+                        placeholder="যেমন: পবিত্র রমজান উপলক্ষ্যে নতুন আধুনিক অনুবাদ উন্মুক্ত করা হয়েছে!"
                         className="md:col-span-3 h-8 text-xs bg-background"
                       />
                     </div>

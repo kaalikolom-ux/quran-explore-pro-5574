@@ -2813,10 +2813,10 @@ const TRANSLATION_LABELS: Record<string, string> = {
   en_std: "২. Surface Translation (English)",
   core_bn: "৩. অন্তর্গত অনুবাদ (বাংলা)",
   core_en: "৪. Interlinear Translation (English)",
-  bn: "৫. বৈজ্ঞানিক অনুবাদ (বাংলা)",
-  en: "৬. Scientific Translation",
-  modern_bn: "৫. বৈজ্ঞানিক অনুবাদ (বাংলা)",
-  modern_en: "৬. Scientific Translation",
+  bn: "৫. আধুনিক অনুবাদ (বাংলা)",
+  en: "৬. Modern Translation",
+  modern_bn: "৫. আধুনিক অনুবাদ (বাংলা)",
+  modern_en: "৬. Modern Translation",
   conventional_bn: "১. আক্ষরিক অনুবাদ (বাংলা)",
   conventional_en: "২. Surface Translation (English)",
 };
@@ -3349,7 +3349,7 @@ function TranslationsAdmin() {
                 </Badge>
               </div>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                মূল এজ ডেটাসেটে (Edge JSON) সম্পূর্ণ ১১৪টি সূরার <strong>অন্তর্গত অনুবাদ (Interlinear)</strong> ও <strong>আধুনিক বৈজ্ঞানিক অনুবাদ (Scientific)</strong> সংরক্ষিত রয়েছে। যেকোনো সূরা ব্রাউজ ও সম্পাদন করতে উপরের ড্রপডাউন ব্যবহার করুন।
+                মূল এজ ডেটাসেটে (Edge JSON) সম্পূর্ণ ১১৪টি সূরার <strong>অন্তর্গত অনুবাদ (Interlinear)</strong> ও <strong>আধুনিক অনুবাদ (Modern Translation)</strong> সংরক্ষিত রয়েছে। যেকোনো সূরা ব্রাউজ ও সম্পাদন করতে উপরের ড্রপডাউন ব্যবহার করুন।
               </p>
             </div>
           </div>
@@ -3471,12 +3471,12 @@ function TranslationsAdmin() {
               </Button>
             </div>
 
-            {/* ৩. আধুনিক বৈজ্ঞানিক অনুবাদ (Scientific) */}
+            {/* ৩. আধুনিক অনুবাদ (Modern) */}
             <div className="rounded-lg border border-purple-500/30 bg-purple-500/5 dark:bg-purple-500/10 p-3 space-y-2 flex flex-col justify-between">
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-purple-700 dark:text-purple-300">৩. আধুনিক বৈজ্ঞানিক অনুবাদ</span>
-                  <span className="text-[10px] bg-purple-500/20 text-purple-700 dark:text-purple-300 px-1.5 py-0.5 rounded font-bold">Scientific</span>
+                  <span className="text-xs font-bold text-purple-700 dark:text-purple-300">৩. আধুনিক অনুবাদ</span>
+                  <span className="text-[10px] bg-purple-500/20 text-purple-700 dark:text-purple-300 px-1.5 py-0.5 rounded font-bold">Modern</span>
                 </div>
                 <p className="text-xs text-foreground leading-relaxed">
                   {currentAyahData.modern_translation_bn || "—"}
@@ -3489,7 +3489,7 @@ function TranslationsAdmin() {
                 className="h-7 text-xs w-full mt-2 border-purple-500/40 text-purple-700 dark:text-purple-300 hover:bg-purple-500/15 cursor-pointer font-medium"
                 onClick={() => handleSelectLayerToEdit("bn")}
               >
-                <Pencil className="size-3 mr-1" /> বৈজ্ঞানিক এডিট করুন
+                <Pencil className="size-3 mr-1" /> আধুনিক এডিট করুন
               </Button>
             </div>
           </div>
@@ -3581,8 +3581,8 @@ function TranslationsAdmin() {
               <option value="en_std">২. Surface Translation (English)</option>
               <option value="core_bn">৩. অন্তর্গত অনুবাদ (বাংলা)</option>
               <option value="core_en">৪. Interlinear Translation (English)</option>
-              <option value="bn">৫. বৈজ্ঞানিক অনুবাদ (বাংলা)</option>
-              <option value="en">৬. Scientific Translation</option>
+              <option value="bn">৫. আধুনিক অনুবাদ (বাংলা)</option>
+              <option value="en">৬. Modern Translation</option>
             </select>
           </div>
         </div>
@@ -3751,10 +3751,10 @@ function TranslationsAdmin() {
               <div className="p-6 text-center space-y-2.5">
                 <div className="flex items-center justify-center gap-2 text-emerald-700 dark:text-emerald-400 font-semibold text-xs">
                   <CheckCircle2 className="size-4 text-emerald-600" />
-                  <span>সূরা {surah}-এর সকল আয়াত মূল ডেটাসেটের আধুনিক বৈজ্ঞানিক ও অন্তর্গত অনুবাদ দ্বারা লাইভ পরিচালিত হচ্ছে</span>
+                  <span>সূরা {surah}-এর সকল আয়াত মূল ডেটাসেটের আধুনিক ও অন্তর্গত অনুবাদ দ্বারা লাইভ পরিচালিত হচ্ছে</span>
                 </div>
                 <p className="text-xs text-muted-foreground max-w-xl mx-auto leading-relaxed">
-                  ডাটাবেজে আলাদা কোনো কাস্টম ওভাররাইডের প্রয়োজন পড়েনি। মূল ডেটাসেটে সকল আয়াতের অন্তর্গত অনুবাদ ও বৈজ্ঞানিক অনুবাদ সংরক্ষিত রয়েছে। কোনো আয়াতে বিশেষ পরিবর্তন করতে চাইলে ওপরের ফর্মটি ব্যবহার করে সংরক্ষণ করতে পারেন।
+                  ডাটাবেজে আলাদা কোনো কাস্টম ওভাররাইডের প্রয়োজন পড়েনি। মূল ডেটাসেটে সকল আয়াতের অন্তর্গত অনুবাদ ও আধুনিক অনুবাদ সংরক্ষিত রয়েছে। কোনো আয়াতে বিশেষ পরিবর্তন করতে চাইলে ওপরের ফর্মটি ব্যবহার করে সংরক্ষণ করতে পারেন।
                 </p>
               </div>
             )}
@@ -3801,7 +3801,7 @@ function TranslationsAdmin() {
                   )}
                   {a.modern_translation_bn && (
                     <p className="text-muted-foreground leading-relaxed">
-                      <span className="font-bold text-purple-700 dark:text-purple-400">বৈজ্ঞানিক: </span>
+                      <span className="font-bold text-purple-700 dark:text-purple-400">আধুনিক: </span>
                       {a.modern_translation_bn}
                     </p>
                   )}
@@ -3935,8 +3935,8 @@ function UserPermissionsDialog({
     { key: "showConventionalEn", title: "৬. Surface Translation", desc: "সহীহ ইন্টারন্যাশনাল অনুবাদ" },
     { key: "showCoreMeaningBn", title: "৭. অন্তর্গত অনুবাদ", desc: "আয়াতের অন্তর্গত ভাবার্থ ও মূল বার্তা", highlight: true },
     { key: "showCoreMeaningEn", title: "৮. Interlinear Translation", desc: "Interlinear contextual translation in English", highlight: true },
-    { key: "showModernBn", title: "৯. বৈজ্ঞানিক অনুবাদ (বাংলা)", desc: "আমাদের সমসাময়িক বিজ্ঞানভিত্তিক বাংলা অনুবাদ", highlight: true },
-    { key: "showModernEn", title: "১০. Scientific Translation", desc: "আমাদের সমসাময়িক বিজ্ঞানভিত্তিক ইংরেজি অনুবাদ", highlight: true },
+    { key: "showModernBn", title: "৯. আধুনিক অনুবাদ (বাংলা)", desc: "আমাদের সমসাময়িক আধুনিক বাংলা অনুবাদ", highlight: true },
+    { key: "showModernEn", title: "১০. Modern Translation", desc: "আমাদের সমসাময়িক আধুনিক ইংরেজি অনুবাদ", highlight: true },
     { key: "showLexicon", title: "১১. অভিধান / Lexicon", desc: "শব্দকোষ, মূল ধাতু (Root) ও ব্যাকরণ" },
     { key: "showLexiconScientific", title: "১২. লেক্সিকন নোট (Lexicon Notes)", desc: "অভিধানে আধুনিক বিজ্ঞানভিত্তিক ব্যাখ্যা ও প্রেক্ষাপট", highlight: true },
     { key: "showLogicalConsistency", title: "১৩. লজিক্যাল কন্সিসট্যান্সি (৪:৮২)", desc: "কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচার ও অভ্যন্তরীণ সামঞ্জস্য", highlight: true },
