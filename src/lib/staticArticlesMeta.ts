@@ -97,6 +97,50 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "dba032f9-53a5-4875-93d8-d5c3708748dd",
+    "slug": "prithibir-ghurnon-biggan-o-quraner-drishtibhongi",
+    "title_bn": "পৃথিবীর ঘূর্ণন: বিজ্ঞান ও কুরআনের দৃষ্টিভঙ্গি",
+    "title_en": "Rotation of the Earth: Perspectives from Science and the Quran",
+    "excerpt_bn": "আমরা প্রতিদিন সূর্য উদয় ও অস্ত দেখি, কিন্তু পায়ের নিচে পৃথিবী কীভাবে অবিরাম নিজ অক্ষে ঘুরছে? পৃথিবীর কৌণিক বেগ, অপকেন্দ্র বল বনাম মাধ্যাকর্ষণ এবং পবিত্র কুরআনের শব্দতাত্ত্বিক বিশ্লেষণ (৩৯:৫, ৪০:৬৪, ৩৬:৪০, ৪১:৫৩)।",
+    "excerpt_en": "How the Earth rotates in space: an exploration of angular velocity, gravity, and the profound linguistic harmony in the Quran (39:5, 40:64, 36:40, 41:53).",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-11T22:05:29.963Z",
+    "created_at": "2026-09-11T22:05:29.963Z",
+    "updated_at": "2026-09-11T22:05:29.963Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+    "tags": [
+      "কুরআন ও বিজ্ঞান",
+      "বিজ্ঞানের দৃষ্টিভঙ্গি",
+      "পৃথিবীর ঘূর্ণন",
+      "কৌণিক বেগ",
+      "সূরা আয-যুমার",
+      "সূরা গাফির",
+      "সূরা ফুসসিলাত",
+      "সূরা ইয়াসিন",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+      "name_bn": "কুরআন ও বিজ্ঞান",
+      "name_en": "Qur'an and Science",
+      "slug": "quran-and-science",
+      "description_bn": "পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।",
+      "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
+      "sort_order": 3,
+      "is_restricted": false
+    }
+  },
+{
     "id": "f4298568-5cab-4e6e-9964-9c051047ae9a",
     "slug": "surah-9-4-6-mushriki-kormer-obosan-o-poth-unmukto",
     "title_bn": "সূরা ৯:৫ — মুশরিকি কর্মের অবসান ও পথ উন্মুক্ত করা (৯:৪–৬ এর ধারাবাহিক প্রবাহ)",
