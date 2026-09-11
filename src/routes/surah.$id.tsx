@@ -1304,14 +1304,14 @@ const AyahCard = React.memo(function AyahCard({
               onChange={(e) =>
                 setEditForm({ ...editForm, conventional_en: e.target.value })
               }
-              className="font-serif italic mt-1 bg-background font-normal"
+              className="mt-1 bg-background font-normal"
               style={{ fontSize: `${translationFontSize}px` }}
               placeholder="Surface English translation..."
             />
           ) : (
             <p
-              className="text-xs italic text-muted-foreground font-serif leading-relaxed pl-5.5 font-normal"
-              style={{ fontSize: `${Math.max(12, translationFontSize - 1)}px`, fontWeight: 400 }}
+              className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
+              style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
             >
               <FormattedTranslation text={ayah.conventional_en || (ayah as any).translation_en || (lang === "bn" ? "Surface translation লোড হচ্ছে..." : "Loading surface translation...")} />
             </p>
