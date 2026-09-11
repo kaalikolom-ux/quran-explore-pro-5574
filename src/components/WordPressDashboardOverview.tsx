@@ -345,7 +345,7 @@ export function WordPressDashboardOverview({
 
                 <div className="mt-4 pt-3.5 border-t border-[#f0f0f1] dark:border-[#2c3338] text-[11px] text-[#646970] dark:text-[#a7aaad] flex items-center justify-between">
                   <span>চলমান ইঞ্জিন: <strong>Cloudflare Edge Workers + React 19</strong></span>
-                  <span>থিম: <strong>ওয়ার্ডপ্রেস ড্যাশবোর্ড মোড</strong></span>
+                  <span>থিম: <strong>এডমিন ড্যাশবোর্ড মোড</strong></span>
                 </div>
               </div>
             </div>

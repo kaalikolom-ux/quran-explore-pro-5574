@@ -791,7 +791,7 @@ function AdminPage() {
   ];
 
   const tabTitleMap: Record<string, string> = {
-    dashboard: "ওয়ার্ডপ্রেস ড্যাশবোর্ড ওভারভিউ",
+    dashboard: "এডমিন ড্যাশবোর্ড ওভারভিউ",
     articles: "সকল পোস্ট ও প্রবন্ধ (Posts)",
     import: "টুলস: পোস্ট ইমপোর্ট (Import Content)",
     translations: "কুরআন আয়াত ও অনুবাদ পরিচালনা",
@@ -822,7 +822,7 @@ function AdminPage() {
       <div className="flex h-screen items-center justify-center bg-[#1d2327]">
         <div className="flex flex-col items-center gap-3">
           <div className="size-10 rounded-full border-4 border-[#2271b1] border-t-transparent animate-spin" />
-          <p className="text-sm font-medium text-slate-300">ওয়ার্ডপ্রেস ড্যাশবোর্ড লোড হচ্ছে...</p>
+          <p className="text-sm font-medium text-slate-300">এডমিন ড্যাশবোর্ড লোড হচ্ছে...</p>
         </div>
       </div>
     );
@@ -832,8 +832,8 @@ function AdminPage() {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#f0f0f1] px-4">
         <div className="w-full max-w-sm rounded border border-[#c3c4c7] bg-white p-6 text-center shadow-xs">
-          <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-[#1d2327] text-white font-serif font-black text-xl">
-            W
+          <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-2xl bg-[#1d2327] p-2 shadow-xs">
+            <img src="/favicon.svg" alt="কুরআন অন্বেষা লোগো" className="size-8 object-contain select-none" />
           </div>
           <h2 className="text-lg font-semibold text-[#1d2327]">অ্যাডমিন প্রবেশাধিকার সংরক্ষিত</h2>
           <p className="mt-1 text-xs text-[#646970]">শুধুমাত্র অনুমোদিত অ্যাডমিন এই প্যানেলে প্রবেশ করতে পারবেন।</p>
@@ -868,15 +868,19 @@ function AdminPage() {
             <MenuIcon className="size-4" />
           </button>
 
-          {/* WordPress W Logo with hover dropdown */}
+          {/* Website Logo with hover dropdown */}
           <div className="relative">
             <button
               type="button"
               onClick={() => setWpMenuDropdown(!wpMenuDropdown)}
-              className="flex items-center justify-center h-8 px-2.5 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer transition-colors"
+              className="flex items-center justify-center h-8 px-2 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer transition-colors"
               title="কুরআন অন্বেষা সম্পর্কে"
             >
-              <span className="font-serif font-black text-sm tracking-tighter text-white">W</span>
+              <img
+                src="/favicon.svg"
+                alt="কুরআন অন্বেষা লোগো"
+                className="size-5 rounded-md object-contain select-none shadow-xs"
+              />
             </button>
             {wpMenuDropdown && (
               <div
@@ -1236,7 +1240,11 @@ function AdminPage() {
               <div>
                 <div className="flex items-center justify-between p-3 border-b border-[#2c3338]">
                   <div className="flex items-center gap-2">
-                    <span className="font-serif font-black text-white text-base">W</span>
+                    <img
+                      src="/favicon.svg"
+                      alt="কুরআন অন্বেষা লোগো"
+                      className="size-5 rounded-md object-contain select-none shadow-xs"
+                    />
                     <span className="font-bold text-white text-xs">কুরআন অন্বেষা</span>
                   </div>
                   <button
@@ -1305,7 +1313,7 @@ function AdminPage() {
                 </ul>
               </div>
               <div className="p-3 border-t border-[#2c3338] text-[11px] text-[#a7aaad] text-center">
-                ওয়ার্ডপ্রেস অ্যাডমিন &bull; v3.0.1
+                এডমিন ড্যাশবোর্ড &bull; v3.0.1
               </div>
             </div>
           </div>
@@ -1384,10 +1392,10 @@ function AdminPage() {
                   {activeHelpTab === "overview" ? (
                     <div>
                       <h3 className="font-bold text-[#1d2327] dark:text-white mb-1">
-                        ওয়ার্ডপ্রেস ড্যাশবোর্ড ওভারভিউ
+                        এডমিন ড্যাশবোর্ড ওভারভিউ
                       </h3>
                       <p>
-                        কুরআন অন্বেষার নতুন ওয়ার্ডপ্রেস স্টাইল ড্যাশবোর্ডে আপনাকে স্বাগতম। এই প্যানেল থেকে আপনি সম্পূর্ণ ওয়েবসাইট, আর্টিকেল, কুরআনের আয়াত ও অনুবাদ, অডিও তেলাওয়াত, এবং ব্যবহারকারী রোল নিয়ন্ত্রণ করতে পারবেন।
+                        কুরআন অন্বেষার নতুন এডমিন ড্যাশবোর্ডে আপনাকে স্বাগতম। এই প্যানেল থেকে আপনি সম্পূর্ণ ওয়েবসাইট, আর্টিকেল, কুরআনের আয়াত ও অনুবাদ, অডিও তেলাওয়াত, এবং ব্যবহারকারী রোল নিয়ন্ত্রণ করতে পারবেন।
                       </p>
                     </div>
                   ) : (
@@ -1485,7 +1493,7 @@ function AdminPage() {
                 )}
               </div>
               <div className="flex items-center gap-2 text-xs text-[#646970] dark:text-[#8c8f94]">
-                <span>WordPress Admin Interface</span>
+                <span>Admin Dashboard Interface</span>
                 <span>&bull;</span>
                 <span className="font-mono text-[11px] bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded">
                   v3.0.1
