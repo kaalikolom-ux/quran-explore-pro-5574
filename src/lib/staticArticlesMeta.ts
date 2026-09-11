@@ -97,6 +97,50 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "f4298568-5cab-4e6e-9964-9c051047ae9a",
+    "slug": "surah-9-4-6-mushriki-kormer-obosan-o-poth-unmukto",
+    "title_bn": "সূরা ৯:৫ — মুশরিকি কর্মের অবসান ও পথ উন্মুক্ত করা (৯:৪–৬ এর ধারাবাহিক প্রবাহ)",
+    "title_en": "Surah 9:4–6: Eradication of Shirk, Rectification, and Opening the Path of Peace",
+    "excerpt_bn": "সূরা আত-তাওবার ৪ থেকে ৬ নম্বর আয়াত একসঙ্গে পড়লে একটি পূর্ণাঙ্গ সংশোধনমূলক ব্যবস্থা প্রকাশ পায়। ৯:৪-এর অঙ্গীকার রক্ষা, ৯:৫-এর মুশরিকি কর্ম শনাক্তকরণ ও প্রতিরোধ এবং ৯:৬-এর আশ্রয় ও নিরাপত্তা—আয়াতগুলোর অখণ্ড অর্থ ও শব্দতাত্ত্বিক বিশ্লেষণ।",
+    "excerpt_en": "A holistic contextual exploration of Surah At-Tawbah (9:4-6): honoring treaties, curtailing shirk and aggression, and opening the path for those who seek peace and safety.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-11T21:46:04.702Z",
+    "created_at": "2026-09-11T21:46:04.702Z",
+    "updated_at": "2026-09-11T21:46:04.702Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "সূরা আত-তাওবা",
+      "৯:৫",
+      "৯:৪-৬",
+      "মুশরিক",
+      "সাবীল",
+      "৪:৮২",
+      "তাদাব্বুর",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+{
     "id": "c3fafaa1-00ec-4937-8dff-5b9b5ee0cb59",
     "slug": "quran-pora-mane-shudhu-bangla-pora-noy-kitab-ke-bujhe-pora",
     "title_bn": "কুরআন পড়া মানে শুধু বাংলা পড়া নয়, কিতাবকে বুঝে পড়া",
