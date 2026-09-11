@@ -98,6 +98,52 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES: StaticArticle[] = [
   {
+    "id": "cf49f443-3913-40a2-90cb-a76cb6dacaa8",
+    "slug": "quranic-insights-mathani-minhaj-true-meaning",
+    "title_bn": "পবিত্র কুরআনের আয়াতভিত্তিক অন্তর্দৃষ্টি: মাসানি, মিনহাজ এবং প্রকৃত অর্থ অনুসরণের গুরুত্ব",
+    "title_en": "Quranic Verse-Level Insights: Mathani, Minhaj, and the Imperative of True Meaning",
+    "excerpt_bn": "পবিত্র কুরআন কোনো সাধারণ গ্রন্থ নয়, বরং একটি জীবন্ত ও চিরন্তন ঐশ্বরিক নির্দেশনা। হক্বো তিলাওয়াতিহি, কিতাবিম মুবীন, 'ইয়াকুচ্ছু' (يقص) শব্দের প্রকৃত অর্থ, মাসানি ফ্রেমওয়ার্ক এবং হিজবুল্লাহর পরিচয় — আয়াতভিত্তিক শাব্দিক সত্য উপলব্ধি করার গভীর বিশ্লেষণ।",
+    "excerpt_en": "A deep verse-level exploration of the Quran: understanding 'Haqqa Tilawatih', Kitabin Mubin, the root meaning of 'Yaqissu' (يقص), Mathani, Minhaj, and divine reflection over conjecture.",
+    "content_bn": "<p class=\"lead text-lg font-serif leading-relaxed text-foreground/90\">\n  পবিত্র কুরআন কোনো সাধারণ গ্রন্থ নয়, বরং এটি একটি জীবন্ত ও চিরন্তন ঐশ্বরিক নির্দেশনা। যুগে যুগে মানুষ এই কিতাবের গভীরে প্রবেশ করে এর প্রকৃত সত্য উন্মোচনের চেষ্টা করেছে। তবে কুরআনের আসল সৌন্দর্য এবং অর্থ বুঝতে হলে কেবল অনুবাদের ওপর নির্ভর না করে, এর নিজস্ব পরিভাষা, শাব্দিক প্রয়োগ (<strong>মাসানি</strong>) এবং নির্দিষ্ট পদ্ধতি (<strong>মিনহাজ</strong>) অনুসরণ করা জরুরি। নিচে প্রদত্ত আয়াতগুলোর আলোকেই কুরআনের সেই গভীর ও শাব্দিক সত্য উপলব্ধি করার একটি সংক্ষিপ্ত নিবন্ধ উপস্থাপন করা হলো:\n</p>\n\n<h2>১. কিতাব পড়ার ও বোঝার সঠিক পদ্ধতি (হক্বো তিলাওয়াতিহি)</h2>\n<p>\n  পবিত্র কুরআনের সূরা আল-বাকারার ১২১ নম্বর আয়াতে (২:১২১) আল্লাহ তাআলা বলেন:\n</p>\n<blockquote class=\"my-4 border-l-4 border-primary pl-4 italic text-muted-foreground bg-muted/20 py-2 rounded-r-lg\">\n  <p class=\"mb-1 text-foreground font-medium\">\n    \"যাদেরকে আমি কিতাব দান করেছি, তারা তা পাঠ করে যেভাবে পাঠ করা উচিত (<span class=\"font-semibold text-primary\">হক্বো তিলাওয়াতিহি</span>)। তারাই এর প্রতি ঈমান আনে...\"\n  </p>\n  <span class=\"text-xs text-muted-foreground block text-right\">— সূরা আল-বাকারা, ২:১২১</span>\n</blockquote>\n<p>\n  এখানে কিতাব বোঝার মূল চাবিকাঠি লুকিয়ে আছে। <strong>\"সঠিকভাবে পাঠ করা\"</strong> বা <strong>\"হক আদায় করে পড়া\"</strong> মানে কেবল তোতাপাখির মতো শব্দ উচ্চারণ করা নয়, বরং এর প্রতিটি আয়াতকে তার মূল শাব্দিক অর্থ, প্রেক্ষাপট এবং অন্যান্য আয়াতের সাথে মিলিয়ে বোঝা।\n</p>\n\n<h2>২. কিতাবের স্পষ্টতা এবং এর ধারক-বাহক</h2>\n<p>\n  কুরআন কোনো অস্পষ্ট বা ধাঁধার কিতাব নয়। সূরা আন-নামলের ৭৫ নম্বর আয়াতে (২৭:৭৫) বলা হয়েছে:\n</p>\n<blockquote class=\"my-4 border-l-4 border-primary pl-4 italic text-muted-foreground bg-muted/20 py-2 rounded-r-lg\">\n  <p class=\"mb-1 text-foreground font-medium\">\n    \"আকাশে ও পৃথিবীতে এমন কোনো গোপন রহস্য নেই, যা এক সুস্পষ্ট কিতাবে (<span class=\"font-semibold text-primary\">কিতাবিম মুবীন</span>) লিপিবদ্ধ নেই।\"\n  </p>\n  <span class=\"text-xs text-muted-foreground block text-right\">— সূরা আন-নামল, ২৭:৭৫</span>\n</blockquote>\n<p>\n  তবে এই সুস্পষ্ট কিতাবের গভীর মর্ম সাধারণ বা অনুমাননির্ভর (৫৩:২৮) মানুষ সবসময় অনুধাবন করতে পারে না। কিতাবের প্রকৃত জ্ঞান আল্লাহ তাদেরই দেন, যারা কিতাবের বিধান মেনে চলেন। যেমন—\n</p>\n<ul class=\"my-4 space-y-2 list-disc pl-6 text-foreground/90\">\n  <li>\n    <strong>বনি ইসরাইলের ওলামা (২৬:১৯৭):</strong> ইতিহাসে যারা কিতাবের প্রকৃত জ্ঞান রাখতেন, তারা এই কিতাবের সত্যতা ও এর ভেতরের নবী-রাসূলদের ভবিষ্যৎবাণী খুব ভালো করেই চিনতেন।\n  </li>\n  <li>\n    <strong>আল্লাহর অলি বা বন্ধু (৭:১৯৬):</strong> আল্লাহ বলেন, <em>\"আমার অভিভাবক তো আল্লাহ, যিনি কিতাব নাজিল করেছেন এবং তিনিই সৎকর্মপরায়ণদের অভিভাবকত্ব করেন।\"</em> অর্থাৎ, যারা আল্লাহর ওপর পূর্ণ ভরসা রাখেন, তাদের প্রতিই কিতাবের আলো ও হিদায়াত উন্মুক্ত হয়।\n  </li>\n</ul>\n\n<h2>৩. 'ইয়াকুচ্ছু' (<span class=\"font-arabic font-normal\" dir=\"rtl\">يقص</span>) শব্দের প্রকৃত অর্থ ও বিকৃতি দূরীকরণ</h2>\n<p>\n  কুরআনের অনুবাদে প্রায়শই কিছু শব্দের মূল ভাব হারিয়ে যায়। সূরা আন-নামলের ৭৬ নম্বর আয়াতে (২৭:৭৬) বলা হয়েছে:\n</p>\n<blockquote class=\"my-4 border-l-4 border-primary pl-4 italic text-muted-foreground bg-muted/20 py-2 rounded-r-lg\">\n  <p class=\"mb-1 text-foreground font-medium\">\n    \"এই কুরআন বনি ইসরাইলের নিকট সেই সমস্ত বিষয়ের অধিকাংশ বিবরণ বা প্রকৃত অর্থ বর্ণনা করে (<span class=\"font-semibold text-primary\"><span class=\"font-arabic font-normal\" dir=\"rtl\">يقص</span> — ইয়াকুচ্ছু</span>), যা নিয়ে তারা মতভেদ (একতালিফ) করত।\"\n  </p>\n  <span class=\"text-xs text-muted-foreground block text-right\">— সূরা আন-নামল, ২৭:৭৬</span>\n</blockquote>\n<p>\n  সূরা আল-আন'আমের ৫৭ নম্বর আয়াতে (৬:৫৭) আল্লাহ বলেন:\n</p>\n<blockquote class=\"my-4 border-l-4 border-primary pl-4 italic text-muted-foreground bg-muted/20 py-2 rounded-r-lg\">\n  <p class=\"mb-1 text-foreground font-medium\">\n    \"ফয়সালা কেবল আল্লাহরই; তিনি সত্য বর্ণনা করেন (<span class=\"font-semibold text-primary\">ইয়াকুচ্ছুুল হাক্ব</span>) এবং তিনিই শ্রেষ্ঠ ফয়সালাকারী।\"\n  </p>\n  <span class=\"text-xs text-muted-foreground block text-right\">— সূরা আল-আন'আম, ৬:৫৭</span>\n</blockquote>\n<p>\n  এখানে <strong>'ইয়াকুচ্ছু'</strong> শব্দের প্রকৃত অর্থ কেবল 'গল্প বলা' নয়, বরং কোনো বিষয়ের সূত্র ধরে তার মূল সত্যকে নিখুঁতভাবে ও স্পষ্টভাবে বর্ণনা বা বিশ্লেষণ করা। যেখানে অধিকাংশ মানুষ (আকছার) নিজেদের খেয়ালখুশি ও অনুমানের ভিত্তিতে মতভেদে লিপ্ত হয়, সেখানে কিতাব এসে প্রকৃত সত্য ফয়সালা করে দেয়।\n</p>\n\n<h2>৪. শয়তানের বিভ্রান্তি বনাম আল্লাহর রহমানী শিক্ষা</h2>\n<p>\n  আজকের যুগে মানুষ বিভিন্ন মানুষের তৈরি অনুবাদ বা ভুল ব্যাখ্যার কারণে বিভ্রান্ত হচ্ছে, যা প্রকারান্তরে সূরা আল-মুজাদালাহর ১৯ নম্বর আয়াত (৫৮:১৯) অনুযায়ী শয়তানের প্রভাবের শামিল, যা মানুষকে আল্লাহর জিকির বা স্মরণ ভুলিয়ে দেয়।\n</p>\n<p>\n  এর বিপরীতে প্রকৃত শিক্ষা আসে সরাসরি আল্লাহর কাছ থেকে। সূরা আর-রহমানের ১-২ নম্বর আয়াতে (৫৫:১-২) বলা হয়েছে:\n</p>\n<blockquote class=\"my-4 border-l-4 border-primary pl-4 italic text-muted-foreground bg-muted/20 py-2 rounded-r-lg\">\n  <p class=\"mb-1 text-foreground font-medium\">\n    \"পরম দয়ালু (আল্লাহ), তিনিই শিক্ষা দিয়েছেন কুরআন।\"\n  </p>\n  <span class=\"text-xs text-muted-foreground block text-right\">— সূরা আর-রহমান, ৫৫:১-২</span>\n</blockquote>\n<p>\n  অর্থাৎ, মানুষ যখন অহংকার ও অনুমান পরিহার করে আল্লাহর দরবারে সমর্পিত হয়, তখন আল্লাহ নিজেই তাকে কিতাবের গভীর তত্ত্ব শেখান।\n</p>\n\n<h2>৫. মাসানি (Multimeaning) ও বয়ানের ঐশ্বরিক নিয়ম</h2>\n<p>\n  কুরআনের অন্যতম বৈশিষ্ট্য হলো এটি <strong>'মাসানি'</strong> বা বহু-মাত্রিক ও বারবার আবৃত্ত। সূরা আল-ক্বিয়ামাহ-এর ১৭, ১৮ ও ১৯ নম্বর আয়াতে (৭৫:১৭-১৯) আল্লাহ কিতাব সংরক্ষণ ও বোঝার একটি অমোঘ নিয়ম বাতলে দিয়েছেন:\n</p>\n<ol class=\"my-4 space-y-2.5 list-decimal pl-6 text-foreground/90 font-medium\">\n  <li>\n    <span>কিতাবকে অন্তরে জমা করা এবং পাঠ করানো আল্লাহর দায়িত্ব (৭৫:১৭)।</span>\n  </li>\n  <li>\n    <span>যখন কিতাব পাঠ করা হয়, তখন সেই পাঠের অনুসরণ করা মানুষের কাজ (৭৫:১৮)।</span>\n  </li>\n  <li>\n    <span>অতঃপর, তার অর্থ পরিষ্কার বা বয়ান করে দেওয়ার দায়িত্বও স্বয়ং আল্লাহর (৭৫:১৯)।</span>\n  </li>\n</ol>\n<p>\n  তাই মানুষের নিজস্ব অনুমান বা ধারণা (৫৩:২৮) এখানে অর্থহীন। মানুষের উচিত নয় এমন কোনো বিষয়ের পেছনে ছোটা, যে বিষয়ে তার স্পষ্ট ও নিশ্চিত জ্ঞান নেই, কারণ সূরা বনি ইসরাইলের ৩৬ নম্বর আয়াতে (১৭:৩৬) সতর্ক করা হয়েছে যে <em>কান, চোখ ও অন্তরের প্রতিটি বিষয়ের জবাবদিহি করতে হবে</em>।\n</p>\n\n<div class=\"mt-8 rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/5 via-background to-secondary/30 p-5 sm:p-6 shadow-sm\">\n  <h2 class=\"text-lg font-bold text-primary mb-3 mt-0\">উপসংহার: হিজবুল্লাহ বা আল্লাহর দল কারা?</h2>\n  <p class=\"leading-relaxed text-foreground/90\">\n    কুরআনের এই অকাট্য ও শাব্দিক সত্যগুলো যারা কোনো রকম সংশয় ছাড়া গ্রহণ করে এবং অন্তরে ধারণ করে, আল্লাহ তাদের অন্তরেই ঈমান লিখে দেন। সূরা আল-মুজাদালাহর ২২ নম্বর আয়াতে (৫৮:২২) স্পষ্ট করা হয়েছে যে, এরা হলেন <strong>'হিজবুল্লাহ'</strong> বা আল্লাহর দল, এবং আল্লাহর দলই সর্বদা সফলকাম।\n  </p>\n  <p class=\"mt-3 leading-relaxed font-semibold text-primary dark:text-primary/90\">\n    তাই কিতাবের শব্দার্থকে বিকৃত না করে, অনুমান পরিহার করে এবং 'মাসানি' ও 'মিনহাজ' বা সঠিক পদ্ধতি অনুসারে কুরআন অধ্যয়ন করাই একজন প্রকৃত মুমিনের মূল লক্ষ্য হওয়া উচিত।\n  </p>\n</div>",
+    "content_en": null,
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-11T21:09:18.666Z",
+    "created_at": "2026-09-11T21:09:18.666Z",
+    "updated_at": "2026-09-11T21:09:18.666Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "tags": [
+      "কুরআনিক",
+      "মাসানি",
+      "মিনহাজ",
+      "তাদাব্বুর",
+      "হক্বো তিলাওয়াতিহি",
+      "ইয়াকুচ্ছু",
+      "হিজবুল্লাহ",
+      "গবেষণা",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    }
+  },
+{
     "id": "f4a1e9b2-3c8d-4f1e-9a2b-7e6d5c4b3a21",
     "slug": "surah-fatihah-shudhu-uccharon-noy-ekti-chintar-dorja",
     "title_bn": "সূরা ফাতিহা: শুধু উচ্চারণ নয়, একটি চিন্তার দরজা",
