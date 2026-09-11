@@ -99,72 +99,72 @@ function SettingsPage() {
   const displayLayers: { key: keyof Prefs; title: string; desc: string }[] = [
     {
       key: "showSurahScientificMeaning",
-      title: lang === "bn" ? "১. সুরার নামের প্রচলিত ও আধুনিক অর্থ" : "1. Surah Names: Conventional & Modern Meaning",
+      title: lang === "bn" ? "সুরার নামের প্রচলিত ও আধুনিক অর্থ" : "Surah Names: Conventional & Modern Meaning",
       desc: lang === "bn" ? "প্রতিটি সুরার শীর্ষে প্রচলিত অর্থ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণামূলক অর্থ প্রদর্শন" : "Display conventional and modern contextual meanings in surah headers",
     },
     {
       key: "showMetaData",
-      title: lang === "bn" ? "২. মেটাডাটা (Meta Data)" : "2. Ayah Meta Data",
+      title: lang === "bn" ? "মেটাডাটা (Meta Data)" : "Ayah Meta Data",
       desc: lang === "bn" ? "প্রতিটি আয়াতের নম্বরের পাশে বিষয়ভিত্তিক মেটা ডাটা ও টপিক ট্যাগ প্রদর্শন" : "Display contextual topic and metadata next to ayah numbers",
     },
     {
       key: "showWordByWord",
-      title: lang === "bn" ? "৩. শব্দে শব্দে অর্থ" : "3. Word by Word Meaning",
+      title: lang === "bn" ? "শব্দে শব্দে অর্থ" : "Word by Word Meaning",
       desc: lang === "bn" ? "প্রতিটি শব্দের নিচে স্বতন্ত্র অর্থ ও উচ্চারণ" : "Meaning & transliteration under each word",
     },
     {
       key: "showTransliteration",
-      title: lang === "bn" ? "৪. উচ্চারণ (Transliteration)" : "4. Ayah Transliteration",
+      title: lang === "bn" ? "উচ্চারণ (Transliteration)" : "Ayah Transliteration",
       desc: lang === "bn" ? "সহজে পড়ার জন্য আয়াতের উচ্চারণ নির্দেশিকা" : "Full ayah phonetic reading guide",
     },
     {
       key: "showConventionalBn",
-      title: lang === "bn" ? "৫. আক্ষরিক অনুবাদ" : "5. Literal Translation",
+      title: lang === "bn" ? "আক্ষরিক অনুবাদ" : "Literal Translation",
       desc: lang === "bn" ? "মুহিউদ্দীন খান / তাইসিরুল কুরআন (Greentech)" : "Literal Bengali translation",
     },
     {
       key: "showConventionalEn",
-      title: lang === "bn" ? "৬. Surface Translation" : "6. Surface Translation",
+      title: lang === "bn" ? "Surface Translation" : "Surface Translation",
       desc: lang === "bn" ? "সহীহ ইন্টারন্যাশনাল স্ট্যান্ডার্ড অনুবাদ (Greentech)" : "Sahih International translation",
     },
     {
       key: "showCoreMeaningBn",
-      title: lang === "bn" ? "৭. অন্তর্গত অনুবাদ" : "7. Interlinear Translation (Bangla)",
+      title: lang === "bn" ? "অন্তর্গত অনুবাদ" : "Interlinear Translation (Bangla)",
       desc: lang === "bn" ? "আয়াতের অন্তর্গত ভাবার্থ ও মূল বার্তা" : "Inherent contextual translation in Bangla",
     },
     {
       key: "showCoreMeaningEn",
-      title: lang === "bn" ? "৮. Interlinear Translation" : "8. Interlinear Translation",
+      title: lang === "bn" ? "Interlinear Translation" : "Interlinear Translation",
       desc: lang === "bn" ? "আয়াতের ইন্টারলিনিয়ার ইংরেজি ভাবার্থ ও মূল বার্তা" : "Interlinear contextual translation in English",
     },
     {
       key: "showModernBn",
-      title: lang === "bn" ? "৯. আধুনিক অনুবাদ" : "9. Modern Translation (Bangla)",
+      title: lang === "bn" ? "আধুনিক অনুবাদ" : "Modern Translation (Bangla)",
       desc: lang === "bn" ? "আমাদের সমসাময়িক আধুনিক বাংলা অনুবাদ" : "Contemporary modern Bengali translation",
     },
     {
       key: "showModernEn",
-      title: lang === "bn" ? "১০. Modern Translation" : "10. Modern Translation",
+      title: lang === "bn" ? "Modern Translation" : "Modern Translation",
       desc: lang === "bn" ? "আমাদের সমসাময়িক আধুনিক ইংরেজি অনুবাদ" : "Contemporary modern English translation",
     },
     {
       key: "showLexicon",
-      title: lang === "bn" ? "১১. অভিধান / Lexicon" : "11. Lexicon / Vocabulary",
+      title: lang === "bn" ? "অভিধান / Lexicon" : "Lexicon / Vocabulary",
       desc: lang === "bn" ? "শব্দকোষ, মূল ধাতু (Root) ও ব্যাকরণগত বিশ্লেষণ" : "Vocabulary, Arabic roots and grammatical notes",
     },
     {
       key: "showLexiconScientific",
-      title: lang === "bn" ? "১২. লেক্সিকন নোট (Lexicon Notes)" : "12. Lexicon Notes & Research",
+      title: lang === "bn" ? "লেক্সিকন নোট (Lexicon Notes)" : "Lexicon Notes & Research",
       desc: lang === "bn" ? "অভিধানে আধুনিক বিজ্ঞানভিত্তিক ব্যাখ্যা, প্রেক্ষাপট ও বিস্তারিত নোট প্রদর্শন" : "Show scientific insights, contextual notes, and deep research in lexicon",
     },
     {
       key: "showLogicalConsistency",
-      title: lang === "bn" ? "১৩. লজিক্যাল কন্সিসট্যান্সি (৪:৮২)" : "13. Logical Consistency Framework (4:82)",
+      title: lang === "bn" ? "লজিক্যাল কন্সিসট্যান্সি (৪:৮২)" : "Logical Consistency Framework (4:82)",
       desc: lang === "bn" ? "কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচার ও অভ্যন্তরীণ সামঞ্জস্য বিশ্লেষণ" : "Display internal non-contradiction & universal systemic harmony analysis",
     },
     {
       key: "showAudioPlayback",
-      title: lang === "bn" ? "১৪. সুরার অডিও প্লেব্যাক (Audio Playback)" : "14. Audio Playback & Recitation",
+      title: lang === "bn" ? "সুরার অডিও প্লেব্যাক (Audio Playback)" : "Audio Playback & Recitation",
       desc: lang === "bn" ? "আরবী তেলাওয়াত ও বহুভাষিক AI অনুবাদ পাঠের অডিও প্লেয়ার ও অডিও কন্ট্রোল" : "Arabic recitation and multilingual AI translation audio playback controls",
     },
   ];

@@ -1273,14 +1273,14 @@ const AyahCard = React.memo(function AyahCard({
           </div>
         )}
 
-        {/* ১. আক্ষরিক অনুবাদ */}
+        {/* আক্ষরিক অনুবাদ */}
         <div
           style={{ display: isEditing || (showConventionalBn && (hasConventionalBnData || isAdmin)) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1 transition-colors hover:border-border/80"
         >
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
             <FileText className="size-3.5 text-muted-foreground/80" />
-            <span>১. আক্ষরিক অনুবাদ</span>
+            <span>{lang === "bn" ? "আক্ষরিক অনুবাদ" : "Literal Translation"}</span>
           </div>
           {isEditing ? (
             <Textarea
@@ -1302,14 +1302,14 @@ const AyahCard = React.memo(function AyahCard({
           )}
         </div>
 
-        {/* ২. Surface Translation */}
+        {/* Surface Translation */}
         <div
           style={{ display: isEditing || (showConventionalEn && (hasConventionalEnData || isAdmin)) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1 transition-colors hover:border-border/80"
         >
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
             <Languages className="size-3.5 text-muted-foreground/80" />
-            <span>২. Surface Translation</span>
+            <span>Surface Translation</span>
           </div>
           {isEditing ? (
             <Textarea
@@ -1331,7 +1331,7 @@ const AyahCard = React.memo(function AyahCard({
           )}
         </div>
 
-        {/* ৩. অন্তর্গত অনুবাদ */}
+        {/* অন্তর্গত অনুবাদ */}
         <div
           style={{ display: isEditing || (showCoreMeaningBn && (hasCoreMeaningBnData || isAdmin)) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
@@ -1339,7 +1339,7 @@ const AyahCard = React.memo(function AyahCard({
           <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
             <div className="flex items-center gap-2">
               <Compass className="size-3.5 text-primary" />
-              <span>৩. অন্তর্গত অনুবাদ</span>
+              <span>{lang === "bn" ? "অন্তর্গত অনুবাদ" : "Interlinear Translation (Bangla)"}</span>
             </div>
             {!isEditing && isAdmin && !hasCoreMeaningBnData && (
               <button
@@ -1379,7 +1379,7 @@ const AyahCard = React.memo(function AyahCard({
           )}
         </div>
 
-        {/* ৪. Interlinear Translation */}
+        {/* Interlinear Translation */}
         <div
           style={{ display: isEditing || (showCoreMeaningEn && (hasCoreMeaningEnData || isAdmin)) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
@@ -1387,7 +1387,7 @@ const AyahCard = React.memo(function AyahCard({
           <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
             <div className="flex items-center gap-2">
               <Compass className="size-3.5 text-primary" />
-              <span>৪. Interlinear Translation</span>
+              <span>Interlinear Translation</span>
             </div>
             {!isEditing && isAdmin && !hasCoreMeaningEnData && (
               <button
@@ -1425,7 +1425,7 @@ const AyahCard = React.memo(function AyahCard({
           )}
         </div>
 
-        {/* ৫. আধুনিক অনুবাদ */}
+        {/* আধুনিক অনুবাদ */}
         <div
           style={{ display: isEditing || (showModernBn && (hasModernBnData || isAdmin)) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
@@ -1433,7 +1433,7 @@ const AyahCard = React.memo(function AyahCard({
           <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
             <div className="flex items-center gap-2">
               <BookMarked className="size-3.5 text-primary" />
-              <span>৫. {lang === "bn" ? "আধুনিক অনুবাদ" : "Modern Translation (Bangla)"}</span>
+              <span>{lang === "bn" ? "আধুনিক অনুবাদ" : "Modern Translation (Bangla)"}</span>
             </div>
             {!isEditing && isAdmin && !hasModernBnData && (
               <button
@@ -1473,7 +1473,7 @@ const AyahCard = React.memo(function AyahCard({
           )}
         </div>
 
-        {/* ৬. Modern Translation */}
+        {/* Modern Translation */}
         <div
           style={{ display: isEditing || (showModernEn && (hasModernEnData || isAdmin)) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
@@ -1481,7 +1481,7 @@ const AyahCard = React.memo(function AyahCard({
           <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
             <div className="flex items-center gap-2">
               <BookmarkCheck className="size-3.5 text-primary" />
-              <span>{lang === "bn" ? "৬. Modern Translation" : "6. Modern Translation"}</span>
+              <span>Modern Translation</span>
             </div>
             {!isEditing && isAdmin && !hasModernEnData && (
               <button
