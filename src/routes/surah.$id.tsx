@@ -1411,7 +1411,7 @@ const AyahCard = React.memo(function AyahCard({
         >
           <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
             <BookmarkCheck className="size-3.5 text-primary" />
-            <span>৬. {lang === "bn" ? "বৈজ্ঞানিক অনুবাদ (ইংরেজি)" : "Scientific Translation"}</span>
+            <span>{lang === "bn" ? "৬. Scientific Translation" : "6. Scientific Translation"}</span>
           </div>
           {isEditing ? (
             <Textarea

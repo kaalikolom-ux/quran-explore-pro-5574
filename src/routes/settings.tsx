@@ -144,7 +144,7 @@ function SettingsPage() {
     },
     {
       key: "showModernEn",
-      title: lang === "bn" ? "১০. বৈজ্ঞানিক অনুবাদ (ইংরেজি)" : "10. Scientific Translation (English)",
+      title: lang === "bn" ? "১০. Scientific Translation" : "10. Scientific Translation",
       desc: lang === "bn" ? "আমাদের সমসাময়িক বিজ্ঞানভিত্তিক ইংরেজি অনুবাদ" : "Contemporary scientific English translation",
     },
     {

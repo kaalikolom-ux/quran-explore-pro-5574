@@ -2814,9 +2814,9 @@ const TRANSLATION_LABELS: Record<string, string> = {
   core_bn: "৩. অন্তর্গত অনুবাদ (বাংলা)",
   core_en: "৪. Interlinear Translation (English)",
   bn: "৫. বৈজ্ঞানিক অনুবাদ (বাংলা)",
-  en: "৬. বৈজ্ঞানিক অনুবাদ (ইংরেজি)",
+  en: "৬. Scientific Translation",
   modern_bn: "৫. বৈজ্ঞানিক অনুবাদ (বাংলা)",
-  modern_en: "৬. বৈজ্ঞানিক অনুবাদ (ইংরেজি)",
+  modern_en: "৬. Scientific Translation",
   conventional_bn: "১. আক্ষরিক অনুবাদ (বাংলা)",
   conventional_en: "২. Surface Translation (English)",
 };
@@ -3582,7 +3582,7 @@ function TranslationsAdmin() {
               <option value="core_bn">৩. অন্তর্গত অনুবাদ (বাংলা)</option>
               <option value="core_en">৪. Interlinear Translation (English)</option>
               <option value="bn">৫. বৈজ্ঞানিক অনুবাদ (বাংলা)</option>
-              <option value="en">৬. বৈজ্ঞানিক অনুবাদ (ইংরেজি)</option>
+              <option value="en">৬. Scientific Translation</option>
             </select>
           </div>
         </div>
@@ -3936,7 +3936,7 @@ function UserPermissionsDialog({
     { key: "showCoreMeaningBn", title: "৭. অন্তর্গত অনুবাদ", desc: "আয়াতের অন্তর্গত ভাবার্থ ও মূল বার্তা", highlight: true },
     { key: "showCoreMeaningEn", title: "৮. Interlinear Translation", desc: "Interlinear contextual translation in English", highlight: true },
     { key: "showModernBn", title: "৯. বৈজ্ঞানিক অনুবাদ (বাংলা)", desc: "আমাদের সমসাময়িক বিজ্ঞানভিত্তিক বাংলা অনুবাদ", highlight: true },
-    { key: "showModernEn", title: "১০. বৈজ্ঞানিক অনুবাদ (ইংরেজি)", desc: "আমাদের সমসাময়িক বিজ্ঞানভিত্তিক ইংরেজি অনুবাদ", highlight: true },
+    { key: "showModernEn", title: "১০. Scientific Translation", desc: "আমাদের সমসাময়িক বিজ্ঞানভিত্তিক ইংরেজি অনুবাদ", highlight: true },
     { key: "showLexicon", title: "১১. অভিধান / Lexicon", desc: "শব্দকোষ, মূল ধাতু (Root) ও ব্যাকরণ" },
     { key: "showLexiconScientific", title: "১২. লেক্সিকন নোট (Lexicon Notes)", desc: "অভিধানে আধুনিক বিজ্ঞানভিত্তিক ব্যাখ্যা ও প্রেক্ষাপট", highlight: true },
     { key: "showLogicalConsistency", title: "১৩. লজিক্যাল কন্সিসট্যান্সি (৪:৮২)", desc: "কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচার ও অভ্যন্তরীণ সামঞ্জস্য", highlight: true },
