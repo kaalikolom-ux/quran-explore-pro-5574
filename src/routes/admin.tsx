@@ -3175,41 +3175,7 @@ function TranslationsAdmin() {
         const parsed = transSchema.safeParse({ surah: sNum, ayah: aNum, lang: lng, text, note });
         if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "সঠিক অনুবাদ তথ্য দিন");
 
-        const { data: existingTrans } = await supabase
-          .from("verse_translations")
-          .select("id")
-          .eq("surah", parsed.data.surah)
-          .eq("ayah", parsed.data.ayah)
-          .eq("lang", parsed.data.lang)
-          .maybeSingle();
-
-        if (existingTrans?.id) {
-          const { error: updateErr } = await supabase
-            .from("verse_translations")
-            .update({
-              text: parsed.data.text,
-              note: parsed.data.note || null,
-              created_by: user?.id || null,
-              updated_at: new Date().toISOString(),
-            })
-            .eq("id", existingTrans.id);
-          if (updateErr) throw updateErr;
-        } else {
-          const { error: insertErr } = await supabase
-            .from("verse_translations")
-            .insert({
-              surah: parsed.data.surah,
-              ayah: parsed.data.ayah,
-              lang: parsed.data.lang,
-              text: parsed.data.text,
-              note: parsed.data.note || null,
-              created_by: user?.id || null,
-              updated_at: new Date().toISOString(),
-            });
-          if (insertErr) throw insertErr;
-        }
-
-        // ৩. Sync to quran_verses master table so reader page (and all visitors) see the updated translation!
+        // ৩. Sync to quran_verses master table (primary live store for reader & all visitors)
         const verseUpdate: any = {
           surah: parsed.data.surah,
           ayah: parsed.data.ayah,
@@ -3234,9 +3200,49 @@ function TranslationsAdmin() {
         if (metaEn.trim()) verseUpdate.meta_en = metaEn.trim();
 
         try {
-          await (supabase as any).from("quran_verses").upsert(verseUpdate, { onConflict: "surah,ayah" });
+          const { error: qvErr } = await (supabase as any)
+            .from("quran_verses")
+            .upsert(verseUpdate, { onConflict: "surah,ayah" });
+          if (qvErr) console.warn("Failed to sync quran_verses in admin:", qvErr);
         } catch (qvErr) {
           console.warn("Failed to sync quran_verses in admin:", qvErr);
+        }
+
+        // ৪. Sync to verse_translations overrides table (safe lookup + update/insert)
+        try {
+          const { data: existingTrans } = await supabase
+            .from("verse_translations")
+            .select("id")
+            .eq("surah", parsed.data.surah)
+            .eq("ayah", parsed.data.ayah)
+            .eq("lang", parsed.data.lang)
+            .maybeSingle();
+
+          if (existingTrans?.id) {
+            await supabase
+              .from("verse_translations")
+              .update({
+                text: parsed.data.text,
+                note: parsed.data.note || null,
+                created_by: user?.id || null,
+                updated_at: new Date().toISOString(),
+              })
+              .eq("id", existingTrans.id);
+          } else {
+            await supabase
+              .from("verse_translations")
+              .insert({
+                surah: parsed.data.surah,
+                ayah: parsed.data.ayah,
+                lang: parsed.data.lang,
+                text: parsed.data.text,
+                note: parsed.data.note || null,
+                created_by: user?.id || null,
+                updated_at: new Date().toISOString(),
+              });
+          }
+        } catch (vtErr) {
+          console.warn("verse_translations sync notice:", vtErr);
         }
 
         // ৪. Local storage sync with full translation fields
