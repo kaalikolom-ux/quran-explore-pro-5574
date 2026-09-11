@@ -3530,7 +3530,7 @@ function TranslationsAdmin() {
                   <span className="text-xs font-bold text-purple-700 dark:text-purple-300">৩. আধুনিক অনুবাদ</span>
                   <span className="text-[10px] bg-purple-500/20 text-purple-700 dark:text-purple-300 px-1.5 py-0.5 rounded font-bold">Modern</span>
                 </div>
-                <p className="text-xs text-foreground leading-relaxed">
+                <p className="text-xs text-foreground leading-relaxed italic">
                   <FormattedTranslation text={currentAyahData.modern_translation_bn || "—"} />
                 </p>
               </div>
@@ -3944,8 +3944,8 @@ function TranslationsAdmin() {
                     </p>
                   )}
                   {a.modern_translation_bn && (
-                    <p className="text-muted-foreground leading-relaxed">
-                      <span className="font-bold text-purple-700 dark:text-purple-400">আধুনিক: </span>
+                    <p className="text-muted-foreground leading-relaxed italic">
+                      <span className="font-bold text-purple-700 dark:text-purple-400 not-italic">আধুনিক: </span>
                       {a.modern_translation_bn}
                     </p>
                   )}

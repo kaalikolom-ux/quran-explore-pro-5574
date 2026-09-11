@@ -1391,13 +1391,13 @@ const AyahCard = React.memo(function AyahCard({
               onChange={(e) =>
                 setEditForm({ ...editForm, modern_translation_bn: e.target.value })
               }
-              className="mt-1 bg-background font-normal text-muted-foreground"
+              className="mt-1 bg-background font-normal text-muted-foreground italic"
               style={{ fontSize: `${translationFontSize}px` }}
               placeholder="আমাদের আধুনিক বাংলা অনুবাদ ইনপুট দিন..."
             />
           ) : (
             <p
-              className="text-xs sm:text-sm font-normal text-muted-foreground leading-relaxed pl-5.5"
+              className="text-xs sm:text-sm font-normal italic text-muted-foreground leading-relaxed pl-5.5"
               style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
             >
               <FormattedTranslation text={ayah.modern_translation_bn} />
