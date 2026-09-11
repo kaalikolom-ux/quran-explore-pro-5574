@@ -856,9 +856,35 @@ export function WordPressSettingsAdmin({
   ];
 
   return (
-    <div className="space-y-6">
-      {/* WORDPRESS SETTINGS TABS BAR */}
-      <div className="border-b border-[#c3c4c7] dark:border-[#3c434a] flex items-center gap-1 overflow-x-auto pb-0 text-xs select-none">
+    <div className="space-y-6 w-full min-w-0 max-w-full overflow-x-hidden">
+      {/* MOBILE SETTINGS DROPDOWN SELECTOR (< md) */}
+      <div className="md:hidden block mb-4 bg-white dark:bg-[#1e1e1e] p-3 rounded-lg border border-[#c3c4c7] dark:border-[#3c434a] shadow-2xs">
+        <label htmlFor="mobile-settings-subtab-select" className="text-xs font-semibold text-foreground mb-1.5 flex items-center gap-1.5">
+          <Settings className="size-3.5 text-[#2271b1]" />
+          <span>সেটিংস বিভাগ নির্বাচন করুন:</span>
+        </label>
+        <div className="relative">
+          <select
+            id="mobile-settings-subtab-select"
+            value={activeSubTab}
+            onChange={(e) => handleSwitchSubTab(e.target.value as SettingsSubTab)}
+            className="w-full appearance-none bg-slate-50 dark:bg-[#2c3338] border border-[#c3c4c7] dark:border-[#3c434a] rounded-md px-3 py-2 pr-9 text-xs font-semibold text-[#1d2327] dark:text-white shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#2271b1] cursor-pointer"
+          >
+            <option value="general">⚙️ সাধারণ সেটিংস (General)</option>
+            <option value="header-footer">📑 হেডার ও ফুটার (Header & Footer)</option>
+            <option value="social-media">🌐 সোশ্যাল মিডিয়া ও শেয়ার (Social & Sharing)</option>
+            <option value="reading">📖 পঠন ও লেয়ার অনুমতি (Reading & Display)</option>
+            <option value="audio">🎧 অডিও ও মিডিয়া (Audio Settings)</option>
+            <option value="offline">⚡ ক্যাশ ও পারফরম্যান্স (Cache & Speed)</option>
+            <option value="discussion">💬 মন্তব্য ও যোগাযোগ (Discussion)</option>
+            <option value="security">🛡️ টার্নস্টাইল সিকিউরিটি (Security)</option>
+          </select>
+          <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
+        </div>
+      </div>
+
+      {/* DESKTOP WORDPRESS SETTINGS TABS BAR (>= md) */}
+      <div className="hidden md:flex border-b border-[#c3c4c7] dark:border-[#3c434a] items-center gap-1 overflow-x-auto pb-0 text-xs select-none">
         <button
           type="button"
           onClick={() => handleSwitchSubTab("general")}
@@ -954,7 +980,7 @@ export function WordPressSettingsAdmin({
       {/* ==================================================================== */}
       {activeSubTab === "general" && (
         <form onSubmit={handleSaveGeneral} className="space-y-6">
-          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-5 md:p-6 space-y-6">
+          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-3.5 sm:p-5 md:p-6 space-y-6">
             <div>
               <h2 className="text-base font-semibold text-[#1d2327] dark:text-white">
                 সাধারণ সেটিংস (General Settings)
@@ -1172,7 +1198,7 @@ export function WordPressSettingsAdmin({
       {activeSubTab === "header-footer" && (
         <form onSubmit={handleSaveHeaderFooter} className="space-y-6">
           {/* ১. হেডার সেটিংস কার্ড */}
-          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-5 md:p-6 space-y-6">
+          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-3.5 sm:p-5 md:p-6 space-y-6">
             <div className="border-b border-border/60 pb-3">
               <h2 className="text-base font-semibold text-[#1d2327] dark:text-white flex items-center gap-2">
                 <PanelTop className="size-4 text-[#2271b1]" />
@@ -1348,7 +1374,7 @@ export function WordPressSettingsAdmin({
           </div>
 
           {/* ২. ফুটার সেটিংস কার্ড */}
-          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-5 md:p-6 space-y-6">
+          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-3.5 sm:p-5 md:p-6 space-y-6">
             <div className="border-b border-border/60 pb-3">
               <h2 className="text-base font-semibold text-[#1d2327] dark:text-white flex items-center gap-2">
                 <PanelBottom className="size-4 text-[#2271b1]" />
@@ -1495,7 +1521,7 @@ export function WordPressSettingsAdmin({
       {activeSubTab === "social-media" && (
         <form onSubmit={handleSaveSocial} className="space-y-6">
           {/* গ্লোবাল সোশ্যাল কন্ট্রোল */}
-          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-5 md:p-6 space-y-5">
+          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-3.5 sm:p-5 md:p-6 space-y-5">
             <div className="border-b border-border/60 pb-3">
               <h2 className="text-base font-semibold text-[#1d2327] dark:text-white flex items-center gap-2">
                 <Share2 className="size-4 text-[#2271b1]" />
@@ -1556,7 +1582,7 @@ export function WordPressSettingsAdmin({
           </div>
 
           {/* সোশ্যাল মিডিয়া প্রোফাইল লিংকসমূহ তালিকা */}
-          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-5 md:p-6 space-y-5">
+          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-3.5 sm:p-5 md:p-6 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-3">
               <div>
                 <h3 className="text-sm font-semibold text-[#1d2327] dark:text-white">
@@ -1712,7 +1738,7 @@ export function WordPressSettingsAdmin({
       {/* ==================================================================== */}
       {activeSubTab === "reading" && (
         <div className="space-y-6">
-          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-5 md:p-6 space-y-5">
+          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-3.5 sm:p-5 md:p-6 space-y-5">
             {/* Header & Dual Bulk Action Bars */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-border/60 pb-4">
               <div>
@@ -1725,55 +1751,59 @@ export function WordPressSettingsAdmin({
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5 shrink-0">
+              <div className="w-full lg:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
                 {/* Bulk Personal Reading View Controls */}
-                <div className="flex items-center gap-1.5 p-1 bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/40 rounded-lg shadow-2xs">
-                  <span className="text-[10px] font-bold text-blue-950 dark:text-blue-300 px-1.5 flex items-center gap-1">
+                <div className="flex items-center justify-between sm:justify-start gap-1 p-1 bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/40 rounded-lg shadow-2xs">
+                  <span className="text-[10px] font-bold text-blue-950 dark:text-blue-300 px-1.5 flex items-center gap-1 shrink-0">
                     <User className="size-3 text-blue-600 dark:text-blue-400" />
                     <span>আমার ভিউ:</span>
                   </span>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => handleBulkMyView(true)}
-                    className="h-6 text-[11px] px-2 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/40 cursor-pointer font-medium"
-                  >
-                    সব দেখান
-                  </Button>
-                  <span className="text-blue-300 dark:text-blue-700">|</span>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => handleBulkMyView(false)}
-                    className="h-6 text-[11px] px-2 text-slate-600 dark:text-slate-400 hover:bg-blue-100 dark:hover:bg-blue-900/40 cursor-pointer font-medium"
-                  >
-                    সব লুকান
-                  </Button>
+                  <div className="flex items-center gap-1">
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => handleBulkMyView(true)}
+                      className="h-6 text-[11px] px-2 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/40 cursor-pointer font-medium"
+                    >
+                      সব দেখান
+                    </Button>
+                    <span className="text-blue-300 dark:text-blue-700">|</span>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => handleBulkMyView(false)}
+                      className="h-6 text-[11px] px-2 text-slate-600 dark:text-slate-400 hover:bg-blue-100 dark:hover:bg-blue-900/40 cursor-pointer font-medium"
+                    >
+                      সব লুকান
+                    </Button>
+                  </div>
                 </div>
 
                 {/* Bulk Public Permission Controls */}
-                <div className="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-800/60 border border-border/80 rounded-lg shadow-2xs">
-                  <span className="text-[10px] font-bold text-foreground px-1.5 flex items-center gap-1">
+                <div className="flex items-center justify-between sm:justify-start gap-1 p-1 bg-slate-100 dark:bg-slate-800/60 border border-border/80 rounded-lg shadow-2xs">
+                  <span className="text-[10px] font-bold text-foreground px-1.5 flex items-center gap-1 shrink-0">
                     <Globe className="size-3 text-emerald-600 dark:text-emerald-400" />
                     <span>ভিজিটর এক্সেস:</span>
                   </span>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => handleBulkLayerPermissions(true)}
-                    className="h-6 text-[11px] px-2 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10 cursor-pointer font-medium"
-                  >
-                    সব উন্মুক্ত
-                  </Button>
-                  <span className="text-border">|</span>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => handleBulkLayerPermissions(false)}
-                    className="h-6 text-[11px] px-2 text-amber-700 dark:text-amber-400 hover:bg-amber-500/10 cursor-pointer font-medium"
-                  >
-                    সব স্থগিত
-                  </Button>
+                  <div className="flex items-center gap-1">
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => handleBulkLayerPermissions(true)}
+                      className="h-6 text-[11px] px-2 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10 cursor-pointer font-medium"
+                    >
+                      সব উন্মুক্ত
+                    </Button>
+                    <span className="text-border">|</span>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => handleBulkLayerPermissions(false)}
+                      className="h-6 text-[11px] px-2 text-amber-700 dark:text-amber-400 hover:bg-amber-500/10 cursor-pointer font-medium"
+                    >
+                      সব স্থগিত
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1787,16 +1817,16 @@ export function WordPressSettingsAdmin({
                 return (
                   <div
                     key={layer.key}
-                    className="p-3.5 sm:p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+                    className="p-3 sm:p-4 flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
                   >
-                    <div className="space-y-1.5 flex-1 pr-2">
+                    <div className="space-y-1.5 flex-1 min-w-0 pr-0 xl:pr-2">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-bold text-foreground">
+                        <span className="text-xs font-bold text-foreground break-words">
                           {layer.title}
                         </span>
                         {/* Status Badge 1: Admin's Personal View */}
                         <span
-                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1 ${
+                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1 shrink-0 ${
                             myPref
                               ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"
                               : "bg-slate-500/10 text-slate-500 dark:text-slate-400 border border-slate-500/20"
@@ -1807,7 +1837,7 @@ export function WordPressSettingsAdmin({
                         </span>
                         {/* Status Badge 2: Public Visitor Permission */}
                         <span
-                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1 ${
+                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1 shrink-0 ${
                             isAllowed
                               ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
                               : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20"
@@ -1822,9 +1852,9 @@ export function WordPressSettingsAdmin({
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-2.5 shrink-0 flex-wrap sm:flex-nowrap self-start xl:self-center">
+                    <div className="w-full xl:w-auto grid grid-cols-1 sm:grid-cols-2 xl:flex xl:items-center gap-2 shrink-0">
                       {/* Control 1: Admin's Personal Reading Switch */}
-                      <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/40 min-w-[160px] shadow-2xs">
+                      <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/40 w-full sm:w-auto xl:min-w-[155px] shadow-2xs">
                         <div className="flex flex-col">
                           <span className="text-[11px] font-bold text-blue-950 dark:text-blue-200 flex items-center gap-1">
                             <User className="size-3 text-blue-600 dark:text-blue-400" />
@@ -1849,7 +1879,7 @@ export function WordPressSettingsAdmin({
                       </div>
 
                       {/* Control 2: Public Visitor Permission Switch */}
-                      <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-border/80 min-w-[160px] shadow-2xs">
+                      <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-border/80 w-full sm:w-auto xl:min-w-[155px] shadow-2xs">
                         <div className="flex flex-col">
                           <span className="text-[11px] font-bold text-foreground flex items-center gap-1">
                             <Globe className="size-3 text-emerald-600 dark:text-emerald-400" />
@@ -2055,7 +2085,7 @@ export function WordPressSettingsAdmin({
       {/* ==================================================================== */}
       {activeSubTab === "audio" && (
         <div className="space-y-6">
-          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-5 md:p-6 space-y-5">
+          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-3.5 sm:p-5 md:p-6 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-4">
               <div>
                 <h2 className="text-base font-semibold text-[#1d2327] dark:text-white flex items-center gap-2">
@@ -2155,7 +2185,7 @@ export function WordPressSettingsAdmin({
       {activeSubTab === "offline" && (
         <div className="space-y-6">
           {/* Header & Global Cache Actions */}
-          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-5 md:p-6 space-y-6">
+          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-3.5 sm:p-5 md:p-6 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
               <div>
                 <h2 className="text-base font-semibold text-[#1d2327] dark:text-white flex items-center gap-2">
@@ -3321,7 +3351,7 @@ export function WordPressSettingsAdmin({
       {/* ==================================================================== */}
       {activeSubTab === "discussion" && (
         <div className="space-y-6">
-          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-5 md:p-6 space-y-6">
+          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-3.5 sm:p-5 md:p-6 space-y-6">
             <div>
               <h2 className="text-base font-semibold text-[#1d2327] dark:text-white flex items-center gap-2">
                 <Mail className="size-4 text-[#2271b1]" />
@@ -3376,7 +3406,7 @@ export function WordPressSettingsAdmin({
       {/* ==================================================================== */}
       {activeSubTab === "security" && (
         <div className="space-y-6">
-          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-5 md:p-6 space-y-4">
+          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-3.5 sm:p-5 md:p-6 space-y-4">
             <div>
               <h2 className="text-base font-semibold text-[#1d2327] dark:text-white flex items-center gap-2">
                 <Shield className="size-4 text-[#2271b1]" />

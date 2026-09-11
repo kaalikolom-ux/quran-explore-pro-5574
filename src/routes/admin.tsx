@@ -848,7 +848,7 @@ function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f0f0f1] text-[#2c3338] dark:bg-[#121212] dark:text-[#f0f0f1] font-sans antialiased">
+    <div className="min-h-screen bg-[#f0f0f1] text-[#2c3338] dark:bg-[#121212] dark:text-[#f0f0f1] font-sans antialiased w-full max-w-full overflow-x-hidden">
       {importModalType && (
         <InlineImportModal type={importModalType} onClose={() => setImportModalType(null)} />
       )}
@@ -1113,7 +1113,7 @@ function AdminPage() {
       </div>
 
       {/* 2. MAIN LAYOUT: SIDEBAR + BODY */}
-      <div className="flex pt-8 min-h-screen">
+      <div className="flex pt-8 min-h-screen w-full max-w-full overflow-x-hidden">
         {/* DESKTOP WORDPRESS ADMIN MENU (#adminmenuwrap) */}
         <aside
           id="adminmenuwrap"
@@ -1324,7 +1324,7 @@ function AdminPage() {
         {/* 3. MAIN WORDPRESS CONTENT BODY (#wpbody) */}
         <div
           id="wpbody"
-          className={`flex-1 transition-all duration-150 ${
+          className={`flex-1 min-w-0 w-full max-w-full overflow-x-hidden transition-all duration-150 ${
             isSidebarCollapsed ? "md:ml-12" : "md:ml-[160px]"
           }`}
         >
@@ -1472,7 +1472,7 @@ function AdminPage() {
           )}
 
           {/* MAIN CONTENT AREA CONTAINER */}
-          <main className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
+          <main className="p-3 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full min-w-0">
             {/* WORDPRESS PAGE HEADER */}
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#c3c4c7]/60 dark:border-[#3c434a]">
               <div className="flex items-center gap-3">
