@@ -965,6 +965,12 @@ const AyahCard = React.memo(function AyahCard({
   onCancelEdit,
   onSelectWord,
 }: AyahCardProps) {
+  const hasConventionalBnData = Boolean(
+    ((ayah.conventional_bn || (ayah as any).translation_bn) ?? "").trim().length > 0
+  );
+  const hasConventionalEnData = Boolean(
+    ((ayah.conventional_en || (ayah as any).translation_en) ?? "").trim().length > 0
+  );
   const hasCoreMeaningBnData = Boolean(
     ayah.core_meaning_bn && ayah.core_meaning_bn.trim().length > 0
   );
@@ -1269,7 +1275,7 @@ const AyahCard = React.memo(function AyahCard({
 
         {/* ১. আক্ষরিক অনুবাদ */}
         <div
-          style={{ display: isEditing || showConventionalBn ? "block" : "none" }}
+          style={{ display: isEditing || (showConventionalBn && (hasConventionalBnData || isAdmin)) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1 transition-colors hover:border-border/80"
         >
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
@@ -1298,7 +1304,7 @@ const AyahCard = React.memo(function AyahCard({
 
         {/* ২. Surface Translation */}
         <div
-          style={{ display: isEditing || showConventionalEn ? "block" : "none" }}
+          style={{ display: isEditing || (showConventionalEn && (hasConventionalEnData || isAdmin)) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1 transition-colors hover:border-border/80"
         >
           <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
@@ -1327,7 +1333,7 @@ const AyahCard = React.memo(function AyahCard({
 
         {/* ৩. অন্তর্গত অনুবাদ */}
         <div
-          style={{ display: isEditing || showCoreMeaningBn ? "block" : "none" }}
+          style={{ display: isEditing || (showCoreMeaningBn && (hasCoreMeaningBnData || isAdmin)) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
         >
           <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
@@ -1375,7 +1381,7 @@ const AyahCard = React.memo(function AyahCard({
 
         {/* ৪. Interlinear Translation */}
         <div
-          style={{ display: isEditing || showCoreMeaningEn ? "block" : "none" }}
+          style={{ display: isEditing || (showCoreMeaningEn && (hasCoreMeaningEnData || isAdmin)) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
         >
           <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
@@ -1421,7 +1427,7 @@ const AyahCard = React.memo(function AyahCard({
 
         {/* ৫. আধুনিক অনুবাদ */}
         <div
-          style={{ display: isEditing || showModernBn ? "block" : "none" }}
+          style={{ display: isEditing || (showModernBn && (hasModernBnData || isAdmin)) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
         >
           <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
@@ -1469,7 +1475,7 @@ const AyahCard = React.memo(function AyahCard({
 
         {/* ৬. Modern Translation */}
         <div
-          style={{ display: isEditing || showModernEn ? "block" : "none" }}
+          style={{ display: isEditing || (showModernEn && (hasModernEnData || isAdmin)) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
         >
           <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
