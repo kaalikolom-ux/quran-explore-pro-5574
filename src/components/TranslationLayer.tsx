@@ -9,6 +9,7 @@ import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
+import { FormattedTranslation } from "@/components/FormattedTranslation";
 
 type Tone = "plain" | "primary" | "gold";
 
@@ -196,7 +197,7 @@ export function TranslationLayer({
       ) : (
         <>
           <p className={`mt-1 leading-relaxed ${textClassName ?? ""}`}>
-            {text || <span className="text-muted-foreground">{placeholder ?? t("notAdded")}</span>}
+            {text ? <FormattedTranslation text={text} /> : <span className="text-muted-foreground">{placeholder ?? t("notAdded")}</span>}
           </p>
           {note && <p className="mt-2 text-xs text-muted-foreground">{note}</p>}
         </>

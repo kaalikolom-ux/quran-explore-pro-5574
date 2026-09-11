@@ -65,6 +65,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { FormattedTranslation } from "@/components/FormattedTranslation";
 import {
   Dialog,
   DialogContent,
@@ -1283,7 +1284,7 @@ const AyahCard = React.memo(function AyahCard({
               className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
               style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
             >
-              {ayah.conventional_bn || (ayah as any).translation_bn || "আক্ষরিক বাংলা অনুবাদ লোড হচ্ছে..."}
+              <FormattedTranslation text={ayah.conventional_bn || (ayah as any).translation_bn || "আক্ষরিক বাংলা অনুবাদ লোড হচ্ছে..."} />
             </p>
           )}
         </div>
@@ -1312,7 +1313,7 @@ const AyahCard = React.memo(function AyahCard({
               className="text-xs italic text-muted-foreground font-serif leading-relaxed pl-5.5 font-normal"
               style={{ fontSize: `${Math.max(12, translationFontSize - 1)}px`, fontWeight: 400 }}
             >
-              {ayah.conventional_en || (ayah as any).translation_en || (lang === "bn" ? "Surface translation লোড হচ্ছে..." : "Loading surface translation...")}
+              <FormattedTranslation text={ayah.conventional_en || (ayah as any).translation_en || (lang === "bn" ? "Surface translation লোড হচ্ছে..." : "Loading surface translation...")} />
             </p>
           )}
         </div>
@@ -1341,7 +1342,7 @@ const AyahCard = React.memo(function AyahCard({
               className="text-xs sm:text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
               style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
             >
-              {ayah.core_meaning_bn}
+              <FormattedTranslation text={ayah.core_meaning_bn} />
             </p>
           )}
         </div>
@@ -1370,7 +1371,7 @@ const AyahCard = React.memo(function AyahCard({
               className="text-xs sm:text-sm font-normal text-muted-foreground font-serif italic leading-relaxed pl-5.5"
               style={{ fontSize: `${Math.max(12, translationFontSize - 1)}px`, fontWeight: 400 }}
             >
-              {ayah.core_meaning_en}
+              <FormattedTranslation text={ayah.core_meaning_en} />
             </p>
           )}
         </div>
@@ -1399,7 +1400,7 @@ const AyahCard = React.memo(function AyahCard({
               className="text-xs sm:text-sm font-normal text-muted-foreground leading-relaxed pl-5.5"
               style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
             >
-              {ayah.modern_translation_bn}
+              <FormattedTranslation text={ayah.modern_translation_bn} />
             </p>
           )}
         </div>
@@ -1428,7 +1429,7 @@ const AyahCard = React.memo(function AyahCard({
               className="text-xs sm:text-sm font-normal text-muted-foreground font-serif italic leading-relaxed pl-5.5"
               style={{ fontSize: `${Math.max(12, translationFontSize - 1)}px`, fontWeight: 400 }}
             >
-              {ayah.modern_translation_en}
+              <FormattedTranslation text={ayah.modern_translation_en} />
             </p>
           )}
         </div>

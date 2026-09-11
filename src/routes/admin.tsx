@@ -68,6 +68,7 @@ import {
   Home,
   Layers,
 } from "lucide-react";
+import { FormattedTranslation } from "@/components/FormattedTranslation";
 import { toast } from "sonner";
 import { z } from "zod";
 import { useEditor, EditorContent } from "@tiptap/react";
@@ -2841,9 +2842,52 @@ function TranslationsAdmin() {
   const [metaEn, setMetaEn] = useState("");
   const [text, setText] = useState("");
   const [note, setNote] = useState("");
+  const [refUrl, setRefUrl] = useState("");
+  const [refMarker, setRefMarker] = useState("১");
 
   const [activeListTab, setActiveListTab] = useState<"overrides" | "dataset">("dataset");
   const [isSyncingSurah, setIsSyncingSurah] = useState(false);
+
+  // Load published articles to allow quick reference selection
+  const articlesQuery = useQuery({
+    queryKey: ["admin-articles-for-reference"],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("articles")
+        .select("id, title_bn, title_en, slug")
+        .order("created_at", { ascending: false })
+        .limit(50);
+      return data || [];
+    },
+  });
+
+  const handleInsertReference = () => {
+    if (!refUrl.trim()) {
+      toast.error("অনুগ্রহ করে একটি রেফারেন্স লিঙ্ক (URL) দিন");
+      return;
+    }
+    const cleanUrl = refUrl.trim();
+    const cleanMarker = refMarker.trim() || "১";
+    const snippet = ` [${cleanMarker}](${cleanUrl})`;
+
+    setText((prev) => (prev ? prev.trimEnd() + snippet : snippet.trim()));
+    if (!note.trim()) {
+      setNote(`রেফারেন্স: [${cleanMarker}] ${cleanUrl}`);
+    }
+
+    toast.success(`রেফারেন্স [${cleanMarker}] অনুবাদ টেক্সটে যুক্ত হয়েছে!`);
+
+    // Auto increment marker for next reference
+    const banglaNums = ["১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯", "১০"];
+    const bIdx = banglaNums.indexOf(cleanMarker);
+    if (bIdx >= 0 && bIdx < banglaNums.length - 1) {
+      setRefMarker(banglaNums[bIdx + 1]);
+    } else if (/^[A-Y]$/.test(cleanMarker)) {
+      setRefMarker(String.fromCharCode(cleanMarker.charCodeAt(0) + 1));
+    } else if (/^\d+$/.test(cleanMarker)) {
+      setRefMarker(String(Number(cleanMarker) + 1));
+    }
+  };
 
   const list = useQuery({
     queryKey: ["admin-verse-translations", surah],
@@ -3443,7 +3487,7 @@ function TranslationsAdmin() {
                   <span className="text-[10px] bg-muted text-muted-foreground px-1.5 py-0.5 rounded font-medium">Surface</span>
                 </div>
                 <p className="text-xs text-foreground leading-relaxed">
-                  {currentAyahData.conventional_bn || currentAyahData.translation_bn || "—"}
+                  <FormattedTranslation text={currentAyahData.conventional_bn || currentAyahData.translation_bn || "—"} />
                 </p>
               </div>
               <Button
@@ -3465,7 +3509,7 @@ function TranslationsAdmin() {
                   <span className="text-[10px] bg-sky-500/20 text-sky-700 dark:text-sky-300 px-1.5 py-0.5 rounded font-bold">Interlinear</span>
                 </div>
                 <p className="text-xs text-foreground leading-relaxed">
-                  {currentAyahData.core_meaning_bn || "—"}
+                  <FormattedTranslation text={currentAyahData.core_meaning_bn || "—"} />
                 </p>
               </div>
               <Button
@@ -3487,7 +3531,7 @@ function TranslationsAdmin() {
                   <span className="text-[10px] bg-purple-500/20 text-purple-700 dark:text-purple-300 px-1.5 py-0.5 rounded font-bold">Modern</span>
                 </div>
                 <p className="text-xs text-foreground leading-relaxed">
-                  {currentAyahData.modern_translation_bn || "—"}
+                  <FormattedTranslation text={currentAyahData.modern_translation_bn || "—"} />
                 </p>
               </div>
               <Button
@@ -3641,6 +3685,98 @@ function TranslationsAdmin() {
             placeholder="এখানে আয়াতের নির্বাচিত অনুবাদটি সম্পাদনা বা নতুন করে লিখুন..."
             className="text-xs" 
           />
+        </div>
+
+        {/* রেফারেন্স লিংক যুক্ত করার টুল (Reference Link & Citation Assistant) */}
+        <div className="rounded-xl border border-primary/25 bg-primary/[0.03] p-4 space-y-3">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <div className="flex items-center gap-2 text-xs font-bold text-primary">
+              <ExternalLink className="size-4" />
+              <span>রেফারেন্স লিংক ও সাইটেশন যুক্ত করুন (Clickable Reference Link)</span>
+            </div>
+            <span className="text-[11px] text-muted-foreground font-medium">
+              অনুবাদে ক্লিক করলে নতুন ট্যাবে রেফারেন্স পোস্ট ওপেন হবে
+            </span>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-12 items-end">
+            {/* ১. মার্কার নির্বাচন */}
+            <div className="sm:col-span-4 space-y-1.5">
+              <Label className="text-[11px] font-semibold text-muted-foreground flex items-center justify-between">
+                <span>মার্কার / লেবেল</span>
+                <span className="text-[10px] text-primary font-bold">[{refMarker}]</span>
+              </Label>
+              <div className="flex items-center gap-1.5">
+                <Input
+                  value={refMarker}
+                  onChange={(e) => setRefMarker(e.target.value)}
+                  placeholder="১ বা A"
+                  className="h-8.5 text-xs font-bold w-16 text-center bg-background"
+                />
+                <div className="flex items-center gap-1 flex-wrap">
+                  {["১", "২", "৩", "৪", "A", "B", "C"].map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setRefMarker(m)}
+                      className={`px-1.5 py-0.5 text-[11px] rounded border transition-colors cursor-pointer ${
+                        refMarker === m
+                          ? "bg-primary text-primary-foreground border-primary font-bold shadow-2xs"
+                          : "bg-background hover:bg-muted text-muted-foreground border-input"
+                      }`}
+                    >
+                      [{m}]
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* ২. রেফারেন্স URL / পোস্ট নির্বাচন */}
+            <div className="sm:col-span-8 space-y-1.5">
+              <Label className="text-[11px] font-semibold text-muted-foreground flex items-center justify-between">
+                <span>রেফারেন্স পোস্টের লিংক / URL</span>
+                {articlesQuery.data && articlesQuery.data.length > 0 && (
+                  <span className="text-[10px] text-primary/80 font-normal">
+                    ড্রপডাউন থেকে আর্টিকেলের লিংক সহজে নিতে পারেন
+                  </span>
+                )}
+              </Label>
+              <div className="flex items-center gap-1.5">
+                <Input
+                  value={refUrl}
+                  onChange={(e) => setRefUrl(e.target.value)}
+                  placeholder="https://example.com/post অথবা /articles/slug"
+                  className="h-8.5 text-xs flex-1 bg-background"
+                />
+                {articlesQuery.data && articlesQuery.data.length > 0 && (
+                  <select
+                    aria-label="ওয়েবসাইটের প্রকাশিত আর্টিকেল"
+                    value=""
+                    onChange={(e) => {
+                      if (e.target.value) setRefUrl(e.target.value);
+                    }}
+                    className="h-8.5 rounded border border-input bg-background px-2 text-xs w-36 sm:w-44 shrink-0 cursor-pointer text-muted-foreground"
+                  >
+                    <option value="">পোস্ট নির্বাচন...</option>
+                    {articlesQuery.data.map((art: any) => (
+                      <option key={art.id} value={`/articles/${art.slug}`}>
+                        {art.title_bn || art.title_en || art.slug}
+                      </option>
+                    ))}
+                  </select>
+                )}
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={handleInsertReference}
+                  className="h-8.5 text-xs shrink-0 cursor-pointer bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-2xs"
+                >
+                  <Plus className="size-3.5 mr-1" /> অনুবাদে যোগ করুন
+                </Button>
+              </div>
+            </div>
+          </div>
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="note" className="text-xs font-semibold">বিশেষ টীকা / নোট (ঐচ্ছিক)</Label>
