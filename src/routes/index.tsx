@@ -176,7 +176,7 @@ function HomePage() {
   return (
     <div>
       {/* হিরো সেকশন */}
-      <section className="relative overflow-hidden text-white pb-16 sm:pb-24 min-h-[480px] sm:min-h-[540px] contain-paint">
+      <section className="relative overflow-hidden text-white pb-12 sm:pb-16 min-h-[440px] sm:min-h-[500px] contain-paint">
         {/* শুধুমাত্র পিওর ব্যাকগ্রাউন্ড ইমেজ (হরিজোন্টালি মিরর করা যাতে বামে ডার্ক অংশ থাকে) */}
         <div className="absolute inset-0 z-0">
           <img
@@ -192,34 +192,34 @@ function HomePage() {
           />
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-16 sm:pt-24 md:pt-28 flex flex-col items-center text-center sm:items-start sm:text-left">
-          {/* এক জায়গায় কম্প্যাক্ট 3D স্টাইল (ইউজারের স্ক্রিনশট রেফারেন্স অনুযায়ী) */}
-          <div className="hero-3d-compact-card w-full max-w-2xl p-4 sm:p-5 mb-6 text-center">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-10 sm:pt-14 md:pt-16 flex flex-col items-start text-left">
+          {/* লেফট-অ্যালাইন্ড কম্প্যাক্ট 3D ট্রান্সপারেন্ট ম্যানিফেস্টো */}
+          <div className="hero-3d-compact-card w-full max-w-xl p-3 sm:py-2.5 sm:px-4 mb-3 sm:mb-4 text-left">
             {/* লাইন ১: কুরআনকে কুরআনের ভাষায় */}
-            <div className="flex items-center justify-center gap-2 mb-2 font-bold text-sm sm:text-base text-emerald-400 tracking-wide drop-shadow-[0_0_12px_rgba(52,211,153,0.5)] font-serif">
-              <Sparkles className="size-4 animate-pulse shrink-0 text-emerald-400" />
+            <div className="flex items-center justify-start gap-1.5 mb-1 font-bold text-xs sm:text-sm text-emerald-400 tracking-wide drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] font-serif">
+              <Sparkles className="size-3.5 sm:size-4 animate-pulse shrink-0 text-emerald-400" />
               <span>{lang === "bn" ? "কুরআনকে কুরআনের ভাষায়" : "The Qur’an in the Language of the Qur’an"}</span>
-              <Sparkles className="size-4 animate-pulse shrink-0 text-cyan-400" />
+              <Sparkles className="size-3.5 sm:size-4 animate-pulse shrink-0 text-cyan-400" />
             </div>
 
             {/* লাইন ২: শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • বৈজ্ঞানিক অনুবাদ */}
-            <p className="text-xs sm:text-sm font-medium text-emerald-200/90 leading-relaxed mb-2">
+            <p className="text-[11px] sm:text-xs font-medium text-emerald-100/90 leading-normal mb-1 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
               {lang === "bn"
                 ? "শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • বৈজ্ঞানিক অনুবাদ"
                 : "Roots • Grammar • Literal Meaning • Interpretive Meaning • Scientific Translation"}
             </p>
 
             {/* লাইন ৩: “তারা কি কুরআন নিয়ে চিন্তা করে না? এতে কোনো বৈপরীত্য থাকত না।” — ৪:৮২ */}
-            <p className="text-xs sm:text-sm font-serif italic text-amber-200/95 leading-relaxed mb-2.5">
+            <p className="text-[11px] sm:text-xs font-serif italic text-amber-200/95 leading-snug mb-1.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
               {lang === "bn"
                 ? "“তারা কি কুরআন নিয়ে চিন্তা করে না? এতে কোনো বৈপরীত্য থাকত না।” — ৪:৮২"
                 : "“Do they not reflect upon the Qur’an? Had it been from other than Allah, they would have found in it much inconsistency.” — 4:82"}
             </p>
 
             {/* লাইন ৪: অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড। */}
-            <div className="pt-2 border-t border-emerald-500/25 flex items-center justify-center gap-2">
+            <div className="pt-1.5 border-t border-white/15 flex items-center justify-start gap-1.5">
               <span className="size-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)] shrink-0" />
-              <p className="text-xs sm:text-sm font-semibold text-white/95 tracking-wide">
+              <p className="text-[11px] sm:text-xs font-semibold text-white/95 tracking-wide drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
                 {lang === "bn"
                   ? "অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড।"
                   : "Translation is our endeavor; the Qur’an is our standard."}
@@ -228,7 +228,7 @@ function HomePage() {
           </div>
 
           {/* max-w-4xl ও whitespace ফিক্স যাতে ইংরেজি লাইন না ভাঙ্গে */}
-          <div className="mt-6 max-w-4xl">
+          <div className="mt-3 sm:mt-4 max-w-4xl">
             <h1 className="text-3xl font-bold leading-normal text-white sm:text-4xl md:text-5xl font-serif">
               {lang === "bn" ? (
                 "পবিত্র কুরআন — বুঝে পড়ুন"
@@ -240,7 +240,7 @@ function HomePage() {
             </h1>
 
             {/* ফিক্সড মিনিমাম হাইট দিয়ে লেআউট শিফট প্রতিরোধ */}
-            <div className="mt-4 sm:mt-5 min-h-[44px] sm:min-h-[52px] text-xl font-semibold sm:text-2xl md:text-3xl font-serif flex items-center justify-center sm:justify-start">
+            <div className="mt-3 sm:mt-4 min-h-[40px] sm:min-h-[48px] text-xl font-semibold sm:text-2xl md:text-3xl font-serif flex items-center justify-start">
               <Typewriter
                 words={
                   lang === "bn"
@@ -262,10 +262,10 @@ function HomePage() {
             </div>
           </div>
 
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">{t("heroSub")}</p>
+          <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-white/80">{t("heroSub")}</p>
           
-          {/* ৪টি সমান সাইজের বাটন (মোবাইলে সেন্টারে ২ লাইনে ২x২ গ্রিড, ডেস্কটপে ৪ কলামে ১ লাইন) */}
-          <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl w-full mx-auto sm:mx-0">
+          {/* ৪টি সমান সাইজের বাটন */}
+          <div className="mt-5 sm:mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-xl w-full">
             <Button
               asChild
               size="lg"
@@ -325,13 +325,13 @@ function HomePage() {
           </div>
 
           {/* CTA বাটনগুলোর নীচে ১.৫ সেকেন্ড পরপর বার্স্ট করা অ্যানিমেটেড তারাবাত্তি বক্স CTA */}
-          <div className="mt-4 max-w-xl w-full mx-auto sm:mx-0">
+          <div className="mt-3 max-w-xl w-full">
             <SparkleCtaNotice variant="hero" />
           </div>
         </div>
 
         {/* নিচের সেকশনের সাথে গ্র্যাডিয়েন্ট জয়েন্ট */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-28 bg-gradient-to-b from-transparent via-[var(--background)]/70 to-[var(--background)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 sm:h-16 bg-gradient-to-b from-transparent via-[var(--background)]/60 to-[var(--background)]" />
       </section>
 
       {/* সুরা তালিকা ও সার্চ */}
