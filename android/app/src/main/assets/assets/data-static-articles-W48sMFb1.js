@@ -1,4 +1,320 @@
-import{n as e}from"./rolldown-runtime-Dd_uD5pT.js";var t=e({STATIC_ARTICLES:()=>i,STATIC_AUTHORS:()=>r,STATIC_CATEGORIES:()=>n}),n=[{id:`e5a19d08-41fb-489d-905e-88c9f52a71b2`,name_bn:`গবেষণা`,name_en:`Research`,slug:`research`,description_bn:`পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।`,description_en:`Root-level linguistic, systemic, and philosophical Quranic research by Alam M.`,sort_order:4,is_restricted:!1},{id:`9046c108-9d88-46bc-a84b-2e563b7527d1`,name_bn:`কুরআন ও বিজ্ঞান`,name_en:`Qur'an and Science`,slug:`quran-and-science`,description_bn:`পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।`,description_en:`Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.`,sort_order:3,is_restricted:!1},{id:`7f3d2a1b-4c5e-4689-a012-3456789abcde`,name_bn:`বিজ্ঞানভিত্তিক`,name_en:`Scientific`,slug:`scientific`,description_bn:`পবিত্র কুরআনের আয়াতভিত্তিক বৈজ্ঞানিক বিশ্লেষণ, ইনফরমেশন থিওরি ও মহাজাগতিক অপারেটিং সিস্টেম ফ্রেমওয়ার্ক।`,description_en:`Scientific verse analysis, information theory, and Cosmic Operating System frameworks of the Holy Quran.`,sort_order:1,is_restricted:!1},{id:`9397b0e6-f196-47a1-80bd-fdfc98f82015`,name_bn:`কুরআনিক`,name_en:`Quranic`,slug:`quranic`,description_bn:`পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।`,description_en:`Quranic reflections, deep contemplation, and thematic explorations.`,sort_order:2,is_restricted:!1}],r={"38aa28c8-3535-4a1b-ba06-3d1e2792a9c1":{id:`38aa28c8-3535-4a1b-ba06-3d1e2792a9c1`,name_bn:`আলম এম.`,name_en:`Alam M`,bio_bn:`কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।`,bio_en:`The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.`,image_url:`https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp`}},i=[{id:`dba032f9-53a5-4875-93d8-d5c3708748dd`,slug:`prithibir-ghurnon-biggan-o-quraner-drishtibhongi`,title_bn:`পৃথিবীর ঘূর্ণন: বিজ্ঞান ও কুরআনের দৃষ্টিভঙ্গি`,title_en:`Rotation of the Earth: Perspectives from Science and the Quran`,excerpt_bn:`আমরা প্রতিদিন সূর্য উদয় ও অস্ত দেখি, কিন্তু পায়ের নিচে পৃথিবী কীভাবে অবিরাম নিজ অক্ষে ঘুরছে? পৃথিবীর কৌণিক বেগ, অপকেন্দ্র বল বনাম মাধ্যাকর্ষণ এবং পবিত্র কুরআনের শব্দতাত্ত্বিক বিশ্লেষণ (৩৯:৫, ৪০:৬৪, ৩৬:৪০, ৪১:৫৩)।`,excerpt_en:`How the Earth rotates in space: an exploration of angular velocity, gravity, and the profound linguistic harmony in the Quran (39:5, 40:64, 36:40, 41:53).`,content_bn:`<p class="lead text-lg font-serif leading-relaxed text-foreground/90">
+import{n as e}from"./rolldown-runtime-Dd_uD5pT.js";var t=e({STATIC_ARTICLES:()=>i,STATIC_AUTHORS:()=>r,STATIC_CATEGORIES:()=>n}),n=[{id:`e5a19d08-41fb-489d-905e-88c9f52a71b2`,name_bn:`গবেষণা`,name_en:`Research`,slug:`research`,description_bn:`পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।`,description_en:`Root-level linguistic, systemic, and philosophical Quranic research by Alam M.`,sort_order:4,is_restricted:!1},{id:`9046c108-9d88-46bc-a84b-2e563b7527d1`,name_bn:`কুরআন ও বিজ্ঞান`,name_en:`Qur'an and Science`,slug:`quran-and-science`,description_bn:`পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।`,description_en:`Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.`,sort_order:3,is_restricted:!1},{id:`7f3d2a1b-4c5e-4689-a012-3456789abcde`,name_bn:`বিজ্ঞানভিত্তিক`,name_en:`Scientific`,slug:`scientific`,description_bn:`পবিত্র কুরআনের আয়াতভিত্তিক বৈজ্ঞানিক বিশ্লেষণ, ইনফরমেশন থিওরি ও মহাজাগতিক অপারেটিং সিস্টেম ফ্রেমওয়ার্ক।`,description_en:`Scientific verse analysis, information theory, and Cosmic Operating System frameworks of the Holy Quran.`,sort_order:1,is_restricted:!1},{id:`9397b0e6-f196-47a1-80bd-fdfc98f82015`,name_bn:`কুরআনিক`,name_en:`Quranic`,slug:`quranic`,description_bn:`পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।`,description_en:`Quranic reflections, deep contemplation, and thematic explorations.`,sort_order:2,is_restricted:!1}],r={"38aa28c8-3535-4a1b-ba06-3d1e2792a9c1":{id:`38aa28c8-3535-4a1b-ba06-3d1e2792a9c1`,name_bn:`আলম এম.`,name_en:`Alam M`,bio_bn:`কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।`,bio_en:`The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.`,image_url:`https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp`}},i=[{id:`e980c4be-4ef5-466f-bd32-6c67dd727365`,slug:`bhagyo-soubhagyo-o-durbhagyo-quraner-aloke-ekti-bishleshon`,title_bn:`ভাগ্য, সৌভাগ্য ও দুর্ভাগ্য: কুরআনের আলোকে একটি বিশ্লেষণ`,title_en:`Fate, Good Fortune and Misfortune: A Quranic Analysis`,excerpt_bn:`কুরআনের আলোকে 'ভাগ্য' কোনো অন্ধ বা নিয়ন্ত্রণহীন শক্তি নয়; বরং আল্লাহর নির্ধারিত বিধান, মানুষের স্বাধীন সিদ্ধান্ত এবং কর্মফলের এক সুসংহত কারণ-ফল ব্যবস্থা (৪:৮২, ৫৪:৪৯, ৫৭:২২, ৪:৭৯, ৩০:৪১, ২৩:১, ১৩:১১)।`,excerpt_en:`A Quranic perspective on fate, success, and personal responsibility: exploring the linguistic roots of Qadar and Falah, and the cause-and-effect harmony of the Quran.`,content_bn:`<p class="lead text-lg font-serif leading-relaxed text-foreground/90">
+  কুরআনের আলোকে <strong>"ভাগ্য"</strong> বলতে সাধারণত এমন কোনো অন্ধ, রহস্যময় বা নিয়ন্ত্রণহীন শক্তিকে বোঝায় না, যা মানুষের জীবনকে ইচ্ছেমতো পরিচালনা করে। বরং কুরআন একটি সুসংগঠিত <em>কারণ-ফল (Cause and Effect)</em> ভিত্তিক ব্যবস্থা উপস্থাপন করে, যেখানে আল্লাহর নির্ধারিত বিধান, মানুষের স্বাধীন সিদ্ধান্ত এবং কর্মফল একসঙ্গে কাজ করে।
+</p>
+
+<p>
+  এই বিষয়টি বুঝতে গেলে প্রথমে কুরআনের একটি মৌলিক নীতি মনে রাখতে হবে:
+</p>
+
+<div class="my-6 rounded-2xl border border-primary/25 bg-primary/5 p-4 sm:p-5 space-y-3">
+  <div class="flex items-center gap-2 text-primary font-bold text-xs sm:text-sm">
+    <span class="size-2 rounded-full bg-primary animate-pulse"></span>
+    <span>কুরআনের সামগ্রিক মূলনীতি:</span>
+  </div>
+  <p class="font-arabic text-xl sm:text-2xl text-primary font-normal leading-loose text-right" dir="rtl">
+    أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ ۚ وَلَوْ كَانَ مِنْ عِندِ غَيْرِ اللَّهِ لَوَجَدُوا فِيهِ اخْتِلَافًا كَثِيرًا
+  </p>
+  <blockquote class="border-l-4 border-primary/60 pl-3.5 my-2 italic text-foreground font-serif">
+    “তারা কি কুরআন নিয়ে গভীরভাবে চিন্তা করে না? যদি এটি আল্লাহ ছাড়া অন্য কারো কাছ থেকে হতো, তবে তারা এতে বহু অসংগতি পেত।”
+  </blockquote>
+  <span class="text-xs text-muted-foreground font-mono block text-right">— সূরা আন-নিসা, ৪:৮২</span>
+</div>
+
+<p>
+  অতএব, কুরআনের এক স্থানের বক্তব্যকে অন্য স্থানের বক্তব্যের সঙ্গে মিলিয়ে বুঝতে হবে। কোনো আয়াতকে বিচ্ছিন্নভাবে ব্যাখ্যা করলে আপাত অসংগতি তৈরি হতে পারে, কিন্তু সামগ্রিকভাবে দেখলে কুরআন মানবজীবন ও ভাগ্যের এক সুসংহত ঐশ্বরিক চিত্র তুলে ধরে।
+</p>
+
+<h2>১. "ভাগ্য" বলতে কুরআন কী বোঝায়?</h2>
+
+<p>
+  কুরআনে <strong>"তাকদীর"</strong> ধারণাটি কোনো আকস্মিক অন্ধ নিয়তি নয়, বরং তা গভীর পরিমিতি ও নিয়মরীতিকে নির্দেশ করে:
+</p>
+
+<div class="p-4 sm:p-5 rounded-2xl border border-border/80 bg-card space-y-3 my-4">
+  <div class="flex items-center gap-2 text-xs font-mono font-bold text-primary">
+    <span>শব্দতত্ত্ব অনুসন্ধান:</span>
+    <span class="px-2.5 py-1 rounded-md bg-primary/10 text-primary font-bold text-sm">কা-দা-রা (ق د ر)</span>
+  </div>
+  <p class="text-xs text-muted-foreground">মূলধাতুর তাৎপর্য ও অর্থপরিধি:</p>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-foreground/90 font-medium">
+    <div class="flex items-center gap-2 p-2 rounded-lg bg-muted/30 border border-border/60">
+      <span class="text-primary font-bold">~</span> পরিমাপ করা (Measure)
+    </div>
+    <div class="flex items-center gap-2 p-2 rounded-lg bg-muted/30 border border-border/60">
+      <span class="text-primary font-bold">~</span> নির্ধারণ করা (Determine)
+    </div>
+    <div class="flex items-center gap-2 p-2 rounded-lg bg-muted/30 border border-border/60">
+      <span class="text-primary font-bold">~</span> সামর্থ্য নিরূপণ করা (Capacity)
+    </div>
+    <div class="flex items-center gap-2 p-2 rounded-lg bg-muted/30 border border-border/60">
+      <span class="text-primary font-bold">~</span> পরিকল্পনা অনুযায়ী ব্যবস্থা করা (Order)
+    </div>
+  </div>
+</div>
+
+<div class="my-6 rounded-2xl border border-border/80 bg-muted/30 p-4 sm:p-5 space-y-3">
+  <p class="font-arabic text-xl sm:text-2xl text-primary font-normal leading-loose text-right" dir="rtl">
+    إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ
+  </p>
+  <div class="text-xs sm:text-sm text-muted-foreground font-mono">
+    <strong>উচ্চারণ:</strong> ইন্না কুল্লা শাই'ইন খালাকনাহু বি-কাদার
+  </div>
+  <blockquote class="border-l-4 border-primary/60 pl-3.5 my-2 italic text-foreground font-serif">
+    “নিশ্চয়ই আমরা প্রত্যেক জিনিসকে একটি পরিমাপ ও নির্ধারিত ব্যবস্থার অধীনে সৃষ্টি করেছি।”
+  </blockquote>
+  <span class="text-xs text-muted-foreground font-mono block text-right">— সূরা আল-কামার, ৫৪:৪৯</span>
+</div>
+
+<div class="p-3.5 rounded-xl border border-primary/20 bg-primary/5 text-sm font-semibold text-primary">
+  ✓ এখানে "কাদার" মানে কোনো অযৌক্তিক বা অন্ধ ভাগ্য নয়; বরং সুনির্দিষ্ট ঐশ্বরিক ব্যবস্থা, সঠিক মাপ ও মহাজাগতিক নিয়ম।
+</div>
+
+<h2>২. মানুষের জীবনে যা ঘটে তা কি আগে থেকেই লেখা?</h2>
+
+<p>
+  কুরআনে পূর্বলিখনের ধারণাকে আল্লাহর জ্ঞানসমগ্রতা ও নিখুঁত নিয়মের মাধ্যমে ব্যক্ত করা হয়েছে:
+</p>
+
+<div class="my-6 rounded-2xl border border-border/80 bg-muted/30 p-4 sm:p-5 space-y-3">
+  <p class="font-arabic text-xl sm:text-2xl text-primary font-normal leading-loose text-right" dir="rtl">
+    مَا أَصَابَ مِنْ مُصِيبَةٍ فِي الْأَرْضِ وَلَا فِي أَنْفُسِكُمْ إِلَّا فِي كِتَابٍ
+  </p>
+  <div class="text-xs sm:text-sm text-muted-foreground font-mono">
+    <strong>উচ্চারণ:</strong> মা আসাবা মিন মুসীবাতিন ফিল আরদি ওয়ালা ফি আনফুসিকুম ইল্লা ফি কিতাবিন
+  </div>
+  <blockquote class="border-l-4 border-primary/60 pl-3.5 my-2 italic text-foreground font-serif">
+    “পৃথিবীতে কিংবা তোমাদের নিজেদের মধ্যে কোনো বিপদ আসে না, যা ঘটার আগে একটি কিতাবে লিপিবদ্ধ নেই।”
+  </blockquote>
+  <span class="text-xs text-muted-foreground font-mono block text-right">— সূরা আল-হাদীদ, ৫৭:২২ (আয়তাংশ)</span>
+</div>
+
+<div class="p-4 rounded-xl border border-border/80 bg-card space-y-2">
+  <p class="text-sm text-foreground/90 leading-relaxed">
+    এখানে <strong>"কিতাব"</strong> বলতে আল্লাহর সর্বব্যাপী জ্ঞান এবং প্রাকৃতিক ও আধ্যাত্মিক বিধিবদ্ধ বিধানকে বোঝায়। অর্থাৎ আল্লাহ সুনির্দিষ্টভাবে জানেন মানুষ তার স্বাধীন ইচ্ছায় কী করবে এবং তার প্রেক্ষিতে কী ঘটবে। <em>কিন্তু তাঁর এই পূর্বজ্ঞান মানুষের স্বাধীন সিদ্ধান্ত গ্রহণকে কোনোভাবেই বাধ্য করে না।</em>
+  </p>
+</div>
+
+<h2>৩. সৌভাগ্য ও দুর্ভাগ্যের প্রকৃত উৎস কী?</h2>
+
+<p>
+  প্রচলিত সমাজে বহু মানুষ সাধারণ ধারণার বশবর্তী হয়ে মনে করে:
+</p>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4 font-mono text-sm">
+  <div class="p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/5 text-emerald-700 dark:text-emerald-300 font-semibold flex items-center gap-2">
+    <span>✨</span> ভালো কিছু ঘটলে = সৌভাগ্য
+  </div>
+  <div class="p-3.5 rounded-xl border border-rose-500/30 bg-rose-500/5 text-rose-700 dark:text-rose-300 font-semibold flex items-center gap-2">
+    <span>⚠️</span> খারাপ কিছু ঘটলে = দুর্ভাগ্য
+  </div>
+</div>
+
+<p>
+  কিন্তু পবিত্র কুরআন এ বিষয়ে অত্যন্ত গভীর ও সূক্ষ্ম পার্থক্য স্পষ্ট করেছে:
+</p>
+
+<div class="my-6 rounded-2xl border border-border/80 bg-muted/30 p-4 sm:p-5 space-y-3">
+  <p class="font-arabic text-xl sm:text-2xl text-primary font-normal leading-loose text-right" dir="rtl">
+    مَا أَصَابَكَ مِنْ حَسَنَةٍ فَمِنَ اللَّهِ ۖ وَمَا أَصَابَكَ مِنْ سَيِّئَةٍ فَمِنْ نَفْسِكَ
+  </p>
+  <div class="text-xs sm:text-sm text-muted-foreground font-mono">
+    <strong>উচ্চারণ:</strong> মা আসাবাকা মিন হাসানাতিন ফামিনাল্লাহ, ওয়া মা আসাবাকা মিন সাইয়্যিয়াতিন ফামিন নাফসিক
+  </div>
+  <blockquote class="border-l-4 border-primary/60 pl-3.5 my-2 italic text-foreground font-serif">
+    “তোমার কাছে যে কল্যাণ আসে তা আল্লাহর পক্ষ থেকে আসে, আর যে অকল্যাণ আসে তা তোমার নিজের নফস (নিজ কর্ম ও সিদ্ধান্ত) থেকে আসে।”
+  </blockquote>
+  <span class="text-xs text-muted-foreground font-mono block text-right">— সূরা আন-নিসা, ৪:৭৯</span>
+</div>
+
+<div class="space-y-2 p-4 rounded-xl border border-border/80 bg-card">
+  <div class="flex items-start gap-2.5 text-sm text-foreground/90">
+    <span class="text-emerald-500 font-bold mt-0.5">✦</span>
+    <p><strong>কল্যাণের সুযোগ ও নেয়ামত:</strong> আল্লাহ তাআলা পরম করুণায় মানুষের জন্য অবারিত সুযোগ ও অনুগ্রহ দান করেন।</p>
+  </div>
+  <div class="flex items-start gap-2.5 text-sm text-foreground/90">
+    <span class="text-rose-500 font-bold mt-0.5">✦</span>
+    <p><strong>অকল্যাণের মূল কারণ:</strong> অকল্যাণের প্রধান অংশ মানুষের ভুল সিদ্ধান্ত, অবহেলা এবং নফসের কুপ্রবৃত্তির ফল।</p>
+  </div>
+</div>
+
+<h2>৪. দুর্ভাগ্যের কারণ কি মানুষ নিজেই?</h2>
+
+<p>
+  কুরআন সমাজ ও প্রাকৃতিক পরিমণ্ডলে মানুষের কৃতকর্মের অনিবার্যতাকে তুলে ধরে:
+</p>
+
+<div class="my-6 rounded-2xl border border-border/80 bg-muted/30 p-4 sm:p-5 space-y-3">
+  <p class="font-arabic text-xl sm:text-2xl text-primary font-normal leading-loose text-right" dir="rtl">
+    ظَهَرَ الْفَسَادُ فِي الْبَرِّ وَالْبَحْرِ بِمَا كَسَبَتْ أَيْدِي النَّاسِ
+  </p>
+  <div class="text-xs sm:text-sm text-muted-foreground font-mono">
+    <strong>উচ্চারণ:</strong> যাহারাল ফাসাদু ফিল বার্রি ওয়াল বাহরি বিমা কাসাবাত আইদিন নাস
+  </div>
+  <blockquote class="border-l-4 border-primary/60 pl-3.5 my-2 italic text-foreground font-serif">
+    “স্থল ও সমুদ্রে বিপর্যয় প্রকাশ পেয়েছে মানুষের হাত যা অর্জন করেছে তার কারণে।”
+  </blockquote>
+  <span class="text-xs text-muted-foreground font-mono block text-right">— সূরা আর-রূম, ৩০:৪১</span>
+</div>
+
+<p>
+  অর্থাৎ ব্যক্তি ও জাতির জীবনে বহু দুর্ভোগ, সামাজিক অবক্ষয় ও মহাবিপর্যয় কোনো কাল্পনিক অমঙ্গলের ফল নয়—বরং তা প্রত্যক্ষ বা পরোক্ষভাবে মানুষের নিজেদেরই কর্মের অনিবার্য পরিণতি।
+</p>
+
+<h2>৫. "সৌভাগ্য" বলতে কুরআন কী বোঝায়?</h2>
+
+<p>
+  কুরআনে প্রকৃত কল্যাণ ও চিরন্তন সফলতার জন্য যে মূলশব্দটি ব্যবহৃত হয়েছে তা অত্যন্ত অর্থপূর্ণ:
+</p>
+
+<div class="p-4 sm:p-5 rounded-2xl border border-border/80 bg-card space-y-3 my-4">
+  <div class="flex items-center gap-2 text-xs font-mono font-bold text-primary">
+    <span>শব্দতত্ত্ব অনুসন্ধান:</span>
+    <span class="px-2.5 py-1 rounded-md bg-primary/10 text-primary font-bold text-sm">ফা-লা-হা (ف ل ح)</span>
+  </div>
+  <p class="text-xs text-muted-foreground">মূলধাতুর তাৎপর্য ও রূপক অর্থ:</p>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-foreground/90 font-medium">
+    <div class="flex items-center gap-2 p-2 rounded-lg bg-muted/30 border border-border/60">
+      <span class="text-primary font-bold">~</span> চাষ করা ও বীজ বপন (Cultivate)
+    </div>
+    <div class="flex items-center gap-2 p-2 rounded-lg bg-muted/30 border border-border/60">
+      <span class="text-primary font-bold">~</span> বিকশিত হওয়া (Flourish)
+    </div>
+    <div class="flex items-center gap-2 p-2 rounded-lg bg-muted/30 border border-border/60">
+      <span class="text-primary font-bold">~</span> প্রকৃত সফলতা অর্জন (Attain Success)
+    </div>
+    <div class="flex items-center gap-2 p-2 rounded-lg bg-muted/30 border border-border/60">
+      <span class="text-primary font-bold">~</span> ফলপ্রসূ হওয়া (Fruitful Outcome)
+    </div>
+  </div>
+</div>
+
+<div class="my-6 rounded-2xl border border-border/80 bg-muted/30 p-4 sm:p-5 space-y-3">
+  <p class="font-arabic text-xl sm:text-2xl text-primary font-normal leading-loose text-right" dir="rtl">
+    قَدْ أَفْلَحَ الْمُؤْمِنُونَ
+  </p>
+  <div class="text-xs sm:text-sm text-muted-foreground font-mono">
+    <strong>উচ্চারণ:</strong> ক্বাদ আফলাহাল মু'মিনূন
+  </div>
+  <blockquote class="border-l-4 border-primary/60 pl-3.5 my-2 italic text-foreground font-serif">
+    “নিশ্চয়ই মুমিনরা সফল হয়েছে।”
+  </blockquote>
+  <span class="text-xs text-muted-foreground font-mono block text-right">— সূরা আল-মুমিনূন, ২৩:১</span>
+</div>
+
+<div class="p-3.5 rounded-xl border border-primary/20 bg-primary/5 text-sm font-semibold text-primary">
+  ✓ অতএব কুরআনের ভাষায় সৌভাগ্য মানে লটারিতে জিতে যাওয়া কোনো অপ্রত্যাশিত জুয়া নয়; বরং সত্যের জমিনে বীজ বপন করে শ্রম ও সঠিক পথ অনুসরণের মাধ্যমে ফলবান হওয়া।
+</div>
+
+<h2>৬. মানুষ কি নিজের অবস্থার পরিবর্তন করতে পারে?</h2>
+
+<p>
+  কুরআনে ভাগ্য পরিবর্তন এবং জাতির রূপান্তরের এক সুনির্দিষ্ট ও শক্তিশালী বিপ্লবাত্মক নীতি প্রতিষ্ঠিত হয়েছে:
+</p>
+
+<div class="my-6 rounded-2xl border border-border/80 bg-muted/30 p-4 sm:p-5 space-y-3">
+  <p class="font-arabic text-xl sm:text-2xl text-primary font-normal leading-loose text-right" dir="rtl">
+    إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنْفُسِهِمْ
+  </p>
+  <div class="text-xs sm:text-sm text-muted-foreground font-mono">
+    <strong>উচ্চারণ:</strong> ইন্নাল্লাহা লা ইউগাইয়িরু মা বি-কাওমিন হাত্তা ইউগাইয়িরু মা বি-আনফুসিহিম
+  </div>
+  <blockquote class="border-l-4 border-primary/60 pl-3.5 my-2 italic text-foreground font-serif">
+    “আল্লাহ কোনো জাতির অবস্থা পরিবর্তন করেন না, যতক্ষণ না তারা নিজেদের মধ্যে পরিবর্তন আনে।”
+  </blockquote>
+  <span class="text-xs text-muted-foreground font-mono block text-right">— সূরা আর-রা'দ, ১৩:১১</span>
+</div>
+
+<p>
+  এটি কুরআনের অন্যতম প্রধান জীবন-দর্শন। এখানে স্পষ্ট করে দেওয়া হয়েছে যে, নিষ্ক্রিয় বসে থেকে ভাগ্যের দোহাই দেওয়া কুরআনের বিধান নয়; বরং ভাগ্য পরিবর্তনের মূল চাবিকাঠি মানুষের নিজস্ব চিন্তা ও কর্মপদ্ধতির রূপান্তরের মধ্যেই নিহিত।
+</p>
+
+<h2>৭. কুরআনে কি "অপয়া", "অশুভ লক্ষণ" বা দুর্ভাগ্যের দিন আছে?</h2>
+
+<p>
+  তৎকালীন জাহিলি যুগে এবং বর্তমান সমাজেও পাখি উড়ে যাওয়া, অপয়া মানুষ বা অশুভ দিন নিয়ে নানা কুসংস্কার প্রচলিত। পবিত্র কুরআন এই সমস্ত ধারণাকে সরাসরি প্রত্যাখ্যান করেছে:
+</p>
+
+<div class="my-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div class="p-4 sm:p-5 rounded-2xl border border-border/80 bg-muted/30 space-y-3">
+    <p class="font-arabic text-xl text-primary font-normal leading-loose text-right" dir="rtl">
+      أَلَا إِنَّمَا طَائِرُهُمْ عِندَ اللَّهِ
+    </p>
+    <div class="text-xs text-muted-foreground font-mono">
+      উচ্চারণ: আলা ইন্নামা তা'ইরুহুম ইন্দাল্লাহ
+    </div>
+    <blockquote class="border-l-4 border-primary/60 pl-3 my-1.5 italic text-sm text-foreground font-serif">
+      “জেনে রাখো, তাদের পরিণতি আল্লাহর নিকট নির্ধারিত।”
+    </blockquote>
+    <span class="text-xs text-muted-foreground font-mono block text-right">— সূরা আল-আ'রাফ, ৭:১৩১</span>
+  </div>
+
+  <div class="p-4 sm:p-5 rounded-2xl border border-border/80 bg-muted/30 space-y-3">
+    <p class="font-arabic text-xl text-primary font-normal leading-loose text-right" dir="rtl">
+      طَائِرُكُمْ مَعَكُمْ
+    </p>
+    <div class="text-xs text-muted-foreground font-mono">
+      উচ্চারণ: তা'ইরুকুম মা'আকুম
+    </div>
+    <blockquote class="border-l-4 border-primary/60 pl-3 my-1.5 italic text-sm text-foreground font-serif">
+      “তোমাদের ফলাফল তোমাদের সঙ্গেই রয়েছে।”
+    </blockquote>
+    <span class="text-xs text-muted-foreground font-mono block text-right">— সূরা ইয়াসীন, ৩৬:১৯</span>
+  </div>
+</div>
+
+<p>
+  অর্থাৎ অশুভ পাখি, অপয়া মানুষ, অমঙ্গলজনক দিন বা তিথি—এ জাতীয় কোনো কুসংস্কার বা অন্ধ অন্ধবিশ্বাসের ঠাঁই কুরআনে নেই। মানুষ তার নিজের কর্মফল ও আল্লাহ প্রদত্ত বিধির সাথেই সম্পর্কিত।
+</p>
+
+<h2>৮. মোদ্দাকথা: কুরআনিক সামঞ্জস্যের সারসংক্ষেপ</h2>
+
+<div class="my-6 rounded-2xl border border-border/80 bg-card overflow-hidden shadow-xs">
+  <div class="p-4 sm:p-5 border-b border-border/80 bg-muted/30 flex items-center gap-2.5">
+    <span class="text-xl">⚖️</span>
+    <h3 class="text-base sm:text-lg font-bold text-foreground m-0">কুরআনের আলোকে ভাগ্য, সৌভাগ্য ও দুর্ভাগ্য</h3>
+  </div>
+  <div class="p-4 sm:p-6 space-y-4">
+    <div class="p-4 rounded-xl border border-primary/20 bg-primary/5 space-y-1">
+      <div class="flex items-center gap-2 text-primary font-bold text-base">
+        <span>১. ভাগ্য (قَدَر):</span>
+      </div>
+      <p class="text-sm text-foreground/90 pl-5">
+        আল্লাহর নিখুঁত ও অপরিবর্তনীয় মহাজাগতিক ব্যবস্থা, সুনির্দিষ্ট মাপ ও প্রাকৃতিক আইন।
+      </p>
+    </div>
+
+    <div class="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5 space-y-1">
+      <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-base">
+        <span>২. সৌভাগ্য (فَلَاح):</span>
+      </div>
+      <p class="text-sm text-foreground/90 pl-5">
+        সঠিক পথ, সৎকর্ম, আন্তরিক প্রচেষ্টা ও আল্লাহর নির্দেশনা আন্তরিকভাবে অনুসরণের ফলে অর্জিত স্থায়ী সফলতা।
+      </p>
+    </div>
+
+    <div class="p-4 rounded-xl border border-rose-500/20 bg-rose-500/5 space-y-1">
+      <div class="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-bold text-base">
+        <span>৩. দুর্ভাগ্য:</span>
+      </div>
+      <p class="text-sm text-foreground/90 pl-5">
+        প্রায়শই মানুষের ভুল সিদ্ধান্ত, অন্যায় কাজ, অবহেলা বা কর্মফলের অনিবার্য পরিণতি।
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="mt-8 rounded-2xl border-2 border-primary/30 bg-primary/10 p-5 sm:p-6 shadow-sm space-y-3">
+  <div class="flex items-center gap-2 text-primary font-bold text-sm">
+    <span class="size-2 rounded-full bg-primary animate-pulse"></span>
+    <span>চূড়ান্ত উপলব্ধি ও কুরআনের সামঞ্জস্য:</span>
+  </div>
+  <p class="text-sm sm:text-base text-foreground/90 leading-relaxed">
+    কুরআনের সামগ্রিক বক্তব্য অনুযায়ী মানুষ কোনো অন্ধ ভাগ্যের হাতের খেলনা নয়। আল্লাহ তাআলা একটি সুনির্দিষ্ট মহাজাগতিক ও আধ্যাত্মিক ব্যবস্থা প্রতিষ্ঠা করেছেন, মানুষকে বেছে নেওয়ার স্বাধীনতা ও বিবেক দিয়েছেন, স্পষ্ট সতর্কবার্তা দিয়েছেন এবং জানিয়েছেন যে মানুষের অবস্থা পরিবর্তনের জন্য মানুষের নিজের ভূমিকাও অপরিহার্য।
+  </p>
+  <p class="text-xs sm:text-sm text-primary font-semibold pt-2 border-t border-primary/20">
+    এভাবেই সূরা আন-নিসার ৪:৮২ আয়াতের নীতির সঙ্গে পূর্ণ সামঞ্জস্য রেখে কুরআনের বিভিন্ন আয়াত একত্রে একটি অত্যন্ত ভারসাম্যপূর্ণ, যুক্তিগ্রাহ্য ও অসংগতিহীন চিত্র উপস্থাপন করে।
+  </p>
+</div>`,content_en:null,cover_image_url:null,published:!0,published_at:`2026-09-12T23:25:00.000Z`,created_at:`2026-09-12T23:25:00.000Z`,updated_at:`2026-09-12T23:25:00.000Z`,author_id:`38aa28c8-3535-4a1b-ba06-3d1e2792a9c1`,category_id:`9397b0e6-f196-47a1-80bd-fdfc98f82015`,tags:[`কুরআনিক`,`তাকদীর ও ভাগ্য`,`সৌভাগ্য ও দুর্ভাগ্য`,`কা-দা-রা`,`ফা-লা-হা`,`সূরা আন-নিসা`,`সূরা আর-রা'দ`,`আলম এম.`],author:{id:`38aa28c8-3535-4a1b-ba06-3d1e2792a9c1`,name_bn:`আলম এম.`,name_en:`Alam M`,bio_bn:`কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।`,bio_en:`The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.`,image_url:`https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp`},category:{id:`9397b0e6-f196-47a1-80bd-fdfc98f82015`,name_bn:`কুরআনিক`,name_en:`Quranic`,slug:`quranic`,description_bn:`পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।`,description_en:`Quranic reflections, deep contemplation, and thematic explorations.`,sort_order:2,is_restricted:!1}},{id:`dba032f9-53a5-4875-93d8-d5c3708748dd`,slug:`prithibir-ghurnon-biggan-o-quraner-drishtibhongi`,title_bn:`পৃথিবীর ঘূর্ণন: বিজ্ঞান ও কুরআনের দৃষ্টিভঙ্গি`,title_en:`Rotation of the Earth: Perspectives from Science and the Quran`,excerpt_bn:`আমরা প্রতিদিন সূর্য উদয় ও অস্ত দেখি, কিন্তু পায়ের নিচে পৃথিবী কীভাবে অবিরাম নিজ অক্ষে ঘুরছে? পৃথিবীর কৌণিক বেগ, অপকেন্দ্র বল বনাম মাধ্যাকর্ষণ এবং পবিত্র কুরআনের শব্দতাত্ত্বিক বিশ্লেষণ (৩৯:৫, ৪০:৬৪, ৩৬:৪০, ৪১:৫৩)।`,excerpt_en:`How the Earth rotates in space: an exploration of angular velocity, gravity, and the profound linguistic harmony in the Quran (39:5, 40:64, 36:40, 41:53).`,content_bn:`<p class="lead text-lg font-serif leading-relaxed text-foreground/90">
   আমরা প্রতিদিন পূর্ব আকাশে সূর্য উঠতে এবং পশ্চিমে অস্ত যেতে দেখি। আপাতদৃষ্টিতে মনে হয় আকাশ ও সূর্য বুঝি পৃথিবীর চারদিকে ঘুরছে। কিন্তু আমরা সাধারণ ইন্দ্রিয় দিয়ে কখনো টের পাই না যে—আমাদের পায়ের নিচের পৃথিবীটি প্রতিনিয়ত মহাশূন্যে তীব্র গতিতে নিজ অক্ষে লাটিমের মতো ঘুরছে। বিজ্ঞান ও কুরআনের আলোকে পৃথিবীর এই ঘূর্ণন কীভাবে কাজ করে এবং কীভাবে একটি নিখুঁত মহাজাগতিক সুরবিন্যাসে তা আবদ্ধ, আসুন তা বিস্তারিত অনুধাবন করি।
 </p>
 

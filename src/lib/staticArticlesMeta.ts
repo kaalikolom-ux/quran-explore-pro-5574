@@ -97,6 +97,49 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "e980c4be-4ef5-466f-bd32-6c67dd727365",
+    "slug": "bhagyo-soubhagyo-o-durbhagyo-quraner-aloke-ekti-bishleshon",
+    "title_bn": "ভাগ্য, সৌভাগ্য ও দুর্ভাগ্য: কুরআনের আলোকে একটি বিশ্লেষণ",
+    "title_en": "Fate, Good Fortune and Misfortune: A Quranic Analysis",
+    "excerpt_bn": "কুরআনের আলোকে 'ভাগ্য' কোনো অন্ধ বা নিয়ন্ত্রণহীন শক্তি নয়; বরং আল্লাহর নির্ধারিত বিধান, মানুষের স্বাধীন সিদ্ধান্ত এবং কর্মফলের এক সুসংহত কারণ-ফল ব্যবস্থা (৪:৮২, ৫৪:৪৯, ৫৭:২২, ৪:৭৯, ৩০:৪১, ২৩:১, ১৩:১১)।",
+    "excerpt_en": "A Quranic perspective on fate, success, and personal responsibility: exploring the linguistic roots of Qadar and Falah, and the cause-and-effect harmony of the Quran.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-12T23:25:00.000Z",
+    "created_at": "2026-09-12T23:25:00.000Z",
+    "updated_at": "2026-09-12T23:25:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "tags": [
+      "কুরআনিক",
+      "তাকদীর ও ভাগ্য",
+      "সৌভাগ্য ও দুর্ভাগ্য",
+      "কা-দা-রা",
+      "ফা-লা-হা",
+      "সূরা আন-নিসা",
+      "সূরা আর-রা'দ",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    }
+  },
+  {
     "id": "dba032f9-53a5-4875-93d8-d5c3708748dd",
     "slug": "prithibir-ghurnon-biggan-o-quraner-drishtibhongi",
     "title_bn": "পৃথিবীর ঘূর্ণন: বিজ্ঞান ও কুরআনের দৃষ্টিভঙ্গি",
