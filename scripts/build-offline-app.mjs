@@ -56,31 +56,68 @@ async function main() {
   html = html.replace(/<script[^>]*challenge-platform[\s\S]*?<\/script>/gi, '');
   html = html.replace(/<script>\(function\(\)\{function c\(\)[\s\S]*?challenge-platform[\s\S]*?<\/script>/gi, '');
 
-  // 2. Discover all assets across key pages
-  const routesToScan = ['/', '/surah/1', '/surah/2', '/lexicon', '/settings', '/bookmarks'];
+  // 2. Discover all assets recursively from index.html and its imported dependency graph
   const allAssetUrls = new Set();
+  const queue = [];
 
-  for (const route of routesToScan) {
-    try {
-      console.log(`🔍 Scanning route ${route} for asset chunks...`);
-      const pageBuf = await fetchUrl(`https://wooniche.com${route}`);
-      const text = pageBuf.toString('utf-8');
-      const matches = text.match(/\/assets\/[a-zA-Z0-9_\-\.]+\.(js|css)/g) || [];
-      matches.forEach(m => allAssetUrls.add(m));
-    } catch (e) {
-      console.warn(`Could not scan ${route}:`, e.message);
+  // Find initial assets linked in index.html
+  const htmlMatches = html.match(/\/assets\/[a-zA-Z0-9_\-\.]+\.(?:js|css)/g) || [];
+  for (const m of htmlMatches) {
+    if (!allAssetUrls.has(m)) {
+      allAssetUrls.add(m);
+      queue.push(m);
     }
   }
 
-  // Also include any assets from the local build
+  // Also include any assets from local build output directory
   const localOutputAssets = path.join(rootDir, '.output', 'public', 'assets');
   if (fs.existsSync(localOutputAssets)) {
     for (const f of fs.readdirSync(localOutputAssets)) {
-      allAssetUrls.add(`/assets/${f}`);
+      const p = `/assets/${f}`;
+      if (!allAssetUrls.has(p)) {
+        allAssetUrls.add(p);
+        queue.push(p);
+      }
     }
   }
 
-  console.log(`📋 Discovered ${allAssetUrls.size} unique asset chunks.`);
+  console.log(`🔍 Crawling and discovering all transitive chunks from module dependency graph...`);
+  const scannedJs = new Set();
+
+  while (queue.length > 0) {
+    const assetPath = queue.shift();
+    if (!assetPath.endsWith('.js') || scannedJs.has(assetPath)) continue;
+    scannedJs.add(assetPath);
+
+    let jsContent = '';
+    const filename = path.basename(assetPath);
+    const localSrc = path.join(localOutputAssets, filename);
+
+    if (fs.existsSync(localSrc)) {
+      jsContent = fs.readFileSync(localSrc, 'utf-8');
+    } else {
+      try {
+        const buf = await fetchUrl(`https://wooniche.com${assetPath}`);
+        jsContent = buf.toString('utf-8');
+      } catch (e) {
+        // Ignored
+      }
+    }
+
+    if (jsContent) {
+      const chunkMatches = jsContent.match(/assets\/[a-zA-Z0-9_\-\.]+\.(?:js|css)/g) || [];
+      for (const m of chunkMatches) {
+        const normalized = '/' + m.replace(/^\/+/, '');
+        if (!allAssetUrls.has(normalized)) {
+          allAssetUrls.add(normalized);
+          queue.push(normalized);
+          console.log(`  🔗 Discovered transitive route chunk: ${normalized}`);
+        }
+      }
+    }
+  }
+
+  console.log(`📋 Total discovered asset chunks: ${allAssetUrls.size}`);
 
   // 3. Prepare target directories (clean old obsolete chunks first)
   const targetAssetsDir = path.join(androidAssetsDir, 'assets');
@@ -94,6 +131,8 @@ async function main() {
   console.log(`✅ Saved full pre-rendered index.html (${(html.length / 1024).toFixed(1)} KB)`);
 
   // 5. Download / copy each asset chunk
+  let downloadCount = 0;
+  let copyCount = 0;
   for (const assetPath of allAssetUrls) {
     const filename = path.basename(assetPath);
     const dest = path.join(targetAssetsDir, filename);
@@ -101,17 +140,20 @@ async function main() {
     const localSrc = path.join(localOutputAssets, filename);
     if (fs.existsSync(localSrc)) {
       fs.copyFileSync(localSrc, dest);
+      copyCount++;
       continue;
     }
 
     try {
       const data = await fetchUrl(`https://wooniche.com${assetPath}`);
       fs.writeFileSync(dest, data);
+      downloadCount++;
       console.log(`  📥 Downloaded chunk: ${filename}`);
     } catch (e) {
       console.warn(`  ⚠️ Skipped ${filename} (${e.message})`);
     }
   }
+  console.log(`📦 Assets packaged: ${copyCount} local, ${downloadCount} downloaded. Total in APK: ${allAssetUrls.size}`);
 
   // 6. Copy typography fonts (Bengali & Arabic)
   console.log("🔤 Copying fonts (Noto Sans Bengali & Arabic)...");

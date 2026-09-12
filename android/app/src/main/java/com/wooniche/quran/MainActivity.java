@@ -174,6 +174,24 @@ public class MainActivity extends AppCompatActivity {
         }
 
         if (is == null) {
+            // Online Fallback: If device is online and asset was missing or dynamically split, stream from remote host
+            try {
+                java.net.URL onlineUrl = new java.net.URL("https://wooniche.com/" + path);
+                java.net.HttpURLConnection conn = (java.net.HttpURLConnection) onlineUrl.openConnection();
+                conn.setConnectTimeout(5000);
+                conn.setReadTimeout(10000);
+                conn.setRequestProperty("User-Agent", "QuranExplorerApp/3.0.5");
+                int respCode = conn.getResponseCode();
+                if (respCode >= 200 && respCode < 300) {
+                    is = conn.getInputStream();
+                    Log.i(TAG, "Serving asset via online network fallback: " + path);
+                }
+            } catch (Throwable netErr) {
+                Log.w(TAG, "Online fallback unavailable for: " + path);
+            }
+        }
+
+        if (is == null) {
             Log.w(TAG, "Asset not found: " + path);
             return null;
         }

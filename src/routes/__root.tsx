@@ -48,33 +48,49 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
 
   return (
-    <div className="flex min-h-[70vh] items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          পাতাটি লোড হয়নি
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {error?.message || "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।"}
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            আবার চেষ্টা করুন
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            হোম
-          </a>
-        </div>
+    <PrefsProvider>
+      <div className="flex min-h-screen flex-col bg-background w-full min-w-0">
+        <SiteHeader />
+        <main className="flex-1 flex items-center justify-center bg-background px-4 py-12">
+          <div className="max-w-md text-center space-y-4">
+            <div className="mx-auto size-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 text-xl font-bold">
+              !
+            </div>
+            <h1 className="text-xl font-bold tracking-tight text-foreground">
+              পাতাটি লোড হয়নি
+            </h1>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              {error?.message || "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।"}
+            </p>
+            <div className="pt-3 flex flex-wrap items-center justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  router.invalidate();
+                  reset();
+                }}
+                className="inline-flex items-center justify-center rounded-xl bg-primary px-4 py-2 text-xs sm:text-sm font-semibold text-primary-foreground shadow-xs transition-colors hover:bg-primary/90 cursor-pointer"
+              >
+                আবার চেষ্টা করুন
+              </button>
+              <a
+                href="/"
+                className="inline-flex items-center justify-center rounded-xl border border-input bg-card px-4 py-2 text-xs sm:text-sm font-semibold text-foreground transition-colors hover:bg-secondary cursor-pointer"
+              >
+                হোমে ফিরুন
+              </a>
+              <a
+                href="/auth"
+                className="inline-flex items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400 transition-colors hover:bg-emerald-500/20 cursor-pointer"
+              >
+                লগইন করুন
+              </a>
+            </div>
+          </div>
+        </main>
+        <SiteFooter />
       </div>
-    </div>
+    </PrefsProvider>
   );
 }
 
