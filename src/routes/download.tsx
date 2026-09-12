@@ -81,7 +81,7 @@ function DownloadPage() {
               👤 Creator: <strong className="text-foreground font-bold">Alam M</strong>
             </span>
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              📦 Size: <strong className="text-foreground font-bold">~২৬.৫ MB</strong>
+              📦 Size: <strong className="text-foreground font-bold">~২৪.০ MB</strong>
             </span>
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
               ⚡ All 114 Surahs Pre-bundled
