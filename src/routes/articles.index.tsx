@@ -11,6 +11,7 @@ import { useCategoryAccess } from "@/lib/accessControl";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { STATIC_ARTICLES_META, STATIC_CATEGORIES, STATIC_AUTHORS } from "@/lib/staticArticlesMeta";
+import { getCachedDynamicArticles } from "@/lib/dualSupportSync";
 
 const searchSchema = z.object({
   category: z.string().optional(),
@@ -149,7 +150,23 @@ function ArticlesIndexPage() {
     },
   });
 
-  const rawDbArticles = Array.isArray(query.data) ? query.data : [];
+  const [offlineDynamicArticles, setOfflineDynamicArticles] = useState<any[]>([]);
+
+  useEffect(() => {
+    getCachedDynamicArticles().then((cached) => {
+      if (Array.isArray(cached) && cached.length > 0) {
+        setOfflineDynamicArticles(cached);
+      }
+    });
+  }, []);
+
+  const queryHasLiveData = Array.isArray(query.data) && query.data !== STATIC_ARTICLES_META && query.data.length > 0;
+  const rawDbArticles = queryHasLiveData
+    ? query.data
+    : offlineDynamicArticles.length > 0
+    ? offlineDynamicArticles
+    : (Array.isArray(query.data) ? query.data : []);
+
   const staticRemaining = STATIC_ARTICLES_META.filter(
     (sa) => !rawDbArticles.some((da: any) => da.slug === sa.slug || da.id === sa.id)
   );

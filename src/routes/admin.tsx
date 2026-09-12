@@ -83,6 +83,7 @@ import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { SURAH_META_MAP } from "@/lib/surahMeta";
 import { useCategories } from "@/lib/menu";
+import { queuePendingSync, cacheDynamicArticles, getCachedDynamicArticles } from "@/lib/dualSupportSync";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -1854,7 +1855,13 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
       if (error) {
         console.error("Error fetching admin articles:", error);
       }
-      const rawDbArticles = data || [];
+      let rawDbArticles = data || [];
+      if (rawDbArticles.length === 0) {
+        const cached = await getCachedDynamicArticles();
+        if (Array.isArray(cached) && cached.length > 0) {
+          rawDbArticles = cached;
+        }
+      }
       const staticRemaining = STATIC_ARTICLES.filter(
         (sa) => !rawDbArticles.some((da: any) => da.slug === sa.slug || da.id === sa.id)
       );
@@ -2090,6 +2097,23 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
         created_by: user!.id,
         deleted_at: null,
       };
+
+      if (typeof navigator !== "undefined" && !navigator.onLine) {
+        // অফলাইন মোড: ব্যাকগ্রাউন্ড কিউতে রাখুন এবং স্থানীয় ক্যাশে যোগ করুন
+        const offlineArticle = {
+          ...payload,
+          id: editingId || `offline-${Date.now()}`,
+          created_at: new Date().toISOString(),
+        };
+        const currentCached = await getCachedDynamicArticles();
+        await cacheDynamicArticles([offlineArticle, ...currentCached]);
+        await queuePendingSync({
+          type: editingId ? "update_article" : "create_article",
+          payload: editingId ? { id: editingId, data: payload } : payload,
+        });
+        toast.info("অফলাইন মোড: পোস্টটি ডিভাইসে সংরক্ষিত হয়েছে। ইন্টারনেট সংযোগ পেলে স্বয়ংক্রিয়ভাবে সার্ভারে সিঙ্ক হবে।");
+        return;
+      }
 
       if (editingId) {
         const { data: updated, error } = await supabase.from("articles").update(payload).eq("id", editingId).select();
