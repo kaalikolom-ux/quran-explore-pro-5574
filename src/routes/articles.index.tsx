@@ -115,11 +115,13 @@ function ArticlesIndexPage() {
     },
   });
 
-  // আর্টিকেল ফেচ (১০০% নিরাপদ ও সুরক্ষিত কুয়েরি - স্ট্যাটিক ইনিশিয়াল ডাটা দিয়ে ০ms লোড)
+  // আর্টিকেল ফেচ (১০০% নিরাপদ ও সুরক্ষিত কুয়েরি - স্ট্যাটিক ইনিশিয়াল ডাটা দিয়ে ০ms লোড এবং ব্যাকগ্রাউন্ডে সাথে সাথে রিফ্রেশ)
   const query = useQuery({
     queryKey: ["articles", isAdmin],
     initialData: STATIC_ARTICLES_META as any,
-    staleTime: 1000 * 60 * 5,
+    initialDataUpdatedAt: 0,
+    staleTime: 1000 * 30,
+    refetchOnMount: true,
     queryFn: async () => {
       let q = supabase
         .from("articles")
@@ -148,12 +150,15 @@ function ArticlesIndexPage() {
   });
 
   const rawDbArticles = Array.isArray(query.data) ? query.data : [];
-  const allArticles = [
-    ...STATIC_ARTICLES_META.filter(
-      (sa) => !rawDbArticles.some((da: any) => da.slug === sa.slug || da.id === sa.id)
-    ),
-    ...rawDbArticles,
-  ];
+  const staticRemaining = STATIC_ARTICLES_META.filter(
+    (sa) => !rawDbArticles.some((da: any) => da.slug === sa.slug || da.id === sa.id)
+  );
+  // নতুন প্রকাশিত বা ড্রাফট আর্টিকেল সবার উপরে ক্রমানুসারে (created_at descending) দেখানোর জন্য সর্টিং
+  const allArticles = [...rawDbArticles, ...staticRemaining].sort((a: any, b: any) => {
+    const timeA = new Date(a.created_at || a.published_at || 0).getTime();
+    const timeB = new Date(b.created_at || b.published_at || 0).getTime();
+    return timeB - timeA;
+  });
 
   const rawDbCategories = Array.isArray(categoriesQuery.data) ? categoriesQuery.data : [];
   const categories = [

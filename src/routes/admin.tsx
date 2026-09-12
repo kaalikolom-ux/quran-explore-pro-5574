@@ -1855,12 +1855,14 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
         console.error("Error fetching admin articles:", error);
       }
       const rawDbArticles = data || [];
-      const merged = [
-        ...STATIC_ARTICLES.filter(
-          (sa) => !rawDbArticles.some((da: any) => da.slug === sa.slug || da.id === sa.id)
-        ),
-        ...rawDbArticles,
-      ];
+      const staticRemaining = STATIC_ARTICLES.filter(
+        (sa) => !rawDbArticles.some((da: any) => da.slug === sa.slug || da.id === sa.id)
+      );
+      const merged = [...rawDbArticles, ...staticRemaining].sort((a: any, b: any) => {
+        const timeA = new Date(a.created_at || a.published_at || 0).getTime();
+        const timeB = new Date(b.created_at || b.published_at || 0).getTime();
+        return timeB - timeA;
+      });
       return merged;
     },
   });

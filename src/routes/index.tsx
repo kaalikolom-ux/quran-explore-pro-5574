@@ -93,13 +93,16 @@ function HomePage() {
   const articles = useQuery({
     queryKey: ["articles", "published", "home"],
     initialData: () => STATIC_ARTICLES_META.slice(0, 3) as any,
+    initialDataUpdatedAt: 0,
+    refetchOnMount: true,
+    staleTime: 30 * 1000,
     queryFn: async () => {
       try {
         const { data, error } = await supabase
           .from("articles")
           .select("*")
           .eq("published", true)
-          .order("published_at", { ascending: false })
+          .order("created_at", { ascending: false })
           .limit(3);
         if (error) return [];
         return data || [];
@@ -107,7 +110,6 @@ function HomePage() {
         return [];
       }
     },
-    staleTime: 60 * 1000,
   });
 
   const { filtered, searchAyahTarget, homeDidYouMean } = useMemo(() => {

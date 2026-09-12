@@ -18,6 +18,7 @@ import { BackToTop } from "../components/BackToTop";
 import { Toaster } from "../components/ui/sonner";
 import { supabase } from "../integrations/supabase/client";
 import { useQueryPersistence } from "../lib/query-persist";
+import { useDualSupportSync } from "../lib/dualSupportSync";
 import { registerOfflineWorker } from "../lib/pwa";
 
 function NotFoundComponent() {
@@ -196,6 +197,7 @@ function AuthSync() {
 
 function OfflineBoot() {
   useQueryPersistence();
+  useDualSupportSync();
   useEffect(() => {
     void registerOfflineWorker();
   }, []);

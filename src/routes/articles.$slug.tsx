@@ -221,19 +221,21 @@ function SingleArticlePage() {
         .order("created_at", { ascending: false });
 
       const rawDb = Array.isArray(dbArticles) ? dbArticles : [];
-      const allArticles = [
-        ...STATIC_ARTICLES.filter(
-          (sa) => !rawDb.some((da) => da.slug === sa.slug || da.id === sa.id)
-        ).map((sa) => ({
-          id: sa.id,
-          slug: sa.slug,
-          title_bn: sa.title_bn,
-          title_en: sa.title_en,
-          created_at: sa.created_at,
-          published_at: sa.published_at,
-        })),
-        ...rawDb,
-      ];
+      const staticRemaining = STATIC_ARTICLES.filter(
+        (sa) => !rawDb.some((da) => da.slug === sa.slug || da.id === sa.id)
+      ).map((sa) => ({
+        id: sa.id,
+        slug: sa.slug,
+        title_bn: sa.title_bn,
+        title_en: sa.title_en,
+        created_at: sa.created_at,
+        published_at: sa.published_at,
+      }));
+      const allArticles = [...rawDb, ...staticRemaining].sort((a: any, b: any) => {
+        const timeA = new Date(a.created_at || a.published_at || 0).getTime();
+        const timeB = new Date(b.created_at || b.published_at || 0).getTime();
+        return timeB - timeA;
+      });
 
       if (allArticles.length <= 1) {
         return { prev: null, next: null };

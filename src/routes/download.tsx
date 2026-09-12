@@ -20,13 +20,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/download")({
   head: () => ({
     meta: [
-      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (১০০% অফলাইন APK v3.0.4) — অফিসিয়াল ইনস্টলার" },
+      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.0.5) — অফিসিয়াল ইনস্টলার" },
       {
         name: "description",
-        content: "Download official কুরআন 100% Offline Android App APK installer (Version 3.0.4). Created by Alam M. 114 Surahs pre-installed, word-by-word meanings, zero internet required.",
+        content: "Download official কুরআন Dual Support Android App APK installer (Version 3.0.5). Created by Alam M. 100% Offline + Automatic Online Cloud Sync.",
       },
-      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (১০০% অফলাইন APK v3.0.4)" },
-      { property: "og:description", content: "Download official কুরআন 100% Offline Android App APK installer (Version 3.0.4). Created by Alam M. Works completely offline without internet." },
+      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.0.5)" },
+      { property: "og:description", content: "Download official কুরআন Dual Support Android App APK installer (Version 3.0.5). Created by Alam M. 100% Offline + Automatic Online Cloud Sync." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -49,7 +49,7 @@ function DownloadPage() {
           {/* ব্যাজ */}
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-6">
             <Sparkles className="size-3.5 animate-pulse" />
-            <span>{lang === "bn" ? "১০০% অফলাইন অ্যান্ড্রয়েড ইনস্টলার (v3.0.4)" : "100% Offline Android Installer (v3.0.4)"}</span>
+            <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + অটো-সিঙ্ক (v3.0.5)" : "Dual Support: Offline + Auto-Sync (v3.0.5)"}</span>
           </div>
 
           {/* অ্যাপ আইকন */}
@@ -68,14 +68,14 @@ function DownloadPage() {
 
           <p className="mt-3 text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed font-medium">
             {lang === "bn" 
-              ? "সম্পূর্ণ ১০০% অফলাইন — কোন ইন্টারনেট সংযোগ ছাড়াই ১১৪টি সূরার পূর্ণাঙ্গ পাঠ, শব্দে শব্দে অর্থ, ১০টি ডিসপ্লে লেয়ার, একাধিক প্রমিত ও আধুনিক অনুবাদ এবং বিজ্ঞানভিত্তিক গবেষণার সমন্বিত অ্যান্ড্রয়েড অ্যাপ।"
-              : "100% Offline — Read all 114 Surahs, word-by-word meanings, 10 display layers, verified translations, and comprehensive scientific notes without any internet connection."}
+              ? "সম্পূর্ণ ১০০% অফলাইন ও অনলাইন অটো-সিঙ্ক — ইন্টারনেট ছাড়াই ১১৪টি সূরার পূর্ণাঙ্গ পাঠ, শব্দে শব্দে অর্থ ও অনুবাদ এবং অনলাইনে গেলেই স্বয়ংক্রিয় ব্যাকগ্রাউন্ড সিঙ্ক্রোনাইজেশন।"
+              : "100% Offline + Online Auto-Sync — Read all 114 Surahs, word-by-word meanings, verified translations completely offline, with seamless automatic background synchronization when connected."}
           </p>
 
           {/* মেটাডাটা ব্যাজ গ্রিড */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs">
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              🏷️ Version: <strong className="text-primary font-bold">3.0.4 (অফলাইন)</strong>
+              🏷️ Version: <strong className="text-primary font-bold">3.0.5 (ডুয়েল সাপোর্ট)</strong>
             </span>
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
               👤 Creator: <strong className="text-foreground font-bold">Alam M</strong>
@@ -87,22 +87,22 @@ function DownloadPage() {
               ⚡ All 114 Surahs Pre-bundled
             </span>
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              🛡️ Signed & Verified (Release APK)
+              🔄 Auto-Sync Enabled
             </span>
           </div>
 
           {/* ডাউনলোড অ্যাকশন বাটন */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <Button asChild size="lg" className="w-full sm:w-auto h-12 px-7 text-sm font-bold rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-950/30 cursor-pointer">
-              <a href="/downloads/Quran-Explorer-Offline-v3.0.4.apk" download="Quran-Explorer-Offline-v3.0.4.apk">
+              <a href="/downloads/Quran-Explorer-Offline-v3.0.5.apk" download="Quran-Explorer-Offline-v3.0.5.apk">
                 <Download className="size-4.5 mr-2" />
-                <span>{lang === "bn" ? "অফলাইন APK ডাউনলোড করুন (v3.0.4)" : "Download Offline APK (v3.0.4)"}</span>
+                <span>{lang === "bn" ? "ডুয়েল সাপোর্ট APK ডাউনলোড করুন (v3.0.5)" : "Download Dual Support APK (v3.0.5)"}</span>
               </a>
             </Button>
 
             <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-12 px-6 text-sm font-semibold rounded-2xl">
               <a 
-                href="https://github.com/kaalikolom-ux/quran-explore-pro-5574/releases/download/v3.0.4-offline-apk/Quran-Explorer-Offline-v3.0.4.apk" 
+                href="https://github.com/kaalikolom-ux/quran-explore-pro-5574/releases/download/v3.0.5-offline-apk/Quran-Explorer-Offline-v3.0.5.apk" 
                 target="_blank" 
                 rel="noreferrer"
               >
@@ -115,13 +115,13 @@ function DownloadPage() {
           <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
             <span>
               {lang === "bn" ? "বিকল্প সরাসরি লিংক:" : "Direct alternate link:"}{" "}
-              <a href="/quran.apk" download="Quran-Explorer-Offline-v3.0.4.apk" className="text-emerald-600 dark:text-emerald-400 font-semibold underline underline-offset-2">
+              <a href="/quran.apk" download="Quran-Explorer-Offline-v3.0.5.apk" className="text-emerald-600 dark:text-emerald-400 font-semibold underline underline-offset-2">
                 /quran.apk
               </a>
             </span>
             <span>•</span>
             <span className="text-emerald-600 dark:text-emerald-400 font-medium">
-              ✓ {lang === "bn" ? "১০০% অফলাইন • ইন্টারনেট ছাড়াই সরাসরি চলে" : "100% Offline • Works with zero internet"}
+              ✓ {lang === "bn" ? "১০০% অফলাইন + অনলাইন অটো-সিঙ্ক" : "100% Offline + Online Auto-Sync"}
             </span>
           </div>
 

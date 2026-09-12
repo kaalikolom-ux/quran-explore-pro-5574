@@ -32,6 +32,7 @@ import { toast } from "sonner";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 import { GlobalSearchDialog } from "@/components/GlobalSearchDialog";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
+import { DualSupportSyncBadge } from "@/components/DualSupportSyncBadge";
 
 
 
@@ -215,7 +216,9 @@ export function SiteHeader() {
 
         {/* অ্যাকশন আইকনসমূহ */}
         <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 ml-2 sm:ml-4">
-          
+          {/* ডুয়াল সাপোর্ট অফলাইন/অনলাইন সিঙ্ক ব্যাজ */}
+          <DualSupportSyncBadge className="hidden xl:inline-flex mr-1" />
+
           {/* গ্লোবাল স্মার্ট সার্চ বাটন */}
           {headerSettings?.showSearch !== false && (
             <button
@@ -345,7 +348,10 @@ export function SiteHeader() {
             );
           })}
 
-          <div className="pt-2 border-t border-border space-y-1.5">
+          <div className="pt-2 border-t border-border space-y-2">
+            {/* ডুয়াল সাপোর্ট অফলাইন/অনলাইন সিঙ্ক ব্যাজ (মোবাইল) */}
+            <DualSupportSyncBadge className="w-full justify-center py-2 text-xs" />
+
             {/* মোবাইল থিম পরিবর্তন বাটন */}
             <button
               type="button"

@@ -41,35 +41,35 @@ jobs:
       - name: Collect Output APK
         run: |
           mkdir -p dist-apk
-          find android/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist-apk/Quran-Explorer-Offline-v3.0.4.apk \;
+          find android/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist-apk/Quran-Explorer-Offline-v3.0.5.apk \;
           ls -la dist-apk/
 
       - name: Upload APK as GitHub Action Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Quran-Explorer-Offline-v3.0.4-APK
-          path: dist-apk/Quran-Explorer-Offline-v3.0.4.apk
+          name: Quran-Explorer-Offline-v3.0.5-APK
+          path: dist-apk/Quran-Explorer-Offline-v3.0.5.apk
           retention-days: 30
 
       - name: Create / Update GitHub Release
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         with:
-          tag_name: v3.0.4-offline-apk
-          name: Quran Explorer Offline APK v3.0.4
+          tag_name: v3.0.5-offline-apk
+          name: Quran Explorer Offline APK v3.0.5 (Dual Support: Offline + Auto-Sync)
           body: |
-            ## 📱 কুরআন অন্বেষা — ১০০% অফলাইন অ্যান্ড্রয়েড APK (Quran Explorer Offline APK)
+            ## 📱 কুরআন অন্বেষা — ডুয়েল-সাপোর্টেড অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.0.5)
             
-            ইন্টারনেট সংযোগ ছাড়াই সম্পূর্ণ কুরআন পড়া ও গবেষণার জন্য এই অফলাইন APK টি তৈরি করা হয়েছে।
+            সম্পূর্ণ অফলাইন এবং অনলাইন উভয় পরিবেশের জন্য প্রস্তুতকৃত হাইব্রিড ডুয়েল সাপোর্টেড APK।
             
-            ### ✨ এই অফলাইন APK এর বৈশিষ্ট্যসমূহ:
-            - **১০০% অফলাইন:** ইন্টারনেট সংযোগ ছাড়াই তাৎক্ষণিক ওপেন হবে (কোনো `ERR_INTERNET_DISCONNECTED` এরর স্ক্রিন নেই)।
-            - **১১৪টি সুরা প্রি-ইনস্টল্ড:** শব্দে শব্দে বাংলা অর্থ, ইংরেজি অনুবাদ, ব্যাকরণ ও তাফসির ডাটা সরাসরি অ্যাপের ভেতর অন্তর্ভুক্ত (~৭১ মেগাবাইট)।
-            - **রুট ওয়ার্ড ও অভিধান (Lexicon):** অফলাইনেই মূল শব্দ ও শব্দের পুনরাবৃত্তি অন্বেষণ।
-            - **বুকমার্ক ও অনুসন্ধান:** অফলাইনে সূরা ও আয়াত দ্রুত সার্চ ও বুকমার্ক করার পূর্ণ সুবিধা।
-            - **অডিও ডাউনলোড সাপোর্ট:** ইন্টারনেট থাকলে যেকোনো সুরার অডিও ডাউনলোড করে অফলাইনে শোনার সুবিধা।
+            ### ✨ নতুন কী রয়েছে (v3.0.5 রিলিজ):
+            - **🔄 ডুয়েল সাপোর্ট (হাইব্রিড অফলাইন + অনলাইন অটো-সিঙ্ক):** অ্যাপটি ইন্টারনেট ছাড়াও ১০০% স্বাভাবিকভাবে চলবে। যখনই মোবাইল ইন্টারনেট সংযোগ পাবে, সাথে সাথে ব্যাকগ্রাউন্ডে ক্লাউডের সাথে স্বয়ংক্রিয়ভাবে সিঙ্ক হয়ে নতুন পোস্ট ও কনটেন্ট আপডেট হবে।
+            - **📝 লাইভ পোস্ট দৃশ্যমানতা ও টাইমস্ট্যাম্প ফিক্স:** মোবাইল অ্যাপ বা অ্যাডমিন প্যানেল থেকে পোস্ট করা নতুন আর্টিকেল সাথে সাথে সর্বপ্রথমে প্রদর্শিত হবে।
+            - **🌐 লাইভ সিঙ্ক স্ট্যাটাস ব্যাজ:** হেডারে লাইভ স্ট্যাটাস পিল (🟢 অনলাইন • সিঙ্কড / 🟠 অফলাইন মোড) যুক্ত করা হয়েছে এবং এক ক্লিকেই ম্যানুয়ালি রিফ্রেশ/সিঙ্ক করার বাটন রয়েছে।
+            - **১১৪টি সুরা প্রি-ইনস্টল্ড:** শব্দে শব্দে বাংলা অর্থ, ইংরেজি অনুবাদ, ব্যাকরণ ও তাফসির ডাটা সরাসরি অ্যাপের ভেতর অন্তর্ভুক্ত।
+            - **বুকমার্ক, অভিধান ও অনুসন্ধান:** অফলাইনে সূরা, আয়াত এবং স্থানীয় বুকমার্কিং।
             
-            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v3.0.4.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
-          files: dist-apk/Quran-Explorer-Offline-v3.0.4.apk
+            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v3.0.5.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
+          files: dist-apk/Quran-Explorer-Offline-v3.0.5.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

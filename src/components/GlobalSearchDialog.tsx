@@ -20,6 +20,7 @@ import {
 import { usePrefs } from "@/lib/prefs";
 import { localNumber } from "@/lib/quran";
 import { supabase } from "@/integrations/supabase/client";
+import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { QURAN_THEMATIC_DATABASE, ThematicTopic } from "@/lib/quranThematicData";
 import {
   searchQuranSurahs,
@@ -78,13 +79,33 @@ export function GlobalSearchDialog({
     queryFn: async () => {
       const { data, error } = await supabase
         .from("articles")
-        .select("id, title_bn, title_en, slug, excerpt_bn, excerpt_en, cover_image_url, published_at, category:categories(name_bn, name_en)")
+        .select("id, title_bn, title_en, slug, excerpt_bn, excerpt_en, cover_image_url, published_at, created_at, category:categories(name_bn, name_en)")
         .eq("published", true)
-        .order("published_at", { ascending: false });
-      if (error) return [];
-      return data || [];
+        .order("created_at", { ascending: false });
+      const rawDb = data || [];
+      const staticRemaining = STATIC_ARTICLES_META.filter(
+        (sa) => !rawDb.some((da: any) => da.slug === sa.slug || da.id === sa.id)
+      ).map((sa) => ({
+        id: sa.id,
+        title_bn: sa.title_bn,
+        title_en: sa.title_en,
+        slug: sa.slug,
+        excerpt_bn: sa.excerpt_bn,
+        excerpt_en: sa.excerpt_en,
+        cover_image_url: sa.cover_image_url,
+        published_at: sa.published_at,
+        created_at: sa.created_at,
+        category: null,
+      }));
+      return [...rawDb, ...staticRemaining].sort((a: any, b: any) => {
+        const timeA = new Date(a.created_at || a.published_at || 0).getTime();
+        const timeB = new Date(b.created_at || b.published_at || 0).getTime();
+        return timeB - timeA;
+      });
     },
-    staleTime: 60 * 1000,
+    staleTime: 30 * 1000,
+    initialDataUpdatedAt: 0,
+    refetchOnMount: true,
   });
 
   const cleanQ = deferredQuery.trim().toLowerCase();

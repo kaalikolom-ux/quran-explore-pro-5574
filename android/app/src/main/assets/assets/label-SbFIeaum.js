@@ -1,0 +1,1 @@
+import{i as e}from"./rolldown-runtime-Dd_uD5pT.js";import{St as t,lt as n,or as r,rr as i,zt as a}from"./index-ClSAp2XQ.js";var o=e(r(),1),s=i(),c=t(`text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70`),l=o.forwardRef(({className:e,...t},r)=>(0,s.jsx)(n,{ref:r,className:a(c(),e),...t}));l.displayName=n.displayName;export{l as t};

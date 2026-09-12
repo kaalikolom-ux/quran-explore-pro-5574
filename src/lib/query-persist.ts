@@ -28,10 +28,20 @@ export function useQueryPersistence() {
       maxAge: 1000 * 60 * 60 * 24 * 365,
       dehydrateOptions: {
         shouldDehydrateQuery: (query) => {
-          const key = query.queryKey[0];
+          const key = String(query.queryKey[0] || "");
           return (
             query.state.status === "success" &&
-            (key === "quran" || key === "verse-translations")
+            (
+              key === "quran" ||
+              key === "verse-translations" ||
+              key === "articles" ||
+              key === "admin-articles" ||
+              key === "article-single-detail" ||
+              key === "global-search-articles" ||
+              key === "categories-list" ||
+              key === "authors-list" ||
+              key === "wp-admin-articles-summary"
+            )
           );
         },
       },

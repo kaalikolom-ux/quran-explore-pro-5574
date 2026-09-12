@@ -89,10 +89,12 @@ function AuthorDetailPage() {
 
       const rawDb = Array.isArray(dbArticles) ? dbArticles : [];
       const staticAuthArticles = STATIC_ARTICLES_META.filter((a) => a.author_id === id);
-      const mergedArticles = [
-        ...staticAuthArticles.filter((sa) => !rawDb.some((da) => da.slug === sa.slug || da.id === sa.id)),
-        ...rawDb,
-      ];
+      const staticRemaining = staticAuthArticles.filter((sa) => !rawDb.some((da) => da.slug === sa.slug || da.id === sa.id));
+      const mergedArticles = [...rawDb, ...staticRemaining].sort((a: any, b: any) => {
+        const timeA = new Date(a.created_at || a.published_at || 0).getTime();
+        const timeB = new Date(b.created_at || b.published_at || 0).getTime();
+        return timeB - timeA;
+      });
 
       return {
         ...authorBase,
