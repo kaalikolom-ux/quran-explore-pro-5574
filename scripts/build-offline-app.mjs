@@ -1,96 +1,31 @@
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { execSync } from "node:child_process";
+import fs from 'node:fs';
+import https from 'node:https';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const rootDir = path.resolve(__dirname, "..");
+const rootDir = path.resolve(__dirname, '..');
+const androidAssetsDir = path.join(rootDir, 'android', 'app', 'src', 'main', 'assets');
 
-const outputPublicDir = path.join(rootDir, ".output", "public");
-const androidAssetsDir = path.join(rootDir, "android", "app", "src", "main", "assets");
-
-console.log("==================================================");
-console.log("📱 QURAN EXPLORER OFFLINE ASSET PACKAGER");
-console.log("==================================================");
-
-// 1. Verify or trigger build
-if (!fs.existsSync(path.join(outputPublicDir, "assets"))) {
-  console.log("⚙️  Compiled web assets not found. Running npm run build...");
-  execSync("npm run build", { cwd: rootDir, stdio: "inherit" });
-}
-
-// 2. Locate index-*.js and styles-*.css
-const assetFiles = fs.readdirSync(path.join(outputPublicDir, "assets"));
-const indexJsFile = assetFiles.find((f) => f.startsWith("index-") && f.endsWith(".js"));
-const stylesCssFile = assetFiles.find((f) => f.startsWith("styles-") && f.endsWith(".css"));
-
-if (!indexJsFile || !stylesCssFile) {
-  throw new Error(`Could not locate index-*.js or styles-*.css in ${path.join(outputPublicDir, "assets")}`);
-}
-
-console.log(`✅ Located Client JS Bundle : /assets/${indexJsFile}`);
-console.log(`✅ Located Client CSS Bundle: /assets/${stylesCssFile}`);
-
-// 3. Prepare android assets directory
-if (fs.existsSync(androidAssetsDir)) {
-  fs.rmSync(androidAssetsDir, { recursive: true, force: true });
-}
-fs.mkdirSync(androidAssetsDir, { recursive: true });
-
-// 4. Generate standalone index.html
-const indexHtmlContent = `<!DOCTYPE html>
-<html lang="bn" class="dark">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>কুরআন অন্বেষা — শব্দে শব্দে অর্থসহ কুরআন | Quran Explorer</title>
-  <meta name="description" content="পবিত্র কুরআনের শব্দে শব্দে বাংলা অর্থ, প্রামাণ্য অনুবাদ ও আধুনিক শব্দ বিশ্লেষণ একই পাতায়।" />
-  <meta name="theme-color" content="#020817" />
-  <link rel="stylesheet" href="/assets/${stylesCssFile}" data-precedence="default" />
-  <link rel="preload" href="/fonts/noto-sans-bengali-v33.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="manifest" href="/manifest.webmanifest" />
-  <script>
-    (function() {
-      try {
-        var p = JSON.parse(localStorage.getItem("quran_explorer_unified_prefs_v1") || "{}");
-        var m = p.themeMode || (p.dark === false ? "sepia" : "dark");
-        document.documentElement.classList.remove("dark", "theme-sepia", "theme-slate", "theme-light");
-        if (m === "dark") document.documentElement.classList.add("dark");
-        else if (m === "sepia") document.documentElement.classList.add("theme-sepia");
-        else if (m === "slate") document.documentElement.classList.add("theme-slate");
-        else if (m === "light") document.documentElement.classList.add("theme-light");
-        else document.documentElement.classList.add("dark");
-      } catch (e) {
-        document.documentElement.classList.add("dark");
+function fetchUrl(url) {
+  return new Promise((resolve, reject) => {
+    https.get(url, (res) => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+        let redirect = res.headers.location;
+        if (redirect.startsWith('/')) redirect = 'https://wooniche.com' + redirect;
+        return fetchUrl(redirect).then(resolve).catch(reject);
       }
-    })();
-  </script>
-</head>
-<body class="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-primary/20 selection:text-primary">
-  <div id="root"></div>
-  <script>
-    (self.$R = self.$R || {})["tsr"] = [];
-    self.$_TSR = {
-      h() { this.hydrated = true; this.c && this.c(); },
-      e() { this.streamEnded = true; this.c && this.c(); },
-      c() {
-        if (this.hydrated && this.streamEnded) {
-          // Client router active
-        }
+      if (res.statusCode !== 200) {
+        return reject(new Error(`HTTP ${res.statusCode} for ${url}`));
       }
-    };
-  </script>
-  <script type="module" src="/assets/${indexJsFile}"></script>
-</body>
-</html>
-`;
+      const chunks = [];
+      res.on('data', c => chunks.push(c));
+      res.on('end', () => resolve(Buffer.concat(chunks)));
+    }).on('error', reject);
+  });
+}
 
-fs.writeFileSync(path.join(androidAssetsDir, "index.html"), indexHtmlContent, "utf-8");
-console.log("✅ Generated offline index.html app shell");
-
-// Helper function to recursively copy directories
 function copyDirRecursive(src, dest) {
   if (!fs.existsSync(src)) return;
   fs.mkdirSync(dest, { recursive: true });
@@ -106,60 +41,114 @@ function copyDirRecursive(src, dest) {
   }
 }
 
-// 5. Copy client assets (JS chunks, CSS)
-console.log("📦 Copying compiled JS/CSS assets...");
-copyDirRecursive(path.join(outputPublicDir, "assets"), path.join(androidAssetsDir, "assets"));
+async function main() {
+  console.log("==================================================");
+  console.log("🚀 BUILDING 100% PRE-RENDERED OFFLINE BUNDLE");
+  console.log("==================================================");
 
-// 6. Copy fonts
-console.log("🔤 Copying typography fonts (Bengali & Arabic)...");
-copyDirRecursive(path.join(rootDir, "public", "fonts"), path.join(androidAssetsDir, "fonts"));
+  // 1. Fetch live homepage HTML (full pre-rendered DOM)
+  console.log("🌐 Downloading live pre-rendered HTML from https://wooniche.com...");
+  const rawHtmlBuffer = await fetchUrl('https://wooniche.com/');
+  let html = rawHtmlBuffer.toString('utf-8');
 
-// 7. Copy images, icons, manifest
-console.log("🖼️  Copying icons, images, and manifest...");
-copyDirRecursive(path.join(rootDir, "public", "images"), path.join(androidAssetsDir, "images"));
-const rootPublicFiles = [
-  "favicon.png",
-  "favicon.svg",
-  "apple-touch-icon.png",
-  "qaf-favicon.png",
-  "qaf-favicon.svg",
-  "manifest.webmanifest",
-  "logo-dark.png",
-  "logo-light.png"
-];
-for (const file of rootPublicFiles) {
-  const p = path.join(rootDir, "public", file);
-  if (fs.existsSync(p)) {
-    fs.copyFileSync(p, path.join(androidAssetsDir, file));
+  // Strip external analytics & challenge scripts
+  html = html.replace(/<script[^>]*static\.cloudflareinsights\.com[\s\S]*?<\/script>/gi, '');
+  html = html.replace(/<script[^>]*challenge-platform[\s\S]*?<\/script>/gi, '');
+
+  // 2. Discover all assets across key pages
+  const routesToScan = ['/', '/surah/1', '/surah/2', '/lexicon', '/settings', '/bookmarks'];
+  const allAssetUrls = new Set();
+
+  for (const route of routesToScan) {
+    try {
+      console.log(`🔍 Scanning route ${route} for asset chunks...`);
+      const pageBuf = await fetchUrl(`https://wooniche.com${route}`);
+      const text = pageBuf.toString('utf-8');
+      const matches = text.match(/\/assets\/[a-zA-Z0-9_\-\.]+\.(js|css)/g) || [];
+      matches.forEach(m => allAssetUrls.add(m));
+    } catch (e) {
+      console.warn(`Could not scan ${route}:`, e.message);
+    }
   }
-}
 
-// 8. Copy all Quran data (114 Surahs, lexicon, meanings)
-console.log("📖 Bundling all 114 Surahs, Lexicon, and Meanings...");
-copyDirRecursive(path.join(rootDir, "public", "data"), path.join(androidAssetsDir, "data"));
-
-// 9. Verification check
-const bundledSurahsDir = path.join(androidAssetsDir, "data", "quran", "surahs");
-let surahCount = 0;
-if (fs.existsSync(bundledSurahsDir)) {
-  surahCount = fs.readdirSync(bundledSurahsDir).filter((f) => f.endsWith(".json")).length;
-}
-
-let totalSize = 0;
-function calcDirSize(dir) {
-  const entries = fs.readdirSync(dir, { withFileTypes: true });
-  for (const entry of entries) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) calcDirSize(full);
-    else totalSize += fs.statSync(full).size;
+  // Also include any assets from the local build
+  const localOutputAssets = path.join(rootDir, '.output', 'public', 'assets');
+  if (fs.existsSync(localOutputAssets)) {
+    for (const f of fs.readdirSync(localOutputAssets)) {
+      allAssetUrls.add(`/assets/${f}`);
+    }
   }
-}
-calcDirSize(androidAssetsDir);
 
-console.log("==================================================");
-console.log(`🎉 Offline Asset Bundle Successfully Created!`);
-console.log(`   Surahs Packaged : ${surahCount} / 114 Surahs`);
-console.log(`   Lexicon Present : ${fs.existsSync(path.join(androidAssetsDir, "data", "quran", "lexicon.json")) ? "YES" : "NO"}`);
-console.log(`   Total Size      : ${(totalSize / (1024 * 1024)).toFixed(2)} MB`);
-console.log(`   Target Directory: ${androidAssetsDir}`);
-console.log("==================================================");
+  console.log(`📋 Discovered ${allAssetUrls.size} unique asset chunks.`);
+
+  // 3. Prepare target directories
+  const targetAssetsDir = path.join(androidAssetsDir, 'assets');
+  fs.mkdirSync(targetAssetsDir, { recursive: true });
+
+  // 4. Save the full pre-rendered index.html
+  fs.writeFileSync(path.join(androidAssetsDir, 'index.html'), html, 'utf-8');
+  console.log(`✅ Saved full pre-rendered index.html (${(html.length / 1024).toFixed(1)} KB)`);
+
+  // 5. Download / copy each asset chunk
+  for (const assetPath of allAssetUrls) {
+    const filename = path.basename(assetPath);
+    const dest = path.join(targetAssetsDir, filename);
+
+    const localSrc = path.join(localOutputAssets, filename);
+    if (fs.existsSync(localSrc)) {
+      fs.copyFileSync(localSrc, dest);
+      continue;
+    }
+
+    try {
+      const data = await fetchUrl(`https://wooniche.com${assetPath}`);
+      fs.writeFileSync(dest, data);
+      console.log(`  📥 Downloaded chunk: ${filename}`);
+    } catch (e) {
+      console.warn(`  ⚠️ Skipped ${filename} (${e.message})`);
+    }
+  }
+
+  // 6. Copy typography fonts (Bengali & Arabic)
+  console.log("🔤 Copying fonts (Noto Sans Bengali & Arabic)...");
+  copyDirRecursive(path.join(rootDir, 'public', 'fonts'), path.join(androidAssetsDir, 'fonts'));
+
+  // 7. Copy images, icons, logos, manifest
+  console.log("🖼️ Copying icons and images...");
+  copyDirRecursive(path.join(rootDir, 'public', 'images'), path.join(androidAssetsDir, 'images'));
+  const rootPublicFiles = [
+    'favicon.png',
+    'favicon.svg',
+    'apple-touch-icon.png',
+    'qaf-favicon.png',
+    'qaf-favicon.svg',
+    'manifest.webmanifest',
+    'logo-dark.png',
+    'logo-light.png'
+  ];
+  for (const f of rootPublicFiles) {
+    const src = path.join(rootDir, 'public', f);
+    if (fs.existsSync(src)) {
+      fs.copyFileSync(src, path.join(androidAssetsDir, f));
+    }
+  }
+
+  // 8. Copy all 114 Surahs, Lexicon, and Meanings
+  console.log("📖 Bundling all 114 Surahs, Lexicon, and Meanings...");
+  copyDirRecursive(path.join(rootDir, 'public', 'data'), path.join(androidAssetsDir, 'data'));
+
+  const surahFiles = fs.readdirSync(path.join(androidAssetsDir, 'data', 'quran', 'surahs'))
+    .filter(f => f.endsWith('.json')).length;
+
+  console.log("==================================================");
+  console.log(`🎉 Complete Offline Bundle Built!`);
+  console.log(`   Surahs Packaged: ${surahFiles} / 114`);
+  console.log(`   Assets Chunks  : ${fs.readdirSync(targetAssetsDir).length}`);
+  console.log(`   HTML Shell     : Full Pre-rendered (${(html.length / 1024).toFixed(1)} KB)`);
+  console.log("==================================================");
+}
+
+main().catch(err => {
+  console.error("Build failed:", err);
+  process.exit(1);
+});
