@@ -93,32 +93,15 @@ function DownloadPage() {
 
           {/* ডাউনলোড অ্যাকশন বাটন */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-            <Button asChild size="lg" className="w-full sm:w-auto h-12 px-7 text-sm font-bold rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-950/30 cursor-pointer">
+            <Button asChild size="lg" className="w-full sm:w-auto h-12 px-8 text-sm font-bold rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-950/30 cursor-pointer">
               <a href="/downloads/Quran-Explorer-Offline-v3.0.5.apk" download="Quran-Explorer-Offline-v3.0.5.apk">
                 <Download className="size-4.5 mr-2" />
                 <span>{lang === "bn" ? "ডুয়েল সাপোর্ট APK ডাউনলোড করুন (v3.0.5)" : "Download Dual Support APK (v3.0.5)"}</span>
               </a>
             </Button>
-
-            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-12 px-6 text-sm font-semibold rounded-2xl">
-              <a 
-                href="/quran.apk" 
-                download="Quran-Explorer-Offline-v3.0.5.apk"
-              >
-                <span>{lang === "bn" ? "বিকল্প সরাসরি লিংক (/quran.apk)" : "Direct Mirror (/quran.apk)"}</span>
-                <Download className="size-3.5 ml-1.5 opacity-70" />
-              </a>
-            </Button>
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
-            <span>
-              {lang === "bn" ? "বিকল্প সরাসরি লিংক:" : "Direct alternate link:"}{" "}
-              <a href="/quran.apk" download="Quran-Explorer-Offline-v3.0.5.apk" className="text-emerald-600 dark:text-emerald-400 font-semibold underline underline-offset-2">
-                /quran.apk
-              </a>
-            </span>
-            <span>•</span>
             <span className="text-emerald-600 dark:text-emerald-400 font-medium">
               ✓ {lang === "bn" ? "১০০% অফলাইন + অনলাইন অটো-সিঙ্ক" : "100% Offline + Online Auto-Sync"}
             </span>
