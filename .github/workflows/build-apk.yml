@@ -1,0 +1,92 @@
+name: Build Offline Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_notes:
+        description: 'Release notes or summary'
+        required: false
+        default: 'Quran Explorer 100% Offline Android APK'
+  push:
+    tags:
+      - 'v*-apk'
+
+permissions:
+  contents: write
+
+jobs:
+  build-offline-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install Node Dependencies
+        run: npm ci
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.5'
+
+      - name: Build Web App & Package 100% Offline Assets
+        run: |
+          npm run build
+          node scripts/build-offline-app.mjs
+
+      - name: Build Android APK with Gradle
+        run: |
+          cd android
+          gradle assembleDebug --stacktrace
+
+      - name: Collect Output APK
+        run: |
+          mkdir -p dist-apk
+          find android/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist-apk/Quran-Explorer-Offline-v3.0.2.apk \;
+          ls -la dist-apk/
+
+      - name: Upload APK as GitHub Action Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Quran-Explorer-Offline-v3.0.2-APK
+          path: dist-apk/Quran-Explorer-Offline-v3.0.2.apk
+          retention-days: 30
+
+      - name: Create / Update GitHub Release
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+        with:
+          tag_name: v3.0.2-offline-apk
+          name: Quran Explorer Offline APK v3.0.2
+          body: |
+            ## 📱 কুরআন অন্বেষা — ১০০% অফলাইন অ্যান্ড্রয়েড APK (Quran Explorer Offline APK)
+            
+            ইন্টারনেট সংযোগ ছাড়াই সম্পূর্ণ কুরআন পড়া ও গবেষণার জন্য এই অফলাইন APK টি তৈরি করা হয়েছে।
+            
+            ### ✨ এই অফলাইন APK এর বৈশিষ্ট্যসমূহ:
+            - **১০০% অফলাইন:** ইন্টারনেট সংযোগ ছাড়াই তাৎক্ষণিক ওপেন হবে (কোনো `ERR_INTERNET_DISCONNECTED` এরর স্ক্রিন নেই)।
+            - **১১৪টি সুরা প্রি-ইনস্টল্ড:** শব্দে শব্দে বাংলা অর্থ, ইংরেজি অনুবাদ, ব্যাকরণ ও তাফসির ডাটা সরাসরি অ্যাপের ভেতর অন্তর্ভুক্ত (~৭১ মেগাবাইট)।
+            - **রুট ওয়ার্ড ও অভিধান (Lexicon):** অফলাইনেই মূল শব্দ ও শব্দের পুনরাবৃত্তি অন্বেষণ।
+            - **বুকমার্ক ও অনুসন্ধান:** অফলাইনে সূরা ও আয়াত দ্রুত সার্চ ও বুকমার্ক করার পূর্ণ সুবিধা।
+            - **অডিও ডাউনলোড সাপোর্ট:** ইন্টারনেট থাকলে যেকোনো সুরার অডিও ডাউনলোড করে অফলাইনে শোনার সুবিধা।
+            
+            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v3.0.2.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
+          files: dist-apk/Quran-Explorer-Offline-v3.0.2.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

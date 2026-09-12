@@ -7,6 +7,7 @@
     "dev": "vite dev",
     "build": "node ./scripts/generate-surah-init-data.mjs && vite build",
     "build:dev": "vite build --mode development",
+    "build:offline": "npm run build && node ./scripts/build-offline-app.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
