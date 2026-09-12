@@ -11,7 +11,6 @@ import android.view.View;
 import android.view.Window;
 import android.webkit.ConsoleMessage;
 import android.webkit.WebChromeClient;
-import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -116,13 +115,6 @@ public class MainActivity extends AppCompatActivity {
                 } catch (Throwable t) {
                     Log.e(TAG, "Error intercepting request: " + request.getUrl(), t);
                     return null;
-                }
-            }
-
-            @Override
-            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                if (request != null && request.isForMainFrame()) {
-                    Log.e(TAG, "MainFrame Error: " + (error != null ? error.getDescription() : "unknown"));
                 }
             }
 
