@@ -54,6 +54,7 @@ async function main() {
   // Strip external analytics & challenge scripts
   html = html.replace(/<script[^>]*static\.cloudflareinsights\.com[\s\S]*?<\/script>/gi, '');
   html = html.replace(/<script[^>]*challenge-platform[\s\S]*?<\/script>/gi, '');
+  html = html.replace(/<script>\(function\(\)\{function c\(\)[\s\S]*?challenge-platform[\s\S]*?<\/script>/gi, '');
 
   // 2. Discover all assets across key pages
   const routesToScan = ['/', '/surah/1', '/surah/2', '/lexicon', '/settings', '/bookmarks'];

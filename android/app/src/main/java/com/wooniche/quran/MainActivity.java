@@ -35,37 +35,42 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // System bar dark theme styling (#020817)
-        Window window = getWindow();
-        window.setStatusBarColor(Color.parseColor("#020817"));
-        window.setNavigationBarColor(Color.parseColor("#020817"));
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            window.setDecorFitsSystemWindows(true);
+        try {
+            // System bar dark theme styling (#020817)
+            Window window = getWindow();
+            window.setStatusBarColor(Color.parseColor("#020817"));
+            window.setNavigationBarColor(Color.parseColor("#020817"));
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                window.setDecorFitsSystemWindows(true);
+            }
+
+            // Enable Chrome DevTools remote debugging
+            WebView.setWebContentsDebuggingEnabled(true);
+
+            // Initialize WebView
+            webView = new WebView(this);
+            webView.setBackgroundColor(Color.parseColor("#020817"));
+            setContentView(webView);
+
+            // Configure modern Asset Loader for 100% offline local serving
+            assetLoader = new WebViewAssetLoader.Builder()
+                    .setDomain(APP_HOST)
+                    .addPathHandler("/", new WebViewAssetLoader.AssetsPathHandler(this))
+                    .build();
+
+            configureWebSettings();
+            configureWebViewClients();
+            configureBackNavigation();
+
+            // Load pre-rendered offline application
+            webView.loadUrl(APP_URL);
+        } catch (Throwable t) {
+            Log.e(TAG, "Fatal error initializing MainActivity", t);
         }
-
-        // Enable Chrome DevTools remote debugging
-        WebView.setWebContentsDebuggingEnabled(true);
-
-        // Initialize WebView
-        webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#020817"));
-        setContentView(webView);
-
-        // Configure modern Asset Loader for 100% offline local serving
-        assetLoader = new WebViewAssetLoader.Builder()
-                .setDomain(APP_HOST)
-                .addPathHandler("/", new WebViewAssetLoader.AssetsPathHandler(this))
-                .build();
-
-        configureWebSettings();
-        configureWebViewClients();
-        configureBackNavigation();
-
-        // Load pre-rendered offline application
-        webView.loadUrl(APP_URL);
     }
 
     private void configureWebSettings() {
+        if (webView == null) return;
         WebSettings ws = webView.getSettings();
         ws.setJavaScriptEnabled(true);
         ws.setDomStorageEnabled(true);
@@ -81,11 +86,15 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void configureWebViewClients() {
+        if (webView == null) return;
+
         // Log JavaScript console output to Logcat for complete visibility
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
             public boolean onConsoleMessage(ConsoleMessage consoleMessage) {
-                Log.d(TAG + "JS", consoleMessage.message() + " [" + consoleMessage.sourceId() + ":" + consoleMessage.lineNumber() + "]");
+                if (consoleMessage != null) {
+                    Log.d(TAG + "JS", consoleMessage.message() + " [" + consoleMessage.sourceId() + ":" + consoleMessage.lineNumber() + "]");
+                }
                 return true;
             }
         });
@@ -93,34 +102,45 @@ public class MainActivity extends AppCompatActivity {
         webView.setWebViewClient(new WebViewClientCompat() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                Uri url = request.getUrl();
-                String host = url.getHost();
-
-                if (APP_HOST.equalsIgnoreCase(host)) {
-                    // 1. Strip query parameters (e.g. ?v=...)
-                    Uri cleanUri = url.buildUpon().clearQuery().build();
-                    WebResourceResponse resp = assetLoader.shouldInterceptRequest(cleanUri);
-
-                    if (resp != null) {
-                        return enhanceResponse(cleanUri, resp);
-                    }
-
-                    // 2. SPA client-side route fallback (e.g. /surah/1, /lexicon, /bookmarks)
-                    String path = url.getPath();
-                    if (path != null && !path.contains(".")) {
-                        Uri indexUri = Uri.parse("https://" + APP_HOST + "/index.html");
-                        WebResourceResponse indexResp = assetLoader.shouldInterceptRequest(indexUri);
-                        if (indexResp != null) {
-                            return enhanceResponse(indexUri, indexResp);
-                        }
-                    }
+                if (request == null || request.getUrl() == null || assetLoader == null) {
+                    return null;
                 }
 
-                return assetLoader.shouldInterceptRequest(url);
+                try {
+                    Uri url = request.getUrl();
+                    String host = url.getHost();
+
+                    if (APP_HOST.equalsIgnoreCase(host)) {
+                        // 1. Strip query parameters (e.g. ?v=...)
+                        Uri cleanUri = url.buildUpon().clearQuery().build();
+                        WebResourceResponse resp = assetLoader.shouldInterceptRequest(cleanUri);
+
+                        if (resp != null) {
+                            return enhanceResponse(cleanUri, resp);
+                        }
+
+                        // 2. SPA client-side route fallback (e.g. /surah/1, /lexicon, /bookmarks)
+                        String path = url.getPath();
+                        if (path != null && !path.contains(".")) {
+                            Uri indexUri = Uri.parse("https://" + APP_HOST + "/index.html");
+                            WebResourceResponse indexResp = assetLoader.shouldInterceptRequest(indexUri);
+                            if (indexResp != null) {
+                                return enhanceResponse(indexUri, indexResp);
+                            }
+                        }
+                    }
+
+                    return assetLoader.shouldInterceptRequest(url);
+                } catch (Throwable t) {
+                    Log.e(TAG, "Error intercepting request: " + request.getUrl(), t);
+                    return null;
+                }
             }
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                if (request == null || request.getUrl() == null) return false;
+
                 Uri url = request.getUrl();
                 String host = url.getHost();
 
@@ -142,44 +162,71 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * Ensures strict MIME types required by modern Chromium ES Modules and adds CORS headers
+     * Ensures strict MIME types required by modern Chromium ES Modules and adds CORS headers.
+     * Guaranteed never to throw IllegalArgumentException (statusCode always valid >= 100, reasonPhrase non-empty).
      */
     private WebResourceResponse enhanceResponse(Uri uri, WebResourceResponse resp) {
-        String path = uri.getPath();
-        if (path == null) return resp;
+        if (uri == null || resp == null) return resp;
 
-        String mime = resp.getMimeType();
-        if (path.endsWith(".js") || path.endsWith(".mjs")) {
-            mime = "application/javascript";
-        } else if (path.endsWith(".css")) {
-            mime = "text/css";
-        } else if (path.endsWith(".json")) {
-            mime = "application/json";
-        } else if (path.endsWith(".html")) {
-            mime = "text/html";
-        } else if (path.endsWith(".woff2")) {
-            mime = "font/woff2";
-        } else if (path.endsWith(".svg")) {
-            mime = "image/svg+xml";
-        } else if (path.endsWith(".png")) {
-            mime = "image/png";
-        } else if (path.endsWith(".webp")) {
-            mime = "image/webp";
+        try {
+            String path = uri.getPath();
+            if (path == null) return resp;
+
+            String mime = resp.getMimeType();
+            if (path.endsWith(".js") || path.endsWith(".mjs")) {
+                mime = "application/javascript";
+            } else if (path.endsWith(".css")) {
+                mime = "text/css";
+            } else if (path.endsWith(".json")) {
+                mime = "application/json";
+            } else if (path.endsWith(".html")) {
+                mime = "text/html";
+            } else if (path.endsWith(".woff2")) {
+                mime = "font/woff2";
+            } else if (path.endsWith(".svg")) {
+                mime = "image/svg+xml";
+            } else if (path.endsWith(".png")) {
+                mime = "image/png";
+            } else if (path.endsWith(".webp")) {
+                mime = "image/webp";
+            }
+
+            Map<String, String> headers = resp.getResponseHeaders();
+            if (headers == null) {
+                headers = new HashMap<>();
+            } else {
+                headers = new HashMap<>(headers);
+            }
+            headers.put("Access-Control-Allow-Origin", "*");
+            headers.put("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS");
+
+            int statusCode = resp.getStatusCode();
+            if (statusCode < 100 || statusCode > 599 || (statusCode >= 300 && statusCode < 400)) {
+                statusCode = 200;
+            }
+
+            String reasonPhrase = resp.getReasonPhrase();
+            if (reasonPhrase == null || reasonPhrase.trim().isEmpty()) {
+                reasonPhrase = "OK";
+            }
+
+            String encoding = resp.getEncoding();
+            if (encoding == null || encoding.trim().isEmpty()) {
+                encoding = "UTF-8";
+            }
+
+            return new WebResourceResponse(
+                    mime,
+                    encoding,
+                    statusCode,
+                    reasonPhrase,
+                    headers,
+                    resp.getData()
+            );
+        } catch (Throwable t) {
+            Log.e(TAG, "Failed to enhance response for: " + uri, t);
+            return resp;
         }
-
-        Map<String, String> headers = resp.getResponseHeaders();
-        if (headers == null) headers = new HashMap<>();
-        headers.put("Access-Control-Allow-Origin", "*");
-        headers.put("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS");
-
-        return new WebResourceResponse(
-                mime,
-                resp.getEncoding() != null ? resp.getEncoding() : "UTF-8",
-                resp.getStatusCode(),
-                resp.getReasonPhrase(),
-                headers,
-                resp.getData()
-        );
     }
 
     private void configureBackNavigation() {
