@@ -56,7 +56,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         with:
           tag_name: v3.0.5-offline-apk
-          name: Quran Explorer Offline APK v3.0.5 (Dual Support: Offline + Auto-Sync)
+          name: "Quran Explorer Offline APK v3.0.5 (Dual Support: Offline + Auto-Sync)"
           body: |
             ## 📱 কুরআন অন্বেষা — ডুয়েল-সাপোর্টেড অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.0.5)
             
