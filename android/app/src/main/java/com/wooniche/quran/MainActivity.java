@@ -180,7 +180,7 @@ public class MainActivity extends AppCompatActivity {
                 java.net.HttpURLConnection conn = (java.net.HttpURLConnection) onlineUrl.openConnection();
                 conn.setConnectTimeout(5000);
                 conn.setReadTimeout(10000);
-                conn.setRequestProperty("User-Agent", "QuranExplorerApp/3.0.5");
+                conn.setRequestProperty("User-Agent", "QuranExplorerApp/3.0.6");
                 int respCode = conn.getResponseCode();
                 if (respCode >= 200 && respCode < 300) {
                     is = conn.getInputStream();
