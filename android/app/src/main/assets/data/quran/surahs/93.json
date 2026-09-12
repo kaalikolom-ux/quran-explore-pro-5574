@@ -1,0 +1,841 @@
+{
+  "surah": 93,
+  "ayahs": [
+    {
+      "surah": 93,
+      "ayah": 1,
+      "transliteration": "wal-ḍuḥā",
+      "translation_bn": "সকালের উজ্জ্বল আলোর শপথ,",
+      "words": [
+        {
+          "id": 70,
+          "position": 1,
+          "text_uthmani": "وَٱلضُّحَىٰ",
+          "transliteration": "wal-ḍuḥā",
+          "translation_bn": "শপথ প্রথম প্রহরের",
+          "root": "ضحو",
+          "lemma": "ضُحًى",
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "By the morning brightness,"
+        },
+        {
+          "id": 71,
+          "position": 2,
+          "text_uthmani": "١",
+          "transliteration": "",
+          "translation_bn": "(১)",
+          "root": "—",
+          "lemma": "١",
+          "grammar_bn": "মার্কার",
+          "translation_en": "(1)"
+        }
+      ],
+      "translation_en": "By the morning brightness",
+      "conventional_en": "By the morning brightness",
+      "meta_bn": "হাই-ফ্রিকোয়েন্সি সিগন্যাল ফেজ",
+      "meta_en": "High-Frequency Signal Phase",
+      "modern_translation_bn": "সাক্ষ্য দিচ্ছে আলোকোজ্জ্বল পূর্বাহ্ণ ও মধ্যাহ্নের প্রদীপ্ত সূর্যালোক (ওয়াদ-দুহা- - waḍ-ḍuḥā),",
+      "modern_translation_en": "By the morning brightness as solar illumination ascends (waḍ-ḍuḥā),",
+      "lexicon_modern_notes": "Root ض-ح-و (ḍ-ḥ-w): ascending morning light, radiant clarity.",
+      "conventional_bn": "সকালের উজ্জ্বল আলোর শপথ,",
+      "core_meaning_bn": "",
+      "core_meaning_en": "",
+      "metadata": {
+        "core_meaning_bn": "",
+        "core_meaning_en": "",
+        "consistency_4_82": true,
+        "theme": "High-Frequency Signal Phase",
+        "lexicon_modern_notes": "Root ض-ح-و (ḍ-ḥ-w): ascending morning light, radiant clarity."
+      }
+    },
+    {
+      "surah": 93,
+      "ayah": 2,
+      "transliteration": "wa-al-layli idhā sajā",
+      "translation_bn": "রাতের শপথ যখন তা হয় শান্ত-নিঝুম,",
+      "words": [
+        {
+          "id": 1191,
+          "position": 1,
+          "text_uthmani": "وَٱلَّيْلِ",
+          "transliteration": "wa-al-layli",
+          "translation_bn": "শপথ রাতের",
+          "root": "ليل",
+          "lemma": "لَيْل",
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and by the night"
+        },
+        {
+          "id": 1192,
+          "position": 2,
+          "text_uthmani": "إِذَا",
+          "transliteration": "idhā",
+          "translation_bn": "যখন",
+          "root": "—",
+          "lemma": "إِذَا\r",
+          "grammar_bn": "কালবাচক (Time)",
+          "translation_en": "when"
+        },
+        {
+          "id": 1193,
+          "position": 3,
+          "text_uthmani": "سَجَىٰ",
+          "transliteration": "sajā",
+          "translation_bn": "নিঝুম হয়",
+          "root": "سجو",
+          "lemma": "سَجَىٰ",
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "it covers with darkness [grows still],"
+        },
+        {
+          "id": 1194,
+          "position": 4,
+          "text_uthmani": "٢",
+          "transliteration": "",
+          "translation_bn": "(২)",
+          "root": "—",
+          "lemma": "٢",
+          "grammar_bn": "মার্কার",
+          "translation_en": "(2)"
+        }
+      ],
+      "translation_en": "And [by] the night when it covers with darkness,",
+      "conventional_en": "And [by] the night when it covers with darkness,",
+      "meta_bn": "লো-নয়েজ বাফারিং উইন্ডো",
+      "meta_en": "Low-Noise Buffering Window",
+      "modern_translation_bn": "এবং সাক্ষ্য নিঝুম রজনী, যখন তা গভীর শান্ত ও নিস্তব্ধতায় স্থির হয়ে যায় (ওয়াল-লাইলি ইযা- সাজা- - wal-layli idhā sajā),",
+      "modern_translation_en": "And by the night when it settles into profound tranquility and calm stillness (wal-layli idhā sajā),",
+      "lexicon_modern_notes": "Root س-ج-و (s-j-w): quietness, serene homeostatic stillness of the nocturnal biosphere.",
+      "conventional_bn": "রাতের শপথ যখন তা হয় শান্ত-নিঝুম,",
+      "core_meaning_bn": "",
+      "core_meaning_en": "",
+      "metadata": {
+        "core_meaning_bn": "",
+        "core_meaning_en": "",
+        "consistency_4_82": true,
+        "theme": "Low-Noise Buffering Window",
+        "lexicon_modern_notes": "Root س-ج-و (s-j-w): quietness, serene homeostatic stillness of the nocturnal biosphere."
+      }
+    },
+    {
+      "surah": 93,
+      "ayah": 3,
+      "transliteration": "mā waddaʿaka rabbuka wamā qalā",
+      "translation_bn": "তোমার প্রতিপালক তোমাকে কক্ষনো পরিত্যাগ করেননি, আর তিনি অসন্তুষ্টও নন।",
+      "words": [
+        {
+          "id": 2251,
+          "position": 1,
+          "text_uthmani": "مَا",
+          "transliteration": "mā",
+          "translation_bn": "না",
+          "root": "—",
+          "lemma": "مَا\r",
+          "grammar_bn": "না-বোধক (Negative)",
+          "translation_en": "Not"
+        },
+        {
+          "id": 2252,
+          "position": 2,
+          "text_uthmani": "وَدَّعَكَ",
+          "transliteration": "waddaʿaka",
+          "translation_bn": "তোমাকে ত্যাগ করেছেন",
+          "root": "ودع",
+          "lemma": "وَدَّعَ",
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "has forsaken you"
+        },
+        {
+          "id": 2253,
+          "position": 3,
+          "text_uthmani": "رَبُّكَ",
+          "transliteration": "rabbuka",
+          "translation_bn": "তোমার রব",
+          "root": "ربب",
+          "lemma": "رَبّ",
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord,"
+        },
+        {
+          "id": 2254,
+          "position": 4,
+          "text_uthmani": "وَمَا",
+          "transliteration": "wamā",
+          "translation_bn": "আর না",
+          "root": "—",
+          "lemma": "مَا\r",
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "nor"
+        },
+        {
+          "id": 2255,
+          "position": 5,
+          "text_uthmani": "قَلَىٰ",
+          "transliteration": "qalā",
+          "translation_bn": "অসন্তুষ্ট হয়েছেন",
+          "root": "قلي",
+          "lemma": "قَلَىٰ",
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "is He displeased."
+        },
+        {
+          "id": 2256,
+          "position": 6,
+          "text_uthmani": "٣",
+          "transliteration": "",
+          "translation_bn": "(৩)",
+          "root": "—",
+          "lemma": "٣",
+          "grammar_bn": "মার্কার",
+          "translation_en": "(3)"
+        }
+      ],
+      "translation_en": "Your Lord has not taken leave of you, [O Muhammad], nor has He detested [you].",
+      "conventional_en": "Your Lord has not taken leave of you, [O Muhammad], nor has He detested [you].",
+      "meta_bn": "জিরো-সার্ভার ড্রপ ও বাফারিং সাইলেন্স",
+      "meta_en": "Zero-Server Drop & Buffering Silence",
+      "modern_translation_bn": "তোমার প্রতিপালক তোমাকে কখনোই পরিত্যাগ করেননি এবং তিনি তোমার প্রতি অসন্তুষ্টও হননি (মা- ওয়াদ্দা‘আকা রাব্বুকা ওয়া-মা- কালা- - mā wadda‘aka rabbuka wa-mā qalā),",
+      "modern_translation_en": "Your Sustaining Lord has neither forsaken you nor is He displeased (mā wadda‘aka rabbuka wa-mā qalā),",
+      "lexicon_modern_notes": "Root و-د-ع (w-d-'): abandonment; ق-ل-ي (q-l-y): aversion; complete affirmation of uninterrupted divine care.",
+      "conventional_bn": "তোমার প্রতিপালক তোমাকে কক্ষনো পরিত্যাগ করেননি, আর তিনি অসন্তুষ্টও নন।",
+      "core_meaning_bn": "",
+      "core_meaning_en": "",
+      "metadata": {
+        "core_meaning_bn": "",
+        "core_meaning_en": "",
+        "consistency_4_82": true,
+        "theme": "Zero-Server Drop & Buffering Silence",
+        "lexicon_modern_notes": "Root و-د-ع (w-d-'): abandonment; ق-ل-ي (q-l-y): aversion; complete affirmation of uninterrupted divine care."
+      }
+    },
+    {
+      "surah": 93,
+      "ayah": 4,
+      "transliteration": "walalākhiratu khayrun laka mina l-ūlā",
+      "translation_bn": "অবশ্যই পরবর্তী সময় পূর্ববর্তী সময়ের চেয়ে তোমার জন্য হবে অধিক উৎকৃষ্ট।",
+      "words": [
+        {
+          "id": 3555,
+          "position": 1,
+          "text_uthmani": "وَلَلْـَٔاخِرَةُ",
+          "transliteration": "walalākhiratu",
+          "translation_bn": "এবং পরবর্তী (পরকাল) নিশ্চয়ই",
+          "root": "اخر",
+          "lemma": "ا^خِر",
+          "grammar_bn": "শব্দ",
+          "translation_en": "And surely the Hereafter"
+        },
+        {
+          "id": 3556,
+          "position": 2,
+          "text_uthmani": "خَيْرٌۭ",
+          "transliteration": "khayrun",
+          "translation_bn": "উত্তম",
+          "root": "خير",
+          "lemma": "خَيْر",
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "is better"
+        },
+        {
+          "id": 3557,
+          "position": 3,
+          "text_uthmani": "لَّكَ",
+          "transliteration": "laka",
+          "translation_bn": "তোমার জন্য",
+          "root": "—",
+          "lemma": "لَّكَ",
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "for you"
+        },
+        {
+          "id": 3558,
+          "position": 4,
+          "text_uthmani": "مِنَ",
+          "transliteration": "mina",
+          "translation_bn": "অপেক্ষা (সময়)",
+          "root": "—",
+          "lemma": "مِن\r",
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "than"
+        },
+        {
+          "id": 3559,
+          "position": 5,
+          "text_uthmani": "ٱلْأُولَىٰ",
+          "transliteration": "l-ūlā",
+          "translation_bn": "পূর্ববর্তী (ইহকাল)",
+          "root": "اول",
+          "lemma": "أَوَّل",
+          "grammar_bn": "শব্দ",
+          "translation_en": "the first [life]."
+        },
+        {
+          "id": 3560,
+          "position": 6,
+          "text_uthmani": "٤",
+          "transliteration": "",
+          "translation_bn": "(৪)",
+          "root": "—",
+          "lemma": "٤",
+          "grammar_bn": "মার্কার",
+          "translation_en": "(4)"
+        }
+      ],
+      "translation_en": "And the Hereafter is better for you than the first [life].",
+      "conventional_en": "And the Hereafter is better for you than the first [life].",
+      "meta_bn": "ডাইনামিক আপগ্রেডেশন অ্যালগরিদম",
+      "meta_en": "Dynamic System Upgrade Algorithm",
+      "modern_translation_bn": "এবং নিশ্চয়ই তোমার ভবিষ্যৎ ও পরকালীন জীবন তোমার বর্তমান প্রাথমিক অবস্থার তুলনায় অনেক বেশি উৎকৃষ্ট ও মহিমান্বিত (ওয়া-লাল-আ-খিরাতু খাইরুল লাকা মিনাল-ঊলা- - wa-lal-ākhiratu khayrul laka mina l-ūlā)।",
+      "modern_translation_en": "And indeed, what is to come in the ultimate future and Hereafter is far superior for you than the initial beginning (wa-lal-ākhiratu khayrul laka mina l-ūlā).",
+      "lexicon_modern_notes": "Root أ-خ-ر ('-kh-r): ultimate culmination; continuous upward evolutionary trajectory of divine guidance.",
+      "conventional_bn": "অবশ্যই পরবর্তী সময় পূর্ববর্তী সময়ের চেয়ে তোমার জন্য হবে অধিক উৎকৃষ্ট।",
+      "core_meaning_bn": "",
+      "core_meaning_en": "",
+      "metadata": {
+        "core_meaning_bn": "",
+        "core_meaning_en": "",
+        "consistency_4_82": true,
+        "theme": "Dynamic System Upgrade Algorithm",
+        "lexicon_modern_notes": "Root أ-خ-ر ('-kh-r): ultimate culmination; continuous upward evolutionary trajectory of divine guidance."
+      }
+    },
+    {
+      "surah": 93,
+      "ayah": 5,
+      "transliteration": "walasawfa yuʿ'ṭīka rabbuka fatarḍā",
+      "translation_bn": "শীঘ্রই তোমার প্রতিপালক তোমাকে (এত নি‘মাত) দিবেন যার ফলে তুমি সন্তুষ্ট হয়ে যাবে।",
+      "words": [
+        {
+          "id": 4814,
+          "position": 1,
+          "text_uthmani": "وَلَسَوْفَ",
+          "transliteration": "walasawfa",
+          "translation_bn": "এবং শীঘ্রই অবশ্য",
+          "root": "—",
+          "lemma": "سَوْف\r",
+          "grammar_bn": "শব্দ",
+          "translation_en": "And surely will"
+        },
+        {
+          "id": 4815,
+          "position": 2,
+          "text_uthmani": "يُعْطِيكَ",
+          "transliteration": "yuʿ'ṭīka",
+          "translation_bn": "তোমাকে দান করবেন",
+          "root": "عطو",
+          "lemma": "أَعْطَىٰ",
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "give you"
+        },
+        {
+          "id": 4816,
+          "position": 3,
+          "text_uthmani": "رَبُّكَ",
+          "transliteration": "rabbuka",
+          "translation_bn": "তোমার রব",
+          "root": "ربب",
+          "lemma": "رَبّ",
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "your Lord,"
+        },
+        {
+          "id": 4817,
+          "position": 4,
+          "text_uthmani": "فَتَرْضَىٰٓ",
+          "transliteration": "fatarḍā",
+          "translation_bn": "ফলে তুমি খুশী হবে",
+          "root": "رضو",
+          "lemma": "رَّضِىَ",
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and you will be satisfied."
+        },
+        {
+          "id": 4818,
+          "position": 5,
+          "text_uthmani": "٥",
+          "transliteration": "",
+          "translation_bn": "(৫)",
+          "root": "—",
+          "lemma": "٥",
+          "grammar_bn": "মার্কার",
+          "translation_en": "(5)"
+        }
+      ],
+      "translation_en": "And your Lord is going to give you, and you will be satisfied.",
+      "conventional_en": "And your Lord is going to give you, and you will be satisfied.",
+      "meta_bn": "এক্সপোনেনশিয়াল এনার্জি স্যাটিসফ্যাকশন",
+      "meta_en": "Exponential Energy Satisfaction",
+      "modern_translation_bn": "এবং অচিরেই তোমার প্রতিপালক তোমাকে এত অধিক অনুগ্রহ দান করবেন যে তুমি পরম পরিতৃপ্তিতে সন্তুষ্ট হয়ে যাবে (ওয়া-লাসাওফা ইউ‘তীকা রাব্বুকা ফাতারদা- - wa-la-sawfa yu‘ṭīka rabbuka fa-tarḍā)।",
+      "modern_translation_en": "And your Sustaining Lord shall surely bestow upon you in abundance until you are thoroughly satisfied (wa-la-sawfa yu‘ṭīka rabbuka fa-tarḍā).",
+      "lexicon_modern_notes": "Root ع-ط-و ('-ṭ-w): continuous generous endowment; ر-ض-و (r-ḍ-w): complete existential fulfillment.",
+      "conventional_bn": "শীঘ্রই তোমার প্রতিপালক তোমাকে (এত নি‘মাত) দিবেন যার ফলে তুমি সন্তুষ্ট হয়ে যাবে।",
+      "core_meaning_bn": "",
+      "core_meaning_en": "",
+      "metadata": {
+        "core_meaning_bn": "",
+        "core_meaning_en": "",
+        "consistency_4_82": true,
+        "theme": "Exponential Energy Satisfaction",
+        "lexicon_modern_notes": "Root ع-ط-و ('-ṭ-w): continuous generous endowment; ر-ض-و (r-ḍ-w): complete existential fulfillment."
+      }
+    },
+    {
+      "surah": 93,
+      "ayah": 6,
+      "transliteration": "alam yajid'ka yatīman faāwā",
+      "translation_bn": "তিনি কি তোমাকে ইয়াতীম অবস্থায় পান নাই? অতঃপর তিনি আশ্রয় দিয়েছেন।",
+      "words": [
+        {
+          "id": 5889,
+          "position": 1,
+          "text_uthmani": "أَلَمْ",
+          "transliteration": "alam",
+          "translation_bn": "পান নি কি",
+          "root": "—",
+          "lemma": "لَم\r",
+          "grammar_bn": "প্রশ্নবোধক (Interrogative)",
+          "translation_en": "Did He not"
+        },
+        {
+          "id": 5890,
+          "position": 2,
+          "text_uthmani": "يَجِدْكَ",
+          "transliteration": "yajid'ka",
+          "translation_bn": "তিনি তোমাকে",
+          "root": "وجد",
+          "lemma": "وَجَدَ",
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "find you"
+        },
+        {
+          "id": 5891,
+          "position": 3,
+          "text_uthmani": "يَتِيمًۭا",
+          "transliteration": "yatīman",
+          "translation_bn": "ইয়াতীমরূপে",
+          "root": "يتم",
+          "lemma": "يَتِيم",
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "an orphan"
+        },
+        {
+          "id": 5892,
+          "position": 4,
+          "text_uthmani": "فَـَٔاوَىٰ",
+          "transliteration": "faāwā",
+          "translation_bn": "অতঃপর আশ্রয় দিয়েছেন",
+          "root": "اوي",
+          "lemma": "ءَاوَىٰ^",
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and give [you] refuge?"
+        },
+        {
+          "id": 5893,
+          "position": 5,
+          "text_uthmani": "٦",
+          "transliteration": "",
+          "translation_bn": "(৬)",
+          "root": "—",
+          "lemma": "٦",
+          "grammar_bn": "মার্কার",
+          "translation_en": "(6)"
+        }
+      ],
+      "translation_en": "Did He not find you an orphan and give [you] refuge?",
+      "conventional_en": "Did He not find you an orphan and give [you] refuge?",
+      "meta_bn": "আইসোলেটেড নোড রিকভারি প্রটোকল",
+      "meta_en": "Isolated Node Recovery Protocol",
+      "modern_translation_bn": "তিনি কি তোমাকে পিতৃহীন নিঃসঙ্গ এতিম হিসেবে পাননি, অতঃপর তিনি তোমাকে পরম নিরাপদ আশ্রয় দান করেছিলেন (আলাম ইয়াজিদকা ইয়াতীমান ফা-আ-ওয়া- - alam yajidka yatīman fa-āwā)?",
+      "modern_translation_en": "Did He not find you an orphan and provide you with loving, secure refuge and sustenance (alam yajidka yatīman fa-āwā)?",
+      "lexicon_modern_notes": "Root أ-و-ي ('-w-y): providing protective shelter and biological refuge.",
+      "conventional_bn": "তিনি কি তোমাকে ইয়াতীম অবস্থায় পান নাই? অতঃপর তিনি আশ্রয় দিয়েছেন।",
+      "core_meaning_bn": "",
+      "core_meaning_en": "",
+      "metadata": {
+        "core_meaning_bn": "",
+        "core_meaning_en": "",
+        "consistency_4_82": true,
+        "theme": "Isolated Node Recovery Protocol",
+        "lexicon_modern_notes": "Root أ-و-ي ('-w-y): providing protective shelter and biological refuge."
+      }
+    },
+    {
+      "surah": 93,
+      "ayah": 7,
+      "transliteration": "wawajadaka ḍāllan fahadā",
+      "translation_bn": "তিনি তোমাকে পেয়েছিলেন পথের দিশা-হীন, অতঃপর দেখালেন সঠিক পথ।",
+      "words": [
+        {
+          "id": 7732,
+          "position": 1,
+          "text_uthmani": "وَوَجَدَكَ",
+          "transliteration": "wawajadaka",
+          "translation_bn": "এবং  তিনি তোমাকে পেয়েছিলেন",
+          "root": "وجد",
+          "lemma": "وَجَدَ",
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And He found you"
+        },
+        {
+          "id": 7733,
+          "position": 2,
+          "text_uthmani": "ضَآلًّۭا",
+          "transliteration": "ḍāllan",
+          "translation_bn": "পথ অনবহিত (রূপে)",
+          "root": "ضلل",
+          "lemma": "ضَا^لّ",
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "lost [unaware of the Way]"
+        },
+        {
+          "id": 7734,
+          "position": 3,
+          "text_uthmani": "فَهَدَىٰ",
+          "transliteration": "fahadā",
+          "translation_bn": "অতঃপর তিনি পথের দিশা দেন",
+          "root": "هدي",
+          "lemma": "هَدَى",
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and guided [you]."
+        },
+        {
+          "id": 7735,
+          "position": 4,
+          "text_uthmani": "٧",
+          "transliteration": "",
+          "translation_bn": "(৭)",
+          "root": "—",
+          "lemma": "٧",
+          "grammar_bn": "মার্কার",
+          "translation_en": "(7)"
+        }
+      ],
+      "translation_en": "And He found you lost and guided [you],",
+      "conventional_en": "And He found you lost and guided [you],",
+      "meta_bn": "ডাটাবেজ রি-অ্যালাইনমেন্ট প্রটোকল",
+      "meta_en": "Database Re-Alignment Protocol",
+      "modern_translation_bn": "এবং তিনি তোমাকে সত্যের অন্বেষণে ব্যাকুল ও দিকনির্দেশনাহীন পেয়েছিলেন, অতঃপর তিনি তোমাকে নির্ভুল সত্যপথের সন্ধান দান করেছিলেন (ওয়া-ওয়াজাদাকা দা-ল্লান ফাহাদা- - wa-wajadaka ḍāllan fa-hadā),",
+      "modern_translation_en": "And He found you earnestly seeking direction, and guided you unto absolute truth (wa-wajadaka ḍāllan fa-hadā),",
+      "lexicon_modern_notes": "Root ض-ل-ل (ḍ-l-l): wandering in earnest search of ultimate truth prior to revelation; ه-د-ي (h-d-y): divine guidance.",
+      "conventional_bn": "তিনি তোমাকে পেয়েছিলেন পথের দিশা-হীন, অতঃপর দেখালেন সঠিক পথ।",
+      "core_meaning_bn": "",
+      "core_meaning_en": "",
+      "metadata": {
+        "core_meaning_bn": "",
+        "core_meaning_en": "",
+        "consistency_4_82": true,
+        "theme": "Database Re-Alignment Protocol",
+        "lexicon_modern_notes": "Root ض-ل-ل (ḍ-l-l): wandering in earnest search of ultimate truth prior to revelation; ه-د-ي (h-d-y): divine guidance."
+      }
+    },
+    {
+      "surah": 93,
+      "ayah": 8,
+      "transliteration": "wawajadaka ʿāilan fa-aghnā",
+      "translation_bn": "তিনি তোমাকে পেলেন নিঃস্ব, অতঃপর করলেন অভাবমুক্ত।",
+      "words": [
+        {
+          "id": 8971,
+          "position": 1,
+          "text_uthmani": "وَوَجَدَكَ",
+          "transliteration": "wawajadaka",
+          "translation_bn": "এবং তোমাকে পেয়েছিলেন",
+          "root": "وجد",
+          "lemma": "وَجَدَ",
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And He found you"
+        },
+        {
+          "id": 8972,
+          "position": 2,
+          "text_uthmani": "عَآئِلًۭا",
+          "transliteration": "ʿāilan",
+          "translation_bn": "অভাবী",
+          "root": "عيل",
+          "lemma": "عَا^ئِل",
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "in need"
+        },
+        {
+          "id": 8973,
+          "position": 3,
+          "text_uthmani": "فَأَغْنَىٰ",
+          "transliteration": "fa-aghnā",
+          "translation_bn": "অতঃপর অভাবমুক্ত করলেন",
+          "root": "غني",
+          "lemma": "أَغْنَىٰ",
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "and made [you] self-sufficient."
+        },
+        {
+          "id": 8974,
+          "position": 4,
+          "text_uthmani": "٨",
+          "transliteration": "",
+          "translation_bn": "(৮)",
+          "root": "—",
+          "lemma": "٨",
+          "grammar_bn": "মার্কার",
+          "translation_en": "(8)"
+        }
+      ],
+      "translation_en": "And He found you poor and made [you] self-sufficient.",
+      "conventional_en": "And He found you poor and made [you] self-sufficient.",
+      "meta_bn": "মেটেরিয়াল এনার্জি ইনফ্লাক্স",
+      "meta_en": "Material Energy Influx & Independence",
+      "modern_translation_bn": "এবং তিনি তোমাকে নিঃস্ব ও অভাবগ্রস্ত পেয়েছিলেন, অতঃপর তিনি তোমাকে স্বাবলম্বী ও অমুখাপেক্ষী করে দিয়েছেন (ওয়া-ওয়াজাদাকা ‘আ-ইলাং ফা-আগনা- - wa-wajadaka ‘ā’ilan fa-aghnā)।",
+      "modern_translation_en": "And He found you economically constrained, and enriched you with abundance and independence (wa-wajadaka ‘ā’ilan fa-aghnā).",
+      "lexicon_modern_notes": "Root ع-ي-ل ('-y-l): material poverty; غ-ن-ي (gh-n-y): sufficiency, wealth of heart and resources.",
+      "conventional_bn": "তিনি তোমাকে পেলেন নিঃস্ব, অতঃপর করলেন অভাবমুক্ত।",
+      "core_meaning_bn": "",
+      "core_meaning_en": "",
+      "metadata": {
+        "core_meaning_bn": "",
+        "core_meaning_en": "",
+        "consistency_4_82": true,
+        "theme": "Material Energy Influx & Independence",
+        "lexicon_modern_notes": "Root ع-ي-ل ('-y-l): material poverty; غ-ن-ي (gh-n-y): sufficiency, wealth of heart and resources."
+      }
+    },
+    {
+      "surah": 93,
+      "ayah": 9,
+      "transliteration": "fa-ammā l-yatīma falā taqhar",
+      "translation_bn": "কাজেই তুমি ইয়াতীমের প্রতি কঠোরতা করবে না।",
+      "words": [
+        {
+          "id": 10182,
+          "position": 1,
+          "text_uthmani": "فَأَمَّا",
+          "transliteration": "fa-ammā",
+          "translation_bn": "সুতরাং ক্ষেত্রে",
+          "root": "—",
+          "lemma": "أَمَّا\r",
+          "grammar_bn": "শব্দ",
+          "translation_en": "So as for"
+        },
+        {
+          "id": 10183,
+          "position": 2,
+          "text_uthmani": "ٱلْيَتِيمَ",
+          "transliteration": "l-yatīma",
+          "translation_bn": "ইয়াতীমের",
+          "root": "يتم",
+          "lemma": "يَتِيم",
+          "grammar_bn": "শব্দ",
+          "translation_en": "the orphan,"
+        },
+        {
+          "id": 10184,
+          "position": 3,
+          "text_uthmani": "فَلَا",
+          "transliteration": "falā",
+          "translation_bn": "তাই না",
+          "root": "—",
+          "lemma": "لَا\r",
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "do not"
+        },
+        {
+          "id": 10185,
+          "position": 4,
+          "text_uthmani": "تَقْهَرْ",
+          "transliteration": "taqhar",
+          "translation_bn": "কঠোর হয়ো",
+          "root": "قهر",
+          "lemma": "تَقْهَرْ",
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "oppress [him]."
+        },
+        {
+          "id": 10186,
+          "position": 5,
+          "text_uthmani": "٩",
+          "transliteration": "",
+          "translation_bn": "(৯)",
+          "root": "—",
+          "lemma": "٩",
+          "grammar_bn": "মার্কার",
+          "translation_en": "(9)"
+        }
+      ],
+      "translation_en": "So as for the orphan, do not oppress [him].",
+      "conventional_en": "So as for the orphan, do not oppress [him].",
+      "meta_bn": "এতিম নোড সুরক্ষা প্রটোকল",
+      "meta_en": "Orphan Node Protection Protocol",
+      "modern_translation_bn": "অতএব পিতা-মাতাহীন নিঃস্ব এতিমের প্রতি তুমি কখনোই কঠোরতা বা অন্যায় আধিপত্য প্রদর্শন করবে না (ফা-আম্মাল ইয়াতীমা ফালা- তাকহার - fa-ammā l-yatīma fa-lā taqhar),",
+      "modern_translation_en": "Therefore, as for the vulnerable orphan, do not oppress, subjugate, or treat with harshness (fa-ammā l-yatīma fa-lā taqhar),",
+      "lexicon_modern_notes": "Root ق-ه-ر (q-h-r): coercive domination, exploitation of the weak.",
+      "conventional_bn": "কাজেই তুমি ইয়াতীমের প্রতি কঠোরতা করবে না।",
+      "core_meaning_bn": "",
+      "core_meaning_en": "",
+      "metadata": {
+        "core_meaning_bn": "",
+        "core_meaning_en": "",
+        "consistency_4_82": true,
+        "theme": "Orphan Node Protection Protocol",
+        "lexicon_modern_notes": "Root ق-ه-ر (q-h-r): coercive domination, exploitation of the weak."
+      }
+    },
+    {
+      "surah": 93,
+      "ayah": 10,
+      "transliteration": "wa-ammā l-sāila falā tanhar",
+      "translation_bn": "এবং ভিক্ষুককে ধমক দিবে না।",
+      "words": [
+        {
+          "id": 11376,
+          "position": 1,
+          "text_uthmani": "وَأَمَّا",
+          "transliteration": "wa-ammā",
+          "translation_bn": "আর ক্ষেত্রে",
+          "root": "—",
+          "lemma": "أَمَّا\r",
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And as for"
+        },
+        {
+          "id": 11377,
+          "position": 2,
+          "text_uthmani": "ٱلسَّآئِلَ",
+          "transliteration": "l-sāila",
+          "translation_bn": "প্রার্থীর",
+          "root": "سال",
+          "lemma": "سَا^ئِل",
+          "grammar_bn": "শব্দ",
+          "translation_en": "the petitioner [asker],"
+        },
+        {
+          "id": 11378,
+          "position": 3,
+          "text_uthmani": "فَلَا",
+          "transliteration": "falā",
+          "translation_bn": "তাই না",
+          "root": "—",
+          "lemma": "لَا\r",
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "do not"
+        },
+        {
+          "id": 11379,
+          "position": 4,
+          "text_uthmani": "تَنْهَرْ",
+          "transliteration": "tanhar",
+          "translation_bn": "তিরস্কার করো",
+          "root": "نهر",
+          "lemma": "تَنْهَرْ",
+          "grammar_bn": "ক্রিয়া (Verb)",
+          "translation_en": "repel [him]."
+        },
+        {
+          "id": 11380,
+          "position": 5,
+          "text_uthmani": "١٠",
+          "transliteration": "",
+          "translation_bn": "(১০)",
+          "root": "—",
+          "lemma": "١٠",
+          "grammar_bn": "মার্কার",
+          "translation_en": "(10)"
+        }
+      ],
+      "translation_en": "And as for the petitioner, do not repel [him].",
+      "conventional_en": "And as for the petitioner, do not repel [him].",
+      "meta_bn": "কুয়েরি নোড রেসপন্স প্রটোকল",
+      "meta_en": "Query Node Response Protocol",
+      "modern_translation_bn": "এবং সাহায্যপ্রার্থী জ্ঞানপিপাসু ও যাচনাকারীকে কখনোই ধমক দিয়ে ফিরিয়ে দেবে না (ওয়া-আম্মাস সা-ইলা ফালা- তানহার - wa-ammā s-sā’ila fa-lā tanhar),",
+      "modern_translation_en": "And as for the petitioner seeking assistance or truth, do not chide, rebuff, or dismiss harshly (wa-ammā s-sā’ila fa-lā tanhar),",
+      "lexicon_modern_notes": "Root ن-ه-ر (n-h-r): harsh verbal repulse; universal duty to honor legitimate seekers.",
+      "conventional_bn": "এবং ভিক্ষুককে ধমক দিবে না।",
+      "core_meaning_bn": "",
+      "core_meaning_en": "",
+      "metadata": {
+        "core_meaning_bn": "",
+        "core_meaning_en": "",
+        "consistency_4_82": true,
+        "theme": "Query Node Response Protocol",
+        "lexicon_modern_notes": "Root ن-ه-ر (n-h-r): harsh verbal repulse; universal duty to honor legitimate seekers."
+      }
+    },
+    {
+      "surah": 93,
+      "ayah": 11,
+      "transliteration": "wa-ammā biniʿ'mati rabbika faḥaddith",
+      "translation_bn": "আর তুমি তোমার রব-এর নি‘মাতকে (তোমার কথা, কাজকর্ম ও আচরণের মাধ্যমে) প্রকাশ করতে থাক।",
+      "words": [
+        {
+          "id": 12598,
+          "position": 1,
+          "text_uthmani": "وَأَمَّا",
+          "transliteration": "wa-ammā",
+          "translation_bn": "আর প্রসঙ্গ",
+          "root": "—",
+          "lemma": "أَمَّا\r",
+          "grammar_bn": "সংযোজক অব্যয় (Conjunction)",
+          "translation_en": "And as for"
+        },
+        {
+          "id": 12599,
+          "position": 2,
+          "text_uthmani": "بِنِعْمَةِ",
+          "transliteration": "biniʿ'mati",
+          "translation_bn": "অনুগ্রহের",
+          "root": "نعم",
+          "lemma": "نِعْمَة",
+          "grammar_bn": "অব্যয় (Preposition)",
+          "translation_en": "the favor"
+        },
+        {
+          "id": 12600,
+          "position": 3,
+          "text_uthmani": "رَبِّكَ",
+          "transliteration": "rabbika",
+          "translation_bn": "তোমার রবের",
+          "root": "ربب",
+          "lemma": "رَبّ",
+          "grammar_bn": "বিশেষ্য (Noun)",
+          "translation_en": "of your Lord,"
+        },
+        {
+          "id": 12601,
+          "position": 4,
+          "text_uthmani": "فَحَدِّثْ",
+          "transliteration": "faḥaddith",
+          "translation_bn": "অতঃপর বর্ণনা করো",
+          "root": "حدث",
+          "lemma": "تُحَدِّثُ",
+          "grammar_bn": "শব্দ",
+          "translation_en": "proclaim [report]."
+        },
+        {
+          "id": 12602,
+          "position": 5,
+          "text_uthmani": "١١",
+          "transliteration": "",
+          "translation_bn": "(১১)",
+          "root": "—",
+          "lemma": "١١",
+          "grammar_bn": "মার্কার",
+          "translation_en": "(11)"
+        }
+      ],
+      "translation_en": "But as for the favor of your Lord, report [it].",
+      "conventional_en": "But as for the favor of your Lord, report [it].",
+      "meta_bn": "সোর্স সিগন্যাল ব্রডকাস্টিং কোড",
+      "meta_en": "Source Signal Broadcasting Code",
+      "modern_translation_bn": "এবং তোমার প্রতিপালকের দেওয়া অপার অনুগ্রহ ও নি’আমতের কথা কৃতজ্ঞতার সাথে প্রকাশ ও প্রচার করতে থাক (ওয়া-আম্মা- বিনি‘মাতি রাব্বিকা ফাহাদ্দিছ - wa-ammā bi-ni‘mati rabbika fa-ḥaddith)।",
+      "modern_translation_en": "And as for the grace and bounties of your Sustaining Lord, proclaim, share, and manifest them with active gratitude (wa-ammā bi-ni‘mati rabbika fa-ḥaddith).",
+      "lexicon_modern_notes": "Root ح-د-ث (ḥ-d-th): openly sharing and transmitting divine benevolence.",
+      "conventional_bn": "আর তুমি তোমার রব-এর নি‘মাতকে (তোমার কথা, কাজকর্ম ও আচরণের মাধ্যমে) প্রকাশ করতে থাক।",
+      "core_meaning_bn": "",
+      "core_meaning_en": "",
+      "metadata": {
+        "core_meaning_bn": "",
+        "core_meaning_en": "",
+        "consistency_4_82": true,
+        "theme": "Source Signal Broadcasting Code",
+        "lexicon_modern_notes": "Root ح-د-ث (ḥ-d-th): openly sharing and transmitting divine benevolence."
+      }
+    }
+  ]
+}
