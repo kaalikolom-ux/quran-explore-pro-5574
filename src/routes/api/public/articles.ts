@@ -1,0 +1,171 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
+import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+import { supabase } from "@/integrations/supabase/client";
+
+const CORS_HEADERS: Record<string, string> = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Requested-With",
+};
+
+export const Route = createFileRoute("/api/public/articles")({
+  server: {
+    handlers: {
+      OPTIONS: async () => {
+        return new Response(null, {
+          status: 204,
+          headers: CORS_HEADERS,
+        });
+      },
+
+      GET: async ({ request }) => {
+        try {
+          const url = new URL(request.url);
+          const slugParam = url.searchParams.get("slug");
+          const fullParam = url.searchParams.get("full");
+
+          // 1. Single article requested by slug or id
+          if (slugParam) {
+            let cleanSlug = slugParam;
+            try {
+              cleanSlug = decodeURIComponent(slugParam);
+            } catch {}
+
+            // A. Check in STATIC_ARTICLES
+            const staticMatch = STATIC_ARTICLES.find(
+              (a) =>
+                a.slug === slugParam ||
+                a.slug === cleanSlug ||
+                a.id === slugParam ||
+                a.id === cleanSlug
+            );
+
+            // B. Also check Supabase DB
+            let dbMatch: any = null;
+            try {
+              let query = supabase
+                .from("articles")
+                .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
+                .eq("slug", slugParam)
+                .maybeSingle();
+
+              const { data } = await query;
+              if (data) {
+                dbMatch = data;
+              } else if (cleanSlug !== slugParam) {
+                const { data: dataClean } = await supabase
+                  .from("articles")
+                  .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
+                  .eq("slug", cleanSlug)
+                  .maybeSingle();
+                if (dataClean) dbMatch = dataClean;
+              }
+
+              if (!dbMatch) {
+                const { data: dataId } = await supabase
+                  .from("articles")
+                  .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
+                  .eq("id", slugParam)
+                  .maybeSingle();
+                if (dataId) dbMatch = dataId;
+              }
+            } catch (dbErr) {
+              console.warn("DB fetch error in /api/public/articles:", dbErr);
+            }
+
+            let resultArticle = staticMatch;
+            if (dbMatch && staticMatch) {
+              const dbTime = new Date(dbMatch.updated_at || dbMatch.created_at || 0).getTime();
+              const staticTime = new Date(staticMatch.updated_at || staticMatch.created_at || 0).getTime();
+              resultArticle = staticTime >= dbTime ? { ...dbMatch, ...staticMatch } : { ...staticMatch, ...dbMatch };
+            } else if (dbMatch) {
+              resultArticle = dbMatch;
+            }
+
+            if (!resultArticle) {
+              return Response.json(
+                { error: "Article not found", slug: slugParam },
+                { status: 404, headers: CORS_HEADERS }
+              );
+            }
+
+            return Response.json(resultArticle, {
+              headers: {
+                ...CORS_HEADERS,
+                "Content-Type": "application/json; charset=utf-8",
+                "Cache-Control": "public, max-age=60, s-maxage=300",
+              },
+            });
+          }
+
+          // 2. All articles list requested
+          // Fetch Supabase published articles
+          let dbArticles: any[] = [];
+          try {
+            const { data } = await supabase
+              .from("articles")
+              .select(
+                fullParam === "1"
+                  ? "*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)"
+                  : "id, slug, title_bn, title_en, excerpt_bn, excerpt_en, cover_image_url, published, published_at, created_at, updated_at, author_id, category_id, tags, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)"
+              )
+              .eq("published", true)
+              .order("created_at", { ascending: false });
+            if (Array.isArray(data)) dbArticles = data;
+          } catch (dbErr) {
+            console.warn("Failed to fetch articles from Supabase in /api/public/articles:", dbErr);
+          }
+
+          const staticList = fullParam === "1" ? STATIC_ARTICLES : STATIC_ARTICLES_META;
+
+          // Merge both, deduplicate by slug or id
+          const seen = new Set<string>();
+          const merged: any[] = [];
+
+          // Add database articles
+          for (const art of dbArticles) {
+            const key = art.slug || art.id;
+            if (key) seen.add(key);
+            merged.push(art);
+          }
+
+          // Add static articles not in database or prioritize newer
+          for (const sa of staticList) {
+            const key = sa.slug || sa.id;
+            if (key && !seen.has(key)) {
+              seen.add(key);
+              merged.push(sa);
+            }
+          }
+
+          merged.sort((a, b) => {
+            const tA = new Date(a.created_at || a.published_at || 0).getTime();
+            const tB = new Date(b.created_at || b.published_at || 0).getTime();
+            return tB - tA;
+          });
+
+          return Response.json(
+            {
+              articles: merged,
+              total: merged.length,
+              synced_at: new Date().toISOString(),
+            },
+            {
+              headers: {
+                ...CORS_HEADERS,
+                "Content-Type": "application/json; charset=utf-8",
+                "Cache-Control": "public, max-age=60, s-maxage=300",
+              },
+            }
+          );
+        } catch (err: any) {
+          return Response.json(
+            { error: err?.message || "Failed to fetch articles" },
+            { status: 500, headers: CORS_HEADERS }
+          );
+        }
+      },
+    },
+  },
+});

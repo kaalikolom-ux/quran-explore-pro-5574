@@ -30,6 +30,7 @@ import { Route as AuthorsIdRouteImport } from './routes/authors.$id'
 import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as SurahIdRouteImport } from './routes/surah.$id'
 import { Route as ApiAdminCacheRouteImport } from './routes/api/admin/cache'
+import { Route as ApiPublicArticlesRouteImport } from './routes/api/public/articles'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicSettingsRouteImport } from './routes/api/public/settings'
 import { Route as ApiPublicTtsRouteImport } from './routes/api/public/tts'
@@ -140,6 +141,11 @@ const ApiAdminCacheRoute = ApiAdminCacheRouteImport.update({
   path: '/api/admin/cache',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicArticlesRoute = ApiPublicArticlesRouteImport.update({
+  id: '/api/public/articles',
+  path: '/api/public/articles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
   id: '/api/public/contact',
   path: '/api/public/contact',
@@ -184,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/articles/': typeof ArticlesIndexRoute
   '/authors/': typeof AuthorsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
+  '/api/public/articles': typeof ApiPublicArticlesRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
@@ -211,6 +218,7 @@ export interface FileRoutesByTo {
   '/articles': typeof ArticlesIndexRoute
   '/authors': typeof AuthorsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
+  '/api/public/articles': typeof ApiPublicArticlesRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
@@ -239,6 +247,7 @@ export interface FileRoutesById {
   '/articles/': typeof ArticlesIndexRoute
   '/authors/': typeof AuthorsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
+  '/api/public/articles': typeof ApiPublicArticlesRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
@@ -268,6 +277,7 @@ export interface FileRouteTypes {
     | '/articles/'
     | '/authors/'
     | '/api/admin/cache'
+    | '/api/public/articles'
     | '/api/public/contact'
     | '/api/public/settings'
     | '/api/public/tts'
@@ -295,6 +305,7 @@ export interface FileRouteTypes {
     | '/articles'
     | '/authors'
     | '/api/admin/cache'
+    | '/api/public/articles'
     | '/api/public/contact'
     | '/api/public/settings'
     | '/api/public/tts'
@@ -322,6 +333,7 @@ export interface FileRouteTypes {
     | '/articles/'
     | '/authors/'
     | '/api/admin/cache'
+    | '/api/public/articles'
     | '/api/public/contact'
     | '/api/public/settings'
     | '/api/public/tts'
@@ -350,6 +362,7 @@ export interface RootRouteChildren {
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   AuthorsIndexRoute: typeof AuthorsIndexRoute
   ApiAdminCacheRoute: typeof ApiAdminCacheRoute
+  ApiPublicArticlesRoute: typeof ApiPublicArticlesRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicSettingsRoute: typeof ApiPublicSettingsRoute
   ApiPublicTtsRoute: typeof ApiPublicTtsRoute
@@ -505,6 +518,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminCacheRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/articles': {
+      id: '/api/public/articles'
+      path: '/api/public/articles'
+      fullPath: '/api/public/articles'
+      preLoaderRoute: typeof ApiPublicArticlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/contact': {
       id: '/api/public/contact'
       path: '/api/public/contact'
@@ -558,6 +578,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesIndexRoute: ArticlesIndexRoute,
   AuthorsIndexRoute: AuthorsIndexRoute,
   ApiAdminCacheRoute: ApiAdminCacheRoute,
+  ApiPublicArticlesRoute: ApiPublicArticlesRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicSettingsRoute: ApiPublicSettingsRoute,
   ApiPublicTtsRoute: ApiPublicTtsRoute,

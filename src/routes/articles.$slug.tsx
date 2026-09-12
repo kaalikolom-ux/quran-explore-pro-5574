@@ -42,6 +42,12 @@ import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { ArticleInlineEditorModal } from "@/components/ArticleInlineEditorModal";
 import { SocialShareBar } from "@/components/SocialShareBar";
 import { isUuid } from "@/lib/utils";
+import {
+  getCachedArticleBySlug,
+  saveArticleToOfflineCache,
+  fetchAndCacheArticle,
+  getCachedDynamicArticles,
+} from "@/lib/dualSupportSync";
 
 export const Route = createFileRoute("/articles/$slug")({
   head: ({ params }) => {
@@ -124,10 +130,20 @@ function SingleArticlePage() {
     );
   }, [slug]);
 
-  // ১. সিঙ্গেল আর্টিকেল বিস্তারিত ফেচ (১০০% নিরাপদ ও নির্ভরযোগ্য কুয়েরি)
+  const [initialCachedArticle, setInitialCachedArticle] = useState<any>(() => initialStaticArticle);
+
+  useEffect(() => {
+    if (!initialStaticArticle) {
+      getCachedArticleBySlug(slug).then((cached) => {
+        if (cached) setInitialCachedArticle(cached);
+      });
+    }
+  }, [slug, initialStaticArticle]);
+
+  // ১. সিঙ্গেল আর্টিকেল বিস্তারিত ফেচ (১০০% নিরাপদ, ডুয়েল ক্যাশ ও নির্ভরযোগ্য কুয়েরি)
   const { data: article, isLoading } = useQuery({
     queryKey: ["article-single-detail", slug],
-    initialData: initialStaticArticle,
+    initialData: initialCachedArticle || initialStaticArticle,
     staleTime: 1000 * 60 * 5,
     queryFn: async () => {
       let cleanSlug = slug;
@@ -135,78 +151,108 @@ function SingleArticlePage() {
         cleanSlug = decodeURIComponent(slug);
       } catch {}
 
-      // ১. প্রথমে ডাটাবেজে দেখি এই slug দিয়ে কোনো রেকর্ড আছে কি না (অ্যাডমিনের লাইভ এডিট বা স্ট্যাটাস অগ্রাধিকার পাবে)
-      let art: any = null;
-      const { data: dbArt } = await supabase
-        .from("articles")
-        .select("*")
-        .eq("slug", slug)
-        .maybeSingle();
+      // ১. অফলাইন ডায়নামিক ক্যাশ চেক করা (IndexedDB / LocalStorage)
+      const cached = await getCachedArticleBySlug(cleanSlug || slug);
 
-      if (dbArt) {
-        art = dbArt;
-      } else if (cleanSlug !== slug) {
-        const { data: dbArtClean } = await supabase
-          .from("articles")
-          .select("*")
-          .eq("slug", cleanSlug)
-          .maybeSingle();
-        if (dbArtClean) art = dbArtClean;
-      }
-
-      // যদি slug সরাসরি না মিলে এবং cleanSlug একটি বৈধ UUID হয়, তবে id দিয়ে চেষ্টা
-      if (!art && isUuid(cleanSlug)) {
-        const { data: dbArtById } = await supabase
-          .from("articles")
-          .select("*")
-          .eq("id", cleanSlug)
-          .maybeSingle();
-        if (dbArtById) art = dbArtById;
-      }
-
-      // ২. স্ট্যাটিক বান্ডেল মেলানো (যদি স্ট্যাটিক ফাইলে আরও নতুন/সমৃদ্ধ সংস্করণ থাকে)
+      // ২. লোকাল স্ট্যাটিক বান্ডেল মেলানো
       const staticMatch = STATIC_ARTICLES.find(
         (a) => a.slug === slug || a.slug === cleanSlug || a.id === slug || a.id === cleanSlug
       );
 
-      if (art && staticMatch) {
-        const dbTime = new Date(art.updated_at || 0).getTime();
-        const staticTime = new Date(staticMatch.updated_at || 0).getTime();
-        if (staticTime > dbTime) {
-          art = { ...art, ...staticMatch };
+      // ৩. যদি ডিভাইস অনলাইনে থাকে, wooniche.com API থেকে সরাসরি ফেচ করা (যাতে অ্যাপে সাথে সাথে রিয়েল-টাইম চলে আসে)
+      let onlineArt: any = null;
+      if (typeof navigator !== "undefined" && navigator.onLine) {
+        try {
+          onlineArt = await fetchAndCacheArticle(cleanSlug || slug);
+        } catch (netErr) {
+          console.warn("Direct online article fetch failed:", netErr);
         }
-      } else if (!art && staticMatch) {
-        art = staticMatch;
-      } else if (!art) {
+      }
+
+      // ৪. ডাটাবেজ (Supabase) চেক করা
+      let dbArt: any = null;
+      try {
+        const { data } = await supabase
+          .from("articles")
+          .select("*")
+          .eq("slug", slug)
+          .maybeSingle();
+
+        if (data) {
+          dbArt = data;
+        } else if (cleanSlug !== slug) {
+          const { data: dbArtClean } = await supabase
+            .from("articles")
+            .select("*")
+            .eq("slug", cleanSlug)
+            .maybeSingle();
+          if (dbArtClean) dbArt = dbArtClean;
+        }
+
+        if (!dbArt && isUuid(cleanSlug)) {
+          const { data: dbArtById } = await supabase
+            .from("articles")
+            .select("*")
+            .eq("id", cleanSlug)
+            .maybeSingle();
+          if (dbArtById) dbArt = dbArtById;
+        }
+      } catch (dbErr) {
+        console.warn("Supabase query error in articles.$slug:", dbErr);
+      }
+
+      // ৫. একাধিক উৎসের মধ্যে সর্বশেষ ও পূর্ণাঙ্গ সংস্করণ বাছাই
+      const candidates = [onlineArt, dbArt, staticMatch, cached].filter(Boolean);
+      if (candidates.length === 0) {
         return null;
       }
 
-      // লেখক ফেচ (যদি author_id থাকে ও তা বৈধ UUID হয়)
-      let author = null;
-      if (art.author_id && isUuid(art.author_id)) {
+      candidates.sort((a, b) => {
+        const tA = new Date(a.updated_at || a.created_at || 0).getTime();
+        const tB = new Date(b.updated_at || b.created_at || 0).getTime();
+        return tB - tA;
+      });
+
+      let art: any = { ...candidates[0] };
+
+      // নিশ্চিত করা যে কন্টেন্ট মিসিং না হয়
+      if (!art.content_bn) {
+        const withContent = candidates.find((c) => Boolean(c.content_bn));
+        if (withContent) {
+          art.content_bn = withContent.content_bn;
+          art.content_en = withContent.content_en || art.content_en;
+        }
+      }
+
+      // অফলাইনে ভবিষ্যতে যাতে ইন্টারনেট ছাড়াই খোলা যায় সেজন্য ক্যাশে সংরক্ষণ
+      saveArticleToOfflineCache(art).catch(() => {});
+
+      // লেখক ফেচ (যদি author_id থাকে ও তা বৈধ UUID হয় এবং art.author অবজেক্ট না থাকে)
+      let author = art.author || null;
+      if (!author && art.author_id && isUuid(art.author_id)) {
         const { data: authData } = await supabase
           .from("authors")
           .select("id, name_bn, name_en, image_url, bio_bn, bio_en")
           .eq("id", art.author_id)
           .maybeSingle();
-        author = authData;
+        if (authData) author = authData;
       }
 
-      // ক্যাটাগরি ফেচ (যদি category_id থাকে ও তা বৈধ UUID হয়)
-      let category = null;
-      if (art.category_id && isUuid(art.category_id)) {
+      // ক্যাটাগরি ফেচ (যদি category_id থাকে ও তা বৈধ UUID হয় এবং art.category অবজেক্ট না থাকে)
+      let category = art.category || null;
+      if (!category && art.category_id && isUuid(art.category_id)) {
         const { data: catData } = await supabase
           .from("categories")
           .select("*")
           .eq("id", art.category_id)
           .maybeSingle();
-        category = catData;
+        if (catData) category = catData;
       }
 
       return {
         ...art,
-        author: author || (art.author || null),
-        category: category || (art.category || null),
+        author: author || null,
+        category: category || null,
       };
     },
   });
@@ -219,7 +265,7 @@ function SingleArticlePage() {
       if (!article) return { prev: null, next: null };
 
       // সব অ্যাক্টিভ প্রকাশিত আর্টিকেল ফেচ করা
-      const { data: dbArticles, error } = await supabase
+      const { data: dbArticles } = await supabase
         .from("articles")
         .select("id, slug, title_bn, title_en, created_at, published_at")
         .eq("published", true)
@@ -227,8 +273,16 @@ function SingleArticlePage() {
         .order("created_at", { ascending: false });
 
       const rawDb = Array.isArray(dbArticles) ? dbArticles : [];
+      const cachedList = await getCachedDynamicArticles();
+      const combined = [...rawDb];
+      for (const ca of cachedList) {
+        if (!combined.some((x) => x.slug === ca.slug || x.id === ca.id)) {
+          combined.push(ca);
+        }
+      }
+
       const staticRemaining = STATIC_ARTICLES.filter(
-        (sa) => !rawDb.some((da) => da.slug === sa.slug || da.id === sa.id)
+        (sa) => !combined.some((da) => da.slug === sa.slug || da.id === sa.id)
       ).map((sa) => ({
         id: sa.id,
         slug: sa.slug,
@@ -237,7 +291,7 @@ function SingleArticlePage() {
         created_at: sa.created_at,
         published_at: sa.published_at,
       }));
-      const allArticles = [...rawDb, ...staticRemaining].sort((a: any, b: any) => {
+      const allArticles = [...combined, ...staticRemaining].sort((a: any, b: any) => {
         const timeA = new Date(a.created_at || a.published_at || 0).getTime();
         const timeB = new Date(b.created_at || b.published_at || 0).getTime();
         return timeB - timeA;

@@ -124,6 +124,31 @@ function ArticlesIndexPage() {
     staleTime: 1000 * 30,
     refetchOnMount: true,
     queryFn: async () => {
+      // ১. যদি অনলাইনে থাকে, wooniche.com API থেকে দ্রুত মেটাডাটা সহ সব আর্টিকেল ফেচ করার চেষ্টা করা
+      let apiArticles: any[] = [];
+      if (typeof navigator !== "undefined" && navigator.onLine) {
+        try {
+          const isLocalOrApp =
+            typeof window !== "undefined" &&
+            (window.location.hostname.includes("androidplatform.net") ||
+              window.location.hostname === "localhost" ||
+              window.location.protocol === "file:");
+          const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+          const res = await fetch(`${baseUrl}/api/public/articles`, {
+            headers: { Accept: "application/json" },
+          });
+          if (res.ok) {
+            const json = await res.json();
+            if (json && Array.isArray(json.articles)) {
+              apiArticles = json.articles;
+            }
+          }
+        } catch (e) {
+          // Fall through to Supabase
+        }
+      }
+
+      // ২. সুপাবেস ডাটাবেজ কুয়েরি
       let q = supabase
         .from("articles")
         .select("*, author:authors(id, name_bn, name_en), category:categories(id, name_bn, name_en, slug)")
@@ -134,6 +159,7 @@ function ArticlesIndexPage() {
       }
 
       const { data, error } = await q;
+      let dbData = data || [];
       if (error) {
         // Fallback plain query if joins fail
         let fallbackQ = supabase
@@ -144,9 +170,29 @@ function ArticlesIndexPage() {
           fallbackQ = fallbackQ.eq("published", true);
         }
         const fallbackRes = await fallbackQ;
-        return fallbackRes.data || [];
+        dbData = fallbackRes.data || [];
       }
-      return data || [];
+
+      // ৩. API ও ডাটাবেজের ফলাফল একত্রিত করা
+      const combinedMap = new Map<string, any>();
+      for (const item of dbData) {
+        const key = item.slug || item.id;
+        if (key) combinedMap.set(key, item);
+      }
+      for (const item of apiArticles) {
+        const key = item.slug || item.id;
+        if (key) {
+          if (!combinedMap.has(key)) {
+            combinedMap.set(key, item);
+          } else {
+            const cur = combinedMap.get(key);
+            const curT = new Date(cur.updated_at || cur.created_at || 0).getTime();
+            const newT = new Date(item.updated_at || item.created_at || 0).getTime();
+            if (newT >= curT) combinedMap.set(key, item);
+          }
+        }
+      }
+      return Array.from(combinedMap.values());
     },
   });
 
