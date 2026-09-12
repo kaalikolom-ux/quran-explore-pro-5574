@@ -20,13 +20,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/download")({
   head: () => ({
     meta: [
-      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (APK v3.0.1) — অফিসিয়াল ইনস্টলার" },
+      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (১০০% অফলাইন APK v3.0.4) — অফিসিয়াল ইনস্টলার" },
       {
         name: "description",
-        content: "Download official কুরআন Android App APK installer (Version 3.0.1). Created by Alam M. Fast, lightweight and seamless Quran reading.",
+        content: "Download official কুরআন 100% Offline Android App APK installer (Version 3.0.4). Created by Alam M. 114 Surahs pre-installed, word-by-word meanings, zero internet required.",
       },
-      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (APK v3.0.1)" },
-      { property: "og:description", content: "Download official কুরআন Android App APK installer (Version 3.0.1). Created by Alam M." },
+      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (১০০% অফলাইন APK v3.0.4)" },
+      { property: "og:description", content: "Download official কুরআন 100% Offline Android App APK installer (Version 3.0.4). Created by Alam M. Works completely offline without internet." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -49,7 +49,7 @@ function DownloadPage() {
           {/* ব্যাজ */}
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-6">
             <Sparkles className="size-3.5 animate-pulse" />
-            <span>{lang === "bn" ? "অফিসিয়াল অ্যান্ড্রয়েড ইনস্টলার" : "Official Android Installer"}</span>
+            <span>{lang === "bn" ? "১০০% অফলাইন অ্যান্ড্রয়েড ইনস্টলার (v3.0.4)" : "100% Offline Android Installer (v3.0.4)"}</span>
           </div>
 
           {/* অ্যাপ আইকন */}
@@ -68,47 +68,67 @@ function DownloadPage() {
 
           <p className="mt-3 text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed font-medium">
             {lang === "bn" 
-              ? "শব্দে শব্দে অর্থ, ১০টি ডিসপ্লে লেয়ার, একাধিক প্রমিত ও আধুনিক অনুবাদ এবং বিজ্ঞানভিত্তিক গবেষণার সমন্বিত পূর্ণাঙ্গ অ্যান্ড্রয়েড অ্যাপ।"
-              : "Word by word meanings, 10 display layers, verified translations, and comprehensive scientific notes."}
+              ? "সম্পূর্ণ ১০০% অফলাইন — কোন ইন্টারনেট সংযোগ ছাড়াই ১১৪টি সূরার পূর্ণাঙ্গ পাঠ, শব্দে শব্দে অর্থ, ১০টি ডিসপ্লে লেয়ার, একাধিক প্রমিত ও আধুনিক অনুবাদ এবং বিজ্ঞানভিত্তিক গবেষণার সমন্বিত অ্যান্ড্রয়েড অ্যাপ।"
+              : "100% Offline — Read all 114 Surahs, word-by-word meanings, 10 display layers, verified translations, and comprehensive scientific notes without any internet connection."}
           </p>
 
           {/* মেটাডাটা ব্যাজ গ্রিড */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs">
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              🏷️ Version: <strong className="text-primary font-bold">3.0.1</strong>
+              🏷️ Version: <strong className="text-primary font-bold">3.0.4 (অফলাইন)</strong>
             </span>
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
               👤 Creator: <strong className="text-foreground font-bold">Alam M</strong>
             </span>
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              📦 Size: <strong className="text-foreground font-bold">~99 KB</strong>
+              📦 Size: <strong className="text-foreground font-bold">~২৪.২ MB</strong>
             </span>
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              🛡️ Signed & Verified (v2 + v3)
+              ⚡ All 114 Surahs Pre-bundled
+            </span>
+            <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
+              🛡️ Signed & Verified (Release APK)
             </span>
           </div>
 
           {/* ডাউনলোড অ্যাকশন বাটন */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <Button asChild size="lg" className="w-full sm:w-auto h-12 px-7 text-sm font-bold rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-950/30 cursor-pointer">
-              <a href="/quran.apk" download="quran-v3.0.1.apk">
+              <a href="/downloads/Quran-Explorer-Offline-v3.0.4.apk" download="Quran-Explorer-Offline-v3.0.4.apk">
                 <Download className="size-4.5 mr-2" />
-                <span>{lang === "bn" ? "APK ডাউনলোড করুন (v3.0.1)" : "Download APK (v3.0.1)"}</span>
+                <span>{lang === "bn" ? "অফলাইন APK ডাউনলোড করুন (v3.0.4)" : "Download Offline APK (v3.0.4)"}</span>
               </a>
             </Button>
 
             <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-12 px-6 text-sm font-semibold rounded-2xl">
-              <a href="/downloads/quran-v3.0.1.apk" download="quran-v3.0.1.apk">
-                <span>{lang === "bn" ? "মিরর ডাউনলোড লিংক" : "Mirror Download Link"}</span>
+              <a 
+                href="https://github.com/kaalikolom-ux/quran-explore-pro-5574/releases/download/v3.0.4-offline-apk/Quran-Explorer-Offline-v3.0.4.apk" 
+                target="_blank" 
+                rel="noreferrer"
+              >
+                <span>{lang === "bn" ? "GitHub হাই-স্পিড মিরর লিংক" : "GitHub High-Speed Mirror"}</span>
                 <ExternalLink className="size-3.5 ml-1.5 opacity-70" />
               </a>
             </Button>
           </div>
 
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
+            <span>
+              {lang === "bn" ? "বিকল্প সরাসরি লিংক:" : "Direct alternate link:"}{" "}
+              <a href="/quran.apk" download="Quran-Explorer-Offline-v3.0.4.apk" className="text-emerald-600 dark:text-emerald-400 font-semibold underline underline-offset-2">
+                /quran.apk
+              </a>
+            </span>
+            <span>•</span>
+            <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+              ✓ {lang === "bn" ? "১০০% অফলাইন • ইন্টারনেট ছাড়াই সরাসরি চলে" : "100% Offline • Works with zero internet"}
+            </span>
+          </div>
+
           <p className="mt-3 text-[11px] text-muted-foreground/80">
             {lang === "bn" 
-              ? "✓ সরাসরি ডিভাইসে ইনস্টলযোগ্য • ভাইরাস ও ম্যালওয়্যার মুক্ত রিলিজ"
-              : "✓ Direct Android installable • Safe & verified release"}
+              ? "✓ সরাসরি ডিভাইসে ইনস্টলযোগ্য • ভাইরাস ও ম্যালওয়্যার মুক্ত অফিসিয়াল রিলিজ"
+              : "✓ Direct Android installable • Safe & verified official release"}
           </p>
         </div>
 
@@ -117,6 +137,20 @@ function DownloadPage() {
           <div className="rounded-2xl border border-border bg-card p-5 space-y-2 shadow-xs">
             <div className="size-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
               <Smartphone className="size-4" />
+            </div>
+            <h3 className="text-sm font-bold text-foreground">
+              {lang === "bn" ? "১০০% অফলাইন কুরআন" : "100% Fully Offline"}
+            </h3>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              {lang === "bn"
+                ? "কোনো ওয়াইফাই বা মোবাইল ইন্টারনেট কানেকশনের প্রয়োজন নেই। ১১৪টি সূরার সম্পূর্ণ ডাটাবেজ, শব্দে শব্দে অর্থ ও অনুবাদ অ্যাপের সাথে যুক্ত।"
+                : "Zero internet required. Full 114 Surahs dataset, word-by-word meanings, translations and lexicon bundled right in the app."}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-border bg-card p-5 space-y-2 shadow-xs">
+            <div className="size-8 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
+              <Cpu className="size-4" />
             </div>
             <h3 className="text-sm font-bold text-foreground">
               {lang === "bn" ? "সহজ নাম: কুরআন" : "Clean App Name: কুরআন"}
@@ -129,20 +163,6 @@ function DownloadPage() {
           </div>
 
           <div className="rounded-2xl border border-border bg-card p-5 space-y-2 shadow-xs">
-            <div className="size-8 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
-              <Cpu className="size-4" />
-            </div>
-            <h3 className="text-sm font-bold text-foreground">
-              {lang === "bn" ? "আল্ট্রা-লাইট মাত্র ৯৯ KB" : "Ultra-Light 99 KB"}
-            </h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              {lang === "bn"
-                ? "কোনো অতিরিক্ত ব্লটওয়্যার বা ব্যাকগ্রাউন্ড ব্যাটারি খরচ ছাড়া সেকেন্ডের মধ্যে ডাউনলোড ও ইনস্টল হয়।"
-                : "Zero bloatware, minimal battery footprint, installs instantaneously with minimal storage."}
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-border bg-card p-5 space-y-2 shadow-xs">
             <div className="size-8 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400">
               <ShieldCheck className="size-4" />
             </div>
@@ -151,8 +171,8 @@ function DownloadPage() {
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
               {lang === "bn"
-                ? "Target SDK 33 এবং আধুনিক ক্রোম WebView আর্কিটেকচার দ্বারা সকল আধুনিক ও পূর্ববর্তী ফোনে সর্বোচ্চ পারফরম্যান্স।"
-                : "Full hardware acceleration and edge-to-edge support across Nougat through Android 15."}
+                ? "লোকাল অ্যাসেট ম্যানেজার স্ট্রিমিং ও আধুনিক ক্রোম WebView আর্কিটেকচার দ্বারা সকল স্মার্টফোনে সর্বোচ্চ গতির পারফরম্যান্স।"
+                : "Native AssetManager streaming and modern WebView architecture ensure blazing-fast performance across Nougat through Android 15."}
             </p>
           </div>
         </div>

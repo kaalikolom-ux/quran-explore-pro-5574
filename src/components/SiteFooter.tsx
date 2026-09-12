@@ -141,15 +141,14 @@ export function SiteFooter() {
             <Link to="/articles" className={footerLinkClass}>
               {t("articles")}
             </Link>
-            <a
-              href="/quran.apk"
-              download="quran-v3.0.1.apk"
+            <Link
+              to="/download"
               className={`${footerLinkClass} text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5`}
-              title="কুরআন অ্যান্ড্রয়েড অ্যাপ (APK v3.0.1 by Alam M)"
+              title="কুরআন অ্যান্ড্রয়েড অ্যাপ (১০০% অফলাইন APK v3.0.4)"
             >
               <Download className="size-3.5" />
-              <span>{lang === "en" ? "Quran App (APK v3.0.1)" : "কুরআন অ্যাপ (APK v3.0.1)"}</span>
-            </a>
+              <span>{lang === "en" ? "Android App (Offline APK)" : "অ্যান্ড্রয়েড অ্যাপ (অফলাইন APK)"}</span>
+            </Link>
             {menu.data?.map((m) => (
               <a key={m.id} href={m.href} className={footerLinkClass}>
                 {lang === "en" && m.label_en ? m.label_en : m.label_bn}

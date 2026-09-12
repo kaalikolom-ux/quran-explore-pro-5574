@@ -452,10 +452,10 @@ function AboutPage() {
             </Link>
           </Button>
           <Button asChild variant="secondary" size="default" className="text-xs h-9 px-5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20">
-            <a href="/quran.apk" download="quran-v3.0.1.apk">
+            <Link to="/download">
               <Download className="size-3.5 mr-1.5" />
-              {lang === "bn" ? "অ্যাপ ডাউনলোড (APK v3.0.1)" : "Download App (APK v3.0.1)"}
-            </a>
+              {lang === "bn" ? "অফলাইন অ্যাপ (APK v3.0.4)" : "Offline App (APK v3.0.4)"}
+            </Link>
           </Button>
         </div>
 
@@ -465,7 +465,7 @@ function AboutPage() {
           <span>•</span>
           <span>App Creator: <strong className="text-foreground">Alam M</strong></span>
           <span>•</span>
-          <span>Version: <strong className="text-foreground">3.0.1</strong></span>
+          <span>Version: <strong className="text-foreground">3.0.4 (১০০% অফলাইন)</strong></span>
         </div>
       </div>
     </div>
