@@ -81,7 +81,7 @@ function DownloadPage() {
               👤 Creator: <strong className="text-foreground font-bold">Alam M</strong>
             </span>
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              📦 Size: <strong className="text-foreground font-bold">~২৪.২ MB</strong>
+              📦 Size: <strong className="text-foreground font-bold">~২৬.৫ MB</strong>
             </span>
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
               ⚡ All 114 Surahs Pre-bundled
@@ -102,12 +102,11 @@ function DownloadPage() {
 
             <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-12 px-6 text-sm font-semibold rounded-2xl">
               <a 
-                href="https://github.com/kaalikolom-ux/quran-explore-pro-5574/releases/download/v3.0.5-offline-apk/Quran-Explorer-Offline-v3.0.5.apk" 
-                target="_blank" 
-                rel="noreferrer"
+                href="/quran.apk" 
+                download="Quran-Explorer-Offline-v3.0.5.apk"
               >
-                <span>{lang === "bn" ? "GitHub হাই-স্পিড মিরর লিংক" : "GitHub High-Speed Mirror"}</span>
-                <ExternalLink className="size-3.5 ml-1.5 opacity-70" />
+                <span>{lang === "bn" ? "বিকল্প সরাসরি লিংক (/quran.apk)" : "Direct Mirror (/quran.apk)"}</span>
+                <Download className="size-3.5 ml-1.5 opacity-70" />
               </a>
             </Button>
           </div>

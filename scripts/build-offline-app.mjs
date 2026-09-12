@@ -82,8 +82,11 @@ async function main() {
 
   console.log(`📋 Discovered ${allAssetUrls.size} unique asset chunks.`);
 
-  // 3. Prepare target directories
+  // 3. Prepare target directories (clean old obsolete chunks first)
   const targetAssetsDir = path.join(androidAssetsDir, 'assets');
+  if (fs.existsSync(targetAssetsDir)) {
+    fs.rmSync(targetAssetsDir, { recursive: true, force: true });
+  }
   fs.mkdirSync(targetAssetsDir, { recursive: true });
 
   // 4. Save the full pre-rendered index.html
