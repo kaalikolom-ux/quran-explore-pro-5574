@@ -164,14 +164,20 @@ function SingleArticlePage() {
         if (dbArtById) art = dbArtById;
       }
 
-      // ২. যদি ডাটাবেজে না পাওয়া যায়, তবে স্ট্যাটিক রেজিস্ট্রি থেকে লোড করা
-      if (!art) {
-        const staticMatch = STATIC_ARTICLES.find(
-          (a) => a.slug === slug || a.slug === cleanSlug || a.id === slug || a.id === cleanSlug
-        );
-        if (staticMatch) {
-          return staticMatch;
+      // ২. স্ট্যাটিক বান্ডেল মেলানো (যদি স্ট্যাটিক ফাইলে আরও নতুন/সমৃদ্ধ সংস্করণ থাকে)
+      const staticMatch = STATIC_ARTICLES.find(
+        (a) => a.slug === slug || a.slug === cleanSlug || a.id === slug || a.id === cleanSlug
+      );
+
+      if (art && staticMatch) {
+        const dbTime = new Date(art.updated_at || 0).getTime();
+        const staticTime = new Date(staticMatch.updated_at || 0).getTime();
+        if (staticTime > dbTime) {
+          art = { ...art, ...staticMatch };
         }
+      } else if (!art && staticMatch) {
+        art = staticMatch;
+      } else if (!art) {
         return null;
       }
 
@@ -509,7 +515,12 @@ function SingleArticlePage() {
     };
   }, []);
 
-  if (isLoading || accessLoading) {
+  // রেস্ট্রিকটেড ক্যাটাগরি পারমিশন চেক
+  const isCategoryRestricted = Boolean(article?.category?.is_restricted);
+  const hasCategoryAccess = canAccessCategory(article?.category);
+
+  // লোডিং স্টেট: যদি আর্টিকেল এখনো লোড না হয়ে থাকে অথবা ক্যাটাগরি রেস্ট্রিকটেড কিন্তু পারমিশন লোডিং অবস্থায় থাকে
+  if ((!article && (isLoading || accessLoading)) || (article && isCategoryRestricted && accessLoading)) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14 animate-pulse space-y-6">
         <div className="h-6 w-28 bg-muted/60 rounded-md" />
@@ -547,10 +558,6 @@ function SingleArticlePage() {
       </div>
     );
   }
-
-  // রেস্ট্রিকটেড ক্যাটাগরি পারমিশন চেক
-  const isCategoryRestricted = Boolean(article.category?.is_restricted);
-  const hasCategoryAccess = canAccessCategory(article.category);
 
   // যদি ক্যাটাগরিটি রেস্ট্রিকটেড হয় এবং ইউজারের অ্যাক্সেস না থাকে -> সম্পূর্ণ হিডেন গার্ড
   if (isCategoryRestricted && !hasCategoryAccess) {

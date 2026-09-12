@@ -191,7 +191,42 @@ import{n as e}from"./rolldown-runtime-Dd_uD5pT.js";var t=e({STATIC_ARTICLES:()=>
   <p class="text-sm font-bold text-primary pt-2 border-t border-primary/20 text-center">
     বিজ্ঞান যত অগ্রসর হচ্ছে, সৃষ্টিজগতের ঐশ্বরিক স্থাপত্য ও কুরআনের নিদর্শনাবলি মানুষের বোধে ততই উজ্জ্বল হয়ে উদ্ভাসিত হচ্ছে।
   </p>
-</div>`,content_en:null,cover_image_url:null,published:!0,published_at:`2026-09-11T22:05:29.963Z`,created_at:`2026-09-11T22:05:29.963Z`,updated_at:`2026-09-11T22:05:29.963Z`,author_id:`38aa28c8-3535-4a1b-ba06-3d1e2792a9c1`,category_id:`9046c108-9d88-46bc-a84b-2e563b7527d1`,tags:[`কুরআন ও বিজ্ঞান`,`বিজ্ঞানের দৃষ্টিভঙ্গি`,`পৃথিবীর ঘূর্ণন`,`কৌণিক বেগ`,`সূরা আয-যুমার`,`সূরা গাফির`,`সূরা ফুসসিলাত`,`সূরা ইয়াসিন`,`আলম এম.`],author:{id:`38aa28c8-3535-4a1b-ba06-3d1e2792a9c1`,name_bn:`আলম এম.`,name_en:`Alam M`,bio_bn:`কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।`,bio_en:`The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.`,image_url:`https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp`},category:{id:`9046c108-9d88-46bc-a84b-2e563b7527d1`,name_bn:`কুরআন ও বিজ্ঞান`,name_en:`Qur'an and Science`,slug:`quran-and-science`,description_bn:`পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।`,description_en:`Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.`,sort_order:3,is_restricted:!1}},{id:`f4298568-5cab-4e6e-9964-9c051047ae9a`,slug:`surah-9-4-6-mushriki-kormer-obosan-o-poth-unmukto`,title_bn:`সূরা ৯:৫ — মুশরিকি কর্মের অবসান ও পথ উন্মুক্ত করা (৯:৪–৬ এর ধারাবাহিক প্রবাহ)`,title_en:`Surah 9:4–6: Eradication of Shirk, Rectification, and Opening the Path of Peace`,excerpt_bn:`সূরা আত-তাওবার ৪ থেকে ৬ নম্বর আয়াত একসঙ্গে পড়লে একটি পূর্ণাঙ্গ সংশোধনমূলক ব্যবস্থা প্রকাশ পায়। ৯:৪-এর অঙ্গীকার রক্ষা, ৯:৫-এর মুশরিকি কর্ম শনাক্তকরণ ও প্রতিরোধ এবং ৯:৬-এর আশ্রয় ও নিরাপত্তা—আয়াতগুলোর অখণ্ড অর্থ ও শব্দতাত্ত্বিক বিশ্লেষণ।`,excerpt_en:`A holistic contextual exploration of Surah At-Tawbah (9:4-6): honoring treaties, curtailing shirk and aggression, and opening the path for those who seek peace and safety.`,content_bn:`<p class="lead text-lg font-serif leading-relaxed text-foreground/90">
+</div>
+
+<div class="my-8 rounded-2xl border border-border/80 bg-card overflow-hidden shadow-xs">
+  <div class="p-4 sm:p-5 border-b border-border/80 bg-muted/30 flex items-center gap-2.5">
+    <span class="text-xl">🤝</span>
+    <h3 class="text-base sm:text-lg font-bold text-foreground m-0">বিজ্ঞান ও কুরআনের সামঞ্জস্য</h3>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-sm m-0 border-collapse">
+      <thead>
+        <tr class="border-b border-border/80 bg-muted/20 text-muted-foreground text-xs uppercase tracking-wider font-semibold">
+          <th class="py-3 px-4 sm:px-6">বৈজ্ঞানিক সত্য</th>
+          <th class="py-3 px-4 sm:px-6">কুরআনের দৃষ্টিভঙ্গি</th>
+          <th class="py-3 px-4 sm:px-6 text-center">সাংঘর্ষিক?</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-border/60 text-foreground/90">
+        <tr class="hover:bg-muted/10 transition-colors">
+          <td class="py-3.5 px-4 sm:px-6 font-medium">পৃথিবীর ঘূর্ণন</td>
+          <td class="py-3.5 px-4 sm:px-6 text-muted-foreground">সূরা যুমার 39:5, সূরা ইয়াসিন 36:40</td>
+          <td class="py-3.5 px-4 sm:px-6 text-center font-semibold text-rose-600 dark:text-rose-400 whitespace-nowrap">❌ না</td>
+        </tr>
+        <tr class="hover:bg-muted/10 transition-colors">
+          <td class="py-3.5 px-4 sm:px-6 font-medium">পৃথিবী স্থিতিশীল</td>
+          <td class="py-3.5 px-4 sm:px-6 text-muted-foreground">সূরা গাফির 40:64</td>
+          <td class="py-3.5 px-4 sm:px-6 text-center font-semibold text-rose-600 dark:text-rose-400 whitespace-nowrap">❌ না</td>
+        </tr>
+        <tr class="hover:bg-muted/10 transition-colors">
+          <td class="py-3.5 px-4 sm:px-6 font-medium">কক্ষপথে গতি</td>
+          <td class="py-3.5 px-4 sm:px-6 text-muted-foreground">সূরা আম্বিয়া 21:33, সূরা ইয়াসিন 36:40</td>
+          <td class="py-3.5 px-4 sm:px-6 text-center font-semibold text-rose-600 dark:text-rose-400 whitespace-nowrap">❌ না</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>`,content_en:null,cover_image_url:null,published:!0,published_at:`2026-09-11T22:05:29.963Z`,created_at:`2026-09-11T22:05:29.963Z`,updated_at:`2026-09-12T22:45:00.000Z`,author_id:`38aa28c8-3535-4a1b-ba06-3d1e2792a9c1`,category_id:`9046c108-9d88-46bc-a84b-2e563b7527d1`,tags:[`কুরআন ও বিজ্ঞান`,`বিজ্ঞানের দৃষ্টিভঙ্গি`,`পৃথিবীর ঘূর্ণন`,`কৌণিক বেগ`,`সূরা আয-যুমার`,`সূরা গাফির`,`সূরা ফুসসিলাত`,`সূরা ইয়াসিন`,`আলম এম.`],author:{id:`38aa28c8-3535-4a1b-ba06-3d1e2792a9c1`,name_bn:`আলম এম.`,name_en:`Alam M`,bio_bn:`কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।`,bio_en:`The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.`,image_url:`https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp`},category:{id:`9046c108-9d88-46bc-a84b-2e563b7527d1`,name_bn:`কুরআন ও বিজ্ঞান`,name_en:`Qur'an and Science`,slug:`quran-and-science`,description_bn:`পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।`,description_en:`Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.`,sort_order:3,is_restricted:!1}},{id:`f4298568-5cab-4e6e-9964-9c051047ae9a`,slug:`surah-9-4-6-mushriki-kormer-obosan-o-poth-unmukto`,title_bn:`সূরা ৯:৫ — মুশরিকি কর্মের অবসান ও পথ উন্মুক্ত করা (৯:৪–৬ এর ধারাবাহিক প্রবাহ)`,title_en:`Surah 9:4–6: Eradication of Shirk, Rectification, and Opening the Path of Peace`,excerpt_bn:`সূরা আত-তাওবার ৪ থেকে ৬ নম্বর আয়াত একসঙ্গে পড়লে একটি পূর্ণাঙ্গ সংশোধনমূলক ব্যবস্থা প্রকাশ পায়। ৯:৪-এর অঙ্গীকার রক্ষা, ৯:৫-এর মুশরিকি কর্ম শনাক্তকরণ ও প্রতিরোধ এবং ৯:৬-এর আশ্রয় ও নিরাপত্তা—আয়াতগুলোর অখণ্ড অর্থ ও শব্দতাত্ত্বিক বিশ্লেষণ।`,excerpt_en:`A holistic contextual exploration of Surah At-Tawbah (9:4-6): honoring treaties, curtailing shirk and aggression, and opening the path for those who seek peace and safety.`,content_bn:`<p class="lead text-lg font-serif leading-relaxed text-foreground/90">
   সূরা আত-তাওবার ৪ থেকে ৬ নম্বর আয়াত একসঙ্গে পড়লে একটি পূর্ণাঙ্গ, ভারসাম্যপূর্ণ ও ন্যায়ভিত্তিক ঐশ্বরিক বক্তব্য প্রকাশ পায়। এখানে আলোচনার কেন্দ্র কোনো ব্যক্তিকে তার পরিচয়ের কারণে নির্বিচারে আক্রমণ করা নয়; বরং <strong>চুক্তি, অন্যায় ও মুশরিকি কর্মের অবসান, শৃঙ্খলা নিশ্চিতকরণ এবং এরপর সংশোধিত অবস্থার জন্য পথ উন্মুক্ত করে দেওয়া।</strong>
 </p>
 
