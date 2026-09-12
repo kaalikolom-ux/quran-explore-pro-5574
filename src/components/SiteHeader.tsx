@@ -258,8 +258,8 @@ export function SiteHeader() {
 
           {/* ডান পাশের অ্যাকশন আইকনসমূহ (Right side) */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* ডুয়াল সাপোর্ট অফলাইন/অনলাইন সিঙ্ক ব্যাজ */}
-            <DualSupportSyncBadge className="hidden xl:inline-flex mr-1" />
+            {/* ডুয়াল সাপোর্ট অফলাইন/অনলাইন সিঙ্ক আইকন বাটন (শুধুমাত্র আইকন, কোনো দীর্ঘ লেখা ছাড়া) */}
+            <DualSupportSyncBadge className="flex shrink-0" />
 
             {/* গ্লোবাল স্মার্ট সার্চ বাটন */}
             {headerSettings?.showSearch !== false && (
@@ -544,7 +544,7 @@ export function SiteHeader() {
 
                 {/* ডুয়াল সাপোর্ট অফলাইন সিঙ্ক স্ট্যাটাস ব্যাজ */}
                 <div className="pt-1">
-                  <DualSupportSyncBadge className="w-full justify-center py-1.5 text-xs" />
+                  <DualSupportSyncBadge showLabel className="w-full justify-center py-1.5 text-xs" />
                 </div>
               </div>
 
