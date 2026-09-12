@@ -46,10 +46,14 @@ async function main() {
   console.log("🚀 BUILDING 100% PRE-RENDERED OFFLINE BUNDLE");
   console.log("==================================================");
 
-  // 1. Fetch live homepage HTML (full pre-rendered DOM)
+  // 1. Fetch live homepage HTML (full pre-rendered DOM with cache-busting)
   console.log("🌐 Downloading live pre-rendered HTML from https://wooniche.com...");
-  const rawHtmlBuffer = await fetchUrl('https://wooniche.com/');
+  const rawHtmlBuffer = await fetchUrl(`https://wooniche.com/?_cb=${Date.now()}`);
   let html = rawHtmlBuffer.toString('utf-8');
+
+  // Strip any accidental stale sync text badges from pre-rendered DOM
+  html = html.replace(/<span[^>]*select-none font-semibold[^>]*>(?:অনলাইন \(সিঙ্কড\)|অফলাইন মোড|Online \(Synced\)|Offline Mode)<\/span>/gi, '');
+  html = html.replace(/<div[^>]*border-amber-500\/30[^>]*>[\s\S]*?<\/div>/gi, '');
 
   // Strip external analytics & challenge scripts
   html = html.replace(/<script[^>]*static\.cloudflareinsights\.com[\s\S]*?<\/script>/gi, '');

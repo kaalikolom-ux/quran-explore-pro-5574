@@ -40,70 +40,32 @@ export function DualSupportSyncBadge({ className = "", showLabel = false }: Dual
     }
   };
 
-  // ডিফল্ট হেডার মোড: কোনো দীর্ঘ লেখা ছাড়া শুধুমাত্র আকর্ষণীয় Sync Icon ও অনলাইন/অফলাইন স্ট্যাটাস ডট
-  if (!showLabel) {
-    return (
-      <button
-        type="button"
-        onClick={handleClick}
-        disabled={isSyncing}
-        className={`relative flex size-8.5 sm:size-9 items-center justify-center rounded-xl border border-border/80 bg-card/90 hover:bg-secondary text-foreground transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0 ${className}`}
-        title={tooltipText}
-        aria-label={isOnline ? "Sync Status: Online" : "Sync Status: Offline"}
-      >
-        <RefreshCw className={`size-4 text-foreground/80 transition-transform ${isSyncing ? "animate-spin text-primary" : "hover:rotate-45"}`} />
-        
-        {/* ছোট স্ট্যাটাস ডট (অনলাইনে সবুজ, অফলাইনে অ্যাম্বার) */}
-        <span className="absolute top-1.5 right-1.5 flex size-2 pointer-events-none">
-          <span
-            className={`absolute inline-flex size-full rounded-full opacity-75 ${
-              isOnline ? "animate-ping bg-emerald-400" : "bg-amber-400"
-            }`}
-          />
-          <span
-            className={`relative inline-flex size-2 rounded-full ring-1 ring-card ${
-              isOnline ? "bg-emerald-500" : "bg-amber-500"
-            }`}
-          />
-        </span>
-      </button>
-    );
-  }
-
-  // বিস্তারিত লেবেল মোড (মোবাইল ড্রয়ারের ভেতরে ব্যবহারের জন্য)
+  // কোনো টেক্সট ছাড়া শুধুমাত্র আকর্ষণীয় Sync Icon ও অনলাইন/অফলাইন স্ট্যাটাস ডট
   return (
-    <div
+    <button
+      type="button"
       onClick={handleClick}
-      role="button"
-      tabIndex={0}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium transition-all cursor-pointer ${
-        isOnline
-          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/15"
-          : "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500/15"
-      } ${className}`}
+      disabled={isSyncing}
+      className={`relative flex size-8 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 hover:bg-secondary text-foreground transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0 ${className}`}
       title={tooltipText}
+      aria-label={isOnline ? "Sync Status: Online" : "Sync Status: Offline"}
     >
-      <span className="relative flex size-2 shrink-0">
+      <RefreshCw className={`size-3.5 sm:size-4 text-foreground/80 transition-transform ${isSyncing ? "animate-spin text-primary" : "hover:rotate-45"}`} />
+      
+      {/* ছোট স্ট্যাটাস ডট (অনলাইনে সবুজ, অফলাইনে অ্যাম্বার) */}
+      <span className="absolute top-1 right-1 flex size-2 pointer-events-none">
         <span
           className={`absolute inline-flex size-full rounded-full opacity-75 ${
             isOnline ? "animate-ping bg-emerald-400" : "bg-amber-400"
           }`}
         />
         <span
-          className={`relative inline-flex size-2 rounded-full ${
+          className={`relative inline-flex size-2 rounded-full ring-1 ring-card ${
             isOnline ? "bg-emerald-500" : "bg-amber-500"
           }`}
         />
       </span>
-
-      <span className="select-none font-semibold">
-        {isOnline
-          ? (lang === "en" ? "Online (Synced)" : "অনলাইন (সিঙ্কড)")
-          : (lang === "en" ? "Offline Mode" : "অফলাইন মোড")}
-      </span>
-
-      <RefreshCw className={`size-3.5 ml-1 ${isSyncing ? "animate-spin" : ""}`} />
-    </div>
+    </button>
   );
 }
 
