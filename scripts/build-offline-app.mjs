@@ -48,8 +48,20 @@ async function main() {
 
   // 1. Fetch live homepage HTML (full pre-rendered DOM with cache-busting)
   console.log("🌐 Downloading live pre-rendered HTML from https://wooniche.com...");
-  const rawHtmlBuffer = await fetchUrl(`https://wooniche.com/?_cb=${Date.now()}`);
-  let html = rawHtmlBuffer.toString('utf-8');
+  let html = '';
+  try {
+    const rawHtmlBuffer = await fetchUrl(`https://wooniche.com/?_cb=${Date.now()}`);
+    html = rawHtmlBuffer.toString('utf-8');
+  } catch (err) {
+    console.warn("⚠️ Network fetch failed, reading from local .output/public/index.html:", err.message);
+    const localPublic = path.join(rootDir, '.output', 'public', 'index.html');
+    if (fs.existsSync(localPublic)) {
+      html = fs.readFileSync(localPublic, 'utf-8');
+    } else {
+      const fallbackHtml = path.join(androidAssetsDir, 'index.html');
+      html = fs.readFileSync(fallbackHtml, 'utf-8');
+    }
+  }
 
   // Strip any accidental stale sync text badges from pre-rendered DOM
   html = html.replace(/<span[^>]*select-none font-semibold[^>]*>(?:অনলাইন \(সিঙ্কড\)|অফলাইন মোড|Online \(Synced\)|Offline Mode)<\/span>/gi, '');

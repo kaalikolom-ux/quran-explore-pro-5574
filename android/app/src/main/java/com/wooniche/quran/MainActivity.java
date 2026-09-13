@@ -161,7 +161,7 @@ public class MainActivity extends AppCompatActivity {
                     }
 
                     // Intercept Quran MP3 audio requests and stream directly from device storage (Download, quran, etc.)
-                    WebResourceResponse localAudio = handleLocalQuranAudio(url);
+                    WebResourceResponse localAudio = handleLocalQuranAudio(url, request.getRequestHeaders());
                     if (localAudio != null) {
                         return localAudio;
                     }
@@ -186,9 +186,11 @@ public class MainActivity extends AppCompatActivity {
                     return false;
                 }
 
-                // NEVER open audio files or recitation streams in external browser!
-                if (urlStr.endsWith(".mp3") || urlStr.contains("mp3quran.net") || urlStr.contains("everyayah.com") || urlStr.contains("/data/quran/audio/")) {
-                    return false;
+                // NEVER let the WebView navigate to an audio file or raw MP3 stream (which turns the screen black with default player)!
+                // NEVER launch external browser for audio!
+                if (urlStr.endsWith(".mp3") || urlStr.contains(".mp3?") || urlStr.contains("mp3quran.net") || urlStr.contains("everyayah.com") || urlStr.contains("/data/quran/audio/")) {
+                    Log.i(TAG, "Suppressed top-level navigation to audio URL: " + urlStr);
+                    return true; // Cancel navigation! Screen will never go black
                 }
 
                 // Open regular external links in system browser
@@ -273,12 +275,16 @@ public class MainActivity extends AppCompatActivity {
      */
     private List<File> getAudioCandidateFiles(String surahNum) {
         List<File> candidates = new ArrayList<>();
+        int sInt = 0;
+        try { sInt = Integer.parseInt(surahNum); } catch (Exception ignored) {}
+        String sUnpadded = String.valueOf(sInt);
 
         // 1. App-specific internal hidden storage (getFilesDir()/quran)
         try {
             File intDir = getFilesDir();
             if (intDir != null) {
                 candidates.add(new File(intDir, "quran/" + surahNum + ".mp3"));
+                candidates.add(new File(intDir, "quran/" + sUnpadded + ".mp3"));
                 candidates.add(new File(intDir, "quran/audio/" + surahNum + ".mp3"));
                 candidates.add(new File(intDir, "quran/Surah_" + surahNum + ".mp3"));
             }
@@ -289,11 +295,13 @@ public class MainActivity extends AppCompatActivity {
             File extQuran = getExternalFilesDir("quran");
             if (extQuran != null) {
                 candidates.add(new File(extQuran, surahNum + ".mp3"));
+                candidates.add(new File(extQuran, sUnpadded + ".mp3"));
                 candidates.add(new File(extQuran, "Surah_" + surahNum + ".mp3"));
             }
             File extRoot = getExternalFilesDir(null);
             if (extRoot != null) {
                 candidates.add(new File(extRoot, "quran/" + surahNum + ".mp3"));
+                candidates.add(new File(extRoot, "quran/" + sUnpadded + ".mp3"));
                 candidates.add(new File(extRoot, "quran/audio/" + surahNum + ".mp3"));
                 candidates.add(new File(extRoot, "Surah_" + surahNum + ".mp3"));
             }
@@ -304,6 +312,7 @@ public class MainActivity extends AppCompatActivity {
             File downloadDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
             if (downloadDir != null && downloadDir.exists()) {
                 candidates.add(new File(downloadDir, "quran/" + surahNum + ".mp3"));
+                candidates.add(new File(downloadDir, "quran/" + sUnpadded + ".mp3"));
                 candidates.add(new File(downloadDir, "quran/Surah_" + surahNum + ".mp3"));
                 candidates.add(new File(downloadDir, "quran/audio/" + surahNum + ".mp3"));
                 candidates.add(new File(downloadDir, "Surah_" + surahNum + ".mp3"));
@@ -325,6 +334,7 @@ public class MainActivity extends AppCompatActivity {
             File sdcardQuran = new File("/sdcard/quran");
             if (sdcardQuran.exists()) {
                 candidates.add(new File(sdcardQuran, surahNum + ".mp3"));
+                candidates.add(new File(sdcardQuran, sUnpadded + ".mp3"));
                 candidates.add(new File(sdcardQuran, "Surah_" + surahNum + ".mp3"));
                 candidates.add(new File(sdcardQuran, "audio/" + surahNum + ".mp3"));
             }
@@ -347,8 +357,9 @@ public class MainActivity extends AppCompatActivity {
     /**
      * Automatically intercepts requests for Quran MP3 recitations and checks if matching files
      * are stored on the device (Download, Download/quran, /sdcard/quran, or app private storage).
+     * Fully supports HTTP Range requests (206 Partial Content) for seamless seeking and playback.
      */
-    private WebResourceResponse handleLocalQuranAudio(Uri uri) {
+    private WebResourceResponse handleLocalQuranAudio(Uri uri, Map<String, String> reqHeaders) {
         String urlStr = uri.toString();
         String path = uri.getPath();
         if (path == null) return null;
@@ -371,14 +382,56 @@ public class MainActivity extends AppCompatActivity {
         for (File f : candidates) {
             if (f != null && f.exists() && f.isFile() && f.length() > 5000) {
                 try {
-                    Log.i(TAG, "Serving local Quran audio for surah " + surahNum + " from: " + f.getAbsolutePath());
+                    long totalLength = f.length();
+                    long rangeStart = 0;
+                    long rangeEnd = totalLength - 1;
+                    boolean isRange = false;
+
+                    String rangeHeader = null;
+                    if (reqHeaders != null) {
+                        for (Map.Entry<String, String> entry : reqHeaders.entrySet()) {
+                            if ("Range".equalsIgnoreCase(entry.getKey())) {
+                                rangeHeader = entry.getValue();
+                                break;
+                            }
+                        }
+                    }
+
+                    if (rangeHeader != null && rangeHeader.startsWith("bytes=")) {
+                        String[] parts = rangeHeader.substring(6).split("-");
+                        try {
+                            rangeStart = Long.parseLong(parts[0]);
+                            if (parts.length > 1 && !parts[1].trim().isEmpty()) {
+                                rangeEnd = Long.parseLong(parts[1].trim());
+                            }
+                            if (rangeEnd >= totalLength) {
+                                rangeEnd = totalLength - 1;
+                            }
+                            isRange = true;
+                        } catch (NumberFormatException ignored) {}
+                    }
+
+                    long contentLength = rangeEnd - rangeStart + 1;
+                    FileInputStream fis = new FileInputStream(f);
+                    if (rangeStart > 0) {
+                        fis.skip(rangeStart);
+                    }
+
                     Map<String, String> headers = new HashMap<>();
                     headers.put("Access-Control-Allow-Origin", "*");
                     headers.put("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS");
                     headers.put("Accept-Ranges", "bytes");
                     headers.put("Content-Type", "audio/mpeg");
-                    headers.put("Content-Length", String.valueOf(f.length()));
-                    return new WebResourceResponse("audio/mpeg", null, 200, "OK", headers, new FileInputStream(f));
+                    headers.put("Content-Length", String.valueOf(contentLength));
+
+                    if (isRange) {
+                        headers.put("Content-Range", "bytes " + rangeStart + "-" + rangeEnd + "/" + totalLength);
+                        Log.i(TAG, "Serving local Quran audio (206 Partial Content) surah " + surahNum + " bytes " + rangeStart + "-" + rangeEnd + "/" + totalLength + " from: " + f.getAbsolutePath());
+                        return new WebResourceResponse("audio/mpeg", null, 206, "Partial Content", headers, fis);
+                    } else {
+                        Log.i(TAG, "Serving local Quran audio (200 OK) surah " + surahNum + " (" + totalLength + " bytes) from: " + f.getAbsolutePath());
+                        return new WebResourceResponse("audio/mpeg", null, 200, "OK", headers, fis);
+                    }
                 } catch (Exception e) {
                     Log.w(TAG, "Error opening local audio file: " + f.getAbsolutePath(), e);
                 }
@@ -418,16 +471,17 @@ public class MainActivity extends AppCompatActivity {
                     if (!nomedia.exists()) nomedia.createNewFile();
 
                     File targetFile = new File(quranDir, surahNum + ".mp3");
+                    File tempFile = new File(quranDir, surahNum + ".tmp");
 
                     java.net.URL url = new java.net.URL(remoteUrl);
                     java.net.HttpURLConnection conn = (java.net.HttpURLConnection) url.openConnection();
-                    conn.setConnectTimeout(15000);
-                    conn.setReadTimeout(30000);
-                    conn.setRequestProperty("User-Agent", "Mozilla/5.0 QuranExplorer/3.0.9");
+                    conn.setConnectTimeout(20000);
+                    conn.setReadTimeout(60000);
+                    conn.setRequestProperty("User-Agent", "Mozilla/5.0 QuranExplorer/3.1.0");
                     int code = conn.getResponseCode();
                     if (code >= 200 && code < 300) {
                         try (InputStream in = conn.getInputStream();
-                             FileOutputStream out = new FileOutputStream(targetFile)) {
+                             FileOutputStream out = new FileOutputStream(tempFile)) {
                             byte[] buffer = new byte[8192];
                             int len;
                             while ((len = in.read(buffer)) != -1) {
@@ -435,24 +489,31 @@ public class MainActivity extends AppCompatActivity {
                             }
                         }
 
-                        // Also save to app-specific external storage (quran folder)
-                        try {
-                            File extDir = getExternalFilesDir("quran");
-                            if (extDir != null) {
-                                if (!extDir.exists()) extDir.mkdirs();
-                                new File(extDir, ".nomedia").createNewFile();
-                                copyFile(targetFile, new File(extDir, surahNum + ".mp3"));
-                            }
-                        } catch (Throwable ignored) {}
+                        if (tempFile.exists() && tempFile.length() > 5000) {
+                            if (targetFile.exists()) targetFile.delete();
+                            tempFile.renameTo(targetFile);
 
-                        // Also save to public Downloads/quran/ folder
-                        try {
-                            File pubQuran = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "quran");
-                            if (!pubQuran.exists()) pubQuran.mkdirs();
-                            copyFile(targetFile, new File(pubQuran, "Surah_" + surahNum + ".mp3"));
-                        } catch (Throwable ignored) {}
+                            // Also save to app-specific external storage (quran folder)
+                            try {
+                                File extDir = getExternalFilesDir("quran");
+                                if (extDir != null) {
+                                    if (!extDir.exists()) extDir.mkdirs();
+                                    new File(extDir, ".nomedia").createNewFile();
+                                    copyFile(targetFile, new File(extDir, surahNum + ".mp3"));
+                                }
+                            } catch (Throwable ignored) {}
 
-                        success = true;
+                            // Also save to public Downloads/quran/ folder
+                            try {
+                                File pubQuran = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "quran");
+                                if (!pubQuran.exists()) pubQuran.mkdirs();
+                                copyFile(targetFile, new File(pubQuran, "Surah_" + surahNum + ".mp3"));
+                                copyFile(targetFile, new File(pubQuran, surahNum + ".mp3"));
+                            } catch (Throwable ignored) {}
+
+                            success = true;
+                            Log.i(TAG, "Successfully downloaded & saved Surah " + surahNum + " to hidden storage: " + targetFile.getAbsolutePath() + " (" + targetFile.length() + " bytes)");
+                        }
                     }
                 } catch (Throwable t) {
                     Log.e(TAG, "Error downloading surah audio " + surahId, t);

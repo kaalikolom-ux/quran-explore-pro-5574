@@ -22,6 +22,18 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Node Dependencies
+        run: npm ci --prefer-offline || npm install
+
+      - name: Build Web App & Offline Pre-Rendered Assets
+        run: npm run build:offline
+
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
@@ -41,35 +53,35 @@ jobs:
       - name: Collect Output APK
         run: |
           mkdir -p dist-apk
-          find android/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist-apk/Quran-Explorer-Offline-v3.0.9.apk \;
+          find android/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist-apk/Quran-Explorer-Offline-v3.1.0.apk \;
           ls -la dist-apk/
 
       - name: Upload APK as GitHub Action Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Quran-Explorer-Offline-v3.0.9-APK
-          path: dist-apk/Quran-Explorer-Offline-v3.0.9.apk
+          name: Quran-Explorer-Offline-v3.1.0-APK
+          path: dist-apk/Quran-Explorer-Offline-v3.1.0.apk
           retention-days: 30
 
       - name: Create / Update GitHub Release
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         with:
-          tag_name: v3.0.9-offline-apk
-          name: "Quran Explorer Offline APK v3.0.9 (Dual Support + Auto-Save Hidden Quran MP3)"
+          tag_name: v3.1.0-offline-apk
+          name: "Quran Explorer Offline APK v3.1.0 (Auto-Save Hidden Quran MP3 + Range Audio Support)"
           body: |
-            ## 📱 কুরআন অন্বেষা — ডুয়েল-সাপোর্টেড অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.0.9)
+            ## 📱 কুরআন অন্বেষা — ডুয়েল-সাপোর্টেড অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.1.0)
             
             সম্পূর্ণ অফলাইন এবং অনলাইন উভয় পরিবেশের জন্য প্রস্তুতকৃত হাইব্রিড ডুয়েল সাপোর্টেড APK।
             
-            ### ✨ নতুন কী রয়েছে (v3.0.9 রিলিজ):
-            - **🎧 অফলাইন সম্পূর্ণ সুরা MP3 সংরক্ষণ ও প্লেব্যাক:** [🎧 MP3] বাটনে ক্লিক করে ডাউনলোড করা ফাইল সরাসরি অ্যাপের অভ্যন্তরীণ `quran` স্টোরেজে সংরক্ষিত থাকে এবং পরবর্তীতে কোনো ইন্টারনেট সংযোগ ছাড়াই সরাসরি অ্যাপের ভেতর থেকে অফলাইনে প্লে করা যায়।
-            - **📁 ডিভাইসের ডাউনলোড ফোল্ডার থেকে অটো-প্লে:** ডিভাইসের `Download/`, `Download/quran/` বা `/sdcard/quran/` ফোল্ডারে থাকা ডাউনলোডকৃত সুরার MP3 ফাইলও অ্যাপ স্বয়ংক্রিয়ভাবে শনাক্ত করে সরাসরি অফলাইনে বাজাতে পারে।
-            - **📂 ডিভাইস থেকে MP3 ফাইল ইমপোর্ট:** ব্যবহারকারী চাইলে তাঁর মোবাইলের যে কোনো ফোল্ডার থেকে সরাসরি MP3 ফাইল নির্বাচন করে অ্যাপে এক ক্লিকে অফলাইন প্লেব্যাকের জন্য লোড করতে পারেন।
+            ### ✨ নতুন কী রয়েছে (v3.1.0 রিলিজ):
+            - **🎧 অফলাইন সম্পূর্ণ সুরা MP3 সংরক্ষণ ও প্লেব্যাক:** [🎧 MP3] বাটনে ক্লিক করলে ফাইলটি ব্যাকগ্রাউন্ডে নীরবে ডিভাইসের অভ্যন্তরীণ হিডেন `quran` ফোল্ডারে সেভ হয়ে যায় (.nomedia সহ) এবং পরবর্তীতে ইন্টারনেট ছাড়া এক ক্লিকে সরাসরি অ্যাপের ভেতর বাজে।
+            - **🚫 কোনো বাহ্যিক ব্রাউজার বা কালো স্ক্রিন নয়:** অডিও স্ট্রিমিং ও ডাউনলোডের জন্য কখনোই আলাদা উইন্ডো বা ব্রাউজার ওপেন হবে না।
+            - **⚡ HTTP Range (206 Partial Content) স্ট্রিমিং:** ডিভাইসের লোকাল স্টোরেজ থেকে অডিও ইনস্ট্যান্ট সিকিং ও প্লেব্যাক ১০০% নিরবচ্ছিন্ন।
             - **🔄 স্বয়ংক্রিয় লাইভ আর্টিকেল সিঙ্ক:** ওয়েবসাইট থেকে নতুন প্রকাশিত সকল প্রবন্ধ ও গবেষণা তাৎক্ষণিক অ্যাপের সাথে সিঙ্ক হয় এবং অফলাইনে সংরক্ষিত থাকে।
             - **১১৪টি সুরা প্রি-ইনস্টল্ড:** শব্দে শব্দে বাংলা অর্থ, ইংরেজি অনুবাদ, ব্যাকরণ ও তাফসির ডাটা সরাসরি অ্যাপের ভেতর অন্তর্ভুক্ত।
             
-            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v3.0.9.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
-          files: dist-apk/Quran-Explorer-Offline-v3.0.9.apk
+            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v3.1.0.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
+          files: dist-apk/Quran-Explorer-Offline-v3.1.0.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
