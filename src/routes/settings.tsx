@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { usePrefs, type Prefs, type ThemeMode } from "@/lib/prefs";
 import { useIsAdmin } from "@/lib/auth";
 import { saveSurahOffline } from "@/lib/offline";
+import { supabase } from "@/integrations/supabase/client";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -93,6 +94,107 @@ function SettingsPage() {
     } finally {
       setDownloadingAyahs(false);
       setTimeout(() => setAyahProgress(null), 3000);
+    }
+  };
+
+  const [isSyncingAll, setIsSyncingAll] = useState(false);
+  const [syncProgress, setSyncProgress] = useState<number | null>(null);
+
+  const handleSyncAllFromCloud = async () => {
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      toast.error(
+        lang === "bn"
+          ? "ইন্টারনেট সংযোগ নেই! সিঙ্ক করার জন্য ইন্টারনেট প্রয়োজন।"
+          : "No internet connection! Internet is required to sync."
+      );
+      return;
+    }
+
+    setIsSyncingAll(true);
+    setSyncProgress(0);
+    toast.info(
+      lang === "bn"
+        ? "ক্লাউড থেকে সর্বশেষ অনুবাদ ও মেটাডাটা সিঙ্ক শুরু হয়েছে..."
+        : "Starting cloud sync for translations and metadata..."
+    );
+
+    try {
+      const [transRes, verseRes] = await Promise.all([
+        (supabase as any).from("verse_translations").select("surah, ayah, lang, text, note"),
+        (supabase as any).from("quran_verses").select("surah, ayah, conventional_bn, conventional_en, core_meaning_bn, core_meaning_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en"),
+      ]);
+
+      const transRows = transRes.data || [];
+      const verseRows = verseRes.data || [];
+
+      const surahsToSync = new Set<number>();
+      for (const r of transRows) if (r.surah) surahsToSync.add(r.surah);
+      for (const r of verseRows) if (r.surah) surahsToSync.add(r.surah);
+
+      // If specific surahs have overrides, sync those + always ensure Surah 1 is checked
+      surahsToSync.add(1);
+      const list = Array.from(surahsToSync).sort((a, b) => a - b);
+      const totalToSync = list.length;
+      let count = 0;
+
+      for (const sId of list) {
+        count++;
+        setSyncProgress(Math.round((count / totalToSync) * 100));
+        try {
+          const res = await fetch(`/data/quran/surahs/${sId}.json?v=${Date.now()}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data?.ayahs) {
+              const surahVerseRows = verseRows.filter((r: any) => r.surah === sId);
+              for (const cv of surahVerseRows) {
+                const a = data.ayahs.find((item: any) => item.ayah === cv.ayah);
+                if (a) {
+                  if (cv.conventional_bn) { a.conventional_bn = cv.conventional_bn.trim(); (a as any).translation_bn = a.conventional_bn; (a as any).bn_text = a.conventional_bn; }
+                  if (cv.conventional_en) { a.conventional_en = cv.conventional_en.trim(); (a as any).translation_en = a.conventional_en; (a as any).en_text = a.conventional_en; }
+                  if (cv.core_meaning_bn) a.core_meaning_bn = cv.core_meaning_bn.trim();
+                  if (cv.core_meaning_en) a.core_meaning_en = cv.core_meaning_en.trim();
+                  if (cv.modern_translation_bn) a.modern_translation_bn = cv.modern_translation_bn.trim();
+                  if (cv.modern_translation_en) a.modern_translation_en = cv.modern_translation_en.trim();
+                  if (cv.lexicon_modern_notes) a.lexicon_modern_notes = cv.lexicon_modern_notes.trim();
+                }
+              }
+              const surahTransRows = transRows.filter((r: any) => r.surah === sId);
+              for (const tr of surahTransRows) {
+                const a = data.ayahs.find((item: any) => item.ayah === tr.ayah);
+                if (a && tr.text && typeof tr.text === "string" && tr.text.trim()) {
+                  const tTrim = tr.text.trim();
+                  if (tr.lang === "bn_std" || tr.lang === "conventional_bn") { a.conventional_bn = tTrim; (a as any).translation_bn = tTrim; (a as any).bn_text = tTrim; }
+                  else if (tr.lang === "en_std" || tr.lang === "conventional_en") { a.conventional_en = tTrim; (a as any).translation_en = tTrim; (a as any).en_text = tTrim; }
+                  else if (tr.lang === "core_bn" || tr.lang === "core_meaning_bn") a.core_meaning_bn = tTrim;
+                  else if (tr.lang === "core_en" || tr.lang === "core_meaning_en") a.core_meaning_en = tTrim;
+                  else if (tr.lang === "bn" || tr.lang === "modern_bn" || tr.lang === "modern_translation_bn") a.modern_translation_bn = tTrim;
+                  else if (tr.lang === "en" || tr.lang === "modern_en" || tr.lang === "modern_translation_en") a.modern_translation_en = tTrim;
+                }
+              }
+            }
+            await saveSurahOffline(sId, data);
+          }
+        } catch (e) {
+          console.warn("Failed to sync surah", sId, e);
+        }
+      }
+
+      setSyncProgress(100);
+      toast.success(
+        lang === "bn"
+          ? "ক্লাউডের সকল নতুন ও সংশোধিত অনুবাদ সফলভাবে সিঙ্ক ও অফলাইনে সেভ হয়েছে!"
+          : "All cloud translations synced and saved offline successfully!"
+      );
+    } catch (err) {
+      console.error("Sync all cloud translations error:", err);
+      toast.error(
+        lang === "bn"
+          ? "ক্লাউড সিঙ্ক করতে সমস্যা হয়েছে, ইন্টারনেট সংযোগ চেক করুন"
+          : "Failed to sync from cloud, check internet connection"
+      );
+    } finally {
+      setIsSyncingAll(false);
+      setTimeout(() => setSyncProgress(null), 3500);
     }
   };
 
@@ -494,6 +596,55 @@ function SettingsPage() {
                 <>
                   <Download className="size-3.5 mr-1.5" />
                   ৬২৩৬টি আয়াত টেক্সট সেভ করুন (অডিও নয়)
+                </>
+              )}
+            </Button>
+          </div>
+
+          {/* ৩. ক্লাউড থেকে সব অনুবাদ সিঙ্ক (Sync Now) */}
+          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/[0.04] p-4 space-y-3 shadow-xs col-span-1 sm:col-span-2">
+            <div className="flex items-start justify-between">
+              <div>
+                <h3 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+                  <RefreshCw className="size-4 text-emerald-500" />
+                  <span>{lang === "bn" ? "৩. ক্লাউড থেকে সব অনুবাদ সিঙ্ক (Sync Now)" : "3. Cloud Sync (Sync Now)"}</span>
+                </h3>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {lang === "bn"
+                    ? "ডেস্কটপ এডমিন থেকে যুক্ত বা এডিট করা নতুন অনুবাদ ও সংশোধিত অর্থ এক ক্লিকে সিঙ্ক করে মোবাইলে স্থায়ী অফলাইন হিসেবে সংরক্ষণ করুন।"
+                    : "Sync latest translations and edits from the cloud database and save them permanently offline on your device."}
+                </p>
+              </div>
+            </div>
+
+            {syncProgress !== null && (
+              <div className="space-y-1">
+                <div className="flex justify-between text-[11px] text-muted-foreground">
+                  <span>সিঙ্ক হচ্ছে...</span>
+                  <span>{syncProgress}%</span>
+                </div>
+                <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
+                  <div className="h-full bg-emerald-500 transition-all duration-300" style={{ width: `${syncProgress}%` }} />
+                </div>
+              </div>
+            )}
+
+            <Button
+              size="sm"
+              variant="default"
+              disabled={isSyncingAll}
+              onClick={handleSyncAllFromCloud}
+              className="w-full text-xs h-9 font-bold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer shadow-xs"
+            >
+              {isSyncingAll ? (
+                <>
+                  <RefreshCw className="size-3.5 mr-1.5 animate-spin" />
+                  {lang === "bn" ? `ক্লাউড থেকে সিঙ্ক হচ্ছে (${syncProgress}%)...` : `Syncing from cloud (${syncProgress}%)...`}
+                </>
+              ) : (
+                <>
+                  <RefreshCw className="size-3.5 mr-1.5" />
+                  {lang === "bn" ? "ক্লাউড থেকে সর্বশেষ অনুবাদ সিঙ্ক করুন (১-ক্লিক সিঙ্ক)" : "Sync Latest Translations from Cloud (1-Click)"}
                 </>
               )}
             </Button>

@@ -41,6 +41,7 @@ import {
   ShieldCheck,
   Microscope,
   FolderOpen,
+  RefreshCw,
 } from "lucide-react";
 import { usePrefs, type AudioPlaybackMode, type TranslationAudioTrack } from "@/lib/prefs";
 import { useBookmarks, type BookmarkTarget } from "@/lib/bookmarks";
@@ -2072,6 +2073,63 @@ function SurahDetailPage() {
     }
   };
 
+  const [isSyncingCloud, setIsSyncingCloud] = useState(false);
+
+  const handleSyncFromCloud = async () => {
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      toast.error(
+        lang === "bn"
+          ? "ইন্টারনেট সংযোগ নেই! বর্তমানে অফলাইন মোডে সংরক্ষিত ডাটা দেখানো হচ্ছে।"
+          : "No internet connection! Displaying cached offline data."
+      );
+      return;
+    }
+
+    setIsSyncingCloud(true);
+    toast.info(
+      lang === "bn"
+        ? `সুরা ${meta.name_bn}-এর ক্লাউড অনুবাদ সিঙ্ক হচ্ছে...`
+        : `Syncing latest translations for Surah ${meta.name_bn}...`
+    );
+
+    try {
+      // 1. Fetch fresh JSON from edge/static
+      const res = await fetch(`/data/quran/surahs/${surahId}.json?v=${Date.now()}`);
+      let baseData: SurahData;
+      if (res.ok) {
+        baseData = await res.json();
+      } else {
+        baseData = currentSurahData || await fetchSurahData(surahId);
+      }
+
+      // 2. Fetch and apply all Supabase cloud overrides
+      const updated = await applyCloudOverrides(surahId, baseData);
+
+      // 3. Save to offline storage (IndexedDB + Cache Storage)
+      await saveSurahOffline(surahId, updated);
+
+      // 4. Update TanStack Query cache directly and trigger immediate re-render!
+      queryClient.setQueryData(["local-surah-cache", surahId], updated);
+      queryClient.setQueryData(["local-surah-init", surahId], updated);
+      await queryClient.invalidateQueries({ queryKey: ["local-surah-cache", surahId] });
+
+      toast.success(
+        lang === "bn"
+          ? `সুরা ${meta.name_bn}-এর সর্বশেষ অনুবাদ সফলভাবে সিঙ্ক ও অফলাইনে সেভ হয়েছে!`
+          : `Surah ${meta.name_bn} synced successfully from cloud!`
+      );
+    } catch (err) {
+      console.error("Manual cloud sync error:", err);
+      toast.error(
+        lang === "bn"
+          ? "ক্লাউড সিঙ্ক করতে সমস্যা হয়েছে। অনুগ্রহ করে ইন্টারনেট চেক করুন।"
+          : "Failed to sync from cloud. Check internet connection."
+      );
+    } finally {
+      setIsSyncingCloud(false);
+    }
+  };
+
   const handleToggleAyahAudioDownload = async (ayahNum: number) => {
     const sStr = String(surahId).padStart(3, "0");
     const aStr = String(ayahNum).padStart(3, "0");
@@ -3207,6 +3265,19 @@ function SurahDetailPage() {
                   <FileAudio className="size-3 mr-1" />
                 )}
                 <span>{isPlayingFullSurah ? "থামান" : "MP3"}</span>
+              </Button>
+
+              {/* ক্লাউড সিঙ্ক বাটন (Sync latest translations and metadata from cloud) */}
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={isSyncingCloud}
+                onClick={handleSyncFromCloud}
+                className="h-7 px-2 text-[11px] font-medium shrink-0 transition-all cursor-pointer bg-emerald-500/5 hover:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
+                title={lang === "bn" ? "ডেস্কটপ থেকে আপডেট করা সর্বশেষ অনুবাদ ও মেটাডাটা সিঙ্ক করুন" : "Sync latest translations and metadata from cloud"}
+              >
+                <RefreshCw className={`size-3 mr-1 ${isSyncingCloud ? "animate-spin text-primary" : "text-emerald-500"}`} />
+                <span>{isSyncingCloud ? (lang === "bn" ? "সিঙ্ক হচ্ছে..." : "Syncing...") : (lang === "bn" ? "সিঙ্ক" : "Sync")}</span>
               </Button>
             </div>
 
