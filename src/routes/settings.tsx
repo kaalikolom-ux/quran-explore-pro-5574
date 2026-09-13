@@ -129,13 +129,13 @@ function SettingsPage() {
     },
     {
       key: "showCoreMeaningBn",
-      title: lang === "bn" ? "অন্তর্গত অনুবাদ" : "Interlinear Translation (Bangla)",
-      desc: lang === "bn" ? "আয়াতের অন্তর্গত ভাবার্থ ও মূল বার্তা" : "Inherent contextual translation in Bangla",
+      title: lang === "bn" ? "সংশোধিত অনুবাদ" : "Revised Translation (Bangla)",
+      desc: lang === "bn" ? "আয়াতের সংশোধিত ভাবার্থ ও অনুবাদ" : "Revised translation in Bangla",
     },
     {
       key: "showCoreMeaningEn",
-      title: lang === "bn" ? "Interlinear Translation" : "Interlinear Translation",
-      desc: lang === "bn" ? "আয়াতের ইন্টারলিনিয়ার ইংরেজি ভাবার্থ ও মূল বার্তা" : "Interlinear contextual translation in English",
+      title: lang === "bn" ? "Revised Translation" : "Revised Translation",
+      desc: lang === "bn" ? "আয়াতের সংশোধিত ইংরেজি ভাবার্থ ও অনুবাদ" : "Revised contextual translation in English",
     },
     {
       key: "showModernBn",

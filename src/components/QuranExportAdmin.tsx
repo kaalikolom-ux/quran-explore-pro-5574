@@ -68,8 +68,8 @@ export function QuranExportAdmin() {
   const [showTransliteration, setShowTransliteration] = useState(true);               // ৪. উচ্চারণ (Transliteration)
   const [showConventionalBn, setShowConventionalBn] = useState(true);                 // ৫. আক্ষরিক অনুবাদ
   const [showConventionalEn, setShowConventionalEn] = useState(false);                // ৬. Surface Translation
-  const [showCoreMeaningBn, setShowCoreMeaningBn] = useState(true);                   // ৭. অন্তর্গত অনুবাদ
-  const [showCoreMeaningEn, setShowCoreMeaningEn] = useState(false);                  // ৮. Interlinear Translation
+  const [showCoreMeaningBn, setShowCoreMeaningBn] = useState(true);                   // ৭. সংশোধিত অনুবাদ
+  const [showCoreMeaningEn, setShowCoreMeaningEn] = useState(false);                  // ৮. Revised Translation
   const [showModernBn, setShowModernBn] = useState(true);                             // ৯. আধুনিক অনুবাদ
   const [showModernEn, setShowModernEn] = useState(false);                            // ১০. Modern Translation
   const [showLexicon, setShowLexicon] = useState(false);                              // ১১. অভিধান / Lexicon
@@ -754,8 +754,8 @@ export function QuranExportAdmin() {
               {/* Layer 7 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-amber-500/30 bg-amber-500/5 hover:bg-amber-500/10 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-amber-700 dark:text-amber-400">৭. অন্তর্গত অনুবাদ</span>
-                  <p className="text-[11px] text-muted-foreground">আয়াতের অন্তর্গত ভাবার্থ ও মূল বার্তা</p>
+                  <span className="font-bold text-amber-700 dark:text-amber-400">৭. সংশোধিত অনুবাদ</span>
+                  <p className="text-[11px] text-muted-foreground">আয়াতের সংশোধিত ভাবার্থ ও অনুবাদ</p>
                 </div>
                 <Switch checked={showCoreMeaningBn} onCheckedChange={setShowCoreMeaningBn} />
               </label>
@@ -763,8 +763,8 @@ export function QuranExportAdmin() {
               {/* Layer 8 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-amber-500/30 bg-amber-500/5 hover:bg-amber-500/10 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-amber-700 dark:text-amber-400">৮. Interlinear Translation</span>
-                  <p className="text-[11px] text-muted-foreground">Interlinear translation in English</p>
+                  <span className="font-bold text-amber-700 dark:text-amber-400">৮. Revised Translation</span>
+                  <p className="text-[11px] text-muted-foreground">Revised contextual translation in English</p>
                 </div>
                 <Switch checked={showCoreMeaningEn} onCheckedChange={setShowCoreMeaningEn} />
               </label>

@@ -676,8 +676,8 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       sciEn: { bn: "Modern Translation", en: "Modern Translation" },
       stdBn: { bn: "আক্ষরিক অনুবাদ", en: "Literal Translation" },
       stdEn: { bn: "Surface Translation", en: "Surface Translation" },
-      coreMeaningBn: { bn: "অন্তর্গত অনুবাদ", en: "Interlinear Translation (Bangla)" },
-      coreMeaningEn: { bn: "Interlinear Translation", en: "Interlinear Translation" },
+      coreMeaningBn: { bn: "সংশোধিত অনুবাদ", en: "Revised Translation (Bangla)" },
+      coreMeaningEn: { bn: "Revised Translation", en: "Revised Translation" },
     };
     return dict[key]?.[prefs.lang] || key;
   };

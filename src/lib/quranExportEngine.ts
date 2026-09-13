@@ -19,8 +19,8 @@ export interface ExportOptions {
   showTransliteration: boolean;        // ৪. উচ্চারণ (Transliteration)
   showConventionalBn: boolean;         // ৫. আক্ষরিক অনুবাদ
   showConventionalEn: boolean;         // ৬. Surface Translation
-  showCoreMeaningBn: boolean;          // ৭. অন্তর্গত অনুবাদ
-  showCoreMeaningEn: boolean;          // ৮. Interlinear Translation
+  showCoreMeaningBn: boolean;          // ৭. সংশোধিত অনুবাদ
+  showCoreMeaningEn: boolean;          // ৮. Revised Translation
   showModernBn: boolean;               // ৯. আধুনিক অনুবাদ
   showModernEn: boolean;               // ১০. Modern Translation
   showLexicon: boolean;                // ১১. অভিধান / Lexicon (Roots, Grammar)
@@ -605,7 +605,7 @@ export function generateHtmlBook(options: ExportOptions, surahs: SurahExportData
                   options.showCoreMeaningBn && coreBn
                     ? `
                   <div class="layer-row layer-core">
-                    <div class="layer-label">${options.lang === "bn" ? "অন্তর্গত অনুবাদ" : "Interlinear Translation (Bangla)"}</div>
+                    <div class="layer-label">${options.lang === "bn" ? "সংশোধিত অনুবাদ" : "Revised Translation (Bangla)"}</div>
                     <div>${escapeXml(coreBn)}</div>
                   </div>
                 `
@@ -616,7 +616,7 @@ export function generateHtmlBook(options: ExportOptions, surahs: SurahExportData
                   options.showCoreMeaningEn && coreEn
                     ? `
                   <div class="layer-row layer-core">
-                    <div class="layer-label">Interlinear Translation</div>
+                    <div class="layer-label">Revised Translation</div>
                     <div>${escapeXml(coreEn)}</div>
                   </div>
                 `
@@ -926,8 +926,8 @@ body {
           ${options.showTransliteration && transliteration ? `<div class="transliteration">${options.lang === "bn" ? "উচ্চারণ" : "Transliteration"}: ${escapeXml(transliteration)}</div>` : ""}
           ${options.showConventionalBn && convBn ? `<div class="layer-row layer-conv"><div class="layer-label">${options.lang === "bn" ? "আক্ষরিক অনুবাদ" : "Literal Translation"}</div><div>${escapeXml(convBn)}</div></div>` : ""}
           ${options.showConventionalEn && convEn ? `<div class="layer-row layer-conv"><div class="layer-label">Surface Translation</div><div>${escapeXml(convEn)}</div></div>` : ""}
-          ${options.showCoreMeaningBn && coreBn ? `<div class="layer-row layer-core"><div class="layer-label">${options.lang === "bn" ? "অন্তর্গত অনুবাদ" : "Interlinear Translation (Bangla)"}</div><div>${escapeXml(coreBn)}</div></div>` : ""}
-          ${options.showCoreMeaningEn && coreEn ? `<div class="layer-row layer-core"><div class="layer-label">Interlinear Translation</div><div>${escapeXml(coreEn)}</div></div>` : ""}
+          ${options.showCoreMeaningBn && coreBn ? `<div class="layer-row layer-core"><div class="layer-label">${options.lang === "bn" ? "সংশোধিত অনুবাদ" : "Revised Translation (Bangla)"}</div><div>${escapeXml(coreBn)}</div></div>` : ""}
+          ${options.showCoreMeaningEn && coreEn ? `<div class="layer-row layer-core"><div class="layer-label">Revised Translation</div><div>${escapeXml(coreEn)}</div></div>` : ""}
           ${options.showModernBn && modernBn ? `<div class="layer-row layer-modern"><div class="layer-label">${options.lang === "bn" ? "আধুনিক অনুবাদ" : "Modern Translation (Bangla)"}</div><div>${escapeXml(modernBn)}</div></div>` : ""}
           ${options.showModernEn && modernEn ? `<div class="layer-row layer-modern"><div class="layer-label">Modern Translation</div><div>${escapeXml(modernEn)}</div></div>` : ""}
           ${options.showLexiconScientific && lexicon ? `<div class="layer-row layer-lexicon"><div class="layer-label">🔬 ${options.lang === "bn" ? "লেক্সিকন নোট (Lexicon Notes)" : "Lexicon Notes"}</div><div>${escapeXml(lexicon)}</div></div>` : ""}
@@ -1065,11 +1065,11 @@ export function generateMarkdownBook(options: ExportOptions, surahs: SurahExport
       }
 
       if (options.showCoreMeaningBn && ayah.core_meaning_bn) {
-        md += `**৭. অন্তর্গত অনুবাদ:** ${ayah.core_meaning_bn}\n\n`;
+        md += `**৭. সংশোধিত অনুবাদ:** ${ayah.core_meaning_bn}\n\n`;
       }
 
       if (options.showCoreMeaningEn && ayah.core_meaning_en) {
-        md += `**৮. Interlinear Translation:** ${ayah.core_meaning_en}\n\n`;
+        md += `**৮. Revised Translation:** ${ayah.core_meaning_en}\n\n`;
       }
 
       if (options.showModernBn && ayah.modern_translation_bn) {

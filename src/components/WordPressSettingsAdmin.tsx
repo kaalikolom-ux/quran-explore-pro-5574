@@ -773,13 +773,13 @@ export function WordPressSettingsAdmin({
     },
     {
       key: "showCoreMeaningBn",
-      title: "৮. অন্তর্গত ভাবার্থ (Interlinear Bangla)",
-      desc: "আয়াতের অন্তর্নিহিত ভাবার্থ, প্রেক্ষিত ও মূল শিক্ষা",
+      title: "৮. সংশোধিত অনুবাদ (বাংলা)",
+      desc: "আয়াতের সংশোধিত ভাবার্থ ও অনুবাদ",
     },
     {
       key: "showCoreMeaningEn",
-      title: "৯. Interlinear Translation (English)",
-      desc: "Inherent contextual and interlinear translation in English",
+      title: "৯. Revised Translation (English)",
+      desc: "Revised contextual translation in English",
     },
     {
       key: "showModernBn",
@@ -830,13 +830,13 @@ export function WordPressSettingsAdmin({
     },
     {
       key: "core_meaning_bn",
-      label: "অন্তর্গত ভাবার্থ বাংলা অডিও",
-      desc: "ইন্টারলিনিয়ার গভীর ভাবার্থের বাংলা আবৃত্তি",
+      label: "সংশোধিত অনুবাদ বাংলা অডিও",
+      desc: "সংশোধিত অনুবাদের বাংলা আবৃত্তি",
     },
     {
       key: "core_meaning_en",
-      label: "Interlinear Contextual English Audio",
-      desc: "Deep contextual message audio recitation",
+      label: "Revised Translation English Audio",
+      desc: "Revised translation audio recitation",
     },
     {
       key: "modern_bn",
