@@ -66,6 +66,18 @@ public class MainActivity extends AppCompatActivity {
             webView.setBackgroundColor(Color.parseColor("#020817"));
             setContentView(webView);
 
+            // Clear WebView cache on app upgrade to prevent stale cached bundles
+            try {
+                android.content.SharedPreferences sp = getSharedPreferences("app_version_tracker", MODE_PRIVATE);
+                int currentVersion = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+                int lastVersion = sp.getInt("last_seen_version", -1);
+                if (lastVersion != currentVersion) {
+                    webView.clearCache(true);
+                    sp.edit().putInt("last_seen_version", currentVersion).apply();
+                    Log.i(TAG, "New app version detected (" + currentVersion + "). WebView cache cleared successfully.");
+                }
+            } catch (Throwable ignored) {}
+
             configureWebSettings();
             configureWebViewClients();
             configureBackNavigation();
