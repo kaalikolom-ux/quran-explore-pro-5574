@@ -75,7 +75,7 @@ function DownloadPage() {
           {/* মেটাডাটা ব্যাজ গ্রিড */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs">
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              🏷️ Version: <strong className="text-primary font-bold">3.1.5 (৩ডি শব্দ হাইলাইট ও সংশোধিত অনুবাদ)</strong>
+              🏷️ Version: <strong className="text-primary font-bold">3.1.6 (১-ক্লিক ক্লাউড সিঙ্ক ও সংশোধিত অনুবাদ)</strong>
             </span>
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
               👤 Creator: <strong className="text-foreground font-bold">Alam M</strong>
@@ -87,16 +87,16 @@ function DownloadPage() {
               ⚡ All 114 Surahs Pre-bundled
             </span>
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              🔄 Auto-Sync Enabled
+              🔄 1-Click Cloud Sync (Sync Now)
             </span>
           </div>
 
           {/* ডাউনলোড অ্যাকশন বাটন */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <Button asChild size="lg" className="w-full sm:w-auto h-12 px-8 text-sm font-bold rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-950/30 cursor-pointer">
-              <a href="/downloads/Quran-Explorer-Offline-v3.1.5.apk" download="Quran-Explorer-Offline-v3.1.5.apk">
+              <a href="/downloads/Quran-Explorer-Offline-v3.1.6.apk" download="Quran-Explorer-Offline-v3.1.6.apk">
                 <Download className="size-4.5 mr-2" />
-                <span>{lang === "bn" ? "ডুয়েল সাপোর্ট APK ডাউনলোড করুন (v3.1.5)" : "Download Dual Support APK (v3.1.5)"}</span>
+                <span>{lang === "bn" ? "ডুয়েল সাপোর্ট APK ডাউনলোড করুন (v3.1.6)" : "Download Dual Support APK (v3.1.6)"}</span>
               </a>
             </Button>
           </div>
