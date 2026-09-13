@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
+import { get, set, del } from "idb-keyval";
 
 /** Cache Storage buckets */
 export const AUDIO_CACHE = "quran-audio-v1";
 export const SURAH_TEXT_CACHE = "quran-text-v5";
-const IDB_NAME = "quran_offline_storage_v1";
+const IDB_NAME = "quran_offline_storage_v2";
 const AUDIO_STORE = "offline_audio";
 const SURAH_STORE = "offline_surahs";
 
@@ -13,7 +14,7 @@ function openOfflineDB(): Promise<IDBDatabase> {
     if (typeof window === "undefined" || !("indexedDB" in window)) {
       return reject(new Error("IndexedDB not supported"));
     }
-    const request = indexedDB.open(IDB_NAME, 2);
+    const request = indexedDB.open(IDB_NAME, 1);
     request.onupgradeneeded = (e: any) => {
       const db = e.target.result as IDBDatabase;
       if (!db.objectStoreNames.contains(AUDIO_STORE)) {
@@ -48,32 +49,42 @@ function cachesAvailable() {
   return typeof window !== "undefined" && "caches" in window;
 }
 
-/** Save audio blob to both Cache Storage and IndexedDB */
+/** Save audio blob to idb-keyval, Cache Storage and IndexedDB */
 export async function saveAudioOffline(url: string, blob: Blob): Promise<void> {
-  const audioBlob = blob.type === "audio/mpeg" ? blob : new Blob([await blob.arrayBuffer()], { type: "audio/mpeg" });
+  const buffer = await blob.arrayBuffer();
+  const type = blob.type || "audio/mpeg";
 
-  // 1. Cache Storage
+  // 1. Primary: idb-keyval (Supported across 100% of modern browsers, WebViews and Android APKs)
+  try {
+    await set(`quran_audio_${url}`, { buffer, type, timestamp: Date.now() });
+  } catch (e) {
+    console.warn("idb-keyval save warning:", e);
+  }
+
+  // 2. Cache Storage
   if (cachesAvailable()) {
     try {
       const cache = await caches.open(AUDIO_CACHE);
-      const response = new Response(audioBlob.slice(), {
+      const origin = typeof window !== "undefined" ? window.location.origin : "";
+      const normalizedUrl = url.startsWith("http") ? url : `${origin}${url.startsWith("/") ? "" : "/"}${url}`;
+      const response = new Response(buffer.slice(0), {
         headers: {
-          "Content-Type": "audio/mpeg",
-          "Content-Length": String(audioBlob.size),
+          "Content-Type": type,
+          "Content-Length": String(buffer.byteLength),
           "Accept-Ranges": "bytes",
         },
       });
-      await cache.put(url, response);
+      await cache.put(normalizedUrl, response);
     } catch (e) {
       console.warn("CacheStorage audio save warning:", e);
     }
   }
 
-  // 2. IndexedDB (Critical for APK WebViews)
+  // 3. Secondary IndexedDB
   try {
     const db = await openOfflineDB();
     const tx = db.transaction(AUDIO_STORE, "readwrite");
-    tx.objectStore(AUDIO_STORE).put({ url, blob: audioBlob, timestamp: Date.now() });
+    tx.objectStore(AUDIO_STORE).put({ url, blob: new Blob([buffer], { type }), timestamp: Date.now() });
   } catch (e) {
     console.warn("IndexedDB audio save warning:", e);
   }
@@ -81,37 +92,66 @@ export async function saveAudioOffline(url: string, blob: Blob): Promise<void> {
 
 /** Check if an audio URL is stored offline */
 export async function isAudioSavedOffline(url: string): Promise<boolean> {
-  // 1. Cache Storage check
+  // 1. Check idb-keyval first
+  try {
+    const item = await get<any>(`quran_audio_${url}`);
+    if (item && (item.buffer || item.byteLength || item instanceof Blob)) {
+      return true;
+    }
+  } catch {}
+
+  // 2. Cache Storage check
   if (cachesAvailable()) {
     try {
       const cache = await caches.open(AUDIO_CACHE);
-      const hit = await cache.match(url);
+      const origin = typeof window !== "undefined" ? window.location.origin : "";
+      const normalizedUrl = url.startsWith("http") ? url : `${origin}${url.startsWith("/") ? "" : "/"}${url}`;
+      const hit = await cache.match(normalizedUrl);
       if (hit) return true;
     } catch {}
   }
 
-  // 2. IndexedDB check
+  // 3. IndexedDB check
   try {
     const db = await openOfflineDB();
     const tx = db.transaction(AUDIO_STORE, "readonly");
     const store = tx.objectStore(AUDIO_STORE);
-    return new Promise((resolve) => {
+    const hasItem = await new Promise<boolean>((resolve) => {
       const req = store.get(url);
       req.onsuccess = () => resolve(!!req.result);
       req.onerror = () => resolve(false);
     });
-  } catch {
-    return false;
-  }
+    if (hasItem) return true;
+  } catch {}
+
+  return false;
 }
 
 /** Resolve a playable URL for an ayah audio (offline object URL preferred) */
 export async function resolveAudioSrc(url: string): Promise<string> {
-  // 1. Check Cache Storage
+  // 1. Check idb-keyval (fastest and most reliable)
+  try {
+    const item = await get<any>(`quran_audio_${url}`);
+    if (item) {
+      if (item instanceof Blob) {
+        return URL.createObjectURL(item);
+      }
+      if (item.buffer) {
+        const blob = new Blob([item.buffer], { type: item.type || "audio/mpeg" });
+        return URL.createObjectURL(blob);
+      }
+    }
+  } catch (e) {
+    console.warn("idb-keyval audio resolve warning:", e);
+  }
+
+  // 2. Check Cache Storage
   if (cachesAvailable()) {
     try {
       const cache = await caches.open(AUDIO_CACHE);
-      const hit = await cache.match(url);
+      const origin = typeof window !== "undefined" ? window.location.origin : "";
+      const normalizedUrl = url.startsWith("http") ? url : `${origin}${url.startsWith("/") ? "" : "/"}${url}`;
+      const hit = await cache.match(normalizedUrl);
       if (hit) {
         const buffer = await hit.arrayBuffer();
         const blob = new Blob([buffer], { type: "audio/mpeg" });
@@ -122,7 +162,7 @@ export async function resolveAudioSrc(url: string): Promise<string> {
     }
   }
 
-  // 2. Check IndexedDB
+  // 3. Check IndexedDB
   try {
     const db = await openOfflineDB();
     const tx = db.transaction(AUDIO_STORE, "readonly");
@@ -140,7 +180,7 @@ export async function resolveAudioSrc(url: string): Promise<string> {
     console.warn("IndexedDB audio lookup warning:", e);
   }
 
-  // 3. Online fallback (direct remote URL)
+  // 4. Online fallback (direct remote URL)
   return url;
 }
 
@@ -294,6 +334,15 @@ export function getFullSurahRemoteUrl(surahId: number): string {
 
 /** Check if full surah MP3 is saved offline in the quran audio storage */
 export async function isFullSurahAudioSaved(surahId: number): Promise<boolean> {
+  // 1. Direct surah id key in idb-keyval
+  try {
+    const direct = await get<any>(`quran_full_surah_audio_${surahId}`);
+    if (direct && (direct.buffer || direct.byteLength || direct instanceof Blob)) {
+      return true;
+    }
+  } catch {}
+
+  // 2. Canonical virtual path and remote url
   const path = getFullSurahAudioPath(surahId);
   const remote = getFullSurahRemoteUrl(surahId);
   const savedPath = await isAudioSavedOffline(path);
@@ -301,16 +350,42 @@ export async function isFullSurahAudioSaved(surahId: number): Promise<boolean> {
   return await isAudioSavedOffline(remote);
 }
 
-/** Save a full surah MP3 blob to offline storage under /data/quran/audio/${sStr}.mp3 and remote URL */
+/** Save a full surah MP3 blob to offline storage under /data/quran/audio/${sStr}.mp3, remote URL and direct surah key */
 export async function saveFullSurahAudioOffline(surahId: number, blob: Blob): Promise<void> {
   const path = getFullSurahAudioPath(surahId);
   const remote = getFullSurahRemoteUrl(surahId);
-  await saveAudioOffline(path, blob);
-  await saveAudioOffline(remote, blob);
+
+  try {
+    const buffer = await blob.arrayBuffer();
+    const type = blob.type || "audio/mpeg";
+    // Direct store for fastest access
+    await set(`quran_full_surah_audio_${surahId}`, { buffer, type, timestamp: Date.now(), size: blob.size });
+    // Also save via saveAudioOffline under both paths
+    await saveAudioOffline(path, blob);
+    await saveAudioOffline(remote, blob);
+  } catch (e) {
+    console.warn("Error saving full surah audio:", e);
+  }
 }
 
 /** Resolve full surah audio playable src (blob URL or remote) */
 export async function resolveFullSurahAudioSrc(surahId: number): Promise<string> {
+  // 1. Check direct surah ID in idb-keyval
+  try {
+    const direct = await get<any>(`quran_full_surah_audio_${surahId}`);
+    if (direct) {
+      if (direct instanceof Blob) {
+        return URL.createObjectURL(direct);
+      }
+      if (direct.buffer) {
+        const blob = new Blob([direct.buffer], { type: direct.type || "audio/mpeg" });
+        return URL.createObjectURL(blob);
+      }
+    }
+  } catch (e) {
+    console.warn("Direct surah audio lookup error:", e);
+  }
+
   const path = getFullSurahAudioPath(surahId);
   const remote = getFullSurahRemoteUrl(surahId);
 
@@ -320,14 +395,20 @@ export async function resolveFullSurahAudioSrc(surahId: number): Promise<string>
   if (await isAudioSavedOffline(remote)) {
     return await resolveAudioSrc(remote);
   }
+
+  // 3. Remote URL fallback (In Android APK, MainActivity will intercept this and serve from local Download/ folder if file exists!)
   return remote;
 }
 
 /** Delete full surah MP3 from offline storage */
 export async function deleteFullSurahAudioOffline(surahId: number): Promise<void> {
+  try {
+    await del(`quran_full_surah_audio_${surahId}`);
+  } catch {}
   const path = getFullSurahAudioPath(surahId);
   const remote = getFullSurahRemoteUrl(surahId);
   await deleteAudioOffline(path);
   await deleteAudioOffline(remote);
 }
+
 
