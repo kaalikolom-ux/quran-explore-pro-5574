@@ -56,6 +56,12 @@ import {
   saveSurahOffline, 
   getSurahOffline,
   getOrFetchTranslationAudio, 
+  getFullSurahAudioPath,
+  getFullSurahRemoteUrl,
+  isFullSurahAudioSaved,
+  saveFullSurahAudioOffline,
+  resolveFullSurahAudioSrc,
+  deleteFullSurahAudioOffline,
   AUDIO_CACHE, 
   SURAH_TEXT_CACHE 
 } from "@/lib/offline";
@@ -1682,6 +1688,8 @@ function SurahDetailPage() {
   const [downloadingSurahAudio, setDownloadingSurahAudio] = useState(false);
   const [audioProgress, setAudioProgress] = useState<number | null>(null);
   const [downloadingFullMp3, setDownloadingFullMp3] = useState(false);
+  const [isFullSurahMp3Saved, setIsFullSurahMp3Saved] = useState(false);
+  const [isPlayingFullSurah, setIsPlayingFullSurah] = useState(false);
 
   const [cachedAyahs, setCachedAyahs] = useState<Set<number>>(new Set());
   const [downloadingAyahsMap, setDownloadingAyahsMap] = useState<Record<number, boolean>>({});
@@ -1867,6 +1875,8 @@ function SurahDetailPage() {
       } else {
         setIsAudioDownloaded(false);
       }
+      const fullSaved = await isFullSurahAudioSaved(surahId);
+      setIsFullSurahMp3Saved(fullSaved);
     } catch (e) {
       // Ignore cache query errors
     }
@@ -1876,6 +1886,7 @@ function SurahDetailPage() {
     if (initQuery.isSuccess || surahQuery.isSuccess) {
       checkIndividualAyahCaches();
     }
+    isFullSurahAudioSaved(surahId).then(setIsFullSurahMp3Saved).catch(() => {});
   }, [initQuery.isSuccess, surahQuery.isSuccess, surahId]);
 
   const handleDownloadThisSurahAudio = async () => {
@@ -1900,13 +1911,19 @@ function SurahDetailPage() {
   const handleDownloadFullSurahMp3ToDevice = async () => {
     setDownloadingFullMp3(true);
     const sStr = String(surahId).padStart(3, "0");
-    const fullSurahUrl = `https://server8.mp3quran.net/afs/${sStr}.mp3`;
+    const fullSurahUrl = getFullSurahRemoteUrl(surahId);
 
     try {
-      toast.info(lang === "bn" ? `সুরা ${meta.name_bn} MP3 ডাউনলোড শুরু হয়েছে...` : `Downloading Surah ${meta.name_bn} MP3...`);
+      toast.info(lang === "bn" ? `সুরা ${meta.name_bn} MP3 ডাউনলোড ও সংরক্ষণ শুরু হয়েছে...` : `Downloading and saving Surah ${meta.name_bn} MP3...`);
       const response = await fetch(fullSurahUrl);
       if (!response.ok) throw new Error("File download failed");
       const blob = await response.blob();
+
+      // ১. অ্যাপের 'quran' অফলাইন স্টোরেজে সেভ করা (ইন্টারনেট ছাড়া চালানোর জন্য)
+      await saveFullSurahAudioOffline(surahId, blob);
+      setIsFullSurahMp3Saved(true);
+
+      // ২. ডিভাইসের ডাউনলোড ফোল্ডারেও ফাইল সেভ করা
       const downloadUrl = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = downloadUrl;
@@ -1915,8 +1932,13 @@ function SurahDetailPage() {
       a.click();
       document.body.removeChild(a);
       window.URL.revokeObjectURL(downloadUrl);
-      toast.success(lang === "bn" ? `সুরা ${meta.name_bn} আপনার ডিভাইসে ডাউনলোড সম্পন্ন হয়েছে!` : `Surah ${meta.name_bn} MP3 downloaded to device!`);
+      toast.success(
+        lang === "bn" 
+          ? `সুরা ${meta.name_bn} MP3 সংরক্ষিত হয়েছে! ইন্টারনেট ছাড়া অফলাইনেও শুনতে পারবেন।` 
+          : `Surah ${meta.name_bn} MP3 saved! Available offline.`
+      );
     } catch (err) {
+      console.warn("Full MP3 fetch/save error, fallback to direct download:", err);
       const a = document.createElement("a");
       a.href = fullSurahUrl;
       a.target = "_blank";
@@ -1924,6 +1946,7 @@ function SurahDetailPage() {
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      toast.info(lang === "bn" ? `সুরা ${meta.name_bn} MP3 ডাউনলোড শুরু হয়েছে` : `Downloading Surah ${meta.name_bn} MP3`);
     } finally {
       setDownloadingFullMp3(false);
     }
@@ -2022,6 +2045,78 @@ function SurahDetailPage() {
     }
   }, [search.ayah, currentSurahData, surahId, scrollToAyah]);
 
+  const playFullSurahOfflineAudio = useCallback(async () => {
+    if (!isAdmin && !isSurahAudioAllowed(surahId, false)) {
+      toast.error(
+        lang === "bn"
+          ? "এই সুরার অডিও প্লেব্যাক বর্তমানে অ্যাডমিন কর্তৃক সাময়িকভাবে স্থগিত রাখা হয়েছে।"
+          : "Audio playback for this surah is currently restricted by administration."
+      );
+      return;
+    }
+
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
+
+    try {
+      const audioUrl = await resolveFullSurahAudioSrc(surahId);
+      const audio = new Audio(audioUrl);
+      audioRef.current = audio;
+      audio.loop = isLoopingSurah;
+
+      audio.onplay = () => {
+        setIsPlayingFullSurah(true);
+        setPlayingAyah(1);
+        setPlayingPhase("arabic");
+      };
+
+      audio.onended = () => {
+        if (isLoopingSurah) {
+          audio.currentTime = 0;
+          audio.play().catch(() => {});
+        } else {
+          setIsPlayingFullSurah(false);
+          setPlayingAyah(null);
+          setPlayingPhase(null);
+          toast.success(
+            lang === "bn"
+              ? `সুরা ${meta.name_bn} MP3 সম্পন্ন হয়েছে`
+              : `Completed recitation of Surah ${meta.name_bn}`
+          );
+        }
+      };
+
+      audio.onerror = () => {
+        setIsPlayingFullSurah(false);
+        setPlayingAyah(null);
+        setPlayingPhase(null);
+        toast.error(
+          lang === "bn"
+            ? `সুরা ${meta.name_bn}-এর সংরক্ষিত MP3 প্লে করা যায়নি`
+            : `Failed to play saved MP3 for Surah ${meta.name_bn}`
+        );
+      };
+
+      await audio.play();
+      toast.info(
+        lang === "bn"
+          ? `সুরা ${meta.name_bn} (অফলাইন MP3) বাজানো হচ্ছে...`
+          : `Playing Surah ${meta.name_bn} (Offline MP3)...`
+      );
+    } catch (e) {
+      console.error("Full surah offline playback error:", e);
+      setIsPlayingFullSurah(false);
+      setPlayingAyah(null);
+      setPlayingPhase(null);
+      toast.error(
+        lang === "bn"
+          ? "সংরক্ষিত MP3 প্লে করতে সমস্যা হয়েছে"
+          : "Failed to play saved MP3"
+      );
+    }
+  }, [surahId, isLoopingSurah, lang, meta.name_bn, isAdmin, isSurahAudioAllowed]);
+
   const playAyahSequentially = useCallback(
     async (ayahNum: number, targetPhase?: "arabic" | "translation") => {
       if (!isAdmin && !isSurahAudioAllowed(surahId, false)) {
@@ -2078,6 +2173,11 @@ function SurahDetailPage() {
           audioRef.current = audio;
 
           audio.play().catch(() => {
+            if (ayahNum === 1 && isFullSurahMp3Saved) {
+              console.log("Ayah 1 playback failed, falling back to full surah offline MP3");
+              playFullSurahOfflineAudio();
+              return;
+            }
             toast.error(
               lang === "bn"
                 ? `আয়াত ${ayahNum} এর আরবী অডিও প্লে করা যায়নি`
@@ -2100,6 +2200,11 @@ function SurahDetailPage() {
           };
         } catch (err) {
           console.error("Arabic playback error:", err);
+          if (ayahNum === 1 && isFullSurahMp3Saved) {
+            console.log("Ayah 1 error, falling back to full surah offline MP3");
+            playFullSurahOfflineAudio();
+            return;
+          }
           if (mode === "arabic_and_translation") {
             playAyahSequentially(ayahNum, "translation");
           } else {
@@ -2219,6 +2324,16 @@ function SurahDetailPage() {
       return;
     }
 
+    if (isPlayingFullSurah) {
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      setIsPlayingFullSurah(false);
+      setPlayingAyah(null);
+      setPlayingPhase(null);
+      return;
+    }
+
     if (playingAyah !== null) {
       if (audioRef.current) {
         audioRef.current.pause();
@@ -2226,11 +2341,35 @@ function SurahDetailPage() {
       setPlayingAyah(null);
       setPlayingPhase(null);
     } else {
+      const isDeviceOffline = typeof navigator !== "undefined" && !navigator.onLine;
+      const hasAyahsCached = cachedAyahs.size === meta.total && meta.total > 0;
+
+      // যদি ডিভাইস অফলাইন থাকে বা আয়াতের অডিও ক্যাশ না থাকে, কিন্তু ফুল সুরা MP3 সেভ করা থাকে:
+      if (isFullSurahMp3Saved && (isDeviceOffline || !hasAyahsCached) && prefs.audioPlaybackMode !== "translation_only") {
+        playFullSurahOfflineAudio();
+        return;
+      }
+
       const initialPhase =
         prefs.audioPlaybackMode === "translation_only" ? "translation" : "arabic";
       playAyahSequentially(1, initialPhase);
     }
-  }, [playingAyah, playAyahSequentially, prefs.audioPlaybackMode, prefs.translationAudioTrack, isAdmin, isSurahAudioAllowed, isTranslationAudioAllowed, surahId, lang]);
+  }, [
+    isPlayingFullSurah,
+    playingAyah,
+    isFullSurahMp3Saved,
+    playFullSurahOfflineAudio,
+    cachedAyahs.size,
+    meta.total,
+    playAyahSequentially,
+    prefs.audioPlaybackMode,
+    prefs.translationAudioTrack,
+    isAdmin,
+    isSurahAudioAllowed,
+    isTranslationAudioAllowed,
+    surahId,
+    lang
+  ]);
 
   const handlePlayAyah = useCallback(
     (ayahNum: number) => {
@@ -2318,6 +2457,7 @@ function SurahDetailPage() {
       if (sampleAudioRef.current) {
         sampleAudioRef.current.pause();
       }
+      setIsPlayingFullSurah(false);
     };
   }, [surahId]);
 
@@ -2621,7 +2761,7 @@ function SurahDetailPage() {
   const arabicFontSize = prefs.arabicFontSize || 22;
   const translationFontSize = prefs.translationFontSize || 12;
 
-  const isSurahPlaying = playingAyah !== null;
+  const isSurahPlaying = playingAyah !== null || isPlayingFullSurah;
 
   return (
     <div className="mx-auto w-full max-w-4xl px-3 sm:px-4 py-3 space-y-6">
@@ -2714,7 +2854,12 @@ function SurahDetailPage() {
                   {/* অ্যাক্টিভ ফেজ ব্যাজ (যখন অডিও চলমান থাকে) */}
                   {isSurahPlaying && (
                     <span className="hidden md:inline-flex items-center gap-1 text-[10px] font-semibold text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full animate-pulse shrink-0 select-none">
-                      {playingPhase === "translation" ? (
+                      {isPlayingFullSurah ? (
+                        <>
+                          <Volume2 className="size-2.5" />
+                          <span>অফলাইন MP3...</span>
+                        </>
+                      ) : playingPhase === "translation" ? (
                         <>
                           <Mic className="size-2.5" />
                           <span>অনুবাদ পাঠ...</span>
@@ -2740,7 +2885,7 @@ function SurahDetailPage() {
                     {isSurahPlaying ? (
                       <>
                         <Pause className="size-3.5 mr-1 fill-current shrink-0" />
-                        <span>আয়াত {formatNumber(playingAyah, lang)}</span>
+                        <span>{isPlayingFullSurah ? "থামান" : `আয়াত ${formatNumber(playingAyah, lang)}`}</span>
                       </>
                     ) : (
                       <>
@@ -2802,18 +2947,45 @@ function SurahDetailPage() {
 
               <Button
                 size="sm"
-                variant="outline"
+                variant={isPlayingFullSurah ? "default" : "outline"}
                 disabled={downloadingFullMp3}
-                onClick={handleDownloadFullSurahMp3ToDevice}
-                className="h-7 px-2 text-[11px] font-medium bg-primary/5 hover:bg-primary/15 text-primary border-primary/30 shrink-0"
-                title={`সুরা ${meta.name_bn}-এর সম্পূর্ণ MP3 ফাইল আপনার মোবাইলে/কম্পিউটারে ডাউনলোড করুন`}
+                onClick={(e) => {
+                  if (isPlayingFullSurah) {
+                    if (audioRef.current) audioRef.current.pause();
+                    setIsPlayingFullSurah(false);
+                    setPlayingAyah(null);
+                    setPlayingPhase(null);
+                  } else if (isFullSurahMp3Saved && !e.shiftKey && !e.altKey) {
+                    playFullSurahOfflineAudio();
+                  } else {
+                    handleDownloadFullSurahMp3ToDevice();
+                  }
+                }}
+                className={`h-7 px-2 text-[11px] font-medium shrink-0 transition-all ${
+                  isPlayingFullSurah
+                    ? "bg-primary text-primary-foreground animate-pulse shadow-xs"
+                    : isFullSurahMp3Saved
+                    ? "bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 font-semibold"
+                    : "bg-primary/5 hover:bg-primary/15 text-primary border-primary/30"
+                }`}
+                title={
+                  isPlayingFullSurah
+                    ? "MP3 বন্ধ করুন"
+                    : isFullSurahMp3Saved
+                    ? `সুরা ${meta.name_bn}-এর সংরক্ষিত অফলাইন MP3 শুনুন (পুনরায় ডিভাইসে ডাউনলোড করতে Shift চেপে ক্লিক করুন)`
+                    : `সুরা ${meta.name_bn}-এর সম্পূর্ণ MP3 আপনার মোবাইলে/কম্পিউটারে ডাউনলোড ও অফলাইনে সংরক্ষণ করুন`
+                }
               >
                 {downloadingFullMp3 ? (
                   <Loader2 className="size-3 mr-1 animate-spin text-primary" />
+                ) : isPlayingFullSurah ? (
+                  <Pause className="size-3 mr-1 fill-current shrink-0" />
+                ) : isFullSurahMp3Saved ? (
+                  <Check className="size-3 mr-1 text-emerald-500" />
                 ) : (
                   <FileAudio className="size-3 mr-1" />
                 )}
-                <span>MP3</span>
+                <span>{isPlayingFullSurah ? "থামান" : "MP3"}</span>
               </Button>
             </div>
 

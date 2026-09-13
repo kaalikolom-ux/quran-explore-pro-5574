@@ -279,3 +279,55 @@ export async function getOrFetchTranslationAudio(
 
   return URL.createObjectURL(blob);
 }
+
+/** Canonical offline path and link for a full surah MP3 (in the 'quran/audio' storage folder) */
+export function getFullSurahAudioPath(surahId: number): string {
+  const sStr = String(surahId).padStart(3, "0");
+  return `/data/quran/audio/${sStr}.mp3`;
+}
+
+/** Remote high-quality recitation URL for full surah MP3 */
+export function getFullSurahRemoteUrl(surahId: number): string {
+  const sStr = String(surahId).padStart(3, "0");
+  return `https://server8.mp3quran.net/afs/${sStr}.mp3`;
+}
+
+/** Check if full surah MP3 is saved offline in the quran audio storage */
+export async function isFullSurahAudioSaved(surahId: number): Promise<boolean> {
+  const path = getFullSurahAudioPath(surahId);
+  const remote = getFullSurahRemoteUrl(surahId);
+  const savedPath = await isAudioSavedOffline(path);
+  if (savedPath) return true;
+  return await isAudioSavedOffline(remote);
+}
+
+/** Save a full surah MP3 blob to offline storage under /data/quran/audio/${sStr}.mp3 and remote URL */
+export async function saveFullSurahAudioOffline(surahId: number, blob: Blob): Promise<void> {
+  const path = getFullSurahAudioPath(surahId);
+  const remote = getFullSurahRemoteUrl(surahId);
+  await saveAudioOffline(path, blob);
+  await saveAudioOffline(remote, blob);
+}
+
+/** Resolve full surah audio playable src (blob URL or remote) */
+export async function resolveFullSurahAudioSrc(surahId: number): Promise<string> {
+  const path = getFullSurahAudioPath(surahId);
+  const remote = getFullSurahRemoteUrl(surahId);
+
+  if (await isAudioSavedOffline(path)) {
+    return await resolveAudioSrc(path);
+  }
+  if (await isAudioSavedOffline(remote)) {
+    return await resolveAudioSrc(remote);
+  }
+  return remote;
+}
+
+/** Delete full surah MP3 from offline storage */
+export async function deleteFullSurahAudioOffline(surahId: number): Promise<void> {
+  const path = getFullSurahAudioPath(surahId);
+  const remote = getFullSurahRemoteUrl(surahId);
+  await deleteAudioOffline(path);
+  await deleteAudioOffline(remote);
+}
+
