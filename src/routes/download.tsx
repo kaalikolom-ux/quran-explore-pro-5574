@@ -20,13 +20,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/download")({
   head: () => ({
     meta: [
-      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.1.4) — অফিসিয়াল ইনস্টলার" },
+      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.1.7) — অফিসিয়াল ইনস্টলার" },
       {
         name: "description",
-        content: "Download official কুরআন Dual Support Android App APK installer (Version 3.1.4). Created by Alam M. 100% Offline + Automatic Online Cloud Sync + 3D Word-by-Word Highlighted Audio Recitation.",
+        content: "Download official কুরআন Dual Support Android App APK installer (Version 3.1.7). Created by Alam M. 100% Offline + Automatic Online Cloud Sync + 3D Word-by-Word Highlighted Audio Recitation.",
       },
-      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.1.4)" },
-      { property: "og:description", content: "Download official কুরআন Dual Support Android App APK installer (Version 3.1.4). Created by Alam M. 100% Offline + Automatic Online Cloud Sync + 3D Word-by-Word Highlighted Audio Recitation." },
+      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.1.7)" },
+      { property: "og:description", content: "Download official কুরআন Dual Support Android App APK installer (Version 3.1.7). Created by Alam M. 100% Offline + Automatic Online Cloud Sync + 3D Word-by-Word Highlighted Audio Recitation." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -49,7 +49,7 @@ function DownloadPage() {
           {/* ব্যাজ */}
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-6">
             <Sparkles className="size-3.5 animate-pulse" />
-            <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + ৩ডি শব্দ হাইলাইট + অটো-সিঙ্ক (v3.1.4)" : "Dual Support: Offline + 3D Word Highlight + Auto-Sync (v3.1.4)"}</span>
+            <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + ৩ডি শব্দ হাইলাইট + অটো-সিঙ্ক (v3.1.7)" : "Dual Support: Offline + 3D Word Highlight + Auto-Sync (v3.1.7)"}</span>
           </div>
 
           {/* অ্যাপ আইকন */}
