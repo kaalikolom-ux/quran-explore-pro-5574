@@ -1691,7 +1691,6 @@ function SurahDetailPage() {
   const [downloadingFullMp3, setDownloadingFullMp3] = useState(false);
   const [isFullSurahMp3Saved, setIsFullSurahMp3Saved] = useState(false);
   const [isPlayingFullSurah, setIsPlayingFullSurah] = useState(false);
-  const localMp3InputRef = useRef<HTMLInputElement | null>(null);
 
   const [cachedAyahs, setCachedAyahs] = useState<Set<number>>(new Set());
   const [downloadingAyahsMap, setDownloadingAyahsMap] = useState<Record<number, boolean>>({});
@@ -1915,68 +1914,74 @@ function SurahDetailPage() {
     const sStr = String(surahId).padStart(3, "0");
     const fullSurahUrl = getFullSurahRemoteUrl(surahId);
 
+    // 1. If running inside Android app with native QuranNative bridge:
+    if (typeof window !== "undefined" && (window as any).QuranNative?.downloadSurahAudio) {
+      toast.info(
+        lang === "bn"
+          ? `সুরা ${meta.name_bn} MP3 অটোমেটিক ডাউনলোড ও সংরক্ষণ হচ্ছে...`
+          : `Downloading & auto-saving Surah ${meta.name_bn} MP3...`
+      );
+
+      (window as any).onSurahAudioDownloaded = (id: number, success: boolean) => {
+        setDownloadingFullMp3(false);
+        if (id === surahId) {
+          if (success) {
+            setIsFullSurahMp3Saved(true);
+            toast.success(
+              lang === "bn"
+                ? `সুরা ${meta.name_bn} MP3 সংরক্ষিত হয়েছে! এখন ইন্টারনেট ছাড়াই সরাসরি অ্যাপে বাজবে।`
+                : `Surah ${meta.name_bn} MP3 saved! Available offline.`
+            );
+            playFullSurahOfflineAudio();
+          } else {
+            toast.error(
+              lang === "bn"
+                ? `সুরা ${meta.name_bn} MP3 সংরক্ষণ করা যায়নি। অনুগ্রহ করে ইন্টারনেট সংযোগ চেক করুন।`
+                : `Failed to download Surah ${meta.name_bn} MP3.`
+            );
+          }
+        }
+      };
+
+      try {
+        (window as any).QuranNative.downloadSurahAudio(surahId, fullSurahUrl);
+      } catch (nativeErr) {
+        console.error("Native bridge audio download failed:", nativeErr);
+        setDownloadingFullMp3(false);
+      }
+      return;
+    }
+
+    // 2. Web browser / PWA fallback: fetch and store in IndexedDB
     try {
-      toast.info(lang === "bn" ? `সুরা ${meta.name_bn} MP3 ডাউনলোড ও সংরক্ষণ শুরু হয়েছে...` : `Downloading and saving Surah ${meta.name_bn} MP3...`);
+      toast.info(
+        lang === "bn"
+          ? `সুরা ${meta.name_bn} MP3 ডাউনলোড ও সংরক্ষণ শুরু হয়েছে...`
+          : `Downloading and saving Surah ${meta.name_bn} MP3...`
+      );
       const response = await fetch(fullSurahUrl);
       if (!response.ok) throw new Error("File download failed");
       const blob = await response.blob();
 
-      // ১. অ্যাপের 'quran' অফলাইন স্টোরেজে সেভ করা (ইন্টারনেট ছাড়া চালানোর জন্য)
+      // অ্যাপের 'quran' অফলাইন স্টোরেজে সেভ করা (ইন্টারনেট ছাড়া চালানোর জন্য)
       await saveFullSurahAudioOffline(surahId, blob);
       setIsFullSurahMp3Saved(true);
-
-      // ২. ডিভাইসের ডাউনলোড ফোল্ডারেও ফাইল সেভ করা
-      const downloadUrl = window.URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = downloadUrl;
-      a.download = `Surah_${sStr}_${meta.name_bn.replace(/\s+/g, "_")}.mp3`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => window.URL.revokeObjectURL(downloadUrl), 10000);
 
       toast.success(
         lang === "bn" 
           ? `সুরা ${meta.name_bn} MP3 সংরক্ষিত হয়েছে! এখন ইন্টারনেট ছাড়াই অ্যাপে সরাসরি শুনতে পারবেন।` 
           : `Surah ${meta.name_bn} MP3 saved! Available offline.`
       );
+      playFullSurahOfflineAudio();
     } catch (err) {
-      console.warn("Full MP3 fetch/save error, fallback to direct download:", err);
-      const a = document.createElement("a");
-      a.href = fullSurahUrl;
-      a.target = "_blank";
-      a.download = `Surah_${sStr}.mp3`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      toast.info(
+      console.warn("Full MP3 fetch/save error:", err);
+      toast.error(
         lang === "bn"
-          ? `সুরা ${meta.name_bn} MP3 ডাউনলোড হচ্ছে। ডাউনলোড সম্পন্ন হলে [📂] চেপে ফাইলটি অ্যাপে লোড করতে পারবেন।`
-          : `Downloading Surah ${meta.name_bn} MP3`
+          ? `সুরা ${meta.name_bn} MP3 সংরক্ষণ করা যায়নি। অনুগ্রহ করে ইন্টারনেট সংযোগ চেক করুন।`
+          : `Failed to save Surah ${meta.name_bn} MP3. Check internet connection.`
       );
     } finally {
       setDownloadingFullMp3(false);
-    }
-  };
-
-  const handleImportLocalMp3File = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      toast.info(lang === "bn" ? `সুরা ${meta.name_bn} MP3 ফাইলটি অ্যাপে লোড করা হচ্ছে...` : `Importing audio file...`);
-      await saveFullSurahAudioOffline(surahId, file);
-      setIsFullSurahMp3Saved(true);
-      toast.success(
-        lang === "bn"
-          ? `সুরা ${meta.name_bn} MP3 সফলভাবে অ্যাপে সংরক্ষিত হয়েছে! এখন অফলাইনে প্লে হচ্ছে...`
-          : `Surah ${meta.name_bn} MP3 saved! Now playing offline...`
-      );
-      playFullSurahOfflineAudio();
-    } catch (err) {
-      console.error("Local file import error:", err);
-      toast.error(lang === "bn" ? "ফাইল সংরক্ষণে সমস্যা হয়েছে" : "Failed to import audio file");
-    } finally {
-      e.target.value = "";
     }
   };
 
@@ -3031,27 +3036,6 @@ function SurahDetailPage() {
                 )}
                 <span>{isPlayingFullSurah ? "থামান" : "MP3"}</span>
               </Button>
-
-              <input
-                ref={localMp3InputRef}
-                type="file"
-                accept="audio/*"
-                className="hidden"
-                onChange={handleImportLocalMp3File}
-              />
-
-              {!isFullSurahMp3Saved && (
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => localMp3InputRef.current?.click()}
-                  className="h-7 px-1.5 text-muted-foreground hover:text-primary border-dashed border-border/80 shrink-0"
-                  title="ডিভাইসে ইতিমধ্যে ডাউনলোড করা সুরার MP3 ফাইল থাকলে নির্বাচন করে অফলাইনে চালু করুন"
-                >
-                  <FolderOpen className="size-3 text-primary/80 mr-0.5" />
-                  <span className="text-[10px]">ফাইল</span>
-                </Button>
-              )}
             </div>
 
             <div className="flex items-center gap-1 shrink-0">

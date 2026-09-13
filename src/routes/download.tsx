@@ -20,13 +20,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/download")({
   head: () => ({
     meta: [
-      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.0.8) — অফিসিয়াল ইনস্টলার" },
+      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.0.9) — অফিসিয়াল ইনস্টলার" },
       {
         name: "description",
-        content: "Download official কুরআন Dual Support Android App APK installer (Version 3.0.8). Created by Alam M. 100% Offline + Automatic Online Cloud Sync + Offline Full Surah MP3 Storage.",
+        content: "Download official কুরআন Dual Support Android App APK installer (Version 3.0.9). Created by Alam M. 100% Offline + Automatic Online Cloud Sync + Auto-Save Hidden Quran MP3 Storage.",
       },
-      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.0.8)" },
-      { property: "og:description", content: "Download official কুরআন Dual Support Android App APK installer (Version 3.0.8). Created by Alam M. 100% Offline + Automatic Online Cloud Sync + Offline Full Surah MP3 Storage." },
+      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.0.9)" },
+      { property: "og:description", content: "Download official কুরআন Dual Support Android App APK installer (Version 3.0.9). Created by Alam M. 100% Offline + Automatic Online Cloud Sync + Auto-Save Hidden Quran MP3 Storage." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -49,7 +49,7 @@ function DownloadPage() {
           {/* ব্যাজ */}
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-6">
             <Sparkles className="size-3.5 animate-pulse" />
-            <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + অটো-সিঙ্ক + অফলাইন MP3 (v3.0.8)" : "Dual Support: Offline + Auto-Sync + Offline MP3 (v3.0.8)"}</span>
+            <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + অটো-সিঙ্ক + অটো-সেভ MP3 (v3.0.9)" : "Dual Support: Offline + Auto-Sync + Auto-Save MP3 (v3.0.9)"}</span>
           </div>
 
           {/* অ্যাপ আইকন */}
@@ -75,7 +75,7 @@ function DownloadPage() {
           {/* মেটাডাটা ব্যাজ গ্রিড */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs">
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              🏷️ Version: <strong className="text-primary font-bold">3.0.8 (ডুয়েল সাপোর্ট)</strong>
+              🏷️ Version: <strong className="text-primary font-bold">3.0.9 (ডুয়েল সাপোর্ট)</strong>
             </span>
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
               👤 Creator: <strong className="text-foreground font-bold">Alam M</strong>
@@ -94,9 +94,9 @@ function DownloadPage() {
           {/* ডাউনলোড অ্যাকশন বাটন */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <Button asChild size="lg" className="w-full sm:w-auto h-12 px-8 text-sm font-bold rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-950/30 cursor-pointer">
-              <a href="/downloads/Quran-Explorer-Offline-v3.0.8.apk" download="Quran-Explorer-Offline-v3.0.8.apk">
+              <a href="/downloads/Quran-Explorer-Offline-v3.0.9.apk" download="Quran-Explorer-Offline-v3.0.9.apk">
                 <Download className="size-4.5 mr-2" />
-                <span>{lang === "bn" ? "ডুয়েল সাপোর্ট APK ডাউনলোড করুন (v3.0.8)" : "Download Dual Support APK (v3.0.8)"}</span>
+                <span>{lang === "bn" ? "ডুয়েল সাপোর্ট APK ডাউনলোড করুন (v3.0.9)" : "Download Dual Support APK (v3.0.9)"}</span>
               </a>
             </Button>
           </div>

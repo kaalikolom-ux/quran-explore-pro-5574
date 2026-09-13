@@ -334,6 +334,15 @@ export function getFullSurahRemoteUrl(surahId: number): string {
 
 /** Check if full surah MP3 is saved offline in the quran audio storage */
 export async function isFullSurahAudioSaved(surahId: number): Promise<boolean> {
+  // 0. Check native Android QuranNative bridge first
+  if (typeof window !== "undefined" && (window as any).QuranNative?.isSurahAudioSaved) {
+    try {
+      if ((window as any).QuranNative.isSurahAudioSaved(surahId)) {
+        return true;
+      }
+    } catch {}
+  }
+
   // 1. Direct surah id key in idb-keyval
   try {
     const direct = await get<any>(`quran_full_surah_audio_${surahId}`);
@@ -370,6 +379,17 @@ export async function saveFullSurahAudioOffline(surahId: number, blob: Blob): Pr
 
 /** Resolve full surah audio playable src (blob URL or remote) */
 export async function resolveFullSurahAudioSrc(surahId: number): Promise<string> {
+  const sStr = String(surahId).padStart(3, "0");
+
+  // 0. If native Android app has the file saved, use the local path (intercepted natively)
+  if (typeof window !== "undefined" && (window as any).QuranNative?.isSurahAudioSaved) {
+    try {
+      if ((window as any).QuranNative.isSurahAudioSaved(surahId)) {
+        return `/data/quran/audio/${sStr}.mp3`;
+      }
+    } catch {}
+  }
+
   // 1. Check direct surah ID in idb-keyval
   try {
     const direct = await get<any>(`quran_full_surah_audio_${surahId}`);
@@ -396,7 +416,7 @@ export async function resolveFullSurahAudioSrc(surahId: number): Promise<string>
     return await resolveAudioSrc(remote);
   }
 
-  // 3. Remote URL fallback (In Android APK, MainActivity will intercept this and serve from local Download/ folder if file exists!)
+  // 3. Remote URL fallback (In Android APK, MainActivity will intercept this and serve from local quran/ folder)
   return remote;
 }
 
