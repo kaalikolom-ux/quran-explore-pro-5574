@@ -182,7 +182,7 @@ public class MainActivity extends AppCompatActivity {
                 String urlStr = url.toString().toLowerCase();
 
                 // Keep local app navigation inside the WebView
-                if (APP_HOST.equalsIgnoreCase(host)) {
+                if (host == null || APP_HOST.equalsIgnoreCase(host) || "localhost".equalsIgnoreCase(host) || "wooniche.com".equalsIgnoreCase(host) || "www.wooniche.com".equalsIgnoreCase(host)) {
                     return false;
                 }
 

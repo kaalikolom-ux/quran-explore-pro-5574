@@ -94,9 +94,9 @@ function DownloadPage() {
           {/* ডাউনলোড অ্যাকশন বাটন */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <Button asChild size="lg" className="w-full sm:w-auto h-12 px-8 text-sm font-bold rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-950/30 cursor-pointer">
-              <a href="/downloads/Quran-Explorer-Offline-v3.1.0.apk" download="Quran-Explorer-Offline-v3.1.0.apk">
+              <a href="/downloads/Quran-Explorer-Offline-v3.1.1.apk" download="Quran-Explorer-Offline-v3.1.1.apk">
                 <Download className="size-4.5 mr-2" />
-                <span>{lang === "bn" ? "ডুয়েল সাপোর্ট APK ডাউনলোড করুন (v3.1.0)" : "Download Dual Support APK (v3.1.0)"}</span>
+                <span>{lang === "bn" ? "ডুয়েল সাপোর্ট APK ডাউনলোড করুন (v3.1.1)" : "Download Dual Support APK (v3.1.1)"}</span>
               </a>
             </Button>
           </div>
