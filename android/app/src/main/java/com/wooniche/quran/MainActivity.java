@@ -317,15 +317,6 @@ public class MainActivity extends AppCompatActivity {
                 candidates.add(new File(downloadDir, "quran/audio/" + surahNum + ".mp3"));
                 candidates.add(new File(downloadDir, "Surah_" + surahNum + ".mp3"));
                 candidates.add(new File(downloadDir, surahNum + ".mp3"));
-
-                File[] files = downloadDir.listFiles();
-                if (files != null) {
-                    for (File f : files) {
-                        if (f.isFile() && f.getName().toLowerCase().startsWith("surah_" + surahNum) && f.getName().toLowerCase().endsWith(".mp3")) {
-                            candidates.add(f);
-                        }
-                    }
-                }
             }
         } catch (Throwable ignored) {}
 
@@ -459,6 +450,11 @@ public class MainActivity extends AppCompatActivity {
 
         @JavascriptInterface
         public void downloadSurahAudio(final int surahId, final String remoteUrl) {
+            runOnUiThread(() -> {
+                try {
+                    android.widget.Toast.makeText(MainActivity.this, "শুধুমাত্র সুরা " + surahId + " MP3 ডাউনলোড শুরু হয়েছে...", android.widget.Toast.LENGTH_SHORT).show();
+                } catch (Throwable ignored) {}
+            });
             new Thread(() -> {
                 boolean success = false;
                 try {
@@ -473,46 +469,62 @@ public class MainActivity extends AppCompatActivity {
                     File targetFile = new File(quranDir, surahNum + ".mp3");
                     File tempFile = new File(quranDir, surahNum + ".tmp");
 
-                    java.net.URL url = new java.net.URL(remoteUrl);
-                    java.net.HttpURLConnection conn = (java.net.HttpURLConnection) url.openConnection();
-                    conn.setConnectTimeout(20000);
-                    conn.setReadTimeout(60000);
-                    conn.setRequestProperty("User-Agent", "Mozilla/5.0 QuranExplorer/3.1.0");
-                    int code = conn.getResponseCode();
-                    if (code >= 200 && code < 300) {
-                        try (InputStream in = conn.getInputStream();
-                             FileOutputStream out = new FileOutputStream(tempFile)) {
-                            byte[] buffer = new byte[8192];
-                            int len;
-                            while ((len = in.read(buffer)) != -1) {
-                                out.write(buffer, 0, len);
-                            }
-                        }
+                    // High-speed CDN mirror fallback list
+                    String[] mirrors = new String[] {
+                        "https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/" + surahNum + ".mp3",
+                        (remoteUrl != null && !remoteUrl.isEmpty()) ? remoteUrl : "https://server8.mp3quran.net/afs/" + surahNum + ".mp3",
+                        "https://server8.mp3quran.net/afs/" + surahNum + ".mp3"
+                    };
 
-                        if (tempFile.exists() && tempFile.length() > 5000) {
-                            if (targetFile.exists()) targetFile.delete();
-                            tempFile.renameTo(targetFile);
+                    for (String mirrorUrl : mirrors) {
+                        try {
+                            if (tempFile.exists()) tempFile.delete();
 
-                            // Also save to app-specific external storage (quran folder)
-                            try {
-                                File extDir = getExternalFilesDir("quran");
-                                if (extDir != null) {
-                                    if (!extDir.exists()) extDir.mkdirs();
-                                    new File(extDir, ".nomedia").createNewFile();
-                                    copyFile(targetFile, new File(extDir, surahNum + ".mp3"));
+                            java.net.URL url = new java.net.URL(mirrorUrl);
+                            java.net.HttpURLConnection conn = (java.net.HttpURLConnection) url.openConnection();
+                            conn.setConnectTimeout(8000);
+                            conn.setReadTimeout(25000);
+                            conn.setRequestProperty("User-Agent", "Mozilla/5.0 QuranExplorer/3.1.1");
+                            int code = conn.getResponseCode();
+                            if (code >= 200 && code < 300) {
+                                try (InputStream in = conn.getInputStream();
+                                     FileOutputStream out = new FileOutputStream(tempFile)) {
+                                    byte[] buffer = new byte[8192];
+                                    int len;
+                                    while ((len = in.read(buffer)) != -1) {
+                                        out.write(buffer, 0, len);
+                                    }
                                 }
-                            } catch (Throwable ignored) {}
 
-                            // Also save to public Downloads/quran/ folder
-                            try {
-                                File pubQuran = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "quran");
-                                if (!pubQuran.exists()) pubQuran.mkdirs();
-                                copyFile(targetFile, new File(pubQuran, "Surah_" + surahNum + ".mp3"));
-                                copyFile(targetFile, new File(pubQuran, surahNum + ".mp3"));
-                            } catch (Throwable ignored) {}
+                                if (tempFile.exists() && tempFile.length() > 5000) {
+                                    if (targetFile.exists()) targetFile.delete();
+                                    tempFile.renameTo(targetFile);
 
-                            success = true;
-                            Log.i(TAG, "Successfully downloaded & saved Surah " + surahNum + " to hidden storage: " + targetFile.getAbsolutePath() + " (" + targetFile.length() + " bytes)");
+                                    // Also save to app-specific external storage (quran folder)
+                                    try {
+                                        File extDir = getExternalFilesDir("quran");
+                                        if (extDir != null) {
+                                            if (!extDir.exists()) extDir.mkdirs();
+                                            new File(extDir, ".nomedia").createNewFile();
+                                            copyFile(targetFile, new File(extDir, surahNum + ".mp3"));
+                                        }
+                                    } catch (Throwable ignored) {}
+
+                                    // Also save to public Downloads/quran/ folder
+                                    try {
+                                        File pubQuran = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "quran");
+                                        if (!pubQuran.exists()) pubQuran.mkdirs();
+                                        copyFile(targetFile, new File(pubQuran, "Surah_" + surahNum + ".mp3"));
+                                        copyFile(targetFile, new File(pubQuran, surahNum + ".mp3"));
+                                    } catch (Throwable ignored) {}
+
+                                    success = true;
+                                    Log.i(TAG, "Successfully downloaded from mirror " + mirrorUrl + " -> " + targetFile.getAbsolutePath() + " (" + targetFile.length() + " bytes)");
+                                    break; // Successfully downloaded, stop checking mirrors
+                                }
+                            }
+                        } catch (Throwable mirrorErr) {
+                            Log.w(TAG, "Mirror failed: " + mirrorUrl + ", trying next...", mirrorErr);
                         }
                     }
                 } catch (Throwable t) {
@@ -522,6 +534,13 @@ public class MainActivity extends AppCompatActivity {
 
                 final boolean finalSuccess = success;
                 runOnUiThread(() -> {
+                    try {
+                        if (finalSuccess) {
+                            android.widget.Toast.makeText(MainActivity.this, "সুরা " + surahId + " MP3 ডাউনলোড সম্পন্ন! ('quran' ফোল্ডারে সংরক্ষিত)", android.widget.Toast.LENGTH_SHORT).show();
+                        } else {
+                            android.widget.Toast.makeText(MainActivity.this, "সুরা " + surahId + " MP3 ডাউনলোড করা যায়নি। সংযোগ চেক করুন।", android.widget.Toast.LENGTH_SHORT).show();
+                        }
+                    } catch (Throwable ignored) {}
                     if (webView != null) {
                         webView.evaluateJavascript("window.onSurahAudioDownloaded && window.onSurahAudioDownloaded(" + surahId + ", " + finalSuccess + ");", null);
                     }

@@ -41,22 +41,22 @@ jobs:
       - name: Collect Output APK
         run: |
           mkdir -p dist-apk
-          find android/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist-apk/Quran-Explorer-Offline-v3.1.1.apk \;
+          find android/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist-apk/Quran-Explorer-Offline-v3.1.2.apk \;
           ls -la dist-apk/
 
       - name: Upload APK as GitHub Action Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Quran-Explorer-Offline-v3.1.1-APK
-          path: dist-apk/Quran-Explorer-Offline-v3.1.1.apk
+          name: Quran-Explorer-Offline-v3.1.2-APK
+          path: dist-apk/Quran-Explorer-Offline-v3.1.2.apk
           retention-days: 30
 
       - name: Create / Update GitHub Release
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         with:
-          tag_name: v3.1.1-offline-apk
-          name: "Quran Explorer Offline APK v3.1.1 (Instant Surah Navigation + Auto-Save Hidden Quran MP3)"
+          tag_name: v3.1.2-offline-apk
+          name: "Quran Explorer Offline APK v3.1.2 (Instant Playback + Fast Multi-Mirror MP3 Download)"
           body: |
             ## 📱 কুরআন অন্বেষা — ডুয়েল-সাপোর্টেড অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.1.1)
             

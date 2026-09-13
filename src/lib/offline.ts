@@ -326,10 +326,10 @@ export function getFullSurahAudioPath(surahId: number): string {
   return `/data/quran/audio/${sStr}.mp3`;
 }
 
-/** Remote high-quality recitation URL for full surah MP3 */
+/** Remote high-quality recitation URL for full surah MP3 (fast CDN) */
 export function getFullSurahRemoteUrl(surahId: number): string {
   const sStr = String(surahId).padStart(3, "0");
-  return `https://server8.mp3quran.net/afs/${sStr}.mp3`;
+  return `https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/${sStr}.mp3`;
 }
 
 /** Check if full surah MP3 is saved offline in the quran audio storage */

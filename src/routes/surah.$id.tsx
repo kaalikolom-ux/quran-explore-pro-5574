@@ -1684,6 +1684,7 @@ function SurahDetailPage() {
   const [isPlayingVoiceSample, setIsPlayingVoiceSample] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const sampleAudioRef = useRef<HTMLAudioElement | null>(null);
+  const mp3DownloadTimeoutRef = useRef<any>(null);
 
   const [isAudioDownloaded, setIsAudioDownloaded] = useState(false);
   const [downloadingSurahAudio, setDownloadingSurahAudio] = useState(false);
@@ -1914,25 +1915,31 @@ function SurahDetailPage() {
     const sStr = String(surahId).padStart(3, "0");
     const fullSurahUrl = getFullSurahRemoteUrl(surahId);
 
+    // Safety timeout: Never keep the button spinning for more than 15 seconds
+    if (mp3DownloadTimeoutRef.current) clearTimeout(mp3DownloadTimeoutRef.current);
+    mp3DownloadTimeoutRef.current = setTimeout(() => {
+      setDownloadingFullMp3(false);
+    }, 15000);
+
     // 1. If running inside Android app with native QuranNative bridge:
     if (typeof window !== "undefined" && (window as any).QuranNative?.downloadSurahAudio) {
       toast.info(
         lang === "bn"
-          ? `সুরা ${meta.name_bn} MP3 অটোমেটিক ডাউনলোড ও সংরক্ষণ হচ্ছে...`
-          : `Downloading & auto-saving Surah ${meta.name_bn} MP3...`
+          ? `সুরা ${meta.name_bn}-এর MP3 ব্যাকগ্রাউন্ডে সংরক্ষণ হচ্ছে...`
+          : `Saving Surah ${meta.name_bn} MP3 in background...`
       );
 
       (window as any).onSurahAudioDownloaded = (id: number, success: boolean) => {
+        if (mp3DownloadTimeoutRef.current) clearTimeout(mp3DownloadTimeoutRef.current);
         setDownloadingFullMp3(false);
         if (id === surahId) {
           if (success) {
             setIsFullSurahMp3Saved(true);
             toast.success(
               lang === "bn"
-                ? `সুরা ${meta.name_bn} MP3 সংরক্ষিত হয়েছে! এখন ইন্টারনেট ছাড়াই সরাসরি অ্যাপে বাজবে।`
-                : `Surah ${meta.name_bn} MP3 saved! Available offline.`
+                ? `সুরা ${meta.name_bn}-এর MP3 সফলভাবে quran ফোল্ডারে সংরক্ষিত হয়েছে! এখন ইন্টারনেট ছাড়াও সরাসরি চলবে।`
+                : `Surah ${meta.name_bn} MP3 saved to quran folder! Available offline.`
             );
-            playFullSurahOfflineAudio();
           } else {
             toast.error(
               lang === "bn"
@@ -1947,19 +1954,24 @@ function SurahDetailPage() {
         (window as any).QuranNative.downloadSurahAudio(surahId, fullSurahUrl);
       } catch (nativeErr) {
         console.error("Native bridge audio download failed:", nativeErr);
+        if (mp3DownloadTimeoutRef.current) clearTimeout(mp3DownloadTimeoutRef.current);
         setDownloadingFullMp3(false);
       }
       return;
     }
 
-    // 2. Web browser / PWA fallback: fetch and store in IndexedDB
+    // 2. Web browser / PWA fallback: fetch with 15s timeout and store in IndexedDB
     try {
       toast.info(
         lang === "bn"
-          ? `সুরা ${meta.name_bn} MP3 ডাউনলোড ও সংরক্ষণ শুরু হয়েছে...`
+          ? `সুরা ${meta.name_bn}-এর MP3 সংরক্ষণ শুরু হয়েছে...`
           : `Downloading and saving Surah ${meta.name_bn} MP3...`
       );
-      const response = await fetch(fullSurahUrl);
+      const controller = new AbortController();
+      const fetchTimer = setTimeout(() => controller.abort(), 15000);
+      const response = await fetch(fullSurahUrl, { signal: controller.signal });
+      clearTimeout(fetchTimer);
+
       if (!response.ok) throw new Error("File download failed");
       const blob = await response.blob();
 
@@ -1969,10 +1981,9 @@ function SurahDetailPage() {
 
       toast.success(
         lang === "bn" 
-          ? `সুরা ${meta.name_bn} MP3 সংরক্ষিত হয়েছে! এখন ইন্টারনেট ছাড়াই অ্যাপে সরাসরি শুনতে পারবেন।` 
+          ? `সুরা ${meta.name_bn}-এর MP3 সংরক্ষিত হয়েছে! এখন ইন্টারনেট ছাড়াও অ্যাপে সরাসরি শুনতে পারবেন।` 
           : `Surah ${meta.name_bn} MP3 saved! Available offline.`
       );
-      playFullSurahOfflineAudio();
     } catch (err) {
       console.warn("Full MP3 fetch/save error:", err);
       toast.error(
@@ -1981,6 +1992,7 @@ function SurahDetailPage() {
           : `Failed to save Surah ${meta.name_bn} MP3. Check internet connection.`
       );
     } finally {
+      if (mp3DownloadTimeoutRef.current) clearTimeout(mp3DownloadTimeoutRef.current);
       setDownloadingFullMp3(false);
     }
   };
@@ -2997,7 +3009,6 @@ function SurahDetailPage() {
               <Button
                 size="sm"
                 variant={isPlayingFullSurah ? "default" : "outline"}
-                disabled={downloadingFullMp3}
                 onClick={(e) => {
                   if (isPlayingFullSurah) {
                     if (audioRef.current) audioRef.current.pause();
@@ -3007,10 +3018,11 @@ function SurahDetailPage() {
                   } else if (isFullSurahMp3Saved && !e.shiftKey && !e.altKey) {
                     playFullSurahOfflineAudio();
                   } else {
+                    playFullSurahOfflineAudio();
                     handleDownloadFullSurahMp3ToDevice();
                   }
                 }}
-                className={`h-7 px-2 text-[11px] font-medium shrink-0 transition-all ${
+                className={`h-7 px-2 text-[11px] font-medium shrink-0 transition-all cursor-pointer ${
                   isPlayingFullSurah
                     ? "bg-primary text-primary-foreground animate-pulse shadow-xs"
                     : isFullSurahMp3Saved
@@ -3021,14 +3033,14 @@ function SurahDetailPage() {
                   isPlayingFullSurah
                     ? "MP3 বন্ধ করুন"
                     : isFullSurahMp3Saved
-                    ? `সুরা ${meta.name_bn}-এর সংরক্ষিত অফলাইন MP3 শুনুন (পুনরায় ডিভাইসে ডাউনলোড করতে Shift চেপে ক্লিক করুন)`
-                    : `সুরা ${meta.name_bn}-এর সম্পূর্ণ MP3 আপনার মোবাইলে/কম্পিউটারে ডাউনলোড ও অফলাইনে সংরক্ষণ করুন`
+                    ? `সুরা ${meta.name_bn}-এর সংরক্ষিত অফলাইন MP3 শুনুন`
+                    : `সুরা ${meta.name_bn}-এর MP3 শুনুন এবং অফলাইনে সেভ করুন`
                 }
               >
-                {downloadingFullMp3 ? (
-                  <Loader2 className="size-3 mr-1 animate-spin text-primary" />
-                ) : isPlayingFullSurah ? (
+                {isPlayingFullSurah ? (
                   <Pause className="size-3 mr-1 fill-current shrink-0" />
+                ) : downloadingFullMp3 ? (
+                  <Loader2 className="size-3 mr-1 animate-spin text-primary" />
                 ) : isFullSurahMp3Saved ? (
                   <Check className="size-3 mr-1 text-emerald-500" />
                 ) : (

@@ -386,11 +386,24 @@ function SettingsPage() {
         </div>
       </div>
 
-      {/* অফলাইন ডাউনলোড */}
+      {/* অফলাইন টেক্সট ও অনুবাদ ডাটা */}
       <div className="space-y-3">
-        <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-          <Database className="size-4 text-primary" />
-          <span>{lang === "bn" ? "অফলাইন ডাউনলোড ম্যানেজমেন্ট" : "Offline Data Management"}</span>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+            <Database className="size-4 text-primary" />
+            <span>{lang === "bn" ? "অফলাইন টেক্সট ও অনুবাদ ডাটা" : "Offline Text & Translation Data"}</span>
+          </div>
+          <span className="text-[11px] text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-md font-normal">
+            {lang === "bn" ? "শুধুমাত্র টেক্সট ও অনুবাদ (অডিও নয়)" : "Text & translation only (No audio)"}
+          </span>
+        </div>
+
+        <div className="rounded-xl border border-primary/20 bg-primary/5 p-3 text-xs text-muted-foreground leading-relaxed">
+          <p>
+            {lang === "bn" 
+              ? "💡 তথ্য: পবিত্র কুরআনের ১১৪টি সূরার আরবি, বাংলা অনুবাদ ও তাফসির ডাটা অ্যাপটিতে ডিফল্টভাবেই অন্তর্ভুক্ত থাকে। অডিও/MP3 কখনোই সব একসাথে ডাউনলোড হয় না (১-৩ জিবি সাশ্রয় করতে)। আপনি যে সূরায় প্রবেশ করে [MP3] বাটনে ক্লিক করবেন, শুধুমাত্র সেই সূরার অডিও ফাইলটি ব্যাকগ্রাউন্ডে এককভাবে সেভ হবে।"
+              : "Note: All 114 surahs' Arabic and translations are already offline. Audio is never downloaded all at once. Only the surah you choose will download its individual MP3 on demand."}
+          </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -398,10 +411,10 @@ function SettingsPage() {
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-foreground">
-                  {lang === "bn" ? "১. সুরা ডাউনলোড (১১৪টি)" : "1. Download Surahs (114)"}
+                  {lang === "bn" ? "১. সুরা টেক্সট ডাটা (১১৪টি)" : "1. Surah Text Data (114)"}
                 </h3>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  {lang === "bn" ? "সম্পূর্ণ ১১৪টি সূরার লোকাল ডাটা ক্যাশ করুন" : "Cache all 114 surahs for full offline access"}
+                  {lang === "bn" ? "১১৪টি সূরার টেক্সট ও অনুবাদ ক্যাশ রিফ্রেশ করুন" : "Cache all 114 surahs text & translations"}
                 </p>
               </div>
               <HardDrive className="size-5 text-muted-foreground" />
@@ -410,7 +423,7 @@ function SettingsPage() {
             {surahProgress !== null && (
               <div className="space-y-1">
                 <div className="flex justify-between text-[11px] text-muted-foreground">
-                  <span>ডাউনলোড হচ্ছে...</span>
+                  <span>সংরক্ষণ হচ্ছে...</span>
                   <span>{surahProgress}%</span>
                 </div>
                 <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
@@ -429,12 +442,12 @@ function SettingsPage() {
               {downloadingSurahs ? (
                 <>
                   <RefreshCw className="size-3.5 mr-1.5 animate-spin" />
-                  ডাউনলোড হচ্ছে ({surahProgress}%)
+                  সংরক্ষণ হচ্ছে ({surahProgress}%)
                 </>
               ) : (
                 <>
                   <Download className="size-3.5 mr-1.5" />
-                  ১১৪টি সুরা ডাউনলোড করুন
+                  ১১৪টি সূরার টেক্সট সেভ করুন (অডিও নয়)
                 </>
               )}
             </Button>
@@ -444,10 +457,10 @@ function SettingsPage() {
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-foreground">
-                  {lang === "bn" ? "২. আয়াত ডাউনলোড (৬২৩৬টি)" : "2. Download Ayahs (6236)"}
+                  {lang === "bn" ? "২. আয়াত টেক্সট ডাটা (৬২৩৬টি)" : "2. Ayahs Text Data (6236)"}
                 </h3>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  {lang === "bn" ? "শব্দে শব্দে অর্থ ও রুটসহ অফলাইন ডাটা সেভ করুন" : "Save all ayahs with words and roots"}
+                  {lang === "bn" ? "শব্দে শব্দে অর্থ ও রুটসহ টেক্সট ডাটা সেভ করুন" : "Save all ayahs with words and roots"}
                 </p>
               </div>
               <Download className="size-5 text-muted-foreground" />
@@ -480,7 +493,7 @@ function SettingsPage() {
               ) : (
                 <>
                   <Download className="size-3.5 mr-1.5" />
-                  ৬২৩৬টি আয়াত অফলাইন সেভ করুন
+                  ৬২৩৬টি আয়াত টেক্সট সেভ করুন (অডিও নয়)
                 </>
               )}
             </Button>
