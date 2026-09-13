@@ -48,6 +48,84 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const url = new URL(request.url);
+
+      // 0. Supabase Edge Reverse Proxy
+      // Bypasses ISP IPv4 routing issues by proxying Supabase requests through Cloudflare Edge
+      if (url.pathname.startsWith("/api/supabase")) {
+        const origin = request.headers.get("origin") || url.origin;
+        const corsHeaders: Record<string, string> = {
+          "Access-Control-Allow-Origin": origin,
+          "Access-Control-Allow-Credentials": "true",
+          "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD",
+          "Access-Control-Allow-Headers":
+            request.headers.get("access-control-request-headers") ||
+            "authorization, apikey, content-type, x-client-info, prefer, range",
+          "Access-Control-Expose-Headers":
+            "content-range, x-total-count, content-length, range, location",
+          "Access-Control-Max-Age": "86400",
+        };
+
+        if (request.method === "OPTIONS") {
+          return new Response(null, {
+            status: 204,
+            headers: corsHeaders,
+          });
+        }
+
+        const targetPath = url.pathname.replace(/^\/api\/supabase/, "") || "/";
+        const upstreamHost = "djoshusyzfsndnmwpoxd.supabase.co";
+        const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+        const targetUrl = `https://${upstreamHost}${targetPath}${url.search}`;
+
+        const forwardHeaders = new Headers(request.headers);
+        forwardHeaders.delete("host");
+        forwardHeaders.delete("connection");
+        forwardHeaders.delete("cf-connecting-ip");
+        forwardHeaders.delete("cf-ray");
+        forwardHeaders.delete("cf-ipcountry");
+        forwardHeaders.delete("cf-visitor");
+        forwardHeaders.set("Host", upstreamHost);
+
+        let body: BodyInit | null | undefined = undefined;
+        if (request.method !== "GET" && request.method !== "HEAD") {
+          body = await request.arrayBuffer();
+        }
+
+        let upstreamResponse: Response;
+        try {
+          upstreamResponse = await fetch(targetUrl, {
+            method: request.method,
+            headers: forwardHeaders,
+            body,
+            redirect: "manual",
+          });
+        } catch (fetchErr) {
+          if (isLocal) {
+            const fallbackEdgeUrl = `https://wooniche.com/api/supabase${targetPath}${url.search}`;
+            forwardHeaders.set("Host", "wooniche.com");
+            upstreamResponse = await fetch(fallbackEdgeUrl, {
+              method: request.method,
+              headers: forwardHeaders,
+              body,
+              redirect: "manual",
+            });
+          } else {
+            throw fetchErr;
+          }
+        }
+
+        const resHeaders = new Headers(upstreamResponse.headers);
+        for (const [key, val] of Object.entries(corsHeaders)) {
+          resHeaders.set(key, val);
+        }
+
+        return new Response(upstreamResponse.body, {
+          status: upstreamResponse.status,
+          statusText: upstreamResponse.statusText,
+          headers: resHeaders,
+        });
+      }
+
       const isGet = request.method === "GET" || request.method === "HEAD";
       const isDynamic =
         url.pathname.startsWith("/admin") ||

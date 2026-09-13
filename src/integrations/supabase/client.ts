@@ -27,10 +27,37 @@ function createSupabaseFetch(supabaseKey: string): typeof fetch {
 }
 
 
+function getSupabaseEndpoint(): string {
+  const directUrl =
+    import.meta.env['VITE_SUPABASE_URL'] ||
+    process.env['SUPABASE_URL'] ||
+    'https://djoshusyzfsndnmwpoxd.supabase.co';
+
+  if (typeof window !== 'undefined') {
+    const origin = window.location.origin;
+    const isWooniche = origin.includes('wooniche.com');
+    const isLocalhost = origin.includes('localhost') || origin.includes('127.0.0.1');
+    const isCapacitor =
+      origin.startsWith('capacitor://') ||
+      origin.startsWith('ionic://') ||
+      origin.startsWith('file:') ||
+      (window as any).Capacitor !== undefined;
+
+    if (isWooniche || isLocalhost) {
+      return `${origin}/api/supabase`;
+    }
+    if (isCapacitor) {
+      // In native Android APK, route through the live Cloudflare edge proxy
+      return 'https://wooniche.com/api/supabase';
+    }
+  }
+
+  return directUrl;
+}
+
 function createSupabaseClient() {
-  // Use import.meta.env for client-side (Vite build-time replacement)
-  // Fall back to process.env for SSR (server-side rendering)
-  const SUPABASE_URL = import.meta.env['VITE_SUPABASE_URL'] || process.env['SUPABASE_URL'];
+  // Use edge proxy on client/mobile to bypass ISP IPv4 routing issues; fall back to direct URL for SSR
+  const SUPABASE_URL = getSupabaseEndpoint();
   const SUPABASE_PUBLISHABLE_KEY = import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'] || process.env['SUPABASE_PUBLISHABLE_KEY'];
 
   if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
