@@ -637,11 +637,31 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
   return data;
 };
 
-const APP_DATA_VERSION = "20260911_v7_deep_core_meanings";
+const APP_DATA_VERSION = "20260914_v8_surah114_revised";
+
+const isCapacitorPlatform = (): boolean => {
+  if (typeof window === "undefined") return false;
+  const origin = window.location.origin;
+  return (
+    origin.startsWith("capacitor://") ||
+    origin.startsWith("ionic://") ||
+    origin.startsWith("file:") ||
+    (window as any).Capacitor !== undefined
+  );
+};
+
+const getSurahJsonUrl = (sId: number, isInit = false): string => {
+  const isCap = isCapacitorPlatform();
+  const base = isCap && (typeof navigator !== "undefined" ? navigator.onLine : true)
+    ? "https://wooniche.com"
+    : "";
+  const sub = isInit ? "init/" : "";
+  return `${base}/data/quran/surahs/${sub}${sId}.json?v=${APP_DATA_VERSION}`;
+};
 
 const fetchSurahData = async (sId: number): Promise<SurahData> => {
-  // 1. Fetch directly from local static JSON (Cloudflare Edge CDN / ServiceWorker Cache)
-  const url = `/data/quran/surahs/${sId}.json?v=${APP_DATA_VERSION}`;
+  // 1. Fetch directly from static JSON (Cloudflare Edge CDN / Capacitor remote)
+  const url = getSurahJsonUrl(sId, false);
   try {
     const res = await fetch(url);
     if (res.ok) {
@@ -665,7 +685,7 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
     return offlineData;
   }
 
-  // 3. Fallback to unversioned static path
+  // 3. Fallback to unversioned local static path (bundled in APK)
   const fallbackRes = await fetch(`/data/quran/surahs/${sId}.json`);
   if (fallbackRes.ok) {
     const freshData: SurahData = await fallbackRes.json();
@@ -684,16 +704,25 @@ const fetchSurahInitData = async (sId: number): Promise<SurahData> => {
     const offlineData = await getSurahOffline(sId);
     if (offlineData?.ayahs && offlineData.ayahs.length > 0) {
       applyLocalMetaOverrides(sId, offlineData);
-      // Non-blocking background sync of cloud overrides to offline storage
-      applyCloudOverrides(sId, offlineData).then((updated) => {
-        saveSurahOffline(sId, updated).catch(() => {});
-      }).catch(() => {});
+      // Non-blocking background sync: when online, fetch newest data from remote server and refresh cache
+      if (typeof navigator === "undefined" || navigator.onLine) {
+        fetch(getSurahJsonUrl(sId, false))
+          .then((r) => (r.ok ? r.json() : null))
+          .then(async (fresh) => {
+            if (fresh?.ayahs && fresh.ayahs.length > 0) {
+              applyLocalMetaOverrides(sId, fresh);
+              await applyCloudOverrides(sId, fresh);
+              await saveSurahOffline(sId, fresh);
+            }
+          })
+          .catch(() => {});
+      }
       return offlineData;
     }
   } catch {}
 
   // 2. Fetch lightweight init JSON (~15 KB, first 5 ayahs) - returns in 5-15ms!
-  const initUrl = `/data/quran/surahs/init/${sId}.json?v=${APP_DATA_VERSION}`;
+  const initUrl = getSurahJsonUrl(sId, true);
   try {
     const res = await fetch(initUrl);
     if (res.ok) {
@@ -2093,8 +2122,12 @@ function SurahDetailPage() {
     );
 
     try {
-      // 1. Fetch fresh JSON from edge/static
-      const res = await fetch(`/data/quran/surahs/${surahId}.json?v=${Date.now()}`);
+      // 1. Fetch fresh JSON from live Cloudflare Edge (supporting Capacitor mobile app)
+      const isCap = isCapacitorPlatform();
+      const baseUrl = isCap ? "https://wooniche.com" : "";
+      const res = await fetch(`${baseUrl}/data/quran/surahs/${surahId}.json?v=${Date.now()}`, {
+        cache: "no-store",
+      });
       let baseData: SurahData;
       if (res.ok) {
         baseData = await res.json();
@@ -3196,6 +3229,19 @@ function SurahDetailPage() {
                 title={isLoopingSurah ? "লুপ বন্ধ করুন" : "সুরাটি শেষ হলে আবার শুরু থেকে বাজান (লুপ)"}
               >
                 <Repeat className={`size-3.5 ${isLoopingSurah ? "text-primary stroke-[2.5]" : ""}`} />
+              </Button>
+
+              {/* ১-ক্লিক ক্লাউড সিঙ্ক (Sync Now) বাটন */}
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={isSyncingCloud}
+                onClick={handleSyncFromCloud}
+                className="h-7 px-2 text-[11px] font-medium transition-all shrink-0 cursor-pointer text-muted-foreground hover:text-foreground hover:border-primary/40"
+                title={lang === "bn" ? "ক্লাউড থেকে এই সুরার সর্বশেষ অনুবাদ ও মেটাডাটা রিফ্রেশ করুন" : "Sync latest translations for this surah from cloud"}
+              >
+                <RefreshCw className={`size-3.5 ${isSyncingCloud ? "animate-spin text-primary" : "text-primary"}`} />
+                <span className="ml-1 text-[11px] font-medium">{lang === "bn" ? "সিঙ্ক" : "Sync"}</span>
               </Button>
 
               <Button

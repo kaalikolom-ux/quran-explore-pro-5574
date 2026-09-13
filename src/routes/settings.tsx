@@ -131,17 +131,28 @@ function SettingsPage() {
       for (const r of transRows) if (r.surah) surahsToSync.add(r.surah);
       for (const r of verseRows) if (r.surah) surahsToSync.add(r.surah);
 
-      // If specific surahs have overrides, sync those + always ensure Surah 1 is checked
+      // If specific surahs have overrides, sync those + always ensure Surah 1 and Surah 114 are checked
       surahsToSync.add(1);
+      surahsToSync.add(114);
       const list = Array.from(surahsToSync).sort((a, b) => a - b);
       const totalToSync = list.length;
       let count = 0;
+
+      const isCapacitor =
+        typeof window !== "undefined" &&
+        (window.location.origin.startsWith("capacitor://") ||
+          window.location.origin.startsWith("ionic://") ||
+          window.location.origin.startsWith("file:") ||
+          (window as any).Capacitor !== undefined);
+      const baseUrl = isCapacitor ? "https://wooniche.com" : "";
 
       for (const sId of list) {
         count++;
         setSyncProgress(Math.round((count / totalToSync) * 100));
         try {
-          const res = await fetch(`/data/quran/surahs/${sId}.json?v=${Date.now()}`);
+          const res = await fetch(`${baseUrl}/data/quran/surahs/${sId}.json?v=${Date.now()}`, {
+            cache: "no-store",
+          });
           if (res.ok) {
             const data = await res.json();
             if (data?.ayahs) {
