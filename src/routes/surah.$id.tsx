@@ -66,6 +66,12 @@ import {
   AUDIO_CACHE, 
   SURAH_TEXT_CACHE 
 } from "@/lib/offline";
+import {
+  getSurahTimings,
+  findActiveAyahAndWord,
+  findActiveWordForAyah,
+  type SurahTimings,
+} from "@/lib/audioTimings";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -927,6 +933,7 @@ interface AyahCardProps {
   onSelectWord: (info: { surah: number; ayah: number; word: QuranWord }) => void;
   playingPhase?: "arabic" | "translation" | null;
   isAudioRestrictedForVisitor?: boolean;
+  activeWordPos?: number | null;
 }
 
 const AyahCard = React.memo(function AyahCard({
@@ -971,6 +978,7 @@ const AyahCard = React.memo(function AyahCard({
   onSaveEdit,
   onCancelEdit,
   onSelectWord,
+  activeWordPos,
 }: AyahCardProps) {
   const hasConventionalBnData = Boolean(
     ((ayah.conventional_bn || (ayah as any).translation_bn) ?? "").trim().length > 0
@@ -1189,44 +1197,63 @@ const AyahCard = React.memo(function AyahCard({
         style={{ display: showArabic ? "flex" : "none" }}
         className="flex-wrap items-center justify-start gap-x-4 gap-y-4 py-2 border-b border-border/40"
       >
-        {ayah.words.map((word) => (
-          <div
-            key={word.position}
-            onClick={() =>
-              onSelectWord({
-                surah: surahId,
-                ayah: ayah.ayah,
-                word,
-              })
-            }
-            className="group flex flex-col items-center cursor-pointer rounded-lg p-1.5 transition-all hover:bg-muted/60 active:scale-95"
-          >
-            <span
-              className="arabic text-foreground transition-colors group-hover:text-primary leading-loose"
-              style={{ fontSize: `${arabicFontSize}px` }}
+        {ayah.words.map((word) => {
+          const isActiveWord = isPlaying && activeWordPos === word.position;
+          return (
+            <div
+              key={word.position}
+              onClick={() =>
+                onSelectWord({
+                  surah: surahId,
+                  ayah: ayah.ayah,
+                  word,
+                })
+              }
+              className={`group flex flex-col items-center cursor-pointer rounded-xl p-1.5 transition-all ${
+                isActiveWord
+                  ? "quran-word-3d-active"
+                  : "hover:bg-muted/60 active:scale-95"
+              }`}
             >
-              {word.text_uthmani}
-            </span>
-            <span
-              style={{
-                display: showWordByWord && word.transliteration ? "block" : "none",
-                fontSize: `${Math.max(10, translationFontSize - 4)}px`,
-              }}
-              className="font-mono text-muted-foreground/80 italic group-hover:text-foreground mt-0.5"
-            >
-              {word.transliteration}
-            </span>
-            <span
-              style={{
-                display: showWordByWord && (lang === "en" ? !!(word.translation_en || word.translation_bn) : !!word.translation_bn) ? "block" : "none",
-                fontSize: `${Math.max(11, translationFontSize - 3)}px`,
-              }}
-              className="text-muted-foreground font-medium transition-colors group-hover:text-foreground mt-0.5 text-center"
-            >
-              {lang === "en" ? (word.translation_en || word.translation_bn) : word.translation_bn}
-            </span>
-          </div>
-        ))}
+              <span
+                className={`arabic transition-colors leading-loose ${
+                  isActiveWord
+                    ? "text-primary font-bold"
+                    : "text-foreground group-hover:text-primary"
+                }`}
+                style={{ fontSize: `${arabicFontSize}px` }}
+              >
+                {word.text_uthmani}
+              </span>
+              <span
+                style={{
+                  display: showWordByWord && word.transliteration ? "block" : "none",
+                  fontSize: `${Math.max(10, translationFontSize - 4)}px`,
+                }}
+                className={`font-mono italic mt-0.5 ${
+                  isActiveWord
+                    ? "text-primary font-semibold"
+                    : "text-muted-foreground/80 group-hover:text-foreground"
+                }`}
+              >
+                {word.transliteration}
+              </span>
+              <span
+                style={{
+                  display: showWordByWord && (lang === "en" ? !!(word.translation_en || word.translation_bn) : !!word.translation_bn) ? "block" : "none",
+                  fontSize: `${Math.max(11, translationFontSize - 3)}px`,
+                }}
+                className={`font-medium transition-colors mt-0.5 text-center ${
+                  isActiveWord
+                    ? "text-foreground font-semibold"
+                    : "text-muted-foreground group-hover:text-foreground"
+                }`}
+              >
+                {lang === "en" ? (word.translation_en || word.translation_bn) : word.translation_bn}
+              </span>
+            </div>
+          );
+        })}
       </div>
 
       {/* [২] পুরো আয়াতের উচ্চারণ */}
@@ -1693,6 +1720,54 @@ function SurahDetailPage() {
   const [isFullSurahMp3Saved, setIsFullSurahMp3Saved] = useState(false);
   const [isPlayingFullSurah, setIsPlayingFullSurah] = useState(false);
 
+  // অডিও এবং শব্দে শব্দে ৩ডি সিনক্রোনাইজেশন টাইমিং
+  const [surahTimings, setSurahTimings] = useState<SurahTimings | null>(null);
+  const surahTimingsRef = useRef<SurahTimings | null>(null);
+  const [activeWordPos, setActiveWordPos] = useState<number | null>(null);
+  const activeWordPosRef = useRef<number | null>(null);
+  const playingAyahRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    playingAyahRef.current = playingAyah;
+  }, [playingAyah]);
+
+  useEffect(() => {
+    activeWordPosRef.current = activeWordPos;
+  }, [activeWordPos]);
+
+  useEffect(() => {
+    surahTimingsRef.current = surahTimings;
+  }, [surahTimings]);
+
+  useEffect(() => {
+    let isCancelled = false;
+    getSurahTimings(surahId).then((data) => {
+      if (!isCancelled && data) {
+        setSurahTimings(data);
+        surahTimingsRef.current = data;
+      }
+    });
+    return () => {
+      isCancelled = true;
+    };
+  }, [surahId]);
+
+  useEffect(() => {
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      if (sampleAudioRef.current) {
+        sampleAudioRef.current.pause();
+      }
+      setIsPlayingFullSurah(false);
+      setPlayingAyah(null);
+      playingAyahRef.current = null;
+      setActiveWordPos(null);
+      activeWordPosRef.current = null;
+    };
+  }, [surahId]);
+
   const [cachedAyahs, setCachedAyahs] = useState<Set<number>>(new Set());
   const [downloadingAyahsMap, setDownloadingAyahsMap] = useState<Record<number, boolean>>({});
 
@@ -2115,7 +2190,28 @@ function SurahDetailPage() {
       audio.onplay = () => {
         setIsPlayingFullSurah(true);
         setPlayingAyah(1);
+        playingAyahRef.current = 1;
         setPlayingPhase("arabic");
+      };
+
+      audio.ontimeupdate = () => {
+        const currentMs = audio.currentTime * 1000;
+        const timings = surahTimingsRef.current?.timestamps;
+        if (!timings || timings.length === 0) return;
+
+        const match = findActiveAyahAndWord(timings, currentMs);
+        if (match) {
+          if (match.ayah !== playingAyahRef.current) {
+            setPlayingAyah(match.ayah);
+            playingAyahRef.current = match.ayah;
+            setVisibleCount((prev) => Math.max(prev, match.ayah + 5));
+            scrollToAyah(match.ayah);
+          }
+          if (match.wordPos !== activeWordPosRef.current) {
+            setActiveWordPos(match.wordPos);
+            activeWordPosRef.current = match.wordPos;
+          }
+        }
       };
 
       audio.onended = () => {
@@ -2125,6 +2221,9 @@ function SurahDetailPage() {
         } else {
           setIsPlayingFullSurah(false);
           setPlayingAyah(null);
+          playingAyahRef.current = null;
+          setActiveWordPos(null);
+          activeWordPosRef.current = null;
           setPlayingPhase(null);
           toast.success(
             lang === "bn"
@@ -2138,6 +2237,9 @@ function SurahDetailPage() {
         console.warn("Audio element error on full surah playback:", e);
         setIsPlayingFullSurah(false);
         setPlayingAyah(null);
+        playingAyahRef.current = null;
+        setActiveWordPos(null);
+        activeWordPosRef.current = null;
         setPlayingPhase(null);
         toast.error(
           lang === "bn"
@@ -2158,6 +2260,9 @@ function SurahDetailPage() {
       console.error("Full surah offline playback error:", e);
       setIsPlayingFullSurah(false);
       setPlayingAyah(null);
+      playingAyahRef.current = null;
+      setActiveWordPos(null);
+      activeWordPosRef.current = null;
       setPlayingPhase(null);
       toast.error(
         lang === "bn"
@@ -2165,7 +2270,7 @@ function SurahDetailPage() {
           : "Failed to play saved MP3"
       );
     }
-  }, [surahId, isLoopingSurah, lang, meta.name_bn, isAdmin, isSurahAudioAllowed]);
+  }, [surahId, isLoopingSurah, lang, meta.name_bn, isAdmin, isSurahAudioAllowed, scrollToAyah]);
 
   const playAyahSequentially = useCallback(
     async (ayahNum: number, targetPhase?: "arabic" | "translation") => {
@@ -2222,7 +2327,24 @@ function SurahDetailPage() {
           const audio = new Audio(audioUrl);
           audioRef.current = audio;
 
+          audio.ontimeupdate = () => {
+            const currentAyahMs = audio.currentTime * 1000;
+            const timings = surahTimingsRef.current?.timestamps;
+            const ayahTiming = timings?.find((t) => t.ayah === ayahNum);
+            const currentAyahObj = currentSurahData?.ayahs?.find((a) => a.ayah === ayahNum);
+            const totalWords = currentAyahObj?.words?.length || 0;
+            const durationMs = audio.duration ? audio.duration * 1000 : 0;
+
+            const matchedWordPos = findActiveWordForAyah(ayahTiming, currentAyahMs, totalWords, durationMs);
+            if (matchedWordPos !== activeWordPosRef.current) {
+              setActiveWordPos(matchedWordPos);
+              activeWordPosRef.current = matchedWordPos;
+            }
+          };
+
           audio.play().catch(() => {
+            setActiveWordPos(null);
+            activeWordPosRef.current = null;
             if (ayahNum === 1 && isFullSurahMp3Saved) {
               console.log("Ayah 1 playback failed, falling back to full surah offline MP3");
               playFullSurahOfflineAudio();
@@ -2237,11 +2359,14 @@ function SurahDetailPage() {
               playAyahSequentially(ayahNum, "translation");
             } else {
               setPlayingAyah(null);
+              playingAyahRef.current = null;
               setPlayingPhase(null);
             }
           });
 
           audio.onended = () => {
+            setActiveWordPos(null);
+            activeWordPosRef.current = null;
             if (mode === "arabic_and_translation") {
               playAyahSequentially(ayahNum, "translation");
             } else {
@@ -2250,6 +2375,8 @@ function SurahDetailPage() {
           };
         } catch (err) {
           console.error("Arabic playback error:", err);
+          setActiveWordPos(null);
+          activeWordPosRef.current = null;
           if (ayahNum === 1 && isFullSurahMp3Saved) {
             console.log("Ayah 1 error, falling back to full surah offline MP3");
             playFullSurahOfflineAudio();
@@ -2262,6 +2389,8 @@ function SurahDetailPage() {
           }
         }
       } else {
+        setActiveWordPos(null);
+        activeWordPosRef.current = null;
         // ২. ন্যাচারাল পুরুষ AI কণ্ঠে অনুবাদের অডিও প্লেব্যাক
         if (!isAdmin && !isTranslationAudioAllowed(prefs.translationAudioTrack, false)) {
           if (mode === "translation_only") {
@@ -2380,6 +2509,9 @@ function SurahDetailPage() {
       }
       setIsPlayingFullSurah(false);
       setPlayingAyah(null);
+      playingAyahRef.current = null;
+      setActiveWordPos(null);
+      activeWordPosRef.current = null;
       setPlayingPhase(null);
       return;
     }
@@ -2389,6 +2521,9 @@ function SurahDetailPage() {
         audioRef.current.pause();
       }
       setPlayingAyah(null);
+      playingAyahRef.current = null;
+      setActiveWordPos(null);
+      activeWordPosRef.current = null;
       setPlayingPhase(null);
     } else {
       const isDeviceOffline = typeof navigator !== "undefined" && !navigator.onLine;
@@ -2452,9 +2587,34 @@ function SurahDetailPage() {
         return;
       }
 
+      if (isPlayingFullSurah && audioRef.current) {
+        if (playingAyah === ayahNum) {
+          audioRef.current.pause();
+          setIsPlayingFullSurah(false);
+          setPlayingAyah(null);
+          playingAyahRef.current = null;
+          setActiveWordPos(null);
+          activeWordPosRef.current = null;
+          setPlayingPhase(null);
+          return;
+        }
+        const timings = surahTimingsRef.current?.timestamps;
+        const targetTiming = timings?.find((t) => t.ayah === ayahNum);
+        if (targetTiming) {
+          audioRef.current.currentTime = targetTiming.start / 1000;
+          setPlayingAyah(ayahNum);
+          playingAyahRef.current = ayahNum;
+          scrollToAyah(ayahNum);
+          return;
+        }
+      }
+
       if (playingAyah === ayahNum) {
         if (audioRef.current) audioRef.current.pause();
         setPlayingAyah(null);
+        playingAyahRef.current = null;
+        setActiveWordPos(null);
+        activeWordPosRef.current = null;
         setPlayingPhase(null);
       } else {
         const initialPhase =
@@ -2462,7 +2622,7 @@ function SurahDetailPage() {
         playAyahSequentially(ayahNum, initialPhase);
       }
     },
-    [playingAyah, playAyahSequentially, prefs.audioPlaybackMode, prefs.translationAudioTrack, isAdmin, isSurahAudioAllowed, isTranslationAudioAllowed, surahId, lang]
+    [playingAyah, isPlayingFullSurah, playAyahSequentially, prefs.audioPlaybackMode, prefs.translationAudioTrack, isAdmin, isSurahAudioAllowed, isTranslationAudioAllowed, surahId, lang, scrollToAyah]
   );
 
   const handlePlayVoiceSample = async (track: TranslationAudioTrack) => {
@@ -2918,7 +3078,7 @@ function SurahDetailPage() {
                       {isPlayingFullSurah ? (
                         <>
                           <Volume2 className="size-2.5" />
-                          <span>অফলাইন MP3...</span>
+                          <span>MP3 (আয়াত {formatNumber(playingAyah || 1, lang)})...</span>
                         </>
                       ) : playingPhase === "translation" ? (
                         <>
@@ -2946,7 +3106,7 @@ function SurahDetailPage() {
                     {isSurahPlaying ? (
                       <>
                         <Pause className="size-3.5 mr-1 fill-current shrink-0" />
-                        <span>{isPlayingFullSurah ? "থামান" : `আয়াত ${formatNumber(playingAyah, lang)}`}</span>
+                        <span>{`আয়াত ${formatNumber(playingAyah || 1, lang)}`}</span>
                       </>
                     ) : (
                       <>
@@ -3227,6 +3387,7 @@ function SurahDetailPage() {
               onSaveEdit={handleSaveEdit}
               onCancelEdit={handleCancelEdit}
               onSelectWord={setSelectedWordInfo}
+              activeWordPos={isPlaying ? activeWordPos : null}
             />
           );
         })}

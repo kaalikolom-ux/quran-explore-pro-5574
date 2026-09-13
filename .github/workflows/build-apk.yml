@@ -41,36 +41,35 @@ jobs:
       - name: Collect Output APK
         run: |
           mkdir -p dist-apk
-          find android/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist-apk/Quran-Explorer-Offline-v3.1.2.apk \;
+          find android/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist-apk/Quran-Explorer-Offline-v3.1.3.apk \;
           ls -la dist-apk/
 
       - name: Upload APK as GitHub Action Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Quran-Explorer-Offline-v3.1.2-APK
-          path: dist-apk/Quran-Explorer-Offline-v3.1.2.apk
+          name: Quran-Explorer-Offline-v3.1.3-APK
+          path: dist-apk/Quran-Explorer-Offline-v3.1.3.apk
           retention-days: 30
 
       - name: Create / Update GitHub Release
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         with:
-          tag_name: v3.1.2-offline-apk
-          name: "Quran Explorer Offline APK v3.1.2 (Instant Playback + Fast Multi-Mirror MP3 Download)"
+          tag_name: v3.1.3-offline-apk
+          name: "Quran Explorer Offline APK v3.1.3 (Real-time Verse Progression & 3D Word Highlight)"
           body: |
-            ## 📱 কুরআন অন্বেষা — ডুয়েল-সাপোর্টেড অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.1.1)
+            ## 📱 কুরআন অন্বেষা — ডুয়েল-সাপোর্টেড অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.1.3)
             
             সম্পূর্ণ অফলাইন এবং অনলাইন উভয় পরিবেশের জন্য প্রস্তুতকৃত হাইব্রিড ডুয়েল সাপোর্টেড APK।
             
-            ### ✨ নতুন কী রয়েছে (v3.1.1 রিলিজ):
-            - **📖 তাৎক্ষণিক ১১৪টি সূরায় প্রবেশ ও অফলাইন মুসহাফ:** অ্যাপ চালু করলেই যেকোনো সূরায় এক ক্লিকে সরাসরি প্রবেশ করা যায়।
-            - **🎧 অফলাইন সম্পূর্ণ সুরা MP3 সংরক্ষণ ও প্লেব্যাক:** [🎧 MP3] বাটনে ক্লিক করলে ফাইলটি ব্যাকগ্রাউন্ডে নীরবে ডিভাইসের অভ্যন্তরীণ হিডেন `quran` ফোল্ডারে সেভ হয়ে যায় (.nomedia সহ) এবং পরবর্তীতে ইন্টারনেট ছাড়া এক ক্লিকে সরাসরি অ্যাপের ভেতর বাজে।
-            - **🚫 কোনো বাহ্যিক ব্রাউজার বা কালো স্ক্রিন নয়:** অডিও স্ট্রিমিং ও ডাউনলোডের জন্য কখনোই আলাদা উইন্ডো বা ব্রাউজার ওপেন হবে না।
-            - **⚡ HTTP Range (206 Partial Content) স্ট্রিমিং:** ডিভাইসের লোকাল স্টোরেজ থেকে অডিও ইনস্ট্যান্ট সিকিং ও প্লেব্যাক ১০০% নিরবচ্ছিন্ন।
-            - **🔄 স্বয়ংক্রিয় লাইভ আর্টিকেল সিঙ্ক:** ওয়েবসাইট থেকে নতুন প্রকাশিত সকল প্রবন্ধ ও গবেষণা তাৎক্ষণিক অ্যাপের সাথে সিঙ্ক হয় এবং অফলাইনে সংরক্ষিত থাকে।
+            ### ✨ নতুন কী রয়েছে (v3.1.3 রিলিজ):
+            - **🌟 রিয়েল-টাইম আয়াত পরিবর্তন ও অটো-স্ক্রোল:** অফলাইন MP3 বা তিলাওয়াত চলার সাথে সাথে স্ক্রিনের আয়াত স্বয়ংক্রিয়ভাবে পরবর্তী আয়াতে পরিবর্তিত হয়ে স্ক্রিনে ফোকাস রাখবে।
+            - **✨ শব্দে শব্দে ৩ডি (3D) হাইলাইটেড রিসাইটেশন:** ক্বারির পাঠের সাথে সাথে প্রতিটি শব্দ ত্রিমাত্রিক (3D Glow & Elevation) ইফেক্ট সহ স্পষ্টভাবে হাইলাইট হয়ে সামনের দিকে এগোবে।
+            - **⚡ মিলি-সেকেন্ড নির্ভুল অফলাইন টাইমিং:** সম্পূর্ণ ১১৪টি সুরার প্রতিটি আয়াত ও শব্দের খাঁটি সিনক্রোনাইজেশন টাইমিং অ্যাপের ভেতর প্রি-প্যাকেজড।
+            - **🎧 অফলাইন সম্পূর্ণ সুরা MP3 সংরক্ষণ ও প্লেব্যাক:** [🎧 MP3] বাটনে ক্লিক করলে তাৎক্ষণিক প্লেব্যাক শুরু হয় এবং ব্যাকগ্রাউন্ডে নীরবে ডিভাইসের নির্দিষ্ট `quran` ফোল্ডারে সেভ হয়।
             - **১১৪টি সুরা প্রি-ইনস্টল্ড:** শব্দে শব্দে বাংলা অর্থ, ইংরেজি অনুবাদ, ব্যাকরণ ও তাফসির ডাটা সরাসরি অ্যাপের ভেতর অন্তর্ভুক্ত।
             
-            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v3.1.1.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
-          files: dist-apk/Quran-Explorer-Offline-v3.1.1.apk
+            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v3.1.3.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
+          files: dist-apk/Quran-Explorer-Offline-v3.1.3.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
