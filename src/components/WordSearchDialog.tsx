@@ -47,7 +47,7 @@ export function WordSearchDialog({ selectedWord, onClose }: Props) {
 
           {/* ৩. উচ্চারণ ও বাংলা অনুবাদ */}
           {word.transliteration && (
-            <p className="text-xs italic text-muted-foreground font-mono">
+            <p className="text-xs italic text-foreground/80 dark:text-teal-100/90 font-mono tracking-wide">
               [{word.transliteration}]
             </p>
           )}

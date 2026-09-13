@@ -1230,10 +1230,10 @@ const AyahCard = React.memo(function AyahCard({
                   display: showWordByWord && word.transliteration ? "block" : "none",
                   fontSize: `${Math.max(10, translationFontSize - 4)}px`,
                 }}
-                className={`font-mono italic mt-0.5 ${
+                className={`font-mono italic mt-0.5 tracking-wide ${
                   isActiveWord
-                    ? "text-primary font-semibold"
-                    : "text-muted-foreground/80 group-hover:text-foreground"
+                    ? "text-emerald-600 dark:text-emerald-300 font-bold"
+                    : "text-foreground/80 dark:text-teal-100/90 group-hover:text-foreground"
                 }`}
               >
                 {word.transliteration}
@@ -1246,7 +1246,7 @@ const AyahCard = React.memo(function AyahCard({
                 className={`font-medium transition-colors mt-0.5 text-center ${
                   isActiveWord
                     ? "text-foreground font-semibold"
-                    : "text-muted-foreground group-hover:text-foreground"
+                    : "text-foreground/85 dark:text-foreground/90 group-hover:text-foreground"
                 }`}
               >
                 {lang === "en" ? (word.translation_en || word.translation_bn) : word.translation_bn}
@@ -4040,7 +4040,7 @@ function WordAndRootSearchDialog({
           </DialogTitle>
 
           {word.transliteration && (
-            <p className="text-xs italic text-muted-foreground font-mono">
+            <p className="text-xs italic text-foreground/80 dark:text-teal-100/90 font-mono tracking-wide">
               [{word.transliteration}]
             </p>
           )}
