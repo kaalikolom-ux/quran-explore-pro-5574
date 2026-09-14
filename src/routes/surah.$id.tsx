@@ -1798,6 +1798,12 @@ function SurahDetailPage() {
     };
   }, [surahId]);
 
+  useEffect(() => {
+    if (!search.ayah) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [surahId, search.ayah]);
+
   const [cachedAyahs, setCachedAyahs] = useState<Set<number>>(new Set());
   const [downloadingAyahsMap, setDownloadingAyahsMap] = useState<Record<number, boolean>>({});
 
@@ -3101,248 +3107,271 @@ function SurahDetailPage() {
               </div>
             </div>
 
-            <AyahJumpSearchForm
-              surahId={surahId}
-              totalAyahs={meta.total}
-              onNavigate={handleNavigate}
-              onScrollToAyah={scrollToAyah}
-            />
+            <div className="flex items-center gap-1 shrink-0">
+              <AyahJumpSearchForm
+                surahId={surahId}
+                totalAyahs={meta.total}
+                onNavigate={handleNavigate}
+                onScrollToAyah={scrollToAyah}
+              />
+
+              {/* পূর্ববর্তী ও পরবর্তী সূরা টগল বাটন (মোবাইল ও ডেস্কটপ উভয় ভিউতে সর্বদা দৃশ্যমান) */}
+              <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
+                <Button
+                  asChild={surahId > 1}
+                  variant="outline"
+                  size="sm"
+                  disabled={surahId <= 1}
+                  className={`h-7 w-7 p-0 text-xs transition-colors shrink-0 ${
+                    surahId <= 1 ? "opacity-30 pointer-events-none" : "hover:bg-muted cursor-pointer"
+                  }`}
+                  title={
+                    surahId > 1
+                      ? lang === "bn"
+                        ? `পূর্ববর্তী সূরা: ${SURAH_META_MAP[surahId - 1]?.name_bn || surahId - 1}`
+                        : `Previous Surah: ${SURAH_META_MAP[surahId - 1]?.name_ar || surahId - 1}`
+                      : lang === "bn" ? "এটি প্রথম সূরা" : "First Surah"
+                  }
+                >
+                  {surahId > 1 ? (
+                    <Link to="/surah/$id" params={{ id: String(surahId - 1) }}>
+                      <ChevronLeft className="size-3.5" />
+                    </Link>
+                  ) : (
+                    <span><ChevronLeft className="size-3.5" /></span>
+                  )}
+                </Button>
+
+                <Button
+                  asChild={surahId < 114}
+                  variant="outline"
+                  size="sm"
+                  disabled={surahId >= 114}
+                  className={`h-7 w-7 p-0 text-xs transition-colors shrink-0 ${
+                    surahId >= 114 ? "opacity-30 pointer-events-none" : "hover:bg-muted cursor-pointer"
+                  }`}
+                  title={
+                    surahId < 114
+                      ? lang === "bn"
+                        ? `পরবর্তী সূরা: ${SURAH_META_MAP[surahId + 1]?.name_bn || surahId + 1}`
+                        : `Next Surah: ${SURAH_META_MAP[surahId + 1]?.name_ar || surahId + 1}`
+                      : lang === "bn" ? "এটি শেষ সূরা" : "Last Surah"
+                  }
+                >
+                  {surahId < 114 ? (
+                    <Link to="/surah/$id" params={{ id: String(surahId + 1) }}>
+                      <ChevronRight className="size-3.5" />
+                    </Link>
+                  ) : (
+                    <span><ChevronRight className="size-3.5" /></span>
+                  )}
+                </Button>
+              </div>
+            </div>
           </div>
 
-          {/* বাটনের অংশ */}
-          <div className="flex items-center justify-between sm:justify-end gap-1.5 shrink-0 overflow-x-auto no-scrollbar pt-1 sm:pt-0 border-t sm:border-t-0 border-border/30">
-            <div className="flex items-center gap-1.5">
-              {isAudioRestrictedForVisitor ? (
-                <div
-                  onClick={() => {
-                    toast.info(
-                      lang === "bn"
-                        ? "এই সুরার অডিও প্লেব্যাক বর্তমানে অ্যাডমিন কর্তৃক সাময়িকভাবে স্থগিত রাখা হয়েছে।"
-                        : "Audio playback for this surah is currently restricted by administration."
-                    );
-                  }}
-                  className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg shrink-0 cursor-pointer shadow-2xs select-none"
-                  title="এই সুরার অডিও প্লেব্যাক বর্তমানে স্থগিত"
+          {/* বাটনের অংশ (অডিও ও মিডিয়া কন্ট্রোল) */}
+          <div className="flex items-center gap-1.5 shrink-0 overflow-x-auto no-scrollbar pt-1 sm:pt-0 border-t sm:border-t-0 border-border/30 sm:justify-end">
+            {isAudioRestrictedForVisitor ? (
+              <div
+                onClick={() => {
+                  toast.info(
+                    lang === "bn"
+                      ? "এই সুরার অডিও প্লেব্যাক বর্তমানে অ্যাডমিন কর্তৃক সাময়িকভাবে স্থগিত রাখা হয়েছে।"
+                      : "Audio playback for this surah is currently restricted by administration."
+                  );
+                }}
+                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg shrink-0 cursor-pointer shadow-2xs select-none"
+                title="এই সুরার অডিও প্লেব্যাক বর্তমানে স্থগিত"
+              >
+                <Lock className="size-3 text-amber-500 shrink-0" />
+                <span>{lang === "bn" ? "অডিও স্থগিত" : "Audio Restricted"}</span>
+              </div>
+            ) : (
+              <>
+                {/* অডিও সেটিংস ও মোড সিলেক্টর বাটন */}
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setAudioSettingsOpen(true)}
+                  className={`h-7 px-2 text-[11px] font-medium transition-all shrink-0 flex items-center gap-1 cursor-pointer ${
+                    prefs.audioPlaybackMode !== "arabic_only"
+                      ? "bg-primary/15 text-primary border-primary/50 shadow-2xs font-semibold"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                  title="অডিও প্লেব্যাক মোড ও অনুবাদের ভয়েস সেটিংস"
                 >
-                  <Lock className="size-3 text-amber-500 shrink-0" />
-                  <span>{lang === "bn" ? "অডিও স্থগিত" : "Audio Restricted"}</span>
-                </div>
-              ) : (
-                <>
-                  {/* অডিও সেটিংস ও মোড সিলেক্টর বাটন */}
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => setAudioSettingsOpen(true)}
-                    className={`h-7 px-2 text-[11px] font-medium transition-all shrink-0 flex items-center gap-1 cursor-pointer ${
-                      prefs.audioPlaybackMode !== "arabic_only"
-                        ? "bg-primary/15 text-primary border-primary/50 shadow-2xs font-semibold"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                    title="অডিও প্লেব্যাক মোড ও অনুবাদের ভয়েস সেটিংস"
+                  <Headphones className="size-3.5 text-primary shrink-0" />
+                  <span className="hidden sm:inline">
+                    {prefs.audioPlaybackMode === "arabic_only"
+                      ? "শুধু আরবী"
+                      : prefs.audioPlaybackMode === "arabic_and_translation"
+                      ? "আরবী + অনুবাদ"
+                      : "অনুবাদ শুধু"}
+                  </span>
+                  <ChevronDown className="size-3 text-muted-foreground opacity-70 shrink-0" />
+                </Button>
+
+                {/* অ্যাডমিন মোড নোটিশ ব্যাজ (যখন ভিজিটরদের জন্য অডিও বন্ধ কিন্তু এডমিন শুনতে পাচ্ছেন) */}
+                {isAdmin && !isSurahAudioAllowed(surahId, false) && (
+                  <span
+                    className="hidden lg:inline-flex items-center gap-1 text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full shrink-0 select-none"
+                    title="ভিজিটরদের জন্য এই সুরার অডিও বন্ধ রয়েছে, তবে এডমিন হিসেবে আপনি শুনতে পারছেন"
                   >
-                    <Headphones className="size-3.5 text-primary shrink-0" />
-                    <span className="hidden sm:inline">
-                      {prefs.audioPlaybackMode === "arabic_only"
-                        ? "শুধু আরবী"
-                        : prefs.audioPlaybackMode === "arabic_and_translation"
-                        ? "আরবী + অনুবাদ"
-                        : "অনুবাদ শুধু"}
-                    </span>
-                    <ChevronDown className="size-3 text-muted-foreground opacity-70 shrink-0" />
-                  </Button>
+                    <ShieldCheck className="size-3 text-amber-500" />
+                    <span>{lang === "bn" ? "এডমিন প্রিভিউ (ভিজিটরদের অডিও বন্ধ)" : "Admin Preview (Audio Hidden)"}</span>
+                  </span>
+                )}
 
-                  {/* অ্যাডমিন মোড নোটিশ ব্যাজ (যখন ভিজিটরদের জন্য অডিও বন্ধ কিন্তু এডমিন শুনতে পাচ্ছেন) */}
-                  {isAdmin && !isSurahAudioAllowed(surahId, false) && (
-                    <span
-                      className="hidden lg:inline-flex items-center gap-1 text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full shrink-0 select-none"
-                      title="ভিজিটরদের জন্য এই সুরার অডিও বন্ধ রয়েছে, তবে এডমিন হিসেবে আপনি শুনতে পারছেন"
-                    >
-                      <ShieldCheck className="size-3 text-amber-500" />
-                      <span>{lang === "bn" ? "এডমিন প্রিভিউ (ভিজিটরদের অডিও বন্ধ)" : "Admin Preview (Audio Hidden)"}</span>
-                    </span>
-                  )}
-
-                  {/* অ্যাক্টিভ ফেজ ব্যাজ (যখন অডিও চলমান থাকে) */}
-                  {isSurahPlaying && (
-                    <span className="hidden md:inline-flex items-center gap-1 text-[10px] font-semibold text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full animate-pulse shrink-0 select-none">
-                      {isPlayingFullSurah ? (
-                        <>
-                          <Volume2 className="size-2.5" />
-                          <span>MP3 (আয়াত {formatNumber(playingAyah || 1, lang)})...</span>
-                        </>
-                      ) : playingPhase === "translation" ? (
-                        <>
-                          <Mic className="size-2.5" />
-                          <span>অনুবাদ পাঠ...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Volume2 className="size-2.5" />
-                          <span>আরবী তিলাওয়াত...</span>
-                        </>
-                      )}
-                    </span>
-                  )}
-
-                  <Button
-                    size="sm"
-                    variant={isSurahPlaying ? "default" : "outline"}
-                    onClick={handleToggleSurahPlay}
-                    className={`h-7 px-2 sm:px-2.5 text-[11px] font-medium transition-all shrink-0 ${
-                      isSurahPlaying ? "bg-primary text-primary-foreground shadow-xs animate-pulse" : ""
-                    }`}
-                    title={isSurahPlaying ? "তেলাওয়াত বন্ধ করুন" : "সম্পূর্ণ সুরা একনাগাড়ে শুনুন"}
-                  >
-                    {isSurahPlaying ? (
+                {/* অ্যাক্টিভ ফেজ ব্যাজ (যখন অডিও চলমান থাকে) */}
+                {isSurahPlaying && (
+                  <span className="hidden md:inline-flex items-center gap-1 text-[10px] font-semibold text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full animate-pulse shrink-0 select-none">
+                    {isPlayingFullSurah ? (
                       <>
-                        <Pause className="size-3.5 mr-1 fill-current shrink-0" />
-                        <span>{`আয়াত ${formatNumber(playingAyah || 1, lang)}`}</span>
+                        <Volume2 className="size-2.5" />
+                        <span>MP3 (আয়াত {formatNumber(playingAyah || 1, lang)})...</span>
+                      </>
+                    ) : playingPhase === "translation" ? (
+                      <>
+                        <Mic className="size-2.5" />
+                        <span>অনুবাদ পাঠ...</span>
                       </>
                     ) : (
                       <>
-                        <Play className="size-3.5 mr-1 fill-current text-primary shrink-0" />
-                        <span>শুনুন</span>
+                        <Volume2 className="size-2.5" />
+                        <span>আরবী তিলাওয়াত...</span>
                       </>
                     )}
-                  </Button>
+                  </span>
+                )}
+
+                <Button
+                  size="sm"
+                  variant={isSurahPlaying ? "default" : "outline"}
+                  onClick={handleToggleSurahPlay}
+                  className={`h-7 px-2 sm:px-2.5 text-[11px] font-medium transition-all shrink-0 ${
+                    isSurahPlaying ? "bg-primary text-primary-foreground shadow-xs animate-pulse" : ""
+                  }`}
+                  title={isSurahPlaying ? "তেলাওয়াত বন্ধ করুন" : "সম্পূর্ণ সুরা একনাগাড়ে শুনুন"}
+                >
+                  {isSurahPlaying ? (
+                    <>
+                      <Pause className="size-3.5 mr-1 fill-current shrink-0" />
+                      <span>{`আয়াত ${formatNumber(playingAyah || 1, lang)}`}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play className="size-3.5 mr-1 fill-current text-primary shrink-0" />
+                      <span>শুনুন</span>
+                    </>
+                  )}
+                </Button>
+              </>
+            )}
+
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                const nextState = !isLoopingSurah;
+                setIsLoopingSurah(nextState);
+                if (nextState) {
+                  toast.success(lang === "bn" ? "লুপ মোড চালু হয়েছে (সুরা বারবার বাজবে)" : "Loop mode enabled");
+                } else {
+                  toast.info(lang === "bn" ? "লুপ মোড বন্ধ করা হয়েছে" : "Loop mode disabled");
+                }
+              }}
+              className={`h-7 px-2 text-[11px] font-medium transition-all shrink-0 ${
+                isLoopingSurah
+                  ? "bg-primary/15 text-primary border-primary/50 shadow-2xs font-semibold"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+              title={isLoopingSurah ? "লুপ বন্ধ করুন" : "সুরাটি শেষ হলে আবার শুরু থেকে বাজান (লুপ)"}
+            >
+              <Repeat className={`size-3.5 ${isLoopingSurah ? "text-primary stroke-[2.5]" : ""}`} />
+            </Button>
+
+            {/* ১-ক্লিক ক্লাউড সিঙ্ক (Sync Now) বাটন */}
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={isSyncingCloud}
+              onClick={handleSyncFromCloud}
+              className="h-7 px-2 text-[11px] font-medium transition-all shrink-0 cursor-pointer text-muted-foreground hover:text-foreground hover:border-primary/40"
+              title={lang === "bn" ? "ক্লাউড থেকে এই সুরার সর্বশেষ অনুবাদ ও মেটাডাটা রিফ্রেশ করুন" : "Sync latest translations for this surah from cloud"}
+            >
+              <RefreshCw className={`size-3.5 ${isSyncingCloud ? "animate-spin text-primary" : "text-primary"}`} />
+              <span className="ml-1 text-[11px] font-medium">{lang === "bn" ? "সিঙ্ক" : "Sync"}</span>
+            </Button>
+
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={downloadingSurahAudio || isAudioDownloaded}
+              onClick={handleDownloadThisSurahAudio}
+              className="h-7 px-2 text-[11px] font-medium hidden md:inline-flex shrink-0"
+              title={isAudioDownloaded ? "এই সুরার অডিও অফলাইনে সংরক্ষিত আছে" : "ওয়েব প্লেয়ারের জন্য সম্পূর্ণ সুরার অডিও ক্যাশ করুন"}
+            >
+              {downloadingSurahAudio ? (
+                <>
+                  <Loader2 className="size-3 mr-1 animate-spin text-primary" />
+                  <span>{audioProgress}%</span>
+                </>
+              ) : isAudioDownloaded ? (
+                <>
+                  <Check className="size-3 mr-1 text-emerald-500" />
+                  <span className="hidden sm:inline">ক্যাশড</span>
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 className="size-3 mr-1 text-primary" />
+                  <span className="hidden sm:inline">ক্যাশ</span>
                 </>
               )}
+            </Button>
 
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => {
-                  const nextState = !isLoopingSurah;
-                  setIsLoopingSurah(nextState);
-                  if (nextState) {
-                    toast.success(lang === "bn" ? "লুপ মোড চালু হয়েছে (সুরা বারবার বাজবে)" : "Loop mode enabled");
-                  } else {
-                    toast.info(lang === "bn" ? "লুপ মোড বন্ধ করা হয়েছে" : "Loop mode disabled");
-                  }
-                }}
-                className={`h-7 px-2 text-[11px] font-medium transition-all shrink-0 ${
-                  isLoopingSurah
-                    ? "bg-primary/15 text-primary border-primary/50 shadow-2xs font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-                title={isLoopingSurah ? "লুপ বন্ধ করুন" : "সুরাটি শেষ হলে আবার শুরু থেকে বাজান (লুপ)"}
-              >
-                <Repeat className={`size-3.5 ${isLoopingSurah ? "text-primary stroke-[2.5]" : ""}`} />
-              </Button>
-
-              {/* ১-ক্লিক ক্লাউড সিঙ্ক (Sync Now) বাটন */}
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={isSyncingCloud}
-                onClick={handleSyncFromCloud}
-                className="h-7 px-2 text-[11px] font-medium transition-all shrink-0 cursor-pointer text-muted-foreground hover:text-foreground hover:border-primary/40"
-                title={lang === "bn" ? "ক্লাউড থেকে এই সুরার সর্বশেষ অনুবাদ ও মেটাডাটা রিফ্রেশ করুন" : "Sync latest translations for this surah from cloud"}
-              >
-                <RefreshCw className={`size-3.5 ${isSyncingCloud ? "animate-spin text-primary" : "text-primary"}`} />
-                <span className="ml-1 text-[11px] font-medium">{lang === "bn" ? "সিঙ্ক" : "Sync"}</span>
-              </Button>
-
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={downloadingSurahAudio || isAudioDownloaded}
-                onClick={handleDownloadThisSurahAudio}
-                className="h-7 px-2 text-[11px] font-medium hidden md:inline-flex shrink-0"
-                title={isAudioDownloaded ? "এই সুরার অডিও অফলাইনে সংরক্ষিত আছে" : "ওয়েব প্লেয়ারের জন্য সম্পূর্ণ সুরার অডিও ক্যাশ করুন"}
-              >
-                {downloadingSurahAudio ? (
-                  <>
-                    <Loader2 className="size-3 mr-1 animate-spin text-primary" />
-                    <span>{audioProgress}%</span>
-                  </>
-                ) : isAudioDownloaded ? (
-                  <>
-                    <Check className="size-3 mr-1 text-emerald-500" />
-                    <span className="hidden sm:inline">ক্যাশড</span>
-                  </>
-                ) : (
-                  <>
-                    <CheckCircle2 className="size-3 mr-1 text-primary" />
-                    <span className="hidden sm:inline">ক্যাশ</span>
-                  </>
-                )}
-              </Button>
-
-              <Button
-                size="sm"
-                variant={isPlayingFullSurah ? "default" : "outline"}
-                onClick={(e) => {
-                  if (isPlayingFullSurah) {
-                    if (audioRef.current) audioRef.current.pause();
-                    setIsPlayingFullSurah(false);
-                    setPlayingAyah(null);
-                    setPlayingPhase(null);
-                  } else if (isFullSurahMp3Saved && !e.shiftKey && !e.altKey) {
-                    playFullSurahOfflineAudio();
-                  } else {
-                    playFullSurahOfflineAudio();
-                    handleDownloadFullSurahMp3ToDevice();
-                  }
-                }}
-                className={`h-7 px-2 text-[11px] font-medium shrink-0 transition-all cursor-pointer ${
-                  isPlayingFullSurah
-                    ? "bg-primary text-primary-foreground animate-pulse shadow-xs"
-                    : isFullSurahMp3Saved
-                    ? "bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 font-semibold"
-                    : "bg-primary/5 hover:bg-primary/15 text-primary border-primary/30"
-                }`}
-                title={
-                  isPlayingFullSurah
-                    ? "MP3 বন্ধ করুন"
-                    : isFullSurahMp3Saved
-                    ? `সুরা ${meta.name_bn}-এর সংরক্ষিত অফলাইন MP3 শুনুন`
-                    : `সুরা ${meta.name_bn}-এর MP3 শুনুন এবং অফলাইনে সেভ করুন`
+            <Button
+              size="sm"
+              variant={isPlayingFullSurah ? "default" : "outline"}
+              onClick={(e) => {
+                if (isPlayingFullSurah) {
+                  if (audioRef.current) audioRef.current.pause();
+                  setIsPlayingFullSurah(false);
+                  setPlayingAyah(null);
+                  setPlayingPhase(null);
+                } else if (isFullSurahMp3Saved && !e.shiftKey && !e.altKey) {
+                  playFullSurahOfflineAudio();
+                } else {
+                  playFullSurahOfflineAudio();
+                  handleDownloadFullSurahMp3ToDevice();
                 }
-              >
-                {isPlayingFullSurah ? (
-                  <Pause className="size-3 mr-1 fill-current shrink-0" />
-                ) : downloadingFullMp3 ? (
-                  <Loader2 className="size-3 mr-1 animate-spin text-primary" />
-                ) : isFullSurahMp3Saved ? (
-                  <Check className="size-3 mr-1 text-emerald-500" />
-                ) : (
-                  <FileAudio className="size-3 mr-1" />
-                )}
-                <span>{isPlayingFullSurah ? "থামান" : "MP3"}</span>
-              </Button>
-
-              {/* ক্লাউড সিঙ্ক বাটন (Sync latest translations and metadata from cloud) */}
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={isSyncingCloud}
-                onClick={handleSyncFromCloud}
-                className="h-7 px-2 text-[11px] font-medium shrink-0 transition-all cursor-pointer bg-emerald-500/5 hover:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
-                title={lang === "bn" ? "ডেস্কটপ থেকে আপডেট করা সর্বশেষ অনুবাদ ও মেটাডাটা সিঙ্ক করুন" : "Sync latest translations and metadata from cloud"}
-              >
-                <RefreshCw className={`size-3 mr-1 ${isSyncingCloud ? "animate-spin text-primary" : "text-emerald-500"}`} />
-                <span>{isSyncingCloud ? (lang === "bn" ? "সিঙ্ক হচ্ছে..." : "Syncing...") : (lang === "bn" ? "সিঙ্ক" : "Sync")}</span>
-              </Button>
-            </div>
-
-            <div className="flex items-center gap-1 shrink-0">
-              {surahId > 1 && (
-                <Button asChild variant="outline" size="sm" className="h-7 px-2 text-xs">
-                  <Link to="/surah/$id" params={{ id: String(surahId - 1) }}>
-                    <ChevronLeft className="size-3.5" />
-                  </Link>
-                </Button>
+              }}
+              className={`h-7 px-2 text-[11px] font-medium shrink-0 transition-all cursor-pointer ${
+                isPlayingFullSurah
+                  ? "bg-primary text-primary-foreground animate-pulse shadow-xs"
+                  : isFullSurahMp3Saved
+                  ? "bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 font-semibold"
+                  : "bg-primary/5 hover:bg-primary/15 text-primary border-primary/30"
+              }`}
+              title={
+                isPlayingFullSurah
+                  ? "MP3 বন্ধ করুন"
+                  : isFullSurahMp3Saved
+                  ? `সুরা ${meta.name_bn}-এর সংরক্ষিত অফলাইন MP3 শুনুন`
+                  : `সুরা ${meta.name_bn}-এর MP3 শুনুন এবং অফলাইনে সেভ করুন`
+              }
+            >
+              {isPlayingFullSurah ? (
+                <Pause className="size-3 mr-1 fill-current shrink-0" />
+              ) : downloadingFullMp3 ? (
+                <Loader2 className="size-3 mr-1 animate-spin text-primary" />
+              ) : isFullSurahMp3Saved ? (
+                <Check className="size-3 mr-1 text-emerald-500" />
+              ) : (
+                <FileAudio className="size-3 mr-1" />
               )}
-              {surahId < 114 && (
-                <Button asChild variant="outline" size="sm" className="h-7 px-2 text-xs">
-                  <Link to="/surah/$id" params={{ id: String(surahId + 1) }}>
-                    <ChevronRight className="size-3.5" />
-                  </Link>
-                </Button>
-              )}
-            </div>
+              <span>{isPlayingFullSurah ? "থামান" : "MP3"}</span>
+            </Button>
           </div>
         </div>
       </div>
@@ -3588,6 +3617,56 @@ function SurahDetailPage() {
           </div>
         )}
       </div>
+
+      {/* সুরার নিচে পূর্ববর্তী ও পরবর্তী সূরা নেভিগেশন কার্ড (Footer Surah Navigation) */}
+      <nav
+        aria-label={lang === "bn" ? "সূরা নেভিগেশন" : "Surah Navigation"}
+        className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-border/60"
+      >
+        {surahId > 1 ? (
+          <Link
+            to="/surah/$id"
+            params={{ id: String(surahId - 1) }}
+            className="group flex items-center justify-start gap-3 p-3.5 rounded-2xl border border-border/80 bg-card hover:bg-card/90 hover:border-primary/50 text-left transition-all shadow-2xs cursor-pointer"
+          >
+            <div className="size-8 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+              <ChevronLeft className="size-5 text-primary transition-transform group-hover:-translate-x-0.5" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[11px] text-muted-foreground font-medium">
+                {lang === "bn" ? "পূর্ববর্তী সূরা" : "Previous Surah"}
+              </p>
+              <h3 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors truncate font-serif">
+                {formatNumber(surahId - 1, lang)}. {lang === "bn" ? (SURAH_META_MAP[surahId - 1]?.name_bn || `সূরা ${surahId - 1}`) : (SURAH_META_MAP[surahId - 1]?.name_ar || `Surah ${surahId - 1}`)}
+              </h3>
+            </div>
+          </Link>
+        ) : (
+          <div className="hidden sm:block" />
+        )}
+
+        {surahId < 114 ? (
+          <Link
+            to="/surah/$id"
+            params={{ id: String(surahId + 1) }}
+            className="group flex items-center justify-end gap-3 p-3.5 rounded-2xl border border-border/80 bg-card hover:bg-card/90 hover:border-primary/50 text-right transition-all shadow-2xs cursor-pointer"
+          >
+            <div className="min-w-0 text-right">
+              <p className="text-[11px] text-muted-foreground font-medium">
+                {lang === "bn" ? "পরবর্তী সূরা" : "Next Surah"}
+              </p>
+              <h3 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors truncate font-serif">
+                {formatNumber(surahId + 1, lang)}. {lang === "bn" ? (SURAH_META_MAP[surahId + 1]?.name_bn || `সূরা ${surahId + 1}`) : (SURAH_META_MAP[surahId + 1]?.name_ar || `Surah ${surahId + 1}`)}
+              </h3>
+            </div>
+            <div className="size-8 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+              <ChevronRight className="size-5 text-primary transition-transform group-hover:translate-x-0.5" />
+            </div>
+          </Link>
+        ) : (
+          <div className="hidden sm:block" />
+        )}
+      </nav>
 
       <WordAndRootSearchDialog
         selectedWord={selectedWordInfo}
