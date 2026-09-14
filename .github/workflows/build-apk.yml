@@ -41,35 +41,35 @@ jobs:
       - name: Collect Output APK
         run: |
           mkdir -p dist-apk
-          find android/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist-apk/Quran-Explorer-Offline-v3.1.7.apk \;
+          find android/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist-apk/Quran-Explorer-Offline-v3.1.8.apk \;
           ls -la dist-apk/
 
       - name: Upload APK as GitHub Action Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Quran-Explorer-Offline-v3.1.7-APK
-          path: dist-apk/Quran-Explorer-Offline-v3.1.7.apk
+          name: Quran-Explorer-Offline-v3.1.8-APK
+          path: dist-apk/Quran-Explorer-Offline-v3.1.8.apk
           retention-days: 30
 
       - name: Create / Update GitHub Release
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         with:
-          tag_name: v3.1.7-offline-apk
-          name: "Quran Explorer Offline APK v3.1.7 (1-Click Cloud Sync & Surah 114 Revised Translation)"
+          tag_name: v3.1.8-offline-apk
+          name: "Quran Explorer Offline APK v3.1.8 (Mobile Surah Toggle, Footer Navigation & Cloud Sync)"
           body: |
-            ## 📱 কুরআন অন্বেষা — ডুয়েল-সাপোর্টেড অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.1.7)
+            ## 📱 কুরআন অন্বেষা — ডুয়েল-সাপোর্টেড অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.1.8)
             
             সম্পূর্ণ অফলাইন এবং অনলাইন উভয় পরিবেশের জন্য প্রস্তুতকৃত হাইব্রিড ডুয়েল সাপোর্টেড APK।
             
-            ### ✨ নতুন কী রয়েছে (v3.1.7 রিলিজ):
-            - **🔄 ১-ক্লিকে ক্লাউড সিঙ্ক (Sync Now):** ডেস্কটপ থেকে কোনো সুরার অনুবাদ এডিট বা আপডেট করার পর মোবাইলে এক ক্লিকেই সর্বশেষ অনুবাদ সিঙ্ক করে চিরতরে অফলাইনে সেভ করার ডেডিকেটেড বাটন।
-            - **📖 সুরা ১১৪ এবং সুরা ১-এর সংশোধিত অনুবাদ ও Revised Translation:** প্রতিটি সুরার অনুবাদ কাঠামোতে নতুন সংশোধিত অনুবাদ ও Revised Translation স্তরের সমন্বয় (১০০% অফলাইনে সংরক্ষিত)।
-            - **🔄 স্বয়ংক্রিয় ক্যাশ রিফ্রেশ:** অ্যাপ আপডেটের সাথে সাথে পুরোনো ক্যাশ অটো-ক্লিয়ার হয়ে নতুন সংশোধিত অনুবাদ তাত্ক্ষণিক লোড হবে।
-            - **✨ শব্দে শব্দে ৩ডি (3D) হাইলাইটেড রিসাইটেশন:** ক্বারির পাঠের সাথে সাথে প্রতিটি শব্দ মার্জিত বর্ডারহীন ত্রিমাত্রিক (3D Glow & Elevation) ইফেক্ট সহ স্পষ্টভাবে হাইলাইট হয়ে সামনের দিকে এগোবে।
+            ### ✨ নতুন কী রয়েছে (v3.1.8 রিলিজ):
+            - **⚡ মোবাইল ভিউতে পূর্ববর্তী ও পরবর্তী সূরা টগল বাটন:** হেডারের সার্চ বক্সের পাশেই স্থায়ীভাবে দৃশ্যমান Prev ও Next Surah বাটন।
+            - **📖 পেজের নিচে ফুটার সূরা নেভিগেশন কার্ড:** একটি সূরা পড়া শেষে পরবর্তী ও পূর্ববর্তী সূরায় সহজে যাওয়ার পূর্ণাঙ্গ লিঙ্ক কার্ড।
+            - **🔄 ১-ক্লিকে ক্লাউড সিঙ্ক (Sync Now):** ডেস্কটপ বা এডমিন থেকে করা সর্বশেষ অনুবাদ ও গবেষণা এক ক্লিকেই মোবাইলে সিঙ্ক করার শক্তিশালী ফিচার।
+            - **✨ শব্দে শব্দে ৩ডি (3D) হাইলাইটেড রিসাইটেশন:** ক্বারির পাঠের সাথে সাথে প্রতিটি শব্দ মার্জিত বর্ডারহীন ত্রিমাত্রিক (3D Glow & Elevation) ইফেক্ট সহ স্পষ্টভাবে হাইলাইট।
             - **১১৪টি সুরা প্রি-ইনস্টল্ড:** শব্দে শব্দে বাংলা অর্থ, ইংরেজি অনুবাদ, ব্যাকরণ ও তাফসির ডাটা সরাসরি অ্যাপের ভেতর অন্তর্ভুক্ত।
             
-            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v3.1.7.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
-          files: dist-apk/Quran-Explorer-Offline-v3.1.7.apk
+            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v3.1.8.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
+          files: dist-apk/Quran-Explorer-Offline-v3.1.8.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

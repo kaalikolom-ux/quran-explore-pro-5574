@@ -646,7 +646,9 @@ const isCapacitorPlatform = (): boolean => {
     origin.startsWith("capacitor://") ||
     origin.startsWith("ionic://") ||
     origin.startsWith("file:") ||
-    (window as any).Capacitor !== undefined
+    (window as any).Capacitor !== undefined ||
+    (window as any).QuranNative !== undefined ||
+    window.location.hostname.includes("androidplatform.net")
   );
 };
 
