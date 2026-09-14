@@ -97,6 +97,49 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "75d71bed-0cb0-4dfc-8681-b08cfffb1b6b",
+    "slug": "surah-yusuf-er-shopno-ekti-bhinno-path",
+    "title_bn": "সূরা ইউসুফের স্বপ্ন: একটি ভিন্ন পাঠ",
+    "title_en": "The Dream in Surah Yusuf: An Alternative Reading",
+    "excerpt_bn": "সূরা ইউসুফের সেই বহুল পরিচিত স্বপ্নের বিবরণ কি সত্যিই কোনো রাতের ঘুমন্ত স্বপ্ন ছিল? নাকি কোরআনের নিজস্ব অভ্যন্তরীণ সাক্ষ্য, শব্দমূল (কাউকাব), বানান রীতি (রাআ) এবং নেস্টিং পদ্ধতির ভিত্তিতে এক তরুণ হৃদয়ের অনন্য সত্য ও একত্ববাদের প্রত্যয়? এক গভীর ভাষাতাত্ত্বিক ও চিন্তাশীল বিশ্লেষণ।",
+    "excerpt_en": "Does Surah Yusuf truly narrate a nocturnal dream, or does the internal Quranic evidence, orthography of 'ra'a', and lexical semantics of 'kawkab' reveal a profound awakening of monotheistic insight? An in-depth textual exploration.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-14T14:16:34.456Z",
+    "created_at": "2026-09-14T14:16:34.456Z",
+    "updated_at": "2026-09-14T14:16:34.456Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "tags": [
+      "কুরআনিক",
+      "সূরা ইউসুফ",
+      "ইউসুফের স্বপ্ন",
+      "কাউকাব",
+      "কোরআনিক ভাষাশৈলী",
+      "নেস্টিং",
+      "ভাষাতত্ত্ব",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    }
+  },
+{
     "id": "d0d4df7c-cadd-4d73-b5f3-7f4d67b68447",
     "slug": "bap-dadar-ondho-onukoron-bonam-sotter-onushoron-quraner-diknirdeshona",
     "title_bn": "বাপ-দাদার অন্ধ অনুকরণ বনাম সত্যের অনুসরণ: কুরআনের সুস্পষ্ট দিকনির্দেশনা",
