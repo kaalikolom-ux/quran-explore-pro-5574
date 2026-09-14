@@ -96,18 +96,18 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 };
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
-  {
+    {
     "id": "e72a819b-7228-4e91-bc19-5d7201280072",
     "slug": "the-hidden-subconscious-data-stream-and-its-impact",
     "title_bn": "দ্য হিডেন সাবকনশাস ডেটা-স্ট্রিম অ্যান্ড ইটস ইমপ্যাক্ট: সূরা আল-জ্বীন (৭২: ১-২৮)",
     "title_en": "The Hidden Subconscious Data-Stream and Its Impact: Surah Al-Jinn (72: 1-28)",
-    "excerpt_bn": "মানুষের অবচেতন মন (সুপ্ত এনার্জি-ভেক্টর/জ্বীন) কীভাবে মহাজাগতিক সত্যের সিগন্যাল ডিকোড করে? মহাবিশ্বের হাই-লেভেল ডেটা সিকিউরিটি, উল্কা ও প্লাজমা ডিটেক্টরের কসমিক ফায়ারওয়াল, এবং কোয়ান্টাম এনট্যাঙ্গলমেন্ট ও এন্ড-টু-এন্ড এনক্রিপশনের আলোকে সূরা আল-জ্বীন (৭২: ১-২৮)-এর এক যুগান্তকারী বিজ্ঞানভিত্তিক কোর-টেক্সট বিশ্লেষণ।",
-    "excerpt_en": "A groundbreaking scientific and cybernetic decoding of Surah Al-Jinn (72: 1-28). Exploring subconscious electromagnetic data-streams, cosmic firewalls against unauthorized data-sniffing, quantum parity checking, and end-to-end encrypted revelation.",
+    "excerpt_bn": "মানুষের অবচেতন মন (সুপ্ত এনার্জি-ভেক্টর/জ্বীন) কীভাবে মহাজাগতিক সত্যের সিগন্যাল ডিকোড করে? মহাবিশ্বের হাই-লেভেল ডেটা সিকিউরিটি, উল্কা ও প্লাজমা ডিটেক্টরের কসমিক ফায়ারওয়াল, এবং কোয়ান্টাম এনট্যাঙ্গলমেন্ট ও এন্ড-টু-এন্ড এনক্রিপশনের আলোকে সূরা আল-জ্বীন (৭২: ১-২৮)-এর ২৮টি আয়াতের পৃথক পৃথক বিজ্ঞানভিত্তিক কোর-টেক্সট ও আরবি বিশ্লেষণ।",
+    "excerpt_en": "A comprehensive verse-by-verse (Ayah 1 to 28) scientific and cybernetic decoding of Surah Al-Jinn with authentic Uthmani script. Exploring subconscious electromagnetic data-streams, cosmic firewalls against unauthorized data-sniffing, quantum parity checking, and end-to-end encrypted revelation.",
     "cover_image_url": null,
     "published": true,
-    "published_at": "2026-09-14T22:42:16.993Z",
-    "created_at": "2026-09-14T22:42:16.993Z",
-    "updated_at": "2026-09-14T22:42:16.993Z",
+    "published_at": "2026-09-14T22:56:35.618Z",
+    "created_at": "2026-09-14T22:56:35.618Z",
+    "updated_at": "2026-09-14T22:56:35.618Z",
     "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
     "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
     "tags": [
