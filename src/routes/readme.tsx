@@ -803,8 +803,8 @@ function ReadmePage() {
         </h3>
         <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
           {lang === "bn"
-            ? "ডেভেলপমেন্ট ও গবেষণা: Alam M • ওয়েবসাইট: wooniche.com • সর্বস্বত্ব সংরক্ষিত © ২০২৬।"
-            : "Development & Research by Alam M • Website: wooniche.com • All Rights Reserved © 2026."}
+            ? "ডেভেলপমেন্ট ও প্রকাশনা: notabene inc. • গবেষণা ও পরিকল্পনা: Alam M • প্যাকেজ: com.notabene.quranexplorer • ওয়েবসাইট: wooniche.com • সর্বস্বত্ব সংরক্ষিত © ২০২৬।"
+            : "Development & Publishing by notabene inc. • Research & Concept: Alam M • Package: com.notabene.quranexplorer • Website: wooniche.com • All Rights Reserved © 2026."}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <a

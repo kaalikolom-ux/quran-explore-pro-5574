@@ -20,13 +20,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/download")({
   head: () => ({
     meta: [
-      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.1.8) — অফিসিয়াল ইনস্টলার" },
+      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.2.0) — notabene inc." },
       {
         name: "description",
-        content: "Download official কুরআন Dual Support Android App APK installer (Version 3.1.8). Created by Alam M. 100% Offline + Automatic Online Cloud Sync + 3D Word-by-Word Highlighted Audio Recitation.",
+        content: "Download official কুরআন Dual Support Android App APK installer (Version 3.2.0). Published by notabene inc., Created by Alam M. Package: com.notabene.quranexplorer. 100% Offline + Automatic Online Cloud Sync.",
       },
-      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.1.8)" },
-      { property: "og:description", content: "Download official কুরআন Dual Support Android App APK installer (Version 3.1.8). Created by Alam M. 100% Offline + Automatic Online Cloud Sync + 3D Word-by-Word Highlighted Audio Recitation." },
+      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.2.0) — notabene inc." },
+      { property: "og:description", content: "Download official কুরআন Dual Support Android App APK installer (Version 3.2.0). Published by notabene inc., Created by Alam M. Package: com.notabene.quranexplorer." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -49,7 +49,7 @@ function DownloadPage() {
           {/* ব্যাজ */}
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-6">
             <Sparkles className="size-3.5 animate-pulse" />
-            <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + ৩ডি শব্দ হাইলাইট + অটো-সিঙ্ক (v3.1.8)" : "Dual Support: Offline + 3D Word Highlight + Auto-Sync (v3.1.8)"}</span>
+            <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + অটো-সিঙ্ক + notabene inc. (v3.2.0)" : "Dual Support: Offline + Auto-Sync + notabene inc. (v3.2.0)"}</span>
           </div>
 
           {/* অ্যাপ আইকন */}
@@ -66,6 +66,10 @@ function DownloadPage() {
             <span>কুরআন</span>
           </h1>
 
+          <p className="mt-2 text-xs sm:text-sm font-semibold text-primary">
+            Published by notabene inc. • Created by Alam M
+          </p>
+
           <p className="mt-3 text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed font-medium">
             {lang === "bn" 
               ? "সম্পূর্ণ ১০০% অফলাইন ও অনলাইন অটো-সিঙ্ক — ইন্টারনেট ছাড়াই ১১৪টি সূরার পূর্ণাঙ্গ পাঠ, শব্দে শব্দে অর্থ ও অনুবাদ এবং অনলাইনে গেলেই স্বয়ংক্রিয় ব্যাকগ্রাউন্ড সিঙ্ক্রোনাইজেশন।"
@@ -75,28 +79,28 @@ function DownloadPage() {
           {/* মেটাডাটা ব্যাজ গ্রিড */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs">
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              🏷️ Version: <strong className="text-primary font-bold">3.1.8 (মোবাইল টগল, ফুটার নেভিগেশন ও ক্লাউড সিঙ্ক)</strong>
+              🏷️ Version: <strong className="text-primary font-bold">3.2.0</strong>
+            </span>
+            <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
+              🏢 Publisher: <strong className="text-foreground font-bold">notabene inc.</strong>
+            </span>
+            <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
+              📦 Package: <code className="text-primary font-mono font-bold">com.notabene.quranexplorer</code>
             </span>
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
               👤 Creator: <strong className="text-foreground font-bold">Alam M</strong>
             </span>
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              📦 Size: <strong className="text-foreground font-bold">~২২.৭ MB</strong>
-            </span>
-            <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              ⚡ All 114 Surahs Pre-bundled
-            </span>
-            <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              🔄 1-Click Cloud Sync (Sync Now)
+              ⚡ All 114 Surahs Offline
             </span>
           </div>
 
           {/* ডাউনলোড অ্যাকশন বাটন */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <Button asChild size="lg" className="w-full sm:w-auto h-12 px-8 text-sm font-bold rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-950/30 cursor-pointer">
-              <a href="/downloads/Quran-Explorer-Offline-v3.1.8.apk" download="Quran-Explorer-Offline-v3.1.8.apk">
+              <a href="/downloads/Quran-Explorer-Offline-v3.2.0.apk" download="Quran-Explorer-Offline-v3.2.0.apk">
                 <Download className="size-4.5 mr-2" />
-                <span>{lang === "bn" ? "ডুয়েল সাপোর্ট APK ডাউনলোড করুন (v3.1.8)" : "Download Dual Support APK (v3.1.8)"}</span>
+                <span>{lang === "bn" ? "ডুয়েল সাপোর্ট APK ডাউনলোড করুন (v3.2.0)" : "Download Dual Support APK (v3.2.0)"}</span>
               </a>
             </Button>
           </div>
@@ -104,6 +108,10 @@ function DownloadPage() {
           <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
             <span className="text-emerald-600 dark:text-emerald-400 font-medium">
               ✓ {lang === "bn" ? "১০০% অফলাইন + অনলাইন অটো-সিঙ্ক" : "100% Offline + Online Auto-Sync"}
+            </span>
+            <span>•</span>
+            <span className="text-foreground font-medium">
+              © 2026 notabene inc. All rights reserved.
             </span>
           </div>
 
@@ -305,25 +313,25 @@ function DownloadPage() {
                 <li className="flex items-start gap-2">
                   <span className="font-bold text-foreground shrink-0">১.</span>
                   <span>
-                    <strong>play.google.com/console</strong>-এ লগইন করে <strong>"Create app"</strong> বাটনে চাপুন (App Name: <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">কুরআন — Quran Explorer</code>)।
+                    <strong>play.google.com/console</strong>-এ লগইন করে <strong>"Create app"</strong> বাটনে চাপুন (App Name: <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">কুরআন — Quran Explorer</code>, Package: <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground font-mono">com.notabene.quranexplorer</code>)।
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="font-bold text-foreground shrink-0">২.</span>
                   <span>
-                    <strong>"Production"</strong> বা <strong>"Testing"</strong> মেনু থেকে <strong>"Create new release"</strong>-এ ক্লিক করে ডাউনলোডকৃত <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">quran-v3.0.1.aab</code> ফাইলটি আপলোড করুন।
+                    <strong>"Production"</strong> বা <strong>"Testing"</strong> মেনু থেকে <strong>"Create new release"</strong>-এ ক্লিক করে রিলিজ APK/AAB আপলোড করুন।
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="font-bold text-foreground shrink-0">৩.</span>
                   <span>
-                    <strong>"Main store listing"</strong>-এ গিয়ে প্যাকেজের <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">store-listing.txt</code> থেকে টাইটেল, শর্ট ও ফুল ডেসক্রিপশন পেস্ট করুন এবং 512x512 আইকন ও 1024x500 ব্যানার আপলোড করুন।
+                    <strong>"Main store listing"</strong>-এ গিয়ে টাইটেল, শর্ট ও ফুল ডেসক্রিপশন পেস্ট করুন এবং ডেসক্রিপশনের নিচে কপিরাইট নোটিশ দিন: <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground text-[11px]">© 2026 notabene inc. All rights reserved. Developed by notabene inc.</code>
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="font-bold text-foreground shrink-0">৪.</span>
                   <span>
-                    <strong>Privacy policy</strong> ফিল্ডে আমাদের লাইভ লিংক <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">https://wooniche.com/privacy</code> পেস্ট করুন এবং অ্যাপটি রিভিউয়ের জন্য জমা দিন!
+                    <strong>Developer / Store settings:</strong> Support Email হিসেবে <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">support@notabene.com</code> (অথবা <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">contact@wooniche.com</code>), Website: <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">https://wooniche.com</code> এবং Privacy policy: <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">https://wooniche.com/privacy</code> যুক্ত করে রিভিউয়ের জন্য জমা দিন!
                   </span>
                 </li>
               </ul>

@@ -1,4 +1,4 @@
-package com.wooniche.quran;
+package com.notabene.quranexplorer;
 
 import android.content.Intent;
 import android.content.res.AssetManager;

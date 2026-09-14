@@ -3,15 +3,15 @@ plugins {
 }
 
 android {
-    namespace 'com.wooniche.quran'
+    namespace 'com.notabene.quranexplorer'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.wooniche.quran"
+        applicationId "com.notabene.quranexplorer"
         minSdk 24
         targetSdk 34
-        versionCode 318
-        versionName "3.1.8"
+        versionCode 320
+        versionName "3.2.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -22,7 +22,6 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
-            applicationIdSuffix ".debug"
             debuggable true
         }
     }

@@ -719,6 +719,43 @@ function SettingsPage() {
               );
             })}
         </div>
+
+        {/* অ্যাপ, ডেভেলপার ও কপিরাইট পরিচিতি (notabene inc.) */}
+        <div className="rounded-2xl border border-border/70 bg-card/60 p-5 space-y-3 mt-6">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <div className="flex items-center gap-2">
+              <span className="size-2 rounded-full bg-emerald-500" />
+              <span className="text-sm font-bold text-foreground">কুরআন অন্বেষা — Quran Explorer</span>
+            </div>
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
+              v3.2.0 (ডুয়েল সাপোর্ট)
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-muted-foreground pt-1">
+            <div>
+              <span className="block font-medium text-foreground">ডেভেলপার ও প্রকাশনা:</span>
+              <span className="text-primary font-bold">notabene inc.</span> (Created by Alam M)
+            </div>
+            <div>
+              <span className="block font-medium text-foreground">অ্যান্ড্রয়েড প্যাকেজ নেম:</span>
+              <code className="text-primary font-mono bg-muted px-1.5 py-0.5 rounded text-[11px]">com.notabene.quranexplorer</code>
+            </div>
+            <div>
+              <span className="block font-medium text-foreground">সাপোর্ট ও যোগাযোগ:</span>
+              <a href="mailto:support@notabene.com" className="text-primary hover:underline">support@notabene.com</a> / <a href="mailto:contact@wooniche.com" className="text-primary hover:underline">contact@wooniche.com</a>
+            </div>
+            <div>
+              <span className="block font-medium text-foreground">অফিসিয়াল ওয়েবসাইট:</span>
+              <a href="https://wooniche.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">wooniche.com</a>
+            </div>
+          </div>
+
+          <div className="border-t border-border/50 pt-2.5 text-[11px] text-muted-foreground flex items-center justify-between flex-wrap gap-2">
+            <span>© 2026 notabene inc. All rights reserved. Developed by notabene inc.</span>
+            <span>১০০% অফলাইন + ক্লাউড অটো-সিঙ্ক</span>
+          </div>
+        </div>
       </div>
     </div>
   );

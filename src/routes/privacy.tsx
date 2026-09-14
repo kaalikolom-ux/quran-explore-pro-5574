@@ -64,10 +64,10 @@ function PrivacyPolicyPage() {
         {/* পরিচিতি */}
         <section className="space-y-3">
           <h2 className="text-lg sm:text-xl font-semibold text-foreground flex items-center gap-2">
-            ১. আমাদের অঙ্গীকার
+            ১. আমাদের অঙ্গীকার ও সত্তা
           </h2>
           <p className="text-muted-foreground leading-relaxed">
-            <strong>কুরআন অন্বেষা (Quran Explorer)</strong> একটি সম্পূর্ণ অলাভজনক ও দ্বীনি গবেষণাধর্মী প্ল্যাটফর্ম। পবিত্র কুরআন অনুধাবন ও তাদাব্বুরের এই যাত্রায় ব্যবহারকারীর গোপনীয়তা এবং তথ্য সুরক্ষা আমাদের অন্যতম প্রধান অগ্রাধিকার। আমরা কোনো প্রকার বাণিজ্যিক ট্র্যাকিং, থার্ড-পার্টি বিজ্ঞাপন বা অপ্রয়োজনীয় ব্যক্তিগত ডাটা সংগ্রহ করি না।
+            <strong>কুরআন অন্বেষা (Quran Explorer)</strong> অ্যাপ্লিকেশন ও ওয়েব প্ল্যাটফর্মটি <strong>notabene inc.</strong> কর্তৃক প্রকাশিত ও পরিচালিত। এটি একটি সম্পূর্ণ অলাভজনক ও দ্বীনি গবেষণাধর্মী প্ল্যাটফর্ম। পবিত্র কুরআন অনুধাবন ও তাদাব্বুরের এই যাত্রায় ব্যবহারকারীর গোপনীয়তা এবং তথ্য সুরক্ষা আমাদের অন্যতম প্রধান অগ্রাধিকার। আমরা কোনো প্রকার বাণিজ্যিক ট্র্যাকিং, থার্ড-পার্টি বিজ্ঞাপন বা অপ্রয়োজনীয় ব্যক্তিগত ডাটা সংগ্রহ করি না।
           </p>
         </section>
 
@@ -139,11 +139,19 @@ function PrivacyPolicyPage() {
             ৬. যোগাযোগ ও মতামত
           </h2>
           <p className="text-muted-foreground leading-relaxed">
-            আমাদের গোপনীয়তা নীতি সম্পর্কিত কোনো প্রশ্ন, মতামত বা পরামর্শ থাকলে নির্দ্বিধায় আমাদের সাথে যোগাযোগ করুন:
+            আমাদের গোপনীয়তা নীতি সম্পর্কিত কোনো প্রশ্ন, মতামত বা তথ্যের বিষয়ে জানতে সরাসরি আমাদের ডেভেলপমেন্ট টিমের সাথে যোগাযোগ করতে পারেন:
           </p>
-          <div className="pt-1">
-            <Button asChild variant="outline" size="sm">
-              <Link to="/contact">যোগাযোগ পেজে যান</Link>
+          <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
+            <a href="mailto:support@notabene.com" className="text-primary font-mono font-medium hover:underline">
+              support@notabene.com
+            </a>
+            <span>•</span>
+            <a href="mailto:contact@wooniche.com" className="text-primary font-mono font-medium hover:underline">
+              contact@wooniche.com
+            </a>
+            <span>•</span>
+            <Button asChild variant="outline" size="sm" className="h-7 text-xs">
+              <Link to="/contact">যোগাযোগ পেজ</Link>
             </Button>
           </div>
         </section>

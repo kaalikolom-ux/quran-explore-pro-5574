@@ -210,20 +210,12 @@ export function SiteFooter() {
             </>
           )}
 
-          {/* কপিরাইট ও Upwork প্রোফাইল লিংক */}
+          {/* কপিরাইট ও ডেভেলপার ব্র্যান্ডিং */}
           <div className="pt-2 text-xs text-muted-foreground border-t border-border">
             <p className="flex items-center gap-1.5 flex-wrap">
               <span>© {new Date().getFullYear()}</span>
-              <a 
-                href="https://www.upwork.com/freelancers/~01e6f18d96f1c7294f"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:opacity-80 transition-all inline-flex items-center"
-                title="Developer Upwork Profile"
-              >
-                <QuranExplorerLogo size="sm" className="h-5 sm:h-5.5" />
-              </a>
-              <span>— {footerSettings?.copyrightText || (lang === "en" ? "All rights reserved." : "সর্বস্বত্ব সংরক্ষিত।")}</span>
+              <strong className="text-foreground font-semibold">notabene inc.</strong>
+              <span>— {lang === "en" ? "All rights reserved. Developed by notabene inc." : "সর্বস্বত্ব সংরক্ষিত। Developed by notabene inc."}</span>
             </p>
           </div>
         </div>
