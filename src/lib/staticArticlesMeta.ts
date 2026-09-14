@@ -97,6 +97,50 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "e72a819b-7228-4e91-bc19-5d7201280072",
+    "slug": "the-hidden-subconscious-data-stream-and-its-impact",
+    "title_bn": "দ্য হিডেন সাবকনশাস ডেটা-স্ট্রিম অ্যান্ড ইটস ইমপ্যাক্ট: সূরা আল-জ্বীন (৭২: ১-২৮)",
+    "title_en": "The Hidden Subconscious Data-Stream and Its Impact: Surah Al-Jinn (72: 1-28)",
+    "excerpt_bn": "মানুষের অবচেতন মন (সুপ্ত এনার্জি-ভেক্টর/জ্বীন) কীভাবে মহাজাগতিক সত্যের সিগন্যাল ডিকোড করে? মহাবিশ্বের হাই-লেভেল ডেটা সিকিউরিটি, উল্কা ও প্লাজমা ডিটেক্টরের কসমিক ফায়ারওয়াল, এবং কোয়ান্টাম এনট্যাঙ্গলমেন্ট ও এন্ড-টু-এন্ড এনক্রিপশনের আলোকে সূরা আল-জ্বীন (৭২: ১-২৮)-এর এক যুগান্তকারী বিজ্ঞানভিত্তিক কোর-টেক্সট বিশ্লেষণ।",
+    "excerpt_en": "A groundbreaking scientific and cybernetic decoding of Surah Al-Jinn (72: 1-28). Exploring subconscious electromagnetic data-streams, cosmic firewalls against unauthorized data-sniffing, quantum parity checking, and end-to-end encrypted revelation.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-14T22:42:16.993Z",
+    "created_at": "2026-09-14T22:42:16.993Z",
+    "updated_at": "2026-09-14T22:42:16.993Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "tags": [
+      "কুরআনিক",
+      "সূরা আল-জ্বীন",
+      "বিজ্ঞানভিত্তিক কোর-টেক্সট",
+      "সাবকনশাস ডেটা-স্ট্রিম",
+      "কসমিক ফায়ারওয়াল",
+      "কোয়ান্টাম এনক্রিপশন",
+      "ইনফরমেশন থিওরি",
+      "৪:৮২",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    }
+  },
+{
     "id": "1731159a-ea5e-444e-ad39-367092285372",
     "slug": "batasher-onu-theke-matir-beej-ekti-oshim-rohosser-golpo",
     "title_bn": "বাতাসের অণু থেকে মাটির বীজ—একটি অসীম রহস্যের গল্প",
