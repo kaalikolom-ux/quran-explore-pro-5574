@@ -86,6 +86,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { TajweedWord } from "@/components/TajweedWord";
+import { TajweedLegend } from "@/components/TajweedLegend";
+import type { TajweedRuleInfo } from "@/lib/tajweedEngine";
 
 type SurahSearchParams = {
   ayah?: number;
@@ -964,6 +967,8 @@ interface AyahCardProps {
   playingPhase?: "arabic" | "translation" | null;
   isAudioRestrictedForVisitor?: boolean;
   activeWordPos?: number | null;
+  showTajweed?: boolean;
+  onSelectRule?: (rule: TajweedRuleInfo) => void;
 }
 
 const AyahCard = React.memo(function AyahCard({
@@ -982,6 +987,7 @@ const AyahCard = React.memo(function AyahCard({
   isAdmin,
   lang,
   showArabic,
+  showTajweed = true,
   showWordByWord,
   showTransliteration,
   showConventionalBn,
@@ -1009,6 +1015,7 @@ const AyahCard = React.memo(function AyahCard({
   onCancelEdit,
   onSelectWord,
   activeWordPos,
+  onSelectRule,
 }: AyahCardProps) {
   const hasConventionalBnData = Boolean(
     ((ayah.conventional_bn || (ayah as any).translation_bn) ?? "").trim().length > 0
@@ -1227,7 +1234,7 @@ const AyahCard = React.memo(function AyahCard({
         style={{ display: showArabic ? "flex" : "none" }}
         className="flex-wrap items-center justify-start gap-x-4 gap-y-4 py-2 border-b border-border/40"
       >
-        {ayah.words.map((word) => {
+        {ayah.words.map((word, wordIdx) => {
           const isActiveWord = isPlaying && activeWordPos === word.position;
           return (
             <div
@@ -1253,7 +1260,14 @@ const AyahCard = React.memo(function AyahCard({
                 }`}
                 style={{ fontSize: `${arabicFontSize}px` }}
               >
-                {word.text_uthmani}
+                <TajweedWord
+                  text={word.text_uthmani}
+                  nextWordText={ayah.words[wordIdx + 1]?.text_uthmani || ""}
+                  isAyahEnd={wordIdx >= ayah.words.length - 2}
+                  showTajweed={showTajweed}
+                  lang={lang}
+                  onSelectRule={onSelectRule}
+                />
               </span>
               <span
                 style={{
@@ -1604,7 +1618,9 @@ const AyahCard = React.memo(function AyahCard({
                   key={idx}
                   className="inline-flex items-center gap-1 rounded-lg border border-border/50 bg-background/50 px-2.5 py-1 font-mono text-[11px]"
                 >
-                  <span className="arabic font-bold text-foreground text-sm">{w.text_uthmani}</span>
+                  <span className="arabic font-bold text-foreground text-sm">
+                    <TajweedWord text={w.text_uthmani} showTajweed={showTajweed} />
+                  </span>
                   {wordRoot && (
                     <span className="text-muted-foreground font-semibold">({wordRoot})</span>
                   )}
@@ -1866,6 +1882,8 @@ function SurahDetailPage() {
     ayah: number;
     word: QuranWord;
   } | null>(null);
+
+  const [activeTajweedModal, setActiveTajweedModal] = useState<TajweedRuleInfo | null>(null);
 
   const [editingAyah, setEditingAyah] = useState<number | null>(null);
   const [isSavingAyah, setIsSavingAyah] = useState(false);
@@ -3057,6 +3075,7 @@ function SurahDetailPage() {
   };
 
   const showArabic = isLayerAllowed("showArabic", isAdmin) && prefs.showArabic;
+  const showTajweed = isLayerAllowed("showTajweed", isAdmin) && prefs.showTajweed;
   const showWordByWord = isLayerAllowed("showWordByWord", isAdmin) && prefs.showWordByWord;
   const showTransliteration = isLayerAllowed("showTransliteration", isAdmin) && prefs.showTransliteration;
   const showConventionalBn = isLayerAllowed("showConventionalBn", isAdmin) && prefs.showConventionalBn;
@@ -3449,6 +3468,19 @@ function SurahDetailPage() {
         </div>
       )}
 
+      {/* তাজবীদ কালার লেজেন্ড বার (Tajweed Legend) */}
+      {showArabic && (
+        <div className="mb-4">
+          <TajweedLegend
+            showTajweed={prefs.showTajweed}
+            onToggleTajweed={(enabled) => updatePref("showTajweed", enabled)}
+            lang={lang}
+            activeRuleModal={activeTajweedModal}
+            onCloseRuleModal={() => setActiveTajweedModal(null)}
+          />
+        </div>
+      )}
+
       {/* আয়াতসমূহ (প্রগ্রেসিভ ব্যাচ রেন্ডারিং) */}
       <div className="space-y-6">
         {displayedAyahs.map((ayah) => {
@@ -3478,6 +3510,8 @@ function SurahDetailPage() {
               isAdmin={isAdmin}
               lang={lang}
               showArabic={showArabic}
+              showTajweed={showTajweed}
+              onSelectRule={setActiveTajweedModal}
               showWordByWord={showWordByWord}
               showTransliteration={showTransliteration}
               showConventionalBn={showConventionalBn}
@@ -4040,7 +4074,7 @@ function WordAndRootSearchDialog({
   } | null;
   onClose: () => void;
 }) {
-  const { lang } = usePrefs();
+  const { lang, prefs } = usePrefs();
   const [searchType, setSearchType] = useState<"word" | "root">("word");
   const [results, setResults] = useState<MatchedOccurrence[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -4153,7 +4187,7 @@ function WordAndRootSearchDialog({
           </div>
 
           <DialogTitle className="arabic text-3xl text-foreground font-bold tracking-wide my-1">
-            {word.text_uthmani}
+            <TajweedWord text={word.text_uthmani} showTajweed={prefs.showTajweed} />
           </DialogTitle>
 
           {word.transliteration && (
@@ -4290,7 +4324,7 @@ function WordAndRootSearchDialog({
                               : "text-foreground/90 font-normal"
                           }`}
                         >
-                          {w.text_uthmani}
+                          <TajweedWord text={w.text_uthmani} showTajweed={prefs.showTajweed} />
                         </span>
                       );
                     })}
@@ -4304,7 +4338,7 @@ function WordAndRootSearchDialog({
                       >
                         <div className="flex items-center gap-2">
                           <span className="font-semibold text-foreground arabic text-sm">
-                            {mw.text_uthmani}
+                            <TajweedWord text={mw.text_uthmani} showTajweed={prefs.showTajweed} />
                           </span>
                           {mw.transliteration && (
                             <span className="italic text-muted-foreground font-mono text-[11px]">
