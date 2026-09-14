@@ -2,7 +2,6 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 
 export type DisplayLayers = {
   showArabic: boolean;
-  showTajweed: boolean;
   showWordByWord: boolean;
   showTransliteration: boolean;
   showConventionalBn: boolean;
@@ -50,7 +49,6 @@ export const DEFAULT_PREFS: Prefs = {
   audioPlaybackMode: "arabic_only",
   translationAudioTrack: "conventional_bn",
   showArabic: true,
-  showTajweed: true,
   showWordByWord: true,
   showTransliteration: true,
   showConventionalBn: true,
@@ -69,7 +67,6 @@ export const DEFAULT_PREFS: Prefs = {
 
 export type PublicDisplayPermissions = {
   showArabic: boolean;
-  showTajweed: boolean;
   showWordByWord: boolean;
   showTransliteration: boolean;
   showConventionalBn: boolean;
@@ -88,7 +85,6 @@ export type PublicDisplayPermissions = {
 
 export const DEFAULT_PUBLIC_PERMISSIONS: PublicDisplayPermissions = {
   showArabic: true,
-  showTajweed: true,
   showWordByWord: true,
   showTransliteration: true,
   showConventionalBn: true,
@@ -174,7 +170,6 @@ export function getStoredPrefs(): Prefs {
     if (parsed.arabicFontSize === 28) parsed.arabicFontSize = 22;
     if (parsed.translationFontSize === 15) parsed.translationFontSize = 12;
     if (parsed.showAudioPlayback === undefined) parsed.showAudioPlayback = true;
-    if (parsed.showTajweed === undefined) parsed.showTajweed = true;
 
     // Auto-migrate: Ensure all translation layers and metadata are active by default
     if (!parsed._layersMigratedV2) {

@@ -221,11 +221,6 @@ function SettingsPage() {
       desc: lang === "bn" ? "প্রতিটি আয়াতের নম্বরের পাশে বিষয়ভিত্তিক মেটা ডাটা ও টপিক ট্যাগ প্রদর্শন" : "Display contextual topic and metadata next to ayah numbers",
     },
     {
-      key: "showTajweed",
-      title: lang === "bn" ? "রঙিন তাজবীদ (Color-Coded Tajweed)" : "Color-Coded Tajweed",
-      desc: lang === "bn" ? "বিশুদ্ধ তিলাওয়াতের জন্য গুন্নাহ, ইখফা, মাদ্দ, ক্বলক্বলাহ ও ইদগাম রঙিন হরফে প্রদর্শন" : "Highlight Ghunnah, Ikhfa, Madd, Qalqalah & Idgham in distinctive colors",
-    },
-    {
       key: "showWordByWord",
       title: lang === "bn" ? "শব্দে শব্দে অর্থ" : "Word by Word Meaning",
       desc: lang === "bn" ? "প্রতিটি শব্দের নিচে স্বতন্ত্র অর্থ ও উচ্চারণ" : "Meaning & transliteration under each word",

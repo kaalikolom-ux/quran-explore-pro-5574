@@ -10,8 +10,8 @@ android {
         applicationId "com.wooniche.quran"
         minSdk 24
         targetSdk 34
-        versionCode 318
-        versionName "3.1.8"
+        versionCode 317
+        versionName "3.1.7"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
