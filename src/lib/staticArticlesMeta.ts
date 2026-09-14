@@ -97,6 +97,49 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "1731159a-ea5e-444e-ad39-367092285372",
+    "slug": "batasher-onu-theke-matir-beej-ekti-oshim-rohosser-golpo",
+    "title_bn": "বাতাসের অণু থেকে মাটির বীজ—একটি অসীম রহস্যের গল্প",
+    "title_en": "From Air Molecules to the Seed of Soil: An Infinite Mystery",
+    "excerpt_bn": "বাতাসের একটিমাত্র অণু কীভাবে গোলমাল ছাড়া কোটি কণ্ঠ, ওয়াইফাই, গন্ধ ও তাপ একযোগে বহন করে? আর অন্ধ-নিষ্প্রাণ মাটি কীভাবে প্রতিটি বীজের নিজস্ব জেনেটিক কোড চিনে নিখুঁত মিষ্টি ফল ও রঙিন ফুল উপহার দেয়? পরমাণুর নিঃশব্দ আনুগত্য থেকে তাওহীদের এক অকাট্য বৈজ্ঞানিক ও দার্শনিক অনুসন্ধান।",
+    "excerpt_en": "How does a single molecule of air simultaneously transmit countless voices, waves, signals, and scents without cross-interference? And how does blind soil decipher the genetic code of distinct seeds to yield fragrant flowers and sweet fruits? A profound scientific and philosophical contemplation on Divine Unity.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-14T14:54:53.122Z",
+    "created_at": "2026-09-14T14:54:53.122Z",
+    "updated_at": "2026-09-14T14:54:53.122Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+    "tags": [
+      "কুরআন ও বিজ্ঞান",
+      "তাওহীদ",
+      "পরমাণু ও সৃষ্টিজগৎ",
+      "বাতাসের অণু",
+      "বীজ ও উদ্ভিদবিজ্ঞান",
+      "লা ইলাহা ইল্লাল্লাহ",
+      "মহাজাগতিক শৃঙ্খলা",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+      "name_bn": "কুরআন ও বিজ্ঞান",
+      "name_en": "Qur'an and Science",
+      "slug": "quran-and-science",
+      "description_bn": "পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।",
+      "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
+      "sort_order": 3,
+      "is_restricted": false
+    }
+  },
+{
     "id": "75d71bed-0cb0-4dfc-8681-b08cfffb1b6b",
     "slug": "surah-yusuf-er-shopno-ekti-bhinno-path",
     "title_bn": "সূরা ইউসুফের স্বপ্ন: একটি ভিন্ন পাঠ",
