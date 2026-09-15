@@ -41,14 +41,14 @@ jobs:
       - name: Collect Output APK
         run: |
           mkdir -p dist-apk
-          find android/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist-apk/Quran-Explorer-Offline-v3.2.2.apk \;
-          cp dist-apk/Quran-Explorer-Offline-v3.2.2.apk dist-apk/Quran-Explorer-Offline.apk
+          find android/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist-apk/Quran-Explorer-Offline-v3.2.3.apk \;
+          cp dist-apk/Quran-Explorer-Offline-v3.2.3.apk dist-apk/Quran-Explorer-Offline.apk
           ls -la dist-apk/
 
       - name: Upload APK as GitHub Action Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Quran-Explorer-Offline-v3.2.2-APK
+          name: Quran-Explorer-Offline-v3.2.3-APK
           path: dist-apk/*.apk
           retention-days: 30
 
@@ -57,15 +57,15 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         with:
           tag_name: ${{ github.ref_name }}
-          name: "Quran Explorer Offline APK v3.2.2 (notabene inc. Official Release - Package com.notabene.quranexplorer)"
+          name: "Quran Explorer Offline APK v3.2.3 (notabene inc. Official Release - Package com.notabene.quranexplorer)"
           body: |
-            ## 📱 কুরআন অন্বেষা — 100% অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.2.2)
+            ## 📱 কুরআন অন্বেষা — 100% অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.2.3)
             
             **নোটাবিনে ইনকর্পোরেটেড (notabene inc.)** কর্তৃক প্রকাশিত ও পরিচালিত অফিসিয়াল মোবাইল অ্যাপ্লিকেশন।
             
             ### 🏷️ অ্যাপ মেটাডাটা ও স্পেসিফিকেশন:
             - **প্যাকেজ নেম (Application ID):** `com.notabene.quranexplorer`
-            - **ভার্সন:** 3.2.2 (Build 322)
+            - **ভার্সন:** 3.2.3 (Build 323)
             - **ডেভেলপার ও পাবলিশার:** notabene inc.
             - **গবেষণা ও পরিকল্পনা:** Alam M
             - **সাপোর্ট ইমেইল:** `support@notabene.com` (বিকল্প: `contact@wooniche.com`)
@@ -73,16 +73,17 @@ jobs:
             - **প্রাইভেসি পলিসি:** `https://wooniche.com/privacy`
             - **কপিরাইট:** © 2026 notabene inc. All rights reserved. Developed by notabene inc.
             
-            ### ✨ নতুন কী রয়েছে (v3.2.2 রিলিজ):
+            ### ✨ নতুন কী রয়েছে (v3.2.3 রিলিজ):
+            - **✍️ অনুবাদক স্বীকৃতি — "আধুনিক অনুবাদ (আলম এম)" ও "Modern Translation (Alam M)":** সকল সুরার সকল আয়াতের অনুবাদ কার্ড, অডিও ভয়েস সিলেক্টর, সেটিংস এবং এক্সপোর্ট ডকুমেন্টে অনুবাদক হিসেবে আলম এম.-এর নাম সুনির্দিষ্টভাবে নামাঙ্কিত ও আপডেট করা হয়েছে।
             - **📖 ৭টি প্রামাণ্য ইংরেজি অনুবাদ (Corpus Quran Standard):** একক অনুবাদের পরিবর্তে বিশ্বখ্যাত ৭টি অনুবাদ (Sahih International, Pickthall, Yusuf Ali, Shakir, Muhammad Sarwar, Mohsin Khan, Arberry) ১০০% অফলাইনে ১১৪টি সূরার জন্য সরাসরি অ্যাপে অন্তর্ভুক্ত।
             - **🎯 এডমিন ড্যাশবোর্ডে "পঠন ও লেয়ার অনুমতি" নিয়ন্ত্রণ:** প্রতিটি ইংরেজি অনুবাদ ও আয়াতের লেয়ার প্রদর্শন/লুকানোর সার্বিক পারমিশন নিয়ন্ত্রণ সুবিধা।
-            - **🧹 স্বয়ংক্রিয় ওয়েবভিউ ক্যাশ ক্লিয়ার:** নতুন Build 322 ইনস্টল হওয়ার সাথে সাথে মোবাইল অ্যাপটি স্বয়ংক্রিয়ভাবে পূর্বের ক্যাশ ক্লিন করে নতুন ইন্টারফেস লোড করবে।
+            - **🧹 স্বয়ংক্রিয় ওয়েবভিউ ক্যাশ ক্লিয়ার:** নতুন Build 323 ইনস্টল হওয়ার সাথে সাথে মোবাইল অ্যাপটি স্বয়ংক্রিয়ভাবে পূর্বের ক্যাশ ক্লিন করে নতুন ইন্টারফেস লোড করবে।
             - **🏢 অফিসিয়াল ব্র্যান্ডিং ও রি-আইডেন্টিটি:** সম্পূর্ণ `notabene inc.` ব্র্যান্ডিং ও স্বতন্ত্র প্যাকেজ `com.notabene.quranexplorer` সমন্বিত আর্কিটেকচার।
             - **১১৪টি সুরা ১০০% অফলাইন:** শব্দে শব্দে বাংলা অর্থ, ইংরেজি অনুবাদ, ব্যাকরণ ও তাফসির ডাটা সরাসরি অ্যাপের ভেতর অন্তর্ভুক্ত।
             
-            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v3.2.2.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
+            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v3.2.3.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
           files: |
-            dist-apk/Quran-Explorer-Offline-v3.2.2.apk
+            dist-apk/Quran-Explorer-Offline-v3.2.3.apk
             dist-apk/Quran-Explorer-Offline.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
