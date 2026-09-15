@@ -618,34 +618,33 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
       }
     }
 
-    // 4. Baseline 7 English Translations from local per-surah JSON
-    let localEnglishMap: Record<string, any> = {};
-    try {
-      const isCap = isCapacitorPlatform();
-      const base = isCap && (typeof navigator !== "undefined" ? navigator.onLine : true)
-        ? "https://wooniche.com"
-        : "";
-      const engRes = await fetch(`${base}/data/quran/english_translations/${sId}.json?v=${APP_DATA_VERSION}`);
-      if (engRes.ok) {
-        localEnglishMap = await engRes.json();
-      }
-    } catch (e) {
-      console.warn("Failed to fetch local english translations for Surah", sId, e);
-    }
-
+    // 4. Baseline 7 English Translations (embedded in surahs/*.json; fallback to english_translations/*.json if missing)
     if (data?.ayahs) {
-      for (const a of data.ayahs) {
-        const eng = localEnglishMap[String(a.ayah)] || localEnglishMap[a.ayah];
-        if (eng) {
-          a.english_translations = {
-            sahih_international: eng.sahih_international || "",
-            pickthall: eng.pickthall || "",
-            yusuf_ali: eng.yusuf_ali || "",
-            shakir: eng.shakir || "",
-            muhammad_sarwar: eng.muhammad_sarwar || "",
-            mohsin_khan: eng.mohsin_khan || "",
-            arberry: eng.arberry || "",
-          };
+      const needsLocalFetch = data.ayahs.some(
+        (a) => !a.english_translations || !a.english_translations.pickthall
+      );
+      if (needsLocalFetch) {
+        try {
+          const engRes = await fetch(`/data/quran/english_translations/${sId}.json?v=${APP_DATA_VERSION}`);
+          if (engRes.ok) {
+            const localEnglishMap = await engRes.json();
+            for (const a of data.ayahs) {
+              const eng = localEnglishMap[String(a.ayah)] || localEnglishMap[a.ayah];
+              if (eng) {
+                a.english_translations = {
+                  sahih_international: eng.sahih_international || a.english_translations?.sahih_international || "",
+                  pickthall: eng.pickthall || a.english_translations?.pickthall || "",
+                  yusuf_ali: eng.yusuf_ali || a.english_translations?.yusuf_ali || "",
+                  shakir: eng.shakir || a.english_translations?.shakir || "",
+                  muhammad_sarwar: eng.muhammad_sarwar || a.english_translations?.muhammad_sarwar || "",
+                  mohsin_khan: eng.mohsin_khan || a.english_translations?.mohsin_khan || "",
+                  arberry: eng.arberry || a.english_translations?.arberry || "",
+                };
+              }
+            }
+          }
+        } catch (e) {
+          console.warn("Failed to fetch fallback english translations for Surah", sId, e);
         }
       }
     }
@@ -696,12 +695,8 @@ const isCapacitorPlatform = (): boolean => {
 };
 
 const getSurahJsonUrl = (sId: number, isInit = false): string => {
-  const isCap = isCapacitorPlatform();
-  const base = isCap && (typeof navigator !== "undefined" ? navigator.onLine : true)
-    ? "https://wooniche.com"
-    : "";
   const sub = isInit ? "init/" : "";
-  return `${base}/data/quran/surahs/${sub}${sId}.json?v=${APP_DATA_VERSION}`;
+  return `/data/quran/surahs/${sub}${sId}.json?v=${APP_DATA_VERSION}`;
 };
 
 const fetchSurahData = async (sId: number): Promise<SurahData> => {
@@ -765,6 +760,11 @@ const fetchSurahInitData = async (sId: number): Promise<SurahData> => {
       return offlineData;
     }
   } catch {}
+
+  // In Capacitor APK, all full surahs are bundled locally in assets; load full surah directly
+  if (isCapacitorPlatform()) {
+    return fetchSurahData(sId);
+  }
 
   // 2. Fetch lightweight init JSON (~15 KB, first 5 ayahs) - returns in 5-15ms!
   const initUrl = getSurahJsonUrl(sId, true);

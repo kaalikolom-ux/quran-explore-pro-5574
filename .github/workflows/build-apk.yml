@@ -41,14 +41,14 @@ jobs:
       - name: Collect Output APK
         run: |
           mkdir -p dist-apk
-          find android/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist-apk/Quran-Explorer-Offline-v3.2.5.apk \;
-          cp dist-apk/Quran-Explorer-Offline-v3.2.5.apk dist-apk/Quran-Explorer-Offline.apk
+          find android/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist-apk/Quran-Explorer-Offline-v3.2.6.apk \;
+          cp dist-apk/Quran-Explorer-Offline-v3.2.6.apk dist-apk/Quran-Explorer-Offline.apk
           ls -la dist-apk/
 
       - name: Upload APK as GitHub Action Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Quran-Explorer-Offline-v3.2.5-APK
+          name: Quran-Explorer-Offline-v3.2.6-APK
           path: dist-apk/*.apk
           retention-days: 30
 
@@ -57,15 +57,15 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         with:
           tag_name: ${{ github.ref_name }}
-          name: "Quran Explorer Offline APK v3.2.5 (notabene inc. Official Release - Package com.notabene.quranexplorer)"
+          name: "Quran Explorer Offline APK v3.2.6 (notabene inc. Official Release - Package com.notabene.quranexplorer)"
           body: |
-            ## 📱 কুরআন অন্বেষা — 100% অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.2.5)
+            ## 📱 কুরআন অন্বেষা — 100% অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.2.6)
             
             **নোটাবিনে ইনকর্পোরেটেড (notabene inc.)** কর্তৃক প্রকাশিত ও পরিচালিত অফিসিয়াল মোবাইল অ্যাপ্লিকেশন।
             
             ### 🏷️ অ্যাপ মেটাডাটা ও স্পেসিফিকেশন:
             - **প্যাকেজ নেম (Application ID):** `com.notabene.quranexplorer`
-            - **ভার্সন:** 3.2.5 (Build 325)
+            - **ভার্সন:** 3.2.6 (Build 326)
             - **ডেভেলপার ও পাবলিশার:** notabene inc.
             - **গবেষণা ও পরিকল্পনা:** Alam M
             - **সাপোর্ট ইমেইল:** `support@notabene.com` (বিকল্প: `contact@wooniche.com`)
@@ -73,21 +73,16 @@ jobs:
             - **প্রাইভেসি পলিসি:** `https://wooniche.com/privacy`
             - **কপিরাইট:** © 2026 notabene inc. All rights reserved. Developed by notabene inc.
             
-            ### ✨ নতুন কী রয়েছে (v3.2.5 রিলিজ):
-            - **🗑️ সংশোধিত অনুবাদ ও Revised Translation স্তর অপসারণ:** ব্যবহারকারীর অনুরোধ অনুযায়ী সকল ১১৪টি সুরার প্রতিটি আয়াত থেকে অপ্রয়োজনীয় "সংশোধিত অনুবাদ" (বাংলা) এবং "Revised Translation" (ইংরেজি) সারি দুটি ও তাদের ডাটা সম্পূর্ণ অপসারিত হয়েছে।
-            - **⚡ মার্জিত ৪-স্তরের প্রমিত অনুবাদ ব্যবস্থা:** 
-              1. আক্ষরিক / প্রচলিত অনুবাদ (বাংলা)
-              2. Surface Translation (English - 7 Translators Selection)
-              3. কুরআন অন্বেষা (বাংলা)
-              4. Qur'an Explorer (English)
-            - **🛠️ এডমিন ড্যাশবোর্ড ও এক্সপোর্ট ইঞ্জিন সম্পূর্ণ হালনাগাদ:** অনুবাদের লাইভ প্রিভিউ, মাল্টি-ট্রান্সলেশন এডিটর, অডিও ট্র্যাকিং কন্ট্রোল ও ই-বুক/HTML এক্সপোর্ট অপশনগুলো নতুন ৪-স্তর কাঠামোর সাথে সমন্বয় করা হয়েছে।
-            - **🧹 স্বয়ংক্রিয় ওয়েবভিউ ক্যাশ ক্লিয়ার:** নতুন Build 325 ইনস্টল হওয়ার সাথে সাথে মোবাইল অ্যাপটি স্বয়ংক্রিয়ভাবে পূর্বের ক্যাশ ক্লিন করে নতুন ইন্টারফেস লোড করবে।
+            ### ✨ নতুন কী রয়েছে (v3.2.6 রিলিজ):
+            - **⚡ ৭টি পূর্ণাঙ্গ ইংরেজি অনুবাদ ১০০% অফলাইন এম্বেড:** পিকথল, ইউসুফ আলী, শাকির, মুহাম্মদ সারওয়ার, মহসিন খান, আর্বেরি এবং সহীহ ইন্টারন্যাশনাল — ৭টি স্বীকৃত ইংরেজি অনুবাদই সরাসরি ১১৪টি সূরার মূল ডাটা ফাইলের ভেতর এম্বেড করা হয়েছে।
+            - **🚀 "অনুবাদ লোড হচ্ছে..." সমস্যার স্থায়ী সমাধান:** মোবাইল অ্যাপে আলাদা কোনো ফাইল বা সার্ভার থেকে অনুবাদ ফেচ করার কোনো বিলম্ব নেই। প্রথম ফ্রেমেই সব অনুবাদ তাৎক্ষণিকভাবে লোড হবে।
+            - **🧹 স্বয়ংক্রিয় ওয়েবভিউ ক্যাশ ক্লিয়ার:** নতুন Build 326 ইনস্টল হওয়ার সাথে সাথে মোবাইল অ্যাপটি স্বয়ংক্রিয়ভাবে পূর্বের ক্যাশ ক্লিন করে নতুন ইন্টারফেস লোড করবে।
             - **🏢 অফিসিয়াল ব্র্যান্ডিং ও রি-আইডেন্টিটি:** সম্পূর্ণ `notabene inc.` ব্র্যান্ডিং ও স্বতন্ত্র প্যাকেজ `com.notabene.quranexplorer` সমন্বিত আর্কিটেকচার।
             - **১১৪টি সুরা ১০০% অফলাইন:** শব্দে শব্দে বাংলা অর্থ, ইংরেজি অনুবাদ, ব্যাকরণ ও তাফসির ডাটা সরাসরি অ্যাপের ভেতর অন্তর্ভুক্ত।
             
-            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v3.2.5.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
+            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v3.2.6.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
           files: |
-            dist-apk/Quran-Explorer-Offline-v3.2.5.apk
+            dist-apk/Quran-Explorer-Offline-v3.2.6.apk
             dist-apk/Quran-Explorer-Offline.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

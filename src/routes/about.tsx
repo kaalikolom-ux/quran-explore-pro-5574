@@ -454,7 +454,7 @@ function AboutPage() {
           <Button asChild variant="secondary" size="default" className="text-xs h-9 px-5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20">
             <Link to="/download">
               <Download className="size-3.5 mr-1.5" />
-              {lang === "bn" ? "অফলাইন অ্যাপ (APK v3.2.5)" : "Offline App (APK v3.2.5)"}
+              {lang === "bn" ? "অফলাইন অ্যাপ (APK v3.2.6)" : "Offline App (APK v3.2.6)"}
             </Link>
           </Button>
         </div>
@@ -470,7 +470,7 @@ function AboutPage() {
             <span>•</span>
             <span>Package: <code className="bg-muted px-1.5 py-0.5 rounded text-[11px] font-mono text-primary">com.notabene.quranexplorer</code></span>
             <span>•</span>
-            <span>Version: <strong className="text-foreground">3.2.5 (ডুয়েল সাপোর্ট)</strong></span>
+            <span>Version: <strong className="text-foreground">3.2.6 (ডুয়েল সাপোর্ট)</strong></span>
           </div>
           <div className="text-[11px] text-muted-foreground pt-1">
             © 2026 <strong>notabene inc.</strong> All rights reserved. Developed by notabene inc. • Support: <a href="mailto:support@notabene.com" className="text-primary hover:underline">support@notabene.com</a> / <a href="mailto:contact@wooniche.com" className="text-primary hover:underline">contact@wooniche.com</a>
