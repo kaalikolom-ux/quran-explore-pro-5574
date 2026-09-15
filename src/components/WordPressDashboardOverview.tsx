@@ -19,6 +19,7 @@ import {
   Languages, 
   Download,
   Mail,
+  Layers,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -158,13 +159,23 @@ export function WordPressDashboardOverview({
             {/* কলাম ১: শুরু করুন */}
             <div className="space-y-3">
               <h3 className="font-bold text-sm text-[#1d2327] dark:text-white">শুরু করুন</h3>
-              <Button
-                onClick={() => setActiveTab("articles")}
-                className="h-9 px-4 text-xs font-semibold bg-[#2271b1] hover:bg-[#135e96] text-white rounded shadow-xs w-full sm:w-auto"
-              >
-                <Plus className="size-3.5 mr-1.5" />
-                একটি নতুন প্রবন্ধ লিখুন
-              </Button>
+              <div className="flex flex-col sm:flex-row flex-wrap gap-2 pt-0.5">
+                <Button
+                  onClick={() => setActiveTab("settings-reading")}
+                  className="h-9 px-4 text-xs font-semibold bg-[#2271b1] hover:bg-[#135e96] text-white rounded shadow-xs w-full sm:w-auto flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Layers className="size-3.5" />
+                  <span>পঠন ও লেয়ার অনুমতি</span>
+                </Button>
+                <Button
+                  onClick={() => setActiveTab("articles")}
+                  variant="outline"
+                  className="h-9 px-4 text-xs font-semibold border-[#c3c4c7] dark:border-[#3c434a] hover:bg-slate-100 dark:hover:bg-[#2c3338] text-[#2c3338] dark:text-[#f0f0f1] rounded shadow-xs w-full sm:w-auto flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Plus className="size-3.5" />
+                  <span>একটি নতুন প্রবন্ধ লিখুন</span>
+                </Button>
+              </div>
               <p className="text-muted-foreground text-[11px] leading-relaxed">
                 অথবা আপনার ওয়েবসাইটের{" "}
                 <button
