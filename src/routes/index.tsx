@@ -207,8 +207,8 @@ function HomePage() {
             {/* লাইন ২: শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • আধুনিক অনুবাদ */}
             <p className="text-[11px] sm:text-xs font-medium text-emerald-100/90 leading-normal mb-1 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
               {lang === "bn"
-                ? "শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • আধুনিক অনুবাদ"
-                : "Roots • Grammar • Literal Meaning • Interpretive Meaning • Modern Translation"}
+                ? "শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • আধুনিক অনুবাদ (আলম এম)"
+                : "Roots • Grammar • Literal Meaning • Interpretive Meaning • Modern Translation (Alam M)"}
             </p>
 
             {/* লাইন ৩: “তারা কি কুরআন নিয়ে চিন্তা করে না? এতে কোনো বৈপরীত্য থাকত না।” — ৪:৮২ */}

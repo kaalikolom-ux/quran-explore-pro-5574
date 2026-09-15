@@ -21,8 +21,8 @@ export interface ExportOptions {
   showConventionalEn: boolean;         // ৬. Surface Translation
   showCoreMeaningBn: boolean;          // ৭. সংশোধিত অনুবাদ
   showCoreMeaningEn: boolean;          // ৮. Revised Translation
-  showModernBn: boolean;               // ৯. আধুনিক অনুবাদ
-  showModernEn: boolean;               // ১০. Modern Translation
+  showModernBn: boolean;               // ৯. আধুনিক অনুবাদ (আলম এম)
+  showModernEn: boolean;               // ১০. Modern Translation (Alam M)
   showLexicon: boolean;                // ১১. অভিধান / Lexicon (Roots, Grammar)
   showLexiconScientific: boolean;      // ১২. লেক্সিকন নোট (Lexicon Notes)
   showLogicalConsistency: boolean;     // ১৩. লজিক্যাল কনসিস্ট্যান্সি (৪:৮২)
@@ -627,7 +627,7 @@ export function generateHtmlBook(options: ExportOptions, surahs: SurahExportData
                   options.showModernBn && modernBn
                     ? `
                   <div class="layer-row layer-modern">
-                    <div class="layer-label">${options.lang === "bn" ? "আধুনিক অনুবাদ" : "Modern Translation (Bangla)"}</div>
+                    <div class="layer-label">${options.lang === "bn" ? "আধুনিক অনুবাদ (আলম এম)" : "Modern Translation (Alam M)"}</div>
                     <div>${escapeXml(modernBn)}</div>
                   </div>
                 `
@@ -638,7 +638,7 @@ export function generateHtmlBook(options: ExportOptions, surahs: SurahExportData
                   options.showModernEn && modernEn
                     ? `
                   <div class="layer-row layer-modern">
-                    <div class="layer-label">Modern Translation</div>
+                    <div class="layer-label">Modern Translation (Alam M)</div>
                     <div>${escapeXml(modernEn)}</div>
                   </div>
                 `
@@ -928,8 +928,8 @@ body {
           ${options.showConventionalEn && convEn ? `<div class="layer-row layer-conv"><div class="layer-label">Surface Translation</div><div>${escapeXml(convEn)}</div></div>` : ""}
           ${options.showCoreMeaningBn && coreBn ? `<div class="layer-row layer-core"><div class="layer-label">${options.lang === "bn" ? "সংশোধিত অনুবাদ" : "Revised Translation (Bangla)"}</div><div>${escapeXml(coreBn)}</div></div>` : ""}
           ${options.showCoreMeaningEn && coreEn ? `<div class="layer-row layer-core"><div class="layer-label">Revised Translation</div><div>${escapeXml(coreEn)}</div></div>` : ""}
-          ${options.showModernBn && modernBn ? `<div class="layer-row layer-modern"><div class="layer-label">${options.lang === "bn" ? "আধুনিক অনুবাদ" : "Modern Translation (Bangla)"}</div><div>${escapeXml(modernBn)}</div></div>` : ""}
-          ${options.showModernEn && modernEn ? `<div class="layer-row layer-modern"><div class="layer-label">Modern Translation</div><div>${escapeXml(modernEn)}</div></div>` : ""}
+          ${options.showModernBn && modernBn ? `<div class="layer-row layer-modern"><div class="layer-label">${options.lang === "bn" ? "আধুনিক অনুবাদ (আলম এম)" : "Modern Translation (Alam M)"}</div><div>${escapeXml(modernBn)}</div></div>` : ""}
+          ${options.showModernEn && modernEn ? `<div class="layer-row layer-modern"><div class="layer-label">Modern Translation (Alam M)</div><div>${escapeXml(modernEn)}</div></div>` : ""}
           ${options.showLexiconScientific && lexicon ? `<div class="layer-row layer-lexicon"><div class="layer-label">🔬 ${options.lang === "bn" ? "লেক্সিকন নোট (Lexicon Notes)" : "Lexicon Notes"}</div><div>${escapeXml(lexicon)}</div></div>` : ""}
         </div>
       `;
@@ -1073,11 +1073,11 @@ export function generateMarkdownBook(options: ExportOptions, surahs: SurahExport
       }
 
       if (options.showModernBn && ayah.modern_translation_bn) {
-        md += `**৯. আধুনিক অনুবাদ:** ${ayah.modern_translation_bn}\n\n`;
+        md += `**৯. আধুনিক অনুবাদ (আলম এম):** ${ayah.modern_translation_bn}\n\n`;
       }
 
       if (options.showModernEn && ayah.modern_translation_en) {
-        md += `**১০. Modern Translation:** ${ayah.modern_translation_en}\n\n`;
+        md += `**১০. Modern Translation (Alam M):** ${ayah.modern_translation_en}\n\n`;
       }
 
       if (options.showLexiconScientific && ayah.lexicon_modern_notes) {

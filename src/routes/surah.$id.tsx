@@ -1720,7 +1720,7 @@ const AyahCard = React.memo(function AyahCard({
           )}
         </div>
 
-        {/* আধুনিক অনুবাদ */}
+        {/* আধুনিক অনুবাদ (আলম এম) */}
         <div
           style={{ display: isEditing || (showModernBn && (hasModernBnData || isAdmin)) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
@@ -1728,14 +1728,14 @@ const AyahCard = React.memo(function AyahCard({
           <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
             <div className="flex items-center gap-2">
               <BookMarked className="size-3.5 text-primary" />
-              <span>{lang === "bn" ? "আধুনিক অনুবাদ" : "Modern Translation (Bangla)"}</span>
+              <span>{lang === "bn" ? "আধুনিক অনুবাদ (আলম এম)" : "Modern Translation (Alam M)"}</span>
             </div>
             {!isEditing && isAdmin && !hasModernBnData && (
               <button
                 type="button"
                 onClick={() => onStartEdit(ayah)}
                 className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
-                title="এই আয়াতের আধুনিক অনুবাদ লিখুন"
+                title="এই আয়াতের আধুনিক অনুবাদ (আলম এম) লিখুন"
               >
                 <Edit3 className="size-2.5" />
                 <span>লিখুন</span>
@@ -1750,7 +1750,7 @@ const AyahCard = React.memo(function AyahCard({
               }
               className="mt-1 bg-background font-normal text-muted-foreground italic"
               style={{ fontSize: `${translationFontSize}px` }}
-              placeholder="আমাদের আধুনিক বাংলা অনুবাদ ইনপুট দিন..."
+              placeholder="আমাদের আধুনিক বাংলা অনুবাদ (আলম এম) ইনপুট দিন..."
             />
           ) : hasModernBnData ? (
             <p
@@ -1762,13 +1762,13 @@ const AyahCard = React.memo(function AyahCard({
           ) : (
             <p className="text-xs text-muted-foreground/70 italic leading-relaxed pl-5.5">
               {lang === "bn"
-                ? "এই আয়াতের আধুনিক অনুবাদ প্রস্তুত হচ্ছে..."
-                : "Modern translation in progress..."}
+                ? "এই আয়াতের আধুনিক অনুবাদ (আলম এম) প্রস্তুত হচ্ছে..."
+                : "Modern translation (Alam M) in progress..."}
             </p>
           )}
         </div>
 
-        {/* Modern Translation */}
+        {/* Modern Translation (Alam M) */}
         <div
           style={{ display: isEditing || (showModernEn && (hasModernEnData || isAdmin)) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
@@ -1776,14 +1776,14 @@ const AyahCard = React.memo(function AyahCard({
           <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
             <div className="flex items-center gap-2">
               <BookmarkCheck className="size-3.5 text-primary" />
-              <span>Modern Translation</span>
+              <span>Modern Translation (Alam M)</span>
             </div>
             {!isEditing && isAdmin && !hasModernEnData && (
               <button
                 type="button"
                 onClick={() => onStartEdit(ayah)}
                 className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
-                title="Edit modern English translation"
+                title="Edit modern English translation (Alam M)"
               >
                 <Edit3 className="size-2.5" />
                 <span>{lang === "bn" ? "লিখুন" : "Write"}</span>
@@ -1798,7 +1798,7 @@ const AyahCard = React.memo(function AyahCard({
               }
               className="font-serif italic mt-1 bg-background font-normal text-muted-foreground"
               style={{ fontSize: `${translationFontSize}px` }}
-              placeholder="Modern contemporary English translation..."
+              placeholder="Modern contemporary English translation (Alam M)..."
             />
           ) : hasModernEnData ? (
             <p
@@ -1809,7 +1809,7 @@ const AyahCard = React.memo(function AyahCard({
             </p>
           ) : (
             <p className="text-xs text-muted-foreground/70 font-serif italic leading-relaxed pl-5.5">
-              Modern translation in progress...
+              Modern translation (Alam M) in progress...
             </p>
           )}
         </div>
@@ -4068,7 +4068,7 @@ function SurahDetailPage() {
                   {[
                     { id: "conventional_bn", label: "১. প্রচলিত ও আক্ষরিক অনুবাদ", sub: "Conventional / Literal" },
                     { id: "core_meaning_bn", label: "২. সংশোধিত অনুবাদ", sub: "Revised Translation" },
-                    { id: "modern_bn", label: "৩. বিজ্ঞানভিত্তিক ও যৌক্তিক অনুবাদ", sub: "Scientific / Philosophical" },
+                    { id: "modern_bn", label: "৩. আধুনিক অনুবাদ (আলম এম)", sub: "Modern Translation (Alam M)" },
                   ].map((t) => {
                     const isSelected = prefs.translationAudioTrack === t.id;
                     const isAllowedForUser = isTranslationAudioAllowed(t.id as TranslationAudioTrack, isAdmin);
@@ -4130,7 +4130,7 @@ function SurahDetailPage() {
                   {[
                     { id: "conventional_en", label: "4. Conventional / Surface Translation", sub: "Surface Meaning" },
                     { id: "core_meaning_en", label: "5. Revised Translation", sub: "Revised Translation" },
-                    { id: "modern_en", label: "6. Scientific / Modern Context", sub: "Scientific Framework" },
+                    { id: "modern_en", label: "6. Modern Translation (Alam M)", sub: "Modern Translation (Alam M)" },
                   ].map((t) => {
                     const isSelected = prefs.translationAudioTrack === t.id;
                     const isAllowedForUser = isTranslationAudioAllowed(t.id as TranslationAudioTrack, isAdmin);

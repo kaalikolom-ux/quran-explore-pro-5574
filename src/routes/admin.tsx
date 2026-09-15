@@ -2857,10 +2857,10 @@ const TRANSLATION_LABELS: Record<string, string> = {
   en_std: "২. Surface Translation (English)",
   core_bn: "৩. সংশোধিত অনুবাদ (বাংলা)",
   core_en: "৪. Revised Translation (English)",
-  bn: "৫. আধুনিক অনুবাদ (বাংলা)",
-  en: "৬. Modern Translation",
-  modern_bn: "৫. আধুনিক অনুবাদ (বাংলা)",
-  modern_en: "৬. Modern Translation",
+  bn: "৫. আধুনিক অনুবাদ (আলম এম)",
+  en: "৬. Modern Translation (Alam M)",
+  modern_bn: "৫. আধুনিক অনুবাদ (আলম এম)",
+  modern_en: "৬. Modern Translation (Alam M)",
   conventional_bn: "১. আক্ষরিক অনুবাদ (বাংলা)",
   conventional_en: "২. Surface Translation (English)",
 };
@@ -3517,7 +3517,7 @@ function TranslationsAdmin() {
                 </Badge>
               </div>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                মূল এজ ডেটাসেটে (Edge JSON) সম্পূর্ণ ১১৪টি সূরার <strong>সংশোধিত অনুবাদ (Revised Translation)</strong> ও <strong>আধুনিক অনুবাদ (Modern Translation)</strong> সংরক্ষিত রয়েছে। যেকোনো সূরা ব্রাউজ ও সম্পাদন করতে উপরের ড্রপডাউন ব্যবহার করুন।
+                মূল এজ ডেটাসেটে (Edge JSON) সম্পূর্ণ ১১৪টি সূরার <strong>সংশোধিত অনুবাদ (Revised Translation)</strong> ও <strong>আধুনিক অনুবাদ (আলম এম) / Modern Translation (Alam M)</strong> সংরক্ষিত রয়েছে। যেকোনো সূরা ব্রাউজ ও সম্পাদন করতে উপরের ড্রপডাউন ব্যবহার করুন।
               </p>
             </div>
           </div>
@@ -3639,12 +3639,12 @@ function TranslationsAdmin() {
               </Button>
             </div>
 
-            {/* ৩. আধুনিক অনুবাদ (Modern) */}
+            {/* ৩. আধুনিক অনুবাদ (আলম এম) */}
             <div className="rounded-lg border border-purple-500/30 bg-purple-500/5 dark:bg-purple-500/10 p-3 space-y-2 flex flex-col justify-between">
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-purple-700 dark:text-purple-300">৩. আধুনিক অনুবাদ</span>
-                  <span className="text-[10px] bg-purple-500/20 text-purple-700 dark:text-purple-300 px-1.5 py-0.5 rounded font-bold">Modern</span>
+                  <span className="text-xs font-bold text-purple-700 dark:text-purple-300">৩. আধুনিক অনুবাদ (আলম এম)</span>
+                  <span className="text-[10px] bg-purple-500/20 text-purple-700 dark:text-purple-300 px-1.5 py-0.5 rounded font-bold">Alam M</span>
                 </div>
                 <p className="text-xs text-foreground leading-relaxed italic">
                   <FormattedTranslation text={currentAyahData.modern_translation_bn || "—"} />
@@ -3767,8 +3767,8 @@ function TranslationsAdmin() {
               <option value="en_std">২. Surface Translation (English)</option>
               <option value="core_bn">৩. সংশোধিত অনুবাদ (বাংলা)</option>
               <option value="core_en">৪. Revised Translation (English)</option>
-              <option value="bn">৫. আধুনিক অনুবাদ (বাংলা)</option>
-              <option value="en">৬. Modern Translation</option>
+              <option value="bn">৫. আধুনিক অনুবাদ (আলম এম)</option>
+              <option value="en">৬. Modern Translation (Alam M)</option>
             </select>
           </div>
         </div>
@@ -4057,7 +4057,7 @@ function TranslationsAdmin() {
                   <span>সূরা {surah}-এর সকল আয়াত মূল ডেটাসেটের আধুনিক ও সংশোধিত অনুবাদ দ্বারা লাইভ পরিচালিত হচ্ছে</span>
                 </div>
                 <p className="text-xs text-muted-foreground max-w-xl mx-auto leading-relaxed">
-                  ডাটাবেজে আলাদা কোনো কাস্টম ওভাররাইডের প্রয়োজন পড়েনি। মূল ডেটাসেটে সকল আয়াতের সংশোধিত অনুবাদ ও আধুনিক অনুবাদ সংরক্ষিত রয়েছে। কোনো আয়াতে বিশেষ পরিবর্তন করতে চাইলে ওপরের ফর্মটি ব্যবহার করে সংরক্ষণ করতে পারেন।
+                  ডাটাবেজে আলাদা কোনো কাস্টম ওভাররাইডের প্রয়োজন পড়েনি। মূল ডেটাসেটে সকল আয়াতের সংশোধিত অনুবাদ ও আধুনিক অনুবাদ (আলম এম) সংরক্ষিত রয়েছে। কোনো আয়াতে বিশেষ পরিবর্তন করতে চাইলে ওপরের ফর্মটি ব্যবহার করে সংরক্ষণ করতে পারেন।
                 </p>
               </div>
             )}
@@ -4277,8 +4277,8 @@ function UserPermissionsDialog({
     { key: "showArberry", title: "Arberry", desc: "এ. জে. আর্বেরির ছন্দময় ইংরেজি অনুবাদ" },
     { key: "showCoreMeaningBn", title: "সংশোধিত অনুবাদ", desc: "আয়াতের সংশোধিত ভাবার্থ ও অনুবাদ", highlight: true },
     { key: "showCoreMeaningEn", title: "Revised Translation", desc: "Revised contextual translation in English", highlight: true },
-    { key: "showModernBn", title: "আধুনিক অনুবাদ (বাংলা)", desc: "আমাদের সমসাময়িক আধুনিক বাংলা অনুবাদ", highlight: true },
-    { key: "showModernEn", title: "Modern Translation", desc: "আমাদের সমসাময়িক আধুনিক ইংরেজি অনুবাদ", highlight: true },
+    { key: "showModernBn", title: "আধুনিক অনুবাদ (আলম এম)", desc: "আমাদের সমসাময়িক আধুনিক বাংলা অনুবাদ (আলম এম)", highlight: true },
+    { key: "showModernEn", title: "Modern Translation (Alam M)", desc: "আমাদের সমসাময়িক আধুনিক ইংরেজি অনুবাদ (Alam M)", highlight: true },
     { key: "showLexicon", title: "অভিধান / Lexicon", desc: "শব্দকোষ, মূল ধাতু (Root) ও ব্যাকরণ" },
     { key: "showLexiconScientific", title: "লেক্সিকন নোট (Lexicon Notes)", desc: "অভিধানে আধুনিক বিজ্ঞানভিত্তিক ব্যাখ্যা ও প্রেক্ষাপট", highlight: true },
     { key: "showLogicalConsistency", title: "লজিক্যাল কন্সিসট্যান্সি (৪:৮২)", desc: "কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচার ও অভ্যন্তরীণ সামঞ্জস্য", highlight: true },

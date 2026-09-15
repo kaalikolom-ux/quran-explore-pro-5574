@@ -282,13 +282,13 @@ function SettingsPage() {
     },
     {
       key: "showModernBn",
-      title: lang === "bn" ? "আধুনিক অনুবাদ" : "Modern Translation (Bangla)",
-      desc: lang === "bn" ? "আমাদের সমসাময়িক আধুনিক বাংলা অনুবাদ" : "Contemporary modern Bengali translation",
+      title: lang === "bn" ? "আধুনিক অনুবাদ (আলম এম)" : "Modern Translation (Alam M)",
+      desc: lang === "bn" ? "আমাদের সমসাময়িক আধুনিক বাংলা অনুবাদ (আলম এম)" : "Contemporary modern Bengali translation (Alam M)",
     },
     {
       key: "showModernEn",
-      title: lang === "bn" ? "Modern Translation" : "Modern Translation",
-      desc: lang === "bn" ? "আমাদের সমসাময়িক আধুনিক ইংরেজি অনুবাদ" : "Contemporary modern English translation",
+      title: lang === "bn" ? "Modern Translation (Alam M)" : "Modern Translation (Alam M)",
+      desc: lang === "bn" ? "আমাদের সমসাময়িক আধুনিক ইংরেজি অনুবাদ (Alam M)" : "Contemporary modern English translation (Alam M)",
     },
     {
       key: "showLexicon",

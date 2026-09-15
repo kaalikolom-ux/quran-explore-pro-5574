@@ -815,13 +815,13 @@ export function WordPressSettingsAdmin({
     },
     {
       key: "showModernBn",
-      title: "১০. আধুনিক বৈজ্ঞানিক বাংলা অনুবাদ (Scientific Bengali)",
-      desc: "আমাদের সমসাময়িক বিজ্ঞান ও মহাবিশ্ব গবেষণার আলোকে প্রস্তুতকৃত অনুবাদ",
+      title: "১০. আধুনিক অনুবাদ (আলম এম)",
+      desc: "আমাদের সমসাময়িক আধুনিক বাংলা অনুবাদ (আলম এম)",
     },
     {
       key: "showModernEn",
-      title: "১১. আধুনিক বৈজ্ঞানিক ইংরেজি অনুবাদ (Scientific English)",
-      desc: "Contemporary scientific English research translation",
+      title: "১১. Modern Translation (Alam M)",
+      desc: "Contemporary modern English translation (Alam M)",
     },
     {
       key: "showLexicon",

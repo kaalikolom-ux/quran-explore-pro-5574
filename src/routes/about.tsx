@@ -338,7 +338,7 @@ function AboutPage() {
                 <tr className="hover:bg-muted/20 transition-colors bg-primary/2">
                   <td className="p-3.5 sm:p-4 font-semibold text-primary flex items-center gap-2">
                     <span className="size-2 rounded-full bg-emerald-500" />
-                    {lang === "bn" ? "আধুনিক অনুবাদ (Modern)" : "Modern Translation"}
+                    {lang === "bn" ? "আধুনিক অনুবাদ (আলম এম)" : "Modern Translation (Alam M)"}
                   </td>
                   <td className="p-3.5 sm:p-4 leading-relaxed text-foreground">
                     {lang === "bn"
@@ -346,7 +346,7 @@ function AboutPage() {
                       : "Fluid, contemporary language making core messages crystal clear."}
                   </td>
                   <td className="p-3.5 sm:p-4 font-medium text-foreground">
-                    কুরআন অন্বেষা সমসাময়িক সম্পাদনা
+                    {lang === "bn" ? "আলম এম. (Alam M)" : "Alam M"}
                   </td>
                   <td className="p-3.5 sm:p-4 font-medium text-emerald-600 dark:text-emerald-400">
                     {lang === "bn" ? "নতুন প্রজন্ম ও গভীর ভাবার্থ সন্ধানকারী" : "Next generation & conceptual readers"}
