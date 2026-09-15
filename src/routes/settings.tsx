@@ -282,13 +282,13 @@ function SettingsPage() {
     },
     {
       key: "showModernBn",
-      title: lang === "bn" ? "আধুনিক অনুবাদ (আলম এম)" : "Modern Translation (Alam M)",
-      desc: lang === "bn" ? "আমাদের সমসাময়িক আধুনিক বাংলা অনুবাদ (আলম এম)" : "Contemporary modern Bengali translation (Alam M)",
+      title: lang === "bn" ? "কুরআন অন্বেষা" : "Qur'an Explorer",
+      desc: lang === "bn" ? "আমাদের সমসাময়িক কুরআন অন্বেষা বাংলা অনুবাদ" : "Contemporary Qur'an Explorer Bengali translation",
     },
     {
       key: "showModernEn",
-      title: lang === "bn" ? "Modern Translation (Alam M)" : "Modern Translation (Alam M)",
-      desc: lang === "bn" ? "আমাদের সমসাময়িক আধুনিক ইংরেজি অনুবাদ (Alam M)" : "Contemporary modern English translation (Alam M)",
+      title: lang === "bn" ? "Qur'an Explorer" : "Qur'an Explorer",
+      desc: lang === "bn" ? "আমাদের সমসাময়িক Qur'an Explorer ইংরেজি অনুবাদ" : "Contemporary Qur'an Explorer English translation",
     },
     {
       key: "showLexicon",
@@ -758,7 +758,7 @@ function SettingsPage() {
               <span className="text-sm font-bold text-foreground">কুরআন অন্বেষা — Quran Explorer</span>
             </div>
             <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
-              v3.2.3 (ডুয়েল সাপোর্ট)
+              v3.2.4 (ডুয়েল সাপোর্ট)
             </span>
           </div>
 

@@ -29,7 +29,7 @@ export const Route = createFileRoute("/about")({
       { title: "আমাদের সম্পর্কে — কুরআন অন্বেষা | About Quran Explorer" },
       {
         name: "description",
-        content: "কুরআন অন্বেষার দর্শন, ১০টি ডিসপ্লে লেয়ার, প্রচলিত ও আধুনিক অনুবাদ এবং বিজ্ঞানভিত্তিক গবেষণার সমন্বিত পরিচিতি।",
+        content: "কুরআন অন্বেষার দর্শন, ১০টি ডিসপ্লে লেয়ার, প্রচলিত ও কুরআন অন্বেষা অনুবাদ এবং বিজ্ঞানভিত্তিক গবেষণার সমন্বিত পরিচিতি।",
       },
       { property: "og:title", content: "আমাদের সম্পর্কে — কুরআন অন্বেষা" },
       { property: "og:description", content: "শব্দে শব্দে অর্থ, অনুবাদ ও বিজ্ঞানভিত্তিক গবেষণার সমন্বিত কুরআন প্ল্যাটফর্ম।" },
@@ -222,8 +222,8 @@ function AboutPage() {
 
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
             {lang === "bn"
-              ? "শব্দে শব্দে অর্থ, প্রচলিত ও আধুনিক অনুবাদ, মূল ধাতুর ভাষাতাত্ত্বিক বিশ্লেষণ এবং সমসাময়িক বিজ্ঞানভিত্তিক প্রেক্ষাপটের সমন্বয়ে নির্মিত একটি উন্মুক্ত ও উচ্চমানের কুরআন গবেষণা প্ল্যাটফর্ম।"
-              : "An open, high-performance Quran exploration hub integrating word-by-word linguistics, classical & modern translations, root lexicons, and scientific contextual research."}
+              ? "শব্দে শব্দে অর্থ, প্রচলিত অনুবাদ ও কুরআন অন্বেষা, মূল ধাতুর ভাষাতাত্ত্বিক বিশ্লেষণ এবং সমসাময়িক বিজ্ঞানভিত্তিক প্রেক্ষাপটের সমন্বয়ে নির্মিত একটি উন্মুক্ত ও উচ্চমানের কুরআন গবেষণা প্ল্যাটফর্ম।"
+              : "An open, high-performance Quran exploration hub integrating word-by-word linguistics, classical translations & Qur'an Explorer, root lexicons, and scientific contextual research."}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-2.5 pt-4">
@@ -338,7 +338,7 @@ function AboutPage() {
                 <tr className="hover:bg-muted/20 transition-colors bg-primary/2">
                   <td className="p-3.5 sm:p-4 font-semibold text-primary flex items-center gap-2">
                     <span className="size-2 rounded-full bg-emerald-500" />
-                    {lang === "bn" ? "আধুনিক অনুবাদ (আলম এম)" : "Modern Translation (Alam M)"}
+                    {lang === "bn" ? "কুরআন অন্বেষা" : "Qur'an Explorer"}
                   </td>
                   <td className="p-3.5 sm:p-4 leading-relaxed text-foreground">
                     {lang === "bn"
@@ -454,7 +454,7 @@ function AboutPage() {
           <Button asChild variant="secondary" size="default" className="text-xs h-9 px-5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20">
             <Link to="/download">
               <Download className="size-3.5 mr-1.5" />
-              {lang === "bn" ? "অফলাইন অ্যাপ (APK v3.2.3)" : "Offline App (APK v3.2.3)"}
+              {lang === "bn" ? "অফলাইন অ্যাপ (APK v3.2.4)" : "Offline App (APK v3.2.4)"}
             </Link>
           </Button>
         </div>
@@ -470,7 +470,7 @@ function AboutPage() {
             <span>•</span>
             <span>Package: <code className="bg-muted px-1.5 py-0.5 rounded text-[11px] font-mono text-primary">com.notabene.quranexplorer</code></span>
             <span>•</span>
-            <span>Version: <strong className="text-foreground">3.2.3 (ডুয়েল সাপোর্ট)</strong></span>
+            <span>Version: <strong className="text-foreground">3.2.4 (ডুয়েল সাপোর্ট)</strong></span>
           </div>
           <div className="text-[11px] text-muted-foreground pt-1">
             © 2026 <strong>notabene inc.</strong> All rights reserved. Developed by notabene inc. • Support: <a href="mailto:support@notabene.com" className="text-primary hover:underline">support@notabene.com</a> / <a href="mailto:contact@wooniche.com" className="text-primary hover:underline">contact@wooniche.com</a>

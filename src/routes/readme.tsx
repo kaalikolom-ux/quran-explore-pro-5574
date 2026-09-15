@@ -244,8 +244,8 @@ function ReadmePage() {
               </h1>
               <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 font-medium">
                 {lang === "bn" 
-                  ? "বিজ্ঞানভিত্তিক গবেষণা, শব্দে শব্দে অর্থ ও আধুনিক অনুবাদ প্ল্যাটফর্ম" 
-                  : "A Scientific Research, Word-by-Word Interlinear & Modern Digital Platform"}
+                  ? "বিজ্ঞানভিত্তিক গবেষণা, শব্দে শব্দে অর্থ ও কুরআন অন্বেষা প্ল্যাটফর্ম" 
+                  : "A Scientific Research, Word-by-Word Interlinear & Qur'an Explorer Digital Platform"}
               </p>
             </div>
           </div>

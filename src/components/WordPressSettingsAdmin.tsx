@@ -163,7 +163,7 @@ export function WordPressSettingsAdmin({
   // 1. GENERAL SETTINGS STATE
   const [generalSettings, setGeneralSettings] = useState({
     siteTitle: "কুরআন অন্বেষা — Quran Explorer",
-    tagline: "বিজ্ঞানভিত্তিক গবেষণা, শব্দে শব্দে অর্থ ও আধুনিক অনুবাদ",
+    tagline: "বিজ্ঞানভিত্তিক গবেষণা, শব্দে শব্দে অর্থ ও কুরআন অন্বেষা",
     siteUrl: "https://wooniche.com",
     adminEmail: user?.email || "admin@wooniche.com",
     membership: true,
@@ -815,13 +815,13 @@ export function WordPressSettingsAdmin({
     },
     {
       key: "showModernBn",
-      title: "১০. আধুনিক অনুবাদ (আলম এম)",
-      desc: "আমাদের সমসাময়িক আধুনিক বাংলা অনুবাদ (আলম এম)",
+      title: "১০. কুরআন অন্বেষা (বাংলা)",
+      desc: "আমাদের সমসাময়িক কুরআন অন্বেষা বাংলা অনুবাদ",
     },
     {
       key: "showModernEn",
-      title: "১১. Modern Translation (Alam M)",
-      desc: "Contemporary modern English translation (Alam M)",
+      title: "১১. Qur'an Explorer (English)",
+      desc: "Contemporary Qur'an Explorer English translation",
     },
     {
       key: "showLexicon",
@@ -1296,7 +1296,7 @@ export function WordPressSettingsAdmin({
                             },
                           })
                         }
-                        placeholder="যেমন: পবিত্র রমজান উপলক্ষ্যে নতুন আধুনিক অনুবাদ উন্মুক্ত করা হয়েছে!"
+                        placeholder="যেমন: পবিত্র রমজান উপলক্ষ্যে নতুন কুরআন অন্বেষা অনুবাদ উন্মুক্ত করা হয়েছে!"
                         className="md:col-span-3 h-8 text-xs bg-background"
                       />
                     </div>

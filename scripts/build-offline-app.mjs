@@ -46,21 +46,61 @@ async function main() {
   console.log("🚀 BUILDING 100% PRE-RENDERED OFFLINE BUNDLE");
   console.log("==================================================");
 
-  // 1. Load HTML shell from local .output/public/index.html (guarantees chunk hash consistency)
-  console.log("🌐 Loading pre-rendered HTML from local build output...");
-  const localPublic = path.join(rootDir, '.output', 'public', 'index.html');
-  let html = '';
-  if (fs.existsSync(localPublic)) {
-    html = fs.readFileSync(localPublic, 'utf-8');
-  } else {
-    try {
-      console.log("🌐 Fetching remote fallback from https://wooniche.com...");
-      const rawHtmlBuffer = await fetchUrl(`https://wooniche.com/?_cb=${Date.now()}`);
-      html = rawHtmlBuffer.toString('utf-8');
-    } catch (err) {
-      const fallbackHtml = path.join(androidAssetsDir, 'index.html');
-      html = fs.readFileSync(fallbackHtml, 'utf-8');
-    }
+  // 1. Discover local built assets from .output/public/assets
+  const localOutputAssets = path.join(rootDir, '.output', 'public', 'assets');
+  if (!fs.existsSync(localOutputAssets)) {
+    throw new Error("Local build assets directory (.output/public/assets) not found! Run 'npm run build' first.");
+  }
+
+  const localAssetFiles = fs.readdirSync(localOutputAssets);
+  console.log(`📦 Found ${localAssetFiles.length} freshly built local assets in .output/public/assets`);
+
+  const cssFile = localAssetFiles.find(f => f.startsWith('styles-') && f.endsWith('.css'));
+  const indexJsFile = localAssetFiles.find(f => f.startsWith('index-') && f.endsWith('.js'));
+  const rolldownJsFile = localAssetFiles.find(f => f.startsWith('rolldown-runtime-') && f.endsWith('.js'));
+  const routesJsFile = localAssetFiles.find(f => f.startsWith('routes-') && f.endsWith('.js'));
+  const iconsJsFile = localAssetFiles.find(f => f.startsWith('vendor-icons-') && f.endsWith('.js'));
+
+  console.log("🔑 Detected Entry Chunks:", {
+    css: cssFile,
+    index: indexJsFile,
+    rolldown: rolldownJsFile,
+    routes: routesJsFile,
+    icons: iconsJsFile
+  });
+
+  // 2. Prepare target android assets directory (clean old obsolete chunks)
+  const targetAssetsDir = path.join(androidAssetsDir, 'assets');
+  if (fs.existsSync(targetAssetsDir)) {
+    fs.rmSync(targetAssetsDir, { recursive: true, force: true });
+  }
+  fs.mkdirSync(targetAssetsDir, { recursive: true });
+
+  // Copy all fresh assets to android target
+  for (const filename of localAssetFiles) {
+    fs.copyFileSync(path.join(localOutputAssets, filename), path.join(targetAssetsDir, filename));
+  }
+  console.log(`✅ Copied ${localAssetFiles.length} fresh assets to android/app/src/main/assets/assets/`);
+
+  // 3. Update HTML shell with fresh chunk hashes and rebranded names
+  console.log("🌐 Updating HTML shell for 100% offline bundle...");
+  const fallbackHtml = path.join(androidAssetsDir, 'index.html');
+  let html = fs.readFileSync(fallbackHtml, 'utf-8');
+
+  if (cssFile) {
+    html = html.replace(/\/assets\/styles-[a-zA-Z0-9_\-]+\.css/g, `/assets/${cssFile}`);
+  }
+  if (indexJsFile) {
+    html = html.replace(/\/assets\/index-[a-zA-Z0-9_\-]+\.js/g, `/assets/${indexJsFile}`);
+  }
+  if (rolldownJsFile) {
+    html = html.replace(/\/assets\/rolldown-runtime-[a-zA-Z0-9_\-]+\.js/g, `/assets/${rolldownJsFile}`);
+  }
+  if (routesJsFile) {
+    html = html.replace(/\/assets\/routes-[a-zA-Z0-9_\-]+\.js/g, `/assets/${routesJsFile}`);
+  }
+  if (iconsJsFile) {
+    html = html.replace(/\/assets\/vendor-icons-[a-zA-Z0-9_\-]+\.js/g, `/assets/${iconsJsFile}`);
   }
 
   // Strip any accidental stale sync text badges from pre-rendered DOM
@@ -72,104 +112,15 @@ async function main() {
   html = html.replace(/<script[^>]*challenge-platform[\s\S]*?<\/script>/gi, '');
   html = html.replace(/<script>\(function\(\)\{function c\(\)[\s\S]*?challenge-platform[\s\S]*?<\/script>/gi, '');
 
-  // 2. Discover all assets recursively from index.html and its imported dependency graph
-  const allAssetUrls = new Set();
-  const queue = [];
+  // Update branding in pre-rendered HTML
+  html = html.replace(/আধুনিক অনুবাদ \(আলম এম\)/g, 'কুরআন অন্বেষা');
+  html = html.replace(/Modern Translation \(Alam M\)/g, "Qur'an Explorer");
+  html = html.replace(/আধুনিক অনুবাদ/g, 'কুরআন অন্বেষা');
+  html = html.replace(/Modern Translation/g, "Qur'an Explorer");
 
-  // Find initial assets linked in index.html
-  const htmlMatches = html.match(/\/assets\/[a-zA-Z0-9_\-\.]+\.(?:js|css)/g) || [];
-  for (const m of htmlMatches) {
-    if (!allAssetUrls.has(m)) {
-      allAssetUrls.add(m);
-      queue.push(m);
-    }
-  }
-
-  // Also include any assets from local build output directory
-  const localOutputAssets = path.join(rootDir, '.output', 'public', 'assets');
-  if (fs.existsSync(localOutputAssets)) {
-    for (const f of fs.readdirSync(localOutputAssets)) {
-      const p = `/assets/${f}`;
-      if (!allAssetUrls.has(p)) {
-        allAssetUrls.add(p);
-        queue.push(p);
-      }
-    }
-  }
-
-  console.log(`🔍 Crawling and discovering all transitive chunks from module dependency graph...`);
-  const scannedJs = new Set();
-
-  while (queue.length > 0) {
-    const assetPath = queue.shift();
-    if (!assetPath.endsWith('.js') || scannedJs.has(assetPath)) continue;
-    scannedJs.add(assetPath);
-
-    let jsContent = '';
-    const filename = path.basename(assetPath);
-    const localSrc = path.join(localOutputAssets, filename);
-
-    if (fs.existsSync(localSrc)) {
-      jsContent = fs.readFileSync(localSrc, 'utf-8');
-    } else {
-      try {
-        const buf = await fetchUrl(`https://wooniche.com${assetPath}`);
-        jsContent = buf.toString('utf-8');
-      } catch (e) {
-        // Ignored
-      }
-    }
-
-    if (jsContent) {
-      const chunkMatches = jsContent.match(/assets\/[a-zA-Z0-9_\-\.]+\.(?:js|css)/g) || [];
-      for (const m of chunkMatches) {
-        const normalized = '/' + m.replace(/^\/+/, '');
-        if (!allAssetUrls.has(normalized)) {
-          allAssetUrls.add(normalized);
-          queue.push(normalized);
-          console.log(`  🔗 Discovered transitive route chunk: ${normalized}`);
-        }
-      }
-    }
-  }
-
-  console.log(`📋 Total discovered asset chunks: ${allAssetUrls.size}`);
-
-  // 3. Prepare target directories (clean old obsolete chunks first)
-  const targetAssetsDir = path.join(androidAssetsDir, 'assets');
-  if (fs.existsSync(targetAssetsDir)) {
-    fs.rmSync(targetAssetsDir, { recursive: true, force: true });
-  }
-  fs.mkdirSync(targetAssetsDir, { recursive: true });
-
-  // 4. Save the full pre-rendered index.html
+  // Save updated index.html
   fs.writeFileSync(path.join(androidAssetsDir, 'index.html'), html, 'utf-8');
-  console.log(`✅ Saved full pre-rendered index.html (${(html.length / 1024).toFixed(1)} KB)`);
-
-  // 5. Download / copy each asset chunk
-  let downloadCount = 0;
-  let copyCount = 0;
-  for (const assetPath of allAssetUrls) {
-    const filename = path.basename(assetPath);
-    const dest = path.join(targetAssetsDir, filename);
-
-    const localSrc = path.join(localOutputAssets, filename);
-    if (fs.existsSync(localSrc)) {
-      fs.copyFileSync(localSrc, dest);
-      copyCount++;
-      continue;
-    }
-
-    try {
-      const data = await fetchUrl(`https://wooniche.com${assetPath}`);
-      fs.writeFileSync(dest, data);
-      downloadCount++;
-      console.log(`  📥 Downloaded chunk: ${filename}`);
-    } catch (e) {
-      console.warn(`  ⚠️ Skipped ${filename} (${e.message})`);
-    }
-  }
-  console.log(`📦 Assets packaged: ${copyCount} local, ${downloadCount} downloaded. Total in APK: ${allAssetUrls.size}`);
+  console.log(`✅ Saved updated pre-rendered index.html (${(html.length / 1024).toFixed(1)} KB)`);
 
   // 6. Copy typography fonts (Bengali & Arabic)
   console.log("🔤 Copying fonts (Noto Sans Bengali & Arabic)...");
@@ -198,6 +149,12 @@ async function main() {
   // 8. Copy all 114 Surahs, Lexicon, and Meanings
   console.log("📖 Bundling all 114 Surahs, Lexicon, and Meanings...");
   copyDirRecursive(path.join(rootDir, 'public', 'data'), path.join(androidAssetsDir, 'data'));
+
+  // Clean redundant or duplicate large files from android bundle to keep APK light and under 25 MiB
+  const redundantJson = path.join(androidAssetsDir, 'data', 'quran', 'english_translations.json');
+  if (fs.existsSync(redundantJson)) fs.rmSync(redundantJson, { force: true });
+  const initDir = path.join(androidAssetsDir, 'data', 'quran', 'surahs', 'init');
+  if (fs.existsSync(initDir)) fs.rmSync(initDir, { recursive: true, force: true });
 
   const surahFiles = fs.readdirSync(path.join(androidAssetsDir, 'data', 'quran', 'surahs'))
     .filter(f => f.endsWith('.json')).length;

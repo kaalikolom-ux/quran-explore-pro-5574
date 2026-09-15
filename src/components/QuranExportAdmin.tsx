@@ -70,8 +70,8 @@ export function QuranExportAdmin() {
   const [showConventionalEn, setShowConventionalEn] = useState(false);                // ৬. Surface Translation
   const [showCoreMeaningBn, setShowCoreMeaningBn] = useState(true);                   // ৭. সংশোধিত অনুবাদ
   const [showCoreMeaningEn, setShowCoreMeaningEn] = useState(false);                  // ৮. Revised Translation
-  const [showModernBn, setShowModernBn] = useState(true);                             // ৯. আধুনিক অনুবাদ (আলম এম)
-  const [showModernEn, setShowModernEn] = useState(false);                            // ১০. Modern Translation (Alam M)
+  const [showModernBn, setShowModernBn] = useState(true);                             // ৯. কুরআন অন্বেষা
+  const [showModernEn, setShowModernEn] = useState(false);                            // ১০. Qur'an Explorer
   const [showLexicon, setShowLexicon] = useState(false);                              // ১১. অভিধান / Lexicon
   const [showLexiconScientific, setShowLexiconScientific] = useState(true);          // ১২. লেক্সিকন নোট (Lexicon Notes)
   const [showLogicalConsistency, setShowLogicalConsistency] = useState(true);        // ১৩. লজিক্যাল কনসিস্ট্যান্সি (৪:৮২)
@@ -673,7 +673,7 @@ export function QuranExportAdmin() {
                   type="button"
                   onClick={selectModernPreset}
                   className="rounded px-2.5 py-1 bg-primary/10 text-primary font-bold hover:bg-primary/20 cursor-pointer"
-                  title="শুধু আধুনিক অনুবাদ (আলম এম) ও তাদাব্বুর নোটসমূহ নির্বাচন করুন"
+                  title="শুধু কুরআন অন্বেষা ও তাদাব্বুর নোটসমূহ নির্বাচন করুন"
                 >
                   ✨ সায়েন্টিফিক প্রিসেট
                 </button>
@@ -772,8 +772,8 @@ export function QuranExportAdmin() {
               {/* Layer 9 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-primary/40 bg-primary/5 hover:bg-primary/10 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-primary">৯. আধুনিক অনুবাদ (আলম এম)</span>
-                  <p className="text-[11px] text-muted-foreground">মহাজাগতিক ও আধুনিক রূপান্তর (আলম এম)</p>
+                  <span className="font-bold text-primary">৯. কুরআন অন্বেষা</span>
+                  <p className="text-[11px] text-muted-foreground">মহাজাগতিক ও আধুনিক রূপান্তর (কুরআন অন্বেষা)</p>
                 </div>
                 <Switch checked={showModernBn} onCheckedChange={setShowModernBn} />
               </label>
@@ -781,8 +781,8 @@ export function QuranExportAdmin() {
               {/* Layer 10 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-primary/40 bg-primary/5 hover:bg-primary/10 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-primary">১০. Modern Translation (Alam M)</span>
-                  <p className="text-[11px] text-muted-foreground">Modern & Cosmic Translation (Alam M)</p>
+                  <span className="font-bold text-primary">১০. Qur'an Explorer</span>
+                  <p className="text-[11px] text-muted-foreground">Modern & Cosmic Translation (Qur'an Explorer)</p>
                 </div>
                 <Switch checked={showModernEn} onCheckedChange={setShowModernEn} />
               </label>
