@@ -236,9 +236,39 @@ function SettingsPage() {
       desc: lang === "bn" ? "মুহিউদ্দীন খান / তাইসিরুল কুরআন (Greentech)" : "Literal Bengali translation",
     },
     {
-      key: "showConventionalEn",
-      title: lang === "bn" ? "Surface Translation" : "Surface Translation",
-      desc: lang === "bn" ? "সহীহ ইন্টারন্যাশনাল স্ট্যান্ডার্ড অনুবাদ (Greentech)" : "Sahih International translation",
+      key: "showSahih",
+      title: "Sahih International",
+      desc: lang === "bn" ? "Corpus Quran স্ট্যান্ডার্ড সহীহ ইন্টারন্যাশনাল ইংরেজি অনুবাদ" : "Saheeh International standard English translation",
+    },
+    {
+      key: "showPickthall",
+      title: "Pickthall",
+      desc: lang === "bn" ? "মারমাডিউক পিকথলের প্রামাণ্য ইংরেজি অনুবাদ" : "Marmaduke Pickthall classical English translation",
+    },
+    {
+      key: "showYusufAli",
+      title: "Yusuf Ali",
+      desc: lang === "bn" ? "আব্দুল্লাহ ইউসুফ আলীর ঐতিহ্যবাহী ইংরেজি অনুবাদ" : "Abdullah Yusuf Ali literary English translation",
+    },
+    {
+      key: "showShakir",
+      title: "Shakir",
+      desc: lang === "bn" ? "এম. এইচ. শাকিরের প্রাঞ্জল ইংরেজি অনুবাদ" : "M. H. Shakir clear English translation",
+    },
+    {
+      key: "showSarwar",
+      title: "Muhammad Sarwar",
+      desc: lang === "bn" ? "শেখ মুহাম্মদ সারওয়ারের আধুনিক ইংরেজি অনুবাদ" : "Muhammad Sarwar institutional English translation",
+    },
+    {
+      key: "showMohsinKhan",
+      title: "Mohsin Khan",
+      desc: lang === "bn" ? "ড. মুহসিন খান ও ড. হিলালীর ইংরেজি অনুবাদ" : "Al-Hilali & Muhsin Khan English translation",
+    },
+    {
+      key: "showArberry",
+      title: "Arberry",
+      desc: lang === "bn" ? "এ. জে. আর্বেরির ছন্দময় ইংরেজি অনুবাদ" : "Arthur John Arberry (The Koran Interpreted)",
     },
     {
       key: "showCoreMeaningBn",

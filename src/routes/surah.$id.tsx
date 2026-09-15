@@ -260,6 +260,16 @@ export type QuranWord = {
   grammar_bn?: string;
 };
 
+export type EnglishTranslations = {
+  sahih_international?: string;
+  pickthall?: string;
+  yusuf_ali?: string;
+  shakir?: string;
+  muhammad_sarwar?: string;
+  mohsin_khan?: string;
+  arberry?: string;
+};
+
 export type QuranAyah = {
   surah: number;
   ayah: number;
@@ -276,6 +286,7 @@ export type QuranAyah = {
   lexicon_modern_notes?: string;
   meta_bn?: string;
   meta_en?: string;
+  english_translations?: EnglishTranslations;
   words: QuranWord[];
 };
 
@@ -513,19 +524,21 @@ const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
 
 const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahData> => {
   try {
-    // Parallel fetch all 3 Supabase override queries to avoid sequential round-trips
-    const [metaResult, verseResult, transResult] = await Promise.all([
+    // Parallel fetch all 4 Supabase override queries to avoid sequential round-trips
+    const [metaResult, verseResult, transResult, englishResult] = await Promise.all([
       (supabase as any).from("ayah_metadata").select("ayah, meta_bn, meta_en").eq("surah", sId),
       (supabase as any)
         .from("quran_verses")
         .select("ayah, conventional_bn, conventional_en, core_meaning_bn, core_meaning_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en")
         .eq("surah", sId),
       (supabase as any).from("verse_translations").select("ayah, lang, text, note").eq("surah", sId),
+      (supabase as any).from("quran_english_translations").select("*").eq("surah", sId),
     ]);
 
     const metaRows = metaResult.data;
     const verseRows = verseResult.data;
     const transRows = transResult.data;
+    const englishRows = englishResult.data;
 
     // 1. Metadata overrides
     if (metaRows && metaRows.length > 0 && data?.ayahs) {
@@ -625,6 +638,60 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
           } else if (row.lang === "en" || row.lang === "modern_en" || row.lang === "modern_translation_en") {
             a.modern_translation_en = tTrim;
           }
+        }
+      }
+    }
+
+    // 4. Baseline 7 English Translations from local per-surah JSON
+    let localEnglishMap: Record<string, any> = {};
+    try {
+      const isCap = isCapacitorPlatform();
+      const base = isCap && (typeof navigator !== "undefined" ? navigator.onLine : true)
+        ? "https://wooniche.com"
+        : "";
+      const engRes = await fetch(`${base}/data/quran/english_translations/${sId}.json?v=${APP_DATA_VERSION}`);
+      if (engRes.ok) {
+        localEnglishMap = await engRes.json();
+      }
+    } catch (e) {
+      console.warn("Failed to fetch local english translations for Surah", sId, e);
+    }
+
+    if (data?.ayahs) {
+      for (const a of data.ayahs) {
+        const eng = localEnglishMap[String(a.ayah)] || localEnglishMap[a.ayah];
+        if (eng) {
+          a.english_translations = {
+            sahih_international: eng.sahih_international || "",
+            pickthall: eng.pickthall || "",
+            yusuf_ali: eng.yusuf_ali || "",
+            shakir: eng.shakir || "",
+            muhammad_sarwar: eng.muhammad_sarwar || "",
+            mohsin_khan: eng.mohsin_khan || "",
+            arberry: eng.arberry || "",
+          };
+        }
+      }
+    }
+
+    // 5. Cloud English Translations overrides from Supabase (quran_english_translations)
+    if (englishRows && englishRows.length > 0 && data?.ayahs) {
+      const engMap = new Map<number, any>();
+      for (const row of englishRows) {
+        engMap.set(row.ayah, row);
+      }
+      for (const a of data.ayahs) {
+        const cloudEng = engMap.get(a.ayah);
+        if (cloudEng) {
+          a.english_translations = {
+            sahih_international: cloudEng.sahih_international || a.english_translations?.sahih_international || "",
+            pickthall: cloudEng.pickthall || a.english_translations?.pickthall || "",
+            yusuf_ali: cloudEng.yusuf_ali || a.english_translations?.yusuf_ali || "",
+            shakir: cloudEng.shakir || a.english_translations?.shakir || "",
+            muhammad_sarwar: cloudEng.muhammad_sarwar || a.english_translations?.muhammad_sarwar || "",
+            mohsin_khan: cloudEng.mohsin_khan || a.english_translations?.mohsin_khan || "",
+            arberry: cloudEng.arberry || a.english_translations?.arberry || "",
+          };
         }
       }
     }
@@ -919,6 +986,13 @@ interface AyahCardProps {
   showTransliteration: boolean;
   showConventionalBn: boolean;
   showConventionalEn: boolean;
+  showSahih: boolean;
+  showPickthall: boolean;
+  showYusufAli: boolean;
+  showShakir: boolean;
+  showSarwar: boolean;
+  showMohsinKhan: boolean;
+  showArberry: boolean;
   showCoreMeaningBn: boolean;
   showCoreMeaningEn: boolean;
   showModernBn: boolean;
@@ -988,6 +1062,13 @@ const AyahCard = React.memo(function AyahCard({
   showTransliteration,
   showConventionalBn,
   showConventionalEn,
+  showSahih,
+  showPickthall,
+  showYusufAli,
+  showShakir,
+  showSarwar,
+  showMohsinKhan,
+  showArberry,
   showCoreMeaningBn,
   showCoreMeaningEn,
   showModernBn,
@@ -1368,16 +1449,13 @@ const AyahCard = React.memo(function AyahCard({
           )}
         </div>
 
-        {/* Surface Translation */}
-        <div
-          style={{ display: isEditing || (showConventionalEn && (hasConventionalEnData || isAdmin)) ? "block" : "none" }}
-          className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1 transition-colors hover:border-border/80"
-        >
-          <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-            <Languages className="size-3.5 text-muted-foreground/80" />
-            <span>Surface Translation</span>
-          </div>
-          {isEditing ? (
+        {/* ৭টি প্রামাণ্য ইংরেজি অনুবাদ (Corpus Quran Standards) */}
+        {isEditing && (
+          <div className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1">
+            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+              <Languages className="size-3.5 text-muted-foreground/80" />
+              <span>{lang === "bn" ? "স্ট্যান্ডার্ড ইংরেজি অনুবাদ (এডিট)" : "Standard English Translation (Edit)"}</span>
+            </div>
             <Textarea
               value={editForm.conventional_en}
               onChange={(e) =>
@@ -1387,15 +1465,166 @@ const AyahCard = React.memo(function AyahCard({
               style={{ fontSize: `${translationFontSize}px` }}
               placeholder="Surface English translation..."
             />
-          ) : (
-            <p
-              className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
-              style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
-            >
-              <FormattedTranslation text={ayah.conventional_en || (ayah as any).translation_en || (lang === "bn" ? "Surface translation লোড হচ্ছে..." : "Loading surface translation...")} />
-            </p>
-          )}
-        </div>
+          </div>
+        )}
+
+        {!isEditing && (
+          <>
+            {/* ৭.১ Sahih International */}
+            {showSahih && (
+              <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
+                <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                  <div className="flex items-center gap-2">
+                    <Languages className="size-3.5 text-emerald-500" />
+                    <span className="text-foreground/90 font-bold">Sahih International</span>
+                    <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "সহীহ ইন্টারন্যাশনাল" : "Saheeh International"})</span>
+                  </div>
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20">
+                    {lang === "bn" ? "জনপ্রিয়" : "Most Popular"}
+                  </span>
+                </div>
+                <p
+                  className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
+                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                >
+                  <FormattedTranslation text={ayah.english_translations?.sahih_international || ayah.conventional_en || (ayah as any).translation_en || (lang === "bn" ? "সহীহ ইন্টারন্যাশনাল অনুবাদ লোড হচ্ছে..." : "Loading Sahih International translation...")} />
+                </p>
+              </div>
+            )}
+
+            {/* ৭.২ Pickthall */}
+            {showPickthall && (
+              <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
+                <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                  <div className="flex items-center gap-2">
+                    <Languages className="size-3.5 text-sky-500" />
+                    <span className="text-foreground/90 font-bold">Pickthall</span>
+                    <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "মারমাডিউক পিকথল" : "Marmaduke Pickthall"})</span>
+                  </div>
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20">
+                    {lang === "bn" ? "ধ্রুপদী ব্রিটিশ" : "Classic British"}
+                  </span>
+                </div>
+                <p
+                  className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
+                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                >
+                  <FormattedTranslation text={ayah.english_translations?.pickthall || (lang === "bn" ? "পিকথল অনুবাদ লোড হচ্ছে..." : "Loading Pickthall translation...")} />
+                </p>
+              </div>
+            )}
+
+            {/* ৭.৩ Yusuf Ali */}
+            {showYusufAli && (
+              <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
+                <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                  <div className="flex items-center gap-2">
+                    <Languages className="size-3.5 text-amber-500" />
+                    <span className="text-foreground/90 font-bold">Yusuf Ali</span>
+                    <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "আব্দুল্লাহ ইউসুফ আলী" : "Abdullah Yusuf Ali"})</span>
+                  </div>
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20">
+                    {lang === "bn" ? "কাব্যিক সাহিত্যমান" : "Classic Poetic"}
+                  </span>
+                </div>
+                <p
+                  className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
+                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                >
+                  <FormattedTranslation text={ayah.english_translations?.yusuf_ali || (lang === "bn" ? "ইউসুফ আলী অনুবাদ লোড হচ্ছে..." : "Loading Yusuf Ali translation...")} />
+                </p>
+              </div>
+            )}
+
+            {/* ৭.৪ Shakir */}
+            {showShakir && (
+              <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
+                <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                  <div className="flex items-center gap-2">
+                    <Languages className="size-3.5 text-purple-500" />
+                    <span className="text-foreground/90 font-bold">Shakir</span>
+                    <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "এম. এইচ. শাকির" : "M. H. Shakir"})</span>
+                  </div>
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20">
+                    {lang === "bn" ? "প্রাঞ্জল ও স্পষ্ট" : "Lucid"}
+                  </span>
+                </div>
+                <p
+                  className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
+                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                >
+                  <FormattedTranslation text={ayah.english_translations?.shakir || (lang === "bn" ? "শাকির অনুবাদ লোড হচ্ছে..." : "Loading Shakir translation...")} />
+                </p>
+              </div>
+            )}
+
+            {/* ৭.৫ Muhammad Sarwar */}
+            {showSarwar && (
+              <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
+                <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                  <div className="flex items-center gap-2">
+                    <Languages className="size-3.5 text-teal-500" />
+                    <span className="text-foreground/90 font-bold">Muhammad Sarwar</span>
+                    <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "মুহাম্মদ সারওয়ার" : "Sheikh Muhammad Sarwar"})</span>
+                  </div>
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20">
+                    {lang === "bn" ? "ব্যাখ্যামূলক" : "Explanatory"}
+                  </span>
+                </div>
+                <p
+                  className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
+                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                >
+                  <FormattedTranslation text={ayah.english_translations?.muhammad_sarwar || (lang === "bn" ? "সারওয়ার অনুবাদ লোড হচ্ছে..." : "Loading Sarwar translation...")} />
+                </p>
+              </div>
+            )}
+
+            {/* ৭.৬ Mohsin Khan */}
+            {showMohsinKhan && (
+              <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
+                <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                  <div className="flex items-center gap-2">
+                    <Languages className="size-3.5 text-indigo-500" />
+                    <span className="text-foreground/90 font-bold">Mohsin Khan</span>
+                    <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "হিলালী ও মুহসিন খান" : "Al-Hilali & Muhsin Khan"})</span>
+                  </div>
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20">
+                    {lang === "bn" ? "মদিনা স্ট্যান্ডার্ড" : "Madinah Standard"}
+                  </span>
+                </div>
+                <p
+                  className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
+                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                >
+                  <FormattedTranslation text={ayah.english_translations?.mohsin_khan || (lang === "bn" ? "মোহসিন খান অনুবাদ লোড হচ্ছে..." : "Loading Mohsin Khan translation...")} />
+                </p>
+              </div>
+            )}
+
+            {/* ৭.৭ Arberry */}
+            {showArberry && (
+              <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
+                <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                  <div className="flex items-center gap-2">
+                    <Languages className="size-3.5 text-rose-500" />
+                    <span className="text-foreground/90 font-bold">Arberry</span>
+                    <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "আর্থার জন আর্বেরি" : "A. J. Arberry"})</span>
+                  </div>
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20">
+                    {lang === "bn" ? "একাডেমিক ছন্দময়" : "Literary Academic"}
+                  </span>
+                </div>
+                <p
+                  className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
+                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                >
+                  <FormattedTranslation text={ayah.english_translations?.arberry || (lang === "bn" ? "আর্বেরি অনুবাদ লোড হচ্ছে..." : "Loading Arberry translation...")} />
+                </p>
+              </div>
+            )}
+          </>
+        )}
 
         {/* সংশোধিত অনুবাদ */}
         <div
@@ -3069,6 +3298,13 @@ function SurahDetailPage() {
   const showTransliteration = isLayerAllowed("showTransliteration", isAdmin) && prefs.showTransliteration;
   const showConventionalBn = isLayerAllowed("showConventionalBn", isAdmin) && prefs.showConventionalBn;
   const showConventionalEn = isLayerAllowed("showConventionalEn", isAdmin) && prefs.showConventionalEn;
+  const showSahih = isLayerAllowed("showSahih", isAdmin) && prefs.showSahih;
+  const showPickthall = isLayerAllowed("showPickthall", isAdmin) && prefs.showPickthall;
+  const showYusufAli = isLayerAllowed("showYusufAli", isAdmin) && prefs.showYusufAli;
+  const showShakir = isLayerAllowed("showShakir", isAdmin) && prefs.showShakir;
+  const showSarwar = isLayerAllowed("showSarwar", isAdmin) && prefs.showSarwar;
+  const showMohsinKhan = isLayerAllowed("showMohsinKhan", isAdmin) && prefs.showMohsinKhan;
+  const showArberry = isLayerAllowed("showArberry", isAdmin) && prefs.showArberry;
   const showCoreMeaningBn = isLayerAllowed("showCoreMeaningBn", isAdmin) && prefs.showCoreMeaningBn;
   const showCoreMeaningEn = isLayerAllowed("showCoreMeaningEn", isAdmin) && prefs.showCoreMeaningEn;
   const showModernBn = isLayerAllowed("showModernBn", isAdmin) && prefs.showModernBn;
@@ -3513,6 +3749,13 @@ function SurahDetailPage() {
               showTransliteration={showTransliteration}
               showConventionalBn={showConventionalBn}
               showConventionalEn={showConventionalEn}
+              showSahih={showSahih}
+              showPickthall={showPickthall}
+              showYusufAli={showYusufAli}
+              showShakir={showShakir}
+              showSarwar={showSarwar}
+              showMohsinKhan={showMohsinKhan}
+              showArberry={showArberry}
               showCoreMeaningBn={showCoreMeaningBn}
               showCoreMeaningEn={showCoreMeaningEn}
               showModernBn={showModernBn}

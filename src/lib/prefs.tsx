@@ -6,6 +6,14 @@ export type DisplayLayers = {
   showTransliteration: boolean;
   showConventionalBn: boolean;
   showConventionalEn: boolean;
+  // 7 Renowned English Translations (Corpus Quran Standards)
+  showSahih: boolean;
+  showPickthall: boolean;
+  showYusufAli: boolean;
+  showShakir: boolean;
+  showSarwar: boolean;
+  showMohsinKhan: boolean;
+  showArberry: boolean;
   showCoreMeaningBn: boolean;
   showCoreMeaningEn: boolean;
   showModernBn: boolean;
@@ -53,6 +61,14 @@ export const DEFAULT_PREFS: Prefs = {
   showTransliteration: true,
   showConventionalBn: true,
   showConventionalEn: true,
+  // 7 Renowned English Translations
+  showSahih: true,
+  showPickthall: true,
+  showYusufAli: true,
+  showShakir: true,
+  showSarwar: true,
+  showMohsinKhan: true,
+  showArberry: true,
   showCoreMeaningBn: true,
   showCoreMeaningEn: true,
   showModernBn: true,
@@ -71,6 +87,14 @@ export type PublicDisplayPermissions = {
   showTransliteration: boolean;
   showConventionalBn: boolean;
   showConventionalEn: boolean;
+  // 7 Renowned English Translations
+  showSahih: boolean;
+  showPickthall: boolean;
+  showYusufAli: boolean;
+  showShakir: boolean;
+  showSarwar: boolean;
+  showMohsinKhan: boolean;
+  showArberry: boolean;
   showCoreMeaningBn: boolean;
   showCoreMeaningEn: boolean;
   showModernBn: boolean;
@@ -89,6 +113,14 @@ export const DEFAULT_PUBLIC_PERMISSIONS: PublicDisplayPermissions = {
   showTransliteration: true,
   showConventionalBn: true,
   showConventionalEn: true,
+  // 7 Renowned English Translations
+  showSahih: true,
+  showPickthall: true,
+  showYusufAli: true,
+  showShakir: true,
+  showSarwar: true,
+  showMohsinKhan: true,
+  showArberry: true,
   showCoreMeaningBn: true,
   showCoreMeaningEn: true,
   showModernBn: true,
@@ -172,23 +204,15 @@ export function getStoredPrefs(): Prefs {
     if (parsed.showAudioPlayback === undefined) parsed.showAudioPlayback = true;
 
     // Auto-migrate: Ensure all translation layers and metadata are active by default
-    if (!parsed._layersMigratedV2) {
-      parsed.showArabic = true;
-      parsed.showWordByWord = true;
-      parsed.showTransliteration = true;
-      parsed.showConventionalBn = true;
-      parsed.showConventionalEn = true;
-      parsed.showCoreMeaningBn = true;
-      parsed.showCoreMeaningEn = true;
-      parsed.showModernBn = true;
-      parsed.showModernEn = true;
-      parsed.showLexicon = true;
-      parsed.showLexiconScientific = true;
-      parsed.showMetaData = true;
-      parsed.showSurahScientificMeaning = true;
-      parsed.showLogicalConsistency = true;
-      parsed.showAudioPlayback = true;
-      parsed._layersMigratedV2 = true;
+    if (!parsed._layersMigratedV3) {
+      if (parsed.showSahih === undefined) parsed.showSahih = true;
+      if (parsed.showPickthall === undefined) parsed.showPickthall = true;
+      if (parsed.showYusufAli === undefined) parsed.showYusufAli = true;
+      if (parsed.showShakir === undefined) parsed.showShakir = true;
+      if (parsed.showSarwar === undefined) parsed.showSarwar = true;
+      if (parsed.showMohsinKhan === undefined) parsed.showMohsinKhan = true;
+      if (parsed.showArberry === undefined) parsed.showArberry = true;
+      parsed._layersMigratedV3 = true;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
       } catch {}
@@ -211,6 +235,13 @@ export function getStoredPublicPermissions(): PublicDisplayPermissions {
     const raw = localStorage.getItem(PUBLIC_PERMS_STORAGE_KEY);
     if (!raw) return DEFAULT_PUBLIC_PERMISSIONS;
     const parsed = JSON.parse(raw);
+    if (parsed.showSahih === undefined) parsed.showSahih = true;
+    if (parsed.showPickthall === undefined) parsed.showPickthall = true;
+    if (parsed.showYusufAli === undefined) parsed.showYusufAli = true;
+    if (parsed.showShakir === undefined) parsed.showShakir = true;
+    if (parsed.showSarwar === undefined) parsed.showSarwar = true;
+    if (parsed.showMohsinKhan === undefined) parsed.showMohsinKhan = true;
+    if (parsed.showArberry === undefined) parsed.showArberry = true;
     return {
       ...DEFAULT_PUBLIC_PERMISSIONS,
       ...parsed,
