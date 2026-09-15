@@ -153,8 +153,22 @@ async function main() {
   // Clean redundant or duplicate large files from android bundle to keep APK light and under 25 MiB
   const redundantJson = path.join(androidAssetsDir, 'data', 'quran', 'english_translations.json');
   if (fs.existsSync(redundantJson)) fs.rmSync(redundantJson, { force: true });
+  const engTransDir = path.join(androidAssetsDir, 'data', 'quran', 'english_translations');
+  if (fs.existsSync(engTransDir)) fs.rmSync(engTransDir, { recursive: true, force: true });
   const initDir = path.join(androidAssetsDir, 'data', 'quran', 'surahs', 'init');
   if (fs.existsSync(initDir)) fs.rmSync(initDir, { recursive: true, force: true });
+
+  // Minify JSON files inside androidAssetsDir/data/quran/surahs to shave whitespace and keep APK under Cloudflare limit
+  const surahsDir = path.join(androidAssetsDir, 'data', 'quran', 'surahs');
+  if (fs.existsSync(surahsDir)) {
+    for (const file of fs.readdirSync(surahsDir)) {
+      if (file.endsWith('.json')) {
+        const filePath = path.join(surahsDir, file);
+        const content = fs.readFileSync(filePath, 'utf-8');
+        fs.writeFileSync(filePath, JSON.stringify(JSON.parse(content)));
+      }
+    }
+  }
 
   const surahFiles = fs.readdirSync(path.join(androidAssetsDir, 'data', 'quran', 'surahs'))
     .filter(f => f.endsWith('.json')).length;
