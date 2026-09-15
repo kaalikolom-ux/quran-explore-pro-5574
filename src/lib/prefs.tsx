@@ -14,8 +14,6 @@ export type DisplayLayers = {
   showSarwar: boolean;
   showMohsinKhan: boolean;
   showArberry: boolean;
-  showCoreMeaningBn: boolean;
-  showCoreMeaningEn: boolean;
   showModernBn: boolean;
   showModernEn: boolean;
   showLexicon: boolean;
@@ -32,10 +30,8 @@ export type AudioPlaybackMode = "arabic_only" | "arabic_and_translation" | "tran
 
 export type TranslationAudioTrack =
   | "conventional_bn"
-  | "core_meaning_bn"
   | "modern_bn"
   | "conventional_en"
-  | "core_meaning_en"
   | "modern_en";
 
 export type Prefs = DisplayLayers & {
@@ -69,8 +65,6 @@ export const DEFAULT_PREFS: Prefs = {
   showSarwar: true,
   showMohsinKhan: true,
   showArberry: true,
-  showCoreMeaningBn: true,
-  showCoreMeaningEn: true,
   showModernBn: true,
   showModernEn: true,
   showLexicon: true,
@@ -95,8 +89,6 @@ export type PublicDisplayPermissions = {
   showSarwar: boolean;
   showMohsinKhan: boolean;
   showArberry: boolean;
-  showCoreMeaningBn: boolean;
-  showCoreMeaningEn: boolean;
   showModernBn: boolean;
   showModernEn: boolean;
   showLexicon: boolean;
@@ -121,8 +113,6 @@ export const DEFAULT_PUBLIC_PERMISSIONS: PublicDisplayPermissions = {
   showSarwar: true,
   showMohsinKhan: true,
   showArberry: true,
-  showCoreMeaningBn: true,
-  showCoreMeaningEn: true,
   showModernBn: true,
   showModernEn: true,
   showLexicon: true,
@@ -141,20 +131,16 @@ export type SurahAudioPermissions = Record<number, boolean>;
 
 export type TranslationAudioPermissions = {
   conventional_bn: boolean;
-  core_meaning_bn: boolean;
   modern_bn: boolean;
   conventional_en: boolean;
-  core_meaning_en: boolean;
   modern_en: boolean;
   arabic?: boolean;
 };
 
 export const DEFAULT_TRANSLATION_AUDIO_PERMISSIONS: TranslationAudioPermissions = {
   conventional_bn: true,
-  core_meaning_bn: true,
   modern_bn: true,
   conventional_en: true,
-  core_meaning_en: true,
   modern_en: true,
   arabic: true,
 };
@@ -163,10 +149,8 @@ export const TRANSLATION_AUDIO_PERMS_STORAGE_KEY = "quran_explorer_translation_a
 
 export const TRACK_TO_LAYER_MAP: Record<TranslationAudioTrack | "arabic", keyof PublicDisplayPermissions> = {
   conventional_bn: "showConventionalBn",
-  core_meaning_bn: "showCoreMeaningBn",
   modern_bn: "showModernBn",
   conventional_en: "showConventionalEn",
-  core_meaning_en: "showCoreMeaningEn",
   modern_en: "showModernEn",
   arabic: "showArabic",
 };
@@ -493,10 +477,8 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const bulkUpdateTranslationAudioPermissions = async (allowed: boolean) => {
     const updated: TranslationAudioPermissions = {
       conventional_bn: allowed,
-      core_meaning_bn: allowed,
       modern_bn: allowed,
       conventional_en: allowed,
-      core_meaning_en: allowed,
       modern_en: allowed,
       arabic: allowed,
     };
@@ -707,8 +689,6 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       sciEn: { bn: "Qur'an Explorer", en: "Qur'an Explorer" },
       stdBn: { bn: "আক্ষরিক অনুবাদ", en: "Literal Translation" },
       stdEn: { bn: "Surface Translation", en: "Surface Translation" },
-      coreMeaningBn: { bn: "সংশোধিত অনুবাদ", en: "Revised Translation (Bangla)" },
-      coreMeaningEn: { bn: "Revised Translation", en: "Revised Translation" },
     };
     return dict[key]?.[prefs.lang] || key;
   };

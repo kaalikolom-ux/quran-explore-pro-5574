@@ -109,10 +109,6 @@ export function TranslationLayer({
       } else if (storageLang === "en_std" || storageLang === "conventional_en") {
         verseUpdate.conventional_en = cleanText;
         verseUpdate.en_text = cleanText;
-      } else if (storageLang === "core_bn" || storageLang === "core_meaning_bn") {
-        verseUpdate.core_meaning_bn = cleanText;
-      } else if (storageLang === "core_en" || storageLang === "core_meaning_en") {
-        verseUpdate.core_meaning_en = cleanText;
       } else if (storageLang === "bn" || storageLang === "modern_bn" || storageLang === "modern_translation_bn") {
         verseUpdate.modern_translation_bn = cleanText;
       } else if (storageLang === "en" || storageLang === "modern_en" || storageLang === "modern_translation_en") {

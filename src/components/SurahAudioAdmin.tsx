@@ -55,20 +55,9 @@ export const TRANSLATION_TRACKS_CONFIG: TrackConfig[] = [
     badgeEn: "🇧🇩 Bangla Translation",
   },
   {
-    id: "core_meaning_bn",
-    titleBn: "২. সংশোধিত অনুবাদ (বাংলা)",
-    titleEn: "2. Revised Translation (Bangla)",
-    descBn: "আয়াতের সংশোধিত ভাবার্থ ও অনুবাদ — Natural Male AI Voice",
-    descEn: "Revised translation in Bangla — Natural Male AI Voice",
-    voice: "bn-BD-PradeepNeural",
-    langTag: "bn",
-    badgeBn: "🇧🇩 সংশোধিত অনুবাদ",
-    badgeEn: "🇧🇩 Revised Bangla",
-  },
-  {
     id: "modern_bn",
-    titleBn: "৩. কুরআন অন্বেষা",
-    titleEn: "3. Qur'an Explorer",
+    titleBn: "২. কুরআন অন্বেষা (বাংলা)",
+    titleEn: "2. Qur'an Explorer (Bangla)",
     descBn: "মহাজাগতিক ও আধুনিক প্রেক্ষাপট — Natural Male AI Voice",
     descEn: "Contemporary modern framework (Qur'an Explorer) — Natural Male AI Voice",
     voice: "bn-BD-PradeepNeural",
@@ -78,8 +67,8 @@ export const TRANSLATION_TRACKS_CONFIG: TrackConfig[] = [
   },
   {
     id: "conventional_en",
-    titleBn: "৪. Conventional / Surface Translation (English)",
-    titleEn: "4. Conventional / Surface Translation (English)",
+    titleBn: "৩. Conventional / Surface Translation (English)",
+    titleEn: "3. Conventional / Surface Translation (English)",
     descBn: "Sahih International — Microsoft Edge Natural AI Voice (Guy)",
     descEn: "Sahih International — Microsoft Edge Natural AI Voice (Guy)",
     voice: "en-US-GuyNeural",
@@ -88,20 +77,9 @@ export const TRANSLATION_TRACKS_CONFIG: TrackConfig[] = [
     badgeEn: "🇬🇧 English Surface",
   },
   {
-    id: "core_meaning_en",
-    titleBn: "৫. Revised Translation (English)",
-    titleEn: "5. Revised Translation (English)",
-    descBn: "Revised conceptual English translation — Natural Male AI Voice",
-    descEn: "Revised conceptual English translation — Natural Male AI Voice",
-    voice: "en-US-GuyNeural",
-    langTag: "en",
-    badgeBn: "🇬🇧 Revised English",
-    badgeEn: "🇬🇧 Revised English",
-  },
-  {
     id: "modern_en",
-    titleBn: "৬. Qur'an Explorer",
-    titleEn: "6. Qur'an Explorer",
+    titleBn: "৪. Qur'an Explorer (English)",
+    titleEn: "4. Qur'an Explorer (English)",
     descBn: "Contemporary modern English worldview (Qur'an Explorer) — Natural Male AI Voice",
     descEn: "Contemporary modern English worldview (Qur'an Explorer) — Natural Male AI Voice",
     voice: "en-US-GuyNeural",
@@ -111,8 +89,8 @@ export const TRANSLATION_TRACKS_CONFIG: TrackConfig[] = [
   },
   {
     id: "arabic",
-    titleBn: "৭. মূল আরবী তিলাওয়াত (Arabic Recitation)",
-    titleEn: "7. Original Arabic Recitation",
+    titleBn: "৫. মূল আরবী তিলাওয়াত (Arabic Recitation)",
+    titleEn: "5. Original Arabic Recitation",
     descBn: "ক্বারী মিশারী রাশিদ আল-আফাসী (Mishary Rashid Al-Afasy) — হাই-কোয়ালিটি অরিজিনাল অডিও",
     descEn: "Qari Mishary Rashid Al-Afasy — High-fidelity original recitation",
     voice: "Mishary Rashid Alafasy",
@@ -124,10 +102,8 @@ export const TRANSLATION_TRACKS_CONFIG: TrackConfig[] = [
 
 const SAMPLE_TEXTS: Record<string, string> = {
   conventional_bn: "সমস্ত প্রশংসা জগৎসমূহের প্রতিপালক আল্লাহরই জন্য।",
-  core_meaning_bn: "সমগ্র অস্তিত্বের সব গৌরব ও মহিমা একমাত্র বিশ্বজগতের প্রতিপালক আল্লাহর।",
   modern_bn: "মহাবিশ্বের প্রতিটি কণা ও শক্তির পরম নিয়ন্ত্রণকারী আল্লাহর জন্য সমস্ত প্রশংসা।",
   conventional_en: "All praise is due to Allah, Lord of the worlds.",
-  core_meaning_en: "All utter gratitude and ultimate glory belong solely to Allah, the Sustainer of all existence.",
   modern_en: "All universal praise is owed to Allah, the Architect and Sustainer of the cosmos.",
 };
 

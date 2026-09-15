@@ -279,8 +279,6 @@ export type QuranAyah = {
   conventional_en?: string;
   translation_bn?: string;
   translation_en?: string;
-  core_meaning_bn?: string;
-  core_meaning_en?: string;
   modern_translation_bn?: string;
   modern_translation_en?: string;
   lexicon_modern_notes?: string;
@@ -301,17 +299,11 @@ export function getAyahTranslationText(ayah: QuranAyah, track: TranslationAudioT
     case "conventional_bn":
       text = ayah.conventional_bn || ayah.translation_bn || "";
       break;
-    case "core_meaning_bn":
-      text = ayah.core_meaning_bn || "";
-      break;
     case "modern_bn":
       text = ayah.modern_translation_bn || "";
       break;
     case "conventional_en":
       text = ayah.conventional_en || ayah.translation_en || "";
-      break;
-    case "core_meaning_en":
-      text = ayah.core_meaning_en || "";
       break;
     case "modern_en":
       text = ayah.modern_translation_en || "";
@@ -490,12 +482,6 @@ const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
               a.meta_en = parsed.meta_en.trim();
             }
           }
-          if (parsed.core_meaning_bn && typeof parsed.core_meaning_bn === "string" && parsed.core_meaning_bn.trim().length > 0) {
-            a.core_meaning_bn = parsed.core_meaning_bn.trim();
-          }
-          if (parsed.core_meaning_en && typeof parsed.core_meaning_en === "string" && parsed.core_meaning_en.trim().length > 0) {
-            a.core_meaning_en = parsed.core_meaning_en.trim();
-          }
           if (parsed.modern_translation_bn && typeof parsed.modern_translation_bn === "string" && parsed.modern_translation_bn.trim().length > 0) {
             a.modern_translation_bn = parsed.modern_translation_bn.trim();
           }
@@ -529,7 +515,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
       (supabase as any).from("ayah_metadata").select("ayah, meta_bn, meta_en").eq("surah", sId),
       (supabase as any)
         .from("quran_verses")
-        .select("ayah, conventional_bn, conventional_en, core_meaning_bn, core_meaning_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en")
+        .select("ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en")
         .eq("surah", sId),
       (supabase as any).from("verse_translations").select("ayah, lang, text, note").eq("surah", sId),
       (supabase as any).from("quran_english_translations").select("*").eq("surah", sId),
@@ -584,12 +570,6 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
             (a as any).translation_en = cloudVerse.conventional_en.trim();
             (a as any).en_text = cloudVerse.conventional_en.trim();
           }
-          if (cloudVerse.core_meaning_bn && typeof cloudVerse.core_meaning_bn === "string" && cloudVerse.core_meaning_bn.trim().length > 0) {
-            a.core_meaning_bn = cloudVerse.core_meaning_bn.trim();
-          }
-          if (cloudVerse.core_meaning_en && typeof cloudVerse.core_meaning_en === "string" && cloudVerse.core_meaning_en.trim().length > 0) {
-            a.core_meaning_en = cloudVerse.core_meaning_en.trim();
-          }
           if (cloudVerse.modern_translation_bn && typeof cloudVerse.modern_translation_bn === "string" && cloudVerse.modern_translation_bn.trim().length > 0) {
             a.modern_translation_bn = cloudVerse.modern_translation_bn.trim();
           }
@@ -629,10 +609,6 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
             a.conventional_en = tTrim;
             (a as any).translation_en = tTrim;
             (a as any).en_text = tTrim;
-          } else if (row.lang === "core_bn" || row.lang === "core_meaning_bn") {
-            a.core_meaning_bn = tTrim;
-          } else if (row.lang === "core_en" || row.lang === "core_meaning_en") {
-            a.core_meaning_en = tTrim;
           } else if (row.lang === "bn" || row.lang === "modern_bn" || row.lang === "modern_translation_bn") {
             a.modern_translation_bn = tTrim;
           } else if (row.lang === "en" || row.lang === "modern_en" || row.lang === "modern_translation_en") {
@@ -993,8 +969,6 @@ interface AyahCardProps {
   showSarwar: boolean;
   showMohsinKhan: boolean;
   showArberry: boolean;
-  showCoreMeaningBn: boolean;
-  showCoreMeaningEn: boolean;
   showModernBn: boolean;
   showModernEn: boolean;
   showLexicon: boolean;
@@ -1005,8 +979,6 @@ interface AyahCardProps {
   editForm: {
     conventional_bn: string;
     conventional_en: string;
-    core_meaning_bn: string;
-    core_meaning_en: string;
     modern_translation_bn: string;
     modern_translation_en: string;
     lexicon_modern_notes: string;
@@ -1017,8 +989,6 @@ interface AyahCardProps {
     React.SetStateAction<{
       conventional_bn: string;
       conventional_en: string;
-      core_meaning_bn: string;
-      core_meaning_en: string;
       modern_translation_bn: string;
       modern_translation_en: string;
       lexicon_modern_notes: string;
@@ -1069,8 +1039,6 @@ const AyahCard = React.memo(function AyahCard({
   showSarwar,
   showMohsinKhan,
   showArberry,
-  showCoreMeaningBn,
-  showCoreMeaningEn,
   showModernBn,
   showModernEn,
   showLexicon,
@@ -1098,12 +1066,6 @@ const AyahCard = React.memo(function AyahCard({
   );
   const hasConventionalEnData = Boolean(
     ((ayah.conventional_en || (ayah as any).translation_en) ?? "").trim().length > 0
-  );
-  const hasCoreMeaningBnData = Boolean(
-    ayah.core_meaning_bn && ayah.core_meaning_bn.trim().length > 0
-  );
-  const hasCoreMeaningEnData = Boolean(
-    ayah.core_meaning_en && ayah.core_meaning_en.trim().length > 0
   );
   const hasModernBnData = Boolean(
     ayah.modern_translation_bn && ayah.modern_translation_bn.trim().length > 0
@@ -1626,100 +1588,6 @@ const AyahCard = React.memo(function AyahCard({
           </>
         )}
 
-        {/* সংশোধিত অনুবাদ */}
-        <div
-          style={{ display: isEditing || (showCoreMeaningBn && (hasCoreMeaningBnData || isAdmin)) ? "block" : "none" }}
-          className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
-        >
-          <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <Compass className="size-3.5 text-primary" />
-              <span>{lang === "bn" ? "সংশোধিত অনুবাদ" : "Revised Translation (Bangla)"}</span>
-            </div>
-            {!isEditing && isAdmin && !hasCoreMeaningBnData && (
-              <button
-                type="button"
-                onClick={() => onStartEdit(ayah)}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
-                title="এই আয়াতের সংশোধিত অনুবাদ লিখুন"
-              >
-                <Edit3 className="size-2.5" />
-                <span>লিখুন</span>
-              </button>
-            )}
-          </div>
-          {isEditing ? (
-            <Textarea
-              value={editForm.core_meaning_bn}
-              onChange={(e) =>
-                setEditForm({ ...editForm, core_meaning_bn: e.target.value })
-              }
-              className="mt-1 bg-background font-normal"
-              style={{ fontSize: `${translationFontSize}px` }}
-              placeholder="আয়াতের সংশোধিত ভাবার্থ বা অনুবাদ লিখুন..."
-            />
-          ) : hasCoreMeaningBnData ? (
-            <p
-              className="text-xs sm:text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
-              style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
-            >
-              <FormattedTranslation text={ayah.core_meaning_bn} />
-            </p>
-          ) : (
-            <p className="text-xs text-muted-foreground/70 italic leading-relaxed pl-5.5">
-              {lang === "bn"
-                ? "এই আয়াতের সংশোধিত অনুবাদ প্রস্তুত হচ্ছে..."
-                : "Revised translation in progress..."}
-            </p>
-          )}
-        </div>
-
-        {/* Revised Translation */}
-        <div
-          style={{ display: isEditing || (showCoreMeaningEn && (hasCoreMeaningEnData || isAdmin)) ? "block" : "none" }}
-          className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
-        >
-          <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <Compass className="size-3.5 text-primary" />
-              <span>Revised Translation</span>
-            </div>
-            {!isEditing && isAdmin && !hasCoreMeaningEnData && (
-              <button
-                type="button"
-                onClick={() => onStartEdit(ayah)}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
-                title="Edit revised English translation"
-              >
-                <Edit3 className="size-2.5" />
-                <span>{lang === "bn" ? "লিখুন" : "Write"}</span>
-              </button>
-            )}
-          </div>
-          {isEditing ? (
-            <Textarea
-              value={editForm.core_meaning_en}
-              onChange={(e) =>
-                setEditForm({ ...editForm, core_meaning_en: e.target.value })
-              }
-              className="font-serif italic mt-1 bg-background font-normal"
-              style={{ fontSize: `${translationFontSize}px` }}
-              placeholder="Revised English translation..."
-            />
-          ) : hasCoreMeaningEnData ? (
-            <p
-              className="text-xs sm:text-sm font-normal text-muted-foreground font-serif italic leading-relaxed pl-5.5"
-              style={{ fontSize: `${Math.max(12, translationFontSize - 1)}px`, fontWeight: 400 }}
-            >
-              <FormattedTranslation text={ayah.core_meaning_en} />
-            </p>
-          ) : (
-            <p className="text-xs text-muted-foreground/70 font-serif italic leading-relaxed pl-5.5">
-              Revised translation in progress...
-            </p>
-          )}
-        </div>
-
         {/* কুরআন অন্বেষা */}
         <div
           style={{ display: isEditing || (showModernBn && (hasModernBnData || isAdmin)) ? "block" : "none" }}
@@ -2109,8 +1977,6 @@ function SurahDetailPage() {
   const [editForm, setEditForm] = useState({
     conventional_bn: "",
     conventional_en: "",
-    core_meaning_bn: "",
-    core_meaning_en: "",
     modern_translation_bn: "",
     modern_translation_en: "",
     lexicon_modern_notes: "",
@@ -3108,8 +2974,6 @@ function SurahDetailPage() {
     setEditForm({
       conventional_bn: ayah.conventional_bn || (ayah as any).translation_bn || "",
       conventional_en: ayah.conventional_en || (ayah as any).translation_en || "",
-      core_meaning_bn: ayah.core_meaning_bn || "",
-      core_meaning_en: ayah.core_meaning_en || "",
       modern_translation_bn: ayah.modern_translation_bn || "",
       modern_translation_en: ayah.modern_translation_en || "",
       lexicon_modern_notes: ayah.lexicon_modern_notes || "",
@@ -3135,8 +2999,6 @@ function SurahDetailPage() {
       const updatedFields = {
         conventional_bn: editForm.conventional_bn.trim(),
         conventional_en: editForm.conventional_en.trim(),
-        core_meaning_bn: editForm.core_meaning_bn.trim(),
-        core_meaning_en: editForm.core_meaning_en.trim(),
         modern_translation_bn: editForm.modern_translation_bn.trim(),
         modern_translation_en: editForm.modern_translation_en.trim(),
         lexicon_modern_notes: editForm.lexicon_modern_notes.trim(),
@@ -3201,8 +3063,6 @@ function SurahDetailPage() {
             conventional_en: updatedFields.conventional_en,
             bn_text: updatedFields.conventional_bn,
             en_text: updatedFields.conventional_en,
-            core_meaning_bn: updatedFields.core_meaning_bn || null,
-            core_meaning_en: updatedFields.core_meaning_en || null,
             modern_translation_bn: updatedFields.modern_translation_bn || null,
             modern_translation_en: updatedFields.modern_translation_en || null,
             meta_bn: updatedFields.meta_bn || null,
@@ -3261,12 +3121,6 @@ function SurahDetailPage() {
         if (updatedFields.conventional_en) {
           promises.push(syncTranslationRow("en_std", updatedFields.conventional_en, updatedFields.meta_en));
         }
-        if (updatedFields.core_meaning_bn) {
-          promises.push(syncTranslationRow("core_bn", updatedFields.core_meaning_bn));
-        }
-        if (updatedFields.core_meaning_en) {
-          promises.push(syncTranslationRow("core_en", updatedFields.core_meaning_en));
-        }
         if (updatedFields.modern_translation_bn) {
           promises.push(syncTranslationRow("bn", updatedFields.modern_translation_bn));
         }
@@ -3305,8 +3159,6 @@ function SurahDetailPage() {
   const showSarwar = isLayerAllowed("showSarwar", isAdmin) && prefs.showSarwar;
   const showMohsinKhan = isLayerAllowed("showMohsinKhan", isAdmin) && prefs.showMohsinKhan;
   const showArberry = isLayerAllowed("showArberry", isAdmin) && prefs.showArberry;
-  const showCoreMeaningBn = isLayerAllowed("showCoreMeaningBn", isAdmin) && prefs.showCoreMeaningBn;
-  const showCoreMeaningEn = isLayerAllowed("showCoreMeaningEn", isAdmin) && prefs.showCoreMeaningEn;
   const showModernBn = isLayerAllowed("showModernBn", isAdmin) && prefs.showModernBn;
   const showModernEn = isLayerAllowed("showModernEn", isAdmin) && prefs.showModernEn;
   const showLexicon = isLayerAllowed("showLexicon", isAdmin) && prefs.showLexicon;
@@ -3756,8 +3608,6 @@ function SurahDetailPage() {
               showSarwar={showSarwar}
               showMohsinKhan={showMohsinKhan}
               showArberry={showArberry}
-              showCoreMeaningBn={showCoreMeaningBn}
-              showCoreMeaningEn={showCoreMeaningEn}
               showModernBn={showModernBn}
               showModernEn={showModernEn}
               showLexicon={showLexicon}
@@ -4067,8 +3917,7 @@ function SurahDetailPage() {
                 <div className="grid grid-cols-1 gap-1.5">
                   {[
                     { id: "conventional_bn", label: "১. প্রচলিত ও আক্ষরিক অনুবাদ", sub: "Conventional / Literal" },
-                    { id: "core_meaning_bn", label: "২. সংশোধিত অনুবাদ", sub: "Revised Translation" },
-                    { id: "modern_bn", label: "৩. কুরআন অন্বেষা", sub: "Qur'an Explorer" },
+                    { id: "modern_bn", label: "২. কুরআন অন্বেষা", sub: "Qur'an Explorer" },
                   ].map((t) => {
                     const isSelected = prefs.translationAudioTrack === t.id;
                     const isAllowedForUser = isTranslationAudioAllowed(t.id as TranslationAudioTrack, isAdmin);
@@ -4128,9 +3977,8 @@ function SurahDetailPage() {
                 </div>
                 <div className="grid grid-cols-1 gap-1.5">
                   {[
-                    { id: "conventional_en", label: "4. Conventional / Surface Translation", sub: "Surface Meaning" },
-                    { id: "core_meaning_en", label: "5. Revised Translation", sub: "Revised Translation" },
-                    { id: "modern_en", label: "6. Qur'an Explorer", sub: "Qur'an Explorer" },
+                    { id: "conventional_en", label: "3. Conventional / Surface Translation", sub: "Surface Meaning" },
+                    { id: "modern_en", label: "4. Qur'an Explorer", sub: "Qur'an Explorer" },
                   ].map((t) => {
                     const isSelected = prefs.translationAudioTrack === t.id;
                     const isAllowedForUser = isTranslationAudioAllowed(t.id as TranslationAudioTrack, isAdmin);

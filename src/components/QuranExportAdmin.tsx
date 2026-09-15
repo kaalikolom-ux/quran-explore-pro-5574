@@ -68,13 +68,11 @@ export function QuranExportAdmin() {
   const [showTransliteration, setShowTransliteration] = useState(true);               // ৪. উচ্চারণ (Transliteration)
   const [showConventionalBn, setShowConventionalBn] = useState(true);                 // ৫. আক্ষরিক অনুবাদ
   const [showConventionalEn, setShowConventionalEn] = useState(false);                // ৬. Surface Translation
-  const [showCoreMeaningBn, setShowCoreMeaningBn] = useState(true);                   // ৭. সংশোধিত অনুবাদ
-  const [showCoreMeaningEn, setShowCoreMeaningEn] = useState(false);                  // ৮. Revised Translation
-  const [showModernBn, setShowModernBn] = useState(true);                             // ৯. কুরআন অন্বেষা
-  const [showModernEn, setShowModernEn] = useState(false);                            // ১০. Qur'an Explorer
-  const [showLexicon, setShowLexicon] = useState(false);                              // ১১. অভিধান / Lexicon
-  const [showLexiconScientific, setShowLexiconScientific] = useState(true);          // ১২. লেক্সিকন নোট (Lexicon Notes)
-  const [showLogicalConsistency, setShowLogicalConsistency] = useState(true);        // ১৩. লজিক্যাল কনসিস্ট্যান্সি (৪:৮২)
+  const [showModernBn, setShowModernBn] = useState(true);                             // ৭. কুরআন অন্বেষা
+  const [showModernEn, setShowModernEn] = useState(false);                            // ৮. Qur'an Explorer
+  const [showLexicon, setShowLexicon] = useState(false);                              // ৯. অভিধান / Lexicon
+  const [showLexiconScientific, setShowLexiconScientific] = useState(true);          // ১০. লেক্সিকন নোট (Lexicon Notes)
+  const [showLogicalConsistency, setShowLogicalConsistency] = useState(true);        // ১১. লজিক্যাল কনসিস্ট্যান্সি (৪:৮২)
 
   // Processing & Export State
   const [isProcessing, setIsProcessing] = useState(false);
@@ -177,8 +175,6 @@ export function QuranExportAdmin() {
     setShowTransliteration(true);
     setShowConventionalBn(true);
     setShowConventionalEn(true);
-    setShowCoreMeaningBn(true);
-    setShowCoreMeaningEn(true);
     setShowModernBn(true);
     setShowModernEn(true);
     setShowLexicon(true);
@@ -196,8 +192,6 @@ export function QuranExportAdmin() {
     setShowTransliteration(false);
     setShowConventionalBn(false);
     setShowConventionalEn(false);
-    setShowCoreMeaningBn(false);
-    setShowCoreMeaningEn(false);
     setShowModernBn(false);
     setShowModernEn(false);
     setShowLexicon(false);
@@ -215,8 +209,6 @@ export function QuranExportAdmin() {
     setShowTransliteration(true);
     setShowConventionalBn(true);
     setShowConventionalEn(false);
-    setShowCoreMeaningBn(true);
-    setShowCoreMeaningEn(false);
     setShowModernBn(true);
     setShowModernEn(false);
     setShowLexicon(false);
@@ -234,8 +226,6 @@ export function QuranExportAdmin() {
     setShowTransliteration(true);
     setShowConventionalBn(true);
     setShowConventionalEn(true);
-    setShowCoreMeaningBn(false);
-    setShowCoreMeaningEn(false);
     setShowModernBn(false);
     setShowModernEn(false);
     setShowLexicon(true);
@@ -259,8 +249,6 @@ export function QuranExportAdmin() {
     showTransliteration,
     showConventionalBn,
     showConventionalEn,
-    showCoreMeaningBn,
-    showCoreMeaningEn,
     showModernBn,
     showModernEn,
     showLexicon,
@@ -752,63 +740,45 @@ export function QuranExportAdmin() {
               </label>
 
               {/* Layer 7 */}
-              <label className="flex items-center justify-between p-2.5 rounded-lg border border-amber-500/30 bg-amber-500/5 hover:bg-amber-500/10 cursor-pointer transition-colors">
-                <div>
-                  <span className="font-bold text-amber-700 dark:text-amber-400">৭. সংশোধিত অনুবাদ</span>
-                  <p className="text-[11px] text-muted-foreground">আয়াতের সংশোধিত ভাবার্থ ও অনুবাদ</p>
-                </div>
-                <Switch checked={showCoreMeaningBn} onCheckedChange={setShowCoreMeaningBn} />
-              </label>
-
-              {/* Layer 8 */}
-              <label className="flex items-center justify-between p-2.5 rounded-lg border border-amber-500/30 bg-amber-500/5 hover:bg-amber-500/10 cursor-pointer transition-colors">
-                <div>
-                  <span className="font-bold text-amber-700 dark:text-amber-400">৮. Revised Translation</span>
-                  <p className="text-[11px] text-muted-foreground">Revised contextual translation in English</p>
-                </div>
-                <Switch checked={showCoreMeaningEn} onCheckedChange={setShowCoreMeaningEn} />
-              </label>
-
-              {/* Layer 9 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-primary/40 bg-primary/5 hover:bg-primary/10 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-primary">৯. কুরআন অন্বেষা</span>
+                  <span className="font-bold text-primary">৭. কুরআন অন্বেষা</span>
                   <p className="text-[11px] text-muted-foreground">মহাজাগতিক ও আধুনিক রূপান্তর (কুরআন অন্বেষা)</p>
                 </div>
                 <Switch checked={showModernBn} onCheckedChange={setShowModernBn} />
               </label>
 
-              {/* Layer 10 */}
+              {/* Layer 8 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-primary/40 bg-primary/5 hover:bg-primary/10 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-primary">১০. Qur'an Explorer</span>
+                  <span className="font-bold text-primary">৮. Qur'an Explorer</span>
                   <p className="text-[11px] text-muted-foreground">Modern & Cosmic Translation (Qur'an Explorer)</p>
                 </div>
                 <Switch checked={showModernEn} onCheckedChange={setShowModernEn} />
               </label>
 
-              {/* Layer 11 */}
+              {/* Layer 9 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 hover:bg-emerald-500/10 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-emerald-700 dark:text-emerald-400">১১. অভিধান / Lexicon</span>
+                  <span className="font-bold text-emerald-700 dark:text-emerald-400">৯. অভিধান / Lexicon</span>
                   <p className="text-[11px] text-muted-foreground">শব্দকোষ, মূল ধাতু (Root) ও ব্যাকরণ</p>
                 </div>
                 <Switch checked={showLexicon} onCheckedChange={setShowLexicon} />
               </label>
 
-              {/* Layer 12 */}
+              {/* Layer 10 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 hover:bg-emerald-500/10 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-emerald-700 dark:text-emerald-400">১২. লেক্সিকন নোট (Lexicon Notes)</span>
+                  <span className="font-bold text-emerald-700 dark:text-emerald-400">১০. লেক্সিকন নোট (Lexicon Notes)</span>
                   <p className="text-[11px] text-muted-foreground">আধুনিক বিজ্ঞানভিত্তিক ব্যাখ্যা ও প্রেক্ষাপট</p>
                 </div>
                 <Switch checked={showLexiconScientific} onCheckedChange={setShowLexiconScientific} />
               </label>
 
-              {/* Layer 13 */}
+              {/* Layer 11 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-indigo-500/30 bg-indigo-500/5 hover:bg-indigo-500/10 cursor-pointer transition-colors sm:col-span-2">
                 <div>
-                  <span className="font-bold text-indigo-700 dark:text-indigo-400">১৩. লজিক্যাল কনসিস্ট্যান্সি (৪:৮২)</span>
+                  <span className="font-bold text-indigo-700 dark:text-indigo-400">১১. লজিক্যাল কনসিস্ট্যান্সি (৪:৮২)</span>
                   <p className="text-[11px] text-muted-foreground">কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচার ও অভ্যন্তরীণ সামঞ্জস্য বিশ্লেষণ</p>
                 </div>
                 <Switch checked={showLogicalConsistency} onCheckedChange={setShowLogicalConsistency} />

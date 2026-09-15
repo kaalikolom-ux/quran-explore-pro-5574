@@ -804,43 +804,33 @@ export function WordPressSettingsAdmin({
       desc: "কেমব্রিজ বিশ্ববিদ্যালয়ের খ্যাতিমান প্রাচ্যবিদ এ. জে. আর্বেরির ছন্দময় উচ্চাঙ্গ ইংরেজি অনুবাদ",
     },
     {
-      key: "showCoreMeaningBn",
-      title: "৮. সংশোধিত অনুবাদ (বাংলা)",
-      desc: "আয়াতের সংশোধিত ভাবার্থ ও অনুবাদ",
-    },
-    {
-      key: "showCoreMeaningEn",
-      title: "৯. Revised Translation (English)",
-      desc: "Revised contextual translation in English",
-    },
-    {
       key: "showModernBn",
-      title: "১০. কুরআন অন্বেষা (বাংলা)",
+      title: "৮. কুরআন অন্বেষা (বাংলা)",
       desc: "আমাদের সমসাময়িক কুরআন অন্বেষা বাংলা অনুবাদ",
     },
     {
       key: "showModernEn",
-      title: "১১. Qur'an Explorer (English)",
+      title: "৯. Qur'an Explorer (English)",
       desc: "Contemporary Qur'an Explorer English translation",
     },
     {
       key: "showLexicon",
-      title: "১২. অভিধান / Lexicon Vocabulary",
+      title: "১০. অভিধান / Lexicon Vocabulary",
       desc: "শব্দকোষ, আরবি মূল ধাতু (Root Words) ও ব্যাকরণগত উপাদান",
     },
     {
       key: "showLexiconScientific",
-      title: "১৩. লেক্সিকন নোট ও গভীর গবেষণা (Lexicon Notes)",
+      title: "১১. লেক্সিকন নোট ও গভীর গবেষণা (Lexicon Notes)",
       desc: "অভিধানে বিজ্ঞানভিত্তিক গভীর ব্যাখ্যা, প্রেক্ষাপট ও গবেষণা নোট",
     },
     {
       key: "showLogicalConsistency",
-      title: "১৪. লজিক্যাল কন্সিসট্যান্সি ফ্রেমওয়ার্ক (৪:৮২)",
+      title: "১২. লজিক্যাল কন্সিসট্যান্সি ফ্রেমওয়ার্ক (৪:৮২)",
       desc: "কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচার ও অভ্যন্তরীণ সামঞ্জস্য বিশ্লেষণ",
     },
     {
       key: "showAudioPlayback",
-      title: "১৫. সুরার অডিও প্লেব্যাক ও কন্ট্রোল",
+      title: "১৩. সুরার অডিও প্লেব্যাক ও কন্ট্রোল",
       desc: "আরবি তেলাওয়াত ও বহুভাষিক AI অনুবাদ পাঠের সার্বজনীন প্লেয়ার",
     },
   ];
@@ -861,23 +851,13 @@ export function WordPressSettingsAdmin({
       desc: "Sahih International English recitation",
     },
     {
-      key: "core_meaning_bn",
-      label: "সংশোধিত অনুবাদ বাংলা অডিও",
-      desc: "সংশোধিত অনুবাদের বাংলা আবৃত্তি",
-    },
-    {
-      key: "core_meaning_en",
-      label: "Revised Translation English Audio",
-      desc: "Revised translation audio recitation",
-    },
-    {
       key: "modern_bn",
-      label: "বিজ্ঞানভিত্তিক আধুনিক বাংলা অনুবাদ অডিও",
+      label: "কুরআন অন্বেষা বাংলা অনুবাদ অডিও",
       desc: "আমাদের আধুনিক গবেষণার আলোকে অডিও পাঠ",
     },
     {
       key: "modern_en",
-      label: "Modern Scientific English Audio",
+      label: "Qur'an Explorer English Audio",
       desc: "Scientific research translation narration",
     },
     {

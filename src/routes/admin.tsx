@@ -2855,17 +2855,15 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
 const TRANSLATION_LABELS: Record<string, string> = {
   bn_std: "১. আক্ষরিক অনুবাদ (বাংলা)",
   en_std: "২. Surface Translation (English)",
-  core_bn: "৩. সংশোধিত অনুবাদ (বাংলা)",
-  core_en: "৪. Revised Translation (English)",
-  bn: "৫. কুরআন অন্বেষা (বাংলা)",
-  en: "৬. Qur'an Explorer (English)",
-  modern_bn: "৫. কুরআন অন্বেষা (বাংলা)",
-  modern_en: "৬. Qur'an Explorer (English)",
+  bn: "৩. কুরআন অন্বেষা (বাংলা)",
+  en: "৪. Qur'an Explorer (English)",
+  modern_bn: "৩. কুরআন অন্বেষা (বাংলা)",
+  modern_en: "৪. Qur'an Explorer (English)",
   conventional_bn: "১. আক্ষরিক অনুবাদ (বাংলা)",
   conventional_en: "২. Surface Translation (English)",
 };
 
-type TranslationType = "bn_std" | "en_std" | "core_bn" | "core_en" | "bn" | "en";
+type TranslationType = "bn_std" | "en_std" | "bn" | "en";
 
 function TranslationsAdmin() {
   const { user } = useSession();
@@ -2954,7 +2952,7 @@ function TranslationsAdmin() {
       const sNum = Number(surah) || 1;
       const { data, error } = await supabase
         .from("quran_verses")
-        .select("ayah, core_meaning_bn, modern_translation_bn, conventional_bn, meta_bn")
+        .select("ayah, modern_translation_bn, conventional_bn, meta_bn")
         .eq("surah", sNum)
         .order("ayah");
       if (error) return [];
@@ -3018,8 +3016,6 @@ function TranslationsAdmin() {
         let fieldText = "";
         if (lng === "bn_std") fieldText = localObj.conventional_bn || localObj.bn_text || "";
         else if (lng === "en_std") fieldText = localObj.conventional_en || localObj.en_text || "";
-        else if (lng === "core_bn") fieldText = localObj.core_meaning_bn || "";
-        else if (lng === "core_en") fieldText = localObj.core_meaning_en || "";
         else if (lng === "bn") fieldText = localObj.modern_translation_bn || "";
         else if (lng === "en") fieldText = localObj.modern_translation_en || "";
 
@@ -3046,8 +3042,6 @@ function TranslationsAdmin() {
           let tVal = "";
           if (lng === "bn_std") tVal = a.conventional_bn || a.translation_bn || a.bn_text || "";
           else if (lng === "en_std") tVal = a.conventional_en || a.translation_en || a.en_text || "";
-          else if (lng === "core_bn") tVal = a.core_meaning_bn || "";
-          else if (lng === "core_en") tVal = a.core_meaning_en || "";
           else if (lng === "bn") tVal = a.modern_translation_bn || "";
           else if (lng === "en") tVal = a.modern_translation_en || "";
 
@@ -3068,8 +3062,6 @@ function TranslationsAdmin() {
       let tVal = "";
       if (type === "bn_std") tVal = currentAyahData.conventional_bn || currentAyahData.translation_bn || currentAyahData.bn_text || "";
       else if (type === "en_std") tVal = currentAyahData.conventional_en || currentAyahData.translation_en || currentAyahData.en_text || "";
-      else if (type === "core_bn") tVal = currentAyahData.core_meaning_bn || "";
-      else if (type === "core_en") tVal = currentAyahData.core_meaning_en || "";
       else if (type === "bn") tVal = currentAyahData.modern_translation_bn || "";
       else if (type === "en") tVal = currentAyahData.modern_translation_en || "";
 
@@ -3100,8 +3092,6 @@ function TranslationsAdmin() {
       const batch = ayahs.map((a: any) => {
         const convBn = a.conventional_bn || a.translation_bn || "";
         const convEn = a.conventional_en || a.translation_en || "";
-        const coreBn = a.core_meaning_bn || a.metadata?.core_meaning_bn || null;
-        const coreEn = a.core_meaning_en || a.metadata?.core_meaning_en || null;
         const modBn = a.modern_translation_bn || null;
         const modEn = a.modern_translation_en || null;
         const mBn = a.meta_bn || null;
@@ -3122,8 +3112,6 @@ function TranslationsAdmin() {
           en_text: convEn,
           conventional_bn: convBn,
           conventional_en: convEn,
-          core_meaning_bn: coreBn,
-          core_meaning_en: coreEn,
           modern_translation_bn: modBn,
           modern_translation_en: modEn,
           meta_bn: mBn,
@@ -3203,7 +3191,7 @@ function TranslationsAdmin() {
         const transSchema = z.object({
           surah: z.coerce.number().int().min(1).max(114),
           ayah: z.coerce.number().int().min(1).max(300),
-          lang: z.enum(["bn", "en", "bn_std", "en_std", "core_bn", "core_en", "modern_bn", "modern_en"]),
+          lang: z.enum(["bn", "en", "bn_std", "en_std", "modern_bn", "modern_en"]),
           text: z.string().trim().min(1, "অনুবাদ টেক্সট প্রদান করুন").max(8000),
           note: z.string().trim().max(4000).optional().default(""),
         });
@@ -3223,10 +3211,6 @@ function TranslationsAdmin() {
         } else if (parsed.data.lang === "en_std") {
           verseUpdate.conventional_en = parsed.data.text;
           verseUpdate.en_text = parsed.data.text;
-        } else if (parsed.data.lang === "core_bn") {
-          verseUpdate.core_meaning_bn = parsed.data.text;
-        } else if (parsed.data.lang === "core_en") {
-          verseUpdate.core_meaning_en = parsed.data.text;
         } else if (parsed.data.lang === "bn" || parsed.data.lang === "modern_bn") {
           verseUpdate.modern_translation_bn = parsed.data.text;
         } else if (parsed.data.lang === "en" || parsed.data.lang === "modern_en") {
@@ -3316,10 +3300,6 @@ function TranslationsAdmin() {
           } else if (parsed.data.lang === "en_std") {
             currentObj.conventional_en = parsed.data.text;
             currentObj.en_text = parsed.data.text;
-          } else if (parsed.data.lang === "core_bn") {
-            currentObj.core_meaning_bn = parsed.data.text;
-          } else if (parsed.data.lang === "core_en") {
-            currentObj.core_meaning_en = parsed.data.text;
           } else if (parsed.data.lang === "bn" || parsed.data.lang === "modern_bn") {
             currentObj.modern_translation_bn = parsed.data.text;
           } else if (parsed.data.lang === "en" || parsed.data.lang === "modern_en") {
@@ -3345,9 +3325,7 @@ function TranslationsAdmin() {
             ayahs: old.ayahs.map((a: any) => {
               if (a.ayah !== aNum) return a;
               const updated = { ...a };
-              if (lng === "core_bn") updated.core_meaning_bn = text.trim();
-              else if (lng === "core_en") updated.core_meaning_en = text.trim();
-              else if (lng === "bn" || lng === "modern_bn") updated.modern_translation_bn = text.trim();
+              if (lng === "bn" || lng === "modern_bn") updated.modern_translation_bn = text.trim();
               else if (lng === "en" || lng === "modern_en") updated.modern_translation_en = text.trim();
               else if (lng === "bn_std") {
                 updated.conventional_bn = text.trim();
@@ -3617,33 +3595,11 @@ function TranslationsAdmin() {
               </Button>
             </div>
 
-            {/* ২. সংশোধিত অনুবাদ (Revised Translation) */}
-            <div className="rounded-lg border border-sky-500/30 bg-sky-500/5 dark:bg-sky-500/10 p-3 space-y-2 flex flex-col justify-between">
-              <div className="space-y-1">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-sky-700 dark:text-sky-300">২. সংশোধিত অনুবাদ</span>
-                  <span className="text-[10px] bg-sky-500/20 text-sky-700 dark:text-sky-300 px-1.5 py-0.5 rounded font-bold">Revised</span>
-                </div>
-                <p className="text-xs text-foreground leading-relaxed">
-                  <FormattedTranslation text={currentAyahData.core_meaning_bn || "—"} />
-                </p>
-              </div>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="h-7 text-xs w-full mt-2 border-sky-500/40 text-sky-700 dark:text-sky-300 hover:bg-sky-500/15 cursor-pointer font-medium"
-                onClick={() => handleSelectLayerToEdit("core_bn")}
-              >
-                <Pencil className="size-3 mr-1" /> সংশোধিত এডিট করুন
-              </Button>
-            </div>
-
-            {/* ৩. কুরআন অন্বেষা */}
+            {/* ২. কুরআন অন্বেষা */}
             <div className="rounded-lg border border-purple-500/30 bg-purple-500/5 dark:bg-purple-500/10 p-3 space-y-2 flex flex-col justify-between">
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-purple-700 dark:text-purple-300">৩. কুরআন অন্বেষা</span>
+                  <span className="text-xs font-bold text-purple-700 dark:text-purple-300">২. কুরআন অন্বেষা</span>
                   <span className="text-[10px] bg-purple-500/20 text-purple-700 dark:text-purple-300 px-1.5 py-0.5 rounded font-bold">Qur'an Explorer</span>
                 </div>
                 <p className="text-xs text-foreground leading-relaxed italic">
@@ -3664,7 +3620,7 @@ function TranslationsAdmin() {
         </div>
       )}
 
-      {/* ৪. অনুবাদ ও মেটাডাটা সম্পাদনা ফর্ম */}
+      {/* ৩. অনুবাদ ও মেটাডাটা সম্পাদনা ফর্ম */}
       <form
         id="admin-translation-editor-form"
         className="rounded-xl border border-border bg-card p-5 shadow-sm space-y-4"
@@ -3756,7 +3712,7 @@ function TranslationsAdmin() {
             </div>
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="lng" className="text-xs font-semibold">অনুবাদ স্তর (৬টির যেকোনোটি)</Label>
+            <Label htmlFor="lng" className="text-xs font-semibold">অনুবাদ স্তর (৪টির যেকোনোটি)</Label>
             <select
               id="lng"
               value={lng}
@@ -3765,10 +3721,8 @@ function TranslationsAdmin() {
             >
               <option value="bn_std">১. আক্ষরিক অনুবাদ (বাংলা)</option>
               <option value="en_std">২. Surface Translation (English)</option>
-              <option value="core_bn">৩. সংশোধিত অনুবাদ (বাংলা)</option>
-              <option value="core_en">৪. Revised Translation (English)</option>
-              <option value="bn">৫. কুরআন অন্বেষা (বাংলা)</option>
-              <option value="en">৬. Qur'an Explorer (English)</option>
+              <option value="bn">৩. কুরআন অন্বেষা (বাংলা)</option>
+              <option value="en">৪. Qur'an Explorer (English)</option>
             </select>
           </div>
         </div>
@@ -4096,31 +4050,6 @@ function TranslationsAdmin() {
                   <p className="font-arabic text-base text-foreground text-right" dir="rtl">
                     {a.text_uthmani || a.words?.map((w: any) => w.text_uthmani).join(" ")}
                   </p>
-                  {a.core_meaning_bn ? (
-                    <p className="text-muted-foreground leading-relaxed">
-                      <span className="font-bold text-sky-700 dark:text-sky-400">সংশোধিত: </span>
-                      {a.core_meaning_bn}
-                    </p>
-                  ) : (
-                    <p className="text-amber-600/90 dark:text-amber-400/90 text-[11px] italic flex items-center gap-1.5 flex-wrap">
-                      <span className="font-semibold not-italic text-sky-700/80 dark:text-sky-400/80">সংশোধিত: </span>
-                      <span>(খালি — এখনও যোগ করা হয়নি)</span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSurah(String(currentSurahNum));
-                          setAyah(String(a.ayah));
-                          setLng("core_bn");
-                          setText("");
-                          const formElement = document.getElementById("admin-translation-editor-form");
-                          if (formElement) formElement.scrollIntoView({ behavior: "smooth" });
-                        }}
-                        className="text-primary underline not-italic font-bold cursor-pointer hover:text-primary/80 ml-1"
-                      >
-                        + অনুবাদ লিখুন
-                      </button>
-                    </p>
-                  )}
                   {a.modern_translation_bn && (
                     <p className="text-muted-foreground leading-relaxed italic">
                       <span className="font-bold text-purple-700 dark:text-purple-400 not-italic">আধুনিক: </span>
@@ -4166,8 +4095,6 @@ function UserPermissionsDialog({
     showSarwar: true,
     showMohsinKhan: true,
     showArberry: true,
-    showCoreMeaningBn: true,
-    showCoreMeaningEn: true,
     showModernBn: true,
     showModernEn: true,
     showLexicon: true,
@@ -4201,8 +4128,6 @@ function UserPermissionsDialog({
             showSarwar: true,
             showMohsinKhan: true,
             showArberry: true,
-            showCoreMeaningBn: true,
-            showCoreMeaningEn: true,
             showModernBn: true,
             showModernEn: true,
             showLexicon: true,
@@ -4275,8 +4200,6 @@ function UserPermissionsDialog({
     { key: "showSarwar", title: "Muhammad Sarwar", desc: "শেখ মুহাম্মদ সারওয়ারের আধুনিক ইংরেজি অনুবাদ" },
     { key: "showMohsinKhan", title: "Mohsin Khan", desc: "ড. মুহসিন খান ও ড. হিলালীর ইংরেজি অনুবাদ" },
     { key: "showArberry", title: "Arberry", desc: "এ. জে. আর্বেরির ছন্দময় ইংরেজি অনুবাদ" },
-    { key: "showCoreMeaningBn", title: "সংশোধিত অনুবাদ", desc: "আয়াতের সংশোধিত ভাবার্থ ও অনুবাদ", highlight: true },
-    { key: "showCoreMeaningEn", title: "Revised Translation", desc: "Revised contextual translation in English", highlight: true },
     { key: "showModernBn", title: "কুরআন অন্বেষা", desc: "আমাদের সমসাময়িক কুরআন অন্বেষা বাংলা অনুবাদ", highlight: true },
     { key: "showModernEn", title: "Qur'an Explorer", desc: "আমাদের সমসাময়িক Qur'an Explorer ইংরেজি অনুবাদ", highlight: true },
     { key: "showLexicon", title: "অভিধান / Lexicon", desc: "শব্দকোষ, মূল ধাতু (Root) ও ব্যাকরণ" },

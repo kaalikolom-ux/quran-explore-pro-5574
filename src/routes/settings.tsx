@@ -121,7 +121,7 @@ function SettingsPage() {
     try {
       const [transRes, verseRes] = await Promise.all([
         (supabase as any).from("verse_translations").select("surah, ayah, lang, text, note"),
-        (supabase as any).from("quran_verses").select("surah, ayah, conventional_bn, conventional_en, core_meaning_bn, core_meaning_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en"),
+        (supabase as any).from("quran_verses").select("surah, ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en"),
       ]);
 
       const transRows = transRes.data || [];
@@ -162,8 +162,6 @@ function SettingsPage() {
                 if (a) {
                   if (cv.conventional_bn) { a.conventional_bn = cv.conventional_bn.trim(); (a as any).translation_bn = a.conventional_bn; (a as any).bn_text = a.conventional_bn; }
                   if (cv.conventional_en) { a.conventional_en = cv.conventional_en.trim(); (a as any).translation_en = a.conventional_en; (a as any).en_text = a.conventional_en; }
-                  if (cv.core_meaning_bn) a.core_meaning_bn = cv.core_meaning_bn.trim();
-                  if (cv.core_meaning_en) a.core_meaning_en = cv.core_meaning_en.trim();
                   if (cv.modern_translation_bn) a.modern_translation_bn = cv.modern_translation_bn.trim();
                   if (cv.modern_translation_en) a.modern_translation_en = cv.modern_translation_en.trim();
                   if (cv.lexicon_modern_notes) a.lexicon_modern_notes = cv.lexicon_modern_notes.trim();
@@ -176,8 +174,6 @@ function SettingsPage() {
                   const tTrim = tr.text.trim();
                   if (tr.lang === "bn_std" || tr.lang === "conventional_bn") { a.conventional_bn = tTrim; (a as any).translation_bn = tTrim; (a as any).bn_text = tTrim; }
                   else if (tr.lang === "en_std" || tr.lang === "conventional_en") { a.conventional_en = tTrim; (a as any).translation_en = tTrim; (a as any).en_text = tTrim; }
-                  else if (tr.lang === "core_bn" || tr.lang === "core_meaning_bn") a.core_meaning_bn = tTrim;
-                  else if (tr.lang === "core_en" || tr.lang === "core_meaning_en") a.core_meaning_en = tTrim;
                   else if (tr.lang === "bn" || tr.lang === "modern_bn" || tr.lang === "modern_translation_bn") a.modern_translation_bn = tTrim;
                   else if (tr.lang === "en" || tr.lang === "modern_en" || tr.lang === "modern_translation_en") a.modern_translation_en = tTrim;
                 }
@@ -269,16 +265,6 @@ function SettingsPage() {
       key: "showArberry",
       title: "Arberry",
       desc: lang === "bn" ? "এ. জে. আর্বেরির ছন্দময় ইংরেজি অনুবাদ" : "Arthur John Arberry (The Koran Interpreted)",
-    },
-    {
-      key: "showCoreMeaningBn",
-      title: lang === "bn" ? "সংশোধিত অনুবাদ" : "Revised Translation (Bangla)",
-      desc: lang === "bn" ? "আয়াতের সংশোধিত ভাবার্থ ও অনুবাদ" : "Revised translation in Bangla",
-    },
-    {
-      key: "showCoreMeaningEn",
-      title: lang === "bn" ? "Revised Translation" : "Revised Translation",
-      desc: lang === "bn" ? "আয়াতের সংশোধিত ইংরেজি ভাবার্থ ও অনুবাদ" : "Revised contextual translation in English",
     },
     {
       key: "showModernBn",
@@ -758,7 +744,7 @@ function SettingsPage() {
               <span className="text-sm font-bold text-foreground">কুরআন অন্বেষা — Quran Explorer</span>
             </div>
             <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
-              v3.2.4 (ডুয়েল সাপোর্ট)
+              v3.2.5 (ডুয়েল সাপোর্ট)
             </span>
           </div>
 
