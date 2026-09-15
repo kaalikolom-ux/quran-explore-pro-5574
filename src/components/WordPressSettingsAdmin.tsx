@@ -102,11 +102,13 @@ export type SettingsSubTab =
 interface WordPressSettingsAdminProps {
   initialSubTab?: string;
   setActiveTab: (tab: string) => void;
+  hideSubTabSelector?: boolean;
 }
 
 export function WordPressSettingsAdmin({
   initialSubTab = "general",
   setActiveTab,
+  hideSubTabSelector = false,
 }: WordPressSettingsAdminProps) {
   const { user } = useSession();
   const queryClient = useQueryClient();
@@ -858,40 +860,41 @@ export function WordPressSettingsAdmin({
   return (
     <div className="space-y-6 w-full min-w-0 max-w-full overflow-x-hidden">
       {/* UNIFIED SETTINGS SELECTOR (DESKTOP & MOBILE) */}
-      <div className="bg-white dark:bg-[#1e1e1e] p-3 sm:p-4 rounded-lg border border-[#c3c4c7] dark:border-[#3c434a] shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 select-none">
-        <div className="flex items-center gap-2.5">
-          <div className="size-8 rounded-md bg-[#2271b1]/10 text-[#2271b1] dark:bg-[#2271b1]/20 dark:text-[#72aee6] flex items-center justify-center shrink-0">
-            <Settings className="size-4" />
+      {!hideSubTabSelector && activeSubTab !== "reading" && (
+        <div className="bg-white dark:bg-[#1e1e1e] p-3 sm:p-4 rounded-lg border border-[#c3c4c7] dark:border-[#3c434a] shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 select-none">
+          <div className="flex items-center gap-2.5">
+            <div className="size-8 rounded-md bg-[#2271b1]/10 text-[#2271b1] dark:bg-[#2271b1]/20 dark:text-[#72aee6] flex items-center justify-center shrink-0">
+              <Settings className="size-4" />
+            </div>
+            <div>
+              <label htmlFor="settings-subtab-select" className="text-xs font-bold text-foreground block cursor-pointer">
+                সেটিংস বিভাগ নির্বাচন করুন:
+              </label>
+              <span className="text-[11px] text-muted-foreground">
+                প্রয়োজনীয় কনফিগারেশন পেজ বেছে নিয়ে পরিবর্তন করুন
+              </span>
+            </div>
           </div>
-          <div>
-            <label htmlFor="settings-subtab-select" className="text-xs font-bold text-foreground block cursor-pointer">
-              সেটিংস বিভাগ নির্বাচন করুন:
-            </label>
-            <span className="text-[11px] text-muted-foreground">
-              প্রয়োজনীয় কনফিগারেশন পেজ বেছে নিয়ে পরিবর্তন করুন
-            </span>
-          </div>
-        </div>
 
-        <div className="relative w-full sm:w-80 md:w-96 shrink-0">
-          <select
-            id="settings-subtab-select"
-            value={activeSubTab}
-            onChange={(e) => handleSwitchSubTab(e.target.value as SettingsSubTab)}
-            className="w-full appearance-none bg-slate-50 dark:bg-[#2c3338] border border-[#c3c4c7] dark:border-[#3c434a] rounded-md px-3.5 py-2.5 pr-10 text-xs font-semibold text-[#1d2327] dark:text-white shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#2271b1] cursor-pointer"
-          >
-            <option value="general">⚙️ সাধারণ সেটিংস (General)</option>
-            <option value="header-footer">📑 হেডার ও ফুটার (Header & Footer)</option>
-            <option value="social-media">🌐 সোশ্যাল মিডিয়া ও শেয়ার (Social & Sharing)</option>
-            <option value="reading">📖 পঠন ও লেয়ার অনুমতি (Reading & Display)</option>
-            <option value="audio">🎧 অডিও ও মিডিয়া (Audio Settings)</option>
-            <option value="offline">⚡ ক্যাশ ও পারফরম্যান্স (Cache & Speed)</option>
-            <option value="discussion">💬 মন্তব্য ও যোগাযোগ (Discussion)</option>
-            <option value="security">🛡️ টার্নস্টাইল সিকিউরিটি (Security)</option>
-          </select>
-          <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
+          <div className="relative w-full sm:w-80 md:w-96 shrink-0">
+            <select
+              id="settings-subtab-select"
+              value={activeSubTab}
+              onChange={(e) => handleSwitchSubTab(e.target.value as SettingsSubTab)}
+              className="w-full appearance-none bg-slate-50 dark:bg-[#2c3338] border border-[#c3c4c7] dark:border-[#3c434a] rounded-md px-3.5 py-2.5 pr-10 text-xs font-semibold text-[#1d2327] dark:text-white shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#2271b1] cursor-pointer"
+            >
+              <option value="general">⚙️ সাধারণ সেটিংস (General)</option>
+              <option value="header-footer">📑 হেডার ও ফুটার (Header & Footer)</option>
+              <option value="social-media">🌐 সোশ্যাল মিডিয়া ও শেয়ার (Social & Sharing)</option>
+              <option value="audio">🎧 অডিও ও মিডিয়া (Audio Settings)</option>
+              <option value="offline">⚡ ক্যাশ ও পারফরম্যান্স (Cache & Speed)</option>
+              <option value="discussion">💬 মন্তব্য ও যোগাযোগ (Discussion)</option>
+              <option value="security">🛡️ টার্নস্টাইল সিকিউরিটি (Security)</option>
+            </select>
+            <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
+          </div>
         </div>
-      </div>
+      )}
 
       {/* ==================================================================== */}
       {/* 1. GENERAL SETTINGS TAB                                              */}
