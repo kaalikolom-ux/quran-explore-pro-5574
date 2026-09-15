@@ -46,18 +46,18 @@ async function main() {
   console.log("🚀 BUILDING 100% PRE-RENDERED OFFLINE BUNDLE");
   console.log("==================================================");
 
-  // 1. Fetch live homepage HTML (full pre-rendered DOM with cache-busting)
-  console.log("🌐 Downloading live pre-rendered HTML from https://wooniche.com...");
+  // 1. Load HTML shell from local .output/public/index.html (guarantees chunk hash consistency)
+  console.log("🌐 Loading pre-rendered HTML from local build output...");
+  const localPublic = path.join(rootDir, '.output', 'public', 'index.html');
   let html = '';
-  try {
-    const rawHtmlBuffer = await fetchUrl(`https://wooniche.com/?_cb=${Date.now()}`);
-    html = rawHtmlBuffer.toString('utf-8');
-  } catch (err) {
-    console.warn("⚠️ Network fetch failed, reading from local .output/public/index.html:", err.message);
-    const localPublic = path.join(rootDir, '.output', 'public', 'index.html');
-    if (fs.existsSync(localPublic)) {
-      html = fs.readFileSync(localPublic, 'utf-8');
-    } else {
+  if (fs.existsSync(localPublic)) {
+    html = fs.readFileSync(localPublic, 'utf-8');
+  } else {
+    try {
+      console.log("🌐 Fetching remote fallback from https://wooniche.com...");
+      const rawHtmlBuffer = await fetchUrl(`https://wooniche.com/?_cb=${Date.now()}`);
+      html = rawHtmlBuffer.toString('utf-8');
+    } catch (err) {
       const fallbackHtml = path.join(androidAssetsDir, 'index.html');
       html = fs.readFileSync(fallbackHtml, 'utf-8');
     }
