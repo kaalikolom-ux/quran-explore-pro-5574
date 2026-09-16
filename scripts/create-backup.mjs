@@ -1,11 +1,11 @@
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import JSZip from 'jszip';
 
 const rootDir = path.resolve('.');
-const apexBuildId = '28b1d1d5';
-const subdomainBuildId = '03f33e2c';
+const apexBuildId = 'de5826e6';
+const subdomainBuildId = '95fdd576';
 
 const now = new Date();
 const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
@@ -127,7 +127,7 @@ const zipSize = fs.statSync(zipInFolder).size;
 console.log('✅ ZIP Archive created: ' + (zipSize / (1024 * 1024)).toFixed(2) + ' MB');
 
 const metadata = {
-  title: 'Cloudflare Build Backup - Mobile Bottom Navigation, Top Bar Updates, Dual Support Offline v3.0.6 APK Release',
+  title: 'Cloudflare Build Backup - 7 English Translations Embedded Offline, Fixed Mobile Translation Loading, Released Offline APK v3.2.6 (Build 326), Optimized APK to 23.51 MB, Dual Cloudflare Edge Deployment',
   backup_name: backupName,
   alias_backup_name: aliasBackupName,
   backup_created_at_utc: now.toISOString(),
@@ -151,13 +151,13 @@ const metadata = {
     worker_apex: {
       name: 'quran-explore-pro-5574',
       domain: 'https://wooniche.com',
-      deployment_version_id: '28b1d1d5-c5d6-4107-8ab7-cc5b00fed938',
+      deployment_version_id: 'de5826e6-eb58-41d9-8960-22d484d5299b',
       traffic: '100%'
     },
     worker_subdomain: {
       name: 'kaalikolom-ux-quran-explore-pro-5574',
       domain: 'https://www.wooniche.com',
-      deployment_version_id: '03f33e2c-88ba-48b4-a4a4-7e5dcd50322a',
+      deployment_version_id: '95fdd576-d6ea-47e9-b7a8-b2f6dff4b195',
       traffic: '100%'
     }
   },
@@ -173,13 +173,13 @@ const metadata = {
     zip_size_mb: `${(zipSize / (1024 * 1024)).toFixed(2)} MB`
   },
   features_included: [
-    'Mobile Bottom Navigation Bar (5 icon-only buttons with tooltips: Home, Settings/Admin, Search, Authors, Hamburger Menu)',
-    'Mobile Top Header Bar (Logo, Sync icon badge, App download icon, Login/Logout icon with tooltips)',
-    'Clean Hamburger Drawer containing strictly site menu items and Login/Logout',
-    'Dual Support Offline + Cloud Auto-Sync v3.0.6 APK (Quran-Explorer-Offline-v3.0.6.apk, 22.30 MB)',
-    'Pre-rendered offline HTML bundle with 114 Surahs, Lexicon, and meanings',
+    'All 7 English translations embedded offline across all 114 Surahs (6,236 Ayahs)',
+    'Zero delay / 0ms offline translation rendering in mobile APK (fixed loading spinner)',
+    'Released Quran Explorer Offline Android APK v3.2.6 (Build 326)',
+    'Optimized APK size to 23.51 MB (safely under Cloudflare 25 MiB asset limit)',
+    'MainActivity automatic cache wipe on Build 326 upgrade',
     'Dual Cloudflare Edge deployment to wooniche.com and www.wooniche.com',
-    'Redis in-memory caching and Cloudflare Edge CDN cache controls'
+    'Pre-rendered offline HTML bundle with 114 Surahs, Lexicon, and meanings'
   ]
 };
 
