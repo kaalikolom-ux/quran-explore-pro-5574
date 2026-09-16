@@ -97,6 +97,51 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "c0482015-0975-4e75-e5a1-048215097517",
+    "slug": "quraner-binyas-ayater-bhasha-shobder-somporko-o-drisshoman-samonjosso",
+    "title_bn": "কুরআনের বিন্যাস: আয়াতের ভাষা, শব্দের সম্পর্ক ও দৃশ্যমান সামঞ্জস্যের একটি কুরআনকেন্দ্রিক গবেষণা",
+    "title_en": "Quranic Structural Layout: Textual Semantics, Word Relations, and Mushaf Symmetry",
+    "excerpt_bn": "কুরআনের মুসহাফের পৃষ্ঠা, লাইন ও ক্যালিগ্রাফিক প্রতিসাম্য কি নাজিলকৃত কাঠামোর অংশ নাকি লিখন-রীতির উপস্থাপনা? ৪:৮২-এর তাদাব্বুর ফিল্টার, ১৫:৯-এর হেফজ প্রটোকল এবং ৭৫:১৭-১৯-এর ‘জম্‘ ও বায়ান’-এর আলোকে আয়াতের ভাষা, শব্দার্থবিজ্ঞান ও সংখ্যাগত দাবির এক বস্তুনিষ্ঠ কুরআনকেন্দ্রিক গবেষণা।",
+    "excerpt_en": "Is the visual and calligraphic symmetry of modern Mushaf layouts inherently revealed, or a typographical artifact? A rigorous Quran-centric research evaluating textual semantics, 4:82 Tadabbur methodology, 75:17-19 redaction principles, and numerical claims.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-16T03:36:00.000Z",
+    "created_at": "2026-09-16T03:36:00.000Z",
+    "updated_at": "2026-09-16T03:36:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "tags": [
+      "গবেষণা",
+      "কুরআনের বিন্যাস",
+      "মুসহাফ ও ক্যালিগ্রাফি",
+      "৪:৮২ ফিল্টার",
+      "তাদাব্বুর",
+      "১৫:৯",
+      "৭৫:১৭-১৯",
+      "শব্দার্থবিজ্ঞান",
+      "সংখ্যাগত মুজিযা বনাম বাস্তবতা",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  },
+  {
     "id": "b2543045-2343-4e25-9397-254300452343",
     "slug": "nijer-probrittike-ilah-banano",
     "title_bn": "নিজের প্রবৃত্তিকে ইলাহ বানানো",
