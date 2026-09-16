@@ -98,16 +98,63 @@ function HomePage() {
     staleTime: 30 * 1000,
     queryFn: async () => {
       try {
-        const { data, error } = await supabase
+        let apiArticles: any[] = [];
+        if (typeof navigator !== "undefined" && navigator.onLine) {
+          try {
+            const isLocalOrApp =
+              typeof window !== "undefined" &&
+              (window.location.hostname.includes("androidplatform.net") ||
+                window.location.hostname === "localhost" ||
+                window.location.protocol === "file:");
+            const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+            const res = await fetch(`${baseUrl}/api/public/articles`, {
+              headers: { Accept: "application/json" },
+            });
+            if (res.ok) {
+              const json = await res.json();
+              if (json && Array.isArray(json.articles)) {
+                apiArticles = json.articles;
+              }
+            }
+          } catch {
+            // Ignore API fetch error
+          }
+        }
+
+        const { data } = await supabase
           .from("articles")
           .select("*")
           .eq("published", true)
           .order("created_at", { ascending: false })
-          .limit(3);
-        if (error) return [];
-        return data || [];
+          .limit(10);
+
+        const dbArticles = data || [];
+        const combinedMap = new Map<string, any>();
+
+        for (const item of STATIC_ARTICLES_META) {
+          const key = item.slug || item.id;
+          if (key) combinedMap.set(key, item);
+        }
+
+        for (const item of dbArticles) {
+          const key = item.slug || item.id;
+          if (key) combinedMap.set(key, item);
+        }
+
+        for (const item of apiArticles) {
+          const key = item.slug || item.id;
+          if (key) combinedMap.set(key, item);
+        }
+
+        const sorted = Array.from(combinedMap.values()).sort((a: any, b: any) => {
+          const timeA = new Date(a.created_at || a.published_at || 0).getTime();
+          const timeB = new Date(b.created_at || b.published_at || 0).getTime();
+          return timeB - timeA;
+        });
+
+        return sorted.slice(0, 3);
       } catch {
-        return [];
+        return STATIC_ARTICLES_META.slice(0, 3);
       }
     },
   });
