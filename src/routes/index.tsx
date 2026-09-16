@@ -14,6 +14,7 @@ import { GlobalSearchDialog } from "@/components/GlobalSearchDialog";
 import { QURAN_THEMATIC_DATABASE } from "@/lib/quranThematicData";
 import { searchQuranSurahs, bnToEnDigits, ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
 import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
+import { MethodologyNotice } from "@/components/MethodologyNotice";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 
 export const Route = createFileRoute("/")({
@@ -384,7 +385,10 @@ function HomePage() {
       </section>
 
       {/* সুরা তালিকা ও সার্চ */}
-      <section className="mx-auto w-full max-w-6xl px-3 sm:px-4 py-8 sm:py-14">
+      <section className="mx-auto w-full max-w-6xl px-3 sm:px-4 py-6 sm:py-12">
+        {/* বৈজ্ঞানিক অনুবাদ নীতি ও পদ্ধতি নোটিশ */}
+        <MethodologyNotice className="mb-6 sm:mb-8" />
+
         <div className="w-full min-w-0">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <h2 className="text-2xl font-semibold text-foreground">
