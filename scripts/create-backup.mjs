@@ -4,8 +4,8 @@ import { execSync } from 'node:child_process';
 import JSZip from 'jszip';
 
 const rootDir = path.resolve('.');
-const apexBuildId = 'de5826e6';
-const subdomainBuildId = '95fdd576';
+const apexBuildId = '56190d96';
+const subdomainBuildId = '6a420fe7';
 
 const now = new Date();
 const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
@@ -151,13 +151,13 @@ const metadata = {
     worker_apex: {
       name: 'quran-explore-pro-5574',
       domain: 'https://wooniche.com',
-      deployment_version_id: 'de5826e6-eb58-41d9-8960-22d484d5299b',
+      deployment_version_id: '56190d96-fcc2-4f44-8a34-0ecd5989a825',
       traffic: '100%'
     },
     worker_subdomain: {
       name: 'kaalikolom-ux-quran-explore-pro-5574',
       domain: 'https://www.wooniche.com',
-      deployment_version_id: '95fdd576-d6ea-47e9-b7a8-b2f6dff4b195',
+      deployment_version_id: '6a420fe7-7010-428c-ab17-77f385e4e207',
       traffic: '100%'
     }
   },
