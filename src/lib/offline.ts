@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { get, set, del } from "idb-keyval";
+import { get, set, del, clear } from "idb-keyval";
 
 /** Cache Storage buckets */
 export const AUDIO_CACHE = "quran-audio-v1";
@@ -430,5 +430,56 @@ export async function deleteFullSurahAudioOffline(surahId: number): Promise<void
   await deleteAudioOffline(path);
   await deleteAudioOffline(remote);
 }
+
+/**
+ * Completely wipe all offline caches (Cache Storage, IndexedDB stores, and idb-keyval)
+ */
+export async function clearAllOfflineStorage(): Promise<{ cachesCleared: number; idbCleared: boolean }> {
+  let cachesCleared = 0;
+  let idbCleared = false;
+
+  // 1. Clear all window Cache Storage caches
+  if (typeof window !== "undefined" && "caches" in window) {
+    try {
+      const keys = await caches.keys();
+      for (const key of keys) {
+        await caches.delete(key);
+        cachesCleared++;
+      }
+    } catch (e) {
+      console.warn("Failed to clear caches:", e);
+    }
+  }
+
+  // 2. Clear idb-keyval store
+  try {
+    await clear();
+  } catch (e) {
+    console.warn("Failed to clear idb-keyval:", e);
+  }
+
+  // 3. Clear application IndexedDB object stores
+  try {
+    const db = await openOfflineDB();
+    const storeNames = Array.from(db.objectStoreNames);
+    if (storeNames.length > 0) {
+      const tx = db.transaction(storeNames, "readwrite");
+      for (const name of storeNames) {
+        tx.objectStore(name).clear();
+      }
+      await new Promise<void>((resolve, reject) => {
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      });
+    }
+    idbCleared = true;
+  } catch (e) {
+    console.warn("Failed to clear offline IndexedDB:", e);
+  }
+
+  return { cachesCleared, idbCleared };
+}
+
 
 

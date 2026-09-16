@@ -81,7 +81,7 @@ import {
   PUBLIC_PERMS_STORAGE_KEY,
 } from "@/lib/prefs";
 import { useSession } from "@/lib/auth";
-import { saveSurahOffline } from "@/lib/offline";
+import { saveSurahOffline, clearAllOfflineStorage } from "@/lib/offline";
 import { TurnstileAdmin } from "@/components/TurnstileAdmin";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -680,6 +680,107 @@ export function WordPressSettingsAdmin({
       toast.error("ক্লাউডফ্লেয়ার ক্যাশ পার্জ করতে সমস্যা হয়েছে");
     } finally {
       setPurgingCf(false);
+    }
+  };
+
+  // =========================================================================
+  // 1-CLICK CLEAN EVERYTHING (All Cache & Offline Tiers)
+  // =========================================================================
+  const [cleaningEverything, setCleaningEverything] = useState(false);
+
+  const handleCleanEverything = async () => {
+    const cfActive = !!(cfSettings.zoneId && cfSettings.apiToken);
+    const redisActive = !!(redisSettings.url && redisSettings.token);
+
+    const message = [
+      "আপনি কি নিশ্চিত যে ১-ক্লিকে সকল ক্যাশ স্তর সম্পূর্ণরূপে পরিষ্কার করতে চান?",
+      "",
+      "যেসব স্তর খালি করা হবে:",
+      "• ১. ব্রাউজার মেমোরি ও React Query RAM Cache",
+      "• ২. সার্ভিস ওয়ার্কার ও ব্রাউজার Cache Storage",
+      "• ৩. অফলাইন IndexedDB ও অডিও ক্যাশ",
+      redisActive
+        ? "• ৪. আপস্ট্যাশ রেডিস (Upstash Redis) ইন-মেমোরি ক্যাশ"
+        : "• ৪. আপস্ট্যাশ রেডিস (সেটআপ করা নেই)",
+      cfActive
+        ? "• ৫. ক্লাউডফ্লেয়ার গ্লোবাল এজ CDN ক্যাশ (Zone Purge All)"
+        : "• ৫. ক্লাউডফ্লেয়ার এজ CDN (সেটআপ করা নেই)",
+    ].join("\n");
+
+    if (!confirm(message)) return;
+
+    setCleaningEverything(true);
+    const clearedList: string[] = [];
+    const errorList: string[] = [];
+
+    try {
+      // 1. Browser RAM / React Query
+      try {
+        queryClient.clear();
+        queryClient.invalidateQueries();
+        clearedList.push("১. ব্রাউজার র‍্যাম");
+      } catch (e: any) {
+        errorList.push(`ব্রাউজার র‍্যাম: ${e?.message}`);
+      }
+
+      // 2 & 3. Browser Cache Storage & IndexedDB Offline Data
+      try {
+        await clearAllOfflineStorage();
+        clearedList.push("২. ব্রাউজার ক্যাশ ও ৩. অফলাইন স্টোরেজ");
+      } catch (e: any) {
+        errorList.push(`অফলাইন স্টোরেজ: ${e?.message}`);
+      }
+
+      // 4. Redis Cache Flush
+      if (redisActive) {
+        try {
+          const res = await flushRedisCache(redisSettings.url, redisSettings.token, redisSettings.prefix);
+          if (res.ok) {
+            setRedisDbSize(0);
+            clearedList.push("৪. রেডিস ইন-মেমোরি");
+          } else {
+            errorList.push(`রেডিস: ${res.message}`);
+          }
+        } catch (e: any) {
+          errorList.push(`রেডিস: ${e?.message}`);
+        }
+      }
+
+      // 5. Cloudflare CDN Purge
+      if (cfActive) {
+        try {
+          const res = await purgeCloudflareCache(cfSettings.zoneId, cfSettings.apiToken);
+          if (res.ok) {
+            setCfSettings((prev) => ({
+              ...prev,
+              lastPurgedAt: new Date().toLocaleTimeString(),
+            }));
+            clearedList.push("৫. ক্লাউডফ্লেয়ার এজ CDN");
+          } else {
+            errorList.push(`ক্লাউডফ্লেয়ার: ${res.message}`);
+          }
+        } catch (e: any) {
+          errorList.push(`ক্লাউডফ্লেয়ার: ${e?.message}`);
+        }
+      }
+
+      // Reset benchmarks
+      setBenchmarkResults(null);
+
+      if (errorList.length === 0) {
+        toast.success("সব স্তর সফলভাবে সাফ করা হয়েছে! (" + clearedList.join(", ") + ")", {
+          duration: 5000,
+        });
+      } else {
+        toast.warning(
+          `আংশিক সাফ সম্পন্ন:\nসফল: ${clearedList.join(", ")}\nত্রুটি: ${errorList.join(", ")}`,
+          { duration: 6000 }
+        );
+      }
+    } catch (err: any) {
+      toast.error("ক্যাশ পরিষ্কার করতে অপ্রত্যাশিত ত্রুটি: " + (err?.message || String(err)));
+    } finally {
+      setCleaningEverything(false);
     }
   };
 
@@ -2129,6 +2230,25 @@ export function WordPressSettingsAdmin({
               </div>
 
               <div className="flex items-center gap-2 flex-wrap">
+                <Button
+                  variant="default"
+                  size="sm"
+                  disabled={cleaningEverything}
+                  onClick={handleCleanEverything}
+                  className="h-8 text-xs font-bold text-white bg-gradient-to-r from-rose-600 via-red-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 shadow-sm hover:shadow transition-all cursor-pointer border-0"
+                >
+                  {cleaningEverything ? (
+                    <>
+                      <RefreshCw className="size-3 mr-1.5 animate-spin" />
+                      সবকিছু সাফ হচ্ছে...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="size-3.5 mr-1.5 text-amber-200 animate-pulse" />
+                      সবকিছু একসাথে সাফ করুন (Clean Everything)
+                    </>
+                  )}
+                </Button>
                 <Button
                   variant="outline"
                   size="sm"
