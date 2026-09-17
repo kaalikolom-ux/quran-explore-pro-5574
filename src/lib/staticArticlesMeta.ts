@@ -97,6 +97,50 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "f380e763-dca8-46b8-8777-4c086a6bd1e2",
+    "slug": "quraner-114-surar-namer-procholito-o-boigganik-ortho",
+    "title_bn": "কুরআনের ১১৪টি সূরার নামের প্রচলিত ও বিজ্ঞানভিত্তিক অর্থ: কসমিক ওওএস মাস্টার ডিকোডেক্স",
+    "title_en": "Traditional and Scientific Meanings of 114 Surahs: The Cosmic OS Decodex",
+    "excerpt_bn": "সূরা আল-ফাতিহা থেকে সূরা আন-নাস পর্যন্ত পবিত্র কুরআনের পূর্ণাঙ্গ ১১৪টি সূরার প্রচলিত শাব্দিক অর্থ বনাম আধুনিক বিজ্ঞান ও কসমিক ওওএস (Cosmic OS) ভিত্তিক সিস্টেমিক অর্থের এক অভূতপূর্ব পূর্ণাঙ্গ ডিকোডেক্স সংকলন।",
+    "excerpt_en": "A comprehensive decodex mapping all 114 Surahs of the Holy Quran from Surah Al-Fatihah to Surah An-Nas, juxtaposing traditional literal meanings with modern scientific, biological, and Cosmic OS systemic frameworks.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-17T03:25:00.000Z",
+    "created_at": "2026-09-17T03:25:00.000Z",
+    "updated_at": "2026-09-17T03:25:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+    "tags": [
+      "কুরআন ও বিজ্ঞান",
+      "১১৪টি সূরা",
+      "বিজ্ঞানভিত্তিক অর্থ",
+      "কসমিক ওওএস",
+      "সূরার নামকরণ",
+      "সিস্টেমিক ডিকোডেক্স",
+      "আল-ফাতিহা থেকে আন-নাস",
+      "৪:৮২ ফিল্টার",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+      "name_bn": "কুরআন ও বিজ্ঞান",
+      "name_en": "Qur'an and Science",
+      "slug": "quran-and-science",
+      "description_bn": "পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।",
+      "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
+      "sort_order": 3,
+      "is_restricted": false
+    }
+  },
+{
     "id": "e8b533de-7a2f-4080-a72a-6528aa28ba4c",
     "slug": "ibadater-boigganik-punormullayon",
     "title_bn": "ইবাদতের বৈজ্ঞানিক পুনঃমূল্যায়ন: আরবী শব্দমূল, সিস্টেমিক এলাইনমেন্ট ও মনস্তাত্ত্বিক মুক্তি",
