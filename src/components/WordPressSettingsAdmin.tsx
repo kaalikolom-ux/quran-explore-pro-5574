@@ -1613,6 +1613,83 @@ export function WordPressSettingsAdmin({
             </div>
           </div>
 
+          {/* ফেসবুক মেটা ট্যাগ ও অ্যাপ আইডি (Facebook Open Graph & App ID) */}
+          <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-3.5 sm:p-5 md:p-6 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-3">
+              <div>
+                <h3 className="text-sm font-semibold text-[#1d2327] dark:text-white flex items-center gap-2">
+                  <span className="flex size-5 items-center justify-center rounded bg-[#1877F2] text-white text-[11px] font-bold">
+                    f
+                  </span>
+                  <span>ফেসবুক মেটা ট্যাগ ও অ্যাপ আইডি (Facebook Open Graph & App ID)</span>
+                </h3>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Facebook Sharing Debugger এর <strong>&ldquo;Missing fb:app_id&rdquo;</strong> সতর্কবার্তা দূর করতে এবং ফেসবুক ইনসাইটস চালু করতে মেটা অ্যাপ আইডি যুক্ত করুন।
+                </p>
+              </div>
+
+              <a
+                href="https://developers.facebook.com/apps/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs text-[#1877F2] hover:underline font-medium"
+              >
+                <ExternalLink className="size-3.5" />
+                <span>Meta Developer Portal</span>
+              </a>
+            </div>
+
+            <div className="p-3.5 rounded-lg bg-blue-50/70 dark:bg-blue-950/20 border border-blue-500/20 text-xs space-y-2 text-foreground">
+              <div className="flex items-center gap-2 font-semibold text-blue-700 dark:text-blue-400">
+                <Info className="size-4 shrink-0" />
+                <span>ফেসবুক শেয়ারিং ওয়ার্নিং নির্দেশিকা (Why fb:app_id matters):</span>
+              </div>
+              <p className="text-[11px] text-muted-foreground leading-relaxed">
+                ফেসবুক শেয়ারিং ডিবাগারে <em>&ldquo;Missing Properties: fb:app_id&rdquo;</em> একটি সাধারণ নন-ফ্যাটাল সতর্কবার্তা। এটি পেজের প্রিভিউতে কোনো সমস্যা করে না, তবে ফেসবুক অ্যানালিটিক্স, ডোমেইন ভেরিফিকেশন এবং ইনসাইটসের জন্য ফেসবুক একটি বৈধ অ্যাপ আইডি প্রত্যাশা করে। Meta Developer একাউন্টে ১ মিনিটে একটি অ্যাপ তৈরি করে প্রাপ্ত App ID নিচে বসিয়ে সংরক্ষণ (Save) করুন।
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <Label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                  <span>ফেসবুক অ্যাপ আইডি (Facebook App ID):</span>
+                  <span className="text-[10px] text-rose-500 font-semibold">(fb:app_id)</span>
+                </Label>
+                <Input
+                  type="text"
+                  placeholder="যেমন: 123456789012345"
+                  value={socialSettings.facebookAppId || ""}
+                  onChange={(e) =>
+                    setSocialSettings({ ...socialSettings, facebookAppId: e.target.value.trim() })
+                  }
+                  className="h-9 text-xs"
+                />
+                <p className="text-[10px] text-muted-foreground">
+                  developers.facebook.com/apps থেকে প্রাপ্ত ১৫-১৬ ডিজিটের App ID।
+                </p>
+              </div>
+
+              <div className="space-y-1.5">
+                <Label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                  <span>ফেসবুক পেজ আইডি (Facebook Page ID):</span>
+                  <span className="text-[10px] text-muted-foreground font-normal">(fb:pages — ঐচ্ছিক)</span>
+                </Label>
+                <Input
+                  type="text"
+                  placeholder="যেমন: 100064893729182"
+                  value={socialSettings.facebookPageId || ""}
+                  onChange={(e) =>
+                    setSocialSettings({ ...socialSettings, facebookPageId: e.target.value.trim() })
+                  }
+                  className="h-9 text-xs"
+                />
+                <p className="text-[10px] text-muted-foreground">
+                  আপনার অফিসিয়াল ফেসবুক পেজের সংখ্যাসূচক Numeric Page ID।
+                </p>
+              </div>
+            </div>
+          </div>
+
           {/* সোশ্যাল মিডিয়া প্রোফাইল লিংকসমূহ তালিকা */}
           <div className="bg-white dark:bg-[#1e1e1e] border border-[#c3c4c7] dark:border-[#3c434a] rounded shadow-2xs p-3.5 sm:p-5 md:p-6 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-3">

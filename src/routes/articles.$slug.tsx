@@ -66,6 +66,7 @@ import {
   fetchAndCacheArticle,
   getCachedDynamicArticles,
 } from "@/lib/dualSupportSync";
+import { DEFAULT_FB_APP_ID, useSocialMediaSettings } from "@/lib/site";
 
 const SLUG_ALIASES: Record<string, string> = {};
 
@@ -93,6 +94,7 @@ export const Route = createFileRoute("/articles/$slug")({
         { property: "og:type", content: "article" },
         { property: "og:url", content: `https://wooniche.com/articles/${params.slug}` },
         { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
+        ...(DEFAULT_FB_APP_ID ? [{ property: "fb:app_id", content: DEFAULT_FB_APP_ID }] : []),
         { property: "og:title", content: pageTitle },
         { property: "og:description", content: pageDesc },
         { property: "og:image", content: meta?.cover_image_url || "https://wooniche.com/og-image.jpg" },
@@ -138,6 +140,31 @@ function SingleArticlePage() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isAdmin]);
+
+  // Dynamic sync for Facebook Open Graph App ID & Pages ID from site settings
+  const socialQuery = useSocialMediaSettings();
+  useEffect(() => {
+    const appId = socialQuery.data?.facebookAppId || DEFAULT_FB_APP_ID;
+    if (appId && typeof document !== "undefined") {
+      let meta = document.querySelector('meta[property="fb:app_id"]');
+      if (!meta) {
+        meta = document.createElement("meta");
+        meta.setAttribute("property", "fb:app_id");
+        document.head.appendChild(meta);
+      }
+      meta.setAttribute("content", appId);
+    }
+    const pageId = socialQuery.data?.facebookPageId;
+    if (pageId && typeof document !== "undefined") {
+      let pageMeta = document.querySelector('meta[property="fb:pages"]');
+      if (!pageMeta) {
+        pageMeta = document.createElement("meta");
+        pageMeta.setAttribute("property", "fb:pages");
+        document.head.appendChild(pageMeta);
+      }
+      pageMeta.setAttribute("content", pageId);
+    }
+  }, [socialQuery.data?.facebookAppId, socialQuery.data?.facebookPageId]);
 
   // স্ট্যাটিক আর্টিকেলের তাৎক্ষণিক সমাধান (0ms লোড - প্রথম ৬-৭ ইঞ্চি সাথে সাথে রেন্ডার)
   const initialStaticArticle = useMemo(() => {

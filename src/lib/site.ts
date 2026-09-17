@@ -56,12 +56,23 @@ export interface SocialLinkItem {
 export interface SocialMediaSettings {
   enablePostSharing: boolean;
   showFooterSocial: boolean;
+  facebookAppId?: string;
+  facebookAdmins?: string;
+  facebookPageId?: string;
   links: SocialLinkItem[];
 }
+
+export const DEFAULT_FB_APP_ID =
+  (typeof process !== "undefined" && (process.env?.VITE_FACEBOOK_APP_ID || process.env?.FACEBOOK_APP_ID)) ||
+  (typeof import.meta !== "undefined" && (import.meta as any).env?.VITE_FACEBOOK_APP_ID) ||
+  "";
 
 export const DEFAULT_SOCIAL_MEDIA_SETTINGS: SocialMediaSettings = {
   enablePostSharing: true,
   showFooterSocial: true,
+  facebookAppId: DEFAULT_FB_APP_ID,
+  facebookAdmins: "",
+  facebookPageId: "",
   links: [
     { platform: "facebook", label: "Facebook", url: "https://facebook.com", enabled: true, sort_order: 1 },
     { platform: "youtube", label: "YouTube", url: "https://youtube.com", enabled: true, sort_order: 2 },
@@ -144,6 +155,9 @@ export function useSocialMediaSettings() {
         return {
           ...DEFAULT_SOCIAL_MEDIA_SETTINGS,
           ...val,
+          facebookAppId: val.facebookAppId ?? DEFAULT_SOCIAL_MEDIA_SETTINGS.facebookAppId,
+          facebookAdmins: val.facebookAdmins ?? "",
+          facebookPageId: val.facebookPageId ?? "",
           links: Array.isArray(val.links) ? val.links : DEFAULT_SOCIAL_MEDIA_SETTINGS.links,
         };
       } catch {

@@ -20,6 +20,7 @@ import { supabase } from "../integrations/supabase/client";
 import { useQueryPersistence } from "../lib/query-persist";
 import { useDualSupportSync } from "../lib/dualSupportSync";
 import { registerOfflineWorker } from "../lib/pwa";
+import { DEFAULT_FB_APP_ID } from "../lib/site";
 
 function NotFoundComponent() {
   return (
@@ -125,6 +126,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://wooniche.com/" },
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
+      ...(DEFAULT_FB_APP_ID ? [{ property: "fb:app_id", content: DEFAULT_FB_APP_ID }] : []),
       { property: "og:title", content: "কুরআন অন্বেষা — শব্দে শব্দে অর্থসহ কুরআন | Quran Explorer" },
       {
         property: "og:description",
