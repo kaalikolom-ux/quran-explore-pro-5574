@@ -97,6 +97,51 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "9c4b72ef-5f1e-4cb8-bdf4-f7b587e91d03",
+    "slug": "quran-o-adhunik-biggan-birodh-naki-pather-bhul",
+    "title_bn": "কুরআন ও আধুনিক বিজ্ঞান: বিরোধ, নাকি পাঠের ভুল?",
+    "title_en": "The Quran and Modern Science: Conflict or Misreading?",
+    "excerpt_bn": "কুরআন ও বিজ্ঞানের আপাত বিরোধ কি বাস্তব, নাকি অনুবাদ ও পাঠের ভুল? ছয় দিন বনাম ছয় পর্যায়, সাত আসমান, যুলকারনাইনের সূর্যের অস্তগমন এবং মহাজাগতিক গতিশীলতার প্রেক্ষাপটে সূরা নিসার ৪:৮২ নীতির আলোকে গভীর তাত্ত্বিক ও ভাষাতাত্ত্বিক অনুসন্ধান।",
+    "excerpt_en": "Is the apparent conflict between the Quran and science real or a misreading of text and translation? An in-depth linguistic and systemic exploration of the Six Ayyam, Seven Heavens, and celestial motion through Surah An-Nisa 4:82.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-18T01:30:00.000Z",
+    "created_at": "2026-09-18T01:30:00.000Z",
+    "updated_at": "2026-09-20T00:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "tags": [
+      "কুরআনিক",
+      "কুরআন ও আধুনিক বিজ্ঞান",
+      "ছয় আয়্যাম",
+      "সাত আসমান",
+      "যুলকারনাইন",
+      "মহাজাগতিক গতিশীলতা",
+      "তাদাব্বুর",
+      "সূরা নিসা ৪:৮২",
+      "অনুবাদ বনাম পাঠ",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    }
+  },
+  {
     "id": "16ccf181-b311-4060-b30e-208e1ee58543",
     "slug": "sijdah-shobder-gohirota-theke-jiboner-somorpon",
     "title_bn": "সিজদা: শব্দের গভীরতা থেকে জীবনের সমর্পণ",
