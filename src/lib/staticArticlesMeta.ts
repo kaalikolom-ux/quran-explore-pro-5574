@@ -97,6 +97,53 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "fe55b30d-036c-4cd4-9ccd-23abca65856f",
+    "slug": "quran-manusher-ontorgoto-sottake-gore-tolar-jibon-pronali",
+    "title_bn": "কুরআন: মানুষের অন্তর্গত সত্তাকে গড়ে তোলার জীবন-প্রণালী",
+    "title_en": "The Quran: A Blueprint for Cultivating the Inner Human Essence",
+    "excerpt_bn": "কুরআন কেবল পাঠের কোনো আচারগ্রন্থ নয়; এটি মানুষের চিন্তা, উপলব্ধি, বিবেক ও জীবন পরিচালনার এক সামগ্রিক জীবন-প্রণালী। সূরা আল-বাকারার আয়নায় গায়েব, সালাত, রিযক, আত্ম-সমালোচনা, পরীক্ষা ও প্রকৃতির নিখুঁত যোগসূত্রের এক গভীর তাত্ত্বিক ও প্রায়োগিক বিশ্লেষণ।",
+    "excerpt_en": "Beyond ritualistic recitation: The Quran as a comprehensive methodology for human consciousness, ethical transformation, and cognitive development. An in-depth reflective exposition of guidance, prayer, rizq, self-critique, and cosmic observation through Surah Al-Baqarah.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-17T04:55:00.000Z",
+    "created_at": "2026-09-17T04:55:00.000Z",
+    "updated_at": "2026-09-17T04:55:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "tags": [
+      "কুরআনিক",
+      "জীবন-প্রণালী",
+      "অন্তর্গত সত্তা",
+      "সূরা আল-বাকারা",
+      "হুদান লিল মুত্তাকীন",
+      "সালাত",
+      "রিযক",
+      "সবর",
+      "আত্মসমালোচনা",
+      "প্রকৃতি ও পর্যবেক্ষণ",
+      "৪:৮২ ফিল্টার",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    }
+  },
+{
     "id": "5a01108e-7f92-479f-99e7-86e16e167c6b",
     "slug": "sijdah-vs-ruku-oos-memory-dual-rules-mechanism",
     "title_bn": "সিজদা বনাম রুকু: ওওএস (OOS) মেমরির দুই রুলস মেকানিজম",
