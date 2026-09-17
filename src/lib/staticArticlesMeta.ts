@@ -97,6 +97,51 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "90aa858c-b44e-4263-a2cd-cdaaccb248f6",
+    "slug": "qibla-kebol-dik-noy-kendrer-sondhan",
+    "title_bn": "কিবলা: কেবল দিক নয়, কেন্দ্রের সন্ধান",
+    "title_en": "Qiblah: Not Merely a Direction, but the Quest for the Center",
+    "excerpt_bn": "কিবলা কি কেবল একটি ভৌগোলিক দিক, নাকি চেতনার এক অভিন্ন কেন্দ্র? ইব্রাহিম (আ.), কাবার ভিত্তি, 'মিল্লাতে ইব্রাহিম', 'রুখ' (وجه) বা অভ্যন্তরীণ অভিমুখ, 'হানিফ', 'উম্মাহ' এবং কিবলা পরিবর্তনের গভীর তাত্ত্বিক, ভাষাতাত্ত্বিক ও প্রায়োগিক বিশ্লেষণ।",
+    "excerpt_en": "Is Qiblah merely a geographic orientation or a unified center of consciousness? An in-depth Quranic exposition exploring Ibrahim, the foundations of the Ka'bah, Millat Ibrahim, the concept of 'Rukh' (Wajh/Orientation), Hanif, and the spiritual test of Qiblah.",
+    "cover_image_url": "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1200&q=80",
+    "published": true,
+    "published_at": "2026-09-17T16:45:00.000Z",
+    "created_at": "2026-09-17T16:45:00.000Z",
+    "updated_at": "2026-09-17T16:45:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "tags": [
+      "কুরআনিক",
+      "কিবলা",
+      "রুখ ও অভিমুখ",
+      "মিল্লাতে ইব্রাহিম",
+      "সিরাতে মুস্তাকিম",
+      "উম্মাতে ওয়াসাত",
+      "কাবার ভিত্তি",
+      "হানিফ",
+      "সূরা আল-বাকারা",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    }
+  },
+{
     "id": "fe55b30d-036c-4cd4-9ccd-23abca65856f",
     "slug": "quran-manusher-ontorgoto-sottake-gore-tolar-jibon-pronali",
     "title_bn": "কুরআন: মানুষের অন্তর্গত সত্তাকে গড়ে তোলার জীবন-প্রণালী",
