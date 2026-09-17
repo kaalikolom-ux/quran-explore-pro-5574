@@ -110,7 +110,7 @@ export const STATIC_ARTICLES: StaticArticle[] = [
     "published": true,
     "published_at": "2026-09-18T00:15:00.000Z",
     "created_at": "2026-09-18T00:15:00.000Z",
-    "updated_at": "2026-09-17T18:34:42.993Z",
+    "updated_at": "2026-09-20T00:00:00.000Z",
     "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
     "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
     "tags": [

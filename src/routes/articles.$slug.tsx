@@ -170,14 +170,17 @@ function SingleArticlePage() {
           }
         }
       });
+    } else {
+      // যদি স্ট্যাটিক আর্টিকেল কোডে থাকে, ব্রাউজারের অফলাইন ক্যাশকে সাথে সাথে আপডেট করে দেওয়া যাতে পুরনো ক্যাশ মুছে যায়
+      saveArticleToOfflineCache(initialStaticArticle).catch(() => {});
     }
   }, [slug, initialStaticArticle, isAdmin]);
 
   // ১. সিঙ্গেল আর্টিকেল বিস্তারিত ফেচ (১০০% নিরাপদ, ডুয়েল ক্যাশ ও নির্ভরযোগ্য কুয়েরি)
   const { data: article, isLoading } = useQuery({
     queryKey: ["article-single-detail", slug],
-    initialData: initialCachedArticle || initialStaticArticle,
-    staleTime: 1000 * 60 * 5,
+    initialData: initialStaticArticle || initialCachedArticle,
+    staleTime: 1000 * 15,
     queryFn: async () => {
       let cleanSlug = slug;
       try {
@@ -239,7 +242,14 @@ function SingleArticlePage() {
       }
 
       // ৫. একাধিক উৎসের মধ্যে সর্বশেষ ও পূর্ণাঙ্গ সংস্করণ বাছাই
-      const candidates = [onlineArt, dbArt, staticMatch, cached].filter(Boolean);
+      // যদি staticMatch উপস্থিত থাকে এবং কোনো DB আপডেট না থাকে, তবে কোডবেসের staticMatch সর্বদা লোকাল ক্যাশের চেয়ে প্রাধান্য পাবে
+      let effectiveCached = cached;
+      if (staticMatch && effectiveCached && !dbArt) {
+        // স্ট্যাটিক আর্টিকেলের ক্ষেত্রে কোডবেসের ভার্সনটিই মূল সত্য, লোকাল ব্রাউজারের পুরনো স্ন্যাপশট নয়
+        effectiveCached = null;
+      }
+
+      const candidates = [onlineArt, dbArt, staticMatch, effectiveCached].filter(Boolean);
       if (candidates.length === 0) {
         return null;
       }
