@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { STATIC_ARTICLES_META, STATIC_CATEGORIES, STATIC_AUTHORS } from "@/lib/staticArticlesMeta";
 import { getCachedDynamicArticles } from "@/lib/dualSupportSync";
+import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
 
 const searchSchema = z.object({
   category: z.string().optional(),
@@ -119,7 +120,16 @@ function ArticlesIndexPage() {
   // আর্টিকেল ফেচ (১০০% নিরাপদ ও সুরক্ষিত কুয়েরি - স্ট্যাটিক ইনিশিয়াল ডাটা দিয়ে ০ms লোড এবং ব্যাকগ্রাউন্ডে সাথে সাথে রিফ্রেশ)
   const query = useQuery({
     queryKey: ["articles", isAdmin],
-    initialData: STATIC_ARTICLES_META as any,
+    initialData: () => {
+      const permanentlyDeleted = getPermanentlyDeletedKeys();
+      const trashedKeys = getTrashedArticleKeys();
+      return STATIC_ARTICLES_META.filter(
+        (sa) =>
+          !permanentlyDeleted.has(sa.id.toLowerCase()) &&
+          !permanentlyDeleted.has(sa.slug.toLowerCase()) &&
+          (isAdmin || (!trashedKeys.has(sa.id.toLowerCase()) && !trashedKeys.has(sa.slug.toLowerCase())))
+      ) as any;
+    },
     initialDataUpdatedAt: 0,
     staleTime: 1000 * 30,
     refetchOnMount: true,
@@ -213,15 +223,28 @@ function ArticlesIndexPage() {
     ? offlineDynamicArticles
     : (Array.isArray(query.data) ? query.data : []);
 
+  const permanentlyDeleted = getPermanentlyDeletedKeys();
+  const trashedKeys = getTrashedArticleKeys();
+
   const staticRemaining = STATIC_ARTICLES_META.filter(
-    (sa) => !rawDbArticles.some((da: any) => da.slug === sa.slug || da.id === sa.id)
+    (sa) => {
+      if (permanentlyDeleted.has(sa.id.toLowerCase()) || permanentlyDeleted.has(sa.slug.toLowerCase())) return false;
+      if (!isAdmin && (trashedKeys.has(sa.id.toLowerCase()) || trashedKeys.has(sa.slug.toLowerCase()))) return false;
+      return !rawDbArticles.some((da: any) => da.slug === sa.slug || da.id === sa.id);
+    }
   );
   // নতুন প্রকাশিত বা ড্রাফট আর্টিকেল সবার উপরে ক্রমানুসারে (created_at descending) দেখানোর জন্য সর্টিং
-  const allArticles = [...rawDbArticles, ...staticRemaining].sort((a: any, b: any) => {
-    const timeA = new Date(a.created_at || a.published_at || 0).getTime();
-    const timeB = new Date(b.created_at || b.published_at || 0).getTime();
-    return timeB - timeA;
-  });
+  const allArticles = [...rawDbArticles, ...staticRemaining]
+    .filter((a: any) => {
+      if (permanentlyDeleted.has(a.id?.toLowerCase()) || permanentlyDeleted.has(a.slug?.toLowerCase())) return false;
+      if (!isAdmin && (a.deleted_at || trashedKeys.has(a.id?.toLowerCase()) || trashedKeys.has(a.slug?.toLowerCase()))) return false;
+      return true;
+    })
+    .sort((a: any, b: any) => {
+      const timeA = new Date(a.created_at || a.published_at || 0).getTime();
+      const timeB = new Date(b.created_at || b.published_at || 0).getTime();
+      return timeB - timeA;
+    });
 
   const rawDbCategories = Array.isArray(categoriesQuery.data) ? categoriesQuery.data : [];
   const categories = [

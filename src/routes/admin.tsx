@@ -84,6 +84,13 @@ import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { SURAH_META_MAP } from "@/lib/surahMeta";
 import { useCategories } from "@/lib/menu";
 import { queuePendingSync, cacheDynamicArticles, getCachedDynamicArticles } from "@/lib/dualSupportSync";
+import {
+  getPermanentlyDeletedKeys,
+  getTrashedArticleKeys,
+  moveArticleToTrash,
+  restoreArticleFromTrash,
+  permanentlyDeleteArticle,
+} from "@/lib/articleDeletion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -1870,9 +1877,18 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
           rawDbArticles = cached;
         }
       }
-      const staticRemaining = STATIC_ARTICLES.filter(
-        (sa) => !rawDbArticles.some((da: any) => da.slug === sa.slug || da.id === sa.id)
-      );
+      const permanentlyDeleted = getPermanentlyDeletedKeys();
+      const trashedKeys = getTrashedArticleKeys();
+
+      const staticRemaining = STATIC_ARTICLES.filter((sa) => {
+        if (permanentlyDeleted.has(sa.id.toLowerCase()) || permanentlyDeleted.has(sa.slug.toLowerCase())) return false;
+        return !rawDbArticles.some((da: any) => da.slug === sa.slug || da.id === sa.id);
+      }).map((sa) => {
+        if (trashedKeys.has(sa.id.toLowerCase()) || trashedKeys.has(sa.slug.toLowerCase())) {
+          return { ...sa, deleted_at: sa.deleted_at || new Date().toISOString(), published: false };
+        }
+        return sa;
+      });
       const merged = [...rawDbArticles, ...staticRemaining].sort((a: any, b: any) => {
         const timeA = new Date(a.created_at || a.published_at || 0).getTime();
         const timeB = new Date(b.created_at || b.published_at || 0).getTime();
@@ -1915,11 +1931,8 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
 
   const moveToTrash = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from("articles")
-        .update({ deleted_at: new Date().toISOString() })
-        .eq("id", id);
-      if (error) throw error;
+      const artObj = (list.data || []).find((a) => a.id === id);
+      await moveArticleToTrash(artObj || { id });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
@@ -1931,11 +1944,8 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
 
   const restoreFromTrash = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from("articles")
-        .update({ deleted_at: null })
-        .eq("id", id);
-      if (error) throw error;
+      const artObj = (list.data || []).find((a) => a.id === id);
+      await restoreArticleFromTrash(artObj || { id });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
@@ -1947,8 +1957,8 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
 
   const permanentDelete = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("articles").delete().eq("id", id);
-      if (error) throw error;
+      const artObj = (list.data || []).find((a) => a.id === id);
+      await permanentlyDeleteArticle(artObj || { id });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
@@ -1964,20 +1974,20 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
       if (!bulkAction) throw new Error("বাল্ক অ্যাকশন নির্বাচন করুন");
 
       if (bulkAction === "trash") {
-        const { error } = await supabase
-          .from("articles")
-          .update({ deleted_at: new Date().toISOString() })
-          .in("id", selectedIds);
-        if (error) throw error;
+        for (const id of selectedIds) {
+          const art = (list.data || []).find((a) => a.id === id);
+          await moveArticleToTrash(art || { id });
+        }
       } else if (bulkAction === "restore") {
-        const { error } = await supabase
-          .from("articles")
-          .update({ deleted_at: null })
-          .in("id", selectedIds);
-        if (error) throw error;
+        for (const id of selectedIds) {
+          const art = (list.data || []).find((a) => a.id === id);
+          await restoreArticleFromTrash(art || { id });
+        }
       } else if (bulkAction === "permanent-delete") {
-        const { error } = await supabase.from("articles").delete().in("id", selectedIds);
-        if (error) throw error;
+        for (const id of selectedIds) {
+          const art = (list.data || []).find((a) => a.id === id);
+          await permanentlyDeleteArticle(art || { id });
+        }
       } else if (bulkAction === "publish") {
         const { error } = await supabase
           .from("articles")

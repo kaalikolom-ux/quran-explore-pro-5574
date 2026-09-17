@@ -81,10 +81,20 @@ export function GlobalSearchDialog({
         .from("articles")
         .select("id, title_bn, title_en, slug, excerpt_bn, excerpt_en, cover_image_url, published_at, created_at, category:categories(name_bn, name_en)")
         .eq("published", true)
+        .is("deleted_at", null)
         .order("created_at", { ascending: false });
       const rawDb = data || [];
+      const permDeleted = typeof window !== "undefined" ? (JSON.parse(localStorage.getItem("quran_permanently_deleted_articles_v1") || "[]")) : [];
+      const trashed = typeof window !== "undefined" ? (JSON.parse(localStorage.getItem("quran_trashed_articles_v1") || "[]")) : [];
+      const permSet = new Set((Array.isArray(permDeleted) ? permDeleted : []).map((x: string) => String(x).toLowerCase()));
+      const trashSet = new Set((Array.isArray(trashed) ? trashed : []).map((x: string) => String(x).toLowerCase()));
+
       const staticRemaining = STATIC_ARTICLES_META.filter(
-        (sa) => !rawDb.some((da: any) => da.slug === sa.slug || da.id === sa.id)
+        (sa) => {
+          if (permSet.has(sa.id.toLowerCase()) || permSet.has(sa.slug.toLowerCase())) return false;
+          if (trashSet.has(sa.id.toLowerCase()) || trashSet.has(sa.slug.toLowerCase())) return false;
+          return !rawDb.some((da: any) => da.slug === sa.slug || da.id === sa.id);
+        }
       ).map((sa) => ({
         id: sa.id,
         title_bn: sa.title_bn,

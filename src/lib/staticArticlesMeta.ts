@@ -97,51 +97,6 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
-    "id": "16ccf181-b311-4060-b30e-208e1ee58543",
-    "slug": "sijdah-shobder-gohirota-theke-jiboner-somorpon",
-    "title_bn": "সিজদা: শব্দের গভীরতা থেকে জীবনের সমর্পণ",
-    "title_en": "Sujood: From the Depth of the Word to the Surrender of Life",
-    "excerpt_bn": "সিজদা কি কেবল মাটিতে কপাল রাখার একটি শারীরিক ভঙ্গি, নাকি অস্তিত্ব ও কর্মকে আল্লাহর সার্বজনীন সিস্টেমের সঙ্গে সামঞ্জস্যপূর্ণ করার গভীর প্রায়োগিক সমর্পণ? সাজাদা (سَجَدَ) ধাতুর অর্থ, সিজদার প্রকারভেদ, সূরা আর-রাদ (১৩:১৫) এবং সূরা আন-নিসার (৪:১০২-১০৩) যুদ্ধক্ষেত্রে সালাতুল খাওফের প্রেক্ষাপটে সিজদার গভীর তাৎপর্য বিশ্লেষণ।",
-    "excerpt_en": "Beyond formal ritualism: exploring the linguistic root of Sajada, types of Sujood, Surah Ar-Ra'd 13:15, and the command in Surah An-Nisa 4:102-103 during battle. A profound exposition of Sujood as a total alignment with divine law.",
-    "cover_image_url": null,
-    "published": true,
-    "published_at": "2026-09-17T17:40:00.000Z",
-    "created_at": "2026-09-17T17:15:00.000Z",
-    "updated_at": "2026-09-17T17:40:00.000Z",
-    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
-    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
-    "tags": [
-      "কুরআনিক",
-      "সিজদা",
-      "শব্দের গভীরতা",
-      "জীবনের সমর্পণ",
-      "সাজাদা ধাতু",
-      "সূরা নিসা ৪:১০২",
-      "সালাতুল খাওফ",
-      "সূরা আর-রাদ",
-      "সিজদা তিলাওয়াত",
-      "আলম এম."
-    ],
-    "author": {
-      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
-      "name_bn": "আলম এম.",
-      "name_en": "Alam M",
-      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
-      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
-      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
-    },
-    "category": {
-      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
-      "name_bn": "কুরআনিক",
-      "name_en": "Quranic",
-      "slug": "quranic",
-      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
-      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
-      "sort_order": 2,
-      "is_restricted": false
-    }
-  },
-  {
     "id": "90aa858c-b44e-4263-a2cd-cdaaccb248f6",
     "slug": "qibla-kebol-dik-noy-kendrer-sondhan",
     "title_bn": "কিবলা: কেবল দিক নয়, কেন্দ্রের সন্ধান",

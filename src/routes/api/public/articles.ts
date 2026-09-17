@@ -74,6 +74,13 @@ export const Route = createFileRoute("/api/public/articles")({
               console.warn("DB fetch error in /api/public/articles:", dbErr);
             }
 
+            if (dbMatch?.deleted_at) {
+              return Response.json(
+                { error: "Article has been deleted", slug: slugParam },
+                { status: 404, headers: CORS_HEADERS }
+              );
+            }
+
             let resultArticle = staticMatch;
             if (dbMatch && staticMatch) {
               const dbTime = new Date(dbMatch.updated_at || dbMatch.created_at || 0).getTime();
@@ -100,7 +107,7 @@ export const Route = createFileRoute("/api/public/articles")({
           }
 
           // 2. All articles list requested
-          // Fetch Supabase published articles
+          // Fetch Supabase published articles (excluding trashed ones)
           let dbArticles: any[] = [];
           try {
             const { data } = await supabase
@@ -111,6 +118,7 @@ export const Route = createFileRoute("/api/public/articles")({
                   : "id, slug, title_bn, title_en, excerpt_bn, excerpt_en, cover_image_url, published, published_at, created_at, updated_at, author_id, category_id, tags, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)"
               )
               .eq("published", true)
+              .is("deleted_at", null)
               .order("created_at", { ascending: false });
             if (Array.isArray(data)) dbArticles = data;
           } catch (dbErr) {

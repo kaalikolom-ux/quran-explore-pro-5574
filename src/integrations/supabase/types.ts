@@ -31,6 +31,7 @@ export type Database = {
           slug: string
           title_bn: string
           title_en: string | null
+          deleted_at: string | null
           updated_at: string
         }
         Insert: {
@@ -41,6 +42,7 @@ export type Database = {
           cover_image_url?: string | null
           created_at?: string
           created_by?: string | null
+          deleted_at?: string | null
           excerpt_bn?: string | null
           excerpt_en?: string | null
           id?: string
@@ -59,6 +61,7 @@ export type Database = {
           cover_image_url?: string | null
           created_at?: string
           created_by?: string | null
+          deleted_at?: string | null
           excerpt_bn?: string | null
           excerpt_en?: string | null
           id?: string

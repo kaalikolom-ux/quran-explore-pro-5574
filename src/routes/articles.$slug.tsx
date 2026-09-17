@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
   Calendar, 
@@ -23,7 +23,10 @@ import {
   EyeOff,
   AlertTriangle,
   Settings,
-  ExternalLink
+  ExternalLink,
+  Trash2,
+  Loader2,
+  RotateCcw,
 } from "lucide-react";
 import { useState, useMemo, useEffect } from "react";
 import { toast } from "sonner";
@@ -34,6 +37,14 @@ import { useCategoryAccess } from "@/lib/accessControl";
 import { useIsAdmin } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
 import { CommentsSection } from "@/components/CommentsSection";
 import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
 import { formatArticleContent } from "@/lib/contentFormatter";
@@ -43,15 +54,20 @@ import { ArticleInlineEditorModal } from "@/components/ArticleInlineEditorModal"
 import { SocialShareBar } from "@/components/SocialShareBar";
 import { isUuid } from "@/lib/utils";
 import {
+  isArticlePermanentlyDeleted,
+  isArticleTrashed,
+  moveArticleToTrash,
+  restoreArticleFromTrash,
+  permanentlyDeleteArticle,
+} from "@/lib/articleDeletion";
+import {
   getCachedArticleBySlug,
   saveArticleToOfflineCache,
   fetchAndCacheArticle,
   getCachedDynamicArticles,
 } from "@/lib/dualSupportSync";
 
-const SLUG_ALIASES: Record<string, string> = {
-  "sijdah-prothar-gondi-theke-jiboner-bidhane": "sijdah-shobder-gohirota-theke-jiboner-somorpon",
-};
+const SLUG_ALIASES: Record<string, string> = {};
 
 export const Route = createFileRoute("/articles/$slug")({
   head: ({ params }) => {
@@ -100,6 +116,7 @@ export const Route = createFileRoute("/articles/$slug")({
 
 function SingleArticlePage() {
   const { slug } = Route.useParams();
+  const navigate = useNavigate();
   const { lang } = usePrefs();
   const { isLoggedIn, canAccessCategory, isLoading: accessLoading } = useCategoryAccess();
   const { isAdmin } = useIsAdmin();
@@ -107,6 +124,7 @@ function SingleArticlePage() {
   const [copied, setCopied] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
 
   // Keyboard shortcut: Ctrl+E or Alt+E to edit article on page
   useEffect(() => {
@@ -129,22 +147,31 @@ function SingleArticlePage() {
     } catch {}
     const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[slug] || cleanSlug;
 
-    return (
-      STATIC_ARTICLES.find(
-        (a) => a.slug === slug || a.slug === cleanSlug || a.slug === effectiveSlug || a.id === slug || a.id === cleanSlug
-      ) || undefined
+    if (isArticlePermanentlyDeleted(slug) || isArticlePermanentlyDeleted(cleanSlug) || isArticlePermanentlyDeleted(effectiveSlug)) {
+      return undefined;
+    }
+
+    const found = STATIC_ARTICLES.find(
+      (a) => a.slug === slug || a.slug === cleanSlug || a.slug === effectiveSlug || a.id === slug || a.id === cleanSlug
     );
-  }, [slug]);
+    if (!found) return undefined;
+    if (!isAdmin && isArticleTrashed(found)) return undefined;
+    return found;
+  }, [slug, isAdmin]);
 
   const [initialCachedArticle, setInitialCachedArticle] = useState<any>(() => initialStaticArticle);
 
   useEffect(() => {
     if (!initialStaticArticle) {
       getCachedArticleBySlug(slug).then((cached) => {
-        if (cached) setInitialCachedArticle(cached);
+        if (cached && !isArticlePermanentlyDeleted(cached.slug || cached.id)) {
+          if (isAdmin || !isArticleTrashed(cached)) {
+            setInitialCachedArticle(cached);
+          }
+        }
       });
     }
-  }, [slug, initialStaticArticle]);
+  }, [slug, initialStaticArticle, isAdmin]);
 
   // ১. সিঙ্গেল আর্টিকেল বিস্তারিত ফেচ (১০০% নিরাপদ, ডুয়েল ক্যাশ ও নির্ভরযোগ্য কুয়েরি)
   const { data: article, isLoading } = useQuery({
@@ -156,6 +183,10 @@ function SingleArticlePage() {
       try {
         cleanSlug = decodeURIComponent(slug);
       } catch {}
+
+      if (isArticlePermanentlyDeleted(slug) || isArticlePermanentlyDeleted(cleanSlug)) {
+        return null;
+      }
 
       // ১. অফলাইন ডায়নামিক ক্যাশ চেক করা (IndexedDB / LocalStorage)
       const cached = await getCachedArticleBySlug(cleanSlug || slug);
@@ -230,8 +261,16 @@ function SingleArticlePage() {
         }
       }
 
-      // অফলাইনে ভবিষ্যতে যাতে ইন্টারনেট ছাড়াই খোলা যায় সেজন্য ক্যাশে সংরক্ষণ
-      saveArticleToOfflineCache(art).catch(() => {});
+      // ট্র্যাশ বা ডিলিট ফ্ল্যাগ নিশ্চিত করা
+      const hasDeleted = candidates.some((c) => c.deleted_at) || isArticleTrashed(art) || isArticleTrashed(staticMatch);
+      if (hasDeleted) {
+        art.deleted_at = art.deleted_at || candidates.find((c) => c.deleted_at)?.deleted_at || new Date().toISOString();
+      }
+
+      // অফলাইনে ভবিষ্যতে যাতে ইন্টারনেট ছাড়াই খোলা যায় সেজন্য ক্যাশে সংরক্ষণ (যদি ট্র্যাশ বা পার্মানেন্ট ডিলিট না হয়)
+      if (!hasDeleted && !isArticlePermanentlyDeleted(art.slug || art.id)) {
+        saveArticleToOfflineCache(art).catch(() => {});
+      }
 
       // লেখক ফেচ (যদি author_id থাকে ও তা বৈধ UUID হয় এবং art.author অবজেক্ট না থাকে)
       let author = art.author || null;
@@ -433,6 +472,60 @@ function SingleArticlePage() {
     },
     onError: (err: any) => {
       toast.error(err?.message || "স্ট্যাটাস পরিবর্তন ব্যর্থ হয়েছে");
+    },
+  });
+
+  // আর্টিকেল ট্র্যাশে পাঠানো
+  const trashMutation = useMutation({
+    mutationFn: async () => {
+      if (!article) return;
+      await moveArticleToTrash(article);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["articles"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+      queryClient.invalidateQueries({ queryKey: ["article-single-detail", slug] });
+      toast.success("আর্টিকেলটি সফলভাবে ট্র্যাশ বক্সে পাঠানো হয়েছে");
+      setIsDeleteDialogOpen(false);
+      navigate({ to: "/articles" });
+    },
+    onError: (err: any) => {
+      toast.error(err?.message || "আর্টিকেল ট্র্যাশে পাঠানো ব্যর্থ হয়েছে");
+    },
+  });
+
+  // ট্র্যাশ থেকে আর্টিকেল পুনরুদ্ধার
+  const restoreMutation = useMutation({
+    mutationFn: async () => {
+      if (!article) return;
+      await restoreArticleFromTrash(article);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["articles"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+      queryClient.invalidateQueries({ queryKey: ["article-single-detail", slug] });
+      toast.success("আর্টিকেলটি সফলভাবে পুনরুদ্ধার (Restore) করা হয়েছে");
+    },
+    onError: (err: any) => {
+      toast.error(err?.message || "আর্টিকেল পুনরুদ্ধার ব্যর্থ হয়েছে");
+    },
+  });
+
+  // চিরতরে মুছে ফেলা
+  const permanentDeleteMutation = useMutation({
+    mutationFn: async () => {
+      if (!article) return;
+      await permanentlyDeleteArticle(article);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["articles"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+      queryClient.invalidateQueries({ queryKey: ["article-single-detail", slug] });
+      toast.success("আর্টিকেলটি চিরতরে মুছে ফেলা হয়েছে");
+      navigate({ to: "/articles" });
+    },
+    onError: (err: any) => {
+      toast.error(err?.message || "আর্টিকেল মুছে ফেলা ব্যর্থ হয়েছে");
     },
   });
 
@@ -648,6 +741,29 @@ function SingleArticlePage() {
     );
   }
 
+  // মুছে ফেলা / ট্র্যাশ পোস্ট চেক: সাধারণ ভিজিটরদের জন্য সম্পূর্ণ হিডেন
+  const isDeleted = isArticlePermanentlyDeleted(slug) || isArticleTrashed(article);
+  if (isDeleted && !isAdmin) {
+    return (
+      <div className="mx-auto max-w-md px-4 py-24 text-center space-y-4">
+        <div className="mx-auto size-14 rounded-full bg-destructive/10 border border-destructive/30 flex items-center justify-center text-destructive">
+          <Trash2 className="size-6" />
+        </div>
+        <h2 className="text-lg font-bold text-foreground font-serif">আর্টিকেলটি মুছে ফেলা হয়েছে</h2>
+        <p className="text-xs text-muted-foreground leading-relaxed">
+          এই আর্টিকেলটি আর উপলব্ধ নেই অথবা প্রশাসক কর্তৃক অপসারণ করা হয়েছে।
+        </p>
+        <div className="pt-2 flex justify-center gap-3">
+          <Button asChild variant="outline" size="sm">
+            <Link to="/articles">
+              <ArrowLeft className="size-3.5 mr-1.5" /> সকল প্রকাশিত আর্টিকেল
+            </Link>
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   // ড্রাফট / খসড়া পোস্ট চেক: সাধারণ ভিজিটরদের জন্য সম্পূর্ণ হিডেন
   if (article.published === false && !isAdmin) {
     return (
@@ -797,6 +913,20 @@ function SingleArticlePage() {
                 </kbd>
               </Button>
 
+              {/* Delete / Move to Trash Button */}
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled={trashMutation.isPending}
+                onClick={() => setIsDeleteDialogOpen(true)}
+                className="h-8 text-xs font-semibold text-destructive hover:bg-destructive/15 hover:border-destructive/50 border-destructive/30 gap-1.5 cursor-pointer hover:scale-105 active:scale-95 transition-all shadow-xs"
+                title="আর্টিকেলটি মুছে ট্র্যাশ বক্সে পাঠান"
+              >
+                <Trash2 className="size-3.5" />
+                <span>মুছে ফেলুন</span>
+              </Button>
+
               {/* Direct Admin Link */}
               <Button
                 asChild
@@ -815,8 +945,46 @@ function SingleArticlePage() {
         </div>
       )}
 
+      {/* ট্র্যাশ সতর্কবার্তা ব্যানার (যদি অ্যাডমিন ট্র্যাশ পোস্ট প্রিভিউ করেন) */}
+      {isAdmin && isDeleted && (
+        <div className="mb-6 rounded-xl border border-destructive/40 bg-destructive/10 p-3.5 sm:p-4 text-destructive flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
+          <div className="flex items-center gap-2 text-xs font-medium">
+            <Trash2 className="size-4 shrink-0 text-destructive" />
+            <span>
+              <strong>ট্র্যাশ প্রিভিউ মোড (In Trash):</strong> এই আর্টিকেলটি বর্তমানে মুছে ফেলা / ট্র্যাশ বক্সে রয়েছে। সাধারণ পাঠকদের কাছে এটি সম্পূর্ণ অদৃশ্য।
+            </span>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={restoreMutation.isPending}
+              onClick={() => restoreMutation.mutate()}
+              className="h-7 text-xs bg-card hover:bg-emerald-500/10 hover:text-emerald-600 border-border cursor-pointer gap-1"
+            >
+              {restoreMutation.isPending ? <Loader2 className="size-3 animate-spin" /> : <RotateCcw className="size-3" />}
+              পুনরুদ্ধার করুন
+            </Button>
+            <Button
+              size="sm"
+              variant="destructive"
+              disabled={permanentDeleteMutation.isPending}
+              onClick={() => {
+                if (window.confirm("আপনি কি নিশ্চিত যে এই আর্টিকেলটি চিরতরে মুছে ফেলতে চান? এটি আর কোনোভাবেই ফিরিয়ে আনা যাবে না।")) {
+                  permanentDeleteMutation.mutate();
+                }
+              }}
+              className="h-7 text-xs cursor-pointer gap-1"
+            >
+              {permanentDeleteMutation.isPending ? <Loader2 className="size-3 animate-spin" /> : <Trash2 className="size-3" />}
+              চিরতরে মুছুন
+            </Button>
+          </div>
+        </div>
+      )}
+
       {/* খসড়া সতর্কবার্তা ব্যানার (যদি অ্যাডমিন খসড়া পোস্ট প্রিভিউ করেন) */}
-      {isAdmin && article.published === false && (
+      {isAdmin && !isDeleted && article.published === false && (
         <div className="mb-6 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5 sm:p-4 text-amber-800 dark:text-amber-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs font-medium">
             <AlertTriangle className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
@@ -1112,6 +1280,48 @@ function SingleArticlePage() {
           open={isEditModalOpen}
           onOpenChange={setIsEditModalOpen}
         />
+      )}
+
+      {/* মুছে ফেলার নিশ্চিতকরণ ডায়ালগ */}
+      {isAdmin && article && (
+        <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2 text-destructive">
+                <Trash2 className="size-5" />
+                <span>আর্টিকেল মুছে ফেলা নিশ্চিত করুন</span>
+              </DialogTitle>
+              <DialogDescription className="pt-2 text-sm leading-relaxed text-foreground/80">
+                আপনি কি নিশ্চিত যে এই আর্টিকেলটি মুছে ফেলতে চান?
+                <br />
+                <strong className="text-foreground mt-1 inline-block">"{article.title_bn}"</strong>
+                <br />
+                <span className="text-xs text-muted-foreground mt-2 block">
+                  এটি ট্র্যাশ বক্সে স্থানান্তরিত হবে এবং সাধারণ পাঠকদের জন্য সম্পূর্ণ অদৃশ্য হয়ে যাবে। অ্যাডমিন প্যানেল থেকে যেকোনো সময় এটি পুনরুদ্ধার বা চিরতরে মুছে ফেলা যাবে।
+                </span>
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter className="flex flex-row justify-end gap-2 pt-4">
+              <Button variant="outline" size="sm" onClick={() => setIsDeleteDialogOpen(false)} className="cursor-pointer">
+                বাতিল করুন
+              </Button>
+              <Button
+                variant="destructive"
+                size="sm"
+                disabled={trashMutation.isPending}
+                onClick={() => trashMutation.mutate()}
+                className="gap-1.5 cursor-pointer"
+              >
+                {trashMutation.isPending ? (
+                  <Loader2 className="size-3.5 animate-spin" />
+                ) : (
+                  <Trash2 className="size-3.5" />
+                )}
+                <span>হ্যাঁ, ট্র্যাশে পাঠান</span>
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       )}
     </article>
   );
