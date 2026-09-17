@@ -97,6 +97,52 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "0045f0f0-1992-4c91-9d25-f1e84c98e891",
+    "slug": "nobuwat-o-risalater-somapti",
+    "title_bn": "নবুওয়াত ও রিসালাতের সমাপ্তি: কুরআনের ভাষাগত কাঠামো ও টার্মিনোলজির আলোকে একটি সিস্টেমিক বিশ্লেষণ",
+    "title_en": "The Cessation of Prophethood and Messengership: A Systemic Linguistic Analysis",
+    "excerpt_bn": "কুরআনের অভ্যন্তরীণ লজিক, রুট সেমান্টিক্স ও ৪:৮২ ফিল্টারের আলোকে 'নবী' ও 'রাসূল' পরিভাষার সূক্ষ্ম সম্পর্ক, সূরা আল-আহযাব (৩৩:৪০)-এর 'খাতামুন নাবিয়্যীন' টার্মিনেশন সিগন্যাল, ৫:৩-এর সিস্টেম কমপ্লিশন ও ২৮:৫৯-এর ঐতিহাসিক নিয়মের এক বস্তুনিষ্ঠ ভাষাতাত্ত্বিক ও সিস্টেমিক বিশ্লেষণ।",
+    "excerpt_en": "A rigorous systemic and linguistic Quranic analysis examining the ontological relationship between Nabi and Rasul, the definitive termination signal of 'Khatam an-Nabiyyin' (33:40), system completion in 5:3, and the contextual syntax of 28:59.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-17T03:10:00.000Z",
+    "created_at": "2026-09-17T03:10:00.000Z",
+    "updated_at": "2026-09-17T03:10:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "tags": [
+      "কুরআনিক",
+      "নবুওয়াত ও রিসালাত",
+      "খাতামুন নাবিয়্যীন",
+      "৩৩:৪০",
+      "৫:৩",
+      "২৮:৫৯",
+      "২২:৫২",
+      "টার্মিনোলজি",
+      "সিস্টেমিক বিশ্লেষণ",
+      "কুরআনের লজিক",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    }
+  },
+{
     "id": "c0482015-0975-4e75-e5a1-048215097517",
     "slug": "quraner-binyas-ayater-bhasha-shobder-somporko-o-drisshoman-samonjosso",
     "title_bn": "কুরআনের বিন্যাস: আয়াতের ভাষা, শব্দের সম্পর্ক ও দৃশ্যমান সামঞ্জস্যের একটি কুরআনকেন্দ্রিক গবেষণা",
