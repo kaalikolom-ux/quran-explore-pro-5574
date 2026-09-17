@@ -103,7 +103,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "title_en": "Qiblah: Not Merely a Direction, but the Quest for the Center",
     "excerpt_bn": "কিবলা কি কেবল একটি ভৌগোলিক দিক, নাকি চেতনার এক অভিন্ন কেন্দ্র? ইব্রাহিম (আ.), কাবার ভিত্তি, 'মিল্লাতে ইব্রাহিম', 'রুখ' (وجه) বা অভ্যন্তরীণ অভিমুখ, 'হানিফ', 'উম্মাহ' এবং কিবলা পরিবর্তনের গভীর তাত্ত্বিক, ভাষাতাত্ত্বিক ও প্রায়োগিক বিশ্লেষণ।",
     "excerpt_en": "Is Qiblah merely a geographic orientation or a unified center of consciousness? An in-depth Quranic exposition exploring Ibrahim, the foundations of the Ka'bah, Millat Ibrahim, the concept of 'Rukh' (Wajh/Orientation), Hanif, and the spiritual test of Qiblah.",
-    "cover_image_url": "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1200&q=80",
+    "cover_image_url": null,
     "published": true,
     "published_at": "2026-09-17T16:45:00.000Z",
     "created_at": "2026-09-17T16:45:00.000Z",
