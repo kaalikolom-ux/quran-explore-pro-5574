@@ -97,6 +97,55 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "e8b533de-7a2f-4080-a72a-6528aa28ba4c",
+    "slug": "ibadater-boigganik-punormullayon",
+    "title_bn": "ইবাদতের বৈজ্ঞানিক পুনঃমূল্যায়ন: আরবী শব্দমূল, সিস্টেমিক এলাইনমেন্ট ও মনস্তাত্ত্বিক মুক্তি",
+    "title_en": "Scientific Re-evaluation of Ibadah: Root Semantics, Systemic Alignment, and Psychological Autonomy",
+    "excerpt_bn": "আল্লাহ কি মানুষের উপাসনার মুখাপেক্ষী? প্রচলিত অনুবাদের সংকীর্ণতা ভেঙে আরবী মূলধাতু (ع-ب-د), কসমিক ওওএস ফ্রেমওয়ার্ক এবং নিউরো-বায়োলজিক্যাল দৃষ্টিকোণ থেকে 'ইবাদত', 'মালাইকা', 'জ্বীন', 'ইবলিস' ও 'শয়তান'-এর বৈজ্ঞানিক পুনঃমূল্যায়ন এবং সূরা ৫১:৫৬, ৩৯:২ ও ৯৮:৫-এর ৪:৮২ ফিল্টারভিত্তিক বিশ্লেষণ।",
+    "excerpt_en": "Is God dependent on human worship? Deconstructing traditional theological limitations through root semantics (A-B-D), the Cosmic OS framework, and neuro-biological alignments—offering a scientific re-evaluation of Ibadah, Malaikah, Jinn, Iblis, and Shaytan across Surahs 51:56, 39:2, and 98:5.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-17T03:15:00.000Z",
+    "created_at": "2026-09-17T03:15:00.000Z",
+    "updated_at": "2026-09-17T03:15:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+    "tags": [
+      "কুরআন ও বিজ্ঞান",
+      "ইবাদতের বৈজ্ঞানিক অর্থ",
+      "সিস্টেমিক এলাইনমেন্ট",
+      "কসমিক ওওএস",
+      "মালাইকা",
+      "জ্বীন",
+      "ইবলিস",
+      "শয়তান",
+      "৫১:৫৬",
+      "৩৯:২",
+      "৯৮:৫",
+      "৪:৮২ ফিল্টার",
+      "মনস্তাত্ত্বিক মুক্তি",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+      "name_bn": "কুরআন ও বিজ্ঞান",
+      "name_en": "Qur'an and Science",
+      "slug": "quran-and-science",
+      "description_bn": "পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।",
+      "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
+      "sort_order": 3,
+      "is_restricted": false
+    }
+  },
+{
     "id": "0045f0f0-1992-4c91-9d25-f1e84c98e891",
     "slug": "nobuwat-o-risalater-somapti",
     "title_bn": "নবুওয়াত ও রিসালাতের সমাপ্তি: কুরআনের ভাষাগত কাঠামো ও টার্মিনোলজির আলোকে একটি সিস্টেমিক বিশ্লেষণ",
