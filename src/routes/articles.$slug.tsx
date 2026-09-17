@@ -49,15 +49,20 @@ import {
   getCachedDynamicArticles,
 } from "@/lib/dualSupportSync";
 
+const SLUG_ALIASES: Record<string, string> = {
+  "sijdah-prothar-gondi-theke-jiboner-bidhane": "sijdah-shobder-gohirota-theke-jiboner-somorpon",
+};
+
 export const Route = createFileRoute("/articles/$slug")({
   head: ({ params }) => {
     let cleanSlug = params.slug;
     try {
       cleanSlug = decodeURIComponent(params.slug);
     } catch {}
+    const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[params.slug] || cleanSlug;
 
     const meta = STATIC_ARTICLES_META.find(
-      (a) => a.slug === params.slug || a.slug === cleanSlug || a.id === params.slug || a.id === cleanSlug
+      (a) => a.slug === params.slug || a.slug === cleanSlug || a.slug === effectiveSlug || a.id === params.slug || a.id === cleanSlug
     );
 
     const pageTitle = meta?.title_bn
@@ -122,10 +127,11 @@ function SingleArticlePage() {
     try {
       cleanSlug = decodeURIComponent(slug);
     } catch {}
+    const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[slug] || cleanSlug;
 
     return (
       STATIC_ARTICLES.find(
-        (a) => a.slug === slug || a.slug === cleanSlug || a.id === slug || a.id === cleanSlug
+        (a) => a.slug === slug || a.slug === cleanSlug || a.slug === effectiveSlug || a.id === slug || a.id === cleanSlug
       ) || undefined
     );
   }, [slug]);
