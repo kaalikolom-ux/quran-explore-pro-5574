@@ -97,6 +97,51 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "5a01108e-7f92-479f-99e7-86e16e167c6b",
+    "slug": "sijdah-vs-ruku-oos-memory-dual-rules-mechanism",
+    "title_bn": "সিজদা বনাম রুকু: ওওএস (OOS) মেমরির দুই রুলস মেকানিজম",
+    "title_en": "Sujud vs Ruku: The Dual Rules Mechanism of OOS Memory and Cognitive Processing",
+    "excerpt_bn": "মাস্টার কার্নেল প্রম্পটের গ্লোবাল ডিকশনারি অনুযায়ী মানব চেতনার প্রসেসরে সিজদা (Zero-Resistance Grounding) ও রুকু (Network Coordination)-এর ইন্টারলকড চেইন রিঅ্যাকশন এবং 'যিনি প্রকৃত সিজদাকারী তিনিই গ্রিডের আসল রুকুকারী'—এর সিস্টেমিক ও গাণিতিক জাস্টিস প্রুফ।",
+    "excerpt_en": "Decoding the neuro-cognitive processor through the Cosmic OS framework: analyzing Sujud as individual zero-resistance grounding and Ruku as collective network coordination, demonstrating why true personal surrender is the mathematical prerequisite for systemic social justice.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-17T03:52:00.000Z",
+    "created_at": "2026-09-17T03:52:00.000Z",
+    "updated_at": "2026-09-17T03:52:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+    "tags": [
+      "কুরআন ও বিজ্ঞান",
+      "সিজদা",
+      "রুকু",
+      "ওওএস মেমরি",
+      "কসমিক ওওএস",
+      "সিস্টেম ডায়নামিকস",
+      "কগনিটিভ প্রসেসর",
+      "নেটওয়ার্ক কোঅর্ডিনেশন",
+      "৪:৮২ ফিল্টার",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+      "name_bn": "কুরআন ও বিজ্ঞান",
+      "name_en": "Qur'an and Science",
+      "slug": "quran-and-science",
+      "description_bn": "পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।",
+      "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
+      "sort_order": 3,
+      "is_restricted": false
+    }
+  },
+{
     "id": "fca8895e-5bb0-4b1e-8554-a9dc8934ff34",
     "slug": "zakat-distribution-loop-macro-economics-30-39",
     "title_bn": "যাকাত: সামাজিক 'ডিস্ট্রিবিউশন লুপ' ও সুদের 'শোষণমূলক লুপ'-এর ম্যাক্রো-অর্থনৈতিক ও সিস্টেম ডায়নামিকস বিশ্লেষণ (৩০:৩৯)",
