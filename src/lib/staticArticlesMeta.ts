@@ -97,6 +97,53 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "fca8895e-5bb0-4b1e-8554-a9dc8934ff34",
+    "slug": "zakat-distribution-loop-macro-economics-30-39",
+    "title_bn": "যাকাত: সামাজিক 'ডিস্ট্রিবিউশন লুপ' ও সুদের 'শোষণমূলক লুপ'-এর ম্যাক্রো-অর্থনৈতিক ও সিস্টেম ডায়নামিকস বিশ্লেষণ (৩০:৩৯)",
+    "title_en": "Zakat as a Social Distribution Loop vs Riba: A Systems Dynamics Analysis of Surah 30:39",
+    "excerpt_bn": "সুরা আর-রূমের ৩৯ নম্বর আয়াতের আলোকে যাকাতকে একটি সামাজিক 'ডিস্ট্রিবিউশন লুপ' এবং সুদকে একটি 'শোষণমূলক লুপ' হিসেবে উপস্থাপন। প্রচলিত অনুবাদ বনাম ম্যাক্রো-অর্থনৈতিক ও সিস্টেম ডায়নামিকস বিশ্লেষণ—মানি ভেলোসিটি, মাল্টিপ্লায়ার ইফেক্ট ও অর্থনৈতিক এন্ট্রপি নিরসন।",
+    "excerpt_en": "Deconstructing Surah Ar-Rum 30:39 through the lens of modern macro-economics and system dynamics: juxtaposing Riba as an exploitative stagnation loop with Zakat as an organic positive distribution loop driving the velocity of money and the multiplier effect.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-17T03:38:00.000Z",
+    "created_at": "2026-09-17T03:38:00.000Z",
+    "updated_at": "2026-09-17T03:38:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+    "tags": [
+      "কুরআন ও বিজ্ঞান",
+      "যাকাত",
+      "সুদ বনাম যাকাত",
+      "ডিস্ট্রিবিউশন লুপ",
+      "ম্যাক্রো-অর্থনীতি",
+      "সিস্টেম ডায়নামিকস",
+      "সূরা আর-রূম",
+      "৩০:৩৯",
+      "মাল্টিপ্লায়ার ইফেক্ট",
+      "মানি ভেলোসিটি",
+      "অর্থনৈতিক এন্ট্রপি",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+      "name_bn": "কুরআন ও বিজ্ঞান",
+      "name_en": "Qur'an and Science",
+      "slug": "quran-and-science",
+      "description_bn": "পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।",
+      "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
+      "sort_order": 3,
+      "is_restricted": false
+    }
+  },
+{
     "id": "f380e763-dca8-46b8-8777-4c086a6bd1e2",
     "slug": "quraner-114-surar-namer-procholito-o-boigganik-ortho",
     "title_bn": "কুরআনের ১১৪টি সূরার নামের প্রচলিত ও বিজ্ঞানভিত্তিক অর্থ: কসমিক ওওএস মাস্টার ডিকোডেক্স",
