@@ -22,6 +22,7 @@ import { useDualSupportSync } from "../lib/dualSupportSync";
 import { registerOfflineWorker } from "../lib/pwa";
 import { runOneTimeStoragePurge } from "../lib/offline";
 import { DEFAULT_FB_APP_ID } from "../lib/site";
+import { VisitorTrackerMount } from "../lib/visitorTracker";
 
 function NotFoundComponent() {
   return (
@@ -234,6 +235,7 @@ function RootComponent() {
       <PrefsProvider>
         <AuthSync />
         <OfflineBoot />
+        <VisitorTrackerMount />
         <div className="flex min-h-screen flex-col bg-background w-full min-w-0">
           {!isAdminRoute && <SiteHeader />}
           <main className="flex-1 pb-16 lg:pb-0">

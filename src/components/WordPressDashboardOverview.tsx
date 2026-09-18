@@ -30,6 +30,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
 import { bnToEnSlug } from "@/lib/slugHelper";
+import { formatDurationBn, formatNumberBn, getAnalyticsEndpoint } from "@/lib/visitorTracker";
 
 interface WordPressDashboardOverviewProps {
   setActiveTab: (tab: string) => void;
@@ -39,6 +40,7 @@ interface WordPressDashboardOverviewProps {
     quickDraft: boolean;
     recentActivity: boolean;
     siteHealth: boolean;
+    visitorAnalytics?: boolean;
   };
 }
 
@@ -50,10 +52,23 @@ export function WordPressDashboardOverview({
     quickDraft: true,
     recentActivity: true,
     siteHealth: true,
+    visitorAnalytics: true,
   },
 }: WordPressDashboardOverviewProps) {
   const { user } = useSession();
   const queryClient = useQueryClient();
+
+  // Visitor Analytics Query for Dashboard Widget
+  const visitorAnalyticsQuery = useQuery({
+    queryKey: ["wp-admin-visitor-summary-widget"],
+    queryFn: async () => {
+      const endpoint = getAnalyticsEndpoint();
+      const res = await fetch(`${endpoint}?timeframe=today`);
+      if (!res.ok) return null;
+      return res.json();
+    },
+    refetchInterval: 30000,
+  });
 
   // Quick Draft State
   const [draftTitle, setDraftTitle] = useState("");
@@ -297,6 +312,67 @@ export function WordPressDashboardOverview({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* বাম কলাম */}
         <div className="space-y-6">
+          {/* WIDGET: LIVE VISITORS & BROWSING TIME */}
+          {visibleWidgets.visitorAnalytics && (
+            <div className="rounded border border-[#c3c4c7] dark:border-[#3c434a] bg-white dark:bg-[#1e1e1e] shadow-xs overflow-hidden">
+              <div className="bg-[#f6f7f7] dark:bg-[#2c3338] px-4 py-2.5 border-b border-[#c3c4c7] dark:border-[#3c434a] flex items-center justify-between">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
+                  <Activity className="size-3.5 text-[#2271b1]" />
+                  <span>লাইভ ভিজিটর ও ব্রাউজিং সময় (Live Traffic)</span>
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("visitor-analytics")}
+                  className="text-[11px] text-[#2271b1] hover:underline font-semibold cursor-pointer"
+                >
+                  পূর্ণাঙ্গ চার্ট ও আইপি দেখুন →
+                </button>
+              </div>
+              <div className="p-4">
+                <div className="grid grid-cols-3 gap-3 text-xs mb-3.5">
+                  <div className="p-2.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-center">
+                    <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 uppercase flex items-center justify-center gap-1">
+                      <span className="size-1.5 rounded-full bg-emerald-500 animate-ping inline-block" />
+                      অনলাইন
+                    </span>
+                    <div className="text-lg font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">
+                      {formatNumberBn(visitorAnalyticsQuery.data?.summary?.liveNow || 0)} জন
+                    </div>
+                  </div>
+
+                  <div className="p-2.5 rounded bg-blue-500/10 border border-blue-500/20 text-center">
+                    <span className="text-[10px] font-semibold text-blue-700 dark:text-blue-400 uppercase">
+                      ইউনিক আইপি
+                    </span>
+                    <div className="text-lg font-bold text-blue-700 dark:text-blue-300 mt-0.5">
+                      {formatNumberBn(visitorAnalyticsQuery.data?.summary?.uniqueIps || 0)}
+                    </div>
+                  </div>
+
+                  <div className="p-2.5 rounded bg-amber-500/10 border border-amber-500/20 text-center">
+                    <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-400 uppercase">
+                      গড় সময়
+                    </span>
+                    <div className="text-xs sm:text-sm font-bold text-amber-700 dark:text-amber-300 mt-1 truncate">
+                      {formatDurationBn(visitorAnalyticsQuery.data?.summary?.avgDurationSeconds || 0)}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-2 border-t border-[#f0f0f1] dark:border-[#2c3338] text-[11px] text-[#646970] dark:text-[#a7aaad]">
+                  <span>মোট পেজভিউ: <strong>{formatNumberBn(visitorAnalyticsQuery.data?.summary?.totalPageViews || 0)}</strong></span>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("visitor-analytics")}
+                    className="text-[#2271b1] hover:underline font-medium cursor-pointer"
+                  >
+                    সকল ভিজিটরের আইপি ও তালিকা →
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* WIDGET: AT A GLANCE (এক নজরে) */}
           {visibleWidgets.atAGlance && (
             <div className="rounded border border-[#c3c4c7] dark:border-[#3c434a] bg-white dark:bg-[#1e1e1e] shadow-xs overflow-hidden">

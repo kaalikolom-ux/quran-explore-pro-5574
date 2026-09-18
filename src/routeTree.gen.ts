@@ -30,6 +30,7 @@ import { Route as AuthorsIdRouteImport } from './routes/authors.$id'
 import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as SurahIdRouteImport } from './routes/surah.$id'
 import { Route as ApiAdminCacheRouteImport } from './routes/api/admin/cache'
+import { Route as ApiPublicAnalyticsRouteImport } from './routes/api/public/analytics'
 import { Route as ApiPublicArticlesRouteImport } from './routes/api/public/articles'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicSettingsRouteImport } from './routes/api/public/settings'
@@ -141,6 +142,11 @@ const ApiAdminCacheRoute = ApiAdminCacheRouteImport.update({
   path: '/api/admin/cache',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAnalyticsRoute = ApiPublicAnalyticsRouteImport.update({
+  id: '/api/public/analytics',
+  path: '/api/public/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicArticlesRoute = ApiPublicArticlesRouteImport.update({
   id: '/api/public/articles',
   path: '/api/public/articles',
@@ -190,6 +196,7 @@ export interface FileRoutesByFullPath {
   '/articles/': typeof ArticlesIndexRoute
   '/authors/': typeof AuthorsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
+  '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/articles': typeof ApiPublicArticlesRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
@@ -218,6 +225,7 @@ export interface FileRoutesByTo {
   '/articles': typeof ArticlesIndexRoute
   '/authors': typeof AuthorsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
+  '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/articles': typeof ApiPublicArticlesRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
@@ -247,6 +255,7 @@ export interface FileRoutesById {
   '/articles/': typeof ArticlesIndexRoute
   '/authors/': typeof AuthorsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
+  '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/articles': typeof ApiPublicArticlesRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
@@ -277,6 +286,7 @@ export interface FileRouteTypes {
     | '/articles/'
     | '/authors/'
     | '/api/admin/cache'
+    | '/api/public/analytics'
     | '/api/public/articles'
     | '/api/public/contact'
     | '/api/public/settings'
@@ -305,6 +315,7 @@ export interface FileRouteTypes {
     | '/articles'
     | '/authors'
     | '/api/admin/cache'
+    | '/api/public/analytics'
     | '/api/public/articles'
     | '/api/public/contact'
     | '/api/public/settings'
@@ -333,6 +344,7 @@ export interface FileRouteTypes {
     | '/articles/'
     | '/authors/'
     | '/api/admin/cache'
+    | '/api/public/analytics'
     | '/api/public/articles'
     | '/api/public/contact'
     | '/api/public/settings'
@@ -362,6 +374,7 @@ export interface RootRouteChildren {
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   AuthorsIndexRoute: typeof AuthorsIndexRoute
   ApiAdminCacheRoute: typeof ApiAdminCacheRoute
+  ApiPublicAnalyticsRoute: typeof ApiPublicAnalyticsRoute
   ApiPublicArticlesRoute: typeof ApiPublicArticlesRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicSettingsRoute: typeof ApiPublicSettingsRoute
@@ -518,6 +531,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminCacheRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/analytics': {
+      id: '/api/public/analytics'
+      path: '/api/public/analytics'
+      fullPath: '/api/public/analytics'
+      preLoaderRoute: typeof ApiPublicAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/articles': {
       id: '/api/public/articles'
       path: '/api/public/articles'
@@ -578,6 +598,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesIndexRoute: ArticlesIndexRoute,
   AuthorsIndexRoute: AuthorsIndexRoute,
   ApiAdminCacheRoute: ApiAdminCacheRoute,
+  ApiPublicAnalyticsRoute: ApiPublicAnalyticsRoute,
   ApiPublicArticlesRoute: ApiPublicArticlesRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicSettingsRoute: ApiPublicSettingsRoute,

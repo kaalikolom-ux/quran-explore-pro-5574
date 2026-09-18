@@ -67,6 +67,7 @@ import {
   ChevronLeft,
   Home,
   Layers,
+  Activity,
 } from "lucide-react";
 import { FormattedTranslation } from "@/components/FormattedTranslation";
 import { toast } from "sonner";
@@ -119,6 +120,7 @@ import { QuranExportAdmin } from "@/components/QuranExportAdmin";
 import { SurahAudioAdmin } from "@/components/SurahAudioAdmin";
 import { WordPressDashboardOverview } from "@/components/WordPressDashboardOverview";
 import { WordPressSettingsAdmin } from "@/components/WordPressSettingsAdmin";
+import { VisitorAnalyticsAdmin } from "@/components/VisitorAnalyticsAdmin";
 import { saveSurahOffline } from "@/lib/offline";
 
 export const Route = createFileRoute("/admin")({
@@ -654,6 +656,7 @@ function AdminPage() {
       quickDraft: true,
       recentActivity: true,
       siteHealth: true,
+      visitorAnalytics: true,
     };
   });
 
@@ -697,6 +700,22 @@ function AdminPage() {
     refetchInterval: 30000,
   });
 
+  // Live visitors count for Navigation Menu badge
+  const { data: liveVisitorsCount = 0 } = useQuery({
+    queryKey: ["admin-live-visitors-count"],
+    queryFn: async () => {
+      try {
+        const res = await fetch("/api/public/analytics?timeframe=today");
+        if (!res.ok) return 0;
+        const data = await res.json();
+        return data?.summary?.liveNow || 0;
+      } catch {
+        return 0;
+      }
+    },
+    refetchInterval: 20000,
+  });
+
   // Authentic WordPress Hierarchical Navigation Structure
   const wpNavMenu = [
     {
@@ -707,6 +726,17 @@ function AdminPage() {
       subItems: [
         { tab: "dashboard", label: "হোম (Home)" },
         { tab: "offline", label: "আপডেট (Updates)" },
+      ],
+    },
+    {
+      id: "analytics",
+      title: "ভিজিটর অ্যানালিটিক্স",
+      icon: Activity,
+      defaultTab: "visitor-analytics",
+      badge: liveVisitorsCount > 0 ? liveVisitorsCount : undefined,
+      subItems: [
+        { tab: "visitor-analytics", label: "লাইভ ভিজিটর ও আইপি" },
+        { tab: "visitor-analytics", label: "ব্রাউজিং সময় ও গ্রাফ" },
       ],
     },
     {
@@ -810,6 +840,7 @@ function AdminPage() {
 
   const tabTitleMap: Record<string, string> = {
     dashboard: "এডমিন ড্যাশবোর্ড ওভারভিউ",
+    "visitor-analytics": "ভিজিটর ট্র্যাকিং ও অ্যানালিটিক্স (Visitor Analytics)",
     articles: "সকল পোস্ট ও প্রবন্ধ (Posts)",
     import: "টুলস: পোস্ট ইমপোর্ট (Import Content)",
     translations: "কুরআন আয়াত ও অনুবাদ পরিচালনা",
@@ -1483,6 +1514,15 @@ function AdminPage() {
                   />
                   <span>সাইট হেলথ ও সার্ভার স্ট্যাটাস</span>
                 </label>
+                <label className="flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={visibleWidgets.visitorAnalytics}
+                    onChange={() => toggleWidget("visitorAnalytics")}
+                    className="rounded border-[#8c8f94] text-[#2271b1] focus:ring-[#2271b1]"
+                  />
+                  <span>লাইভ ভিজিটর ও ব্রাউজিং সময়</span>
+                </label>
               </div>
             </div>
           )}
@@ -1527,6 +1567,11 @@ function AdminPage() {
                   setActiveTab={setActiveTab}
                   visibleWidgets={visibleWidgets}
                 />
+              </TabsContent>
+
+              {/* 1.1 VISITOR ANALYTICS */}
+              <TabsContent value="visitor-analytics" className="mt-0 focus-visible:outline-none">
+                <VisitorAnalyticsAdmin />
               </TabsContent>
 
               {/* 2. ALL ARTICLES */}
