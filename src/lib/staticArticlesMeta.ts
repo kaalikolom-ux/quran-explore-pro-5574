@@ -97,6 +97,51 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "d2b519e8-46c7-43a0-8e1f-7b91c3d05e21",
+    "slug": "sofore-ki-sotti-salat-ordhek-hoye-jay-an-nisa-4-101-103",
+    "title_bn": "সফরে কি সত্যিই সালাত অর্ধেক হয়ে যায়? সূরা আন-নিসা ৪:১০১–১০৩-এর একটি কুরআনকেন্দ্রিক পাঠ",
+    "title_en": "Does Salat Really Get Halved During Travel? A Quran-Centric Reading of Surah An-Nisa 4:101-103",
+    "excerpt_bn": "কুরআনে কি সালাতের 'রাকাত' নামে কোনো একক নির্ধারণ করা হয়েছে যার অর্ধেক করা সম্ভব? সূরা আন-নিসার ৪:৯৫–১০৫-এর সামগ্রিক প্রেক্ষাপটে قصر (কসর), صلاة (সালাত), سجد (সাজদা), ذكر (যিকর), أقام (ইক্বামাহ) ও موقوت (মাওকূত)-এর ভাষাতাত্ত্বিক, পদ্ধতিগত ও ধারাবাহিক অনুসন্ধান।",
+    "excerpt_en": "Does the Quran define a unit called 'rak'ah' that can be halved? An in-depth Quranic and linguistic exploration of Qasr, Salah, Sajdah, Dhikr, and Mawqut across Surah An-Nisa 4:95-105.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-19T00:15:00.000Z",
+    "created_at": "2026-09-19T00:15:00.000Z",
+    "updated_at": "2026-09-20T00:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "tags": [
+      "কুরআনিক",
+      "সালাত কসর",
+      "সূরা আন-নিসা ৪:১০১-১০৩",
+      "সালাতুল খাওফ",
+      "কুরআনকেন্দ্রিক পাঠ",
+      "শব্দমূল অনুসন্ধান",
+      "যিকর ও সালাত",
+      "মাওকূত",
+      "তাদাব্বুর",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    }
+  },
+  {
     "id": "b5e391c4-72a8-48b2-a4f6-8c9f0d1e3a45",
     "slug": "surah-al-fatiha-shudhu-path-noy-quran-bojhar-jonno-ekti-bodher-dorja",
     "title_bn": "সূরা আল-ফাতিহা: শুধু পাঠ নয়, কুরআন বোঝার জন্য একটি বোধের দরজা",
