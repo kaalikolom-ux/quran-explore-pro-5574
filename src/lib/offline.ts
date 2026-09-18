@@ -3,8 +3,8 @@ import { get, set, del, clear } from "idb-keyval";
 
 /** Cache Storage buckets */
 export const AUDIO_CACHE = "quran-audio-v1";
-export const SURAH_TEXT_CACHE = "quran-text-v6";
-const IDB_NAME = "quran_offline_storage_v3";
+export const SURAH_TEXT_CACHE = "quran-text-v7";
+const IDB_NAME = "quran_offline_storage_v4";
 const AUDIO_STORE = "offline_audio";
 const SURAH_STORE = "offline_surahs";
 
@@ -508,14 +508,20 @@ export async function clearAllOfflineStorage(): Promise<{ cachesCleared: number;
  */
 export function runOneTimeStoragePurge() {
   if (typeof window === "undefined") return;
-  const PURGE_KEY = "quran_modern_wiped_20260918_v4";
+  const PURGE_KEY = "quran_modern_wiped_20260918_v6_clean_all";
   try {
     if (!localStorage.getItem(PURGE_KEY)) {
-      // 1. Remove all old quran_ayah_meta_ keys from localStorage
+      // 1. Remove all old quran_ayah_meta_, quran_surah_, and React Query offline cache keys from localStorage
       const keysToRemove: string[] = [];
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
-        if (k && (k.startsWith("quran_ayah_meta_") || k.startsWith("quran_meta_cache_") || k.startsWith("quran_surah_"))) {
+        if (
+          k &&
+          (k.startsWith("quran_ayah_meta_") ||
+            k.startsWith("quran_meta_cache_") ||
+            k.startsWith("quran_surah_") ||
+            k.includes("REACT_QUERY_OFFLINE_CACHE"))
+        ) {
           keysToRemove.push(k);
         }
       }
@@ -523,14 +529,19 @@ export function runOneTimeStoragePurge() {
 
       // 2. Delete legacy IndexedDB databases
       if ("indexedDB" in window) {
+        try { indexedDB.deleteDatabase("quran_offline_storage_v3"); } catch {}
         try { indexedDB.deleteDatabase("quran_offline_storage_v2"); } catch {}
         try { indexedDB.deleteDatabase("quran_offline_storage_v1"); } catch {}
       }
 
-      // 3. Delete old caches
+      // 3. Delete old Cache Storage buckets
       if ("caches" in window) {
+        try { caches.delete("quran-text-v6"); } catch {}
         try { caches.delete("quran-text-v5"); } catch {}
       }
+
+      // 4. Clear idb-keyval react query persister if present
+      try { del("REACT_QUERY_OFFLINE_CACHE"); } catch {}
 
       localStorage.setItem(PURGE_KEY, "true");
     }

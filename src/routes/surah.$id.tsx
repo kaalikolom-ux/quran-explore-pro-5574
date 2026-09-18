@@ -436,6 +436,19 @@ export const getAyahMetadataDisplay = (
 export const sanitizeSurahData = (data: SurahData, sId: number): SurahData => {
   if (!data?.ayahs) return data;
   data.ayahs.forEach((a) => {
+    // 1. Thoroughly purge all legacy modern translations and core meanings unless explicitly saved after the wipe
+    const isRecentlySaved = typeof (a as any).saved_at === "number" && (a as any).saved_at > WIPE_MODERN_TIMESTAMP;
+    if (!isRecentlySaved) {
+      a.modern_translation_bn = "";
+      a.modern_translation_en = "";
+      if (a.metadata) {
+        a.metadata.modern_translation_bn = "";
+        a.metadata.modern_translation_en = "";
+        a.metadata.core_meaning_bn = "";
+        a.metadata.core_meaning_en = "";
+      }
+    }
+
     // If Bengali metadata is polluted with English placeholder, heal it
     if (a.meta_bn && !hasBengaliScript(a.meta_bn)) {
       const mapped = METADATA_TRANSLATION_MAP[a.meta_bn.toLowerCase().trim()];
@@ -465,7 +478,7 @@ export const sanitizeSurahData = (data: SurahData, sId: number): SurahData => {
   return data;
 };
 
-const WIPE_MODERN_TIMESTAMP = 1789704000000; // 2026-09-18
+const WIPE_MODERN_TIMESTAMP = 1789752000000; // 2026-09-18 17:20 UTC / 23:20 BST
 
 const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
   if (typeof window !== "undefined" && data?.ayahs) {
@@ -487,14 +500,16 @@ const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
               a.meta_en = parsed.meta_en.trim();
             }
           }
-          // Only apply modern translations if explicitly saved AFTER the wipe date (2026-09-18)
+          // Only apply modern translations if explicitly saved AFTER the wipe date
           const isSavedAfterWipe = typeof parsed.saved_at === "number" && parsed.saved_at > WIPE_MODERN_TIMESTAMP;
           if (isSavedAfterWipe) {
             if (parsed.modern_translation_bn && typeof parsed.modern_translation_bn === "string" && parsed.modern_translation_bn.trim().length > 0) {
               a.modern_translation_bn = parsed.modern_translation_bn.trim();
+              (a as any).saved_at = parsed.saved_at;
             }
             if (parsed.modern_translation_en && typeof parsed.modern_translation_en === "string" && parsed.modern_translation_en.trim().length > 0) {
               a.modern_translation_en = parsed.modern_translation_en.trim();
+              (a as any).saved_at = parsed.saved_at;
             }
           } else {
             // Strip old stale pre-wipe modern translations so they don't persist
@@ -588,11 +603,16 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
             (a as any).translation_en = cloudVerse.conventional_en.trim();
             (a as any).en_text = cloudVerse.conventional_en.trim();
           }
-          if (cloudVerse.modern_translation_bn && typeof cloudVerse.modern_translation_bn === "string" && cloudVerse.modern_translation_bn.trim().length > 0) {
-            a.modern_translation_bn = cloudVerse.modern_translation_bn.trim();
-          }
-          if (cloudVerse.modern_translation_en && typeof cloudVerse.modern_translation_en === "string" && cloudVerse.modern_translation_en.trim().length > 0) {
-            a.modern_translation_en = cloudVerse.modern_translation_en.trim();
+          const cloudUpdatedAt = cloudVerse.updated_at ? new Date(cloudVerse.updated_at).getTime() : 0;
+          if (cloudUpdatedAt > WIPE_MODERN_TIMESTAMP) {
+            if (cloudVerse.modern_translation_bn && typeof cloudVerse.modern_translation_bn === "string" && cloudVerse.modern_translation_bn.trim().length > 0) {
+              a.modern_translation_bn = cloudVerse.modern_translation_bn.trim();
+              (a as any).saved_at = cloudUpdatedAt;
+            }
+            if (cloudVerse.modern_translation_en && typeof cloudVerse.modern_translation_en === "string" && cloudVerse.modern_translation_en.trim().length > 0) {
+              a.modern_translation_en = cloudVerse.modern_translation_en.trim();
+              (a as any).saved_at = cloudUpdatedAt;
+            }
           }
           if (cloudVerse.lexicon_modern_notes && typeof cloudVerse.lexicon_modern_notes === "string" && cloudVerse.lexicon_modern_notes.trim().length > 0) {
             a.lexicon_modern_notes = cloudVerse.lexicon_modern_notes.trim();
@@ -619,6 +639,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
         const a = data.ayahs.find((item) => item.ayah === row.ayah);
         if (a && row.text && typeof row.text === "string" && row.text.trim().length > 0) {
           const tTrim = row.text.trim();
+          const rowUpdatedAt = row.updated_at ? new Date(row.updated_at).getTime() : 0;
           if (row.lang === "bn_std" || row.lang === "conventional_bn") {
             a.conventional_bn = tTrim;
             (a as any).translation_bn = tTrim;
@@ -628,9 +649,15 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
             (a as any).translation_en = tTrim;
             (a as any).en_text = tTrim;
           } else if (row.lang === "bn" || row.lang === "modern_bn" || row.lang === "modern_translation_bn") {
-            a.modern_translation_bn = tTrim;
+            if (rowUpdatedAt > WIPE_MODERN_TIMESTAMP) {
+              a.modern_translation_bn = tTrim;
+              (a as any).saved_at = rowUpdatedAt;
+            }
           } else if (row.lang === "en" || row.lang === "modern_en" || row.lang === "modern_translation_en") {
-            a.modern_translation_en = tTrim;
+            if (rowUpdatedAt > WIPE_MODERN_TIMESTAMP) {
+              a.modern_translation_en = tTrim;
+              (a as any).saved_at = rowUpdatedAt;
+            }
           }
         }
       }
@@ -697,7 +724,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
   return data;
 };
 
-const APP_DATA_VERSION = "20260918_v9_modern_cleared";
+const APP_DATA_VERSION = "20260918_v10_purge_all_modern";
 
 const isCapacitorPlatform = (): boolean => {
   if (typeof window === "undefined") return false;
@@ -724,6 +751,7 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
     const res = await fetch(url);
     if (res.ok) {
       const freshData: SurahData = await res.json();
+      sanitizeSurahData(freshData, sId);
       applyLocalMetaOverrides(sId, freshData);
       // Cloud overrides run first, then save to offline storage!
       await applyCloudOverrides(sId, freshData);
@@ -737,6 +765,7 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
   // 2. Offline fallback (IndexedDB + Cache Storage)
   const offlineData = await getSurahOffline(sId);
   if (offlineData?.ayahs && offlineData.ayahs.length > 0) {
+    sanitizeSurahData(offlineData, sId);
     applyLocalMetaOverrides(sId, offlineData);
     await applyCloudOverrides(sId, offlineData);
     saveSurahOffline(sId, offlineData).catch(() => {});
@@ -747,6 +776,7 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
   const fallbackRes = await fetch(`/data/quran/surahs/${sId}.json`);
   if (fallbackRes.ok) {
     const freshData: SurahData = await fallbackRes.json();
+    sanitizeSurahData(freshData, sId);
     applyLocalMetaOverrides(sId, freshData);
     await applyCloudOverrides(sId, freshData);
     saveSurahOffline(sId, freshData).catch(() => {});
@@ -761,6 +791,7 @@ const fetchSurahInitData = async (sId: number): Promise<SurahData> => {
   try {
     const offlineData = await getSurahOffline(sId);
     if (offlineData?.ayahs && offlineData.ayahs.length > 0) {
+      sanitizeSurahData(offlineData, sId);
       applyLocalMetaOverrides(sId, offlineData);
       // Non-blocking background sync: when online, fetch newest data from remote server and refresh cache
       if (typeof navigator === "undefined" || navigator.onLine) {
@@ -768,6 +799,7 @@ const fetchSurahInitData = async (sId: number): Promise<SurahData> => {
           .then((r) => (r.ok ? r.json() : null))
           .then(async (fresh) => {
             if (fresh?.ayahs && fresh.ayahs.length > 0) {
+              sanitizeSurahData(fresh, sId);
               applyLocalMetaOverrides(sId, fresh);
               await applyCloudOverrides(sId, fresh);
               await saveSurahOffline(sId, fresh);

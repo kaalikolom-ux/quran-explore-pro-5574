@@ -1,4 +1,717 @@
-import{n as e}from"./rolldown-runtime-Dd_uD5pT.js";var t=e({STATIC_ARTICLES:()=>i,STATIC_AUTHORS:()=>r,STATIC_CATEGORIES:()=>n}),n=[{id:`e5a19d08-41fb-489d-905e-88c9f52a71b2`,name_bn:`গবেষণা`,name_en:`Research`,slug:`research`,description_bn:`পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।`,description_en:`Root-level linguistic, systemic, and philosophical Quranic research by Alam M.`,sort_order:4,is_restricted:!1},{id:`9046c108-9d88-46bc-a84b-2e563b7527d1`,name_bn:`কুরআন ও বিজ্ঞান`,name_en:`Qur'an and Science`,slug:`quran-and-science`,description_bn:`পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।`,description_en:`Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.`,sort_order:3,is_restricted:!1},{id:`7f3d2a1b-4c5e-4689-a012-3456789abcde`,name_bn:`বিজ্ঞানভিত্তিক`,name_en:`Scientific`,slug:`scientific`,description_bn:`পবিত্র কুরআনের আয়াতভিত্তিক বৈজ্ঞানিক বিশ্লেষণ, ইনফরমেশন থিওরি ও মহাজাগতিক অপারেটিং সিস্টেম ফ্রেমওয়ার্ক।`,description_en:`Scientific verse analysis, information theory, and Cosmic Operating System frameworks of the Holy Quran.`,sort_order:1,is_restricted:!1},{id:`9397b0e6-f196-47a1-80bd-fdfc98f82015`,name_bn:`কুরআনিক`,name_en:`Quranic`,slug:`quranic`,description_bn:`পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।`,description_en:`Quranic reflections, deep contemplation, and thematic explorations.`,sort_order:2,is_restricted:!1}],r={"38aa28c8-3535-4a1b-ba06-3d1e2792a9c1":{id:`38aa28c8-3535-4a1b-ba06-3d1e2792a9c1`,name_bn:`আলম এম.`,name_en:`Alam M`,bio_bn:`কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।`,bio_en:`The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.`,image_url:`https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp`}},i=[{id:`9c4b72ef-5f1e-4cb8-bdf4-f7b587e91d03`,slug:`quran-o-adhunik-biggan-birodh-naki-pather-bhul`,title_bn:`কুরআন ও আধুনিক বিজ্ঞান: বিরোধ, নাকি পাঠের ভুল?`,title_en:`The Quran and Modern Science: Conflict or Misreading?`,excerpt_bn:`কুরআন ও বিজ্ঞানের আপাত বিরোধ কি বাস্তব, নাকি অনুবাদ ও পাঠের ভুল? ছয় দিন বনাম ছয় পর্যায়, সাত আসমান, যুলকারনাইনের সূর্যের অস্তগমন এবং মহাজাগতিক গতিশীলতার প্রেক্ষাপটে সূরা নিসার ৪:৮২ নীতির আলোকে গভীর তাত্ত্বিক ও ভাষাতাত্ত্বিক অনুসন্ধান।`,excerpt_en:`Is the apparent conflict between the Quran and science real or a misreading of text and translation? An in-depth linguistic and systemic exploration of the Six Ayyam, Seven Heavens, and celestial motion through Surah An-Nisa 4:82.`,content_bn:`<div class="article-lead space-y-4 mb-8">
+import{n as e}from"./rolldown-runtime-Dd_uD5pT.js";var t=e({STATIC_ARTICLES:()=>i,STATIC_AUTHORS:()=>r,STATIC_CATEGORIES:()=>n}),n=[{id:`e5a19d08-41fb-489d-905e-88c9f52a71b2`,name_bn:`গবেষণা`,name_en:`Research`,slug:`research`,description_bn:`পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।`,description_en:`Root-level linguistic, systemic, and philosophical Quranic research by Alam M.`,sort_order:4,is_restricted:!1},{id:`9046c108-9d88-46bc-a84b-2e563b7527d1`,name_bn:`কুরআন ও বিজ্ঞান`,name_en:`Qur'an and Science`,slug:`quran-and-science`,description_bn:`পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।`,description_en:`Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.`,sort_order:3,is_restricted:!1},{id:`7f3d2a1b-4c5e-4689-a012-3456789abcde`,name_bn:`বিজ্ঞানভিত্তিক`,name_en:`Scientific`,slug:`scientific`,description_bn:`পবিত্র কুরআনের আয়াতভিত্তিক বৈজ্ঞানিক বিশ্লেষণ, ইনফরমেশন থিওরি ও মহাজাগতিক অপারেটিং সিস্টেম ফ্রেমওয়ার্ক।`,description_en:`Scientific verse analysis, information theory, and Cosmic Operating System frameworks of the Holy Quran.`,sort_order:1,is_restricted:!1},{id:`9397b0e6-f196-47a1-80bd-fdfc98f82015`,name_bn:`কুরআনিক`,name_en:`Quranic`,slug:`quranic`,description_bn:`পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।`,description_en:`Quranic reflections, deep contemplation, and thematic explorations.`,sort_order:2,is_restricted:!1}],r={"38aa28c8-3535-4a1b-ba06-3d1e2792a9c1":{id:`38aa28c8-3535-4a1b-ba06-3d1e2792a9c1`,name_bn:`আলম এম.`,name_en:`Alam M`,bio_bn:`কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।`,bio_en:`The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.`,image_url:`https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp`}},i=[{id:`a87f4c1e-92d6-48b3-b1d5-8f6a9e2c4510`,slug:`quraner-salat-namajer-procholito-dharonar-baire-ekti-quranic-onushondhan`,title_bn:`কুরআনের ‘সালাত’: নামাজের প্রচলিত ধারণার বাইরে একটি কুরআনিক অনুসন্ধান`,title_en:`The Quranic 'Salat': A Quranic Exploration Beyond Conventional Notions of Namaz`,excerpt_bn:`কুরআনে সালাত (الصَّلَاة) একটি অত্যন্ত গুরুত্বপূর্ণ শব্দ। প্রচলিত ধারণা অনুযায়ী সালাত মানেই কি কেবল শারীরিক নামাজ? সংস্কৃত 'নমস + অজ' বনাম ফারসি 'নামাজ'-এর ব্যুৎপত্তি, ৩৩:৪৩-এ আল্লাহর সালাত ও অন্ধকার থেকে আলোতে উত্তরণ, যিকর, ফাহশা ও মুনকার নিবৃত্তি, মাউন ও মুনাফিকদের সালাত এবং ৪:৮২ নীতির আলোকে গভীর তাত্ত্বিক ও শব্দতাত্ত্বিক অনুসন্ধান।`,excerpt_en:`Is Quranic Salat identical to conventional Namaz? A linguistic and conceptual exploration of Salah, the etymology of 'Namaz', Allah's Salah in Surah 33:43, Dhikr, moral restraint, Surah Al-Ma'un, and Surah 4:82.`,content_bn:`<div class="article-lead space-y-4 mb-8">
+  <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 shadow-xs">
+    <span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
+    <span>কুরআনিক দর্শন • শব্দের গভীরতা ও ধারণাগত অনুসন্ধান</span>
+  </div>
+  <p class="lead text-lg sm:text-xl font-serif leading-relaxed text-foreground/95">
+    কুরআনে <strong>সালাত (<span class="font-['Amiri',_serif] text-xl font-medium">الصَّلَاة</span>)</strong> একটি অত্যন্ত গুরুত্বপূর্ণ শব্দ। মুসলিম সমাজে এর প্রচলিত বাংলা প্রতিশব্দ হিসেবে ব্যবহৃত হয় “নামাজ”। কিন্তু একটি মৌলিক প্রশ্ন থেকেই যায়: <strong>কুরআনের সালাত এবং প্রচলিত অর্থে নামাজ কি সম্পূর্ণ একই ধারণা?</strong>
+  </p>
+  <div class="p-5 rounded-2xl bg-primary/10 border border-primary/25 space-y-2 text-center sm:text-left">
+    <div class="flex items-center gap-2 text-primary font-bold text-sm">
+      <span class="text-base">🧭</span>
+      <span>শব্দতাত্ত্বিক মূলনীতি:</span>
+    </div>
+    <p class="text-sm sm:text-base font-serif text-foreground/90 leading-relaxed">
+      এই প্রশ্নের উত্তর খুঁজতে হলে প্রথমেই আমাদের কুরআনের নিজস্ব শব্দভাণ্ডারে ফিরে যেতে হবে। কারণ কোনো একটি পরবর্তী ভাষার প্রচলিত শব্দকে কুরআনের আরবি শব্দের সমার্থক ধরে নিলে গবেষণার শুরুতেই একটি পূর্বনির্ধারিত ধারণা প্রবেশ করে।
+    </p>
+    <p class="text-xs sm:text-sm font-serif text-muted-foreground leading-relaxed">
+      এখানে আরও একটি ভাষাতাত্ত্বিক প্রশ্নও সামনে আসে: <strong>“নামাজ” শব্দটি কোথা থেকে এসেছে?</strong>
+    </p>
+  </div>
+</div>
+
+<!-- ১. ‘নামাজ’ শব্দটির উৎস নিয়ে একটি প্রচলিত দাবি -->
+<div class="my-10 space-y-5">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-foreground flex items-center gap-2.5">
+      <span class="text-primary text-xl font-mono">১</span>
+      <span>‘নামাজ’ শব্দটির উৎস নিয়ে একটি প্রচলিত দাবি</span>
+    </h2>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    কিছু লেখায় দাবি করা হয় যে <strong>NAMAZ / Namaz</strong> সংস্কৃত থেকে এসেছে এবং এর গঠন করা হয়েছে সংস্কৃত <strong>नमस् (namas)</strong> এবং <strong>अज (ajaḥ)</strong> থেকে।
+  </p>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
+    <div class="p-4 rounded-xl bg-card border border-border/80 space-y-2 shadow-xs">
+      <div class="text-sm font-bold text-primary font-sans">नमस् (namas)</div>
+      <p class="text-xs sm:text-sm font-serif text-muted-foreground leading-relaxed">
+        নমস্কার, প্রণাম, নত হওয়া। অভিধানগত অর্থের মধ্যে রয়েছে bow, obeisance, reverential salutation এবং adoration।
+      </p>
+    </div>
+    <div class="p-4 rounded-xl bg-card border border-border/80 space-y-2 shadow-xs">
+      <div class="text-sm font-bold text-primary font-sans">अज (ajaḥ)</div>
+      <p class="text-xs sm:text-sm font-serif text-muted-foreground leading-relaxed">
+        অজাত; কিছু ব্যাখ্যায় শিবের একটি নাম হিসেবেও উল্লেখিত।
+      </p>
+    </div>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    এবং এই সূত্রে <strong>नमस् + अज</strong> থেকে “নামাজ” গঠিত হয়ে এর অর্থ দাঁড়ায় “অজাতকে নমস্কার” বা “শিবকে নমস্কার”—এমন একটি অভিমত কোথাও কোথাও উচ্চারিত হয়।
+  </p>
+
+  <div class="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-2">
+    <div class="flex items-center gap-2 text-amber-700 dark:text-amber-300 font-bold text-sm">
+      <span>⚖️</span>
+      <span>ভাষাতাত্ত্বিক সতর্কতা ও ফারসি ব্যুৎপত্তি</span>
+    </div>
+    <p class="text-xs sm:text-sm font-serif text-foreground/90 leading-relaxed">
+      তবে এখানে গবেষণাগত সতর্কতা অত্যন্ত জরুরি। <strong>namāz = namas + ajaḥ</strong> এই ব্যুৎপত্তি প্রতিষ্ঠিত ভাষাতাত্ত্বিক সিদ্ধান্ত হিসেবে গ্রহণ করার মতো নির্ভরযোগ্য প্রমাণ পাওয়া যায় না। ইরানীয় ভাষার ঐতিহাসিক গবেষণায় <em>namāz</em> ইসলামী প্রার্থনার জন্য ব্যবহৃত একটি ফারসি পরিভাষা হিসেবে নথিভুক্ত; <em>Encyclopaedia Iranica</em>-তেও <em>namāz</em> Persian prayer-এর পরিভাষা হিসেবে স্পষ্টভাবে চিহ্নিত।
+    </p>
+    <p class="text-xs font-serif text-muted-foreground leading-relaxed pt-1">
+      অতএব এই দাবিকে <strong>চূড়ান্ত শব্দতাত্ত্বিক সিদ্ধান্ত</strong> না বলে একটি <strong>প্রচলিত বিকল্প ব্যুৎপত্তি-দাবি</strong> হিসেবে উল্লেখ করাই নিরাপদ।
+    </p>
+  </div>
+
+  <div class="p-4 rounded-xl bg-primary/10 border border-primary/25 text-center sm:text-left my-4">
+    <p class="text-base font-serif font-bold text-foreground leading-relaxed">
+      কিন্তু এই বিতর্কের ফলাফল যাই হোক, একটি বিষয় অত্যন্ত গুরুত্বপূর্ণ:<br/>
+      <span class="text-primary text-lg">কুরআনের নিজস্ব শব্দ হলো “সালাত” — নামাজ নয়।</span>
+    </p>
+    <p class="text-xs sm:text-sm font-serif text-muted-foreground pt-1">
+      সুতরাং “নামাজ” শব্দের উৎস নিয়ে বিতর্কের পাশাপাশি কুরআনের <strong>صَلَاة (ṣalāh)</strong> শব্দটি নিজেই কী বোঝায়, সেটিই মূল গবেষণার বিষয় হওয়া উচিত।
+    </p>
+  </div>
+</div>
+
+<!-- ২. সালাত: শব্দটি কুরআনে কীভাবে ব্যবহৃত হয়েছে? -->
+<div class="my-10 space-y-5">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-foreground flex items-center gap-2.5">
+      <span class="text-primary text-xl font-mono">২</span>
+      <span>সালাত: শব্দটি কুরআনে কীভাবে ব্যবহৃত হয়েছে?</span>
+    </h2>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    কুরআনে <strong>صَلَاة — ṣalāh</strong>-এর বিভিন্ন রূপ ও ব্যাকরণিক কাঠামো ব্যবহৃত হয়েছে:
+  </p>
+
+  <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 my-4 text-center">
+    <div class="p-3.5 rounded-xl bg-card border border-border/80 space-y-1">
+      <div class="font-['Amiri',_serif] text-xl text-primary font-bold">صَلَاة</div>
+      <div class="text-xs font-mono text-muted-foreground">ṣalāh</div>
+      <div class="text-xs text-foreground/80">সালাত</div>
+    </div>
+    <div class="p-3.5 rounded-xl bg-card border border-border/80 space-y-1">
+      <div class="font-['Amiri',_serif] text-xl text-primary font-bold">الصَّلَاة</div>
+      <div class="text-xs font-mono text-muted-foreground">aṣ-ṣalāh</div>
+      <div class="text-xs text-foreground/80">আস-সালাত</div>
+    </div>
+    <div class="p-3.5 rounded-xl bg-card border border-border/80 space-y-1">
+      <div class="font-['Amiri',_serif] text-xl text-primary font-bold">صَلَّىٰ</div>
+      <div class="text-xs font-mono text-muted-foreground">ṣallā</div>
+      <div class="text-xs text-foreground/80">সালাত করল</div>
+    </div>
+    <div class="p-3.5 rounded-xl bg-card border border-border/80 space-y-1">
+      <div class="font-['Amiri',_serif] text-xl text-primary font-bold">يُصَلِّي</div>
+      <div class="text-xs font-mono text-muted-foreground">yuṣallī</div>
+      <div class="text-xs text-foreground/80">সালাত করে</div>
+    </div>
+    <div class="p-3.5 rounded-xl bg-card border border-border/80 space-y-1">
+      <div class="font-['Amiri',_serif] text-xl text-primary font-bold">مُصَلِّين</div>
+      <div class="text-xs font-mono text-muted-foreground">muṣallīn</div>
+      <div class="text-xs text-foreground/80">সালাতকারীগণ</div>
+    </div>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    একটি শব্দের প্রকৃত অর্থ নির্ধারণের সবচেয়ে নির্ভরযোগ্য পদ্ধতি হলো তার ব্যবহারিক প্রেক্ষাপট পর্যবেক্ষণ করা। আর এখানেই প্রথম বড় প্রশ্নটি আসে:
+  </p>
+
+  <div class="p-4 rounded-xl bg-muted/40 border-l-4 border-primary text-center sm:text-left">
+    <p class="text-base sm:text-lg font-serif font-bold text-foreground">
+      “মানুষ সালাত করে, কিন্তু আল্লাহও কি সালাত করেন?”
+    </p>
+  </div>
+</div>
+
+<!-- ৩. আল্লাহও ‘সালাত’ করেন -->
+<div class="my-10 space-y-5">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-foreground flex items-center gap-2.5">
+      <span class="text-primary text-xl font-mono">৩</span>
+      <span>আল্লাহও ‘সালাত’ করেন</span>
+    </h2>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    পবিত্র কুরআনের উত্তর দ্ব্যর্থহীন। সূরা আল-আহযাবের ৪৩ নম্বর আয়াতে ঘোষণা করা হয়েছে:
+  </p>
+
+  <!-- ৩৩:৪৩ আয়াত -->
+  <div class="p-5 rounded-2xl bg-card border border-border/80 space-y-3 shadow-xs">
+    <div class="p-4 rounded-xl bg-muted/40 border border-border/60 text-right" dir="rtl">
+      <p class="font-['Amiri',_serif] text-xl sm:text-2xl text-foreground font-medium leading-[2.2]">
+        هُوَ ٱلَّذِي يُصَلِّي عَلَيْكُمْ وَمَلَٰٓئِكَتُهُۥ لِيُخْرِجَكُم مِّنَ ٱلظُّلُمَٰتِ إِلَى ٱلنُّورِ ۚ وَكَانَ بِٱلْمُؤْمِنِينَ رَحِيمًا
+      </p>
+    </div>
+    <div class="text-xs sm:text-sm font-sans text-muted-foreground">
+      <strong>উচ্চারণ:</strong> Huwa alladhī yuṣallī ʿalaykum wa-malāʾikatuhu liyukhrijakum minaẓ-ẓulumāti ilā an-nūr; wa-kāna bil-muʾminīna raḥīmā.
+    </div>
+    <div class="text-sm sm:text-base font-serif font-semibold text-foreground/90 leading-relaxed">
+      <strong>অনুবাদ:</strong> “তিনিই তোমাদের ওপর সালাত করেন এবং তাঁর মালায়িকাও, যাতে তিনি তোমাদের অন্ধকারসমূহ থেকে আলোর দিকে বের করে আনেন। আর তিনি মুমিনদের প্রতি পরম দয়ালু।” (সূরা আল-আহযাব, ৩৩:৪৩)
+    </div>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    এখানে স্পষ্টত <strong>يُصَلِّي (yuṣallī)</strong> ক্রিয়াটি এসেছে। যদি সালাতের অর্থ কেবল মানুষের একটি নির্দিষ্ট শারীরিক রুটিন বা হস্ত-পদ সঞ্চালনের অনুষ্ঠান হয়, তাহলে প্রশ্ন দাঁড়ায়:
+  </p>
+
+  <div class="p-4 rounded-xl bg-card border border-border/80 text-center sm:text-left">
+    <p class="text-base font-serif font-semibold text-primary">
+      আল্লাহ মানুষের মতো সেই শারীরিক রুটিন কীভাবে পালন করেন?
+    </p>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    আয়াতটি নিজেই তার পরবর্তী অংশে অর্থের দিক সরাসরি নির্দেশ করছে:
+  </p>
+
+  <div class="p-4 rounded-xl bg-muted/40 border border-border/60 text-right my-2" dir="rtl">
+    <p class="font-['Amiri',_serif] text-lg sm:text-xl text-foreground font-medium">
+      لِيُخْرِجَكُمْ مِنَ الظُّلُمَاتِ إِلَى النُّورِ
+    </p>
+  </div>
+  <p class="text-sm font-mono text-muted-foreground text-center sm:text-left">
+    <em>liyukhrijakum minaẓ-ẓulumāti ilā an-nūr</em>
+  </p>
+  <p class="text-sm sm:text-base font-serif font-bold text-foreground text-center sm:text-left">
+    “যাতে তিনি তোমাদের অন্ধকারসমূহ থেকে আলোর দিকে বের করে আনেন।”
+  </p>
+
+  <div class="p-4 sm:p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-2">
+    <p class="text-xs sm:text-sm font-serif text-foreground/90 leading-relaxed">
+      অর্থাৎ এখানে সালাতের সঙ্গে সরাসরি যুক্ত হয়েছে <strong>অন্ধকার থেকে আলোতে উত্তরণ</strong>। এটি সালাতকে কেবল একটি শারীরিক আচারের মধ্যে সীমাবদ্ধ না রাখার একটি অতীব শক্তিশালী কুরআনিক ভিত্তি।
+    </p>
+  </div>
+</div>
+
+<!-- ৪. সালাতের উদ্দেশ্য: আল্লাহর স্মরণ -->
+<div class="my-10 space-y-5">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-foreground flex items-center gap-2.5">
+      <span class="text-primary text-xl font-mono">৪</span>
+      <span>সালাতের উদ্দেশ্য: আল্লাহর স্মরণ</span>
+    </h2>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    পবিত্র তূর পাহাড়ে মূসা (আ.)-কে সরাসরি সম্বোধন করে আল্লাহ তাআলা বলেন:
+  </p>
+
+  <!-- ২০:১৪ আয়াত -->
+  <div class="p-5 rounded-2xl bg-card border border-border/80 space-y-3 shadow-xs">
+    <div class="p-4 rounded-xl bg-muted/40 border border-border/60 text-right" dir="rtl">
+      <p class="font-['Amiri',_serif] text-xl sm:text-2xl text-foreground font-medium leading-[2.2]">
+        إِنَّنِيٓ أَنَا ٱللَّهُ لَآ إِلَٰهَ إِلَّآ أَنَا۠ فَٱعْبُدْنِي وَأَقِمِ ٱلصَّلَوٰةَ لِذِكْرِيٓ
+      </p>
+    </div>
+    <div class="text-xs sm:text-sm font-sans text-muted-foreground">
+      <strong>উচ্চারণ:</strong> Innanī ana Allāhu lā ilāha illā anā faʿbudnī wa-aqimiṣ-ṣalāta lidhikrī.
+    </div>
+    <div class="text-sm sm:text-base font-serif font-semibold text-foreground/90 leading-relaxed">
+      <strong>অনুবাদ:</strong> “নিশ্চয়ই আমিই আল্লাহ। আমি ছাড়া কোনো ইলাহ নেই। অতএব আমারই দাসত্ব করো এবং আমার স্মরণের জন্য সালাত প্রতিষ্ঠা করো।” (সূরা ত্বা-হা, ২০:১৪)
+    </div>
+  </div>
+
+  <div class="p-4 sm:p-5 rounded-2xl bg-card border border-border/80 space-y-3 shadow-xs">
+    <div class="text-sm font-bold text-primary">শব্দমূল বিশ্লেষণ: ذِكْر (dhikr) — ধাতু: ذ ك ر (dha-ka-ra)</div>
+    <p class="text-xs sm:text-sm font-serif text-muted-foreground leading-relaxed">
+      <strong>অর্থের ক্ষেত্র:</strong> স্মরণ করা, মনে রাখা, উল্লেখ করা, সচেতন রাখা, স্মৃতির সজীবতা বজায় রাখা।
+    </p>
+    <p class="text-xs sm:text-sm font-serif text-foreground/90 leading-relaxed">
+      আয়াতটি সালাতের উদ্দেশ্য সম্পর্কে কোনো অস্পষ্টতা রাখেনি; সরাসরি ঘোষণা করেছে: <strong>لِذِكْرِي — lidhikrī</strong> (“আমার স্মরণের জন্য”)। অতএব কুরআনের সালাতের কেন্দ্রে রয়েছে <strong>আল্লাহর জীবন্ত স্মরণ ও নিরন্তর আত্মসচেতনতা</strong>।
+    </p>
+  </div>
+</div>
+
+<!-- ৫. সালাতের ফল: অশ্লীলতা ও অন্যায় থেকে বিরত থাকা -->
+<div class="my-10 space-y-5">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-foreground flex items-center gap-2.5">
+      <span class="text-primary text-xl font-mono">৫</span>
+      <span>সালাতের ফল: অশ্লীলতা ও অন্যায় থেকে বিরত থাকা</span>
+    </h2>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    সূরা আল-আনকাবূতের ৪৫ নম্বর আয়াতে সালাতের বাস্তব ক্রিয়াশীলতা উন্মোচিত হয়েছে:
+  </p>
+
+  <!-- ২৯:৪৫ আয়াত -->
+  <div class="p-5 rounded-2xl bg-card border border-border/80 space-y-3 shadow-xs">
+    <div class="p-4 rounded-xl bg-muted/40 border border-border/60 text-right" dir="rtl">
+      <p class="font-['Amiri',_serif] text-xl sm:text-2xl text-foreground font-medium leading-[2.2]">
+        ٱتْلُ مَآ أُوحِيَ إِلَيْكَ مِنَ ٱلْكِتَٰبِ وَأَقِمِ ٱلصَّلَوٰةَ ۖ إِنَّ ٱلصَّلَوٰةَ تَنْهَىٰ عَنِ ٱلْفَحْشَآءِ وَٱلْمُنكَرِ ۗ وَلَذِكْرُ ٱللَّهِ أَكْبَرُ ۗ وَٱللَّهُ يَعْلَمُ مَا تَصْنَعُونَ
+      </p>
+    </div>
+    <div class="text-xs sm:text-sm font-sans text-muted-foreground">
+      <strong>উচ্চারণ:</strong> Utlu mā ūḥiya ilayka mina al-kitābi wa-aqimiṣ-ṣalāh; innaṣ-ṣalāta tanhā ʿani al-faḥshāʾi wal-munkar; wa-ladhikru Allāhi akbar; wallāhu yaʿlamu mā taṣnaʿūn.
+    </div>
+    <div class="text-sm sm:text-base font-serif font-semibold text-foreground/90 leading-relaxed">
+      <strong>অনুবাদ:</strong> “তোমার প্রতি কিতাব থেকে যা ওহী করা হয়েছে তা পাঠ করো এবং সালাত প্রতিষ্ঠা করো। নিশ্চয়ই সালাত অশ্লীলতা ও মুনকার থেকে বিরত রাখে। আর আল্লাহর স্মরণ সর্বাধিক মহান। তোমরা যা করো আল্লাহ তা জানেন।” (সূরা আল-আনকাবূত, ২৯:৪৫)
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
+    <div class="p-4 rounded-xl bg-card border border-border/80 space-y-2 shadow-xs">
+      <div class="text-sm font-bold text-primary">تَنْهَىٰ (tanhā)</div>
+      <p class="text-xs font-mono text-muted-foreground">ধাতু: ن ه ي (na-ha-ya)</p>
+      <p class="text-xs sm:text-sm font-serif text-muted-foreground leading-relaxed">
+        বিরত রাখা, থামিয়ে দেওয়া, প্রতিরোধ করা, নিষেধ করা।
+      </p>
+    </div>
+
+    <div class="p-4 rounded-xl bg-card border border-border/80 space-y-2 shadow-xs">
+      <div class="text-sm font-bold text-primary">الْفَحْشَاءِ (al-faḥshāʾ)</div>
+      <p class="text-xs font-mono text-muted-foreground">ধাতু: ف ح ش (fa-ḥu-sha)</p>
+      <p class="text-xs sm:text-sm font-serif text-muted-foreground leading-relaxed">
+        অশ্লীলতা, সীমালঙ্ঘনকারী অশোভন ও নির্লজ্জ আচরণ।
+      </p>
+    </div>
+
+    <div class="p-4 rounded-xl bg-card border border-border/80 space-y-2 shadow-xs">
+      <div class="text-sm font-bold text-primary">الْمُنكَر (al-munkar)</div>
+      <p class="text-xs font-mono text-muted-foreground">ধাতু: ن ك ر (na-ka-ra)</p>
+      <p class="text-xs sm:text-sm font-serif text-muted-foreground leading-relaxed">
+        অস্বীকৃত, বিবেকবিরোধী বা সামাজিকভাবে অগ্রহণযোগ্য অপকর্ম।
+      </p>
+    </div>
+  </div>
+
+  <div class="p-4 sm:p-5 rounded-2xl bg-muted/40 border border-border/80 space-y-2">
+    <p class="text-sm sm:text-base font-serif text-foreground/90 leading-relaxed">
+      অতএব কুরআনের বক্তব্য অনুযায়ী <strong>সালাতের অপরিহার্য প্রভাব মানুষের চরিত্রে, কর্মে ও আচরণে প্রকাশ পাওয়ার কথা।</strong> সালাত যদি অন্যায় থেকে বিরত না রাখে, তবে তা কুরআনিক সংজ্ঞায় কার্যকর সালাত হয়ে ওঠে না।
+    </p>
+  </div>
+</div>
+
+<!-- ৬. সালাত কি সামাজিক দায়িত্ব থেকেও বিচ্ছিন্ন? -->
+<div class="my-10 space-y-5">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-foreground flex items-center gap-2.5">
+      <span class="text-primary text-xl font-mono">৬</span>
+      <span>সালাত কি সামাজিক দায়িত্ব থেকেও বিচ্ছিন্ন?</span>
+    </h2>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    সূরা আত-তাওবায় সালাতের সঙ্গে সামাজিক পরিশুদ্ধির অঙ্গাঙ্গি সংযোগ প্রতিষ্ঠিত হয়েছে:
+  </p>
+
+  <!-- ৯:১১ আয়াত -->
+  <div class="p-5 rounded-2xl bg-card border border-border/80 space-y-3 shadow-xs">
+    <div class="p-4 rounded-xl bg-muted/40 border border-border/60 text-right" dir="rtl">
+      <p class="font-['Amiri',_serif] text-xl sm:text-2xl text-foreground font-medium leading-[2.2]">
+        فَإِن تَابُوا وَأَقَامُوا ٱلصَّلَوٰةَ وَءَاتَوُا ٱلزَّكَوٰةَ فَإِخْوَٰنُكُمْ فِي ٱلدِّينِ ۗ وَنُفَصِّلُ ٱلْءَايَٰتِ لِقَوْمٍ يَعْلَمُونَ
+      </p>
+    </div>
+    <div class="text-xs sm:text-sm font-sans text-muted-foreground">
+      <strong>উচ্চারণ:</strong> Fa-in tābū wa-aqāmū aṣ-ṣalāta wa-ātaw az-zakāta fa-ikhwānukum fī ad-dīn; wa-nufaṣṣilu al-āyāti li-qawmin yaʿlamūn.
+    </div>
+    <div class="text-sm sm:text-base font-serif font-semibold text-foreground/90 leading-relaxed">
+      <strong>অনুবাদ:</strong> “অতঃপর তারা যদি ফিরে আসে, সালাত প্রতিষ্ঠা করে এবং যাকাত প্রদান করে, তবে তারা দীনের ক্ষেত্রে তোমাদের ভাই। আর আমরা জ্ঞানসম্পন্ন সম্প্রদায়ের জন্য আয়াতসমূহ বিশদভাবে প্রকাশ করি।” (সূরা আত-তাওবা, ৯:১১)
+    </div>
+  </div>
+
+  <div class="p-4 sm:p-5 rounded-2xl bg-sky-500/10 border border-sky-500/25 space-y-2">
+    <div class="text-sm font-bold text-sky-700 dark:text-sky-300">
+      শব্দমূল: ز ك و (za-ka-wa) — زَكَوٰة (zakāh)
+    </div>
+    <p class="text-xs sm:text-sm font-serif text-foreground/90 leading-relaxed">
+      এখানে সালাত এবং <strong>زَكَوٰة (যাকাত)</strong> যুগলবদ্ধ হয়ে এসেছে। <strong>ز ك و</strong> ধাতুর অর্থক্ষেত্রে রয়েছে বৃদ্ধি, পরিশুদ্ধি, বিকাশ ও সম্পদের ভারসাম্যমূলক প্রবাহের ধারণা।
+    </p>
+    <p class="text-xs font-serif text-muted-foreground leading-relaxed pt-1">
+      সুতরাং কুরআনের সালাতকে নিছক ব্যক্তিগত ধ্যানধারণার মধ্যে সীমাবদ্ধ রাখা যায় না; ব্যক্তির সঙ্গে আল্লাহর সম্পর্কের পাশাপাশি একে মানুষের <strong>সামাজিক দায়িত্ব ও অর্থনৈতিক ন্যায়বিচারের</strong> সঙ্গেও যুক্ত করে পড়তে হয়।
+    </p>
+  </div>
+</div>
+
+<!-- ৭. সূরা আল-মাউন: সালাতের বাহ্যিক পরিচয় যথেষ্ট নয় -->
+<div class="my-10 space-y-5">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-foreground flex items-center gap-2.5">
+      <span class="text-primary text-xl font-mono">৭</span>
+      <span>সূরা আল-মাউন: সালাতের বাহ্যিক পরিচয় যথেষ্ট নয়</span>
+    </h2>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    সালাতের ক্ষেত্রে সবচেয়ে কঠোর ও চমকপ্রদ সতর্কবার্তা এসেছে সূরা আল-মাউনে:
+  </p>
+
+  <!-- ১০৭:৪-৭ আয়াত -->
+  <div class="p-5 rounded-2xl bg-card border border-border/80 space-y-3 shadow-xs">
+    <div class="p-4 rounded-xl bg-muted/40 border border-border/60 text-right" dir="rtl">
+      <p class="font-['Amiri',_serif] text-xl sm:text-2xl text-foreground font-medium leading-[2.2]">
+        فَوَيْلٌ لِّلْمُصَلِّينَ ۝ ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ ۝ ٱلَّذِينَ هُمْ يُرَآءُونَ ۝ وَيَمْنَعُونَ ٱلْمَاعُونَ
+      </p>
+    </div>
+    <div class="text-xs sm:text-sm font-sans text-muted-foreground">
+      <strong>উচ্চারণ:</strong> Fa-waylun lil-muṣallīn. Alladhīna hum ʿan ṣalātihim sāhūn. Alladhīna hum yurāʾūn. Wa-yamnaʿūna al-māʿūn.
+    </div>
+    <div class="text-sm sm:text-base font-serif font-semibold text-foreground/90 leading-relaxed">
+      <strong>অনুবাদ:</strong> “অতএব সালাতকারীদের জন্য দুর্ভোগ, যারা তাদের সালাত সম্পর্কে উদাসীন; যারা লোক দেখায় এবং নিত্যপ্রয়োজনীয় সহায়তা আটকে রাখে।” (সূরা আল-মাউন, ১০৭:৪–৭)
+    </div>
+  </div>
+
+  <div class="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-2">
+    <p class="text-sm sm:text-base font-serif text-foreground/90 leading-relaxed">
+      এখানে একটি অত্যন্ত গভীর ও তাৎপর্যপূর্ণ বিষয় লক্ষ্যণীয়:
+    </p>
+    <p class="text-xs sm:text-sm font-serif text-foreground/90 leading-relaxed">
+      কুরআন তাদের <strong>مُصَلِّينَ — muṣallīn</strong>, অর্থাৎ স্বয়ং <strong>“সালাতকারী”</strong> বলেই উল্লেখ করছে! কিন্তু একই সঙ্গে তাদের উদাসীনতা, লোকদেখানো মনোভাব (<em>রিয়া</em>) এবং মানুষের নিত্যপ্রয়োজনীয় ক্ষুদ্র সহায়তা আটকে রাখার জন্য কঠোর তিরস্কার ও ধ্বংসের ঘোষণা করছে।
+    </p>
+    <p class="text-xs sm:text-sm font-serif font-bold text-amber-800 dark:text-amber-200 leading-relaxed pt-1">
+      অর্থাৎ শুধু সালাতকারীর লেবেল বা বাহ্যিক পরিচিতিই যথেষ্ট নয়। সালাতের বাস্তব প্রভাব ও মানবিক সংবেদনশীলতাই এর মূল মাপকাঠি।
+    </p>
+  </div>
+</div>
+
+<!-- ৮. মুনাফিকদের সালাত -->
+<div class="my-10 space-y-5">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-foreground flex items-center gap-2.5">
+      <span class="text-primary text-xl font-mono">৮</span>
+      <span>মুনাফিকদের সালাত</span>
+    </h2>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    কুরআনে মুনাফিকদের সালাতের ভঙ্গিমা ও মানসিকতার নিখুঁত চিত্রায়ন করা হয়েছে:
+  </p>
+
+  <!-- ৪:১৪২ আয়াত -->
+  <div class="p-5 rounded-2xl bg-card border border-border/80 space-y-3 shadow-xs">
+    <div class="p-4 rounded-xl bg-muted/40 border border-border/60 text-right" dir="rtl">
+      <p class="font-['Amiri',_serif] text-xl sm:text-2xl text-foreground font-medium leading-[2.2]">
+        إِنَّ ٱلْمُنَٰفِقِينَ يُخَٰدِعُونَ ٱللَّهَ وَهُوَ خَٰدِعُهُمْ ۖ وَإِذَا قَامُوٓا إِلَى ٱلصَّلَوٰةِ قَامُوا كُسَالَىٰ يُرَآءُونَ ٱلنَّاسَ وَلَا يَذْكُرُونَ ٱللَّهَ إِلَّا قَلِيلًا
+      </p>
+    </div>
+    <div class="text-xs sm:text-sm font-sans text-muted-foreground">
+      <strong>উচ্চারণ:</strong> Inna al-munāfiqīna yukhādiʿūna Allāha wa-huwa khādiʿuhum; wa-idhā qāmū ilā aṣ-ṣalāti qāmū kusālā yurāʾūna an-nāsa wa-lā yadhkurūna Allāha illā qalīlā.
+    </div>
+    <div class="text-sm sm:text-base font-serif font-semibold text-foreground/90 leading-relaxed">
+      <strong>অনুবাদ:</strong> “নিশ্চয়ই মুনাফিকরা আল্লাহকে প্রতারিত করতে চায়, অথচ তিনিই তাদের প্রতারণার পরিণতি ঘটান। আর যখন তারা সালাতের দিকে দাঁড়ায়, তখন অলসভাবে দাঁড়ায়; মানুষকে দেখায় এবং আল্লাহকে অল্পই স্মরণ করে।” (সূরা আন-নিসা, ৪:১৪২)
+    </div>
+  </div>
+
+  <div class="p-4 rounded-xl bg-muted/40 border border-border/80 space-y-2">
+    <p class="text-xs sm:text-sm font-serif text-foreground/90 leading-relaxed">
+      এখানে আবার সালাতের সঙ্গে <strong>আল্লাহর স্মরণ (যিকর)</strong> এবং <strong>লোকদেখানো মনোভাব</strong> পাশাপাশি উপস্থাপিত হয়েছে। মুনাফিকরা সালাতে দাঁড়িয়েও আত্মিকভাবে অনুপস্থিত থাকে—তাদের কায়িক উপস্থিতি থাকলেও অন্তঃকরণ থাকে আল্লাহস্মরণশূন্য।
+    </p>
+  </div>
+</div>
+
+<!-- ৯. সত্য গ্রহণ এবং সালাত -->
+<div class="my-10 space-y-5">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-foreground flex items-center gap-2.5">
+      <span class="text-primary text-xl font-mono">৯</span>
+      <span>সত্য গ্রহণ এবং সালাত</span>
+    </h2>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    সূরা আল-কিয়ামাহ-তে সত্যের প্রতি সাড়ার সঙ্গে সালাতকে যুগল হিসেবে স্থাপন করা হয়েছে:
+  </p>
+
+  <!-- ৭৫:৩১-৩২ আয়াত -->
+  <div class="p-5 rounded-2xl bg-card border border-border/80 space-y-3 shadow-xs">
+    <div class="p-4 rounded-xl bg-muted/40 border border-border/60 text-right" dir="rtl">
+      <p class="font-['Amiri',_serif] text-xl sm:text-2xl text-foreground font-medium leading-[2.2]">
+        فَلَا صَدَّقَ وَلَا صَلَّىٰ ۝ وَلَٰكِن كَذَّبَ وَتَوَلَّىٰ
+      </p>
+    </div>
+    <div class="text-xs sm:text-sm font-sans text-muted-foreground">
+      <strong>উচ্চারণ:</strong> Fa-lā ṣaddaqa wa-lā ṣallā. Wa-lākin kadhdhaba wa-tawallā.
+    </div>
+    <div class="text-sm sm:text-base font-serif font-semibold text-foreground/90 leading-relaxed">
+      <strong>অনুবাদ:</strong> “সে সত্যায়ন করেনি এবং সালাতও করেনি। বরং সে অস্বীকার করেছে এবং মুখ ফিরিয়ে নিয়েছে।” (সূরা আল-কিয়ামাহ, ৭৫:৩১–৩২)
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
+    <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25 space-y-2">
+      <div class="text-sm font-bold text-emerald-700 dark:text-emerald-300">ইতিবাচক দিক:</div>
+      <p class="text-xs sm:text-sm font-serif text-foreground/90 leading-relaxed">
+        <strong>صَدَّقَ (ṣaddaqa)</strong> = সত্যায়ন করেছে, সত্যের স্বীকৃতি দিয়েছে<br/>
+        <strong>صَلَّىٰ (ṣallā)</strong> = সালাত করেছে, সম্পৃক্ত হয়েছে
+      </p>
+    </div>
+
+    <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/25 space-y-2">
+      <div class="text-sm font-bold text-rose-700 dark:text-rose-300">নেতিবাচক দিক:</div>
+      <p class="text-xs sm:text-sm font-serif text-foreground/90 leading-relaxed">
+        <strong>كَذَّبَ (kadhdhaba)</strong> = অস্বীকার ও মিথ্যা প্রতিপন্ন করেছে<br/>
+        <strong>تَوَلَّىٰ (tawallā)</strong> = পৃষ্ঠপ্রদর্শন করেছে ও মুখ ফিরিয়ে নিয়েছে
+      </p>
+    </div>
+  </div>
+
+  <p class="text-xs sm:text-sm font-serif text-muted-foreground leading-relaxed">
+    এখানেও দেখা যায়, সালাতের ধারণা সত্যের প্রতি মানুষের আন্তরিক অবস্থান ও অঙ্গীকার থেকে কোনোভাবেই বিচ্ছিন্ন নয়।
+  </p>
+</div>
+
+<!-- ১০. পরিস্থিতি বদলালে সালাতের প্রকাশও কি বদলাতে পারে? -->
+<div class="my-10 space-y-5">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-foreground flex items-center gap-2.5">
+      <span class="text-primary text-xl font-mono">১০</span>
+      <span>পরিস্থিতি বদলালে সালাতের প্রকাশও কি বদলাতে পারে?</span>
+    </h2>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    কুরআন চরম বিপদের পরিস্থিতিতেও সালাতের বিধান দেয়। সূরা আন-নিসার ১০৩ নম্বর আয়াতে বলা হয়েছে:
+  </p>
+
+  <!-- ৪:১০৩ আয়াত -->
+  <div class="p-5 rounded-2xl bg-card border border-border/80 space-y-3 shadow-xs">
+    <div class="p-4 rounded-xl bg-muted/40 border border-border/60 text-right" dir="rtl">
+      <p class="font-['Amiri',_serif] text-xl sm:text-2xl text-foreground font-medium leading-[2.2]">
+        فَإِذَا قَضَيْتُمُ ٱلصَّلَوٰةَ فَٱذْكُرُوا ٱللَّهَ قِيَٰمًا وَقُعُودًا وَعَلَىٰ جُنُوبِكُمْ
+      </p>
+    </div>
+    <div class="text-xs sm:text-sm font-sans text-muted-foreground">
+      <strong>উচ্চারণ:</strong> Fa-idhā qaḍaytumu aṣ-ṣalāta fa-udhkurū Allāha qiyāman wa-quʿūdan wa-ʿalā junūbikum.
+    </div>
+    <div class="text-sm sm:text-base font-serif font-semibold text-foreground/90 leading-relaxed">
+      <strong>অনুবাদ:</strong> “অতঃপর যখন তোমরা সালাত সম্পন্ন করো, তখন আল্লাহকে স্মরণ করো দাঁড়ানো অবস্থায়, বসা অবস্থায় এবং তোমাদের পার্শ্বে শায়িত অবস্থায়।” (সূরা আন-নিসা, ৪:১০৩)
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4 text-center">
+    <div class="p-3.5 rounded-xl bg-card border border-border/80 space-y-1">
+      <div class="text-sm font-bold text-primary">قِيَامًا (qiyāman)</div>
+      <div class="text-xs text-muted-foreground font-serif">দাঁড়ানো অবস্থায়</div>
+    </div>
+    <div class="p-3.5 rounded-xl bg-card border border-border/80 space-y-1">
+      <div class="text-sm font-bold text-primary">قُعُودًا (quʿūdan)</div>
+      <div class="text-xs text-muted-foreground font-serif">বসা অবস্থায়</div>
+    </div>
+    <div class="p-3.5 rounded-xl bg-card border border-border/80 space-y-1">
+      <div class="text-sm font-bold text-primary">جُنُوب (junūb)</div>
+      <div class="text-xs text-muted-foreground font-serif">পার্শ্বসমূহ / শায়িত অবস্থায়</div>
+    </div>
+  </div>
+
+  <div class="p-4 sm:p-5 rounded-2xl bg-card border border-border/80 space-y-2 shadow-xs">
+    <p class="text-xs sm:text-sm font-serif text-foreground/90 leading-relaxed">
+      এটি স্পষ্ট প্রমাণ করে যে আল্লাহর স্মরণ কোনো একটি মাত্র নির্দিষ্ট শারীরিক অবস্থার মধ্যে আবদ্ধ নয়।
+    </p>
+    <p class="text-xs sm:text-sm font-serif text-muted-foreground leading-relaxed">
+      তবে এখান থেকে সরাসরি এই সিদ্ধান্ত নেওয়াও সঙ্গত নয় যে সালাতের কোনো শারীরিক মাত্রা নেই। বরং কুরআনের সামগ্রিক পাঠ নির্দেশ করে যে <strong>সালাতের একটি বিস্তৃত মৌলিক ধারণা রয়েছে, যার সঙ্গে বিভিন্ন শারীরিক প্রকাশের সম্পর্ক থাকতে পারে।</strong>
+    </p>
+  </div>
+</div>
+
+<!-- ১১. সালাত ও সাহায্য -->
+<div class="my-10 space-y-5">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-foreground flex items-center gap-2.5">
+      <span class="text-primary text-xl font-mono">১১</span>
+      <span>সালাত ও সাহায্য</span>
+    </h2>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    জীবনের প্রতিকূলতায় সালাতকে মানবজীবনের প্রধান অবলম্বন হিসেবে তুলে ধরে সূরা আল-বাকারাহ:
+  </p>
+
+  <!-- ২:৪৫ আয়াত -->
+  <div class="p-5 rounded-2xl bg-card border border-border/80 space-y-3 shadow-xs">
+    <div class="p-4 rounded-xl bg-muted/40 border border-border/60 text-right" dir="rtl">
+      <p class="font-['Amiri',_serif] text-xl sm:text-2xl text-foreground font-medium leading-[2.2]">
+        وَٱسْتَعِينُوا بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى ٱلْخَٰشِعِينَ
+      </p>
+    </div>
+    <div class="text-xs sm:text-sm font-sans text-muted-foreground">
+      <strong>উচ্চারণ:</strong> Wa-istaʿīnū biṣ-ṣabri waṣ-ṣalāh; wa-innahā lakabīratun illā ʿalā al-khāshiʿīn.
+    </div>
+    <div class="text-sm sm:text-base font-serif font-semibold text-foreground/90 leading-relaxed">
+      <strong>অনুবাদ:</strong> “ধৈর্য ও সালাতের মাধ্যমে সাহায্য অনুসন্ধান করো। নিশ্চয়ই তা কঠিন, তবে বিনয়ী/সমর্পিতদের জন্য নয়।” (সূরা আল-বাকারাহ, ২:৪৫)
+    </div>
+  </div>
+
+  <div class="p-4 sm:p-5 rounded-2xl bg-primary/10 border border-primary/25 space-y-2">
+    <p class="text-sm sm:text-base font-serif font-semibold text-foreground leading-relaxed">
+      সালাত এখানে জীবনের বাস্তব সংগ্রামের সঙ্গে সরাসরি যুক্ত।
+    </p>
+    <p class="text-xs sm:text-sm font-serif text-foreground/90 leading-relaxed">
+      অর্থাৎ সালাত কোনো বিচ্ছিন্ন বা জড় ধর্মীয় আনুষ্ঠানিকতা হিসেবে কুরআনে উপস্থাপিত নয়; এটি মানুষের জীবনযাত্রার সঙ্গে সংযুক্ত একটি সক্রিয় ও কার্যকর আধ্যাত্মিক-মানসিক প্রতিরোধ ব্যবস্থা।
+    </p>
+  </div>
+</div>
+
+<!-- ১২. ‘নামাজ’ নয়, ‘সালাত’: কেন শব্দের পার্থক্য গুরুত্বপূর্ণ? -->
+<div class="my-10 space-y-5">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-foreground flex items-center gap-2.5">
+      <span class="text-primary text-xl font-mono">১২</span>
+      <span>‘নামাজ’ নয়, ‘সালাত’: কেন শব্দের পার্থক্য গুরুত্বপূর্ণ?</span>
+    </h2>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    এখানে আবার প্রথম মৌলিক প্রশ্নে ফিরে আসা যাক।
+  </p>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    “নামাজ” শব্দটির উৎস নিয়ে বিভিন্ন মত আছে। সংস্কৃত <strong>नमस् (namas)</strong>-এর সঙ্গে এর সম্ভাব্য সম্পর্কের কথা কোথাও কোথাও বলা হলেও তা প্রমাণিত ব্যুৎপত্তি হিসেবে গ্রহণ করার আগে আরও শক্তিশালী ঐতিহাসিক-ভাষাতাত্ত্বিক প্রমাণ দরকার। সংস্কৃত <em>namas</em> নিজে অবশ্যই “প্রণাম / নত হওয়া / শ্রদ্ধা নিবেদন” অর্থ বহন করে। অন্যদিকে ইরানীয় ভাষাতাত্ত্বিক ঐতিহ্যে <strong>namāz</strong> একটি ফারসি ধর্মীয় পরিভাষা হিসেবে সুপ্রতিষ্ঠিত।
+  </p>
+
+  <div class="p-5 rounded-2xl bg-muted/40 border-l-4 border-primary space-y-2">
+    <p class="text-sm sm:text-base font-serif font-bold text-foreground leading-relaxed">
+      সুতরাং কোনো নির্দিষ্ট ব্যুৎপত্তিকে চূড়ান্ত সত্য ঘোষণা করার পরিবর্তে একটি বিষয় সম্পূর্ণ পরিষ্কার:
+    </p>
+    <p class="text-base sm:text-lg font-serif font-bold text-primary leading-relaxed">
+      কুরআন আমাদের “নামাজ” শব্দ দিয়ে নয়, “صَلَاة — ṣalāh” শব্দ দিয়ে তার নিজস্ব ধারণা জানায়।
+    </p>
+    <p class="text-xs sm:text-sm font-serif text-muted-foreground leading-relaxed pt-1">
+      তাই কুরআনের সালাত বোঝার ক্ষেত্রে “নামাজ” শব্দটির প্রচলিত অর্থকে পূর্বনির্ধারিত সংজ্ঞা বানানো উচিত নয়।
+    </p>
+  </div>
+</div>
+
+<!-- ১৩. সালাত: কুরআনের ভেতর থেকে একটি সমন্বিত ধারণা -->
+<div class="my-10 space-y-5">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-foreground flex items-center gap-2.5">
+      <span class="text-primary text-xl font-mono">১৩</span>
+      <span>সালাত: কুরআনের ভেতর থেকে একটি সমন্বিত ধারণা</span>
+    </h2>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    এখন পর্যন্ত আলোচিত আয়াতগুলো একত্রে রাখলে সালাতের কয়েকটি মৌলিক বৈশিষ্ট্য স্ফটিকের মতো স্পষ্ট হয়:
+  </p>
+
+  <div class="space-y-2.5 my-4">
+    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-card border border-border/80 shadow-xs">
+      <span class="size-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">১</span>
+      <p class="text-xs sm:text-sm font-serif text-foreground/90">সালাত আল্লাহর সঙ্গে মানুষের সম্পর্কের সঙ্গে অবিচ্ছেদ্যভাবে যুক্ত।</p>
+    </div>
+    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-card border border-border/80 shadow-xs">
+      <span class="size-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">২</span>
+      <p class="text-xs sm:text-sm font-serif text-foreground/90">সালাত আল্লাহর স্মরণের (যিকর) সঙ্গে যুক্ত।</p>
+    </div>
+    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-card border border-border/80 shadow-xs">
+      <span class="size-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">৩</span>
+      <p class="text-xs sm:text-sm font-serif text-foreground/90">সালাত অন্ধকার থেকে আলোর দিকে উত্তরণের সঙ্গে যুক্ত।</p>
+    </div>
+    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-card border border-border/80 shadow-xs">
+      <span class="size-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">৪</span>
+      <p class="text-xs sm:text-sm font-serif text-foreground/90">সালাত মানুষের নৈতিক আচরণ ও পবিত্রতার সঙ্গে যুক্ত।</p>
+    </div>
+    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-card border border-border/80 shadow-xs">
+      <span class="size-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">৫</span>
+      <p class="text-xs sm:text-sm font-serif text-foreground/90">সালাত সামাজিক দায়িত্ব ও মানবতার কল্যাণের সঙ্গে যুক্ত।</p>
+    </div>
+    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-card border border-border/80 shadow-xs">
+      <span class="size-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">৬</span>
+      <p class="text-xs sm:text-sm font-serif text-foreground/90">সালাত বিপদের সময় ও চরম প্রতিকূল পরিস্থিতিতেও কার্যকর।</p>
+    </div>
+    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-card border border-border/80 shadow-xs">
+      <span class="size-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">৭</span>
+      <p class="text-xs sm:text-sm font-serif text-foreground/90">সালাতের সঙ্গে শারীরিক অবস্থার সম্পর্ক আছে, কিন্তু তার মর্মার্থ কেবল শারীরিক ভঙ্গিমায় সীমাবদ্ধ নয়।</p>
+    </div>
+  </div>
+
+  <div class="p-4 sm:p-5 rounded-2xl bg-primary/10 border border-primary/25 text-center sm:text-left">
+    <p class="text-sm sm:text-base font-serif font-bold text-foreground leading-relaxed">
+      এই পর্যবেক্ষণগুলো থেকে একটি অতীব গুরুত্বপূর্ণ সত্য সামনে আসে:<br/>
+      <span class="text-primary">সালাতের কোনো বাহ্যিক প্রকাশ থাকতে পারে, কিন্তু সালাতের ধারণা তার বাহ্যিক প্রকাশের চেয়েও অনেক বেশি বিস্তৃত ও সর্বব্যাপী।</span>
+    </p>
+  </div>
+</div>
+
+<!-- ১৪. কুরআনের পরীক্ষা -->
+<div class="my-10 space-y-5">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-foreground flex items-center gap-2.5">
+      <span class="text-primary text-xl font-mono">১৪</span>
+      <span>কুরআনের পরীক্ষা</span>
+    </h2>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/90">
+    কুরআন আমাদের চিন্তাশীল গবেষণার পদ্ধতি নিজেই বাতলে দেয়:
+  </p>
+
+  <!-- ৪:৮২ আয়াত -->
+  <div class="p-5 rounded-2xl bg-card border border-border/80 space-y-3 shadow-xs">
+    <div class="p-4 rounded-xl bg-muted/40 border border-border/60 text-right" dir="rtl">
+      <p class="font-['Amiri',_serif] text-xl sm:text-2xl text-foreground font-medium leading-[2.2]">
+        أَفَلَا يَتَدَبَّرُونَ ٱلْقُرْءَانَ ۚ وَلَوْ كَانَ مِنْ عِندِ غَيْرِ ٱللَّهِ لَوَجَدُوا فِيهِ ٱخْتِلَٰفًا كَثِيرًا
+      </p>
+    </div>
+    <div class="text-xs sm:text-sm font-sans text-muted-foreground">
+      <strong>উচ্চারণ:</strong> Afalā yatadabbarūna al-Qurʾān? Wa-law kāna min ʿindi ghayri Allāhi la-wajadū fīhi ikhtilāfan kathīrā.
+    </div>
+    <div class="text-sm sm:text-base font-serif font-semibold text-foreground/90 leading-relaxed">
+      <strong>অনুবাদ:</strong> “তবে কি তারা কুরআন নিয়ে গভীরভাবে চিন্তা করে না? আর যদি এটি আল্লাহ ছাড়া অন্য কারও কাছ থেকে হতো, তবে তারা এতে অনেক বৈপরীত্য পেত।” (সূরা আন-নিসা, ৪:৮২)
+    </div>
+  </div>
+
+  <div class="p-4 sm:p-5 rounded-2xl bg-card border border-border/80 space-y-2 shadow-xs">
+    <div class="text-sm font-bold text-primary">শব্দমূল বিশ্লেষণ: يَتَدَبَّرُونَ (yatadabbarūn) — ধাতু: د ب ر (da-ba-ra)</div>
+    <p class="text-xs sm:text-sm font-serif text-muted-foreground leading-relaxed">
+      এর সঙ্গে পেছন, পরিণতি, এবং কোনো বিষয়ের অতল গভীরে গিয়ে তার চূড়ান্ত প্রভাব পর্যবেক্ষণের ধারণা যুক্ত।
+    </p>
+    <p class="text-xs sm:text-sm font-serif text-foreground/90 leading-relaxed">
+      অতএব একটি শব্দকে বুঝতে হলে কুরআনের বিভিন্ন স্থানে তার ব্যবহারকে সামগ্রিকভাবে পর্যবেক্ষণ করাই একমাত্র প্রামাণ্য ও স্বাভাবিক পদ্ধতি। ‘সালাত’-এর ক্ষেত্রেও হুবহু একই নীতি প্রযোজ্য।
+    </p>
+  </div>
+</div>
+
+<!-- ১৫. উপসংহার -->
+<div class="my-10 space-y-5">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-foreground flex items-center gap-2.5">
+      <span class="text-primary text-xl font-mono">১৫</span>
+      <span>উপসংহার</span>
+    </h2>
+  </div>
+
+  <p class="text-base font-serif leading-relaxed text-foreground/95">
+    “সালাত”কে কেবল “নামাজ” বলে অনুবাদ করে থেমে গেলে কুরআনের শব্দটির বিস্তৃত দিগন্ত আমাদের চোখের আড়ালে চলে যেতে পারে। আবার প্রচলিত নামাজের সব শারীরিক প্রকাশকে কুরআনবহির্ভূত বলে এক কথায় বাতিল করাও কুরআনের সামগ্রিক পাঠের সঙ্গে সঙ্গতিপূর্ণ নয়।
+  </p>
+
+  <div class="p-5 rounded-2xl bg-card border border-border/80 space-y-3">
+    <p class="text-sm sm:text-base font-serif font-semibold text-foreground leading-relaxed">
+      বরং কুরআনের আয়াতগুলো একত্রে দেখলে যে বিষয়টি গভীর গবেষণার দাবি রাখে তা হলো:
+    </p>
+    <p class="text-base sm:text-lg font-serif font-bold text-primary leading-relaxed">
+      সালাতের মূল ধারণা কী এবং তার সঙ্গে কিয়াম, রুকু, সিজদা, ওযু, কিবলা, মসজিদ ও নির্দিষ্ট সময়ের সম্পর্ক কী?
+    </p>
+    <p class="text-xs sm:text-sm font-serif text-muted-foreground leading-relaxed">
+      এই প্রশ্নের উত্তর খুঁজতে হলে প্রতিটি শব্দের আরবি রূপ, ধাতু, ব্যাকরণ, প্রসঙ্গ এবং কুরআনের অন্যান্য ব্যবহার পাশাপাশি রাখতে হবে। কারণ কুরআনের কোনো একটি শব্দের অর্থ তার প্রচলিত অনুবাদ দিয়ে শেষ হয়ে যায় না।
+    </p>
+  </div>
+
+  <div class="p-6 rounded-2xl bg-primary/10 border-2 border-primary/30 space-y-3 text-center">
+    <p class="text-base sm:text-lg font-serif font-bold text-foreground">
+      সালাত তাই শুধু একটি শব্দের অনুবাদ নয়; এটি কুরআনের ভেতরে একটি সম্পূর্ণ ধারণাগত ক্ষেত্র।
+    </p>
+    <p class="text-xs sm:text-sm font-serif text-muted-foreground">
+      আর সেই ক্ষেত্রের কেন্দ্রে রয়েছে আল্লাহর স্মরণ, মানুষের অবস্থার পরিবর্তন, নৈতিক সংযম এবং অন্ধকার থেকে আলোর দিকে উত্তরণ।
+    </p>
+  </div>
+
+  <div class="p-5 rounded-xl bg-muted/40 border-l-4 border-primary text-center sm:text-left my-6 space-y-2">
+    <p class="text-base font-serif text-foreground font-semibold leading-relaxed">
+      “আমরা সালাত করি” — এই কথার চেয়েও গভীর ও দোদুল্যমান প্রশ্ন হলো:
+    </p>
+    <p class="text-lg sm:text-xl font-serif font-bold text-primary leading-relaxed">
+      “আমাদের সালাত কি সত্যিই আমাদের জীবনকে সেই আলোর দিকে নিয়ে যাচ্ছে, যার কথা কুরআন বলেছে?”
+    </p>
+  </div>
+</div>`,content_en:null,cover_image_url:null,published:!0,published_at:`2026-09-18T22:20:00.000Z`,created_at:`2026-09-18T22:20:00.000Z`,updated_at:`2026-09-20T00:00:00.000Z`,author_id:`38aa28c8-3535-4a1b-ba06-3d1e2792a9c1`,category_id:`9397b0e6-f196-47a1-80bd-fdfc98f82015`,tags:[`কুরআনিক`,`সালাত`,`নামাজ`,`কুরআনিক সালাত`,`শব্দমূল অনুসন্ধান`,`সূরা আহযাব ৩৩:৪৩`,`সূরা আনকাবূত ২৯:৪৫`,`সূরা মাউন`,`তাদাব্বুর`,`আলম এম.`],author:{id:`38aa28c8-3535-4a1b-ba06-3d1e2792a9c1`,name_bn:`আলম এম.`,name_en:`Alam M`,bio_bn:`কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।`,bio_en:`The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.`,image_url:`https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp`},category:{id:`9397b0e6-f196-47a1-80bd-fdfc98f82015`,name_bn:`কুরআনিক`,name_en:`Quranic`,slug:`quranic`,description_bn:`পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।`,description_en:`Quranic reflections, deep contemplation, and thematic explorations.`,sort_order:2,is_restricted:!1}},{id:`9c4b72ef-5f1e-4cb8-bdf4-f7b587e91d03`,slug:`quran-o-adhunik-biggan-birodh-naki-pather-bhul`,title_bn:`কুরআন ও আধুনিক বিজ্ঞান: বিরোধ, নাকি পাঠের ভুল?`,title_en:`The Quran and Modern Science: Conflict or Misreading?`,excerpt_bn:`কুরআন ও বিজ্ঞানের আপাত বিরোধ কি বাস্তব, নাকি অনুবাদ ও পাঠের ভুল? ছয় দিন বনাম ছয় পর্যায়, সাত আসমান, যুলকারনাইনের সূর্যের অস্তগমন এবং মহাজাগতিক গতিশীলতার প্রেক্ষাপটে সূরা নিসার ৪:৮২ নীতির আলোকে গভীর তাত্ত্বিক ও ভাষাতাত্ত্বিক অনুসন্ধান।`,excerpt_en:`Is the apparent conflict between the Quran and science real or a misreading of text and translation? An in-depth linguistic and systemic exploration of the Six Ayyam, Seven Heavens, and celestial motion through Surah An-Nisa 4:82.`,content_bn:`<div class="article-lead space-y-4 mb-8">
   <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 shadow-xs">
     <span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
     <span>কুরআনিক দর্শন • বিজ্ঞান, অনুবাদ ও পাঠের মূলনীতি</span>
