@@ -97,6 +97,51 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "a87f4c1e-92d6-48b3-b1d5-8f6a9e2c4510",
+    "slug": "quraner-salat-namajer-procholito-dharonar-baire-ekti-quranic-onushondhan",
+    "title_bn": "কুরআনের ‘সালাত’: নামাজের প্রচলিত ধারণার বাইরে একটি কুরআনিক অনুসন্ধান",
+    "title_en": "The Quranic 'Salat': A Quranic Exploration Beyond Conventional Notions of Namaz",
+    "excerpt_bn": "কুরআনে সালাত (الصَّلَاة) একটি অত্যন্ত গুরুত্বপূর্ণ শব্দ। প্রচলিত ধারণা অনুযায়ী সালাত মানেই কি কেবল শারীরিক নামাজ? সংস্কৃত 'নমস + অজ' বনাম ফারসি 'নামাজ'-এর ব্যুৎপত্তি, ৩৩:৪৩-এ আল্লাহর সালাত ও অন্ধকার থেকে আলোতে উত্তরণ, যিকর, ফাহশা ও মুনকার নিবৃত্তি, মাউন ও মুনাফিকদের সালাত এবং ৪:৮২ নীতির আলোকে গভীর তাত্ত্বিক ও শব্দতাত্ত্বিক অনুসন্ধান।",
+    "excerpt_en": "Is Quranic Salat identical to conventional Namaz? A linguistic and conceptual exploration of Salah, the etymology of 'Namaz', Allah's Salah in Surah 33:43, Dhikr, moral restraint, Surah Al-Ma'un, and Surah 4:82.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-18T22:20:00.000Z",
+    "created_at": "2026-09-18T22:20:00.000Z",
+    "updated_at": "2026-09-20T00:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "tags": [
+      "কুরআনিক",
+      "সালাত",
+      "নামাজ",
+      "কুরআনিক সালাত",
+      "শব্দমূল অনুসন্ধান",
+      "সূরা আহযাব ৩৩:৪৩",
+      "সূরা আনকাবূত ২৯:৪৫",
+      "সূরা মাউন",
+      "তাদাব্বুর",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    }
+  },
+  {
     "id": "9c4b72ef-5f1e-4cb8-bdf4-f7b587e91d03",
     "slug": "quran-o-adhunik-biggan-birodh-naki-pather-bhul",
     "title_bn": "কুরআন ও আধুনিক বিজ্ঞান: বিরোধ, নাকি পাঠের ভুল?",
