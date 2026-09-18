@@ -97,6 +97,50 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "e7d142f8-58bc-49e1-93c4-1a2b3c4d5e67",
+    "slug": "durood-salat-o-33-56-quran-asole-ki-nirdesh-diyeche",
+    "title_bn": "দরুদ, সালাত ও ৩৩:৫৬ — কুরআন আসলে কী নির্দেশ দিয়েছে?",
+    "title_en": "Durood, Salat and 33:56 — What Did the Quran Actually Command?",
+    "excerpt_bn": "৩৩:৫৬ আয়াতে মুমিনদের নবীর ওপর صَلُّوا عَلَيْهِ ও وَسَلِّمُوا تَسْلِيمًا-এর সরাসরি নির্দেশ রয়েছে। কিন্তু صَلَاة / يُصَلِّي / صَلُّوا-এর কুরআনিক অর্থ কী? ৩৩:৪৩, ৯:১০৩, ২:২৮৫, ৪৯:১৩ ও ৩৯:৪৫-এর আলোকে ৩৩:৫৬ কি পরবর্তী প্রচলিত নির্দিষ্ট দরুদে ইবরাহিমকে বাধ্যতামূলক করেছে, নাকি এর গভীরে রয়েছে সমর্থন, আনুগত্য ও সংযোগের এক সুদূরপ্রসারী কুরআনিক নির্দেশনা?",
+    "excerpt_en": "Surah 33:56 commands believers to send Salah upon the Prophet and submit completely. What is the Quranic essence of Salah in 33:43, 9:103, and 33:56? Does it prescribe a rigid subsequent formula, or a profound orientation of commitment and support?",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-19T00:20:00.000Z",
+    "created_at": "2026-09-19T00:20:00.000Z",
+    "updated_at": "2026-09-20T00:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "tags": [
+      "কুরআনিক",
+      "দরুদ ও সালাত",
+      "সূরা আল-আহযাব ৩৩:৫৬",
+      "সূরা আল-আহযাব ৩৩:৪৩",
+      "সূরা আত-তাওবা ৯:১০৩",
+      "শব্দমূল অনুসন্ধান",
+      "দরুদে ইবরাহিম",
+      "তাদাব্বুর",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    }
+  },
+  {
     "id": "d2b519e8-46c7-43a0-8e1f-7b91c3d05e21",
     "slug": "sofore-ki-sotti-salat-ordhek-hoye-jay-an-nisa-4-101-103",
     "title_bn": "সফরে কি সত্যিই সালাত অর্ধেক হয়ে যায়? সূরা আন-নিসা ৪:১০১–১০৩-এর একটি কুরআনকেন্দ্রিক পাঠ",
