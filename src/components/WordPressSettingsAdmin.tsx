@@ -3391,7 +3391,7 @@ export function WordPressSettingsAdmin({
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
                       <h3 className="text-sm font-bold text-foreground">
-                        অ্যান্ড্রয়েড অ্যাপ (১০০% অফলাইন APK v3.2.6) ও প্লে স্টোর প্যাকেজ
+                        অ্যান্ড্রয়েড অ্যাপ (১০০% অফলাইন APK v3.2.7) ও প্লে স্টোর প্যাকেজ
                       </h3>
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                         Play Console Ready
@@ -3419,14 +3419,14 @@ export function WordPressSettingsAdmin({
                 <div className="p-3 rounded-lg border border-border/80 bg-card flex flex-col justify-between space-y-2">
                   <div>
                     <span className="text-xs font-bold text-foreground block">
-                      ১০০% অফলাইন APK (v3.2.6)
+                      ১০০% অফলাইন APK (v3.2.7)
                     </span>
                     <span className="text-[11px] text-muted-foreground">
                       ১১৪ সূরা প্রি-ইনস্টল করা • সাইজ ~২৩.৫ MB
                     </span>
                   </div>
                   <Button asChild size="sm" variant="outline" className="h-7 text-xs border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10">
-                    <a href="/downloads/Quran-Explorer-Offline-v3.2.6.apk" download="Quran-Explorer-Offline-v3.2.6.apk">
+                    <a href="/downloads/Quran-Explorer-Offline-v3.2.7.apk" download="Quran-Explorer-Offline-v3.2.7.apk">
                       <Download className="size-3 mr-1.5" />
                       APK ডাউনলোড
                     </a>

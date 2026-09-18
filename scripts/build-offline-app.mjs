@@ -164,8 +164,21 @@ async function main() {
     for (const file of fs.readdirSync(surahsDir)) {
       if (file.endsWith('.json')) {
         const filePath = path.join(surahsDir, file);
-        const content = fs.readFileSync(filePath, 'utf-8');
-        fs.writeFileSync(filePath, JSON.stringify(JSON.parse(content)));
+        try {
+          const content = fs.readFileSync(filePath, 'utf-8');
+          const minified = JSON.stringify(JSON.parse(content));
+          if (minified.length !== content.length) {
+            fs.writeFileSync(filePath, minified);
+          }
+        } catch {
+          try {
+            await new Promise((r) => setTimeout(r, 100));
+            const content = fs.readFileSync(filePath, 'utf-8');
+            fs.writeFileSync(filePath, JSON.stringify(JSON.parse(content)));
+          } catch (err) {
+            console.warn(`Warning: skipped minifying ${file}: ${err.message}`);
+          }
+        }
       }
     }
   }
