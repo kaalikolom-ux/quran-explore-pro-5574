@@ -107,11 +107,37 @@ function extractClientIp(request: Request): string {
 // In-memory fallback cache for fast analytics aggregation and resilience
 const fallbackSessionsMap = new Map<string, VisitorSessionData>();
 
+// 30-Day Auto Retention: Purges sessions older than 30 days once per hour
+let lastCleanupTimestamp = 0;
+async function autoCleanupOldSessions() {
+  const now = Date.now();
+  // Throttle cleanup check to at most once every 60 minutes
+  if (now - lastCleanupTimestamp < 60 * 60 * 1000) return;
+  lastCleanupTimestamp = now;
+
+  try {
+    const thirtyDaysAgoIso = new Date(now - 30 * 24 * 60 * 60 * 1000).toISOString();
+    await supabase
+      .from("visitor_sessions" as any)
+      .delete()
+      .lt("last_active_at", thirtyDaysAgoIso);
+
+    // Also clean up in-memory map
+    const cutoff = now - 30 * 24 * 60 * 60 * 1000;
+    for (const [id, s] of fallbackSessionsMap.entries()) {
+      if (new Date(s.last_active_at).getTime() < cutoff) {
+        fallbackSessionsMap.delete(id);
+      }
+    }
+  } catch {}
+}
+
 export const Route = createFileRoute("/api/public/analytics")({
   server: {
     handlers: {
       // 1. POST: Ingest visitor heartbeat or beacon
       POST: async ({ request }) => {
+        void autoCleanupOldSessions();
         try {
           const body = (await request.json().catch(() => ({}))) as {
             sessionId?: string;
@@ -263,6 +289,7 @@ export const Route = createFileRoute("/api/public/analytics")({
 
       // 2. GET: Retrieve aggregated analytics data & visitor sessions for Admin Dashboard
       GET: async ({ request }) => {
+        void autoCleanupOldSessions();
         try {
           const url = new URL(request.url);
           const timeframe = url.searchParams.get("timeframe") || "today"; // today, 7d, 30d, all

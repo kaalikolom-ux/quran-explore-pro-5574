@@ -995,12 +995,13 @@ export function VisitorAnalyticsAdmin() {
               <span>ভিজিটর সেশন ডেটাবেস স্কিমা (Postgres / Supabase)</span>
             </DialogTitle>
             <DialogDescription className="text-xs">
-              এই টেবিলটিতে সকল ভিজিটরের আইপি, সময় ও সেশন ডেটা স্থায়ীভাবে সংরক্ষিত হয়।
+              এই টেবিলটিতে ৩০ দিনের ভিজিটর আইপি, সময় ও সেশন ডেটা সংরক্ষিত হয়। ১ মাসের বেশি পুরানো ডেটা স্বয়ংক্রিয়ভাবে মুছে যায়।
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3 text-xs pt-1">
             <div className="bg-slate-900 text-slate-100 p-3 rounded font-mono text-[11px] max-h-56 overflow-y-auto leading-relaxed">
-              {`CREATE TABLE public.visitor_sessions (
+              {`-- ১. টেবিল তৈরি
+CREATE TABLE public.visitor_sessions (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   session_id TEXT NOT NULL UNIQUE,
   ip_address TEXT NOT NULL,
@@ -1016,7 +1017,16 @@ export function VisitorAnalyticsAdmin() {
   first_seen_at TIMESTAMPTZ DEFAULT now(),
   last_active_at TIMESTAMPTZ DEFAULT now(),
   is_online BOOLEAN DEFAULT true
-);`}
+);
+
+-- ২. ১ মাসের (৩০ দিন) বেশি পুরানো ডেটা স্বয়ংক্রিয়ভাবে মুছে ফেলার ট্রিগার
+CREATE OR REPLACE FUNCTION public.cleanup_old_visitor_sessions()
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER AS $$
+BEGIN
+  DELETE FROM public.visitor_sessions
+  WHERE last_active_at < now() - INTERVAL '30 days';
+END;
+$$;`}
             </div>
             <p className="text-[11px] text-muted-foreground">
               মাইগ্রেশন ফাইল <code>supabase/migrations/20260918210000_create_visitor_sessions.sql</code> এ সংকলিত আছে।
