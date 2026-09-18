@@ -15,6 +15,7 @@ import { QURAN_THEMATIC_DATABASE } from "@/lib/quranThematicData";
 import { searchQuranSurahs, bnToEnDigits, ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
 import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+import { Pagination } from "@/components/ui/pagination";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -71,6 +72,7 @@ function HomePage() {
   const deferredTerm = useDeferredValue(term);
   const [searchDialogOpen, setSearchDialogOpen] = useState(false);
   const [searchDialogQuery, setSearchDialogQuery] = useState("");
+  const [homeArticlePage, setHomeArticlePage] = useState(1);
   const chapters = useQuery({
     ...chaptersQuery(lang),
     initialData: () =>
@@ -92,7 +94,7 @@ function HomePage() {
 
   const articles = useQuery({
     queryKey: ["articles", "published", "home"],
-    initialData: () => STATIC_ARTICLES_META.slice(0, 3) as any,
+    initialData: () => STATIC_ARTICLES_META as any,
     initialDataUpdatedAt: 0,
     refetchOnMount: true,
     staleTime: 30 * 1000,
@@ -125,8 +127,7 @@ function HomePage() {
           .from("articles")
           .select("*")
           .eq("published", true)
-          .order("created_at", { ascending: false })
-          .limit(10);
+          .order("created_at", { ascending: false });
 
         const dbArticles = data || [];
         const combinedMap = new Map<string, any>();
@@ -152,9 +153,9 @@ function HomePage() {
           return timeB - timeA;
         });
 
-        return sorted.slice(0, 3);
+        return sorted;
       } catch {
-        return STATIC_ARTICLES_META.slice(0, 3);
+        return STATIC_ARTICLES_META;
       }
     },
   });
@@ -221,6 +222,14 @@ function HomePage() {
     // Direct match not found in surahs, open modal with term
     handleOpenSearchWith(term);
   };
+
+  const HOME_POSTS_PER_PAGE = 6;
+  const homeArticlesList = articles.data || [];
+  const homeTotalPages = Math.ceil(homeArticlesList.length / HOME_POSTS_PER_PAGE);
+  const displayedHomeArticles = homeArticlesList.slice(
+    (homeArticlePage - 1) * HOME_POSTS_PER_PAGE,
+    homeArticlePage * HOME_POSTS_PER_PAGE
+  );
 
   return (
     <div>
@@ -587,54 +596,90 @@ function HomePage() {
       </section>
 
       {/* আর্টিকেল সেকশন */}
-      <section className="border-t border-border bg-secondary/40">
+      <section id="latest-articles-section" className="border-t border-border bg-secondary/40 scroll-mt-6">
         <div className="mx-auto w-full max-w-6xl px-4 py-14">
           <div className="flex items-end justify-between gap-4">
-            <h2 className="text-2xl font-semibold text-foreground">{t("latestArticles")}</h2>
+            <div>
+              <h2 className="text-2xl font-semibold text-foreground">{t("latestArticles")}</h2>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {lang === "bn" ? "কুরআনের গবেষণা, তাফসির ও সমসাময়িক প্রবন্ধসমূহ" : "Quranic research, reflections, and contemporary articles"}
+              </p>
+            </div>
             <Link to="/articles" className="inline-flex items-center gap-1 text-sm text-primary hover:underline font-semibold">
               {t("articles")} <ArrowRight className="size-4" />
             </Link>
           </div>
-          {articles.data && articles.data.length > 0 ? (
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 w-full min-w-0">
-              {articles.data.map((a: any) => {
-                const title = lang === "en" && a.title_en ? a.title_en : a.title_bn;
-                const rawBody = a.content_bn || a.body_bn || a.content_en || a.body_en || a.body || "";
-                const excerpt =
-                  lang === "en"
-                    ? getCleanExcerpt(a.excerpt_en, rawBody)
-                    : getCleanExcerpt(a.excerpt_bn, rawBody);
+          {homeArticlesList.length > 0 ? (
+            <>
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full min-w-0">
+                {displayedHomeArticles.map((a: any) => {
+                  const title = lang === "en" && a.title_en ? a.title_en : a.title_bn;
+                  const rawBody = a.content_bn || a.body_bn || a.content_en || a.body_en || a.body || "";
+                  const excerpt =
+                    lang === "en"
+                      ? getCleanExcerpt(a.excerpt_en, rawBody)
+                      : getCleanExcerpt(a.excerpt_bn, rawBody);
 
-                return (
-                  <Link
-                    key={a.id}
-                    to="/articles/$slug"
-                    params={{ slug: a.slug }}
-                    className="card-soft flex flex-col overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]"
-                  >
-                    {a.cover_image_url && (
-                      <img
-                        src={a.cover_image_url}
-                        alt={title}
-                        loading="lazy"
-                        decoding="async"
-                        width="380"
-                        height="160"
-                        className="h-40 w-full object-cover"
-                      />
-                    )}
-                    <div className="p-5">
-                      <h3 className="text-base font-semibold text-foreground">
-                        {title}
-                      </h3>
-                      <p className="mt-2 line-clamp-3 text-sm text-muted-foreground leading-relaxed">
-                        {excerpt}
-                      </p>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
+                  return (
+                    <Link
+                      key={a.id}
+                      to="/articles/$slug"
+                      params={{ slug: a.slug }}
+                      className="card-soft flex flex-col overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] group"
+                    >
+                      {a.cover_image_url ? (
+                        <img
+                          src={a.cover_image_url}
+                          alt={title}
+                          loading="lazy"
+                          decoding="async"
+                          width="380"
+                          height="160"
+                          className="h-40 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="h-40 w-full bg-muted/40 flex items-center justify-center text-sm font-serif text-muted-foreground/60 select-none">
+                          بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+                        </div>
+                      )}
+                      <div className="p-5 flex flex-col flex-1 justify-between">
+                        <div>
+                          <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2">
+                            {title}
+                          </h3>
+                          <p className="mt-2 line-clamp-3 text-xs text-muted-foreground leading-relaxed">
+                            {excerpt}
+                          </p>
+                        </div>
+                        <div className="mt-4 pt-3 border-t border-border/40 flex items-center justify-between text-xs font-medium text-primary">
+                          <span>{lang === "bn" ? "বিস্তারিত পড়ুন" : "Read More"}</span>
+                          <ArrowRight className="size-3.5 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+
+              {homeTotalPages > 1 && (
+                <div className="mt-8">
+                  <Pagination
+                    currentPage={homeArticlePage}
+                    totalPages={homeTotalPages}
+                    totalItems={homeArticlesList.length}
+                    itemsPerPage={HOME_POSTS_PER_PAGE}
+                    onPageChange={(p) => {
+                      setHomeArticlePage(p);
+                      const el = document.getElementById("latest-articles-section");
+                      if (el) {
+                        el.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }
+                    }}
+                    scrollToId="latest-articles-section"
+                  />
+                </div>
+              )}
+            </>
           ) : (
             <p className="mt-6 text-sm text-muted-foreground font-medium">{t("noArticles")}</p>
           )}

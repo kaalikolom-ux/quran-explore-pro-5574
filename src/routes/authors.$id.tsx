@@ -1,15 +1,22 @@
 import { useMemo } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useSearch, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { User, Calendar, BookOpen, ArrowLeft, FileText } from "lucide-react";
+import { z } from "zod";
 
 import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
+import { Pagination } from "@/components/ui/pagination";
 import { STATIC_ARTICLES_META, STATIC_AUTHORS } from "@/lib/staticArticlesMeta";
 import { isUuid } from "@/lib/utils";
 
+const authorSearchSchema = z.object({
+  page: z.coerce.number().int().min(1).optional().default(1),
+});
+
 export const Route = createFileRoute("/authors/$id")({
+  validateSearch: (search) => authorSearchSchema.parse(search),
   head: () => ({
     meta: [
       { title: "লেখক প্রোফাইল ও রচনাবলী — কুরআন অন্বেষা | Quran Explorer" },
@@ -128,6 +135,31 @@ function AuthorDetailPage() {
   const bio = lang === "en" && author.bio_en ? author.bio_en : author.bio_bn;
   const authorArticles = author.articles || [];
 
+  const searchParams = useSearch({ from: "/authors/$id" });
+  const navigate = useNavigate();
+  const POSTS_PER_PAGE = 6;
+  const currentPage = searchParams.page ? Math.max(1, Number(searchParams.page)) : 1;
+  const totalPages = Math.ceil(authorArticles.length / POSTS_PER_PAGE);
+  const paginatedArticles = authorArticles.slice(
+    (currentPage - 1) * POSTS_PER_PAGE,
+    currentPage * POSTS_PER_PAGE
+  );
+
+  const handlePageChange = (newPage: number) => {
+    navigate({
+      to: "/authors/$id",
+      params: { id },
+      search: (prev: any) => ({
+        ...prev,
+        page: newPage === 1 ? undefined : newPage,
+      }),
+    });
+    const el = document.getElementById("author-articles-section");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14 space-y-10">
       <div>
@@ -167,6 +199,7 @@ function AuthorDetailPage() {
 
       {/* লেখকের প্রকাশিত আর্টিকেল তালিকা */}
       <div className="space-y-6">
+        <div id="author-articles-section" className="scroll-mt-6" />
         <h2 className="text-lg font-bold text-foreground font-serif">
           {name} এর প্রকাশিত রচনাবলী ({authorArticles.length})
         </h2>
@@ -176,69 +209,80 @@ function AuthorDetailPage() {
             এই লেখকের কোনো প্রকাশিত আর্টিকেল পাওয়া যায়নি।
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {authorArticles.map((art: any) => {
-              const title = lang === "en" && art.title_en ? art.title_en : art.title_bn;
-              const excerpt = getCleanExcerpt(
-                lang === "en" ? art.content_en : art.content_bn,
-                lang === "en" ? art.excerpt_en : art.excerpt_bn
-              );
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+              {paginatedArticles.map((art: any) => {
+                const title = lang === "en" && art.title_en ? art.title_en : art.title_bn;
+                const excerpt = getCleanExcerpt(
+                  lang === "en" ? art.content_en : art.content_bn,
+                  lang === "en" ? art.excerpt_en : art.excerpt_bn
+                );
 
-              return (
-                <div
-                  key={art.id}
-                  className="card-soft group relative flex flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-md"
-                >
-                  <Link
-                    to="/articles/$slug"
-                    params={{ slug: art.slug }}
-                    className="relative aspect-[16/10] w-full overflow-hidden bg-muted/30 flex items-center justify-center border-b border-border/40 cursor-pointer block"
+                return (
+                  <div
+                    key={art.id}
+                    className="card-soft group relative flex flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-md"
                   >
-                    {art.cover_image_url ? (
-                      <img
-                        src={art.cover_image_url}
-                        alt={title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="text-xl font-serif text-muted-foreground/60 select-none text-center px-4">
-                        بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+                    <Link
+                      to="/articles/$slug"
+                      params={{ slug: art.slug }}
+                      className="relative aspect-[16/10] w-full overflow-hidden bg-muted/30 flex items-center justify-center border-b border-border/40 cursor-pointer block"
+                    >
+                      {art.cover_image_url ? (
+                        <img
+                          src={art.cover_image_url}
+                          alt={title}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="text-xl font-serif text-muted-foreground/60 select-none text-center px-4">
+                          بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+                        </div>
+                      )}
+                    </Link>
+
+                    <div className="flex flex-1 flex-col justify-between p-4">
+                      <div>
+                        <h3 className="text-sm font-bold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                          <Link to="/articles/$slug" params={{ slug: art.slug }}>
+                            {title}
+                          </Link>
+                        </h3>
+                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                          {excerpt}
+                        </p>
                       </div>
-                    )}
-                  </Link>
 
-                  <div className="flex flex-1 flex-col justify-between p-4">
-                    <div>
-                      <h3 className="text-sm font-bold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
-                        <Link to="/articles/$slug" params={{ slug: art.slug }}>
-                          {title}
+                      <div className="mt-4 pt-3 border-t border-border/50 text-[11px] text-muted-foreground flex items-center justify-between">
+                        <span>
+                          {art.published_at
+                            ? new Date(art.published_at).toLocaleDateString(lang === "en" ? "en-US" : "bn-BD")
+                            : ""}
+                        </span>
+                        <Link
+                          to="/articles/$slug"
+                          params={{ slug: art.slug }}
+                          className="font-medium text-primary hover:underline"
+                        >
+                          পড়ুন →
                         </Link>
-                      </h3>
-                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                        {excerpt}
-                      </p>
-                    </div>
-
-                    <div className="mt-4 pt-3 border-t border-border/50 text-[11px] text-muted-foreground flex items-center justify-between">
-                      <span>
-                        {art.published_at
-                          ? new Date(art.published_at).toLocaleDateString(lang === "en" ? "en-US" : "bn-BD")
-                          : ""}
-                      </span>
-                      <Link
-                        to="/articles/$slug"
-                        params={{ slug: art.slug }}
-                        className="font-medium text-primary hover:underline"
-                      >
-                        পড়ুন →
-                      </Link>
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              totalItems={authorArticles.length}
+              itemsPerPage={POSTS_PER_PAGE}
+              onPageChange={handlePageChange}
+              scrollToId="author-articles-section"
+            />
+          </>
         )}
       </div>
     </div>

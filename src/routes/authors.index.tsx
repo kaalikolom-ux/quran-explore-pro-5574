@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { User, FileText, ChevronRight, PenTool } from "lucide-react";
@@ -5,6 +6,7 @@ import { User, FileText, ChevronRight, PenTool } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";
 import { STATIC_AUTHORS } from "@/lib/staticArticlesMeta";
+import { Pagination } from "@/components/ui/pagination";
 
 export const Route = createFileRoute("/authors/")({
   head: () => ({
@@ -53,9 +55,18 @@ function AuthorsDirectoryPage() {
   });
 
   const authorsList = Array.isArray(authors) && authors.length > 0 ? authors : Object.values(STATIC_AUTHORS);
+  const [currentPage, setCurrentPage] = useState(1);
+  const AUTHORS_PER_PAGE = 6;
+  const totalPages = Math.ceil(authorsList.length / AUTHORS_PER_PAGE);
+  const paginatedAuthors = authorsList.slice(
+    (currentPage - 1) * AUTHORS_PER_PAGE,
+    currentPage * AUTHORS_PER_PAGE
+  );
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12">
+      <div id="authors-directory-top" className="scroll-mt-6" />
+
       {/* কলম আইকনসহ ডেডিকেটেড পেইজ হেডার */}
       <div className="mb-10 text-center max-w-2xl mx-auto space-y-2">
         <div className="inline-flex items-center justify-center size-12 rounded-2xl bg-primary/10 text-primary mb-2 shadow-xs border border-primary/20">
@@ -81,59 +92,80 @@ function AuthorsDirectoryPage() {
           <p className="text-sm text-muted-foreground">কোনো লেখকের প্রোফাইল পাওয়া যায়নি।</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {authorsList.map((author: any) => {
-            const name = lang === "en" && author.name_en ? author.name_en : author.name_bn;
-            const bio = lang === "en" && author.bio_en ? author.bio_en : author.bio_bn;
-            const publishedCount =
-              author.articles?.filter((a: any) => a.published && !a.deleted_at).length || 0;
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {paginatedAuthors.map((author: any) => {
+              const name = lang === "en" && author.name_en ? author.name_en : author.name_bn;
+              const bio = lang === "en" && author.bio_en ? author.bio_en : author.bio_bn;
+              const publishedCount =
+                author.articles?.filter((a: any) => a.published && !a.deleted_at).length || 0;
 
-            return (
-              <Link
-                key={author.id}
-                to="/authors/$id"
-                params={{ id: author.id }}
-                className="card-soft group flex flex-col justify-between p-6 transition-all hover:-translate-y-1 hover:shadow-md cursor-pointer"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center gap-4">
-                    {author.image_url ? (
-                      <img
-                        src={author.image_url}
-                        alt={name}
-                        className="size-14 rounded-full object-cover border-2 border-primary/30"
-                      />
-                    ) : (
-                      <div className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary border border-primary/20">
-                        <User className="size-7" />
+              return (
+                <Link
+                  key={author.id}
+                  to="/authors/$id"
+                  params={{ id: author.id }}
+                  className="card-soft group flex flex-col justify-between p-6 transition-all hover:-translate-y-1 hover:shadow-md cursor-pointer"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-4">
+                      {author.image_url ? (
+                        <img
+                          src={author.image_url}
+                          alt={name}
+                          className="size-14 rounded-full object-cover border-2 border-primary/30"
+                        />
+                      ) : (
+                        <div className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary border border-primary/20">
+                          <User className="size-7" />
+                        </div>
+                      )}
+                      <div>
+                        <h2 className="text-base font-bold font-serif text-foreground group-hover:text-primary transition-colors">
+                          {name}
+                        </h2>
+                        <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground mt-0.5">
+                          <FileText className="size-3" />
+                          {publishedCount} টি প্রকাশিত আর্টিকেল
+                        </span>
                       </div>
-                    )}
-                    <div>
-                      <h2 className="text-base font-bold font-serif text-foreground group-hover:text-primary transition-colors">
-                        {name}
-                      </h2>
-                      <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground mt-0.5">
-                        <FileText className="size-3" />
-                        {publishedCount} টি প্রকাশিত আর্টিকেল
-                      </span>
                     </div>
+
+                    {bio && (
+                      <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed font-serif">
+                        {bio}
+                      </p>
+                    )}
                   </div>
 
-                  {bio && (
-                    <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed font-serif">
-                      {bio}
-                    </p>
-                  )}
-                </div>
+                  <div className="mt-5 flex items-center justify-end border-t border-border/40 pt-3 text-xs font-semibold text-primary">
+                    <span>সব লেখা দেখুন</span>
+                    <ChevronRight className="size-4 ml-0.5 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
 
-                <div className="mt-5 flex items-center justify-end border-t border-border/40 pt-3 text-xs font-semibold text-primary">
-                  <span>সব লেখা দেখুন</span>
-                  <ChevronRight className="size-4 ml-0.5 transition-transform group-hover:translate-x-1" />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+          {totalPages > 1 && (
+            <div className="mt-8">
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                totalItems={authorsList.length}
+                itemsPerPage={AUTHORS_PER_PAGE}
+                onPageChange={(p) => {
+                  setCurrentPage(p);
+                  const el = document.getElementById("authors-directory-top");
+                  if (el) {
+                    el.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }
+                }}
+                scrollToId="authors-directory-top"
+              />
+            </div>
+          )}
+        </>
       )}
     </div>
   );

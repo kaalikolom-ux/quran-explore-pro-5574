@@ -1,9 +1,11 @@
+import { useState, useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Bookmark, ExternalLink, Trash2 } from "lucide-react";
 
 import { usePrefs } from "@/lib/prefs";
 import { useBookmarks } from "@/lib/bookmarks";
 import { Button } from "@/components/ui/button";
+import { Pagination } from "@/components/ui/pagination";
 
 export const Route = createFileRoute("/bookmarks")({
   head: () => ({
@@ -18,6 +20,20 @@ export const Route = createFileRoute("/bookmarks")({
 function BookmarksPage() {
   const { t } = usePrefs();
   const { bookmarks, removeBookmark, clearBookmarks } = useBookmarks();
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 6;
+  const totalPages = Math.ceil(bookmarks.length / ITEMS_PER_PAGE);
+
+  useEffect(() => {
+    if (currentPage > 1 && currentPage > totalPages) {
+      setCurrentPage(Math.max(1, totalPages));
+    }
+  }, [totalPages, currentPage]);
+
+  const paginatedBookmarks = bookmarks.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-12">
@@ -48,74 +64,96 @@ function BookmarksPage() {
           </Button>
         </div>
       ) : (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {bookmarks.map((b, index) => {
-            const isArticle = b.kind === "article";
-            const isAyah = b.kind === "ayah";
-            const surahId = "surah" in b ? String(b.surah) : "1";
-            const ayahNum = isAyah && "ayah" in b ? String(b.ayah) : undefined;
-            const articleSlug = isArticle && "slug" in b ? b.slug : "";
+        <>
+          <div id="bookmarks-top" className="scroll-mt-6" />
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {paginatedBookmarks.map((b, index) => {
+              const isArticle = b.kind === "article";
+              const isAyah = b.kind === "ayah";
+              const surahId = "surah" in b ? String(b.surah) : "1";
+              const ayahNum = isAyah && "ayah" in b ? String(b.ayah) : undefined;
+              const articleSlug = isArticle && "slug" in b ? b.slug : "";
 
-            return (
-              <div
-                key={index}
-                className="card-soft group relative flex items-center justify-between p-5 transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]"
-              >
-                {isArticle ? (
-                  <Link
-                    to="/articles/$slug"
-                    params={{ slug: articleSlug }}
-                    className="flex-1 min-w-0 pr-3"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-foreground">
-                        আর্টিকেল
-                      </span>
-                    </div>
-                    <h3 className="mt-2 text-base font-medium truncate group-hover:text-primary transition-colors flex items-center gap-1.5">
-                      {b.label}
-                      <ExternalLink className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-primary shrink-0" />
-                    </h3>
-                  </Link>
-                ) : (
-                  <Link
-                    to="/surah/$id"
-                    params={{ id: surahId }}
-                    search={ayahNum ? { ayah: ayahNum } : undefined}
-                    hash={ayahNum ? `ayah-${ayahNum}` : undefined}
-                    className="flex-1 min-w-0 pr-3"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-foreground">
-                        {isAyah ? "আয়াত" : "সুরা"}
-                      </span>
-                      <span className="text-xs text-muted-foreground font-semibold">
-                        {surahId}{ayahNum ? `:${ayahNum}` : ""}
-                      </span>
-                    </div>
-                    <h3 className="mt-2 text-base font-medium truncate group-hover:text-primary transition-colors flex items-center gap-1.5">
-                      {b.label}
-                      <ExternalLink className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-primary shrink-0" />
-                    </h3>
-                  </Link>
-                )}
-
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="shrink-0 text-muted-foreground hover:text-destructive"
-                  title="রিমুভ করুন"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    removeBookmark(b);
-                  }}
+              return (
+                <div
+                  key={index}
+                  className="card-soft group relative flex items-center justify-between p-5 transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]"
                 >
-                  <Trash2 className="size-4" />
-                </Button>
-              </div>
-            );
-          })}
-        </div>
+                  {isArticle ? (
+                    <Link
+                      to="/articles/$slug"
+                      params={{ slug: articleSlug }}
+                      className="flex-1 min-w-0 pr-3"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-foreground">
+                          আর্টিকেল
+                        </span>
+                      </div>
+                      <h3 className="mt-2 text-base font-medium truncate group-hover:text-primary transition-colors flex items-center gap-1.5">
+                        {b.label}
+                        <ExternalLink className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-primary shrink-0" />
+                      </h3>
+                    </Link>
+                  ) : (
+                    <Link
+                      to="/surah/$id"
+                      params={{ id: surahId }}
+                      search={ayahNum ? { ayah: ayahNum } : undefined}
+                      hash={ayahNum ? `ayah-${ayahNum}` : undefined}
+                      className="flex-1 min-w-0 pr-3"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-foreground">
+                          {isAyah ? "আয়াত" : "সুরা"}
+                        </span>
+                        <span className="text-xs text-muted-foreground font-semibold">
+                          {surahId}{ayahNum ? `:${ayahNum}` : ""}
+                        </span>
+                      </div>
+                      <h3 className="mt-2 text-base font-medium truncate group-hover:text-primary transition-colors flex items-center gap-1.5">
+                        {b.label}
+                        <ExternalLink className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-primary shrink-0" />
+                      </h3>
+                    </Link>
+                  )}
+
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="shrink-0 text-muted-foreground hover:text-destructive"
+                    title="রিমুভ করুন"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      removeBookmark(b);
+                    }}
+                  >
+                    <Trash2 className="size-4" />
+                  </Button>
+                </div>
+              );
+            })}
+          </div>
+
+          {totalPages > 1 && (
+            <div className="mt-8">
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                totalItems={bookmarks.length}
+                itemsPerPage={ITEMS_PER_PAGE}
+                onPageChange={(p) => {
+                  setCurrentPage(p);
+                  const el = document.getElementById("bookmarks-top");
+                  if (el) {
+                    el.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }
+                }}
+                scrollToId="bookmarks-top"
+              />
+            </div>
+          )}
+        </>
       )}
     </div>
   );

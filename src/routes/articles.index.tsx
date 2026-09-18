@@ -10,6 +10,7 @@ import { useIsAdmin } from "@/lib/auth";
 import { useCategoryAccess } from "@/lib/accessControl";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Pagination } from "@/components/ui/pagination";
 import { STATIC_ARTICLES_META, STATIC_CATEGORIES, STATIC_AUTHORS } from "@/lib/staticArticlesMeta";
 import { getCachedDynamicArticles } from "@/lib/dualSupportSync";
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
@@ -19,6 +20,7 @@ const searchSchema = z.object({
   author: z.string().optional(),
   q: z.string().optional(),
   tag: z.string().optional(),
+  page: z.coerce.number().int().min(1).optional().default(1),
 });
 
 export const Route = createFileRoute("/articles/")({
@@ -345,6 +347,30 @@ function ArticlesIndexPage() {
     return true;
   });
 
+  const POSTS_PER_PAGE = 6;
+  const currentPage = searchParams.page ? Math.max(1, Number(searchParams.page)) : 1;
+  const totalPages = Math.ceil(filteredArticles.length / POSTS_PER_PAGE);
+  const paginatedArticles = filteredArticles.slice(
+    (currentPage - 1) * POSTS_PER_PAGE,
+    currentPage * POSTS_PER_PAGE
+  );
+
+  const handlePageChange = (newPage: number) => {
+    navigate({
+      to: "/articles",
+      search: (prev) => ({
+        ...prev,
+        page: newPage === 1 ? undefined : newPage,
+      }),
+    });
+    const el = document.getElementById("articles-list-top");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   const activeAuthorObj = authors.find((a) => a.id === selectedAuthor);
 
   return (
@@ -370,6 +396,8 @@ function ArticlesIndexPage() {
         </div>
       </div>
 
+      <div id="articles-list-top" className="scroll-mt-6" />
+
       {/* যদি নির্দিষ্ট সার্চ কোয়েরি থাকে (?q=...) */}
       {searchQuery && (
         <div className="mb-6 flex items-center justify-between p-3 rounded-xl border border-primary/30 bg-primary/5 text-xs">
@@ -381,7 +409,7 @@ function ArticlesIndexPage() {
             type="button"
             onClick={() => {
               setSearchQuery(null);
-              navigate({ to: "/articles", search: (prev) => ({ ...prev, q: undefined }) });
+              navigate({ to: "/articles", search: (prev) => ({ ...prev, q: undefined, page: undefined }) });
             }}
             className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
           >
@@ -401,7 +429,7 @@ function ArticlesIndexPage() {
             type="button"
             onClick={() => {
               setSelectedAuthor(null);
-              navigate({ to: "/articles", search: (prev) => ({ ...prev, author: undefined }) });
+              navigate({ to: "/articles", search: (prev) => ({ ...prev, author: undefined, page: undefined }) });
             }}
             className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
           >
@@ -421,7 +449,7 @@ function ArticlesIndexPage() {
             type="button"
             onClick={() => {
               setSelectedTag(null);
-              navigate({ to: "/articles", search: (prev) => ({ ...prev, tag: undefined }) });
+              navigate({ to: "/articles", search: (prev) => ({ ...prev, tag: undefined, page: undefined }) });
             }}
             className="flex items-center gap-1 text-xs text-muted-foreground hover:text-destructive cursor-pointer transition-colors"
           >
@@ -437,7 +465,7 @@ function ArticlesIndexPage() {
             type="button"
             onClick={() => {
               setSelectedCategory(null);
-              navigate({ to: "/articles", search: (prev) => ({ ...prev, category: undefined }) });
+              navigate({ to: "/articles", search: (prev) => ({ ...prev, category: undefined, page: undefined }) });
             }}
             className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
               selectedCategory === null
@@ -461,7 +489,7 @@ function ArticlesIndexPage() {
                   onClick={() => {
                     const nextCat = isSelected ? undefined : cat.slug;
                     setSelectedCategory(nextCat || null);
-                    navigate({ to: "/articles", search: (prev) => ({ ...prev, category: nextCat }) });
+                    navigate({ to: "/articles", search: (prev) => ({ ...prev, category: nextCat, page: undefined }) });
                   }}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                     isSelected
@@ -492,110 +520,121 @@ function ArticlesIndexPage() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {filteredArticles.map((art: any) => {
-            const title = lang === "en" && art.title_en ? art.title_en : art.title_bn;
-            const excerpt = getCleanExcerpt(
-              lang === "en" ? art.excerpt_en : art.excerpt_bn,
-              lang === "en" ? art.content_en : art.content_bn
-            );
-            const author = authors.find((a) => a.id === art.author_id) || art.author;
-            const authorName = author
-              ? lang === "en" && author.name_en ? author.name_en : author.name_bn
-              : null;
-            const category = categories.find((c) => c.id === art.category_id) || art.category;
-            const categoryName = category
-              ? lang === "en" && category.name_en ? category.name_en : category.name_bn
-              : null;
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            {paginatedArticles.map((art: any) => {
+              const title = lang === "en" && art.title_en ? art.title_en : art.title_bn;
+              const excerpt = getCleanExcerpt(
+                lang === "en" ? art.excerpt_en : art.excerpt_bn,
+                lang === "en" ? art.content_en : art.content_bn
+              );
+              const author = authors.find((a) => a.id === art.author_id) || art.author;
+              const authorName = author
+                ? lang === "en" && author.name_en ? author.name_en : author.name_bn
+                : null;
+              const category = categories.find((c) => c.id === art.category_id) || art.category;
+              const categoryName = category
+                ? lang === "en" && category.name_en ? category.name_en : category.name_bn
+                : null;
 
-            return (
-              <div
-                key={art.id}
-                className="card-soft article-card-progressive group relative flex flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-md"
-              >
-                <Link
-                  to="/articles/$slug"
-                  params={{ slug: art.slug }}
-                  className="relative aspect-[16/10] w-full overflow-hidden bg-muted/30 flex items-center justify-center border-b border-border/40 cursor-pointer block"
+              return (
+                <div
+                  key={art.id}
+                  className="card-soft article-card-progressive group relative flex flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-md"
                 >
-                  {art.cover_image_url ? (
-                    <img
-                      src={art.cover_image_url}
-                      alt={title}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="text-xl font-serif text-muted-foreground/60 select-none text-center px-4">
-                      بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
-                    </div>
-                  )}
-                  {categoryName && (
-                    <span className="absolute top-2.5 right-2.5 rounded-md bg-background/90 backdrop-blur-xs px-2 py-0.5 text-[10px] font-semibold text-foreground shadow-xs">
-                      {categoryName}
-                    </span>
-                  )}
-                </Link>
-
-                <div className="flex flex-1 flex-col justify-between p-4">
-                  <div>
-                    <h2 className="text-sm font-bold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
-                      <Link to="/articles/$slug" params={{ slug: art.slug }}>
-                        {title}
-                      </Link>
-                    </h2>
-                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                      {excerpt}
-                    </p>
-                    {Array.isArray(art.tags) && art.tags.length > 0 && (
-                      <div className="mt-2.5 flex flex-wrap gap-1 items-center">
-                        {art.tags.slice(0, 3).map((t: string, tidx: number) => {
-                          const cleanT = String(t).trim().replace(/^#/, "");
-                          return (
-                            <button
-                              key={tidx}
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedTag(cleanT);
-                                navigate({ to: "/articles", search: (prev) => ({ ...prev, tag: cleanT }) });
-                              }}
-                              className="inline-flex items-center text-[10px] text-muted-foreground hover:text-primary bg-secondary/60 hover:bg-primary/10 px-1.5 py-0.5 rounded transition-colors cursor-pointer"
-                            >
-                              #{cleanT}
-                            </button>
-                          );
-                        })}
-                        {art.tags.length > 3 && (
-                          <span className="text-[10px] text-muted-foreground/60 px-1">
-                            +{art.tags.length - 3}
-                          </span>
-                        )}
+                  <Link
+                    to="/articles/$slug"
+                    params={{ slug: art.slug }}
+                    className="relative aspect-[16/10] w-full overflow-hidden bg-muted/30 flex items-center justify-center border-b border-border/40 cursor-pointer block"
+                  >
+                    {art.cover_image_url ? (
+                      <img
+                        src={art.cover_image_url}
+                        alt={title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="text-xl font-serif text-muted-foreground/60 select-none text-center px-4">
+                        بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
                       </div>
                     )}
-                  </div>
+                    {categoryName && (
+                      <span className="absolute top-2.5 right-2.5 rounded-md bg-background/90 backdrop-blur-xs px-2 py-0.5 text-[10px] font-semibold text-foreground shadow-xs">
+                        {categoryName}
+                      </span>
+                    )}
+                  </Link>
 
-                  <div className="mt-4 pt-3 border-t border-border/50 text-[11px] text-muted-foreground flex items-center justify-between">
-                    <span>
-                      {authorName ? (
-                        <span className="font-semibold text-foreground/80">{authorName}</span>
-                      ) : (
-                        art.published_at ? new Date(art.published_at).toLocaleDateString(lang === "en" ? "en-US" : "bn-BD") : ""
+                  <div className="flex flex-1 flex-col justify-between p-4">
+                    <div>
+                      <h2 className="text-sm font-bold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                        <Link to="/articles/$slug" params={{ slug: art.slug }}>
+                          {title}
+                        </Link>
+                      </h2>
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                        {excerpt}
+                      </p>
+                      {Array.isArray(art.tags) && art.tags.length > 0 && (
+                        <div className="mt-2.5 flex flex-wrap gap-1 items-center">
+                          {art.tags.slice(0, 3).map((t: string, tidx: number) => {
+                            const cleanT = String(t).trim().replace(/^#/, "");
+                            return (
+                              <button
+                                key={tidx}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSelectedTag(cleanT);
+                                  navigate({ to: "/articles", search: (prev) => ({ ...prev, tag: cleanT, page: undefined }) });
+                                }}
+                                className="inline-flex items-center text-[10px] text-muted-foreground hover:text-primary bg-secondary/60 hover:bg-primary/10 px-1.5 py-0.5 rounded transition-colors cursor-pointer"
+                              >
+                                #{cleanT}
+                              </button>
+                            );
+                          })}
+                          {art.tags.length > 3 && (
+                            <span className="text-[10px] text-muted-foreground/60 px-1">
+                              +{art.tags.length - 3}
+                            </span>
+                          )}
+                        </div>
                       )}
-                    </span>
-                    <Link
-                      to="/articles/$slug"
-                      params={{ slug: art.slug }}
-                      className="font-medium text-primary hover:underline"
-                    >
-                      পড়ুন →
-                    </Link>
+                    </div>
+
+                    <div className="mt-4 pt-3 border-t border-border/50 text-[11px] text-muted-foreground flex items-center justify-between">
+                      <span>
+                        {authorName ? (
+                          <span className="font-semibold text-foreground/80">{authorName}</span>
+                        ) : (
+                          art.published_at ? new Date(art.published_at).toLocaleDateString(lang === "en" ? "en-US" : "bn-BD") : ""
+                        )}
+                      </span>
+                      <Link
+                        to="/articles/$slug"
+                        params={{ slug: art.slug }}
+                        className="font-medium text-primary hover:underline"
+                      >
+                        পড়ুন →
+                      </Link>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            totalItems={filteredArticles.length}
+            itemsPerPage={POSTS_PER_PAGE}
+            onPageChange={handlePageChange}
+            scrollToId="articles-list-top"
+          />
+        </>
       )}
     </div>
   );
