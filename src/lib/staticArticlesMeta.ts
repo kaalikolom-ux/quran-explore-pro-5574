@@ -97,6 +97,51 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "b5e391c4-72a8-48b2-a4f6-8c9f0d1e3a45",
+    "slug": "surah-al-fatiha-shudhu-path-noy-quran-bojhar-jonno-ekti-bodher-dorja",
+    "title_bn": "সূরা আল-ফাতিহা: শুধু পাঠ নয়, কুরআন বোঝার জন্য একটি বোধের দরজা",
+    "title_en": "Surah Al-Fatiha: Beyond Recitation, A Gateway to Understanding the Quran",
+    "excerpt_bn": "সূরা আল-ফাতিহা কি কেবল একটি বহুলপাঠ্য সূচনা, নাকি মানুষের চিন্তা, রব্বত্ব, রহমত, দীন, ইবাদত ও মুস্তাকীম পথ উপলব্ধির একটি সুসংহত প্রবেশদ্বার? ফা-তা-হা, ইসম, রহম, হামদ, রব, আলামীন, মালিক, দীন, আবদ, আওন, হাদা, কাওম এবং আক্বল ধাতুর আলোকে ৪:৮২ নীতির ভিত্তিতে গভীর তাত্ত্বিক ও শব্দতাত্ত্বিক অনুসন্ধান।",
+    "excerpt_en": "Is Surah Al-Fatiha merely a recited preface or an intellectual and spiritual gateway to understanding the entire Quran? An in-depth linguistic and systemic exploration of its root concepts and transformative questions.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-18T23:55:00.000Z",
+    "created_at": "2026-09-18T23:55:00.000Z",
+    "updated_at": "2026-09-20T00:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "tags": [
+      "কুরআনিক",
+      "সূরা আল-ফাতিহা",
+      "শব্দমূল অনুসন্ধান",
+      "উন্মোচন",
+      "রব্বুল আলামীন",
+      "আর-রহমান আর-রহীম",
+      "ইয়্যা কা না'বুদু",
+      "সিরাতাল মুস্তাকীম",
+      "তাদাব্বুর",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    }
+  },
+  {
     "id": "a87f4c1e-92d6-48b3-b1d5-8f6a9e2c4510",
     "slug": "quraner-salat-namajer-procholito-dharonar-baire-ekti-quranic-onushondhan",
     "title_bn": "কুরআনের ‘সালাত’: নামাজের প্রচলিত ধারণার বাইরে একটি কুরআনিক অনুসন্ধান",
