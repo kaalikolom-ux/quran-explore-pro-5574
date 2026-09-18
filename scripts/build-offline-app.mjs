@@ -118,6 +118,12 @@ async function main() {
   html = html.replace(/আধুনিক অনুবাদ/g, 'কুরআন অন্বেষা');
   html = html.replace(/Modern Translation/g, "Qur'an Explorer");
 
+  // Inject safe public display permissions bootstrap so first-launch offline visitors never see restricted layers
+  const permsBootstrap = `<script>try{var k="quran_explorer_public_display_permissions_v1";if(!localStorage.getItem(k)){localStorage.setItem(k,JSON.stringify({showArabic:true,showWordByWord:true,showTransliteration:true,showConventionalBn:true,showConventionalEn:false,showSahih:false,showPickthall:false,showYusufAli:false,showShakir:false,showSarwar:false,showMohsinKhan:false,showArberry:false,showModernBn:false,showModernEn:false,showLexicon:true,showLexiconScientific:false,showMetaData:false,showSurahScientificMeaning:false,showLogicalConsistency:false,showAudioPlayback:true}));}}catch(e){}</script>`;
+  if (!html.includes('quran_explorer_public_display_permissions_v1')) {
+    html = html.replace('</head>', `${permsBootstrap}</head>`);
+  }
+
   // Save updated index.html
   fs.writeFileSync(path.join(androidAssetsDir, 'index.html'), html, 'utf-8');
   console.log(`✅ Saved updated pre-rendered index.html (${(html.length / 1024).toFixed(1)} KB)`);

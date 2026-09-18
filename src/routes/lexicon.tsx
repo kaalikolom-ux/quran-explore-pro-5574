@@ -21,7 +21,8 @@ import {
   ArrowRight,
   ChevronDown,
   ChevronUp,
-  Layers
+  Layers,
+  Lock,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -203,7 +204,7 @@ const INITIAL_SCIENTIFIC_SEED: ScientificMap = {
 };
 
 function QuranLexiconPage() {
-  const { lang, prefs } = usePrefs();
+  const { lang, prefs, isLayerAllowed } = usePrefs();
   const { isAdmin } = useIsAdmin();
   const queryClient = useQueryClient();
 
@@ -954,13 +955,19 @@ function QuranLexiconPage() {
 
                     {/* ৪. বিজ্ঞানভিত্তিক অর্থ ও গবেষণা সারি (Strict Conditional Visibility) */}
                     {/* নিয়ম: এই সারিতে কিছু না থাকলে সাধারণ বা লগইন করা কোনো ভিজিটরই দেখতে পাবে না। */}
-                    {hasSciContent && prefs.showLexiconScientific && (
+                    {hasSciContent && isLayerAllowed("showLexiconScientific", isAdmin) && prefs.showLexiconScientific && (
                       <div className="mt-4 rounded-xl border border-[#2A6F97]/30 bg-[#2A6F97]/5 dark:bg-[#58b4e8]/10 p-3.5 space-y-1.5">
-                        <div className="flex items-center justify-between">
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1c5576] dark:text-[#58b4e8]">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1c5576] dark:text-[#58b4e8]">
                             <Microscope className="size-3.5" />
                             <span>বিজ্ঞানভিত্তিক অর্থ ও গবেষণা:</span>
-                          </span>
+                            {isAdmin && !isLayerAllowed("showLexiconScientific", false) && (
+                              <span className="text-[9px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.2 rounded inline-flex items-center gap-0.5 shrink-0" title="এই গবেষণা নোটটি সাধারণ ভিজিটরদের জন্য বন্ধ">
+                                <Lock className="size-2 text-amber-500" />
+                                <span>{lang === "bn" ? "ভিজিটর বন্ধ" : "Locked"}</span>
+                              </span>
+                            )}
+                          </div>
                           {sci?.references && (
                             <span className="text-[10px] text-muted-foreground font-medium">
                               {sci.references}

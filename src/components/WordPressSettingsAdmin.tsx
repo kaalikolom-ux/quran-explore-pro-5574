@@ -79,6 +79,7 @@ import {
   type PublicDisplayPermissions,
   savePrefs,
   PUBLIC_PERMS_STORAGE_KEY,
+  getBaseApiUrl,
 } from "@/lib/prefs";
 import { useSession } from "@/lib/auth";
 import { saveSurahOffline, clearAllOfflineStorage } from "@/lib/offline";
@@ -818,7 +819,8 @@ export function WordPressSettingsAdmin({
         updated_at: new Date().toISOString(),
       }, { onConflict: "key" });
 
-      await fetch("/api/public/settings", {
+      const baseUrl = getBaseApiUrl();
+      await fetch(`${baseUrl}/api/public/settings`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ key: "public_display_permissions", value: updated }),

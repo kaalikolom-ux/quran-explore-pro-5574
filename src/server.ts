@@ -146,14 +146,24 @@ export default {
         try {
           const cached = await cfCache.match(cacheKey);
           if (cached) {
-            const h = new Headers(cached.headers);
-            h.set("CF-Cache-Status", "HIT");
-            h.set("X-Edge-Cache", "HIT");
-            return new Response(cached.body, {
-              status: cached.status,
-              statusText: cached.statusText,
-              headers: h,
-            });
+            const cachedType = cached.headers.get("content-type") || "";
+            if (cachedType.includes("text/html")) {
+              // Invalidate legacy cached HTML documents so fresh SSR is always served
+              try {
+                if (typeof (cfCache as any).delete === "function") {
+                  (cfCache as any).delete(cacheKey);
+                }
+              } catch {}
+            } else {
+              const h = new Headers(cached.headers);
+              h.set("CF-Cache-Status", "HIT");
+              h.set("X-Edge-Cache", "HIT");
+              return new Response(cached.body, {
+                status: cached.status,
+                statusText: cached.statusText,
+                headers: h,
+              });
+            }
           }
         } catch {
           // ignore cache lookup error and fall through
@@ -178,14 +188,31 @@ export default {
         const h = new Headers(normalized.headers);
         const contentType = h.get("content-type") || "";
 
-        // Cache public HTML documents and public JSON data at Cloudflare Edge
-        if (contentType.includes("text/html") || contentType.includes("application/json")) {
+        // Dynamic HTML documents: Revalidate rapidly so admin visibility changes take effect immediately worldwide
+        if (contentType.includes("text/html")) {
           h.set(
             "Cache-Control",
-            "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800"
+            "public, max-age=0, must-revalidate, s-maxage=30"
           );
-          h.set("Cloudflare-CDN-Cache-Control", "max-age=86400");
-          h.set("CDN-Cache-Control", "max-age=86400");
+          h.set("Cloudflare-CDN-Cache-Control", "max-age=30");
+          h.set("CDN-Cache-Control", "max-age=30");
+          h.set("X-Edge-Cache", "MISS");
+
+          return new Response(normalized.body, {
+            status: normalized.status,
+            statusText: normalized.statusText,
+            headers: h,
+          });
+        }
+
+        // Cache public JSON data at Cloudflare Edge
+        if (contentType.includes("application/json")) {
+          h.set(
+            "Cache-Control",
+            "public, max-age=60, s-maxage=300, stale-while-revalidate=600"
+          );
+          h.set("Cloudflare-CDN-Cache-Control", "max-age=300");
+          h.set("CDN-Cache-Control", "max-age=300");
           h.set("X-Edge-Cache", "MISS");
 
           const bodyBuffer = await normalized.arrayBuffer();

@@ -104,24 +104,37 @@ export const DEFAULT_PUBLIC_PERMISSIONS: PublicDisplayPermissions = {
   showWordByWord: true,
   showTransliteration: true,
   showConventionalBn: true,
-  showConventionalEn: true,
+  showConventionalEn: false,
   // 7 Renowned English Translations
-  showSahih: true,
-  showPickthall: true,
-  showYusufAli: true,
-  showShakir: true,
-  showSarwar: true,
-  showMohsinKhan: true,
-  showArberry: true,
-  showModernBn: true,
-  showModernEn: true,
+  showSahih: false,
+  showPickthall: false,
+  showYusufAli: false,
+  showShakir: false,
+  showSarwar: false,
+  showMohsinKhan: false,
+  showArberry: false,
+  showModernBn: false,
+  showModernEn: false,
   showLexicon: true,
-  showLexiconScientific: true,
-  showMetaData: true,
-  showSurahScientificMeaning: true,
-  showLogicalConsistency: true,
+  showLexiconScientific: false,
+  showMetaData: false,
+  showSurahScientificMeaning: false,
+  showLogicalConsistency: false,
   showAudioPlayback: true,
 };
+
+export function getBaseApiUrl(): string {
+  if (typeof window === "undefined") return "";
+  const origin = window.location.origin || "";
+  const hostname = window.location.hostname || "";
+  const isMobile =
+    hostname.includes("androidplatform.net") ||
+    origin.startsWith("capacitor://") ||
+    origin.startsWith("ionic://") ||
+    origin.startsWith("file:") ||
+    (typeof window !== "undefined" && (window as any).Capacitor !== undefined);
+  return isMobile ? "https://wooniche.com" : "";
+}
 
 export const STORAGE_KEY = "quran_explorer_unified_prefs_v1";
 export const PUBLIC_PERMS_STORAGE_KEY = "quran_explorer_public_display_permissions_v1";
@@ -219,13 +232,6 @@ export function getStoredPublicPermissions(): PublicDisplayPermissions {
     const raw = localStorage.getItem(PUBLIC_PERMS_STORAGE_KEY);
     if (!raw) return DEFAULT_PUBLIC_PERMISSIONS;
     const parsed = JSON.parse(raw);
-    if (parsed.showSahih === undefined) parsed.showSahih = true;
-    if (parsed.showPickthall === undefined) parsed.showPickthall = true;
-    if (parsed.showYusufAli === undefined) parsed.showYusufAli = true;
-    if (parsed.showShakir === undefined) parsed.showShakir = true;
-    if (parsed.showSarwar === undefined) parsed.showSarwar = true;
-    if (parsed.showMohsinKhan === undefined) parsed.showMohsinKhan = true;
-    if (parsed.showArberry === undefined) parsed.showArberry = true;
     return {
       ...DEFAULT_PUBLIC_PERMISSIONS,
       ...parsed,
@@ -289,43 +295,95 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Sync public permissions from fast Redis-backed /api/public/settings endpoint
+  // Sync public permissions from fast Redis-backed /api/public/settings endpoint or direct Supabase fallback
   useEffect(() => {
-    const syncPublicSettings = () => {
-      fetch(`/api/public/settings?_t=${Date.now()}`, { cache: "no-store" })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (!data) return;
-          if (data.public_display_permissions) {
-            const merged = {
-              ...DEFAULT_PUBLIC_PERMISSIONS,
-              ...data.public_display_permissions,
-            };
-            setPublicPermissions(merged);
-            localStorage.setItem(PUBLIC_PERMS_STORAGE_KEY, JSON.stringify(merged));
+    let isCancelled = false;
+
+    const applyPublicData = (data: any) => {
+      if (!data || isCancelled) return;
+      if (data.public_display_permissions) {
+        const merged = {
+          ...DEFAULT_PUBLIC_PERMISSIONS,
+          ...data.public_display_permissions,
+        };
+        setPublicPermissions(merged);
+        try {
+          localStorage.setItem(PUBLIC_PERMS_STORAGE_KEY, JSON.stringify(merged));
+        } catch {}
+      }
+      if (data.surah_audio_permissions) {
+        setSurahAudioPermissions(data.surah_audio_permissions);
+        try {
+          localStorage.setItem(
+            SURAH_AUDIO_PERMS_STORAGE_KEY,
+            JSON.stringify(data.surah_audio_permissions)
+          );
+        } catch {}
+      }
+      if (data.translation_audio_permissions) {
+        const merged = {
+          ...DEFAULT_TRANSLATION_AUDIO_PERMISSIONS,
+          ...data.translation_audio_permissions,
+        };
+        setTranslationAudioPermissions(merged);
+        try {
+          localStorage.setItem(
+            TRANSLATION_AUDIO_PERMS_STORAGE_KEY,
+            JSON.stringify(merged)
+          );
+        } catch {}
+      }
+    };
+
+    const syncFromSupabaseDirectly = async () => {
+      try {
+        const { supabase } = await import("@/integrations/supabase/client");
+        const { data: rows } = await supabase
+          .from("site_settings")
+          .select("key, value")
+          .in("key", [
+            "public_display_permissions",
+            "surah_audio_permissions",
+            "translation_audio_permissions",
+          ]);
+
+        if (rows && rows.length > 0) {
+          const directData: Record<string, any> = {};
+          for (const r of rows) {
+            try {
+              directData[r.key] = typeof r.value === "string" ? JSON.parse(r.value) : r.value;
+            } catch {
+              directData[r.key] = r.value;
+            }
           }
-          if (data.surah_audio_permissions) {
-            setSurahAudioPermissions(data.surah_audio_permissions);
-            localStorage.setItem(
-              SURAH_AUDIO_PERMS_STORAGE_KEY,
-              JSON.stringify(data.surah_audio_permissions)
-            );
-          }
-          if (data.translation_audio_permissions) {
-            const merged = {
-              ...DEFAULT_TRANSLATION_AUDIO_PERMISSIONS,
-              ...data.translation_audio_permissions,
-            };
-            setTranslationAudioPermissions(merged);
-            localStorage.setItem(
-              TRANSLATION_AUDIO_PERMS_STORAGE_KEY,
-              JSON.stringify(merged)
-            );
-          }
-        })
-        .catch(() => {
-          // Silently keep localStorage cache on network errors
+          applyPublicData(directData);
+        }
+      } catch {
+        // Keep current cache on connection failure
+      }
+    };
+
+    const syncPublicSettings = async () => {
+      const baseUrl = getBaseApiUrl();
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 6000);
+        const res = await fetch(`${baseUrl}/api/public/settings?_t=${Date.now()}`, {
+          cache: "no-store",
+          signal: controller.signal,
         });
+        clearTimeout(timeoutId);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && (data.public_display_permissions || data.surah_audio_permissions)) {
+            applyPublicData(data);
+            return;
+          }
+        }
+        await syncFromSupabaseDirectly();
+      } catch {
+        await syncFromSupabaseDirectly();
+      }
     };
 
     syncPublicSettings();
@@ -337,6 +395,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     };
     document.addEventListener("visibilitychange", handleVisibility);
     return () => {
+      isCancelled = true;
       document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, []);
@@ -417,7 +476,8 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     } catch {}
 
     try {
-      await fetch("/api/public/settings", {
+      const baseUrl = getBaseApiUrl();
+      await fetch(`${baseUrl}/api/public/settings`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ key, value }),
@@ -780,9 +840,24 @@ export function usePrefs() {
       bulkUpdateSurahAudioPermissions: async () => {},
       updateTranslationAudioPermission: async () => {},
       bulkUpdateTranslationAudioPermissions: async () => {},
-      isLayerAllowed: () => true,
-      isSurahAudioAllowed: () => true,
-      isTranslationAudioAllowed: () => true,
+      isLayerAllowed: (layerKey: keyof PublicDisplayPermissions, isAdminUser: boolean = false) => {
+        if (isAdminUser) return true;
+        return fallbackPublicPerms[layerKey] ?? false;
+      },
+      isSurahAudioAllowed: (surahId: number, isAdminUser: boolean = false) => {
+        if (isAdminUser) return true;
+        if (fallbackPublicPerms.showAudioPlayback === false) return false;
+        if (fallbackSurahAudio[surahId] === false) return false;
+        return true;
+      },
+      isTranslationAudioAllowed: (track: TranslationAudioTrack | "arabic", isAdminUser: boolean = false) => {
+        if (isAdminUser) return true;
+        if (fallbackPublicPerms.showAudioPlayback === false) return false;
+        const layerKey = TRACK_TO_LAYER_MAP[track];
+        if (layerKey && fallbackPublicPerms[layerKey] === false) return false;
+        if (fallbackTranslationAudio[track] === false) return false;
+        return true;
+      },
       t: (key: string) => key,
     };
   }

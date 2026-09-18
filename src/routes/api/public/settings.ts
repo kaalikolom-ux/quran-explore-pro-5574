@@ -134,10 +134,7 @@ export const Route = createFileRoute("/api/public/settings")({
               .maybeSingle();
             const cfConfig = cfRow?.value as { zoneId?: string; apiToken?: string } | undefined;
             if (cfConfig?.zoneId && cfConfig?.apiToken) {
-              await purgeCloudflareCache(cfConfig.zoneId, cfConfig.apiToken, [
-                "https://wooniche.com/api/public/settings",
-                "https://www.wooniche.com/api/public/settings",
-              ]);
+              await purgeCloudflareCache(cfConfig.zoneId, cfConfig.apiToken);
             }
           } catch {}
 

@@ -42,6 +42,8 @@ import {
   Microscope,
   FolderOpen,
   RefreshCw,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 import { usePrefs, type AudioPlaybackMode, type TranslationAudioTrack } from "@/lib/prefs";
 import { useBookmarks, type BookmarkTarget } from "@/lib/bookmarks";
@@ -1025,6 +1027,8 @@ interface AyahCardProps {
   onSelectWord: (info: { surah: number; ayah: number; word: QuranWord }) => void;
   playingPhase?: "arabic" | "translation" | null;
   isAudioRestrictedForVisitor?: boolean;
+  isMetaDataPublic?: boolean;
+  isSahihPublic?: boolean;
   activeWordPos?: number | null;
 }
 
@@ -1034,6 +1038,8 @@ const AyahCard = React.memo(function AyahCard({
   isPlaying,
   playingPhase,
   isAudioRestrictedForVisitor,
+  isMetaDataPublic = true,
+  isSahihPublic = true,
   isBookmarked,
   isAyahAudioSaved,
   isThisAyahDownloading,
@@ -1111,9 +1117,17 @@ const AyahCard = React.memo(function AyahCard({
           {/* মেটা ডাটা / Metadata বক্স */}
           {showMetaData && (ayah.meta_bn || ayah.meta_en) && (
             <div className="flex-1 min-w-0 flex flex-col justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 dark:bg-emerald-500/15 px-2.5 py-1 transition-all">
-              <span className="text-[9px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 select-none leading-none">
-                {lang === "bn" ? "মেটা ডাটা" : "Metadata"}
-              </span>
+              <div className="flex items-center justify-between gap-1">
+                <span className="text-[9px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 select-none leading-none">
+                  {lang === "bn" ? "মেটা ডাটা" : "Metadata"}
+                </span>
+                {isAdmin && !isMetaDataPublic && (
+                  <span className="text-[8px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.2 rounded inline-flex items-center gap-0.5 shrink-0" title="এই মেটাডাটা সাধারণ ভিজিটরদের জন্য বন্ধ">
+                    <Lock className="size-2 text-amber-500" />
+                    <span>{lang === "bn" ? "ভিজিটর বন্ধ" : "Locked"}</span>
+                  </span>
+                )}
+              </div>
               <p className="text-[11px] sm:text-xs md:text-[13px] font-medium text-foreground/95 whitespace-normal break-words leading-relaxed mt-0.5">
                 {getAyahMetadataDisplay(ayah, lang)}
               </p>
@@ -1452,10 +1466,16 @@ const AyahCard = React.memo(function AyahCard({
             {showSahih && (
               <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
                 <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <Languages className="size-3.5 text-emerald-500" />
                     <span className="text-foreground/90 font-bold">Sahih International</span>
                     <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "সহীহ ইন্টারন্যাশনাল" : "Saheeh International"})</span>
+                    {isAdmin && !isSahihPublic && (
+                      <span className="text-[8px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/15 border border-amber-500/30 px-1 py-0.2 rounded inline-flex items-center gap-0.5 shrink-0" title="এই অনুবাদটি সাধারণ ভিজিটরদের জন্য বন্ধ">
+                        <Lock className="size-2 text-amber-500" />
+                        <span>{lang === "bn" ? "ভিজিটর বন্ধ" : "Locked"}</span>
+                      </span>
+                    )}
                   </div>
                   <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20">
                     {lang === "bn" ? "জনপ্রিয়" : "Most Popular"}
@@ -1806,8 +1826,10 @@ function SurahDetailPage() {
   } = usePrefs();
   const { toggle: toggleBm, isBookmarked: checkBookmarked } = useBookmarks();
   const { isAdmin } = useIsAdmin();
-  const isAudioAllowedForThisSurah = isSurahAudioAllowed(surahId, isAdmin);
-  const isAudioRestrictedForVisitor = !isAdmin && !isAudioAllowedForThisSurah;
+  const [adminVisitorPreviewMode, setAdminVisitorPreviewMode] = useState(false);
+  const effectiveIsAdmin = isAdmin && !adminVisitorPreviewMode;
+  const isAudioAllowedForThisSurah = isSurahAudioAllowed(surahId, effectiveIsAdmin);
+  const isAudioRestrictedForVisitor = !effectiveIsAdmin && !isAudioAllowedForThisSurah;
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -3164,24 +3186,24 @@ function SurahDetailPage() {
     }
   };
 
-  const showArabic = isLayerAllowed("showArabic", isAdmin) && prefs.showArabic;
-  const showWordByWord = isLayerAllowed("showWordByWord", isAdmin) && prefs.showWordByWord;
-  const showTransliteration = isLayerAllowed("showTransliteration", isAdmin) && prefs.showTransliteration;
-  const showConventionalBn = isLayerAllowed("showConventionalBn", isAdmin) && prefs.showConventionalBn;
-  const showConventionalEn = isLayerAllowed("showConventionalEn", isAdmin) && prefs.showConventionalEn;
-  const showSahih = isLayerAllowed("showSahih", isAdmin) && prefs.showSahih;
-  const showPickthall = isLayerAllowed("showPickthall", isAdmin) && prefs.showPickthall;
-  const showYusufAli = isLayerAllowed("showYusufAli", isAdmin) && prefs.showYusufAli;
-  const showShakir = isLayerAllowed("showShakir", isAdmin) && prefs.showShakir;
-  const showSarwar = isLayerAllowed("showSarwar", isAdmin) && prefs.showSarwar;
-  const showMohsinKhan = isLayerAllowed("showMohsinKhan", isAdmin) && prefs.showMohsinKhan;
-  const showArberry = isLayerAllowed("showArberry", isAdmin) && prefs.showArberry;
-  const showModernBn = isLayerAllowed("showModernBn", isAdmin) && prefs.showModernBn;
-  const showModernEn = isLayerAllowed("showModernEn", isAdmin) && prefs.showModernEn;
-  const showLexicon = isLayerAllowed("showLexicon", isAdmin) && prefs.showLexicon;
-  const showLexiconScientific = isLayerAllowed("showLexiconScientific", isAdmin) && prefs.showLexiconScientific;
-  const showMetaData = isLayerAllowed("showMetaData", isAdmin) && prefs.showMetaData;
-  const showLogicalConsistency = isLayerAllowed("showLogicalConsistency", isAdmin) && prefs.showLogicalConsistency;
+  const showArabic = isLayerAllowed("showArabic", effectiveIsAdmin) && prefs.showArabic;
+  const showWordByWord = isLayerAllowed("showWordByWord", effectiveIsAdmin) && prefs.showWordByWord;
+  const showTransliteration = isLayerAllowed("showTransliteration", effectiveIsAdmin) && prefs.showTransliteration;
+  const showConventionalBn = isLayerAllowed("showConventionalBn", effectiveIsAdmin) && prefs.showConventionalBn;
+  const showConventionalEn = isLayerAllowed("showConventionalEn", effectiveIsAdmin) && prefs.showConventionalEn;
+  const showSahih = isLayerAllowed("showSahih", effectiveIsAdmin) && prefs.showSahih;
+  const showPickthall = isLayerAllowed("showPickthall", effectiveIsAdmin) && prefs.showPickthall;
+  const showYusufAli = isLayerAllowed("showYusufAli", effectiveIsAdmin) && prefs.showYusufAli;
+  const showShakir = isLayerAllowed("showShakir", effectiveIsAdmin) && prefs.showShakir;
+  const showSarwar = isLayerAllowed("showSarwar", effectiveIsAdmin) && prefs.showSarwar;
+  const showMohsinKhan = isLayerAllowed("showMohsinKhan", effectiveIsAdmin) && prefs.showMohsinKhan;
+  const showArberry = isLayerAllowed("showArberry", effectiveIsAdmin) && prefs.showArberry;
+  const showModernBn = isLayerAllowed("showModernBn", effectiveIsAdmin) && prefs.showModernBn;
+  const showModernEn = isLayerAllowed("showModernEn", effectiveIsAdmin) && prefs.showModernEn;
+  const showLexicon = isLayerAllowed("showLexicon", effectiveIsAdmin) && prefs.showLexicon;
+  const showLexiconScientific = isLayerAllowed("showLexiconScientific", effectiveIsAdmin) && prefs.showLexiconScientific;
+  const showMetaData = isLayerAllowed("showMetaData", effectiveIsAdmin) && prefs.showMetaData;
+  const showLogicalConsistency = isLayerAllowed("showLogicalConsistency", effectiveIsAdmin) && prefs.showLogicalConsistency;
 
   const arabicFontSize = prefs.arabicFontSize || 22;
   const translationFontSize = prefs.translationFontSize || 12;
@@ -3479,21 +3501,61 @@ function SurahDetailPage() {
               )}
               <span>{isPlayingFullSurah ? "থামান" : "MP3"}</span>
             </Button>
+
+            {isAdmin && (
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  const next = !adminVisitorPreviewMode;
+                  setAdminVisitorPreviewMode(next);
+                  toast.info(
+                    next
+                      ? (lang === "bn" ? "ভিজিটর প্রিভিউ মোড চালু: সাধারণ ভিজিটররা যেভাবে সাইট দেখে তা প্রদর্শিত হচ্ছে।" : "Visitor Preview Mode: Viewing page exactly as public visitors see it.")
+                      : (lang === "bn" ? "এডমিন ভিউ চালু: আপনার সম্পূর্ণ ব্যক্তিগত পড়ার ভিউ ও কন্ট্রোল ফিরে এসেছে।" : "Admin View: Full admin controls and personal view restored.")
+                  );
+                }}
+                className={`h-7 px-2 text-[11px] font-semibold shrink-0 rounded-lg border transition-all cursor-pointer ${
+                  adminVisitorPreviewMode
+                    ? "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/40 shadow-xs"
+                    : "bg-muted/60 text-muted-foreground hover:text-foreground border-border/60"
+                }`}
+                title={lang === "bn" ? "ভিজিটররা কীভাবে পেজটি দেখছে তা পরীক্ষা করতে ক্লিক করুন" : "Toggle visitor preview mode"}
+              >
+                {adminVisitorPreviewMode ? (
+                  <>
+                    <EyeOff className="size-3.5 mr-1 text-amber-500 shrink-0" />
+                    <span>{lang === "bn" ? "ভিজিটর ভিউ" : "Visitor Mode"}</span>
+                  </>
+                ) : (
+                  <>
+                    <Eye className="size-3.5 mr-1 text-primary shrink-0" />
+                    <span>{lang === "bn" ? "ভিজিটরদের মতো দেখুন" : "View as Visitor"}</span>
+                  </>
+                )}
+              </Button>
+            )}
           </div>
         </div>
       </div>
 
       {/* সুরার নামের প্রচলিত ও বিজ্ঞানভিত্তিক অর্থ ব্যানার (Responsive Desktop & Mobile & Bilingual) */}
-      {isLayerAllowed("showSurahScientificMeaning", isAdmin) && prefs.showSurahScientificMeaning && surahMeaning && (
+      {isLayerAllowed("showSurahScientificMeaning", effectiveIsAdmin) && prefs.showSurahScientificMeaning && surahMeaning && (
         <div className="relative overflow-hidden rounded-2xl border border-primary/20 bg-linear-to-br from-card via-muted/20 to-card p-3.5 sm:p-5 shadow-xs space-y-3">
           <div className="flex items-center justify-between gap-2 border-b border-border/50 pb-2.5">
-            <div className="flex items-center gap-2 min-w-0">
+            <div className="flex items-center gap-2 min-w-0 flex-wrap">
               <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/20">
                 <Sparkles className="size-3.5" />
               </span>
               <span className="text-xs sm:text-sm font-bold text-foreground truncate">
                 {lang === "bn" ? `সুরা ${meta.name_bn}-এর নামের প্রচলিত ও বিজ্ঞানভিত্তিক অর্থ` : `Meanings of Surah ${meta.name_en}`}
               </span>
+              {isAdmin && !isLayerAllowed("showSurahScientificMeaning", false) && (
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 inline-flex items-center gap-1 shrink-0" title="এই অর্থটি সাধারণ ভিজিটরদের জন্য বন্ধ রয়েছে (আপনি এডমিন প্রিভিউ হিসেবে দেখতে পাচ্ছেন)">
+                  <Lock className="size-2.5 text-amber-500" />
+                  <span>{lang === "bn" ? "ভিজিটরদের জন্য বন্ধ (এডমিন প্রিভিউ)" : "Hidden for visitors (Admin Preview)"}</span>
+                </span>
+              )}
             </div>
 
             {isAdmin && (
@@ -3604,6 +3666,8 @@ function SurahDetailPage() {
               isPlaying={isPlaying}
               playingPhase={playingPhase}
               isAudioRestrictedForVisitor={isAudioRestrictedForVisitor}
+              isMetaDataPublic={isLayerAllowed("showMetaData", false)}
+              isSahihPublic={isLayerAllowed("showSahih", false)}
               isBookmarked={isBookmarked}
               isAyahAudioSaved={isAyahAudioSaved}
               isThisAyahDownloading={isThisAyahDownloading}
