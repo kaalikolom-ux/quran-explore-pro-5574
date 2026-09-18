@@ -20,6 +20,7 @@ import { supabase } from "../integrations/supabase/client";
 import { useQueryPersistence } from "../lib/query-persist";
 import { useDualSupportSync } from "../lib/dualSupportSync";
 import { registerOfflineWorker } from "../lib/pwa";
+import { runOneTimeStoragePurge } from "../lib/offline";
 import { DEFAULT_FB_APP_ID } from "../lib/site";
 
 function NotFoundComponent() {
@@ -214,6 +215,7 @@ function AuthSync() {
 }
 
 function OfflineBoot() {
+  runOneTimeStoragePurge();
   useQueryPersistence();
   useDualSupportSync();
   useEffect(() => {

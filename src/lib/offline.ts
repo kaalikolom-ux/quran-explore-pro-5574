@@ -3,8 +3,8 @@ import { get, set, del, clear } from "idb-keyval";
 
 /** Cache Storage buckets */
 export const AUDIO_CACHE = "quran-audio-v1";
-export const SURAH_TEXT_CACHE = "quran-text-v5";
-const IDB_NAME = "quran_offline_storage_v2";
+export const SURAH_TEXT_CACHE = "quran-text-v6";
+const IDB_NAME = "quran_offline_storage_v3";
 const AUDIO_STORE = "offline_audio";
 const SURAH_STORE = "offline_surahs";
 
@@ -478,7 +478,65 @@ export async function clearAllOfflineStorage(): Promise<{ cachesCleared: number;
     console.warn("Failed to clear offline IndexedDB:", e);
   }
 
+  // 4. Delete obsolete legacy IndexedDB databases
+  if (typeof window !== "undefined" && "indexedDB" in window) {
+    try {
+      indexedDB.deleteDatabase("quran_offline_storage_v2");
+      indexedDB.deleteDatabase("quran_offline_storage_v1");
+    } catch {}
+  }
+
+  // 5. Clean all stale Quran overrides & cache keys from localStorage
+  if (typeof window !== "undefined") {
+    try {
+      const toRemove: string[] = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && (k.startsWith("quran_ayah_meta_") || k.startsWith("quran_meta_cache_") || k.startsWith("quran_surah_"))) {
+          toRemove.push(k);
+        }
+      }
+      toRemove.forEach((k) => localStorage.removeItem(k));
+    } catch {}
+  }
+
   return { cachesCleared, idbCleared };
+}
+
+/**
+ * Automatically purges stale pre-wipe client caches (one-time migration check).
+ */
+export function runOneTimeStoragePurge() {
+  if (typeof window === "undefined") return;
+  const PURGE_KEY = "quran_modern_wiped_20260918_v4";
+  try {
+    if (!localStorage.getItem(PURGE_KEY)) {
+      // 1. Remove all old quran_ayah_meta_ keys from localStorage
+      const keysToRemove: string[] = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && (k.startsWith("quran_ayah_meta_") || k.startsWith("quran_meta_cache_") || k.startsWith("quran_surah_"))) {
+          keysToRemove.push(k);
+        }
+      }
+      keysToRemove.forEach((k) => localStorage.removeItem(k));
+
+      // 2. Delete legacy IndexedDB databases
+      if ("indexedDB" in window) {
+        try { indexedDB.deleteDatabase("quran_offline_storage_v2"); } catch {}
+        try { indexedDB.deleteDatabase("quran_offline_storage_v1"); } catch {}
+      }
+
+      // 3. Delete old caches
+      if ("caches" in window) {
+        try { caches.delete("quran-text-v5"); } catch {}
+      }
+
+      localStorage.setItem(PURGE_KEY, "true");
+    }
+  } catch (err) {
+    console.warn("One-time storage purge notice:", err);
+  }
 }
 
 

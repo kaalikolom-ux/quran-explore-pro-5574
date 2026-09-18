@@ -2988,7 +2988,14 @@ function TranslationsAdmin() {
       let localObj: any = null;
       try {
         const saved = localStorage.getItem(`quran_ayah_meta_${sNum}_${aNum}`);
-        if (saved) localObj = JSON.parse(saved);
+        if (saved) {
+          localObj = JSON.parse(saved);
+          const isSavedAfterWipe = typeof localObj?.saved_at === "number" && localObj.saved_at > 1789704000000;
+          if (!isSavedAfterWipe && localObj) {
+            delete localObj.modern_translation_bn;
+            delete localObj.modern_translation_en;
+          }
+        }
       } catch {}
 
       const hasBengali = (text?: string | null) => (text ? /[\u0980-\u09FF]/.test(text) : false);
@@ -3178,6 +3185,7 @@ function TranslationsAdmin() {
           const currentObj = existingSaved ? JSON.parse(existingSaved) : {};
           if (metaBn.trim()) currentObj.meta_bn = metaBn.trim();
           if (metaEn.trim()) currentObj.meta_en = metaEn.trim();
+          currentObj.saved_at = Date.now();
           localStorage.setItem(`quran_ayah_meta_${sNum}_${aNum}`, JSON.stringify(currentObj));
           metaSaved = true;
         } catch {}
@@ -3315,6 +3323,7 @@ function TranslationsAdmin() {
           } else if (parsed.data.lang === "en" || parsed.data.lang === "modern_en") {
             currentObj.modern_translation_en = parsed.data.text;
           }
+          currentObj.saved_at = Date.now();
           localStorage.setItem(`quran_ayah_meta_${sNum}_${aNum}`, JSON.stringify(currentObj));
         } catch {}
       } else if (!metaSaved) {

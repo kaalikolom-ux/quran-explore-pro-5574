@@ -12,13 +12,18 @@ export function useQueryPersistence() {
   const queryClient = useQueryClient();
 
   useEffect(() => {
+    // Purge legacy query cache
+    try {
+      del("quran-onbesha-query-cache").catch(() => {});
+    } catch {}
+
     const persister = createAsyncStoragePersister({
       storage: {
         getItem: (key) => get<string>(key).then((v) => v ?? null),
         setItem: (key, value) => set(key, value),
         removeItem: (key) => del(key),
       },
-      key: "quran-onbesha-query-cache",
+      key: "quran-onbesha-query-cache-v2",
       throttleTime: 2000,
     });
 

@@ -284,6 +284,7 @@ export type QuranAyah = {
   lexicon_modern_notes?: string;
   meta_bn?: string;
   meta_en?: string;
+  saved_at?: number;
   english_translations?: EnglishTranslations;
   words: QuranWord[];
 };
@@ -462,6 +463,8 @@ export const sanitizeSurahData = (data: SurahData, sId: number): SurahData => {
   return data;
 };
 
+const WIPE_MODERN_TIMESTAMP = 1789704000000; // 2026-09-18
+
 const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
   if (typeof window !== "undefined" && data?.ayahs) {
     data.ayahs.forEach((a) => {
@@ -482,11 +485,24 @@ const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
               a.meta_en = parsed.meta_en.trim();
             }
           }
-          if (parsed.modern_translation_bn && typeof parsed.modern_translation_bn === "string" && parsed.modern_translation_bn.trim().length > 0) {
-            a.modern_translation_bn = parsed.modern_translation_bn.trim();
-          }
-          if (parsed.modern_translation_en && typeof parsed.modern_translation_en === "string" && parsed.modern_translation_en.trim().length > 0) {
-            a.modern_translation_en = parsed.modern_translation_en.trim();
+          // Only apply modern translations if explicitly saved AFTER the wipe date (2026-09-18)
+          const isSavedAfterWipe = typeof parsed.saved_at === "number" && parsed.saved_at > WIPE_MODERN_TIMESTAMP;
+          if (isSavedAfterWipe) {
+            if (parsed.modern_translation_bn && typeof parsed.modern_translation_bn === "string" && parsed.modern_translation_bn.trim().length > 0) {
+              a.modern_translation_bn = parsed.modern_translation_bn.trim();
+            }
+            if (parsed.modern_translation_en && typeof parsed.modern_translation_en === "string" && parsed.modern_translation_en.trim().length > 0) {
+              a.modern_translation_en = parsed.modern_translation_en.trim();
+            }
+          } else {
+            // Strip old stale pre-wipe modern translations so they don't persist
+            if (parsed.modern_translation_bn || parsed.modern_translation_en) {
+              delete parsed.modern_translation_bn;
+              delete parsed.modern_translation_en;
+              try {
+                localStorage.setItem(`quran_ayah_meta_${sId}_${a.ayah}`, JSON.stringify(parsed));
+              } catch {}
+            }
           }
           if (parsed.lexicon_modern_notes && typeof parsed.lexicon_modern_notes === "string" && parsed.lexicon_modern_notes.trim().length > 0) {
             a.lexicon_modern_notes = parsed.lexicon_modern_notes.trim();
@@ -679,7 +695,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
   return data;
 };
 
-const APP_DATA_VERSION = "20260914_v8_surah114_revised";
+const APP_DATA_VERSION = "20260918_v9_modern_cleared";
 
 const isCapacitorPlatform = (): boolean => {
   if (typeof window === "undefined") return false;
@@ -3004,6 +3020,7 @@ function SurahDetailPage() {
         lexicon_modern_notes: editForm.lexicon_modern_notes.trim(),
         meta_bn: editForm.meta_bn.trim(),
         meta_en: editForm.meta_en.trim(),
+        saved_at: Date.now(),
       };
 
       // 1. Local storage override (synchronous & immediate)
