@@ -1122,10 +1122,16 @@ const AyahCard = React.memo(function AyahCard({
     ((ayah.conventional_en || (ayah as any).translation_en) ?? "").trim().length > 0
   );
   const hasModernBnData = Boolean(
-    ayah.modern_translation_bn && ayah.modern_translation_bn.trim().length > 0
+    ayah.modern_translation_bn &&
+      typeof ayah.modern_translation_bn === "string" &&
+      ayah.modern_translation_bn.trim().length > 0 &&
+      ayah.modern_translation_bn.trim() !== "—"
   );
   const hasModernEnData = Boolean(
-    ayah.modern_translation_en && ayah.modern_translation_en.trim().length > 0
+    ayah.modern_translation_en &&
+      typeof ayah.modern_translation_en === "string" &&
+      ayah.modern_translation_en.trim().length > 0 &&
+      ayah.modern_translation_en.trim() !== "—"
   );
 
   return (
@@ -1658,7 +1664,7 @@ const AyahCard = React.memo(function AyahCard({
 
         {/* কুরআন অন্বেষা */}
         <div
-          style={{ display: isEditing || showModernBn ? "block" : "none" }}
+          style={{ display: isEditing || (showModernBn && (hasModernBnData || isAdmin)) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
         >
           <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
@@ -1706,7 +1712,7 @@ const AyahCard = React.memo(function AyahCard({
 
         {/* Qur'an Explorer */}
         <div
-          style={{ display: isEditing || showModernEn ? "block" : "none" }}
+          style={{ display: isEditing || (showModernEn && (hasModernEnData || isAdmin)) ? "block" : "none" }}
           className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
         >
           <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
