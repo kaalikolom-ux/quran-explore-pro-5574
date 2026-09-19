@@ -97,6 +97,75 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "f7e6d5c4-b3a2-4190-8765-43210fedcba9",
+    "slug": "mrityu-o-jibon-surah-mulk-67-2-shunnota-theke-bikasher-upolobdhi",
+    "title_bn": "মৃত্যু ও জীবন: সূরা মুলক (৬৭:২) আয়াতের একটি ব্যক্তিগত উপলব্ধি — মহাশূন্য, শূন্যতা ও সৃষ্টির বিকাশ",
+    "title_en": "Death and Life: A Personal Reflection on Surah Al-Mulk (67:2) — Vacuum, The Void, and the Emergence of Creation",
+    "excerpt_bn": "সাধারণত আমরা জীবনকে আগে এবং মৃত্যুকে পরে ভাবি। কিন্তু সূরা আল-মুলক (৬৭:২) আয়াতে কেন আল্লাহ প্রথমে 'মৃত্যু' (الْمَوْتَ) এবং পরে 'জীবন' (الْحَيَاةَ) সৃষ্টির কথা বললেন? মহাশূন্যের শূন্যতা (Nothingness/Vacuum) কীভাবে সমস্ত বস্তুজগৎ ও প্রাণের পূর্বশর্ত, এবং ২:২৮ ও ৭৬:১-এর আলোকে তাদাব্বুরের এক গভীর ব্যক্তিগত উপলব্ধি।",
+    "excerpt_en": "Why did the Quran mention the creation of 'Death' before 'Life' in Surah Al-Mulk (67:2)? A profound contemplative reflection on the cosmic vacuum as the foundational canvas for the emergence of all matter and conscious life.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-19T12:06:00.000Z",
+    "created_at": "2026-09-19T12:06:00.000Z",
+    "updated_at": "2026-09-20T00:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "category_ids": [
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+    ],
+    "tags": [
+      "গবেষণা",
+      "কুরআনিক",
+      "সূরা মুলক ৬৭:২",
+      "মৃত্যু ও জীবন",
+      "মহাশূন্য ও শূন্যতা",
+      "তাদাব্বুর",
+      "সূরা মুহাম্মদ ৪৭:২৪",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    },
+    "categories": [
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research",
+        "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+        "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+        "sort_order": 4,
+        "is_restricted": false
+      },
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+        "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+        "sort_order": 2,
+        "is_restricted": false
+      }
+    ]
+  },
+  {
     "id": "e5c4b3a2-1d0e-4f9a-8b7c-6d5e4f3a2b1c",
     "slug": "qurane-shapath-noy-dekho-drishti-dao-ayat-somuho",
     "title_bn": "কুরআনে 'শপথ' নয়, বরং 'দেখো / দৃষ্টি দাও': প্রচলিত শপথবাচক আয়াতসমূহের সংকলন ও কুরআনকেন্দ্রিক পুনঃপাঠ",
