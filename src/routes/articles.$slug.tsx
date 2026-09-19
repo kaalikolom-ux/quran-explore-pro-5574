@@ -832,6 +832,9 @@ function SingleArticlePage() {
     : null;
 
   const category = article.category;
+  const categoriesList: any[] = Array.isArray(article.categories) && article.categories.length > 0
+    ? article.categories
+    : (category ? [category] : []);
   const categoryName = category
     ? lang === "en" && category.name_en ? category.name_en : category.name_bn
     : null;
@@ -1048,20 +1051,26 @@ function SingleArticlePage() {
           </Link>
         </Button>
 
-        <div className="flex items-center gap-2">
-          {category && (
-            <Link
-              to="/articles"
-              search={{ category: category.slug }}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline bg-primary/10 px-2.5 py-1 rounded-md"
-            >
-              <Layers className="size-3" />
-              <span>{categoryName}</span>
-              {isCategoryRestricted && (
-                <Lock className="size-3 text-amber-500 ml-0.5" title="রেস্ট্রিকটেড ক্যাটাগরি" />
-              )}
-            </Link>
-          )}
+        <div className="flex flex-wrap items-center gap-2">
+          {categoriesList.map((cat: any) => {
+            const catRestricted = Boolean(cat?.is_restricted);
+            const cName = lang === "en" && cat?.name_en ? cat.name_en : cat?.name_bn;
+            if (!cName) return null;
+            return (
+              <Link
+                key={cat.id || cat.slug}
+                to="/articles"
+                search={{ category: cat.slug }}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline bg-primary/10 px-2.5 py-1 rounded-md"
+              >
+                <Layers className="size-3" />
+                <span>{cName}</span>
+                {catRestricted && (
+                  <Lock className="size-3 text-amber-500 ml-0.5" title="রেস্ট্রিকটেড ক্যাটাগরি" />
+                )}
+              </Link>
+            );
+          })}
         </div>
       </div>
 

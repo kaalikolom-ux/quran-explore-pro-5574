@@ -65,6 +65,57 @@ function getCleanExcerpt(excerpt?: string | null, body?: string | null, maxLengt
   return clean.length > maxLength ? `${clean.slice(0, maxLength)}...` : clean;
 }
 
+function isArticleInCategory(art: any, catObj: any): boolean {
+  if (!art || !catObj) return false;
+  const catId = catObj.id;
+  const catSlug = (catObj.slug || "").toLowerCase();
+  const catNameBn = (catObj.name_bn || "").toLowerCase();
+  const catNameEn = (catObj.name_en || "").toLowerCase();
+
+  // 1. Direct match on primary category
+  if (
+    art.category_id === catId ||
+    art.category?.id === catId ||
+    (art.category?.slug && art.category.slug.toLowerCase() === catSlug) ||
+    (art.category?.name_bn && art.category.name_bn.toLowerCase() === catNameBn) ||
+    (art.category?.name_en && art.category.name_en.toLowerCase() === catNameEn)
+  ) {
+    return true;
+  }
+
+  // 2. Multi-category IDs array
+  if (Array.isArray(art.category_ids) && art.category_ids.includes(catId)) {
+    return true;
+  }
+
+  // 3. Multi-category objects array
+  if (
+    Array.isArray(art.categories) &&
+    art.categories.some(
+      (c: any) =>
+        c.id === catId ||
+        (c.slug && c.slug.toLowerCase() === catSlug) ||
+        (c.name_bn && c.name_bn.toLowerCase() === catNameBn) ||
+        (c.name_en && c.name_en.toLowerCase() === catNameEn)
+    )
+  ) {
+    return true;
+  }
+
+  // 4. Tags matching category name or slug
+  if (
+    Array.isArray(art.tags) &&
+    art.tags.some((t: string) => {
+      const clean = String(t).trim().toLowerCase();
+      return clean === catNameBn || clean === catSlug || (catNameEn && clean === catNameEn);
+    })
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
 function ArticlesIndexPage() {
   const { lang, t } = usePrefs();
   const { isAdmin } = useIsAdmin();
@@ -281,19 +332,19 @@ function ArticlesIndexPage() {
       );
 
       if (catObj) {
-        if (
-          art.category_id !== catObj.id &&
-          art.category?.slug?.toLowerCase() !== catObj.slug?.toLowerCase() &&
-          art.category?.id !== catObj.id &&
-          art.category?.name_bn?.toLowerCase() !== catObj.name_bn?.toLowerCase()
-        ) {
+        if (!isArticleInCategory(art, catObj)) {
           return false;
         }
       } else {
         const artCatSlug = (art.category?.slug || "").toLowerCase();
         const artCatNameBn = (art.category?.name_bn || "").toLowerCase();
         const artCatNameEn = (art.category?.name_en || "").toLowerCase();
-        if (artCatSlug !== decodedCat && artCatNameBn !== decodedCat && artCatNameEn !== decodedCat) {
+        const matchesDirect = artCatSlug === decodedCat || artCatNameBn === decodedCat || artCatNameEn === decodedCat;
+        const matchesTags = Array.isArray(art.tags) && art.tags.some((t: string) => {
+          const clean = String(t).trim().toLowerCase();
+          return clean === decodedCat;
+        });
+        if (!matchesDirect && !matchesTags) {
           return false;
         }
       }
@@ -480,7 +531,7 @@ function ArticlesIndexPage() {
             .map((cat) => {
               const name = lang === "en" && cat.name_en ? cat.name_en : cat.name_bn;
               const isSelected = selectedCategory === cat.slug || selectedCategory === cat.name_bn;
-              const count = allArticles.filter((a: any) => a.category_id === cat.id || a.category?.slug === cat.slug || a.category?.name_bn === cat.name_bn).length;
+              const count = allArticles.filter((a: any) => isArticleInCategory(a, cat)).length;
 
               return (
                 <button
@@ -533,9 +584,9 @@ function ArticlesIndexPage() {
                 ? lang === "en" && author.name_en ? author.name_en : author.name_bn
                 : null;
               const category = categories.find((c) => c.id === art.category_id) || art.category;
-              const categoryName = category
-                ? lang === "en" && category.name_en ? category.name_en : category.name_bn
-                : null;
+              const artCategoriesList: any[] = Array.isArray(art.categories) && art.categories.length > 0
+                ? art.categories
+                : (category ? [category] : []);
 
               return (
                 <div
@@ -559,10 +610,20 @@ function ArticlesIndexPage() {
                         بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
                       </div>
                     )}
-                    {categoryName && (
-                      <span className="absolute top-2.5 right-2.5 rounded-md bg-background/90 backdrop-blur-xs px-2 py-0.5 text-[10px] font-semibold text-foreground shadow-xs">
-                        {categoryName}
-                      </span>
+                    {artCategoriesList.length > 0 && (
+                      <div className="absolute top-2.5 right-2.5 flex flex-wrap gap-1 justify-end max-w-[85%] z-10">
+                        {artCategoriesList.map((c: any) => {
+                          const cName = lang === "en" && c.name_en ? c.name_en : c.name_bn;
+                          return (
+                            <span
+                              key={c.id || c.slug}
+                              className="rounded-md bg-background/90 backdrop-blur-xs px-2 py-0.5 text-[10px] font-semibold text-foreground shadow-xs"
+                            >
+                              {cName}
+                            </span>
+                          );
+                        })}
+                      </div>
                     )}
                   </Link>
 

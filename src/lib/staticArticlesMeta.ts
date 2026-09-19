@@ -110,8 +110,13 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "updated_at": "2026-09-20T00:00:00.000Z",
     "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
     "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+    ],
     "tags": [
       "কুরআনিক",
+      "গবেষণা",
       "বাইত",
       "বাক্কাহ ও মক্কা",
       "সূরা আলে ইমরান ৩:৯৬-৯৭",
@@ -141,7 +146,29 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
       "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
       "sort_order": 2,
       "is_restricted": false
-    }
+    },
+    "categories": [
+          {
+                "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+                "name_bn": "কুরআনিক",
+                "name_en": "Quranic",
+                "slug": "quranic",
+                "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+                "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+                "sort_order": 2,
+                "is_restricted": false
+          },
+          {
+                "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+                "name_bn": "গবেষণা",
+                "name_en": "Research",
+                "slug": "research",
+                "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+                "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+                "sort_order": 4,
+                "is_restricted": false
+          }
+    ]
   },
   {
     "id": "e7d142f8-58bc-49e1-93c4-1a2b3c4d5e67",
