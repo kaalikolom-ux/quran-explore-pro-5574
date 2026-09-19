@@ -97,6 +97,78 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "a8b9c0d1-e2f3-4a5b-6c7d-8e9f0a1b2c3d",
+    "slug": "malaikah-mohajagotik-nirbahi-bol-quran-o-biggan",
+    "title_bn": "মালাইকা কি পৌরাণিক অবয়ব, নাকি মহাজাগতিক নির্বাহী বল? কুরআনের আলোয় মালাক ধারণার ভাষাতাত্ত্বিক ও বৈজ্ঞানিক পুনঃপাঠ",
+    "title_en": "Are Mala'ikah Mythological Forms or Cosmic Executive Forces? A Linguistic and Scientific Re-reading of the Quranic Malak",
+    "excerpt_bn": "কুরআনে مَلَائِكَة (মালাইকা) কি শুধুই ডানাওয়ালা মানুষরূপী পৌরাণিক অবয়ব, নাকি সৃষ্টির বাস্তবতায় আল্লাহর আদেশ কার্যকরকারী ‘মহাজাগতিক নির্বাহী বল’? ৩৫:১, ৬৬:৬, ৭০:৪, ৭৯:১–৫, ২:৩০–৩৪ ও ৪১:৩০-এর শব্দমূল, প্রাকৃতিক নিয়মের অপরিবর্তনীয়তা এবং আধুনিক পদার্থবিজ্ঞান ও কসমিক অপারেটিং সিস্টেমের আলোকে একটি গভীর সমন্বিত গবেষণা।",
+    "excerpt_en": "Are Mala'ikah merely winged anthropomorphic mythologies, or the fundamental cosmic executive forces enforcing divine laws in the universe? An exhaustive Quranic and scientific investigation across Surah 35:1, 66:6, 70:4, 79:1-5, and 2:30-34.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-19T08:35:00.000Z",
+    "created_at": "2026-09-19T08:35:00.000Z",
+    "updated_at": "2026-09-20T00:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "7f3d2a1b-4c5e-4689-a012-3456789abcde",
+    "category_ids": [
+      "7f3d2a1b-4c5e-4689-a012-3456789abcde",
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+    ],
+    "tags": [
+      "বিজ্ঞানভিত্তিক",
+      "কুরআনিক",
+      "মালাইকা",
+      "মহাজাগতিক নির্বাহী বল",
+      "সূরা ফাতির ৩৫:১",
+      "সূরা তাহরীম ৬৬:৬",
+      "সূরা মায়ারিজ ৭০:৪",
+      "প্রকৃতির নিয়ম",
+      "কসমিক ওওএস",
+      "তাদাব্বুর",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "7f3d2a1b-4c5e-4689-a012-3456789abcde",
+      "name_bn": "বিজ্ঞানভিত্তিক",
+      "name_en": "Scientific",
+      "slug": "scientific",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক বৈজ্ঞানিক বিশ্লেষণ, ইনফরমেশন থিওরি ও মহাজাগতিক অপারেটিং সিস্টেম ফ্রেমওয়ার্ক।",
+      "description_en": "Scientific verse analysis, information theory, and Cosmic Operating System frameworks of the Holy Quran.",
+      "sort_order": 1,
+      "is_restricted": false
+    },
+    "categories": [
+      {
+        "id": "7f3d2a1b-4c5e-4689-a012-3456789abcde",
+        "name_bn": "বিজ্ঞানভিত্তিক",
+        "name_en": "Scientific",
+        "slug": "scientific",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক বৈজ্ঞানিক বিশ্লেষণ, ইনফরমেশন থিওরি ও মহাজাগতিক অপারেটিং সিস্টেম ফ্রেমওয়ার্ক।",
+        "description_en": "Scientific verse analysis, information theory, and Cosmic Operating System frameworks of the Holy Quran.",
+        "sort_order": 1,
+        "is_restricted": false
+      },
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+        "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+        "sort_order": 2,
+        "is_restricted": false
+      }
+    ]
+  },
+  {
     "id": "f1b8c3d2-45e6-47a9-82c1-3d4e5f6a7b89",
     "slug": "bayt-ki-shudhu-ghor-bakkah-qiblah-tawaf-ruku-sijdah-o-ibrahimer-unnito-bhitti",
     "title_bn": "বাইত কি শুধু ঘর? বাক্কাহ, কিবলা, তাওয়াফ, রুকূ, সিজদা এবং ইবরাহিমের উন্নীত করা ভিত্তি",
