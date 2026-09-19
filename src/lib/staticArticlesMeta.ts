@@ -97,6 +97,66 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "e5c4b3a2-1d0e-4f9a-8b7c-6d5e4f3a2b1c",
+    "slug": "qurane-shapath-noy-dekho-drishti-dao-ayat-somuho",
+    "title_bn": "কুরআনে 'শপথ' নয়, বরং 'দেখো / দৃষ্টি দাও': প্রচলিত শপথবাচক আয়াতসমূহের সংকলন ও কুরআনকেন্দ্রিক পুনঃপাঠ",
+    "title_en": "Not 'Oaths' but 'Behold / Direct Your Vision': A Quranic Compilation and Re-reading of Alleged Oath Verses",
+    "excerpt_bn": "পরম স্রষ্টা কি তাঁর নিজের নশ্বর সৃষ্টির শপথ করার মুখাপেক্ষী? প্রচলিত অনুবাদে ব্যবহৃত 'শপথ/কসম'-এর সংকট উন্মোচন করে কুরআনের ২০টিরও বেশি সূরার প্রারম্ভিক আয়াতকে (সূর্য, চন্দ্র, নক্ষত্র, মহাকাল, প্রভাত, রজনী, বায়ুপ্রবাহ, পর্বতমালা ও মানবচেতনা) একত্র সংকলন এবং 'দেখো / দৃষ্টি দাও' (واو الاستدلال والتنبيه)-এর আলোয় বিশুদ্ধ কুরআনকেন্দ্রিক বোধের রূপরেখা।",
+    "excerpt_en": "Does the Absolute Creator swear human-style oaths by His own mortal creations? Resolving the conventional 'oath' translation dilemma across 20+ Quranic surahs by interpreting the introductory 'Waw' as 'Behold / Direct your vision' (Waw al-Istidlal).",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-19T09:15:00.000Z",
+    "created_at": "2026-09-19T09:15:00.000Z",
+    "updated_at": "2026-09-20T00:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+    ],
+    "tags": [
+      "কুরআনিক",
+      "শপথ নয় দৃষ্টি দাও",
+      "ওয়াও আল-ইস্তিদলাল",
+      "লা উকসিমু",
+      "মহাজাগতিক নিদর্শন",
+      "তাদাব্বুর",
+      "সূরা আশ-শামস",
+      "সূরা আল-আসর",
+      "সূরা আত-তারিক",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    },
+    "categories": [
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+        "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+        "sort_order": 2,
+        "is_restricted": false
+      }
+    ]
+  },
+  {
     "id": "a8b9c0d1-e2f3-4a5b-6c7d-8e9f0a1b2c3d",
     "slug": "malaikah-mohajagotik-nirbahi-bol-quran-o-biggan",
     "title_bn": "মালাইকা কি পৌরাণিক অবয়ব, নাকি মহাজাগতিক নির্বাহী বল? কুরআনের আলোয় মালাক ধারণার ভাষাতাত্ত্বিক ও বৈজ্ঞানিক পুনঃপাঠ",
