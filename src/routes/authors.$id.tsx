@@ -40,6 +40,12 @@ export const Route = createFileRoute("/authors/$id")({
   component: AuthorDetailPage,
 });
 
+function toBnDigits(num: number | string, isBn: boolean): string {
+  if (!isBn) return String(num);
+  const bn = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+  return String(num).replace(/\d/g, (d) => bn[Number(d)]);
+}
+
 function getCleanExcerpt(content?: string | null, excerpt?: string | null, maxLength = 120): string {
   if (excerpt && excerpt.trim().length > 0) return excerpt.trim();
   if (!content) return "বিস্তারিত প্রবন্ধটি পড়তে ক্লিক করুন...";
@@ -54,7 +60,9 @@ function AuthorDetailPage() {
   const initialAuthorData = useMemo(() => {
     const staticAuthor = STATIC_AUTHORS[id];
     if (!staticAuthor) return undefined;
-    const staticAuthArticles = STATIC_ARTICLES_META.filter((a) => a.author_id === id);
+    const staticAuthArticles = STATIC_ARTICLES_META.filter(
+      (a) => a.published && (a.author_id === id || a.author?.id === id)
+    );
     return {
       ...staticAuthor,
       articles: staticAuthArticles,
@@ -95,7 +103,9 @@ function AuthorDetailPage() {
       }
 
       const rawDb = Array.isArray(dbArticles) ? dbArticles : [];
-      const staticAuthArticles = STATIC_ARTICLES_META.filter((a) => a.author_id === id);
+      const staticAuthArticles = STATIC_ARTICLES_META.filter(
+        (a) => a.published && (a.author_id === id || a.author?.id === id)
+      );
       const staticRemaining = staticAuthArticles.filter((sa) => !rawDb.some((da) => da.slug === sa.slug || da.id === sa.id));
       const mergedArticles = [...rawDb, ...staticRemaining].sort((a: any, b: any) => {
         const timeA = new Date(a.created_at || a.published_at || 0).getTime();
@@ -187,7 +197,7 @@ function AuthorDetailPage() {
         <div className="space-y-2 flex-1">
           <h1 className="text-2xl sm:text-3xl font-bold font-serif text-foreground">{name}</h1>
           <p className="text-xs text-primary font-medium inline-flex items-center gap-1 bg-primary/10 px-2.5 py-0.5 rounded-full">
-            <FileText className="size-3" /> {authorArticles.length} টি প্রকাশিত আর্টিকেল
+            <FileText className="size-3" /> {toBnDigits(authorArticles.length, lang !== "en")} {lang === "en" ? "Published Articles" : "টি প্রকাশিত আর্টিকেল"}
           </p>
           {bio && (
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed pt-1 font-serif max-w-2xl">
@@ -201,7 +211,7 @@ function AuthorDetailPage() {
       <div className="space-y-6">
         <div id="author-articles-section" className="scroll-mt-6" />
         <h2 className="text-lg font-bold text-foreground font-serif">
-          {name} এর প্রকাশিত রচনাবলী ({authorArticles.length})
+          {name} এর প্রকাশিত রচনাবলী ({toBnDigits(authorArticles.length, lang !== "en")})
         </h2>
 
         {authorArticles.length === 0 ? (

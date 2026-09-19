@@ -5,8 +5,51 @@ import { User, FileText, ChevronRight, PenTool } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";
-import { STATIC_AUTHORS } from "@/lib/staticArticlesMeta";
+import { STATIC_AUTHORS, STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { Pagination } from "@/components/ui/pagination";
+
+function toBnDigits(num: number | string, isBn: boolean): string {
+  if (!isBn) return String(num);
+  const bn = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+  return String(num).replace(/\d/g, (d) => bn[Number(d)]);
+}
+
+function getAuthorPublishedArticles(author: any) {
+  const dbArticles = Array.isArray(author.articles)
+    ? author.articles.filter((a: any) => a.published && !a.deleted_at)
+    : [];
+
+  const authorId = author.id;
+  const authorNameBn = (author.name_bn || "").trim().toLowerCase();
+  const authorNameEn = (author.name_en || "").trim().toLowerCase();
+
+  const staticArticles = STATIC_ARTICLES_META.filter((sa) => {
+    if (!sa.published) return false;
+    if (sa.author_id && sa.author_id === authorId) return true;
+    if (sa.author?.id && sa.author.id === authorId) return true;
+    if (
+      authorNameBn &&
+      sa.author?.name_bn &&
+      sa.author.name_bn.trim().toLowerCase() === authorNameBn
+    ) {
+      return true;
+    }
+    if (
+      authorNameEn &&
+      sa.author?.name_en &&
+      sa.author.name_en.trim().toLowerCase() === authorNameEn
+    ) {
+      return true;
+    }
+    return false;
+  });
+
+  const remainingStatic = staticArticles.filter(
+    (sa) => !dbArticles.some((da: any) => da.id === sa.id || (da.slug && da.slug === sa.slug))
+  );
+
+  return [...dbArticles, ...remainingStatic];
+}
 
 export const Route = createFileRoute("/authors/")({
   head: () => ({
@@ -41,16 +84,44 @@ function AuthorsDirectoryPage() {
 
   const { data: authors = [], isLoading } = useQuery({
     queryKey: ["authors-directory-list"],
-    initialData: () => Object.values(STATIC_AUTHORS) as any,
+    initialData: () =>
+      Object.values(STATIC_AUTHORS).map((sa) => ({
+        ...sa,
+        articles: getAuthorPublishedArticles(sa),
+      })) as any,
     staleTime: 1000 * 60 * 10,
     queryFn: async () => {
       const { data, error } = await supabase
         .from("authors")
-        .select("*, articles:articles(id, published, deleted_at)")
+        .select("*, articles:articles(id, slug, published, deleted_at)")
         .order("name_bn");
 
-      if (error) return [];
-      return data || [];
+      const dbAuthors = data && !error ? data : [];
+      const authorMap = new Map<string, any>();
+
+      // ১. স্ট্যাটিক লেখক ও তাঁদের আর্টিকেলের ডাটা ইনিশিয়ালাইজ
+      Object.values(STATIC_AUTHORS).forEach((sa) => {
+        authorMap.set(sa.id, {
+          ...sa,
+          articles: getAuthorPublishedArticles(sa),
+        });
+      });
+
+      // ২. ডাটাবেজ লেখক ও আর্টিকেল মার্জ
+      dbAuthors.forEach((dbA: any) => {
+        const existing = authorMap.get(dbA.id);
+        const mergedArticles = getAuthorPublishedArticles({
+          ...existing,
+          ...dbA,
+        });
+        authorMap.set(dbA.id, {
+          ...(existing || {}),
+          ...dbA,
+          articles: mergedArticles,
+        });
+      });
+
+      return Array.from(authorMap.values());
     },
   });
 
@@ -97,8 +168,8 @@ function AuthorsDirectoryPage() {
             {paginatedAuthors.map((author: any) => {
               const name = lang === "en" && author.name_en ? author.name_en : author.name_bn;
               const bio = lang === "en" && author.bio_en ? author.bio_en : author.bio_bn;
-              const publishedCount =
-                author.articles?.filter((a: any) => a.published && !a.deleted_at).length || 0;
+              const authorArticles = getAuthorPublishedArticles(author);
+              const publishedCount = authorArticles.length;
 
               return (
                 <Link
@@ -126,7 +197,7 @@ function AuthorsDirectoryPage() {
                         </h2>
                         <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground mt-0.5">
                           <FileText className="size-3" />
-                          {publishedCount} টি প্রকাশিত আর্টিকেল
+                          {toBnDigits(publishedCount, lang !== "en")} {lang === "en" ? "Published Articles" : "টি প্রকাশিত আর্টিকেল"}
                         </span>
                       </div>
                     </div>
