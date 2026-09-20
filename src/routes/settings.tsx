@@ -227,6 +227,16 @@ function SettingsPage() {
       desc: lang === "bn" ? "সহজে পড়ার জন্য আয়াতের উচ্চারণ নির্দেশিকা" : "Full ayah phonetic reading guide",
     },
     {
+      key: "showModernBn",
+      title: lang === "bn" ? "কুরআন অন্বেষা" : "Qur'an Explorer",
+      desc: lang === "bn" ? "আমাদের সমসাময়িক কুরআন অন্বেষা বাংলা অনুবাদ" : "Contemporary Qur'an Explorer Bengali translation",
+    },
+    {
+      key: "showModernEn",
+      title: lang === "bn" ? "Qur'an Explorer" : "Qur'an Explorer",
+      desc: lang === "bn" ? "আমাদের সমসাময়িক Qur'an Explorer ইংরেজি অনুবাদ" : "Contemporary Qur'an Explorer English translation",
+    },
+    {
       key: "showConventionalBn",
       title: lang === "bn" ? "আক্ষরিক অনুবাদ" : "Literal Translation",
       desc: lang === "bn" ? "মুহিউদ্দীন খান / তাইসিরুল কুরআন (Greentech)" : "Literal Bengali translation",
@@ -265,16 +275,6 @@ function SettingsPage() {
       key: "showArberry",
       title: "Arberry",
       desc: lang === "bn" ? "এ. জে. আর্বেরির ছন্দময় ইংরেজি অনুবাদ" : "Arthur John Arberry (The Koran Interpreted)",
-    },
-    {
-      key: "showModernBn",
-      title: lang === "bn" ? "কুরআন অন্বেষা" : "Qur'an Explorer",
-      desc: lang === "bn" ? "আমাদের সমসাময়িক কুরআন অন্বেষা বাংলা অনুবাদ" : "Contemporary Qur'an Explorer Bengali translation",
-    },
-    {
-      key: "showModernEn",
-      title: lang === "bn" ? "Qur'an Explorer" : "Qur'an Explorer",
-      desc: lang === "bn" ? "আমাদের সমসাময়িক Qur'an Explorer ইংরেজি অনুবাদ" : "Contemporary Qur'an Explorer English translation",
     },
     {
       key: "showLexicon",

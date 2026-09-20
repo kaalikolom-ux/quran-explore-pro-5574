@@ -17,10 +17,10 @@ export interface ExportOptions {
   showMetaData: boolean;               // ২. মেটাডাটা (Meta Data)
   showWordByWord: boolean;             // ৩. শব্দে শব্দে অর্থ
   showTransliteration: boolean;        // ৪. উচ্চারণ (Transliteration)
-  showConventionalBn: boolean;         // ৫. আক্ষরিক অনুবাদ
-  showConventionalEn: boolean;         // ৬. Surface Translation
-  showModernBn: boolean;               // ৭. কুরআন অন্বেষা
-  showModernEn: boolean;               // ৮. Qur'an Explorer
+  showModernBn: boolean;               // ৫. কুরআন অন্বেষা
+  showModernEn: boolean;               // ৬. Qur'an Explorer
+  showConventionalBn: boolean;         // ৭. আক্ষরিক অনুবাদ
+  showConventionalEn: boolean;         // ৮. Surface Translation
   showLexicon: boolean;                // ৯. অভিধান / Lexicon (Roots, Grammar)
   showLexiconScientific: boolean;      // ১০. লেক্সিকন নোট (Lexicon Notes)
   showLogicalConsistency: boolean;     // ১১. লজিক্যাল কনসিস্ট্যান্সি (৪:৮২)
@@ -576,28 +576,6 @@ export function generateHtmlBook(options: ExportOptions, surahs: SurahExportData
                 ${options.showTransliteration && transliteration ? `<div class="transliteration">${options.lang === "bn" ? "উচ্চারণ" : "Transliteration"}: ${escapeXml(transliteration)}</div>` : ""}
 
                 ${
-                  options.showConventionalBn && convBn
-                    ? `
-                  <div class="layer-row layer-conv">
-                    <div class="layer-label">${options.lang === "bn" ? "আক্ষরিক অনুবাদ" : "Literal Translation"}</div>
-                    <div>${escapeXml(convBn)}</div>
-                  </div>
-                `
-                    : ""
-                }
-
-                ${
-                  options.showConventionalEn && convEn
-                    ? `
-                  <div class="layer-row layer-conv">
-                    <div class="layer-label">Surface Translation</div>
-                    <div>${escapeXml(convEn)}</div>
-                  </div>
-                `
-                    : ""
-                }
-
-                ${
                   options.showModernBn && modernBn
                     ? `
                   <div class="layer-row layer-modern">
@@ -614,6 +592,28 @@ export function generateHtmlBook(options: ExportOptions, surahs: SurahExportData
                   <div class="layer-row layer-modern">
                     <div class="layer-label">Qur'an Explorer</div>
                     <div>${escapeXml(modernEn)}</div>
+                  </div>
+                `
+                    : ""
+                }
+
+                ${
+                  options.showConventionalBn && convBn
+                    ? `
+                  <div class="layer-row layer-conv">
+                    <div class="layer-label">${options.lang === "bn" ? "আক্ষরিক অনুবাদ" : "Literal Translation"}</div>
+                    <div>${escapeXml(convBn)}</div>
+                  </div>
+                `
+                    : ""
+                }
+
+                ${
+                  options.showConventionalEn && convEn
+                    ? `
+                  <div class="layer-row layer-conv">
+                    <div class="layer-label">Surface Translation</div>
+                    <div>${escapeXml(convEn)}</div>
                   </div>
                 `
                     : ""
@@ -896,10 +896,10 @@ body {
           ${options.showMetaData && (metaBn || metaEn) ? `<div class="meta-tag">🏷️ ${options.lang === "bn" ? "মেটা ডাটা" : "Metadata"}: ${escapeXml((options.lang === "bn" ? metaBn : metaEn) || metaBn || metaEn)}</div>` : ""}
           ${options.showArabic && arabic ? `<div class="arabic-text">${escapeXml(arabic)}</div>` : ""}
           ${options.showTransliteration && transliteration ? `<div class="transliteration">${options.lang === "bn" ? "উচ্চারণ" : "Transliteration"}: ${escapeXml(transliteration)}</div>` : ""}
-          ${options.showConventionalBn && convBn ? `<div class="layer-row layer-conv"><div class="layer-label">${options.lang === "bn" ? "আক্ষরিক অনুবাদ" : "Literal Translation"}</div><div>${escapeXml(convBn)}</div></div>` : ""}
-          ${options.showConventionalEn && convEn ? `<div class="layer-row layer-conv"><div class="layer-label">Surface Translation</div><div>${escapeXml(convEn)}</div></div>` : ""}
           ${options.showModernBn && modernBn ? `<div class="layer-row layer-modern"><div class="layer-label">${options.lang === "bn" ? "কুরআন অন্বেষা" : "Qur'an Explorer"}</div><div>${escapeXml(modernBn)}</div></div>` : ""}
           ${options.showModernEn && modernEn ? `<div class="layer-row layer-modern"><div class="layer-label">Qur'an Explorer</div><div>${escapeXml(modernEn)}</div></div>` : ""}
+          ${options.showConventionalBn && convBn ? `<div class="layer-row layer-conv"><div class="layer-label">${options.lang === "bn" ? "আক্ষরিক অনুবাদ" : "Literal Translation"}</div><div>${escapeXml(convBn)}</div></div>` : ""}
+          ${options.showConventionalEn && convEn ? `<div class="layer-row layer-conv"><div class="layer-label">Surface Translation</div><div>${escapeXml(convEn)}</div></div>` : ""}
           ${options.showLexiconScientific && lexicon ? `<div class="layer-row layer-lexicon"><div class="layer-label">🔬 ${options.lang === "bn" ? "লেক্সিকন নোট (Lexicon Notes)" : "Lexicon Notes"}</div><div>${escapeXml(lexicon)}</div></div>` : ""}
         </div>
       `;

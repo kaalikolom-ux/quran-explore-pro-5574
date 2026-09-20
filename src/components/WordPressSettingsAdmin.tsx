@@ -867,54 +867,54 @@ export function WordPressSettingsAdmin({
       desc: "সহজে পড়ার জন্য সম্পূর্ণ আয়াতের বাংলা ফোনেটিক উচ্চারণ",
     },
     {
-      key: "showConventionalBn",
-      title: "৬. আক্ষরিক বাংলা অনুবাদ (Literal Bengali)",
-      desc: "মুহিউদ্দীন খান / তাইসিরুল কুরআন স্ট্যান্ডার্ড অনুবাদ (Greentech)",
-    },
-    {
-      key: "showSahih",
-      title: "৭.১ Sahih International (সহীহ ইন্টারন্যাশনাল)",
-      desc: "Corpus Quran স্ট্যান্ডার্ড সহীহ ইন্টারন্যাশনাল আধুনিক স্পষ্ট ইংরেজি অনুবাদ",
-    },
-    {
-      key: "showPickthall",
-      title: "৭.২ Pickthall (মোহাম্মদ মারমাডিউক পিকথল)",
-      desc: "ব্রিটিশ মুসলিম পণ্ডিত মারমাডিউক পিকথলের ধ্রুপদী প্রামাণ্য ইংরেজি অনুবাদ",
-    },
-    {
-      key: "showYusufAli",
-      title: "৭.৩ Yusuf Ali (আব্দুল্লাহ ইউসুফ আলী)",
-      desc: "বিশ্বখ্যাত আল্লামা আব্দুল্লাহ ইউসুফ আলীর ঐতিহ্যবাহী সাহিত্যমানসম্পন্ন ইংরেজি অনুবাদ",
-    },
-    {
-      key: "showShakir",
-      title: "৭.৪ Shakir (মোহাম্মদ হাবিব শাকির)",
-      desc: "প্রখ্যাত পণ্ডিত এম. এইচ. শাকিরের প্রাঞ্জল ও সুপরিচিত ইংরেজি অনুবাদ",
-    },
-    {
-      key: "showSarwar",
-      title: "৭.৫ Muhammad Sarwar (শেখ মুহাম্মদ সারওয়ার)",
-      desc: "সহজ ও প্রাতিষ্ঠানিক সুখপাঠ্য আধুনিক ইংরেজি অনুবাদ",
-    },
-    {
-      key: "showMohsinKhan",
-      title: "৭.৬ Mohsin Khan (মুহসিন খান ও আল-হিলালী)",
-      desc: "মদিনা ইসলামিক বিশ্ববিদ্যালয় কর্তৃক স্বীকৃত ড. মুহসিন খান ও ড. হিলালীর ইংরেজি অনুবাদ",
-    },
-    {
-      key: "showArberry",
-      title: "৭.৭ Arberry (আর্থার জন আর্বেরি - The Koran Interpreted)",
-      desc: "কেমব্রিজ বিশ্ববিদ্যালয়ের খ্যাতিমান প্রাচ্যবিদ এ. জে. আর্বেরির ছন্দময় উচ্চাঙ্গ ইংরেজি অনুবাদ",
-    },
-    {
       key: "showModernBn",
-      title: "৮. কুরআন অন্বেষা (বাংলা)",
+      title: "৬. কুরআন অন্বেষা (বাংলা)",
       desc: "আমাদের সমসাময়িক কুরআন অন্বেষা বাংলা অনুবাদ",
     },
     {
       key: "showModernEn",
-      title: "৯. Qur'an Explorer (English)",
+      title: "৭. Qur'an Explorer (English)",
       desc: "Contemporary Qur'an Explorer English translation",
+    },
+    {
+      key: "showConventionalBn",
+      title: "৮. আক্ষরিক বাংলা অনুবাদ (Literal Bengali)",
+      desc: "মুহিউদ্দীন খান / তাইসিরুল কুরআন স্ট্যান্ডার্ড অনুবাদ (Greentech)",
+    },
+    {
+      key: "showSahih",
+      title: "৯.১ Sahih International (সহীহ ইন্টারন্যাশনাল)",
+      desc: "Corpus Quran স্ট্যান্ডার্ড সহীহ ইন্টারন্যাশনাল আধুনিক স্পষ্ট ইংরেজি অনুবাদ",
+    },
+    {
+      key: "showPickthall",
+      title: "৯.২ Pickthall (মোহাম্মদ মারমাডিউক পিকথল)",
+      desc: "ব্রিটিশ মুসলিম পণ্ডিত মারমাডিউক পিকথলের ধ্রুপদী প্রামাণ্য ইংরেজি অনুবাদ",
+    },
+    {
+      key: "showYusufAli",
+      title: "৯.৩ Yusuf Ali (আব্দুল্লাহ ইউসুফ আলী)",
+      desc: "বিশ্বখ্যাত আল্লামা আব্দুল্লাহ ইউসুফ আলীর ঐতিহ্যবাহী সাহিত্যমানসম্পন্ন ইংরেজি অনুবাদ",
+    },
+    {
+      key: "showShakir",
+      title: "৯.৪ Shakir (মোহাম্মদ হাবিব শাকির)",
+      desc: "প্রখ্যাত পণ্ডিত এম. এইচ. শাকিরের প্রাঞ্জল ও সুপরিচিত ইংরেজি অনুবাদ",
+    },
+    {
+      key: "showSarwar",
+      title: "৯.৫ Muhammad Sarwar (শেখ মুহাম্মদ সারওয়ার)",
+      desc: "সহজ ও প্রাতিষ্ঠানিক সুখপাঠ্য আধুনিক ইংরেজি অনুবাদ",
+    },
+    {
+      key: "showMohsinKhan",
+      title: "৯.৬ Mohsin Khan (মুহসিন খান ও আল-হিলালী)",
+      desc: "মদিনা ইসলামিক বিশ্ববিদ্যালয় কর্তৃক স্বীকৃত ড. মুহসিন খান ও ড. হিলালীর ইংরেজি অনুবাদ",
+    },
+    {
+      key: "showArberry",
+      title: "৯.৭ Arberry (আর্থার জন আর্বেরি - The Koran Interpreted)",
+      desc: "কেমব্রিজ বিশ্ববিদ্যালয়ের খ্যাতিমান প্রাচ্যবিদ এ. জে. আর্বেরির ছন্দময় উচ্চাঙ্গ ইংরেজি অনুবাদ",
     },
     {
       key: "showLexicon",

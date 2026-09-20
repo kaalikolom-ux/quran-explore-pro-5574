@@ -66,10 +66,10 @@ export function QuranExportAdmin() {
   const [showMetaData, setShowMetaData] = useState(true);                             // ২. মেটাডাটা (Meta Data)
   const [showWordByWord, setShowWordByWord] = useState(false);                        // ৩. শব্দে শব্দে অর্থ
   const [showTransliteration, setShowTransliteration] = useState(true);               // ৪. উচ্চারণ (Transliteration)
-  const [showConventionalBn, setShowConventionalBn] = useState(true);                 // ৫. আক্ষরিক অনুবাদ
-  const [showConventionalEn, setShowConventionalEn] = useState(false);                // ৬. Surface Translation
-  const [showModernBn, setShowModernBn] = useState(true);                             // ৭. কুরআন অন্বেষা
-  const [showModernEn, setShowModernEn] = useState(false);                            // ৮. Qur'an Explorer
+  const [showModernBn, setShowModernBn] = useState(true);                             // ৫. কুরআন অন্বেষা
+  const [showModernEn, setShowModernEn] = useState(false);                            // ৬. Qur'an Explorer
+  const [showConventionalBn, setShowConventionalBn] = useState(true);                 // ৭. আক্ষরিক অনুবাদ
+  const [showConventionalEn, setShowConventionalEn] = useState(false);                // ৮. Surface Translation
   const [showLexicon, setShowLexicon] = useState(false);                              // ৯. অভিধান / Lexicon
   const [showLexiconScientific, setShowLexiconScientific] = useState(true);          // ১০. লেক্সিকন নোট (Lexicon Notes)
   const [showLogicalConsistency, setShowLogicalConsistency] = useState(true);        // ১১. লজিক্যাল কনসিস্ট্যান্সি (৪:৮২)
@@ -722,39 +722,39 @@ export function QuranExportAdmin() {
               </label>
 
               {/* Layer 5 */}
-              <label className="flex items-center justify-between p-2.5 rounded-lg border border-border/70 bg-card hover:bg-muted/30 cursor-pointer transition-colors">
-                <div>
-                  <span className="font-bold text-foreground">৫. আক্ষরিক অনুবাদ</span>
-                  <p className="text-[11px] text-muted-foreground">মুহিউদ্দীন খান / তাইসিরুল কুরআন</p>
-                </div>
-                <Switch checked={showConventionalBn} onCheckedChange={setShowConventionalBn} />
-              </label>
-
-              {/* Layer 6 */}
-              <label className="flex items-center justify-between p-2.5 rounded-lg border border-border/70 bg-card hover:bg-muted/30 cursor-pointer transition-colors">
-                <div>
-                  <span className="font-bold text-foreground">৬. Surface Translation</span>
-                  <p className="text-[11px] text-muted-foreground">সহীহ ইন্টারন্যাশনাল স্ট্যান্ডার্ড অনুবাদ</p>
-                </div>
-                <Switch checked={showConventionalEn} onCheckedChange={setShowConventionalEn} />
-              </label>
-
-              {/* Layer 7 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-primary/40 bg-primary/5 hover:bg-primary/10 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-primary">৭. কুরআন অন্বেষা</span>
+                  <span className="font-bold text-primary">৫. কুরআন অন্বেষা</span>
                   <p className="text-[11px] text-muted-foreground">মহাজাগতিক ও আধুনিক রূপান্তর (কুরআন অন্বেষা)</p>
                 </div>
                 <Switch checked={showModernBn} onCheckedChange={setShowModernBn} />
               </label>
 
-              {/* Layer 8 */}
+              {/* Layer 6 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-primary/40 bg-primary/5 hover:bg-primary/10 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-primary">৮. Qur'an Explorer</span>
+                  <span className="font-bold text-primary">৬. Qur'an Explorer</span>
                   <p className="text-[11px] text-muted-foreground">Modern & Cosmic Translation (Qur'an Explorer)</p>
                 </div>
                 <Switch checked={showModernEn} onCheckedChange={setShowModernEn} />
+              </label>
+
+              {/* Layer 7 */}
+              <label className="flex items-center justify-between p-2.5 rounded-lg border border-border/70 bg-card hover:bg-muted/30 cursor-pointer transition-colors">
+                <div>
+                  <span className="font-bold text-foreground">৭. আক্ষরিক অনুবাদ</span>
+                  <p className="text-[11px] text-muted-foreground">মুহিউদ্দীন খান / তাইসিরুল কুরআন</p>
+                </div>
+                <Switch checked={showConventionalBn} onCheckedChange={setShowConventionalBn} />
+              </label>
+
+              {/* Layer 8 */}
+              <label className="flex items-center justify-between p-2.5 rounded-lg border border-border/70 bg-card hover:bg-muted/30 cursor-pointer transition-colors">
+                <div>
+                  <span className="font-bold text-foreground">৮. Surface Translation</span>
+                  <p className="text-[11px] text-muted-foreground">সহীহ ইন্টারন্যাশনাল স্ট্যান্ডার্ড অনুবাদ</p>
+                </div>
+                <Switch checked={showConventionalEn} onCheckedChange={setShowConventionalEn} />
               </label>
 
               {/* Layer 9 */}
