@@ -1816,6 +1816,13 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
   const [isAutoSlug, setIsAutoSlug] = useState<boolean>(true);
   const [isGeneratingSlug, setIsGeneratingSlug] = useState<boolean>(false);
   const [isAutoTranslating, setIsAutoTranslating] = useState<boolean>(false);
+  const [isBatchTranslating, setIsBatchTranslating] = useState<boolean>(false);
+  const [batchTranslateProgress, setBatchTranslateProgress] = useState<{
+    current: number;
+    total: number;
+    currentTitle: string;
+    isPaused: boolean;
+  } | null>(null);
 
   // Debounced auto-generation of short English slug
   useEffect(() => {
@@ -2098,6 +2105,10 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
             .eq("id", art.id);
           if (error) console.error("Auto slug update error:", art.id, error);
         }
+      } else if (bulkAction === "auto-translate-en") {
+        const targetArticles = (list.data || []).filter((a) => selectedIds.includes(a.id));
+        await handleBatchAutoTranslate(targetArticles);
+        return;
       }
     },
     onSuccess: () => {
@@ -2111,6 +2122,103 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
     },
     onError: (err: Error) => toast.error(err.message),
   });
+
+  const handleBatchAutoTranslate = async (targetArticlesList?: any[]) => {
+    const rawList = targetArticlesList || list.data || [];
+    // Candidates: Articles with content_bn, where content_en is null/empty or predominantly Bengali
+    const candidates = rawList.filter((a: any) => {
+      if (!a.content_bn || !a.content_bn.trim()) return false;
+      if (!a.content_en || !a.content_en.trim()) return true;
+      const bnMatches = a.content_en.match(/[\u0980-\u09FF]/g) || [];
+      const enMatches = a.content_en.match(/[a-zA-Z]/g) || [];
+      return bnMatches.length > 50 && bnMatches.length > enMatches.length * 0.3;
+    });
+
+    if (candidates.length === 0) {
+      toast.info("সকল নির্বাচিত পোস্টের জন্য ইংরেজি সংস্করণ ইতোমধ্যে প্রস্তুত রয়েছে!");
+      return;
+    }
+
+    if (
+      !confirm(
+        `মোট ${candidates.length}টি পোস্টের জন্য রিচ টেক্সট ইংরেজি সংস্করণ তৈরি ও সেভ করা হবে।\n(গুগল ট্রান্সলেট ও রিচ টেক্সট ফরম্যাটিং স্বয়ংক্রিয়ভাবে প্রয়োগ হবে)\n\nআপনি কি শুরু করতে চান?`
+      )
+    ) {
+      return;
+    }
+
+    setIsBatchTranslating(true);
+    setBatchTranslateProgress({
+      current: 0,
+      total: candidates.length,
+      currentTitle: "",
+      isPaused: false,
+    });
+
+    let updatedCount = 0;
+    let errorCount = 0;
+
+    for (let i = 0; i < candidates.length; i++) {
+      const art = candidates[i];
+      setBatchTranslateProgress({
+        current: i + 1,
+        total: candidates.length,
+        currentTitle: art.title_bn,
+        isPaused: false,
+      });
+
+      try {
+        const formattedBn = formatArticleContent(art.content_bn);
+        const translated = await translateFullArticle({
+          title_bn: art.title_bn,
+          excerpt_bn: art.excerpt_bn,
+          content_bn: formattedBn,
+        });
+
+        const autoExcerptEn =
+          translated.excerpt_en ||
+          translated.content_en
+            .replace(/<[^>]*>?/gm, "")
+            .replace(/\s+/g, " ")
+            .slice(0, 160)
+            .trim();
+
+        const updatePayload: any = {
+          title_en:
+            art.title_en && !/[\u0980-\u09FF]/.test(art.title_en)
+              ? art.title_en
+              : translated.title_en,
+          excerpt_en: autoExcerptEn || null,
+          content_en: formatArticleContent(translated.content_en),
+          updated_at: new Date().toISOString(),
+        };
+
+        const { error: updateErr } = await supabase
+          .from("articles")
+          .update(updatePayload)
+          .eq("id", art.id);
+
+        if (updateErr) {
+          console.error("Batch translate save error:", art.slug, updateErr);
+          errorCount++;
+        } else {
+          updatedCount++;
+        }
+      } catch (err) {
+        console.error("Batch translation failed for:", art.slug, err);
+        errorCount++;
+      }
+
+      // Small pacing delay between articles
+      await new Promise((r) => setTimeout(r, 600));
+    }
+
+    setIsBatchTranslating(false);
+    setBatchTranslateProgress(null);
+    queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+    queryClient.invalidateQueries({ queryKey: ["articles"] });
+    toast.success(`ব্যাচ ইংরেজি অনুবাদ সম্পন্ন! সফল: ${updatedCount}টি, ত্রুটি: ${errorCount}টি`);
+  };
 
   const handleBulkAutoSlugGenerate = async () => {
     if (!list.data || list.data.length === 0) {
@@ -2921,6 +3029,7 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
                 className="h-8 rounded border border-border bg-background px-2.5 text-xs text-foreground focus:outline-none cursor-pointer"
               >
                 <option value="">বাল্ক অ্যাকশন নির্বাচন করুন...</option>
+                <option value="auto-translate-en">⚡ নির্বাচিত পোস্টগুলোর ইংরেজি সংস্করণ তৈরি করুন</option>
                 <option value="auto-slug">✨ একসাথে স্লাগ/পার্মালিঙ্ক অটো জেনারেট করুন</option>
                 <option value="publish">🟢 একসাথে প্রকাশিত করুন</option>
                 <option value="draft">🟡 একসাথে খসড়া (Draft) করুন</option>
@@ -2965,8 +3074,46 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
             >
               {executeBulkAction.isPending ? "প্রয়োগ হচ্ছে..." : "প্রয়োগ করুন (Apply)"}
             </Button>
+
+            <div className="h-4 w-px bg-border mx-1" />
+
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => handleBatchAutoTranslate()}
+              disabled={isBatchTranslating}
+              className="h-8 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs px-3.5 font-medium gap-1.5 shadow-xs cursor-pointer"
+              title="যেসব পোস্টের ইংরেজি সংস্করণ নেই বা বাংলায় রয়েছে, সেগুলোর রিচ টেক্সট ইংরেজি সংস্করণ তৈরি করুন"
+            >
+              <Sparkles className={`size-3.5 ${isBatchTranslating ? "animate-spin" : ""}`} />
+              <span>{isBatchTranslating ? "অনুবাদ হচ্ছে..." : "⚡ সকল পোস্টের জন্য ইংরেজি সংস্করণ তৈরি করুন"}</span>
+            </Button>
           </div>
         </div>
+
+        {/* ব্যাচ অনুবাদ লাইভ অগ্রগতি কার্ড */}
+        {batchTranslateProgress && (
+          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 space-y-2.5 shadow-sm">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+                <Sparkles className="size-4 text-emerald-600 animate-spin" />
+                স্বয়ংক্রিয় রিচ টেক্সট ইংরেজি সংস্করণ তৈরি হচ্ছে...
+              </span>
+              <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300">
+                {batchTranslateProgress.current} / {batchTranslateProgress.total} ({Math.round((batchTranslateProgress.current / batchTranslateProgress.total) * 100)}%)
+              </span>
+            </div>
+            <div className="w-full bg-emerald-950/20 rounded-full h-2.5 overflow-hidden">
+              <div
+                className="bg-emerald-600 h-2.5 rounded-full transition-all duration-300"
+                style={{ width: `${(batchTranslateProgress.current / batchTranslateProgress.total) * 100}%` }}
+              />
+            </div>
+            <p className="text-[11px] text-muted-foreground truncate">
+              বর্তমান পোস্ট: <span className="font-medium text-foreground">{batchTranslateProgress.currentTitle}</span>
+            </p>
+          </div>
+        )}
 
         <div className="divide-y divide-border rounded border border-border bg-card shadow-sm">
           {filteredArticles.length === 0 ? (
