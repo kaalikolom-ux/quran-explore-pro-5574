@@ -2095,51 +2095,51 @@ export function WordPressSettingsAdmin({
                 <button
                   type="button"
                   onClick={() => setThemeMode("dark")}
-                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#121214] ${
+                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#000000] ${
                     themeMode === "dark"
-                      ? "border-[#4a90e2] ring-2 ring-[#4a90e2]/40 shadow-sm"
-                      : "border-[#27272a] hover:border-[#4a90e2]/60 shadow-2xs"
+                      ? "border-[#eab308] ring-2 ring-[#eab308]/40 shadow-sm"
+                      : "border-white/15 hover:border-[#eab308]/60 shadow-2xs"
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5 text-xs font-bold text-[#f4f4f5]">
-                      <span className="size-3 rounded-full bg-[#1c1c1f] border border-white/25 inline-block shadow-2xs shrink-0" />
-                      মিডনাইট ডার্ক
+                      <span className="size-3 rounded-full bg-[#0d0d0e] border border-[#eab308] inline-block shadow-2xs shrink-0" />
+                      ব্ল্যাক অ্যান্ড গোল্ড
                     </span>
-                    <Moon className="size-3 text-[#4a90e2]" />
+                    <Moon className="size-3 text-[#eab308]" />
                   </div>
                   <p className="mt-1.5 text-[10px] text-[#a1a1aa] leading-relaxed">
-                    ওলেড ডিসপ্লে ও রাতের জন্য উপযুক্ত।
+                    বিশুদ্ধ ব্ল্যাক ও মনোক্রোমে গোল্ডেন ইয়েলো।
                   </p>
                   <div className="mt-2 border-t border-white/15 pt-1.5 text-[10px]">
-                    <span className="font-mono text-[#4a90e2] font-bold">
+                    <span className="font-mono text-[#eab308] font-bold">
                       {themeMode === "dark" ? "✓ সক্রিয়" : "নির্বাচন করুন"}
                     </span>
                   </div>
                 </button>
 
-                {/* Option 4: Classic Light */}
+                {/* Option 4: Yellow Light */}
                 <button
                   type="button"
                   onClick={() => setThemeMode("light")}
-                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#ffffff] ${
+                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#fefce8] ${
                     themeMode === "light"
-                      ? "border-[#2a6f97] ring-2 ring-[#2a6f97]/40 shadow-sm"
-                      : "border-[#dee2e6] hover:border-[#2a6f97]/60 shadow-2xs"
+                      ? "border-[#ca8a04] ring-2 ring-[#ca8a04]/40 shadow-sm"
+                      : "border-[#fde047] hover:border-[#ca8a04]/60 shadow-2xs"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#18181b]">
-                      <span className="size-3 rounded-full bg-[#f8f9fa] border border-[#dee2e6] inline-block shadow-2xs shrink-0" />
-                      স্বাভাবিক লাইট
+                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#09090b]">
+                      <span className="size-3 rounded-full bg-[#ffffff] border border-[#ca8a04] inline-block shadow-2xs shrink-0" />
+                      ইয়েলো লাইট
                     </span>
-                    <Sun className="size-3 text-[#f59e0b]" />
+                    <Sun className="size-3 text-[#ca8a04]" />
                   </div>
                   <p className="mt-1.5 text-[10px] text-[#52525b] leading-relaxed">
-                    দিনের আলো ও সর্বোচ্চ স্পষ্টতা।
+                    সফট ইয়েলো ব্যাকগ্রাউন্ড ও ডিপ ব্ল্যাক টেক্সট।
                   </p>
-                  <div className="mt-2 border-t border-[#dee2e6] pt-1.5 text-[10px]">
-                    <span className="font-mono text-[#2a6f97] font-bold">
+                  <div className="mt-2 border-t border-[#fde047] pt-1.5 text-[10px]">
+                    <span className="font-mono text-[#ca8a04] font-bold">
                       {themeMode === "light" ? "✓ সক্রিয়" : "নির্বাচন করুন"}
                     </span>
                   </div>

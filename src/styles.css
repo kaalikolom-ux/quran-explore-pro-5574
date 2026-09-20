@@ -129,52 +129,52 @@
 }
 
 :root {
-  --chrome: #0b1c21;
-  --chrome-foreground: #ecf8fa;
+  --chrome: #fef08a;
+  --chrome-foreground: #09090b;
   --radius: 0.75rem;
 
-  /* Default Warm Paper (Mushaf Eye-Comfort Sepia with Oceanic Teal Accent) */
-  --background: #fbf7ee;
-  --foreground: #2c231b;
-  --card: #f4ecdc;
-  --card-foreground: #2c231b;
-  --popover: #f6eedf;
-  --popover-foreground: #2c231b;
-  --primary: #125b68;
-  --primary-foreground: #fbf7ee;
-  --secondary: #ede2cf;
-  --secondary-foreground: #2c231b;
-  --muted: #eee4d1;
-  --muted-foreground: #796c5c;
-  --accent: #e5d8be;
-  --accent-foreground: #125b68;
+  /* Light Mode: Yellow + (Black + Monochrome) */
+  --background: #fefce8;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #ca8a04;
+  --primary-foreground: #ffffff;
+  --secondary: #fef9c3;
+  --secondary-foreground: #09090b;
+  --muted: #fef9c3;
+  --muted-foreground: #52525b;
+  --accent: #fef08a;
+  --accent-foreground: #854d0e;
   --destructive: #b02a37;
   --destructive-foreground: #ffffff;
-  --border: #e2d3bb;
-  --input: #e2d3bb;
-  --ring: #125b68;
-  --sidebar: #f5ece0;
-  --sidebar-foreground: #2c231b;
-  --sidebar-primary: #125b68;
-  --sidebar-primary-foreground: #fbf7ee;
-  --sidebar-accent: #e8dbca;
-  --sidebar-accent-foreground: #125b68;
-  --sidebar-border: #e2d3bb;
-  --sidebar-ring: #125b68;
+  --border: rgba(202, 138, 4, 0.25);
+  --input: rgba(202, 138, 4, 0.3);
+  --ring: #ca8a04;
+  --sidebar: #fef9c3;
+  --sidebar-foreground: #09090b;
+  --sidebar-primary: #ca8a04;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fef08a;
+  --sidebar-accent-foreground: #09090b;
+  --sidebar-border: rgba(202, 138, 4, 0.2);
+  --sidebar-ring: #ca8a04;
 
-  --gradient-hero: linear-gradient(180deg, #051317 0%, #0d2329 100%);
+  --gradient-hero: linear-gradient(180deg, #fef9c3 0%, #fefce8 100%);
 
-  /* Sparkle burst animation colors — sepia default */
-  --sparkle-glow: rgba(18, 91, 104, 0.6);
-  --sparkle-glow-accent: rgba(20, 120, 100, 0.4);
-  --sparkle-border: rgba(18, 91, 104, 0.4);
-  --sparkle-bg: rgba(18, 91, 104, 0.08);
-  --sparkle-text: #125b68;
-  --sparkle-accent: #1a8a7a;
-  --sparkle-star1: #2a9d8f;
-  --sparkle-star2: #1a7a8f;
-  --sparkle-star3: #3aab9f;
-  --sparkle-star4: #2a8d7f;
+  /* Golden Warm Sparkle Animation */
+  --sparkle-glow: rgba(202, 138, 4, 0.5);
+  --sparkle-glow-accent: rgba(234, 179, 8, 0.4);
+  --sparkle-border: rgba(202, 138, 4, 0.4);
+  --sparkle-bg: rgba(234, 179, 8, 0.1);
+  --sparkle-text: #a16207;
+  --sparkle-accent: #ca8a04;
+  --sparkle-star1: #eab308;
+  --sparkle-star2: #d97706;
+  --sparkle-star3: #facc15;
+  --sparkle-star4: #b45309;
 }
 
 /* ১. মুসহাফ ওয়ার্ম পেপার / সেপিয়া (চোখের জন্য সেরা প্রশান্তিদায়ক থিম) */
@@ -261,94 +261,94 @@
   --sparkle-star4: #1a88a0;
 }
 
-/* ৩. স্বাভাবিক লাইট মোড */
+/* ৩. স্বাভাবিক লাইট মোড: Yellow + (Black + Monochrome) */
 .theme-light {
-  --background: #f3f8f9;
-  --foreground: #12282f;
+  --background: #fefce8;
+  --foreground: #09090b;
   --card: #ffffff;
-  --card-foreground: #12282f;
+  --card-foreground: #09090b;
   --popover: #ffffff;
-  --popover-foreground: #12282f;
-  --primary: #156676;
-  --primary-foreground: #f3f8f9;
-  --secondary: #e3eff2;
-  --secondary-foreground: #12282f;
-  --muted: #e7f2f5;
-  --muted-foreground: #5c7e87;
-  --accent: #d7ebf0;
-  --accent-foreground: #156676;
+  --popover-foreground: #09090b;
+  --primary: #ca8a04;
+  --primary-foreground: #ffffff;
+  --secondary: #fef9c3;
+  --secondary-foreground: #09090b;
+  --muted: #fef9c3;
+  --muted-foreground: #52525b;
+  --accent: #fef08a;
+  --accent-foreground: #854d0e;
   --destructive: #b02a37;
   --destructive-foreground: #ffffff;
-  --border: #d0e3e7;
-  --input: #d0e3e7;
-  --ring: #156676;
-  --sidebar: #f7fbfc;
-  --sidebar-foreground: #12282f;
-  --sidebar-primary: #156676;
-  --sidebar-primary-foreground: #f3f8f9;
-  --sidebar-accent: #e3eff2;
-  --sidebar-accent-foreground: #156676;
-  --sidebar-border: #d0e3e7;
-  --sidebar-ring: #156676;
+  --border: rgba(202, 138, 4, 0.25);
+  --input: rgba(202, 138, 4, 0.3);
+  --ring: #ca8a04;
+  --sidebar: #fef9c3;
+  --sidebar-foreground: #09090b;
+  --sidebar-primary: #ca8a04;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fef08a;
+  --sidebar-accent-foreground: #09090b;
+  --sidebar-border: rgba(202, 138, 4, 0.2);
+  --sidebar-ring: #ca8a04;
 
-  --sparkle-glow: rgba(21, 102, 118, 0.55);
-  --sparkle-glow-accent: rgba(14, 116, 144, 0.4);
-  --sparkle-border: rgba(21, 102, 118, 0.4);
-  --sparkle-bg: rgba(21, 102, 118, 0.08);
-  --sparkle-text: #156676;
-  --sparkle-accent: #0e7490;
-  --sparkle-star1: #1a9e8f;
-  --sparkle-star2: #0e8490;
-  --sparkle-star3: #20b0a0;
-  --sparkle-star4: #1a8e80;
+  --sparkle-glow: rgba(202, 138, 4, 0.5);
+  --sparkle-glow-accent: rgba(234, 179, 8, 0.4);
+  --sparkle-border: rgba(202, 138, 4, 0.4);
+  --sparkle-bg: rgba(234, 179, 8, 0.1);
+  --sparkle-text: #a16207;
+  --sparkle-accent: #ca8a04;
+  --sparkle-star1: #eab308;
+  --sparkle-star2: #d97706;
+  --sparkle-star3: #facc15;
+  --sparkle-star4: #b45309;
 }
 
-/* ৪. ডিপ মিডনাইট অ্যাকোয়া-পেট্রোলিয়াম ডার্ক মোড */
+/* ৪. ব্ল্যাক অ্যান্ড গোল্ড ডার্ক মোড: Black + (Monochrome + Yellow) */
 .dark {
-  --chrome: #04100d;
-  --chrome-foreground: #e2f6f8;
+  --chrome: #000000;
+  --chrome-foreground: #f4f4f5;
   --radius: 0.75rem;
 
-  --background: #060f12;
-  --foreground: #dff4f7;
-  --card: #091820;
-  --card-foreground: #dff4f7;
-  --popover: #091820;
-  --popover-foreground: #dff4f7;
-  --primary: #1a9e8f;
-  --primary-foreground: #02100e;
-  --secondary: #0e2830;
-  --secondary-foreground: #dff4f7;
-  --muted: #0b2028;
-  --muted-foreground: #6b98a2;
-  --accent: #0f2d37;
-  --accent-foreground: #3dcbb8;
+  --background: #000000;
+  --foreground: #f4f4f5;
+  --card: #0d0d0e;
+  --card-foreground: #f4f4f5;
+  --popover: #0d0d0e;
+  --popover-foreground: #f4f4f5;
+  --primary: #eab308;
+  --primary-foreground: #000000;
+  --secondary: #18181b;
+  --secondary-foreground: #f4f4f5;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: rgba(234, 179, 8, 0.12);
+  --accent-foreground: #facc15;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: rgba(45, 185, 165, 0.12);
-  --input: rgba(45, 185, 165, 0.14);
-  --ring: #1a9e8f;
-  --sidebar: #050e11;
-  --sidebar-foreground: #dff4f7;
-  --sidebar-primary: #1a9e8f;
-  --sidebar-primary-foreground: #02100e;
-  --sidebar-accent: #0e2830;
-  --sidebar-accent-foreground: #dff4f7;
-  --sidebar-border: rgba(45, 185, 165, 0.12);
-  --sidebar-ring: #1a9e8f;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: #eab308;
+  --sidebar: #050506;
+  --sidebar-foreground: #f4f4f5;
+  --sidebar-primary: #eab308;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #18181b;
+  --sidebar-accent-foreground: #f4f4f5;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #eab308;
 
-  --gradient-hero: linear-gradient(180deg, #030b0e 0%, #081820 100%);
+  --gradient-hero: linear-gradient(180deg, #000000 0%, #111005 50%, #000000 100%);
 
-  --sparkle-glow: rgba(16, 185, 129, 0.6);
-  --sparkle-glow-accent: rgba(6, 182, 212, 0.45);
-  --sparkle-border: rgba(16, 185, 129, 0.4);
-  --sparkle-bg: rgba(16, 185, 129, 0.12);
-  --sparkle-text: #34d399;
-  --sparkle-accent: #22d3ee;
-  --sparkle-star1: #6ee7b7;
-  --sparkle-star2: #67e8f9;
-  --sparkle-star3: #5eead4;
-  --sparkle-star4: #6ee7b7;
+  --sparkle-glow: rgba(234, 179, 8, 0.6);
+  --sparkle-glow-accent: rgba(250, 204, 21, 0.45);
+  --sparkle-border: rgba(234, 179, 8, 0.4);
+  --sparkle-bg: rgba(234, 179, 8, 0.12);
+  --sparkle-text: #facc15;
+  --sparkle-accent: #fbbf24;
+  --sparkle-star1: #fde047;
+  --sparkle-star2: #facc15;
+  --sparkle-star3: #eab308;
+  --sparkle-star4: #fde047;
 }
 
 @layer base {

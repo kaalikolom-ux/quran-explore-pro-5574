@@ -397,63 +397,63 @@ function SettingsPage() {
             </div>
           </button>
 
-          {/* Option 3: Midnight Dark */}
+          {/* Option 3: Black & Gold Dark */}
           <button
             type="button"
             onClick={() => setThemeMode("dark")}
-            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3 sm:p-3.5 text-left transition-all cursor-pointer bg-[#141414] ${
+            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3 sm:p-3.5 text-left transition-all cursor-pointer bg-[#000000] ${
               themeMode === "dark"
-                ? "border-[#4a90e2] ring-2 ring-[#4a90e2]/40 shadow-md scale-[1.01]"
-                : "border-white/15 hover:border-[#4a90e2]/60 shadow-xs"
+                ? "border-[#eab308] ring-2 ring-[#eab308]/40 shadow-md scale-[1.01]"
+                : "border-white/15 hover:border-[#eab308]/60 shadow-xs"
             }`}
           >
             <div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#f4f4f5]">
-                  <span className="size-3 sm:size-3.5 rounded-full bg-[#1c1c1f] border border-white/25 inline-block shadow-xs shrink-0" />
-                  {lang === "bn" ? "মিডনাইট ডার্ক" : "Midnight Dark"}
+                  <span className="size-3 sm:size-3.5 rounded-full bg-[#0d0d0e] border border-[#eab308] inline-block shadow-xs shrink-0" />
+                  {lang === "bn" ? "ব্ল্যাক অ্যান্ড গোল্ড ডার্ক" : "Black & Gold Dark"}
                 </span>
-                <Moon className="size-3.5 text-[#4a90e2]" />
+                <Moon className="size-3.5 text-[#eab308]" />
               </div>
               <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-[11px] text-[#a1a1aa] leading-relaxed">
                 {lang === "bn"
-                  ? "গভীর ডার্ক ব্যাকগ্রাউন্ড। রাতে পড়ার জন্য ও ওলেড ডিসপ্লেতে চমৎকার।"
-                  : "Deep dark background, optimal for night reading."}
+                  ? "বিশুদ্ধ ব্ল্যাক ব্যাকগ্রাউন্ড ও মনোক্রোমে গোল্ডেন ইয়েলো হাইলাইট।"
+                  : "Pure black and monochrome with golden yellow accents."}
               </p>
             </div>
             <div className="mt-2.5 sm:mt-3 flex items-center justify-between border-t border-white/15 pt-1.5 sm:pt-2 text-[10px] sm:text-[11px]">
-              <span className="font-mono text-[#4a90e2] font-bold">
+              <span className="font-mono text-[#eab308] font-bold">
                 {themeMode === "dark" ? "✓ " + (lang === "bn" ? "সক্রিয়" : "Active") : (lang === "bn" ? "নির্বাচন করুন" : "Select")}
               </span>
             </div>
           </button>
 
-          {/* Option 4: Pure Light */}
+          {/* Option 4: Yellow Light */}
           <button
             type="button"
             onClick={() => setThemeMode("light")}
-            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3 sm:p-3.5 text-left transition-all cursor-pointer bg-[#ffffff] ${
+            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3 sm:p-3.5 text-left transition-all cursor-pointer bg-[#fefce8] ${
               themeMode === "light"
-                ? "border-[#2a6f97] ring-2 ring-[#2a6f97]/40 shadow-md scale-[1.01]"
-                : "border-[#dee2e6] hover:border-[#2a6f97]/60 shadow-xs"
+                ? "border-[#ca8a04] ring-2 ring-[#ca8a04]/40 shadow-md scale-[1.01]"
+                : "border-[#fde047] hover:border-[#ca8a04]/60 shadow-xs"
             }`}
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#18181b]">
-                  <span className="size-3 sm:size-3.5 rounded-full bg-[#f8f9fa] border border-[#dee2e6] inline-block shadow-xs shrink-0" />
-                  {lang === "bn" ? "স্বাভাবিক লাইট" : "Classic Light"}
+                <span className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#09090b]">
+                  <span className="size-3 sm:size-3.5 rounded-full bg-[#ffffff] border border-[#ca8a04] inline-block shadow-xs shrink-0" />
+                  {lang === "bn" ? "ইয়েলো লাইট" : "Yellow Light"}
                 </span>
-                <Sun className="size-3.5 text-[#f59e0b]" />
+                <Sun className="size-3.5 text-[#ca8a04]" />
               </div>
               <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-[11px] text-[#52525b] leading-relaxed">
                 {lang === "bn"
-                  ? "দিনের আলো ও সর্বোচ্চ স্পষ্টতার জন্য স্বাভাবিক সাদা মোড।"
-                  : "Crisp white background for daylight environments."}
+                  ? "উষ্ণ সফট ইয়েলো ব্যাকগ্রাউন্ড ও গভীর ব্ল্যাক মনোক্রোম টেক্সট।"
+                  : "Warm soft yellow background with deep black monochrome text."}
               </p>
             </div>
-            <div className="mt-2.5 sm:mt-3 flex items-center justify-between border-t border-[#dee2e6] pt-1.5 sm:pt-2 text-[10px] sm:text-[11px]">
-              <span className="font-mono text-[#2a6f97] font-bold">
+            <div className="mt-2.5 sm:mt-3 flex items-center justify-between border-t border-[#fde047] pt-1.5 sm:pt-2 text-[10px] sm:text-[11px]">
+              <span className="font-mono text-[#ca8a04] font-bold">
                 {themeMode === "light" ? "✓ " + (lang === "bn" ? "সক্রিয়" : "Active") : (lang === "bn" ? "নির্বাচন করুন" : "Select")}
               </span>
             </div>

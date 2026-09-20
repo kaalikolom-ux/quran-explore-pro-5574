@@ -52,10 +52,10 @@ export function SiteHeader() {
   const currentTheme: ThemeMode = themeMode || (prefs.dark ? "dark" : "sepia");
 
   const THEMES: { id: ThemeMode; bn: string; en: string; icon: typeof Moon }[] = [
-    { id: "dark", bn: "মিডনাইট ডার্ক", en: "Midnight Dark", icon: Moon },
+    { id: "dark", bn: "ব্ল্যাক অ্যান্ড গোল্ড", en: "Black & Gold Dark", icon: Moon },
     { id: "sepia", bn: "মুসহাফ সেপিয়া", en: "Mushaf Sepia", icon: BookOpen },
     { id: "slate", bn: "নরম স্লেট", en: "Soft Slate", icon: Sparkles },
-    { id: "light", bn: "স্বাভাবিক লাইট", en: "Natural Light", icon: Sun },
+    { id: "light", bn: "ইয়েলো লাইট", en: "Yellow Light", icon: Sun },
   ];
 
   const cycleTheme = () => {
@@ -68,10 +68,10 @@ export function SiteHeader() {
     setThemeMode(next);
 
     const themeNames: Record<ThemeMode, { bn: string; en: string }> = {
-      dark: { bn: "মিডনাইট ডার্ক", en: "Midnight Dark" },
+      dark: { bn: "ব্ল্যাক অ্যান্ড গোল্ড", en: "Black & Gold Dark" },
       sepia: { bn: "মুসহাফ সেপিয়া", en: "Mushaf Sepia" },
       slate: { bn: "নরম স্লেট", en: "Soft Slate" },
-      light: { bn: "স্বাভাবিক লাইট", en: "Natural Light" },
+      light: { bn: "ইয়েলো লাইট", en: "Yellow Light" },
     };
 
     toast.success(
@@ -86,9 +86,9 @@ export function SiteHeader() {
     switch (currentTheme) {
       case "dark":
         return {
-          icon: <Moon className="size-4 text-[#58b4e8]" />,
-          name: lang === "bn" ? "মিডনাইট ডার্ক" : "Midnight Dark",
-          title: lang === "bn" ? "থিম: মিডনাইট ডার্ক (ক্লিক করলে মুসহাফ সেপিয়া হবে)" : "Theme: Midnight Dark (Click for Mushaf Sepia)",
+          icon: <Moon className="size-4 text-[#eab308]" />,
+          name: lang === "bn" ? "ব্ল্যাক অ্যান্ড গোল্ড" : "Black & Gold Dark",
+          title: lang === "bn" ? "থিম: ব্ল্যাক অ্যান্ড গোল্ড (ক্লিক করলে মুসহাফ সেপিয়া হবে)" : "Theme: Black & Gold Dark (Click for Mushaf Sepia)",
         };
       case "sepia":
         return {
@@ -100,14 +100,14 @@ export function SiteHeader() {
         return {
           icon: <Sparkles className="size-4 text-[#2563eb]" />,
           name: lang === "bn" ? "নরম স্লেট" : "Soft Slate",
-          title: lang === "bn" ? "থিম: নরম স্লেট (ক্লিক করলে স্বাভাবিক লাইট হবে)" : "Theme: Soft Slate (Click for Natural Light)",
+          title: lang === "bn" ? "থিম: নরম স্লেট (ক্লিক করলে ইয়েলো লাইট হবে)" : "Theme: Soft Slate (Click for Yellow Light)",
         };
       case "light":
       default:
         return {
-          icon: <Sun className="size-4 text-[#f59e0b]" />,
-          name: lang === "bn" ? "স্বাভাবিক লাইট" : "Natural Light",
-          title: lang === "bn" ? "থিম: স্বাভাবিক লাইট (ক্লিক করলে মিডনাইট ডার্ক হবে)" : "Theme: Natural Light (Click for Midnight Dark)",
+          icon: <Sun className="size-4 text-[#ca8a04]" />,
+          name: lang === "bn" ? "ইয়েলো লাইট" : "Yellow Light",
+          title: lang === "bn" ? "থিম: ইয়েলো লাইট (ক্লিক করলে ব্ল্যাক অ্যান্ড গোল্ড হবে)" : "Theme: Yellow Light (Click for Black & Gold Dark)",
         };
     }
   };
