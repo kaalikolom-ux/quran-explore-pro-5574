@@ -15,7 +15,7 @@ import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
 
 const footerLinkClass =
-  "w-fit rounded-md border border-transparent px-3 py-1.5 text-muted-foreground transition-all duration-200 hover:bg-secondary hover:text-foreground hover:translate-x-1 font-medium";
+  "w-fit rounded-md border border-transparent px-3 py-1.5 text-muted-foreground transition-all duration-200 hover:bg-primary/10 hover:text-primary hover:translate-x-1 font-medium";
 
 const emailSchema = z.string().trim().email("সঠিক ইমেইল এড্রেস লিখুন");
 
@@ -121,7 +121,7 @@ export function SiteFooter() {
         {footerSettings?.showMenuLinks !== false ? (
           <nav className="flex flex-col gap-1 text-sm">
             <div className="mb-2">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1dbb9b] dark:bg-[#1a9e8f] text-white dark:text-gray-950 font-bold text-xs shadow-xs select-none">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-primary text-primary-foreground font-bold text-xs shadow-xs select-none">
                 <BookOpen className="size-3.5" />
                 <span>{lang === "en" ? "Menu Links" : "মেনু লিংক"}</span>
               </span>
@@ -143,10 +143,10 @@ export function SiteFooter() {
             </Link>
             <Link
               to="/download"
-              className={`${footerLinkClass} text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5`}
+              className={`${footerLinkClass} text-primary font-semibold flex items-center gap-1.5`}
               title="কুরআন অ্যান্ড্রয়েড অ্যাপ (১০০% অফলাইন APK v3.2.7)"
             >
-              <Download className="size-3.5" />
+              <Download className="size-3.5 text-primary" />
               <span>{lang === "en" ? "Android App (Offline APK)" : "অ্যান্ড্রয়েড অ্যাপ (অফলাইন APK)"}</span>
             </Link>
             {menu.data?.map((m) => (
@@ -200,7 +200,7 @@ export function SiteFooter() {
                     disabled={loading}
                     aria-label={lang === "en" ? "Subscribe to newsletter" : "নিউজলেটার সাবস্ক্রাইব করুন"}
                     title={lang === "en" ? "Subscribe to newsletter" : "নিউজলেটার সাবস্ক্রাইব করুন"}
-                    className="h-10 rounded-xl px-4 text-xs shrink-0 bg-[#2A6F97] hover:bg-[#2A6F97]/90 text-white font-semibold shadow-xs"
+                    className="h-10 rounded-xl px-4 text-xs shrink-0 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-xs"
                   >
                     {loading ? "..." : <Send className="size-3.5" aria-hidden="true" />}
                     <span className="sr-only">{lang === "en" ? "Subscribe" : "সাবস্ক্রাইব করুন"}</span>
