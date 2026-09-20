@@ -101,7 +101,7 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 export const STATIC_ARTICLES: StaticArticle[] = [
   {
     "id": "a9b8c7d6-e5f4-4321-8765-0fedcba98765",
-    "slug": "qurane-bornito-nobigon-agomon-krom-25-jon-talika-prochar-onchol",
+    "slug": "chronology-25-prophets-quran",
     "title_bn": "কুরআনে বর্ণিত নবীগণের আগমনক্রম, ২৫ জন নবীর পূর্ণাঙ্গ তালিকা ও তাঁদের প্রচার অঞ্চল",
     "title_en": "Chronological Sequence of Prophets in the Quran: Complete List of 25 Prophets and Their Regions of Ministry",
     "excerpt_bn": "কুরআনে কীভাবে নবীগণের আগমনক্রম ও সময়কাল নির্দেশিত হয়েছে? আদম (আ.) থেকে মুহাম্মদ ﷺ পর্যন্ত নামোল্লিখিত ২৫ জন নবীর কালানুক্রমিক ধারা, তাঁদের প্রচার অঞ্চল, কুরআনিক প্রমাণসূত্র ও ঐতিহাসিক প্রেক্ষাপটের একটি সমৃদ্ধ সারণি ও বিশ্লেষণ।",
