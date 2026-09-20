@@ -82,10 +82,11 @@ export const Route = createFileRoute("/articles/$slug")({
       (a) => a.slug === params.slug || a.slug === cleanSlug || a.slug === effectiveSlug || a.id === params.slug || a.id === cleanSlug
     );
 
-    const pageTitle = meta?.title_bn
-      ? `${meta.title_bn} — কুরআন অন্বেষা`
-      : "আর্টিকেল — কুরআন অন্বেষা | Quran Explorer";
-    const pageDesc = meta?.excerpt_bn || "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
+    const postTitle = meta?.title_bn || meta?.title_en;
+    const pageTitle = postTitle
+      ? `কুরআন অন্বেষা — ${postTitle}`
+      : "কুরআন অন্বেষা — আর্টিকেল | Quran Explorer";
+    const pageDesc = meta?.excerpt_bn || meta?.excerpt_en || "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
 
     return {
       meta: [
@@ -338,6 +339,16 @@ function SingleArticlePage() {
       };
     },
   });
+
+  // ব্রাউজার ট্যাব টাইটেল ডায়নামিক সিঙ্ক ("কুরআন অন্বেষা" কথাটি আগে থাকবে)
+  useEffect(() => {
+    if (article && typeof document !== "undefined") {
+      const artTitle = lang === "en" && article.title_en ? article.title_en : article.title_bn || article.title_en;
+      if (artTitle) {
+        document.title = lang === "en" ? `Qur'an Explorer — ${artTitle}` : `কুরআন অন্বেষা — ${artTitle}`;
+      }
+    }
+  }, [article?.title_bn, article?.title_en, lang]);
 
   // ২. পূর্ববর্তী ও পরবর্তী আর্টিকেল ফেচ (Next & Prev Article Navigation - ১০০% নির্ভরযোগ্য)
   const { data: navArticles } = useQuery({
@@ -1218,7 +1229,7 @@ function SingleArticlePage() {
       {/* সোশ্যাল মিডিয়া শেয়ার বার (Social Share Bar) */}
       <div className="mt-8">
         <SocialShareBar
-          title={lang === "en" && article.title_en ? article.title_en : article.title_bn}
+          title={lang === "en" && article.title_en ? `Qur'an Explorer — ${article.title_en}` : `কুরআন অন্বেষা — ${article.title_bn || ""}`}
           summary={lang === "en" && article.excerpt_en ? article.excerpt_en : article.excerpt_bn}
         />
       </div>

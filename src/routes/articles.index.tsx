@@ -27,7 +27,7 @@ export const Route = createFileRoute("/articles/")({
   validateSearch: (search) => searchSchema.parse(search),
   head: () => ({
     meta: [
-      { title: "কুরআনের প্রবন্ধ ও গবেষণা — কুরআন অন্বেষা | Quran Explorer" },
+      { title: "কুরআন অন্বেষা — কুরআনের প্রবন্ধ ও গবেষণা | Quran Explorer" },
       {
         name: "description",
         content: "পবিত্র কুরআন সম্পর্কিত তথ্যবহুল প্রবন্ধ, গবেষণা ও আধুনিক তাদাব্বুর।",
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/articles/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://wooniche.com/articles" },
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
-      { property: "og:title", content: "কুরআনের প্রবন্ধ ও গবেষণা — কুরআন অন্বেষা | Quran Explorer" },
+      { property: "og:title", content: "কুরআন অন্বেষা — কুরআনের প্রবন্ধ ও গবেষণা | Quran Explorer" },
       {
         property: "og:description",
         content: "পবিত্র কুরআনের গভীর আলোচনা ও বিষয়ভিত্তিক বিশ্লেষণ।",
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/articles/")({
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "পবিত্র কুরআন — বুঝে পড়ুন | কুরআন অন্বেষা" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "কুরআনের প্রবন্ধ ও গবেষণা — কুরআন অন্বেষা | Quran Explorer" },
+      { name: "twitter:title", content: "কুরআন অন্বেষা — কুরআনের প্রবন্ধ ও গবেষণা | Quran Explorer" },
       { name: "twitter:description", content: "পবিত্র কুরআনের গভীর আলোচনা ও বিষয়ভিত্তিক বিশ্লেষণ।" },
       { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
     ],
