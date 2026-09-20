@@ -2177,14 +2177,16 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
     toast.loading("বাংলা থেকে স্বয়ংক্রিয় ইংরেজি অনুবাদ প্রস্তুত হচ্ছে...", { id: "admin-auto-translate" });
 
     try {
+      const formattedBn = formatArticleContent(form.content_bn);
       const translated = await translateFullArticle({
         title_bn: form.title_bn,
         excerpt_bn: form.excerpt_bn,
-        content_bn: form.content_bn,
+        content_bn: formattedBn,
       });
 
       setForm((prev) => ({
         ...prev,
+        content_bn: formattedBn,
         title_en: prev.title_en || translated.title_en || prev.title_en,
         excerpt_en: prev.excerpt_en || translated.excerpt_en || prev.excerpt_en,
         content_en: translated.content_en || prev.content_en,

@@ -24,30 +24,50 @@ export async function translateChunkOnline(chunk: string, retries = 2): Promise<
     return chunk;
   }
 
-  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=bn&tl=en&dt=t&q=${encodeURIComponent(trimmed)}`;
+  // ১. প্রধান দ্রুত ও নির্ভুল এন্ডপয়েন্ট (HTML ট্যাগ ও ফরম্যাট অক্ষুণ্ণ রাখে, 429 রেট লিমিট মুক্ত)
+  const primaryUrl = `https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=bn&tl=en&q=${encodeURIComponent(trimmed)}`;
+  // ২. ফলব্যাক এন্ডপয়েন্ট
+  const fallbackUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=bn&tl=en&dt=t&q=${encodeURIComponent(trimmed)}`;
 
   for (let attempt = 0; attempt <= retries; attempt++) {
+    // Try primary endpoint first
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 6000);
-
-      const res = await fetch(url, { signal: controller.signal });
+      const res = await fetch(primaryUrl, { signal: controller.signal });
       clearTimeout(timeoutId);
 
-      if (!res.ok) {
-        if (attempt === retries) return chunk;
-        await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
-        continue;
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data) && typeof data[0] === "string" && data[0]) {
+          return data[0];
+        }
+        if (Array.isArray(data) && Array.isArray(data[0])) {
+          const translated = data[0].map((item: any) => (typeof item === "string" ? item : item[0])).filter(Boolean).join("");
+          if (translated) return translated;
+        }
       }
-
-      const data = await res.json();
-      if (Array.isArray(data) && Array.isArray(data[0])) {
-        const translated = data[0].map((item: any) => item[0]).filter(Boolean).join("");
-        return translated || chunk;
-      }
-      return chunk;
     } catch {
-      if (attempt === retries) return chunk;
+      // Primary failed, fall through to fallback
+    }
+
+    // Try fallback endpoint
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 6000);
+      const res = await fetch(fallbackUrl, { signal: controller.signal });
+      clearTimeout(timeoutId);
+
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data) && Array.isArray(data[0])) {
+          const translated = data[0].map((item: any) => item[0]).filter(Boolean).join("");
+          if (translated) return translated;
+        }
+      }
+    } catch {}
+
+    if (attempt < retries) {
       await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
     }
   }
@@ -195,10 +215,12 @@ export async function translateFullArticle(article: {
   excerpt_en: string;
   content_en: string;
 }> {
+  const cleanBnContent = article.content_bn ? formatArticleContent(article.content_bn) : "";
+
   const [title_en, excerpt_en, content_en] = await Promise.all([
     article.title_bn ? translateChunkOnline(article.title_bn) : Promise.resolve(""),
     article.excerpt_bn ? translateChunkOnline(article.excerpt_bn) : Promise.resolve(""),
-    article.content_bn ? translateBengaliHtml(article.content_bn) : Promise.resolve(""),
+    cleanBnContent ? translateBengaliHtml(cleanBnContent) : Promise.resolve(""),
   ]);
 
   return {

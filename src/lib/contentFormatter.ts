@@ -33,10 +33,28 @@ export function formatArticleContent(rawHtml: string): string {
       block = block.trim();
       if (!block) continue;
 
+      const lines = block.split(/\r?\n/);
+
+      // প্রথম লাইন হেডিং কিনা চেক করা
+      const firstLine = lines[0].trim();
+      let headingLevel = 0;
+      if (firstLine.startsWith("### ")) headingLevel = 3;
+      else if (firstLine.startsWith("## ")) headingLevel = 2;
+      else if (firstLine.startsWith("# ")) headingLevel = 1;
+
+      if (headingLevel > 0) {
+        const headingText = firstLine.replace(/^#{1,3}\s+/, "");
+        htmlBlocks.push(`<h${headingLevel}>${formatInlineText(headingText)}</h${headingLevel}>`);
+        const remainingLines = lines.slice(1).map((l) => l.trim()).filter(Boolean);
+        if (remainingLines.length > 0) {
+          htmlBlocks.push(`<p>${remainingLines.map(formatInlineText).join("<br>")}</p>`);
+        }
+        continue;
+      }
+
       // ব্লককোট হ্যান্ডলিং (> "...")
       if (block.startsWith(">") || block.startsWith("&gt;")) {
-        const quoteLines = block
-          .split(/\r?\n/)
+        const quoteLines = lines
           .map((l) => formatInlineText(l.replace(/^(?:&gt;|>)\s*/, "").trim()))
           .filter(Boolean)
           .join("<br>");
@@ -44,24 +62,9 @@ export function formatArticleContent(rawHtml: string): string {
         continue;
       }
 
-      // হেডিং হ্যান্ডলিং
-      if (block.startsWith("### ")) {
-        htmlBlocks.push(`<h3>${formatInlineText(block.replace(/^###\s+/, ""))}</h3>`);
-        continue;
-      }
-      if (block.startsWith("## ")) {
-        htmlBlocks.push(`<h2>${formatInlineText(block.replace(/^##\s+/, ""))}</h2>`);
-        continue;
-      }
-      if (block.startsWith("# ")) {
-        htmlBlocks.push(`<h1>${formatInlineText(block.replace(/^#\s+/, ""))}</h1>`);
-        continue;
-      }
-
       // লিস্ট হ্যান্ডলিং (- আইটেম বা * আইটেম)
-      if (/^[-*•]\s+/.test(block)) {
-        const items = block
-          .split(/\r?\n/)
+      if (/^[-*•]\s+/.test(firstLine)) {
+        const items = lines
           .map((l) => l.replace(/^[-*•]\s+/, "").trim())
           .filter(Boolean)
           .map((l) => `<li>${formatInlineText(l)}</li>`)
@@ -71,11 +74,10 @@ export function formatArticleContent(rawHtml: string): string {
       }
 
       // সাধারণ প্যারাগ্রাফ
-      const lines = block
-        .split(/\r?\n/)
+      const linesFormatted = lines
         .map((l) => formatInlineText(l.trim()))
         .join("<br>");
-      htmlBlocks.push(`<p>${lines}</p>`);
+      htmlBlocks.push(`<p>${linesFormatted}</p>`);
     }
 
     return htmlBlocks.join("");
