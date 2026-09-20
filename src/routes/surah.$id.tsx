@@ -443,6 +443,17 @@ export const sanitizeSurahData = (data: SurahData, sId: number): SurahData => {
         a.meta_bn = mapped;
       }
     }
+    // Surah 1 has no manual modern translations yet - keep it 100% clean
+    if (sId === 1) {
+      a.modern_translation_bn = "";
+      a.modern_translation_en = "";
+      if (a.metadata) {
+        a.metadata.modern_translation_bn = "";
+        a.metadata.modern_translation_en = "";
+        a.metadata.core_meaning_bn = "";
+        a.metadata.core_meaning_en = "";
+      }
+    }
     // Fix Ayah 1:1 if generic placeholder
     if (sId === 1 && a.ayah === 1) {
       if (!a.meta_bn || !hasBengaliScript(a.meta_bn)) {
@@ -465,7 +476,7 @@ export const sanitizeSurahData = (data: SurahData, sId: number): SurahData => {
   return data;
 };
 
-const WIPE_MODERN_TIMESTAMP = 1789752000000; // 2026-09-18 17:20 UTC / 23:20 BST
+const WIPE_MODERN_TIMESTAMP = 1789800000000; // 2026-09-19 00:00:00 UTC
 
 const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
   if (typeof window !== "undefined" && data?.ayahs) {
@@ -487,13 +498,25 @@ const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
               a.meta_en = parsed.meta_en.trim();
             }
           }
-          if (parsed.modern_translation_bn && typeof parsed.modern_translation_bn === "string" && parsed.modern_translation_bn.trim().length > 0) {
-            a.modern_translation_bn = parsed.modern_translation_bn.trim();
-            (a as any).saved_at = parsed.saved_at || Date.now();
-          }
-          if (parsed.modern_translation_en && typeof parsed.modern_translation_en === "string" && parsed.modern_translation_en.trim().length > 0) {
-            a.modern_translation_en = parsed.modern_translation_en.trim();
-            (a as any).saved_at = parsed.saved_at || Date.now();
+          const isRecentlySaved = typeof parsed.saved_at === "number" && parsed.saved_at > WIPE_MODERN_TIMESTAMP;
+          if (isRecentlySaved) {
+            if (parsed.modern_translation_bn && typeof parsed.modern_translation_bn === "string" && parsed.modern_translation_bn.trim().length > 0) {
+              a.modern_translation_bn = parsed.modern_translation_bn.trim();
+              (a as any).saved_at = parsed.saved_at;
+            }
+            if (parsed.modern_translation_en && typeof parsed.modern_translation_en === "string" && parsed.modern_translation_en.trim().length > 0) {
+              a.modern_translation_en = parsed.modern_translation_en.trim();
+              (a as any).saved_at = parsed.saved_at;
+            }
+          } else {
+            // Delete stale pre-wipe modern translations so they never resurface!
+            if (parsed.modern_translation_bn || parsed.modern_translation_en) {
+              delete parsed.modern_translation_bn;
+              delete parsed.modern_translation_en;
+              try {
+                localStorage.setItem(`quran_ayah_meta_${sId}_${a.ayah}`, JSON.stringify(parsed));
+              } catch {}
+            }
           }
           if (parsed.lexicon_modern_notes && typeof parsed.lexicon_modern_notes === "string" && parsed.lexicon_modern_notes.trim().length > 0) {
             a.lexicon_modern_notes = parsed.lexicon_modern_notes.trim();
@@ -696,7 +719,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
   return data;
 };
 
-const APP_DATA_VERSION = "20260920_v11_fix_visitor_visibility";
+const APP_DATA_VERSION = "20260920_v12_wipe_browser_cache";
 
 const isCapacitorPlatform = (): boolean => {
   if (typeof window === "undefined") return false;
