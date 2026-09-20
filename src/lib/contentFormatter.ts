@@ -5,12 +5,13 @@
 
 function formatInlineText(str: string): string {
   return str
-    // **bold** বা __bold__ -> <strong>
-    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-    .replace(/__(.*?)__/g, "<strong>$1</strong>")
-    // *italic* বা _italic_ -> <em>
-    .replace(/(^|[^*])\*([^*\n\r]+?)\*([^*]|$)/g, "$1<em>$2</em>$3")
-    .replace(/(^|[^_])_([^_\n\r]+?)_([^_]|$)/g, "$1<em>$2</em>$3")
+    // **bold** বা __bold__ (অনুবাদক কর্তৃক ইনসার্ট করা স্পেস সহ: ** text **)
+    .replace(/\*\*\s*([\s\S]*?)\s*\*\*/g, "<strong>$1</strong>")
+    .replace(/\*\s+\*\s*([\s\S]*?)\s*\*\s+\*/g, "<strong>$1</strong>")
+    .replace(/__\s*([\s\S]*?)\s*__/g, "<strong>$1</strong>")
+    // *italic* বা _italic_
+    .replace(/(^|[^*])\*\s*([^*\n\r]+?)\s*\*([^*]|$)/g, "$1<em>$2</em>$3")
+    .replace(/(^|[^_])_\s*([^_\n\r]+?)\s*_([^_]|$)/g, "$1<em>$2</em>$3")
     // [text](url) -> <a>
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-primary underline">$1</a>');
 }
@@ -23,8 +24,8 @@ export function formatArticleContent(rawHtml: string): string {
     .replace(/[\u200B-\u200D\uFEFF\u200E\u200F\u202A-\u202E]/g, "")
     .replace(/\u00A0/g, " ");
 
-  // ২. যদি টেক্সটটি প্লেইন টেক্সট হয় (কোনো HTML ট্যাগ ছাড়া)
-  if (!text.includes("<p") && !text.includes("<div") && !text.includes("<blockquote")) {
+  // ২. যদি টেক্সটটি প্লেইন টেক্সট বা পিওর মার্কডাউন হয় (কোনো HTML ট্যাগ ছাড়া)
+  if (!text.includes("<p") && !text.includes("<div") && !text.includes("<blockquote") && !text.includes("<h")) {
     const rawBlocks = text.split(/\r?\n\r?\n+/);
     const htmlBlocks: string[] = [];
 
@@ -57,6 +58,18 @@ export function formatArticleContent(rawHtml: string): string {
         continue;
       }
 
+      // লিস্ট হ্যান্ডলিং (- আইটেম বা * আইটেম)
+      if (/^[-*•]\s+/.test(block)) {
+        const items = block
+          .split(/\r?\n/)
+          .map((l) => l.replace(/^[-*•]\s+/, "").trim())
+          .filter(Boolean)
+          .map((l) => `<li>${formatInlineText(l)}</li>`)
+          .join("");
+        htmlBlocks.push(`<ul>${items}</ul>`);
+        continue;
+      }
+
       // সাধারণ প্যারাগ্রাফ
       const lines = block
         .split(/\r?\n/)
@@ -68,16 +81,21 @@ export function formatArticleContent(rawHtml: string): string {
     return htmlBlocks.join("");
   }
 
-  // ৩. যদি টেক্সটের ভেতরে HTML থাকে কিন্তু আন-পার্সড ** বা > থেকে যায়
+  // ৩. যদি টেক্সটের ভেতরে HTML থাকে কিন্তু আন-পার্সড মার্কডাউন চিহ্ন থাকে
   let html = text
-    // **bold** রূপান্তর
-    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-    .replace(/__(.*?)__/g, "<strong>$1</strong>")
-    // *italic* রূপান্তর
-    .replace(/(^|[^*])\*([^*\n\r]+?)\*([^*]|$)/g, "$1<em>$2</em>$3")
-    .replace(/(^|[^_])_([^_\n\r]+?)_([^_]|$)/g, "$1<em>$2</em>$3")
+    // হেডিং রূপান্তর (এমনকি প্যারাগ্রাফের ভেতরে থাকলেও)
+    .replace(/<p>\s*###\s+([\s\S]*?)<\/p>/gi, "<h3>$1</h3>")
+    .replace(/<p>\s*##\s+([\s\S]*?)<\/p>/gi, "<h2>$1</h2>")
+    .replace(/<p>\s*#\s+([\s\S]*?)<\/p>/gi, "<h1>$1</h1>")
     // প্যারাগ্রাফের ভেতরে থাকা > বা &gt; কে blockquote এ রূপান্তর
-    .replace(/<p>\s*(?:&gt;|>)\s*([\s\S]*?)<\/p>/gi, "<blockquote><p>$1</p></blockquote>");
+    .replace(/<p>\s*(?:&gt;|>)\s*([\s\S]*?)<\/p>/gi, "<blockquote><p>$1</p></blockquote>")
+    // লিস্ট আইটেম রূপান্তর: <p>- item</p> বা <p>* item</p>
+    .replace(/<p>\s*[-*•]\s+([\s\S]*?)<\/p>/gi, "<ul><li>$1</li></ul>")
+    // ধারাবাহিক <ul> ট্যাগ মার্জ করা
+    .replace(/<\/ul>\s*<ul>/gi, "");
+
+  // **bold** ও *italic* রূপান্তর
+  html = formatInlineText(html);
 
   return html;
 }

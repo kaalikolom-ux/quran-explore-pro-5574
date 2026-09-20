@@ -4,6 +4,8 @@
  * Features client-side local caching for 0ms instant loading on repeat visits.
  */
 
+import { formatArticleContent } from "./contentFormatter";
+
 const STORAGE_PREFIX = "wooniche_article_trans_en_";
 
 /**
@@ -55,36 +57,78 @@ export async function translateChunkOnline(chunk: string, retries = 2): Promise<
 
 /**
  * Split HTML into logical structural blocks for translation
+ * Uses depth-tracking to preserve nested elements (e.g. inner divs, cards, badges)
  */
 function splitHtmlIntoBlocks(html: string): string[] {
   if (!html) return [];
-
-  // Match top-level blocks or paragraphs
-  const blockRegex = /(<!--[\s\S]*?-->|<(?:div|p|h[1-6]|blockquote|table|ul|ol|li|section|header|footer)[^>]*>[\s\S]*?<\/(?:div|p|h[1-6]|blockquote|table|ul|ol|li|section|header|footer)>|<hr\s*\/?>)/gi;
+  if (!/<[a-z][\s\S]*>/i.test(html)) {
+    return html.split(/\r?\n\r?\n+/).filter((b) => Boolean(b.trim()));
+  }
 
   const blocks: string[] = [];
+  const tagRegex = /<!--[\s\S]*?-->|<(\/?)([a-z0-9]+)(?:\s+[^>]*)?>/gi;
   let lastIndex = 0;
+  let depth = 0;
+  let blockStartIndex = 0;
   let match: RegExpExecArray | null;
 
-  while ((match = blockRegex.exec(html)) !== null) {
-    if (match.index > lastIndex) {
-      const between = html.slice(lastIndex, match.index);
-      if (between.trim()) blocks.push(between);
+  const voidTags = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
+
+  while ((match = tagRegex.exec(html)) !== null) {
+    const [fullTag, isClosing, tagName] = match;
+    const tagLower = (tagName || "").toLowerCase();
+
+    if (fullTag.startsWith("<!--")) {
+      if (depth === 0) {
+        if (match.index > lastIndex) {
+          const between = html.slice(lastIndex, match.index).trim();
+          if (between) blocks.push(between);
+        }
+        blocks.push(fullTag);
+        lastIndex = tagRegex.lastIndex;
+        blockStartIndex = tagRegex.lastIndex;
+      }
+      continue;
     }
-    blocks.push(match[0]);
-    lastIndex = blockRegex.lastIndex;
+
+    if (voidTags.has(tagLower)) {
+      if (depth === 0) {
+        if (match.index > lastIndex) {
+          const between = html.slice(lastIndex, match.index).trim();
+          if (between) blocks.push(between);
+        }
+        blocks.push(fullTag);
+        lastIndex = tagRegex.lastIndex;
+        blockStartIndex = tagRegex.lastIndex;
+      }
+      continue;
+    }
+
+    if (!isClosing) {
+      if (depth === 0) {
+        if (match.index > lastIndex) {
+          const between = html.slice(lastIndex, match.index).trim();
+          if (between) blocks.push(between);
+        }
+        blockStartIndex = match.index;
+      }
+      depth++;
+    } else {
+      depth = Math.max(0, depth - 1);
+      if (depth === 0) {
+        const fullBlock = html.slice(blockStartIndex, tagRegex.lastIndex);
+        blocks.push(fullBlock);
+        lastIndex = tagRegex.lastIndex;
+      }
+    }
   }
 
   if (lastIndex < html.length) {
-    const tail = html.slice(lastIndex);
-    if (tail.trim()) blocks.push(tail);
+    const tail = html.slice(lastIndex).trim();
+    if (tail) blocks.push(tail);
   }
 
-  if (blocks.length === 0) {
-    return html.split(/\n\n+/).filter(Boolean);
-  }
-
-  return blocks;
+  return blocks.length > 0 ? blocks : html.split(/\r?\n\r?\n+/).filter((b) => Boolean(b.trim()));
 }
 
 /**
@@ -94,11 +138,11 @@ export async function translateBengaliHtml(
   html: string,
   onProgress?: (percent: number) => void
 ): Promise<string> {
-  if (!html || !hasBengaliCharacters(html)) return html;
+  if (!html || !hasBengaliCharacters(html)) return formatArticleContent(html);
 
   const blocks = splitHtmlIntoBlocks(html);
   const total = blocks.length;
-  if (total === 0) return html;
+  if (total === 0) return formatArticleContent(html);
 
   const translatedBlocks: string[] = new Array(total);
   let completed = 0;
@@ -135,7 +179,8 @@ export async function translateBengaliHtml(
     );
   }
 
-  return translatedBlocks.join("\n");
+  const joined = translatedBlocks.join("\n\n");
+  return formatArticleContent(joined);
 }
 
 /**
@@ -159,7 +204,7 @@ export async function translateFullArticle(article: {
   return {
     title_en: title_en.trim(),
     excerpt_en: excerpt_en.trim(),
-    content_en: content_en.trim(),
+    content_en: formatArticleContent(content_en.trim()),
   };
 }
 

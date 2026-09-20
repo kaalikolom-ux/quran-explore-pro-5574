@@ -889,7 +889,7 @@ function SingleArticlePage() {
     if (lang === "en" && article && !article.content_en && article.content_bn && !showOriginalBengali) {
       const cached = getCachedArticleTranslation(article.slug || article.id || slug);
       if (cached) {
-        setAutoTranslatedContent(cached);
+        setAutoTranslatedContent(formatArticleContent(cached));
         return;
       }
 
@@ -902,8 +902,9 @@ function SingleArticlePage() {
       })
         .then((translated) => {
           if (!isCancelled && translated) {
-            setAutoTranslatedContent(translated);
-            setCachedArticleTranslation(article.slug || article.id || slug, translated);
+            const richFormatted = formatArticleContent(translated);
+            setAutoTranslatedContent(richFormatted);
+            setCachedArticleTranslation(article.slug || article.id || slug, richFormatted);
           }
         })
         .catch((err) => {
