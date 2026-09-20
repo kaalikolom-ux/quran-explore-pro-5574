@@ -156,7 +156,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "b8c7d6e5-4f3a-4210-9876-1a2b3c4d5e6f",
-    "slug": "qurane-fala-uqsimu-o-la-uqsimu-shapath-noy-drishti-attraction",
+    "slug": "fala-uqsimu-la-uqsimu-quran",
     "title_bn": "কুরআনে 'ফালা উকসিমু' ও 'লা উকসিমু': শপথ নয়, বরং সৃষ্টিজগতের প্রতি গভীর দৃষ্টি আকর্ষণ",
     "title_en": "'Fala Uqsimu' & 'La Uqsimu' in the Quran: Not Oaths, but Directing Vision — A Contemplative Re-translation of 9 Key Verses",
     "excerpt_bn": "পবিত্র কুরআনে ব্যবহৃত 'فَلَا أُقْسِمُ' এবং 'لَا أُقْسِمُ'-এর প্রচলিত অনুবাদে 'আমি শপথ করছি' বলা হলেও সার্বভৌম স্রষ্টা কেন নিজের সৃষ্টির শপথ করবেন? সূরা আল-ওয়াকিয়া, আল-হাক্কাহ, আল-মাআরিজ, আল-কিয়ামাহ, আত-তাকভীর, আল-ইনশিকাক ও আল-বালাদের ৯টি আয়াতের আলোকে 'দৃষ্টি দাও / লক্ষ্য করো' ভিত্তিক এক যুক্তিগ্রাহ্য ও মননশীল পুনঃপাঠ।",
@@ -214,7 +214,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "c4b3a2d1-e0f9-4876-b5a4-9c8d7e6f5a4b",
-    "slug": "7-self-reflective-questions-light-quran",
+    "slug": "7-questions-self-reflection-quran",
     "title_bn": "কখনো কি আমরা একটু থেমে নিজেদের দিকে তাকাই? কুরআনের আলোকে ৭টি আত্মজিজ্ঞাসা",
     "title_en": "Do We Ever Pause and Look at Ourselves? 7 Self-Reflective Questions in Light of the Quran",
     "excerpt_bn": "অন্যের ভুল ধরা সহজ, কিন্তু নিজের অন্তরের দিকে তাকাই কতবার? সূরা আন-নিসা, আল-মুমিনুন, আল-কিয়ামাহ, আল-হাশর, আন-নাহল, আল-বাকারা ও আলে ইমরানের আলোকে আত্মসমালোচনা, আত্মশুদ্ধি ও পরকালের প্রস্তুতির ৭টি অপরিহার্য কুরআন-কেন্দ্রিক আত্মজিজ্ঞাসা।",
@@ -272,7 +272,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "f7e6d5c4-b3a2-4190-8765-43210fedcba9",
-    "slug": "personal-reflection-surah-al-mulk-67",
+    "slug": "surah-mulk-67-2-death-life",
     "title_bn": "মৃত্যু ও জীবন: সূরা মুলক (৬৭:২) আয়াতের একটি ব্যক্তিগত উপলব্ধি — মহাশূন্য, শূন্যতা ও সৃষ্টির বিকাশ",
     "title_en": "Death and Life: A Personal Reflection on Surah Al-Mulk (67:2) — Vacuum, The Void, and the Emergence of Creation",
     "excerpt_bn": "সাধারণত আমরা জীবনকে আগে এবং মৃত্যুকে পরে ভাবি। কিন্তু সূরা আল-মুলক (৬৭:২) আয়াতে কেন আল্লাহ প্রথমে 'মৃত্যু' (الْمَوْتَ) এবং পরে 'জীবন' (الْحَيَاةَ) সৃষ্টির কথা বললেন? মহাশূন্যের শূন্যতা (Nothingness/Vacuum) কীভাবে সমস্ত বস্তুজগৎ ও প্রাণের পূর্বশর্ত, এবং ২:২৮ ও ৭৬:১-এর আলোকে তাদাব্বুরের এক গভীর ব্যক্তিগত উপলব্ধি।",
@@ -341,7 +341,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "e5c4b3a2-1d0e-4f9a-8b7c-6d5e4f3a2b1c",
-    "slug": "quranic-compilation-and-re-reading-alleged",
+    "slug": "quranic-oaths-re-reading",
     "title_bn": "কুরআনে 'শপথ' নয়, বরং 'দেখো / দৃষ্টি দাও': প্রচলিত শপথবাচক আয়াতসমূহের সংকলন ও কুরআনকেন্দ্রিক পুনঃপাঠ",
     "title_en": "Not 'Oaths' but 'Behold / Direct Your Vision': A Quranic Compilation and Re-reading of Alleged Oath Verses",
     "excerpt_bn": "পরম স্রষ্টা কি তাঁর নিজের নশ্বর সৃষ্টির শপথ করার মুখাপেক্ষী? প্রচলিত অনুবাদে ব্যবহৃত 'শপথ/কসম'-এর সংকট উন্মোচন করে কুরআনের ২০টিরও বেশি সূরার প্রারম্ভিক আয়াতকে (সূর্য, চন্দ্র, নক্ষত্র, মহাকাল, প্রভাত, রজনী, বায়ুপ্রবাহ, পর্বতমালা ও মানবচেতনা) একত্র সংকলন এবং 'দেখো / দৃষ্টি দাও' (واو الاستدلال والتنبيه)-এর আলোয় বিশুদ্ধ কুরআনকেন্দ্রিক বোধের রূপরেখা।",
@@ -401,7 +401,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "a8b9c0d1-e2f3-4a5b-6c7d-8e9f0a1b2c3d",
-    "slug": "linguistic-and-scientific-re-reading-quranic",
+    "slug": "malaikah-cosmic-forces",
     "title_bn": "মালাইকা কি পৌরাণিক অবয়ব, নাকি মহাজাগতিক নির্বাহী বল? কুরআনের আলোয় মালাক ধারণার ভাষাতাত্ত্বিক ও বৈজ্ঞানিক পুনঃপাঠ",
     "title_en": "Are Mala'ikah Mythological Forms or Cosmic Executive Forces? A Linguistic and Scientific Re-reading of the Quranic Malak",
     "excerpt_bn": "কুরআনে مَلَائِكَة (মালাইকা) কি শুধুই ডানাওয়ালা মানুষরূপী পৌরাণিক অবয়ব, নাকি সৃষ্টির বাস্তবতায় আল্লাহর আদেশ কার্যকরকারী ‘মহাজাগতিক নির্বাহী বল’? ৩৫:১, ৬৬:৬, ৭০:৪, ৭৯:১–৫, ২:৩০–৩৪ ও ৪১:৩০-এর শব্দমূল, প্রাকৃতিক নিয়মের অপরিবর্তনীয়তা এবং আধুনিক পদার্থবিজ্ঞান ও কসমিক অপারেটিং সিস্টেমের আলোকে একটি গভীর সমন্বিত গবেষণা।",
@@ -547,7 +547,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "e7d142f8-58bc-49e1-93c4-1a2b3c4d5e67",
-    "slug": "durood-salat-and-33-56",
+    "slug": "durood-salat-33-56",
     "title_bn": "দরুদ, সালাত ও ৩৩:৫৬ — কুরআন আসলে কী নির্দেশ দিয়েছে?",
     "title_en": "Durood, Salat and 33:56 — What Did the Quran Actually Command?",
     "excerpt_bn": "৩৩:৫৬ আয়াতে মুমিনদের নবীর ওপর صَلُّوا عَلَيْهِ ও وَسَلِّمُوا تَسْلِيمًا-এর সরাসরি নির্দেশ রয়েছে। কিন্তু صَلَاة / يُصَلِّي / صَلُّوا-এর কুরআনিক অর্থ কী? ৩৩:৪৩, ৯:১০৩, ২:২৮৫, ৪৯:১৩ ও ৩৯:৪৫-এর আলোকে ৩৩:৫৬ কি পরবর্তী প্রচলিত নির্দিষ্ট দরুদে ইবরাহিমকে বাধ্যতামূলক করেছে, নাকি এর গভীরে রয়েছে সমর্থন, আনুগত্য ও সংযোগের এক সুদূরপ্রসারী কুরআনিক নির্দেশনা?",
@@ -591,7 +591,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "d2b519e8-46c7-43a0-8e1f-7b91c3d05e21",
-    "slug": "quran-centric-reading-surah-an-nisa-4",
+    "slug": "salat-travel-an-nisa-4",
     "title_bn": "সফরে কি সত্যিই সালাত অর্ধেক হয়ে যায়? সূরা আন-নিসা ৪:১০১–১০৩-এর একটি কুরআনকেন্দ্রিক পাঠ",
     "title_en": "Does Salat Really Get Halved During Travel? A Quran-Centric Reading of Surah An-Nisa 4:101-103",
     "excerpt_bn": "কুরআনে কি সালাতের 'রাকাত' নামে কোনো একক নির্ধারণ করা হয়েছে যার অর্ধেক করা সম্ভব? সূরা আন-নিসার ৪:৯৫–১০৫-এর সামগ্রিক প্রেক্ষাপটে قصر (কসর), صلاة (সালাত), سجد (সাজদা), ذكر (যিকর), أقام (ইক্বামাহ) ও موقوت (মাওকূত)-এর ভাষাতাত্ত্বিক, পদ্ধতিগত ও ধারাবাহিক অনুসন্ধান।",
@@ -636,7 +636,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "b5e391c4-72a8-48b2-a4f6-8c9f0d1e3a45",
-    "slug": "beyond-recitation-gateway-understanding-quran",
+    "slug": "surah-fatihah-gateway-quran",
     "title_bn": "সূরা আল-ফাতিহা: শুধু পাঠ নয়, কুরআন বোঝার জন্য একটি বোধের দরজা",
     "title_en": "Surah Al-Fatiha: Beyond Recitation, A Gateway to Understanding the Quran",
     "excerpt_bn": "সূরা আল-ফাতিহা কি কেবল একটি বহুলপাঠ্য সূচনা, নাকি মানুষের চিন্তা, রব্বত্ব, রহমত, দীন, ইবাদত ও মুস্তাকীম পথ উপলব্ধির একটি সুসংহত প্রবেশদ্বার? ফা-তা-হা, ইসম, রহম, হামদ, রব, আলামীন, মালিক, দীন, আবদ, আওন, হাদা, কাওম এবং আক্বল ধাতুর আলোকে ৪:৮২ নীতির ভিত্তিতে গভীর তাত্ত্বিক ও শব্দতাত্ত্বিক অনুসন্ধান।",
@@ -681,7 +681,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "a87f4c1e-92d6-48b3-b1d5-8f6a9e2c4510",
-    "slug": "quranic-exploration-beyond-conventional-notions",
+    "slug": "quranic-salat-beyond-conventions",
     "title_bn": "কুরআনের ‘সালাত’: নামাজের প্রচলিত ধারণার বাইরে একটি কুরআনিক অনুসন্ধান",
     "title_en": "The Quranic 'Salat': A Quranic Exploration Beyond Conventional Notions of Namaz",
     "excerpt_bn": "কুরআনে সালাত (الصَّلَاة) একটি অত্যন্ত গুরুত্বপূর্ণ শব্দ। প্রচলিত ধারণা অনুযায়ী সালাত মানেই কি কেবল শারীরিক নামাজ? সংস্কৃত 'নমস + অজ' বনাম ফারসি 'নামাজ'-এর ব্যুৎপত্তি, ৩৩:৪৩-এ আল্লাহর সালাত ও অন্ধকার থেকে আলোতে উত্তরণ, যিকর, ফাহশা ও মুনকার নিবৃত্তি, মাউন ও মুনাফিকদের সালাত এবং ৪:৮২ নীতির আলোকে গভীর তাত্ত্বিক ও শব্দতাত্ত্বিক অনুসন্ধান।",
@@ -726,7 +726,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "9c4b72ef-5f1e-4cb8-bdf4-f7b587e91d03",
-    "slug": "quran-and-modern-science-conflict",
+    "slug": "quran-and-modern-science",
     "title_bn": "কুরআন ও আধুনিক বিজ্ঞান: বিরোধ, নাকি পাঠের ভুল?",
     "title_en": "The Quran and Modern Science: Conflict or Misreading?",
     "excerpt_bn": "কুরআন ও বিজ্ঞানের আপাত বিরোধ কি বাস্তব, নাকি অনুবাদ ও পাঠের ভুল? ছয় দিন বনাম ছয় পর্যায়, সাত আসমান, যুলকারনাইনের সূর্যের অস্তগমন এবং মহাজাগতিক গতিশীলতার প্রেক্ষাপটে সূরা নিসার ৪:৮২ নীতির আলোকে গভীর তাত্ত্বিক ও ভাষাতাত্ত্বিক অনুসন্ধান।",
@@ -771,7 +771,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "16ccf181-b311-4060-b30e-208e1ee58543",
-    "slug": "depth-word-surrender-life",
+    "slug": "sujood-depth-surrender-life",
     "title_bn": "সিজদা: শব্দের গভীরতা থেকে জীবনের সমর্পণ",
     "title_en": "Sujood: From the Depth of the Word to the Surrender of Life",
     "excerpt_bn": "সিজদা কি কেবল মাটিতে কপাল রাখার একটি শারীরিক ভঙ্গি, নাকি এর ভেতরে লুকিয়ে আছে মানুষের অস্তিত্ব, চেতনা ও কর্মের সঙ্গে স্রষ্টার বিধানের এক গভীর সংযোগ? সাজাদা (سَجَدَ) ধাতুর অর্থ, সিজদার প্রকারভেদ, সূরা আর-রাদ (১৩:১৫) এবং সূরা নিসার (৪:১০২-১০৩) যুদ্ধক্ষেত্রে সালাতুল খাওফের প্রেক্ষাপটে সিজদার গভীর তাৎপর্য।",
@@ -816,7 +816,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "90aa858c-b44e-4263-a2cd-cdaaccb248f6",
-    "slug": "not-merely-direction-but-quest",
+    "slug": "qiblah-direction-or-quest",
     "title_bn": "কিবলা: কেবল দিক নয়, কেন্দ্রের সন্ধান",
     "title_en": "Qiblah: Not Merely a Direction, but the Quest for the Center",
     "excerpt_bn": "কিবলা কি কেবল একটি ভৌগোলিক দিক, নাকি চেতনার এক অভিন্ন কেন্দ্র? ইব্রাহিম (আ.), কাবার ভিত্তি, 'মিল্লাতে ইব্রাহিম', 'রুখ' (وجه) বা অভ্যন্তরীণ অভিমুখ, 'হানিফ', 'উম্মাহ' এবং কিবলা পরিবর্তনের গভীর তাত্ত্বিক, ভাষাতাত্ত্বিক ও প্রায়োগিক বিশ্লেষণ।",
@@ -861,7 +861,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "fe55b30d-036c-4cd4-9ccd-23abca65856f",
-    "slug": "blueprint-cultivating-inner-human-essence",
+    "slug": "quran-blueprint-inner-essence",
     "title_bn": "কুরআন: মানুষের অন্তর্গত সত্তাকে গড়ে তোলার জীবন-প্রণালী",
     "title_en": "The Quran: A Blueprint for Cultivating the Inner Human Essence",
     "excerpt_bn": "কুরআন কেবল পাঠের কোনো আচারগ্রন্থ নয়; এটি মানুষের চিন্তা, উপলব্ধি, বিবেক ও জীবন পরিচালনার এক সামগ্রিক জীবন-প্রণালী। সূরা আল-বাকারার আয়নায় গায়েব, সালাত, রিযক, আত্ম-সমালোচনা, পরীক্ষা ও প্রকৃতির নিখুঁত যোগসূত্রের এক গভীর তাত্ত্বিক ও প্রায়োগিক বিশ্লেষণ।",
@@ -908,7 +908,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "5a01108e-7f92-479f-99e7-86e16e167c6b",
-    "slug": "dual-rules-mechanism-oos-memory",
+    "slug": "sujud-ruku-dual-rules",
     "title_bn": "সিজদা বনাম রুকু: ওওএস (OOS) মেমরির দুই রুলস মেকানিজম",
     "title_en": "Sujud vs Ruku: The Dual Rules Mechanism of OOS Memory and Cognitive Processing",
     "excerpt_bn": "মাস্টার কার্নেল প্রম্পটের গ্লোবাল ডিকশনারি অনুযায়ী মানব চেতনার প্রসেসরে সিজদা (Zero-Resistance Grounding) ও রুকু (Network Coordination)-এর ইন্টারলকড চেইন রিঅ্যাকশন এবং 'যিনি প্রকৃত সিজদাকারী তিনিই গ্রিডের আসল রুকুকারী'—এর সিস্টেমিক ও গাণিতিক জাস্টিস প্রুফ।",
@@ -953,7 +953,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "fca8895e-5bb0-4b1e-8554-a9dc8934ff34",
-    "slug": "systems-dynamics-analysis-surah-30",
+    "slug": "zakat-distribution-loop-economy",
     "title_bn": "যাকাত: সামাজিক 'ডিস্ট্রিবিউশন লুপ' ও সুদের 'শোষণমূলক লুপ'-এর ম্যাক্রো-অর্থনৈতিক ও সিস্টেম ডায়নামিকস বিশ্লেষণ (৩০:৩৯)",
     "title_en": "Zakat as a Social Distribution Loop vs Riba: A Systems Dynamics Analysis of Surah 30:39",
     "excerpt_bn": "সুরা আর-রূমের ৩৯ নম্বর আয়াতের আলোকে যাকাতকে একটি সামাজিক 'ডিস্ট্রিবিউশন লুপ' এবং সুদকে একটি 'শোষণমূলক লুপ' হিসেবে উপস্থাপন। প্রচলিত অনুবাদ বনাম ম্যাক্রো-অর্থনৈতিক ও সিস্টেম ডায়নামিকস বিশ্লেষণ—মানি ভেলোসিটি, মাল্টিপ্লায়ার ইফেক্ট ও অর্থনৈতিক এন্ট্রপি নিরসন।",
@@ -1000,7 +1000,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "f380e763-dca8-46b8-8777-4c086a6bd1e2",
-    "slug": "the-cosmic-os-decodex",
+    "slug": "114-surah-names-cosmic-os",
     "title_bn": "কুরআনের ১১৪টি সূরার নামের প্রচলিত ও বিজ্ঞানভিত্তিক অর্থ: কসমিক ওওএস মাস্টার ডিকোডেক্স",
     "title_en": "Traditional and Scientific Meanings of 114 Surahs: The Cosmic OS Decodex",
     "excerpt_bn": "সূরা আল-ফাতিহা থেকে সূরা আন-নাস পর্যন্ত পবিত্র কুরআনের পূর্ণাঙ্গ ১১৪টি সূরার প্রচলিত শাব্দিক অর্থ বনাম আধুনিক বিজ্ঞান ও কসমিক ওওএস (Cosmic OS) ভিত্তিক সিস্টেমিক অর্থের এক অভূতপূর্ব পূর্ণাঙ্গ ডিকোডেক্স সংকলন।",
@@ -1044,7 +1044,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "e8b533de-7a2f-4080-a72a-6528aa28ba4c",
-    "slug": "root-semantics-systemic-alignment-and",
+    "slug": "ibadah-root-semantics-evaluation",
     "title_bn": "ইবাদতের বৈজ্ঞানিক পুনঃমূল্যায়ন: আরবী শব্দমূল, সিস্টেমিক এলাইনমেন্ট ও মনস্তাত্ত্বিক মুক্তি",
     "title_en": "Scientific Re-evaluation of Ibadah: Root Semantics, Systemic Alignment, and Psychological Autonomy",
     "excerpt_bn": "আল্লাহ কি মানুষের উপাসনার মুখাপেক্ষী? প্রচলিত অনুবাদের সংকীর্ণতা ভেঙে আরবী মূলধাতু (ع-ب-د), কসমিক ওওএস ফ্রেমওয়ার্ক এবং নিউরো-বায়োলজিক্যাল দৃষ্টিকোণ থেকে 'ইবাদত', 'মালাইকা', 'জ্বীন', 'ইবলিস' ও 'শয়তান'-এর বৈজ্ঞানিক পুনঃমূল্যায়ন এবং সূরা ৫১:৫৬, ৩৯:২ ও ৯৮:৫-এর ৪:৮২ ফিল্টারভিত্তিক বিশ্লেষণ।",
@@ -1093,7 +1093,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "0045f0f0-1992-4c91-9d25-f1e84c98e891",
-    "slug": "a-systemic-linguistic-analysis",
+    "slug": "cessation-prophethood-analysis",
     "title_bn": "নবুওয়াত ও রিসালাতের সমাপ্তি: কুরআনের ভাষাগত কাঠামো ও টার্মিনোলজির আলোকে একটি সিস্টেমিক বিশ্লেষণ",
     "title_en": "The Cessation of Prophethood and Messengership: A Systemic Linguistic Analysis",
     "excerpt_bn": "কুরআনের অভ্যন্তরীণ লজিক, রুট সেমান্টিক্স ও ৪:৮২ ফিল্টারের আলোকে 'নবী' ও 'রাসূল' পরিভাষার সূক্ষ্ম সম্পর্ক, সূরা আল-আহযাব (৩৩:৪০)-এর 'খাতামুন নাবিয়্যীন' টার্মিনেশন সিগন্যাল, ৫:৩-এর সিস্টেম কমপ্লিশন ও ২৮:৫৯-এর ঐতিহাসিক নিয়মের এক বস্তুনিষ্ঠ ভাষাতাত্ত্বিক ও সিস্টেমিক বিশ্লেষণ।",
@@ -1139,7 +1139,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "c0482015-0975-4e75-e5a1-048215097517",
-    "slug": "textual-semantics-word-relations-and",
+    "slug": "quran-textual-semantics-harmony",
     "title_bn": "কুরআনের বিন্যাস: আয়াতের ভাষা, শব্দের সম্পর্ক ও দৃশ্যমান সামঞ্জস্যের একটি কুরআনকেন্দ্রিক গবেষণা",
     "title_en": "Quranic Structural Layout: Textual Semantics, Word Relations, and Mushaf Symmetry",
     "excerpt_bn": "কুরআনের মুসহাফের পৃষ্ঠা, লাইন ও ক্যালিগ্রাফিক প্রতিসাম্য কি নাজিলকৃত কাঠামোর অংশ নাকি লিখন-রীতির উপস্থাপনা? ৪:৮২-এর তাদাব্বুর ফিল্টার, ১৫:৯-এর হেফজ প্রটোকল এবং ৭৫:১৭-১৯-এর ‘জম্‘ ও বায়ান’-এর আলোকে আয়াতের ভাষা, শব্দার্থবিজ্ঞান ও সংখ্যাগত দাবির এক বস্তুনিষ্ঠ কুরআনকেন্দ্রিক গবেষণা।",
@@ -1184,7 +1184,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "b2543045-2343-4e25-9397-254300452343",
-    "slug": "internal-authority-and-responsibility-quran",
+    "slug": "desire-as-ilah-quran",
     "title_bn": "নিজের প্রবৃত্তিকে ইলাহ বানানো",
     "title_en": "Making One's Own Desires an Ilah: Internal Authority and Responsibility in the Quran",
     "excerpt_bn": "মানুষের জীবনে একটি মৌলিক প্রশ্ন হলো, তার সিদ্ধান্তের চূড়ান্ত নিয়ামক কী? সে কি নিজের আকাঙ্ক্ষা ও প্রবণতাকে সর্বোচ্চ মানদণ্ড বানাবে, নাকি তার ইচ্ছার ঊর্ধ্বে কোনো সত্য থাকবে? পবিত্র কুরআনে কোনো দৃশ্যমান প্রতিমা ছাড়াই নিজের ‘হাওয়া’কে ‘ইলাহ’ বানানোর মনস্তাত্ত্বিক বাস্তবতা, পারিবারিক দায়বদ্ধতা ও আত্মপর্যালোচনার এক গভীর বিশ্লেষণ।",
@@ -1230,7 +1230,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "f43e369b-81cb-4d72-9b21-433600000036",
-    "slug": "surah-az-zukhruf-43",
+    "slug": "dhikr-aversion-cybernetics-43-36",
     "title_bn": "সূরা আয-যুখরুফ ৪৩:৩৬ — যিকর-বিমুখতার নিউরো-সাইবারনেটিক ব্যাখ্যা",
     "title_en": "Neuro-Cybernetic Explanation of Dhikr-Aversion: Surah Az-Zukhruf (43:36)",
     "excerpt_bn": "মানুষের মন কেবল আবেগ বা বিশ্বাসের সমষ্টি নয়; এটি এক জটিল তথ্য-প্রক্রিয়াকরণ ব্যবস্থা। সূরা আয-যুখরুফের ৩৬ নং আয়াতের আলোকে সচেতন স্মরণ-প্রোটোকল (যিকর), সিগন্যাল ডিটেকশন ফেইলিউর (ইয়া’শু), স্বয়ংক্রিয় ফলব্যাক অ্যালগরিদম (নুকাইয়্যিদ), করাপ্টেড ডেটা-স্ট্রিম/ম্যালওয়্যার (শয়তান) এবং পার্সিসটেন্ট কনসালট্যান্ট (কারীন)-এর পূর্ণাঙ্গ নিউরো-সাইবারনেটিক ও সিস্টেম বিশ্লেষণ।",
@@ -1274,7 +1274,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "e72a819b-7228-4e91-bc19-5d7201280072",
-    "slug": "surah-al-jinn-72",
+    "slug": "subconscious-data-stream-72",
     "title_bn": "দ্য হিডেন সাবকনশাস ডেটা-স্ট্রিম অ্যান্ড ইটস ইমপ্যাক্ট: সূরা আল-জ্বীন (৭২: ১-২৮)",
     "title_en": "The Hidden Subconscious Data-Stream and Its Impact: Surah Al-Jinn (72: 1-28)",
     "excerpt_bn": "মানুষের অবচেতন মন (সুপ্ত এনার্জি-ভেক্টর/জ্বীন) কীভাবে মহাজাগতিক সত্যের সিগন্যাল ডিকোড করে? মহাবিশ্বের হাই-লেভেল ডেটা সিকিউরিটি, উল্কা ও প্লাজমা ডিটেক্টরের কসমিক ফায়ারওয়াল, এবং কোয়ান্টাম এনট্যাঙ্গলমেন্ট ও এন্ড-টু-এন্ড এনক্রিপশনের আলোকে সূরা আল-জ্বীন (৭২: ১-২৮)-এর ২৮টি আয়াতের পৃথক পৃথক বিজ্ঞানভিত্তিক কোর-টেক্সট ও আরবি বিশ্লেষণ।",
@@ -1318,7 +1318,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "1731159a-ea5e-444e-ad39-367092285372",
-    "slug": "an-infinite-mystery",
+    "slug": "wind-molecules-soil-seeds",
     "title_bn": "বাতাসের অণু থেকে মাটির বীজ—একটি অসীম রহস্যের গল্প",
     "title_en": "From Air Molecules to the Seed of Soil: An Infinite Mystery",
     "excerpt_bn": "বাতাসের একটিমাত্র অণু কীভাবে গোলমাল ছাড়া কোটি কণ্ঠ, ওয়াইফাই, গন্ধ ও তাপ একযোগে বহন করে? আর অন্ধ-নিষ্প্রাণ মাটি কীভাবে প্রতিটি বীজের নিজস্ব জেনেটিক কোড চিনে নিখুঁত মিষ্টি ফল ও রঙিন ফুল উপহার দেয়? পরমাণুর নিঃশব্দ আনুগত্য থেকে তাওহীদের এক অকাট্য বৈজ্ঞানিক ও দার্শনিক অনুসন্ধান।",
@@ -1361,7 +1361,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "75d71bed-0cb0-4dfc-8681-b08cfffb1b6b",
-    "slug": "an-alternative-reading",
+    "slug": "surah-yusuf-alternative-reading",
     "title_bn": "সূরা ইউসুফের স্বপ্ন: একটি ভিন্ন পাঠ",
     "title_en": "The Dream in Surah Yusuf: An Alternative Reading",
     "excerpt_bn": "সূরা ইউসুফের সেই বহুল পরিচিত স্বপ্নের বিবরণ কি সত্যিই কোনো রাতের ঘুমন্ত স্বপ্ন ছিল? নাকি কোরআনের নিজস্ব অভ্যন্তরীণ সাক্ষ্য, শব্দমূল (কাউকাব), বানান রীতি (রাআ) এবং নেস্টিং পদ্ধতির ভিত্তিতে এক তরুণ হৃদয়ের অনন্য সত্য ও একত্ববাদের প্রত্যয়? এক গভীর ভাষাতাত্ত্বিক ও চিন্তাশীল বিশ্লেষণ।",
@@ -1404,7 +1404,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "d0d4df7c-cadd-4d73-b5f3-7f4d67b68447",
-    "slug": "the-quranic-guidance",
+    "slug": "blind-following-vs-truth",
     "title_bn": "বাপ-দাদার অন্ধ অনুকরণ বনাম সত্যের অনুসরণ: কুরআনের সুস্পষ্ট দিকনির্দেশনা",
     "title_en": "Blind Following of Forefathers vs. Pursuing Truth: The Quranic Guidance",
     "excerpt_bn": "পবিত্র কুরআনে আল্লাহ তাআলা পূর্বপুরুষদের অন্ধ অনুকরণ করা এবং সত্যকে অমান্য করে বাপ-দাদার ভুল পথে চলা বা তাদের মনগড়া উপাসনাকে কঠোরভাবে নিষিদ্ধ করেছেন। কুরআন মানুষকে অন্ধ অনুকরণ নয়, বরং বিবেক ও বুদ্ধি খাটিয়ে ওহীর সত্যকে গ্রহণ করার আহ্বান জানায় (২:১৭০, ৫:১০৪, ৭:২৮, ৩১:২১, ৩৭:৬৯-৭০)।",
@@ -1449,7 +1449,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "e980c4be-4ef5-466f-bd32-6c67dd727365",
-    "slug": "a-quranic-analysis",
+    "slug": "destiny-fortune-misfortune-quran",
     "title_bn": "ভাগ্য, সৌভাগ্য ও দুর্ভাগ্য: কুরআনের আলোকে একটি বিশ্লেষণ",
     "title_en": "Fate, Good Fortune and Misfortune: A Quranic Analysis",
     "excerpt_bn": "কুরআনের আলোকে 'ভাগ্য' কোনো অন্ধ বা নিয়ন্ত্রণহীন শক্তি নয়; বরং আল্লাহর নির্ধারিত বিধান, মানুষের স্বাধীন সিদ্ধান্ত এবং কর্মফলের এক সুসংহত কারণ-ফল ব্যবস্থা (৪:৮২, ৫৪:৪৯, ৫৭:২২, ৪:৭৯, ৩০:৪১, ২৩:১, ১৩:১১)।",
@@ -1492,7 +1492,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "dba032f9-53a5-4875-93d8-d5c3708748dd",
-    "slug": "perspectives-science-and-quran",
+    "slug": "earth-rotation-science-quran",
     "title_bn": "পৃথিবীর ঘূর্ণন: বিজ্ঞান ও কুরআনের দৃষ্টিভঙ্গি",
     "title_en": "Rotation of the Earth: Perspectives from Science and the Quran",
     "excerpt_bn": "আমরা প্রতিদিন সূর্য উদয় ও অস্ত দেখি, কিন্তু পায়ের নিচে পৃথিবী কীভাবে অবিরাম নিজ অক্ষে ঘুরছে? পৃথিবীর কৌণিক বেগ, অপকেন্দ্র বল বনাম মাধ্যাকর্ষণ এবং পবিত্র কুরআনের শব্দতাত্ত্বিক বিশ্লেষণ (৩৯:৫, ৪০:৬৪, ৩৬:৪০, ৪১:৫৩)।",
@@ -1536,7 +1536,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "f4298568-5cab-4e6e-9964-9c051047ae9a",
-    "slug": "surah-9-4-6-eradication",
+    "slug": "surah-tawbah-9-4-6-analysis",
     "title_bn": "সূরা ৯:৫ — মুশরিকি কর্মের অবসান ও পথ উন্মুক্ত করা (৯:৪–৬ এর ধারাবাহিক প্রবাহ)",
     "title_en": "Surah 9:4–6: Eradication of Shirk, Rectification, and Opening the Path of Peace",
     "excerpt_bn": "সূরা আত-তাওবার ৪ থেকে ৬ নম্বর আয়াত একসঙ্গে পড়লে একটি পূর্ণাঙ্গ সংশোধনমূলক ব্যবস্থা প্রকাশ পায়। ৯:৪-এর অঙ্গীকার রক্ষা, ৯:৫-এর মুশরিকি কর্ম শনাক্তকরণ ও প্রতিরোধ এবং ৯:৬-এর আশ্রয় ও নিরাপত্তা—আয়াতগুলোর অখণ্ড অর্থ ও শব্দতাত্ত্বিক বিশ্লেষণ।",
@@ -1580,7 +1580,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "c3fafaa1-00ec-4937-8dff-5b9b5ee0cb59",
-    "slug": "understanding-the-book",
+    "slug": "understanding-quran-book-reading",
     "title_bn": "কুরআন পড়া মানে শুধু বাংলা পড়া নয়, কিতাবকে বুঝে পড়া",
     "title_en": "Reading the Quran is Not Just Reading Bangla: Understanding the Book",
     "excerpt_bn": "কুরআনকে বুঝতে হলে শুধু বাংলা অনুবাদ পড়ে থেমে গেলে চলে না। অনুবাদ হলো একটি ভাষা থেকে আরেক ভাষায় অর্থ প্রকাশের প্রচেষ্টা; আর কুরআনের শব্দ, বাক্যগঠন, প্রসঙ্গ ও ৪:৮২ ফিল্টারের গভীরে না গেলে শব্দের প্রকৃত তাৎপর্য আড়াল হয়ে যেতে পারে।",
@@ -1623,7 +1623,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "cf49f443-3913-40a2-90cb-a76cb6dacaa8",
-    "slug": "mathani-minhaj-and-imperative-true",
+    "slug": "mathani-minhaj-true-meaning",
     "title_bn": "পবিত্র কুরআনের আয়াতভিত্তিক অন্তর্দৃষ্টি: মাসানি, মিনহাজ এবং প্রকৃত অর্থ অনুসরণের গুরুত্ব",
     "title_en": "Quranic Verse-Level Insights: Mathani, Minhaj, and the Imperative of True Meaning",
     "excerpt_bn": "পবিত্র কুরআন কোনো সাধারণ গ্রন্থ নয়, বরং একটি জীবন্ত ও চিরন্তন ঐশ্বরিক নির্দেশনা। হক্বো তিলাওয়াতিহি, কিতাবিম মুবীন, 'ইয়াকুচ্ছু' (يقص) শব্দের প্রকৃত অর্থ, মাসানি ফ্রেমওয়ার্ক এবং হিজবুল্লাহর পরিচয় — আয়াতভিত্তিক শাব্দিক সত্য উপলব্ধি করার গভীর বিশ্লেষণ।",
@@ -1667,7 +1667,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "f4a1e9b2-3c8d-4f1e-9a2b-7e6d5c4b3a21",
-    "slug": "not-just-recitation-gateway-reflection",
+    "slug": "surah-fatihah-reflection-gateway",
     "title_bn": "সূরা ফাতিহা: শুধু উচ্চারণ নয়, একটি চিন্তার দরজা",
     "title_en": "Surah Al-Fatihah: Not Just Recitation, A Gateway to Reflection",
     "excerpt_bn": "সূরা ফাতিহা কি কেবল উচ্চারণ করার একটি সূরা, নাকি মানুষের চিন্তা, উপলব্ধি ও জীবনকে একটি নির্দিষ্ট দিকে পরিচালিত করার মৌলিক ঘোষণা? শব্দমূল, প্রেক্ষাপট ও আত্মপর্যালোচনার আলোকে সূরা ফাতিহার গভীর ভাবার্থ অনুসন্ধান।",
@@ -1709,7 +1709,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
 {
     "id": "art-gobeshona-sura-al-maidah-5-6-manob-prostuti-bebostha",
-    "slug": "6-integrated-human-purification",
+    "slug": "surah-maidah-5-6-purification",
     "title_bn": "কুরআনের আয়াত ৫:৬ — অজু কি কেবল শারীরিক, নাকি একটি সমন্বিত মানব প্রস্তুতি ও পরিশুদ্ধি ব্যবস্থা?",
     "title_en": "Surah Al-Ma'idah 5:6 - Integrated Human Purification and Preparation Protocol",
     "excerpt_bn": "সূরা আল-মায়েদা (৫:৬)-এর প্রচলিত অজু বিধির আড়ালে লুকিয়ে থাকা গভীর মেকানিজম: Surface, Core ও Underlying স্তরে চেতনা ও দেহের সমন্বিত প্রস্তুতি এবং ৪:৮২ ফিল্টারের আলোকে নিখুঁত বিশ্লেষণ।",
@@ -1750,7 +1750,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-sura-al-masad-ahongkarer-archetype-attobinashi-kormofol",
-    "slug": "surah-al-masad-archetype-ego",
+    "slug": "surah-masad-ego-archetype",
     "title_bn": "সূরা আল-মাসাদ (লাহাব) — অহংকারের আর্কিটাইপ ও আত্মবিনাশী কর্মফল",
     "title_en": "Surah Al-Masad - The Archetype of Ego and Self-Destructive Karmic Entropy",
     "excerpt_bn": "সূরা আল-মাসাদ কেবল একজন নির্দিষ্ট ব্যক্তির ঐতিহাসিক অভিশাপ নয়, বরং অহংকার, ক্ষমতা ও পুঞ্জীভূত সম্পদের মাধ্যমে আত্মবিনাশী এন্ট্রপি সৃষ্টির এক চিরন্তন মহাজাগতিক আর্কিটাইপ।",
@@ -1792,7 +1792,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-sura-al-hajj-22-27-hajjer-sarbojoninota-o-ut-bitorko",
-    "slug": "27-universality-hajj-and",
+    "slug": "surah-hajj-22-27-universality",
     "title_bn": "সূরা আল-হাজ্জ ২২:২৭ — হজের সার্বজনীনতা ও উট-বিতর্ক নিরসন",
     "title_en": "Surah Al-Hajj 22:27 - Universality of Hajj and Demystifying the Camel Assumption",
     "excerpt_bn": "সূরা আল-হাজ্জ ২২:২৭-এ ব্যবহৃত \"রিজালান\" ও \"ধামির\" (ض-م-র) কি কেবল উটকে বোঝায়, নাকি দূর-দূরান্ত থেকে আগত যে কোনো হালকা, দ্রুতগামী ও অ্যারোডাইনামিক বাহনকে নির্দেশ করে? একটি ভাষাতাত্ত্বিক গবেষণা।",
@@ -1833,7 +1833,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "1a18fd79-75b2-4e43-b961-041b8f7a08b9",
-    "slug": "salat-vs-conventional-namaz-what",
+    "slug": "salat-vs-conventional-namaz",
     "title_bn": "সালাত বনাম প্রচলিত নামাজ: কুরআন কী বলে?",
     "title_en": "Salat vs Conventional Namaz: What Does the Quran Say?",
     "excerpt_bn": "কুরআনে বর্ণিত ‘সালাত’ (صلاة) কি কেবল একটি নির্দিষ্ট আনুষ্ঠানিক উপাসনা, নাকি মহাজাগতিক সোর্সের সাথে সার্বক্ষণিক সংযোগ ও প্রতিরক্ষা শৃঙ্খলা? ৪:১০২ ও ৭০:২৩ আয়াতের আলোকে গভীর অনুসন্ধান।",
@@ -1874,7 +1874,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-manobdeher-ontim-shoyan-quranic-drishtibhongi",
-    "slug": "quranic-perspective-and-avoiding-extravagance",
+    "slug": "human-burial-quranic-perspective",
     "title_bn": "মানবদেহের অন্তিম শয়ান — কুরআন-ভিত্তিক দৃষ্টিভঙ্গি ও অপচয় পরিহারের আহ্বান",
     "title_en": "The Final Resting of Human Body: Quranic Perspective and Avoiding Extravagance",
     "excerpt_bn": "মানবদেহের অন্তিম শয়ান নিয়ে সামাজিক অপচয় ও বাহ্যিক আড়ম্বর বনাম কুরআনের মৌলিক শিক্ষা: ৫:৩১ ও ২০:৫৫ আয়াতের আলোকে মাটিতে স্বাভাবিক ও নির্ভার প্রত্যাবর্তন।",
@@ -1916,7 +1916,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-quraner-koshtipathore-rosul-ekmatro-utso",
-    "slug": "why-quran-ultimate-source",
+    "slug": "quran-ultimate-source",
     "title_bn": "কুরআনের কষ্টিপাথরে রসূল (সা.): কেন রাসুলকে বুঝতে কুরআনই একমাত্র ও চূড়ান্ত উৎস?",
     "title_en": "Rasul (pbuh) through the Touchstone of Quran: Why the Quran is the Ultimate Source",
     "excerpt_bn": "রসূলুল্লাহর (সা.) প্রকৃত চরিত্র ও রিসালাত বুঝতে কেন পবিত্র কুরআনই একমাত্র নিরপেক্ষ ও চূড়ান্ত কষ্টিপাথর? ৪:৮২ সামঞ্জস্য, ৬৮:৪ ও ৩৩:২১ আয়াতের আলোকে এক অকাট্য গবেষণা।",
@@ -1957,7 +1957,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-quraner-bhashay-surjo-poshchim-theke-udito-howar-ingit",
-    "slug": "a-linguistic-study",
+    "slug": "sun-rising-west-linguistic-study",
     "title_bn": "কুরআনের ভাষায় কি \"সূর্য পশ্চিম থেকে উদিত হওয়ার\" কোনো ইঙ্গিত আছে? একটি ভাষাতাত্ত্বিক গবেষণা",
     "title_en": "Is There Any Indication in Quran of the Sun Rising from the West? A Linguistic Study",
     "excerpt_bn": "৫৫:১৭ আয়াতে \"দুই পূর্ব ও দুই পশ্চিম\" (المشرقين والمغربين) এবং ৭০:৪০ আয়াতে \"বহু পূর্ব\" (المشارق)-এর ভাষাতাত্ত্বিক ও ভৌগোলিক বাস্তবতা। রূপক বনাম কসমিক মেকানিজম।",
@@ -1998,7 +1998,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-amra-ki-sottyi-quran-bujhi-ma-lam-takunu-talamun",
-    "slug": "what-not-know",
+    "slug": "do-we-truly-understand-quran",
     "title_bn": "আমরা কি সত্যিই কুরআন বুঝি? — \"মা লাম তাকূনূ তা'লামূন\"",
     "title_en": "Do We Truly Understand the Quran? - What You Did Not Know",
     "excerpt_bn": "মধ্যযুগীয় সংকীর্ণ ফিকহের বৃত্ত ভেঙে মহাজাগতিক ও আধুনিক জ্ঞান-বিজ্ঞানের আলোকে কুরআনের অফুরন্ত গভীরতা উপলব্ধি করার ঐতিহাসিক আহ্বান: ৫১:৪৭, ২১:৩০ ও ৭৮:৭।",
@@ -2039,7 +2039,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-sura-al-isra-17-79-tahajjud-system-synchronization",
-    "slug": "79-deep-night-awakening",
+    "slug": "surah-isra-17-79-tahajjud",
     "title_bn": "সূরা আল-ইসরা ১৭:৭৯ — গভীর রাত্রি-জাগরণ ও সিস্টেম সিঙ্ক্রোনাইজেশন",
     "title_en": "Surah Al-Isra 17:79 - Deep Night Awakening and Divine System Synchronization",
     "excerpt_bn": "১৭:৭৯ আয়াতে \"ফাতাহাজ্জাদ বিহী\" (فَتَهَجَّدْ بِهِ)-এর মূল অর্থ: রাতের ডেটা-ডার্ক ফেজে ওহীর মূল কিতাবের সাথে মন ও চেতনার অপ্টিমাল সিঙ্ক্রোনাইজেশন ও \"মাক্বামাম মাহমূদা\"।",
@@ -2080,7 +2080,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-sura-al-hashr-59-21-cosmic-user-manual-resonance",
-    "slug": "21-cosmic-user-manual",
+    "slug": "surah-hashr-59-21-resonance",
     "title_bn": "সূরা আল-হাশর ৫৯:২১ — মহাজাগতিক ইউজার ম্যানুয়াল ও রেজোন্যান্স ব্রেকডাউন",
     "title_en": "Surah Al-Hashr 59:21 - Cosmic User Manual and Resonance Breakdown",
     "excerpt_bn": "কুরআন যদি কোনো পাহাড়ের ওপর অবতীর্ণ হতো তবে তা আল্লাহর ভয়ে চূর্ণবিচূর্ণ হয়ে যেত (৫৯:২১)—জড় পদার্থের এই কম্পন বনাম মানুষের চেতনার অসচেতনতার এক মহাজাগতিক তুলনা।",
@@ -2121,7 +2121,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-nobuwat-o-risalater-somapti-systemic-analysis",
-    "slug": "a-systemic-linguistic-analysis-2",
+    "slug": "cessation-prophethood-messengership",
     "title_bn": "কুরআনের ভাষাগত কাঠামো ও টার্মিনোলজির আলোকে নবুওয়াত ও রিসালাতের সমাপ্তি: একটি সিস্টেমিক বিশ্লেষণ",
     "title_en": "The Conclusion of Prophethood and Messengership: A Systemic Linguistic Analysis",
     "excerpt_bn": "৩৩:৪০ আয়াতে \"খাতামান নাবিয়্যীন\" (خَاتَمَ النَّبِيِّينَ) ও ৫:৩ আয়াতে \"আকমালতু লাকুম দীনাকুম\"-এর সেট-থিওরিটিক্যাল বিশ্লেষণ: কেন নবী শেষ হলে স্বয়ংক্রিয়ভাবে নতুন রাসুল আসাও চিরতরে রুদ্ধ?",
@@ -2163,7 +2163,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-quraner-nobi-rasulder-nam-aptronym-systemic-analysis",
-    "slug": "aptronyms-and-systemic-divine-onomastic",
+    "slug": "prophet-names-aptronyms-coding",
     "title_bn": "কুরআনের নবী-রাসূলদের নাম: Aptronym ও সুক্ষ্ম ঐশী ডিজাইনের একটি সিস্টেমিক বিশ্লেষণ",
     "title_en": "Names of Quranic Prophets: Aptronyms and Systemic Divine Onomastic Coding",
     "excerpt_bn": "কুরআনে বর্ণিত আদম থেকে শুরু করে মুহাম্মদ (সা.) পর্যন্ত ২৬টি নবী-রাসূলের নাম কি কাকতালীয়? নাকি প্রতিটি নাম তাদের ঐতিহাসিক দায়িত্ব, কর্ম ও মিশনের সাথে শতভাগ সামঞ্জস্যপূর্ণ Aptronym? এক যুগান্তকারী অনোমাস্টিস গবেষণা।",
@@ -2205,7 +2205,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-ibadater-boigganik-punormulyayon-cosmic-os",
-    "slug": "the-cosmic-os-framework",
+    "slug": "ibadah-cosmic-os-framework",
     "title_bn": "ইবাদতের বৈজ্ঞানিক পুনঃমূল্যায়ন (কসমিক ওওএস ফ্রেমওয়ার্ক)",
     "title_en": "Scientific Re-evaluation of Ibadah: The Cosmic OS Framework",
     "excerpt_bn": "প্রচলিত উপাসনা বনাম কুরআনের মূল ধাতুমূল ع-ب-দ (আইন-বা-দাল): মহাজাগতিক নিয়মে নিখুঁত মসৃণ পথ নির্মাণ (طريق معبد), এন্ট্রপি নিরসন এবং পরম ডিজাইনারের সিস্টেমে সংহতি।",
@@ -2246,7 +2246,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-allahr-borotto-ghoshona-shobder-shimaboddhota",
-    "slug": "limitations-human-words-and-infinite",
+    "slug": "declaring-greatness-allah-words",
     "title_bn": "আল্লাহর বড়ত্ব ঘোষণা: শব্দের সীমাবদ্ধতা ও কুরআনের অসীম উপস্থাপনা",
     "title_en": "Declaring the Greatness of Allah: Limitations of Human Words and Infinite Quranic Presentation",
     "excerpt_bn": "কুরআনে কেন প্রচলিত \"আল্লাহু আকবার\" স্লোগানটি একবারও আসেনি? শব্দের সীমাবদ্ধতা পেরিয়ে পবিত্র কুরআন কীভাবে ৭টি অনন্য মহাজাগতিক উপায়ে পরম স্রষ্টার পরম মহিমা ও শ্রেষ্ঠত্ব প্রকাশ করেছে।",
@@ -2287,7 +2287,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-jinn-iblis-shaytan-malaikah-rupkothar-fantasy",
-    "slug": "jinn-iblis-shaytan-malaikah-mythological",
+    "slug": "jinn-iblis-shaytan-malaikah",
     "title_bn": "জ্বীণ, ইবলিস, শয়তান, মালাইকা — রূপকথার ফ্যান্টাসি?",
     "title_en": "Jinn, Iblis, Shaytan, Malaikah: Mythological Fantasy or Cosmic Realities?",
     "excerpt_bn": "রূপকথার দানব-পরী বনাম ধ্রুপদী আরবির রুট ও ৪:৮২ ফিল্টার: অদৃশ্য প্লাজমা/অবচেতন (ج-ن-ন), ইগো-লক (ب-ল-স), ক্ষতিকর ম্যালওয়্যার (শ-ত-ন) ও মহাজাগতিক কার্যনির্বাহী শক্তি (ম-ল-ক)।",
@@ -2330,7 +2330,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-cosmic-physics-bio-software-ar-rahman-13-33",
-    "slug": "scientific-analysis-surah-ar-rahman-verses",
+    "slug": "surah-ar-rahman-13-33-physics",
     "title_bn": "মহাজাগতিক ফিজিক্স ও বায়ো-সফটওয়্যার: সূরা আর-রাহমানের ১৩ ও ৩৩ নম্বর আয়াতের বিজ্ঞানভিত্তিক বিশ্লেষণ",
     "title_en": "Cosmic Physics and Bio-Software: Scientific Analysis of Surah Ar-Rahman Verses 13 & 33",
     "excerpt_bn": "পদার্থ ও শক্তি (ইনস ও জ্বীন), মহাবিশ্বের ব্যাস (أَقْطَارِ) এবং এস্কেপ ভেলোসিটি বা চূড়ান্ত সক্ষমতা (سُلْطَانٍ): সূরা আর-রাহমানের ১৩ ও ৩৩ নম্বর আয়াতের এক অসাধারণ মহাজাগতিক ব্যবচ্ছেদ।",
@@ -2371,7 +2371,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-sujud-bonam-ruku-oos-memory-two-rules-mechanism",
-    "slug": "two-fundamental-rules-oos-memory",
+    "slug": "sujud-ruku-oos-memory-rules",
     "title_bn": "সিজদা বনাম রুকু: ওওএস (OOS) মেমরির দুই রুলস মেকানিজম",
     "title_en": "Sujud vs Ruku: Two Fundamental Rules of OOS Memory Mechanism",
     "excerpt_bn": "সিজদা ও রুকু স্রেফ শারীরিক ওঠাবসা নয়—সিজদা হলো প্রি-ফ্রন্টাল কর্টেক্সের অহংবোধ শূন্যে নামিয়ে মাস্টার সোর্সের কাছে গ্রাউন্ডিং, আর রুকু হলো সামাজিক গ্রিডে সেই সত্যের প্রতি বাস্তব বিনম্র সংহতি।",
@@ -2412,7 +2412,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-quraner-boiporityohinota-universal-architecture-data-logging",
-    "slug": "universal-system-architecture-and-data",
+    "slug": "quran-consistency-data-logging",
     "title_bn": "আল-কুরআনের বৈপরীত্যহীনতা: ইউনিভার্সাল সিস্টেম আর্কিটেকচার ও ডেটা লগিং",
     "title_en": "Infallible Consistency of Quran: Universal System Architecture and Data Logging",
     "excerpt_bn": "সূরা আন-নিসা ৪:৮২-এর বৈপরীত্যহীনতার গাণিতিক নীতি: লওহে মাহফুজ (৬:৩৮, ৮৫:২২)-এর অপরিবর্তনীয় মাস্টার সোর্স কোড বনাম রিয়েল-টাইম মানবিক আমলনামা (৫০:১৭) লগিং মেকানিজম।",
@@ -2454,7 +2454,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-huruful-muqattaat-metadata-system-identifiers",
-    "slug": "system-identifiers-and-metadata",
+    "slug": "huruful-muqattaat-identifiers",
     "title_bn": "বিচ্ছিন্ন অক্ষর (الحروف المقطعات): মেটাডাটা ও সিস্টেম নির্দেশক",
     "title_en": "Disjointed Letters (Huruful Muqatta'at): System Identifiers and Metadata",
     "excerpt_bn": "الم, حم, كهيعص, ن — বিচ্ছিন্ন অক্ষরগুলোকে কোনো রহস্যময় রূপক নয়, বরং আধুনিক টেলিকমিউনিকেশন ও ডেটাবেজ প্যাকেটের \"মেটাডাটা\" বা সিস্টেমিক প্রোটোকল হেডার হিসেবে ৪:৮২ ফিল্টারে অবিকৃত বিশ্লেষণ।",
@@ -2495,7 +2495,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-quraner-cosmic-dictionary-jibreel-mikail-2-97-99",
-    "slug": "jibreel-and-mikail-verses-2",
+    "slug": "jibreel-mikail-2-97-99",
     "title_bn": "কুরআনের মহাজাগতিক ডিকশনারি: জিব্রাইল মিকাইল (আয়াত ২:৯৭-৯৯)",
     "title_en": "Quranic Cosmic Dictionary: Jibreel and Mikail (Verses 2:97-99)",
     "excerpt_bn": "ওহী ট্র্যান্সমিশনের নিখুঁত সাইবারনেটিক্স এবং মহাজাগতিক ফোর্স ফিল্ড: ওহী বা মূল কোড ডাউনলোডের ফ্রিকোয়েন্সি অপারেটর ‘জিবরীল’ এবং শক্তির ভারসাম্য রক্ষাকারী ‘মিকাইল’-এর সিস্টেমিক ইন্টার-কানেক্টিভিটি।",
@@ -2537,7 +2537,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-quraner-cosmic-dictionary-theoretical-4-113",
-    "slug": "theoretical-perspective-verse-4",
+    "slug": "quran-cosmic-dictionary-4-113",
     "title_bn": "কুরআনের মহাজাগতিক ডিকশনারি: বিশেষ তাত্ত্বিক পর্ব (আয়াত ৪:১১৩)",
     "title_en": "Quranic Cosmic Dictionary: Theoretical Perspective (Verse 4:113)",
     "excerpt_bn": "সূরা আন-নিসা ৪:১১৩-এর ইনফরমেশন মেকানিজম: 'আল-কিতাব' (The Core Code) ও 'আল-হিকমাহ' (The Operational Logic)-এর স্বরূপ এবং মানুষের সীমিত কগনিটিভ ডোমেইনে ঐশী ডেটাবেজের রিয়েল-টাইম ওভাররাইড।",
@@ -2578,7 +2578,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-quraner-cosmic-dictionary-political-5-51",
-    "slug": "geopolitical-perspective-verse-5",
+    "slug": "quran-cosmic-dictionary-5-51",
     "title_bn": "কুরআনের মহাজাগতিক ডিকশনারি: বিশেষ তাত্ত্বিক ও রাজনৈতিক পর্ব (আয়াত ৫:৫১)",
     "title_en": "Quranic Cosmic Dictionary: Geopolitical Perspective (Verse 5:51)",
     "excerpt_bn": "প্রচলিত \"বন্ধুত্ব\" বনাম কুরআনের সিস্টেমিক সিকিউরিটি প্রোটোকল ও জাতীয় সার্বভৌমত্ব: ‘আওলিয়া’ (أَوْلِيَاء), ‘আল-ইয়াহূদ’ ও ‘আন-নাসারা’-এর রুট মেকানিজম এবং ৪:৮২ অভ্যন্তরীণ সামঞ্জস্য।",
@@ -2619,7 +2619,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-quraner-cosmic-dictionary-hajj-mechanism",
-    "slug": "complete-mechanism-hajj",
+    "slug": "quran-mechanism-of-hajj",
     "title_bn": "কুরআনের মহাজাগতিক ডিকশনারি: বিশেষ পর্ব — হজের পূর্ণাঙ্গ মেকানিজম",
     "title_en": "Quranic Cosmic Dictionary: The Complete Mechanism of Hajj",
     "excerpt_bn": "প্রচলিত আনুষ্ঠানিকতা বনাম কুরআনের সিস্টেমিক 'হাজ্জ' (حَجّ): গ্লোবাল নেটওয়ার্কিং, ডাটা সিনক্রোনাইজেশন, তাওয়াফ, সাফা-মারওয়া এবং আরাফাতের মহাজাগতিক ও ভাষাতাত্ত্বিক পূর্ণাঙ্গ রূপরেখা।",
@@ -2661,7 +2661,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-nikah-al-baqarah-2-220-221-social-integration",
-    "slug": "nikah-2-220-221-mere-marriage",
+    "slug": "nikah-2-220-221-integration",
     "title_bn": "নিকাহ ( نكاح ) — সূরা আল-বাকারা ২:২২০-২২১: সামাজিক একীভূতকরণের ধারণা",
     "title_en": "Nikah (2:220-221): Mere Marriage or Social Integration Framework?",
     "excerpt_bn": "‘নিকাহ’ (ن-ك-ح) কি কেবল ব্যক্তিগত বিবাহ চুক্তি নাকি একটি ন্যায়ভিত্তিক সভ্যতা বিনির্মাণের গভীর সামাজিক একীভূতকরণ? সূরা আল-বাকারা ২:২২০-২২১ ও ৫:৫-এর মধ্যে ঐশী সামঞ্জস্যের ভাষাতাত্ত্বিক পর্যালোচনা।",
@@ -2702,7 +2702,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "art-gobeshona-malak-malaika-o-rooh-fundamental-understanding",
-    "slug": "fundamental-theoretical-and-mechanistic-understand",
+    "slug": "malak-malaikah-rooh-framework",
     "title_bn": "'মালাক', 'মালাইকা' এবং 'রূহ' — ফান্ডামেন্টাল থিওরেটিক্যাল আন্ডারস্ট্যান্ডিং",
     "title_en": "Malak, Malaika and Rooh: Fundamental Theoretical and Mechanistic Understanding",
     "excerpt_bn": "সূরা আন-নিসা ৪:৮২-এর বৈসাদৃশ্যহীনতার কষ্টিপাথরে মালাক, মালাইকা ও রূহ-এর বিজ্ঞানসম্মত স্বরূপ: মহাজাগতিক কার্যনির্বাহী প্রাকৃতিক বল (মালাইকা) বনাম ওহী ও চেতনার প্রাণবন্ত সফটওয়্যার পেলোড (রূহ)।",
@@ -2792,7 +2792,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "84fcc23f-7b57-4a74-92c8-87f4ff496b66",
-    "slug": "linguistic-theological-analysis-surah-yunus",
+    "slug": "surah-yunus-10-100-faith",
     "title_bn": "আল্লাহ অনুমতি না দিলে কেউ ঈমান আনতে পারে না? — সূরা ইউনুস ১০:১০০-এর ভাষাতাত্ত্বিক ও কুরআনিক বিশ্লেষণ",
     "title_en": "Can No Soul Believe Except by Allah's Permission? — Linguistic & Theological Analysis of Surah Yunus 10:100",
     "excerpt_bn": "সূরা ইউনুস ১০:১০০-এর প্রচলিত “আল্লাহ অনুমতি না দিলে কেউ ঈমান আনতে পারে না” অনুবাদটি মানুষকে অবিশ্বাসে বাধ্য করা অর্থে নেওয়া হলে কুরআনের অন্যান্য বক্তব্যের সঙ্গে গভীর অসঙ্গতি তৈরি করে। ‘ইযন’-এর প্রকৃত অর্থক্ষেত্র, মানুষের ইচ্ছাশক্তি ও আকল প্রয়োগের প্রামাণ্য বিশ্লেষণ।",
@@ -2835,7 +2835,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "a6694d2f-cfa4-4123-99bf-4f427505e229",
-    "slug": "four-letters-life-and-universe",
+    "slug": "dna-four-letters-universe",
     "title_bn": "ডিএনএ: জীবনের চার অক্ষর এবং নিজের মধ্যে লুকিয়ে থাকা এক মহাবিশ্ব",
     "title_en": "DNA: The Four Letters of Life and the Universe Within",
     "excerpt_bn": "আমাদের শরীরের একটি মাত্র কোষ খালি চোখে দেখা যায় না। অথচ সেই ক্ষুদ্র কোষের ভেতরে রয়েছে এমন এক জগৎ, যার জটিলতা পৃথিবীর অসংখ্য গ্রন্থাগারকেও বিস্মিত করে। ৩.২ বিলিয়ন বেস পেয়ার ও কোটি কোটি নিদর্শনের এক জীবন্ত কোরআনিক অনুসন্ধান।",
@@ -2880,7 +2880,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "fe7301e1-fee8-42fc-8e97-abf8353c640c",
-    "slug": "linguistic-dimensions-and-5-core",
+    "slug": "zalika-linguistic-dimensions",
     "title_bn": "যা-লিকা (ذَٰلِكَ): \"এটা\" নাকি \"ওইটা\" বা \"সেটা\"? কুরআনের ভাষাতাত্ত্বিক রহস্য ও ৫টি মূল প্যাটার্ন",
     "title_en": "Zalika (ذَٰلِكَ) in the Quran: 'This' or 'That'? Linguistic Dimensions and 5 Core Contextual Patterns",
     "excerpt_bn": "কুরআনে ২০০+ বার ব্যবহৃত 'যা-লিকা' (ذَٰلِكَ) কি কেবল দূরত্ববাচক 'ওইটা'? মর্যাদা, উপসংহার, কার্যকারণ, মানসিক দূরত্ব ও নিদর্শন নির্দেশ — এই ৫টি মূল প্যাটার্নে কুরআনের অভ্যন্তরীণ ভাষাতাত্ত্বিক সামঞ্জস্য।",
@@ -2921,7 +2921,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "736a91d2-834b-4041-9b3e-03dc40a823ff",
-    "slug": "a-systemic-analysis",
+    "slug": "finality-prophethood-messengership",
     "title_bn": "কুরআনের ভাষাগত কাঠামো ও টার্মিনোলজির আলোকে নবুওয়াত ও রিসালাতের সমাপ্তি: একটি সিস্টেমিক বিশ্লেষণ",
     "title_en": "Finality of Prophethood and Messengership in Light of Quranic Linguistic Architecture: A Systemic Analysis",
     "excerpt_bn": "‘খাতামুন নাবিয়্যীন’ ও ‘আকমালতু লাকুম দীনাকুম’ — কুরআনের ধাতুমূল, ব্যাকরণিক রূপ ও অভ্যন্তরীণ সিস্টেমিক লজিকের আলোকে নবুওয়াত ও রিসালাতের চিরন্তন সমাপ্তির এক অকাট্য ভাষাতাত্ত্বিক বিশ্লেষণ।",
@@ -2962,7 +2962,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "7788d77d-7bdf-4451-bb94-217025773f49",
-    "slug": "truly-understand-quran",
+    "slug": "truly-understand-the-quran",
     "title_bn": "আমরা কি সত্যিই কুরআন বুঝি?",
     "title_en": "Do We Truly Understand the Quran?",
     "excerpt_bn": "\"মা লাম তাকুনু তা’লামুন\" — কুরআন কি কেবল বাহ্যিক আচার-অনুষ্ঠানের সংকীর্ণ গ্রন্থ, নাকি মহাবিশ্ব সম্প্রসারণ, বিগ ব্যাং, সমুদ্রের অন্ধকার ও জীববিজ্ঞানের গভীরতম চিন্তার এক চিরন্তন মহাকাব্য?",
@@ -3003,7 +3003,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "01f53584-3814-47fe-b134-013ed0b03e5f",
-    "slug": "a-linguistic-investigation",
+    "slug": "sun-rising-west-investigation",
     "title_bn": "কুরআনের ভাষায় কি \"সূর্য পশ্চিম থেকে উদিত হওয়ার\" কোনো ইঙ্গিত আছে? একটি ভাষাতাত্ত্বিক গবেষণা",
     "title_en": "Is There an Indication in the Quran of the Sun Rising from the West? A Linguistic Investigation",
     "excerpt_bn": "কুরআনে সরাসরি না বলা হলেও সূরা আর-রাহমানের 'মাশরিকাইন' ও 'মাগরিবাইন' (দ্বিবচন), সূরা আল-মাআরিজের 'মাশারিক' (বহুবচন) এবং ২:২৫৮, ৮১:১ ও ৭৫:৭-৯ আয়াতের ভাষাতাত্ত্বিক শব্দমূল বিশ্লেষণে এক অভাবনীয় মহাজাগতিক মডেলের উন্মোচন।",
@@ -3045,7 +3045,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "568116e5-fc7b-4312-9552-94bdeddc2706",
-    "slug": "philosophy-never-uttering-uff-and",
+    "slug": "filial-piety-never-say-uff",
     "title_bn": "পিতামাতার প্রতি সদ্ব্যবহার: 'উহ্' না বলার কুরআনিক দর্শন ও আত্মিক মর্যাদা",
     "title_en": "Filial Piety in the Quran: The Philosophy of Never Uttering 'Uff' and the Honour of Elderly Parents",
     "excerpt_bn": "সূরা আল-ইসরা (১৭:২৩-২৪), লোকমান (৩১:১৪-১৫) ও আল-আহকাফ (৪৬:১৫)-এর আলোকে পিতামাতার বার্ধক্যে সন্তানের মনস্তাত্ত্বিক ধৈর্য, 'উহ্' না বলার সূক্ষ্ম শিষ্টাচার, দোয়ার ভাষা এবং কুরআনিক জীবনবিধানের গভীর বিশ্লেষণ।",
@@ -3087,7 +3087,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "0627709a-29d3-4e78-83c4-adc1e935e80a",
-    "slug": "linguistic-and-textual-proof-quran",
+    "slug": "dead-fish-halal-quran-proof",
     "title_bn": "মৃত মাছ হালাল: কুরআন থেকেই প্রমাণ",
     "title_en": "Dead Fish is Halal: Linguistic and Textual Proof from the Quran",
     "excerpt_bn": "সূরা আল-মা'ইদাহ (৫:৩)-এর আয়াতে বর্ণিত ১০টি হারাম বিষয়ের ভাষাতাত্ত্বিক ও জৈবিক বিশ্লেষণে অকাট্যভাবে প্রমাণিত হয় যে মৃত মাছ এই নিষেধাজ্ঞার অন্তর্ভুক্ত নয়।",
@@ -3127,7 +3127,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "53e8418a-d0fa-453f-8221-585363888cc5",
-    "slug": "islam-religious-label-or-comprehensive",
+    "slug": "islam-label-or-system",
     "title_bn": "ইসলাম: ধর্মের ট্যাগ, নাকি একটি পূর্ণাঙ্গ জীবনব্যবস্থা?",
     "title_en": "Islam: A Religious Label, or a Comprehensive System of Life?",
     "excerpt_bn": "ইসলাম কি কেবল একটি সম্প্রদায়গত ধর্মীয় পরিচয়, নাকি মানুষের সামগ্রিক জীবনব্যবস্থা? 'দ্বীন' বনাম 'ধর্ম', মাযহাবের উৎপত্তি, কুরআনিক পরিচয় 'মুসলিম', দলীয় বিভাজন ও ৪:৮২ ফিল্টারের আলোকে এক অনন্য আত্মবিশ্লেষণ।",
@@ -3169,7 +3169,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "d3a5772a-5594-41c5-b36d-d3f2b4c5ab7e",
-    "slug": "a-rigorous-linguistic-analysis",
+    "slug": "surah-yusuf-dream-analysis",
     "title_bn": "সূরা ইউসুফে কি সত্যিই স্বপ্নের কথা বলা হয়েছে?",
     "title_en": "Was It Really a Dream in Surah Yusuf? A Rigorous Linguistic Analysis",
     "excerpt_bn": "ইউসুফ (আ.) কি সত্যিই স্বপ্ন দেখেছিলেন, নাকি কুরআন অন্য কোনো গভীর দর্শন ও উপলব্ধির কথা বলছে? ১২:৪ আয়াতের 'রাআইতু', রসমুল-মুসহাফ, কাওকাব শব্দমূল, তা'ওয়ীলিল-আহাদীস এবং পূর্বধারণামুক্ত কুরআন গবেষণার পদ্ধতিগত বিশ্লেষণ।",
@@ -3211,7 +3211,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "7a210c35-bc07-4303-a318-14048af05b30",
-    "slug": "hints-future-technology-quranic-verses",
+    "slug": "future-technology-quran-hints",
     "title_bn": "কুরআনের আয়াতে ভবিষ্যৎ প্রযুক্তির ইঙ্গিত?",
     "title_en": "Hints of Future Technology in Quranic Verses?",
     "excerpt_bn": "কুরআন কি ভবিষ্যৎ প্রযুক্তির পূর্বাভাষ দেয়? সুলাইমান, মূসা, ঈসা ও ইবরাহিম (আ.)-এর বর্ণিত ঘটনা এবং দূরত্ব অতিক্রম, বায়ুপ্রবাহ, প্রাণী যোগাযোগ, চিকিৎসাবিজ্ঞান ও মানুষের সীমাহীন অনুসন্ধানের গভীর বিশ্লেষণ।",
@@ -3253,7 +3253,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "4e998f27-c76f-4c10-9eb8-f6a81c7a249e",
-    "slug": "surah-al-jumu-ah-62-9-10",
+    "slug": "surah-jumuah-62-9-10-salat",
     "title_bn": "সূরা আল-জুমুআ (৬২:৯-১০): ‘সালাত’ কি কেবল রিচুয়াল নামাজ নাকি সাপ্তাহিক সমষ্টিগত রিসেট? অর্থনীতি ও চেতনার গভীর ব্যবচ্ছেদ",
     "title_en": "Surah Al-Jumu'ah (62:9-10): Is Salat a Ritual Prayer or a Weekly Collective Conscious Reset?",
     "excerpt_bn": "সালাত শব্দটিকে কেবল ‘নামাজ’ হিসেবে অনুবাদ করলে আয়াতের সামাজিক ও অর্থনৈতিক নিয়ন্ত্রণমূলক গভীর মেসেজ কীভাবে ঢাকা পড়ে যায়? ৬২:৯-১০ আয়াতের রুট বিশ্লেষণ, লেনদেন স্থগিতের উদ্দেশ্য ও বাস্তব প্রয়োগের রূপরেখা।",
@@ -3295,7 +3295,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "7e9ba87e-228d-4183-9c02-ef24bcc1dfa1",
-    "slug": "surah-al-ma-idah-5-6",
+    "slug": "surah-maidah-5-6-wudu",
     "title_bn": "কুরআনের আয়াত ৫:৬ — অজু কি কেবল শারীরিক, নাকি একটি সমন্বিত মানব প্রস্তুতি ও পরিশুদ্ধি ব্যবস্থা? (৪:৮২ ফিল্টার)",
     "title_en": "Surah Al-Ma'idah (5:6): Is Wudu Merely Physical Washing or an Integrated Systemic Purification?",
     "excerpt_bn": "সূরা আল-মায়েদা ৫:৬ কেবল শারীরিক হাত-মুখ ধোয়ার আনুষ্ঠানিকতা নয়। ওয়াজহ (মনোযোগ), আইদী (কর্মক্ষমতা), রুউস (নেতৃত্ব), আরজুল (অগ্রযাত্রা) ও তায়াম্মুম (দৃঢ় সংকল্প)—১০টি শব্দমূলের ভিত্তিতে সমন্বিত প্রস্তুতির গভীর উন্মোচন।",
@@ -3337,7 +3337,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "ce6f909c-f816-4756-acf9-9f0db21e4503",
-    "slug": "deconstructing-desires-and-power-systems",
+    "slug": "an-nisa-3-14-desires-power",
     "title_bn": "আলে-ইমরান (৩:১৪): ‘নিসা’ (النِّسَاء) কি কেবল জৈবিক নারী নাকি সম্পর্কনির্ভর টান? মানবিক প্রবৃত্তি ও ক্ষমতার কাঠামোর গভীর ব্যবচ্ছেদ",
     "title_en": "Aal-e-Imran (3:14): Is 'An-Nisa' Strictly Biological Women or Relational Attachments? Deconstructing Desires and Power Systems",
     "excerpt_bn": "৩:১৪ আয়াতে ‘নিসা’ বলতে কি শুধু নারী বোঝায়? রুট ن-س-أ (বিলম্ব/নির্ভরশীলতা), ‘আল-বানীন’ (উত্তরাধিকার/ক্ষমতা) এবং সঞ্চিত সম্পদের মনোস্তাত্ত্বিক বিশ্লেষণ—কুরআনে প্রবৃত্তি ও মালিকানার সার্বজনীন রূপরেখা।",
@@ -3379,7 +3379,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "6ef42544-a333-4465-9fac-cdbc392bd142",
-    "slug": "worldly-life-11-15-16-vs",
+    "slug": "worldly-life-11-15-vs-2-201",
     "title_bn": "কুরআনে কোনো বিরোধপূর্ণ কথা রয়েছে? পার্থিব মোহ (১১:১৫-১৬) বনাম ‘রাব্বানা আতিনা ফিদ্দুনিয়া হাসানাহ’ (২:২০১) — ঐশী ভারসাম্যের এক অনুপম দর্শন",
     "title_en": "Is There Any Contradiction in the Quran? Worldly Life (11:15-16) vs. 'Rabbana Atina fid-Dunya Hasanah' (2:201)",
     "excerpt_bn": "সূরা হূদ (১১:১৫-১৬)-এ পার্থিব জীবনের মোহ সম্পর্কে তীব্র সতর্কবার্তা, আবার সূরা বাকারা (২:২০১)-এ দুনিয়ার কল্যাণের প্রার্থনা—এতে কি বৈপরীত্য রয়েছে? শব্দমূল ‘হাসানাহ’ (ح س ن) ও ঐশী ভারসাম্যের অকাট্য সমাধান।",
@@ -3421,7 +3421,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "e14cd7e6-7a93-4b57-acef-343df610150a",
-    "slug": "linguistic-and-contextual-quranic-review",
+    "slug": "salat-jumuah-social-responsibility",
     "title_bn": "সালাত, জুমুআ, যিকর ও সামাজিক দায়িত্ব: কুরআনের আলোকে একটি ভাষাগত ও প্রাসঙ্গিক পর্যালোচনা (৪:৮২ ফিল্টার)",
     "title_en": "Salat, Jumu'ah, Dhikr, and Social Responsibility: A Linguistic and Contextual Quranic Review",
     "excerpt_bn": "সালাত, জুমুআ, যিকর ও তাসবীহ—শুধুই কি আনুষ্ঠানিক আচার নাকি আল্লাহর নির্দেশনার সাথে অবিচ্ছিন্ন সংযোগ ও সামাজিক সমাবেশ? শব্দমূল বিশ্লেষণ ও সূরা ৪:৮২ ফিল্টারে কুরআনিক পরিভাষার গভীর পুনর্মূল্যায়ন।",
@@ -3463,7 +3463,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "c4e2954e-c1a5-409f-8149-a3e26c9993f2",
-    "slug": "lexical-root-analysis-l-uqsimu",
+    "slug": "qasam-root-analysis-90-1",
     "title_bn": "“কসম” শব্দটি আসলে কী? সূরা আল-বালাদ (৯০:১) ও ‘লা উক্বসিমু’ (لَا أُقْسِمُ)-এর ধাতুভিত্তিক নিখুঁত বিশ্লেষণ",
     "title_en": "What Does 'Qasam' Really Mean? Lexical Root Analysis of 'Lā Uqsimu' in Surah Al-Balad 90:1",
     "excerpt_bn": "‘কসম’ কি মানুষের মতো শপথ করা? রুট ق-س-م (বণ্টন/নির্ধারণ), ‘লা’ (لَا)-এর ভুল ধারণা প্রত্যাখ্যান এবং সূরা আল-বালাদ ৯০:১-এর আলোকে কুরআনে সত্যকে দৃঢ়ভাবে প্রতিষ্ঠার রূপরেখা।",
@@ -3504,7 +3504,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "7569c7cb-8713-4a88-9466-571c3961af51",
-    "slug": "deep-quranic-analysis-judicial-tawheed",
+    "slug": "judicial-tawheed-authority",
     "title_bn": "দ্বীনের বিধান কার হাতে? কুরআনের আলোকে তাওহীদের বিচারিক ও আইনগত সার্বভৌমত্ব (৪:৮২ ফিল্টার)",
     "title_en": "Who Holds Legislative Authority in Deen? A Deep Quranic Analysis of Judicial Tawheed",
     "excerpt_bn": "দ্বীনের হালাল-হারাম ও বাধ্যতামূলক আইন প্রণয়নের অধিকার কার? সূরা ইউসুফ (১২:৪০), আশ-শূরা (৪২:২১) ও তাওবা (৯:৩১)-এর শব্দতাত্ত্বিক বিশ্লেষণে মানুষের তৈরি বিধানকে ধর্মের স্তরে তোলার ভয়াবহতা ও কুরআনের পরিপূর্ণতা।",
@@ -3546,7 +3546,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "ea1490cd-0c1f-4158-8e83-92213f39f69a",
-    "slug": "surah-4-82-analysis",
+    "slug": "deaf-dumb-blind-2-18-analysis",
     "title_bn": "বধির-মূক-অন্ধ (২:১৮): শারীরিক প্রতিবন্ধকতা নাকি চেতনার অন্ধত্ব? ৮৩০ কোটি মানুষের বাস্তবতায় কুরআনের গভীর অন্তর্দৃষ্টি",
     "title_en": "Deaf, Dumb, and Blind (2:18): Physical Disability or Cognitive Paralysis? Surah 4:82 Analysis",
     "excerpt_bn": "পৃথিবীর ৮৩০ কোটিরও বেশি মানুষের প্রায় সবাই চোখে দেখে, কানে শোনে ও কথা বলে। তাহলে ২:১৮ আয়াতে ‘তারা বধির, মূক ও অন্ধ’ বলতে কুরআন আসলে কী বুঝিয়েছে? শব্দমূল ও মনস্তত্ত্বভিত্তিক গভীর বিশ্লেষণ।",
@@ -3587,7 +3587,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "7454f241-4203-4c1d-9c46-fbe4095d719d",
-    "slug": "physical-architecture-vs-spiritual-zenith",
+    "slug": "masjid-haram-masjid-aqsa",
     "title_bn": "মসজিদুল হারাম ও মসজিদুল আকসা: ভৌত স্থাপনা বনাম চেতনার আধ্যাত্মিক মেরুদণ্ড (৪:৮২ ফিল্টার)",
     "title_en": "Al-Masjid Al-Haram & Al-Masjid Al-Aqsa: Physical Architecture vs. The Spiritual Zenith of Consciousness",
     "excerpt_bn": "মসজিদকে শুধু ইট-পাথরের ভৌত স্থাপনা ধরে নিলে ৪:৮২ আয়াতের মর্মার্থ রক্ষা করা যায় না। আল-ইসরা (১৭:১) ও আল-বাকারা (২:১৪৪)-এর শব্দতাত্ত্বিক বিশ্লেষণে অন্তরের নিরাপদ আত্মসমর্পণ থেকে আধ্যাত্মিক শীর্ষবিন্দুর জীবন্ত যাত্রা।",
@@ -3629,7 +3629,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "0293e09f-52cd-410f-a567-4f25b5422059",
-    "slug": "deep-epigraphical-chronological-and-mathematical",
+    "slug": "nasi-quranic-calendar-analysis",
     "title_bn": "নাসি (পিছিয়ে দেওয়া): কুরআনের কালপঞ্জি, প্রত্নতত্ত্ব ও গাণিতিক ইন্টারক্যালেশনের গভীর বিশ্লেষণ",
     "title_en": "Nasi' (Postponement): A Deep Epigraphical, Chronological, and Mathematical Analysis of the Quranic Calendar",
     "excerpt_bn": "ইয়েমেনের সাবা প্রত্নলিপি, সূরা তাওবার ৩৭ নম্বর আয়াত এবং সূরা কাহফের গাণিতিক রহস্য—'নাসি' কি লিপ-ইয়ার নাকি যুদ্ধবিরতি ও হজ্জ পিছিয়ে দেওয়ার চক্রান্ত? প্রচলিত বিভ্রান্তি বনাম কুরআনের নির্ভুল কালপঞ্জি।",
@@ -3671,7 +3671,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "e70684fe-cf22-4d5e-96f1-9777decdb0db",
-    "slug": "beyond-idolatry-cognitive-societal-and",
+    "slug": "shirk-mushrikun-beyond-idolatry",
     "title_bn": "শিরক কী, মুশরিক কারা? শুধু মূর্তিপূজা নয়—মনস্তাত্ত্বিক, সামাজিক ও রাজনৈতিক শিরকের গভীরে (৪:৮২ ফিল্টার)",
     "title_en": "What is Shirk and Who are the Mushrikun? Beyond Idolatry: Cognitive, Societal, and Political Polytheism",
     "excerpt_bn": "শিরক মানে শুধু পাথরের মূর্তি পূজা নয়। মানুষের তৈরি হালাল-হারাম, সুপারিশ ও ব্যাকডোর খোঁজার মনস্তত্ত্ব, রাজনৈতিক ক্ষমতার অন্ধ আনুগত্য এবং সংখ্যাগরিষ্ঠতার বিভ্রান্তি—কুরআনের দ্বিস্তর বিশ্লেষণে শিরকের প্রকৃত স্বরূপ উন্মোচন।",
@@ -3713,7 +3713,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "2576e842-24c8-47bd-8017-c36f72b13ad8",
-    "slug": "sirat-al-mustaqeem-1-6-99",
+    "slug": "sirat-mustaqeem-99-principles",
     "title_bn": "সিরাতুল মুস্তাক্বীম (১:৬): ভ্রান্তিহীন ও স্থায়ী পথের ৯৯টি বাস্তব কুরআনভিত্তিক রূপরেখা",
     "title_en": "Sirat al-Mustaqeem (1:6): 99 Quranic Principles of the Infallible and Permanent Path",
     "excerpt_bn": "আল-ফাতিহা (১:৬)-এর ‘ইহদিনাস সিরাতাল মুস্তাক্বীম’ কেবল একটি আনুষ্ঠানিক প্রার্থনা নয়—এটি পুরো কুরআন জুড়ে ছড়িয়ে থাকা ৯৯টি স্পষ্ট ব্যবহারিক নীতি ও বাস্তব জীবনবিধানের সমষ্টি। রুট বিশ্লেষণ ও কোর মিনিং রূপরেখা।",
@@ -3755,7 +3755,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "aedddb45-536c-4035-919c-77eda902c995",
-    "slug": "surah-4-82-root-analysis",
+    "slug": "jinn-iblis-shaytan-malaikah-4-82",
     "title_bn": "জ্বীন, ইবলিস, শয়তান, মালাইকা — রূপকথার ফ্যান্টাসি? (৪:৮২ লজিক্যাল কনসিস্টেন্সি ও রুট বিশ্লেষণ)",
     "title_en": "Jinn, Iblis, Shaytan, Malaikah: Fairy-Tale Fantasy or Cosmic Energy States? (Surah 4:82 Root Analysis)",
     "excerpt_bn": "আমরা যদি জ্বীন, ইবলিস, শয়তান, মালাইকা পরিভাষাগুলোকে প্রচলিত রূপকথার ফ্যান্টাসি হিসেবে ধরে রাখি, তবে সিস্টেমের অন্যান্য আয়াতের সাথে লজিক্যাল কোলাপ্স ঘটবেই এবং ৪:৮২ ফিল্টারের লঙ্ঘন হবে। ৪-স্তরের শব্দতাত্ত্বিক মেকানিজম ও বিজ্ঞানভিত্তিক কোর-অ্যানালিসিস।",
@@ -3797,7 +3797,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "241ef43f-983e-4d77-b5e9-af70a1458327",
-    "slug": "divine-oath-vs-cosmic-witness",
+    "slug": "quranic-waw-oath-vs-witness",
     "title_bn": "কুরআনে 'ওয়াও' (وَ): স্রষ্টার শপথ বনাম মহাজাগতিক সাক্ষ্য ও প্রমাণ (৪:৮২ লজিক্যাল কনসিস্টেন্সি)",
     "title_en": "The Quranic Particle 'Waw' (وَ): Divine Oath vs. Cosmic Witness & Evidentiary Proofs (Under Surah 4:82)",
     "excerpt_bn": "পরম স্রষ্টা কি তাঁর নিজের নশ্বর সৃষ্টির শপথ করতে পারেন? নাকি এটি মহাজাগতিক বাস্তব সাক্ষ্য ও একত্ববাদের অকাট্য প্রমাণের উপস্থাপন? সূরা আন-নিসা (৪:৮২)-এর ফিল্টারে ঐতিহ্যগত অনুবাদ বিভ্রাটের সমাধান ও বিজ্ঞানভিত্তিক নতুন দিগন্ত।",
@@ -3838,7 +3838,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "45c7bf8d-3706-4191-8c56-b97c08d990d3",
-    "slug": "conventional-meanings-vs-modern-scientific",
+    "slug": "quranic-lexicon-scientific-terms",
     "title_bn": "কুরআনিক পরিভাষাকোষ: প্রচলিত অর্থ বনাম আধুনিক বিজ্ঞানভিত্তিক অর্থ (৪:৮২ লজিক্যাল সামঞ্জস্য নির্দেশিকা)",
     "title_en": "Quranic Lexicon: Conventional Meanings vs Modern Scientific Concepts (Verse 4:82 Consistency Guide)",
     "excerpt_bn": "জ্বীন, ইনসান, মালাইকা, শয়তান, ইবলিস, আরশ, কুরসী, কিতাব, কলম, আকাশ, জমিন, পাহাড়, নূর, অন্ধকার ও রূহ — প্রচলিত রূপকথার ফ্যান্টাসি থেকে মুক্ত হয়ে কীভাবে এই শব্দগুলো মহাজাগতিক বিজ্ঞান ও ৪:৮২ ফিল্টারে নিখুঁত ও বাস্তব অর্থ প্রকাশ করে।",
@@ -3879,7 +3879,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   },
   {
     "id": "551cb741-e3f6-4e5f-8356-8f94cd8944d2",
-    "slug": "cosmic-opening-protocol-systemic-communication",
+    "slug": "surah-fatihah-opening-protocol",
     "title_bn": "সূরা আল-ফাতিহা (১): মহাজাগতিক সিস্টেমের দ্য ওপেনিং প্রটোকল ও কমিউনিকেশন ফ্রেমওয়ার্ক",
     "title_en": "Surah Al-Fatihah (1): The Cosmic Opening Protocol & Systemic Communication Framework",
     "excerpt_bn": "সূরা আল-ফাতিহা মহাজাগতিক সিস্টেমের Root Directory Authentication, Attribute Signal Broadcast, Data-compassionate Declaration, Final Phase System Admin, Full Synchronization Protocol, Optimized Pathway Request ও Data-blessing Stream Allocation উপস্থাপন করে।",
