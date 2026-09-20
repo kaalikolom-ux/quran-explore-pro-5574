@@ -97,6 +97,64 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "b8c7d6e5-4f3a-4210-9876-1a2b3c4d5e6f",
+    "slug": "qurane-fala-uqsimu-o-la-uqsimu-shapath-noy-drishti-attraction",
+    "title_bn": "কুরআনে 'ফালা উকসিমু' ও 'লা উকসিমু': শপথ নয়, বরং সৃষ্টিজগতের প্রতি গভীর দৃষ্টি আকর্ষণ",
+    "title_en": "'Fala Uqsimu' & 'La Uqsimu' in the Quran: Not Oaths, but Directing Vision — A Contemplative Re-translation of 9 Key Verses",
+    "excerpt_bn": "পবিত্র কুরআনে ব্যবহৃত 'فَلَا أُقْسِمُ' এবং 'لَا أُقْسِمُ'-এর প্রচলিত অনুবাদে 'আমি শপথ করছি' বলা হলেও সার্বভৌম স্রষ্টা কেন নিজের সৃষ্টির শপথ করবেন? সূরা আল-ওয়াকিয়া, আল-হাক্কাহ, আল-মাআরিজ, আল-কিয়ামাহ, আত-তাকভীর, আল-ইনশিকাক ও আল-বালাদের ৯টি আয়াতের আলোকে 'দৃষ্টি দাও / লক্ষ্য করো' ভিত্তিক এক যুক্তিগ্রাহ্য ও মননশীল পুনঃপাঠ।",
+    "excerpt_en": "A linguistic and contemplative study on the Quranic expressions 'Fala Uqsimu' and 'La Uqsimu'. Challenging conventional oath translations, this article shows how they represent divine calls to direct our intellect and gaze towards cosmic and inner realities.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-20T07:22:00.000Z",
+    "created_at": "2026-09-20T07:22:00.000Z",
+    "updated_at": "2026-09-21T00:00:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+    ],
+    "tags": [
+      "কুরআনিক",
+      "ফালা উকসিমু",
+      "লা উকসিমু",
+      "শপথ নয় দৃষ্টি দাও",
+      "তাদাব্বুর",
+      "কুরআন গবেষণা",
+      "অনুবাদ তত্ত্ব",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    },
+    "categories": [
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+        "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+        "sort_order": 2,
+        "is_restricted": false
+      }
+    ]
+  },
+  {
     "id": "c4b3a2d1-e0f9-4876-b5a4-9c8d7e6f5a4b",
     "slug": "7-self-reflective-questions-light-quran",
     "title_bn": "কখনো কি আমরা একটু থেমে নিজেদের দিকে তাকাই? কুরআনের আলোকে ৭টি আত্মজিজ্ঞাসা",
