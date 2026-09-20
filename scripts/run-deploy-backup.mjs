@@ -7,7 +7,7 @@ const backupsDir = path.join(rootDir, "backups");
 const siteBackupsDir = path.resolve("..", "Site_Backups");
 
 // 1. Determine Cloudflare build number and timestamps in BST (+06:00)
-const cfBuildNumber = "e268f67a";
+const cfBuildNumber = process.argv[2] || "2a393e5";
 const now = new Date();
 const nowBst = new Date(now.getTime() + (6 * 60 + now.getTimezoneOffset()) * 60000);
 const pad = (n) => String(n).padStart(2, "0");
