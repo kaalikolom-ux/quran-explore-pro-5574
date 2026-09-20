@@ -76,7 +76,7 @@ import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Markdown } from "tiptap-markdown";
 
-import { bnToEnSlug, generateEnglishSlug } from "@/lib/slugHelper";
+import { bnToEnSlug, generateEnglishSlug, cleanEnglishSlug } from "@/lib/slugHelper";
 import { formatArticleContent } from "@/lib/contentFormatter";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin, useSession } from "@/lib/auth";
@@ -1812,6 +1812,30 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
   const [newTagInput, setNewTagInput] = useState<string>("");
   const [tagSearchQuery, setTagSearchQuery] = useState<string>("");
   const [customPublishedAt, setCustomPublishedAt] = useState<string>("");
+  const [isAutoSlug, setIsAutoSlug] = useState<boolean>(true);
+  const [isGeneratingSlug, setIsGeneratingSlug] = useState<boolean>(false);
+
+  // Debounced auto-generation of short English slug
+  useEffect(() => {
+    if (!isAutoSlug) return;
+    if (!form.title_bn.trim() && !form.title_en.trim()) return;
+
+    const timer = setTimeout(async () => {
+      try {
+        setIsGeneratingSlug(true);
+        const autoSlug = await generateEnglishSlug(form.title_bn, form.title_en);
+        if (autoSlug) {
+          setForm((prev) => ({ ...prev, slug: autoSlug }));
+        }
+      } catch (err) {
+        console.error("Auto slug generation error:", err);
+      } finally {
+        setIsGeneratingSlug(false);
+      }
+    }, 450);
+
+    return () => clearTimeout(timer);
+  }, [form.title_bn, form.title_en, isAutoSlug]);
 
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft" | "trash">("all");
 
@@ -2143,7 +2167,13 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
 
   const save = useMutation({
     mutationFn: async () => {
-      const parsed = articleSchema.safeParse(form);
+      // Ensure clean, short English slug even if empty or unpopulated
+      let finalSlug = form.slug?.trim();
+      if (!finalSlug || finalSlug.startsWith("post-") || /[\u0980-\u09FF]/.test(finalSlug)) {
+        finalSlug = await generateEnglishSlug(form.title_bn, form.title_en);
+      }
+      const dataToParse = { ...form, slug: finalSlug };
+      const parsed = articleSchema.safeParse(dataToParse);
       if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "সঠিক তথ্য প্রদান করুন");
 
       const autoExcerptBn = parsed.data.excerpt_bn
@@ -2346,56 +2376,116 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
           </div>
         </div>
 
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
-            <Label htmlFor="article-slug" className="text-xs font-semibold">স্লাগ (URL Permalink Slug)</Label>
-            <button
-              type="button"
-              onClick={async () => {
-                if (form.title_bn || form.title_en) {
-                  toast.loading("সংক্ষিপ্ত ইংরেজি স্লাগ তৈরি হচ্ছে...", { id: "admin-slug-gen" });
-                  const autoSlug = await generateEnglishSlug(form.title_bn, form.title_en);
-                  setForm((prev) => ({ ...prev, slug: autoSlug }));
-                  toast.success(`ইংরেজি স্লাগ তৈরি হয়েছে: ${autoSlug}`, { id: "admin-slug-gen" });
-                } else {
-                  toast.error("অনুগ্রহ করে আগে বাংলা অথবা ইংরেজি শিরোনাম লিখুন");
-                }
-              }}
-              className="text-[11px] font-medium text-primary hover:underline flex items-center gap-1 cursor-pointer"
-            >
-              <Sparkles className="size-3 text-primary" /> শিরোনাম থেকে অটো স্লাগ তৈরি করুন
-            </button>
+        <div className="space-y-1.5 rounded-lg border border-border/80 bg-muted/20 p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Label htmlFor="article-slug" className="text-xs font-semibold">
+                স্লাগ (URL Permalink Slug) <span className="text-destructive">*</span>
+              </Label>
+              {isGeneratingSlug && (
+                <span className="inline-flex items-center gap-1 text-[11px] text-primary animate-pulse font-medium">
+                  <Sparkles className="size-3 animate-spin" /> ইংরেজি পার্মালিঙ্ক তৈরি হচ্ছে...
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-3">
+              <label className="flex items-center gap-1.5 cursor-pointer select-none text-[11px] text-muted-foreground hover:text-foreground">
+                <input
+                  type="checkbox"
+                  checked={isAutoSlug}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    setIsAutoSlug(checked);
+                    if (checked && (form.title_bn || form.title_en)) {
+                      generateEnglishSlug(form.title_bn, form.title_en).then((s) => {
+                        if (s) setForm((prev) => ({ ...prev, slug: s }));
+                      });
+                    }
+                  }}
+                  className="size-3.5 rounded border-input text-primary accent-primary cursor-pointer"
+                />
+                <span className="font-medium text-xs">
+                  {isAutoSlug ? "⚡ স্বয়ংক্রিয় ইংরেজি পার্মালিঙ্ক (সক্রিয়)" : "ম্যানুয়াল পার্মালিঙ্ক"}
+                </span>
+              </label>
+
+              <button
+                type="button"
+                onClick={async () => {
+                  if (form.title_bn || form.title_en) {
+                    toast.loading("সংক্ষিপ্ত ইংরেজি স্লাগ তৈরি হচ্ছে...", { id: "admin-slug-gen" });
+                    const autoSlug = await generateEnglishSlug(form.title_bn, form.title_en);
+                    setForm((prev) => ({ ...prev, slug: autoSlug }));
+                    toast.success(`ইংরেজি স্লাগ তৈরি হয়েছে: ${autoSlug}`, { id: "admin-slug-gen" });
+                  } else {
+                    toast.error("অনুগ্রহ করে আগে বাংলা অথবা ইংরেজি শিরোনাম লিখুন");
+                  }
+                }}
+                className="text-[11px] font-medium text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                title="শিরোনাম থেকে পুনরায় স্লাগ রিফ্রেশ করুন"
+              >
+                <Sparkles className="size-3 text-primary" /> রিফ্রেশ
+              </button>
+            </div>
           </div>
-          <Input
-            id="article-slug"
-            value={form.slug}
-            onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") })}
-            placeholder="যেমন: twice-death-and-twice-life"
-            className="h-9 text-xs font-mono"
-          />
+
+          <div className="relative">
+            <Input
+              id="article-slug"
+              value={form.slug}
+              onChange={(e) => {
+                setIsAutoSlug(false);
+                setForm({ ...form, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") });
+              }}
+              placeholder="যেমন: twice-death-and-twice-life"
+              className="h-9 text-xs font-mono"
+            />
+          </div>
+          <p className="text-[11px] text-muted-foreground">
+            পার্মালিঙ্ক: <span className="font-mono text-foreground font-semibold">https://wooniche.com/articles/{form.slug || "your-slug"}</span>
+          </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <Label htmlFor="title_bn" className="text-xs font-semibold">শিরোনাম (বাংলা)</Label>
+            <Label htmlFor="title_bn" className="text-xs font-semibold">
+              শিরোনাম (বাংলা) <span className="text-destructive">*</span>
+            </Label>
             <Input
               id="title_bn"
               value={form.title_bn}
               onChange={(e) => {
                 const val = e.target.value;
-                setForm((prev) => {
-                  const shouldAutoSlug = !editingId && (!prev.slug || prev.slug.startsWith("post-") || prev.slug === bnToEnSlug(prev.title_bn));
-                  return {
-                    ...prev,
-                    title_bn: val,
-                    slug: shouldAutoSlug && val ? bnToEnSlug(val) : prev.slug,
-                  };
-                });
+                setForm((prev) => ({
+                  ...prev,
+                  title_bn: val,
+                  slug: isAutoSlug && (!prev.slug || prev.slug.startsWith("post-")) && val ? bnToEnSlug(val) : prev.slug,
+                }));
               }}
+              placeholder="পোস্টের মূল বাংলা শিরোনাম লিখুন..."
               className="h-9 text-xs"
             />
           </div>
-          {field("title_en", "শিরোনাম (English)")}
+          <div className="space-y-1.5">
+            <Label htmlFor="title_en" className="text-xs font-semibold text-muted-foreground">
+              শিরোনাম (English - ঐচ্ছিক)
+            </Label>
+            <Input
+              id="title_en"
+              value={form.title_en}
+              onChange={(e) => {
+                const val = e.target.value;
+                setForm((prev) => ({
+                  ...prev,
+                  title_en: val,
+                  slug: isAutoSlug && val ? cleanEnglishSlug(val) : prev.slug,
+                }));
+              }}
+              placeholder="English title (optional, auto-generates slug)..."
+              className="h-9 text-xs"
+            />
+          </div>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {field("excerpt_bn", "সংক্ষিপ্ত বিবরণ (বাংলা)", true)}
