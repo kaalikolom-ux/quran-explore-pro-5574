@@ -82,6 +82,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin, useSession } from "@/lib/auth";
 import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { SURAH_META_MAP } from "@/lib/surahMeta";
 import { useCategories } from "@/lib/menu";
 import { queuePendingSync, cacheDynamicArticles, getCachedDynamicArticles } from "@/lib/dualSupportSync";
@@ -2061,7 +2062,10 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
         const targetArticles = (list.data || []).filter((a) => selectedIds.includes(a.id));
         for (const art of targetArticles) {
           if (!art.title_bn && !art.title_en) continue;
-          const properSlug = (await generateEnglishSlug(art.title_bn, art.title_en, String(art.id).slice(0, 6))) || bnToEnSlug(art.title_bn, String(art.id).slice(0, 6));
+          const properSlug =
+            PRECOMPILED_DB_SLUG_MAP[art.id] ||
+            (await generateEnglishSlug(art.title_bn, art.title_en, String(art.id).slice(0, 6))) ||
+            bnToEnSlug(art.title_bn, String(art.id).slice(0, 6));
           const { error } = await supabase
             .from("articles")
             .update({ slug: properSlug })
@@ -2098,9 +2102,27 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
     setIsAutoSlugging(true);
     let updated = 0;
     try {
+      // ১. যদি RPC ফাংশন এভেইলেবল থাকে, এক ক্লিকেই পুরো ডাটাবেজ আপডেট হবে
+      try {
+        const { data: rpcRes, error: rpcErr } = await (supabase as any).rpc("update_all_articles_to_english_slugs");
+        if (!rpcErr && typeof rpcRes === "number" && rpcRes > 0) {
+          queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+          queryClient.invalidateQueries({ queryKey: ["articles"] });
+          toast.success(`সফলভাবে ${rpcRes}টি পোস্টের পার্মালিঙ্ক সংক্ষিপ্ত ইংরেজি শব্দে আপডেট করা হয়েছে!`);
+          setIsAutoSlugging(false);
+          return;
+        }
+      } catch (e) {
+        // Fallback to row-by-row precompiled batch update
+      }
+
+      // ২. প্রি-কম্পাইলড ম্যাপিং দিয়ে অতি দ্রুত ব্যাচ আপডেট
       for (const art of list.data) {
         if (!art.title_bn && !art.title_en) continue;
-        const properSlug = (await generateEnglishSlug(art.title_bn, art.title_en, String(art.id).slice(0, 6))) || bnToEnSlug(art.title_bn, String(art.id).slice(0, 6));
+        const properSlug =
+          PRECOMPILED_DB_SLUG_MAP[art.id] ||
+          (await generateEnglishSlug(art.title_bn, art.title_en, String(art.id).slice(0, 6))) ||
+          bnToEnSlug(art.title_bn, String(art.id).slice(0, 6));
         if (art.slug !== properSlug) {
           const { error } = await supabase
             .from("articles")
@@ -2111,7 +2133,7 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
       }
       queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
       queryClient.invalidateQueries({ queryKey: ["articles"] });
-      toast.success(`সফলভাবে ${updated}টি পোস্টের পার্মালিঙ্ক বাংলা শিরোনাম অনুযায়ী আপডেট করা হয়েছে!`);
+      toast.success(`সফলভাবে ${updated}টি পোস্টের পার্মালিঙ্ক সংক্ষিপ্ত ইংরেজি শব্দে আপডেট করা হয়েছে!`);
     } catch (err: any) {
       toast.error(`ইরোর: ${err?.message || "স্লাগ আপডেট ব্যর্থ হয়েছে"}`);
     } finally {

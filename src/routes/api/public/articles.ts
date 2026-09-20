@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+import { SLUG_ALIASES } from "@/lib/slugAliases";
 import { supabase } from "@/integrations/supabase/client";
 
 const CORS_HEADERS: Record<string, string> = {
@@ -31,12 +32,14 @@ export const Route = createFileRoute("/api/public/articles")({
             try {
               cleanSlug = decodeURIComponent(slugParam);
             } catch {}
+            const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[slugParam] || cleanSlug;
 
             // A. Check in STATIC_ARTICLES
             const staticMatch = STATIC_ARTICLES.find(
               (a) =>
                 a.slug === slugParam ||
                 a.slug === cleanSlug ||
+                a.slug === effectiveSlug ||
                 a.id === slugParam ||
                 a.id === cleanSlug
             );
@@ -44,22 +47,17 @@ export const Route = createFileRoute("/api/public/articles")({
             // B. Also check Supabase DB
             let dbMatch: any = null;
             try {
-              let query = supabase
-                .from("articles")
-                .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
-                .eq("slug", slugParam)
-                .maybeSingle();
-
-              const { data } = await query;
-              if (data) {
-                dbMatch = data;
-              } else if (cleanSlug !== slugParam) {
-                const { data: dataClean } = await supabase
+              const candidates = Array.from(new Set([effectiveSlug, slugParam, cleanSlug].filter(Boolean)));
+              for (const candidate of candidates) {
+                const { data } = await supabase
                   .from("articles")
                   .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
-                  .eq("slug", cleanSlug)
+                  .eq("slug", candidate)
                   .maybeSingle();
-                if (dataClean) dbMatch = dataClean;
+                if (data) {
+                  dbMatch = data;
+                  break;
+                }
               }
 
               if (!dbMatch) {

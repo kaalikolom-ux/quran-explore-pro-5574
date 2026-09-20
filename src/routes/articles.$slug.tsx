@@ -67,8 +67,7 @@ import {
   getCachedDynamicArticles,
 } from "@/lib/dualSupportSync";
 import { DEFAULT_FB_APP_ID, useSocialMediaSettings } from "@/lib/site";
-
-const SLUG_ALIASES: Record<string, string> = {};
+import { SLUG_ALIASES } from "@/lib/slugAliases";
 
 export const Route = createFileRoute("/articles/$slug")({
   head: ({ params }) => {
@@ -142,6 +141,18 @@ function SingleArticlePage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isAdmin]);
 
+  // পুরানো বা বাংলিশ লিংকে কেউ প্রবেশ করলে স্বয়ংক্রিয়ভাবে ব্রাউজারের অ্যাড্রেসবারে নতুন সংক্ষিপ্ত ইংরেজি পার্মালিঙ্ক প্রদর্শন করা
+  useEffect(() => {
+    let cleanSlug = slug;
+    try {
+      cleanSlug = decodeURIComponent(slug);
+    } catch {}
+    const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[slug];
+    if (effectiveSlug && effectiveSlug !== slug && effectiveSlug !== cleanSlug && typeof window !== "undefined") {
+      window.history.replaceState(null, "", `/articles/${effectiveSlug}`);
+    }
+  }, [slug]);
+
   // Dynamic sync for Facebook Open Graph App ID & Pages ID from site settings
   const socialQuery = useSocialMediaSettings();
   useEffect(() => {
@@ -214,24 +225,25 @@ function SingleArticlePage() {
       try {
         cleanSlug = decodeURIComponent(slug);
       } catch {}
+      const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[slug] || cleanSlug;
 
-      if (isArticlePermanentlyDeleted(slug) || isArticlePermanentlyDeleted(cleanSlug)) {
+      if (isArticlePermanentlyDeleted(slug) || isArticlePermanentlyDeleted(cleanSlug) || isArticlePermanentlyDeleted(effectiveSlug)) {
         return null;
       }
 
       // ১. অফলাইন ডায়নামিক ক্যাশ চেক করা (IndexedDB / LocalStorage)
-      const cached = await getCachedArticleBySlug(cleanSlug || slug);
+      const cached = (await getCachedArticleBySlug(effectiveSlug)) || (await getCachedArticleBySlug(cleanSlug || slug));
 
       // ২. লোকাল স্ট্যাটিক বান্ডেল মেলানো
       const staticMatch = STATIC_ARTICLES.find(
-        (a) => a.slug === slug || a.slug === cleanSlug || a.id === slug || a.id === cleanSlug
+        (a) => a.slug === slug || a.slug === cleanSlug || a.slug === effectiveSlug || a.id === slug || a.id === cleanSlug
       );
 
       // ৩. যদি ডিভাইস অনলাইনে থাকে, wooniche.com API থেকে সরাসরি ফেচ করা (যাতে অ্যাপে সাথে সাথে রিয়েল-টাইম চলে আসে)
       let onlineArt: any = null;
       if (typeof navigator !== "undefined" && navigator.onLine) {
         try {
-          onlineArt = await fetchAndCacheArticle(cleanSlug || slug);
+          onlineArt = (await fetchAndCacheArticle(effectiveSlug)) || (await fetchAndCacheArticle(cleanSlug || slug));
         } catch (netErr) {
           console.warn("Direct online article fetch failed:", netErr);
         }
@@ -240,21 +252,17 @@ function SingleArticlePage() {
       // ৪. ডাটাবেজ (Supabase) চেক করা
       let dbArt: any = null;
       try {
-        const { data } = await supabase
-          .from("articles")
-          .select("*")
-          .eq("slug", slug)
-          .maybeSingle();
-
-        if (data) {
-          dbArt = data;
-        } else if (cleanSlug !== slug) {
-          const { data: dbArtClean } = await supabase
+        const slugCandidates = Array.from(new Set([effectiveSlug, slug, cleanSlug].filter(Boolean)));
+        for (const candidate of slugCandidates) {
+          const { data } = await supabase
             .from("articles")
             .select("*")
-            .eq("slug", cleanSlug)
+            .eq("slug", candidate)
             .maybeSingle();
-          if (dbArtClean) dbArt = dbArtClean;
+          if (data) {
+            dbArt = data;
+            break;
+          }
         }
 
         if (!dbArt && isUuid(cleanSlug)) {
