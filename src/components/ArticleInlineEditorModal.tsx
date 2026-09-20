@@ -99,6 +99,7 @@ export function ArticleInlineEditorModal({
   const [categoryId, setCategoryId] = useState<string>("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [newTagInput, setNewTagInput] = useState<string>("");
+  const [tagSearchQuery, setTagSearchQuery] = useState<string>("");
   const [customPublishedAt, setCustomPublishedAt] = useState<string>("");
   const [isAutoSlug, setIsAutoSlug] = useState<boolean>(true);
   const [isGeneratingSlug, setIsGeneratingSlug] = useState<boolean>(false);
