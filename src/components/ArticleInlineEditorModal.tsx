@@ -19,7 +19,8 @@ import {
   EyeOff, 
   FileEdit,
   ExternalLink,
-  ShieldCheck
+  ShieldCheck,
+  Loader2,
 } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -30,6 +31,7 @@ import { bnToEnSlug, generateEnglishSlug, cleanEnglishSlug } from "@/lib/slugHel
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { RichTextEditor } from "@/components/RichTextEditor";
 import { isUuid } from "@/lib/utils";
+import { translateFullArticle } from "@/lib/articleTranslation";
 import {
   Dialog,
   DialogContent,
@@ -272,6 +274,41 @@ export function ArticleInlineEditorModal({
     );
     setForm((prev) => ({ ...prev, slug: generated }));
     toast.success(`ইংরেজি পার্মালিঙ্ক তৈরি হয়েছে: ${generated}`, { id: "inline-slug-gen" });
+  };
+
+  // Auto-generate English translation for Title, Excerpt, and Content
+  const [isTranslatingAll, setIsTranslatingAll] = useState(false);
+  const handleAutoGenerateEnglish = async () => {
+    if (!form.title_bn.trim() && !form.content_bn.trim()) {
+      toast.error("প্রথমে বাংলা শিরোনাম ও মূল বিষয়বস্তু লিখুন");
+      return;
+    }
+
+    setIsTranslatingAll(true);
+    toast.loading("স্বয়ংক্রিয় ইংরেজি অনুবাদ তৈরি হচ্ছে...", { id: "inline-en-gen" });
+
+    try {
+      const translated = await translateFullArticle({
+        title_bn: form.title_bn,
+        excerpt_bn: form.excerpt_bn,
+        content_bn: form.content_bn,
+      });
+
+      setForm((prev) => ({
+        ...prev,
+        title_en: translated.title_en || prev.title_en,
+        excerpt_en: translated.excerpt_en || prev.excerpt_en,
+        content_en: translated.content_en || prev.content_en,
+      }));
+
+      // Switch to English tab so the admin can review the translation
+      setActiveTab("en");
+      toast.success("ইংরেজি অনুবাদ সফলভাবে তৈরি হয়েছে! আপনি এটি রিভিউ বা এডিট করতে পারেন।", { id: "inline-en-gen" });
+    } catch (err: any) {
+      toast.error(err?.message || "ইংরেজি অনুবাদ তৈরি ব্যর্থ হয়েছে", { id: "inline-en-gen" });
+    } finally {
+      setIsTranslatingAll(false);
+    }
   };
 
   // Save Mutation
@@ -828,7 +865,7 @@ export function ArticleInlineEditorModal({
 
           {/* Rich Text Editor for Content */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between border-b border-border/60 pb-1.5">
+            <div className="flex flex-wrap items-center justify-between border-b border-border/60 pb-1.5 gap-2">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -854,9 +891,32 @@ export function ArticleInlineEditorModal({
                 </button>
               </div>
 
-              <span className="text-[11px] text-muted-foreground">
-                Tiptap ভিজ্যুয়াল এডিটর ও HTML কোড মোড
-              </span>
+              <div className="flex items-center gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={handleAutoGenerateEnglish}
+                  disabled={isTranslatingAll}
+                  className="h-7 text-xs bg-primary/10 text-primary border-primary/30 hover:bg-primary/20 gap-1.5 cursor-pointer shadow-2xs"
+                  title="বাংলা শিরোনাম, সারসংক্ষেপ ও সম্পূর্ণ বিষয়বস্তু থেকে স্বয়ংক্রিয় ইংরেজি অনুবাদ তৈরি করুন"
+                >
+                  {isTranslatingAll ? (
+                    <>
+                      <Loader2 className="size-3 animate-spin" />
+                      <span>অনুবাদ হচ্ছে...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="size-3" />
+                      <span>⚡ স্বয়ংক্রিয় ইংরেজি সংস্করণ তৈরি</span>
+                    </>
+                  )}
+                </Button>
+                <span className="text-[11px] text-muted-foreground hidden sm:inline">
+                  Tiptap এডিটর
+                </span>
+              </div>
             </div>
 
             {activeTab === "bn" ? (

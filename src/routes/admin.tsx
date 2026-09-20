@@ -78,6 +78,7 @@ import { Markdown } from "tiptap-markdown";
 
 import { bnToEnSlug, generateEnglishSlug, cleanEnglishSlug } from "@/lib/slugHelper";
 import { formatArticleContent } from "@/lib/contentFormatter";
+import { translateFullArticle } from "@/lib/articleTranslation";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin, useSession } from "@/lib/auth";
 import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
@@ -1814,6 +1815,7 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
   const [customPublishedAt, setCustomPublishedAt] = useState<string>("");
   const [isAutoSlug, setIsAutoSlug] = useState<boolean>(true);
   const [isGeneratingSlug, setIsGeneratingSlug] = useState<boolean>(false);
+  const [isAutoTranslating, setIsAutoTranslating] = useState<boolean>(false);
 
   // Debounced auto-generation of short English slug
   useEffect(() => {
@@ -2165,6 +2167,41 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
     }
   };
 
+  const handleAutoTranslateEnglish = async () => {
+    if (!form.title_bn.trim() && !form.content_bn.trim()) {
+      toast.error("অনুগ্রহ করে আগে বাংলা শিরোনাম অথবা বিষয়বস্তু লিখুন");
+      return;
+    }
+
+    setIsAutoTranslating(true);
+    toast.loading("বাংলা থেকে স্বয়ংক্রিয় ইংরেজি অনুবাদ প্রস্তুত হচ্ছে...", { id: "admin-auto-translate" });
+
+    try {
+      const translated = await translateFullArticle({
+        title_bn: form.title_bn,
+        excerpt_bn: form.excerpt_bn,
+        content_bn: form.content_bn,
+      });
+
+      setForm((prev) => ({
+        ...prev,
+        title_en: prev.title_en || translated.title_en || prev.title_en,
+        excerpt_en: prev.excerpt_en || translated.excerpt_en || prev.excerpt_en,
+        content_en: translated.content_en || prev.content_en,
+        slug: isAutoSlug && (!prev.slug || prev.slug.startsWith("post-")) && translated.title_en 
+          ? cleanEnglishSlug(translated.title_en) 
+          : prev.slug,
+      }));
+
+      toast.success("ইংরেজি অনুবাদ সফলভাবে তৈরি হয়েছে!", { id: "admin-auto-translate" });
+    } catch (err: any) {
+      console.error("Auto translate error:", err);
+      toast.error(`অনুবাদ ব্যর্থ হয়েছে: ${err?.message || "নেটওয়ার্ক ত্রুটি"}`, { id: "admin-auto-translate" });
+    } finally {
+      setIsAutoTranslating(false);
+    }
+  };
+
   const save = useMutation({
     mutationFn: async () => {
       // Ensure clean, short English slug even if empty or unpopulated
@@ -2487,6 +2524,40 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
             />
           </div>
         </div>
+
+        {/* এক-ক্লিকে বাংলা থেকে স্বয়ংক্রিয় ইংরেজি সংস্করণ তৈরি */}
+        <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-primary/5 rounded-lg border border-primary/20">
+          <div className="text-xs">
+            <span className="font-semibold text-foreground flex items-center gap-1.5">
+              <Sparkles className="size-3.5 text-primary" />
+              স্বয়ংক্রিয় ইংরেজি সংস্করণ (AI / Auto English Translation)
+            </span>
+            <p className="text-[11px] text-muted-foreground mt-0.5">
+              বাংলা শিরোনাম ও বিষয়বস্তু থেকে স্বয়ংক্রিয়ভাবে ইংরেজি শিরোনাম, সারাংশ ও আর্টিকেলের বডি অনুবাদ করুন।
+            </p>
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={isAutoTranslating || (!form.title_bn.trim() && !form.content_bn.trim())}
+            onClick={handleAutoTranslateEnglish}
+            className="text-xs h-8 gap-1.5 border-primary/30 hover:bg-primary hover:text-primary-foreground font-medium cursor-pointer"
+          >
+            {isAutoTranslating ? (
+              <>
+                <Loader2 className="size-3.5 animate-spin" />
+                অনুবাদ হচ্ছে...
+              </>
+            ) : (
+              <>
+                <Sparkles className="size-3.5 text-primary" />
+                ⚡ স্বয়ংক্রিয় ইংরেজি সংস্করণ তৈরি করুন
+              </>
+            )}
+          </Button>
+        </div>
+
         <div className="grid gap-4 sm:grid-cols-2">
           {field("excerpt_bn", "সংক্ষিপ্ত বিবরণ (বাংলা)", true)}
           {field("excerpt_en", "সংক্ষিপ্ত বিবরণ (English)", true)}

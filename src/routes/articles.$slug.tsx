@@ -68,6 +68,11 @@ import {
 } from "@/lib/dualSupportSync";
 import { DEFAULT_FB_APP_ID, useSocialMediaSettings } from "@/lib/site";
 import { SLUG_ALIASES } from "@/lib/slugAliases";
+import {
+  translateBengaliHtml,
+  getCachedArticleTranslation,
+  setCachedArticleTranslation,
+} from "@/lib/articleTranslation";
 
 export const Route = createFileRoute("/articles/$slug")({
   head: ({ params }) => {
@@ -114,7 +119,36 @@ export const Route = createFileRoute("/articles/$slug")({
     };
   },
   component: SingleArticlePage,
+  errorComponent: SingleArticleErrorComponent,
 });
+
+function SingleArticleErrorComponent({ error, reset }: { error: any; reset: () => void }) {
+  const { lang } = usePrefs();
+  return (
+    <div className="mx-auto max-w-md px-4 py-20 text-center space-y-4">
+      <div className="mx-auto size-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 text-xl font-bold">
+        !
+      </div>
+      <h2 className="text-lg font-bold text-foreground font-serif">
+        {lang === "en" ? "Unable to load article" : "আর্টিকেলটি লোড করা সম্ভব হয়নি"}
+      </h2>
+      <p className="text-xs text-muted-foreground leading-relaxed">
+        {error?.message || (lang === "en" ? "An unexpected error occurred while loading this article." : "আর্টিকেলটি প্রদর্শনে অপ্রত্যাশিত কোনো সমস্যা হয়েছে।")}
+      </p>
+      <div className="pt-2 flex flex-wrap justify-center gap-2.5">
+        <Button variant="default" size="sm" onClick={() => reset()} className="cursor-pointer">
+          {lang === "en" ? "Try Again" : "আবার চেষ্টা করুন"}
+        </Button>
+        <Button asChild variant="outline" size="sm">
+          <Link to="/articles">
+            <ArrowLeft className="size-3.5 mr-1.5" />
+            {lang === "en" ? "All Articles" : "সকল আর্টিকেল"}
+          </Link>
+        </Button>
+      </div>
+    </div>
+  );
+}
 
 function SingleArticlePage() {
   const { slug } = Route.useParams();
@@ -842,9 +876,77 @@ function SingleArticlePage() {
     );
   }
 
+  // Automated English Translation for articles without manual content_en
+  const [autoTranslatedContent, setAutoTranslatedContent] = useState<string | null>(() => {
+    return getCachedArticleTranslation(article?.slug || article?.id || slug);
+  });
+  const [isTranslating, setIsTranslating] = useState(false);
+  const [translationProgress, setTranslationProgress] = useState(0);
+  const [showOriginalBengali, setShowOriginalBengali] = useState(false);
+
+  useEffect(() => {
+    // When lang is English and article has no English content, and not showing original
+    if (lang === "en" && article && !article.content_en && article.content_bn && !showOriginalBengali) {
+      const cached = getCachedArticleTranslation(article.slug || article.id || slug);
+      if (cached) {
+        setAutoTranslatedContent(cached);
+        return;
+      }
+
+      let isCancelled = false;
+      setIsTranslating(true);
+      setTranslationProgress(10);
+
+      translateBengaliHtml(article.content_bn, (progress) => {
+        if (!isCancelled) setTranslationProgress(progress);
+      })
+        .then((translated) => {
+          if (!isCancelled && translated) {
+            setAutoTranslatedContent(translated);
+            setCachedArticleTranslation(article.slug || article.id || slug, translated);
+          }
+        })
+        .catch((err) => {
+          console.warn("Automated article translation failed:", err);
+        })
+        .finally(() => {
+          if (!isCancelled) setIsTranslating(false);
+        });
+
+      return () => {
+        isCancelled = true;
+      };
+    }
+  }, [lang, article?.id, article?.slug, article?.content_en, article?.content_bn, showOriginalBengali, slug]);
+
   const title = lang === "en" && article.title_en ? article.title_en : article.title_bn;
   const excerpt = lang === "en" && article.excerpt_en ? article.excerpt_en : article.excerpt_bn;
-  const content = lang === "en" && article.content_en ? article.content_en : article.content_bn;
+  
+  let content = article.content_bn;
+  if (lang === "en") {
+    if (article.content_en) {
+      content = article.content_en;
+    } else if (!showOriginalBengali && autoTranslatedContent) {
+      content = autoTranslatedContent;
+    } else {
+      content = article.content_bn;
+    }
+  }
+
+  const formatArticleDate = (dateVal: any, l: "bn" | "en") => {
+    if (!dateVal) return null;
+    try {
+      const d = new Date(dateVal);
+      if (isNaN(d.getTime())) return null;
+      return d.toLocaleDateString(l === "en" ? "en-US" : "bn-BD", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+    } catch {
+      return null;
+    }
+  };
   const author = article.author;
   const authorName = author
     ? lang === "en" && author.name_en ? author.name_en : author.name_bn
@@ -1062,6 +1164,47 @@ function SingleArticlePage() {
           </Button>
         </div>
       )}
+      {/* Automated English Translation Notice Banner */}
+      {lang === "en" && !article.content_en && (
+        <div className="mb-6 rounded-2xl border border-primary/30 bg-primary/5 p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shadow-xs">
+          <div className="flex items-center gap-2.5">
+            <Sparkles className="size-4 text-primary shrink-0 animate-pulse" />
+            <div>
+              <span className="font-semibold text-foreground">
+                {isTranslating
+                  ? `Generating automated English translation (${translationProgress}%)...`
+                  : showOriginalBengali
+                  ? "Viewing original Bengali article."
+                  : "Viewing automated English translation."}
+              </span>
+              <p className="text-[11px] text-muted-foreground mt-0.5">
+                {showOriginalBengali
+                  ? "This article was published in Bengali. Click below to switch to English."
+                  : "Translated automatically from Bengali. Preserves Arabic verses, citations, and terminology."}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            {isTranslating ? (
+              <div className="flex items-center gap-1.5 text-primary font-medium text-xs bg-primary/10 px-2.5 py-1 rounded-lg">
+                <Loader2 className="size-3.5 animate-spin" />
+                <span>Translating {translationProgress}%</span>
+              </div>
+            ) : (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => setShowOriginalBengali((prev) => !prev)}
+                className="h-7 text-xs border-primary/40 hover:bg-primary/10 text-primary cursor-pointer"
+              >
+                {showOriginalBengali ? "View English Translation" : "View Original Bengali"}
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* ব্যাক বাটন ও ক্যাটাগরি */}
       <div className="mb-6 flex items-center justify-between gap-3 text-xs">
         <Button asChild variant="ghost" size="sm" className="-ml-2 text-xs">
@@ -1124,14 +1267,10 @@ function SingleArticlePage() {
               </Link>
             )}
 
-            {article.published_at && (
+            {article.published_at && formatArticleDate(article.published_at, lang) && (
               <span className="inline-flex items-center gap-1">
                 <Calendar className="size-3.5" />
-                {new Date(article.published_at).toLocaleDateString(lang === "en" ? "en-US" : "bn-BD", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
+                {formatArticleDate(article.published_at, lang)}
               </span>
             )}
           </div>
@@ -1213,8 +1352,9 @@ function SingleArticlePage() {
       {tagsList.length > 0 && (
         <div className="mt-8 pt-6 border-t border-border/60 flex flex-wrap items-center gap-2">
           <TagIcon className="size-3.5 text-muted-foreground mr-1" />
-          {tagsList.map((tag: string, index: number) => {
-            const cleanTag = tag.trim().replace(/^#/, "");
+          {tagsList.map((tag: any, index: number) => {
+            const cleanTag = typeof tag === "string" ? tag.trim().replace(/^#/, "") : String(tag || "").trim().replace(/^#/, "");
+            if (!cleanTag) return null;
             return (
               <Link
                 key={index}

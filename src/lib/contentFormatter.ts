@@ -9,7 +9,8 @@ function formatInlineText(str: string): string {
     .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
     .replace(/__(.*?)__/g, "<strong>$1</strong>")
     // *italic* বা _italic_ -> <em>
-    .replace(/(?<!\*)\*(?!\*)(.*?)(?<!\*)\*(?!\*)/g, "<em>$1</em>")
+    .replace(/(^|[^*])\*([^*\n\r]+?)\*([^*]|$)/g, "$1<em>$2</em>$3")
+    .replace(/(^|[^_])_([^_\n\r]+?)_([^_]|$)/g, "$1<em>$2</em>$3")
     // [text](url) -> <a>
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-primary underline">$1</a>');
 }
@@ -73,7 +74,8 @@ export function formatArticleContent(rawHtml: string): string {
     .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
     .replace(/__(.*?)__/g, "<strong>$1</strong>")
     // *italic* রূপান্তর
-    .replace(/(?<!\*)\*(?!\*)(.*?)(?<!\*)\*(?!\*)/g, "<em>$1</em>")
+    .replace(/(^|[^*])\*([^*\n\r]+?)\*([^*]|$)/g, "$1<em>$2</em>$3")
+    .replace(/(^|[^_])_([^_\n\r]+?)_([^_]|$)/g, "$1<em>$2</em>$3")
     // প্যারাগ্রাফের ভেতরে থাকা > বা &gt; কে blockquote এ রূপান্তর
     .replace(/<p>\s*(?:&gt;|>)\s*([\s\S]*?)<\/p>/gi, "<blockquote><p>$1</p></blockquote>");
 
