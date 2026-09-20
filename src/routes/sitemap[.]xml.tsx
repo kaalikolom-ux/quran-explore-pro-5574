@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 
-const BASE_URL = "https://quran-explore-pro.lovable.app";
+const BASE_URL = "https://wooniche.com";
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

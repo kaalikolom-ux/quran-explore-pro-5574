@@ -1,40 +1,83 @@
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { defineConfig } from "vite";
+import path from "node:path";
+import viteReact from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import tsConfigPaths from "vite-tsconfig-paths";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import { nitro } from "nitro/vite";
 
-export default defineConfig({
-  tanstackStart: {
-    server: { entry: "server" },
+export default defineConfig(({ command }) => ({
+  plugins: [
+    tsConfigPaths({ projects: ["./tsconfig.json"] }),
+    tailwindcss(),
+    tanstackStart({
+      server: { entry: "server" },
+      importProtection: {
+        behavior: "error",
+        client: {
+          files: ["**/server/**"],
+          specifiers: ["server-only"],
+        },
+      },
+    }),
+    ...(command === "build"
+      ? [
+          nitro({
+            defaultPreset: "cloudflare-module",
+          }),
+        ]
+      : []),
+    viteReact(),
+  ],
+  resolve: {
+    alias: {
+      "@": path.resolve("./src"),
+    },
+    dedupe: [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "react/jsx-dev-runtime",
+      "@tanstack/react-query",
+      "@tanstack/query-core",
+    ],
   },
-  vite: {
-    build: {
-      sourcemap: false,
-      rollupOptions: {
-        output: {
-          manualChunks(id) {
-            if (id.includes("node_modules")) {
-              if (id.includes("@tiptap") || id.includes("prosemirror") || id.includes("markdown-it")) {
-                return "vendor-editor";
-              }
-              if (id.includes("jszip")) {
-                return "vendor-zip";
-              }
-              if (id.includes("lucide-react")) {
-                return "vendor-icons";
-              }
-              if (id.includes("@supabase")) {
-                return "vendor-supabase";
-              }
-              return "vendor";
+  optimizeDeps: {
+    include: [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "react/jsx-dev-runtime",
+    ],
+  },
+  build: {
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("node_modules")) {
+            if (id.includes("@tiptap") || id.includes("prosemirror") || id.includes("markdown-it")) {
+              return "vendor-editor";
             }
-            if (id.includes("staticArticlesData")) {
-              return "data-static-articles";
+            if (id.includes("jszip")) {
+              return "vendor-zip";
             }
-            if (id.includes("surahConsistencyData")) {
-              return "data-surah-consistency";
+            if (id.includes("lucide-react")) {
+              return "vendor-icons";
             }
-          },
+            if (id.includes("@supabase")) {
+              return "vendor-supabase";
+            }
+            return "vendor";
+          }
+          if (id.includes("staticArticlesData")) {
+            return "data-static-articles";
+          }
+          if (id.includes("surahConsistencyData")) {
+            return "data-surah-consistency";
+          }
         },
       },
     },
-    plugins: [],
   },
-});
+}));
