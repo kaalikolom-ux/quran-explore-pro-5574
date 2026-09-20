@@ -436,19 +436,6 @@ export const getAyahMetadataDisplay = (
 export const sanitizeSurahData = (data: SurahData, sId: number): SurahData => {
   if (!data?.ayahs) return data;
   data.ayahs.forEach((a) => {
-    // 1. Thoroughly purge all legacy modern translations and core meanings unless explicitly saved after the wipe
-    const isRecentlySaved = typeof (a as any).saved_at === "number" && (a as any).saved_at > WIPE_MODERN_TIMESTAMP;
-    if (!isRecentlySaved) {
-      a.modern_translation_bn = "";
-      a.modern_translation_en = "";
-      if (a.metadata) {
-        a.metadata.modern_translation_bn = "";
-        a.metadata.modern_translation_en = "";
-        a.metadata.core_meaning_bn = "";
-        a.metadata.core_meaning_en = "";
-      }
-    }
-
     // If Bengali metadata is polluted with English placeholder, heal it
     if (a.meta_bn && !hasBengaliScript(a.meta_bn)) {
       const mapped = METADATA_TRANSLATION_MAP[a.meta_bn.toLowerCase().trim()];
@@ -500,26 +487,13 @@ const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
               a.meta_en = parsed.meta_en.trim();
             }
           }
-          // Only apply modern translations if explicitly saved AFTER the wipe date
-          const isSavedAfterWipe = typeof parsed.saved_at === "number" && parsed.saved_at > WIPE_MODERN_TIMESTAMP;
-          if (isSavedAfterWipe) {
-            if (parsed.modern_translation_bn && typeof parsed.modern_translation_bn === "string" && parsed.modern_translation_bn.trim().length > 0) {
-              a.modern_translation_bn = parsed.modern_translation_bn.trim();
-              (a as any).saved_at = parsed.saved_at;
-            }
-            if (parsed.modern_translation_en && typeof parsed.modern_translation_en === "string" && parsed.modern_translation_en.trim().length > 0) {
-              a.modern_translation_en = parsed.modern_translation_en.trim();
-              (a as any).saved_at = parsed.saved_at;
-            }
-          } else {
-            // Strip old stale pre-wipe modern translations so they don't persist
-            if (parsed.modern_translation_bn || parsed.modern_translation_en) {
-              delete parsed.modern_translation_bn;
-              delete parsed.modern_translation_en;
-              try {
-                localStorage.setItem(`quran_ayah_meta_${sId}_${a.ayah}`, JSON.stringify(parsed));
-              } catch {}
-            }
+          if (parsed.modern_translation_bn && typeof parsed.modern_translation_bn === "string" && parsed.modern_translation_bn.trim().length > 0) {
+            a.modern_translation_bn = parsed.modern_translation_bn.trim();
+            (a as any).saved_at = parsed.saved_at || Date.now();
+          }
+          if (parsed.modern_translation_en && typeof parsed.modern_translation_en === "string" && parsed.modern_translation_en.trim().length > 0) {
+            a.modern_translation_en = parsed.modern_translation_en.trim();
+            (a as any).saved_at = parsed.saved_at || Date.now();
           }
           if (parsed.lexicon_modern_notes && typeof parsed.lexicon_modern_notes === "string" && parsed.lexicon_modern_notes.trim().length > 0) {
             a.lexicon_modern_notes = parsed.lexicon_modern_notes.trim();
@@ -548,9 +522,9 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
       (supabase as any).from("ayah_metadata").select("ayah, meta_bn, meta_en").eq("surah", sId),
       (supabase as any)
         .from("quran_verses")
-        .select("ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en")
+        .select("ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en, updated_at")
         .eq("surah", sId),
-      (supabase as any).from("verse_translations").select("ayah, lang, text, note").eq("surah", sId),
+      (supabase as any).from("verse_translations").select("ayah, lang, text, note, updated_at").eq("surah", sId),
       (supabase as any).from("quran_english_translations").select("*").eq("surah", sId),
     ]);
 
@@ -603,16 +577,14 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
             (a as any).translation_en = cloudVerse.conventional_en.trim();
             (a as any).en_text = cloudVerse.conventional_en.trim();
           }
-          const cloudUpdatedAt = cloudVerse.updated_at ? new Date(cloudVerse.updated_at).getTime() : 0;
-          if (cloudUpdatedAt > WIPE_MODERN_TIMESTAMP) {
-            if (cloudVerse.modern_translation_bn && typeof cloudVerse.modern_translation_bn === "string" && cloudVerse.modern_translation_bn.trim().length > 0) {
-              a.modern_translation_bn = cloudVerse.modern_translation_bn.trim();
-              (a as any).saved_at = cloudUpdatedAt;
-            }
-            if (cloudVerse.modern_translation_en && typeof cloudVerse.modern_translation_en === "string" && cloudVerse.modern_translation_en.trim().length > 0) {
-              a.modern_translation_en = cloudVerse.modern_translation_en.trim();
-              (a as any).saved_at = cloudUpdatedAt;
-            }
+          const cloudUpdatedAt = cloudVerse.updated_at ? new Date(cloudVerse.updated_at).getTime() : Date.now();
+          if (cloudVerse.modern_translation_bn && typeof cloudVerse.modern_translation_bn === "string" && cloudVerse.modern_translation_bn.trim().length > 0 && cloudVerse.modern_translation_bn.trim() !== "—") {
+            a.modern_translation_bn = cloudVerse.modern_translation_bn.trim();
+            (a as any).saved_at = cloudUpdatedAt;
+          }
+          if (cloudVerse.modern_translation_en && typeof cloudVerse.modern_translation_en === "string" && cloudVerse.modern_translation_en.trim().length > 0 && cloudVerse.modern_translation_en.trim() !== "—") {
+            a.modern_translation_en = cloudVerse.modern_translation_en.trim();
+            (a as any).saved_at = cloudUpdatedAt;
           }
           if (cloudVerse.lexicon_modern_notes && typeof cloudVerse.lexicon_modern_notes === "string" && cloudVerse.lexicon_modern_notes.trim().length > 0) {
             a.lexicon_modern_notes = cloudVerse.lexicon_modern_notes.trim();
@@ -639,7 +611,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
         const a = data.ayahs.find((item) => item.ayah === row.ayah);
         if (a && row.text && typeof row.text === "string" && row.text.trim().length > 0) {
           const tTrim = row.text.trim();
-          const rowUpdatedAt = row.updated_at ? new Date(row.updated_at).getTime() : 0;
+          const rowUpdatedAt = row.updated_at ? new Date(row.updated_at).getTime() : Date.now();
           if (row.lang === "bn_std" || row.lang === "conventional_bn") {
             a.conventional_bn = tTrim;
             (a as any).translation_bn = tTrim;
@@ -649,12 +621,12 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
             (a as any).translation_en = tTrim;
             (a as any).en_text = tTrim;
           } else if (row.lang === "bn" || row.lang === "modern_bn" || row.lang === "modern_translation_bn") {
-            if (rowUpdatedAt > WIPE_MODERN_TIMESTAMP) {
+            if (tTrim.length > 0 && tTrim !== "—") {
               a.modern_translation_bn = tTrim;
               (a as any).saved_at = rowUpdatedAt;
             }
           } else if (row.lang === "en" || row.lang === "modern_en" || row.lang === "modern_translation_en") {
-            if (rowUpdatedAt > WIPE_MODERN_TIMESTAMP) {
+            if (tTrim.length > 0 && tTrim !== "—") {
               a.modern_translation_en = tTrim;
               (a as any).saved_at = rowUpdatedAt;
             }
@@ -724,7 +696,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
   return data;
 };
 
-const APP_DATA_VERSION = "20260918_v10_purge_all_modern";
+const APP_DATA_VERSION = "20260920_v11_fix_visitor_visibility";
 
 const isCapacitorPlatform = (): boolean => {
   if (typeof window === "undefined") return false;
@@ -1132,6 +1104,12 @@ const AyahCard = React.memo(function AyahCard({
       typeof ayah.modern_translation_en === "string" &&
       ayah.modern_translation_en.trim().length > 0 &&
       ayah.modern_translation_en.trim() !== "—"
+  );
+  const hasLexiconNotesData = Boolean(
+    ayah.lexicon_modern_notes &&
+      (typeof ayah.lexicon_modern_notes === "string"
+        ? ayah.lexicon_modern_notes.trim().length > 0 && ayah.lexicon_modern_notes.trim() !== "—"
+        : true)
   );
 
   return (
@@ -1788,11 +1766,21 @@ const AyahCard = React.memo(function AyahCard({
               );
             })}
         </div>
+      </div>
 
+      {/* [৪.১] লেক্সিকন নোট ও গভীর গবেষণা (Lexicon Notes) */}
+      <div
+        style={{
+          display:
+            isEditing || (showLexiconScientific && (hasLexiconNotesData || isAdmin))
+              ? "block"
+              : "none",
+        }}
+      >
         {isEditing ? (
-          <div className="mt-2 pt-2 border-t border-border/40 pl-5.5">
+          <div className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-2.5">
             <label className="text-[11px] font-medium text-muted-foreground block mb-1">
-              আধুনিক অভিধান / Lexicon নোট:
+              {lang === "bn" ? "আধুনিক অভিধান / Lexicon নোট:" : "Lexicon / Linguistic Notes:"}
             </label>
             <Textarea
               value={editForm.lexicon_modern_notes}
@@ -1804,7 +1792,7 @@ const AyahCard = React.memo(function AyahCard({
             />
           </div>
         ) : (
-          showLexiconScientific && ayah.lexicon_modern_notes && (
+          hasLexiconNotesData && (
             <LexiconNotesCard notes={ayah.lexicon_modern_notes} lang={lang} />
           )
         )}
@@ -3778,59 +3766,64 @@ function SurahDetailPage() {
       )}
 
       {/* ⚖️ ৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য) সেকশন */}
-      <div
-        style={{ display: showLogicalConsistency ? "block" : "none" }}
-        className="rounded-2xl border border-border/60 bg-muted/20 p-4 sm:p-5 space-y-2.5 transition-colors hover:border-border/80"
-      >
-        <div className="flex items-center justify-between gap-2 border-b border-border/30 pb-2.5">
-          <div className="flex items-center gap-2 min-w-0">
-            <Scale className="size-4 text-primary shrink-0" />
-            <div className="min-w-0 flex flex-wrap items-baseline gap-x-2">
-              <span className="text-xs sm:text-sm font-semibold text-foreground">
-                {lang === "bn"
-                  ? (surahConsistency?.title_bn || "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)")
-                  : (surahConsistency?.title_en || "Verse 4:82 Logical Consistency Framework")}
-              </span>
-              <span className="text-[11px] text-muted-foreground hidden sm:inline">
-                {lang === "bn"
-                  ? "— কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচার ও বৈজ্ঞানিক সামঞ্জস্য বিশ্লেষণ"
-                  : "— Internal non-contradiction & universal systemic harmony analysis"}
-              </span>
+      {(() => {
+        const hasConsistencyData = Boolean(surahConsistency?.content_bn?.trim() || surahConsistency?.content_en?.trim());
+        return (
+          <div
+            style={{ display: (showLogicalConsistency && (hasConsistencyData || isAdmin)) ? "block" : "none" }}
+            className="rounded-2xl border border-border/60 bg-muted/20 p-4 sm:p-5 space-y-2.5 transition-colors hover:border-border/80"
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-border/30 pb-2.5">
+              <div className="flex items-center gap-2 min-w-0">
+                <Scale className="size-4 text-primary shrink-0" />
+                <div className="min-w-0 flex flex-wrap items-baseline gap-x-2">
+                  <span className="text-xs sm:text-sm font-semibold text-foreground">
+                    {lang === "bn"
+                      ? (surahConsistency?.title_bn || "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)")
+                      : (surahConsistency?.title_en || "Verse 4:82 Logical Consistency Framework")}
+                  </span>
+                  <span className="text-[11px] text-muted-foreground hidden sm:inline">
+                    {lang === "bn"
+                      ? "— কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচার ও বৈজ্ঞানিক সামঞ্জস্য বিশ্লেষণ"
+                      : "— Internal non-contradiction & universal systemic harmony analysis"}
+                  </span>
+                </div>
+              </div>
+
+              {isAdmin && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => {
+                    setEditConsistencyTitleBn(surahConsistency?.title_bn || "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)");
+                    setEditConsistencyBn(surahConsistency?.content_bn || "");
+                    setEditConsistencyEn(surahConsistency?.content_en || "");
+                    setConsistencyEditDialogOpen(true);
+                  }}
+                  className="h-6 px-2 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-md cursor-pointer shrink-0"
+                >
+                  <Edit3 className="size-3 mr-1" />
+                  <span>{lang === "bn" ? "কনসিস্টেন্সি এডিট" : "Edit Consistency"}</span>
+                </Button>
+              )}
             </div>
-          </div>
 
-          {isAdmin && (
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => {
-                setEditConsistencyTitleBn(surahConsistency?.title_bn || "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)");
-                setEditConsistencyBn(surahConsistency?.content_bn || "");
-                setEditConsistencyEn(surahConsistency?.content_en || "");
-                setConsistencyEditDialogOpen(true);
-              }}
-              className="h-6 px-2 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-md cursor-pointer shrink-0"
-            >
-              <Edit3 className="size-3 mr-1" />
-              <span>{lang === "bn" ? "কনসিস্টেন্সি এডিট" : "Edit Consistency"}</span>
-            </Button>
-          )}
-        </div>
-
-        {surahConsistency?.content_bn ? (
-          <div className="pt-1">
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-normal whitespace-pre-line">
-              {lang === "bn" ? surahConsistency.content_bn : (surahConsistency.content_en || surahConsistency.content_bn)}
-            </p>
+            {hasConsistencyData ? (
+              <div className="pt-1">
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-normal whitespace-pre-line">
+                  {lang === "bn" ? (surahConsistency?.content_bn || surahConsistency?.content_en) : (surahConsistency?.content_en || surahConsistency?.content_bn)}
+                </p>
+              </div>
+            ) : isAdmin ? (
+              <div className="p-3 text-center text-xs text-muted-foreground/70">
+                {lang === "bn"
+                  ? "এই সুরার ৪:৮২ লজিক্যাল কনসিস্টেন্সি গবেষণা কাজ চলমান রয়েছে..."
+                  : "Verse 4:82 Logical Consistency research is currently under development for this Surah..."}
+              </div>
+            ) : null}
           </div>
-        ) : (
-          <div className="p-3 text-center text-xs text-muted-foreground/70">
-            {lang === "bn"
-              ? "এই সুরার ৪:৮২ লজিক্যাল কনসিস্টেন্সি গবেষণা কাজ চলমান রয়েছে..."
-              : "Verse 4:82 Logical Consistency research is currently under development for this Surah..."}
-          </div>
-        )}
-      </div>
+        );
+      })()}
 
       {/* সুরার নিচে পূর্ববর্তী ও পরবর্তী সূরা নেভিগেশন কার্ড (Footer Surah Navigation) */}
       <nav

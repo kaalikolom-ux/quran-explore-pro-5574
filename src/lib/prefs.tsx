@@ -106,20 +106,20 @@ export const DEFAULT_PUBLIC_PERMISSIONS: PublicDisplayPermissions = {
   showConventionalBn: true,
   showConventionalEn: false,
   // 7 Renowned English Translations
-  showSahih: false,
-  showPickthall: false,
-  showYusufAli: false,
-  showShakir: false,
-  showSarwar: false,
-  showMohsinKhan: false,
-  showArberry: false,
+  showSahih: true,
+  showPickthall: true,
+  showYusufAli: true,
+  showShakir: true,
+  showSarwar: true,
+  showMohsinKhan: true,
+  showArberry: true,
   showModernBn: true,
   showModernEn: true,
   showLexicon: true,
-  showLexiconScientific: false,
-  showMetaData: false,
-  showSurahScientificMeaning: false,
-  showLogicalConsistency: false,
+  showLexiconScientific: true,
+  showMetaData: true,
+  showSurahScientificMeaning: true,
+  showLogicalConsistency: true,
   showAudioPlayback: true,
 };
 
@@ -201,7 +201,7 @@ export function getStoredPrefs(): Prefs {
     if (parsed.showAudioPlayback === undefined) parsed.showAudioPlayback = true;
 
     // Auto-migrate: Ensure all translation layers and metadata are active by default
-    if (!parsed._layersMigratedV3) {
+    if (!parsed._layersMigratedV4) {
       if (parsed.showSahih === undefined) parsed.showSahih = true;
       if (parsed.showPickthall === undefined) parsed.showPickthall = true;
       if (parsed.showYusufAli === undefined) parsed.showYusufAli = true;
@@ -209,7 +209,15 @@ export function getStoredPrefs(): Prefs {
       if (parsed.showSarwar === undefined) parsed.showSarwar = true;
       if (parsed.showMohsinKhan === undefined) parsed.showMohsinKhan = true;
       if (parsed.showArberry === undefined) parsed.showArberry = true;
-      parsed._layersMigratedV3 = true;
+      if (parsed.showModernBn === undefined) parsed.showModernBn = true;
+      if (parsed.showModernEn === undefined) parsed.showModernEn = true;
+      if (parsed.showLexicon === undefined) parsed.showLexicon = true;
+      if (parsed.showLexiconScientific === undefined || parsed.showLexiconScientific === false) parsed.showLexiconScientific = true;
+      if (parsed.showMetaData === undefined || parsed.showMetaData === false) parsed.showMetaData = true;
+      if (parsed.showSurahScientificMeaning === undefined || parsed.showSurahScientificMeaning === false) parsed.showSurahScientificMeaning = true;
+      if (parsed.showLogicalConsistency === undefined || parsed.showLogicalConsistency === false) parsed.showLogicalConsistency = true;
+      if (parsed.showAudioPlayback === undefined) parsed.showAudioPlayback = true;
+      parsed._layersMigratedV4 = true;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
       } catch {}
