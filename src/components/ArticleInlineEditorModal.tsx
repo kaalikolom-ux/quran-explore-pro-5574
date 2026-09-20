@@ -26,7 +26,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/lib/auth";
 import { useCategories } from "@/lib/menu";
 import { formatArticleContent } from "@/lib/contentFormatter";
-import { bnToEnSlug } from "@/lib/slugHelper";
+import { bnToEnSlug, generateEnglishSlug, cleanEnglishSlug } from "@/lib/slugHelper";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { RichTextEditor } from "@/components/RichTextEditor";
 import { isUuid } from "@/lib/utils";
@@ -231,15 +231,20 @@ export function ArticleInlineEditorModal({
     }
   };
 
-  // Auto-slug generator
-  const handleGenerateSlug = () => {
-    if (!form.title_bn.trim()) {
-      toast.error("প্রথমে বাংলা শিরোনাম লিখুন");
+  // Auto-slug generator (স্বয়ংক্রিয় সংক্ষিপ্ত ইংরেজি পার্মালিঙ্ক)
+  const handleGenerateSlug = async () => {
+    if (!form.title_bn.trim() && !form.title_en?.trim()) {
+      toast.error("প্রথমে বাংলা অথবা ইংরেজি শিরোনাম লিখুন");
       return;
     }
-    const generated = bnToEnSlug(form.title_bn, article?.id ? String(article.id).slice(0, 6) : "");
+    toast.loading("সংক্ষিপ্ত ইংরেজি স্লাগ তৈরি হচ্ছে...", { id: "inline-slug-gen" });
+    const generated = await generateEnglishSlug(
+      form.title_bn,
+      form.title_en,
+      article?.id ? String(article.id).slice(0, 6) : ""
+    );
     setForm((prev) => ({ ...prev, slug: generated }));
-    toast.success("বাংলা শিরোনাম অনুযায়ী স্লাগ তৈরি হয়েছে!");
+    toast.success(`ইংরেজি পার্মালিঙ্ক তৈরি হয়েছে: ${generated}`, { id: "inline-slug-gen" });
   };
 
   // Save Mutation

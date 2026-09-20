@@ -76,7 +76,7 @@ import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Markdown } from "tiptap-markdown";
 
-import { bnToEnSlug } from "@/lib/slugHelper";
+import { bnToEnSlug, generateEnglishSlug } from "@/lib/slugHelper";
 import { formatArticleContent } from "@/lib/contentFormatter";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin, useSession } from "@/lib/auth";
@@ -2060,8 +2060,8 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
       } else if (bulkAction === "auto-slug") {
         const targetArticles = (list.data || []).filter((a) => selectedIds.includes(a.id));
         for (const art of targetArticles) {
-          if (!art.title_bn) continue;
-          const properSlug = bnToEnSlug(art.title_bn, String(art.id).slice(0, 6));
+          if (!art.title_bn && !art.title_en) continue;
+          const properSlug = (await generateEnglishSlug(art.title_bn, art.title_en, String(art.id).slice(0, 6))) || bnToEnSlug(art.title_bn, String(art.id).slice(0, 6));
           const { error } = await supabase
             .from("articles")
             .update({ slug: properSlug })
@@ -2089,7 +2089,7 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
     }
     if (
       !confirm(
-        "আপনি কি সমস্ত পোস্টের পার্মালিঙ্ক (Slug) বাংলা শিরোনাম অনুযায়ী স্বয়ংক্রিয়ভাবে ইংরেজি ফোনেটিকে (যেমন: 'duibar-mrityu-ebong-duibar-jibon') রূপান্তর করতে চান?"
+        "আপনি কি সমস্ত পোস্টের পার্মালিঙ্ক (Slug) স্বয়ংক্রিয়ভাবে সংক্ষিপ্ত ইংরেজি শব্দে (যেমন: 'twice-death-and-twice-life') রূপান্তর করতে চান?"
       )
     ) {
       return;
@@ -2099,8 +2099,8 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
     let updated = 0;
     try {
       for (const art of list.data) {
-        if (!art.title_bn) continue;
-        const properSlug = bnToEnSlug(art.title_bn, String(art.id).slice(0, 6));
+        if (!art.title_bn && !art.title_en) continue;
+        const properSlug = (await generateEnglishSlug(art.title_bn, art.title_en, String(art.id).slice(0, 6))) || bnToEnSlug(art.title_bn, String(art.id).slice(0, 6));
         if (art.slug !== properSlug) {
           const { error } = await supabase
             .from("articles")
@@ -2329,13 +2329,14 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
             <Label htmlFor="article-slug" className="text-xs font-semibold">স্লাগ (URL Permalink Slug)</Label>
             <button
               type="button"
-              onClick={() => {
-                if (form.title_bn) {
-                  const autoSlug = bnToEnSlug(form.title_bn);
+              onClick={async () => {
+                if (form.title_bn || form.title_en) {
+                  toast.loading("সংক্ষিপ্ত ইংরেজি স্লাগ তৈরি হচ্ছে...", { id: "admin-slug-gen" });
+                  const autoSlug = await generateEnglishSlug(form.title_bn, form.title_en);
                   setForm((prev) => ({ ...prev, slug: autoSlug }));
-                  toast.success(`স্লাগ তৈরি হয়েছে: ${autoSlug}`);
+                  toast.success(`ইংরেজি স্লাগ তৈরি হয়েছে: ${autoSlug}`, { id: "admin-slug-gen" });
                 } else {
-                  toast.error("অনুগ্রহ করে আগে বাংলা শিরোনাম লিখুন");
+                  toast.error("অনুগ্রহ করে আগে বাংলা অথবা ইংরেজি শিরোনাম লিখুন");
                 }
               }}
               className="text-[11px] font-medium text-primary hover:underline flex items-center gap-1 cursor-pointer"
@@ -2347,7 +2348,7 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
             id="article-slug"
             value={form.slug}
             onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") })}
-            placeholder="যেমন: duibar-mrityu-ebong-duibar-jibon"
+            placeholder="যেমন: twice-death-and-twice-life"
             className="h-9 text-xs font-mono"
           />
         </div>

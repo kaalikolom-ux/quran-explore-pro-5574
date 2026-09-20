@@ -1,182 +1,153 @@
 /**
- * বাংলা শিরোনাম থেকে অর্থপূর্ণ ও পরিষ্কার ইংরেজি ফোনেটিক স্লাগ (Slug / Permalink) তৈরির ইঞ্জিন
- * যেমন: "দুইবার মৃত্যু এবং দুইবার জীবন" -> "duibar-mrityu-ebong-duibar-jibon"
+ * বাংলা শিরোনাম থেকে অর্থপূর্ণ ও সংক্ষিপ্ত ইংরেজি পার্মালিঙ্ক (Concise English Slug) তৈরির ইঞ্জিন
+ * ফোনেটিক বাংলিশ (যেমন: 'duibar-mrityu-ebong-duibar-jibon') পরিহার করে সরাসরি প্রকৃত ইংরেজি শব্দ 
+ * (যেমন: 'twice-death-and-twice-life') দিয়ে অটোমেটিক সংক্ষিপ্ত পার্মালিঙ্ক তৈরি করে।
  */
 
-const CONJUNCTS: [RegExp, string][] = [
-  [/মৃত্যু/g, "mrityu"],
-  [/স্মৃতি/g, "smriti"],
-  [/কুরআন/g, "quran"],
-  [/কোরআন/g, "quran"],
-  [/আল্লাহ/g, "allah"],
-  [/রসুল|রাসুল/g, "rasul"],
-  [/নবী/g, "nobi"],
-  [/হাদিস/g, "hadith"],
-  [/বিজ্ঞান/g, "biggan"],
-  [/জীবন/g, "jibon"],
-  [/মানুষ/g, "manush"],
-  [/পৃথিবী/g, "prithibi"],
-  [/আকাশ/g, "akash"],
-  [/চন্দ্র/g, "chondro"],
-  [/সূর্য|সুর্য/g, "surjo"],
-  [/নক্ষত্র/g, "nokkhotro"],
-  [/সৃষ্টি/g, "srishti"],
-  [/ইতিহাস/g, "itihas"],
-  [/গল্প/g, "golpo"],
-  [/কবিতা/g, "kobita"],
-  [/উপন্যাস/g, "uponnash"],
-  [/প্রবন্ধ/g, "probondho"],
-  [/স্মৃতিকথা/g, "smritikotha"],
-  [/স্ট্যাটাস/g, "status"],
-  [/খসড়া|খসড়া/g, "khosra"],
-  [/এবং/g, "ebong"],
-  [/অথবা/g, "othoba"],
-  [/কিন্তু/g, "kintu"],
-  [/কারণ/g, "karon"],
-  [/ক্ষ/g, "kkh"],
-  [/জ্ঞ/g, "gg"],
-  [/ঞ্চ/g, "nch"],
-  [/ঞ্ছ/g, "nchh"],
-  [/ঞ্জ/g, "nj"],
-  [/ষ্ট/g, "sht"],
-  [/ষ্ঠ/g, "shth"],
-  [/স্ত/g, "st"],
-  [/স্থ/g, "sth"],
-  [/ষ্ণ/g, "shn"],
-  [/হ্ম/g, "hm"],
-  [/ম্প/g, "mp"],
-  [/ম্ব/g, "mb"],
-  [/ম্ভ/g, "mbh"],
-  [/ন্দ/g, "nd"],
-  [/ন্ধ/g, "ndh"],
-  [/ন্ত/g, "nt"],
-  [/ন্থ/g, "nth"],
-  [/স্প/g, "sp"],
-  [/স্ফ/g, "sph"],
-  [/স্ট/g, "st"],
-  [/ঙ্ক/g, "nk"],
-  [/ঙ্গ/g, "ng"],
-  [/ল্ক/g, "lk"],
-  [/ল্গ/g, "lg"],
-  [/ল্ট/g, "lt"],
-  [/ল্ড/g, "ld"],
-  [/ল্প/g, "lp"],
-  [/ল্ফ/g, "lph"],
-  [/ল্ব/g, "lb"],
-  [/ল্ম/g, "lm"],
-  [/ল্ল/g, "ll"],
-  [/ব্ধ/g, "bdh"],
-  [/ব্দ/g, "bd"],
-  [/ব্জ/g, "bj"],
-  [/ব্ব/g, "bb"],
-  [/প্ত/g, "pt"],
-  [/প্স/g, "ps"],
-  [/প্ন/g, "pn"],
-  [/প্প/g, "pp"],
-  [/দ্ব/g, "dw"],
-  [/দ্ম/g, "ddm"],
-  [/দ্দ/g, "dd"],
-  [/দ্ধ/g, "ddh"],
-  [/ত্ম/g, "ttm"],
-  [/ত্ত/g, "tt"],
-  [/ত্থ/g, "tth"],
-  [/চ্ছ/g, "cch"],
-  [/চ্চ/g, "cc"],
-  [/জ্জ/g, "jj"],
-  [/শ্র/g, "shr"],
-  [/শ্ব/g, "shw"],
-  [/শ্ম/g, "shm"],
-  [/শ্ন/g, "shn"],
-  [/শ্ল/g, "shl"],
-  [/স্ক্র/g, "skr"],
-  [/স্ক/g, "sk"],
-  [/স্খ/g, "skh"],
-  [/স্ন/g, "sn"],
-  [/স্ব/g, "sw"],
-  [/স্ম/g, "sm"],
-  [/স্ল/g, "sl"],
-  [/ত্র/g, "tr"],
-  [/প্র/g, "pr"],
-  [/গ্র/g, "gr"],
-  [/ব্র/g, "br"],
-  [/দ্র/g, "dr"],
-  [/ধ্র/g, "dhr"],
-  [/ক্র/g, "kr"],
-  [/ভ্র/g, "bhr"],
-  [/মর/g, "mr"],
-  [/হ্র/g, "hr"],
-  [/র‌্য/g, "ry"],
-];
+// ইংরেজি স্টপ-ওয়ার্ডস যা স্লাগকে অপ্রয়োজনীয় লম্বা করে
+const STOP_WORDS = new Set([
+  "a", "an", "the", "is", "are", "was", "were", "am", "be", "been", "being",
+  "do", "does", "did", "have", "has", "had", "we", "our", "you", "your",
+  "they", "them", "it", "its", "ever", "in", "of", "at", "to", "for", "with",
+  "on", "by", "from", "about", "as", "into", "like", "through", "after", "over",
+  "between", "out", "that", "this", "these", "those"
+]);
 
-const VOWEL_SIGNS: [RegExp, string][] = [
-  [/া/g, "a"],
-  [/ি/g, "i"],
-  [/ী/g, "i"],
-  [/ু/g, "u"],
-  [/ূ/g, "u"],
-  [/ৃ/g, "ri"],
-  [/ে/g, "e"],
-  [/ৈ/g, "oi"],
-  [/ো/g, "o"],
-  [/ৌ/g, "ou"],
-  [/্/g, ""],
-  [/ৎ/g, "t"],
-  [/ং/g, "ng"],
-  [/ঃ/g, "h"],
-  [/ঁ/g, ""],
-];
+// সমৃদ্ধ অফলাইন বাংলা-ইংরেজি শব্দকোষ (কুরআনিক, ইসলামিক, জীবন ও বিজ্ঞান বিষয়ক)
+const BENGALI_WORD_MAP: [RegExp, string][] = [
+  // সংখ্যা ও ক্রম
+  [/১ম|প্রথম/gi, "first"],
+  [/২য়|দ্বিতীয়|দ্বিতীয়/gi, "second"],
+  [/৩য়|তৃতীয়/gi, "third"],
+  [/১টি|একটি/gi, "1"],
+  [/২টি|দুইটি/gi, "2"],
+  [/৩টি|তিনটি/gi, "3"],
+  [/৪টি|চারটি/gi, "4"],
+  [/৫টি|পাঁচটি/gi, "5"],
+  [/৬টি|ছয়টি|ছয়টি/gi, "6"],
+  [/৭টি|সাতটি/gi, "7"],
+  [/৮টি|আটটি/gi, "8"],
+  [/৯টি|নয়টি|নয়টি/gi, "9"],
+  [/১০টি|দশটি/gi, "10"],
+  [/দুইবার/gi, "twice"],
+  [/একবার/gi, "once"],
+  [/তিনবার/gi, "three-times"],
 
-const VOWELS: [RegExp, string][] = [
-  [/অ/g, "o"],
-  [/আ/g, "a"],
-  [/ই/g, "i"],
-  [/ঈ/g, "i"],
-  [/উ/g, "u"],
-  [/ঊ/g, "u"],
-  [/ঋ/g, "ri"],
-  [/এ/g, "e"],
-  [/ঐ/g, "oi"],
-  [/ও/g, "o"],
-  [/ঔ/g, "ou"],
-];
+  // কুরআন ও ইসলামিক পরিভাষা
+  [/পবিত্র কুরআন|কুরআনুল কারীম|আল-কুরআন|কুরআন|কোরআন/gi, "quran"],
+  [/হাদিস|হাদীস/gi, "hadith"],
+  [/সুন্নাহ/gi, "sunnah"],
+  [/তাফসির|তাফসীর/gi, "tafsir"],
+  [/তাদাব্বুর/gi, "tadabbur"],
+  [/আল্লাহর|আল্লাহ/gi, "allah"],
+  [/রাসুলুল্লাহ|রসুলুল্লাহ|রাসুল|রসুল|নবীজি|নবী/gi, "prophet"],
+  [/সাহাবী|সাহাবীদের/gi, "companions"],
+  [/সালাত|নামাজ|নামায/gi, "prayer"],
+  [/রোজা|সিয়াম|সিয়াম/gi, "fasting"],
+  [/রমজানের|রমজান|রমযান/gi, "ramadan"],
+  [/যাকাত|জাকাত/gi, "zakat"],
+  [/সদকা|দান/gi, "charity"],
+  [/হজ|হজ্জ/gi, "hajj"],
+  [/উমরাহ|ওমরাহ/gi, "umrah"],
+  [/দোয়া|দোয়া|মোনাজাত/gi, "supplication"],
+  [/জিকির|যিকির/gi, "dhikr"],
+  [/তওবা|তাওবা|অনুশোচনা/gi, "repentance"],
+  [/ক্ষমা/gi, "forgiveness"],
+  [/ঈমান|ইমান/gi, "faith"],
+  [/তাকওয়া|তাকওয়া|খোদাভীতি/gi, "piety"],
+  [/ইহসান/gi, "excellence"],
+  [/শিরক/gi, "polytheism"],
+  [/কুফর/gi, "disbelief"],
+  [/মুনাফিক|মুনাফেকি/gi, "hypocrisy"],
+  [/জান্নাত|বেহেশত/gi, "paradise"],
+  [/জাহান্নাম|দোজখ/gi, "hell"],
+  [/আখিরাত|পরকাল/gi, "afterlife"],
+  [/কবর/gi, "grave"],
+  [/কেয়ামত|কিয়ামত|হাশর/gi, "judgment-day"],
+  [/হিসাব/gi, "accountability"],
+  [/মিজান/gi, "scale"],
+  [/পুলসিরাত/gi, "sirat"],
+  [/মৃত্যু|মউত/gi, "death"],
+  [/জীবন|হায়াত/gi, "life"],
+  [/রুহ|আত্মা/gi, "soul"],
+  [/আত্মশুদ্ধি/gi, "self-purification"],
+  [/আত্মজিজ্ঞাসা|আত্মউপলব্ধি/gi, "self-reflection"],
+  [/আত্মসমালোচনা/gi, "self-reckoning"],
 
-const CONSONANTS: [RegExp, string][] = [
-  [/ক/g, "k"],
-  [/খ/g, "kh"],
-  [/গ/g, "g"],
-  [/ঘ/g, "gh"],
-  [/ঙ/g, "ng"],
-  [/চ/g, "ch"],
-  [/ছ/g, "chh"],
-  [/জ/g, "j"],
-  [/ঝ/g, "jh"],
-  [/ঞ/g, "n"],
-  [/ট/g, "t"],
-  [/ঠ/g, "th"],
-  [/ড/g, "d"],
-  [/ঢ/g, "dh"],
-  [/ণ/g, "n"],
-  [/ত/g, "t"],
-  [/থ/g, "th"],
-  [/দ/g, "d"],
-  [/ধ/g, "dh"],
-  [/ন/g, "n"],
-  [/প/g, "p"],
-  [/ফ/g, "f"],
-  [/ব/g, "b"],
-  [/ভ/g, "bh"],
-  [/ম/g, "m"],
-  [/য/g, "j"],
-  [/র/g, "r"],
-  [/ল/g, "l"],
-  [/শ/g, "sh"],
-  [/ষ/g, "sh"],
-  [/স/g, "s"],
-  [/হ/g, "h"],
-  [/ড়/g, "r"],
-  [/ঢ়/g, "rh"],
-  [/য়/g, "y"],
-  [/ৎ/g, "t"],
+  // ধারণা ও সাধারণ বিষয়াবলী
+  [/বিজ্ঞান|বিজ্ঞানের/gi, "science"],
+  [/মহাবিশ্ব|মহাকাশ/gi, "universe"],
+  [/সৃষ্টিতত্ত্ব|সৃষ্টিরহস্য/gi, "cosmology"],
+  [/সৃষ্টি|স্রষ্টা/gi, "creation"],
+  [/পৃথিবী|ধরণী/gi, "earth"],
+  [/আকাশ|আসমান/gi, "heavens"],
+  [/চন্দ্র|চাঁদ/gi, "moon"],
+  [/সূর্য|সুর্য/gi, "sun"],
+  [/নক্ষত্র|তারা/gi, "stars"],
+  [/মানুষ|মানব|মানবজাতি/gi, "humanity"],
+  [/ইতিহাস|ঐতিহাসিক/gi, "history"],
+  [/দর্শন|দার্শনিক/gi, "philosophy"],
+  [/সমাজ|সামাজিক/gi, "society"],
+  [/পরিবার|পারিবারিক/gi, "family"],
+  [/নারী|মহিলা/gi, "women"],
+  [/অধিকার/gi, "rights"],
+  [/ইনসাফ|ন্যায়বিচার|বিচার/gi, "justice"],
+  [/জ্ঞান|ইলম/gi, "knowledge"],
+  [/শিক্ষা/gi, "education"],
+  [/শান্তি/gi, "peace"],
+  [/ভালোবাসা|প্রেম/gi, "love"],
+  [/দয়া|রহমত|অনুগ্রহ/gi, "mercy"],
+  [/বরকত|আশীর্বাদ/gi, "blessings"],
+  [/নিয়ামত|নেয়ামত/gi, "bounties"],
+  [/শোকর|কৃতজ্ঞতা/gi, "gratitude"],
+  [/ধৈর্য|সবর/gi, "patience"],
+  [/সত্য|হক/gi, "truth"],
+  [/মিথ্যা|বাতিল/gi, "falsehood"],
+  [/অহংকার|দম্ভ/gi, "arrogance"],
+  [/হিংসা|বিদ্বেষ/gi, "envy"],
+  [/লোভ|লালসা/gi, "greed"],
+  [/হৃদয়|অন্তর|কলব/gi, "heart"],
+  [/বিবেক/gi, "conscience"],
+  [/আলো|আলোকে/gi, "light"],
+  [/অন্ধকার/gi, "darkness"],
+  [/পথ|রাস্তা/gi, "path"],
+  [/সফলতা|কামিয়াবি/gi, "success"],
+  [/ব্যর্থতা/gi, "failure"],
+  [/মুক্তি|নাজাত/gi, "salvation"],
+  [/সুসংবাদ/gi, "glad-tidings"],
+  [/সতর্কতা|সতর্কবার্তা/gi, "warning"],
+  [/প্রবন্ধ|নিবন্ধ/gi, "article"],
+  [/গবেষণা/gi, "research"],
+  [/বিশ্লেষণ/gi, "analysis"],
+  [/ব্যাখ্যা/gi, "explanation"],
+  [/প্রশ্ন|জিজ্ঞাসা/gi, "question"],
+  [/উত্তর/gi, "answer"],
+  [/অজুহাত/gi, "excuse"],
+  [/সময়|সময়/gi, "time"],
+  [/আজ|আজকে/gi, "today"],
+  [/কাল|আগামীকাল/gi, "tomorrow"],
+  [/উপহার/gi, "gift"],
+  [/আদর্শ/gi, "ideal"],
+  [/চরিত্র/gi, "character"],
+  [/নীতিমালা|নৈতিকতা/gi, "ethics"],
+  [/নিয়ম|আইন/gi, "law"],
+  [/আধুনিক|বর্তমান/gi, "modern"],
+  [/প্রাচীন|পূর্ববর্তী/gi, "ancient"],
+  [/সহজ|সরল/gi, "easy"],
+  [/কঠিন|জটিল/gi, "complex"],
+  [/মূল|ভিত্তি/gi, "foundation"],
+  [/তাৎপর্য|গুরুত্ব/gi, "significance"],
+  [/শিক্ষা|সবক/gi, "lesson"],
+  [/স্মৃতি|স্মৃতিকথা/gi, "memoir"],
+  [/গল্প|কাহিনী/gi, "story"],
+  [/কবিতা/gi, "poem"],
+  [/উপন্যাস/gi, "novel"],
+  [/খসড়া|খসড়া/gi, "draft"],
+  [/এবং/gi, "and"],
+  [/ও/gi, "and"],
+  [/অথবা/gi, "or"],
+  [/কিন্তু/gi, "but"],
+  [/কারণ/gi, "because"],
 ];
 
 const NUMBERS: [RegExp, string][] = [
@@ -192,51 +163,194 @@ const NUMBERS: [RegExp, string][] = [
   [/৯/g, "9"],
 ];
 
-export function bnToEnSlug(rawText: string, fallback = ""): string {
-  if (!rawText || typeof rawText !== "string") {
-    return fallback ? `post-${fallback}` : `post-${Date.now().toString().slice(-4)}`;
+/**
+ * ইংরেজি টেক্সট থেকে অপ্রয়োজনীয় শব্দ বাদ দিয়ে ৩-৫ শব্দের চমৎকার সংক্ষিপ্ত পার্মালিঙ্ক তৈরি করে
+ */
+export function cleanEnglishSlug(englishText: string, maxWords = 5): string {
+  if (!englishText || typeof englishText !== "string") return "";
+
+  let workingText = englishText.trim();
+
+  // যদি টেক্সটে প্রশ্ন ও মূল বক্তব্য থাকে (যেমন: 'Do we ever stop? 7 self-questions in the Quran')
+  // তাহলে প্রশ্নের পরের মূল বক্তব্যটি অগ্রাধিকার দেওয়া হয়
+  if (workingText.includes("?")) {
+    const parts = workingText.split("?").map((p) => p.trim()).filter(Boolean);
+    if (parts.length > 1 && parts[1].length > 4) {
+      workingText = parts[1];
+    }
+  } else if (workingText.includes(":")) {
+    const parts = workingText.split(":").map((p) => p.trim()).filter(Boolean);
+    if (parts.length > 1 && parts[1].length > 4) {
+      workingText = parts[1];
+    }
+  } else if (workingText.includes("—")) {
+    const parts = workingText.split("—").map((p) => p.trim()).filter(Boolean);
+    if (parts.length > 1 && parts[0].length > 4) {
+      workingText = parts[0];
+    }
   }
 
-  let text = rawText.trim();
+  // শব্দ বিভাজন ও ফিল্টারিং
+  const rawWords = workingText
+    .toLowerCase()
+    .replace(/holy quran|al-quran/gi, "quran")
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter((w) => w.length > 0);
 
-  // ১. যুক্তাক্ষর প্রতিস্থাপন
-  for (const [pattern, rep] of CONJUNCTS) {
-    text = text.replace(pattern, rep);
+  if (rawWords.length === 0) return "";
+
+  // যদি শব্দ সংখ্যা বেশি হয়, স্টপ ওয়ার্ড বাদ দিয়ে সংক্ষিপ্ত মূল কি-ওয়ার্ড রাখা
+  let selectedWords = rawWords;
+  if (rawWords.length > 4) {
+    selectedWords = rawWords.filter((w) => !STOP_WORDS.has(w));
+    if (selectedWords.length < 2) {
+      selectedWords = rawWords;
+    }
   }
 
-  // ২. কার চিহ্ন প্রতিস্থাপন
-  for (const [pattern, rep] of VOWEL_SIGNS) {
-    text = text.replace(pattern, rep);
-  }
+  const slug = selectedWords
+    .slice(0, maxWords)
+    .join("-")
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 50);
 
-  // ৩. স্বরবর্ণ প্রতিস্থাপন
-  for (const [pattern, rep] of VOWELS) {
-    text = text.replace(pattern, rep);
-  }
+  return slug;
+}
 
-  // ৪. ব্যঞ্জনবর্ণ প্রতিস্থাপন
-  for (const [pattern, rep] of CONSONANTS) {
-    text = text.replace(pattern, rep);
-  }
+/**
+ * গুগল ট্রান্সলেট ব্যবহার করে অনলাইন স্বয়ংক্রিয় দ্রুত ইংরেজি অনুবাদ
+ */
+export async function translateBnToEnglishOnline(text: string): Promise<string | null> {
+  if (!text || typeof text !== "string" || text.trim().length === 0) return null;
 
-  // ৫. সংখ্যা প্রতিস্থাপন
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 4000); // 4s timeout
+
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=bn&tl=en&dt=t&q=${encodeURIComponent(text.trim())}`;
+    const res = await fetch(url, { signal: controller.signal });
+    clearTimeout(timeoutId);
+
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (Array.isArray(data) && Array.isArray(data[0])) {
+      const translated = data[0].map((item: any) => item[0]).filter(Boolean).join(" ");
+      return translated.trim() || null;
+    }
+  } catch {
+    // অফলাইন বা নেটওয়ার্ক এরর হলে শান্তভাবে অফলাইন ডিকশনারিতে ফলব্যাক করবে
+  }
+  return null;
+}
+
+/**
+ * অফলাইন অভিধানের মাধ্যমে বাংলা থেকে অর্থপূর্ণ ইংরেজি শব্দের সংকলন তৈরি
+ */
+export function translateBengaliOffline(rawText: string): string {
+  let text = rawText.toLowerCase();
+
+  // ১. বাংলা সংখ্যা রূপান্তর
   for (const [pattern, rep] of NUMBERS) {
     text = text.replace(pattern, rep);
   }
 
-  // ৬. ক্লিন স্লাগ ফরম্যাটিং (lowercase, alphanumerics and hyphens only)
-  const clean = text
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 100);
+  // ২. পরিচিত বাংলা শব্দের ইংরেজি প্রতিশব্দ বসানো
+  for (const [pattern, rep] of BENGALI_WORD_MAP) {
+    text = text.replace(pattern, ` ${rep} `);
+  }
 
-  if (!clean || clean.length < 2) {
+  // ৩. শুধুমাত্র ইংরেজি আলফানিউমেরিক শব্দগুলো রাখা
+  const englishWords = text
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter((w) => w.length > 1 && !STOP_WORDS.has(w));
+
+  return englishWords.slice(0, 5).join(" ");
+}
+
+/**
+ * বাংলা বা ইংরেজি শিরোনাম থেকে স্মার্ট ও সংক্ষিপ্ত ইংরেজি পার্মালিঙ্ক তৈরি (Asynchronous - AI/Online + Offline)
+ */
+export async function generateEnglishSlug(
+  titleBn: string,
+  titleEn?: string | null,
+  fallback = ""
+): Promise<string> {
+  // ১. যদি আগেই ইংরেজি শিরোনাম দেওয়া থাকে, সেখান থেকে সরাসরি পরিষ্কার স্লাগ নেওয়া
+  if (titleEn && typeof titleEn === "string" && titleEn.trim().length >= 2) {
+    const cleanEn = cleanEnglishSlug(titleEn);
+    if (cleanEn && cleanEn.length >= 2) return cleanEn;
+  }
+
+  const bnText = (titleBn || "").trim();
+  if (!bnText) {
     return fallback ? `post-${fallback}` : `post-${Date.now().toString().slice(-4)}`;
   }
 
-  return clean;
+  // ২. যদি শিরোনামে কেবল ইংরেজি বর্ণ থাকে
+  const hasBengali = /[\u0980-\u09FF]/.test(bnText);
+  if (!hasBengali) {
+    const directSlug = cleanEnglishSlug(bnText);
+    if (directSlug && directSlug.length >= 2) return directSlug;
+  }
+
+  // ৩. অনলাইনে দ্রুত প্রকৃত ইংরেজি অনুবাদ নেওয়া
+  const onlineTranslation = await translateBnToEnglishOnline(bnText);
+  if (onlineTranslation) {
+    const slugFromOnline = cleanEnglishSlug(onlineTranslation);
+    if (slugFromOnline && slugFromOnline.length >= 2) {
+      return slugFromOnline;
+    }
+  }
+
+  // ৪. অফলাইনে থাকলে সমৃদ্ধ শব্দকোষ থেকে অর্থপূর্ণ ইংরেজি স্লাগ তৈরি
+  const offlineWords = translateBengaliOffline(bnText);
+  if (offlineWords) {
+    const slugFromOffline = cleanEnglishSlug(offlineWords);
+    if (slugFromOffline && slugFromOffline.length >= 2) {
+      return slugFromOffline;
+    }
+  }
+
+  // ৫. চূড়ান্ত নিরাপদ ফলব্যাক (কখনই ফোনেটিক বাংলিশ নয়)
+  return fallback ? `post-${fallback}` : `post-${Date.now().toString().slice(-4)}`;
+}
+
+/**
+ * সিঙ্ক্রোনাস ভার্সন (ইনস্ট্যান্ট ফিল্ড টাইপিং বা অফলাইন কন্টেক্সটের জন্য)
+ * এটি আর কোনো অবস্থাতেই ফোনেটিক বাংলিশ তৈরি করে না, বরং সরাসরি অর্থপূর্ণ ইংরেজি শব্দ ব্যবহার করে
+ */
+export function generateConciseEnglishSlugSync(rawText: string, fallback = ""): string {
+  if (!rawText || typeof rawText !== "string") {
+    return fallback ? `post-${fallback}` : `post-${Date.now().toString().slice(-4)}`;
+  }
+
+  const text = rawText.trim();
+  const hasBengali = /[\u0980-\u09FF]/.test(text);
+
+  if (!hasBengali) {
+    const clean = cleanEnglishSlug(text);
+    if (clean && clean.length >= 2) return clean;
+  }
+
+  const offlineTranslated = translateBengaliOffline(text);
+  const clean = cleanEnglishSlug(offlineTranslated);
+
+  if (clean && clean.length >= 2) {
+    return clean;
+  }
+
+  return fallback ? `post-${fallback}` : `post-${Date.now().toString().slice(-4)}`;
+}
+
+/**
+ * পূর্ববর্তী কোডের সাথে শতভাগ সামঞ্জস্য রক্ষার জন্য এক্সপোর্ট
+ * পূর্বে এটি বর্ণভিত্তিক ফোনেটিক বাংলিশ বানাত, এখন এটি স্বয়ংক্রিয়ভাবে অর্থপূর্ণ সংক্ষিপ্ত ইংরেজি স্লাগ দেয়
+ */
+export function bnToEnSlug(rawText: string, fallback = ""): string {
+  return generateConciseEnglishSlugSync(rawText, fallback);
 }

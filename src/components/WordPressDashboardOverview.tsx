@@ -29,7 +29,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
-import { bnToEnSlug } from "@/lib/slugHelper";
+import { bnToEnSlug, generateEnglishSlug } from "@/lib/slugHelper";
 import { formatDurationBn, formatNumberBn, getAnalyticsEndpoint } from "@/lib/visitorTracker";
 
 interface WordPressDashboardOverviewProps {
@@ -123,7 +123,7 @@ export function WordPressDashboardOverview({
 
     try {
       setIsSavingDraft(true);
-      const slug = bnToEnSlug(draftTitle) || `draft-${Date.now()}`;
+      const slug = (await generateEnglishSlug(draftTitle)) || `draft-${Date.now()}`;
       const { error } = await supabase.from("articles").insert({
         title_bn: draftTitle.trim(),
         slug: `${slug}-${Math.floor(Math.random() * 1000)}`,
