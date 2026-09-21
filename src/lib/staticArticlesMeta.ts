@@ -97,6 +97,64 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "d8e9f0a1-b2c3-4d4e-9f01-2a3b4c5d6e7f",
+    "slug": "salat-ki-namaz-quranic-shorup-semantic-study",
+    "title_bn": "সালাত কি নামায? কুরআনে সালাতের স্বরূপ, দৈহিক প্রকাশ ও অর্থগত অনুসন্ধান",
+    "title_en": "Is Salat Namaz? The Nature of Salat, Physical Embodiment, and Semantic Inquiry in the Quran",
+    "excerpt_bn": "কুরআনে বারবার আসা 'সালাত' (الصلاة) কি শুধুই পরবর্তীকালের রাকাআতভিত্তিক নামায? সূরা হূদ, আল-আহযাব, আন-নূর, আত-তাওবা ও আল-বাকারার আলোকে সালাতের অর্থগত বৈচিত্র্য, আল্লাহর সালাত, সৃষ্টিজগতের সালাত এবং দৈহিক প্রকাশের একটি প্রামাণ্য ও তুলনামূলক পর্যালোচনা।",
+    "excerpt_en": "Is the Quranic 'Salat' merely identical to the post-Quranic structured ritual of Namaz? An analytical inquiry into the semantics of Salat, divine Salat, cosmic Salat, and physical embodiment across key Quranic verses.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-21T16:19:49.864Z",
+    "created_at": "2026-09-21T16:19:49.884Z",
+    "updated_at": "2026-09-21T16:19:49.884Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+    ],
+    "tags": [
+      "কুরআনিক",
+      "সালাত",
+      "নামায",
+      "সালাতের স্বরূপ",
+      "কুরআন গবেষণা",
+      "তাদাব্বুর",
+      "শব্দতত্ত্ব",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    },
+    "categories": [
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+        "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+        "sort_order": 2,
+        "is_restricted": false
+      }
+    ]
+  },
+  {
     "id": "e7f1c2d3-b4a5-4890-8765-1c2d3e4f5a6b",
     "slug": "az-zumar-39-75-malaikah-arsh-linguistic-study",
     "title_bn": "আয-যুমার ৩৯:৭৫ — ‘মালায়িকা’ ও ‘আরশ’: একটি কুরআনকেন্দ্রিক শব্দতাত্ত্বিক পাঠ",
