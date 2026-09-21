@@ -7,12 +7,12 @@
     "dev": "vite dev",
     "build": "node ./scripts/generate-surah-init-data.mjs && vite build",
     "build:dev": "vite build --mode development",
-    "build:offline": "npm run build && node ./scripts/build-offline-app.mjs && node ./scripts/package-apk.mjs",
+    "build:offline": "bun run build && node ./scripts/build-offline-app.mjs && node ./scripts/package-apk.mjs",
     "package:apk": "node ./scripts/package-apk.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "deploy": "npm run build && node ./scripts/deploy-cloudflare.mjs"
+    "deploy": "bun run build && node ./scripts/deploy-cloudflare.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
