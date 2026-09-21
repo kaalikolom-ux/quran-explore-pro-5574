@@ -227,8 +227,8 @@ export function SiteHeader() {
                   title={item.label}
                   className={`flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2.5 py-1.5 text-xs font-medium transition-all whitespace-nowrap ${
                     isActive
-                      ? "bg-primary/15 text-primary font-semibold border border-primary/20"
-                      : "text-muted-foreground hover:bg-primary/10 hover:text-primary"
+                      ? "bg-secondary text-foreground font-semibold"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                 >
                   <Icon className="size-3.5 shrink-0 hidden xl:block" />
@@ -248,9 +248,9 @@ export function SiteHeader() {
               to="/download"
               title={lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}
               aria-label={lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}
-              className="flex lg:hidden size-8 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+              className="flex lg:hidden size-8 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary hover:text-primary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
             >
-              <Download className="size-4 text-primary" />
+              <Download className="size-4 text-emerald-600 dark:text-emerald-400" />
             </Link>
 
             {/* ৩. ডেস্কটপ স্মার্ট সার্চ বাটন */}
@@ -393,11 +393,11 @@ export function SiteHeader() {
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
                       isActive
-                        ? "bg-primary/15 text-primary font-bold border border-primary/20"
-                        : "text-foreground/90 hover:bg-primary/10 hover:text-primary"
+                        ? "bg-primary/15 text-primary font-bold"
+                        : "text-foreground/90 hover:bg-secondary hover:text-foreground"
                     }`}
                   >
-                    <Icon className={`size-4 shrink-0 ${isActive ? "text-primary" : "text-muted-foreground"}`} />
+                    <Icon className="size-4 shrink-0 text-muted-foreground" />
                     <span>{item.label}</span>
                   </Link>
                 );
