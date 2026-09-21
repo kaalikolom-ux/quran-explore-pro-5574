@@ -950,7 +950,7 @@ function SettingsPage() {
               <span className="text-sm font-bold text-foreground">কুরআন অন্বেষা — Quran Explorer</span>
             </div>
             <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
-              v3.2.7 (ডুয়েল সাপোর্ট)
+              v3.2.8 (ডুয়েল সাপোর্ট)
             </span>
           </div>
 

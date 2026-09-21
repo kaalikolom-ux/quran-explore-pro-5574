@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
@@ -10,11 +10,11 @@ const androidDir = path.join(rootDir, 'android');
 const gradleBat = 'C:\\Users\\Alam M\\.gradle\\wrapper\\dists\\gradle-8.10.2-bin\\a04bxjujx95o3nb99gddekhwo\\gradle-8.10.2\\bin\\gradle.bat';
 const sdkDir = 'C:\\Users\\Alam M\\.tools\\android-sdk';
 const builtApk = path.join(androidDir, 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk');
-const outputApkPath = path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.2.7.apk');
+const outputApkPath = path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.2.8.apk');
 
 async function packageApk() {
   console.log('==================================================');
-  console.log('📱 COMPILING 100% NATIVE OFFLINE ANDROID APK v3.2.7');
+  console.log('📱 COMPILING 100% NATIVE OFFLINE ANDROID APK v3.2.8');
   console.log('==================================================');
 
   // Ensure local.properties exists
@@ -57,7 +57,7 @@ async function packageApk() {
     path.join(rootDir, 'public', 'downloads', 'quran.apk'),
     path.join(rootDir, 'public', 'quran-explorer.apk'),
     path.join(rootDir, 'public', 'quran.apk'),
-    path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.2.7.apk'),
+    path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.2.8.apk'),
     path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline.apk')
   ];
 
@@ -68,7 +68,7 @@ async function packageApk() {
     fs.copyFileSync(builtApk, target);
   }
 
-  console.log(`🚀 Copied compliant v3.2.7 APK to ${targetPaths.length} download mirrors.`);
+  console.log(`🚀 Copied compliant v3.2.8 APK to ${targetPaths.length} download mirrors.`);
   console.log('==================================================');
 }
 
