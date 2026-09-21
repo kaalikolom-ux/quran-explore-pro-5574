@@ -833,7 +833,7 @@ function AdminPage() {
         { tab: "settings-header-footer", label: "হেডার ও ফুটার (Header & Footer)" },
         { tab: "settings-social", label: "সোশ্যাল মিডিয়া ও শেয়ার (Social & Sharing)" },
         { tab: "settings-audio", label: "অডিও ও মিডিয়া (Audio)" },
-        { tab: "settings-offline", label: "ক্যাশ ও পারফরম্যান্স (Cache & Speed)" },
+        { tab: "settings-offline", label: "ক্লাউডফ্লেয়ার ও রেডিস ক্যাশ (Cloudflare & Redis)" },
         { tab: "settings-discussion", label: "মন্তব্য ও যোগাযোগ (Discussion)" },
         { tab: "turnstile", label: "টার্নস্টাইল সিকিউরিটি (Security)" },
       ],
@@ -862,7 +862,7 @@ function AdminPage() {
     "settings-social": "সোশ্যাল মিডিয়া ও শেয়ার সেটিংস (Social Media & Sharing)",
     "settings-reading": "পঠন ও লেয়ার অনুমতি (Reading Settings)",
     "settings-audio": "অডিও ও মিডিয়া সেটিংস (Audio Settings)",
-    "settings-offline": "ক্যাশ ও পারফরম্যান্স কন্ট্রোল (Cache & Speed)",
+    "settings-offline": "ক্লাউডফ্লেয়ার ও রেডিস ক্যাশ সেটিংস (Cloudflare & Redis Cache)",
     "settings-discussion": "মন্তব্য ও যোগাযোগ সেটিংস (Discussion Settings)",
     turnstile: "ক্লাউডফ্লেয়ার টার্নস্টাইল সিকিউরিটি কী (Security Settings)",
     offline: "অফলাইন ডেটা সিঙ্ক ও ক্যাশ স্ট্যাটাস",
@@ -1686,7 +1686,7 @@ function AdminPage() {
 
               {/* 16. OFFLINE SYNC */}
               <TabsContent value="offline" className="mt-0 focus-visible:outline-none">
-                <OfflineSyncAdmin />
+                <OfflineSyncAdmin onGoToCacheSettings={() => setActiveTab("settings-offline")} />
               </TabsContent>
 
               {/* 17. SUBSCRIBERS */}

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { CloudDownload, RefreshCw } from "lucide-react";
+import { CloudDownload, RefreshCw, Zap, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -10,7 +10,11 @@ import { AudioMirrorAdmin } from "@/components/AudioMirrorAdmin";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 
-export function OfflineSyncAdmin() {
+interface OfflineSyncAdminProps {
+  onGoToCacheSettings?: () => void;
+}
+
+export function OfflineSyncAdmin({ onGoToCacheSettings }: OfflineSyncAdminProps = {}) {
   const { t } = usePrefs();
   const [running, setRunning] = useState(false);
   const [done, setDone] = useState(0);
@@ -52,6 +56,29 @@ export function OfflineSyncAdmin() {
 
   return (
     <div className="space-y-6">
+      {/* Cloudflare & Redis Cache Shortcut Banner */}
+      {onGoToCacheSettings && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-amber-500/30 bg-gradient-to-r from-amber-50/70 via-card to-card dark:from-amber-950/20 dark:via-[#1e1e1e] dark:to-[#1e1e1e] shadow-xs">
+          <div className="space-y-1">
+            <h3 className="text-xs font-bold text-foreground flex items-center gap-1.5">
+              <Zap className="size-4 text-amber-500 fill-amber-500" />
+              <span>ক্লাউডফ্লেয়ার ও রেডিস ক্যাশ সেটিংস (Cloudflare & Redis Cache)</span>
+            </h3>
+            <p className="text-[11px] text-muted-foreground">
+              Upstash Serverless Redis, Cloudflare Edge CDN এবং লাইভ স্পিড বেঞ্চমার্ক সেটিংস পরিচালনা করুন।
+            </p>
+          </div>
+          <Button
+            size="sm"
+            onClick={onGoToCacheSettings}
+            className="text-xs h-8 cursor-pointer bg-amber-600 hover:bg-amber-500 text-white shrink-0 self-start sm:self-auto gap-1.5"
+          >
+            <span>ক্যাশ সেটিংসে যান</span>
+            <ArrowRight className="size-3.5" />
+          </Button>
+        </div>
+      )}
+
       <div className="card-soft space-y-4 p-6">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
           <div className="min-w-0">

@@ -1000,7 +1000,7 @@ export function WordPressSettingsAdmin({
               <option value="header-footer">📑 হেডার ও ফুটার (Header & Footer)</option>
               <option value="social-media">🌐 সোশ্যাল মিডিয়া ও শেয়ার (Social & Sharing)</option>
               <option value="audio">🎧 অডিও ও মিডিয়া (Audio Settings)</option>
-              <option value="offline">⚡ ক্যাশ ও পারফরম্যান্স (Cache & Speed)</option>
+              <option value="offline">⚡ ক্লাউডফ্লেয়ার ও রেডিস ক্যাশ (Cloudflare & Redis)</option>
               <option value="discussion">💬 মন্তব্য ও যোগাযোগ (Discussion)</option>
               <option value="security">🛡️ টার্নস্টাইল সিকিউরিটি (Security)</option>
             </select>
