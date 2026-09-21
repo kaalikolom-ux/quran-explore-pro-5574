@@ -214,8 +214,20 @@ export function SiteFooter() {
           <div className="pt-2 text-xs text-muted-foreground border-t border-border">
             <p className="flex items-center gap-1.5 flex-wrap">
               <span>© {new Date().getFullYear()}</span>
-              <strong className="text-foreground font-semibold">notabene inc.</strong>
-              <span>— {lang === "en" ? "All rights reserved. Developed by notabene inc." : "সর্বস্বত্ব সংরক্ষিত। Developed by notabene inc."}</span>
+              <span className="font-logo text-[15px] text-foreground tracking-wide select-none">
+                Quran Explorer
+              </span>
+              <span>— {lang === "en" ? "All rights reserved." : "সর্বস্বত্ব সংরক্ষিত।"}</span>
+              <span>Designed by</span>
+              <a
+                href="https://www.upwork.com/freelancers/~01e6f18d96f1c7294f"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Alam M — Upwork Profile"
+                className="font-logo text-[15px] text-primary hover:underline hover:opacity-90 transition-opacity tracking-wide"
+              >
+                Alam M
+              </a>
             </p>
           </div>
         </div>
