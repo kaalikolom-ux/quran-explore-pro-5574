@@ -240,6 +240,36 @@ export function SiteHeader() {
 
           {/* ডান পাশের অ্যাকশন আইকনসমূহ */}
           <div className="flex items-center gap-1 sm:gap-1.5 md:gap-2 shrink-0 ml-2 sm:ml-4">
+            {/* ০. মোবাইল ভিউ ও মোবাইল অ্যাপে সেটিংস গিয়ার আইকন (সিঙ্ক আইকনের বামে - ভিজিটর ও অ্যাডমিন উভয়ের জন্য) */}
+            {user && isAdmin ? (
+              <Link
+                to="/admin"
+                search={{ tab: "settings-general" } as any}
+                title={lang === "bn" ? "অ্যাডমিন ড্যাশবোর্ড সেটিংস" : "Admin Dashboard Settings"}
+                aria-label={lang === "bn" ? "অ্যাডমিন সেটিংস" : "Admin Settings"}
+                className={`flex lg:hidden size-8 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary hover:text-primary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
+                  currentPath.startsWith("/admin") && (routerState.location.search as any)?.tab?.startsWith("settings")
+                    ? "border-primary text-primary font-bold bg-secondary"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Settings className="size-4 hover:rotate-45 transition-transform text-[#2A6F97] dark:text-[#58b4e8]" />
+              </Link>
+            ) : (
+              <Link
+                to="/settings"
+                title={lang === "bn" ? "সেটিংস ও পছন্দসমূহ" : "Settings & Preferences"}
+                aria-label={lang === "bn" ? "সেটিংস" : "Settings"}
+                className={`flex lg:hidden size-8 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary hover:text-primary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
+                  currentPath === "/settings"
+                    ? "border-primary text-primary font-bold bg-secondary"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Settings className="size-4 hover:rotate-45 transition-transform" />
+              </Link>
+            )}
+
             {/* ১. ডুয়াল সাপোর্ট অফলাইন/অনলাইন সিঙ্ক আইকন বাটন (মোবাইল ও ডেস্কটপ উভয়েই দৃশ্যমান, নিজস্ব টুলটিপসহ) */}
             <DualSupportSyncBadge className="flex shrink-0" />
 
