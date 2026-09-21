@@ -211,13 +211,15 @@ export function SiteFooter() {
           )}
 
           {/* কপিরাইট ও ডেভেলপার ব্র্যান্ডিং */}
-          <div className="pt-2 text-xs text-muted-foreground border-t border-border">
+          <div className="pt-2 text-xs text-muted-foreground border-t border-border space-y-1">
             <p className="flex items-center gap-1.5 flex-wrap">
               <span>© {new Date().getFullYear()}</span>
-              <span className="font-logo text-[15px] text-foreground tracking-wide select-none">
-                Quran Explorer
+              <span className="font-logo text-[15px] text-primary tracking-wide select-none">
+                Qur'an Explorer
               </span>
               <span>— {lang === "en" ? "All rights reserved." : "সর্বস্বত্ব সংরক্ষিত।"}</span>
+            </p>
+            <p className="flex items-center gap-1.5 whitespace-nowrap">
               <span>Designed by</span>
               <a
                 href="https://www.upwork.com/freelancers/~01e6f18d96f1c7294f"
