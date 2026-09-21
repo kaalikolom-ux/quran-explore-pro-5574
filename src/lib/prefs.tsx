@@ -263,6 +263,7 @@ type PrefsContextType = {
   toggleLang: () => void;
   updatePref: <K extends keyof Prefs>(key: K, value: Prefs[K]) => void;
   updatePublicPermission: (key: keyof PublicDisplayPermissions, value: boolean) => Promise<void>;
+  bulkUpdatePublicPermissions: (allowed: boolean) => Promise<void>;
   updateSurahAudioPermission: (surahId: number, allowed: boolean) => Promise<void>;
   bulkUpdateSurahAudioPermissions: (allowed: boolean) => Promise<void>;
   updateTranslationAudioPermission: (track: keyof TranslationAudioPermissions, allowed: boolean) => Promise<void>;
@@ -496,6 +497,37 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const updatePublicPermission = async (key: keyof PublicDisplayPermissions, value: boolean) => {
     const current = getStoredPublicPermissions();
     const updated: PublicDisplayPermissions = { ...current, [key]: value };
+    setPublicPermissions(updated);
+    if (typeof window !== "undefined") {
+      localStorage.setItem(PUBLIC_PERMS_STORAGE_KEY, JSON.stringify(updated));
+      window.dispatchEvent(new Event("public-perms-updated"));
+    }
+    await syncSettingsWithBackend("public_display_permissions", updated);
+  };
+
+  const bulkUpdatePublicPermissions = async (allowed: boolean) => {
+    const updated: PublicDisplayPermissions = {
+      showArabic: allowed,
+      showWordByWord: allowed,
+      showTransliteration: allowed,
+      showConventionalBn: allowed,
+      showConventionalEn: allowed,
+      showSahih: allowed,
+      showPickthall: allowed,
+      showYusufAli: allowed,
+      showShakir: allowed,
+      showSarwar: allowed,
+      showMohsinKhan: allowed,
+      showArberry: allowed,
+      showModernBn: allowed,
+      showModernEn: allowed,
+      showLexicon: allowed,
+      showLexiconScientific: allowed,
+      showMetaData: allowed,
+      showSurahScientificMeaning: allowed,
+      showLogicalConsistency: allowed,
+      showAudioPlayback: allowed,
+    };
     setPublicPermissions(updated);
     if (typeof window !== "undefined") {
       localStorage.setItem(PUBLIC_PERMS_STORAGE_KEY, JSON.stringify(updated));
@@ -807,6 +839,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
         toggleLang,
         updatePref,
         updatePublicPermission,
+        bulkUpdatePublicPermissions,
         updateSurahAudioPermission,
         bulkUpdateSurahAudioPermissions,
         updateTranslationAudioPermission,
@@ -844,6 +877,7 @@ export function usePrefs() {
       toggleLang: () => {},
       updatePref: () => {},
       updatePublicPermission: async () => {},
+      bulkUpdatePublicPermissions: async () => {},
       updateSurahAudioPermission: async () => {},
       bulkUpdateSurahAudioPermissions: async () => {},
       updateTranslationAudioPermission: async () => {},

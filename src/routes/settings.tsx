@@ -1,5 +1,5 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import React, { useState, useEffect } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import React, { useState } from "react";
 import { 
   Sliders, 
   Type, 
@@ -12,10 +12,13 @@ import {
   Check,
   Download,
   Eye,
+  ShieldCheck,
+  User,
+  Globe,
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { usePrefs, type Prefs, type ThemeMode } from "@/lib/prefs";
+import { usePrefs, type Prefs, type ThemeMode, type PublicDisplayPermissions } from "@/lib/prefs";
 import { useIsAdmin } from "@/lib/auth";
 import { saveSurahOffline } from "@/lib/offline";
 import { supabase } from "@/integrations/supabase/client";
@@ -30,16 +33,12 @@ export const Route = createFileRoute("/settings")({
 
 function SettingsPage() {
   const { isAdmin } = useIsAdmin();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (isAdmin) {
-      navigate({ to: "/admin", search: { tab: "settings-general" } });
-    }
-  }, [isAdmin, navigate]);
   const {
     prefs,
     updatePref,
+    publicPermissions,
+    updatePublicPermission,
+    bulkUpdatePublicPermissions,
     isLayerAllowed,
     lang,
     themeMode,
@@ -298,6 +297,26 @@ function SettingsPage() {
     },
   ];
 
+  const handleBulkMyView = (show: boolean) => {
+    displayLayers.forEach((layer) => {
+      updatePref(layer.key, show);
+    });
+    toast.success(
+      lang === "bn"
+        ? `সবগুলো লেয়ার আপনার পড়ার ভিউতে ${show ? "সক্রিয়" : "লুকানো"} করা হয়েছে`
+        : `All layers ${show ? "shown" : "hidden"} in your reading view`
+    );
+  };
+
+  const handleBulkLayerPermissions = async (allow: boolean) => {
+    await bulkUpdatePublicPermissions(allow);
+    toast.success(
+      lang === "bn"
+        ? `ভিজিটরদের জন্য সবগুলো লেয়ার ${allow ? "উন্মুক্ত" : "স্থগিত"} করা হয়েছে`
+        : `All layers ${allow ? "unlocked" : "locked"} for visitors`
+    );
+  };
+
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-8 space-y-8">
       <div className="flex items-center justify-between border-b border-border/60 pb-4">
@@ -317,6 +336,44 @@ function SettingsPage() {
           {lang === "bn" ? "স্বয়ংক্রিয় সংরক্ষিত" : "Auto saved"}
         </span>
       </div>
+
+      {/* অ্যাডমিন কন্ট্রোল ব্যানার (Admin Banner) */}
+      {isAdmin && (
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-card to-card dark:from-amber-950/30 dark:via-[#1e1e1e] dark:to-[#1e1e1e] shadow-xs">
+          <div className="flex items-center gap-2.5">
+            <div className="size-9 rounded-lg bg-amber-500/15 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
+              <ShieldCheck className="size-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="font-bold text-sm text-foreground">
+                  {lang === "bn" ? "অ্যাডমিন নিয়ন্ত্রণ সক্রিয় (Admin Control Active)" : "Admin Control Active"}
+                </span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                  {lang === "bn" ? "সার্বজনীন পারমিশন নিয়ন্ত্রণ" : "Global Site Permissions"}
+                </span>
+              </div>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                {lang === "bn"
+                  ? "আপনি অ্যাডমিন হিসেবে সাধারণ ভিজিটরদের জন্য সাইটের ডিসপ্লে লেয়ার এক্সেস সরাসরি এখান থেকেই নিয়ন্ত্রণ করতে পারবেন।"
+                  : "As an admin, you can control what visitors can or cannot see across the site directly from here."}
+              </p>
+            </div>
+          </div>
+
+          <Button
+            asChild
+            size="sm"
+            variant="outline"
+            className="h-8 text-xs border-amber-500/40 text-amber-700 dark:text-amber-300 hover:bg-amber-500/10 cursor-pointer shrink-0 self-start sm:self-auto gap-1.5"
+          >
+            <Link to="/admin" search={{ tab: "settings-general" } as any}>
+              <Sliders className="size-3.5" />
+              <span>{lang === "bn" ? "ওয়ার্ডপ্রেস ড্যাশবোর্ড সেটিংস →" : "WordPress Dashboard Settings →"}</span>
+            </Link>
+          </Button>
+        </div>
+      )}
 
       {/* ১. চক্ষু-বান্ধব থিম ও আলোর তীব্রতা (Eye-Comfort & Theme Selection) */}
       <div className="space-y-3">
@@ -681,21 +738,75 @@ function SettingsPage() {
 
       {/* ডিসপ্লে লেয়ার সেটিংস */}
       <div className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-          <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <Layers className="size-4 text-primary" />
-            <span>{lang === "bn" ? "প্রদর্শন সেটিংস (Display Layers)" : "Display Layers"}</span>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-border/60 pb-3">
+          <div>
+            <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+              <Layers className="size-4 text-primary" />
+              <span>{lang === "bn" ? "প্রদর্শন সেটিংস (Display Layers)" : "Display Layers"}</span>
+            </div>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              {isAdmin
+                ? (lang === "bn"
+                    ? "ব্যক্তিগত পড়ার ভিউ এবং সাধারণ ভিজিটরদের জন্য সাইটের সার্বজনীন এক্সেস উভয়ই এখান থেকে নিয়ন্ত্রণ করুন।"
+                    : "Manage your personal reading view and public visitor access permissions.")
+                : (lang === "bn"
+                    ? "পড়ার সুবিধার জন্য আপনার প্রয়োজনীয় অনুবাদ ও লেয়ারগুলো সক্রিয় করুন।"
+                    : "Enable or disable display layers for your reading comfort.")}
+            </p>
           </div>
 
           {isAdmin && (
-            <Link
-              to="/admin"
-              search={{ tab: "settings-reading" }}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline self-start sm:self-auto"
-            >
-              <Sliders className="size-3.5" />
-              <span>{lang === "bn" ? "ওয়ার্ডপ্রেস ড্যাশবোর্ড সেটিংস →" : "WordPress Dashboard Settings →"}</span>
-            </Link>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {/* Bulk Personal View Controls */}
+              <div className="flex items-center gap-1 p-1 bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/40 rounded-lg shadow-2xs text-xs">
+                <span className="text-[10px] font-bold text-blue-950 dark:text-blue-300 px-1.5 flex items-center gap-1 shrink-0">
+                  <User className="size-3 text-blue-600 dark:text-blue-400" />
+                  <span>{lang === "bn" ? "আমার ভিউ:" : "My View:"}</span>
+                </span>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => handleBulkMyView(true)}
+                  className="h-6 text-[11px] px-2 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/40 cursor-pointer font-medium"
+                >
+                  {lang === "bn" ? "সব দেখান" : "Show All"}
+                </Button>
+                <span className="text-blue-300 dark:text-blue-700">|</span>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => handleBulkMyView(false)}
+                  className="h-6 text-[11px] px-2 text-slate-600 dark:text-slate-400 hover:bg-blue-100 dark:hover:bg-blue-900/40 cursor-pointer font-medium"
+                >
+                  {lang === "bn" ? "সব লুকান" : "Hide All"}
+                </Button>
+              </div>
+
+              {/* Bulk Public Permission Controls */}
+              <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800/60 border border-border/80 rounded-lg shadow-2xs text-xs">
+                <span className="text-[10px] font-bold text-foreground px-1.5 flex items-center gap-1 shrink-0">
+                  <Globe className="size-3 text-emerald-600 dark:text-emerald-400" />
+                  <span>{lang === "bn" ? "ভিজিটর এক্সেস:" : "Visitor Access:"}</span>
+                </span>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => handleBulkLayerPermissions(true)}
+                  className="h-6 text-[11px] px-2 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10 cursor-pointer font-medium"
+                >
+                  {lang === "bn" ? "সব উন্মুক্ত" : "Unlock All"}
+                </Button>
+                <span className="text-border">|</span>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => handleBulkLayerPermissions(false)}
+                  className="h-6 text-[11px] px-2 text-amber-700 dark:text-amber-400 hover:bg-amber-500/10 cursor-pointer font-medium"
+                >
+                  {lang === "bn" ? "সব স্থগিত" : "Lock All"}
+                </Button>
+              </div>
+            </div>
           )}
         </div>
 
@@ -703,8 +814,103 @@ function SettingsPage() {
           {displayLayers
             .filter((layer) => isLayerAllowed(layer.key, isAdmin))
             .map((layer) => {
-              const isChecked = prefs[layer.key] === true;
+              const myPref = prefs[layer.key] === true;
+              const isAllowed = publicPermissions[layer.key] ?? true;
 
+              if (isAdmin) {
+                return (
+                  <div
+                    key={layer.key}
+                    className="flex flex-col justify-between rounded-xl border border-border/70 bg-card hover:border-border p-4 shadow-xs transition-all space-y-3"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-sm font-semibold text-foreground">
+                          {layer.title}
+                        </span>
+                        <span
+                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1 shrink-0 ${
+                            myPref
+                              ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"
+                              : "bg-slate-500/10 text-slate-500 dark:text-slate-400 border border-slate-500/20"
+                          }`}
+                        >
+                          <User className="size-2.5" />
+                          {myPref ? (lang === "bn" ? "আমার ভিউ: সক্রিয়" : "My View: Active") : (lang === "bn" ? "আমার ভিউ: লুকানো" : "My View: Hidden")}
+                        </span>
+                        <span
+                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1 shrink-0 ${
+                            isAllowed
+                              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+                              : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20"
+                          }`}
+                        >
+                          <Globe className="size-2.5" />
+                          {isAllowed ? (lang === "bn" ? "ভিজিটর: উন্মুক্ত" : "Visitors: Public") : (lang === "bn" ? "ভিজিটর: স্থগিত" : "Visitors: Locked")}
+                        </span>
+                      </div>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {layer.desc}
+                      </p>
+                    </div>
+
+                    {/* Dual Controls for Admin */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-border/50">
+                      {/* Control 1: Admin's Personal View */}
+                      <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200/60 dark:border-blue-800/40 shadow-2xs">
+                        <div className="flex flex-col">
+                          <span className="text-[11px] font-bold text-blue-950 dark:text-blue-200 flex items-center gap-1">
+                            <User className="size-3 text-blue-600 dark:text-blue-400" />
+                            <span>{lang === "bn" ? "আমার ভিউ" : "My View"}</span>
+                          </span>
+                          <span className="text-[10px] text-blue-700/80 dark:text-blue-300/80 font-medium">
+                            {myPref ? (lang === "bn" ? "দেখান" : "Show") : (lang === "bn" ? "লুকান" : "Hide")}
+                          </span>
+                        </div>
+                        <Switch
+                          id={`mypref-${layer.key}`}
+                          checked={myPref}
+                          onCheckedChange={(val) => {
+                            updatePref(layer.key, val);
+                            toast.success(
+                              lang === "bn"
+                                ? `আপনার পড়ার ভিউতে "${layer.title}" ${val ? "সক্রিয়" : "লুকানো"} করা হয়েছে`
+                                : `"${layer.title}" ${val ? "shown" : "hidden"} in your view`
+                            );
+                          }}
+                        />
+                      </div>
+
+                      {/* Control 2: Public Visitor Permission */}
+                      <div className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-border/80 shadow-2xs">
+                        <div className="flex flex-col">
+                          <span className="text-[11px] font-bold text-foreground flex items-center gap-1">
+                            <Globe className="size-3 text-emerald-600 dark:text-emerald-400" />
+                            <span>{lang === "bn" ? "ভিজিটর এক্সেস" : "Visitor Access"}</span>
+                          </span>
+                          <span className="text-[10px] text-muted-foreground font-medium">
+                            {isAllowed ? (lang === "bn" ? "উন্মুক্ত" : "Public") : (lang === "bn" ? "স্থগিত" : "Locked")}
+                          </span>
+                        </div>
+                        <Switch
+                          id={`public-perm-${layer.key}`}
+                          checked={isAllowed}
+                          onCheckedChange={async (val) => {
+                            await updatePublicPermission(layer.key, val);
+                            toast.success(
+                              lang === "bn"
+                                ? `ভিজিটরদের জন্য "${layer.title}" ${val ? "উন্মুক্ত" : "লুকানো/স্থগিত"} করা হয়েছে`
+                                : `"${layer.title}" ${val ? "unlocked" : "locked"} for visitors`
+                            );
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
+              // Normal single switch for Visitors
               return (
                 <div
                   key={layer.key}
@@ -712,7 +918,7 @@ function SettingsPage() {
                 >
                   <div
                     className="flex items-start justify-between gap-3 cursor-pointer select-none"
-                    onClick={() => updatePref(layer.key, !isChecked)}
+                    onClick={() => updatePref(layer.key, !myPref)}
                   >
                     <div className="space-y-1 select-none flex-1">
                       <span className="text-sm font-semibold text-foreground cursor-pointer">
@@ -726,7 +932,7 @@ function SettingsPage() {
                     <div onClick={(e) => e.stopPropagation()}>
                       <Switch
                         id={layer.key}
-                        checked={isChecked}
+                        checked={myPref}
                         onCheckedChange={(val) => updatePref(layer.key, val)}
                       />
                     </div>
