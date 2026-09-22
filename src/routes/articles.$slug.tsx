@@ -93,7 +93,7 @@ export const Route = createFileRoute("/articles/$slug")({
         a.id === cleanSlug
     );
     if (staticMatch) {
-      return { article: staticMatch };
+      return { article: { ...staticMatch, deleted_at: null, published: true } };
     }
 
     // 2. Query Supabase DB on SSR / navigation
@@ -333,7 +333,7 @@ function SingleArticlePage() {
     );
     if (!found) return undefined;
     if (!isAdmin && isArticleTrashed(found)) return undefined;
-    return found;
+    return { ...found, deleted_at: null, published: true };
   }, [slug, isAdmin]);
 
   const [initialCachedArticle, setInitialCachedArticle] = useState<any>(
@@ -522,20 +522,27 @@ function SingleArticlePage() {
       }
 
       // ট্র্যাশ বা ডিলিট ফ্ল্যাগ নিশ্চিত করা
-      const hasDeleted = candidates.some((c) => c.deleted_at) || isArticleTrashed(art) || isArticleTrashed(staticMatch);
-      if (hasDeleted) {
-        art.deleted_at = art.deleted_at || candidates.find((c) => c.deleted_at)?.deleted_at || new Date().toISOString();
+      if (staticMatch && staticMatch.published !== false && (staticMatch.content_bn?.length || 0) > 100) {
+        art.deleted_at = null;
+        art.published = true;
+      } else {
+        const hasDeleted = candidates.some((c) => c.deleted_at) || isArticleTrashed(art) || isArticleTrashed(staticMatch);
+        if (hasDeleted) {
+          art.deleted_at = art.deleted_at || candidates.find((c) => c.deleted_at)?.deleted_at || new Date().toISOString();
+        }
       }
 
       // যদি staticMatch উপস্থিত থাকে এবং তা প্রকাশিত হয় (published !== false),
-      // কিন্তু ডাটাবেজ সংস্করণে কোনো কারণে published === false থাকে (ভুলবশত ড্রাফট হিসেবে থাকা),
       // তবে প্রকাশিত স্ট্যাটিক সংস্করণটির ভিজিবিলিটি বজায় থাকবে (যদি না তা অ্যাডমিন কর্তৃক ট্র্যাশ করা হয়ে থাকে)
-      if (staticMatch && staticMatch.published !== false && art.published === false && !hasDeleted) {
+      if (staticMatch && staticMatch.published !== false) {
         art.published = true;
+        art.deleted_at = null;
       }
 
+      const isActuallyDeleted = Boolean(art.deleted_at) || isArticleTrashed(art);
+
       // অফলাইনে ভবিষ্যতে যাতে ইন্টারনেট ছাড়াই খোলা যায় সেজন্য ক্যাশে সংরক্ষণ (যদি ট্র্যাশ বা পার্মানেন্ট ডিলিট না হয়)
-      if (!hasDeleted && !isArticlePermanentlyDeleted(art.slug || art.id)) {
+      if (!isActuallyDeleted && !isArticlePermanentlyDeleted(art.slug || art.id)) {
         saveArticleToOfflineCache(art).catch(() => {});
       }
 
@@ -646,8 +653,25 @@ function SingleArticlePage() {
         }
       }
 
+      const permanentlyDeleted = getPermanentlyDeletedKeys();
+      const trashedKeys = getTrashedArticleKeys();
+
+      const validCombined = combined.filter((a: any) => {
+        const aId = a.id?.toLowerCase();
+        const aSlug = a.slug?.toLowerCase();
+        if (aId && permanentlyDeleted.has(aId)) return false;
+        if (aSlug && permanentlyDeleted.has(aSlug)) return false;
+        if (!isAdmin) {
+          if (a.deleted_at) return false;
+          if (a.published === false) return false;
+          if (aId && trashedKeys.has(aId)) return false;
+          if (aSlug && trashedKeys.has(aSlug)) return false;
+        }
+        return true;
+      });
+
       // ক্যানোনিক্যাল স্লাগ প্রয়োগ ও সময়ানুসারে সাজানো (নতুন থেকে পুরানো)
-      const allArticles = combined
+      const allArticles = validCombined
         .map((art: any) => ({
           ...art,
           slug: SLUG_ALIASES[art.slug] || art.slug,
@@ -1142,7 +1166,7 @@ function SingleArticlePage() {
   const isDeleted = isArticlePermanentlyDeleted(slug) || isArticleTrashed(article);
   if (isDeleted && !isAdmin) {
     return (
-      <div className="mx-auto max-w-md px-4 py-24 text-center space-y-4">
+      <div className="mx-auto max-w-lg px-4 py-24 text-center space-y-4">
         <div className="mx-auto size-14 rounded-full bg-destructive/10 border border-destructive/30 flex items-center justify-center text-destructive">
           <Trash2 className="size-6" />
         </div>
@@ -1157,6 +1181,43 @@ function SingleArticlePage() {
             </Link>
           </Button>
         </div>
+        {(prevArticle || nextArticle) && (
+          <nav
+            aria-label="আর্টিকেল নেভিগেশন"
+            className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-6 border-t border-border/70 text-left"
+          >
+            {prevArticle && (
+              <Link
+                to="/articles/$slug"
+                params={{ slug: prevArticle.slug }}
+                className="group relative flex flex-col justify-between p-3.5 rounded-2xl border border-border/70 bg-card hover:bg-card/90 hover:border-primary/50 transition-all duration-200"
+              >
+                <div className="flex items-center gap-1 text-xs font-semibold text-primary mb-1">
+                  <ChevronLeft className="size-3.5" />
+                  <span>{lang === "en" ? "Previous Article" : "পূর্ববর্তী আর্টিকেল"}</span>
+                </div>
+                <h3 className="text-xs sm:text-sm font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2">
+                  {lang === "en" && prevArticle.title_en ? prevArticle.title_en : prevArticle.title_bn}
+                </h3>
+              </Link>
+            )}
+            {nextArticle && (
+              <Link
+                to="/articles/$slug"
+                params={{ slug: nextArticle.slug }}
+                className="group relative flex flex-col justify-between p-3.5 rounded-2xl border border-border/70 bg-card hover:bg-card/90 hover:border-primary/50 transition-all duration-200 text-left sm:text-right"
+              >
+                <div className="flex items-center sm:justify-end gap-1 text-xs font-semibold text-primary mb-1">
+                  <span>{lang === "en" ? "Next Article" : "পরবর্তী আর্টিকেল"}</span>
+                  <ChevronRight className="size-3.5" />
+                </div>
+                <h3 className="text-xs sm:text-sm font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2">
+                  {lang === "en" && nextArticle.title_en ? nextArticle.title_en : nextArticle.title_bn}
+                </h3>
+              </Link>
+            )}
+          </nav>
+        )}
       </div>
     );
   }
@@ -1164,7 +1225,7 @@ function SingleArticlePage() {
   // ড্রাফট / খসড়া পোস্ট চেক: সাধারণ ভিজিটরদের জন্য সম্পূর্ণ হিডেন
   if (article.published === false && !isAdmin) {
     return (
-      <div className="mx-auto max-w-md px-4 py-24 text-center space-y-4">
+      <div className="mx-auto max-w-lg px-4 py-24 text-center space-y-4">
         <div className="mx-auto size-14 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-600 dark:text-amber-400">
           <EyeOff className="size-6" />
         </div>
@@ -1179,6 +1240,43 @@ function SingleArticlePage() {
             </Link>
           </Button>
         </div>
+        {(prevArticle || nextArticle) && (
+          <nav
+            aria-label="আর্টিকেল নেভিগেশন"
+            className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-6 border-t border-border/70 text-left"
+          >
+            {prevArticle && (
+              <Link
+                to="/articles/$slug"
+                params={{ slug: prevArticle.slug }}
+                className="group relative flex flex-col justify-between p-3.5 rounded-2xl border border-border/70 bg-card hover:bg-card/90 hover:border-primary/50 transition-all duration-200"
+              >
+                <div className="flex items-center gap-1 text-xs font-semibold text-primary mb-1">
+                  <ChevronLeft className="size-3.5" />
+                  <span>{lang === "en" ? "Previous Article" : "পূর্ববর্তী আর্টিকেল"}</span>
+                </div>
+                <h3 className="text-xs sm:text-sm font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2">
+                  {lang === "en" && prevArticle.title_en ? prevArticle.title_en : prevArticle.title_bn}
+                </h3>
+              </Link>
+            )}
+            {nextArticle && (
+              <Link
+                to="/articles/$slug"
+                params={{ slug: nextArticle.slug }}
+                className="group relative flex flex-col justify-between p-3.5 rounded-2xl border border-border/70 bg-card hover:bg-card/90 hover:border-primary/50 transition-all duration-200 text-left sm:text-right"
+              >
+                <div className="flex items-center sm:justify-end gap-1 text-xs font-semibold text-primary mb-1">
+                  <span>{lang === "en" ? "Next Article" : "পরবর্তী আর্টিকেল"}</span>
+                  <ChevronRight className="size-3.5" />
+                </div>
+                <h3 className="text-xs sm:text-sm font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2">
+                  {lang === "en" && nextArticle.title_en ? nextArticle.title_en : nextArticle.title_bn}
+                </h3>
+              </Link>
+            )}
+          </nav>
+        )}
       </div>
     );
   }

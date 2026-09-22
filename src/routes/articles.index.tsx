@@ -283,11 +283,28 @@ function ArticlesIndexPage() {
     (sa) => {
       if (permanentlyDeleted.has(sa.id.toLowerCase()) || permanentlyDeleted.has(sa.slug.toLowerCase())) return false;
       if (!isAdmin && (trashedKeys.has(sa.id.toLowerCase()) || trashedKeys.has(sa.slug.toLowerCase()))) return false;
-      return !rawDbArticles.some((da: any) => da.slug === sa.slug || da.id === sa.id);
+      const dbMatch = rawDbArticles.find((da: any) => da.slug === sa.slug || da.id === sa.id);
+      if (dbMatch) {
+        if (!isAdmin && (dbMatch.deleted_at || dbMatch.published === false)) {
+          // The DB row is deleted or draft, but we have an active published static article!
+          return true;
+        }
+        return false;
+      }
+      return true;
     }
   );
   // নতুন প্রকাশিত বা ড্রাফট আর্টিকেল সবার উপরে ক্রমানুসারে (created_at descending) দেখানোর জন্য সর্টিং
-  const allArticles = [...rawDbArticles, ...staticRemaining]
+  const allArticles = [
+    ...rawDbArticles.filter((da: any) => {
+      if (!isAdmin && (da.deleted_at || da.published === false)) {
+        const hasStatic = STATIC_ARTICLES_META.some((sa) => sa.slug === da.slug || sa.id === da.id);
+        if (hasStatic) return false;
+      }
+      return true;
+    }),
+    ...staticRemaining,
+  ]
     .filter((a: any) => {
       if (permanentlyDeleted.has(a.id?.toLowerCase()) || permanentlyDeleted.has(a.slug?.toLowerCase())) return false;
       if (!isAdmin && (a.deleted_at || trashedKeys.has(a.id?.toLowerCase()) || trashedKeys.has(a.slug?.toLowerCase()))) return false;

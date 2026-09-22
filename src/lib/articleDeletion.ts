@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { get, set, del } from "idb-keyval";
 import { getCachedDynamicArticles, cacheDynamicArticles } from "@/lib/dualSupportSync";
+import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
 
 const TRASHED_STORAGE_KEY = "quran_trashed_articles_v1";
 const PERMANENT_DELETED_KEY = "quran_permanently_deleted_articles_v1";
@@ -54,8 +55,13 @@ export function getTrashedArticleKeys(): Set<string> {
  */
 export function isArticlePermanentlyDeleted(identifier?: string | null): boolean {
   if (!identifier) return false;
+  const clean = String(identifier).toLowerCase();
+  // কোডবেসের সক্রিয় প্রকাশিত স্ট্যাটিক আর্টিকেল কখনোই পার্মানেন্ট ডিলিট হবে না
+  if (STATIC_ARTICLES.some((sa) => sa.slug?.toLowerCase() === clean || sa.id?.toLowerCase() === clean)) {
+    return false;
+  }
   const setKeys = getPermanentlyDeletedKeys();
-  return setKeys.has(String(identifier).toLowerCase());
+  return setKeys.has(clean);
 }
 
 /**
@@ -63,12 +69,19 @@ export function isArticlePermanentlyDeleted(identifier?: string | null): boolean
  */
 export function isArticleTrashed(article?: { id?: string; slug?: string; deleted_at?: string | null } | null): boolean {
   if (!article) return false;
+  const artSlug = article.slug?.toLowerCase();
+  const artId = article.id?.toLowerCase();
+  // কোডবেসের সক্রিয় প্রকাশিত স্ট্যাটিক আর্টিকেল কখনোই ট্র্যাশ হবে না
+  if (STATIC_ARTICLES.some((sa) => (artSlug && sa.slug?.toLowerCase() === artSlug) || (artId && sa.id?.toLowerCase() === artId))) {
+    return false;
+  }
   if (article.deleted_at) return true;
   const trashedKeys = getTrashedArticleKeys();
-  if (article.id && trashedKeys.has(article.id.toLowerCase())) return true;
-  if (article.slug && trashedKeys.has(article.slug.toLowerCase())) return true;
+  if (artId && trashedKeys.has(artId)) return true;
+  if (artSlug && trashedKeys.has(artSlug)) return true;
   return false;
 }
+
 
 /**
  * Move an article to trash (handles both static and dynamic articles safely)
