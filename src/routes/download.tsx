@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   FileText,
   Lock,
+  Apple,
 } from "lucide-react";
 import { usePrefs } from "@/lib/prefs";
 import { useIsAdmin } from "@/lib/auth";
@@ -100,7 +101,13 @@ function DownloadPage() {
             <Button asChild size="lg" className="w-full sm:w-auto h-12 px-8 text-sm font-bold rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-950/30 cursor-pointer">
               <a href="/downloads/Quran-Explorer-Offline-v3.2.8.apk" download="Quran-Explorer-Offline-v3.2.8.apk">
                 <Download className="size-4.5 mr-2" />
-                <span>{lang === "bn" ? "ডুয়েল সাপোর্ট APK ডাউনলোড করুন (v3.2.8)" : "Download Dual Support APK (v3.2.8)"}</span>
+                <span>{lang === "bn" ? "অ্যান্ড্রয়েড APK ডাউনলোড (v3.2.8)" : "Download Android APK (v3.2.8)"}</span>
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-12 px-6 text-sm font-bold rounded-2xl border-border bg-card/80 hover:bg-secondary/80 text-foreground cursor-pointer shadow-sm">
+              <a href="#ios-guide">
+                <Apple className="size-4.5 mr-2 text-foreground" />
+                <span>{lang === "bn" ? "iPhone / iPad এ ইনস্টল" : "Install on iPhone / iPad"}</span>
               </a>
             </Button>
           </div>
@@ -118,7 +125,7 @@ function DownloadPage() {
           <p className="mt-3 text-[11px] text-muted-foreground/80">
             {lang === "bn" 
               ? "✓ সরাসরি ডিভাইসে ইনস্টলযোগ্য • ভাইরাস ও ম্যালওয়্যার মুক্ত অফিসিয়াল রিলিজ"
-              : "✓ Direct Android installable • Safe & verified official release"}
+              : "✓ Direct installable • Safe & verified official release"}
           </p>
         </div>
 
@@ -157,22 +164,22 @@ function DownloadPage() {
               <ShieldCheck className="size-4" />
             </div>
             <h3 className="text-sm font-bold text-foreground">
-              {lang === "bn" ? "অ্যান্ড্রয়েড ৭+ সাপোর্ট" : "Android 7.0 - 15"}
+              {lang === "bn" ? "অ্যান্ড্রয়েড ও iOS (iPhone) সাপোর্ট" : "Android & iOS Supported"}
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
               {lang === "bn"
-                ? "লোকাল অ্যাসেট ম্যানেজার স্ট্রিমিং ও আধুনিক ক্রোম WebView আর্কিটেকচার দ্বারা সকল স্মার্টফোনে সর্বোচ্চ গতির পারফরম্যান্স।"
-                : "Native AssetManager streaming and modern WebView architecture ensure blazing-fast performance across Nougat through Android 15."}
+                ? "অ্যান্ড্রয়েডের জন্য ১০০% অফলাইন নেটিভ APK এবং iPhone/iPad এর জন্য সাফারি Add to Home Screen (PWA)।"
+                : "100% Offline Native APK for Android and Safari Add to Home Screen (PWA) for iPhone / iPad."}
             </p>
           </div>
         </div>
 
-        {/* ইনস্টলেশন গাইড */}
+        {/* অ্যান্ড্রয়েড ইনস্টলেশন গাইড */}
         <div className="rounded-3xl border border-border bg-card p-6 sm:p-8 space-y-6 shadow-xs">
           <div className="flex items-center gap-2 pb-2 border-b border-border">
             <Info className="size-5 text-emerald-600 dark:text-emerald-400" />
             <h2 className="text-base sm:text-lg font-bold text-foreground">
-              {lang === "bn" ? "সহজ ৩ ধাপে কীভাবে ইনস্টল করবেন?" : "Easy 3-Step Installation Guide"}
+              {lang === "bn" ? "অ্যান্ড্রয়েড: সহজ ৩ ধাপে কীভাবে ইনস্টল করবেন?" : "Android: Easy 3-Step Installation Guide"}
             </h2>
           </div>
 
@@ -184,7 +191,7 @@ function DownloadPage() {
               <p className="text-muted-foreground leading-relaxed">
                 <strong className="text-foreground">{lang === "bn" ? "APK ডাউনলোড করুন:" : "Download APK:"}</strong>{" "}
                 {lang === "bn"
-                  ? "উপরের 'APK ডাউনলোড করুন' বাটনে চাপ দিয়ে ফাইলটি আপনার মোবাইলে সেভ করুন।"
+                  ? "উপরের 'অ্যান্ড্রয়েড APK ডাউনলোড' বাটনে চাপ দিয়ে ফাইলটি আপনার মোবাইলে সেভ করুন।"
                   : "Click the download button above to save the .apk file on your phone."}
               </p>
             </div>
@@ -210,6 +217,90 @@ function DownloadPage() {
                 {lang === "bn"
                   ? "ইনস্টলেশন সম্পন্ন হলে হোমস্ক্রিনের 'কুরআন' আইকনটিতে ট্যাপ করে নিরবচ্ছিন্ন কুরআন পাঠ শুরু করুন।"
                   : "Once installed, launch the 'কুরআন' app from your home screen."}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* iPhone ও iPad (iOS) ইনস্টলেশন গাইড */}
+        <div id="ios-guide" className="rounded-3xl border border-border bg-card p-6 sm:p-8 space-y-6 shadow-xs scroll-mt-24">
+          <div className="flex items-center justify-between flex-wrap gap-3 pb-2 border-b border-border">
+            <div className="flex items-center gap-2.5">
+              <div className="size-8 rounded-xl bg-slate-500/10 border border-slate-500/20 flex items-center justify-center text-foreground">
+                <Apple className="size-4.5" />
+              </div>
+              <div>
+                <h2 className="text-base sm:text-lg font-bold text-foreground">
+                  {lang === "bn" ? "iPhone ও iPad এ যেভাবে ইনস্টল করবেন (PWA)" : "How to Install on iPhone & iPad (PWA)"}
+                </h2>
+                <span className="text-[11px] text-muted-foreground">
+                  {lang === "bn" ? "কোনো অ্যাপ স্টোর বা কম্পিউটার ছাড়াই সরাসরি সাফারি থেকে ইনস্টলেশন" : "Direct installation from Safari without App Store or PC"}
+                </span>
+              </div>
+            </div>
+            <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              iOS 14+ Ready
+            </span>
+          </div>
+
+          {/* ব্যাখ্যা নোট */}
+          <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-4 text-xs text-muted-foreground leading-relaxed">
+            <p className="font-medium text-foreground mb-1">
+              💡 {lang === "bn" ? "আইফোনে কেন PWA ইনস্টলেশন সেরা উপায়?" : "Why PWA is the Best Way on iPhone?"}
+            </p>
+            <p>
+              {lang === "bn"
+                ? "Apple-এর সিকিউরিটি নিয়মের কারণে আইফোনে অ্যান্ড্রয়েডের মতো সরাসরি ব্রাউজার থেকে কোনো .ipa ফাইল ইনস্টল করা যায় না। তবে Apple অফিশিয়ালি PWA (Progressive Web App) সাপোর্ট করে, যার মাধ্যমে কোনো ঝামেলা বা অতিরিক্ত সফটওয়্যার ছাড়াই সরাসরি হোমস্ক্রিনে ফুল-স্ক্রিন নেটিভ অ্যাপের মতো কুরআন ইনস্টল করা যায়।"
+                : "Apple does not allow direct .ipa package installations via browser like Android APKs. However, Apple officially supports Progressive Web Apps (PWA), which install directly to your home screen with zero fees, providing a full-screen, offline-capable native app experience."}
+            </p>
+          </div>
+
+          <div className="space-y-4 text-xs sm:text-sm">
+            <div className="flex items-start gap-3">
+              <div className="size-6 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-xs font-bold text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
+                ১
+              </div>
+              <p className="text-muted-foreground leading-relaxed">
+                <strong className="text-foreground">{lang === "bn" ? "Safari ব্রাউজারে খুলুন:" : "Open in Safari:"}</strong>{" "}
+                {lang === "bn"
+                  ? "আপনার iPhone বা iPad এর ডিফল্ট Safari ব্রাউজারে এই ওয়েবসাইটটি খুলুন (অন্যান্য ব্রাউজারে 'Add to Home Screen' সীমাবদ্ধ থাকতে পারে)।"
+                  : "Open this website in your iPhone or iPad's default Safari browser."}
+              </p>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="size-6 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-xs font-bold text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
+                ২
+              </div>
+              <p className="text-muted-foreground leading-relaxed">
+                <strong className="text-foreground">{lang === "bn" ? "Share (শেয়ার) আইকনে চাপুন:" : "Tap the Share Icon:"}</strong>{" "}
+                {lang === "bn"
+                  ? "Safari ব্রাউজারের নিচের মেনুবারে থাকা 'Share' আইকনে (একটি চারকোনা বক্সের ওপর ওপরমুখী তীর চিহ্ন ⬆️) ট্যাপ করুন।"
+                  : "Tap the 'Share' icon (a square with an upward arrow ⬆️) located on Safari's bottom toolbar."}
+              </p>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="size-6 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-xs font-bold text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
+                ৩
+              </div>
+              <p className="text-muted-foreground leading-relaxed">
+                <strong className="text-foreground">{lang === "bn" ? "'Add to Home Screen' বেছে নিন:" : "Select 'Add to Home Screen':"}</strong>{" "}
+                {lang === "bn"
+                  ? "শেয়ার অপশনের তালিকা থেকে নিচের দিকে স্ক্রোল করে 'Add to Home Screen' (হোম স্ক্রিনে যোগ করুন) অপশনে চাপ দিন এবং উপরে ডানপাশে 'Add' বাটনে ট্যাপ করুন।"
+                  : "Scroll down in the share sheet, tap 'Add to Home Screen', then tap 'Add' in the top-right corner."}
+              </p>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <div className="size-6 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-xs font-bold text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5">
+                ৪
+              </div>
+              <p className="text-muted-foreground leading-relaxed">
+                <strong className="text-foreground">{lang === "bn" ? "ফুল-স্ক্রিনে কুরআন পাঠ উপভোগ করুন:" : "Enjoy Full-Screen App:"}</strong>{" "}
+                {lang === "bn"
+                  ? "আপনার আইফোনের হোমস্ক্রিনে 'কুরআন' আইকনটি তৈরি হয়ে যাবে। সেখানে ট্যাপ করলেই ব্রাউজারের কোনো অ্যাড্রেস বার বা ফ্রেম ছাড়াই একটি খাঁটি নেটিভ অ্যাপের মতো ফুলস্ক্রিনে কুরআন ওপেন হবে।"
+                  : "The 'কুরআন' app icon is now on your home screen. Launch it anytime to read the Quran in full-screen mode without browser bars."}
               </p>
             </div>
           </div>
