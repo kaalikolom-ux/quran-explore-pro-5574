@@ -341,6 +341,30 @@ function SingleArticlePage() {
         }
       }
 
+      // নিশ্চিত করা যে রিচ টেক্সট ফরম্যাট ও স্টাইলিং অক্ষুণ্ণ থাকে:
+      // যদি staticMatch-এ রিচ ফরম্যাটেড কন্টেন্ট (div class, table, badge ইত্যাদি) থাকে
+      // কিন্তু নির্বাচিত সংস্করণে তা মিসিং বা প্লেইন টেক্সটে স্ট্রিপড হয়ে থাকে,
+      // তবে সর্বদা কোডবেসের পূর্ণাঙ্গ রিচ সংস্করণটিই প্রাধান্য পাবে।
+      const staticHasRich = Boolean(
+        staticMatch?.content_bn &&
+          (staticMatch.content_bn.includes("<div class=") ||
+            staticMatch.content_bn.includes("<table") ||
+            staticMatch.content_bn.includes("class="))
+      );
+      const artHasRich = Boolean(
+        art.content_bn &&
+          (art.content_bn.includes("<div class=") ||
+            art.content_bn.includes("<table") ||
+            art.content_bn.includes("class="))
+      );
+
+      if (staticHasRich && (!artHasRich || (staticMatch.content_bn?.length || 0) > (art.content_bn?.length || 0) * 1.3)) {
+        art.content_bn = staticMatch.content_bn;
+        if (staticMatch.content_en) {
+          art.content_en = staticMatch.content_en;
+        }
+      }
+
       // ট্র্যাশ বা ডিলিট ফ্ল্যাগ নিশ্চিত করা
       const hasDeleted = candidates.some((c) => c.deleted_at) || isArticleTrashed(art) || isArticleTrashed(staticMatch);
       if (hasDeleted) {
