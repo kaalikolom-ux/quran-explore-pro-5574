@@ -51,6 +51,7 @@ import { formatArticleContent } from "@/lib/contentFormatter";
 import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
+import { ALL_ARTICLES_NAV, ArticleNavItem } from "@/lib/allArticlesNav";
 import { ArticleInlineEditorModal } from "@/components/ArticleInlineEditorModal";
 import { SocialShareBar } from "@/components/SocialShareBar";
 import { isUuid } from "@/lib/utils";
@@ -75,6 +76,71 @@ import {
   setCachedArticleTranslation,
 } from "@/lib/articleTranslation";
 
+export function getNavArticles(
+  currentSlugOrId?: string | null,
+  currentArticle?: any,
+  additionalArticles?: any[]
+): { prev: ArticleNavItem | null; next: ArticleNavItem | null } {
+  if (!currentSlugOrId && !currentArticle) return { prev: null, next: null };
+
+  let cleanSlug = currentSlugOrId || "";
+  try {
+    cleanSlug = decodeURIComponent(cleanSlug);
+  } catch {}
+  const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[currentSlugOrId || ""] || cleanSlug;
+  const targetId = currentArticle?.id || (isUuid(currentSlugOrId || "") ? currentSlugOrId : null);
+
+  // Combine ALL_ARTICLES_NAV with any dynamically passed new articles from DB
+  let fullList = ALL_ARTICLES_NAV;
+  if (additionalArticles && additionalArticles.length > 0) {
+    const existingIds = new Set(ALL_ARTICLES_NAV.map((a) => a.id));
+    const newItems: ArticleNavItem[] = [];
+    for (const item of additionalArticles) {
+      if (item && item.id && !existingIds.has(item.id) && item.published !== false && !item.deleted_at) {
+        newItems.push({
+          id: item.id,
+          slug: SLUG_ALIASES[item.slug] || item.slug,
+          title_bn: item.title_bn,
+          title_en: item.title_en || null,
+        });
+      }
+    }
+    if (newItems.length > 0) {
+      fullList = [...newItems, ...ALL_ARTICLES_NAV];
+    }
+  }
+
+  // Find index of current article
+  let curIdx = fullList.findIndex((a) => {
+    if (targetId && a.id === targetId) return true;
+    if (a.slug === effectiveSlug || a.slug === cleanSlug || a.slug === currentSlugOrId) return true;
+    if (SLUG_ALIASES[a.slug] === effectiveSlug || SLUG_ALIASES[a.slug] === cleanSlug) return true;
+    if (
+      currentArticle?.slug &&
+      (a.slug === currentArticle.slug || a.slug === (SLUG_ALIASES[currentArticle.slug] || currentArticle.slug))
+    )
+      return true;
+    return false;
+  });
+
+  if (curIdx === -1 && currentArticle?.title_bn) {
+    const cleanTitle = currentArticle.title_bn.trim();
+    curIdx = fullList.findIndex((a) => a.title_bn.trim() === cleanTitle);
+  }
+
+  if (curIdx === -1) {
+    return { prev: null, next: null };
+  }
+
+  // Reading progression:
+  // "পরবর্তী আর্টিকেল" (Next Article, right button -->): curIdx + 1 (advances forward to next article in feed)
+  // "পূর্ববর্তী আর্টিকেল" (Previous Article, left button <--): curIdx - 1 (goes back to previous article in feed)
+  const prev = curIdx > 0 ? fullList[curIdx - 1] : null;
+  const next = curIdx < fullList.length - 1 ? fullList[curIdx + 1] : null;
+
+  return { prev, next };
+}
+
 export const Route = createFileRoute("/articles/$slug")({
   loader: async ({ params }) => {
     let cleanSlug = params.slug;
@@ -93,7 +159,8 @@ export const Route = createFileRoute("/articles/$slug")({
         a.id === cleanSlug
     );
     if (staticMatch) {
-      return { article: { ...staticMatch, deleted_at: null, published: true } };
+      const art = { ...staticMatch, deleted_at: null, published: true };
+      return { article: art, navArticles: getNavArticles(params.slug, art) };
     }
 
     // 2. Query Supabase DB on SSR / navigation
@@ -116,7 +183,7 @@ export const Route = createFileRoute("/articles/$slug")({
           .eq("slug", candidate)
           .maybeSingle();
         if (data) {
-          return { article: data };
+          return { article: data, navArticles: getNavArticles(params.slug, data) };
         }
       }
 
@@ -129,7 +196,7 @@ export const Route = createFileRoute("/articles/$slug")({
           .eq("id", targetId)
           .maybeSingle();
         if (dataId) {
-          return { article: dataId };
+          return { article: dataId, navArticles: getNavArticles(params.slug, dataId) };
         }
       }
 
@@ -142,7 +209,7 @@ export const Route = createFileRoute("/articles/$slug")({
             .eq("id", id)
             .maybeSingle();
           if (dataMapped) {
-            return { article: dataMapped };
+            return { article: dataMapped, navArticles: getNavArticles(params.slug, dataMapped) };
           }
         }
       }
@@ -160,7 +227,7 @@ export const Route = createFileRoute("/articles/$slug")({
             return slugTokens.filter((tok) => aSlug.includes(tok.toLowerCase())).length >= Math.min(2, slugTokens.length);
           });
           if (match) {
-            return { article: match };
+            return { article: match, navArticles: getNavArticles(params.slug, match) };
           }
         }
       }
@@ -168,7 +235,7 @@ export const Route = createFileRoute("/articles/$slug")({
       console.warn("Route loader article fetch error:", err);
     }
 
-    return { article: null };
+    return { article: null, navArticles: getNavArticles(params.slug) };
   },
   head: ({ params, loaderData }) => {
     let cleanSlug = params.slug;
@@ -587,37 +654,18 @@ function SingleArticlePage() {
     }
   }, [article?.title_bn, article?.title_en, lang]);
 
-  // প্রাথমিক নেভিগেশন (0ms লোড - স্ট্যাটিক আর্টিকেলের জন্য তাৎক্ষণিক রেন্ডার)
+  // প্রাথমিক নেভিগেশন (0ms লোড - সকল ২৪৫ আর্টিকেলের জন্য তাৎক্ষণিক রেন্ডার)
   const initialNavArticles = useMemo(() => {
-    if (!initialStaticArticle) return undefined;
-    const curIdx = STATIC_ARTICLES.findIndex(
-      (a) => a.id === initialStaticArticle.id || a.slug === initialStaticArticle.slug
-    );
-    if (curIdx === -1) return undefined;
-    return {
-      next: curIdx > 0 ? STATIC_ARTICLES[curIdx - 1] : null,
-      prev: curIdx < STATIC_ARTICLES.length - 1 ? STATIC_ARTICLES[curIdx + 1] : null,
-    };
-  }, [initialStaticArticle]);
+    if (loaderData?.navArticles) return loaderData.navArticles;
+    return getNavArticles(slug, article || initialStaticArticle);
+  }, [loaderData?.navArticles, slug, article, initialStaticArticle]);
 
   // ২. পূর্ববর্তী ও পরবর্তী আর্টিকেল ফেচ (Next & Prev Article Navigation - ১০০% নির্ভরযোগ্য ও পূর্ণাঙ্গ তালিকা)
   const { data: navArticles } = useQuery({
     queryKey: ["article-prev-next-nav", article?.id, slug],
     initialData: initialNavArticles,
-    enabled: Boolean(article?.id),
+    enabled: Boolean(article?.id || slug),
     queryFn: async () => {
-      if (!article) return { prev: null, next: null };
-
-      function isSameArticle(a: any, b: any) {
-        if (!a || !b) return false;
-        if (a.id && b.id && a.id === b.id) return true;
-        if (a.slug && b.slug && a.slug === b.slug) return true;
-        if (a.slug && b.slug && (SLUG_ALIASES[a.slug] === b.slug || SLUG_ALIASES[b.slug] === a.slug)) return true;
-        if (a.title_bn && b.title_bn && a.title_bn.trim() === b.title_bn.trim()) return true;
-        return false;
-      }
-
-      // সব অ্যাক্টিভ প্রকাশিত আর্টিকেল ফেচ করা
       let rawDb: any[] = [];
       try {
         const { data: dbArticles } = await supabase
@@ -625,125 +673,16 @@ function SingleArticlePage() {
           .select("id, slug, title_bn, title_en, created_at, published_at")
           .eq("published", true)
           .is("deleted_at", null)
-          .order("created_at", { ascending: false });
+          .order("created_at", { ascending: false })
+          .limit(300);
         if (Array.isArray(dbArticles)) rawDb = dbArticles;
       } catch (err) {
         console.warn("Error fetching articles for navigation:", err);
       }
 
-      const cachedList = await getCachedDynamicArticles();
-      const combined = [...rawDb];
-      for (const ca of cachedList) {
-        if (!combined.some((x) => isSameArticle(x, ca))) {
-          combined.push(ca);
-        }
-      }
-
-      // স্ট্যাটিক আর্টিকেল থেকে ডুপ্লিকেট পরিহার করে বাকিগুলো যোগ করা
-      for (const sa of STATIC_ARTICLES) {
-        if (!combined.some((da) => isSameArticle(da, sa))) {
-          combined.push({
-            id: sa.id,
-            slug: sa.slug,
-            title_bn: sa.title_bn,
-            title_en: sa.title_en,
-            created_at: sa.created_at,
-            published_at: sa.published_at,
-          });
-        }
-      }
-
-      const permanentlyDeleted = getPermanentlyDeletedKeys();
-      const trashedKeys = getTrashedArticleKeys();
-
-      const validCombined = combined.filter((a: any) => {
-        const aId = a.id?.toLowerCase();
-        const aSlug = a.slug?.toLowerCase();
-        if (aId && permanentlyDeleted.has(aId)) return false;
-        if (aSlug && permanentlyDeleted.has(aSlug)) return false;
-        if (!isAdmin) {
-          if (a.deleted_at) return false;
-          if (a.published === false) return false;
-          if (aId && trashedKeys.has(aId)) return false;
-          if (aSlug && trashedKeys.has(aSlug)) return false;
-        }
-        return true;
-      });
-
-      // ক্যানোনিক্যাল স্লাগ প্রয়োগ ও সময়ানুসারে সাজানো (নতুন থেকে পুরানো)
-      const allArticles = validCombined
-        .map((art: any) => ({
-          ...art,
-          slug: SLUG_ALIASES[art.slug] || art.slug,
-        }))
-        .sort((a: any, b: any) => {
-          const timeA = new Date(a.created_at || a.published_at || 0).getTime();
-          const timeB = new Date(b.created_at || b.published_at || 0).getTime();
-          return timeB - timeA;
-        });
-
-      if (allArticles.length <= 1) {
-        return { prev: null, next: null };
-      }
-
-      let cleanSlug = slug;
-      try {
-        cleanSlug = decodeURIComponent(slug);
-      } catch {}
-      const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[slug] || cleanSlug;
-
-      // বর্তমান আর্টিকেলের পজিশন বের করা
-      const currentIndex = allArticles.findIndex(
-        (a) =>
-          isSameArticle(a, article) ||
-          a.id === article.id ||
-          a.slug === slug ||
-          a.slug === cleanSlug ||
-          a.slug === effectiveSlug ||
-          SLUG_ALIASES[a.slug] === slug ||
-          SLUG_ALIASES[a.slug] === effectiveSlug
-      );
-
-      if (currentIndex === -1) {
-        return { prev: null, next: null };
-      }
-
-      // পূর্ববর্তী ও পরবর্তী ভিন্ন ও স্বতন্ত্র আর্টিকেল নিশ্চিত করা (যাতে কোনো সেলফ-লুপ বা ডুপ্লিকেট না ঘটে)
-      let next = null;
-      for (let i = currentIndex - 1; i >= 0; i--) {
-        const cand = allArticles[i];
-        if (
-          !isSameArticle(cand, article) &&
-          cand.slug !== slug &&
-          cand.slug !== cleanSlug &&
-          cand.slug !== effectiveSlug
-        ) {
-          next = cand;
-          break;
-        }
-      }
-
-      let prev = null;
-      for (let i = currentIndex + 1; i < allArticles.length; i++) {
-        const cand = allArticles[i];
-        if (
-          !isSameArticle(cand, article) &&
-          cand.slug !== slug &&
-          cand.slug !== cleanSlug &&
-          cand.slug !== effectiveSlug
-        ) {
-          prev = cand;
-          break;
-        }
-      }
-
-      return {
-        prev: prev || null,
-        next: next || null,
-      };
+      return getNavArticles(slug, article, rawDb);
     },
   });
-
 
   const prevArticle = navArticles?.prev;
   const nextArticle = navArticles?.next;
