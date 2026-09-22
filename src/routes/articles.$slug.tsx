@@ -580,64 +580,138 @@ function SingleArticlePage() {
     }
   }, [article?.title_bn, article?.title_en, lang]);
 
-  // ২. পূর্ববর্তী ও পরবর্তী আর্টিকেল ফেচ (Next & Prev Article Navigation - ১০০% নির্ভরযোগ্য)
+  // প্রাথমিক নেভিগেশন (0ms লোড - স্ট্যাটিক আর্টিকেলের জন্য তাৎক্ষণিক রেন্ডার)
+  const initialNavArticles = useMemo(() => {
+    if (!initialStaticArticle) return undefined;
+    const curIdx = STATIC_ARTICLES.findIndex(
+      (a) => a.id === initialStaticArticle.id || a.slug === initialStaticArticle.slug
+    );
+    if (curIdx === -1) return undefined;
+    return {
+      next: curIdx > 0 ? STATIC_ARTICLES[curIdx - 1] : null,
+      prev: curIdx < STATIC_ARTICLES.length - 1 ? STATIC_ARTICLES[curIdx + 1] : null,
+    };
+  }, [initialStaticArticle]);
+
+  // ২. পূর্ববর্তী ও পরবর্তী আর্টিকেল ফেচ (Next & Prev Article Navigation - ১০০% নির্ভরযোগ্য ও পূর্ণাঙ্গ তালিকা)
   const { data: navArticles } = useQuery({
     queryKey: ["article-prev-next-nav", article?.id, slug],
+    initialData: initialNavArticles,
     enabled: Boolean(article?.id),
     queryFn: async () => {
       if (!article) return { prev: null, next: null };
 
-      // সব অ্যাক্টিভ প্রকাশিত আর্টিকেল ফেচ করা
-      const { data: dbArticles } = await supabase
-        .from("articles")
-        .select("id, slug, title_bn, title_en, created_at, published_at")
-        .eq("published", true)
-        .is("deleted_at", null)
-        .order("created_at", { ascending: false });
+      function isSameArticle(a: any, b: any) {
+        if (!a || !b) return false;
+        if (a.id && b.id && a.id === b.id) return true;
+        if (a.slug && b.slug && a.slug === b.slug) return true;
+        if (a.slug && b.slug && (SLUG_ALIASES[a.slug] === b.slug || SLUG_ALIASES[b.slug] === a.slug)) return true;
+        if (a.title_bn && b.title_bn && a.title_bn.trim() === b.title_bn.trim()) return true;
+        return false;
+      }
 
-      const rawDb = Array.isArray(dbArticles) ? dbArticles : [];
+      // সব অ্যাক্টিভ প্রকাশিত আর্টিকেল ফেচ করা
+      let rawDb: any[] = [];
+      try {
+        const { data: dbArticles } = await supabase
+          .from("articles")
+          .select("id, slug, title_bn, title_en, created_at, published_at")
+          .eq("published", true)
+          .is("deleted_at", null)
+          .order("created_at", { ascending: false });
+        if (Array.isArray(dbArticles)) rawDb = dbArticles;
+      } catch (err) {
+        console.warn("Error fetching articles for navigation:", err);
+      }
+
       const cachedList = await getCachedDynamicArticles();
       const combined = [...rawDb];
       for (const ca of cachedList) {
-        if (!combined.some((x) => x.slug === ca.slug || x.id === ca.id)) {
+        if (!combined.some((x) => isSameArticle(x, ca))) {
           combined.push(ca);
         }
       }
 
-      const staticRemaining = STATIC_ARTICLES.filter(
-        (sa) => !combined.some((da) => da.slug === sa.slug || da.id === sa.id)
-      ).map((sa) => ({
-        id: sa.id,
-        slug: sa.slug,
-        title_bn: sa.title_bn,
-        title_en: sa.title_en,
-        created_at: sa.created_at,
-        published_at: sa.published_at,
-      }));
-      const allArticles = [...combined, ...staticRemaining].sort((a: any, b: any) => {
-        const timeA = new Date(a.created_at || a.published_at || 0).getTime();
-        const timeB = new Date(b.created_at || b.published_at || 0).getTime();
-        return timeB - timeA;
-      });
+      // স্ট্যাটিক আর্টিকেল থেকে ডুপ্লিকেট পরিহার করে বাকিগুলো যোগ করা
+      for (const sa of STATIC_ARTICLES) {
+        if (!combined.some((da) => isSameArticle(da, sa))) {
+          combined.push({
+            id: sa.id,
+            slug: sa.slug,
+            title_bn: sa.title_bn,
+            title_en: sa.title_en,
+            created_at: sa.created_at,
+            published_at: sa.published_at,
+          });
+        }
+      }
+
+      // ক্যানোনিক্যাল স্লাগ প্রয়োগ ও সময়ানুসারে সাজানো (নতুন থেকে পুরানো)
+      const allArticles = combined
+        .map((art: any) => ({
+          ...art,
+          slug: SLUG_ALIASES[art.slug] || art.slug,
+        }))
+        .sort((a: any, b: any) => {
+          const timeA = new Date(a.created_at || a.published_at || 0).getTime();
+          const timeB = new Date(b.created_at || b.published_at || 0).getTime();
+          return timeB - timeA;
+        });
 
       if (allArticles.length <= 1) {
         return { prev: null, next: null };
       }
 
+      let cleanSlug = slug;
+      try {
+        cleanSlug = decodeURIComponent(slug);
+      } catch {}
+      const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[slug] || cleanSlug;
+
       // বর্তমান আর্টিকেলের পজিশন বের করা
       const currentIndex = allArticles.findIndex(
-        (a) => a.id === article.id || a.slug === slug
+        (a) =>
+          isSameArticle(a, article) ||
+          a.id === article.id ||
+          a.slug === slug ||
+          a.slug === cleanSlug ||
+          a.slug === effectiveSlug ||
+          SLUG_ALIASES[a.slug] === slug ||
+          SLUG_ALIASES[a.slug] === effectiveSlug
       );
 
       if (currentIndex === -1) {
         return { prev: null, next: null };
       }
 
-      // যেহেতু created_at desc অনুযায়ী সাজানো:
-      // currentIndex - 1 হলো নতুন (পরবর্তী / Next) পোস্ট
-      // currentIndex + 1 হলো পুরানো (পূর্ববর্তী / Prev) পোস্ট
-      const next = currentIndex > 0 ? allArticles[currentIndex - 1] : null;
-      const prev = currentIndex < allArticles.length - 1 ? allArticles[currentIndex + 1] : null;
+      // পূর্ববর্তী ও পরবর্তী ভিন্ন ও স্বতন্ত্র আর্টিকেল নিশ্চিত করা (যাতে কোনো সেলফ-লুপ বা ডুপ্লিকেট না ঘটে)
+      let next = null;
+      for (let i = currentIndex - 1; i >= 0; i--) {
+        const cand = allArticles[i];
+        if (
+          !isSameArticle(cand, article) &&
+          cand.slug !== slug &&
+          cand.slug !== cleanSlug &&
+          cand.slug !== effectiveSlug
+        ) {
+          next = cand;
+          break;
+        }
+      }
+
+      let prev = null;
+      for (let i = currentIndex + 1; i < allArticles.length; i++) {
+        const cand = allArticles[i];
+        if (
+          !isSameArticle(cand, article) &&
+          cand.slug !== slug &&
+          cand.slug !== cleanSlug &&
+          cand.slug !== effectiveSlug
+        ) {
+          prev = cand;
+          break;
+        }
+      }
 
       return {
         prev: prev || null,
@@ -645,6 +719,7 @@ function SingleArticlePage() {
       };
     },
   });
+
 
   const prevArticle = navArticles?.prev;
   const nextArticle = navArticles?.next;

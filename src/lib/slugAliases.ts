@@ -336,26 +336,21 @@ export const SLUG_ALIASES: Record<string, string> = {
   "zakat-distribution-loop-macro-economics-30-39": "zakat-distribution-loop-economy",
   "zalika-dhalika-shobder-ortho-o-quranic-proyog": "zalika-linguistic-dimensions",
 
-  // Bidirectional cross-mappings between Static Articles & Database Articles
+  // Canonical mappings between Database Slugs & Static Slugs
   "complete-list-25-prophets-and": "chronology-25-prophets-quran",
-  "chronology-25-prophets-quran": "complete-list-25-prophets-and",
   "whose-hands-rule-religion": "judicial-tawheed-authority",
-  "judicial-tawheed-authority": "whose-hands-rule-religion",
   "what-shirk-who-polytheists": "shirk-mushrikun-beyond-idolatry",
-  "shirk-mushrikun-beyond-idolatry": "what-shirk-who-polytheists",
   "qur-any-reference-sun-rising": "sun-rising-west-linguistic-study",
-  "sun-rising-west-linguistic-study": "qur-any-reference-sun-rising",
-  "sun-rising-west-investigation": "qur-any-reference-sun-rising",
+  "sun-rising-west-investigation": "sun-rising-west-linguistic-study",
   "zakat": "zakat-distribution-loop-economy",
   "names-114-surahs-quran-conventional": "114-surah-names-cosmic-os",
   "i-swear": "quranic-waw-oath-vs-witness",
   "perspectives-science-and-quran": "earth-rotation-science-quran",
   "mathani-minhaj-and-imperative-true": "mathani-minhaj-true-meaning",
-  "mathani-minhaj-true-meaning": "mathani-minhaj-and-imperative-true",
   "linguistic-theological-analysis-surah-yunus": "surah-yunus-10-100-faith",
-  "surah-yunus-10-100-faith": "linguistic-theological-analysis-surah-yunus",
   "four-letters-life-and-universe": "dna-four-letters-universe",
   "limitations-human-words-and-infinite": "declaring-greatness-allah-words",
   "aptronyms-and-systemic-divine-onomastic": "prophet-names-aptronyms-coding",
 };
+
 
