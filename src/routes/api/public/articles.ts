@@ -2,7 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { SLUG_ALIASES } from "@/lib/slugAliases";
+import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { supabase } from "@/integrations/supabase/client";
+import { isUuid } from "@/lib/utils";
 
 const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -47,7 +49,17 @@ export const Route = createFileRoute("/api/public/articles")({
             // B. Also check Supabase DB
             let dbMatch: any = null;
             try {
-              const candidates = Array.from(new Set([effectiveSlug, slugParam, cleanSlug].filter(Boolean)));
+              // Find reverse alias matches
+              const reverseAliases: string[] = [];
+              for (const [k, v] of Object.entries(SLUG_ALIASES)) {
+                if (v === effectiveSlug || v === cleanSlug || v === slugParam) {
+                  reverseAliases.push(k);
+                }
+              }
+
+              const candidates = Array.from(
+                new Set([effectiveSlug, slugParam, cleanSlug, ...reverseAliases].filter(Boolean))
+              );
               for (const candidate of candidates) {
                 const { data } = await supabase
                   .from("articles")
@@ -60,13 +72,32 @@ export const Route = createFileRoute("/api/public/articles")({
                 }
               }
 
-              if (!dbMatch) {
+              // Try by UUID if valid
+              if (!dbMatch && (isUuid(slugParam) || isUuid(cleanSlug))) {
+                const targetId = isUuid(cleanSlug) ? cleanSlug : slugParam;
                 const { data: dataId } = await supabase
                   .from("articles")
                   .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
-                  .eq("id", slugParam)
+                  .eq("id", targetId)
                   .maybeSingle();
                 if (dataId) dbMatch = dataId;
+              }
+
+              // Try PRECOMPILED_DB_SLUG_MAP reverse lookup
+              if (!dbMatch) {
+                for (const [id, s] of Object.entries(PRECOMPILED_DB_SLUG_MAP)) {
+                  if (s === effectiveSlug || s === cleanSlug || s === slugParam) {
+                    const { data: dataMapped } = await supabase
+                      .from("articles")
+                      .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
+                      .eq("id", id)
+                      .maybeSingle();
+                    if (dataMapped) {
+                      dbMatch = dataMapped;
+                      break;
+                    }
+                  }
+                }
               }
             } catch (dbErr) {
               console.warn("DB fetch error in /api/public/articles:", dbErr);

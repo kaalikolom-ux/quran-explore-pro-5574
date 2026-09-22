@@ -50,6 +50,7 @@ import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
 import { formatArticleContent } from "@/lib/contentFormatter";
 import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { ArticleInlineEditorModal } from "@/components/ArticleInlineEditorModal";
 import { SocialShareBar } from "@/components/SocialShareBar";
 import { isUuid } from "@/lib/utils";
@@ -75,16 +76,117 @@ import {
 } from "@/lib/articleTranslation";
 
 export const Route = createFileRoute("/articles/$slug")({
-  head: ({ params }) => {
+  loader: async ({ params }) => {
     let cleanSlug = params.slug;
     try {
       cleanSlug = decodeURIComponent(params.slug);
     } catch {}
     const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[params.slug] || cleanSlug;
 
-    const meta = STATIC_ARTICLES_META.find(
-      (a) => a.slug === params.slug || a.slug === cleanSlug || a.slug === effectiveSlug || a.id === params.slug || a.id === cleanSlug
+    // 1. Check STATIC_ARTICLES (instant in-memory, 0ms load)
+    const staticMatch = STATIC_ARTICLES.find(
+      (a) =>
+        a.slug === params.slug ||
+        a.slug === cleanSlug ||
+        a.slug === effectiveSlug ||
+        a.id === params.slug ||
+        a.id === cleanSlug
     );
+    if (staticMatch) {
+      return { article: staticMatch };
+    }
+
+    // 2. Query Supabase DB on SSR / navigation
+    try {
+      const reverseAliases: string[] = [];
+      for (const [k, v] of Object.entries(SLUG_ALIASES)) {
+        if (v === effectiveSlug || v === cleanSlug || v === params.slug) {
+          reverseAliases.push(k);
+        }
+      }
+
+      const slugCandidates = Array.from(
+        new Set([effectiveSlug, params.slug, cleanSlug, ...reverseAliases].filter(Boolean))
+      );
+
+      for (const candidate of slugCandidates) {
+        const { data } = await supabase
+          .from("articles")
+          .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
+          .eq("slug", candidate)
+          .maybeSingle();
+        if (data) {
+          return { article: data };
+        }
+      }
+
+      // 3. Try by UUID if valid
+      if (isUuid(cleanSlug) || isUuid(params.slug)) {
+        const targetId = isUuid(cleanSlug) ? cleanSlug : params.slug;
+        const { data: dataId } = await supabase
+          .from("articles")
+          .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
+          .eq("id", targetId)
+          .maybeSingle();
+        if (dataId) {
+          return { article: dataId };
+        }
+      }
+
+      // 4. Try PRECOMPILED_DB_SLUG_MAP reverse lookup
+      for (const [id, s] of Object.entries(PRECOMPILED_DB_SLUG_MAP)) {
+        if (s === effectiveSlug || s === cleanSlug || s === params.slug) {
+          const { data: dataMapped } = await supabase
+            .from("articles")
+            .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
+            .eq("id", id)
+            .maybeSingle();
+          if (dataMapped) {
+            return { article: dataMapped };
+          }
+        }
+      }
+
+      // 5. Fallback: match by title keywords or partial slug
+      const slugTokens = cleanSlug.split("-").filter((t) => t.length > 3);
+      if (slugTokens.length > 0) {
+        const { data: dbAll } = await supabase
+          .from("articles")
+          .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
+          .limit(100);
+        if (Array.isArray(dbAll)) {
+          const match = dbAll.find((a) => {
+            const aSlug = (a.slug || "").toLowerCase();
+            return slugTokens.filter((tok) => aSlug.includes(tok.toLowerCase())).length >= Math.min(2, slugTokens.length);
+          });
+          if (match) {
+            return { article: match };
+          }
+        }
+      }
+    } catch (err) {
+      console.warn("Route loader article fetch error:", err);
+    }
+
+    return { article: null };
+  },
+  head: ({ params, loaderData }) => {
+    let cleanSlug = params.slug;
+    try {
+      cleanSlug = decodeURIComponent(params.slug);
+    } catch {}
+    const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[params.slug] || cleanSlug;
+
+    const meta =
+      loaderData?.article ||
+      STATIC_ARTICLES_META.find(
+        (a) =>
+          a.slug === params.slug ||
+          a.slug === cleanSlug ||
+          a.slug === effectiveSlug ||
+          a.id === params.slug ||
+          a.id === cleanSlug
+      );
 
     const postTitle = meta?.title_bn || meta?.title_en;
     const pageTitle = postTitle
@@ -122,6 +224,7 @@ export const Route = createFileRoute("/articles/$slug")({
   errorComponent: SingleArticleErrorComponent,
 });
 
+
 function SingleArticleErrorComponent({ error, reset }: { error: any; reset: () => void }) {
   const { lang } = usePrefs();
   return (
@@ -152,6 +255,7 @@ function SingleArticleErrorComponent({ error, reset }: { error: any; reset: () =
 
 function SingleArticlePage() {
   const { slug } = Route.useParams();
+  const loaderData = Route.useLoaderData();
   const navigate = useNavigate();
   const { lang } = usePrefs();
   const { isLoggedIn, canAccessCategory, isLoading: accessLoading } = useCategoryAccess();
@@ -232,10 +336,12 @@ function SingleArticlePage() {
     return found;
   }, [slug, isAdmin]);
 
-  const [initialCachedArticle, setInitialCachedArticle] = useState<any>(() => initialStaticArticle);
+  const [initialCachedArticle, setInitialCachedArticle] = useState<any>(
+    () => initialStaticArticle || loaderData?.article
+  );
 
   useEffect(() => {
-    if (!initialStaticArticle) {
+    if (!initialStaticArticle && !loaderData?.article) {
       getCachedArticleBySlug(slug).then((cached) => {
         if (cached && !isArticlePermanentlyDeleted(cached.slug || cached.id)) {
           if (isAdmin || !isArticleTrashed(cached)) {
@@ -243,16 +349,16 @@ function SingleArticlePage() {
           }
         }
       });
-    } else {
+    } else if (initialStaticArticle) {
       // যদি স্ট্যাটিক আর্টিকেল কোডে থাকে, ব্রাউজারের অফলাইন ক্যাশকে সাথে সাথে আপডেট করে দেওয়া যাতে পুরনো ক্যাশ মুছে যায়
       saveArticleToOfflineCache(initialStaticArticle).catch(() => {});
     }
-  }, [slug, initialStaticArticle, isAdmin]);
+  }, [slug, initialStaticArticle, loaderData?.article, isAdmin]);
 
   // ১. সিঙ্গেল আর্টিকেল বিস্তারিত ফেচ (১০০% নিরাপদ, ডুয়েল ক্যাশ ও নির্ভরযোগ্য কুয়েরি)
   const { data: article, isLoading } = useQuery({
     queryKey: ["article-single-detail", slug],
-    initialData: initialStaticArticle || initialCachedArticle,
+    initialData: initialStaticArticle || loaderData?.article || initialCachedArticle,
     staleTime: 1000 * 15,
     queryFn: async () => {
       let cleanSlug = slug;
@@ -286,7 +392,16 @@ function SingleArticlePage() {
       // ৪. ডাটাবেজ (Supabase) চেক করা
       let dbArt: any = null;
       try {
-        const slugCandidates = Array.from(new Set([effectiveSlug, slug, cleanSlug].filter(Boolean)));
+        const reverseAliases: string[] = [];
+        for (const [k, v] of Object.entries(SLUG_ALIASES)) {
+          if (v === effectiveSlug || v === cleanSlug || v === slug) {
+            reverseAliases.push(k);
+          }
+        }
+
+        const slugCandidates = Array.from(
+          new Set([effectiveSlug, slug, cleanSlug, ...reverseAliases].filter(Boolean))
+        );
         for (const candidate of slugCandidates) {
           const { data } = await supabase
             .from("articles")
@@ -299,13 +414,54 @@ function SingleArticlePage() {
           }
         }
 
-        if (!dbArt && isUuid(cleanSlug)) {
+        if (!dbArt && (isUuid(cleanSlug) || isUuid(slug))) {
+          const targetId = isUuid(cleanSlug) ? cleanSlug : slug;
           const { data: dbArtById } = await supabase
             .from("articles")
             .select("*")
-            .eq("id", cleanSlug)
+            .eq("id", targetId)
             .maybeSingle();
           if (dbArtById) dbArt = dbArtById;
+        }
+
+        // Try PRECOMPILED_DB_SLUG_MAP reverse lookup
+        if (!dbArt) {
+          for (const [id, s] of Object.entries(PRECOMPILED_DB_SLUG_MAP)) {
+            if (s === effectiveSlug || s === cleanSlug || s === slug) {
+              const { data: dataMapped } = await supabase
+                .from("articles")
+                .select("*")
+                .eq("id", id)
+                .maybeSingle();
+              if (dataMapped) {
+                dbArt = dataMapped;
+                break;
+              }
+            }
+          }
+        }
+
+        // Fallback: match by title keywords or partial slug
+        if (!dbArt) {
+          const slugTokens = cleanSlug.split("-").filter((t) => t.length > 3);
+          if (slugTokens.length > 0) {
+            const { data: dbAll } = await supabase
+              .from("articles")
+              .select("*")
+              .limit(100);
+            if (Array.isArray(dbAll)) {
+              const match = dbAll.find((a) => {
+                const aSlug = (a.slug || "").toLowerCase();
+                return (
+                  slugTokens.filter((tok) => aSlug.includes(tok.toLowerCase())).length >=
+                  Math.min(2, slugTokens.length)
+                );
+              });
+              if (match) {
+                dbArt = match;
+              }
+            }
+          }
         }
       } catch (dbErr) {
         console.warn("Supabase query error in articles.$slug:", dbErr);
@@ -371,10 +527,18 @@ function SingleArticlePage() {
         art.deleted_at = art.deleted_at || candidates.find((c) => c.deleted_at)?.deleted_at || new Date().toISOString();
       }
 
+      // যদি staticMatch উপস্থিত থাকে এবং তা প্রকাশিত হয় (published !== false),
+      // কিন্তু ডাটাবেজ সংস্করণে কোনো কারণে published === false থাকে (ভুলবশত ড্রাফট হিসেবে থাকা),
+      // তবে প্রকাশিত স্ট্যাটিক সংস্করণটির ভিজিবিলিটি বজায় থাকবে (যদি না তা অ্যাডমিন কর্তৃক ট্র্যাশ করা হয়ে থাকে)
+      if (staticMatch && staticMatch.published !== false && art.published === false && !hasDeleted) {
+        art.published = true;
+      }
+
       // অফলাইনে ভবিষ্যতে যাতে ইন্টারনেট ছাড়াই খোলা যায় সেজন্য ক্যাশে সংরক্ষণ (যদি ট্র্যাশ বা পার্মানেন্ট ডিলিট না হয়)
       if (!hasDeleted && !isArticlePermanentlyDeleted(art.slug || art.id)) {
         saveArticleToOfflineCache(art).catch(() => {});
       }
+
 
       // লেখক ফেচ (যদি author_id থাকে ও তা বৈধ UUID হয় এবং art.author অবজেক্ট না থাকে)
       let author = art.author || null;
