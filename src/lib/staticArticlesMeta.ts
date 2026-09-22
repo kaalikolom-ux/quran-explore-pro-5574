@@ -101,7 +101,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "slug": "hajj-geographical-pilgrimage-or-global-intellectual-process",
     "title_bn": "হজ: ভৌগোলিক সফর, নাকি মানবজাতির জন্য এক বৈশ্বিক বুদ্ধিবৃত্তিক প্রক্রিয়া?",
     "title_en": "Hajj: A Geographical Pilgrimage, or a Global Intellectual Process for Humanity?",
-    "excerpt_bn": "কুরআনে 'হজ', 'বাইত', 'সাবিল', 'মানাফি‘', 'জিদাল' ও 'শুহুদ' শব্দের মূলধাতু ও আয়াতের সামগ্রিক ব্যবহার পর্যালোচনা। হজ কি কেবল একটি ভৌগোলিক আনুষ্ঠানিক আচার, নাকি যুক্তিনির্ভর সংলাপ, সমতা ও মানবকল্যাণকেন্দ্রিক এক বৈশ্বিক প্রক্রিয়া?",
+    "excerpt_bn": "কুরআনে ‘হজ’ কি কেবল একটি নির্দিষ্ট ভৌগোলিক স্থানে সম্পাদিত আচার, নাকি এর মধ্যে মানবজাতির সামগ্রিক কল্যাণ ও যুক্তিনির্ভর সংলাপের বৈশ্বিক বুদ্ধিবৃত্তিক প্রক্রিয়া নিহিত? ২২টি সুনির্দিষ্ট পরিচ্ছেদে শব্দতাত্ত্বিক ও আন্তঃআয়াতিক পূর্ণাঙ্গ বিশ্লেষণ।",
     "excerpt_en": "A linguistic and thematic analysis of Hajj, Bayt, Sabil, Manafi', and Jidal in the Quran. Is Hajj merely a geographical ritual, or a global intellectual and socio-ethical process for humanity?",
     "cover_image_url": null,
     "published": true,
