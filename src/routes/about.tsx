@@ -470,7 +470,7 @@ function AboutPage() {
             <span>•</span>
             <span>Package: <code className="bg-muted px-1.5 py-0.5 rounded text-[11px] font-mono text-primary">com.notabene.quranexplorer</code></span>
             <span>•</span>
-            <span>Version: <strong className="text-foreground">3.2.6 (ডুয়েল সাপোর্ট)</strong></span>
+            <span>Version: <strong className="text-foreground">3.2.8 (ডুয়েল সাপোর্ট)</strong></span>
           </div>
           <div className="text-[11px] text-muted-foreground pt-1">
             © 2026 <strong>notabene inc.</strong> All rights reserved. Developed by notabene inc. • Support: <a href="mailto:support@notabene.com" className="text-primary hover:underline">support@notabene.com</a> / <a href="mailto:contact@wooniche.com" className="text-primary hover:underline">contact@wooniche.com</a>

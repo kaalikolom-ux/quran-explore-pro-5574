@@ -3446,7 +3446,7 @@ export function WordPressSettingsAdmin({
                     </span>
                   </div>
                   <Button asChild size="sm" className="h-7 text-xs bg-emerald-600 hover:bg-emerald-500 text-white">
-                    <a href="/quran.aab" download="quran-v3.0.1.aab">
+                    <a href="/quran.aab" download="quran-v3.2.8.aab">
                       <Download className="size-3 mr-1.5" />
                       AAB বান্ডেল ডাউনলোড
                     </a>

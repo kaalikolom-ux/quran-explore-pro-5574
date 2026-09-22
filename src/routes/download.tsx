@@ -357,12 +357,12 @@ function DownloadPage() {
                   </div>
                   <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
                     {lang === "bn"
-                      ? "গুগল প্লে কনসোলে রিলিজ আপলোডের মূল ফাইল (v3.0.1 • সাইজ: ~৮৮ KB)। ২০২১ সালের আগস্ট থেকে প্লে স্টোরে AAB বাধ্যতামূলক।"
-                      : "The official binary required by Google Play Console (v3.0.1 • Size: ~88 KB). Mandatory format for Play Store releases."}
+                      ? "গুগল প্লে কনসোলে রিলিজ আপলোডের মূল ফাইল (v3.2.8 • সাইজ: ~৮৮ KB)। ২০২১ সালের আগস্ট থেকে প্লে স্টোরে AAB বাধ্যতামূলক।"
+                      : "The official binary required by Google Play Console (v3.2.8 • Size: ~88 KB). Mandatory format for Play Store releases."}
                   </p>
                 </div>
                 <Button asChild size="sm" className="w-full h-10 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white">
-                  <a href="/quran.aab" download="quran-v3.0.1.aab">
+                  <a href="/quran.aab" download="quran-v3.2.8.aab">
                     <Download className="size-3.5 mr-1.5" />
                     {lang === "bn" ? "AAB বান্ডেল ডাউনলোড (.aab)" : "Download AAB Bundle (.aab)"}
                   </a>
