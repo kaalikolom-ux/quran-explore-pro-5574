@@ -97,6 +97,64 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "e9a0b1c2-d3e4-4f5a-8b9c-0d1e2f3a4b5c",
+    "slug": "hajj-geographical-pilgrimage-or-global-intellectual-process",
+    "title_bn": "হজ: ভৌগোলিক সফর, নাকি মানবজাতির জন্য এক বৈশ্বিক বুদ্ধিবৃত্তিক প্রক্রিয়া?",
+    "title_en": "Hajj: A Geographical Pilgrimage, or a Global Intellectual Process for Humanity?",
+    "excerpt_bn": "কুরআনে 'হজ', 'বাইত', 'সাবিল', 'মানাফি‘', 'জিদাল' ও 'শুহুদ' শব্দের মূলধাতু ও আয়াতের সামগ্রিক ব্যবহার পর্যালোচনা। হজ কি কেবল একটি ভৌগোলিক আনুষ্ঠানিক আচার, নাকি যুক্তিনির্ভর সংলাপ, সমতা ও মানবকল্যাণকেন্দ্রিক এক বৈশ্বিক প্রক্রিয়া?",
+    "excerpt_en": "A linguistic and thematic analysis of Hajj, Bayt, Sabil, Manafi', and Jidal in the Quran. Is Hajj merely a geographical ritual, or a global intellectual and socio-ethical process for humanity?",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-22T09:51:31.401Z",
+    "created_at": "2026-09-22T09:51:31.420Z",
+    "updated_at": "2026-09-22T09:51:31.420Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+    ],
+    "tags": [
+      "কুরআনিক",
+      "হজ",
+      "হজের স্বরূপ",
+      "শব্দতত্ত্ব",
+      "তাদাব্বুর",
+      "কুরআন গবেষণা",
+      "মানাফি",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    },
+    "categories": [
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+        "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+        "sort_order": 2,
+        "is_restricted": false
+      }
+    ]
+  },
+  {
     "id": "d8e9f0a1-b2c3-4d4e-9f01-2a3b4c5d6e7f",
     "slug": "salat-ki-namaz-quranic-shorup-semantic-study",
     "title_bn": "সালাত কি নামায? কুরআনে সালাতের স্বরূপ, দৈহিক প্রকাশ ও অর্থগত অনুসন্ধান",
