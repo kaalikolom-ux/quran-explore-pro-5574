@@ -758,6 +758,50 @@ function SingleArticlePage() {
     };
   }, []);
 
+  // Automated English Translation for articles without manual content_en
+  const [autoTranslatedContent, setAutoTranslatedContent] = useState<string | null>(() => {
+    return getCachedArticleTranslation(article?.slug || article?.id || slug);
+  });
+  const [isTranslating, setIsTranslating] = useState(false);
+  const [translationProgress, setTranslationProgress] = useState(0);
+  const [showOriginalBengali, setShowOriginalBengali] = useState(false);
+
+  useEffect(() => {
+    // When lang is English and article has no English content, and not showing original
+    if (lang === "en" && article && !article.content_en && article.content_bn && !showOriginalBengali) {
+      const cached = getCachedArticleTranslation(article.slug || article.id || slug);
+      if (cached) {
+        setAutoTranslatedContent(formatArticleContent(cached));
+        return;
+      }
+
+      let isCancelled = false;
+      setIsTranslating(true);
+      setTranslationProgress(10);
+
+      translateBengaliHtml(article.content_bn, (progress) => {
+        if (!isCancelled) setTranslationProgress(progress);
+      })
+        .then((translated) => {
+          if (!isCancelled && translated) {
+            const richFormatted = formatArticleContent(translated);
+            setAutoTranslatedContent(richFormatted);
+            setCachedArticleTranslation(article.slug || article.id || slug, richFormatted);
+          }
+        })
+        .catch((err) => {
+          console.warn("Automated article translation failed:", err);
+        })
+        .finally(() => {
+          if (!isCancelled) setIsTranslating(false);
+        });
+
+      return () => {
+        isCancelled = true;
+      };
+    }
+  }, [lang, article?.id, article?.slug, article?.content_en, article?.content_bn, showOriginalBengali, slug]);
+
   // রেস্ট্রিকটেড ক্যাটাগরি পারমিশন চেক
   const isCategoryRestricted = Boolean(article?.category?.is_restricted);
   const hasCategoryAccess = canAccessCategory(article?.category);
@@ -875,50 +919,6 @@ function SingleArticlePage() {
       </div>
     );
   }
-
-  // Automated English Translation for articles without manual content_en
-  const [autoTranslatedContent, setAutoTranslatedContent] = useState<string | null>(() => {
-    return getCachedArticleTranslation(article?.slug || article?.id || slug);
-  });
-  const [isTranslating, setIsTranslating] = useState(false);
-  const [translationProgress, setTranslationProgress] = useState(0);
-  const [showOriginalBengali, setShowOriginalBengali] = useState(false);
-
-  useEffect(() => {
-    // When lang is English and article has no English content, and not showing original
-    if (lang === "en" && article && !article.content_en && article.content_bn && !showOriginalBengali) {
-      const cached = getCachedArticleTranslation(article.slug || article.id || slug);
-      if (cached) {
-        setAutoTranslatedContent(formatArticleContent(cached));
-        return;
-      }
-
-      let isCancelled = false;
-      setIsTranslating(true);
-      setTranslationProgress(10);
-
-      translateBengaliHtml(article.content_bn, (progress) => {
-        if (!isCancelled) setTranslationProgress(progress);
-      })
-        .then((translated) => {
-          if (!isCancelled && translated) {
-            const richFormatted = formatArticleContent(translated);
-            setAutoTranslatedContent(richFormatted);
-            setCachedArticleTranslation(article.slug || article.id || slug, richFormatted);
-          }
-        })
-        .catch((err) => {
-          console.warn("Automated article translation failed:", err);
-        })
-        .finally(() => {
-          if (!isCancelled) setIsTranslating(false);
-        });
-
-      return () => {
-        isCancelled = true;
-      };
-    }
-  }, [lang, article?.id, article?.slug, article?.content_en, article?.content_bn, showOriginalBengali, slug]);
 
   const title = lang === "en" && article.title_en ? article.title_en : article.title_bn;
   const excerpt = lang === "en" && article.excerpt_en ? article.excerpt_en : article.excerpt_bn;
