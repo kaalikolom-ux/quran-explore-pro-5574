@@ -3,6 +3,9 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "islamer-prothom-shorto-bishwas-tai-islam-mithya-quran-ki-ta-bole": "is-belief-the-first-condition-of-islam-quran-analysis",
+  "is-belief-first-condition-of-islam-quran": "is-belief-the-first-condition-of-islam-quran-analysis",
+  "is-belief-the-first-condition-of-islam": "is-belief-the-first-condition-of-islam-quran-analysis",
   "-": "mutashabihatun-allegorical-mystical-or",
   "21-cosmic-user-manual": "surah-hashr-59-21-resonance",
   "27-universality-hajj-and": "surah-hajj-22-27-universality",

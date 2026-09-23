@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+      "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+      "slug": "is-belief-the-first-condition-of-islam-quran-analysis",
+      "title_bn": "“ইসলামের প্রথম শর্ত বিশ্বাস, তাই ইসলাম মিথ্যা”—কুরআন কি তা বলে?",
+      "title_en": "\"Belief is the First Condition of Islam, Hence Islam is False\" — Does the Quran Say So?"
+  },
+  {
     "id": "e9a0b1c2-d3e4-4f5a-8b9c-0d1e2f3a4b5c",
     "slug": "hajj-geographical-pilgrimage-or-global-intellectual-process",
     "title_bn": "হজ: ভৌগোলিক সফর, নাকি মানবজাতির জন্য এক বৈশ্বিক বুদ্ধিবৃত্তিক প্রক্রিয়া?",

@@ -97,6 +97,64 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+      "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+      "slug": "is-belief-the-first-condition-of-islam-quran-analysis",
+      "title_bn": "“ইসলামের প্রথম শর্ত বিশ্বাস, তাই ইসলাম মিথ্যা”—কুরআন কি তা বলে?",
+      "title_en": "\"Belief is the First Condition of Islam, Hence Islam is False\" — Does the Quran Say So?",
+      "excerpt_bn": "“সত্যকে কেউ বিশ্বাস করতে বলে না, শুধু মিথ্যাকে বিশ্বাস করতে বলে। ইসলামের প্রথম শর্তই হলো বিশ্বাস”—এই প্রচলিত অভিযোগের বিপরীতে কুরআনের জ্ঞানতাত্ত্বিক অবস্থান কী? ১৬:৪৩, ১৭:৩৬, ৪:৮২, ২:১১১, ২:১৩১ ও ৩:১৯০-এর আলোকে শব্দতাত্ত্বিক ও যৌক্তিক বিশ্লেষণ।",
+      "excerpt_en": "Does Islam demand blind belief without evidence? A semantic and epistemological analysis of Iman, Kufr, Islam, Burhan, Ta'aqqul, and Tadabbur in the Quran against common skeptic arguments.",
+      "cover_image_url": null,
+      "published": true,
+      "published_at": "2026-09-23T00:26:48.000Z",
+      "created_at": "2026-09-23T00:26:48.000Z",
+      "updated_at": "2026-09-23T00:26:48.000Z",
+      "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "category_ids": [
+          "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+      ],
+      "tags": [
+          "কুরআনিক",
+          "ঈমান",
+          "ইসলাম",
+          "তাদাব্বুর",
+          "যুক্তিবাদ",
+          "কুরআন গবেষণা",
+          "বুরহান",
+          "আলম এম."
+      ],
+      "author": {
+          "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+          "name_bn": "আলম এম.",
+          "name_en": "Alam M",
+          "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+          "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+          "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+      },
+      "category": {
+          "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+          "name_bn": "কুরআনিক",
+          "name_en": "Quranic",
+          "slug": "quranic",
+          "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+          "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+          "sort_order": 2,
+          "is_restricted": false
+      },
+      "categories": [
+          {
+              "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+              "name_bn": "কুরআনিক",
+              "name_en": "Quranic",
+              "slug": "quranic",
+              "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+              "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+              "sort_order": 2,
+              "is_restricted": false
+          }
+      ]
+  },
+  {
     "id": "e9a0b1c2-d3e4-4f5a-8b9c-0d1e2f3a4b5c",
     "slug": "hajj-geographical-pilgrimage-or-global-intellectual-process",
     "title_bn": "হজ: ভৌগোলিক সফর, নাকি মানবজাতির জন্য এক বৈশ্বিক বুদ্ধিবৃত্তিক প্রক্রিয়া?",
