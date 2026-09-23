@@ -1,10 +1,12 @@
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState, useEffect, useCallback } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { Loader2, ShieldCheck, RefreshCw } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
+import { setCachedSession } from "@/lib/auth";
 import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -139,6 +141,7 @@ function AuthPage() {
   const { t, lang } = usePrefs();
   const search = useSearch({ from: "/auth" });
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [mode, setMode] = useState<"in" | "up" | "forgot">("in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -264,6 +267,12 @@ function AuthPage() {
       if (mode === "in") {
         const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
         if (error) throw error;
+        if (data.session) {
+          setCachedSession(data.session);
+        }
+        if (data.user) {
+          queryClient.invalidateQueries({ queryKey: ["is-admin"] });
+        }
         toast.success(lang === "bn" ? "লগইন সফল হয়েছে" : "Signed in successfully");
         handlePostLoginRedirect();
       } else {
@@ -273,6 +282,8 @@ function AuthPage() {
         });
         if (error) throw error;
         if (data.session && data.user) {
+          setCachedSession(data.session);
+          queryClient.invalidateQueries({ queryKey: ["is-admin"] });
           toast.success(lang === "bn" ? "অ্যাকাউন্ট তৈরি ও লগইন সফল হয়েছে" : "Account created and signed in successfully");
           handlePostLoginRedirect();
         } else {

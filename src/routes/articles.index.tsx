@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Pagination } from "@/components/ui/pagination";
 import { STATIC_ARTICLES_META, STATIC_CATEGORIES, STATIC_AUTHORS, isArticleInCategory, isArticleInVisibleCategory } from "@/lib/staticArticlesMeta";
+import { isTagMatch, generateTagSlug } from "@/lib/tagHelper";
 import { getCachedDynamicArticles } from "@/lib/dualSupportSync";
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
 
@@ -358,14 +359,11 @@ function ArticlesIndexPage() {
       return false;
     }
 
-    // ৫. ট্যাগ ফিল্টার (?tag=...)
+    // ৫. ট্যাগ ফিল্টার (?tag=...) - ইংরেজি স্লাগ বা বাংলা নাম উভয়ের মাধ্যমে শতভাগ নির্ভুল ম্যাচিং
     if (selectedTag) {
       const cleanTarget = decodeURIComponent(selectedTag).trim().toLowerCase().replace(/^#/, "");
       const tags: string[] = Array.isArray(art.tags) ? art.tags : [];
-      const hasTag = tags.some((t: string) => {
-        const cleanT = String(t).trim().toLowerCase().replace(/^#/, "");
-        return cleanT === cleanTarget;
-      });
+      const hasTag = tags.some((t: string) => isTagMatch(t, cleanTarget));
       if (!hasTag) return false;
     }
 
@@ -418,6 +416,25 @@ function ArticlesIndexPage() {
   };
 
   const activeAuthorObj = authors.find((a) => a.id === selectedAuthor);
+
+  const activeDisplayTag = useMemo(() => {
+    if (!selectedTag) return "";
+    const cleanTarget = decodeURIComponent(selectedTag).trim().toLowerCase().replace(/^#/, "");
+    for (const art of allArticles) {
+      if (Array.isArray(art.tags)) {
+        for (const t of art.tags) {
+          if (isTagMatch(t, cleanTarget)) {
+            const cleanT = String(t).trim().replace(/^#/, "");
+            if (cleanT.toLowerCase() !== cleanTarget) {
+              return `${cleanT} (${cleanTarget})`;
+            }
+            return cleanT;
+          }
+        }
+      }
+    }
+    return cleanTarget;
+  }, [selectedTag, allArticles]);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
@@ -489,7 +506,7 @@ function ArticlesIndexPage() {
         <div className="mb-6 flex items-center justify-between p-3 rounded-xl border border-primary/30 bg-primary/5 text-xs">
           <div className="flex items-center gap-2">
             <TagIcon className="size-4 text-primary" />
-            <span>ট্যাগ ফিল্টার: <strong className="text-primary font-semibold">#{decodeURIComponent(selectedTag).replace(/^#/, "")}</strong></span>
+            <span>ট্যাগ ফিল্টার: <strong className="text-primary font-semibold">#{activeDisplayTag}</strong></span>
           </div>
           <button
             type="button"

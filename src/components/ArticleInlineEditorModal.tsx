@@ -28,6 +28,7 @@ import { useSession } from "@/lib/auth";
 import { useCategories } from "@/lib/menu";
 import { formatArticleContent } from "@/lib/contentFormatter";
 import { bnToEnSlug, generateEnglishSlug, cleanEnglishSlug } from "@/lib/slugHelper";
+import { generateTagSlug } from "@/lib/tagHelper";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { RichTextEditor } from "@/components/RichTextEditor";
 import { isUuid } from "@/lib/utils";
@@ -203,7 +204,7 @@ export function ArticleInlineEditorModal({
             const clean = String(t).trim().replace(/^#/, "");
             if (clean && !dbNames.has(clean.toLowerCase())) {
               dbNames.add(clean.toLowerCase());
-              extraTags.push({ id: `meta-${clean}`, name_bn: clean, slug: clean });
+              extraTags.push({ id: `meta-${clean}`, name_bn: clean, slug: generateTagSlug(clean) });
             }
           });
         }
@@ -253,7 +254,7 @@ export function ArticleInlineEditorModal({
       await supabase.from("tags").insert({
         name_bn: clean,
         name_en: null,
-        slug: bnToEnSlug(clean),
+        slug: generateTagSlug(clean),
       });
       queryClient.invalidateQueries({ queryKey: ["admin-tags-selector-list"] });
     } catch {

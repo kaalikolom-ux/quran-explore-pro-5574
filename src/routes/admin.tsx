@@ -77,10 +77,11 @@ import StarterKit from "@tiptap/starter-kit";
 import { Markdown } from "tiptap-markdown";
 
 import { bnToEnSlug, generateEnglishSlug, cleanEnglishSlug } from "@/lib/slugHelper";
+import { generateTagSlug } from "@/lib/tagHelper";
 import { formatArticleContent } from "@/lib/contentFormatter";
 import { translateFullArticle } from "@/lib/articleTranslation";
 import { supabase } from "@/integrations/supabase/client";
-import { useIsAdmin, useSession } from "@/lib/auth";
+import { useIsAdmin, useSession, signOutFast } from "@/lib/auth";
 import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
@@ -1149,7 +1150,7 @@ function AdminPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => supabase.auth.signOut()}
+                  onClick={() => signOutFast(queryClient)}
                   className="w-full text-left px-2 py-1.5 rounded text-red-400 hover:bg-red-950/40 hover:text-red-300 transition-colors cursor-pointer text-xs flex items-center gap-1.5"
                 >
                   <LogOut className="size-3" />
@@ -1923,7 +1924,7 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
       await supabase.from("tags").insert({
         name_bn: clean,
         name_en: null,
-        slug: clean.toLowerCase().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-") || `tag-${Date.now().toString(36)}`,
+        slug: generateTagSlug(clean),
       });
       queryClient.invalidateQueries({ queryKey: ["admin-tags-selector-list"] });
       queryClient.invalidateQueries({ queryKey: ["admin-tags-list"] });

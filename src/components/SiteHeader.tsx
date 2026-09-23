@@ -28,8 +28,9 @@ import {
   User,
   Layers
 } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { usePrefs, type ThemeMode } from "@/lib/prefs";
-import { useIsAdmin } from "@/lib/auth";
+import { useIsAdmin, signOutFast } from "@/lib/auth";
 import { useHeaderSettings } from "@/lib/site";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -52,6 +53,7 @@ export function SiteHeader() {
   const [user, setUser] = useState<any>(null);
   const routerState = useRouterState();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const currentPath = routerState.location.pathname;
 
   const currentTheme: ThemeMode = themeMode || (prefs.dark ? "dark" : "sepia");
@@ -159,7 +161,7 @@ export function SiteHeader() {
   }, [mobileOpen]);
 
   const handleLogout = async () => {
-    await supabase.auth.signOut();
+    await signOutFast(queryClient);
     toast.success(lang === "bn" ? "লগআউট সফল হয়েছে" : "Logged out successfully");
     navigate({ to: "/" });
   };

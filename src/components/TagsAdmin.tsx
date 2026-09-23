@@ -9,23 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+import { generateTagSlug } from "@/lib/tagHelper";
 
 export function slugifyTag(val: string): string {
-  if (!val) return "";
-  const cleaned = val
-    .toLowerCase()
-    .trim()
-    .replace(/^#/, "")
-    .replace(/[^\w\s-]/g, "")
-    .replace(/\s+/g, "-");
-
-  if (cleaned) return cleaned;
-  let hash = 0;
-  for (let i = 0; i < val.length; i++) {
-    hash = (hash << 5) - hash + val.charCodeAt(i);
-    hash |= 0;
-  }
-  return `tag-${Math.abs(hash).toString(36)}`;
+  return generateTagSlug(val);
 }
 
 const tagSchema = z.object({
@@ -385,8 +372,16 @@ export function TagsAdmin() {
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-muted-foreground font-mono pl-5">
-                      URL: /articles?tag={encodeURIComponent(tag.name_bn)}
+                    <p className="text-[11px] text-muted-foreground font-mono pl-5 flex items-center gap-1.5">
+                      <span>URL:</span>
+                      <a
+                        href={`/articles?tag=${tag.slug || slugifyTag(tag.name_bn)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-primary hover:underline hover:text-primary/80 transition-colors"
+                      >
+                        /articles?tag={tag.slug || slugifyTag(tag.name_bn)}
+                      </a>
                     </p>
                   </div>
 
