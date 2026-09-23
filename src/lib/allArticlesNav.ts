@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "e5f6a7b8-c9d0-41e2-af3a-4b5c6d7e8f9a",
+    "slug": "nafs-vs-ruh-battle-two-spiritual-entities-islamic-philosophy",
+    "title_bn": "নফস ও রূহের লড়াই: ইসলামিক দর্শনে দুই আত্মিক সত্ত্বার খোঁজে",
+    "title_en": "The Battle Between Nafs and Ruh: In Search of Two Spiritual Entities in Islamic Philosophy"
+},
+  {
     "id": "d4e5f6a7-b8c9-40d1-9e2f-3a4b5c6d7e8f",
     "slug": "the-moon-has-split-linguistic-past-tense-future",
     "title_bn": "চাঁদ বিদীর্ণ হয়েছে: অতীত কালের ভাষা ও নিশ্চিত ভবিষ্যৎ",

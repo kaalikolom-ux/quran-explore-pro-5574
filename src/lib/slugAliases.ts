@@ -3,6 +3,9 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "nafs-o-ruher-lorai-islamic-dorshone": "nafs-vs-ruh-battle-two-spiritual-entities-islamic-philosophy",
+  "nafs-vs-ruh-quranic-analysis": "nafs-vs-ruh-battle-two-spiritual-entities-islamic-philosophy",
+  "nafs-and-ruh-in-islam": "nafs-vs-ruh-battle-two-spiritual-entities-islamic-philosophy",
   "chand-bidirno-hoyechhe-quranic-analysis": "the-moon-has-split-linguistic-past-tense-future",
   "chand-bidirno-hoyeche": "the-moon-has-split-linguistic-past-tense-future",
   "the-moon-has-split-quran": "the-moon-has-split-linguistic-past-tense-future",

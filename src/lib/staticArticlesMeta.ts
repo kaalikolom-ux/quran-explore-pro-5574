@@ -97,6 +97,64 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "e5f6a7b8-c9d0-41e2-af3a-4b5c6d7e8f9a",
+    "slug": "nafs-vs-ruh-battle-two-spiritual-entities-islamic-philosophy",
+    "title_bn": "নফস ও রূহের লড়াই: ইসলামিক দর্শনে দুই আত্মিক সত্ত্বার খোঁজে",
+    "title_en": "The Battle Between Nafs and Ruh: In Search of Two Spiritual Entities in Islamic Philosophy",
+    "excerpt_bn": "নফস ও রূহ কি সমার্থক নাকি সম্পূর্ণ ভিন্ন? নফসে আম্মারা, লাওওয়ামা ও মুতমায়িন্নাহর কুরআনিক রূপান্তর, রূহের স্বর্গীয় নূর এবং মানবজীবনের অভ্যন্তরীণ আধ্যাত্মিক দ্বন্দ্বের শব্দতাত্ত্বিক ও দার্শনিক বিশ্লেষণ।",
+    "excerpt_en": "Are Nafs and Ruh synonymous or fundamentally distinct? A Quranic and linguistic exploration of the 3 stages of Nafs (Ammarah, Lawwamah, Mutma'innah), the celestial Ruh (17:85), and their internal struggle.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-23T14:38:27.000Z",
+    "created_at": "2026-09-23T14:38:27.000Z",
+    "updated_at": "2026-09-23T14:38:27.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+        "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+    ],
+    "tags": [
+        "কুরআনিক",
+        "নফস",
+        "রূহ",
+        "নফসে মুতমায়িন্নাহ",
+        "তাসাউফ",
+        "আত্মশুদ্ধি",
+        "তাদাব্বুর",
+        "আলম এম."
+    ],
+    "author": {
+        "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+        "name_bn": "আলম এম.",
+        "name_en": "Alam M",
+        "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+        "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+        "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+        "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+        "sort_order": 2,
+        "is_restricted": false
+    },
+    "categories": [
+        {
+            "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+            "name_bn": "কুরআনিক",
+            "name_en": "Quranic",
+            "slug": "quranic",
+            "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+            "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+            "sort_order": 2,
+            "is_restricted": false
+        }
+    ]
+},
+  {
     "id": "d4e5f6a7-b8c9-40d1-9e2f-3a4b5c6d7e8f",
     "slug": "the-moon-has-split-linguistic-past-tense-future",
     "title_bn": "চাঁদ বিদীর্ণ হয়েছে: অতীত কালের ভাষা ও নিশ্চিত ভবিষ্যৎ",
