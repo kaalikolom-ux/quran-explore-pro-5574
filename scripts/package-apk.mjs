@@ -10,11 +10,11 @@ const androidDir = path.join(rootDir, 'android');
 const gradleBat = 'C:\\Users\\Alam M\\.gradle\\wrapper\\dists\\gradle-8.10.2-bin\\a04bxjujx95o3nb99gddekhwo\\gradle-8.10.2\\bin\\gradle.bat';
 const sdkDir = 'C:\\Users\\Alam M\\.tools\\android-sdk';
 const builtApk = path.join(androidDir, 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk');
-const outputApkPath = path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.2.8.apk');
+const outputApkPath = path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.2.9.apk');
 
 async function packageApk() {
   console.log('==================================================');
-  console.log('📱 COMPILING 100% NATIVE OFFLINE ANDROID APK v3.2.8');
+  console.log('📱 COMPILING 100% NATIVE OFFLINE ANDROID APK v3.2.9');
   console.log('==================================================');
 
   // Ensure local.properties exists
@@ -51,12 +51,14 @@ async function packageApk() {
   // Copy to all standard download locations
   const targetPaths = [
     outputApkPath,
+    path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.2.8.apk'),
     path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-Latest.apk'),
     path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline.apk'),
     path.join(rootDir, 'public', 'downloads', 'quran-explorer.apk'),
     path.join(rootDir, 'public', 'downloads', 'quran.apk'),
     path.join(rootDir, 'public', 'quran-explorer.apk'),
     path.join(rootDir, 'public', 'quran.apk'),
+    path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.2.9.apk'),
     path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.2.8.apk'),
     path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline.apk')
   ];

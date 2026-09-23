@@ -1379,7 +1379,7 @@ function AdminPage() {
                 </ul>
               </div>
               <div className="p-3 border-t border-[#2c3338] text-[11px] text-[#a7aaad] text-center">
-                এডমিন ড্যাশবোর্ড &bull; v3.2.8
+                এডমিন ড্যাশবোর্ড &bull; v3.2.9
               </div>
             </div>
           </div>
@@ -1571,7 +1571,7 @@ function AdminPage() {
                 <span>Admin Dashboard Interface</span>
                 <span>&bull;</span>
                 <span className="font-mono text-[11px] bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded">
-                  v3.2.8
+                  v3.2.9
                 </span>
               </div>
             </div>
@@ -1719,7 +1719,7 @@ function AdminPage() {
                 <span>কুরআন অন্বেষা দিয়ে তৈরি করার জন্য ধন্যবাদ। (Thank you for creating with Quran Explorer.)</span>
               </div>
               <div>
-                <span>ভার্সন ৩.২.৮ (Version 3.2.8)</span>
+                <span>ভার্সন ৩.২.৯ (Version 3.2.9)</span>
               </div>
             </footer>
           </main>
