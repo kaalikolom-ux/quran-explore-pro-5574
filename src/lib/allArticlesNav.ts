@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "d4e5f6a7-b8c9-40d1-9e2f-3a4b5c6d7e8f",
+    "slug": "the-moon-has-split-linguistic-past-tense-future",
+    "title_bn": "চাঁদ বিদীর্ণ হয়েছে: অতীত কালের ভাষা ও নিশ্চিত ভবিষ্যৎ",
+    "title_en": "The Moon Has Split: Linguistic Significance of Past Tense and the Inevitable Future"
+},
+  {
     "id": "c3d4e5f6-a7b8-49c0-8d1e-2f3a4b5c6d7e",
     "slug": "breach-of-promise-rulers-quran-covenant-accountability",
     "title_bn": "শাসক ও দায়িত্বশীলদের প্রতিশ্রুতি ভঙ্গ: কুরআনের আয়নায় অঙ্গীকার, ক্ষমতা ও জবাবদিহি",

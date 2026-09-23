@@ -3,6 +3,9 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "chand-bidirno-hoyechhe-quranic-analysis": "the-moon-has-split-linguistic-past-tense-future",
+  "chand-bidirno-hoyeche": "the-moon-has-split-linguistic-past-tense-future",
+  "the-moon-has-split-quran": "the-moon-has-split-linguistic-past-tense-future",
   "shashok-o-dayittoshilder-protishruti-bhongo-quran": "breach-of-promise-rulers-quran-covenant-accountability",
   "shashok-dayitboshil-protishruti-bhongo": "breach-of-promise-rulers-quran-covenant-accountability",
   "breach-of-promise-by-rulers-quran": "breach-of-promise-rulers-quran-covenant-accountability",
