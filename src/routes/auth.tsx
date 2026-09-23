@@ -172,24 +172,25 @@ function AuthPage() {
       ? search.redirect
       : "/";
 
-  // যদি ইউজার আগেই লগইন অবস্থায় থাকে, তবে তাকে সরাসরি হোমপেজে রিডাইরেক্ট করা
+  // যদি ইউজার আগেই লগইন অবস্থায় থাকে, তবে তাকে উপযুক্ত পেজে রিডাইরেক্ট করা
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session?.user) {
-        navigate({ to: "/" });
+        if (session.user.email?.toLowerCase() === "notabene.inc@gmail.com") {
+          navigate({ to: "/admin" });
+        } else {
+          navigate({ to: "/" });
+        }
       }
     });
   }, [navigate]);
 
-  function handlePostLoginRedirect() {
-    // যদি নির্দিষ্ট কোনো আর্টিকেল বা কন্টেন্ট পেজ থেকে লগইনে এসে থাকে, তবে সেখানে ফেরত পাঠানো
-    // অন্যথায় অ্যাডমিন ও সাধারণ ভিজিটর উভয়ের জন্য হোমপেজ (/) ওপেন হবে
-    if (
-      search.redirect &&
-      search.redirect !== "/auth" &&
-      search.redirect !== "/admin" &&
-      search.redirect !== "/bookmarks"
-    ) {
+  function handlePostLoginRedirect(loggedInUser?: any) {
+    const userEmail = (loggedInUser?.email || email || "").toLowerCase();
+    const isOwner = userEmail === "notabene.inc@gmail.com";
+
+    // যদি নির্দিষ্ট কোনো পেজের রিডাইরেক্ট থাকে
+    if (search.redirect && search.redirect !== "/auth") {
       if (search.redirect.startsWith("/")) {
         navigate({ to: search.redirect as any });
         return;
@@ -197,7 +198,14 @@ function AuthPage() {
       window.location.href = search.redirect;
       return;
     }
-    // অ্যাডমিন ও অন্যান্য সবার জন্য লগইনের পর হোমপেজ ওপেন হবে
+
+    // অ্যাডমিন লগইন করলে সরাসরি অ্যাডমিন ড্যাশবোর্ডে পাঠানো
+    if (isOwner) {
+      navigate({ to: "/admin" });
+      return;
+    }
+
+    // সাধারণ ইউজারের ক্ষেত্রে হোমপেজ ওপেন হবে
     navigate({ to: "/" });
   }
 
@@ -271,10 +279,18 @@ function AuthPage() {
           setCachedSession(data.session);
         }
         if (data.user) {
-          queryClient.invalidateQueries({ queryKey: ["is-admin"] });
+          const isOwner = data.user.email?.toLowerCase() === "notabene.inc@gmail.com";
+          if (isOwner) {
+            queryClient.setQueryData(["is-admin", data.user.id], true);
+            if (typeof window !== "undefined") {
+              localStorage.setItem(`is_admin_${data.user.id}`, "true");
+            }
+          } else {
+            queryClient.invalidateQueries({ queryKey: ["is-admin"] });
+          }
         }
         toast.success(lang === "bn" ? "লগইন সফল হয়েছে" : "Signed in successfully");
-        handlePostLoginRedirect();
+        handlePostLoginRedirect(data.user);
       } else {
         const { data, error } = await supabase.auth.signUp({
           ...parsed.data,
@@ -283,9 +299,17 @@ function AuthPage() {
         if (error) throw error;
         if (data.session && data.user) {
           setCachedSession(data.session);
-          queryClient.invalidateQueries({ queryKey: ["is-admin"] });
+          const isOwner = data.user.email?.toLowerCase() === "notabene.inc@gmail.com";
+          if (isOwner) {
+            queryClient.setQueryData(["is-admin", data.user.id], true);
+            if (typeof window !== "undefined") {
+              localStorage.setItem(`is_admin_${data.user.id}`, "true");
+            }
+          } else {
+            queryClient.invalidateQueries({ queryKey: ["is-admin"] });
+          }
           toast.success(lang === "bn" ? "অ্যাকাউন্ট তৈরি ও লগইন সফল হয়েছে" : "Account created and signed in successfully");
-          handlePostLoginRedirect();
+          handlePostLoginRedirect(data.user);
         } else {
           setSent(true);
         }

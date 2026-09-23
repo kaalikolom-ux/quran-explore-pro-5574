@@ -9,7 +9,27 @@ let _currentSession: Session | null = null;
 let _sessionLoaded = false;
 const _listeners = new Set<(s: Session | null) => void>();
 
+// Synchronously read existing Supabase session from localStorage on client bootstrap
 if (typeof window !== "undefined") {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith("sb-") && key.endsWith("-auth-token")) {
+        const item = localStorage.getItem(key);
+        if (item) {
+          const parsed = JSON.parse(item);
+          if (parsed?.user) {
+            _currentSession = parsed;
+            _sessionLoaded = true;
+            break;
+          }
+        }
+      }
+    }
+  } catch {
+    // Ignore JSON parse errors
+  }
+
   supabase.auth.getSession().then(({ data }) => {
     _currentSession = data.session;
     _sessionLoaded = true;
@@ -58,9 +78,26 @@ export function useIsAdmin() {
   const query = useQuery({
     queryKey: ["is-admin", user?.id],
     enabled: !!user,
-    staleTime: 1000 * 60 * 30, // 30 minutes cache to avoid redundant ~1s DB roundtrips
-    gcTime: 1000 * 60 * 60,
+    staleTime: 1000 * 60 * 60, // 1 hour in-memory cache
+    gcTime: 1000 * 60 * 120,
+    initialData: () => {
+      if (!user) return false;
+      // Owner email is guaranteed super-admin
+      if (user.email?.toLowerCase() === "notabene.inc@gmail.com") return true;
+      if (typeof window !== "undefined") {
+        const cached = localStorage.getItem(`is_admin_${user.id}`);
+        if (cached === "true") return true;
+        if (cached === "false") return false;
+      }
+      return undefined;
+    },
     queryFn: async () => {
+      if (user?.email?.toLowerCase() === "notabene.inc@gmail.com") {
+        if (typeof window !== "undefined") {
+          localStorage.setItem(`is_admin_${user.id}`, "true");
+        }
+        return true;
+      }
       const { data, error } = await supabase
         .from("user_roles")
         .select("role")
@@ -68,10 +105,17 @@ export function useIsAdmin() {
         .eq("role", "admin")
         .maybeSingle();
       if (error) throw error;
-      return !!data;
+      const isAdmin = !!data;
+      if (typeof window !== "undefined" && user) {
+        localStorage.setItem(`is_admin_${user.id}`, isAdmin ? "true" : "false");
+      }
+      return isAdmin;
     },
   });
-  return { isAdmin: query.data === true, loading: query.isLoading };
+  return {
+    isAdmin: query.data === true,
+    loading: query.isLoading && query.data === undefined,
+  };
 }
 
 /**
@@ -87,6 +131,15 @@ export async function signOutFast(queryClient?: any) {
   } catch (err) {
     console.warn("Logout error:", err);
   } finally {
+    if (typeof window !== "undefined") {
+      try {
+        Object.keys(localStorage).forEach((k) => {
+          if (k.startsWith("is_admin_")) localStorage.removeItem(k);
+        });
+      } catch {
+        // Ignore storage errors
+      }
+    }
     _currentSession = null;
     _sessionLoaded = true;
     _listeners.forEach((fn) => fn(null));

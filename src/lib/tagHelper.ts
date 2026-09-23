@@ -120,6 +120,15 @@ export const KNOWN_TAG_SLUGS: Record<string, string> = {
   "আদল": "adl",
 };
 
+// Arabic root mappings
+const ARABIC_MAPPINGS: Record<string, string> = {
+  "ص-ل-و": "root-slw",
+  "ح-জ-জ": "root-hjj",
+  "ح-ج-ج": "root-hjj",
+  "ن-ك-ح": "root-nkh",
+  "ذَٰلِكَ": "dhalika",
+};
+
 /**
  * বাংলা বর্ণমালার ধ্বনিভিত্তিক ইংরেজি রূপান্তর
  */
@@ -138,34 +147,65 @@ export function transliterateBengali(text: string): string {
 /**
  * যেকোনো বাংলা বা ইংরেজি ট্যাগ থেকে পরিষ্কার, অর্থপূর্ণ ও সংক্ষিপ্ত ইংরেজি স্লাগ তৈরি
  */
-export function generateTagSlug(rawTag: string): string {
+export function generateTagSlug(rawTag: string, existingSlugs?: Set<string>): string {
   if (!rawTag) return "";
   const clean = rawTag.trim().replace(/^#/, "");
   if (!clean) return "";
   const lower = clean.toLowerCase();
 
-  // ১. সরাসরি পরিচিত ট্যাগ ম্যাপিং
-  if (KNOWN_TAG_SLUGS[lower]) return KNOWN_TAG_SLUGS[lower];
-  if (KNOWN_TAG_SLUGS[clean]) return KNOWN_TAG_SLUGS[clean];
+  let baseSlug = "";
 
-  // ২. যদি শুধুমাত্র ইংরেজি/সংখ্যা থাকে
-  if (!/[\u0980-\u09FF]/.test(clean)) {
-    const slug = cleanEnglishSlug(clean);
-    if (slug) return slug;
+  // ১. সরাসরি পরিচিত আরবী বা ডিকশনারি ম্যাপিং
+  if (ARABIC_MAPPINGS[clean]) {
+    baseSlug = ARABIC_MAPPINGS[clean];
+  } else if (KNOWN_TAG_SLUGS[lower]) {
+    baseSlug = KNOWN_TAG_SLUGS[lower];
+  } else if (KNOWN_TAG_SLUGS[clean]) {
+    baseSlug = KNOWN_TAG_SLUGS[clean];
+  } else if (!/[\u0980-\u09FF\u0600-\u06FF]/.test(clean)) {
+    // ২. শুধুমাত্র ইংরেজি/সংখ্যা থাকলে
+    baseSlug = cleanEnglishSlug(clean);
+  } else {
+    // ৩. শব্দভিত্তিক বিশ্লেষণ: পরিচিত শব্দ অনুবাদ ও অপ্রচলিত শব্দ ফোনেটিক রোমানাইজেশন
+    const tokens = clean.split(/[\s\-:,/।+&]+/);
+    const translatedTokens: string[] = [];
+
+    for (const token of tokens) {
+      const tClean = token.trim();
+      if (!tClean) continue;
+      const tLower = tClean.toLowerCase();
+
+      if (ARABIC_MAPPINGS[tClean]) {
+        translatedTokens.push(ARABIC_MAPPINGS[tClean]);
+      } else if (KNOWN_TAG_SLUGS[tLower]) {
+        translatedTokens.push(KNOWN_TAG_SLUGS[tLower]);
+      } else if (KNOWN_TAG_SLUGS[tClean]) {
+        translatedTokens.push(KNOWN_TAG_SLUGS[tClean]);
+      } else if (!/[\u0980-\u09FF\u0600-\u06FF]/.test(tClean)) {
+        const c = cleanEnglishSlug(tClean);
+        if (c) translatedTokens.push(c);
+      } else {
+        const phon = cleanEnglishSlug(transliterateBengali(tClean));
+        if (phon) translatedTokens.push(phon);
+      }
+    }
+    baseSlug = cleanEnglishSlug(translatedTokens.join("-"));
   }
 
-  // ৩. শব্দভিত্তিক সেমান্টিক ইংরেজি অনুবাদ (slugHelper থেকে)
-  const semantic = generateConciseEnglishSlugSync(clean);
-  if (semantic && !semantic.startsWith("post-") && !semantic.startsWith("tag-")) {
-    return semantic;
+  if (!baseSlug) baseSlug = cleanEnglishSlug(clean) || "tag";
+
+  // ৪. ডুপ্লিকেট স্লাগ রোধকরণ (যদি existingSlugs সেট দেওয়া থাকে)
+  if (existingSlugs) {
+    let candidate = baseSlug;
+    let counter = 2;
+    while (existingSlugs.has(candidate)) {
+      candidate = `${baseSlug}-${counter}`;
+      counter++;
+    }
+    return candidate;
   }
 
-  // ৪. ধ্বনিভিত্তিক ফোনেটিক রোমানাইজেশন ফলব্যাক
-  const transliterated = transliterateBengali(clean);
-  const cleanPhonetic = cleanEnglishSlug(transliterated);
-  if (cleanPhonetic) return cleanPhonetic;
-
-  return cleanEnglishSlug(clean) || "tag";
+  return baseSlug;
 }
 
 /**

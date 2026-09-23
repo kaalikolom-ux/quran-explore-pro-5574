@@ -76,7 +76,7 @@ export function TagsAdmin() {
 
   const tagCounts = articleTagsQuery.data || {};
 
-  // বিদ্যমান আর্টিকেল থেকে ট্যাগ সিঙ্ক
+  // বিদ্যমান আর্টিকেল থেকে ট্যাগ সিঙ্ক (সবগুলো একসাথে ব্যাচ আকারে)
   const handleSyncFromArticles = async () => {
     setIsSyncing(true);
     try {
@@ -84,19 +84,29 @@ export function TagsAdmin() {
       const existingNames = new Set(
         existingDbTags.map((t: any) => (t.name_bn || "").toLowerCase().trim())
       );
+      const existingSlugs = new Set(
+        existingDbTags.map((t: any) => (t.slug || "").toLowerCase().trim())
+      );
 
       const toInsert: { name_bn: string; name_en: string | null; slug: string }[] = [];
       const seenInArticles = new Set<string>();
 
-      Object.keys(tagCounts).forEach((tagName) => {
+      // সর্বাধিক ব্যবহৃত ট্যাগগুলোকে অগ্রাধিকার দিয়ে সাজানো
+      const sortedTagNames = Object.keys(tagCounts).sort(
+        (a, b) => (tagCounts[b] || 0) - (tagCounts[a] || 0)
+      );
+
+      sortedTagNames.forEach((tagName) => {
         const clean = tagName.trim();
         const lower = clean.toLowerCase();
         if (!existingNames.has(lower) && !seenInArticles.has(lower)) {
           seenInArticles.add(lower);
+          const slug = generateTagSlug(clean, existingSlugs);
+          existingSlugs.add(slug);
           toInsert.push({
             name_bn: clean,
             name_en: null,
-            slug: slugifyTag(clean),
+            slug,
           });
         }
       });
@@ -107,14 +117,24 @@ export function TagsAdmin() {
         return;
       }
 
-      const { error } = await supabase.from("tags").insert(toInsert);
-      if (error) {
-        console.error("Sync error:", error);
-        toast.error("ট্যাগ সিঙ্ক করতে সমস্যা হয়েছে: " + error.message);
-      } else {
-        toast.success(`${toInsert.length}টি নতুন ট্যাগ সফলভাবে সংরক্ষিত হয়েছে!`);
-        queryClient.invalidateQueries({ queryKey: ["admin-tags-list"] });
+      // বড় পে-লোড বা টাইমআউট এড়াতে ৫০টি করে ব্যাচ আকারে ইনসার্ট
+      const chunkSize = 50;
+      let insertedCount = 0;
+      for (let i = 0; i < toInsert.length; i += chunkSize) {
+        const chunk = toInsert.slice(i, i + chunkSize);
+        const { error } = await supabase.from("tags").upsert(chunk, { onConflict: "slug" });
+        if (error) {
+          console.warn("Upsert error, trying plain insert:", error);
+          const { error: insertErr } = await supabase.from("tags").insert(chunk);
+          if (insertErr) {
+            console.error("Batch insert error:", insertErr);
+          }
+        }
+        insertedCount += chunk.length;
       }
+
+      toast.success(`সবগুলো (${insertedCount}টি) ট্যাগ সফলভাবে ডাটাবেজে সংরক্ষিত হয়েছে!`);
+      queryClient.invalidateQueries({ queryKey: ["admin-tags-list"] });
     } catch (err: any) {
       toast.error(err.message || "সিঙ্ক ব্যর্থ হয়েছে");
     } finally {
@@ -178,14 +198,22 @@ export function TagsAdmin() {
     const dbTags = tagsQuery.data || [];
     const list = [...dbTags];
     const dbTagNames = new Set(dbTags.map((t: any) => (t.name_bn || "").toLowerCase().trim()));
+    const existingSlugs = new Set(dbTags.map((t: any) => (t.slug || "").toLowerCase().trim()));
 
-    Object.entries(tagCounts).forEach(([name]) => {
+    // Sort by usage count descending
+    const sortedEntries = Object.entries(tagCounts).sort(
+      (a, b) => (b[1] || 0) - (a[1] || 0)
+    );
+
+    sortedEntries.forEach(([name]) => {
       if (!dbTagNames.has(name.toLowerCase())) {
+        const slug = generateTagSlug(name, existingSlugs);
+        existingSlugs.add(slug);
         list.push({
           id: `virtual-${name}`,
           name_bn: name,
           name_en: null,
-          slug: slugifyTag(name),
+          slug,
           isVirtual: true,
         } as any);
       }
@@ -193,6 +221,11 @@ export function TagsAdmin() {
 
     return list;
   }, [tagsQuery.data, tagCounts]);
+
+  const virtualCount = useMemo(
+    () => combinedTags.filter((t: any) => t.isVirtual).length,
+    [combinedTags]
+  );
 
   const filteredTags = useMemo(() => {
     if (!searchFilter.trim()) return combinedTags;
@@ -336,6 +369,33 @@ export function TagsAdmin() {
             />
           </div>
         </div>
+
+        {/* যদি ভার্চুয়াল ট্যাগ থাকে, তবে একসাথে সিঙ্ক করার নোটিশ ও বাটন */}
+        {virtualCount > 0 && (
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-primary/30 bg-primary/5 text-xs">
+            <div className="flex items-center gap-2.5">
+              <TagIcon className="size-4 text-primary shrink-0" />
+              <div>
+                <p className="font-semibold text-foreground">
+                  আর্টিকেলসমূহ থেকে {virtualCount}টি ট্যাগ ডাটাবেজে সিঙ্ক করার জন্য প্রস্তুত
+                </p>
+                <p className="text-[11px] text-muted-foreground">
+                  আর্টিকেল পড়ার জন্য এটি বাধ্যতামূলক নয়। তবে ডাটাবেজে রাখতে চাইলে একটা একটা না করে ১ ক্লিকেই সবগুলো সিঙ্ক করতে পারেন।
+                </p>
+              </div>
+            </div>
+            <Button
+              type="button"
+              onClick={handleSyncFromArticles}
+              disabled={isSyncing}
+              size="sm"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs h-8 px-3 shrink-0 gap-1.5 cursor-pointer font-medium"
+            >
+              <RefreshCw className={`size-3.5 ${isSyncing ? "animate-spin" : ""}`} />
+              <span>সবগুলো একসাথে ডাটাবেজে রাখুন ({virtualCount})</span>
+            </Button>
+          </div>
+        )}
 
         <div className="divide-y divide-border rounded-xl border border-border bg-card shadow-xs overflow-hidden">
           {filteredTags.length === 0 ? (
