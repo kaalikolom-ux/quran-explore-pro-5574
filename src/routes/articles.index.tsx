@@ -547,7 +547,7 @@ function ArticlesIndexPage() {
             .filter(
               (cat) =>
                 canAccessCategory(cat) &&
-                (isAdmin || cat.show_in_menu !== false || selectedCategory === cat.slug)
+                (Boolean(cat.show_in_menu) || selectedCategory === cat.slug || selectedCategory === cat.name_bn)
             )
             .map((cat) => {
               const name = lang === "en" && cat.name_en ? cat.name_en : cat.name_bn;

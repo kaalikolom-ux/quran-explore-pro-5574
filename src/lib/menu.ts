@@ -43,7 +43,7 @@ export function useCategories() {
           slug: sc.slug,
           name_bn: sc.name_bn,
           name_en: sc.name_en || null,
-          show_in_menu: true,
+          show_in_menu: sc.show_in_menu ?? false,
           sort_order: sc.sort_order || 0,
         })),
         ...rawDbCats,

@@ -11,6 +11,7 @@ export interface StaticCategory {
   description_en?: string;
   sort_order?: number;
   is_restricted?: boolean;
+  show_in_menu?: boolean;
 }
 
 export interface StaticAuthor {
@@ -50,18 +51,20 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
     "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
     "sort_order": 4,
-    "is_restricted": false
+    "is_restricted": false,
+    "show_in_menu": false
   },
   {
-  "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
-  "name_bn": "কুরআন ও বিজ্ঞান",
-  "name_en": "Qur'an and Science",
-  "slug": "quran-and-science",
-  "description_bn": "পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।",
-  "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
-  "sort_order": 3,
-  "is_restricted": false
-},
+    "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+    "name_bn": "কুরআন ও বিজ্ঞান",
+    "name_en": "Qur'an and Science",
+    "slug": "quran-and-science",
+    "description_bn": "পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।",
+    "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
+    "sort_order": 3,
+    "is_restricted": false,
+    "show_in_menu": false
+  },
   {
     "id": "7f3d2a1b-4c5e-4689-a012-3456789abcde",
     "name_bn": "বিজ্ঞানভিত্তিক",
@@ -70,7 +73,8 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক বৈজ্ঞানিক বিশ্লেষণ, ইনফরমেশন থিওরি ও মহাজাগতিক অপারেটিং সিস্টেম ফ্রেমওয়ার্ক।",
     "description_en": "Scientific verse analysis, information theory, and Cosmic Operating System frameworks of the Holy Quran.",
     "sort_order": 1,
-    "is_restricted": false
+    "is_restricted": false,
+    "show_in_menu": false
   },
   {
     "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
@@ -80,7 +84,8 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
     "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
     "sort_order": 2,
-    "is_restricted": false
+    "is_restricted": false,
+    "show_in_menu": false
   }
 ];
 

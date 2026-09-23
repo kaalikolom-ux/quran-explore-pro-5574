@@ -33,6 +33,7 @@ import { useIsAdmin } from "@/lib/auth";
 import { useHeaderSettings } from "@/lib/site";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { useCategories, useMenuItems } from "@/lib/menu";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 import { GlobalSearchDialog } from "@/components/GlobalSearchDialog";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
@@ -42,6 +43,10 @@ export function SiteHeader() {
   const { prefs, updatePref, toggleLang, lang, themeMode, setThemeMode } = usePrefs();
   const { data: headerSettings } = useHeaderSettings();
   const { isAdmin } = useIsAdmin();
+  const categoriesQuery = useCategories();
+  const headerMenuQuery = useMenuItems("header");
+  const menuCategories = (categoriesQuery.data || []).filter((c: any) => Boolean(c.show_in_menu));
+  const customMenuItems = headerMenuQuery.data || [];
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [user, setUser] = useState<any>(null);
@@ -220,6 +225,49 @@ export function SiteHeader() {
               const isActive = currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
               if (item.to === "/settings" || item.to === "/admin") return null;
 
+              if (item.to === "/articles" && menuCategories.length > 0) {
+                return (
+                  <div key={item.to} className="relative group">
+                    <Link
+                      to={item.to}
+                      title={item.label}
+                      className={`flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2.5 py-1.5 text-xs font-medium transition-all whitespace-nowrap ${
+                        isActive
+                          ? "bg-secondary text-foreground font-semibold"
+                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                      }`}
+                    >
+                      <Icon className="size-3.5 shrink-0 hidden xl:block" />
+                      <span>{item.label}</span>
+                      <ChevronRight className="size-3 rotate-90 opacity-60 ml-0.5" />
+                    </Link>
+
+                    {/* ড্রপডাউন মেনু যখন show_in_menu সক্রিয় ক্যাটাগরি রয়েছে */}
+                    <div className="invisible group-hover:visible group-focus-within:visible opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-150 absolute top-full left-0 pt-1 z-50 min-w-[180px]">
+                      <div className="rounded-xl border border-border/80 bg-popover/95 backdrop-blur-md p-1.5 shadow-xl text-xs space-y-0.5">
+                        <Link
+                          to="/articles"
+                          className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-medium text-foreground hover:bg-secondary transition-colors"
+                        >
+                          <span>{lang === "bn" ? "সকল আর্টিকেল" : "All Articles"}</span>
+                        </Link>
+                        <div className="my-1 border-t border-border/40" />
+                        {menuCategories.map((c: any) => (
+                          <Link
+                            key={c.id || c.slug}
+                            to="/articles"
+                            search={{ category: c.slug }}
+                            className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+                          >
+                            <span>{lang === "en" && c.name_en ? c.name_en : c.name_bn}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
               return (
                 <Link
                   key={item.to}
@@ -236,6 +284,17 @@ export function SiteHeader() {
                 </Link>
               );
             })}
+
+            {/* কাস্টম হেডার মেনু আইটেমসমূহ (যদি MenuAdmin এ হেডার মেনু যোগ করা থাকে) */}
+            {customMenuItems.map((m: any) => (
+              <a
+                key={m.id}
+                href={m.href}
+                className="flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-all whitespace-nowrap"
+              >
+                <span>{lang === "en" && m.label_en ? m.label_en : m.label_bn}</span>
+              </a>
+            ))}
           </nav>
 
           {/* ডান পাশের অ্যাকশন আইকনসমূহ */}
@@ -401,21 +460,53 @@ export function SiteHeader() {
                 const Icon = item.icon;
                 const isActive = currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
                 return (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setMobileOpen(false)}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
-                      isActive
-                        ? "bg-primary/15 text-primary font-bold"
-                        : "text-foreground/90 hover:bg-secondary hover:text-foreground"
-                    }`}
-                  >
-                    <Icon className="size-4 shrink-0 text-muted-foreground" />
-                    <span>{item.label}</span>
-                  </Link>
+                  <React.Fragment key={item.to}>
+                    <Link
+                      to={item.to}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                        isActive
+                          ? "bg-primary/15 text-primary font-bold"
+                          : "text-foreground/90 hover:bg-secondary hover:text-foreground"
+                      }`}
+                    >
+                      <Icon className="size-4 shrink-0 text-muted-foreground" />
+                      <span>{item.label}</span>
+                    </Link>
+
+                    {/* যদি show_in_menu সক্রিয় ক্যাটাগরি থাকে, সাব-লিঙ্ক হিসেবে ড্রয়ারে দেখাবে */}
+                    {item.to === "/articles" && menuCategories.length > 0 && (
+                      <div className="pl-6 space-y-1 my-1 border-l-2 border-primary/20 ml-5">
+                        {menuCategories.map((c: any) => (
+                          <Link
+                            key={c.id || c.slug}
+                            to="/articles"
+                            search={{ category: c.slug }}
+                            onClick={() => setMobileOpen(false)}
+                            className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
+                          >
+                            <span>{lang === "en" && c.name_en ? c.name_en : c.name_bn}</span>
+                            <ChevronRight className="size-3 opacity-40" />
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </React.Fragment>
                 );
               })}
+
+              {/* কাস্টম হেডার মেনু আইটেমসমূহ */}
+              {customMenuItems.map((m: any) => (
+                <a
+                  key={m.id}
+                  href={m.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-foreground/90 hover:bg-secondary hover:text-foreground transition-all"
+                >
+                  <Layers className="size-4 shrink-0 text-muted-foreground" />
+                  <span>{lang === "en" && m.label_en ? m.label_en : m.label_bn}</span>
+                </a>
+              ))}
             </div>
 
             {/* শুধু Login / Logout */}

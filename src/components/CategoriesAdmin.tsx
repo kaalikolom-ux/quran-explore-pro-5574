@@ -341,7 +341,7 @@ export function CategoriesAdmin() {
   const { t, lang } = usePrefs();
   const queryClient = useQueryClient();
   const [form, setForm] = useState({ ...EMPTY });
-  const [showInMenu, setShowInMenu] = useState(true);
+  const [showInMenu, setShowInMenu] = useState(false);
   const [isRestricted, setIsRestricted] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [managingAccessCat, setManagingAccessCat] = useState<CategoryItem | null>(null);
@@ -366,7 +366,7 @@ export function CategoriesAdmin() {
           name_bn: sc.name_bn,
           name_en: sc.name_en || null,
           sort_order: sc.sort_order || 0,
-          show_in_menu: true,
+          show_in_menu: sc.show_in_menu ?? false,
           is_restricted: sc.is_restricted || false,
         })),
         ...rawDbCats,
@@ -412,7 +412,7 @@ export function CategoriesAdmin() {
       setForm({ ...EMPTY });
       setEditingId(null);
       setIsRestricted(false);
-      setShowInMenu(true);
+      setShowInMenu(false);
       toast.success(t("saved") || "ক্যাটাগরি সংরক্ষিত হয়েছে!");
     },
     onError: (error: Error) => toast.error(error.message),
@@ -462,12 +462,12 @@ export function CategoriesAdmin() {
       invalidate();
       toast.success(
         newStatus
-          ? `"${cat.name_bn}" ক্যাটাগরি সাধারণ ভিজিটরদের জন্য দৃশ্যমান করা হয়েছে!`
-          : `"${cat.name_bn}" ক্যাটাগরি সাধারণ ভিজিটরদের থেকে লুকানো হয়েছে!`
+          ? `"${cat.name_bn}" ক্যাটাগরি হেডার মেনুতে দৃশ্যমান করা হয়েছে!`
+          : `"${cat.name_bn}" ক্যাটাগরি হেডার মেনু থেকে সরানো হয়েছে!`
       );
     },
     onError: (err: any) => {
-      toast.error(err?.message || "ভিজিবিলিটি পরিবর্তন ব্যর্থ হয়েছে");
+      toast.error(err?.message || "মেনু দৃশ্যমানতা পরিবর্তন ব্যর্থ হয়েছে");
     },
   });
 
@@ -652,14 +652,14 @@ export function CategoriesAdmin() {
                       </span>
                     )}
 
-                    {/* ভিজিটর দৃশ্যমানতা ব্যাজ */}
+                    {/* মেনু দৃশ্যমানতা ব্যাজ */}
                     {isVisibleToVisitors ? (
                       <Badge variant="outline" className="gap-1 border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[10px] py-0.5">
-                        <Eye className="size-3 text-emerald-600 dark:text-emerald-400" /> দৃশ্যমান
+                        <Eye className="size-3 text-emerald-600 dark:text-emerald-400" /> মেনুতে দৃশ্যমান
                       </Badge>
                     ) : (
                       <Badge variant="outline" className="gap-1 border-slate-500/40 bg-slate-500/10 text-muted-foreground text-[10px] py-0.5">
-                        <EyeOff className="size-3" /> লুকানো
+                        <EyeOff className="size-3" /> মেনু ছাড়া
                       </Badge>
                     )}
 
@@ -676,12 +676,12 @@ export function CategoriesAdmin() {
                   </div>
 
                   <p className="text-xs text-muted-foreground font-mono mt-0.5">
-                    /{c.slug} · ক্রম: {c.sort_order} · {isVisibleToVisitors ? "মেনু ও সাইটে দৃশ্যমান" : "মেনু ছাড়া (ভিজিটরদের থেকে লুকানো)"}
+                    /{c.slug} · ক্রম: {c.sort_order} · {isVisibleToVisitors ? "হেডার মেনুতে দৃশ্যমান" : "মেনু ছাড়া (শুধু আর্টিকেলে)"}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2 sm:gap-3">
-                  {/* ১-ক্লিক ভিজিটর দৃশ্যমানতা টগল সুইচ (Admin Control Toggle Button) */}
+                  {/* ১-ক্লিক মেনু দৃশ্যমানতা টগল সুইচ (Admin Control Toggle Button) */}
                   <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-border/70 bg-card hover:bg-accent/40 transition-colors shadow-2xs">
                     <div className="flex flex-col text-right">
                       <span className={`text-[11px] font-bold flex items-center gap-1 justify-end ${
@@ -692,10 +692,10 @@ export function CategoriesAdmin() {
                         ) : (
                           <EyeOff className="size-3.5 text-muted-foreground" />
                         )}
-                        <span>{isVisibleToVisitors ? "ভিজিটর দৃশ্যমান" : "ভিজিটর লুকানো"}</span>
+                        <span>{isVisibleToVisitors ? "মেনুতে দৃশ্যমান" : "মেনু ছাড়া"}</span>
                       </span>
                       <span className="text-[9px] text-muted-foreground font-medium">
-                        {isVisibleToVisitors ? "মেনু ও সাইটে অন" : "ভিজিটরদের অফ"}
+                        {isVisibleToVisitors ? "হেডার মেনুতে অন" : "মেনুতে অফ"}
                       </span>
                     </div>
 
@@ -705,7 +705,7 @@ export function CategoriesAdmin() {
                       disabled={toggleVisibility.isPending}
                       onCheckedChange={() => toggleVisibility.mutate(c)}
                       className="cursor-pointer data-[state=checked]:bg-emerald-600"
-                      title={isVisibleToVisitors ? "ভিজিটরদের থেকে লুকাতে ক্লিক করুন" : "ভিজিটরদের জন্য দৃশ্যমান করতে ক্লিক করুন"}
+                      title={isVisibleToVisitors ? "হেডার মেনু থেকে লুকাতে ক্লিক করুন" : "হেডার মেনুতে দৃশ্যমান করতে ক্লিক করুন"}
                     />
                   </div>
 
