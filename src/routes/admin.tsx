@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, useEffect, useMemo } from "react";
 import {
@@ -620,8 +620,22 @@ function AdminPage() {
   const { user, loading } = useSession();
   const { isAdmin, loading: roleLoading } = useIsAdmin();
   const search = Route.useSearch();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState(search?.tab || "dashboard");
   const [importModalType, setImportModalType] = useState<"wordpress" | "blogger" | null>(null);
+
+  const handleLogout = async () => {
+    try {
+      setUserDropdown(false);
+      await signOutFast(queryClient);
+      toast.success("লগআউট সফল হয়েছে");
+      navigate({ to: "/auth" });
+    } catch (err) {
+      console.error("Logout error:", err);
+      window.location.href = "/auth";
+    }
+  };
 
   // WordPress UI states
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() => {
@@ -1150,7 +1164,7 @@ function AdminPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => signOutFast(queryClient)}
+                  onClick={handleLogout}
                   className="w-full text-left px-2 py-1.5 rounded text-red-400 hover:bg-red-950/40 hover:text-red-300 transition-colors cursor-pointer text-xs flex items-center gap-1.5"
                 >
                   <LogOut className="size-3" />

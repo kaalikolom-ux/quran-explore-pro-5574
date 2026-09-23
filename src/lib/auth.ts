@@ -133,9 +133,12 @@ export async function signOutFast(queryClient?: any) {
   } finally {
     if (typeof window !== "undefined") {
       try {
-        Object.keys(localStorage).forEach((k) => {
-          if (k.startsWith("is_admin_")) localStorage.removeItem(k);
-        });
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const k = localStorage.key(i);
+          if (k && (k.startsWith("is_admin_") || (k.startsWith("sb-") && k.includes("-auth-token")))) {
+            localStorage.removeItem(k);
+          }
+        }
       } catch {
         // Ignore storage errors
       }
@@ -146,9 +149,13 @@ export async function signOutFast(queryClient?: any) {
   }
 
   if (queryClient) {
-    queryClient.removeQueries({ queryKey: ["is-admin"] });
-    queryClient.invalidateQueries({ queryKey: ["is-admin"] });
-    queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
-    queryClient.invalidateQueries({ queryKey: ["admin-categories"] });
+    try {
+      queryClient.removeQueries({ queryKey: ["is-admin"] });
+      queryClient.invalidateQueries({ queryKey: ["is-admin"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-categories"] });
+    } catch {
+      // Ignore query errors
+    }
   }
 }
