@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useSearch, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { FileText, EyeOff, User, X, Lock, LogIn, Sparkles, Tag as TagIcon } from "lucide-react";
 import { z } from "zod";
 
