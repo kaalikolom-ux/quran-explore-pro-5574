@@ -52,7 +52,7 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
     "sort_order": 4,
     "is_restricted": false,
-    "show_in_menu": true
+    "show_in_menu": false
   },
   {
     "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
@@ -63,7 +63,7 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
     "sort_order": 3,
     "is_restricted": false,
-    "show_in_menu": true
+    "show_in_menu": false
   },
   {
     "id": "7f3d2a1b-4c5e-4689-a012-3456789abcde",
@@ -85,7 +85,7 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
     "sort_order": 2,
     "is_restricted": false,
-    "show_in_menu": true
+    "show_in_menu": false
   }
 ];
 

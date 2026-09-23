@@ -27,8 +27,10 @@ export function useCategories() {
     queryKey: ["categories"],
     initialData: STATIC_CATEGORIES as any,
     initialDataUpdatedAt: 0,
-    staleTime: 10 * 1000,
+    staleTime: 0,
     refetchOnMount: "always",
+    refetchOnWindowFocus: "always",
+    refetchInterval: 15 * 1000,
     queryFn: async () => {
       // 1. Try public API first
       let apiCategories: any[] = [];
@@ -40,8 +42,9 @@ export function useCategories() {
               window.location.hostname === "localhost" ||
               window.location.protocol === "file:");
           const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
-          const res = await fetch(`${baseUrl}/api/public/articles`, {
-            headers: { Accept: "application/json" },
+          const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
+            cache: "no-store",
+            headers: { Accept: "application/json", "Cache-Control": "no-cache" },
           });
           if (res.ok) {
             const json = await res.json();
@@ -69,7 +72,7 @@ export function useCategories() {
           slug: sc.slug,
           name_bn: sc.name_bn,
           name_en: sc.name_en || null,
-          show_in_menu: sc.show_in_menu ?? true,
+          show_in_menu: sc.show_in_menu ?? false,
           sort_order: sc.sort_order || 0,
           is_restricted: sc.is_restricted ?? false,
         })),

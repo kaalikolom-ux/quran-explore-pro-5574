@@ -133,7 +133,8 @@ export default {
         url.pathname.startsWith("/api/admin") ||
         url.pathname.startsWith("/api/public/settings") ||
         url.pathname.startsWith("/api/public/contact") ||
-        url.pathname.startsWith("/api/public/analytics");
+        url.pathname.startsWith("/api/public/analytics") ||
+        url.pathname.startsWith("/api/public/articles");
 
       // Check Cloudflare Edge Worker Cache (caches.default) for sub-millisecond edge response
       const cfCache =

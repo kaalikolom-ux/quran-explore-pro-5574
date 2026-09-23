@@ -202,7 +202,8 @@ export const Route = createFileRoute("/api/public/articles")({
               headers: {
                 ...CORS_HEADERS,
                 "Content-Type": "application/json; charset=utf-8",
-                "Cache-Control": "public, max-age=60, s-maxage=300",
+                "Cache-Control": "private, no-cache, no-store, must-revalidate, max-age=0",
+                "Pragma": "no-cache",
               },
             }
           );

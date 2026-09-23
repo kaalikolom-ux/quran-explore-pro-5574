@@ -111,8 +111,9 @@ function HomePage() {
                 window.location.hostname === "localhost" ||
                 window.location.protocol === "file:");
             const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
-            const res = await fetch(`${baseUrl}/api/public/articles`, {
-              headers: { Accept: "application/json" },
+            const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
+              cache: "no-store",
+              headers: { Accept: "application/json", "Cache-Control": "no-cache" },
             });
             if (res.ok) {
               const json = await res.json();

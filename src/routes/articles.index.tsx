@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useSearch, useNavigate } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, useEffect, useMemo } from "react";
 import { FileText, EyeOff, User, X, Lock, LogIn, Sparkles, Tag as TagIcon } from "lucide-react";
 import { z } from "zod";
@@ -67,6 +67,7 @@ function getCleanExcerpt(excerpt?: string | null, body?: string | null, maxLengt
 }
 
 function ArticlesIndexPage() {
+  const queryClient = useQueryClient();
   const { lang, t } = usePrefs();
   const { isAdmin } = useIsAdmin();
   const { canAccessCategory, isLoggedIn, isLoading: accessLoading } = useCategoryAccess();
@@ -92,8 +93,10 @@ function ArticlesIndexPage() {
     queryKey: ["categories"],
     initialData: STATIC_CATEGORIES as any,
     initialDataUpdatedAt: 0,
-    staleTime: 1000 * 10,
+    staleTime: 0,
     refetchOnMount: "always",
+    refetchOnWindowFocus: "always",
+    refetchInterval: 15 * 1000,
     queryFn: async () => {
       // ১. যদি অনলাইনে থাকে, পাবলিক API থেকে দ্রুত ক্যাটাগরি ফেচ করার চেষ্টা করা
       if (typeof navigator !== "undefined" && navigator.onLine) {
@@ -104,8 +107,9 @@ function ArticlesIndexPage() {
               window.location.hostname === "localhost" ||
               window.location.protocol === "file:");
           const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
-          const res = await fetch(`${baseUrl}/api/public/articles`, {
-            headers: { Accept: "application/json" },
+          const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
+            cache: "no-store",
+            headers: { Accept: "application/json", "Cache-Control": "no-cache" },
           });
           if (res.ok) {
             const json = await res.json();
@@ -161,8 +165,10 @@ function ArticlesIndexPage() {
       ) as any;
     },
     initialDataUpdatedAt: 0,
-    staleTime: 1000 * 30,
-    refetchOnMount: true,
+    staleTime: 1000 * 15,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: "always",
+    refetchInterval: 30 * 1000,
     queryFn: async () => {
       // ১. যদি অনলাইনে থাকে, wooniche.com API থেকে দ্রুত মেটাডাটা সহ সব আর্টিকেল ফেচ করার চেষ্টা করা
       let apiArticles: any[] = [];
@@ -174,8 +180,9 @@ function ArticlesIndexPage() {
               window.location.hostname === "localhost" ||
               window.location.protocol === "file:");
           const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
-          const res = await fetch(`${baseUrl}/api/public/articles`, {
-            headers: { Accept: "application/json" },
+          const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
+            cache: "no-store",
+            headers: { Accept: "application/json", "Cache-Control": "no-cache" },
           });
           if (res.ok) {
             const json = await res.json();
@@ -253,6 +260,26 @@ function ArticlesIndexPage() {
       }
     });
   }, []);
+
+  // রিয়েল-টাইম ক্যাটাগরি ও আর্টিকেল আপডেট হ্যান্ডলার
+  useEffect(() => {
+    const channel = supabase
+      .channel("public:categories-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "categories" },
+        () => {
+          queryClient.invalidateQueries({ queryKey: ["categories"] });
+          queryClient.invalidateQueries({ queryKey: ["categories-list"] });
+          queryClient.invalidateQueries({ queryKey: ["articles"] });
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [queryClient]);
 
   const queryHasLiveData = Array.isArray(query.data) && query.data !== STATIC_ARTICLES_META && query.data.length > 0;
   const rawDbArticles = queryHasLiveData

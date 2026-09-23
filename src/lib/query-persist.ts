@@ -17,6 +17,10 @@ export function useQueryPersistence() {
       del("quran-onbesha-query-cache").catch(() => {});
     } catch {}
 
+    // Invalidate categories immediately upon app mount so fresh visibility is always used
+    queryClient.invalidateQueries({ queryKey: ["categories"] });
+    queryClient.invalidateQueries({ queryKey: ["categories-list"] });
+
     const persister = createAsyncStoragePersister({
       storage: {
         getItem: (key) => get<string>(key).then((v) => v ?? null),
@@ -43,8 +47,6 @@ export function useQueryPersistence() {
               key === "admin-articles" ||
               key === "article-single-detail" ||
               key === "global-search-articles" ||
-              key === "categories" ||
-              key === "categories-list" ||
               key === "authors-list" ||
               key === "wp-admin-articles-summary"
             )
