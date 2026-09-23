@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "b2c3d4e5-f6a7-48b9-9c0d-1e2f3a4b5c6d",
+    "slug": "dna-heredity-and-quranic-creation",
+    "title_bn": "জীবনের অদৃশ্য নকশা: DNA, বংশধারা ও কুরআনের সৃষ্টিতত্ত্ব",
+    "title_en": "The Invisible Blueprint of Life: DNA, Heredity, and the Quranic Cosmology of Creation"
+},
+  {
       "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
       "slug": "is-belief-the-first-condition-of-islam-quran-analysis",
       "title_bn": "“ইসলামের প্রথম শর্ত বিশ্বাস, তাই ইসলাম মিথ্যা”—কুরআন কি তা বলে?",

@@ -3,6 +3,9 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "jiboner-odrishyo-noksha-dna-bongshodhara-o-quraner-srishtitotto": "dna-heredity-and-quranic-creation",
+  "jiboner-odrishyo-noksha-dna-quran": "dna-heredity-and-quranic-creation",
+  "dna-heredity-quranic-creation": "dna-heredity-and-quranic-creation",
   "islamer-prothom-shorto-bishwas-tai-islam-mithya-quran-ki-ta-bole": "is-belief-the-first-condition-of-islam-quran-analysis",
   "is-belief-first-condition-of-islam-quran": "is-belief-the-first-condition-of-islam-quran-analysis",
   "is-belief-the-first-condition-of-islam": "is-belief-the-first-condition-of-islam-quran-analysis",
