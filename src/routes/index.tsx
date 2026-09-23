@@ -14,7 +14,7 @@ import { GlobalSearchDialog } from "@/components/GlobalSearchDialog";
 import { QURAN_THEMATIC_DATABASE } from "@/lib/quranThematicData";
 import { searchQuranSurahs, bnToEnDigits, ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
 import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
-import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+import { STATIC_ARTICLES_META, STATIC_CATEGORIES } from "@/lib/staticArticlesMeta";
 import { Pagination } from "@/components/ui/pagination";
 
 export const Route = createFileRoute("/")({
@@ -224,7 +224,22 @@ function HomePage() {
   };
 
   const HOME_POSTS_PER_PAGE = 6;
-  const homeArticlesList = articles.data || [];
+  const homeArticlesList = useMemo(() => {
+    const list = articles.data || [];
+    return list.filter((art: any) => {
+      const artCatId = art.category_id || art.category?.id;
+      const artCatSlug = (art.category?.slug || "").toLowerCase();
+      const matchedCat = STATIC_CATEGORIES.find(
+        (c: any) =>
+          (artCatId && c.id === artCatId) ||
+          (artCatSlug && c.slug && c.slug.toLowerCase() === artCatSlug)
+      );
+      if (matchedCat && matchedCat.show_in_menu === false) {
+        return false;
+      }
+      return true;
+    });
+  }, [articles.data]);
   const homeTotalPages = Math.ceil(homeArticlesList.length / HOME_POSTS_PER_PAGE);
   const displayedHomeArticles = homeArticlesList.slice(
     (homeArticlePage - 1) * HOME_POSTS_PER_PAGE,

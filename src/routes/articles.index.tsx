@@ -116,6 +116,35 @@ function isArticleInCategory(art: any, catObj: any): boolean {
   return false;
 }
 
+function isArticleInVisibleCategory(art: any, categories: any[]): boolean {
+  if (!art) return false;
+  if (!categories || categories.length === 0) return true;
+
+  const artCatId = art.category_id || art.category?.id;
+  const artCatSlug = (art.category?.slug || "").toLowerCase();
+  const artCatNameBn = (art.category?.name_bn || "").toLowerCase();
+
+  const matchedCat = categories.find((c: any) => {
+    if (artCatId && c.id === artCatId) return true;
+    if (artCatSlug && c.slug && c.slug.toLowerCase() === artCatSlug) return true;
+    if (artCatNameBn && c.name_bn && c.name_bn.toLowerCase() === artCatNameBn) return true;
+    return false;
+  });
+
+  if (matchedCat) {
+    return Boolean(matchedCat.show_in_menu);
+  }
+
+  // Check if article matches any hidden category
+  for (const c of categories) {
+    if (c.show_in_menu === false && isArticleInCategory(art, c)) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
 function ArticlesIndexPage() {
   const { lang, t } = usePrefs();
   const { isAdmin } = useIsAdmin();
@@ -128,6 +157,7 @@ function ArticlesIndexPage() {
   const [searchQuery, setSearchQuery] = useState<string | null>(searchParams.q || null);
   const [selectedTag, setSelectedTag] = useState<string | null>(searchParams.tag || null);
   const [showDraftsOnly, setShowDraftsOnly] = useState(false);
+  const [adminShowHidden, setAdminShowHidden] = useState(false);
 
   useEffect(() => {
     setSelectedAuthor(searchParams.author || null);
@@ -332,6 +362,10 @@ function ArticlesIndexPage() {
     ...rawDbAuthors,
   ];
 
+  const publicVisibleArticles = useMemo(() => {
+    return allArticles.filter((art: any) => isArticleInVisibleCategory(art, categories));
+  }, [allArticles, categories]);
+
   // ক্যাটাগরি ও লেখক ফিল্টারিং
   const filteredArticles = allArticles.filter((art: any) => {
     // ১. ড্রাফট ফিল্টার
@@ -364,6 +398,13 @@ function ArticlesIndexPage() {
         if (!matchesDirect && !matchesTags) {
           return false;
         }
+      }
+    } else {
+      // সাধারণ 'সকল' ভিউ:
+      // যদি ক্যাটাগরিটি অ্যাডমিন প্যানেল থেকে "লুকানো" (show_in_menu: false) থাকে,
+      // তবে সেই ক্যাটাগরির কোনো পোস্ট সাধারণ ফিডে প্রদর্শিত হবে না!
+      if (!adminShowHidden && !isArticleInVisibleCategory(art, categories)) {
+        return false;
       }
     }
 
@@ -541,13 +582,13 @@ function ArticlesIndexPage() {
                 : "bg-secondary/60 text-muted-foreground hover:bg-secondary hover:text-foreground"
             }`}
           >
-            সকল ({allArticles.length})
+            সকল ({adminShowHidden ? allArticles.length : publicVisibleArticles.length})
           </button>
           {categories
             .filter(
               (cat) =>
                 canAccessCategory(cat) &&
-                (Boolean(cat.show_in_menu) || selectedCategory === cat.slug || selectedCategory === cat.name_bn)
+                (adminShowHidden || Boolean(cat.show_in_menu) || selectedCategory === cat.slug || selectedCategory === cat.name_bn)
             )
             .map((cat) => {
               const name = lang === "en" && cat.name_en ? cat.name_en : cat.name_bn;
@@ -575,6 +616,21 @@ function ArticlesIndexPage() {
                 </button>
               );
             })}
+
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={() => setAdminShowHidden((prev) => !prev)}
+              className={`rounded-full px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ml-auto ${
+                adminShowHidden
+                  ? "border-amber-500 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold"
+                  : "border-border/60 text-muted-foreground hover:text-foreground"
+              }`}
+              title="অ্যাডমিন প্রিভিউ মোড"
+            >
+              {adminShowHidden ? "👁️ প্রিভিউ: সব পোস্ট দৃশ্যমান" : "👁️ অ্যাডমিন: লুকানো পোস্টগুলো দেখুন"}
+            </button>
+          )}
         </div>
       )}
 
