@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "c3d4e5f6-a7b8-49c0-8d1e-2f3a4b5c6d7e",
+    "slug": "breach-of-promise-rulers-quran-covenant-accountability",
+    "title_bn": "শাসক ও দায়িত্বশীলদের প্রতিশ্রুতি ভঙ্গ: কুরআনের আয়নায় অঙ্গীকার, ক্ষমতা ও জবাবদিহি",
+    "title_en": "Breach of Promise by Rulers and Leaders: Covenants, Power, and Accountability in the Mirror of the Quran"
+},
+  {
     "id": "b2c3d4e5-f6a7-48b9-9c0d-1e2f3a4b5c6d",
     "slug": "dna-heredity-and-quranic-creation",
     "title_bn": "জীবনের অদৃশ্য নকশা: DNA, বংশধারা ও কুরআনের সৃষ্টিতত্ত্ব",

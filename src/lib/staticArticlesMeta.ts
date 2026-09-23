@@ -97,6 +97,64 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "c3d4e5f6-a7b8-49c0-8d1e-2f3a4b5c6d7e",
+    "slug": "breach-of-promise-rulers-quran-covenant-accountability",
+    "title_bn": "শাসক ও দায়িত্বশীলদের প্রতিশ্রুতি ভঙ্গ: কুরআনের আয়নায় অঙ্গীকার, ক্ষমতা ও জবাবদিহি",
+    "title_en": "Breach of Promise by Rulers and Leaders: Covenants, Power, and Accountability in the Mirror of the Quran",
+    "excerpt_bn": "রাষ্ট্র ও সমাজের দায়িত্বশীলদের প্রতিশ্রুতি ভঙ্গ, শপথকে প্রতারণার হাতিয়ার বানানো এবং স্বার্থের বিনিময়ে অঙ্গীকার বিসর্জনের বিরুদ্ধে কুরআনের অকাট্য দিকনির্দেশনা। ৯:১২, ১৬:৯৪-৯৫, ৯:৭৫-৭৬, ১৭:৩৪, ৪:৫৮ ও ৬১:২-৩-এর শব্দতাত্ত্বিক ও সামাজিক বিশ্লেষণ।",
+    "excerpt_en": "A profound Quranic examination of broken pledges by leaders, using oaths for deception, betrayal of trust (Amanah), and ethical governance in light of 9:12, 16:94-95, 17:34, 4:58, and 61:2-3.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-23T06:55:11.000Z",
+    "created_at": "2026-09-23T06:55:11.000Z",
+    "updated_at": "2026-09-23T06:55:11.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+        "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+    ],
+    "tags": [
+        "কুরআনিক",
+        "অঙ্গীকার",
+        "দায়িত্বশীল",
+        "আমানত",
+        "জবাবদিহি",
+        "তাদাব্বুর",
+        "শাসক",
+        "আলম এম."
+    ],
+    "author": {
+        "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+        "name_bn": "আলম এম.",
+        "name_en": "Alam M",
+        "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+        "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+        "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+        "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+        "sort_order": 2,
+        "is_restricted": false
+    },
+    "categories": [
+        {
+            "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+            "name_bn": "কুরআনিক",
+            "name_en": "Quranic",
+            "slug": "quranic",
+            "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+            "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+            "sort_order": 2,
+            "is_restricted": false
+        }
+    ]
+},
+  {
     "id": "b2c3d4e5-f6a7-48b9-9c0d-1e2f3a4b5c6d",
     "slug": "dna-heredity-and-quranic-creation",
     "title_bn": "জীবনের অদৃশ্য নকশা: DNA, বংশধারা ও কুরআনের সৃষ্টিতত্ত্ব",

@@ -3,6 +3,9 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "shashok-o-dayittoshilder-protishruti-bhongo-quran": "breach-of-promise-rulers-quran-covenant-accountability",
+  "shashok-dayitboshil-protishruti-bhongo": "breach-of-promise-rulers-quran-covenant-accountability",
+  "breach-of-promise-by-rulers-quran": "breach-of-promise-rulers-quran-covenant-accountability",
   "jiboner-odrishyo-noksha-dna-bongshodhara-o-quraner-srishtitotto": "dna-heredity-and-quranic-creation",
   "jiboner-odrishyo-noksha-dna-quran": "dna-heredity-and-quranic-creation",
   "dna-heredity-quranic-creation": "dna-heredity-and-quranic-creation",
