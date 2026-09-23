@@ -35,18 +35,21 @@ function getSupabaseEndpoint(): string {
 
   if (typeof window !== 'undefined') {
     const origin = window.location.origin;
-    const isCapacitor =
+    const isAppOrLocal =
+      origin.includes('androidplatform.net') ||
       origin.startsWith('capacitor://') ||
       origin.startsWith('ionic://') ||
       origin.startsWith('file:') ||
+      origin.includes('localhost') ||
+      origin.includes('127.0.0.1') ||
       (window as any).Capacitor !== undefined;
 
-    if (isCapacitor) {
-      // In native Android APK, route through the live Cloudflare edge proxy
+    if (isAppOrLocal) {
+      // In native Android APK or local dev, route through the live Cloudflare edge proxy
       return 'https://wooniche.com/api/supabase';
     }
 
-    // In all web browsers, use same-origin edge proxy to eliminate ISP routing lags and cold-start overhead
+    // In production web browser (wooniche.com), use same-origin edge proxy to eliminate ISP routing lags and cold-start overhead
     if (!origin.startsWith('file:') && !origin.startsWith('blob:')) {
       return `${origin}/api/supabase`;
     }

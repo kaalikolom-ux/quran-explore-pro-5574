@@ -95,12 +95,36 @@ function ArticlesIndexPage() {
     staleTime: 1000 * 10,
     refetchOnMount: "always",
     queryFn: async () => {
+      // ১. যদি অনলাইনে থাকে, পাবলিক API থেকে দ্রুত ক্যাটাগরি ফেচ করার চেষ্টা করা
+      if (typeof navigator !== "undefined" && navigator.onLine) {
+        try {
+          const isLocalOrApp =
+            typeof window !== "undefined" &&
+            (window.location.hostname.includes("androidplatform.net") ||
+              window.location.hostname === "localhost" ||
+              window.location.protocol === "file:");
+          const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+          const res = await fetch(`${baseUrl}/api/public/articles`, {
+            headers: { Accept: "application/json" },
+          });
+          if (res.ok) {
+            const json = await res.json();
+            if (json && Array.isArray(json.categories) && json.categories.length > 0) {
+              return json.categories;
+            }
+          }
+        } catch (e) {
+          // Fall through to direct Supabase
+        }
+      }
+
+      // ২. সরাসরি সুপাবেস কুয়েরি
       const { data, error } = await supabase
         .from("categories")
         .select("*")
         .order("sort_order", { ascending: true });
-      if (error) return [];
-      return data || [];
+      if (error || !data || data.length === 0) return STATIC_CATEGORIES;
+      return data;
     },
   });
 

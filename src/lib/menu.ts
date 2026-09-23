@@ -30,6 +30,29 @@ export function useCategories() {
     staleTime: 10 * 1000,
     refetchOnMount: "always",
     queryFn: async () => {
+      // 1. Try public API first
+      let apiCategories: any[] = [];
+      if (typeof navigator !== "undefined" && navigator.onLine) {
+        try {
+          const isLocalOrApp =
+            typeof window !== "undefined" &&
+            (window.location.hostname.includes("androidplatform.net") ||
+              window.location.hostname === "localhost" ||
+              window.location.protocol === "file:");
+          const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+          const res = await fetch(`${baseUrl}/api/public/articles`, {
+            headers: { Accept: "application/json" },
+          });
+          if (res.ok) {
+            const json = await res.json();
+            if (json && Array.isArray(json.categories) && json.categories.length > 0) {
+              apiCategories = json.categories;
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 2. Direct Supabase query
       const { data, error } = await supabase
         .from("categories")
         .select("id, slug, name_bn, name_en, show_in_menu, sort_order, is_restricted")
@@ -37,7 +60,7 @@ export function useCategories() {
       if (error) {
         console.error("Error fetching categories:", error);
       }
-      const rawDbCats = data || [];
+      const rawDbCats = (data && data.length > 0) ? data : apiCategories;
       const merged = [
         ...STATIC_CATEGORIES.filter(
           (sc) => !rawDbCats.some((dc: any) => dc.slug === sc.slug || dc.id === sc.id)
@@ -46,7 +69,7 @@ export function useCategories() {
           slug: sc.slug,
           name_bn: sc.name_bn,
           name_en: sc.name_en || null,
-          show_in_menu: sc.show_in_menu ?? false,
+          show_in_menu: sc.show_in_menu ?? true,
           sort_order: sc.sort_order || 0,
           is_restricted: sc.is_restricted ?? false,
         })),

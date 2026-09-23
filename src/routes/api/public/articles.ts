@@ -138,22 +138,31 @@ export const Route = createFileRoute("/api/public/articles")({
           // 2. All articles list requested
           // Fetch Supabase published articles (excluding trashed ones)
           let dbArticles: any[] = [];
+          let dbCategories: any[] = [];
           try {
-            const { data } = await supabase
-              .from("articles")
-              .select(
-                fullParam === "1"
-                  ? "*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)"
-                  : "id, slug, title_bn, title_en, excerpt_bn, excerpt_en, cover_image_url, published, published_at, created_at, updated_at, author_id, category_id, tags, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)"
-              )
-              .eq("published", true)
-              .is("deleted_at", null)
-              .order("created_at", { ascending: false });
-            if (Array.isArray(data)) dbArticles = data;
+            const [artRes, catRes] = await Promise.all([
+              supabase
+                .from("articles")
+                .select(
+                  fullParam === "1"
+                    ? "*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)"
+                    : "id, slug, title_bn, title_en, excerpt_bn, excerpt_en, cover_image_url, published, published_at, created_at, updated_at, author_id, category_id, tags, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)"
+                )
+                .eq("published", true)
+                .is("deleted_at", null)
+                .order("created_at", { ascending: false }),
+              supabase
+                .from("categories")
+                .select("id, slug, name_bn, name_en, show_in_menu, sort_order, is_restricted")
+                .order("sort_order", { ascending: true }),
+            ]);
+            if (Array.isArray(artRes.data)) dbArticles = artRes.data;
+            if (Array.isArray(catRes.data) && catRes.data.length > 0) dbCategories = catRes.data;
           } catch (dbErr) {
-            console.warn("Failed to fetch articles from Supabase in /api/public/articles:", dbErr);
+            console.warn("Failed to fetch articles/categories from Supabase in /api/public/articles:", dbErr);
           }
 
+          const finalCategories = dbCategories.length > 0 ? dbCategories : STATIC_CATEGORIES;
           const staticList = fullParam === "1" ? STATIC_ARTICLES : STATIC_ARTICLES_META;
 
           // Merge both, deduplicate by slug or id
@@ -185,6 +194,7 @@ export const Route = createFileRoute("/api/public/articles")({
           return Response.json(
             {
               articles: merged,
+              categories: finalCategories,
               total: merged.length,
               synced_at: new Date().toISOString(),
             },
