@@ -118,7 +118,13 @@ function isArticleInCategory(art: any, catObj: any): boolean {
 
 function isArticleInVisibleCategory(art: any, categories: any[]): boolean {
   if (!art) return false;
-  if (!categories || categories.length === 0) return true;
+  if (!categories || categories.length === 0) return false;
+
+  const visibleCategories = categories.filter((c: any) => Boolean(c.show_in_menu));
+  // যদি কোনো ক্যাটাগরিই দৃশ্যমান না থাকে (সবগুলো লুকানো), তবে সাধারণ ভিজিটরদের জন্য কোনো পোস্ট প্রদর্শিত হবে না
+  if (visibleCategories.length === 0) {
+    return false;
+  }
 
   const artCatId = art.category_id || art.category?.id;
   const artCatSlug = (art.category?.slug || "").toLowerCase();
@@ -135,14 +141,21 @@ function isArticleInVisibleCategory(art: any, categories: any[]): boolean {
     return Boolean(matchedCat.show_in_menu);
   }
 
-  // Check if article matches any hidden category
+  // যদি কোনো লুকানো ক্যাটাগরির সাথে মিলে যায়, বাদ দিন
   for (const c of categories) {
     if (c.show_in_menu === false && isArticleInCategory(art, c)) {
       return false;
     }
   }
 
-  return true;
+  // যদি কোনো দৃশ্যমান ক্যাটাগরির সাথে মিলে যায়, অন্তর্ভুক্ত করুন
+  for (const vc of visibleCategories) {
+    if (isArticleInCategory(art, vc)) {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 function ArticlesIndexPage() {
@@ -157,7 +170,7 @@ function ArticlesIndexPage() {
   const [searchQuery, setSearchQuery] = useState<string | null>(searchParams.q || null);
   const [selectedTag, setSelectedTag] = useState<string | null>(searchParams.tag || null);
   const [showDraftsOnly, setShowDraftsOnly] = useState(false);
-  const [adminShowHidden, setAdminShowHidden] = useState(false);
+  const [adminVisitorPreview, setAdminVisitorPreview] = useState(false);
 
   useEffect(() => {
     setSelectedAuthor(searchParams.author || null);
@@ -253,7 +266,7 @@ function ArticlesIndexPage() {
 
       const { data, error } = await q;
       let dbData = data || [];
-      if (error) {
+      if (error || dbData.length === 0) {
         // Fallback plain query if joins fail
         let fallbackQ = supabase
           .from("articles")
@@ -264,6 +277,14 @@ function ArticlesIndexPage() {
         }
         const fallbackRes = await fallbackQ;
         dbData = fallbackRes.data || [];
+        if (dbData.length === 0 && isAdmin) {
+          const pubRes = await supabase
+            .from("articles")
+            .select("*")
+            .eq("published", true)
+            .order("created_at", { ascending: false });
+          dbData = pubRes.data || [];
+        }
       }
 
       // ৩. API ও ডাটাবেজের ফলাফল একত্রিত করা
@@ -401,10 +422,17 @@ function ArticlesIndexPage() {
       }
     } else {
       // সাধারণ 'সকল' ভিউ:
-      // যদি ক্যাটাগরিটি অ্যাডমিন প্যানেল থেকে "লুকানো" (show_in_menu: false) থাকে,
-      // তবে সেই ক্যাটাগরির কোনো পোস্ট সাধারণ ফিডে প্রদর্শিত হবে না!
-      if (!adminShowHidden && !isArticleInVisibleCategory(art, categories)) {
-        return false;
+      // অ্যাডমিন ডিফল্টভাবে সবসময় সব পোস্ট দেখতে পাবেন।
+      // শুধুমাত্র যদি অ্যাডমিন "ভিজিটর ভিউ প্রিভিউ" মোড চালু করেন, তবেই ভিজিটরদের মতো ফিল্টার হবে।
+      if (isAdmin) {
+        if (adminVisitorPreview && !isArticleInVisibleCategory(art, categories)) {
+          return false;
+        }
+      } else {
+        // সাধারণ ভিজিটরদের জন্য: লুকানো ক্যাটাগরির কোনো পোস্ট সাধারণ ফিডে প্রদর্শিত হবে না!
+        if (!isArticleInVisibleCategory(art, categories)) {
+          return false;
+        }
       }
     }
 
@@ -582,13 +610,13 @@ function ArticlesIndexPage() {
                 : "bg-secondary/60 text-muted-foreground hover:bg-secondary hover:text-foreground"
             }`}
           >
-            সকল ({adminShowHidden ? allArticles.length : publicVisibleArticles.length})
+            সকল ({isAdmin && !adminVisitorPreview ? allArticles.length : publicVisibleArticles.length})
           </button>
           {categories
             .filter(
               (cat) =>
                 canAccessCategory(cat) &&
-                (adminShowHidden || Boolean(cat.show_in_menu) || selectedCategory === cat.slug || selectedCategory === cat.name_bn)
+                ((isAdmin && !adminVisitorPreview) || Boolean(cat.show_in_menu) || selectedCategory === cat.slug || selectedCategory === cat.name_bn)
             )
             .map((cat) => {
               const name = lang === "en" && cat.name_en ? cat.name_en : cat.name_bn;
@@ -620,15 +648,15 @@ function ArticlesIndexPage() {
           {isAdmin && (
             <button
               type="button"
-              onClick={() => setAdminShowHidden((prev) => !prev)}
+              onClick={() => setAdminVisitorPreview((prev) => !prev)}
               className={`rounded-full px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ml-auto ${
-                adminShowHidden
-                  ? "border-amber-500 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold"
+                adminVisitorPreview
+                  ? "border-emerald-500 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold"
                   : "border-border/60 text-muted-foreground hover:text-foreground"
               }`}
-              title="অ্যাডমিন প্রিভিউ মোড"
+              title="ভিজিটর ভিউ প্রিভিউ মোড"
             >
-              {adminShowHidden ? "👁️ প্রিভিউ: সব পোস্ট দৃশ্যমান" : "👁️ অ্যাডমিন: লুকানো পোস্টগুলো দেখুন"}
+              {adminVisitorPreview ? "👁️ অ্যাডমিন: ভিজিটর প্রিভিউ চলছে" : "👁️ অ্যাডমিন: ভিজিটর প্রিভিউ দেখুন"}
             </button>
           )}
         </div>
