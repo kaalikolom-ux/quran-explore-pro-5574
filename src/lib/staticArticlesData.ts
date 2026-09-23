@@ -76,7 +76,7 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     description_en: "Scientific verse analysis, information theory, and Cosmic Operating System frameworks of the Holy Quran.",
     sort_order: 1,
     is_restricted: false,
-    show_in_menu: false,
+    show_in_menu: true,
   },
 
   {

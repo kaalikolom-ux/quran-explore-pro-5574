@@ -74,7 +74,7 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     "description_en": "Scientific verse analysis, information theory, and Cosmic Operating System frameworks of the Holy Quran.",
     "sort_order": 1,
     "is_restricted": false,
-    "show_in_menu": false
+    "show_in_menu": true
   },
   {
     "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
@@ -88,6 +88,76 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     "show_in_menu": false
   }
 ];
+
+export function isArticleInCategory(art: any, cat: any): boolean {
+  if (!art || !cat) return false;
+  const catId = cat.id;
+  const catSlug = (cat.slug || "").toLowerCase();
+  const catNameBn = (cat.name_bn || "").toLowerCase();
+  const catNameEn = (cat.name_en || "").toLowerCase();
+
+  // 1. Direct category match
+  if (
+    (art.category_id && art.category_id === catId) ||
+    (art.category?.id && art.category.id === catId) ||
+    (art.category?.slug && art.category.slug.toLowerCase() === catSlug) ||
+    (art.category?.name_bn && art.category.name_bn.toLowerCase() === catNameBn) ||
+    (art.category?.name_en && art.category.name_en.toLowerCase() === catNameEn)
+  ) {
+    return true;
+  }
+
+  // 2. Multi-category IDs array
+  if (Array.isArray(art.category_ids) && art.category_ids.includes(catId)) {
+    return true;
+  }
+
+  // 3. Multi-category objects array
+  if (
+    Array.isArray(art.categories) &&
+    art.categories.some(
+      (c: any) =>
+        c.id === catId ||
+        (c.slug && c.slug.toLowerCase() === catSlug) ||
+        (c.name_bn && c.name_bn.toLowerCase() === catNameBn) ||
+        (c.name_en && c.name_en.toLowerCase() === catNameEn)
+    )
+  ) {
+    return true;
+  }
+
+  // 4. Tags matching category name or slug
+  if (
+    Array.isArray(art.tags) &&
+    art.tags.some((t: string) => {
+      const clean = String(t).trim().toLowerCase();
+      return clean === catNameBn || clean === catSlug || (catNameEn && clean === catNameEn);
+    })
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+export function isArticleInVisibleCategory(art: any, categories: any[]): boolean {
+  if (!art || !categories || categories.length === 0) return false;
+
+  const visibleCategories = categories.filter((c: any) => Boolean(c.show_in_menu));
+  // যদি কোনো ক্যাটাগরিই দৃশ্যমান না থাকে (সবগুলো লুকানো), তবে সাধারণ ভিজিটরদের জন্য কোনো পোস্ট প্রদর্শিত হবে না
+  if (visibleCategories.length === 0) {
+    return false;
+  }
+
+  // যদি কোনো দৃশ্যমান ক্যাটাগরির সাথে মিলে যায়, অন্তর্ভুক্ত করুন
+  for (const vc of visibleCategories) {
+    if (isArticleInCategory(art, vc)) {
+      return true;
+    }
+  }
+
+  return false;
+}
 
 export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
   "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1": {

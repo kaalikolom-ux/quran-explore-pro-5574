@@ -14,7 +14,7 @@ import { GlobalSearchDialog } from "@/components/GlobalSearchDialog";
 import { QURAN_THEMATIC_DATABASE } from "@/lib/quranThematicData";
 import { searchQuranSurahs, bnToEnDigits, ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
 import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
-import { STATIC_ARTICLES_META, STATIC_CATEGORIES } from "@/lib/staticArticlesMeta";
+import { STATIC_ARTICLES_META, STATIC_CATEGORIES, isArticleInVisibleCategory } from "@/lib/staticArticlesMeta";
 import { useCategories } from "@/lib/menu";
 import { Pagination } from "@/components/ui/pagination";
 
@@ -231,43 +231,7 @@ function HomePage() {
     const list = articles.data || [];
     if (isAdmin) return list;
 
-    const visibleCategories = categoriesList.filter((c: any) => Boolean(c.show_in_menu));
-    if (visibleCategories.length === 0) {
-      return [];
-    }
-
-    return list.filter((art: any) => {
-      const artCatId = art.category_id || art.category?.id;
-      const artCatSlug = (art.category?.slug || "").toLowerCase();
-      const matchedCat = categoriesList.find(
-        (c: any) =>
-          (artCatId && c.id === artCatId) ||
-          (artCatSlug && c.slug && c.slug.toLowerCase() === artCatSlug)
-      );
-      if (matchedCat) {
-        return Boolean(matchedCat.show_in_menu);
-      }
-      for (const c of categoriesList) {
-        if (c.show_in_menu === false) {
-          if (
-            (artCatSlug && c.slug && c.slug.toLowerCase() === artCatSlug) ||
-            (artCatId && c.id === artCatId)
-          ) {
-            return false;
-          }
-        }
-      }
-      for (const vc of visibleCategories) {
-        if (
-          (artCatSlug && vc.slug && vc.slug.toLowerCase() === artCatSlug) ||
-          (artCatId && vc.id === artCatId) ||
-          (Array.isArray(art.tags) && vc.slug && art.tags.map((t: string) => String(t).toLowerCase()).includes(vc.slug.toLowerCase()))
-        ) {
-          return true;
-        }
-      }
-      return false;
-    });
+    return list.filter((art: any) => isArticleInVisibleCategory(art, categoriesList));
   }, [articles.data, categoriesList, isAdmin]);
   const homeTotalPages = Math.ceil(homeArticlesList.length / HOME_POSTS_PER_PAGE);
   const displayedHomeArticles = homeArticlesList.slice(

@@ -43,6 +43,7 @@ export function useQueryPersistence() {
               key === "admin-articles" ||
               key === "article-single-detail" ||
               key === "global-search-articles" ||
+              key === "categories" ||
               key === "categories-list" ||
               key === "authors-list" ||
               key === "wp-admin-articles-summary"

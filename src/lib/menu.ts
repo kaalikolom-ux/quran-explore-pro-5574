@@ -25,11 +25,14 @@ export function useMenuItems(location: MenuLocation) {
 export function useCategories() {
   return useQuery({
     queryKey: ["categories"],
-    staleTime: 5 * 60 * 1000,
+    initialData: STATIC_CATEGORIES as any,
+    initialDataUpdatedAt: 0,
+    staleTime: 10 * 1000,
+    refetchOnMount: "always",
     queryFn: async () => {
       const { data, error } = await supabase
         .from("categories")
-        .select("id, slug, name_bn, name_en, show_in_menu, sort_order")
+        .select("id, slug, name_bn, name_en, show_in_menu, sort_order, is_restricted")
         .order("sort_order");
       if (error) {
         console.error("Error fetching categories:", error);
@@ -45,6 +48,7 @@ export function useCategories() {
           name_en: sc.name_en || null,
           show_in_menu: sc.show_in_menu ?? false,
           sort_order: sc.sort_order || 0,
+          is_restricted: sc.is_restricted ?? false,
         })),
         ...rawDbCats,
       ];

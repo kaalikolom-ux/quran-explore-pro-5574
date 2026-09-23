@@ -11,7 +11,7 @@ import { useCategoryAccess } from "@/lib/accessControl";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Pagination } from "@/components/ui/pagination";
-import { STATIC_ARTICLES_META, STATIC_CATEGORIES, STATIC_AUTHORS } from "@/lib/staticArticlesMeta";
+import { STATIC_ARTICLES_META, STATIC_CATEGORIES, STATIC_AUTHORS, isArticleInCategory, isArticleInVisibleCategory } from "@/lib/staticArticlesMeta";
 import { getCachedDynamicArticles } from "@/lib/dualSupportSync";
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
 
@@ -65,99 +65,6 @@ function getCleanExcerpt(excerpt?: string | null, body?: string | null, maxLengt
   return clean.length > maxLength ? `${clean.slice(0, maxLength)}...` : clean;
 }
 
-function isArticleInCategory(art: any, catObj: any): boolean {
-  if (!art || !catObj) return false;
-  const catId = catObj.id;
-  const catSlug = (catObj.slug || "").toLowerCase();
-  const catNameBn = (catObj.name_bn || "").toLowerCase();
-  const catNameEn = (catObj.name_en || "").toLowerCase();
-
-  // 1. Direct match on primary category
-  if (
-    art.category_id === catId ||
-    art.category?.id === catId ||
-    (art.category?.slug && art.category.slug.toLowerCase() === catSlug) ||
-    (art.category?.name_bn && art.category.name_bn.toLowerCase() === catNameBn) ||
-    (art.category?.name_en && art.category.name_en.toLowerCase() === catNameEn)
-  ) {
-    return true;
-  }
-
-  // 2. Multi-category IDs array
-  if (Array.isArray(art.category_ids) && art.category_ids.includes(catId)) {
-    return true;
-  }
-
-  // 3. Multi-category objects array
-  if (
-    Array.isArray(art.categories) &&
-    art.categories.some(
-      (c: any) =>
-        c.id === catId ||
-        (c.slug && c.slug.toLowerCase() === catSlug) ||
-        (c.name_bn && c.name_bn.toLowerCase() === catNameBn) ||
-        (c.name_en && c.name_en.toLowerCase() === catNameEn)
-    )
-  ) {
-    return true;
-  }
-
-  // 4. Tags matching category name or slug
-  if (
-    Array.isArray(art.tags) &&
-    art.tags.some((t: string) => {
-      const clean = String(t).trim().toLowerCase();
-      return clean === catNameBn || clean === catSlug || (catNameEn && clean === catNameEn);
-    })
-  ) {
-    return true;
-  }
-
-  return false;
-}
-
-function isArticleInVisibleCategory(art: any, categories: any[]): boolean {
-  if (!art) return false;
-  if (!categories || categories.length === 0) return false;
-
-  const visibleCategories = categories.filter((c: any) => Boolean(c.show_in_menu));
-  // যদি কোনো ক্যাটাগরিই দৃশ্যমান না থাকে (সবগুলো লুকানো), তবে সাধারণ ভিজিটরদের জন্য কোনো পোস্ট প্রদর্শিত হবে না
-  if (visibleCategories.length === 0) {
-    return false;
-  }
-
-  const artCatId = art.category_id || art.category?.id;
-  const artCatSlug = (art.category?.slug || "").toLowerCase();
-  const artCatNameBn = (art.category?.name_bn || "").toLowerCase();
-
-  const matchedCat = categories.find((c: any) => {
-    if (artCatId && c.id === artCatId) return true;
-    if (artCatSlug && c.slug && c.slug.toLowerCase() === artCatSlug) return true;
-    if (artCatNameBn && c.name_bn && c.name_bn.toLowerCase() === artCatNameBn) return true;
-    return false;
-  });
-
-  if (matchedCat) {
-    return Boolean(matchedCat.show_in_menu);
-  }
-
-  // যদি কোনো লুকানো ক্যাটাগরির সাথে মিলে যায়, বাদ দিন
-  for (const c of categories) {
-    if (c.show_in_menu === false && isArticleInCategory(art, c)) {
-      return false;
-    }
-  }
-
-  // যদি কোনো দৃশ্যমান ক্যাটাগরির সাথে মিলে যায়, অন্তর্ভুক্ত করুন
-  for (const vc of visibleCategories) {
-    if (isArticleInCategory(art, vc)) {
-      return true;
-    }
-  }
-
-  return false;
-}
-
 function ArticlesIndexPage() {
   const { lang, t } = usePrefs();
   const { isAdmin } = useIsAdmin();
@@ -179,11 +86,13 @@ function ArticlesIndexPage() {
     setSelectedTag(searchParams.tag || null);
   }, [searchParams.author, searchParams.category, searchParams.q, searchParams.tag]);
 
-  // সরাসরি ক্যাটাগরি ফেচ করা (ইনিশিয়াল স্ট্যাটিক ডাটা দিয়ে ইনস্ট্যান্ট রেন্ডার)
+  // সরাসরি ক্যাটাগরি ফেচ করা (ইনিশিয়াল স্ট্যাটিক ডাটা দিয়ে ইনস্ট্যান্ট রেন্ডার এবং লাইভ সিঙ্ক)
   const categoriesQuery = useQuery({
-    queryKey: ["categories-list"],
-    initialData: STATIC_CATEGORIES,
-    staleTime: 1000 * 60 * 10,
+    queryKey: ["categories"],
+    initialData: STATIC_CATEGORIES as any,
+    initialDataUpdatedAt: 0,
+    staleTime: 1000 * 10,
+    refetchOnMount: "always",
     queryFn: async () => {
       const { data, error } = await supabase
         .from("categories")
