@@ -544,7 +544,11 @@ function ArticlesIndexPage() {
             সকল ({allArticles.length})
           </button>
           {categories
-            .filter((cat) => canAccessCategory(cat))
+            .filter(
+              (cat) =>
+                canAccessCategory(cat) &&
+                (isAdmin || cat.show_in_menu !== false || selectedCategory === cat.slug)
+            )
             .map((cat) => {
               const name = lang === "en" && cat.name_en ? cat.name_en : cat.name_bn;
               const isSelected = selectedCategory === cat.slug || selectedCategory === cat.name_bn;

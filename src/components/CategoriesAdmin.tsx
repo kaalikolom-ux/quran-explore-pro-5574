@@ -13,7 +13,10 @@ import {
   Unlock, 
   Mail,
   UserCheck,
-  UserX
+  UserX,
+  Eye,
+  EyeOff,
+  Globe
 } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -21,6 +24,7 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";
 import { STATIC_CATEGORIES } from "@/lib/staticArticlesMeta";
+import { isUuid } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -423,6 +427,50 @@ export function CategoriesAdmin() {
     onError: (error: Error) => toast.error(error.message),
   });
 
+  // ১-ক্লিক ভিজিটর দৃশ্যমানতা টগল মিউটেশন (Hide or Show for Visitors)
+  const toggleVisibility = useMutation({
+    mutationFn: async (cat: CategoryItem) => {
+      const newStatus = !cat.show_in_menu;
+      // ১. আইডি দিয়ে ডাটাবেজে আপডেট
+      const { data: updated, error } = await supabase
+        .from("categories")
+        .update({ show_in_menu: newStatus, updated_at: new Date().toISOString() })
+        .eq("id", cat.id)
+        .select();
+
+      // ২. যদি ডাটাবেজে রো না থাকে (স্ট্যাটিক ক্যাটাগরি), স্বয়ংক্রিয়ভাবে আপসার্ট
+      if (!updated || updated.length === 0 || error) {
+        const payload: any = {
+          slug: cat.slug,
+          name_bn: cat.name_bn,
+          name_en: cat.name_en || null,
+          sort_order: cat.sort_order ?? 0,
+          show_in_menu: newStatus,
+          is_restricted: Boolean(cat.is_restricted),
+          updated_at: new Date().toISOString(),
+        };
+        if (isUuid(cat.id)) payload.id = cat.id;
+        const { error: upsertErr } = await supabase
+          .from("categories")
+          .upsert(payload, { onConflict: "slug" });
+        if (upsertErr) throw upsertErr;
+      }
+
+      return { newStatus, cat };
+    },
+    onSuccess: ({ newStatus, cat }) => {
+      invalidate();
+      toast.success(
+        newStatus
+          ? `"${cat.name_bn}" ক্যাটাগরি সাধারণ ভিজিটরদের জন্য দৃশ্যমান করা হয়েছে!`
+          : `"${cat.name_bn}" ক্যাটাগরি সাধারণ ভিজিটরদের থেকে লুকানো হয়েছে!`
+      );
+    },
+    onError: (err: any) => {
+      toast.error(err?.message || "ভিজিবিলিটি পরিবর্তন ব্যর্থ হয়েছে");
+    },
+  });
+
   return (
     <div className="space-y-8">
       {/* ক্যাটাগরি তৈরি / সম্পাদনা ফর্ম */}
@@ -582,6 +630,7 @@ export function CategoriesAdmin() {
         <div className="space-y-2.5">
           {list.data?.map((c) => {
             const isRestrictedCat = Boolean(c.is_restricted);
+            const isVisibleToVisitors = Boolean(c.show_in_menu);
 
             return (
               <div
@@ -589,11 +638,13 @@ export function CategoriesAdmin() {
                 className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3.5 transition-all ${
                   isRestrictedCat
                     ? "border-amber-500/40 bg-amber-500/[0.03] shadow-xs"
-                    : "border-border/70 bg-card hover:border-border"
+                    : isVisibleToVisitors
+                    ? "border-border/70 bg-card hover:border-border"
+                    : "border-border/50 bg-muted/20 opacity-90"
                 }`}
               >
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-bold text-foreground">{c.name_bn}</p>
                     {c.name_en && (
                       <span className="text-xs text-muted-foreground font-normal">
@@ -601,6 +652,18 @@ export function CategoriesAdmin() {
                       </span>
                     )}
 
+                    {/* ভিজিটর দৃশ্যমানতা ব্যাজ */}
+                    {isVisibleToVisitors ? (
+                      <Badge variant="outline" className="gap-1 border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[10px] py-0.5">
+                        <Eye className="size-3 text-emerald-600 dark:text-emerald-400" /> দৃশ্যমান
+                      </Badge>
+                    ) : (
+                      <Badge variant="outline" className="gap-1 border-slate-500/40 bg-slate-500/10 text-muted-foreground text-[10px] py-0.5">
+                        <EyeOff className="size-3" /> লুকানো
+                      </Badge>
+                    )}
+
+                    {/* রেস্ট্রিকটেড / উন্মুক্ত ব্যাজ */}
                     {isRestrictedCat ? (
                       <Badge variant="outline" className="gap-1 border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-300 text-[10px] py-0.5">
                         <Lock className="size-3" /> রেস্ট্রিকটেড
@@ -613,11 +676,39 @@ export function CategoriesAdmin() {
                   </div>
 
                   <p className="text-xs text-muted-foreground font-mono mt-0.5">
-                    /{c.slug} · ক্রম: {c.sort_order} · {c.show_in_menu ? "মেনুতে দৃশ্যমান" : "মেনু ছাড়া"}
+                    /{c.slug} · ক্রম: {c.sort_order} · {isVisibleToVisitors ? "মেনু ও সাইটে দৃশ্যমান" : "মেনু ছাড়া (ভিজিটরদের থেকে লুকানো)"}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2 sm:gap-3">
+                  {/* ১-ক্লিক ভিজিটর দৃশ্যমানতা টগল সুইচ (Admin Control Toggle Button) */}
+                  <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-border/70 bg-card hover:bg-accent/40 transition-colors shadow-2xs">
+                    <div className="flex flex-col text-right">
+                      <span className={`text-[11px] font-bold flex items-center gap-1 justify-end ${
+                        isVisibleToVisitors ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"
+                      }`}>
+                        {isVisibleToVisitors ? (
+                          <Eye className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                        ) : (
+                          <EyeOff className="size-3.5 text-muted-foreground" />
+                        )}
+                        <span>{isVisibleToVisitors ? "ভিজিটর দৃশ্যমান" : "ভিজিটর লুকানো"}</span>
+                      </span>
+                      <span className="text-[9px] text-muted-foreground font-medium">
+                        {isVisibleToVisitors ? "মেনু ও সাইটে অন" : "ভিজিটরদের অফ"}
+                      </span>
+                    </div>
+
+                    <Switch
+                      id={`toggle-cat-visitor-${c.id}`}
+                      checked={isVisibleToVisitors}
+                      disabled={toggleVisibility.isPending}
+                      onCheckedChange={() => toggleVisibility.mutate(c)}
+                      className="cursor-pointer data-[state=checked]:bg-emerald-600"
+                      title={isVisibleToVisitors ? "ভিজিটরদের থেকে লুকাতে ক্লিক করুন" : "ভিজিটরদের জন্য দৃশ্যমান করতে ক্লিক করুন"}
+                    />
+                  </div>
+
                   {isRestrictedCat && (
                     <Button
                       variant="outline"
@@ -626,7 +717,7 @@ export function CategoriesAdmin() {
                       className="h-8 px-2.5 text-xs gap-1.5 text-amber-700 dark:text-amber-300 border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 cursor-pointer shadow-2xs"
                     >
                       <Users className="size-3.5" />
-                      <span>সাবস্ক্রাইবার অ্যাক্সেস</span>
+                      <span className="hidden md:inline">সাবস্ক্রাইবার অ্যাক্সেস</span>
                     </Button>
                   )}
 
@@ -647,6 +738,7 @@ export function CategoriesAdmin() {
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
                     className="h-8 w-8 text-muted-foreground hover:text-foreground cursor-pointer"
+                    title="সম্পাদনা করুন"
                   >
                     <Pencil className="size-4" />
                   </Button>
@@ -661,6 +753,7 @@ export function CategoriesAdmin() {
                       }
                     }}
                     className="h-8 w-8 text-destructive hover:bg-destructive/10 cursor-pointer"
+                    title="মুছে ফেলুন"
                   >
                     <Trash2 className="size-4" />
                   </Button>
