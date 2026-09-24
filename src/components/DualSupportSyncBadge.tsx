@@ -27,11 +27,10 @@ export function DualSupportSyncBadge({ className = "", showLabel = false }: Dual
     : (lang === "bn" ? "অফলাইন মোড সক্রিয় — স্থানীয় ডাটা থেকে চলছে" : "Offline Mode Active — Using local data");
 
   const handleClick = async () => {
-    toast.info(lang === "bn" ? "ডাটা সিঙ্ক হচ্ছে..." : "Syncing data...", { duration: 1500 });
     try {
       await syncNow();
     } catch (e) {
-      toast.error(lang === "bn" ? "সিঙ্ক ব্যর্থ হয়েছে, ইন্টারনেট সংযোগ চেক করুন" : "Sync failed, please check internet connection");
+      console.warn("Sync badge trigger notice:", e);
     }
   };
 

@@ -3771,6 +3771,13 @@ function TranslationsAdmin() {
       queryClient.invalidateQueries({ queryKey: ["admin-cloud-verses-status", surah] });
       queryClient.invalidateQueries({ queryKey: ["local-surah-cache", sNum] });
       queryClient.invalidateQueries({ queryKey: ["local-surah-init", sNum] });
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(
+          new CustomEvent("quran:verses-synced", {
+            detail: { surahs: [sNum] },
+          })
+        );
+      }
       toast.success("আয়াতের তথ্য ও অনুবাদ সফলভাবে সংরক্ষণ করা হয়েছে");
     },
     onError: (error: Error) => toast.error(error.message),
@@ -3782,9 +3789,21 @@ function TranslationsAdmin() {
       if (error) throw error;
     },
     onSuccess: () => {
+      const sNum = Number(surah);
       queryClient.invalidateQueries({ queryKey: ["admin-verse-translations", surah] });
       queryClient.invalidateQueries({ queryKey: ["verse-translations"] });
       queryClient.invalidateQueries({ queryKey: ["admin-cloud-verses-status", surah] });
+      if (sNum) {
+        queryClient.invalidateQueries({ queryKey: ["local-surah-cache", sNum] });
+        queryClient.invalidateQueries({ queryKey: ["local-surah-init", sNum] });
+        if (typeof window !== "undefined") {
+          window.dispatchEvent(
+            new CustomEvent("quran:verses-synced", {
+              detail: { surahs: [sNum] },
+            })
+          );
+        }
+      }
       toast.success("অনুবাদ মুছে ফেলা হয়েছে");
     },
     onError: (error: Error) => toast.error(error.message),

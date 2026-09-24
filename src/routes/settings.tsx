@@ -186,6 +186,13 @@ function SettingsPage() {
       }
 
       setSyncProgress(100);
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(
+          new CustomEvent("quran:verses-synced", {
+            detail: { surahs: list },
+          })
+        );
+      }
       toast.success(
         lang === "bn"
           ? "ক্লাউডের সকল নতুন ও সংশোধিত অনুবাদ সফলভাবে সিঙ্ক ও অফলাইনে সেভ হয়েছে!"
