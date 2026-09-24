@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useMemo, useState, useDeferredValue } from "react";
+import { useMemo, useState, useDeferredValue, useEffect } from "react";
 import { ArrowRight, BookOpen, BookA, FileText, Search, Settings, Sparkles, Compass, Flame, Heart, Coins, ShieldAlert, LayoutGrid } from "lucide-react";
 
 import { chaptersQuery, localNumber } from "@/lib/quran";
@@ -17,7 +17,7 @@ import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
 import { STATIC_ARTICLES_META, STATIC_CATEGORIES, isArticleInVisibleCategory } from "@/lib/staticArticlesMeta";
 import { useCategories } from "@/lib/menu";
 import { Pagination } from "@/components/ui/pagination";
-import { getCachedDynamicArticles, cacheDynamicArticles } from "@/lib/dualSupportSync";
+import { getCachedDynamicArticles, cacheDynamicArticles, getSyncCachedArticles } from "@/lib/dualSupportSync";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -97,10 +97,29 @@ function HomePage() {
 
   const articles = useQuery({
     queryKey: ["articles", "published", "home"],
-    initialData: () => STATIC_ARTICLES_META as any,
+    initialData: () => {
+      const syncCached = getSyncCachedArticles();
+      if (syncCached.length > 0) {
+        const combined = new Map<string, any>();
+        for (const item of STATIC_ARTICLES_META) {
+          const key = item.slug || item.id;
+          if (key) combined.set(key, item);
+        }
+        for (const item of syncCached) {
+          const key = item.slug || item.id;
+          if (key) combined.set(key, item);
+        }
+        return Array.from(combined.values()).sort((a: any, b: any) => {
+          const timeA = new Date(a.created_at || a.published_at || 0).getTime();
+          const timeB = new Date(b.created_at || b.published_at || 0).getTime();
+          return timeB - timeA;
+        }) as any;
+      }
+      return STATIC_ARTICLES_META as any;
+    },
     initialDataUpdatedAt: 0,
     refetchOnMount: true,
-    staleTime: 30 * 1000,
+    staleTime: 15 * 1000,
     queryFn: async () => {
       try {
         let apiArticles: any[] = [];
@@ -132,7 +151,7 @@ function HomePage() {
 
         const { data } = await supabase
           .from("articles")
-          .select("*")
+          .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)")
           .eq("published", true)
           .order("created_at", { ascending: false });
 
@@ -168,10 +187,21 @@ function HomePage() {
 
         return sorted;
       } catch {
+        const syncCached = getSyncCachedArticles();
+        if (syncCached.length > 0) return syncCached;
         return STATIC_ARTICLES_META;
       }
     },
   });
+
+  useEffect(() => {
+    const handleSync = () => {
+      articles.refetch();
+      categoriesQuery.refetch();
+    };
+    window.addEventListener("quran:articles-synced", handleSync);
+    return () => window.removeEventListener("quran:articles-synced", handleSync);
+  }, [articles, categoriesQuery]);
 
   const { filtered, searchAyahTarget, homeDidYouMean } = useMemo(() => {
     const list = chapters.data ?? [];

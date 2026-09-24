@@ -52,7 +52,7 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
     "sort_order": 4,
     "is_restricted": false,
-    "show_in_menu": false
+    "show_in_menu": true
   },
   {
     "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
@@ -63,7 +63,7 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
     "sort_order": 3,
     "is_restricted": false,
-    "show_in_menu": false
+    "show_in_menu": true
   },
   {
     "id": "7f3d2a1b-4c5e-4689-a012-3456789abcde",
@@ -85,7 +85,7 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
     "sort_order": 2,
     "is_restricted": false,
-    "show_in_menu": false
+    "show_in_menu": true
   }
 ];
 
@@ -141,22 +141,31 @@ export function isArticleInCategory(art: any, cat: any): boolean {
 }
 
 export function isArticleInVisibleCategory(art: any, categories: any[]): boolean {
-  if (!art || !categories || categories.length === 0) return false;
+  if (!art) return false;
+  if (!categories || categories.length === 0) return true;
 
-  const visibleCategories = categories.filter((c: any) => Boolean(c.show_in_menu));
-  // যদি কোনো ক্যাটাগরিই দৃশ্যমান না থাকে (সবগুলো লুকানো), তবে সাধারণ ভিজিটরদের জন্য কোনো পোস্ট প্রদর্শিত হবে না
-  if (visibleCategories.length === 0) {
-    return false;
+  // ১. যে আর্টিকেলে কোনো ক্যাটাগরি সেট করা নেই (বা ক্যাটাগরিবিহীন সাধারণ পোস্ট), তা সবসময় দৃশ্যমান থাকবে
+  const hasCategory = Boolean(
+    art.category_id ||
+    art.category?.id ||
+    art.category?.slug ||
+    (Array.isArray(art.category_ids) && art.category_ids.length > 0) ||
+    (Array.isArray(art.categories) && art.categories.length > 0)
+  );
+
+  if (!hasCategory) {
+    return true;
   }
 
-  // যদি কোনো দৃশ্যমান ক্যাটাগরির সাথে মিলে যায়, অন্তর্ভুক্ত করুন
-  for (const vc of visibleCategories) {
-    if (isArticleInCategory(art, vc)) {
-      return true;
-    }
+  // ২. আর্টিকেলটি বিদ্যমান যে যে ক্যাটাগরির অন্তর্ভুক্ত, সেগুলো বের করা
+  const matchingCategories = categories.filter((c: any) => isArticleInCategory(art, c));
+  if (matchingCategories.length === 0) {
+    // যদি বিদ্যমান তালিকার কোনো ক্যাটাগরির সাথে সরাসরি না মেলে, তবে পোস্টটি ব্লক করা হবে না
+    return true;
   }
 
-  return false;
+  // ৩. ম্যাচিং ক্যাটাগরিগুলোর মধ্যে অন্তত একটি ক্যাটাগরিও যদি দৃশ্যমান থাকে (show_in_menu !== false), তবে পোস্টটি দৃশ্যমান হবে
+  return matchingCategories.some((c: any) => c.show_in_menu !== false);
 }
 
 export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
@@ -295,7 +304,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
           "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
           "sort_order": 3,
           "is_restricted": false,
-          "show_in_menu": false
+          "show_in_menu": true
       },
       "categories": [
           {
@@ -307,7 +316,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
               "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
               "sort_order": 3,
               "is_restricted": false,
-              "show_in_menu": false
+              "show_in_menu": true
           }
       ]
   },

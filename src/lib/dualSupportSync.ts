@@ -5,7 +5,9 @@ import { toast } from "sonner";
 import { get, set } from "idb-keyval";
 import { saveSurahOffline, getSurahOffline } from "@/lib/offline";
 
-const SYNC_STORAGE_KEY = "quran_offline_dynamic_articles_v1";
+export const SYNC_STORAGE_KEY = "quran_offline_dynamic_articles_v1";
+export const SYNC_META_STORAGE_KEY = "quran_offline_articles_meta_v1";
+export const SYNC_CATEGORIES_KEY = "quran_offline_categories_v1";
 const SYNC_TIMESTAMP_KEY = "quran_last_synced_at_v1";
 const PENDING_QUEUE_KEY = "quran_pending_sync_queue_v1";
 
@@ -38,30 +40,125 @@ function notifyListeners() {
   listeners.forEach((l) => l({ ...currentStatus }));
 }
 
+/** Extract lightweight metadata without heavy HTML content for reliable LocalStorage storage */
+export function extractArticleMeta(a: any) {
+  if (!a) return null;
+  return {
+    id: a.id,
+    slug: a.slug,
+    title_bn: a.title_bn,
+    title_en: a.title_en || null,
+    excerpt_bn: a.excerpt_bn || "",
+    excerpt_en: a.excerpt_en || null,
+    cover_image_url: a.cover_image_url || null,
+    published: a.published,
+    published_at: a.published_at || a.created_at,
+    created_at: a.created_at,
+    updated_at: a.updated_at,
+    author_id: a.author_id,
+    category_id: a.category_id,
+    category_ids: a.category_ids,
+    categories: a.categories,
+    tags: a.tags,
+    author: a.author,
+    category: a.category
+      ? {
+          id: a.category.id,
+          name_bn: a.category.name_bn,
+          name_en: a.category.name_en,
+          slug: a.category.slug,
+          show_in_menu: a.category.show_in_menu !== false,
+          is_restricted: a.category.is_restricted || false,
+        }
+      : null,
+  };
+}
+
+/** Synchronous read of cached articles metadata for instant 0ms startup */
+export function getSyncCachedArticles(): any[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const meta = localStorage.getItem(SYNC_META_STORAGE_KEY);
+    if (meta) {
+      const parsed = JSON.parse(meta);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+    const full = localStorage.getItem(SYNC_STORAGE_KEY);
+    if (full) {
+      const parsed = JSON.parse(full);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {
+    console.warn("Error reading sync cached articles:", e);
+  }
+  return [];
+}
+
+/** Synchronous read of cached categories for instant 0ms startup */
+export function getSyncCachedCategories(): any[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const local = localStorage.getItem(SYNC_CATEGORIES_KEY);
+    if (local) {
+      const parsed = JSON.parse(local);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch {}
+  return [];
+}
+
+/** Cache categories in IndexedDB and LocalStorage */
+export async function cacheDynamicCategories(cats: any[]) {
+  if (!Array.isArray(cats) || cats.length === 0) return;
+  try {
+    await set(SYNC_CATEGORIES_KEY, cats);
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem(SYNC_CATEGORIES_KEY, JSON.stringify(cats));
+      } catch {}
+    }
+  } catch {}
+}
+
 /** Get cached dynamic articles from IndexedDB / LocalStorage for instant offline view */
 export async function getCachedDynamicArticles(): Promise<any[]> {
   try {
     const idbData = await get<any[]>(SYNC_STORAGE_KEY);
     if (Array.isArray(idbData) && idbData.length > 0) return idbData;
 
-    if (typeof window !== "undefined") {
-      const local = localStorage.getItem(SYNC_STORAGE_KEY);
-      if (local) return JSON.parse(local);
-    }
+    const syncCached = getSyncCachedArticles();
+    if (syncCached.length > 0) return syncCached;
   } catch (e) {
     console.warn("Error reading cached dynamic articles:", e);
   }
   return [];
 }
 
-/** Cache dynamic articles to IndexedDB and LocalStorage for offline durability */
+/** Cache dynamic articles to IndexedDB (full objects) and LocalStorage (lightweight metadata) */
 export async function cacheDynamicArticles(articles: any[]) {
+  if (!Array.isArray(articles) || articles.length === 0) return;
   try {
+    // 1. IndexedDB stores full articles without 5MB quota limitation
     await set(SYNC_STORAGE_KEY, articles);
+
+    // Also persist individual articles for instant single article loader lookup
+    for (const art of articles.slice(0, 30)) {
+      if (art.slug) {
+        set(`quran_offline_art_${art.slug}`, art).catch(() => {});
+      }
+      if (art.id) {
+        set(`quran_offline_art_${art.id}`, art).catch(() => {});
+      }
+    }
+
+    // 2. LocalStorage stores lightweight metadata without heavy HTML content (< 60 KB)
     if (typeof window !== "undefined") {
       try {
-        localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(articles.slice(0, 50)));
-      } catch {}
+        const metaArticles = articles.map(extractArticleMeta).filter(Boolean);
+        localStorage.setItem(SYNC_META_STORAGE_KEY, JSON.stringify(metaArticles.slice(0, 100)));
+      } catch (localErr) {
+        console.warn("Notice: LocalStorage meta caching error:", localErr);
+      }
     }
   } catch (e) {
     console.warn("Error caching dynamic articles:", e);
@@ -330,6 +427,19 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
       }
     }
 
+    // 5.5. Fetch & cache latest categories
+    try {
+      const { data: dbCats } = await supabase
+        .from("categories")
+        .select("id, slug, name_bn, name_en, show_in_menu, sort_order, is_restricted")
+        .order("sort_order", { ascending: true });
+      if (Array.isArray(dbCats) && dbCats.length > 0) {
+        await cacheDynamicCategories(dbCats);
+      }
+    } catch (catErr) {
+      console.warn("Dual sync categories cache notice:", catErr);
+    }
+
     // 6. Invalidate TanStack Query caches so UI updates everywhere
     if (queryClient) {
       queryClient.invalidateQueries({ queryKey: ["articles"] });
@@ -341,6 +451,15 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
       queryClient.invalidateQueries({ queryKey: ["categories-list"] });
       queryClient.invalidateQueries({ queryKey: ["categories"] });
       queryClient.invalidateQueries({ queryKey: ["authors-list"] });
+    }
+
+    // Broadcast global articles-synced event so UI components can immediately update
+    if (typeof window !== "undefined" && mergedArticles.length > 0) {
+      window.dispatchEvent(
+        new CustomEvent("quran:articles-synced", {
+          detail: { articles: mergedArticles },
+        })
+      );
     }
 
     // 7. Full bidirectional sync of Quran ayah translations & metadata overrides from Supabase
