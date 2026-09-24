@@ -163,6 +163,14 @@ export const Route = createFileRoute("/articles/$slug")({
       return { article: art, navArticles: getNavArticles(params.slug, art) };
     }
 
+    // 1.5 Check IndexedDB offline cache (0ms instant offline load for over-the-air synced articles)
+    try {
+      const cached = (await getCachedArticleBySlug(effectiveSlug)) || (await getCachedArticleBySlug(cleanSlug || params.slug));
+      if (cached && !cached.deleted_at && cached.published !== false) {
+        return { article: cached, navArticles: getNavArticles(params.slug, cached) };
+      }
+    } catch {}
+
     // 2. Query Supabase DB on SSR / navigation
     try {
       const reverseAliases: string[] = [];
