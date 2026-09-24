@@ -129,7 +129,7 @@ export async function saveArticleToOfflineCache(article: any): Promise<void> {
 
 /** Fetch an article online from wooniche.com API and immediately cache it for offline reading */
 export async function fetchAndCacheArticle(slug: string): Promise<any | null> {
-  if (!slug || typeof navigator === "undefined" || !navigator.onLine) return null;
+  if (!slug) return null;
   try {
     let cleanSlug = slug;
     try {
@@ -143,7 +143,7 @@ export async function fetchAndCacheArticle(slug: string): Promise<any | null> {
         window.location.protocol === "file:");
 
     const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
-    const apiUrl = `${baseUrl}/api/public/articles?slug=${encodeURIComponent(cleanSlug)}`;
+    const apiUrl = `${baseUrl}/api/public/articles?slug=${encodeURIComponent(cleanSlug)}&t=${Date.now()}`;
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
@@ -233,11 +233,6 @@ export async function flushPendingSyncQueue(): Promise<number> {
 /** Perform full bidirectional sync with wooniche.com API and Supabase */
 export async function performDualSync(queryClient?: any): Promise<boolean> {
   if (currentStatus.isSyncing) return false;
-  if (!navigator.onLine) {
-    currentStatus.isOnline = false;
-    notifyListeners();
-    return false;
-  }
 
   currentStatus.isSyncing = true;
   notifyListeners();
@@ -246,7 +241,7 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
     // 1. Flush any pending offline changes
     await flushPendingSyncQueue();
 
-    // 2. Fetch fresh published articles from wooniche.com public API (contains all static + DB articles)
+    // 2. Fetch fresh published articles metadata from wooniche.com public API (contains all static + DB articles)
     let apiArticles: any[] = [];
     try {
       const isLocalOrApp =
@@ -256,10 +251,10 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
           window.location.protocol === "file:");
 
       const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
-      const apiUrl = `${baseUrl}/api/public/articles?full=1`;
+      const apiUrl = `${baseUrl}/api/public/articles?t=${Date.now()}`;
 
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 10000);
+      const timeout = setTimeout(() => controller.abort(), 8000);
 
       const res = await fetch(apiUrl, {
         signal: controller.signal,
@@ -318,13 +313,10 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
       // 5. Cache them locally for offline persistence
       await cacheDynamicArticles(mergedArticles);
 
-      // Pre-cache individual top articles into IndexedDB for instant offline opening
-      for (const art of mergedArticles.slice(0, 30)) {
+      // Pre-cache full content for top 15 newest articles in background for instant offline opening
+      for (const art of mergedArticles.slice(0, 15)) {
         if (art.slug) {
-          await set(`quran_offline_art_${art.slug}`, art).catch(() => {});
-        }
-        if (art.id) {
-          await set(`quran_offline_art_${art.id}`, art).catch(() => {});
+          fetchAndCacheArticle(art.slug).catch(() => {});
         }
       }
 
@@ -346,6 +338,7 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
       queryClient.invalidateQueries({ queryKey: ["wp-admin-articles-summary"] });
       queryClient.invalidateQueries({ queryKey: ["global-search-articles"] });
       queryClient.invalidateQueries({ queryKey: ["categories-list"] });
+      queryClient.invalidateQueries({ queryKey: ["categories"] });
       queryClient.invalidateQueries({ queryKey: ["authors-list"] });
     }
 
@@ -410,8 +403,8 @@ export function useDualSupportSync() {
     window.addEventListener("online", onOnline);
     window.addEventListener("offline", onOffline);
 
-    // Initial check on mount: if online, perform background sync once
-    if (isInitialMount.current && navigator.onLine) {
+    // Initial check on mount: perform background sync once (gracefully fails if offline)
+    if (isInitialMount.current) {
       isInitialMount.current = false;
       performDualSync(queryClient).catch(() => {});
     }

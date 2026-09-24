@@ -98,28 +98,30 @@ function ArticlesIndexPage() {
     refetchOnWindowFocus: "always",
     refetchInterval: 15 * 1000,
     queryFn: async () => {
-      // ১. যদি অনলাইনে থাকে, পাবলিক API থেকে দ্রুত ক্যাটাগরি ফেচ করার চেষ্টা করা
-      if (typeof navigator !== "undefined" && navigator.onLine) {
-        try {
-          const isLocalOrApp =
-            typeof window !== "undefined" &&
-            (window.location.hostname.includes("androidplatform.net") ||
-              window.location.hostname === "localhost" ||
-              window.location.protocol === "file:");
-          const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
-          const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
-            cache: "no-store",
-            headers: { Accept: "application/json", "Cache-Control": "no-cache" },
-          });
-          if (res.ok) {
-            const json = await res.json();
-            if (json && Array.isArray(json.categories) && json.categories.length > 0) {
-              return json.categories;
-            }
+      // ১. পাবলিক API থেকে দ্রুত ক্যাটাগরি ফেচ করার চেষ্টা করা (online / mobile app)
+      try {
+        const isLocalOrApp =
+          typeof window !== "undefined" &&
+          (window.location.hostname.includes("androidplatform.net") ||
+            window.location.hostname === "localhost" ||
+            window.location.protocol === "file:");
+        const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 4000);
+        const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
+          cache: "no-store",
+          signal: controller.signal,
+          headers: { Accept: "application/json", "Cache-Control": "no-cache" },
+        });
+        clearTimeout(timeout);
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.categories) && json.categories.length > 0) {
+            return json.categories;
           }
-        } catch (e) {
-          // Fall through to direct Supabase
         }
+      } catch (e) {
+        // Fall through to direct Supabase
       }
 
       // ২. সরাসরি সুপাবেস কুয়েরি
@@ -170,29 +172,33 @@ function ArticlesIndexPage() {
     refetchOnWindowFocus: "always",
     refetchInterval: 30 * 1000,
     queryFn: async () => {
-      // ১. যদি অনলাইনে থাকে, wooniche.com API থেকে দ্রুত মেটাডাটা সহ সব আর্টিকেল ফেচ করার চেষ্টা করা
+      // ১. পাবলিক API থেকে দ্রুত মেটাডাটা সহ সব আর্টিকেল ফেচ করার চেষ্টা করা (online / mobile app)
       let apiArticles: any[] = [];
-      if (typeof navigator !== "undefined" && navigator.onLine) {
-        try {
-          const isLocalOrApp =
-            typeof window !== "undefined" &&
-            (window.location.hostname.includes("androidplatform.net") ||
-              window.location.hostname === "localhost" ||
-              window.location.protocol === "file:");
-          const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
-          const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
-            cache: "no-store",
-            headers: { Accept: "application/json", "Cache-Control": "no-cache" },
-          });
-          if (res.ok) {
-            const json = await res.json();
-            if (json && Array.isArray(json.articles)) {
-              apiArticles = json.articles;
-            }
+      try {
+        const isLocalOrApp =
+          typeof window !== "undefined" &&
+          (window.location.hostname.includes("androidplatform.net") ||
+            window.location.hostname === "localhost" ||
+            window.location.protocol === "file:");
+        const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 6000);
+        const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
+          cache: "no-store",
+          signal: controller.signal,
+          headers: { Accept: "application/json", "Cache-Control": "no-cache" },
+        });
+        clearTimeout(timeout);
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.articles)) {
+            apiArticles = json.articles;
+            // Background cache dynamic articles for offline viewing
+            cacheDynamicArticles(json.articles).catch(() => {});
           }
-        } catch (e) {
-          // Fall through to Supabase
         }
+      } catch (e) {
+        // Fall through to Supabase
       }
 
       // ২. সুপাবেস ডাটাবেজ কুয়েরি

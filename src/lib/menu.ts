@@ -34,26 +34,28 @@ export function useCategories() {
     queryFn: async () => {
       // 1. Try public API first
       let apiCategories: any[] = [];
-      if (typeof navigator !== "undefined" && navigator.onLine) {
-        try {
-          const isLocalOrApp =
-            typeof window !== "undefined" &&
-            (window.location.hostname.includes("androidplatform.net") ||
-              window.location.hostname === "localhost" ||
-              window.location.protocol === "file:");
-          const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
-          const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
-            cache: "no-store",
-            headers: { Accept: "application/json", "Cache-Control": "no-cache" },
-          });
-          if (res.ok) {
-            const json = await res.json();
-            if (json && Array.isArray(json.categories) && json.categories.length > 0) {
-              apiCategories = json.categories;
-            }
+      try {
+        const isLocalOrApp =
+          typeof window !== "undefined" &&
+          (window.location.hostname.includes("androidplatform.net") ||
+            window.location.hostname === "localhost" ||
+            window.location.protocol === "file:");
+        const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 4000);
+        const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
+          cache: "no-store",
+          signal: controller.signal,
+          headers: { Accept: "application/json", "Cache-Control": "no-cache" },
+        });
+        clearTimeout(timeout);
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.categories) && json.categories.length > 0) {
+            apiCategories = json.categories;
           }
-        } catch (e) {}
-      }
+        }
+      } catch (e) {}
 
       // 2. Direct Supabase query
       const { data, error } = await supabase

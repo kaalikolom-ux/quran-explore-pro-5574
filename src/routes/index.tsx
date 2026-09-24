@@ -17,6 +17,7 @@ import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
 import { STATIC_ARTICLES_META, STATIC_CATEGORIES, isArticleInVisibleCategory } from "@/lib/staticArticlesMeta";
 import { useCategories } from "@/lib/menu";
 import { Pagination } from "@/components/ui/pagination";
+import { getCachedDynamicArticles, cacheDynamicArticles } from "@/lib/dualSupportSync";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -103,27 +104,30 @@ function HomePage() {
     queryFn: async () => {
       try {
         let apiArticles: any[] = [];
-        if (typeof navigator !== "undefined" && navigator.onLine) {
-          try {
-            const isLocalOrApp =
-              typeof window !== "undefined" &&
-              (window.location.hostname.includes("androidplatform.net") ||
-                window.location.hostname === "localhost" ||
-                window.location.protocol === "file:");
-            const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
-            const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
-              cache: "no-store",
-              headers: { Accept: "application/json", "Cache-Control": "no-cache" },
-            });
-            if (res.ok) {
-              const json = await res.json();
-              if (json && Array.isArray(json.articles)) {
-                apiArticles = json.articles;
-              }
+        try {
+          const isLocalOrApp =
+            typeof window !== "undefined" &&
+            (window.location.hostname.includes("androidplatform.net") ||
+              window.location.hostname === "localhost" ||
+              window.location.protocol === "file:");
+          const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 6000);
+          const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
+            cache: "no-store",
+            signal: controller.signal,
+            headers: { Accept: "application/json", "Cache-Control": "no-cache" },
+          });
+          clearTimeout(timeout);
+          if (res.ok) {
+            const json = await res.json();
+            if (json && Array.isArray(json.articles)) {
+              apiArticles = json.articles;
+              cacheDynamicArticles(json.articles).catch(() => {});
             }
-          } catch {
-            // Ignore API fetch error
           }
+        } catch {
+          // Ignore API fetch error
         }
 
         const { data } = await supabase
@@ -133,9 +137,15 @@ function HomePage() {
           .order("created_at", { ascending: false });
 
         const dbArticles = data || [];
+        const cachedArticles = (await getCachedDynamicArticles().catch(() => [])) || [];
         const combinedMap = new Map<string, any>();
 
         for (const item of STATIC_ARTICLES_META) {
+          const key = item.slug || item.id;
+          if (key) combinedMap.set(key, item);
+        }
+
+        for (const item of cachedArticles) {
           const key = item.slug || item.id;
           if (key) combinedMap.set(key, item);
         }

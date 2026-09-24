@@ -231,6 +231,29 @@ export const Route = createFileRoute("/articles/$slug")({
           }
         }
       }
+
+      // 6. Direct public API fetch fallback (essential for mobile app & edge sync)
+      try {
+        const isLocalOrApp =
+          typeof window !== "undefined" &&
+          (window.location.hostname.includes("androidplatform.net") ||
+            window.location.hostname === "localhost" ||
+            window.location.protocol === "file:");
+        const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 5000);
+        const res = await fetch(`${baseUrl}/api/public/articles?slug=${encodeURIComponent(effectiveSlug)}&t=${Date.now()}`, {
+          signal: controller.signal,
+          headers: { Accept: "application/json" },
+        });
+        clearTimeout(timeout);
+        if (res.ok) {
+          const apiArt = await res.json();
+          if (apiArt && !apiArt.error) {
+            return { article: apiArt, navArticles: getNavArticles(params.slug, apiArt) };
+          }
+        }
+      } catch {}
     } catch (err) {
       console.warn("Route loader article fetch error:", err);
     }
@@ -446,14 +469,12 @@ function SingleArticlePage() {
         (a) => a.slug === slug || a.slug === cleanSlug || a.slug === effectiveSlug || a.id === slug || a.id === cleanSlug
       );
 
-      // ৩. যদি ডিভাইস অনলাইনে থাকে, wooniche.com API থেকে সরাসরি ফেচ করা (যাতে অ্যাপে সাথে সাথে রিয়েল-টাইম চলে আসে)
+      // ৩. wooniche.com API থেকে সরাসরি ফেচ করা (যাতে অ্যাপে সাথে সাথে রিয়েল-টাইম চলে আসে)
       let onlineArt: any = null;
-      if (typeof navigator !== "undefined" && navigator.onLine) {
-        try {
-          onlineArt = (await fetchAndCacheArticle(effectiveSlug)) || (await fetchAndCacheArticle(cleanSlug || slug));
-        } catch (netErr) {
-          console.warn("Direct online article fetch failed:", netErr);
-        }
+      try {
+        onlineArt = (await fetchAndCacheArticle(effectiveSlug)) || (await fetchAndCacheArticle(cleanSlug || slug));
+      } catch (netErr) {
+        console.warn("Direct online article fetch failed:", netErr);
       }
 
       // ৪. ডাটাবেজ (Supabase) চেক করা

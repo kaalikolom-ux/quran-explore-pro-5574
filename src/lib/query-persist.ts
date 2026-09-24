@@ -17,9 +17,12 @@ export function useQueryPersistence() {
       del("quran-onbesha-query-cache").catch(() => {});
     } catch {}
 
-    // Invalidate categories immediately upon app mount so fresh visibility is always used
+    // Invalidate categories and articles immediately upon app mount so fresh visibility & latest articles are always fetched
     queryClient.invalidateQueries({ queryKey: ["categories"] });
     queryClient.invalidateQueries({ queryKey: ["categories-list"] });
+    queryClient.invalidateQueries({ queryKey: ["articles"] });
+    queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+    queryClient.invalidateQueries({ queryKey: ["article-single-detail"] });
 
     const persister = createAsyncStoragePersister({
       storage: {
