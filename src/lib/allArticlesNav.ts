@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "f6a7b8c9-d0e1-42f3-b4c5-6d7e8f9a0b1c",
+    "slug": "allah-nabi-and-rasul-three-concepts-quranic-language",
+    "title_bn": "আল্লাহ, নবী ও রাসূল: কুরআনের ভাষায় তিনটি ধারণার সম্পর্ক",
+    "title_en": "Allah, Nabi and Rasul: The Quranic Relationship Between Three Concepts"
+  },
+  {
     "id": "e5f6a7b8-c9d0-41e2-af3a-4b5c6d7e8f9a",
     "slug": "nafs-vs-ruh-battle-two-spiritual-entities-islamic-philosophy",
     "title_bn": "নফস ও রূহের লড়াই: ইসলামিক দর্শনে দুই আত্মিক সত্ত্বার খোঁজে",
