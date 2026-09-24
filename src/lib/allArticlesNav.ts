@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "c8d9e0f1-a2b3-44c5-9d6e-7f8a9b0c1d2e",
+    "slug": "children-of-adam-primordial-covenant-alastu-bi-rabbikum",
+    "title_bn": "বনী আদম ও আদি অঙ্গীকার: কুরআনের আলোকে ‘আলাস্তু বিরাব্বিকুম’",
+    "title_en": "Children of Adam and the Primordial Covenant: 'Alastu Bi-Rabbikum' in Light of the Quran"
+  },
+  {
     "id": "b7c8d9e0-f1a2-43b4-8c5d-6e7f8a9b0c1d",
     "slug": "system-nature-consciousness-or-creator",
     "title_bn": "সিস্টেম, প্রকৃতি, চেতনা নাকি স্রষ্টা?",
