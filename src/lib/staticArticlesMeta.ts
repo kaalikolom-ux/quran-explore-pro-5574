@@ -160,6 +160,14 @@ export function isArticleInVisibleCategory(art: any, categories: any[]): boolean
 }
 
 export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
+  "36db4dd6-c85d-472c-9685-66488486c8b8": {
+    "id": "36db4dd6-c85d-472c-9685-66488486c8b8",
+    "name_bn": "এম. লিয়াকত",
+    "name_en": "Md Liakat",
+    "bio_bn": "পার্থিব জীবনে কর্মব্যস্ত আর আত্মিক জীবনে 'মুফলিহুন' বা সফলতার সন্ধানী। পেশাগত দায়িত্ব পালনের পাশাপাশি রাতের নীরবতায় মহান স্রষ্টার সান্নিধ্য ও প্রার্থনায় প্রশান্তি খোঁজার এক সাধারণ পথিক।",
+    "bio_en": "Busy with worldly duties by day, and a seeker of ultimate success as a 'Muflihun' by night. A simple traveler who balances professional responsibilities with finding peace through prayer and closeness to the Almighty in the silence of the night.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790221446/liakat.jpg"
+},
   "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1": {
     "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
     "name_bn": "আলম এম.",
@@ -171,6 +179,67 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 };
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
+  {
+      "id": "b7c8d9e0-f1a2-43b4-8c5d-6e7f8a9b0c1d",
+      "slug": "system-nature-consciousness-or-creator",
+      "title_bn": "সিস্টেম, প্রকৃতি, চেতনা নাকি স্রষ্টা?",
+      "title_en": "System, Nature, Consciousness, or the Creator? The Origin of Life, Evolution, and God in the Quran",
+      "excerpt_bn": "“সিস্টেমই আল্লাহ” কিংবা “চেতনাই স্রষ্টা”—এ ধরনের ধারণা কি স্রষ্টা ও সৃষ্টির পার্থক্য মুছে দেয়? প্রাণের উৎপত্তি, DNA-র জটিল তথ্যব্যবস্থা, Abiogenesis ও বিবর্তনের দার্শনিক ও বৈজ্ঞানিক সীমানা এবং কুরআনের তাওহীদভিত্তিক বিশ্বদৃষ্টির এক গভীর নির্মোহ বিশ্লেষণ।",
+      "excerpt_en": "Does equating God with a 'System' or 'Consciousness' erase the line between Creator and creation? A critical analysis of the origin of life, genetic information, abiogenesis, evolution, and the Quranic worldview on God's transcendent identity.",
+      "cover_image_url": null,
+      "published": true,
+      "published_at": "2026-09-24T03:52:00.000Z",
+      "created_at": "2026-09-24T03:52:00.000Z",
+      "updated_at": "2026-09-24T03:52:00.000Z",
+      "author_id": "36db4dd6-c85d-472c-9685-66488486c8b8",
+      "category_id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+      "category_ids": [
+          "9046c108-9d88-46bc-a84b-2e563b7527d1"
+      ],
+      "tags": [
+          "কুরআন ও বিজ্ঞান",
+          "স্রষ্টা ও সৃষ্টি",
+          "প্রাণের উৎপত্তি",
+          "DNA",
+          "Abiogenesis",
+          "বিবর্তন",
+          "তাওহীদ",
+          "ফিতরাত",
+          "এম. লিয়াকত"
+      ],
+      "author": {
+          "id": "36db4dd6-c85d-472c-9685-66488486c8b8",
+          "name_bn": "এম. লিয়াকত",
+          "name_en": "Md Liakat",
+          "bio_bn": "পার্থিব জীবনে কর্মব্যস্ত আর আত্মিক জীবনে 'মুফলিহুন' বা সফলতার সন্ধানী। পেশাগত দায়িত্ব পালনের পাশাপাশি রাতের নীরবতায় মহান স্রষ্টার সান্নিধ্য ও প্রার্থনায় প্রশান্তি খোঁজার এক সাধারণ পথিক।",
+          "bio_en": "Busy with worldly duties by day, and a seeker of ultimate success as a 'Muflihun' by night. A simple traveler who balances professional responsibilities with finding peace through prayer and closeness to the Almighty in the silence of the night.",
+          "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790221446/liakat.jpg"
+      },
+      "category": {
+          "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+          "name_bn": "কুরআন ও বিজ্ঞান",
+          "name_en": "Qur'an and Science",
+          "slug": "quran-and-science",
+          "description_bn": "পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।",
+          "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
+          "sort_order": 3,
+          "is_restricted": false,
+          "show_in_menu": false
+      },
+      "categories": [
+          {
+              "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+              "name_bn": "কুরআন ও বিজ্ঞান",
+              "name_en": "Qur'an and Science",
+              "slug": "quran-and-science",
+              "description_bn": "পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।",
+              "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
+              "sort_order": 3,
+              "is_restricted": false,
+              "show_in_menu": false
+          }
+      ]
+  },
   {
       "id": "f6a7b8c9-d0e1-42f3-b4c5-6d7e8f9a0b1c",
       "slug": "allah-nabi-and-rasul-three-concepts-quranic-language",

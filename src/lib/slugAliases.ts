@@ -3,6 +3,9 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "system-prokriti-chetona-naki-sroshta": "system-nature-consciousness-or-creator",
+  "system-nature-consciousness-or-the-creator": "system-nature-consciousness-or-creator",
+  "origin-of-life-evolution-and-god-in-quran": "system-nature-consciousness-or-creator",
   "allah-nabi-o-rasul": "allah-nabi-and-rasul-three-concepts-quranic-language",
   "allah-nabi-and-rasul": "allah-nabi-and-rasul-three-concepts-quranic-language",
   "allah-nabi-rasul-quranic-language": "allah-nabi-and-rasul-three-concepts-quranic-language",

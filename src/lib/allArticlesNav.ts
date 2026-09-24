@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "b7c8d9e0-f1a2-43b4-8c5d-6e7f8a9b0c1d",
+    "slug": "system-nature-consciousness-or-creator",
+    "title_bn": "সিস্টেম, প্রকৃতি, চেতনা নাকি স্রষ্টা?",
+    "title_en": "System, Nature, Consciousness, or the Creator? The Origin of Life, Evolution, and God in the Quran"
+  },
+  {
     "id": "f6a7b8c9-d0e1-42f3-b4c5-6d7e8f9a0b1c",
     "slug": "allah-nabi-and-rasul-three-concepts-quranic-language",
     "title_bn": "আল্লাহ, নবী ও রাসূল: কুরআনের ভাষায় তিনটি ধারণার সম্পর্ক",
