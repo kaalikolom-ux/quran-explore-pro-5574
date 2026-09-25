@@ -89,32 +89,41 @@ export function SeoCenterAdmin() {
     }
   };
 
-  // IndexNow instant ping
+  // IndexNow instant ping via Edge API Proxy (bypasses browser CORS restriction)
   const handleIndexNowPing = async () => {
     setIsPingingIndexNow(true);
     try {
-      const res = await fetch("https://www.bing.com/indexnow", {
+      const coreUrls = [
+        "https://wooniche.com/",
+        "https://wooniche.com/articles",
+        "https://wooniche.com/lexicon",
+        "https://wooniche.com/download",
+        "https://wooniche.com/about",
+        "https://wooniche.com/sitemap.xml",
+      ];
+
+      const articleUrls = (articlesData || [])
+        .map((a) => (a.slug ? `https://wooniche.com/articles/${a.slug}` : null))
+        .filter((u): u is string => Boolean(u));
+
+      const allUrls = Array.from(new Set([...coreUrls, ...articleUrls]));
+
+      const res = await fetch("/api/public/indexnow", {
         method: "POST",
-        headers: { "Content-Type": "application/json; charset=utf-8" },
-        body: JSON.stringify({
-          host: "wooniche.com",
-          key: "c7e48b3f2a1d6e9a0c2e5b7f1d4a8e3c",
-          keyLocation: "https://wooniche.com/c7e48b3f2a1d6e9a0c2e5b7f1d4a8e3c.txt",
-          urlList: [
-            "https://wooniche.com/",
-            "https://wooniche.com/articles",
-            "https://wooniche.com/lexicon",
-            "https://wooniche.com/download",
-            "https://wooniche.com/about",
-            "https://wooniche.com/sitemap.xml",
-          ],
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ urlList: allUrls }),
       });
 
-      if (res.status === 200 || res.status === 202) {
-        toast.success("IndexNow সিগন্যাল সফল! বিং, ইয়াহু ও কোপাইলটে তাৎক্ষণিক ইনডেক্সিং শুরু হয়েছে।");
+      const data = await res.json().catch(() => ({}));
+
+      if (res.ok && data.ok) {
+        toast.success(
+          `IndexNow সিগন্যাল সফল! মোট ${data.count || allUrls.length}টি URL বিং, ইয়াহু ও কোপাইলটে তাৎক্ষণিক ইনডেক্সিংয়ে জমা হয়েছে।`
+        );
       } else {
-        toast.info(`IndexNow সিগন্যাল পাঠানো হয়েছে (স্ট্যাটাস: ${res.status})`);
+        toast.info(
+          `IndexNow সিগন্যাল স্ট্যাটাস: ${data.status || res.status} (${data.message || "প্রক্রিয়াধীন"})`
+        );
       }
     } catch (err: any) {
       toast.error("IndexNow পিং পাঠাতে সমস্যা হয়েছে: " + err.message);
