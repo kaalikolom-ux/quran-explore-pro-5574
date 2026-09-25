@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "ca2679a5-74b5-4f00-af3f-041a33bfedaf",
+    "slug": "quran-mahr-saduqat-surah-4-4-linguistic-reading",
+    "title_bn": "কুরআনে ‘মহর’: প্রচলিত ধারণা, صَدُقَات (ṣaduqāt) এবং ৪:৪-এর ভাষাগত পাঠ",
+    "title_en": "The Concept of 'Mahr' in the Quran: Conventional Perceptions, Saduqat, and a Linguistic Reading of 4:4"
+  },
+{
     "id": "5dd42897-9052-4d82-bc23-66fd58b1f2f9",
     "slug": "surah-ar-rum-30-39-amwal-not-just-money",
     "title_bn": "সূরা আর-রূম ৩০:৩৯ — ‘মানুষের সম্পদ’ কি শুধু অর্থ-সম্পদ?",

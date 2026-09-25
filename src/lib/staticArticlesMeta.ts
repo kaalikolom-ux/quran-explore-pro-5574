@@ -189,6 +189,57 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "ca2679a5-74b5-4f00-af3f-041a33bfedaf",
+    "slug": "quran-mahr-saduqat-surah-4-4-linguistic-reading",
+    "title_bn": "কুরআনে ‘মহর’: প্রচলিত ধারণা, صَدُقَات (ṣaduqāt) এবং ৪:৪-এর ভাষাগত পাঠ",
+    "title_en": "The Concept of 'Mahr' in the Quran: Conventional Perceptions, Saduqat, and a Linguistic Reading of 4:4",
+    "excerpt_bn": "কুরআনে কি ‘মহর’ (مَهْر) শব্দটি আদৌ আছে? সূরা আন-নিসা ৪:৪-এ ব্যবহৃত ছাদুক্বাত (صَدُقَات), নিহলাহ (نِحْلَة), উজূর (أُجُور) ও ফারিদাহ (فَرِيضَة) পরিভাষাসমূহের গভীর শব্দতাত্ত্বিক বিশ্লেষণ এবং ৪:৮২ মূলনীতির আলোকে বিবাহের আর্থিক প্রদানের স্বরূপ অন্বেষণ।",
+    "excerpt_en": "A deep linguistic analysis of Surah An-Nisa 4:4 and marital giving in the Quran by Alam M, examining Saduqat, Nihlah, Ujur, and Faridah, and exploring whether 'Mahr' is a Quranic word or a subsequent jurisprudential construct.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-26T00:30:00.000Z",
+    "created_at": "2026-09-26T00:30:00.000Z",
+    "updated_at": "2026-09-26T00:30:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "category_ids": [
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+    ],
+    "tags": [
+      "গবেষণা",
+      "কুরআনিক",
+      "সূরা আন-নিসা",
+      "৪:৪",
+      "মহর",
+      "ছাদুক্বাত",
+      "শব্দতত্ত্ব",
+      "৪:৮২",
+      "বিবাহ",
+      "নারী অধিকার",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  },
+{
     "id": "5dd42897-9052-4d82-bc23-66fd58b1f2f9",
     "slug": "surah-ar-rum-30-39-amwal-not-just-money",
     "title_bn": "সূরা আর-রূম ৩০:৩৯ — ‘মানুষের সম্পদ’ কি শুধু অর্থ-সম্পদ?",
