@@ -93,7 +93,7 @@ export function SeoCenterAdmin() {
   const handleIndexNowPing = async () => {
     setIsPingingIndexNow(true);
     try {
-      const res = await fetch("https://api.indexnow.org/indexnow", {
+      const res = await fetch("https://www.bing.com/indexnow", {
         method: "POST",
         headers: { "Content-Type": "application/json; charset=utf-8" },
         body: JSON.stringify({
