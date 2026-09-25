@@ -49,6 +49,12 @@ export default {
     try {
       const url = new URL(request.url);
 
+      // Canonical Domain Redirect: enforce apex domain wooniche.com
+      if (url.hostname === "www.wooniche.com") {
+        url.hostname = "wooniche.com";
+        return Response.redirect(url.toString(), 301);
+      }
+
       // 0. Supabase Edge Reverse Proxy
       // Bypasses ISP IPv4 routing issues by proxying Supabase requests through Cloudflare Edge
       if (url.pathname.startsWith("/api/supabase")) {
