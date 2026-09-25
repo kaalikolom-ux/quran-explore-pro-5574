@@ -17,7 +17,8 @@ CREATE TABLE IF NOT EXISTS public.tags (
 CREATE UNIQUE INDEX IF NOT EXISTS idx_tags_slug ON public.tags(slug);
 CREATE INDEX IF NOT EXISTS idx_tags_name_bn ON public.tags(name_bn);
 
--- 2. Row Level Security (RLS)
+-- 2. Ensure updated_at exists and set RLS
+ALTER TABLE public.tags ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT now();
 ALTER TABLE public.tags ENABLE ROW LEVEL SECURITY;
 
 DO $$ 
@@ -532,6 +533,4 @@ INSERT INTO public.tags (name_bn, name_en, slug) VALUES
   ('কসমিক ওএস', NULL, 'ksmik-oes'),
   ('Root Directory', NULL, 'root-directory'),
   ('The Opening Protocol', NULL, 'the-opening-protocol')
-ON CONFLICT (slug) DO UPDATE SET
-  name_bn = EXCLUDED.name_bn,
-  updated_at = now();
+ON CONFLICT (slug) DO NOTHING;
