@@ -43,6 +43,18 @@ try {
   console.error(`⚠️ Git branch push error:`, err.message);
 }
 
+const altBackupName = backupName.replace(/^cf-build-/, "");
+if (altBackupName !== backupName) {
+  console.log(`🌿 1b. Creating and pushing Git branch: ${altBackupName}...`);
+  try {
+    execSync(`git branch -f "${altBackupName}" HEAD`, { stdio: "inherit", cwd: rootDir });
+    execSync(`git push -u origin "${altBackupName}"`, { stdio: "inherit", cwd: rootDir });
+    console.log(`✅ Git branch '${altBackupName}' pushed to GitHub successfully!`);
+  } catch (err) {
+    console.error(`⚠️ Git branch push error:`, err.message);
+  }
+}
+
 // 3. Create Git Bundle (.bundle)
 const bundleFilename = `${backupName}.bundle`;
 const bundlePath = path.join(targetDir, bundleFilename);
@@ -185,6 +197,7 @@ const keepBackupsDirItems = new Set([
   backupName,
   bundleFilename,
   zipFilename,
+  "BACKUP_METADATA.json",
   `BACKUP_METADATA_${date}.json`,
 ]);
 
