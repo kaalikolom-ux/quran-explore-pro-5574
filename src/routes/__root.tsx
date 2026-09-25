@@ -178,6 +178,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         : []),
     ],
     links: [
+      { rel: "canonical", href: "https://wooniche.com/" },
+      { rel: "sitemap", type: "application/xml", title: "Sitemap", href: "https://wooniche.com/sitemap.xml" },
       {
         rel: "preload",
         href: "/fonts/noto-sans-bengali-v33.woff2",
@@ -206,7 +208,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "canonical", href: "https://wooniche.com/" },
     ],
     scripts: [
       {

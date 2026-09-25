@@ -1,19 +1,7 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
+Sitemap: https://wooniche.com/sitemap.xml
 
 User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /bookmarks
 Disallow: /reset-password
-
-Sitemap: https://wooniche.com/sitemap.xml

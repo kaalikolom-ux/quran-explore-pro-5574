@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "পবিত্র কুরআনের প্রতিটি শব্দের অর্থ, সহজ বাংলা অনুবাদ ও আধুনিক গবেষণা। ১১৪টি সুরার বিশদ বিশ্লেষণ — কুরআন অন্বেষা।",
+          "পবিত্র কুরআনের প্রতিটি শব্দের অর্থ, সহজ বাংলা অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও গবেষণামূলক প্রবন্ধ পড়ুন — কুরআন অন্বেষা প্ল্যাটফর্ম।",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://wooniche.com/" },
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "কুরআন অন্বেষা — প্রতিটি শব্দের অর্থ, সহজ অনুবাদ ও গবেষণা" },
       {
         property: "og:description",
-        content: "পবিত্র কুরআনের প্রতিটি শব্দের অর্থ, সহজ বাংলা অনুবাদ ও আধুনিক গবেষণা — কুরআন অন্বেষা।",
+        content: "পবিত্র কুরআনের প্রতিটি শব্দের অর্থ, সহজ বাংলা অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা ও প্রবন্ধ পড়ুন — কুরআন অন্বেষা।",
       },
       { property: "og:image", content: "https://wooniche.com/og-image.jpg" },
       { property: "og:image:secure_url", content: "https://wooniche.com/og-image.jpg" },
@@ -47,12 +47,13 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: "কুরআন অন্বেষা — প্রতিটি শব্দের অর্থ, সহজ অনুবাদ ও গবেষণা" },
       {
         name: "twitter:description",
-        content: "পবিত্র কুরআনের প্রতিটি শব্দের অর্থ, সহজ বাংলা অনুবাদ ও আধুনিক গবেষণা — কুরআন অন্বেষা।",
+        content: "পবিত্র কুরআনের প্রতিটি শব্দের অর্থ, সহজ বাংলা অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা ও প্রবন্ধ পড়ুন — কুরআন অন্বেষা।",
       },
       { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
     ],
     links: [
       { rel: "canonical", href: "https://wooniche.com/" },
+      { rel: "sitemap", type: "application/xml", title: "Sitemap", href: "https://wooniche.com/sitemap.xml" },
     ],
   }),
   component: HomePage,
