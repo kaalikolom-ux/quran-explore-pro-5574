@@ -32,13 +32,19 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Matcher;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.net.NetworkInfo;
 import java.util.regex.Pattern;
 import android.os.Environment;
 
 public class MainActivity extends AppCompatActivity {
     private static final String TAG = "QuranExplorer";
     private static final String APP_HOST = "appassets.androidplatform.net";
-    private static final String APP_URL = "https://" + APP_HOST + "/";
+    private static final String LOCAL_OFFLINE_URL = "https://" + APP_HOST + "/";
+    private static final String LIVE_ONLINE_URL = "https://wooniche.com/";
+    private static final String APP_URL = LOCAL_OFFLINE_URL;
 
     private WebView webView;
     private AssetManager assetManager;
@@ -82,10 +88,34 @@ public class MainActivity extends AppCompatActivity {
             configureWebViewClients();
             configureBackNavigation();
 
-            // Load offline application root ("/")
-            webView.loadUrl(APP_URL);
+            // Load application: Live website if online (for instant zero-reinstall updates), or local bundled assets if offline
+            if (isNetworkAvailable()) {
+                Log.i(TAG, "Device is online. Loading live evergreen web app: " + LIVE_ONLINE_URL);
+                webView.loadUrl(LIVE_ONLINE_URL);
+            } else {
+                Log.i(TAG, "Device is offline. Loading bundled local assets: " + LOCAL_OFFLINE_URL);
+                webView.loadUrl(LOCAL_OFFLINE_URL);
+            }
         } catch (Throwable t) {
             Log.e(TAG, "Fatal error initializing MainActivity", t);
+        }
+    }
+
+    private boolean isNetworkAvailable() {
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            if (cm == null) return false;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                Network net = cm.getActiveNetwork();
+                if (net == null) return false;
+                NetworkCapabilities caps = cm.getNetworkCapabilities(net);
+                return caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+            } else {
+                NetworkInfo ni = cm.getActiveNetworkInfo();
+                return ni != null && ni.isConnected();
+            }
+        } catch (Throwable t) {
+            return false;
         }
     }
 
@@ -156,6 +186,29 @@ public class MainActivity extends AppCompatActivity {
 
         webView.setWebViewClient(new WebViewClientCompat() {
             @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, androidx.webkit.WebResourceErrorCompat error) {
+                if (request != null && request.isForMainFrame()) {
+                    Uri failedUrl = request.getUrl();
+                    String host = failedUrl != null ? failedUrl.getHost() : null;
+                    if (host != null && (host.contains("wooniche.com") || host.contains("localhost"))) {
+                        Log.w(TAG, "Live host network failure: " + failedUrl + ". Seamlessly falling back to local offline assets.");
+                        String path = failedUrl.getPath();
+                        if (path == null) path = "";
+                        String offlineFallback = LOCAL_OFFLINE_URL + (path.startsWith("/") ? path.substring(1) : path);
+                        view.post(() -> view.loadUrl(offlineFallback));
+                    }
+                }
+            }
+
+            @Override
+            public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                if (failingUrl != null && (failingUrl.contains("wooniche.com") || failingUrl.contains("localhost"))) {
+                    Log.w(TAG, "Legacy network failure (" + errorCode + ": " + description + "). Falling back to local offline assets.");
+                    view.post(() -> view.loadUrl(LOCAL_OFFLINE_URL));
+                }
+            }
+
+            @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 if (request == null || request.getUrl() == null) {
                     return null;
@@ -192,6 +245,15 @@ public class MainActivity extends AppCompatActivity {
                 Uri url = request.getUrl();
                 String host = url.getHost();
                 String urlStr = url.toString().toLowerCase();
+
+                // Open APK downloads in system browser so Android package installer can handle it if user requests manual file
+                if (urlStr.endsWith(".apk") || urlStr.contains(".apk?")) {
+                    try {
+                        Intent intent = new Intent(Intent.ACTION_VIEW, url);
+                        startActivity(intent);
+                        return true;
+                    } catch (Exception ignored) {}
+                }
 
                 // Keep local app navigation inside the WebView
                 if (host == null || APP_HOST.equalsIgnoreCase(host) || "localhost".equalsIgnoreCase(host) || "wooniche.com".equalsIgnoreCase(host) || "www.wooniche.com".equalsIgnoreCase(host)) {
