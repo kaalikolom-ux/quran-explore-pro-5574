@@ -3,6 +3,15 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "boni-adam-o-adi-onggikar": "children-of-adam-primordial-covenant-alastu-bi-rabbikum",
+  "alastu-bi-rabbikum-quranic-analysis": "children-of-adam-primordial-covenant-alastu-bi-rabbikum",
+  "ahde-alast-quranic-perspective": "children-of-adam-primordial-covenant-alastu-bi-rabbikum",
+  "system-prokriti-chetona-naki-sroshta": "system-nature-consciousness-or-creator",
+  "system-nature-consciousness-or-the-creator": "system-nature-consciousness-or-creator",
+  "origin-of-life-evolution-and-god-in-quran": "system-nature-consciousness-or-creator",
+  "allah-nabi-o-rasul": "allah-nabi-and-rasul-three-concepts-quranic-language",
+  "allah-nabi-and-rasul": "allah-nabi-and-rasul-three-concepts-quranic-language",
+  "allah-nabi-rasul-quranic-language": "allah-nabi-and-rasul-three-concepts-quranic-language",
   "nafs-o-ruher-lorai-islamic-dorshone": "nafs-vs-ruh-battle-two-spiritual-entities-islamic-philosophy",
   "nafs-vs-ruh-quranic-analysis": "nafs-vs-ruh-battle-two-spiritual-entities-islamic-philosophy",
   "nafs-and-ruh-in-islam": "nafs-vs-ruh-battle-two-spiritual-entities-islamic-philosophy",

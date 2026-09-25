@@ -3,8 +3,11 @@ import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { get, set } from "idb-keyval";
+import { saveSurahOffline, getSurahOffline } from "@/lib/offline";
 
-const SYNC_STORAGE_KEY = "quran_offline_dynamic_articles_v1";
+export const SYNC_STORAGE_KEY = "quran_offline_dynamic_articles_v1";
+export const SYNC_META_STORAGE_KEY = "quran_offline_articles_meta_v1";
+export const SYNC_CATEGORIES_KEY = "quran_offline_categories_v1";
 const SYNC_TIMESTAMP_KEY = "quran_last_synced_at_v1";
 const PENDING_QUEUE_KEY = "quran_pending_sync_queue_v1";
 
@@ -37,30 +40,125 @@ function notifyListeners() {
   listeners.forEach((l) => l({ ...currentStatus }));
 }
 
+/** Extract lightweight metadata without heavy HTML content for reliable LocalStorage storage */
+export function extractArticleMeta(a: any) {
+  if (!a) return null;
+  return {
+    id: a.id,
+    slug: a.slug,
+    title_bn: a.title_bn,
+    title_en: a.title_en || null,
+    excerpt_bn: a.excerpt_bn || "",
+    excerpt_en: a.excerpt_en || null,
+    cover_image_url: a.cover_image_url || null,
+    published: a.published,
+    published_at: a.published_at || a.created_at,
+    created_at: a.created_at,
+    updated_at: a.updated_at,
+    author_id: a.author_id,
+    category_id: a.category_id,
+    category_ids: a.category_ids,
+    categories: a.categories,
+    tags: a.tags,
+    author: a.author,
+    category: a.category
+      ? {
+          id: a.category.id,
+          name_bn: a.category.name_bn,
+          name_en: a.category.name_en,
+          slug: a.category.slug,
+          show_in_menu: a.category.show_in_menu !== false,
+          is_restricted: a.category.is_restricted || false,
+        }
+      : null,
+  };
+}
+
+/** Synchronous read of cached articles metadata for instant 0ms startup */
+export function getSyncCachedArticles(): any[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const meta = localStorage.getItem(SYNC_META_STORAGE_KEY);
+    if (meta) {
+      const parsed = JSON.parse(meta);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+    const full = localStorage.getItem(SYNC_STORAGE_KEY);
+    if (full) {
+      const parsed = JSON.parse(full);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {
+    console.warn("Error reading sync cached articles:", e);
+  }
+  return [];
+}
+
+/** Synchronous read of cached categories for instant 0ms startup */
+export function getSyncCachedCategories(): any[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const local = localStorage.getItem(SYNC_CATEGORIES_KEY);
+    if (local) {
+      const parsed = JSON.parse(local);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch {}
+  return [];
+}
+
+/** Cache categories in IndexedDB and LocalStorage */
+export async function cacheDynamicCategories(cats: any[]) {
+  if (!Array.isArray(cats) || cats.length === 0) return;
+  try {
+    await set(SYNC_CATEGORIES_KEY, cats);
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem(SYNC_CATEGORIES_KEY, JSON.stringify(cats));
+      } catch {}
+    }
+  } catch {}
+}
+
 /** Get cached dynamic articles from IndexedDB / LocalStorage for instant offline view */
 export async function getCachedDynamicArticles(): Promise<any[]> {
   try {
     const idbData = await get<any[]>(SYNC_STORAGE_KEY);
     if (Array.isArray(idbData) && idbData.length > 0) return idbData;
 
-    if (typeof window !== "undefined") {
-      const local = localStorage.getItem(SYNC_STORAGE_KEY);
-      if (local) return JSON.parse(local);
-    }
+    const syncCached = getSyncCachedArticles();
+    if (syncCached.length > 0) return syncCached;
   } catch (e) {
     console.warn("Error reading cached dynamic articles:", e);
   }
   return [];
 }
 
-/** Cache dynamic articles to IndexedDB and LocalStorage for offline durability */
+/** Cache dynamic articles to IndexedDB (full objects) and LocalStorage (lightweight metadata) */
 export async function cacheDynamicArticles(articles: any[]) {
+  if (!Array.isArray(articles) || articles.length === 0) return;
   try {
+    // 1. IndexedDB stores full articles without 5MB quota limitation
     await set(SYNC_STORAGE_KEY, articles);
+
+    // Also persist individual articles for instant single article loader lookup
+    for (const art of articles.slice(0, 30)) {
+      if (art.slug) {
+        set(`quran_offline_art_${art.slug}`, art).catch(() => {});
+      }
+      if (art.id) {
+        set(`quran_offline_art_${art.id}`, art).catch(() => {});
+      }
+    }
+
+    // 2. LocalStorage stores lightweight metadata without heavy HTML content (< 60 KB)
     if (typeof window !== "undefined") {
       try {
-        localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(articles.slice(0, 50)));
-      } catch {}
+        const metaArticles = articles.map(extractArticleMeta).filter(Boolean);
+        localStorage.setItem(SYNC_META_STORAGE_KEY, JSON.stringify(metaArticles.slice(0, 100)));
+      } catch (localErr) {
+        console.warn("Notice: LocalStorage meta caching error:", localErr);
+      }
     }
   } catch (e) {
     console.warn("Error caching dynamic articles:", e);
@@ -129,7 +227,7 @@ export async function saveArticleToOfflineCache(article: any): Promise<void> {
 
 /** Fetch an article online from wooniche.com API and immediately cache it for offline reading */
 export async function fetchAndCacheArticle(slug: string): Promise<any | null> {
-  if (!slug || typeof navigator === "undefined" || !navigator.onLine) return null;
+  if (!slug) return null;
   try {
     let cleanSlug = slug;
     try {
@@ -143,7 +241,7 @@ export async function fetchAndCacheArticle(slug: string): Promise<any | null> {
         window.location.protocol === "file:");
 
     const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
-    const apiUrl = `${baseUrl}/api/public/articles?slug=${encodeURIComponent(cleanSlug)}`;
+    const apiUrl = `${baseUrl}/api/public/articles?slug=${encodeURIComponent(cleanSlug)}&t=${Date.now()}`;
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
@@ -233,11 +331,6 @@ export async function flushPendingSyncQueue(): Promise<number> {
 /** Perform full bidirectional sync with wooniche.com API and Supabase */
 export async function performDualSync(queryClient?: any): Promise<boolean> {
   if (currentStatus.isSyncing) return false;
-  if (!navigator.onLine) {
-    currentStatus.isOnline = false;
-    notifyListeners();
-    return false;
-  }
 
   currentStatus.isSyncing = true;
   notifyListeners();
@@ -246,7 +339,7 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
     // 1. Flush any pending offline changes
     await flushPendingSyncQueue();
 
-    // 2. Fetch fresh published articles from wooniche.com public API (contains all static + DB articles)
+    // 2. Fetch fresh published articles metadata from wooniche.com public API (contains all static + DB articles)
     let apiArticles: any[] = [];
     try {
       const isLocalOrApp =
@@ -256,10 +349,10 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
           window.location.protocol === "file:");
 
       const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
-      const apiUrl = `${baseUrl}/api/public/articles?full=1`;
+      const apiUrl = `${baseUrl}/api/public/articles?t=${Date.now()}`;
 
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 10000);
+      const timeout = setTimeout(() => controller.abort(), 8000);
 
       const res = await fetch(apiUrl, {
         signal: controller.signal,
@@ -318,13 +411,10 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
       // 5. Cache them locally for offline persistence
       await cacheDynamicArticles(mergedArticles);
 
-      // Pre-cache individual top articles into IndexedDB for instant offline opening
-      for (const art of mergedArticles.slice(0, 30)) {
+      // Pre-cache full content for top 15 newest articles in background for instant offline opening
+      for (const art of mergedArticles.slice(0, 15)) {
         if (art.slug) {
-          await set(`quran_offline_art_${art.slug}`, art).catch(() => {});
-        }
-        if (art.id) {
-          await set(`quran_offline_art_${art.id}`, art).catch(() => {});
+          fetchAndCacheArticle(art.slug).catch(() => {});
         }
       }
 
@@ -337,6 +427,19 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
       }
     }
 
+    // 5.5. Fetch & cache latest categories
+    try {
+      const { data: dbCats } = await supabase
+        .from("categories")
+        .select("id, slug, name_bn, name_en, show_in_menu, sort_order, is_restricted")
+        .order("sort_order", { ascending: true });
+      if (Array.isArray(dbCats) && dbCats.length > 0) {
+        await cacheDynamicCategories(dbCats);
+      }
+    } catch (catErr) {
+      console.warn("Dual sync categories cache notice:", catErr);
+    }
+
     // 6. Invalidate TanStack Query caches so UI updates everywhere
     if (queryClient) {
       queryClient.invalidateQueries({ queryKey: ["articles"] });
@@ -346,7 +449,24 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
       queryClient.invalidateQueries({ queryKey: ["wp-admin-articles-summary"] });
       queryClient.invalidateQueries({ queryKey: ["global-search-articles"] });
       queryClient.invalidateQueries({ queryKey: ["categories-list"] });
+      queryClient.invalidateQueries({ queryKey: ["categories"] });
       queryClient.invalidateQueries({ queryKey: ["authors-list"] });
+    }
+
+    // Broadcast global articles-synced event so UI components can immediately update
+    if (typeof window !== "undefined" && mergedArticles.length > 0) {
+      window.dispatchEvent(
+        new CustomEvent("quran:articles-synced", {
+          detail: { articles: mergedArticles },
+        })
+      );
+    }
+
+    // 7. Full bidirectional sync of Quran ayah translations & metadata overrides from Supabase
+    try {
+      await syncQuranVersesAndTranslations(queryClient);
+    } catch (versesErr) {
+      console.warn("Verses sync notice during dual sync:", versesErr);
     }
 
     currentStatus.isOnline = true;
@@ -362,6 +482,237 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
 }
 
 /**
+ * Sync all Ayah translations, modern translations, lexicon notes, and metadata from Supabase
+ * into local offline storage (IndexedDB + Cache Storage) and invalidate Quran queries.
+ */
+export async function syncQuranVersesAndTranslations(queryClient?: any): Promise<number> {
+  try {
+    const isLocalOrApp =
+      typeof window !== "undefined" &&
+      (window.location.hostname.includes("androidplatform.net") ||
+        window.location.hostname === "localhost" ||
+        window.location.protocol === "file:");
+    const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+
+    // 1. Fetch all cloud overrides across translation & verse tables from Supabase with timeout
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+
+    const [transRes, verseRes, metaRes, engRes] = await Promise.all([
+      (supabase as any).from("verse_translations").select("surah, ayah, lang, text, note, updated_at"),
+      (supabase as any).from("quran_verses").select("surah, ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en, updated_at"),
+      (supabase as any).from("ayah_metadata").select("surah, ayah, meta_bn, meta_en"),
+      (supabase as any).from("quran_english_translations").select("*"),
+    ]);
+    clearTimeout(timeout);
+
+    const transRows: any[] = Array.isArray(transRes?.data) ? transRes.data : [];
+    const verseRows: any[] = Array.isArray(verseRes?.data) ? verseRes.data : [];
+    const metaRows: any[] = Array.isArray(metaRes?.data) ? metaRes.data : [];
+    const engRows: any[] = Array.isArray(engRes?.data) ? engRes.data : [];
+
+    // 2. Identify all surahs that have cloud overrides
+    const surahsToSync = new Set<number>();
+    for (const r of transRows) if (r.surah) surahsToSync.add(Number(r.surah));
+    for (const r of verseRows) if (r.surah) surahsToSync.add(Number(r.surah));
+    for (const r of metaRows) if (r.surah) surahsToSync.add(Number(r.surah));
+    for (const r of engRows) if (r.surah) surahsToSync.add(Number(r.surah));
+
+    // Also include currently active surah if user is on a /surah/:id route
+    if (typeof window !== "undefined") {
+      const match = window.location.pathname.match(/\/surah\/(\d+)/);
+      if (match && match[1]) {
+        const activeSurah = Number(match[1]);
+        if (activeSurah >= 1 && activeSurah <= 114) {
+          surahsToSync.add(activeSurah);
+        }
+      }
+    }
+    // Always guarantee Surah 1 is included
+    surahsToSync.add(1);
+
+    const list = Array.from(surahsToSync);
+
+    // 3. For each affected surah, load base data, apply overrides, and save offline
+    await Promise.all(
+      list.map(async (sId) => {
+        try {
+          let surahData: any = await getSurahOffline(sId);
+          if (!surahData || !Array.isArray(surahData.ayahs) || surahData.ayahs.length === 0) {
+            try {
+              const res = await fetch(`${baseUrl}/data/quran/surahs/${sId}.json?v=${Date.now()}`);
+              if (res.ok) {
+                surahData = await res.json();
+              }
+            } catch {
+              try {
+                const resLocal = await fetch(`/data/quran/surahs/${sId}.json`);
+                if (resLocal.ok) {
+                  surahData = await resLocal.json();
+                }
+              } catch {}
+            }
+          }
+
+          if (surahData && Array.isArray(surahData.ayahs) && surahData.ayahs.length > 0) {
+            // Apply ayah_metadata overrides
+            const sMeta = metaRows.filter((r) => r.surah === sId);
+            if (sMeta.length > 0) {
+              const mMap = new Map<number, any>();
+              for (const r of sMeta) mMap.set(r.ayah, r);
+              for (const a of surahData.ayahs) {
+                const cloudM = mMap.get(a.ayah);
+                if (cloudM) {
+                  if (cloudM.meta_bn && typeof cloudM.meta_bn === "string" && cloudM.meta_bn.trim().length > 0 && !/Surah\s+\d+\s+Ayah\s+\d+\s+Theme/i.test(cloudM.meta_bn)) {
+                    a.meta_bn = cloudM.meta_bn.trim();
+                  }
+                  if (cloudM.meta_en && typeof cloudM.meta_en === "string" && cloudM.meta_en.trim().length > 0 && !/Surah\s+\d+\s+Ayah\s+\d+\s+Theme/i.test(cloudM.meta_en)) {
+                    a.meta_en = cloudM.meta_en.trim();
+                  }
+                }
+              }
+            }
+
+            // Apply quran_verses overrides
+            const sVerse = verseRows.filter((r) => r.surah === sId);
+            if (sVerse.length > 0) {
+              const vMap = new Map<number, any>();
+              for (const r of sVerse) vMap.set(r.ayah, r);
+              for (const a of surahData.ayahs) {
+                const cv = vMap.get(a.ayah);
+                if (cv) {
+                  if (cv.conventional_bn && typeof cv.conventional_bn === "string" && cv.conventional_bn.trim().length > 0) {
+                    a.conventional_bn = cv.conventional_bn.trim();
+                    a.translation_bn = cv.conventional_bn.trim();
+                    a.bn_text = cv.conventional_bn.trim();
+                  }
+                  if (cv.conventional_en && typeof cv.conventional_en === "string" && cv.conventional_en.trim().length > 0) {
+                    a.conventional_en = cv.conventional_en.trim();
+                    a.translation_en = cv.conventional_en.trim();
+                    a.en_text = cv.conventional_en.trim();
+                  }
+                  const cloudUpdatedAt = cv.updated_at ? new Date(cv.updated_at).getTime() : Date.now();
+                  if (cv.modern_translation_bn && typeof cv.modern_translation_bn === "string" && cv.modern_translation_bn.trim().length > 0 && cv.modern_translation_bn.trim() !== "—") {
+                    a.modern_translation_bn = cv.modern_translation_bn.trim();
+                    a.saved_at = cloudUpdatedAt;
+                  }
+                  if (cv.modern_translation_en && typeof cv.modern_translation_en === "string" && cv.modern_translation_en.trim().length > 0 && cv.modern_translation_en.trim() !== "—") {
+                    a.modern_translation_en = cv.modern_translation_en.trim();
+                    a.saved_at = cloudUpdatedAt;
+                  }
+                  if (cv.lexicon_modern_notes && typeof cv.lexicon_modern_notes === "string" && cv.lexicon_modern_notes.trim().length > 0) {
+                    a.lexicon_modern_notes = cv.lexicon_modern_notes.trim();
+                  }
+                  if (cv.meta_bn && typeof cv.meta_bn === "string" && cv.meta_bn.trim().length > 0 && !/Surah\s+\d+\s+Ayah\s+\d+\s+Theme/i.test(cv.meta_bn)) {
+                    a.meta_bn = cv.meta_bn.trim();
+                  }
+                  if (cv.meta_en && typeof cv.meta_en === "string" && cv.meta_en.trim().length > 0 && !/Surah\s+\d+\s+Ayah\s+\d+\s+Theme/i.test(cv.meta_en)) {
+                    a.meta_en = cv.meta_en.trim();
+                  }
+                }
+              }
+            }
+
+            // Apply verse_translations overrides
+            const sTrans = transRows.filter((r) => r.surah === sId);
+            if (sTrans.length > 0) {
+              for (const tr of sTrans) {
+                const a = surahData.ayahs.find((item: any) => item.ayah === tr.ayah);
+                if (a && tr.text && typeof tr.text === "string" && tr.text.trim().length > 0) {
+                  const tTrim = tr.text.trim();
+                  const rowUpdatedAt = tr.updated_at ? new Date(tr.updated_at).getTime() : Date.now();
+                  if (tr.lang === "bn_std" || tr.lang === "conventional_bn") {
+                    a.conventional_bn = tTrim;
+                    a.translation_bn = tTrim;
+                    a.bn_text = tTrim;
+                  } else if (tr.lang === "en_std" || tr.lang === "conventional_en") {
+                    a.conventional_en = tTrim;
+                    a.translation_en = tTrim;
+                    a.en_text = tTrim;
+                  } else if (tr.lang === "bn" || tr.lang === "modern_bn" || tr.lang === "modern_translation_bn") {
+                    if (tTrim.length > 0 && tTrim !== "—") {
+                      a.modern_translation_bn = tTrim;
+                      a.saved_at = rowUpdatedAt;
+                    }
+                  } else if (tr.lang === "en" || tr.lang === "modern_en" || tr.lang === "modern_translation_en") {
+                    if (tTrim.length > 0 && tTrim !== "—") {
+                      a.modern_translation_en = tTrim;
+                      a.saved_at = rowUpdatedAt;
+                    }
+                  }
+                }
+              }
+            }
+
+            // Apply quran_english_translations overrides
+            const sEng = engRows.filter((r) => r.surah === sId);
+            if (sEng.length > 0) {
+              const eMap = new Map<number, any>();
+              for (const r of sEng) eMap.set(r.ayah, r);
+              for (const a of surahData.ayahs) {
+                const ce = eMap.get(a.ayah);
+                if (ce) {
+                  a.english_translations = {
+                    sahih_international: ce.sahih_international || a.english_translations?.sahih_international || "",
+                    pickthall: ce.pickthall || a.english_translations?.pickthall || "",
+                    yusuf_ali: ce.yusuf_ali || a.english_translations?.yusuf_ali || "",
+                    shakir: ce.shakir || a.english_translations?.shakir || "",
+                    muhammad_sarwar: ce.muhammad_sarwar || a.english_translations?.muhammad_sarwar || "",
+                    mohsin_khan: ce.mohsin_khan || a.english_translations?.mohsin_khan || "",
+                    arberry: ce.arberry || a.english_translations?.arberry || "",
+                  };
+                }
+              }
+            }
+
+            // Save to offline storage
+            await saveSurahOffline(sId, surahData);
+
+            // Update in-memory react query cache if client available
+            if (queryClient) {
+              queryClient.setQueryData(["local-surah-cache", sId], surahData);
+              queryClient.setQueryData(["local-surah-init", sId], (prev: any) =>
+                prev && Array.isArray(prev.ayahs)
+                  ? { ...prev, ayahs: surahData.ayahs.slice(0, 5) }
+                  : surahData
+              );
+            }
+          }
+        } catch (surahErr) {
+          console.warn(`Error syncing translations for Surah ${sId}:`, surahErr);
+        }
+      })
+    );
+
+    // 4. Invalidate all Quran queries in React Query
+    if (queryClient) {
+      queryClient.invalidateQueries({ queryKey: ["local-surah-cache"] });
+      queryClient.invalidateQueries({ queryKey: ["local-surah-init"] });
+      queryClient.invalidateQueries({ queryKey: ["quran"] });
+      queryClient.invalidateQueries({ queryKey: ["surah"] });
+      queryClient.invalidateQueries({ queryKey: ["verse-translations"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-verse-translations"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-cloud-verses-status"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-surah-dataset"] });
+    }
+
+    // 5. Broadcast global event for any active page or component listening
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("quran:verses-synced", {
+          detail: { surahs: list },
+        })
+      );
+    }
+
+    return list.length;
+  } catch (err) {
+    console.warn("syncQuranVersesAndTranslations error:", err);
+    return 0;
+  }
+}
+
+/**
  * Main React Hook for Dual Support (Offline + Online Sync)
  * Can be used in components to display sync status or trigger manual sync.
  */
@@ -371,9 +722,9 @@ export function useDualSupportSync() {
   const isInitialMount = useRef(true);
 
   const handleSyncNow = useCallback(async () => {
-    toast.promise(performDualSync(queryClient), {
+    return toast.promise(performDualSync(queryClient), {
       loading: "সার্ভারের সাথে সিঙ্ক হচ্ছে...",
-      success: "ডাটা সফলভাবে সিঙ্ক সম্পন্ন হয়েছে!",
+      success: "সবশেষ আর্টিকেল ও আয়াতের অনুবাদ সফলভাবে সিঙ্ক সম্পন্ন হয়েছে!",
       error: "সিঙ্ক করতে ব্যর্থ হয়েছে (ইন্টারনেট কানেকশন চেক করুন)",
     });
   }, [queryClient]);
@@ -397,7 +748,7 @@ export function useDualSupportSync() {
       toast.info("ইন্টারনেটে সংযুক্ত হয়েছে — ক্লাউড ডাটা সিঙ্ক হচ্ছে...");
       const success = await performDualSync(queryClient);
       if (success) {
-        toast.success("সবশেষ ডাটা স্বয়ংক্রিয়ভাবে সিঙ্ক সম্পন্ন হয়েছে!");
+        toast.success("সবশেষ আর্টিকেল ও আয়াতের অনুবাদ স্বয়ংক্রিয়ভাবে সিঙ্ক সম্পন্ন হয়েছে!");
       }
     };
 
@@ -410,8 +761,8 @@ export function useDualSupportSync() {
     window.addEventListener("online", onOnline);
     window.addEventListener("offline", onOffline);
 
-    // Initial check on mount: if online, perform background sync once
-    if (isInitialMount.current && navigator.onLine) {
+    // Initial check on mount: perform background sync once (gracefully fails if offline)
+    if (isInitialMount.current) {
       isInitialMount.current = false;
       performDualSync(queryClient).catch(() => {});
     }

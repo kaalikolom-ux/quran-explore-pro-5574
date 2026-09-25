@@ -2088,6 +2088,19 @@ function SurahDetailPage() {
     gcTime: 1000 * 60 * 60 * 24,
   });
 
+  // ৩. লাইভ লিসেনার: সিঙ্ক আইকন ক্লিক বা ব্যাকগ্রাউন্ড সিঙ্কে অনুবাদ আপডেট হলে তাৎক্ষণিক রিফ্রেশ
+  useEffect(() => {
+    const handleVersesSynced = (e: any) => {
+      const affected = e?.detail?.surahs as number[] | undefined;
+      if (!affected || affected.includes(surahId)) {
+        surahQuery.refetch();
+        initQuery.refetch();
+      }
+    };
+    window.addEventListener("quran:verses-synced", handleVersesSynced);
+    return () => window.removeEventListener("quran:verses-synced", handleVersesSynced);
+  }, [surahId, surahQuery, initQuery]);
+
   // একটিভ ডাটা: ফুল ডাটা লোড হলে সেটি, অন্যথায় দ্রুতগতির ইনিশিয়াল ডাটা
   const currentSurahData = surahQuery.data || initQuery.data;
   const isFullDataLoaded = Boolean(surahQuery.data?.ayahs && surahQuery.data.ayahs.length > 5);
@@ -3226,6 +3239,13 @@ function SurahDetailPage() {
       ]);
 
       toast.success(lang === "bn" ? "আয়াতের মেটা ডাটা ও অনুবাদ ডাটাবেজ এবং লোকাল ক্যাশে সংরক্ষিত হয়েছে" : "Ayah metadata and translations saved successfully");
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(
+          new CustomEvent("quran:verses-synced", {
+            detail: { surahs: [surahId] },
+          })
+        );
+      }
     } catch (err) {
       console.error("Error saving ayah edit:", err);
       toast.error(lang === "bn" ? "সংরক্ষণে কিছু সমস্যা হয়েছে, তবে লোকাল ক্যাশে রাখা হয়েছে" : "Error saving to cloud, saved locally");

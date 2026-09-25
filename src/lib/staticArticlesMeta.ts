@@ -52,7 +52,7 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
     "sort_order": 4,
     "is_restricted": false,
-    "show_in_menu": false
+    "show_in_menu": true
   },
   {
     "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
@@ -63,7 +63,7 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
     "sort_order": 3,
     "is_restricted": false,
-    "show_in_menu": false
+    "show_in_menu": true
   },
   {
     "id": "7f3d2a1b-4c5e-4689-a012-3456789abcde",
@@ -85,7 +85,7 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
     "sort_order": 2,
     "is_restricted": false,
-    "show_in_menu": false
+    "show_in_menu": true
   }
 ];
 
@@ -141,25 +141,42 @@ export function isArticleInCategory(art: any, cat: any): boolean {
 }
 
 export function isArticleInVisibleCategory(art: any, categories: any[]): boolean {
-  if (!art || !categories || categories.length === 0) return false;
+  if (!art) return false;
+  if (!categories || categories.length === 0) return true;
 
-  const visibleCategories = categories.filter((c: any) => Boolean(c.show_in_menu));
-  // যদি কোনো ক্যাটাগরিই দৃশ্যমান না থাকে (সবগুলো লুকানো), তবে সাধারণ ভিজিটরদের জন্য কোনো পোস্ট প্রদর্শিত হবে না
-  if (visibleCategories.length === 0) {
-    return false;
+  // ১. যে আর্টিকেলে কোনো ক্যাটাগরি সেট করা নেই (বা ক্যাটাগরিবিহীন সাধারণ পোস্ট), তা সবসময় দৃশ্যমান থাকবে
+  const hasCategory = Boolean(
+    art.category_id ||
+    art.category?.id ||
+    art.category?.slug ||
+    (Array.isArray(art.category_ids) && art.category_ids.length > 0) ||
+    (Array.isArray(art.categories) && art.categories.length > 0)
+  );
+
+  if (!hasCategory) {
+    return true;
   }
 
-  // যদি কোনো দৃশ্যমান ক্যাটাগরির সাথে মিলে যায়, অন্তর্ভুক্ত করুন
-  for (const vc of visibleCategories) {
-    if (isArticleInCategory(art, vc)) {
-      return true;
-    }
+  // ২. আর্টিকেলটি বিদ্যমান যে যে ক্যাটাগরির অন্তর্ভুক্ত, সেগুলো বের করা
+  const matchingCategories = categories.filter((c: any) => isArticleInCategory(art, c));
+  if (matchingCategories.length === 0) {
+    // যদি বিদ্যমান তালিকার কোনো ক্যাটাগরির সাথে সরাসরি না মেলে, তবে পোস্টটি ব্লক করা হবে না
+    return true;
   }
 
-  return false;
+  // ৩. ম্যাচিং ক্যাটাগরিগুলোর মধ্যে অন্তত একটি ক্যাটাগরিও যদি দৃশ্যমান থাকে (show_in_menu !== false), তবে পোস্টটি দৃশ্যমান হবে
+  return matchingCategories.some((c: any) => c.show_in_menu !== false);
 }
 
 export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
+  "36db4dd6-c85d-472c-9685-66488486c8b8": {
+    "id": "36db4dd6-c85d-472c-9685-66488486c8b8",
+    "name_bn": "এম. লিয়াকত",
+    "name_en": "Md Liakat",
+    "bio_bn": "পার্থিব জীবনে কর্মব্যস্ত আর আত্মিক জীবনে 'মুফলিহুন' বা সফলতার সন্ধানী। পেশাগত দায়িত্ব পালনের পাশাপাশি রাতের নীরবতায় মহান স্রষ্টার সান্নিধ্য ও প্রার্থনায় প্রশান্তি খোঁজার এক সাধারণ পথিক।",
+    "bio_en": "Busy with worldly duties by day, and a seeker of ultimate success as a 'Muflihun' by night. A simple traveler who balances professional responsibilities with finding peace through prayer and closeness to the Almighty in the silence of the night.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790221446/liakat.jpg"
+},
   "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1": {
     "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
     "name_bn": "আলম এম.",
@@ -171,6 +188,198 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 };
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
+  {
+      "id": "c8d9e0f1-a2b3-44c5-9d6e-7f8a9b0c1d2e",
+      "slug": "children-of-adam-primordial-covenant-alastu-bi-rabbikum",
+      "title_bn": "বনী আদম ও আদি অঙ্গীকার: কুরআনের আলোকে ‘আলাস্তু বিরাব্বিকুম’",
+      "title_en": "Children of Adam and the Primordial Covenant: 'Alastu Bi-Rabbikum' in Light of the Quran",
+      "excerpt_bn": "সূরা আল-আ‘রাফ ৭:১৭২-এর ‘আলাস্তু বিরাব্বিকুম’ (আমি কি তোমাদের রব নই?) এবং ‘বালা শাহিদনা’ (হ্যাঁ, আমরা সাক্ষ্য দিলাম)—আদি অঙ্গীকারের ভাষাতাত্ত্বিক বিশ্লেষণ, রূহের জগতের ধারণা বনাম কুরআনের প্রত্যক্ষ বক্তব্য এবং মানুষের মৌলিক দায়বদ্ধতার এক গভীর নির্মোহ গবেষণা।",
+      "excerpt_en": "An in-depth linguistic and Quranic investigation into Surah Al-A'raf 7:172 ('Alastu bi-rabbikum' - Am I not your Lord?), the root analysis of Bala, Shahidna, and Ahd, contrasting traditional interpretations with the direct Quranic text on human accountability.",
+      "cover_image_url": null,
+      "published": true,
+      "published_at": "2026-09-24T13:30:00.000Z",
+      "created_at": "2026-09-24T13:30:00.000Z",
+      "updated_at": "2026-09-24T13:30:00.000Z",
+      "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "category_ids": [
+          "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+          "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+      ],
+      "tags": [
+          "কুরআনিক",
+          "গবেষণা",
+          "বনী আদম",
+          "আলাস্তু বিরাব্বিকুম",
+          "আহদে আলাস্ত",
+          "মীসাক",
+          "ফিতরাত",
+          "শাহাদাহ",
+          "শব্দতত্ত্ব",
+          "আলম এম."
+      ],
+      "author": {
+          "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+          "name_bn": "আলম এম.",
+          "name_en": "Alam M",
+          "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+          "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+          "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+      },
+      "category": {
+          "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+          "name_bn": "কুরআনিক",
+          "name_en": "Quranic",
+          "slug": "quranic",
+          "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+          "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+          "sort_order": 2,
+          "is_restricted": false
+      },
+      "categories": [
+          {
+              "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+              "name_bn": "কুরআনিক",
+              "name_en": "Quranic",
+              "slug": "quranic",
+              "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+              "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+              "sort_order": 2,
+              "is_restricted": false
+          },
+          {
+              "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+              "name_bn": "গবেষণা",
+              "name_en": "Research",
+              "slug": "research",
+              "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+              "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+              "sort_order": 4,
+              "is_restricted": false
+          }
+      ]
+  },
+  {
+      "id": "b7c8d9e0-f1a2-43b4-8c5d-6e7f8a9b0c1d",
+      "slug": "system-nature-consciousness-or-creator",
+      "title_bn": "সিস্টেম, প্রকৃতি, চেতনা নাকি স্রষ্টা?",
+      "title_en": "System, Nature, Consciousness, or the Creator? The Origin of Life, Evolution, and God in the Quran",
+      "excerpt_bn": "“সিস্টেমই আল্লাহ” কিংবা “চেতনাই স্রষ্টা”—এ ধরনের ধারণা কি স্রষ্টা ও সৃষ্টির পার্থক্য মুছে দেয়? প্রাণের উৎপত্তি, DNA-র জটিল তথ্যব্যবস্থা, Abiogenesis ও বিবর্তনের দার্শনিক ও বৈজ্ঞানিক সীমানা এবং কুরআনের তাওহীদভিত্তিক বিশ্বদৃষ্টির এক গভীর নির্মোহ বিশ্লেষণ।",
+      "excerpt_en": "Does equating God with a 'System' or 'Consciousness' erase the line between Creator and creation? A critical analysis of the origin of life, genetic information, abiogenesis, evolution, and the Quranic worldview on God's transcendent identity.",
+      "cover_image_url": null,
+      "published": true,
+      "published_at": "2026-09-24T03:52:00.000Z",
+      "created_at": "2026-09-24T03:52:00.000Z",
+      "updated_at": "2026-09-24T03:52:00.000Z",
+      "author_id": "36db4dd6-c85d-472c-9685-66488486c8b8",
+      "category_id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+      "category_ids": [
+          "9046c108-9d88-46bc-a84b-2e563b7527d1"
+      ],
+      "tags": [
+          "কুরআন ও বিজ্ঞান",
+          "স্রষ্টা ও সৃষ্টি",
+          "প্রাণের উৎপত্তি",
+          "DNA",
+          "Abiogenesis",
+          "বিবর্তন",
+          "তাওহীদ",
+          "ফিতরাত",
+          "এম. লিয়াকত"
+      ],
+      "author": {
+          "id": "36db4dd6-c85d-472c-9685-66488486c8b8",
+          "name_bn": "এম. লিয়াকত",
+          "name_en": "Md Liakat",
+          "bio_bn": "পার্থিব জীবনে কর্মব্যস্ত আর আত্মিক জীবনে 'মুফলিহুন' বা সফলতার সন্ধানী। পেশাগত দায়িত্ব পালনের পাশাপাশি রাতের নীরবতায় মহান স্রষ্টার সান্নিধ্য ও প্রার্থনায় প্রশান্তি খোঁজার এক সাধারণ পথিক।",
+          "bio_en": "Busy with worldly duties by day, and a seeker of ultimate success as a 'Muflihun' by night. A simple traveler who balances professional responsibilities with finding peace through prayer and closeness to the Almighty in the silence of the night.",
+          "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790221446/liakat.jpg"
+      },
+      "category": {
+          "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+          "name_bn": "কুরআন ও বিজ্ঞান",
+          "name_en": "Qur'an and Science",
+          "slug": "quran-and-science",
+          "description_bn": "পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।",
+          "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
+          "sort_order": 3,
+          "is_restricted": false,
+          "show_in_menu": true
+      },
+      "categories": [
+          {
+              "id": "9046c108-9d88-46bc-a84b-2e563b7527d1",
+              "name_bn": "কুরআন ও বিজ্ঞান",
+              "name_en": "Qur'an and Science",
+              "slug": "quran-and-science",
+              "description_bn": "পবিত্র কুরআন ও আধুনিক বিজ্ঞানের তুলনামূলক ও চিন্তাশীল অনুসন্ধান, জীববিজ্ঞানের বিস্ময় ও আত্মিক নিদর্শন।",
+              "description_en": "Quranic signs in modern science, biological marvels, genetics, and reflective contemplation.",
+              "sort_order": 3,
+              "is_restricted": false,
+              "show_in_menu": true
+          }
+      ]
+  },
+  {
+      "id": "f6a7b8c9-d0e1-42f3-b4c5-6d7e8f9a0b1c",
+      "slug": "allah-nabi-and-rasul-three-concepts-quranic-language",
+      "title_bn": "আল্লাহ, নবী ও রাসূল: কুরআনের ভাষায় তিনটি ধারণার সম্পর্ক",
+      "title_en": "Allah, Nabi and Rasul: The Quranic Relationship Between Three Concepts",
+      "excerpt_bn": "কুরআনে আল্লাহ, নবী ও রাসূল শব্দ তিনটি একই প্রসঙ্গে এলেও তাদের কি আলাদা পরিচয় ও কার্যগত তাৎপর্য রয়েছে? মালাইকার রাসূল নির্বাচন, বালাগ ও বয়ান, নবী ও রাসূলের রুট বিশ্লেষণ এবং মানবিক সিদ্ধান্তের কুরআনিক সমন্বয়ের এক গভীর শব্দতাত্ত্বিক পাঠ।",
+      "excerpt_en": "Do Allah, Nabi, and Rasul denote identical or distinct functions in the Quran? A deep linguistic study examining angels as messengers (22:75), root analyses (r-s-l, n-b-a), Balagh, Bayan, and human dimensions.",
+      "cover_image_url": null,
+      "published": true,
+      "published_at": "2026-09-24T00:50:00.000Z",
+      "created_at": "2026-09-24T00:50:00.000Z",
+      "updated_at": "2026-09-24T00:50:00.000Z",
+      "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "category_ids": [
+          "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+      ],
+      "tags": [
+          "কুরআনিক",
+          "আল্লাহ",
+          "নবী",
+          "রাসূল",
+          "মালাইকা",
+          "বালাগ",
+          "বয়ান",
+          "শব্দতত্ত্ব",
+          "তাদাব্বুর",
+          "আলম এম."
+      ],
+      "author": {
+          "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+          "name_bn": "আলম এম.",
+          "name_en": "Alam M",
+          "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+          "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+          "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+      },
+      "category": {
+          "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+          "name_bn": "কুরআনিক",
+          "name_en": "Quranic",
+          "slug": "quranic",
+          "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+          "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+          "sort_order": 2,
+          "is_restricted": false
+      },
+      "categories": [
+          {
+              "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+              "name_bn": "কুরআনিক",
+              "name_en": "Quranic",
+              "slug": "quranic",
+              "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+              "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+              "sort_order": 2,
+              "is_restricted": false
+          }
+      ]
+  },
   {
     "id": "e5f6a7b8-c9d0-41e2-af3a-4b5c6d7e8f9a",
     "slug": "nafs-vs-ruh-battle-two-spiritual-entities-islamic-philosophy",

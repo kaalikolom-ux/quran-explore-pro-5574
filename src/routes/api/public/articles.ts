@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
-import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+import { STATIC_ARTICLES_META, STATIC_CATEGORIES } from "@/lib/staticArticlesMeta";
 import { SLUG_ALIASES } from "@/lib/slugAliases";
 import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { supabase } from "@/integrations/supabase/client";
@@ -63,7 +63,7 @@ export const Route = createFileRoute("/api/public/articles")({
               for (const candidate of candidates) {
                 const { data } = await supabase
                   .from("articles")
-                  .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
+                  .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)")
                   .eq("slug", candidate)
                   .maybeSingle();
                 if (data) {
@@ -77,7 +77,7 @@ export const Route = createFileRoute("/api/public/articles")({
                 const targetId = isUuid(cleanSlug) ? cleanSlug : slugParam;
                 const { data: dataId } = await supabase
                   .from("articles")
-                  .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
+                  .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)")
                   .eq("id", targetId)
                   .maybeSingle();
                 if (dataId) dbMatch = dataId;
@@ -89,7 +89,7 @@ export const Route = createFileRoute("/api/public/articles")({
                   if (s === effectiveSlug || s === cleanSlug || s === slugParam) {
                     const { data: dataMapped } = await supabase
                       .from("articles")
-                      .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
+                      .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)")
                       .eq("id", id)
                       .maybeSingle();
                     if (dataMapped) {
@@ -145,8 +145,8 @@ export const Route = createFileRoute("/api/public/articles")({
                 .from("articles")
                 .select(
                   fullParam === "1"
-                    ? "*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)"
-                    : "id, slug, title_bn, title_en, excerpt_bn, excerpt_en, cover_image_url, published, published_at, created_at, updated_at, author_id, category_id, tags, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)"
+                    ? "*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)"
+                    : "id, slug, title_bn, title_en, excerpt_bn, excerpt_en, cover_image_url, published, published_at, created_at, updated_at, author_id, category_id, tags, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)"
                 )
                 .eq("published", true)
                 .is("deleted_at", null)

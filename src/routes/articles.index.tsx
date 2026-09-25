@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Pagination } from "@/components/ui/pagination";
 import { STATIC_ARTICLES_META, STATIC_CATEGORIES, STATIC_AUTHORS, isArticleInCategory, isArticleInVisibleCategory } from "@/lib/staticArticlesMeta";
 import { isTagMatch, generateTagSlug } from "@/lib/tagHelper";
-import { getCachedDynamicArticles } from "@/lib/dualSupportSync";
+import { getCachedDynamicArticles, getSyncCachedArticles, getSyncCachedCategories } from "@/lib/dualSupportSync";
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
 
 const searchSchema = z.object({
@@ -91,35 +91,40 @@ function ArticlesIndexPage() {
   // সরাসরি ক্যাটাগরি ফেচ করা (ইনিশিয়াল স্ট্যাটিক ডাটা দিয়ে ইনস্ট্যান্ট রেন্ডার এবং লাইভ সিঙ্ক)
   const categoriesQuery = useQuery({
     queryKey: ["categories"],
-    initialData: STATIC_CATEGORIES as any,
+    initialData: () => {
+      const cached = getSyncCachedCategories();
+      return cached.length > 0 ? (cached as any) : (STATIC_CATEGORIES as any);
+    },
     initialDataUpdatedAt: 0,
     staleTime: 0,
     refetchOnMount: "always",
     refetchOnWindowFocus: "always",
     refetchInterval: 15 * 1000,
     queryFn: async () => {
-      // ১. যদি অনলাইনে থাকে, পাবলিক API থেকে দ্রুত ক্যাটাগরি ফেচ করার চেষ্টা করা
-      if (typeof navigator !== "undefined" && navigator.onLine) {
-        try {
-          const isLocalOrApp =
-            typeof window !== "undefined" &&
-            (window.location.hostname.includes("androidplatform.net") ||
-              window.location.hostname === "localhost" ||
-              window.location.protocol === "file:");
-          const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
-          const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
-            cache: "no-store",
-            headers: { Accept: "application/json", "Cache-Control": "no-cache" },
-          });
-          if (res.ok) {
-            const json = await res.json();
-            if (json && Array.isArray(json.categories) && json.categories.length > 0) {
-              return json.categories;
-            }
+      // ১. পাবলিক API থেকে দ্রুত ক্যাটাগরি ফেচ করার চেষ্টা করা (online / mobile app)
+      try {
+        const isLocalOrApp =
+          typeof window !== "undefined" &&
+          (window.location.hostname.includes("androidplatform.net") ||
+            window.location.hostname === "localhost" ||
+            window.location.protocol === "file:");
+        const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 4000);
+        const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
+          cache: "no-store",
+          signal: controller.signal,
+          headers: { Accept: "application/json", "Cache-Control": "no-cache" },
+        });
+        clearTimeout(timeout);
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.categories) && json.categories.length > 0) {
+            return json.categories;
           }
-        } catch (e) {
-          // Fall through to direct Supabase
         }
+      } catch (e) {
+        // Fall through to direct Supabase
       }
 
       // ২. সরাসরি সুপাবেস কুয়েরি
@@ -157,7 +162,17 @@ function ArticlesIndexPage() {
     initialData: () => {
       const permanentlyDeleted = getPermanentlyDeletedKeys();
       const trashedKeys = getTrashedArticleKeys();
-      return STATIC_ARTICLES_META.filter(
+      const cached = getSyncCachedArticles();
+      const combined = new Map<string, any>();
+      for (const item of STATIC_ARTICLES_META) {
+        const key = item.slug || item.id;
+        if (key) combined.set(key, item);
+      }
+      for (const item of cached) {
+        const key = item.slug || item.id;
+        if (key) combined.set(key, item);
+      }
+      return Array.from(combined.values()).filter(
         (sa) =>
           !permanentlyDeleted.has(sa.id.toLowerCase()) &&
           !permanentlyDeleted.has(sa.slug.toLowerCase()) &&
@@ -170,29 +185,33 @@ function ArticlesIndexPage() {
     refetchOnWindowFocus: "always",
     refetchInterval: 30 * 1000,
     queryFn: async () => {
-      // ১. যদি অনলাইনে থাকে, wooniche.com API থেকে দ্রুত মেটাডাটা সহ সব আর্টিকেল ফেচ করার চেষ্টা করা
+      // ১. পাবলিক API থেকে দ্রুত মেটাডাটা সহ সব আর্টিকেল ফেচ করার চেষ্টা করা (online / mobile app)
       let apiArticles: any[] = [];
-      if (typeof navigator !== "undefined" && navigator.onLine) {
-        try {
-          const isLocalOrApp =
-            typeof window !== "undefined" &&
-            (window.location.hostname.includes("androidplatform.net") ||
-              window.location.hostname === "localhost" ||
-              window.location.protocol === "file:");
-          const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
-          const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
-            cache: "no-store",
-            headers: { Accept: "application/json", "Cache-Control": "no-cache" },
-          });
-          if (res.ok) {
-            const json = await res.json();
-            if (json && Array.isArray(json.articles)) {
-              apiArticles = json.articles;
-            }
+      try {
+        const isLocalOrApp =
+          typeof window !== "undefined" &&
+          (window.location.hostname.includes("androidplatform.net") ||
+            window.location.hostname === "localhost" ||
+            window.location.protocol === "file:");
+        const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 6000);
+        const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
+          cache: "no-store",
+          signal: controller.signal,
+          headers: { Accept: "application/json", "Cache-Control": "no-cache" },
+        });
+        clearTimeout(timeout);
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.articles)) {
+            apiArticles = json.articles;
+            // Background cache dynamic articles for offline viewing
+            cacheDynamicArticles(json.articles).catch(() => {});
           }
-        } catch (e) {
-          // Fall through to Supabase
         }
+      } catch (e) {
+        // Fall through to Supabase
       }
 
       // ২. সুপাবেস ডাটাবেজ কুয়েরি
@@ -251,7 +270,7 @@ function ArticlesIndexPage() {
     },
   });
 
-  const [offlineDynamicArticles, setOfflineDynamicArticles] = useState<any[]>([]);
+  const [offlineDynamicArticles, setOfflineDynamicArticles] = useState<any[]>(() => getSyncCachedArticles());
 
   useEffect(() => {
     getCachedDynamicArticles().then((cached) => {
@@ -259,7 +278,21 @@ function ArticlesIndexPage() {
         setOfflineDynamicArticles(cached);
       }
     });
-  }, []);
+
+    const handleSync = () => {
+      getCachedDynamicArticles().then((cached) => {
+        if (Array.isArray(cached) && cached.length > 0) {
+          setOfflineDynamicArticles(cached);
+        }
+      });
+      queryClient.invalidateQueries({ queryKey: ["articles"] });
+      queryClient.invalidateQueries({ queryKey: ["categories-list"] });
+      queryClient.invalidateQueries({ queryKey: ["categories"] });
+    };
+
+    window.addEventListener("quran:articles-synced", handleSync);
+    return () => window.removeEventListener("quran:articles-synced", handleSync);
+  }, [queryClient]);
 
   // রিয়েল-টাইম ক্যাটাগরি ও আর্টিকেল আপডেট হ্যান্ডলার
   useEffect(() => {
@@ -281,12 +314,34 @@ function ArticlesIndexPage() {
     };
   }, [queryClient]);
 
-  const queryHasLiveData = Array.isArray(query.data) && query.data !== STATIC_ARTICLES_META && query.data.length > 0;
-  const rawDbArticles = queryHasLiveData
-    ? query.data
-    : offlineDynamicArticles.length > 0
-    ? offlineDynamicArticles
-    : (Array.isArray(query.data) ? query.data : []);
+  // Merge live query data with offline dynamic articles to ensure no articles are lost
+  const rawDbArticles = useMemo(() => {
+    const map = new Map<string, any>();
+
+    // 1. Add static articles metadata first
+    for (const item of STATIC_ARTICLES_META) {
+      const key = String(item.slug || item.id || "").toLowerCase();
+      if (key) map.set(key, item);
+    }
+
+    // 2. Add offline dynamic articles (from IndexedDB / localStorage)
+    if (Array.isArray(offlineDynamicArticles)) {
+      for (const item of offlineDynamicArticles) {
+        const key = String(item.slug || item.id || "").toLowerCase();
+        if (key) map.set(key, item);
+      }
+    }
+
+    // 3. Add live query data (from API / Supabase)
+    if (Array.isArray(query.data)) {
+      for (const item of query.data) {
+        const key = String(item.slug || item.id || "").toLowerCase();
+        if (key) map.set(key, item);
+      }
+    }
+
+    return Array.from(map.values());
+  }, [query.data, offlineDynamicArticles]);
 
   const permanentlyDeleted = getPermanentlyDeletedKeys();
   const trashedKeys = getTrashedArticleKeys();
