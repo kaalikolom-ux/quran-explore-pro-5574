@@ -5,6 +5,8 @@ import { Quote, BookOpen } from "lucide-react";
 interface ArticleDisclaimerBoxProps {
   lang?: string;
   className?: string;
+  customBn?: string;
+  customEn?: string;
 }
 
 export const BANGLA_DISCLAIMER =
@@ -13,10 +15,75 @@ export const BANGLA_DISCLAIMER =
 export const ENGLISH_DISCLAIMER =
   "Every article on this website has been curated in strict adherence to the eternal truth of Surah An-Nisa (4:82)—that there is no inconsistency or contradiction within the Qur'an. However, due to human limitations or inadvertent oversights, errors may occur. Therefore, readers are sincerely requested to approach these writings with careful discernment and to pursue their own deep, independent Quranic research before drawing definitive conclusions.";
 
-export function ArticleDisclaimerBox({ lang = "bn", className = "" }: ArticleDisclaimerBoxProps) {
+/**
+ * Extracts custom disclaimer settings embedded in article HTML content
+ */
+export function parseArticleDisclaimer(content: string | null | undefined): {
+  enabled: boolean;
+  bn: string;
+  en: string;
+} {
+  if (!content) {
+    return { enabled: true, bn: BANGLA_DISCLAIMER, en: ENGLISH_DISCLAIMER };
+  }
+  const match = content.match(/<!--\s*disclaimer:\s*(\{.*?\})\s*-->/);
+  if (match) {
+    try {
+      const parsed = JSON.parse(match[1]);
+      return {
+        enabled: parsed.enabled !== false,
+        bn: typeof parsed.bn === "string" && parsed.bn.trim() ? parsed.bn : BANGLA_DISCLAIMER,
+        en: typeof parsed.en === "string" && parsed.en.trim() ? parsed.en : ENGLISH_DISCLAIMER,
+      };
+    } catch {}
+  }
+  return { enabled: true, bn: BANGLA_DISCLAIMER, en: ENGLISH_DISCLAIMER };
+}
+
+/**
+ * Strips the hidden disclaimer comment marker from rendered content
+ */
+export function stripArticleDisclaimerComment(content: string | null | undefined): string {
+  if (!content) return "";
+  return content.replace(/\n*<!--\s*disclaimer:\s*\{.*?\}\s*-->\s*/g, "").trimEnd();
+}
+
+/**
+ * Injects disclaimer options into article content as clean trailing metadata
+ */
+export function injectArticleDisclaimer(
+  content: string,
+  options: { enabled: boolean; bn: string; en: string }
+): string {
+  const clean = stripArticleDisclaimerComment(content);
+  const isCustomBn = options.bn.trim() !== BANGLA_DISCLAIMER.trim();
+  const isCustomEn = options.en.trim() !== ENGLISH_DISCLAIMER.trim();
+
+  // If disabled, or if custom text is provided, embed metadata marker
+  if (!options.enabled || isCustomBn || isCustomEn) {
+    const payload = JSON.stringify({
+      enabled: options.enabled,
+      ...(isCustomBn ? { bn: options.bn.trim() } : {}),
+      ...(isCustomEn ? { en: options.en.trim() } : {}),
+    });
+    return `${clean}\n\n<!-- disclaimer: ${payload} -->`;
+  }
+
+  return clean;
+}
+
+export function ArticleDisclaimerBox({
+  lang = "bn",
+  className = "",
+  customBn,
+  customEn,
+}: ArticleDisclaimerBoxProps) {
   const [activeView, setActiveView] = useState<"bn" | "en" | "both">(() =>
     lang === "en" ? "en" : "bn"
   );
+
+  const textBn = customBn?.trim() || BANGLA_DISCLAIMER;
+  const textEn = customEn?.trim() || ENGLISH_DISCLAIMER;
 
   // Sync default view when site language changes
   useEffect(() => {
@@ -101,7 +168,7 @@ export function ArticleDisclaimerBox({ lang = "bn", className = "" }: ArticleDis
             )}
             <blockquote className="border-none p-0 m-0">
               <p className="text-sm sm:text-base leading-relaxed text-foreground/95 dark:text-foreground/90 font-serif italic selection:bg-red-500/20">
-                “{BANGLA_DISCLAIMER}”
+                “{textBn}”
               </p>
             </blockquote>
           </div>
@@ -120,7 +187,7 @@ export function ArticleDisclaimerBox({ lang = "bn", className = "" }: ArticleDis
             )}
             <blockquote className="border-none p-0 m-0">
               <p className="text-sm sm:text-base leading-relaxed text-foreground/95 dark:text-foreground/90 font-serif italic selection:bg-red-500/20">
-                “{ENGLISH_DISCLAIMER}”
+                “{textEn}”
               </p>
             </blockquote>
           </div>

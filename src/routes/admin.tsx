@@ -612,6 +612,13 @@ function InlineImportModal({
 /* DUAL-MODE RICH TEXT EDITOR (IMPORTED COMPONENT)                            */
 /* ========================================================================== */
 import { RichTextEditor } from "@/components/RichTextEditor";
+import {
+  BANGLA_DISCLAIMER,
+  ENGLISH_DISCLAIMER,
+  parseArticleDisclaimer,
+  injectArticleDisclaimer,
+  stripArticleDisclaimerComment,
+} from "@/components/ArticleDisclaimerBox";
 
 
 /* ========================================================================== */
@@ -1826,6 +1833,9 @@ const articleSchema = z.object({
   content_bn: z.string().trim().max(60000),
   content_en: z.string().trim().max(60000),
   cover_image_url: z.string().trim().max(500),
+  disclaimer_enabled: z.boolean().optional(),
+  disclaimer_bn: z.string().optional(),
+  disclaimer_en: z.string().optional(),
 });
 
 const EMPTY = {
@@ -1837,6 +1847,9 @@ const EMPTY = {
   content_bn: "",
   content_en: "",
   cover_image_url: "",
+  disclaimer_enabled: true,
+  disclaimer_bn: BANGLA_DISCLAIMER,
+  disclaimer_en: ENGLISH_DISCLAIMER,
 };
 
 function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "blogger") => void }) {
@@ -2380,12 +2393,19 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
         new Set([...selectedTags.map((t) => t.trim().replace(/^#/, "")), ...commaTags])
       ).filter(Boolean);
 
-      const payload = {
+      const baseBn = parsed.data.content_bn ? formatArticleContent(parsed.data.content_bn) : "";
+      const finalBn = injectArticleDisclaimer(baseBn, {
+        enabled: form.disclaimer_enabled ?? true,
+        bn: form.disclaimer_bn || BANGLA_DISCLAIMER,
+        en: form.disclaimer_en || ENGLISH_DISCLAIMER,
+      });
+
+      const payload: any = {
         ...parsed.data,
         title_en: parsed.data.title_en || null,
         excerpt_bn: autoExcerptBn || null,
         excerpt_en: autoExcerptEn || null,
-        content_bn: parsed.data.content_bn ? formatArticleContent(parsed.data.content_bn) : null,
+        content_bn: finalBn || null,
         content_en: parsed.data.content_en ? formatArticleContent(parsed.data.content_en) : null,
         cover_image_url: parsed.data.cover_image_url || null,
         published,
@@ -2398,6 +2418,9 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
         created_by: user!.id,
         deleted_at: null,
       };
+      delete payload.disclaimer_enabled;
+      delete payload.disclaimer_bn;
+      delete payload.disclaimer_en;
 
       if (typeof navigator !== "undefined" && !navigator.onLine) {
         // অফলাইন মোড: ব্যাকগ্রাউন্ড কিউতে রাখুন এবং স্থানীয় ক্যাশে যোগ করুন
@@ -2714,6 +2737,99 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
         {field("content_bn", "মূল বিষয়বস্তু (বাংলা)", true)}
         {field("content_en", "মূল বিষয়বস্তু (English)", true)}
         {field("cover_image_url", "কভার ইমেজ লিংক (Cover Image URL)")}
+
+        {/* 🔴 ৪:৮২ কুরআনিক সত্য ঘোষণা ও পাঠকদের প্রতি নিবেদন (স্বয়ংক্রিয় ২ সারি) */}
+        <div className="space-y-3 rounded-xl border border-red-500/30 bg-red-500/[0.03] dark:bg-red-950/20 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-red-500/20 pb-2.5">
+            <div className="flex items-center gap-2">
+              <div className="size-6 rounded-lg bg-red-500/15 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+                <Quote className="size-3.5 rotate-180" />
+              </div>
+              <span className="text-xs font-bold text-foreground">
+                পোস্টের শেষভাগের ৪:৮২ কোটেশন বক্স (কুরআনিক ঘোষণা ও বিনীত অনুরোধ)
+              </span>
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-600 dark:text-red-400">
+                স্বয়ংক্রিয় ২ সারি
+              </span>
+            </div>
+
+            {/* Toggle */}
+            <div className="flex items-center gap-2">
+              <Switch
+                id="article-disclaimer-toggle"
+                checked={form.disclaimer_enabled}
+                onCheckedChange={(val) => setForm((prev) => ({ ...prev, disclaimer_enabled: val }))}
+                className="data-[state=checked]:bg-red-600 cursor-pointer"
+              />
+              <Label
+                htmlFor="article-disclaimer-toggle"
+                className={`text-xs font-semibold cursor-pointer ${
+                  form.disclaimer_enabled ? "text-red-600 dark:text-red-400" : "text-muted-foreground"
+                }`}
+              >
+                {form.disclaimer_enabled ? "কোটেশন বক্স সংযুক্ত (ON)" : "কোটেশন বক্স বন্ধ (OFF)"}
+              </Label>
+            </div>
+          </div>
+
+          <p className="text-[11px] text-muted-foreground leading-relaxed">
+            আগামী সকল পোস্টের সাথে সূরা আন-নিসা ৪:৮২ আয়াতের সত্য ঘোষণা ও সতর্কতামূলক কোটেশন বক্স স্বয়ংক্রিয়ভাবে জুড়ে দেওয়া হবে। নিচের সারি দুটি পূর্বনির্ধারিত মানক টেক্সট দিয়ে স্বয়ংক্রিয়ভাবে পূরণ করা থাকে; আপনি চাইলে যেকোনো নির্দিষ্ট পোস্টের জন্য তা পরিবর্তন করতে পারেন।
+          </p>
+
+          {form.disclaimer_enabled && (
+            <div className="space-y-3 pt-1">
+              {/* সারি ১: বাংলা কোটেশন */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <Label htmlFor="disclaimer_bn" className="font-semibold text-foreground flex items-center gap-1.5">
+                    <span className="size-2 rounded-full bg-red-500" />
+                    <span>সারি ১: বাংলা কোটেশন / বক্তব্য</span>
+                  </Label>
+                  <button
+                    type="button"
+                    onClick={() => setForm((prev) => ({ ...prev, disclaimer_bn: BANGLA_DISCLAIMER }))}
+                    className="text-[10px] text-primary hover:underline cursor-pointer"
+                  >
+                    ডিফল্ট বাংলা টেক্সট লোড করুন
+                  </button>
+                </div>
+                <Textarea
+                  id="disclaimer_bn"
+                  rows={3}
+                  value={form.disclaimer_bn}
+                  onChange={(e) => setForm((prev) => ({ ...prev, disclaimer_bn: e.target.value }))}
+                  className="text-xs font-serif leading-relaxed bg-background border-red-500/25 focus:border-red-500"
+                  placeholder="কুরআনে কোনো বৈসদৃশ্য নেই..."
+                />
+              </div>
+
+              {/* সারি ২: ইংরেজি কোটেশন */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <Label htmlFor="disclaimer_en" className="font-semibold text-foreground flex items-center gap-1.5">
+                    <span className="size-2 rounded-full bg-red-500" />
+                    <span>সারি ২: English Citation / Statement</span>
+                  </Label>
+                  <button
+                    type="button"
+                    onClick={() => setForm((prev) => ({ ...prev, disclaimer_en: ENGLISH_DISCLAIMER }))}
+                    className="text-[10px] text-primary hover:underline cursor-pointer"
+                  >
+                    Load Default English Text
+                  </button>
+                </div>
+                <Textarea
+                  id="disclaimer_en"
+                  rows={3}
+                  value={form.disclaimer_en}
+                  onChange={(e) => setForm((prev) => ({ ...prev, disclaimer_en: e.target.value }))}
+                  className="text-xs font-serif leading-relaxed bg-background border-red-500/25 focus:border-red-500"
+                  placeholder="Every article on this website has been curated..."
+                />
+              </div>
+            </div>
+          )}
+        </div>
 
         {/* ট্যাগ নির্বাচন ও ব্যবস্থাপনা প্যানেল (ক্যাটাগরির মতো সহজ নির্বাচন) */}
         <div className="space-y-3 rounded-xl border border-border/80 bg-muted/20 p-4">
@@ -3241,15 +3357,19 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
                             setSelectedTags(rawTags.map((t: string) => String(t).trim().replace(/^#/, "")).filter(Boolean));
                             const pubDate = a.published_at || a.created_at;
                             setCustomPublishedAt(pubDate ? new Date(pubDate).toISOString().slice(0, 16) : "");
+                            const disc = parseArticleDisclaimer(a.content_bn);
                             setForm({
                               slug: a.slug,
                               title_bn: a.title_bn,
                               title_en: a.title_en ?? "",
                               excerpt_bn: a.excerpt_bn ?? "",
                               excerpt_en: a.excerpt_en ?? "",
-                              content_bn: a.content_bn ?? "",
+                              content_bn: stripArticleDisclaimerComment(a.content_bn ?? ""),
                               content_en: a.content_en ?? "",
                               cover_image_url: a.cover_image_url ?? "",
+                              disclaimer_enabled: disc.enabled,
+                              disclaimer_bn: disc.bn,
+                              disclaimer_en: disc.en,
                             });
                             window.scrollTo({ top: 0, behavior: "smooth" });
                           }}

@@ -48,7 +48,11 @@ import {
 import { CommentsSection } from "@/components/CommentsSection";
 import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
 import { formatArticleContent } from "@/lib/contentFormatter";
-import { ArticleDisclaimerBox } from "@/components/ArticleDisclaimerBox";
+import {
+  ArticleDisclaimerBox,
+  parseArticleDisclaimer,
+  stripArticleDisclaimerComment,
+} from "@/components/ArticleDisclaimerBox";
 import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
@@ -1333,6 +1337,14 @@ function SingleArticlePage() {
     }
   }
 
+  const articleDisclaimer = useMemo(() => {
+    return parseArticleDisclaimer(article?.content_bn || article?.content_en);
+  }, [article?.content_bn, article?.content_en]);
+
+  const cleanContent = useMemo(() => {
+    return stripArticleDisclaimerComment(content || "");
+  }, [content]);
+
   const formatArticleDate = (dateVal: any, l: "bn" | "en") => {
     if (!dateVal) return null;
     try {
@@ -1778,11 +1790,17 @@ function SingleArticlePage() {
             (window as any).__executeGlossarySearch?.((target as HTMLInputElement).value);
           }
         }}
-        dangerouslySetInnerHTML={{ __html: formatArticleContent(content || "") }}
+        dangerouslySetInnerHTML={{ __html: formatArticleContent(cleanContent || "") }}
       />
 
       {/* 🔴 লাল কোটেশন বক্স: ৪:৮২ কুরআনিক শ্বাশত সত্য ও পাঠকদের প্রতি নিবেদন */}
-      <ArticleDisclaimerBox lang={lang} />
+      {articleDisclaimer.enabled && (
+        <ArticleDisclaimerBox
+          lang={lang}
+          customBn={articleDisclaimer.bn}
+          customEn={articleDisclaimer.en}
+        />
+      )}
 
       {/* ট্যাগসমূহ */}
       {tagsList.length > 0 && (
