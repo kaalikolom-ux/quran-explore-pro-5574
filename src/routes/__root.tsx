@@ -23,7 +23,6 @@ import { registerOfflineWorker } from "../lib/pwa";
 import { runOneTimeStoragePurge } from "../lib/offline";
 import { DEFAULT_FB_APP_ID } from "../lib/site";
 import { VisitorTrackerMount } from "../lib/visitorTracker";
-import { initInstantPageEngine } from "../lib/rocketSpeed";
 
 function NotFoundComponent() {
   return (
@@ -298,8 +297,6 @@ function OfflineBoot() {
   useDualSupportSync();
   useEffect(() => {
     void registerOfflineWorker();
-    const cleanupInstant = initInstantPageEngine();
-    return () => cleanupInstant();
   }, []);
   return null;
 }

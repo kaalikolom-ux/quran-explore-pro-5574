@@ -84,7 +84,6 @@ import {
 import { useSession } from "@/lib/auth";
 import { saveSurahOffline, clearAllOfflineStorage } from "@/lib/offline";
 import { TurnstileAdmin } from "@/components/TurnstileAdmin";
-import { RocketSpeedEngine } from "@/components/RocketSpeedEngine";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -1022,7 +1021,7 @@ export function WordPressSettingsAdmin({
               <option value="header-footer">📑 হেডার ও ফুটার (Header & Footer)</option>
               <option value="social-media">🌐 সোশ্যাল মিডিয়া ও শেয়ার (Social & Sharing)</option>
               <option value="audio">🎧 অডিও ও মিডিয়া (Audio Settings)</option>
-              <option value="offline">🚀 রকেট স্পিড ও ক্যাশিং (WP-Rocket & Edge Cache)</option>
+              <option value="offline">⚡ ক্লাউডফ্লেয়ার ও রেডিস ক্যাশ (Cloudflare & Redis)</option>
               <option value="discussion">💬 মন্তব্য ও যোগাযোগ (Discussion)</option>
               <option value="security">🛡️ টার্নস্টাইল সিকিউরিটি (Security)</option>
             </select>
@@ -2370,12 +2369,6 @@ export function WordPressSettingsAdmin({
                 </Button>
               </div>
             </div>
-
-            {/* 🚀 WP-ROCKET STYLE ROCKET SPEED ENGINE */}
-            <RocketSpeedEngine
-              onMasterPurge={handleCleanEverything}
-              isMasterPurging={cleaningEverything}
-            />
 
             {/* 5-Tier Cache Speed Hierarchy Banner */}
             <div className="p-4 rounded-xl border border-blue-500/20 bg-gradient-to-r from-blue-50/60 via-indigo-50/40 to-slate-50/50 dark:from-blue-950/20 dark:via-indigo-950/20 dark:to-[#1e1e1e] space-y-3">
