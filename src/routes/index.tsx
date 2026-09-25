@@ -407,7 +407,7 @@ function HomePage() {
             >
               <Link to="/lexicon">
                 <BookA className="size-4 shrink-0 text-[#60a5fa]" />
-                <span>{lang === "bn" ? "কুরআনিক অভিধান" : "Quranic Lexicon"}</span>
+                <span>{lang === "bn" ? "অভিধান" : "Lexicon"}</span>
               </Link>
             </Button>
 
@@ -419,7 +419,7 @@ function HomePage() {
             >
               <Link to="/articles">
                 <FileText className="size-4 shrink-0 text-[#60a5fa]" />
-                <span>{lang === "bn" ? "গবেষণা প্রবন্ধ" : "Research Articles"}</span>
+                <span>{lang === "bn" ? "আর্টিকেল" : "Articles"}</span>
               </Link>
             </Button>
 
@@ -438,7 +438,7 @@ function HomePage() {
                 ) : (
                   <>
                     <Settings className="size-4 shrink-0 text-[#60a5fa]" />
-                    <span>{lang === "bn" ? "সাইট সেটিংস" : "Settings"}</span>
+                    <span>{lang === "bn" ? "সেটিংস" : "Settings"}</span>
                   </>
                 )}
               </Link>

@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 export interface RocketSettings {
+  enabled: boolean;
   instantHoverPreload: boolean;
   delayJsExecution: boolean;
   delayJsTimeoutSeconds: number;
@@ -13,6 +14,7 @@ export interface RocketSettings {
 }
 
 export const DEFAULT_ROCKET_SETTINGS: RocketSettings = {
+  enabled: true,
   instantHoverPreload: true,
   delayJsExecution: false,
   delayJsTimeoutSeconds: 3,
@@ -98,7 +100,7 @@ export function initInstantPageEngine() {
   if (typeof window === "undefined") return () => {};
 
   const settings = getLocalRocketSettings();
-  if (!settings.instantHoverPreload) return () => {};
+  if (!settings.enabled || !settings.instantHoverPreload) return () => {};
 
   const prefetchedUrls = new Set<string>();
 
