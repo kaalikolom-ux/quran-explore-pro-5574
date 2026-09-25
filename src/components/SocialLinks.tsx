@@ -84,7 +84,8 @@ export function SocialLinks({ className = "" }: { className?: string }) {
             title={label}
             className={`flex size-8.5 sm:size-9 items-center justify-center rounded-xl border border-border/80 bg-background/60 text-muted-foreground shadow-2xs backdrop-blur-xs transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer ${brandHover}`}
           >
-            <Icon className="size-4 shrink-0" />
+            <Icon className="size-4 shrink-0" aria-hidden="true" />
+            <span className="sr-only">{label}</span>
           </a>
         );
       })}
