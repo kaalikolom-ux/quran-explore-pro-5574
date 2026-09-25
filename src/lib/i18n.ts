@@ -9,8 +9,8 @@ export const dict: Dict = {
     en: "The Qur’an in the Language of the Qur’an — Translation is our endeavor; the Qur’an is our standard.",
   },
   heroSub: {
-    bn: "পবিত্র কুরআনের প্রতিটি আয়াত পড়ুন আরবি, শব্দে শব্দে অর্থ, বাংলা ও ইংরেজি অনুবাদসহ। যেকোনো অংশ টগল করে দেখুন বা লুকান।",
-    en: "Read every verse with Arabic, word-by-word meaning, Bangla and English translations. Toggle any layer on or off.",
+    bn: "পবিত্র কুরআন বুঝে পড়ুন আরবি, শব্দে শব্দে অর্থ, সহজ বাংলা অনুবাদ ও আধুনিক গবেষণাসহ। কুরআন অন্বেষা (Quran Explorer) প্ল্যাটফর্মে যেকোনো অংশ টগল করে দেখুন বা লুকান।",
+    en: "Read and understand the Holy Quran with Arabic, word-by-word meaning, authentic translations, and modern research on Quran Explorer.",
   },
   readQuran: { bn: "কুরআন পড়ুন", en: "Read the Quran" },
   articles: { bn: "আর্টিকেল", en: "Articles" },

@@ -18,35 +18,36 @@ import { STATIC_ARTICLES_META, STATIC_CATEGORIES, isArticleInVisibleCategory } f
 import { useCategories } from "@/lib/menu";
 import { Pagination } from "@/components/ui/pagination";
 import { getCachedDynamicArticles, cacheDynamicArticles, getSyncCachedArticles } from "@/lib/dualSupportSync";
+import { SocialShareBar } from "@/components/SocialShareBar";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "কুরআন অন্বেষা — শব্দে শব্দে কুরআন বাংলা অনুবাদ ও আধুনিক গবেষণা | Quran Explorer" },
+      { title: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ ও গবেষণা" },
       {
         name: "description",
         content:
-          "পবিত্র কুরআনের শব্দে শব্দে বাংলা অর্থ, উচ্চারণ, প্রামাণ্য অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক তাফসির ও গবেষণা। ১১৪টি সুরা, শব্দকোষ ও গবেষণামূলক প্রবন্ধসহ কুরআন অন্বেষা (Quran Explorer)।",
+          "পবিত্র কুরআনের শব্দে শব্দে বাংলা অর্থ, সহজ অনুবাদ ও আধুনিক গবেষণা। ১১৪টি সুরার বিশদ বিশ্লেষণ — কুরআন অন্বেষা।",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://wooniche.com/" },
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
-      { property: "og:title", content: "কুরআন অন্বেষা — শব্দে শব্দে কুরআন বাংলা অনুবাদ ও গবেষণা | Quran Explorer" },
+      { property: "og:title", content: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ ও গবেষণা" },
       {
         property: "og:description",
-        content: "শব্দে শব্দে বাংলা অর্থ, উচ্চারণ, প্রামাণ্য অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণাসহ পবিত্র কুরআন অধ্যয়ন করুন।",
+        content: "পবিত্র কুরআনের শব্দে শব্দে বাংলা অর্থ, সহজ অনুবাদ ও আধুনিক গবেষণা — কুরআন অন্বেষা।",
       },
       { property: "og:image", content: "https://wooniche.com/og-image.jpg" },
       { property: "og:image:secure_url", content: "https://wooniche.com/og-image.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "পবিত্র কুরআন — বুঝে পড়ুন | কুরআন অন্বেষা" },
+      { property: "og:image:alt", content: "পবিত্র কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ ও অনুবাদ" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "কুরআন অন্বেষা — শব্দে শব্দে কুরআন বাংলা অনুবাদ ও গবেষণা | Quran Explorer" },
+      { name: "twitter:title", content: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ ও গবেষণা" },
       {
         name: "twitter:description",
-        content: "শব্দে শব্দে বাংলা অর্থ, উচ্চারণ, প্রামাণ্য অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণাসহ পবিত্র কুরআন অধ্যয়ন করুন।",
+        content: "পবিত্র কুরআনের শব্দে শব্দে বাংলা অর্থ, সহজ অনুবাদ ও আধুনিক গবেষণা — কুরআন অন্বেষা।",
       },
       { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
     ],
@@ -288,8 +289,7 @@ function HomePage() {
         <div className="absolute inset-0 z-0">
           <img
             src="/images/hero-bg.webp"
-            alt=""
-            aria-hidden="true"
+            alt="পবিত্র কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ ও গবেষণা"
             width="1920"
             height="1080"
             className="w-full h-full object-cover object-center -scale-x-100 select-none pointer-events-none"
@@ -435,6 +435,11 @@ function HomePage() {
           <div className="mt-3 max-w-xl w-full mx-auto sm:mx-0">
             <SparkleCtaNotice variant="hero" />
           </div>
+
+          {/* সোশ্যাল মিডিয়া শেয়ারিং অপশনস */}
+          <div className="mt-4 max-w-xl w-full mx-auto sm:mx-0">
+            <SocialShareBar lang={lang} className="justify-center sm:justify-start" />
+          </div>
         </div>
 
         {/* নিচের সেকশনের সাথে গ্র্যাডিয়েন্ট জয়েন্ট */}
@@ -551,6 +556,7 @@ function HomePage() {
                     to="/surah/$id"
                     params={{ id: String(c.id) }}
                     search={targetAyah ? { ayah: targetAyah } : undefined}
+                    rel={targetAyah ? "nofollow" : undefined}
                     className="card-soft progressive-surah-card group flex items-center justify-between gap-2.5 sm:gap-4 p-3 sm:p-4 transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] cursor-pointer w-full min-w-0 max-w-full overflow-hidden"
                   >
                     <span className="flex size-9 sm:size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-xs sm:text-sm font-semibold text-accent-foreground">
@@ -670,22 +676,22 @@ function HomePage() {
                       : getCleanExcerpt(a.excerpt_bn, rawBody);
 
                   return (
-                    <Link
+                    <div
                       key={a.id}
-                      to="/articles/$slug"
-                      params={{ slug: a.slug }}
-                      className="card-soft flex flex-col overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] group"
+                      className="card-soft relative flex flex-col overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] group"
                     >
                       {a.cover_image_url ? (
-                        <img
-                          src={a.cover_image_url}
-                          alt={title}
-                          loading="lazy"
-                          decoding="async"
-                          width="380"
-                          height="160"
-                          className="h-40 w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
+                        <div className="h-40 w-full overflow-hidden bg-muted/40">
+                          <img
+                            src={a.cover_image_url}
+                            alt={title}
+                            loading="lazy"
+                            decoding="async"
+                            width="380"
+                            height="160"
+                            className="h-40 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          />
+                        </div>
                       ) : (
                         <div className="h-40 w-full bg-muted/40 flex items-center justify-center text-sm font-serif text-muted-foreground/60 select-none">
                           بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
@@ -694,18 +700,24 @@ function HomePage() {
                       <div className="p-5 flex flex-col flex-1 justify-between">
                         <div>
                           <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2">
-                            {title}
+                            <Link
+                              to="/articles/$slug"
+                              params={{ slug: a.slug }}
+                              className="hover:underline focus:outline-none after:absolute after:inset-0"
+                            >
+                              {title}
+                            </Link>
                           </h3>
                           <p className="mt-2 line-clamp-3 text-xs text-muted-foreground leading-relaxed">
                             {excerpt}
                           </p>
                         </div>
-                        <div className="mt-4 pt-3 border-t border-border/40 flex items-center justify-between text-xs font-medium text-primary">
+                        <div className="mt-4 pt-3 border-t border-border/40 flex items-center justify-between text-xs font-medium text-primary pointer-events-none">
                           <span>{lang === "bn" ? "বিস্তারিত পড়ুন" : "Read More"}</span>
                           <ArrowRight className="size-3.5 group-hover:translate-x-1 transition-transform" />
                         </div>
                       </div>
-                    </Link>
+                    </div>
                   );
                 })}
               </div>
