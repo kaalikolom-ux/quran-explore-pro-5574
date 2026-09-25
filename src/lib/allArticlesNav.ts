@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "5dd42897-9052-4d82-bc23-66fd58b1f2f9",
+    "slug": "surah-ar-rum-30-39-amwal-not-just-money",
+    "title_bn": "সূরা আর-রূম ৩০:৩৯ — ‘মানুষের সম্পদ’ কি শুধু অর্থ-সম্পদ?",
+    "title_en": "Surah Ar-Rum 30:39 — Is 'People\\'s Wealth' (Amwal) Merely Monetary Assets?"
+  },
+{
     "id": "bf6dc420-df45-4f04-96aa-c5e390e3ef69",
     "slug": "house-face-hand-of-allah-quranic-language-literal-vs-semantic",
     "title_bn": "কুরআনের ভাষায় ‘আল্লাহর ঘর’, ‘আল্লাহর চেহারা’, ‘আল্লাহর হাত’: আক্ষরিক অনুবাদ কি সবসময় কুরআনিক অর্থ বহন করে?",

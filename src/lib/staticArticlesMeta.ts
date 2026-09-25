@@ -189,6 +189,58 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "5dd42897-9052-4d82-bc23-66fd58b1f2f9",
+    "slug": "surah-ar-rum-30-39-amwal-not-just-money",
+    "title_bn": "সূরা আর-রূম ৩০:৩৯ — ‘মানুষের সম্পদ’ কি শুধু অর্থ-সম্পদ?",
+    "title_en": "Surah Ar-Rum 30:39 — Is 'People\\'s Wealth' (Amwal) Merely Monetary Assets?",
+    "excerpt_bn": "সূরা আর-রূম ৩০:৩৯ আয়াতে রিবন (رِبًا), ইয়ারবূ (يَرْبُو), আমওয়াল (أَمْوَال) ও যাকাত (زَكَوٰة) শব্দসমূহের গভীর শব্দতাত্ত্বিক বিশ্লেষণ। মানুষের সম্পদ বলতে কি কেবল নগদ অর্থ, নাকি অধিকার ও মূল্যমানের বৃহত্তর পরিসর? ৪:৮২ মূলনীতির আলোকে একটি প্রামাণ্য ভাষাগত ও পদ্ধতিগত গবেষণা।",
+    "excerpt_en": "A comprehensive root-level linguistic and conceptual research on Surah Ar-Rum 30:39 by Alam M, examining whether 'Amwal an-Nas' denotes exclusively cash wealth or a broader scope of human value and rights under the 4:82 Quranic consistency framework.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-26T00:15:00.000Z",
+    "created_at": "2026-09-26T00:15:00.000Z",
+    "updated_at": "2026-09-26T00:15:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "category_ids": [
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+    ],
+    "tags": [
+      "গবেষণা",
+      "কুরআনিক",
+      "সূরা আর-রূম",
+      "৩০:৩৯",
+      "আমওয়াল",
+      "রিবা",
+      "যাকাত",
+      "শব্দতত্ত্ব",
+      "৪:৮২",
+      "অর্থনীতি",
+      "ভাষাতত্ত্ব",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  },
+{
     "id": "bf6dc420-df45-4f04-96aa-c5e390e3ef69",
     "slug": "house-face-hand-of-allah-quranic-language-literal-vs-semantic",
     "title_bn": "কুরআনের ভাষায় ‘আল্লাহর ঘর’, ‘আল্লাহর চেহারা’, ‘আল্লাহর হাত’: আক্ষরিক অনুবাদ কি সবসময় কুরআনিক অর্থ বহন করে?",
