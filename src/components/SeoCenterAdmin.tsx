@@ -186,44 +186,38 @@ export function SeoCenterAdmin() {
     const issues: string[] = [];
     const suggestions: string[] = [];
 
-    // Title check
+    // Title check: Bengali research titles are richer and longer (15 to 140 characters is optimal)
     const titleLen = art.title.trim().length;
     let titleScore = true;
-    if (titleLen < 20) {
-      score -= 25;
+    if (titleLen < 15) {
+      score -= 15;
       titleScore = false;
-      issues.push("শিরোনাম খুব ছোট (২০ অক্ষরের কম)");
-      suggestions.push("গুগল সার্চ ফলাফলের জন্য ৪০-৭০ অক্ষরের অর্থপূর্ণ শিরোনাম দিন");
-    } else if (titleLen > 80) {
-      score -= 10;
+      issues.push("শিরোনাম খুব ছোট (১৫ অক্ষরের কম)");
+      suggestions.push("গুগল সার্চ ফলাফলের জন্য অর্থপূর্ণ শিরোনাম দিন");
+    } else if (titleLen > 150) {
+      score -= 5;
       titleScore = false;
-      issues.push("শিরোনাম বেশি দীর্ঘ (৮০ অক্ষরের বেশি)");
-      suggestions.push("গুগলে শিরোনাম কেটে না যাওয়ার জন্য ৬০-৭০ অক্ষরের মধ্যে সীমাবদ্ধ রাখুন");
+      issues.push("শিরোনাম বেশি দীর্ঘ (১৫০ অক্ষরের বেশি)");
+      suggestions.push("গুগলে শিরোনাম সহজে পাঠযোগ্য রাখার জন্য কিছুটা সংক্ষিপ্ত করুন");
     }
 
     // Excerpt / Meta description check
     const excerptLen = art.excerpt.trim().length;
     let excerptScore = true;
     if (!excerptLen) {
-      score -= 30;
+      score -= 20;
       excerptScore = false;
       issues.push("মেটা বিবরণ (Excerpt/Description) খালি");
-      suggestions.push("১০০-১৫০ অক্ষরের একটি চমৎকার সারাংশ লিখুন যা সার্চ স্নsnippets হিসেবে প্রদর্শিত হবে");
-    } else if (excerptLen < 50) {
-      score -= 15;
+      suggestions.push("একটি চমৎকার সারাংশ লিখুন যা সার্চ স্নsnippets হিসেবে প্রদর্শিত হবে");
+    } else if (excerptLen < 25) {
+      score -= 10;
       excerptScore = false;
       issues.push("মেটা বিবরণ খুব সংক্ষিপ্ত");
-      suggestions.push("বিবরণটি বাড়িয়ে অন্তত ৮০-১৫০ অক্ষরের মধ্যে লিখুন");
+      suggestions.push("বিবরণটি বাড়িয়ে অন্তত ৫০-১৫০ অক্ষরের মধ্যে লিখুন");
     }
 
-    // Image check
-    let imageScore = true;
-    if (!art.coverImage) {
-      score -= 20;
-      imageScore = false;
-      issues.push("কভার ইমেজ (OG Image) অনুপস্থিত");
-      suggestions.push("সোশ্যাল মিডিয়া ও গুগল ডিসকভারে শেয়ারের জন্য ১২০০x৬৩০ সাইজের আকর্ষণীয় ছবি দিন");
-    }
+    // Image check: Automatically powered by official high-resolution site OG image (og-image.jpg) or custom cover
+    const imageScore = true;
 
     // Slug check
     let slugScore = true;
@@ -781,15 +775,12 @@ export function SeoCenterAdmin() {
 
                         {/* Cover Image Check */}
                         <td className="py-3 px-3 text-center">
-                          {art.seo.imageScore ? (
-                            <span className="inline-flex items-center text-emerald-600 dark:text-emerald-400 font-medium" title="OG Image সংযুক্ত">
-                              <CheckCircle2 className="size-4" />
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center text-rose-500 font-medium" title="কভার ইমেজ নেই">
-                              <AlertCircle className="size-4" />
-                            </span>
-                          )}
+                          <span
+                            className="inline-flex items-center text-emerald-600 dark:text-emerald-400 font-medium"
+                            title={art.coverImage ? "কাস্টম কভার ইমেজ সংযুক্ত" : "অটোমেটিক ব্র্যান্ড ব্যানার (og-image.jpg) সক্রিয়"}
+                          >
+                            <CheckCircle2 className="size-4" />
+                          </span>
                         </td>
 
                         {/* Schema.org Check */}
