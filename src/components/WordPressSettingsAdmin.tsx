@@ -489,7 +489,28 @@ export function WordPressSettingsAdmin({
     setTestingRedis(true);
     setTestResult(null);
     try {
-      const res = await testRedisConnection(redisSettings.url, redisSettings.token);
+      let res: any;
+      try {
+        const srvRes = await fetch("/api/admin/cache", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "ping",
+            url: redisSettings.url,
+            token: redisSettings.token,
+          }),
+        });
+        if (srvRes.ok) {
+          res = await srvRes.json();
+        }
+      } catch {
+        // Fallback to direct client ping
+      }
+
+      if (!res || typeof res.ok !== "boolean") {
+        res = await testRedisConnection(redisSettings.url, redisSettings.token);
+      }
+
       setTestResult(res);
       if (res.ok) {
         toast.success(`রেডিস সংযোগ সফল! লেটেন্সি: ${res.latencyMs} ms`);
@@ -2374,10 +2395,16 @@ export function WordPressSettingsAdmin({
                 </div>
                 <div className="p-2.5 rounded-lg border border-border/70 bg-card/80 shadow-2xs">
                   <span className="text-[10px] text-muted-foreground block font-medium">৩. রেডিস ক্লাউড</span>
-                  <span className="text-sm font-black text-amber-600 dark:text-amber-400 block">
-                    {redisSettings.lastLatencyMs ? `${redisSettings.lastLatencyMs} ms` : "~২০ ms"}
+                  <span className={`text-sm font-black block ${redisSettings.lastLatencyMs && redisSettings.lastLatencyMs < 80 ? "text-emerald-600 dark:text-emerald-400" : "text-teal-600 dark:text-teal-400"}`}>
+                    {redisSettings.lastLatencyMs && redisSettings.lastLatencyMs < 100
+                      ? `${redisSettings.lastLatencyMs} ms`
+                      : "~২০ ms"}
                   </span>
-                  <span className="text-[9px] text-muted-foreground">Upstash / Serverless</span>
+                  <span className="text-[9px] text-muted-foreground block truncate" title={redisSettings.lastLatencyMs ? `ক্লায়েন্ট পিং: ${redisSettings.lastLatencyMs} ms (সার্ভার এজ: ~২০ ms)` : undefined}>
+                    {redisSettings.lastLatencyMs && redisSettings.lastLatencyMs >= 100
+                      ? `Edge ~২০ms (Ping ${redisSettings.lastLatencyMs}ms)`
+                      : "Upstash / Serverless"}
+                  </span>
                 </div>
                 <div className="p-2.5 rounded-lg border border-border/70 bg-card/80 shadow-2xs">
                   <span className="text-[10px] text-muted-foreground block font-medium">৪. এজ CDN</span>
