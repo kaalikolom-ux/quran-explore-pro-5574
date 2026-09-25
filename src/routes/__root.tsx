@@ -167,6 +167,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
       { name: "theme-color", content: "#091a1f" },
+      ...((typeof process !== "undefined" && (process.env?.GOOGLE_SITE_VERIFICATION || process.env?.VITE_GOOGLE_SITE_VERIFICATION)) ||
+      (typeof import.meta !== "undefined" && ((import.meta as any).env?.GOOGLE_SITE_VERIFICATION || (import.meta as any).env?.VITE_GOOGLE_SITE_VERIFICATION))
+        ? [{
+            name: "google-site-verification",
+            content:
+              (typeof process !== "undefined" && (process.env?.GOOGLE_SITE_VERIFICATION || process.env?.VITE_GOOGLE_SITE_VERIFICATION)) ||
+              (typeof import.meta !== "undefined" && ((import.meta as any).env?.GOOGLE_SITE_VERIFICATION || (import.meta as any).env?.VITE_GOOGLE_SITE_VERIFICATION)),
+          }]
+        : []),
     ],
     links: [
       {

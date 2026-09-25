@@ -292,18 +292,77 @@ export const Route = createFileRoute("/articles/$slug")({
       : "কুরআন অন্বেষা — আর্টিকেল | Quran Explorer";
     const pageDesc = meta?.excerpt_bn || meta?.excerpt_en || "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
 
+    const articleUrl = `https://wooniche.com/articles/${params.slug}`;
+    const authorName = meta?.author?.name_bn || meta?.author?.name_en || "আলম এম.";
+    const articleImage = meta?.cover_image_url || "https://wooniche.com/og-image.jpg";
+    const publishDate = meta?.published_at || meta?.created_at || new Date().toISOString();
+    const modifiedDate = meta?.updated_at || meta?.published_at || meta?.created_at || new Date().toISOString();
+
+    const articleJsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": articleUrl,
+      },
+      "headline": postTitle || pageTitle,
+      "description": pageDesc,
+      "image": [articleImage],
+      "datePublished": publishDate,
+      "dateModified": modifiedDate,
+      "author": {
+        "@type": "Person",
+        "name": authorName,
+        "url": "https://wooniche.com/authors",
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "কুরআন অন্বেষা — Quran Explorer",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://wooniche.com/favicon.png",
+        },
+      },
+      "inLanguage": "bn",
+    };
+
+    const breadcrumbJsonLd = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "হোম",
+          "item": "https://wooniche.com",
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "আর্টিকেল",
+          "item": "https://wooniche.com/articles",
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": postTitle || "আর্টিকেল",
+          "item": articleUrl,
+        },
+      ],
+    };
+
     return {
       meta: [
         { title: pageTitle },
         { name: "description", content: pageDesc },
         { property: "og:type", content: "article" },
-        { property: "og:url", content: `https://wooniche.com/articles/${params.slug}` },
+        { property: "og:url", content: articleUrl },
         { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
         ...(DEFAULT_FB_APP_ID ? [{ property: "fb:app_id", content: DEFAULT_FB_APP_ID }] : []),
         { property: "og:title", content: pageTitle },
         { property: "og:description", content: pageDesc },
-        { property: "og:image", content: meta?.cover_image_url || "https://wooniche.com/og-image.jpg" },
-        { property: "og:image:secure_url", content: meta?.cover_image_url || "https://wooniche.com/og-image.jpg" },
+        { property: "og:image", content: articleImage },
+        { property: "og:image:secure_url", content: articleImage },
         { property: "og:image:type", content: "image/jpeg" },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
@@ -311,10 +370,20 @@ export const Route = createFileRoute("/articles/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: pageTitle },
         { name: "twitter:description", content: pageDesc },
-        { name: "twitter:image", content: meta?.cover_image_url || "https://wooniche.com/og-image.jpg" },
+        { name: "twitter:image", content: articleImage },
       ],
       links: [
-        { rel: "canonical", href: `https://wooniche.com/articles/${params.slug}` },
+        { rel: "canonical", href: articleUrl },
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(articleJsonLd),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(breadcrumbJsonLd),
+        },
       ],
     };
   },
@@ -1295,6 +1364,39 @@ function SingleArticlePage() {
 
   return (
     <article className={`mx-auto px-4 py-10 sm:py-14 transition-all duration-300 ${isWideArticle ? "max-w-7xl xl:max-w-[1450px]" : "max-w-3xl"}`}>
+      {/* Schema.org Article Structured Data for Search Engine Crawlers */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": `https://wooniche.com/articles/${slug}`,
+            },
+            "headline": title || article.title_bn,
+            "description": excerpt || article.excerpt_bn,
+            "image": [article.cover_image_url || "https://wooniche.com/og-image.jpg"],
+            "datePublished": article.published_at || article.created_at,
+            "dateModified": article.updated_at || article.published_at || article.created_at,
+            "author": {
+              "@type": "Person",
+              "name": author?.name_bn || author?.name_en || "আলম এম.",
+              "url": "https://wooniche.com/authors",
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "কুরআন অন্বেষা — Quran Explorer",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://wooniche.com/favicon.png",
+              },
+            },
+            "inLanguage": "bn",
+          }),
+        }}
+      />
       {isWideArticle && (
         <style>{`
           @media (min-width: 1024px) {

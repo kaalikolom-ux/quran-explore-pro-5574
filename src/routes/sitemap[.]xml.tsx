@@ -12,11 +12,14 @@ export const Route = createFileRoute("/sitemap.xml")({
         const urls: string[] = [
           `${BASE_URL}/`,
           `${BASE_URL}/about`,
-          `${BASE_URL}/readme`,
-          `${BASE_URL}/lexicon`,
           `${BASE_URL}/articles`,
+          `${BASE_URL}/lexicon`,
+          `${BASE_URL}/download`,
           `${BASE_URL}/authors`,
+          `${BASE_URL}/about`,
           `${BASE_URL}/contact`,
+          `${BASE_URL}/privacy`,
+          `${BASE_URL}/readme`,
         ];
 
         for (let i = 1; i <= 114; i += 1) urls.push(`${BASE_URL}/surah/${i}`);

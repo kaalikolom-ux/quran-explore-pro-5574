@@ -1,0 +1,147 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const BASE_URL = "https://wooniche.com";
+const SUPABASE_KEY = "sb_publishable_AGmD3MCDM_5-9yqQuqnDLw_WDAIfNGp";
+const SUPABASE_REST_URL =
+  "https://djoshusyzfsndnmwpoxd.supabase.co/rest/v1/articles?select=slug,published_at,updated_at,created_at&published=eq.true&deleted_at=is.null&order=published_at.desc";
+
+async function main() {
+  console.log("🗺️ Generating production sitemap for wooniche.com...");
+
+  // 1. Static Core Pages
+  const corePages = [
+    { url: `${BASE_URL}/`, priority: "1.0", changefreq: "daily" },
+    { url: `${BASE_URL}/articles`, priority: "0.9", changefreq: "daily" },
+    { url: `${BASE_URL}/lexicon`, priority: "0.9", changefreq: "weekly" },
+    { url: `${BASE_URL}/download`, priority: "0.8", changefreq: "weekly" },
+    { url: `${BASE_URL}/authors`, priority: "0.8", changefreq: "weekly" },
+    { url: `${BASE_URL}/about`, priority: "0.7", changefreq: "monthly" },
+    { url: `${BASE_URL}/contact`, priority: "0.5", changefreq: "monthly" },
+    { url: `${BASE_URL}/privacy`, priority: "0.3", changefreq: "monthly" },
+    { url: `${BASE_URL}/readme`, priority: "0.5", changefreq: "monthly" },
+  ];
+
+  // 2. All 114 Surahs
+  const surahPages = [];
+  for (let s = 1; s <= 114; s++) {
+    surahPages.push({
+      url: `${BASE_URL}/surah/${s}`,
+      priority: "0.9",
+      changefreq: "monthly",
+    });
+  }
+
+  // 3. Articles (Static + Supabase Database)
+  const articlesMap = new Map();
+
+  // Load from staticArticlesMeta.ts
+  try {
+    const metaMod = await import("../src/lib/staticArticlesMeta.ts");
+    const staticList = metaMod.STATIC_ARTICLES_META || [];
+    for (const a of staticList) {
+      if (a.published && a.slug) {
+        articlesMap.set(a.slug, {
+          url: `${BASE_URL}/articles/${a.slug}`,
+          priority: "0.8",
+          changefreq: "weekly",
+          lastmod: (a.updated_at || a.published_at || a.created_at || "").slice(0, 10),
+        });
+      }
+    }
+  } catch (err) {
+    console.warn("⚠️ Warning reading staticArticlesMeta:", err.message);
+  }
+
+  // Fetch from Supabase
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6000);
+    const res = await fetch(SUPABASE_REST_URL, {
+      signal: controller.signal,
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+      },
+    });
+    clearTimeout(timeout);
+
+    if (res.ok) {
+      const dbArticles = await res.json();
+      if (Array.isArray(dbArticles)) {
+        for (const a of dbArticles) {
+          if (a.slug) {
+            articlesMap.set(a.slug, {
+              url: `${BASE_URL}/articles/${a.slug}`,
+              priority: "0.8",
+              changefreq: "weekly",
+              lastmod: (a.updated_at || a.published_at || a.created_at || "").slice(0, 10),
+            });
+          }
+        }
+      }
+    }
+  } catch (err) {
+    console.warn("⚠️ Supabase sitemap fetch notice (continuing with static articles):", err.message);
+  }
+
+  const allArticles = Array.from(articlesMap.values());
+  const allUrls = [...corePages, ...surahPages, ...allArticles];
+
+  // 4. Build XML output
+  const today = new Date().toISOString().slice(0, 10);
+  const xmlLines = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+    '        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"',
+    '        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">',
+    "  <!-- মূল পেজসমূহ -->",
+  ];
+
+  for (const page of corePages) {
+    xmlLines.push("  <url>");
+    xmlLines.push(`    <loc>${page.url}</loc>`);
+    xmlLines.push(`    <lastmod>${today}</lastmod>`);
+    xmlLines.push(`    <changefreq>${page.changefreq}</changefreq>`);
+    xmlLines.push(`    <priority>${page.priority}</priority>`);
+    xmlLines.push("  </url>");
+  }
+
+  xmlLines.push("  <!-- ১১৪টি সূরার লিংকসমূহ -->");
+  for (const surah of surahPages) {
+    xmlLines.push("  <url>");
+    xmlLines.push(`    <loc>${surah.url}</loc>`);
+    xmlLines.push(`    <changefreq>${surah.changefreq}</changefreq>`);
+    xmlLines.push(`    <priority>${surah.priority}</priority>`);
+    xmlLines.push("  </url>");
+  }
+
+  xmlLines.push(`  <!-- সর্বমোট ${allArticles.length}টি প্রকাশিত আর্টিকেল -->`);
+  for (const art of allArticles) {
+    xmlLines.push("  <url>");
+    xmlLines.push(`    <loc>${art.url}</loc>`);
+    if (art.lastmod) {
+      xmlLines.push(`    <lastmod>${art.lastmod}</lastmod>`);
+    }
+    xmlLines.push(`    <changefreq>${art.changefreq}</changefreq>`);
+    xmlLines.push(`    <priority>${art.priority}</priority>`);
+    xmlLines.push("  </url>");
+  }
+
+  xmlLines.push("</urlset>");
+  const xmlContent = xmlLines.join("\n");
+
+  const sitemapPath = path.resolve("public/sitemap.xml");
+  fs.writeFileSync(sitemapPath, xmlContent, "utf-8");
+
+  console.log(`✅ Generated ${sitemapPath}`);
+  console.log(`   - Core Pages : ${corePages.length}`);
+  console.log(`   - Surahs     : ${surahPages.length}`);
+  console.log(`   - Articles   : ${allArticles.length}`);
+  console.log(`   - Total URLs : ${allUrls.length}`);
+}
+
+main().catch((e) => {
+  console.error("❌ Sitemap generation failed:", e);
+  process.exit(1);
+});

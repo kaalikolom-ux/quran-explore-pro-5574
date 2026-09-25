@@ -245,6 +245,35 @@ export const Route = createFileRoute("/surah/$id")({
       links: [
         { rel: "canonical", href: `https://wooniche.com/surah/${sId}` },
       ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "হোম",
+                item: "https://wooniche.com",
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "কুরআন",
+                item: "https://wooniche.com/#surahs",
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: `সুরা ${metaObj.name_bn}`,
+                item: `https://wooniche.com/surah/${sId}`,
+              },
+            ],
+          }),
+        },
+      ],
     };
   },
   component: SurahDetailPage,
