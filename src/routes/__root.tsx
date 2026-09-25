@@ -116,22 +116,6 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-// Google Rich Snippet / Schema.org Structured Data
-const jsonLdData = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "কুরআন অন্বেষা — Quran Explorer",
-  "alternateName": "Quran Anwesha",
-  "url": "https://wooniche.com",
-  "description": "পবিত্র কুরআনের শব্দে শব্দে অর্থ, প্রামাণ্য অনুবাদ ও আধুনিক শব্দ বিশ্লেষণ।",
-  "inLanguage": ["bn", "ar", "en"],
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://wooniche.com/surah/1?ayah={search_term_string}",
-    "query-input": "required name=search_term_string"
-  }
-};
-
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -179,6 +163,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "canonical", href: "https://wooniche.com/" },
+      { rel: "alternate", hrefLang: "bn", href: "https://wooniche.com/" },
+      { rel: "alternate", hrefLang: "en", href: "https://wooniche.com/" },
+      { rel: "alternate", hrefLang: "x-default", href: "https://wooniche.com/" },
       { rel: "sitemap", type: "application/xml", title: "Sitemap", href: "https://wooniche.com/sitemap.xml" },
       {
         rel: "preload",
@@ -245,6 +232,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "image": {
                 "@id": "https://wooniche.com/#logo",
               },
+              "sameAs": [
+                "https://facebook.com/quranexplore",
+                "https://x.com/quranexplore",
+                "https://youtube.com/@quranexplore",
+                "https://t.me/quranexplore",
+                "https://github.com/kaalikolom-ux/quran-explore-pro-5574",
+              ],
             },
           ],
         }),
@@ -262,10 +256,6 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="bn" className="dark">
       <head>
         <HeadContent />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){if(typeof window!=="undefined"&&window.location.hostname==="www.wooniche.com"){window.location.replace(window.location.href.replace("://www.","://"));return;}try{var p=JSON.parse(localStorage.getItem("quran_explorer_unified_prefs_v1")||"{}");var m=p.themeMode||(p.dark===false?"sepia":"dark");document.documentElement.classList.remove("dark","theme-sepia","theme-slate","theme-light");if(m==="dark"){document.documentElement.classList.add("dark");}else if(m==="sepia"){document.documentElement.classList.add("theme-sepia");}else if(m==="slate"){document.documentElement.classList.add("theme-slate");}else if(m==="light"){document.documentElement.classList.add("theme-light");}else{document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.add("dark");}})();`,

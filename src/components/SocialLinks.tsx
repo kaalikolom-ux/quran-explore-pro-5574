@@ -50,13 +50,19 @@ export function socialIconFor(platform: string): LucideIcon {
 
 export const SOCIAL_PLATFORMS = Object.keys(ICONS);
 
+export const BRAND_DEFAULT_SOCIAL = [
+  { id: "def-fb", platform: "facebook", label: "Facebook", url: "https://facebook.com/quranexplore" },
+  { id: "def-x", platform: "twitter", label: "X (Twitter)", url: "https://x.com/quranexplore" },
+  { id: "def-yt", platform: "youtube", label: "YouTube", url: "https://youtube.com/@quranexplore" },
+  { id: "def-tg", platform: "telegram", label: "Telegram", url: "https://t.me/quranexplore" },
+  { id: "def-gh", platform: "github", label: "GitHub", url: "https://github.com/kaalikolom-ux/quran-explore-pro-5574" },
+];
+
 export function SocialLinks({ className = "" }: { className?: string }) {
   const links = useSocialLinks();
-  const { isAdmin } = useIsAdmin();
 
-  const visibleLinks = (links.data || []).filter(
-    (l) => l.platform.toLowerCase().trim() !== "github" || isAdmin
-  );
+  const dynamicLinks = (links.data || []).filter((l) => l.url && l.url.trim() !== "");
+  const visibleLinks = dynamicLinks.length > 0 ? dynamicLinks : BRAND_DEFAULT_SOCIAL;
 
   if (!visibleLinks.length) return null;
 
@@ -73,7 +79,7 @@ export function SocialLinks({ className = "" }: { className?: string }) {
             key={l.id}
             href={l.url}
             target="_blank"
-            rel="noopener noreferrer nofollow"
+            rel="me noopener noreferrer"
             aria-label={label}
             title={label}
             className={`flex size-8.5 sm:size-9 items-center justify-center rounded-xl border border-border/80 bg-background/60 text-muted-foreground shadow-2xs backdrop-blur-xs transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer ${brandHover}`}
