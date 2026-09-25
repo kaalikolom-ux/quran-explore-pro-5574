@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "bf6dc420-df45-4f04-96aa-c5e390e3ef69",
+    "slug": "house-face-hand-of-allah-quranic-language-literal-vs-semantic",
+    "title_bn": "কুরআনের ভাষায় ‘আল্লাহর ঘর’, ‘আল্লাহর চেহারা’, ‘আল্লাহর হাত’: আক্ষরিক অনুবাদ কি সবসময় কুরআনিক অর্থ বহন করে?",
+    "title_en": "Allah's House, Face, and Hand in Quranic Language: Does Literal Translation Always Convey Authentic Meaning?"
+  },
+  {
     "id": "c8d9e0f1-a2b3-44c5-9d6e-7f8a9b0c1d2e",
     "slug": "children-of-adam-primordial-covenant-alastu-bi-rabbikum",
     "title_bn": "বনী আদম ও আদি অঙ্গীকার: কুরআনের আলোকে ‘আলাস্তু বিরাব্বিকুম’",

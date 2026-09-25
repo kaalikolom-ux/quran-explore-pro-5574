@@ -189,6 +189,81 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "bf6dc420-df45-4f04-96aa-c5e390e3ef69",
+    "slug": "house-face-hand-of-allah-quranic-language-literal-vs-semantic",
+    "title_bn": "কুরআনের ভাষায় ‘আল্লাহর ঘর’, ‘আল্লাহর চেহারা’, ‘আল্লাহর হাত’: আক্ষরিক অনুবাদ কি সবসময় কুরআনিক অর্থ বহন করে?",
+    "title_en": "Allah's House, Face, and Hand in Quranic Language: Does Literal Translation Always Convey Authentic Meaning?",
+    "excerpt_bn": "কুরআনের বাংলা অনুবাদে ‘আল্লাহর ঘর’, ‘আল্লাহর চেহারা’, ‘আল্লাহর হাত’, ‘আল্লাহর চোখ’ কিংবা ‘আরশে সমাসীন’ পাঠ করে আল্লাহকে দেহধারী বা মানবীয় গুণসম্পন্ন সত্ত্বা মনে করার বিভ্রান্তি তৈরি হয় কেন? ৪:৮২ ফিল্টার, ৪২:১১-এর সেমান্টিক বাউন্ডারি ও ৩:৭-এর মুহকামাত-মুতাশাবিহাত কাঠামোর আলোকে একটি প্রামাণ্য শব্দতাত্ত্বিক ও গভীর পদ্ধতিগত গবেষণা।",
+    "excerpt_en": "A comprehensive linguistic and methodological Quranic research by Alam M on divine anthropomorphic expressions: Bayt, Wajh, Yad, Ayn, Istawa, and Nasiya under the 4:82 consistency framework, 42:11 boundary, and 3:7 principles.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-25T03:43:23.284Z",
+    "created_at": "2026-09-25T03:43:23.284Z",
+    "updated_at": "2026-09-25T03:43:23.284Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+    ],
+    "tags": [
+      "কুরআনিক",
+      "গবেষণা",
+      "শব্দতত্ত্ব",
+      "আক্ষরিক অনুবাদ",
+      "আল্লাহর হাত",
+      "আল্লাহর চেহারা",
+      "আল্লাহর ঘর",
+      "মুহকামাত",
+      "মুতাশাবিহাত",
+      "তাদাব্বুর",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    "categories": [
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+        "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+        "sort_order": 2,
+        "is_restricted": false,
+        "show_in_menu": true
+      },
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research",
+        "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+        "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+        "sort_order": 4,
+        "is_restricted": false,
+        "show_in_menu": true
+      }
+    ]
+  },
+  {
       "id": "c8d9e0f1-a2b3-44c5-9d6e-7f8a9b0c1d2e",
       "slug": "children-of-adam-primordial-covenant-alastu-bi-rabbikum",
       "title_bn": "বনী আদম ও আদি অঙ্গীকার: কুরআনের আলোকে ‘আলাস্তু বিরাব্বিকুম’",
