@@ -135,7 +135,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "কুরআন অন্বেষা — শব্দে শব্দে অর্থসহ কুরআন | Quran Explorer" },
       {
         property: "og:description",
-        content: "পবিত্র কুরআনের শব্দে শব্দে বাংলা অর্থ, প্রামাণ্য অনুবাদ ও আধুনিক শব্দ বিশ্লেষণ একই পাতায়।",
+        content:
+          "পবিত্র কুরআনের প্রতিটি শব্দের অর্থ, সহজ বাংলা অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও গবেষণামূলক প্রবন্ধ পড়ুন — কুরআন অন্বেষা প্ল্যাটফর্ম।",
       },
       { property: "og:image", content: "https://wooniche.com/og-image.jpg" },
       { property: "og:image:secure_url", content: "https://wooniche.com/og-image.jpg" },
@@ -147,7 +148,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:title", content: "কুরআন অন্বেষা — শব্দে শব্দে অর্থসহ কুরআন | Quran Explorer" },
       {
         name: "twitter:description",
-        content: "পবিত্র কুরআনের শব্দে শব্দে বাংলা অর্থ, প্রামাণ্য অনুবাদ ও আধুনিক শব্দ বিশ্লেষণ একই পাতায়।",
+        content:
+          "পবিত্র কুরআনের প্রতিটি শব্দের অর্থ, সহজ বাংলা অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও গবেষণামূলক প্রবন্ধ পড়ুন — কুরআন অন্বেষা প্ল্যাটফর্ম।",
       },
       { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
       { name: "theme-color", content: "#091a1f" },
