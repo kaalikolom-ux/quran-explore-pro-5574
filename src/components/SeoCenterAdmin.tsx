@@ -77,6 +77,7 @@ export function SeoCenterAdmin() {
   const [selectedArticleForPreview, setSelectedArticleForPreview] = useState<ArticleSeoItem | null>(null);
   const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">("desktop");
   const [richTestUrl, setRichTestUrl] = useState("https://wooniche.com");
+  const [isPingingIndexNow, setIsPingingIndexNow] = useState(false);
 
   // Copy helper
   const handleCopy = (text: string, label: string) => {
@@ -85,6 +86,40 @@ export function SeoCenterAdmin() {
       setCopiedUrl(text);
       toast.success(`${label} কপি করা হয়েছে`);
       setTimeout(() => setCopiedUrl(null), 2500);
+    }
+  };
+
+  // IndexNow instant ping
+  const handleIndexNowPing = async () => {
+    setIsPingingIndexNow(true);
+    try {
+      const res = await fetch("https://api.indexnow.org/indexnow", {
+        method: "POST",
+        headers: { "Content-Type": "application/json; charset=utf-8" },
+        body: JSON.stringify({
+          host: "wooniche.com",
+          key: "c7e48b3f2a1d6e9a0c2e5b7f1d4a8e3c",
+          keyLocation: "https://wooniche.com/c7e48b3f2a1d6e9a0c2e5b7f1d4a8e3c.txt",
+          urlList: [
+            "https://wooniche.com/",
+            "https://wooniche.com/articles",
+            "https://wooniche.com/lexicon",
+            "https://wooniche.com/download",
+            "https://wooniche.com/about",
+            "https://wooniche.com/sitemap.xml",
+          ],
+        }),
+      });
+
+      if (res.status === 200 || res.status === 202) {
+        toast.success("IndexNow সিগন্যাল সফল! বিং, ইয়াহু ও কোপাইলটে তাৎক্ষণিক ইনডেক্সিং শুরু হয়েছে।");
+      } else {
+        toast.info(`IndexNow সিগন্যাল পাঠানো হয়েছে (স্ট্যাটাস: ${res.status})`);
+      }
+    } catch (err: any) {
+      toast.error("IndexNow পিং পাঠাতে সমস্যা হয়েছে: " + err.message);
+    } finally {
+      setIsPingingIndexNow(false);
     }
   };
 
@@ -582,7 +617,7 @@ export function SeoCenterAdmin() {
               <span>সার্চ ইঞ্জিন ডিরেক্ট লিংক ও কিউরেটেড টুলস</span>
             </h3>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
               {/* Google Search Console */}
               <a
                 href="https://search.google.com/search-console?resource_id=sc-domain:wooniche.com"
@@ -621,6 +656,29 @@ export function SeoCenterAdmin() {
                 <span className="text-[10px] text-[#2271b1] font-medium mt-3 inline-block">সরাসরি যান &rarr;</span>
               </a>
 
+              {/* IndexNow Instant Ping */}
+              <div className="p-3.5 rounded-lg border border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/30 dark:bg-emerald-950/20 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-emerald-900 dark:text-emerald-300">IndexNow পিং</span>
+                    <Sparkles className="size-4 text-emerald-600 dark:text-emerald-400" />
+                  </div>
+                  <p className="text-[11px] text-[#646970] dark:text-[#8c8f94] mt-1">
+                    বিং, ইয়াহু ও কোপাইলটে তাৎক্ষণিক ক্রল নোটিফিকেশন
+                  </p>
+                </div>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={handleIndexNowPing}
+                  disabled={isPingingIndexNow}
+                  className="mt-3 h-7 text-xs border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 w-full cursor-pointer font-medium"
+                >
+                  <RefreshCw className={`size-3 mr-1 ${isPingingIndexNow ? "animate-spin" : ""}`} />
+                  {isPingingIndexNow ? "পিং পাঠানো হচ্ছে..." : "এখনই পিং করুন"}
+                </Button>
+              </div>
+
               {/* Google Live Index Check */}
               <a
                 href="https://www.google.com/search?q=site:wooniche.com"
@@ -649,7 +707,7 @@ export function SeoCenterAdmin() {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#1d2327] dark:text-white group-hover:text-[#2271b1]">PageSpeed & Core Web Vitals</span>
+                    <span className="text-xs font-bold text-[#1d2327] dark:text-white group-hover:text-[#2271b1]">PageSpeed & Vitals</span>
                     <Zap className="size-4 text-slate-400 group-hover:text-[#2271b1]" />
                   </div>
                   <p className="text-[11px] text-[#646970] dark:text-[#8c8f94] mt-1">

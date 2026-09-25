@@ -22,19 +22,19 @@ import { getCachedDynamicArticles, cacheDynamicArticles, getSyncCachedArticles }
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Quran Explorer — Word by Word Quran in Bangla & English | কুরআন অন্বেষা" },
+      { title: "কুরআন অন্বেষা — শব্দে শব্দে কুরআন বাংলা অনুবাদ ও আধুনিক গবেষণা | Quran Explorer" },
       {
         name: "description",
         content:
-          "পবিত্র কুরআনের শব্দে শব্দে বাংলা অর্থ, ইংরেজি অনুবাদ এবং আধুনিক বিজ্ঞানভিত্তিক ব্যাখ্যাসহ সম্পূর্ণ কুরআন অধ্যয়ন করুন — কুরআন অন্বেষা (Quran Explorer)।",
+          "পবিত্র কুরআনের শব্দে শব্দে বাংলা অর্থ, উচ্চারণ, প্রামাণ্য অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক তাফসির ও গবেষণা। ১১৪টি সুরা, শব্দকোষ ও গবেষণামূলক প্রবন্ধসহ কুরআন অন্বেষা (Quran Explorer)।",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://wooniche.com/" },
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
-      { property: "og:title", content: "কুরআন অন্বেষা — শব্দে শব্দে অর্থসহ কুরআন | Quran Explorer" },
+      { property: "og:title", content: "কুরআন অন্বেষা — শব্দে শব্দে কুরআন বাংলা অনুবাদ ও গবেষণা | Quran Explorer" },
       {
         property: "og:description",
-        content: "শব্দে শব্দে বাংলা অর্থ, ইংরেজি অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণাসহ পবিত্র কুরআন অধ্যয়ন করুন।",
+        content: "শব্দে শব্দে বাংলা অর্থ, উচ্চারণ, প্রামাণ্য অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণাসহ পবিত্র কুরআন অধ্যয়ন করুন।",
       },
       { property: "og:image", content: "https://wooniche.com/og-image.jpg" },
       { property: "og:image:secure_url", content: "https://wooniche.com/og-image.jpg" },
@@ -43,10 +43,10 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "পবিত্র কুরআন — বুঝে পড়ুন | কুরআন অন্বেষা" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "কুরআন অন্বেষা — শব্দে শব্দে অর্থসহ কুরআন | Quran Explorer" },
+      { name: "twitter:title", content: "কুরআন অন্বেষা — শব্দে শব্দে কুরআন বাংলা অনুবাদ ও গবেষণা | Quran Explorer" },
       {
         name: "twitter:description",
-        content: "শব্দে শব্দে বাংলা অর্থ, ইংরেজি অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণাসহ পবিত্র কুরআন অধ্যয়ন করুন।",
+        content: "শব্দে শব্দে বাংলা অর্থ, উচ্চারণ, প্রামাণ্য অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণাসহ পবিত্র কুরআন অধ্যয়ন করুন।",
       },
       { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
     ],

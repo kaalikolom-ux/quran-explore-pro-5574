@@ -219,8 +219,8 @@ export const Route = createFileRoute("/surah/$id")({
   head: ({ params }) => {
     const sId = Number(params.id) || 1;
     const metaObj = SURAH_META_MAP[sId] || { name_bn: `সুরা ${sId}`, name_ar: "", type: "কুরআন", total: 0 };
-    const pageTitle = `সুরা ${metaObj.name_bn} (${metaObj.name_ar}) — শব্দে শব্দে অর্থ ও অনুবাদ | কুরআন অন্বেষা`;
-    const pageDesc = `পবিত্র কুরআনের সুরা ${metaObj.name_bn} (${metaObj.type}, আয়াত ${metaObj.total}) এর প্রতিটি শব্দের বাংলা অর্থ, উচ্চারণ, প্রামাণ্য অনুবাদ ও গভীর ব্যাকরণগত ব্যাখ্যা পড়ুন।`;
+    const pageTitle = `সুরা ${metaObj.name_bn} (${metaObj.name_ar}) — শব্দে শব্দে বাংলা উচ্চারণ, অর্থ ও অনুবাদ | কুরআন অন্বেষা`;
+    const pageDesc = `পবিত্র কুরআনের সুরা ${metaObj.name_bn} (${metaObj.type}, মোট আয়াত ${metaObj.total}) এর প্রতিটি আয়াত ও শব্দের বাংলা অর্থ, উচ্চারণ, প্রামাণ্য অনুবাদ ও অডিও শুনুন — কুরআন অন্বেষা।`;
 
     return {
       meta: [

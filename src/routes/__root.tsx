@@ -208,6 +208,47 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "canonical", href: "https://wooniche.com/" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://wooniche.com/#website",
+              "url": "https://wooniche.com/",
+              "name": "কুরআন অন্বেষা — Quran Explorer",
+              "description": "পবিত্র কুরআনের শব্দে শব্দে বাংলা অর্থ, উচ্চারণ, প্রামাণ্য অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণা।",
+              "inLanguage": "bn",
+              "potentialAction": {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://wooniche.com/?search={search_term_string}",
+                },
+                "query-input": "required name=search_term_string",
+              },
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://wooniche.com/#organization",
+              "name": "কুরআন অন্বেষা — Quran Explorer",
+              "url": "https://wooniche.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "@id": "https://wooniche.com/#logo",
+                "url": "https://wooniche.com/favicon.png",
+                "caption": "কুরআন অন্বেষা লোগো",
+              },
+              "image": {
+                "@id": "https://wooniche.com/#logo",
+              },
+            },
+          ],
+        }),
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
