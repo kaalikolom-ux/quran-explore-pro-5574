@@ -657,17 +657,7 @@ function AdminPage() {
 
   // Widget visibility for WordPress Dashboard (persisted in localStorage)
   const [visibleWidgets, setVisibleWidgets] = useState(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("wp_dashboard_widgets");
-      if (saved) {
-        try {
-          return JSON.parse(saved);
-        } catch {
-          // fallback
-        }
-      }
-    }
-    return {
+    const defaultWidgets = {
       welcome: true,
       atAGlance: true,
       quickDraft: true,
@@ -675,6 +665,22 @@ function AdminPage() {
       siteHealth: true,
       visitorAnalytics: true,
     };
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("wp_dashboard_widgets");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          return {
+            ...defaultWidgets,
+            ...parsed,
+            visitorAnalytics: parsed.visitorAnalytics !== false,
+          };
+        } catch {
+          // fallback
+        }
+      }
+    }
+    return defaultWidgets;
   });
 
   const toggleWidget = (key: keyof typeof visibleWidgets) => {

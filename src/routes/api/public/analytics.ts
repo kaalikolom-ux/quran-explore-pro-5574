@@ -305,7 +305,7 @@ export const Route = createFileRoute("/api/public/analytics")({
               .from("visitor_sessions" as any)
               .select("*")
               .order("last_active_at", { ascending: false })
-              .limit(300);
+              .limit(1000);
 
             const { data, error } = await query;
             if (error) {
@@ -346,15 +346,16 @@ export const Route = createFileRoute("/api/public/analytics")({
           const onlineThreshold = 45 * 1000; // 45 seconds
           const idleThreshold = 5 * 60 * 1000; // 5 minutes
 
-          // Filter by timeframe
-          const todayStart = new Date();
-          todayStart.setHours(0, 0, 0, 0);
+          // Filter by timeframe: "today" uses a 24-hour window so daytime visitors don't vanish on UTC midnight
+          const rolling24Hours = now - 24 * 60 * 60 * 1000;
+          const sevenDays = now - 7 * 86400000;
+          const thirtyDays = now - 30 * 86400000;
 
           let filtered = sessions.filter((s) => {
             const lastActiveTime = new Date(s.last_active_at).getTime();
-            if (timeframe === "today") return lastActiveTime >= todayStart.getTime();
-            if (timeframe === "7d") return lastActiveTime >= now - 7 * 86400000;
-            if (timeframe === "30d") return lastActiveTime >= now - 30 * 86400000;
+            if (timeframe === "today") return lastActiveTime >= rolling24Hours;
+            if (timeframe === "7d") return lastActiveTime >= sevenDays;
+            if (timeframe === "30d") return lastActiveTime >= thirtyDays;
             return true;
           });
 

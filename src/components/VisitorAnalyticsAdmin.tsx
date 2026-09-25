@@ -250,7 +250,7 @@ export function VisitorAnalyticsAdmin() {
           <div className="flex items-center rounded border border-[#c3c4c7] dark:border-[#3c434a] bg-[#f6f7f7] dark:bg-[#2c3338] p-0.5 text-xs">
             {(
               [
-                { id: "today", label: "আজ" },
+                { id: "today", label: "আজ (২৪ ঘণ্টা)" },
                 { id: "7d", label: "৭ দিন" },
                 { id: "30d", label: "৩০ দিন" },
                 { id: "all", label: "সব" },
