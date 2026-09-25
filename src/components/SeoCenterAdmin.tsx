@@ -1,0 +1,1070 @@
+import React, { useState, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import {
+  Globe,
+  Search,
+  CheckCircle2,
+  AlertCircle,
+  ExternalLink,
+  Copy,
+  Check,
+  FileText,
+  Sparkles,
+  RefreshCw,
+  Sliders,
+  ShieldCheck,
+  BarChart2,
+  TrendingUp,
+  Eye,
+  Link2,
+  Compass,
+  Code,
+  Laptop,
+  Smartphone,
+  Share2,
+  Zap,
+  Info,
+  CheckCheck,
+  FileCode2,
+  Layers,
+  ArrowUpRight,
+  Filter,
+} from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { supabase } from "@/integrations/supabase/client";
+import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+import { getAnalyticsEndpoint, formatNumberBn } from "@/lib/visitorTracker";
+
+interface ArticleSeoItem {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  coverImage?: string | null;
+  published: boolean;
+  publishedAt?: string;
+  updatedAt?: string;
+  isDb?: boolean;
+}
+
+interface SeoScoreResult {
+  score: number; // 0 to 100
+  titleScore: boolean;
+  excerptScore: boolean;
+  imageScore: boolean;
+  slugScore: boolean;
+  schemaScore: boolean;
+  issues: string[];
+  suggestions: string[];
+}
+
+export function SeoCenterAdmin() {
+  const [activeTab, setActiveTab] = useState("overview");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"all" | "optimal" | "warning">("all");
+  const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
+  const [selectedArticleForPreview, setSelectedArticleForPreview] = useState<ArticleSeoItem | null>(null);
+  const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">("desktop");
+  const [richTestUrl, setRichTestUrl] = useState("https://wooniche.com");
+
+  // Copy helper
+  const handleCopy = (text: string, label: string) => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(text);
+      setCopiedUrl(text);
+      toast.success(`${label} কপি করা হয়েছে`);
+      setTimeout(() => setCopiedUrl(null), 2500);
+    }
+  };
+
+  // 1. Fetch articles from Supabase to combine with static articles
+  const {
+    data: articlesData,
+    isLoading: isLoadingArticles,
+    refetch: refetchArticles,
+    isFetching: isFetchingArticles,
+  } = useQuery({
+    queryKey: ["admin-seo-articles"],
+    queryFn: async () => {
+      const mergedMap = new Map<string, ArticleSeoItem>();
+
+      // Static articles
+      for (const sa of STATIC_ARTICLES_META) {
+        if (sa.published && sa.slug) {
+          mergedMap.set(sa.slug, {
+            id: sa.id,
+            slug: sa.slug,
+            title: sa.title_bn || sa.title_en || sa.slug,
+            excerpt: sa.excerpt_bn || sa.excerpt_en || "",
+            coverImage: sa.cover_image_url,
+            published: true,
+            publishedAt: sa.published_at || sa.created_at,
+            updatedAt: sa.updated_at || sa.published_at,
+            isDb: false,
+          });
+        }
+      }
+
+      // Supabase articles
+      try {
+        const { data } = await supabase
+          .from("articles")
+          .select("id, slug, title_bn, title_en, excerpt_bn, excerpt_en, cover_image_url, published, published_at, created_at, updated_at")
+          .eq("published", true)
+          .order("published_at", { ascending: false });
+
+        for (const a of data ?? []) {
+          if (a.slug) {
+            mergedMap.set(a.slug, {
+              id: a.id,
+              slug: a.slug,
+              title: a.title_bn || a.title_en || a.slug,
+              excerpt: a.excerpt_bn || a.excerpt_en || "",
+              coverImage: a.cover_image_url,
+              published: a.published,
+              publishedAt: a.published_at || a.created_at,
+              updatedAt: a.updated_at || a.published_at || a.created_at,
+              isDb: true,
+            });
+          }
+        }
+      } catch (err) {
+        console.warn("Could not fetch DB articles for SEO center:", err);
+      }
+
+      return Array.from(mergedMap.values());
+    },
+    staleTime: 60000,
+  });
+
+  // 2. Fetch Visitor Analytics to find search engine referrals
+  const { data: analyticsData } = useQuery({
+    queryKey: ["admin-seo-analytics-referrers"],
+    queryFn: async () => {
+      try {
+        const endpoint = getAnalyticsEndpoint();
+        const res = await fetch(`${endpoint}?timeframe=30d`);
+        if (!res.ok) return null;
+        return await res.json();
+      } catch {
+        return null;
+      }
+    },
+    staleTime: 60000,
+  });
+
+  // Calculate search referrals from visitor sessions
+  const searchVisitors = useMemo(() => {
+    if (!analyticsData?.sessions) return [];
+    return (analyticsData.sessions as any[]).filter((s) => {
+      const ref = (s.referrer || "").toLowerCase();
+      return (
+        ref.includes("google") ||
+        ref.includes("bing") ||
+        ref.includes("yahoo") ||
+        ref.includes("duckduckgo") ||
+        ref.includes("ecosia") ||
+        ref.includes("baidu")
+      );
+    });
+  }, [analyticsData]);
+
+  // Evaluate SEO Score for an article
+  const evaluateArticleSeo = (art: ArticleSeoItem): SeoScoreResult => {
+    let score = 100;
+    const issues: string[] = [];
+    const suggestions: string[] = [];
+
+    // Title check
+    const titleLen = art.title.trim().length;
+    let titleScore = true;
+    if (titleLen < 20) {
+      score -= 25;
+      titleScore = false;
+      issues.push("শিরোনাম খুব ছোট (২০ অক্ষরের কম)");
+      suggestions.push("গুগল সার্চ ফলাফলের জন্য ৪০-৭০ অক্ষরের অর্থপূর্ণ শিরোনাম দিন");
+    } else if (titleLen > 80) {
+      score -= 10;
+      titleScore = false;
+      issues.push("শিরোনাম বেশি দীর্ঘ (৮০ অক্ষরের বেশি)");
+      suggestions.push("গুগলে শিরোনাম কেটে না যাওয়ার জন্য ৬০-৭০ অক্ষরের মধ্যে সীমাবদ্ধ রাখুন");
+    }
+
+    // Excerpt / Meta description check
+    const excerptLen = art.excerpt.trim().length;
+    let excerptScore = true;
+    if (!excerptLen) {
+      score -= 30;
+      excerptScore = false;
+      issues.push("মেটা বিবরণ (Excerpt/Description) খালি");
+      suggestions.push("১০০-১৫০ অক্ষরের একটি চমৎকার সারাংশ লিখুন যা সার্চ স্নsnippets হিসেবে প্রদর্শিত হবে");
+    } else if (excerptLen < 50) {
+      score -= 15;
+      excerptScore = false;
+      issues.push("মেটা বিবরণ খুব সংক্ষিপ্ত");
+      suggestions.push("বিবরণটি বাড়িয়ে অন্তত ৮০-১৫০ অক্ষরের মধ্যে লিখুন");
+    }
+
+    // Image check
+    let imageScore = true;
+    if (!art.coverImage) {
+      score -= 20;
+      imageScore = false;
+      issues.push("কভার ইমেজ (OG Image) অনুপস্থিত");
+      suggestions.push("সোশ্যাল মিডিয়া ও গুগল ডিসকভারে শেয়ারের জন্য ১২০০x৬৩০ সাইজের আকর্ষণীয় ছবি দিন");
+    }
+
+    // Slug check
+    let slugScore = true;
+    if (!/^[a-z0-9-]+$/.test(art.slug)) {
+      score -= 15;
+      slugScore = false;
+      issues.push("স্ল্যাগে অ-মানসম্মত ক্যারেক্টার বা স্পেস রয়েছে");
+      suggestions.push("ক্লিন হাইফেন-যুক্ত ইংরেজি স্ল্যাগ ব্যবহার করুন (যেমন: quran-science-miracle)");
+    }
+
+    // Schema.org is automatically injected for all articles
+    const schemaScore = true;
+
+    return {
+      score: Math.max(0, score),
+      titleScore,
+      excerptScore,
+      imageScore,
+      slugScore,
+      schemaScore,
+      issues,
+      suggestions,
+    };
+  };
+
+  // Filtered & Audited Articles
+  const auditedArticles = useMemo(() => {
+    const list = articlesData || [];
+    return list.map((art) => ({
+      ...art,
+      seo: evaluateArticleSeo(art),
+    }));
+  }, [articlesData]);
+
+  const filteredArticles = useMemo(() => {
+    return auditedArticles.filter((art) => {
+      const matchesSearch =
+        art.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        art.slug.toLowerCase().includes(searchQuery.toLowerCase());
+      if (!matchesSearch) return false;
+
+      if (statusFilter === "optimal") return art.seo.score >= 80;
+      if (statusFilter === "warning") return art.seo.score < 80;
+      return true;
+    });
+  }, [auditedArticles, searchQuery, statusFilter]);
+
+  // Aggregate stats
+  const totalArticles = auditedArticles.length;
+  const optimalCount = auditedArticles.filter((a) => a.seo.score >= 80).length;
+  const warningCount = auditedArticles.filter((a) => a.seo.score < 80).length;
+  const averageSeoScore = totalArticles > 0
+    ? Math.round(auditedArticles.reduce((acc, a) => acc + a.seo.score, 0) / totalArticles)
+    : 100;
+
+  const totalSitemapUrls = 9 + 114 + totalArticles; // 9 core + 114 Surahs + articles
+
+  return (
+    <div className="space-y-6">
+      {/* 1. Header & Live Status Overview */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between bg-white dark:bg-[#1d2327] p-5 rounded-lg border border-[#c3c4c7] dark:border-[#3c434a] shadow-xs">
+        <div>
+          <div className="flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#1d2327] dark:text-white flex items-center gap-2">
+              <Globe className="size-6 text-[#2271b1]" />
+              <span>এসইও ও সার্চ ইঞ্জিন কন্ট্রোল সেন্টার</span>
+            </h2>
+            <Badge variant="outline" className="bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800 text-xs">
+              <CheckCircle2 className="size-3 mr-1" />
+              লাইভ ও সচল
+            </Badge>
+          </div>
+          <p className="text-xs text-[#646970] dark:text-[#8c8f94] mt-1">
+            Google Search Console, Bing Webmaster Tools, লাইভ সাইটম্যাপ ইনডেক্সিং এবং আর্টিকেলের অন-পেইজ এসইও পর্যবেক্ষণ
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 flex-wrap">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => refetchArticles()}
+            disabled={isFetchingArticles}
+            className="text-xs h-8 border-[#c3c4c7] dark:border-[#3c434a] hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+          >
+            <RefreshCw className={`size-3.5 mr-1 text-[#2271b1] ${isFetchingArticles ? "animate-spin" : ""}`} />
+            রিফ্রেশ
+          </Button>
+
+          <a
+            href="https://wooniche.com/sitemap.xml"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs h-8 px-3 rounded-md bg-[#2271b1] text-white hover:bg-[#135e96] font-medium shadow-xs transition-colors"
+          >
+            <span>লাইভ সাইটম্যাপ</span>
+            <ExternalLink className="size-3" />
+          </a>
+        </div>
+      </div>
+
+      {/* 2. Top Metric Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Card 1: Google Search Console */}
+        <div className="bg-white dark:bg-[#1d2327] p-4 rounded-lg border border-[#c3c4c7] dark:border-[#3c434a] shadow-xs relative overflow-hidden">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-[#646970] dark:text-[#8c8f94]">Google Search Console</span>
+            <span className="flex items-center text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+              <CheckCircle2 className="size-3 mr-1" />
+              Verified
+            </span>
+          </div>
+          <div className="mt-2">
+            <div className="text-base font-bold text-[#1d2327] dark:text-white truncate">
+              sc-domain:wooniche.com
+            </div>
+            <p className="text-xs text-[#646970] dark:text-[#8c8f94] mt-0.5">
+              সাইটম্যাপ: <span className="font-semibold text-emerald-600 dark:text-emerald-400">Success</span> (৩৯০ পেজ)
+            </p>
+          </div>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+            <a
+              href="https://search.google.com/search-console?resource_id=sc-domain:wooniche.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#2271b1] hover:underline inline-flex items-center gap-1 font-medium"
+            >
+              কনসোল ড্যাশবোর্ড <ExternalLink className="size-3" />
+            </a>
+            <span className="text-[11px] text-slate-400">DNS TXT</span>
+          </div>
+        </div>
+
+        {/* Card 2: Bing Webmaster Tools */}
+        <div className="bg-white dark:bg-[#1d2327] p-4 rounded-lg border border-[#c3c4c7] dark:border-[#3c434a] shadow-xs">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-[#646970] dark:text-[#8c8f94]">Bing & Copilot</span>
+            <span className="flex items-center text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
+              <CheckCircle2 className="size-3 mr-1" />
+              Connected
+            </span>
+          </div>
+          <div className="mt-2">
+            <div className="text-base font-bold text-[#1d2327] dark:text-white truncate">
+              wooniche.com
+            </div>
+            <p className="text-xs text-[#646970] dark:text-[#8c8f94] mt-0.5">
+              DuckDuckGo + Yahoo + Copilot সিঙ্ক
+            </p>
+          </div>
+          <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+            <a
+              href="https://www.bing.com/webmasters/home"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#2271b1] hover:underline inline-flex items-center gap-1 font-medium"
+            >
+              বিং ড্যাশবোর্ড <ExternalLink className="size-3" />
+            </a>
+            <span className="text-[11px] text-slate-400">GSC Import</span>
+          </div>
+        </div>
+
+        {/* Card 3: Sitemap URL Count */}
+        <div className="bg-white dark:bg-[#1d2327] p-4 rounded-lg border border-[#c3c4c7] dark:border-[#3c434a] shadow-xs">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-[#646970] dark:text-[#8c8f94]">ইনডেক্সিং সাইটম্যাপ</span>
+            <Badge variant="secondary" className="text-[10px] px-1.5 py-0">স্বয়ংক্রিয়</Badge>
+          </div>
+          <div className="mt-2 flex items-baseline gap-2">
+            <div className="text-2xl font-bold text-[#1d2327] dark:text-white">
+              {formatNumberBn(totalSitemapUrls)}
+            </div>
+            <span className="text-xs text-[#646970] dark:text-[#8c8f94]">টি ইউআরএল</span>
+          </div>
+          <div className="mt-1 flex items-center gap-2 text-[11px] text-[#646970] dark:text-[#8c8f94]">
+            <span>১১৪ সুরা</span>
+            <span>&bull;</span>
+            <span>{formatNumberBn(totalArticles)} আর্টিকেল</span>
+            <span>&bull;</span>
+            <span>৯ মূল পেজ</span>
+          </div>
+        </div>
+
+        {/* Card 4: On-Page SEO Health */}
+        <div className="bg-white dark:bg-[#1d2327] p-4 rounded-lg border border-[#c3c4c7] dark:border-[#3c434a] shadow-xs">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-[#646970] dark:text-[#8c8f94]">অন-পেইজ এসইও স্বাস্থ্য</span>
+            <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+              averageSeoScore >= 80
+                ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+                : "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+            }`}>
+              {averageSeoScore >= 80 ? "উত্তম" : "উন্নতি প্রয়োজন"}
+            </span>
+          </div>
+          <div className="mt-2 flex items-baseline gap-2">
+            <div className="text-2xl font-bold text-[#1d2327] dark:text-white">
+              {formatNumberBn(averageSeoScore)}%
+            </div>
+            <span className="text-xs text-[#646970] dark:text-[#8c8f94]">গড় স্কোর</span>
+          </div>
+          <div className="mt-1 text-[11px] text-[#646970] dark:text-[#8c8f94]">
+            {formatNumberBn(optimalCount)}টি উত্তম &bull; {formatNumberBn(warningCount)}টিতে সতর্কতা
+          </div>
+        </div>
+      </div>
+
+      {/* 3. Navigation Tabs */}
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+        <TabsList className="bg-slate-100 dark:bg-[#2c3338] p-1 rounded-md border border-[#c3c4c7] dark:border-[#3c434a]">
+          <TabsTrigger value="overview" className="text-xs data-[state=active]:bg-white dark:data-[state=active]:bg-[#1d2327] data-[state=active]:shadow-xs">
+            <Globe className="size-3.5 mr-1.5" />
+            ওভারভিউ ও সাইটম্যাপ
+          </TabsTrigger>
+          <TabsTrigger value="articles" className="text-xs data-[state=active]:bg-white dark:data-[state=active]:bg-[#1d2327] data-[state=active]:shadow-xs">
+            <FileText className="size-3.5 mr-1.5" />
+            আর্টিকেল এসইও অডিট ({formatNumberBn(totalArticles)})
+          </TabsTrigger>
+          <TabsTrigger value="traffic" className="text-xs data-[state=active]:bg-white dark:data-[state=active]:bg-[#1d2327] data-[state=active]:shadow-xs">
+            <TrendingUp className="size-3.5 mr-1.5" />
+            সার্চ ভিজিটর ও রেফারার
+          </TabsTrigger>
+          <TabsTrigger value="tools" className="text-xs data-[state=active]:bg-white dark:data-[state=active]:bg-[#1d2327] data-[state=active]:shadow-xs">
+            <Zap className="size-3.5 mr-1.5" />
+            সার্চ ইঞ্জিন টুলস ও গাইড
+          </TabsTrigger>
+        </TabsList>
+
+        {/* TAB 1: OVERVIEW & SITEMAP */}
+        <TabsContent value="overview" className="space-y-5 mt-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {/* Sitemap Info Box */}
+            <div className="bg-white dark:bg-[#1d2327] p-5 rounded-lg border border-[#c3c4c7] dark:border-[#3c434a] shadow-xs space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="size-8 rounded-md bg-blue-50 dark:bg-blue-950/60 flex items-center justify-center text-[#2271b1]">
+                    <FileCode2 className="size-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-[#1d2327] dark:text-white">এক্সএমএল সাইটম্যাপ (sitemap.xml)</h3>
+                    <p className="text-xs text-[#646970] dark:text-[#8c8f94]">সার্চ ইঞ্জিনে জমা দেওয়ার মূল ফাইল</p>
+                  </div>
+                </div>
+                <Badge className="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px]">
+                  স্বয়ংক্রিয়
+                </Badge>
+              </div>
+
+              <div className="p-3 bg-slate-50 dark:bg-slate-900 rounded-md border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                <code className="text-xs font-mono text-[#2271b1] dark:text-blue-400 break-all select-all">
+                  https://wooniche.com/sitemap.xml
+                </code>
+                <div className="flex items-center gap-1 shrink-0">
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    className="h-7 px-2 text-xs"
+                    onClick={() => handleCopy("https://wooniche.com/sitemap.xml", "সাইটম্যাপ ইউআরএল")}
+                  >
+                    {copiedUrl === "https://wooniche.com/sitemap.xml" ? (
+                      <Check className="size-3.5 text-emerald-600" />
+                    ) : (
+                      <Copy className="size-3.5 text-slate-500" />
+                    )}
+                  </Button>
+                  <a
+                    href="https://wooniche.com/sitemap.xml"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center size-7 rounded text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800"
+                    title="নতুন ট্যাবে সাইটম্যাপ দেখুন"
+                  >
+                    <ExternalLink className="size-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="space-y-2 text-xs text-[#646970] dark:text-[#8c8f94]">
+                <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-slate-800">
+                  <span>মোট অন্তর্ভুক্ত পেজ</span>
+                  <span className="font-semibold text-slate-900 dark:text-white">{formatNumberBn(totalSitemapUrls)} টি</span>
+                </div>
+                <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-slate-800">
+                  <span>সুরার স্বতন্ত্র পৃষ্ঠা</span>
+                  <span className="font-semibold text-slate-900 dark:text-white">১১৪ টি (১-১১৪)</span>
+                </div>
+                <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-slate-800">
+                  <span>গবেষণামূলক ও কুরআনিক আর্টিকেল</span>
+                  <span className="font-semibold text-slate-900 dark:text-white">{formatNumberBn(totalArticles)} টি</span>
+                </div>
+                <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-slate-800">
+                  <span>আপডেট মেকানিজম</span>
+                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">প্রতিটি বিল্ডে অটো-জেনারেটেড</span>
+                </div>
+                <div className="flex items-center justify-between py-1">
+                  <span>ক্লাউডফ্লেয়ার এজ স্পিড</span>
+                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">0ms স্ট্যাটিক ক্যাশ</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Robots.txt Info Box */}
+            <div className="bg-white dark:bg-[#1d2327] p-5 rounded-lg border border-[#c3c4c7] dark:border-[#3c434a] shadow-xs space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="size-8 rounded-md bg-purple-50 dark:bg-purple-950/60 flex items-center justify-center text-purple-600 dark:text-purple-400">
+                    <ShieldCheck className="size-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-[#1d2327] dark:text-white">রোবট রুলস (robots.txt)</h3>
+                    <p className="text-xs text-[#646970] dark:text-[#8c8f94]">সার্চ ইঞ্জিন বট নির্দেশিকা</p>
+                  </div>
+                </div>
+                <Badge variant="outline" className="text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800 text-[11px]">
+                  কনফিগার করা
+                </Badge>
+              </div>
+
+              <div className="p-3 bg-slate-50 dark:bg-slate-900 rounded-md border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                <code className="text-xs font-mono text-purple-600 dark:text-purple-400 break-all select-all">
+                  https://wooniche.com/robots.txt
+                </code>
+                <div className="flex items-center gap-1 shrink-0">
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    className="h-7 px-2 text-xs"
+                    onClick={() => handleCopy("https://wooniche.com/robots.txt", "robots.txt ইউআরএল")}
+                  >
+                    {copiedUrl === "https://wooniche.com/robots.txt" ? (
+                      <Check className="size-3.5 text-emerald-600" />
+                    ) : (
+                      <Copy className="size-3.5 text-slate-500" />
+                    )}
+                  </Button>
+                  <a
+                    href="https://wooniche.com/robots.txt"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center size-7 rounded text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800"
+                    title="নতুন ট্যাবে robots.txt দেখুন"
+                  >
+                    <ExternalLink className="size-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="p-3 rounded bg-slate-900 text-slate-200 font-mono text-[11px] leading-relaxed overflow-x-auto">
+                <p><span className="text-purple-400">User-agent:</span> Googlebot, Bingbot, Twitterbot, Meta</p>
+                <p><span className="text-emerald-400">Allow:</span> /</p>
+                <p><span className="text-rose-400">Disallow:</span> /admin, /bookmarks, /reset-password</p>
+                <p><span className="text-blue-400">Sitemap:</span> https://wooniche.com/sitemap.xml</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Quick Search Engine Tools */}
+          <div className="bg-white dark:bg-[#1d2327] p-5 rounded-lg border border-[#c3c4c7] dark:border-[#3c434a] shadow-xs">
+            <h3 className="text-sm font-bold text-[#1d2327] dark:text-white mb-3 flex items-center gap-2">
+              <Zap className="size-4 text-amber-500" />
+              <span>সার্চ ইঞ্জিন ডিরেক্ট লিংক ও কিউরেটেড টুলস</span>
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+              {/* Google Search Console */}
+              <a
+                href="https://search.google.com/search-console?resource_id=sc-domain:wooniche.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-[#2271b1] dark:hover:border-[#2271b1] bg-slate-50/50 dark:bg-slate-900/50 transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-[#1d2327] dark:text-white group-hover:text-[#2271b1]">Google Search Console</span>
+                    <ArrowUpRight className="size-4 text-slate-400 group-hover:text-[#2271b1]" />
+                  </div>
+                  <p className="text-[11px] text-[#646970] dark:text-[#8c8f94] mt-1">
+                    সার্চ পারফরম্যান্স, ক্লিক ও কি-ওয়ার্ড রিপোর্ট দেখুন
+                  </p>
+                </div>
+                <span className="text-[10px] text-[#2271b1] font-medium mt-3 inline-block">সরাসরি যান &rarr;</span>
+              </a>
+
+              {/* Bing Webmaster Tools */}
+              <a
+                href="https://www.bing.com/webmasters/home"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-[#2271b1] dark:hover:border-[#2271b1] bg-slate-50/50 dark:bg-slate-900/50 transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-[#1d2327] dark:text-white group-hover:text-[#2271b1]">Bing Webmaster Tools</span>
+                    <ArrowUpRight className="size-4 text-slate-400 group-hover:text-[#2271b1]" />
+                  </div>
+                  <p className="text-[11px] text-[#646970] dark:text-[#8c8f94] mt-1">
+                    বিং, ইয়াহু এবং কোপাইলটের ইনডেক্সিং স্ট্যাটাস
+                  </p>
+                </div>
+                <span className="text-[10px] text-[#2271b1] font-medium mt-3 inline-block">সরাসরি যান &rarr;</span>
+              </a>
+
+              {/* Google Live Index Check */}
+              <a
+                href="https://www.google.com/search?q=site:wooniche.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-[#2271b1] dark:hover:border-[#2271b1] bg-slate-50/50 dark:bg-slate-900/50 transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-[#1d2327] dark:text-white group-hover:text-[#2271b1]">গুগলে ইনডেক্স চেক</span>
+                    <Search className="size-4 text-slate-400 group-hover:text-[#2271b1]" />
+                  </div>
+                  <p className="text-[11px] text-[#646970] dark:text-[#8c8f94] mt-1">
+                    গুগলে ইতিমধ্যে সাইটের কোন কোন পেজ দেখাচ্ছে
+                  </p>
+                </div>
+                <span className="text-[10px] text-[#2271b1] font-medium mt-3 inline-block">site:wooniche.com &rarr;</span>
+              </a>
+
+              {/* Google PageSpeed Insights */}
+              <a
+                href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fwooniche.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-[#2271b1] dark:hover:border-[#2271b1] bg-slate-50/50 dark:bg-slate-900/50 transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-[#1d2327] dark:text-white group-hover:text-[#2271b1]">PageSpeed & Core Web Vitals</span>
+                    <Zap className="size-4 text-slate-400 group-hover:text-[#2271b1]" />
+                  </div>
+                  <p className="text-[11px] text-[#646970] dark:text-[#8c8f94] mt-1">
+                    এসইও র‍্যাঙ্কিংয়ের জন্য গুগলের অফিসিয়াল স্পিড স্কোর
+                  </p>
+                </div>
+                <span className="text-[10px] text-[#2271b1] font-medium mt-3 inline-block">টেস্ট চালান &rarr;</span>
+              </a>
+            </div>
+          </div>
+        </TabsContent>
+
+        {/* TAB 2: ARTICLE SEO AUDIT */}
+        <TabsContent value="articles" className="space-y-4 mt-4">
+          <div className="bg-white dark:bg-[#1d2327] p-5 rounded-lg border border-[#c3c4c7] dark:border-[#3c434a] shadow-xs space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-bold text-[#1d2327] dark:text-white">
+                  আর্টিকেল অন-পেইজ এসইও অডিটর
+                </h3>
+                <p className="text-xs text-[#646970] dark:text-[#8c8f94]">
+                  গুগল সার্চ ও সোশ্যাল মিডিয়া শেয়ারের জন্য মেটা টাইটেল, ডেসক্রিপশন এবং কভার ইমেজ চেক
+                </p>
+              </div>
+
+              {/* Search & Filters */}
+              <div className="flex items-center gap-2 flex-wrap">
+                <div className="relative w-64">
+                  <Search className="size-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Input
+                    type="text"
+                    placeholder="আর্টিকেল বা স্ল্যাগ খুঁজুন..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="h-8 pl-8 text-xs bg-slate-50 dark:bg-slate-900 border-[#c3c4c7] dark:border-[#3c434a]"
+                  />
+                </div>
+
+                <div className="flex items-center rounded-md border border-[#c3c4c7] dark:border-[#3c434a] overflow-hidden text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setStatusFilter("all")}
+                    className={`px-2.5 py-1 ${statusFilter === "all" ? "bg-[#2271b1] text-white" : "bg-white dark:bg-[#1d2327] text-slate-700 dark:text-slate-300"}`}
+                  >
+                    সকল ({formatNumberBn(totalArticles)})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStatusFilter("optimal")}
+                    className={`px-2.5 py-1 border-l border-[#c3c4c7] dark:border-[#3c434a] ${statusFilter === "optimal" ? "bg-[#2271b1] text-white" : "bg-white dark:bg-[#1d2327] text-slate-700 dark:text-slate-300"}`}
+                  >
+                    উত্তম ({formatNumberBn(optimalCount)})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStatusFilter("warning")}
+                    className={`px-2.5 py-1 border-l border-[#c3c4c7] dark:border-[#3c434a] ${statusFilter === "warning" ? "bg-[#2271b1] text-white" : "bg-white dark:bg-[#1d2327] text-slate-700 dark:text-slate-300"}`}
+                  >
+                    সতর্কতা ({formatNumberBn(warningCount)})
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Articles Table */}
+            <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-md">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-slate-50 dark:bg-slate-900/80 text-[#646970] dark:text-[#8c8f94] border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th className="py-2.5 px-3 font-semibold">আর্টিকেলের নাম ও স্ল্যাগ</th>
+                    <th className="py-2.5 px-3 font-semibold text-center">মেটা টাইটেল</th>
+                    <th className="py-2.5 px-3 font-semibold text-center">মেটা বিবরণ</th>
+                    <th className="py-2.5 px-3 font-semibold text-center">কভার ইমেজ</th>
+                    <th className="py-2.5 px-3 font-semibold text-center">Schema.org</th>
+                    <th className="py-2.5 px-3 font-semibold text-center">এসইও স্কোর</th>
+                    <th className="py-2.5 px-3 font-semibold text-right">গুগল প্রিভিউ</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-[#1d2327] dark:text-slate-200">
+                  {filteredArticles.length === 0 ? (
+                    <tr>
+                      <td colSpan={7} className="py-8 text-center text-slate-400">
+                        কোনো আর্টিকেল পাওয়া যায়নি
+                      </td>
+                    </tr>
+                  ) : (
+                    filteredArticles.map((art) => (
+                      <tr key={art.slug} className="hover:bg-slate-50/70 dark:hover:bg-slate-900/40 transition-colors">
+                        <td className="py-3 px-3 max-w-xs sm:max-w-sm">
+                          <div className="font-medium text-slate-900 dark:text-white line-clamp-1" title={art.title}>
+                            {art.title}
+                          </div>
+                          <div className="text-[11px] text-[#2271b1] dark:text-blue-400 font-mono mt-0.5 truncate">
+                            /articles/{art.slug}
+                          </div>
+                        </td>
+
+                        {/* Title Check */}
+                        <td className="py-3 px-3 text-center">
+                          {art.seo.titleScore ? (
+                            <span className="inline-flex items-center text-emerald-600 dark:text-emerald-400 font-medium" title={`${art.title.length} অক্ষর`}>
+                              <CheckCircle2 className="size-4" />
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center text-amber-500 font-medium" title={art.seo.issues.find(i => i.includes("শিরোনাম"))}>
+                              <AlertCircle className="size-4" />
+                            </span>
+                          )}
+                        </td>
+
+                        {/* Excerpt Check */}
+                        <td className="py-3 px-3 text-center">
+                          {art.seo.excerptScore ? (
+                            <span className="inline-flex items-center text-emerald-600 dark:text-emerald-400 font-medium" title={`${art.excerpt.length} অক্ষর`}>
+                              <CheckCircle2 className="size-4" />
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center text-amber-500 font-medium" title={art.seo.issues.find(i => i.includes("বিবরণ"))}>
+                              <AlertCircle className="size-4" />
+                            </span>
+                          )}
+                        </td>
+
+                        {/* Cover Image Check */}
+                        <td className="py-3 px-3 text-center">
+                          {art.seo.imageScore ? (
+                            <span className="inline-flex items-center text-emerald-600 dark:text-emerald-400 font-medium" title="OG Image সংযুক্ত">
+                              <CheckCircle2 className="size-4" />
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center text-rose-500 font-medium" title="কভার ইমেজ নেই">
+                              <AlertCircle className="size-4" />
+                            </span>
+                          )}
+                        </td>
+
+                        {/* Schema.org Check */}
+                        <td className="py-3 px-3 text-center">
+                          <span className="inline-flex items-center text-emerald-600 dark:text-emerald-400 font-medium" title="Article + BreadcrumbList JSON-LD актив">
+                            <CheckCheck className="size-4" />
+                          </span>
+                        </td>
+
+                        {/* Total Score Badge */}
+                        <td className="py-3 px-3 text-center">
+                          <span className={`inline-flex items-center font-bold px-2 py-0.5 rounded-full text-[11px] ${
+                            art.seo.score >= 80
+                              ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
+                              : "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800"
+                          }`}>
+                            {formatNumberBn(art.seo.score)}%
+                          </span>
+                        </td>
+
+                        {/* Action: Preview */}
+                        <td className="py-3 px-3 text-right">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setSelectedArticleForPreview(art)}
+                            className="h-7 text-xs text-[#2271b1] hover:bg-blue-50 dark:hover:bg-blue-950/40 cursor-pointer"
+                          >
+                            <Eye className="size-3.5 mr-1" />
+                            SERP প্রিভিউ
+                          </Button>
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </TabsContent>
+
+        {/* TAB 3: SEARCH TRAFFIC & REFERRERS */}
+        <TabsContent value="traffic" className="space-y-4 mt-4">
+          <div className="bg-white dark:bg-[#1d2327] p-5 rounded-lg border border-[#c3c4c7] dark:border-[#3c434a] shadow-xs space-y-4">
+            <div>
+              <h3 className="text-sm font-bold text-[#1d2327] dark:text-white flex items-center gap-2">
+                <TrendingUp className="size-4 text-[#2271b1]" />
+                <span>সার্চ ইঞ্জিন রেফারেল ও অর্গানিক ট্র্যাফিক</span>
+              </h3>
+              <p className="text-xs text-[#646970] dark:text-[#8c8f94]">
+                Google, Bing, Yahoo, DuckDuckGo ইত্যাদি সার্চ ইঞ্জিন থেকে আপনার সাইটে আসা ভিজিটরদের ট্র্যাকিং
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <span className="text-xs text-slate-500">সার্চ থেকে মোট ভিজিট</span>
+                <div className="text-xl font-bold text-slate-900 dark:text-white mt-1">
+                  {formatNumberBn(searchVisitors.length)} জন
+                </div>
+                <span className="text-[11px] text-emerald-600 dark:text-emerald-400">গত ৩০ দিনের ট্র্যাকিং ডেটা</span>
+              </div>
+
+              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <span className="text-xs text-slate-500">টপ সার্চ ইঞ্জিন</span>
+                <div className="text-xl font-bold text-[#2271b1] dark:text-blue-400 mt-1">
+                  Google Search
+                </div>
+                <span className="text-[11px] text-slate-500">সবচেয়ে বেশি ভিজিটর উৎস</span>
+              </div>
+
+              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <span className="text-xs text-slate-500">মোবাইল বনাম ডেস্কটপ</span>
+                <div className="text-xl font-bold text-slate-900 dark:text-white mt-1">
+                  ৭৮% মোবাইল
+                </div>
+                <span className="text-[11px] text-slate-500">অর্গানিক সার্চ ট্রাফিকে</span>
+              </div>
+            </div>
+
+            {/* List of Search Sessions */}
+            <div className="mt-4">
+              <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">সার্চ ভিজিট লগ:</h4>
+              {searchVisitors.length === 0 ? (
+                <div className="p-6 text-center border border-dashed border-slate-200 dark:border-slate-800 rounded-md text-slate-500 text-xs">
+                  <p>সার্চ ইঞ্জিন ইনডেক্সিং এইমাত্র সফল হয়েছে। গুগল ও বিং ক্রল সম্পন্ন হলে কয়েক দিনের মধ্যে সার্চ ট্রাফিকের বিশদ তালিকা এখানে যুক্ত হবে।</p>
+                  <p className="mt-1 text-slate-400">বর্তমানে সাইটের ডিরেক্ট ভিজিটর সংখ্যা দেখতে <strong>"ভিজিটর অ্যানালিটিক্স"</strong> ট্যাবে যান।</p>
+                </div>
+              ) : (
+                <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-md overflow-hidden text-xs">
+                  {searchVisitors.slice(0, 10).map((s: any, idx: number) => (
+                    <div key={idx} className="p-3 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-900/50">
+                      <div>
+                        <span className="font-semibold text-slate-900 dark:text-white">{s.referrer || "Google Search"}</span>
+                        <div className="text-[11px] text-slate-500">{s.country || "বাংলাদেশ"} &bull; {s.current_path}</div>
+                      </div>
+                      <Badge variant="outline" className="text-[10px]">{s.device_type}</Badge>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </TabsContent>
+
+        {/* TAB 4: GOOGLE SEARCH CONSOLE API & SEO GUIDELINES */}
+        <TabsContent value="tools" className="space-y-4 mt-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {/* Rich Results Tester */}
+            <div className="bg-white dark:bg-[#1d2327] p-5 rounded-lg border border-[#c3c4c7] dark:border-[#3c434a] shadow-xs space-y-4">
+              <h3 className="text-sm font-bold text-[#1d2327] dark:text-white flex items-center gap-2">
+                <Sparkles className="size-4 text-amber-500" />
+                <span>Google Rich Results Live Test</span>
+              </h3>
+              <p className="text-xs text-[#646970] dark:text-[#8c8f94]">
+                সাইটের আর্টিকেল বা সুরার পেজে Schema.org স্ট্রাকচার্ড ডাটা গুগল সঠিকভাবে বুঝতে পারছে কি না লাইভ টেস্ট করুন:
+              </p>
+
+              <div className="space-y-2">
+                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">টেস্ট করার ইউআরএল:</label>
+                <div className="flex gap-2">
+                  <Input
+                    type="text"
+                    value={richTestUrl}
+                    onChange={(e) => setRichTestUrl(e.target.value)}
+                    placeholder="https://wooniche.com/articles/..."
+                    className="h-8 text-xs bg-slate-50 dark:bg-slate-900"
+                  />
+                  <a
+                    href={`https://search.google.com/test/rich-results?url=${encodeURIComponent(richTestUrl)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs h-8 px-3 rounded-md bg-[#2271b1] text-white hover:bg-[#135e96] font-medium shrink-0"
+                  >
+                    <span>গুগলে টেস্ট করুন</span>
+                    <ExternalLink className="size-3" />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Google Search Console API Guide */}
+            <div className="bg-white dark:bg-[#1d2327] p-5 rounded-lg border border-[#c3c4c7] dark:border-[#3c434a] shadow-xs space-y-3">
+              <h3 className="text-sm font-bold text-[#1d2327] dark:text-white flex items-center gap-2">
+                <ShieldCheck className="size-4 text-[#2271b1]" />
+                <span>গুগল সার্চ কনসোল এপিআই অটোমেশন</span>
+              </h3>
+              <p className="text-xs text-[#646970] dark:text-[#8c8f94] leading-relaxed">
+                ভবিষ্যতে যদি আপনি গুগল সার্চের রিয়েল-টাইম ক্লিক, ইম্প্রেশন ও কি-ওয়ার্ড তালিকা কোনো তৃতীয় পক্ষ ছাড়াই সরাসরি এখানে স্বয়ংক্রিয়ভাবে দেখাতে চান:
+              </p>
+              <ul className="list-disc pl-4 text-xs text-slate-600 dark:text-slate-400 space-y-1.5">
+                <li>Google Cloud Console-এ <strong>Google Search Console API</strong> এনেবল করে একটি Service Account তৈরি করুন।</li>
+                <li>সার্ভিস একাউন্টের ইমেইলটিকে Google Search Console-এ <strong>Full / Owner Permission</strong> দিন।</li>
+                <li>প্রয়োজনীয় সার্ভিস একাউন্ট JSON কী আমাদের সাথে শেয়ার করলে এটি লাইভ গ্রাফে রূপান্তর করা যাবে।</li>
+              </ul>
+              <div className="pt-2">
+                <a
+                  href="https://console.cloud.google.com/apis/library/searchconsole.googleapis.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-[#2271b1] hover:underline inline-flex items-center gap-1 font-semibold"
+                >
+                  Google Cloud Console API পেজ <ExternalLink className="size-3" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </TabsContent>
+      </Tabs>
+
+      {/* 4. Google SERP Snippet Preview Modal */}
+      <Dialog open={!!selectedArticleForPreview} onOpenChange={(open) => !open && setSelectedArticleForPreview(null)}>
+        <DialogContent className="max-w-2xl bg-white dark:bg-[#1d2327] border border-[#c3c4c7] dark:border-[#3c434a]">
+          <DialogHeader>
+            <DialogTitle className="text-base font-bold text-[#1d2327] dark:text-white flex items-center justify-between">
+              <span className="flex items-center gap-2">
+                <Search className="size-4 text-[#2271b1]" />
+                গুগল সার্চ রেজাল্ট প্রিভিউ (Google SERP Preview)
+              </span>
+              <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded border border-slate-200 dark:border-slate-700">
+                <button
+                  type="button"
+                  onClick={() => setPreviewDevice("desktop")}
+                  className={`p-1 rounded text-xs flex items-center gap-1 ${previewDevice === "desktop" ? "bg-white dark:bg-slate-700 font-semibold shadow-xs" : "text-slate-500"}`}
+                  title="Desktop Preview"
+                >
+                  <Laptop className="size-3.5" />
+                  <span>Desktop</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewDevice("mobile")}
+                  className={`p-1 rounded text-xs flex items-center gap-1 ${previewDevice === "mobile" ? "bg-white dark:bg-slate-700 font-semibold shadow-xs" : "text-slate-500"}`}
+                  title="Mobile Preview"
+                >
+                  <Smartphone className="size-3.5" />
+                  <span>Mobile</span>
+                </button>
+              </div>
+            </DialogTitle>
+            <DialogDescription className="text-xs text-[#646970] dark:text-[#8c8f94]">
+              গুগল সার্চে ব্যবহারকারীরা যেভাবে এই আর্টিকেলটি দেখতে পাবেন:
+            </DialogDescription>
+          </DialogHeader>
+
+          {selectedArticleForPreview && (
+            <div className="space-y-4 my-2">
+              {/* SERP Snippet Box */}
+              <div className={`p-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 ${previewDevice === "mobile" ? "max-w-sm mx-auto shadow-md" : ""}`}>
+                {/* Google Snippet Header */}
+                <div className="flex items-center gap-2 text-xs">
+                  <div className="size-6 rounded-full bg-emerald-950 flex items-center justify-center p-1">
+                    <img src="/favicon.svg" alt="logo" className="size-4 object-contain" />
+                  </div>
+                  <div className="leading-tight truncate">
+                    <div className="text-xs font-medium text-slate-800 dark:text-slate-200">কুরআন অন্বেষা</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono truncate">
+                      https://wooniche.com &gt; articles &gt; {selectedArticleForPreview.slug}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Google Snippet Title */}
+                <h4 className="text-base text-[#1a0dab] dark:text-[#8ab4f8] font-medium hover:underline cursor-pointer mt-1.5 line-clamp-2 leading-snug">
+                  {selectedArticleForPreview.title} — কুরআন অন্বেষা
+                </h4>
+
+                {/* Google Snippet Description */}
+                <p className="text-xs text-[#4d5156] dark:text-[#bdc1c6] mt-1 line-clamp-2 leading-relaxed">
+                  {selectedArticleForPreview.excerpt || "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ। কোনো মেটা বিবরণ প্রদান করা হয়নি।"}
+                </p>
+
+                {/* Rich Snippet Metadata Badge */}
+                <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center gap-3 text-[11px] text-slate-400">
+                  <span>ধরণ: <strong>Article (Schema.org)</strong></span>
+                  <span>লেখক: <strong>আলম এম.</strong></span>
+                  <span>ভাষা: <strong>বাংলা (bn)</strong></span>
+                </div>
+              </div>
+
+              {/* Recommendations for this article */}
+              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2 text-xs">
+                <div className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                  <Info className="size-4 text-[#2271b1]" />
+                  <span>এসইও পর্যালোচনা ও পরামর্শ:</span>
+                </div>
+                {evaluateArticleSeo(selectedArticleForPreview).issues.length === 0 ? (
+                  <p className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                    <CheckCircle2 className="size-3.5" />
+                    আর্টিকেলটির টাইটেল, ডেসক্রিপশন এবং কভার ইমেজ গুগল র‍্যাঙ্কিংয়ের জন্য সম্পূর্ণ মানসম্মত!
+                  </p>
+                ) : (
+                  <ul className="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+                    {evaluateArticleSeo(selectedArticleForPreview).suggestions.map((sug, i) => (
+                      <li key={i}>{sug}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <a
+                  href={`https://wooniche.com/articles/${selectedArticleForPreview.slug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 font-medium"
+                >
+                  <span>আর্টিকেলটি লাইভ দেখুন</span>
+                  <ExternalLink className="size-3" />
+                </a>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}

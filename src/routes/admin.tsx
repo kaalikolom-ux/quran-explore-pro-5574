@@ -124,6 +124,7 @@ import { SurahAudioAdmin } from "@/components/SurahAudioAdmin";
 import { WordPressDashboardOverview } from "@/components/WordPressDashboardOverview";
 import { WordPressSettingsAdmin } from "@/components/WordPressSettingsAdmin";
 import { VisitorAnalyticsAdmin } from "@/components/VisitorAnalyticsAdmin";
+import { SeoCenterAdmin } from "@/components/SeoCenterAdmin";
 import { saveSurahOffline } from "@/lib/offline";
 
 export const Route = createFileRoute("/admin")({
@@ -763,6 +764,17 @@ function AdminPage() {
       ],
     },
     {
+      id: "seo",
+      title: "এসইও ও সার্চ ইঞ্জিন",
+      icon: Globe,
+      defaultTab: "seo-center",
+      subItems: [
+        { tab: "seo-center", label: "সার্চ কনসোল ও সাইটম্যাপ" },
+        { tab: "seo-center", label: "আর্টিকেল এসইও অডিট" },
+        { tab: "seo-center", label: "সার্চ ট্র্যাফিক ও রেফারেল" },
+      ],
+    },
+    {
       id: "posts",
       title: "পোস্টসমূহ",
       icon: Pin,
@@ -864,6 +876,7 @@ function AdminPage() {
   const tabTitleMap: Record<string, string> = {
     dashboard: "এডমিন ড্যাশবোর্ড ওভারভিউ",
     "visitor-analytics": "ভিজিটর ট্র্যাকিং ও অ্যানালিটিক্স (Visitor Analytics)",
+    "seo-center": "এসইও ও সার্চ ইঞ্জিন ম্যানেজমেন্ট (SEO Center)",
     articles: "সকল পোস্ট ও প্রবন্ধ (Posts)",
     import: "টুলস: পোস্ট ইমপোর্ট (Import Content)",
     translations: "কুরআন আয়াত ও অনুবাদ পরিচালনা",
@@ -1595,6 +1608,11 @@ function AdminPage() {
               {/* 1.1 VISITOR ANALYTICS */}
               <TabsContent value="visitor-analytics" className="mt-0 focus-visible:outline-none">
                 <VisitorAnalyticsAdmin />
+              </TabsContent>
+
+              {/* 1.2 SEO & SEARCH ENGINE CENTER */}
+              <TabsContent value="seo-center" className="mt-0 focus-visible:outline-none">
+                <SeoCenterAdmin />
               </TabsContent>
 
               {/* 2. ALL ARTICLES */}
