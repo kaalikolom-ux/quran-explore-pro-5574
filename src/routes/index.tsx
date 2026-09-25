@@ -23,31 +23,31 @@ import { SocialShareBar } from "@/components/SocialShareBar";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ ও গবেষণা" },
+      { title: "কুরআন অন্বেষা — প্রতিটি শব্দের অর্থ, সহজ অনুবাদ ও গবেষণা" },
       {
         name: "description",
         content:
-          "পবিত্র কুরআনের শব্দে শব্দে বাংলা অর্থ, সহজ অনুবাদ ও আধুনিক গবেষণা। ১১৪টি সুরার বিশদ বিশ্লেষণ — কুরআন অন্বেষা।",
+          "পবিত্র কুরআনের প্রতিটি শব্দের অর্থ, সহজ বাংলা অনুবাদ ও আধুনিক গবেষণা। ১১৪টি সুরার বিশদ বিশ্লেষণ — কুরআন অন্বেষা।",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://wooniche.com/" },
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
-      { property: "og:title", content: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ ও গবেষণা" },
+      { property: "og:title", content: "কুরআন অন্বেষা — প্রতিটি শব্দের অর্থ, সহজ অনুবাদ ও গবেষণা" },
       {
         property: "og:description",
-        content: "পবিত্র কুরআনের শব্দে শব্দে বাংলা অর্থ, সহজ অনুবাদ ও আধুনিক গবেষণা — কুরআন অন্বেষা।",
+        content: "পবিত্র কুরআনের প্রতিটি শব্দের অর্থ, সহজ বাংলা অনুবাদ ও আধুনিক গবেষণা — কুরআন অন্বেষা।",
       },
       { property: "og:image", content: "https://wooniche.com/og-image.jpg" },
       { property: "og:image:secure_url", content: "https://wooniche.com/og-image.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "পবিত্র কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ ও অনুবাদ" },
+      { property: "og:image:alt", content: "পবিত্র কুরআন অন্বেষা — শব্দার্থ ও সহজ বাংলা অনুবাদ" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ ও গবেষণা" },
+      { name: "twitter:title", content: "কুরআন অন্বেষা — প্রতিটি শব্দের অর্থ, সহজ অনুবাদ ও গবেষণা" },
       {
         name: "twitter:description",
-        content: "পবিত্র কুরআনের শব্দে শব্দে বাংলা অর্থ, সহজ অনুবাদ ও আধুনিক গবেষণা — কুরআন অন্বেষা।",
+        content: "পবিত্র কুরআনের প্রতিটি শব্দের অর্থ, সহজ বাংলা অনুবাদ ও আধুনিক গবেষণা — কুরআন অন্বেষা।",
       },
       { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
     ],
@@ -338,7 +338,7 @@ function HomePage() {
           <div className="mt-3 sm:mt-4 max-w-4xl">
             <h1 className="text-3xl font-bold leading-normal text-white sm:text-4xl md:text-5xl font-serif">
               {lang === "bn" ? (
-                "পবিত্র কুরআন — বুঝে পড়ুন"
+                "পবিত্র কুরআন বুঝে পড়ুন — কুরআন অন্বেষা"
               ) : (
                 <span>
                   The Holy Quran — <span className="inline-block sm:inline whitespace-nowrap">understand it</span>
@@ -369,7 +369,15 @@ function HomePage() {
             </div>
           </div>
 
-          <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-white/80">{t("heroSub")}</p>
+          <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-white/80">
+            {lang === "bn" ? (
+              <>
+                পবিত্র কুরআন বুঝে পড়ুন সহজ বাংলা অনুবাদ ও গবেষণা সহ।<span className="sr-only">. </span>কুরআন অন্বেষা প্ল্যাটফর্মে প্রতিটি আয়াতের শব্দার্থ ও নির্ভরযোগ্য তাফসির জানুন।<span className="sr-only">. </span>যেকোনো অংশ টগল করে দেখুন বা লুকান।<span className="sr-only">.</span>
+              </>
+            ) : (
+              t("heroSub")
+            )}
+          </p>
           
           {/* ৪টি সমান সাইজের বাটন */}
           <div className="mt-5 sm:mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-xl w-full mx-auto sm:mx-0">
@@ -381,7 +389,7 @@ function HomePage() {
             >
               <Link to="/surah/$id" params={{ id: "1" }}>
                 <BookOpen className="size-4 shrink-0 text-[#60a5fa]" />
-                <span>{lang === "bn" ? "কুরআন" : "Quran"}</span>
+                <span>{lang === "bn" ? "কুরআন পাঠ" : "Read Quran"}</span>
               </Link>
             </Button>
 
@@ -393,7 +401,7 @@ function HomePage() {
             >
               <Link to="/lexicon">
                 <BookA className="size-4 shrink-0 text-[#60a5fa]" />
-                <span>{lang === "bn" ? "অভিধান" : "Lexicon"}</span>
+                <span>{lang === "bn" ? "কুরআনিক অভিধান" : "Quranic Lexicon"}</span>
               </Link>
             </Button>
 
@@ -405,7 +413,7 @@ function HomePage() {
             >
               <Link to="/articles">
                 <FileText className="size-4 shrink-0 text-[#60a5fa]" />
-                <span>{lang === "bn" ? "আর্টিকেল" : "Articles"}</span>
+                <span>{lang === "bn" ? "গবেষণা প্রবন্ধ" : "Research Articles"}</span>
               </Link>
             </Button>
 
@@ -424,7 +432,7 @@ function HomePage() {
                 ) : (
                   <>
                     <Settings className="size-4 shrink-0 text-[#60a5fa]" />
-                    <span>{lang === "bn" ? "সেটিংস" : "Settings"}</span>
+                    <span>{lang === "bn" ? "সাইট সেটিংস" : "Settings"}</span>
                   </>
                 )}
               </Link>
@@ -536,9 +544,13 @@ function HomePage() {
                 <Sparkles className="size-4 animate-pulse shrink-0" style={{ color: "var(--sparkle-accent)" }} />
               </div>
               <p className="text-xs sm:text-sm text-foreground/90 dark:text-foreground/90 leading-relaxed font-normal">
-                {lang === "bn"
-                  ? "আধুনিক ও বিজ্ঞানভিত্তিক এই অনুবাদগুলোর কাজ এখনও চলমান। আমাদের বিশ্বাস, পরিমার্জন, সংশোধন ও উন্নতির এই প্রক্রিয়া ভবিষ্যতেও অব্যাহত থাকবে। যদি কোনো অনুবাদ কুরআনের ৪:৮২ আয়াতের মূলভাবের সঙ্গে সাংঘর্ষিক হয়, তাহলে সেই অনুবাদ গ্রহণযোগ্য বলে বিবেচিত হবে না। এই বিষয়ে আপনার জ্ঞানভিত্তিক ও চিন্তাশীল পরামর্শ সবসময়ই আমরা সাদরে গ্রহণ করি।"
-                  : "The work on these modern, science-based translations is still ongoing. We believe that this process of revision, refinement, and improvement will continue over time. If any translation contradicts the core essence of verse 4:82 [of the Quran], it will be considered invalid. In this regard, your thoughtful, knowledge-based suggestions and feedback are always warmly welcomed."}
+                {lang === "bn" ? (
+                  <>
+                    আধুনিক ও বিজ্ঞানভিত্তিক এই অনুবাদগুলোর কাজ এখনও চলমান।<span className="sr-only">. </span>আমাদের বিশ্বাস, পরিমার্জন, সংশোধন ও উন্নতির এই প্রক্রিয়া ভবিষ্যতেও অব্যাহত থাকবে।<span className="sr-only">. </span>যদি কোনো অনুবাদ কুরআনের ৪:৮২ আয়াতের মূলভাবের সঙ্গে সাংঘর্ষিক হয়, তাহলে সেই অনুবাদ গ্রহণযোগ্য বলে বিবেচিত হবে না।<span className="sr-only">. </span>এই বিষয়ে আপনার জ্ঞানভিত্তিক ও চিন্তাশীল পরামর্শ সবসময়ই আমরা সাদরে গ্রহণ করি।<span className="sr-only">.</span>
+                  </>
+                ) : (
+                  "The work on these modern, science-based translations is still ongoing. We believe that this process of revision, refinement, and improvement will continue over time. If any translation contradicts the core essence of verse 4:82 [of the Quran], it will be considered invalid. In this regard, your thoughtful, knowledge-based suggestions and feedback are always warmly welcomed."
+                )}
               </p>
             </div>
           </div>
@@ -661,7 +673,8 @@ function HomePage() {
               </p>
             </div>
             <Link to="/articles" className="inline-flex items-center gap-1 text-sm text-primary hover:underline font-semibold">
-              {t("articles")} <ArrowRight className="size-4" />
+              <span>{lang === "bn" ? "সকল প্রবন্ধ পড়ুন" : "Browse All Articles"}</span>
+              <ArrowRight className="size-4" />
             </Link>
           </div>
           {homeArticlesList.length > 0 ? (

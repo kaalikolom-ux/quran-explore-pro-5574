@@ -24,6 +24,18 @@ export default defineConfig(({ command }) => ({
       ? [
           nitro({
             defaultPreset: "cloudflare-module",
+            routeRules: {
+              "/": {
+                headers: {
+                  "cache-control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+                },
+              },
+              "/data/**": {
+                headers: {
+                  "cache-control": "public, max-age=31536000, immutable",
+                },
+              },
+            },
           }),
         ]
       : []),

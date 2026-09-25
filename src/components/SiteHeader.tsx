@@ -259,6 +259,7 @@ export function SiteHeader() {
                             key={c.id || c.slug}
                             to="/articles"
                             search={{ category: c.slug }}
+                            rel="nofollow"
                             className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
                           >
                             <span>{lang === "en" && c.name_en ? c.name_en : c.name_bn}</span>
@@ -484,6 +485,7 @@ export function SiteHeader() {
                             key={c.id || c.slug}
                             to="/articles"
                             search={{ category: c.slug }}
+                            rel="nofollow"
                             onClick={() => setMobileOpen(false)}
                             className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
                           >
