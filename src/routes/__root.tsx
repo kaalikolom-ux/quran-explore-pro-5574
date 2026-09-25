@@ -305,6 +305,20 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isAdminRoute = pathname.startsWith("/admin");
+  const isEmbedRoute = pathname.startsWith("/embed");
+  const isBareLayout = isAdminRoute || isEmbedRoute;
+
+  if (isEmbedRoute) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <PrefsProvider>
+          <div className="min-h-screen bg-transparent w-full min-w-0 flex flex-col justify-center">
+            <Outlet />
+          </div>
+        </PrefsProvider>
+      </QueryClientProvider>
+    );
+  }
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -313,13 +327,13 @@ function RootComponent() {
         <OfflineBoot />
         <VisitorTrackerMount />
         <div className="flex min-h-screen flex-col bg-background w-full min-w-0">
-          {!isAdminRoute && <SiteHeader />}
+          {!isBareLayout && <SiteHeader />}
           <main className="flex-1 pb-16 lg:pb-0">
             <Outlet />
           </main>
-          {!isAdminRoute && <SiteFooter />}
+          {!isBareLayout && <SiteFooter />}
         </div>
-        {!isAdminRoute && <BackToTop />}
+        {!isBareLayout && <BackToTop />}
         <Toaster />
       </PrefsProvider>
     </QueryClientProvider>

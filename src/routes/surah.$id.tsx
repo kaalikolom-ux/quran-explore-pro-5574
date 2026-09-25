@@ -24,6 +24,7 @@ import {
   Bookmark,
   Copy,
   Share2,
+  Code2,
   StickyNote,
   Trash2,
   Download,
@@ -88,6 +89,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { EmbedAyahDialog } from "@/components/EmbedAyahDialog";
 
 type SurahSearchParams = {
   ayah?: number;
@@ -1075,6 +1077,7 @@ interface AyahCardProps {
   onToggleAyahAudioDownload: (ayahNum: number) => void;
   onCopyAyah: (ayah: QuranAyah) => void;
   onShareAyah: (ayahNum: number) => void;
+  onEmbedAyah?: (ayahNum: number) => void;
   onOpenNote: (ayahNum: number) => void;
   onDeleteNote: (ayahNum: number) => void;
   onStartEdit: (ayah: QuranAyah) => void;
@@ -1131,6 +1134,7 @@ const AyahCard = React.memo(function AyahCard({
   onToggleAyahAudioDownload,
   onCopyAyah,
   onShareAyah,
+  onEmbedAyah,
   onOpenNote,
   onDeleteNote,
   onStartEdit,
@@ -1303,6 +1307,17 @@ const AyahCard = React.memo(function AyahCard({
             >
               <Share2 className="size-4" />
             </button>
+
+            {onEmbedAyah && (
+              <button
+                type="button"
+                onClick={() => onEmbedAyah(ayah.ayah)}
+                title="আয়াত এম্বেড উইজেট কোড"
+                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+              >
+                <Code2 className="size-4" />
+              </button>
+            )}
 
             <button
               type="button"
@@ -3060,6 +3075,12 @@ function SurahDetailPage() {
     }
   }, [meta.name_bn, surahId]);
 
+  const [embedAyah, setEmbedAyah] = useState<number | null>(null);
+
+  const handleOpenEmbed = useCallback((ayahNum: number) => {
+    setEmbedAyah(ayahNum);
+  }, []);
+
   const handleOpenNote = useCallback((ayahNum: number) => {
     setActiveNoteAyah(ayahNum);
     setCurrentNoteText(ayahNotes[ayahNum] || "");
@@ -3801,6 +3822,7 @@ function SurahDetailPage() {
               onToggleAyahAudioDownload={handleToggleAyahAudioDownload}
               onCopyAyah={handleCopyAyah}
               onShareAyah={handleShareAyah}
+              onEmbedAyah={handleOpenEmbed}
               onOpenNote={handleOpenNote}
               onDeleteNote={handleDeleteNote}
               onStartEdit={handleStartEdit}
@@ -3946,6 +3968,16 @@ function SurahDetailPage() {
           <div className="hidden sm:block" />
         )}
       </nav>
+
+      {embedAyah !== null && (
+        <EmbedAyahDialog
+          open={embedAyah !== null}
+          onOpenChange={(open) => !open && setEmbedAyah(null)}
+          surahId={surahId}
+          surahName={meta.name_bn}
+          ayahNum={embedAyah}
+        />
+      )}
 
       <WordAndRootSearchDialog
         selectedWord={selectedWordInfo}

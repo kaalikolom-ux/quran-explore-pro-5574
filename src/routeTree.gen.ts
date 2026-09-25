@@ -35,6 +35,7 @@ import { Route as ApiPublicArticlesRouteImport } from './routes/api/public/artic
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicSettingsRouteImport } from './routes/api/public/settings'
 import { Route as ApiPublicTtsRouteImport } from './routes/api/public/tts'
+import { Route as EmbedSurahIdRouteImport } from './routes/embed.surah.$id'
 import { Route as ApiPublicRecitationSurahAyahRouteImport } from './routes/api/public/recitation.$surah.$ayah'
 
 const IndexRoute = IndexRouteImport.update({
@@ -167,6 +168,11 @@ const ApiPublicTtsRoute = ApiPublicTtsRouteImport.update({
   path: '/api/public/tts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EmbedSurahIdRoute = EmbedSurahIdRouteImport.update({
+  id: '/embed/surah/$id',
+  path: '/embed/surah/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicRecitationSurahAyahRoute =
   ApiPublicRecitationSurahAyahRouteImport.update({
     id: '/api/public/recitation/$surah/$ayah',
@@ -201,6 +207,7 @@ export interface FileRoutesByFullPath {
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
+  '/embed/surah/$id': typeof EmbedSurahIdRoute
   '/api/public/recitation/$surah/$ayah': typeof ApiPublicRecitationSurahAyahRoute
 }
 export interface FileRoutesByTo {
@@ -230,6 +237,7 @@ export interface FileRoutesByTo {
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
+  '/embed/surah/$id': typeof EmbedSurahIdRoute
   '/api/public/recitation/$surah/$ayah': typeof ApiPublicRecitationSurahAyahRoute
 }
 export interface FileRoutesById {
@@ -260,6 +268,7 @@ export interface FileRoutesById {
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
+  '/embed/surah/$id': typeof EmbedSurahIdRoute
   '/api/public/recitation/$surah/$ayah': typeof ApiPublicRecitationSurahAyahRoute
 }
 export interface FileRouteTypes {
@@ -291,6 +300,7 @@ export interface FileRouteTypes {
     | '/api/public/contact'
     | '/api/public/settings'
     | '/api/public/tts'
+    | '/embed/surah/$id'
     | '/api/public/recitation/$surah/$ayah'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -320,6 +330,7 @@ export interface FileRouteTypes {
     | '/api/public/contact'
     | '/api/public/settings'
     | '/api/public/tts'
+    | '/embed/surah/$id'
     | '/api/public/recitation/$surah/$ayah'
   id:
     | '__root__'
@@ -349,6 +360,7 @@ export interface FileRouteTypes {
     | '/api/public/contact'
     | '/api/public/settings'
     | '/api/public/tts'
+    | '/embed/surah/$id'
     | '/api/public/recitation/$surah/$ayah'
   fileRoutesById: FileRoutesById
 }
@@ -379,6 +391,7 @@ export interface RootRouteChildren {
   ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicSettingsRoute: typeof ApiPublicSettingsRoute
   ApiPublicTtsRoute: typeof ApiPublicTtsRoute
+  EmbedSurahIdRoute: typeof EmbedSurahIdRoute
   ApiPublicRecitationSurahAyahRoute: typeof ApiPublicRecitationSurahAyahRoute
 }
 
@@ -566,6 +579,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicTtsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/embed/surah/$id': {
+      id: '/embed/surah/$id'
+      path: '/embed/surah/$id'
+      fullPath: '/embed/surah/$id'
+      preLoaderRoute: typeof EmbedSurahIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/recitation/$surah/$ayah': {
       id: '/api/public/recitation/$surah/$ayah'
       path: '/api/public/recitation/$surah/$ayah'
@@ -603,6 +623,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicSettingsRoute: ApiPublicSettingsRoute,
   ApiPublicTtsRoute: ApiPublicTtsRoute,
+  EmbedSurahIdRoute: EmbedSurahIdRoute,
   ApiPublicRecitationSurahAyahRoute: ApiPublicRecitationSurahAyahRoute,
 }
 export const routeTree = rootRouteImport
