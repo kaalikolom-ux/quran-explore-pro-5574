@@ -56,7 +56,7 @@ async function main() {
   // Fetch from Supabase
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 6000);
+    const timeout = setTimeout(() => controller.abort(), 15000);
     const res = await fetch(SUPABASE_REST_URL, {
       signal: controller.signal,
       headers: {

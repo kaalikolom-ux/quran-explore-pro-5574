@@ -189,6 +189,78 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "e8a93140-5c62-4f87-99d0-67890abcdef1",
+    "slug": "quran-kitab-arabi-linguistic-analysis-beyond-conventional-views",
+    "title_bn": "কুরআন, কিতাব ও ‘আরবি’: প্রচলিত ধারণার বাইরে কুরআনিক শব্দতত্ত্বের আলোকে এক গভীর অনুসন্ধান",
+    "title_en": "Quran, Kitab, and 'Arabi': A Deep Inquiry Beyond Conventional Views in Light of Quranic Lexicology",
+    "excerpt_bn": "কুরআন কি কেবল ১১৪ সূরার বাঁধাই করা একটি প্রাচীন আরবি বই, নাকি মানুষের অন্তর্জাগতিক চেতনা ও প্রতিটি জাতির বোধগম্য ভাষায় প্রকাশিত এক জীবন্ত নির্দেশিকা? সূরা ইউসুফ, নাহল, কিয়ামাহ ও ইব্রাহীমের আলোকে ‘আরবি’, ‘আ‘জামী’, ‘কিতাব’ ও ‘কুরআন’-এর ভাষাতাত্ত্বিক গবেষণা।",
+    "excerpt_en": "Is the Quran merely a bound historical Arabic book of 114 surahs, or an active manifestation of internal human consciousness and lucid guidance in every people's tongue? A linguistic and theological study by Alam M analyzing 'Arabi', 'A'jami', 'Kitab', and 'Quran'.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-26T15:57:39.636Z",
+    "created_at": "2026-09-26T15:57:39.636Z",
+    "updated_at": "2026-09-26T15:57:39.636Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "category_ids": [
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+    ],
+    "tags": [
+      "কুরআনিক",
+      "গবেষণা",
+      "আরবি শব্দতত্ত্ব",
+      "কিতাবুল মুবীন",
+      "আ‘জামী",
+      "উম্মুল কিতাব",
+      "তাদাব্বুর",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    "categories": [
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research",
+        "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+        "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+        "sort_order": 4,
+        "is_restricted": false,
+        "show_in_menu": true
+      },
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক সরাসরি বিশ্লেষণ ও তাদাব্বুর।",
+        "description_en": "Direct verse-by-verse Quranic study and reflection.",
+        "sort_order": 1,
+        "is_restricted": false,
+        "show_in_menu": true
+      }
+    ]
+  },
+{
     "id": "a7f92034-4b51-4e76-88c9-56789abcdef0",
     "slug": "quranic-language-external-reality-or-inner-mirror",
     "title_bn": "কুরআনের ভাষা: বাহ্যিক বাস্তবতা, নাকি অন্তর্জজগতেরও এক আয়না?",

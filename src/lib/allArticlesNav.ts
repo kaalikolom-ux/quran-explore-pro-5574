@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "e8a93140-5c62-4f87-99d0-67890abcdef1",
+    "slug": "quran-kitab-arabi-linguistic-analysis-beyond-conventional-views",
+    "title_bn": "কুরআন, কিতাব ও ‘আরবি’: প্রচলিত ধারণার বাইরে কুরআনিক শব্দতত্ত্বের আলোকে এক গভীর অনুসন্ধান",
+    "title_en": "Quran, Kitab, and 'Arabi': A Deep Inquiry Beyond Conventional Views in Light of Quranic Lexicology"
+  },
+{
     "id": "a7f92034-4b51-4e76-88c9-56789abcdef0",
     "slug": "quranic-language-external-reality-or-inner-mirror",
     "title_bn": "কুরআনের ভাষা: বাহ্যিক বাস্তবতা, নাকি অন্তর্জজগতেরও এক আয়না?",
