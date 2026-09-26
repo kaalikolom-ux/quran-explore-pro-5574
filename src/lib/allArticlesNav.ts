@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "e7b93150-a335-4f76-88a2-f6789b142026",
+    "slug": "surah-an-nisa-22-26-beyond-conventional-translations",
+    "title_bn": "সূরা আন-নিসা ২২–২৬: প্রচলিত অনুবাদের বাইরে কিছু প্রশ্ন",
+    "title_en": "Surah An-Nisa 22–26: Questions Beyond Conventional Translations"
+  },
+{
     "id": "ca2679a5-74b5-4f00-af3f-041a33bfedaf",
     "slug": "quran-mahr-saduqat-surah-4-4-linguistic-reading",
     "title_bn": "কুরআনে ‘মহর’: প্রচলিত ধারণা, صَدُقَات (ṣaduqāt) এবং ৪:৪-এর ভাষাগত পাঠ",
