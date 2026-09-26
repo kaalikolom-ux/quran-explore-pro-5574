@@ -30,9 +30,22 @@ export default defineConfig(({ command }) => ({
                   "cache-control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
                 },
               },
+              "/assets/**": {
+                headers: {
+                  "cache-control": "public, max-age=31536000, immutable",
+                  "expires": "Thu, 31 Dec 2037 23:59:59 GMT",
+                },
+              },
+              "/fonts/**": {
+                headers: {
+                  "cache-control": "public, max-age=31536000, immutable",
+                  "expires": "Thu, 31 Dec 2037 23:59:59 GMT",
+                },
+              },
               "/data/**": {
                 headers: {
                   "cache-control": "public, max-age=31536000, immutable",
+                  "expires": "Thu, 31 Dec 2037 23:59:59 GMT",
                 },
               },
             },
