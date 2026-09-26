@@ -27,7 +27,20 @@ export default defineConfig(({ command }) => ({
             routeRules: {
               "/": {
                 headers: {
-                  "cache-control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+                  "cache-control": "public, max-age=120, s-maxage=86400, stale-while-revalidate=604800",
+                  "cloudflare-cdn-cache-control": "max-age=86400, stale-while-revalidate=604800",
+                },
+              },
+              "/surah/**": {
+                headers: {
+                  "cache-control": "public, max-age=120, s-maxage=86400, stale-while-revalidate=604800",
+                  "cloudflare-cdn-cache-control": "max-age=86400, stale-while-revalidate=604800",
+                },
+              },
+              "/articles/**": {
+                headers: {
+                  "cache-control": "public, max-age=120, s-maxage=86400, stale-while-revalidate=604800",
+                  "cloudflare-cdn-cache-control": "max-age=86400, stale-while-revalidate=604800",
                 },
               },
               "/assets/**": {
@@ -54,6 +67,9 @@ export default defineConfig(({ command }) => ({
       : []),
     viteReact(),
   ],
+  define: {
+    __BUILD_ID__: JSON.stringify(Date.now().toString()),
+  },
   resolve: {
     alias: {
       "@": path.resolve("./src"),

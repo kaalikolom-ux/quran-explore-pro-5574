@@ -132,15 +132,21 @@ export default {
         });
       }
 
+declare const __BUILD_ID__: string | undefined;
+const BUILD_VERSION = typeof __BUILD_ID__ !== "undefined" ? __BUILD_ID__ : "2026.09.26.1";
+
       const isGet = request.method === "GET" || request.method === "HEAD";
       const isDynamic =
+        url.searchParams.has("fresh") ||
+        url.searchParams.has("preview") ||
         url.pathname.startsWith("/admin") ||
         url.pathname.startsWith("/auth") ||
         url.pathname.startsWith("/api/admin") ||
         url.pathname.startsWith("/api/public/settings") ||
         url.pathname.startsWith("/api/public/contact") ||
         url.pathname.startsWith("/api/public/analytics") ||
-        url.pathname.startsWith("/api/public/articles");
+        url.pathname.startsWith("/api/public/articles") ||
+        Boolean(request.headers.get("cookie")?.includes("sb-access-token"));
 
       // Check Cloudflare Edge Worker Cache (caches.default) for sub-millisecond edge response
       const cfCache =
@@ -148,30 +154,27 @@ export default {
           ? (caches as any).default
           : null;
 
-      const cacheKey = new Request(url.toString(), { method: "GET" });
+      // Build a deployment-scoped normalized cache key
+      const cacheUrl = new URL(url.toString());
+      const trackingParams = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid", "_speed_test", "_t"];
+      for (const p of trackingParams) {
+        cacheUrl.searchParams.delete(p);
+      }
+      cacheUrl.searchParams.set("__cf_v", BUILD_VERSION);
+      const cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
 
       if (cfCache && isGet && !isDynamic) {
         try {
           const cached = await cfCache.match(cacheKey);
           if (cached) {
-            const cachedType = cached.headers.get("content-type") || "";
-            if (cachedType.includes("text/html")) {
-              // Invalidate legacy cached HTML documents so fresh SSR is always served
-              try {
-                if (typeof (cfCache as any).delete === "function") {
-                  (cfCache as any).delete(cacheKey);
-                }
-              } catch {}
-            } else {
-              const h = new Headers(cached.headers);
-              h.set("CF-Cache-Status", "HIT");
-              h.set("X-Edge-Cache", "HIT");
-              return new Response(cached.body, {
-                status: cached.status,
-                statusText: cached.statusText,
-                headers: h,
-              });
-            }
+            const h = new Headers(cached.headers);
+            h.set("CF-Cache-Status", "HIT");
+            h.set("X-Edge-Cache", "HIT");
+            return new Response(cached.body, {
+              status: cached.status,
+              statusText: cached.statusText,
+              headers: h,
+            });
           }
         } catch {
           // ignore cache lookup error and fall through
@@ -196,21 +199,36 @@ export default {
         const h = new Headers(normalized.headers);
         const contentType = h.get("content-type") || "";
 
-        // Dynamic HTML documents: Revalidate rapidly so admin visibility changes take effect immediately worldwide
+        // Public HTML documents: Cache at Cloudflare Edge with Stale-While-Revalidate for sub-50ms TTFB worldwide
         if (contentType.includes("text/html")) {
           h.set(
             "Cache-Control",
-            "public, max-age=0, must-revalidate, s-maxage=30"
+            "public, max-age=120, s-maxage=86400, stale-while-revalidate=604800"
           );
-          h.set("Cloudflare-CDN-Cache-Control", "max-age=30");
-          h.set("CDN-Cache-Control", "max-age=30");
+          h.set("Cloudflare-CDN-Cache-Control", "max-age=86400, stale-while-revalidate=604800");
+          h.set("CDN-Cache-Control", "max-age=86400, stale-while-revalidate=604800");
           h.set("X-Edge-Cache", "MISS");
           h.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
           h.set("X-Content-Type-Options", "nosniff");
           h.set("X-Frame-Options", "SAMEORIGIN");
           h.set("Referrer-Policy", "strict-origin-when-cross-origin");
 
-          return new Response(normalized.body, {
+          const bodyBuffer = await normalized.arrayBuffer();
+
+          if (cfCache && ctx && typeof (ctx as any).waitUntil === "function") {
+            try {
+              const cacheResponse = new Response(bodyBuffer, {
+                status: normalized.status,
+                statusText: normalized.statusText,
+                headers: h,
+              });
+              (ctx as any).waitUntil(cfCache.put(cacheKey, cacheResponse));
+            } catch {
+              // ignore cache put error
+            }
+          }
+
+          return new Response(bodyBuffer, {
             status: normalized.status,
             statusText: normalized.statusText,
             headers: h,
@@ -221,10 +239,10 @@ export default {
         if (contentType.includes("application/json")) {
           h.set(
             "Cache-Control",
-            "public, max-age=60, s-maxage=300, stale-while-revalidate=600"
+            "public, max-age=60, s-maxage=3600, stale-while-revalidate=86400"
           );
-          h.set("Cloudflare-CDN-Cache-Control", "max-age=300");
-          h.set("CDN-Cache-Control", "max-age=300");
+          h.set("Cloudflare-CDN-Cache-Control", "max-age=3600");
+          h.set("CDN-Cache-Control", "max-age=3600");
           h.set("X-Edge-Cache", "MISS");
 
           const bodyBuffer = await normalized.arrayBuffer();
