@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "b9c45130-8d46-4cb7-93e2-890123456cd3",
+    "slug": "for-allah-pleasure-and-wrath-what-is-lost-in-translation",
+    "title_bn": "আল্লাহর জন্য, আল্লাহর সন্তুষ্টি, আল্লাহর রাগ: অনুবাদের আড়ালে কী হারিয়ে যায়?",
+    "title_en": "For Allah, Allah's Pleasure, and Allah's Wrath: What is Lost Behind the Translations?"
+  },
+{
     "id": "f2b84120-7a35-4cb6-92d1-789012345bc2",
     "slug": "slavery-war-captives-and-human-dignity-quranic-perspective",
     "title_bn": "কুরআনের আলোকে দাসত্ব, যুদ্ধবন্দী ও মানবমর্যাদা",
