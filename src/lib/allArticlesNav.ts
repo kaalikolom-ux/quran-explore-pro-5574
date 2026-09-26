@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "a7f92034-4b51-4e76-88c9-56789abcdef0",
+    "slug": "quranic-language-external-reality-or-inner-mirror",
+    "title_bn": "কুরআনের ভাষা: বাহ্যিক বাস্তবতা, নাকি অন্তর্জজগতেরও এক আয়না?",
+    "title_en": "The Language of the Quran: External Reality or a Mirror of the Inner Realm?"
+  },
+{
     "id": "b8c54120-7f28-4da6-9f43-123456789abc",
     "slug": "is-maidah-merely-a-dining-table-quran-5-112-114",
     "title_bn": "মাইদা কি শুধু খাবারের দস্তরখান? সূরা আল-মায়িদা ৫:১১২–১১৪-এর আলোকে বিশ্লেষণ",
