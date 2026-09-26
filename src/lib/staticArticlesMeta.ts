@@ -189,6 +189,78 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "b8c54120-7f28-4da6-9f43-123456789abc",
+    "slug": "is-maidah-merely-a-dining-table-quran-5-112-114",
+    "title_bn": "মাইদা কি শুধু খাবারের দস্তরখান? সূরা আল-মায়িদা ৫:১১২–১১৪-এর আলোকে বিশ্লেষণ",
+    "title_en": "Is Ma'idah Merely a Dining Table? A Quranic Linguistic Analysis of 5:112–114",
+    "excerpt_bn": "কুরআনে বর্ণিত ঈসা (আ.)-এর হাওয়ারিয়্যুনদের আসমান থেকে ‘মাইদা’ নাযিলের আবেদন—এটি কি কেবল নিছক খাবারের দস্তরখান, নাকি খাদ্য, রিযিক, ঐশী নিদর্শন, জ্ঞান, অন্তরের প্রশান্তি ও সাক্ষ্যের এক সমন্বিত কুরআনিক ব্যবস্থা? সূরা আল-মায়িদা ৫:১১২–১১৪-এর ভাষাতাত্ত্বিক পাঠ।",
+    "excerpt_en": "A deep linguistic inquiry by Alam M into Surah Al-Ma'idah 5:112–114, examining whether the heavenly Ma'idah was merely a spread of food or a profound synthesis of sustenance, divine signs, inner tranquility, and prophetic testimony.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-26T15:22:52.413Z",
+    "created_at": "2026-09-26T15:22:52.413Z",
+    "updated_at": "2026-09-26T15:22:52.413Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "category_ids": [
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+    ],
+    "tags": [
+      "কুরআনিক",
+      "গবেষণা",
+      "মাইদা",
+      "সূরা আল-মায়িদা",
+      "৫:১১২-১১৪",
+      "ঈসা (আ.)",
+      "শব্দতত্ত্ব",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    "categories": [
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research",
+        "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+        "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+        "sort_order": 4,
+        "is_restricted": false,
+        "show_in_menu": true
+      },
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক সরাসরি বিশ্লেষণ ও তাদাব্বুর।",
+        "description_en": "Direct verse-by-verse Quranic study and reflection.",
+        "sort_order": 1,
+        "is_restricted": false,
+        "show_in_menu": true
+      }
+    ]
+  },
+{
     "id": "f1a84210-b994-4c87-92e1-456789abcdef",
     "slug": "what-losing-salah-means-quran-19-59-children-of-israel",
     "title_bn": "সালাত নষ্ট করা বলতে কী বোঝায়: বনী ইসরাইলের প্রসঙ্গে কুরআন ১৯:৫৯",

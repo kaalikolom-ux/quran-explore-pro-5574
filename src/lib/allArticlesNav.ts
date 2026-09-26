@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "b8c54120-7f28-4da6-9f43-123456789abc",
+    "slug": "is-maidah-merely-a-dining-table-quran-5-112-114",
+    "title_bn": "মাইদা কি শুধু খাবারের দস্তরখান? সূরা আল-মায়িদা ৫:১১২–১১৪-এর আলোকে বিশ্লেষণ",
+    "title_en": "Is Ma'idah Merely a Dining Table? A Quranic Linguistic Analysis of 5:112–114"
+  },
+{
     "id": "f1a84210-b994-4c87-92e1-456789abcdef",
     "slug": "what-losing-salah-means-quran-19-59-children-of-israel",
     "title_bn": "সালাত নষ্ট করা বলতে কী বোঝায়: বনী ইসরাইলের প্রসঙ্গে কুরআন ১৯:৫৯",
