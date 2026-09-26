@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "f1a84210-b994-4c87-92e1-456789abcdef",
+    "slug": "what-losing-salah-means-quran-19-59-children-of-israel",
+    "title_bn": "সালাত নষ্ট করা বলতে কী বোঝায়: বনী ইসরাইলের প্রসঙ্গে কুরআন ১৯:৫৯",
+    "title_en": "What Does 'Losing the Salah' Mean: Quran 19:59 in the Context of the Children of Israel"
+  },
+{
     "id": "e7b93150-a335-4f76-88a2-f6789b142026",
     "slug": "surah-an-nisa-22-26-beyond-conventional-translations",
     "title_bn": "সূরা আন-নিসা ২২–২৬: প্রচলিত অনুবাদের বাইরে কিছু প্রশ্ন",

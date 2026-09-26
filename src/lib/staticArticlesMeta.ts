@@ -189,6 +189,78 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "f1a84210-b994-4c87-92e1-456789abcdef",
+    "slug": "what-losing-salah-means-quran-19-59-children-of-israel",
+    "title_bn": "সালাত নষ্ট করা বলতে কী বোঝায়: বনী ইসরাইলের প্রসঙ্গে কুরআন ১৯:৫৯",
+    "title_en": "What Does 'Losing the Salah' Mean: Quran 19:59 in the Context of the Children of Israel",
+    "excerpt_bn": "সূরা মারইয়াম ১৯:৫৯-এ ব্যবহৃত ‘আদাউস সালাতা’ (أَضَاعُوا الصَّلَاةَ) বাক্যাংশের ভাষাতাত্ত্বিক বিশ্লেষণ, বনী ইসরাইলের ধর্মীয় পরিবর্তন, শাহারিত-মিনহা-মারিভ প্রার্থনা ও শেমা ইসরায়েল এবং সালাতের সঙ্গে প্রবৃত্তির অনুসরণের সম্পর্ক নিয়ে আলম এম.-এর গভীর গবেষণা।",
+    "excerpt_en": "A profound linguistic and theological research by Alam M on Surah Maryam 19:59, analyzing 'ada'u as-salata' (losing the prayer), the religious transformations of the Children of Israel, and the intrinsic link between Salah and overcoming desires.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-26T13:09:46.120Z",
+    "created_at": "2026-09-26T13:09:46.120Z",
+    "updated_at": "2026-09-26T13:09:46.120Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "category_ids": [
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+    ],
+    "tags": [
+      "কুরআনিক",
+      "গবেষণা",
+      "সালাত",
+      "সূরা মারইয়াম",
+      "১৯:৫৯",
+      "বনী ইসরাইল",
+      "শব্দতত্ত্ব",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    "categories": [
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research",
+        "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+        "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+        "sort_order": 4,
+        "is_restricted": false,
+        "show_in_menu": true
+      },
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক সরাসরি বিশ্লেষণ ও তাদাব্বুর।",
+        "description_en": "Direct verse-by-verse Quranic study and reflection.",
+        "sort_order": 1,
+        "is_restricted": false,
+        "show_in_menu": true
+      }
+    ]
+  },
+{
     "id": "e7b93150-a335-4f76-88a2-f6789b142026",
     "slug": "surah-an-nisa-22-26-beyond-conventional-translations",
     "title_bn": "সূরা আন-নিসা ২২–২৬: প্রচলিত অনুবাদের বাইরে কিছু প্রশ্ন",
