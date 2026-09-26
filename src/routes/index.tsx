@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
       { name: "author", content: "আলম এম., কুরআন অন্বেষা" },
       { name: "publisher", content: "কুরআন অন্বেষা — Quran Explorer" },
-      { httpEquiv: "content-language", content: "bn, en" },
+      { httpEquiv: "content-language", content: "bn" },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://wooniche.com/" },
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
@@ -62,9 +62,6 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: "https://wooniche.com/" },
-      { rel: "alternate", hrefLang: "bn", href: "https://wooniche.com/" },
-      { rel: "alternate", hrefLang: "en", href: "https://wooniche.com/" },
-      { rel: "alternate", hrefLang: "x-default", href: "https://wooniche.com/" },
       { rel: "sitemap", type: "application/xml", title: "Sitemap", href: "https://wooniche.com/sitemap.xml" },
     ],
     scripts: [
