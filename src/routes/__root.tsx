@@ -185,14 +185,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         crossOrigin: "anonymous",
       },
       {
-        rel: "preload",
+        rel: "stylesheet",
         href: appCss,
-        as: "style",
       },
-      { rel: "icon", href: "/qaf-favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "icon", href: "/qaf-favicon.png", type: "image/png" },
+      { rel: "icon", href: "/qaf-favicon.svg", type: "image/svg+xml" },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/qaf-favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
     ],
@@ -256,6 +256,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="bn" className="dark">
       <head>
         <HeadContent />
+        <link rel="stylesheet" href={appCss} />
         <style
           dangerouslySetInnerHTML={{
             __html: `
@@ -263,19 +264,16 @@ function RootShell({ children }: { children: ReactNode }) {
               html.theme-sepia{--background:#fbf7ee;--foreground:#2d261e;--primary:#1dbb9b;--card:#f5eedb;--border:#dfd2b5}
               html.theme-light{--background:#f7fafc;--foreground:#0f172a;--primary:#1dbb9b;--card:#ffffff;--border:#e2e8f0}
               html,body{margin:0;padding:0;background-color:var(--background,#091a1f);color:var(--foreground,#e6f1f2);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+              a{color:inherit;text-decoration:none}
+              svg{max-width:100%}
             `,
           }}
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){if(typeof window!=="undefined"&&window.location.hostname==="www.wooniche.com"){window.location.replace(window.location.href.replace("://www.","://"));return;}try{var p=JSON.parse(localStorage.getItem("quran_explorer_unified_prefs_v1")||"{}");var m=p.themeMode||(p.dark===false?"sepia":"dark");document.documentElement.classList.remove("dark","theme-sepia","theme-slate","theme-light");if(m==="dark"){document.documentElement.classList.add("dark");}else if(m==="sepia"){document.documentElement.classList.add("theme-sepia");}else if(m==="slate"){document.documentElement.classList.add("theme-slate");}else if(m==="light"){document.documentElement.classList.add("theme-light");}else{document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.add("dark");}
-            var l=document.createElement('link');l.rel='stylesheet';l.href='${appCss}';document.head.appendChild(l);
-            })();`,
+            __html: `(function(){if(typeof window!=="undefined"&&window.location.hostname==="www.wooniche.com"){window.location.replace(window.location.href.replace("://www.","://"));return;}try{var p=JSON.parse(localStorage.getItem("quran_explorer_unified_prefs_v1")||"{}");var m=p.themeMode||(p.dark===false?"sepia":"dark");document.documentElement.classList.remove("dark","theme-sepia","theme-slate","theme-light");if(m==="dark"){document.documentElement.classList.add("dark");}else if(m==="sepia"){document.documentElement.classList.add("theme-sepia");}else if(m==="slate"){document.documentElement.classList.add("theme-slate");}else if(m==="light"){document.documentElement.classList.add("theme-light");}else{document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.add("dark");}})();`,
           }}
         />
-        <noscript>
-          <link rel="stylesheet" href={appCss} />
-        </noscript>
       </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-primary/20 selection:text-primary">
         {children}

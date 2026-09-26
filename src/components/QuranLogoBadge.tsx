@@ -10,9 +10,12 @@ export function QafIcon({ className = "size-5" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
+      width="20"
+      height="20"
       fill="currentColor"
       fillRule="evenodd"
       className={className}
+      style={{ maxWidth: "100%", maxHeight: "100%" }}
       aria-hidden="true"
     >
       <path d={QAF_PATH_24} />
@@ -31,6 +34,7 @@ export function QuranLogoBadge({
 }: QuranLogoBadgeProps) {
   return (
     <div
+      style={{ width: "32px", height: "32px", minWidth: "32px", minHeight: "32px" }}
       className={`flex shrink-0 items-center justify-center bg-[#115360]/15 dark:bg-[#1a9e8f]/20 text-[#115360] dark:text-[#1a9e8f] border border-[#115360]/30 dark:border-[#1a9e8f]/40 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
     >
       <QafIcon className={`${iconClassName} shrink-0`} />

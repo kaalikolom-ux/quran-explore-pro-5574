@@ -19,6 +19,9 @@ export function QuranExplorerLogo({ className = "", size = "md" }: QuranExplorer
     <div className={`inline-flex items-center shrink-0 select-none ${className}`}>
       <svg
         viewBox="0 0 240 44"
+        width="160"
+        height="30"
+        style={{ maxWidth: "100%", height: "auto" }}
         className={`w-auto ${heightClass} object-contain select-none fill-[#115360] dark:fill-[#38d9c2] transition-colors`}
         role="img"
         aria-label="Qur'an Explorer"
