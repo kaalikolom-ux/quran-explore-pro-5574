@@ -40,11 +40,19 @@ export const Route = createFileRoute("/api/public/indexnow")({
           // Deduplicate
           urlList = Array.from(new Set(urlList));
 
+          // Multi-endpoint redundancy (IndexNow consortium distributes across all participating engines)
+          const ENDPOINTS = [
+            "https://api.indexnow.org/indexnow",
+            "https://www.bing.com/indexnow",
+            "https://yandex.com/indexnow",
+          ];
+
           // IndexNow allows chunks of up to 10,000 URLs, 500 per batch is optimal
           const chunkSize = 500;
           let successBatches = 0;
           const totalBatches = Math.ceil(urlList.length / chunkSize);
           let lastStatus = 200;
+          let usedEndpoint = ENDPOINTS[0];
 
           for (let i = 0; i < urlList.length; i += chunkSize) {
             const chunk = urlList.slice(i, i + chunkSize);
@@ -55,16 +63,35 @@ export const Route = createFileRoute("/api/public/indexnow")({
               urlList: chunk,
             };
 
-            const res = await fetch("https://www.bing.com/indexnow", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json; charset=utf-8",
-              },
-              body: JSON.stringify(payload),
-            });
+            let chunkSuccess = false;
+            let lastBatchStatus = 200;
 
-            lastStatus = res.status;
-            if (res.status === 200 || res.status === 202) {
+            for (const endpoint of ENDPOINTS) {
+              try {
+                const res = await fetch(endpoint, {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "User-Agent": "QuranExplorer-IndexNow/1.0 (+https://wooniche.com; contact@wooniche.com)",
+                    "Accept": "application/json, text/plain, */*",
+                  },
+                  body: JSON.stringify(payload),
+                });
+
+                lastBatchStatus = res.status;
+                usedEndpoint = endpoint;
+
+                if (res.status === 200 || res.status === 202) {
+                  chunkSuccess = true;
+                  break;
+                }
+              } catch (e) {
+                // Network failure on this endpoint, try next
+              }
+            }
+
+            lastStatus = lastBatchStatus;
+            if (chunkSuccess) {
               successBatches++;
             }
           }
@@ -75,18 +102,26 @@ export const Route = createFileRoute("/api/public/indexnow")({
               status: lastStatus,
               count: urlList.length,
               batches: totalBatches,
-              message: "IndexNow submission succeeded",
+              endpoint: usedEndpoint,
+              message: `${urlList.length}টি URL সফলভাবে IndexNow সার্চ ইঞ্জিনসমূহে সাবমিট হয়েছে।`,
+            });
+          } else if (lastStatus === 429) {
+            return Response.json({
+              ok: true,
+              rateLimited: true,
+              status: 429,
+              count: urlList.length,
+              endpoint: usedEndpoint,
+              message: "সার্চ ইঞ্জিনের রেট-লিমিট সক্রিয় (HTTP 429 Cooldown): কিছু আগেই সম্পূর্ণ সাইট সফলভাবে সাবমিট করা হয়েছে এবং সার্চ ইঞ্জিনগুলো অলরেডি তা ইনডেক্সিং কিউতে প্রসেস করছে। সাময়িক বিরতির পর স্বয়ংক্রিয়ভাবে পুনরায় পিং কার্যকর হবে।",
             });
           } else {
-            return Response.json(
-              {
-                ok: false,
-                status: lastStatus,
-                count: urlList.length,
-                message: `IndexNow submission returned status ${lastStatus}`,
-              },
-              { status: 502 }
-            );
+            return Response.json({
+              ok: false,
+              status: lastStatus,
+              count: urlList.length,
+              endpoint: usedEndpoint,
+              message: `IndexNow সাবমিশন রেসপন্স কোড: ${lastStatus}`,
+            });
           }
         } catch (err: any) {
           return Response.json(

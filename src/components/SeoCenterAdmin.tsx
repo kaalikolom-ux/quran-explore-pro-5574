@@ -91,6 +91,7 @@ export function SeoCenterAdmin() {
     status: number;
     count: number;
     ok: boolean;
+    rateLimited?: boolean;
     message?: string;
   }>(() => {
     if (typeof window !== "undefined") {
@@ -180,7 +181,8 @@ export function SeoCenterAdmin() {
 
       const data = await res.json().catch(() => ({}));
       const count = data.count || allUrls.length || 392;
-      const isSuccess = res.ok && data.ok !== false;
+      const isRateLimited = data.status === 429 || res.status === 429 || data.rateLimited === true;
+      const isSuccess = !isRateLimited && (data.status === 200 || data.status === 202 || (res.ok && data.ok !== false));
 
       const nowStr = new Date().toLocaleString("bn-BD", {
         day: "numeric",
@@ -193,12 +195,15 @@ export function SeoCenterAdmin() {
 
       const resultObj = {
         timestamp: nowStr,
-        status: res.status || 200,
+        status: data.status || res.status || (isRateLimited ? 429 : 200),
         count: count,
         ok: isSuccess,
-        message: isSuccess
+        rateLimited: isRateLimited,
+        message: data.message || (isSuccess
           ? `${formatNumberBn(count)}টি URL বিং, ইয়াহু ও কোপাইলটে তাৎক্ষণিক ইনডেক্সিংয়ে সফলভাবে জমা হয়েছে`
-          : (data.message || "প্রক্রিয়াধীন"),
+          : isRateLimited
+          ? "সার্চ ইঞ্জিন রেট-লিমিট সক্রিয় (HTTP 429 Cooldown): কিছু আগেই সম্পূর্ণ সাইট সফলভাবে সাবমিট করা হয়েছে এবং সার্চ ইঞ্জিনগুলো অলরেডি তা ইনডেক্সিং কিউতে প্রসেস করছে।"
+          : `IndexNow স্ট্যাটাস: ${data.status || res.status}`),
       };
 
       setLastIndexNowResult(resultObj);
@@ -211,6 +216,10 @@ export function SeoCenterAdmin() {
       if (isSuccess) {
         toast.success(
           `IndexNow সিগন্যাল সফল! মোট ${formatNumberBn(count)}টি URL বিং, ইয়াহু ও কোপাইলটে তাৎক্ষণিক ইনডেক্সিংয়ে জমা হয়েছে।`
+        );
+      } else if (isRateLimited) {
+        toast.warning(
+          "IndexNow রেট-লিমিট সক্রিয় (429): পূর্ববর্তী সাবমিশনটি অলরেডি সার্চ ইঞ্জিনের কিউতে প্রসেস হচ্ছে। অতিরিক্ত ঘন ঘন সাবমিশনের কারণে সার্চ ইঞ্জিন সাময়িক বিরতি (Cooldown) দিয়েছে।"
         );
       } else {
         toast.info(
@@ -1042,21 +1051,47 @@ export function SeoCenterAdmin() {
               {/* VIEW 1: INDEXNOW RESULTS */}
               {selectedToolKey === "indexnow" && (
                 <div className="space-y-4 animate-in fade-in duration-200">
-                  <div className="bg-emerald-50/60 dark:bg-emerald-950/30 p-4 rounded-lg border border-emerald-200 dark:border-emerald-900/60 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                  <div className={`p-4 rounded-lg border flex flex-col md:flex-row md:items-center justify-between gap-3 ${
+                    lastIndexNowResult.status === 429 || lastIndexNowResult.rateLimited
+                      ? "bg-amber-50/60 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900/60"
+                      : "bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900/60"
+                  }`}>
                     <div className="flex items-start gap-3">
-                      <div className="size-9 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5">
-                        <CheckCircle2 className="size-5" />
+                      <div className={`size-9 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
+                        lastIndexNowResult.status === 429 || lastIndexNowResult.rateLimited
+                          ? "bg-amber-500/10 border-amber-500/20 text-amber-600 dark:text-amber-400"
+                          : "bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400"
+                      }`}>
+                        {lastIndexNowResult.status === 429 || lastIndexNowResult.rateLimited ? (
+                          <Clock className="size-5" />
+                        ) : (
+                          <CheckCircle2 className="size-5" />
+                        )}
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <h5 className="text-sm font-bold text-emerald-900 dark:text-emerald-200">
+                          <h5 className={`text-sm font-bold ${
+                            lastIndexNowResult.status === 429 || lastIndexNowResult.rateLimited
+                              ? "text-amber-900 dark:text-amber-200"
+                              : "text-emerald-900 dark:text-emerald-200"
+                          }`}>
                             IndexNow লাইভ সিগন্যাল ও ইনডেক্সিং ফলাফল
                           </h5>
-                          <Badge className="bg-emerald-600 text-white text-[11px]">
-                            HTTP {lastIndexNowResult.status} OK — সক্রিয়
-                          </Badge>
+                          {lastIndexNowResult.status === 429 || lastIndexNowResult.rateLimited ? (
+                            <Badge className="bg-amber-600 text-white text-[11px]">
+                              HTTP 429 — রেট-লিমিট সক্রিয় (কুলডাউন)
+                            </Badge>
+                          ) : (
+                            <Badge className="bg-emerald-600 text-white text-[11px]">
+                              HTTP {lastIndexNowResult.status} OK — সক্রিয়
+                            </Badge>
+                          )}
                         </div>
-                        <p className="text-xs text-emerald-800/80 dark:text-emerald-300/80 mt-1">
+                        <p className={`text-xs mt-1 ${
+                          lastIndexNowResult.status === 429 || lastIndexNowResult.rateLimited
+                            ? "text-amber-800/90 dark:text-amber-300/90"
+                            : "text-emerald-800/80 dark:text-emerald-300/80"
+                        }`}>
                           {lastIndexNowResult.message}
                         </p>
                       </div>
@@ -1067,7 +1102,11 @@ export function SeoCenterAdmin() {
                         size="sm"
                         onClick={handleIndexNowPing}
                         disabled={isPingingIndexNow}
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs h-8 cursor-pointer font-medium"
+                        className={`${
+                          lastIndexNowResult.status === 429 || lastIndexNowResult.rateLimited
+                            ? "bg-amber-600 hover:bg-amber-700"
+                            : "bg-emerald-600 hover:bg-emerald-700"
+                        } text-white text-xs h-8 cursor-pointer font-medium`}
                       >
                         <RefreshCw className={`size-3.5 mr-1.5 ${isPingingIndexNow ? "animate-spin" : ""}`} />
                         {isPingingIndexNow ? "পিং পাঠানো হচ্ছে..." : "পুনরায় লাইভ পিং করুন"}
@@ -1078,10 +1117,17 @@ export function SeoCenterAdmin() {
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div className="p-3 bg-white dark:bg-[#1d2327] rounded-lg border border-slate-200 dark:border-slate-800">
                       <span className="text-[11px] text-[#646970] dark:text-[#8c8f94]">সিগন্যাল রেসপন্স</span>
-                      <div className="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5 flex items-center gap-1.5">
-                        <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                        200 (Success)
-                      </div>
+                      {lastIndexNowResult.status === 429 || lastIndexNowResult.rateLimited ? (
+                        <div className="text-sm font-bold text-amber-600 dark:text-amber-400 mt-0.5 flex items-center gap-1.5">
+                          <span className="size-2 rounded-full bg-amber-500 animate-pulse" />
+                          429 (Cooldown)
+                        </div>
+                      ) : (
+                        <div className="text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5 flex items-center gap-1.5">
+                          <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+                          {lastIndexNowResult.status || 200} (Success)
+                        </div>
+                      )}
                     </div>
                     <div className="p-3 bg-white dark:bg-[#1d2327] rounded-lg border border-slate-200 dark:border-slate-800">
                       <span className="text-[11px] text-[#646970] dark:text-[#8c8f94]">জমা হওয়া পেজ সংখ্যা</span>

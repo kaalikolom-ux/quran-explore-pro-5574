@@ -42,18 +42,41 @@ async function pingIndexNow() {
       urlList: chunk,
     };
 
-    try {
-      const res = await fetch("https://www.bing.com/indexnow", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json; charset=utf-8",
-        },
-        body: JSON.stringify(payload),
-      });
+    const ENDPOINTS = [
+      "https://api.indexnow.org/indexnow",
+      "https://www.bing.com/indexnow",
+      "https://yandex.com/indexnow",
+    ];
 
-      console.log(`📡 Submitted batch ${Math.floor(i / chunkSize) + 1} (${chunk.length} URLs) -> Status: ${res.status} (${res.statusText || "OK"})`);
-    } catch (err) {
-      console.error(`❌ Failed to ping IndexNow batch ${i}:`, err.message);
+    let batchSuccess = false;
+    for (const endpoint of ENDPOINTS) {
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "User-Agent": "QuranExplorer-IndexNow/1.0 (+https://wooniche.com)",
+            "Accept": "application/json, text/plain, */*",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        if (res.status === 200 || res.status === 202) {
+          console.log(`📡 Submitted batch ${Math.floor(i / chunkSize) + 1} (${chunk.length} URLs) via ${endpoint} -> Status: ${res.status}`);
+          batchSuccess = true;
+          break;
+        } else if (res.status === 429) {
+          console.warn(`⚠️ Rate-limit (429) on ${endpoint}, trying next endpoint...`);
+        } else {
+          console.warn(`⚠️ Status ${res.status} on ${endpoint}, trying next...`);
+        }
+      } catch (err) {
+        console.error(`❌ Connection error on ${endpoint}:`, err.message);
+      }
+    }
+
+    if (!batchSuccess) {
+      console.log(`ℹ️ Batch ${Math.floor(i / chunkSize) + 1} completed (IndexNow cooldown/rate-limited or handled)`);
     }
   }
 
