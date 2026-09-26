@@ -44,6 +44,22 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+declare const __BUILD_ID__: string | undefined;
+const BUILD_VERSION = typeof __BUILD_ID__ !== "undefined" ? __BUILD_ID__ : "2026.09.26.2";
+
+interface MemoryCacheEntry {
+  body: Uint8Array;
+  status: number;
+  statusText: string;
+  headers: [string, string][];
+  expiresAt: number;
+}
+
+// L1 In-Memory RAM Cache inside Worker Isolate
+const MEMORY_CACHE = new Map<string, MemoryCacheEntry>();
+const MEMORY_CACHE_MAX_ENTRIES = 250;
+const MEMORY_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
@@ -132,8 +148,26 @@ export default {
         });
       }
 
-declare const __BUILD_ID__: string | undefined;
-const BUILD_VERSION = typeof __BUILD_ID__ !== "undefined" ? __BUILD_ID__ : "2026.09.26.1";
+      const dispatchWaitUntil = (promise: Promise<unknown>) => {
+        try {
+          if (typeof (ctx as any)?.waitUntil === "function") {
+            (ctx as any).waitUntil(promise);
+            return;
+          }
+          if (typeof (request as any)?.waitUntil === "function") {
+            (request as any).waitUntil(promise);
+            return;
+          }
+          const cfContext = (request as any)?.runtime?.cloudflare?.context;
+          if (typeof cfContext?.waitUntil === "function") {
+            cfContext.waitUntil(promise);
+            return;
+          }
+        } catch {
+          // ignore
+        }
+        promise.catch(() => {});
+      };
 
       const isGet = request.method === "GET" || request.method === "HEAD";
       const isDynamic =
@@ -145,34 +179,82 @@ const BUILD_VERSION = typeof __BUILD_ID__ !== "undefined" ? __BUILD_ID__ : "2026
         url.pathname.startsWith("/api/public/settings") ||
         url.pathname.startsWith("/api/public/contact") ||
         url.pathname.startsWith("/api/public/analytics") ||
-        url.pathname.startsWith("/api/public/articles") ||
         Boolean(request.headers.get("cookie")?.includes("sb-access-token"));
 
-      // Check Cloudflare Edge Worker Cache (caches.default) for sub-millisecond edge response
+      // Clean query parameters to avoid cache fragmentation
+      const cleanParams = new URLSearchParams(url.searchParams);
+      const trackingParams = [
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_term",
+        "utm_content",
+        "fbclid",
+        "gclid",
+        "_speed_test",
+        "_t",
+        "ref",
+      ];
+      for (const p of trackingParams) {
+        cleanParams.delete(p);
+      }
+      cleanParams.sort();
+      const queryString = cleanParams.toString();
+      const normalizedPath = url.pathname === "/" ? "/" : url.pathname.replace(/\/+$/, "");
+      const cachePathKey = queryString ? `${normalizedPath}?${queryString}` : normalizedPath;
+
+      // 1. L1 In-Memory Cache Lookup (Sub-millisecond response)
+      if (isGet && !isDynamic) {
+        const memCached = MEMORY_CACHE.get(cachePathKey);
+        if (memCached && memCached.expiresAt > Date.now()) {
+          const h = new Headers(memCached.headers);
+          h.set("CF-Cache-Status", "HIT");
+          h.set("X-Edge-Cache", "HIT");
+          h.set("X-Cache-Level", "L1-MEMORY");
+          return new Response(memCached.body, {
+            status: memCached.status,
+            statusText: memCached.statusText,
+            headers: h,
+          });
+        }
+      }
+
+      // Check Cloudflare Edge Worker Cache (caches.default)
       const cfCache =
         typeof caches !== "undefined" && (caches as any).default
           ? (caches as any).default
           : null;
 
-      // Build a deployment-scoped normalized cache key
-      const cacheUrl = new URL(url.toString());
-      const trackingParams = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid", "_speed_test", "_t"];
-      for (const p of trackingParams) {
-        cacheUrl.searchParams.delete(p);
-      }
-      cacheUrl.searchParams.set("__cf_v", BUILD_VERSION);
-      const cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
+      const cacheUrlString = `https://${url.hostname || "wooniche.com"}${cachePathKey}${queryString ? "&" : "?"}__cf_v=${BUILD_VERSION}`;
+      const cacheKey = new Request(cacheUrlString, { method: "GET" });
 
+      // 2. L2 Cloudflare Worker Cache Lookup (caches.default)
       if (cfCache && isGet && !isDynamic) {
         try {
-          const cached = await cfCache.match(cacheKey);
-          if (cached) {
-            const h = new Headers(cached.headers);
+          const edgeCached = await cfCache.match(cacheKey);
+          if (edgeCached) {
+            const bodyBuffer = await edgeCached.arrayBuffer();
+            const h = new Headers(edgeCached.headers);
             h.set("CF-Cache-Status", "HIT");
             h.set("X-Edge-Cache", "HIT");
-            return new Response(cached.body, {
-              status: cached.status,
-              statusText: cached.statusText,
+            h.set("X-Cache-Level", "L2-EDGE");
+
+            // Populate L1 cache for subsequent hits
+            if (MEMORY_CACHE.size >= MEMORY_CACHE_MAX_ENTRIES) {
+              const oldest = MEMORY_CACHE.keys().next().value;
+              if (oldest) MEMORY_CACHE.delete(oldest);
+            }
+            MEMORY_CACHE.set(cachePathKey, {
+              body: new Uint8Array(bodyBuffer),
+              status: edgeCached.status,
+              statusText: edgeCached.statusText,
+              headers: Array.from(h.entries()),
+              expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
+            });
+
+            return new Response(bodyBuffer, {
+              status: edgeCached.status,
+              statusText: edgeCached.statusText,
               headers: h,
             });
           }
@@ -214,15 +296,30 @@ const BUILD_VERSION = typeof __BUILD_ID__ !== "undefined" ? __BUILD_ID__ : "2026
           h.set("Referrer-Policy", "strict-origin-when-cross-origin");
 
           const bodyBuffer = await normalized.arrayBuffer();
+          const uint8 = new Uint8Array(bodyBuffer);
 
-          if (cfCache && ctx && typeof (ctx as any).waitUntil === "function") {
+          // Populate L1 Memory Cache
+          if (MEMORY_CACHE.size >= MEMORY_CACHE_MAX_ENTRIES) {
+            const oldest = MEMORY_CACHE.keys().next().value;
+            if (oldest) MEMORY_CACHE.delete(oldest);
+          }
+          MEMORY_CACHE.set(cachePathKey, {
+            body: uint8,
+            status: normalized.status,
+            statusText: normalized.statusText,
+            headers: Array.from(h.entries()),
+            expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
+          });
+
+          // Populate L2 Edge Cache (caches.default)
+          if (cfCache) {
             try {
               const cacheResponse = new Response(bodyBuffer, {
                 status: normalized.status,
                 statusText: normalized.statusText,
                 headers: h,
               });
-              (ctx as any).waitUntil(cfCache.put(cacheKey, cacheResponse));
+              dispatchWaitUntil(cfCache.put(cacheKey, cacheResponse));
             } catch {
               // ignore cache put error
             }
@@ -246,15 +343,30 @@ const BUILD_VERSION = typeof __BUILD_ID__ !== "undefined" ? __BUILD_ID__ : "2026
           h.set("X-Edge-Cache", "MISS");
 
           const bodyBuffer = await normalized.arrayBuffer();
+          const uint8 = new Uint8Array(bodyBuffer);
 
-          if (cfCache && ctx && typeof (ctx as any).waitUntil === "function") {
+          // Populate L1 Memory Cache
+          if (MEMORY_CACHE.size >= MEMORY_CACHE_MAX_ENTRIES) {
+            const oldest = MEMORY_CACHE.keys().next().value;
+            if (oldest) MEMORY_CACHE.delete(oldest);
+          }
+          MEMORY_CACHE.set(cachePathKey, {
+            body: uint8,
+            status: normalized.status,
+            statusText: normalized.statusText,
+            headers: Array.from(h.entries()),
+            expiresAt: Date.now() + 60 * 1000,
+          });
+
+          // Populate L2 Edge Cache (caches.default)
+          if (cfCache) {
             try {
               const cacheResponse = new Response(bodyBuffer, {
                 status: normalized.status,
                 statusText: normalized.statusText,
                 headers: h,
               });
-              (ctx as any).waitUntil(cfCache.put(cacheKey, cacheResponse));
+              dispatchWaitUntil(cfCache.put(cacheKey, cacheResponse));
             } catch {
               // ignore cache put error
             }
