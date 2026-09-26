@@ -189,6 +189,78 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "f2b84120-7a35-4cb6-92d1-789012345bc2",
+    "slug": "slavery-war-captives-and-human-dignity-quranic-perspective",
+    "title_bn": "কুরআনের আলোকে দাসত্ব, যুদ্ধবন্দী ও মানবমর্যাদা",
+    "title_en": "Slavery, War Captives, and Human Dignity in Light of the Quran",
+    "excerpt_bn": "ইসলামের নামে দাসত্ব, যুদ্ধবন্দী নারী ও যৌনদাসত্বের বৈধতা নিয়ে যে প্রশ্নগুলো ওঠে—কুরআনের নিজস্ব ভাষা, সূরা মুহাম্মদ ৪৭:৪-এর বিধান, মানবমর্যাদা (১৭:৭০) এবং ৪:৮২ ফিল্টারের সামগ্রিক সামঞ্জস্যের আলোকে আলম এম.-এর এক গভীর গবেষণা।",
+    "excerpt_en": "A comprehensive linguistic and contextual Quranic research by Alam M on slavery, war captives, and human dignity, analyzing Surah Muhammad 47:4, human inviolability in 17:70, and the systematic coherence of the Quran.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-26T16:53:55.089Z",
+    "created_at": "2026-09-26T16:53:55.089Z",
+    "updated_at": "2026-09-26T16:53:55.089Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "category_ids": [
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+    ],
+    "tags": [
+      "কুরআনিক",
+      "গবেষণা",
+      "দাসত্ব",
+      "যুদ্ধবন্দী",
+      "মানবমর্যাদা",
+      "সূরা মুহাম্মদ ৪৭:৪",
+      "শব্দতত্ত্ব",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    "categories": [
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research",
+        "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+        "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+        "sort_order": 4,
+        "is_restricted": false,
+        "show_in_menu": true
+      },
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক সরাসরি বিশ্লেষণ ও তাদাব্বুর।",
+        "description_en": "Direct verse-by-verse Quranic study and reflection.",
+        "sort_order": 1,
+        "is_restricted": false,
+        "show_in_menu": true
+      }
+    ]
+  },
+{
     "id": "e8a93140-5c62-4f87-99d0-67890abcdef1",
     "slug": "quran-kitab-arabi-linguistic-analysis-beyond-conventional-views",
     "title_bn": "কুরআন, কিতাব ও ‘আরবি’: প্রচলিত ধারণার বাইরে কুরআনিক শব্দতত্ত্বের আলোকে এক গভীর অনুসন্ধান",

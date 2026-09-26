@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "f2b84120-7a35-4cb6-92d1-789012345bc2",
+    "slug": "slavery-war-captives-and-human-dignity-quranic-perspective",
+    "title_bn": "কুরআনের আলোকে দাসত্ব, যুদ্ধবন্দী ও মানবমর্যাদা",
+    "title_en": "Slavery, War Captives, and Human Dignity in Light of the Quran"
+  },
+{
     "id": "e8a93140-5c62-4f87-99d0-67890abcdef1",
     "slug": "quran-kitab-arabi-linguistic-analysis-beyond-conventional-views",
     "title_bn": "কুরআন, কিতাব ও ‘আরবি’: প্রচলিত ধারণার বাইরে কুরআনিক শব্দতত্ত্বের আলোকে এক গভীর অনুসন্ধান",
