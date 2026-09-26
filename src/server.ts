@@ -205,6 +205,10 @@ export default {
           h.set("Cloudflare-CDN-Cache-Control", "max-age=30");
           h.set("CDN-Cache-Control", "max-age=30");
           h.set("X-Edge-Cache", "MISS");
+          h.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+          h.set("X-Content-Type-Options", "nosniff");
+          h.set("X-Frame-Options", "SAMEORIGIN");
+          h.set("Referrer-Policy", "strict-origin-when-cross-origin");
 
           return new Response(normalized.body, {
             status: normalized.status,

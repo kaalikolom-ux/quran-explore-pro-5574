@@ -27,16 +27,23 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "পবিত্র কুরআনের প্রতিটি শব্দের অর্থ, সহজ বাংলা অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও গবেষণামূলক প্রবন্ধ পড়ুন — কুরআন অন্বেষা প্ল্যাটফর্ম।",
+          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, উচ্চারণ, সহজ অনুবাদ ও আধুনিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা প্ল্যাটফর্মে।",
       },
+      { name: "keywords", content: "কুরআন, শব্দে শব্দে কুরআন, কুরআন অনুবাদ, বাংলা কুরআন, আল কুরআন, Quran Bangla, Word by word Quran, Quran Explorer, কুরআন অন্বেষা" },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { name: "author", content: "আলম এম., কুরআন অন্বেষা" },
+      { name: "publisher", content: "কুরআন অন্বেষা — Quran Explorer" },
+      { httpEquiv: "content-language", content: "bn, en" },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://wooniche.com/" },
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
+      { property: "og:locale", content: "bn_BD" },
+      { property: "og:locale:alternate", content: "en_US" },
       { property: "og:title", content: "কুরআন অন্বেষা — প্রতিটি শব্দের অর্থ, সহজ অনুবাদ ও গবেষণা" },
       {
         property: "og:description",
         content:
-          "পবিত্র কুরআনের প্রতিটি শব্দের অর্থ, সহজ বাংলা অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও গবেষণামূলক প্রবন্ধ পড়ুন — কুরআন অন্বেষা প্ল্যাটফর্ম।",
+          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, উচ্চারণ, সহজ অনুবাদ ও আধুনিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা প্ল্যাটফর্মে।",
       },
       { property: "og:image", content: "https://wooniche.com/og-image.jpg" },
       { property: "og:image:secure_url", content: "https://wooniche.com/og-image.jpg" },
@@ -49,7 +56,7 @@ export const Route = createFileRoute("/")({
       {
         name: "twitter:description",
         content:
-          "পবিত্র কুরআনের প্রতিটি শব্দের অর্থ, সহজ বাংলা অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও গবেষণামূলক প্রবন্ধ পড়ুন — কুরআন অন্বেষা প্ল্যাটফর্ম।",
+          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, উচ্চারণ, সহজ অনুবাদ ও আধুনিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা প্ল্যাটফর্মে।",
       },
       { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
     ],
@@ -60,6 +67,49 @@ export const Route = createFileRoute("/")({
       { rel: "alternate", hrefLang: "x-default", href: "https://wooniche.com/" },
       { rel: "sitemap", type: "application/xml", title: "Sitemap", href: "https://wooniche.com/sitemap.xml" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "কুরআন অন্বেষা প্ল্যাটফর্মের মূল উদ্দেশ্য কী?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "কুরআন অন্বেষা (Quran Explorer) হলো পবিত্র কুরআনের প্রতিটি শব্দের মূলধাতু (Root Word), ব্যাকরণিক রূপ ও বাংলা অর্থসহ ১১৪টি সূরার আধুনিক তাদাব্বুর ও গবেষণামূলক ডিজিটাল প্ল্যাটফর্ম।"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "কুরআন অন্বেষায় কি বৈজ্ঞানিক শব্দকোষ ও গবেষণামূলক প্রবন্ধ রয়েছে?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "হ্যাঁ, এতে ৮০০+ কুরআনিক পরিভাষার প্রামাণ্য ও বিজ্ঞানভিত্তিক গ্লোসারি (Master Lexicon) এবং সূরা ৪:৮২ এর মেথডোলজি অনুসারে রচিত সমসাময়িক গবেষণামূলক প্রবন্ধ নিয়মিত প্রকাশিত হয়।"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "কুরআন অন্বেষা কি অফলাইনে ও মোবাইল ফোনে ব্যবহার করা যায়?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "হ্যাঁ, কুরআন অন্বেষা একটি প্রগ্রেসিভ ওয়েব অ্যাপ (PWA) এবং এর রয়েছে ডেডিকেটেড অ্যান্ড্রয়েড এভারগ্রিন হাইব্রিড অ্যাপ (APK), যা ইন্টারনেট ছাড়াও অফলাইনে সম্পূর্ণ ১১৪টি সূরা পড়ার সুবিধা দেয়।"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "এখানে কীভাবে শব্দে শব্দে অনুসন্ধান করা যায়?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "যেকোনো পাতার গ্লোবাল সার্চ (⌘K / Ctrl+K) ডায়ালগ ব্যবহার করে বাংলা অর্থ, আরবী শব্দ বা ইংরেজি উচ্চারণ দিয়ে তাৎক্ষণিকভাবে সমগ্র কুরআনের প্রাসঙ্গিক আয়াত ও প্রবন্ধ খুঁজে নেওয়া যায়।"
+              }
+            }
+          ]
+        })
+      }
+    ]
   }),
   component: HomePage,
 });
@@ -763,6 +813,140 @@ function HomePage() {
           ) : (
             <p className="mt-6 text-sm text-muted-foreground font-medium">{t("noArticles")}</p>
           )}
+        </div>
+      </section>
+
+      {/* কুরআন অন্বেষা পরিচিতি ও তাদাব্বুর গাইডলাইন (SEO & Educational Overview Section) */}
+      <section id="about-quran-explore" className="border-t border-border bg-gradient-to-b from-background via-card/40 to-background py-16 scroll-mt-6">
+        <div className="mx-auto w-full max-w-6xl px-4">
+          <div className="max-w-3xl mb-12">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 px-2.5 py-1 rounded-md mb-3">
+              <BookOpen className="size-3.5 text-primary" />
+              {lang === "bn" ? "কুরআনিক দর্শন ও প্ল্যাটফর্ম নির্দেশিকা" : "Platform Overview & Philosophy"}
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif text-foreground tracking-tight">
+              {lang === "bn" ? "কুরআন অন্বেষা — প্রতিটি শব্দের গভীর অর্থ ও কুরআনিক তাদাব্বুর" : "Quran Explorer — In-depth Word-by-Word Study & Tadabbur"}
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed font-serif">
+              {lang === "bn"
+                ? "কুরআন কেবল তিলাওয়াতের জন্য নয়, বরং গভীর চিন্তা, শব্দমূলের অনুসন্ধান ও জীবনের বাস্তবতায় প্রয়োগের ঐশ্বরিক হেদায়েত। কুরআন অন্বেষা প্রথাগত অনুবাদের গণ্ডি পেরিয়ে প্রতিটি আরবি শব্দের নিজস্ব মূলধাতু (Root Word) ও সামগ্রিক কুরআনিক সামঞ্জস্যের আলোকে পাঠকদের জন্য উন্মোচন করে এক অনন্য জ্ঞানভাণ্ডার।"
+                : "A modern digital sanctuary for deep contemplation, word-by-word linguistic morphology, and scientific analysis of the Noble Quran."}
+            </p>
+          </div>
+
+          {/* ৪টি মূল স্তম্ভ (4 Pillars of Quran Explorer) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+            <div className="card-soft p-5 border border-border/70 hover:border-primary/40 transition-all flex flex-col justify-between">
+              <div>
+                <div className="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-lg mb-3">
+                  <BookA className="size-5" />
+                </div>
+                <h3 className="font-bold text-base text-foreground mb-1.5 font-serif">
+                  {lang === "bn" ? "শব্দে শব্দে অর্থ ও উচ্চারণ" : "Word-by-Word Breakdown"}
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-serif">
+                  {lang === "bn"
+                    ? "প্রতিটি আয়াতের প্রতিটি শব্দের আরবী বানান, আন্তর্জাতিক ফোনেটিক উচ্চারণ এবং প্রাসঙ্গিক বাংলা অর্থ পাশাপাশি সাজানো।"
+                    : "Grammatical roots, transliteration, and precise Bengali meanings for every single word."}
+                </p>
+              </div>
+            </div>
+
+            <div className="card-soft p-5 border border-border/70 hover:border-primary/40 transition-all flex flex-col justify-between">
+              <div>
+                <div className="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-lg mb-3">
+                  <Compass className="size-5" />
+                </div>
+                <h3 className="font-bold text-base text-foreground mb-1.5 font-serif">
+                  {lang === "bn" ? "সূরা ৪:৮২ এর তাদাব্বুর ফিল্টার" : "Surah 4:82 Tadabbur Filter"}
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-serif">
+                  {lang === "bn"
+                    ? "কুরআনে কোনো বৈপরীত্য নেই—এই মূলনীতির ভিত্তিতে শব্দতাত্ত্বিক আন্তঃপাঠ ও যৌক্তিক সুসংগতি বিশ্লেষণ।"
+                    : "Exploring the profound internal consistency and non-contradiction principle of the Quran."}
+                </p>
+              </div>
+            </div>
+
+            <div className="card-soft p-5 border border-border/70 hover:border-primary/40 transition-all flex flex-col justify-between">
+              <div>
+                <div className="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-lg mb-3">
+                  <Sparkles className="size-5" />
+                </div>
+                <h3 className="font-bold text-base text-foreground mb-1.5 font-serif">
+                  {lang === "bn" ? "বিজ্ঞান ও পরিভাষা শব্দকোষ" : "Scientific Quranic Lexicon"}
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-serif">
+                  {lang === "bn"
+                    ? "৮০০+ কুরআনিক পরিভাষার ৩-কলাম বিশিষ্ট পূর্ণাঙ্গ বিজ্ঞানভিত্তিক মাস্টার গ্লোসারি ও ফিল্টারিং সুবিধা।"
+                    : "Over 800+ Quranic terms analyzed with classical morphology and modern scientific concordance."}
+                </p>
+              </div>
+            </div>
+
+            <div className="card-soft p-5 border border-border/70 hover:border-primary/40 transition-all flex flex-col justify-between">
+              <div>
+                <div className="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-lg mb-3">
+                  <FileText className="size-5" />
+                </div>
+                <h3 className="font-bold text-base text-foreground mb-1.5 font-serif">
+                  {lang === "bn" ? "অফলাইন এভারগ্রিন অ্যাপ" : "Offline Evergreen Hybrid App"}
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-serif">
+                  {lang === "bn"
+                    ? "মোবাইল ও ব্রাউজারে সম্পূর্ণ অফলাইনে ১১৪টি সূরার তিলাওয়াত, অডিও ও বুকমার্ক সংরক্ষণের নির্ভরযোগ্য ব্যবস্থা।"
+                    : "Zero-reinstall evergreen architecture for live updates with 100% offline fallback."}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* সাধারণ প্রশ্নোত্তর (Frequently Asked Questions - FAQ) */}
+          <div className="max-w-4xl mx-auto rounded-2xl border border-border/80 bg-card/60 p-6 sm:p-8">
+            <div className="mb-6 text-center sm:text-left">
+              <h3 className="text-lg sm:text-xl font-bold font-serif text-foreground">
+                {lang === "bn" ? "প্রয়োজনীয় প্রশ্নোত্তর (FAQ)" : "Frequently Asked Questions"}
+              </h3>
+              <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+                {lang === "bn" ? "কুরআন অন্বেষা ব্যবহারের পদ্ধতি ও সুবিধা সম্পর্কে সাধারণ কিছু প্রশ্নের উত্তর:" : "Common answers about using Quran Explorer:"}
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <div className="rounded-xl border border-border/60 bg-background/60 p-4">
+                <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
+                  {lang === "bn" ? "১. শব্দে শব্দে অর্থ পড়ার সুবিধা কী?" : "1. What is the benefit of word-by-word reading?"}
+                </h4>
+                <p className="mt-2 text-xs sm:text-sm text-foreground/80 leading-relaxed font-serif">
+                  {lang === "bn"
+                    ? "প্রথাগত ভাবানুবাদে অনেক সময় মূল আরবী শব্দের সূক্ষ্ম ভাব হারিয়ে যায়। শব্দে শব্দে অর্থ ও মূলধাতু জানার মাধ্যমে কুরআনের প্রতিটি শব্দের প্রকৃত ব্যঞ্জনা ও ব্যাকরণিক অবস্থান পরিষ্কার হয়।"
+                    : "Word-by-word breakdown reveals the nuances of root words, allowing direct connection to the divine text without losing semantic subtleties."}
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-border/60 bg-background/60 p-4">
+                <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
+                  {lang === "bn" ? "২. কুরআন অন্বেষা কি অফলাইনে কাজ করে?" : "2. Does Quran Explorer work offline?"}
+                </h4>
+                <p className="mt-2 text-xs sm:text-sm text-foreground/80 leading-relaxed font-serif">
+                  {lang === "bn"
+                    ? "হ্যাঁ, সম্পূর্ণ ১১৪টি সূরার আরবী, অর্থ, উচ্চারণ এবং বুকমার্ক সিস্টেম ডিভাইসে অফলাইন ক্যাশড থাকে। এছাড়া অ্যান্ড্রয়েডের ডেডিকেটেড APK-এর মাধ্যমে ইন্টারনেট ছাড়াও নির্বিঘ্নে পড়া যায়।"
+                    : "Yes, all 114 surahs with phonetic transliteration and translation are cached locally for complete offline reading."}
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-border/60 bg-background/60 p-4">
+                <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
+                  {lang === "bn" ? "৩. আমি কীভাবে নির্দিষ্ট বিষয় বা আয়াত অনুসন্ধান করব?" : "3. How do I search for specific topics or verses?"}
+                </h4>
+                <p className="mt-2 text-xs sm:text-sm text-foreground/80 leading-relaxed font-serif">
+                  {lang === "bn"
+                    ? "হিরো সেকশনের সার্চ বারে অথবা কীবোর্ডের ⌘K / Ctrl+K চেপে যেকোনো বাংলা শব্দ, আরবী পরিভাষা কিংবা সূরার নাম লিখলেই ইনস্ট্যান্ট ফিল্টারিং ফলাফল পাওয়া যাবে।"
+                    : "Use the instant omni-search dialog (⌘K / Ctrl+K) or the hero search bar to query by Arabic, Bengali keywords, or Surah numbers."}
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
