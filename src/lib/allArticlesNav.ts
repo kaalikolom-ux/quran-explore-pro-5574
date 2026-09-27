@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "c7a45140-9e57-4db8-a4f3-901234567de4",
+    "slug": "surah-nisa-101-103-salat-qasr-sajdah-linguistic-perspective",
+    "title_bn": "সূরা নিসা ১০১–১০৩: সালাত, কসর ও সিজদার প্রচলিত পাঠের বাইরে একটি ভাষাতাত্ত্বিক পাঠ",
+    "title_en": "Surah An-Nisa 101–103: A Linguistic Inquiry Beyond the Conventional Reading of Salat, Qasr, and Sajdah"
+  },
+{
     "id": "b9c45130-8d46-4cb7-93e2-890123456cd3",
     "slug": "for-allah-pleasure-and-wrath-what-is-lost-in-translation",
     "title_bn": "আল্লাহর জন্য, আল্লাহর সন্তুষ্টি, আল্লাহর রাগ: অনুবাদের আড়ালে কী হারিয়ে যায়?",
