@@ -189,6 +189,50 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "130fccad-394b-4817-b46c-dddc768d50ce",
+    "slug": "why-only-obey-quran",
+    "title_bn": "কেন শুধুই কুরআন মানতে হবে? — ঐশী মানদণ্ড বনাম মানবীয় অনুপ্রবেশ",
+    "title_en": "Why Must We Obey the Quran Alone? — Divine Criterion vs Human Infiltration",
+    "excerpt_bn": "আল্লাহ যখন দ্বীনকে পূর্ণাঙ্গ এবং কিতাবকে বিশদ ব্যাখ্যাকৃত ও স্বয়ংসম্পূর্ণ ঘোষণা করেছেন, তখন কি অন্য কোনো মানবীয় বয়ান বা সমান্তরাল পথপ্রদর্শকের মুখাপেক্ষী হওয়ার অবকাশ থাকে? সূরা বাকারা, আম্বিয়া, মুমিনূন, কাসাস, ক্বাফ ও হূদের অকাট্য দলিলের আলোকে এক গভীর তাত্ত্বিক পাঠ।",
+    "excerpt_en": "When Allah has decreed the religion complete and His Scripture fully detailed, self-explanatory, and free of doubt, can there be any need for parallel human texts? An in-depth scriptural inquiry analyzing Surahs Al-Baqarah, Al-Anbiya, Al-Mu'minun, Al-Qasas, Qaf, and Hud.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-08-28T14:30:20.980Z",
+    "created_at": "2026-08-26T13:48:31.642Z",
+    "updated_at": "2026-09-27T12:42:10.625Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "tags": [
+      "কুরআন",
+      "হাদিস",
+      "হিদায়াত",
+      "তাদাব্বুর",
+      "ইসলাম",
+      "শরীয়াহ",
+      "ঐশী কিতাব",
+      "Quran Alone"
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  },
+  {
     "id": "e6f7c8d9-1234-4567-89ab-cdef01234567",
     "slug": "surah-al-kawthar-abundance-endowments-development",
     "title_bn": "সূরা আল-কাউসার: প্রাচুর্য, প্রাপ্তি ও তার বিকাশ",
