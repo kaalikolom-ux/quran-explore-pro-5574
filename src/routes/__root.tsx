@@ -331,7 +331,7 @@ function RootComponent() {
         <VisitorTrackerMount />
         <div className="flex min-h-screen flex-col bg-background w-full min-w-0">
           {!isBareLayout && <SiteHeader />}
-          <main className="flex-1 pb-16">
+          <main className="flex-1 pb-16 lg:pb-0">
             <Outlet />
           </main>
           {!isBareLayout && <SiteFooter />}

@@ -111,8 +111,8 @@ export function SiteBottomBar() {
       {/* কোনো টেক্সট ছাড়া শুধু আইকন এবং সকল ক্ষেত্রে অ্যাক্টিভ স্টেট ও টুলটিপ */}
       {/* ========================================================================= */}
       <nav
-        aria-label="Universal Bottom Navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 h-14 bg-background/95 backdrop-blur-md border-t border-border/80 flex items-center justify-center px-2 safe-area-bottom shadow-lg select-none"
+        aria-label="Universal Mobile Bottom Navigation"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-background/95 backdrop-blur-md border-t border-border/80 flex items-center justify-around px-2 safe-area-bottom shadow-lg select-none"
       >
         <div className="w-full max-w-md sm:max-w-lg mx-auto flex items-center justify-around">
           {/* ১. লগইন / লগআউট (Login / Logout - খুব বামে) */}
