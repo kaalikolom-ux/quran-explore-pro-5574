@@ -347,16 +347,17 @@ export function SiteHeader() {
               </button>
             )}
             
-            {/* ৪. ডেস্কটপ ভাষা পরিবর্তন বাটন */}
+            {/* ৪. ভাষা পরিবর্তন বাটন (মোবাইল ভিউ, মোবাইল অ্যাপ ও ডেস্কটপ উভয়েই দৃশ্যমান) */}
             {headerSettings?.showLangSwitch !== false && (
               <button
                 type="button"
                 onClick={toggleLang}
                 title={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
-                className="hidden lg:flex h-8 sm:h-8.5 items-center gap-1 rounded-xl border border-border/80 bg-card/90 px-2 text-xs font-semibold text-foreground hover:bg-secondary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                aria-label={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
+                className="flex h-8 sm:h-8.5 items-center gap-1 rounded-xl border border-border/80 bg-card/90 px-1.5 sm:px-2 text-xs font-semibold text-foreground hover:bg-secondary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
               >
-                <Languages className="size-3.5 text-muted-foreground" />
-                <span className="uppercase font-mono text-[11px]">{lang}</span>
+                <Languages className="size-3.5 text-primary" />
+                <span className="uppercase font-mono text-[10px] sm:text-[11px]">{lang}</span>
               </button>
             )}
 
