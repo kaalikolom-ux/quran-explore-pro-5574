@@ -5,26 +5,48 @@ import { toast } from "sonner";
 interface SocialShareBarProps {
   url?: string;
   title?: string;
+  summary?: string;
   className?: string;
   lang?: "bn" | "en";
 }
 
 export function SocialShareBar({
-  url = "https://wooniche.com/",
+  url,
   title = "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ ও গবেষণা",
+  summary,
   className = "",
   lang = "bn",
 }: SocialShareBarProps) {
   const [copied, setCopied] = useState(false);
+  const [activeUrl, setActiveUrl] = useState<string>(() => {
+    if (url && url !== "https://wooniche.com/" && url !== "https://wooniche.com") {
+      return url;
+    }
+    if (typeof window !== "undefined" && window.location.href) {
+      return window.location.href;
+    }
+    return url || "https://wooniche.com/";
+  });
 
-  const encodedUrl = encodeURIComponent(url);
+  React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      if (url && url !== "https://wooniche.com/" && url !== "https://wooniche.com") {
+        setActiveUrl(url);
+      } else {
+        setActiveUrl(window.location.href);
+      }
+    }
+  }, [url]);
+
+  const encodedUrl = encodeURIComponent(activeUrl);
   const encodedTitle = encodeURIComponent(title);
 
   const handleCopy = () => {
+    const targetUrl = activeUrl || (typeof window !== "undefined" ? window.location.href : "https://wooniche.com/");
     if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(url);
+      navigator.clipboard.writeText(targetUrl);
       setCopied(true);
-      toast.success(lang === "bn" ? "লিংক কপি করা হয়েছে" : "Link copied to clipboard");
+      toast.success(lang === "bn" ? "পোস্টের লিংক কপি করা হয়েছে" : "Post link copied to clipboard");
       setTimeout(() => setCopied(false), 2500);
     }
   };

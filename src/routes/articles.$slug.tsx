@@ -794,11 +794,13 @@ function SingleArticlePage() {
 
   // শেয়ার হ্যান্ডলার
   const handleShare = () => {
-    if (typeof window === "undefined") return;
-    navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    toast.success(lang === "en" ? "Article link copied to clipboard!" : "আর্টিকেলের লিংক ক্লিপবোর্ডে কপি হয়েছে!");
-    setTimeout(() => setCopied(false), 2500);
+    const postUrl = `https://wooniche.com/articles/${article.slug}`;
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(postUrl);
+      setCopied(true);
+      toast.success(lang === "en" ? "Article link copied to clipboard!" : "আর্টিকেলের লিংক ক্লিপবোর্ডে কপি হয়েছে!");
+      setTimeout(() => setCopied(false), 2500);
+    }
   };
 
   // বুকমার্ক টগল
@@ -1439,7 +1441,17 @@ function SingleArticlePage() {
   const isWideArticle = article.slug === "quranic-scientific-glossary-master-lexicon" || article.id === "c7b5a1f2-4e89-4b21-9a3d-8e5f2a1b9c34";
 
   return (
-    <article className={`mx-auto px-4 py-10 sm:py-14 transition-all duration-300 ${isWideArticle ? "max-w-7xl xl:max-w-[1450px]" : "max-w-3xl"}`}>
+    <div
+      className={`mx-auto px-4 py-10 sm:py-14 transition-all duration-300 ${
+        isWideArticle
+          ? "max-w-7xl xl:max-w-[1450px]"
+          : isAdmin
+          ? "max-w-5xl xl:max-w-6xl"
+          : "max-w-3xl"
+      }`}
+    >
+      <div className={isAdmin && !isWideArticle ? "lg:flex lg:gap-8 lg:items-start" : ""}>
+        <article className={`min-w-0 w-full ${isAdmin && !isWideArticle ? "flex-1 max-w-3xl" : "max-w-3xl mx-auto"}`}>
       {/* Schema.org Article Structured Data for Search Engine Crawlers */}
       <script
         type="application/ld+json"
@@ -1486,133 +1498,7 @@ function SingleArticlePage() {
           }
         `}</style>
       )}
-      {/* অ্যাডমিন কন্ট্রোল বার (শুধুমাত্র অ্যাডমিনদের জন্য দৃশ্যমান) */}
-      {isAdmin && (
-        <div className="relative z-30 mb-6 rounded-2xl border border-primary/30 bg-primary/5 p-3 sm:p-4 backdrop-blur-md shadow-sm transition-all">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* Left: Admin button & Visitor Status */}
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <button
-                type="button"
-                onClick={() => setIsEditModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-primary/20 hover:bg-primary/30 active:scale-95 text-xs font-bold text-primary border border-primary/30 px-3 py-1.5 cursor-pointer shadow-xs transition-all hover:border-primary/60"
-                title="অ্যাডমিন কন্ট্রোল: এই পেজ থেকেই আর্টিকেল এডিট ও নিয়ন্ত্রণ করুন (Ctrl+E)"
-              >
-                <Shield className="size-3.5 text-primary" />
-                <span>অ্যাডমিন কন্ট্রোল</span>
-                <Edit3 className="size-3 ml-0.5 text-primary/70" />
-              </button>
 
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  disabled={togglePublishMutation.isPending}
-                  onClick={() => togglePublishMutation.mutate()}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer hover:scale-105 active:scale-95 shadow-xs ${
-                    article.published
-                      ? "bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-400 border-emerald-500/30"
-                      : "bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-400 border-amber-500/30"
-                  }`}
-                  title={article.published ? "ক্লিক করে পোস্টটি খসড়া (লুকানো) করুন" : "ক্লিক করে পোস্টটি লাইভ প্রকাশ করুন"}
-                >
-                  {togglePublishMutation.isPending ? (
-                    <span className="animate-spin text-xs">⏳</span>
-                  ) : article.published ? (
-                    <>
-                      <Eye className="size-3.5 text-emerald-600 dark:text-emerald-400" />
-                      <span>🟢 প্রকাশিত (লাইভ)</span>
-                    </>
-                  ) : (
-                    <>
-                      <EyeOff className="size-3.5 text-amber-600 dark:text-amber-400" />
-                      <span>🟡 খসড়া (হিডেন)</span>
-                    </>
-                  )}
-                </button>
-
-                {isCategoryRestricted && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-amber-500/10 text-amber-600 border border-amber-500/20">
-                    <Lock className="size-2.5" /> রেস্ট্রিকটেড ক্যাটাগরি
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {/* Right: Quick Action Buttons */}
-            <div className="flex flex-wrap items-center gap-2">
-              {/* Quick 1-click Toggle Visibility */}
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                disabled={togglePublishMutation.isPending}
-                onClick={() => togglePublishMutation.mutate()}
-                className={`h-8 text-xs font-semibold cursor-pointer border transition-all hover:scale-105 active:scale-95 ${
-                  article.published
-                    ? "hover:bg-amber-500/15 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 border-amber-500/40 text-amber-700 dark:text-amber-300"
-                    : "hover:bg-emerald-500/15 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 border-emerald-500/40 text-emerald-700 dark:text-emerald-300"
-                }`}
-                title={article.published ? "ভিজিটরদের থেকে লুকিয়ে খসড়া করুন" : "ভিজিটরদের জন্য লাইভ প্রকাশ করুন"}
-              >
-                {togglePublishMutation.isPending ? (
-                  "আপডেট হচ্ছে..."
-                ) : article.published ? (
-                  <>
-                    <EyeOff className="size-3.5 mr-1 text-amber-500" /> খসড়া করুন
-                  </>
-                ) : (
-                  <>
-                    <Eye className="size-3.5 mr-1 text-emerald-500" /> প্রকাশ করুন
-                  </>
-                )}
-              </Button>
-
-              {/* Edit On-Page Modal Button */}
-              <Button
-                type="button"
-                size="sm"
-                onClick={() => setIsEditModalOpen(true)}
-                className="h-8 text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground gap-1.5 shadow-sm cursor-pointer hover:scale-105 active:scale-95 transition-all"
-                title="এই পেজ থেকেই আর্টিকেল ও বিষয়বস্তু এডিট করুন (Ctrl+E)"
-              >
-                <Edit3 className="size-3.5" />
-                <span>এই পেজেই এডিট করুন</span>
-                <kbd className="hidden sm:inline-block ml-1 rounded bg-primary-foreground/20 px-1 py-0.2 text-[9px] font-mono">
-                  Ctrl+E
-                </kbd>
-              </Button>
-
-              {/* Delete / Move to Trash Button */}
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                disabled={trashMutation.isPending}
-                onClick={() => setIsDeleteDialogOpen(true)}
-                className="h-8 text-xs font-semibold text-destructive hover:bg-destructive/15 hover:border-destructive/50 border-destructive/30 gap-1.5 cursor-pointer hover:scale-105 active:scale-95 transition-all shadow-xs"
-                title="আর্টিকেলটি মুছে ট্র্যাশ বক্সে পাঠান"
-              >
-                <Trash2 className="size-3.5" />
-                <span>মুছে ফেলুন</span>
-              </Button>
-
-              {/* Direct Admin Link */}
-              <Button
-                asChild
-                variant="ghost"
-                size="sm"
-                className="h-8 text-xs text-muted-foreground hover:text-foreground cursor-pointer px-2"
-              >
-                <Link to="/admin" search={{ tab: "articles" } as any} target="_blank">
-                  <Settings className="size-3.5 mr-1" />
-                  <span className="hidden sm:inline">প্যানেল</span>
-                  <ExternalLink className="size-3 ml-0.5 opacity-60" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* ট্র্যাশ সতর্কবার্তা ব্যানার (যদি অ্যাডমিন ট্র্যাশ পোস্ট প্রিভিউ করেন) */}
       {isAdmin && isDeleted && (
@@ -1894,10 +1780,119 @@ function SingleArticlePage() {
       {/* সোশ্যাল মিডিয়া শেয়ার বার (Social Share Bar) */}
       <div className="mt-8">
         <SocialShareBar
+          url={`https://wooniche.com/articles/${article.slug}`}
           title={lang === "en" && article.title_en ? `Qur'an Explorer — ${article.title_en}` : `কুরআন অন্বেষা — ${article.title_bn || ""}`}
           summary={lang === "en" && article.excerpt_en ? article.excerpt_en : article.excerpt_bn}
+          lang={lang}
         />
       </div>
+
+      {/* অ্যাডমিন কন্ট্রোল বক্স (মোবাইল ভিউ: পোস্টের শেষে, লেখক পরিচিতির আগে) */}
+      {isAdmin && (
+        <div className="lg:hidden mt-8 rounded-2xl border border-primary/30 bg-primary/5 p-4 backdrop-blur-md shadow-xs transition-all space-y-3.5">
+          <div className="flex items-center justify-between gap-2 border-b border-primary/15 pb-2.5">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-primary">
+              <Shield className="size-4 text-primary" />
+              <span>অ্যাডমিন কন্ট্রোল</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={togglePublishMutation.isPending}
+                onClick={() => togglePublishMutation.mutate()}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-all cursor-pointer shadow-xs ${
+                  article.published
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30"
+                    : "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30"
+                }`}
+                title={article.published ? "ক্লিক করে খসড়া করুন" : "ক্লিক করে লাইভ প্রকাশ করুন"}
+              >
+                {togglePublishMutation.isPending ? (
+                  <Loader2 className="size-3 animate-spin" />
+                ) : article.published ? (
+                  <>
+                    <Eye className="size-3 text-emerald-600 dark:text-emerald-400" />
+                    <span>🟢 লাইভ</span>
+                  </>
+                ) : (
+                  <>
+                    <EyeOff className="size-3 text-amber-600 dark:text-amber-400" />
+                    <span>🟡 খসড়া</span>
+                  </>
+                )}
+              </button>
+              {isCategoryRestricted && (
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-500/10 text-amber-600 border border-amber-500/20">
+                  <Lock className="size-2.5" /> রেস্ট্রিকটেড
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Action buttons */}
+          <div className="grid grid-cols-2 gap-2">
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => setIsEditModalOpen(true)}
+              className="h-9 text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground gap-1.5 shadow-xs cursor-pointer active:scale-95 transition-all"
+            >
+              <Edit3 className="size-3.5" />
+              <span>এই পেজেই এডিট</span>
+            </Button>
+
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              disabled={togglePublishMutation.isPending}
+              onClick={() => togglePublishMutation.mutate()}
+              className={`h-9 text-xs font-semibold cursor-pointer border transition-all active:scale-95 ${
+                article.published
+                  ? "hover:bg-amber-500/15 hover:border-amber-500 text-amber-700 dark:text-amber-300 border-amber-500/40"
+                  : "hover:bg-emerald-500/15 hover:border-emerald-500 text-emerald-700 dark:text-emerald-300 border-emerald-500/40"
+              }`}
+            >
+              {togglePublishMutation.isPending ? (
+                <Loader2 className="size-3.5 animate-spin" />
+              ) : article.published ? (
+                <>
+                  <EyeOff className="size-3.5 mr-1 text-amber-500" /> খসড়া করুন
+                </>
+              ) : (
+                <>
+                  <Eye className="size-3.5 mr-1 text-emerald-500" /> প্রকাশ করুন
+                </>
+              )}
+            </Button>
+
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              disabled={trashMutation.isPending}
+              onClick={() => setIsDeleteDialogOpen(true)}
+              className="h-9 text-xs font-semibold text-destructive hover:bg-destructive/15 hover:border-destructive/50 border-destructive/30 gap-1.5 cursor-pointer active:scale-95 transition-all"
+            >
+              <Trash2 className="size-3.5" />
+              <span>মুছে ফেলুন</span>
+            </Button>
+
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="h-9 text-xs text-muted-foreground hover:text-foreground cursor-pointer border-border/80"
+            >
+              <Link to="/admin" search={{ tab: "articles" } as any} target="_blank">
+                <Settings className="size-3.5 mr-1" />
+                <span>প্যানেল</span>
+                <ExternalLink className="size-3 ml-1 opacity-60" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      )}
 
       {/* লেখক পরিচিতি বক্স (যদি থাকে) */}
       {author && (
@@ -2045,6 +2040,152 @@ function SingleArticlePage() {
           </DialogContent>
         </Dialog>
       )}
-    </article>
+      </article>
+
+      {/* অ্যাডমিন রাইট সাইডবার (ডেস্কটপ ভিউ) */}
+      {isAdmin && !isWideArticle && (
+        <aside className="hidden lg:block w-72 xl:w-80 shrink-0 sticky top-24 space-y-4">
+          <div className="rounded-2xl border border-primary/30 bg-card/95 p-5 backdrop-blur-md shadow-md space-y-4 transition-all">
+            {/* Header */}
+            <div className="flex items-center justify-between gap-2 border-b border-border/70 pb-3">
+              <div className="flex items-center gap-2">
+                <div className="flex size-7 items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/20">
+                  <Shield className="size-4" />
+                </div>
+                <div>
+                  <span className="text-xs font-bold text-foreground block">অ্যাডমিন কন্ট্রোল</span>
+                  <span className="text-[10px] text-muted-foreground block font-mono">Quick Manage</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                disabled={togglePublishMutation.isPending}
+                onClick={() => togglePublishMutation.mutate()}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer hover:scale-105 active:scale-95 shadow-xs ${
+                  article.published
+                    ? "bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-400 border-emerald-500/30"
+                    : "bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-400 border-amber-500/30"
+                }`}
+                title={article.published ? "ক্লিক করে পোস্টটি খসড়া করুন" : "ক্লিক করে পোস্টটি লাইভ প্রকাশ করুন"}
+              >
+                {togglePublishMutation.isPending ? (
+                  <Loader2 className="size-3 animate-spin" />
+                ) : article.published ? (
+                  <>
+                    <Eye className="size-3 text-emerald-600 dark:text-emerald-400" />
+                    <span>লাইভ</span>
+                  </>
+                ) : (
+                  <>
+                    <EyeOff className="size-3 text-amber-600 dark:text-amber-400" />
+                    <span>খসড়া</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            {isCategoryRestricted && (
+              <div className="inline-flex items-center gap-1.5 w-full px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-500/10 text-amber-600 border border-amber-500/20">
+                <Lock className="size-3 shrink-0" />
+                <span>রেস্ট্রিকটেড ক্যাটাগরি</span>
+              </div>
+            )}
+
+            {/* Action Buttons */}
+            <div className="space-y-2">
+              {/* Edit On-Page Modal */}
+              <Button
+                type="button"
+                onClick={() => setIsEditModalOpen(true)}
+                className="w-full justify-between h-9 text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-xs cursor-pointer hover:scale-[1.02] active:scale-95 transition-all"
+              >
+                <span className="flex items-center gap-2">
+                  <Edit3 className="size-3.5" />
+                  <span>এই পেজেই এডিট</span>
+                </span>
+                <kbd className="rounded bg-primary-foreground/20 px-1.5 py-0.5 text-[9px] font-mono">
+                  Ctrl+E
+                </kbd>
+              </Button>
+
+              {/* 1-click Toggle Visibility */}
+              <Button
+                type="button"
+                variant="outline"
+                disabled={togglePublishMutation.isPending}
+                onClick={() => togglePublishMutation.mutate()}
+                className={`w-full justify-start h-9 text-xs font-semibold cursor-pointer border transition-all hover:scale-[1.02] active:scale-95 ${
+                  article.published
+                    ? "hover:bg-amber-500/15 hover:border-amber-500 text-amber-700 dark:text-amber-300 border-amber-500/40"
+                    : "hover:bg-emerald-500/15 hover:border-emerald-500 text-emerald-700 dark:text-emerald-300 border-emerald-500/40"
+                }`}
+              >
+                {togglePublishMutation.isPending ? (
+                  <Loader2 className="size-3.5 mr-2 animate-spin" />
+                ) : article.published ? (
+                  <>
+                    <EyeOff className="size-3.5 mr-2 text-amber-500" />
+                    <span>ভিজিটর থেকে লুকান (খসড়া)</span>
+                  </>
+                ) : (
+                  <>
+                    <Eye className="size-3.5 mr-2 text-emerald-500" />
+                    <span>লাইভ প্রকাশ করুন</span>
+                  </>
+                )}
+              </Button>
+
+              {/* Open in Admin Panel */}
+              <Button
+                asChild
+                variant="outline"
+                className="w-full justify-start h-9 text-xs text-muted-foreground hover:text-foreground cursor-pointer border-border/80 hover:border-border transition-all"
+              >
+                <Link to="/admin" search={{ tab: "articles" } as any} target="_blank">
+                  <Settings className="size-3.5 mr-2" />
+                  <span>অ্যাডমিন ড্যাশবোর্ড</span>
+                  <ExternalLink className="size-3 ml-auto opacity-60" />
+                </Link>
+              </Button>
+
+              {/* Delete / Move to Trash */}
+              <Button
+                type="button"
+                variant="outline"
+                disabled={trashMutation.isPending}
+                onClick={() => setIsDeleteDialogOpen(true)}
+                className="w-full justify-start h-9 text-xs font-semibold text-destructive hover:bg-destructive/15 hover:border-destructive/50 border-destructive/30 cursor-pointer hover:scale-[1.02] active:scale-95 transition-all"
+              >
+                <Trash2 className="size-3.5 mr-2" />
+                <span>মুছে ট্র্যাশে পাঠান</span>
+              </Button>
+            </div>
+
+            {/* Quick Article Meta / Slug info */}
+            <div className="pt-3 border-t border-border/60 text-[11px] text-muted-foreground space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span>স্লাগ:</span>
+                <span className="font-mono text-[10px] truncate max-w-[170px]" title={article.slug}>
+                  {article.slug}
+                </span>
+              </div>
+              {categoryName && (
+                <div className="flex items-center justify-between">
+                  <span>ক্যাটাগরি:</span>
+                  <span className="font-medium text-foreground">{categoryName}</span>
+                </div>
+              )}
+              {authorName && (
+                <div className="flex items-center justify-between">
+                  <span>লেখক:</span>
+                  <span className="font-medium text-foreground">{authorName}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </aside>
+      )}
+      </div>
+    </div>
   );
 }
