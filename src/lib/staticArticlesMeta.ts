@@ -189,6 +189,50 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+  "id": "e937a085-9a37-4b37-9e37-da7ab37e9037",
+  "slug": "an-nasi-quran-9-37-lexical-research",
+  "title_bn": "'নাসি' (ٱلنَّسِيٓءُ) ও ৯:৩৭ এর স্বরূপ: ৩৩টি পদের ব্যুৎপত্তি, শব্দমূল ও পারমুটেশনভিত্তিক গবেষণা",
+  "title_en": "An-Nasi' (Surah At-Tawbah 9:37): 33-Word Root Lexical Breakdown and Permutation-Based Research",
+  "excerpt_bn": "সূরা আত-তাওবাহর ৩৭ নম্বর আয়াতে উল্লিখিত 'নাসি' (ٱلنَّسِيٓءُ) কেন কুফরির বৃদ্ধি? ৩৩টি শব্দের মূল ধাতু (Roots), পুঙ্খানুপুঙ্খ শব্দার্থ, তিন ভিন্ন পারমুটেশনভিত্তিক অনুবাদ এবং জাহেলি ক্যালেন্ডার সংস্কারের তাত্ত্বিক ও পদ্ধতিগত বিশ্লেষণ।",
+  "excerpt_en": "Why is 'An-Nasi'' (9:37) declared an increase in disbelief? A rigorous root-word breakdown of all 33 words, permutation translations, and a structural analysis of calendar manipulation versus divine cosmic order.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-09-27T19:30:00.000Z",
+  "created_at": "2026-09-27T19:30:00.000Z",
+  "updated_at": "2026-09-27T19:30:00.000Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "নাসি",
+    "সূরা আত-তাওবাহ",
+    "আয়াত ৯:৩৭",
+    "শব্দার্থ ও শব্দমূল",
+    "পারমুটেশন",
+    "আলম এম."
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো পর্যবেক্ষণ করি, হিসাব মেলাই, আর বিস্ময়ে নীরব হই।",
+    "bio_en": "The words and numbers of the Quran invite deep thought. I follow those signs, compute the patterns, and marvel in silence.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790221447/alam.jpg"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "is_restricted": false
+  }
+},
+  {
     "id": "130fccad-394b-4817-b46c-dddc768d50ce",
     "slug": "why-only-obey-quran",
     "title_bn": "কেন শুধুই কুরআন মানতে হবে? — ঐশী মানদণ্ড বনাম মানবীয় অনুপ্রবেশ",
