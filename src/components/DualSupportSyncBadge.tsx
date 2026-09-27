@@ -7,9 +7,10 @@ import { toast } from "sonner";
 interface DualSupportSyncBadgeProps {
   className?: string;
   showLabel?: boolean;
+  variant?: "default" | "ghost";
 }
 
-export function DualSupportSyncBadge({ className = "", showLabel = false }: DualSupportSyncBadgeProps) {
+export function DualSupportSyncBadge({ className = "", showLabel = false, variant = "default" }: DualSupportSyncBadgeProps) {
   const { isOnline, isSyncing, lastSyncedAt, syncNow } = useDualSupportSync();
   const { lang } = usePrefs();
 
@@ -34,20 +35,32 @@ export function DualSupportSyncBadge({ className = "", showLabel = false }: Dual
     }
   };
 
+  const isGhost = variant === "ghost";
+
   // কোনো টেক্সট ছাড়া শুধুমাত্র আকর্ষণীয় Sync Icon ও অনলাইন/অফলাইন স্ট্যাটাস ডট
   return (
     <button
       type="button"
       onClick={handleClick}
       disabled={isSyncing}
-      className={`relative flex size-7.5 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 hover:bg-secondary text-foreground transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0 ${className}`}
+      className={
+        isGhost
+          ? `relative flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/70 transition-all cursor-pointer active:scale-95 shrink-0 ${className}`
+          : `relative flex size-7.5 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 hover:bg-secondary text-foreground transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0 ${className}`
+      }
       title={tooltipText}
       aria-label={isOnline ? "Sync Status: Online" : "Sync Status: Offline"}
     >
-      <RefreshCw className={`size-3.5 sm:size-4 text-foreground/80 transition-transform ${isSyncing ? "animate-spin text-primary" : "hover:rotate-45"}`} />
+      <RefreshCw
+        className={`${
+          isGhost ? "size-4.5" : "size-3.5 sm:size-4"
+        } text-foreground/80 transition-transform ${
+          isSyncing ? "animate-spin text-primary" : "hover:rotate-45"
+        }`}
+      />
       
       {/* ছোট স্ট্যাটাস ডট (অনলাইনে সবুজ, অফলাইনে অ্যাম্বার) */}
-      <span className="absolute top-1 right-1 flex size-2 pointer-events-none">
+      <span className={`absolute ${isGhost ? "top-1.5 right-1.5" : "top-1 right-1"} flex size-2 pointer-events-none`}>
         <span
           className={`absolute inline-flex size-full rounded-full opacity-75 ${
             isOnline ? "animate-ping bg-emerald-400" : "bg-amber-400"

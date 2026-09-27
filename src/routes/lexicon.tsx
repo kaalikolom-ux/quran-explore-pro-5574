@@ -769,7 +769,7 @@ function QuranLexiconPage() {
       </section>
 
       {/* ২. বর্ণানুক্রমিক ফিল্টার বার ও রুট সার্চ */}
-      <div className="sticky top-14 sm:top-16 z-30 border-b border-border/80 bg-background/95 backdrop-blur-md py-2.5 shadow-xs">
+      <div className="sticky top-[102px] lg:top-16 z-30 border-b border-border/80 bg-background/95 backdrop-blur-md py-2.5 shadow-xs">
         <div className="mx-auto max-w-6xl px-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           {/* বর্ণ বাটনসমূহ */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 flex-1">
