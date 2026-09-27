@@ -138,8 +138,8 @@ export function ArticleVisitorStatsWidget({
             <span className="text-xs font-bold text-foreground block truncate">
               {lang === "bn" ? "পোস্ট ভিজিটর পরিসংখ্যান" : "Article Visitor Stats"}
             </span>
-            <span className="text-[10px] text-muted-foreground block font-mono">
-              {lang === "bn" ? "শুধুমাত্র অ্যাডমিন ভিউ" : "Admin Only Analytics"}
+            <span className="text-[10px] text-muted-foreground block">
+              {lang === "bn" ? "পাঠক এনগেজমেন্ট ও পরিসংখ্যান" : "Reader Engagement & Stats"}
             </span>
           </div>
         </div>

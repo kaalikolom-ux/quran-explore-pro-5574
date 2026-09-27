@@ -26,7 +26,9 @@ import {
   Check,
   ChevronRight,
   User,
-  Layers
+  Layers,
+  Flame,
+  Eye
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePrefs, type ThemeMode } from "@/lib/prefs";
@@ -35,6 +37,8 @@ import { useHeaderSettings } from "@/lib/site";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useCategories, useMenuItems } from "@/lib/menu";
+import { useFeaturedArticles } from "@/lib/featuredArticles";
+import { formatNumberBn } from "@/lib/visitorTracker";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 import { GlobalSearchDialog } from "@/components/GlobalSearchDialog";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
@@ -48,6 +52,7 @@ export function SiteHeader() {
   const headerMenuQuery = useMenuItems("header");
   const menuCategories = (categoriesQuery.data || []).filter((c: any) => Boolean(c.show_in_menu));
   const customMenuItems = headerMenuQuery.data || [];
+  const { data: featuredArticles = [] } = useFeaturedArticles();
   const [searchOpen, setSearchOpen] = useState(false);
   const [user, setUser] = useState<any>(null);
   const routerState = useRouterState();
@@ -197,7 +202,7 @@ export function SiteHeader() {
               const isActive = currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
               if (item.to === "/settings" || item.to === "/admin") return null;
 
-              if (item.to === "/articles" && menuCategories.length > 0) {
+              if (item.to === "/articles") {
                 return (
                   <div key={item.to} className="relative group">
                     <Link
@@ -214,27 +219,105 @@ export function SiteHeader() {
                       <ChevronRight className="size-3 rotate-90 opacity-60 ml-0.5" />
                     </Link>
 
-                    {/* ড্রপডাউন মেনু যখন show_in_menu সক্রিয় ক্যাটাগরি রয়েছে */}
-                    <div className="invisible group-hover:visible group-focus-within:visible opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-150 absolute top-full left-0 pt-1 z-50 min-w-[180px]">
+                    {/* ড্রপডাউন মেনু: ফিচার্ড পোস্ট ও ক্যাটাগরিসমূহ */}
+                    <div className="invisible group-hover:visible group-focus-within:visible opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-150 absolute top-full left-0 pt-1 z-50 min-w-[210px]">
                       <div className="rounded-xl border border-border/80 bg-popover/95 backdrop-blur-md p-1.5 shadow-xl text-xs space-y-0.5">
                         <Link
                           to="/articles"
                           className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-medium text-foreground hover:bg-secondary transition-colors"
                         >
+                          <FileText className="size-3.5 text-primary" />
                           <span>{lang === "bn" ? "সকল আর্টিকেল" : "All Articles"}</span>
                         </Link>
-                        <div className="my-1 border-t border-border/40" />
-                        {menuCategories.map((c: any) => (
-                          <Link
-                            key={c.id || c.slug}
-                            to="/articles"
-                            search={{ category: c.slug }}
-                            rel="nofollow"
-                            className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+
+                        {/* ফিচার্ড পোস্ট (সর্বাধিক পঠিত ১৫টি) সাব-মেন্যু ফ্লাইআউট */}
+                        <div className="relative group/submenu">
+                          <button
+                            type="button"
+                            className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-medium text-foreground hover:bg-secondary transition-colors cursor-pointer group-hover/submenu:bg-secondary group-hover/submenu:text-primary"
                           >
-                            <span>{lang === "en" && c.name_en ? c.name_en : c.name_bn}</span>
-                          </Link>
-                        ))}
+                            <div className="flex items-center gap-2">
+                              <Flame className="size-3.5 text-amber-500 fill-amber-500/20" />
+                              <span>{lang === "bn" ? "ফিচার্ড পোস্ট" : "Featured Posts"}</span>
+                              <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold leading-none">
+                                ১৫
+                              </span>
+                            </div>
+                            <ChevronRight className="size-3 text-muted-foreground group-hover/submenu:translate-x-0.5 transition-transform" />
+                          </button>
+
+                          {/* ফ্লাইআউট সাব-মেন্যু প্যানেল (ডানে প্রসারিত) */}
+                          <div className="invisible group-hover/submenu:visible group-focus-within/submenu:visible opacity-0 group-hover/submenu:opacity-100 group-focus-within/submenu:opacity-100 transition-all duration-150 absolute top-0 left-full pl-1 z-50 w-72 sm:w-80">
+                            <div className="rounded-xl border border-border/80 bg-popover/98 backdrop-blur-md p-2 shadow-2xl text-xs space-y-1">
+                              <div className="px-2 py-1.5 border-b border-border/50 flex items-center justify-between">
+                                <div className="flex items-center gap-1.5 font-bold text-foreground">
+                                  <Flame className="size-3.5 text-amber-500" />
+                                  <span>{lang === "bn" ? "সর্বাধিক পঠিত ১৫টি আর্টিকেল" : "Top 15 Most-Read Articles"}</span>
+                                </div>
+                                <span className="text-[9px] text-muted-foreground font-mono bg-muted px-1.5 py-0.5 rounded">
+                                  {lang === "bn" ? "লাইভ" : "Live"}
+                                </span>
+                              </div>
+
+                              <div className="max-h-[380px] overflow-y-auto pr-1 space-y-0.5">
+                                {featuredArticles.map((art, idx) => {
+                                  const rank = idx + 1;
+                                  return (
+                                    <Link
+                                      key={art.slug}
+                                      to="/articles/$slug"
+                                      params={{ slug: art.slug }}
+                                      className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-secondary transition-colors group/item"
+                                    >
+                                      <span
+                                        className={`size-5 rounded-md flex items-center justify-center text-[10px] font-bold shrink-0 ${
+                                          rank === 1
+                                            ? "bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30"
+                                            : rank === 2
+                                            ? "bg-slate-400/20 text-slate-700 dark:text-slate-300 border border-slate-400/30"
+                                            : rank === 3
+                                            ? "bg-amber-700/20 text-amber-800 dark:text-amber-500 border border-amber-700/30"
+                                            : "bg-muted text-muted-foreground"
+                                        }`}
+                                      >
+                                        {lang === "bn" ? formatNumberBn(rank) : rank}
+                                      </span>
+                                      <span className="font-medium text-[11px] truncate flex-1 text-foreground group-hover/item:text-primary transition-colors">
+                                        {lang === "en" && art.title_en ? art.title_en : art.title_bn}
+                                      </span>
+                                      {art.views > 0 && (
+                                        <span className="text-[9px] text-muted-foreground font-mono shrink-0 flex items-center gap-0.5">
+                                          <Eye className="size-2.5 opacity-70" />
+                                          <span>{lang === "bn" ? formatNumberBn(art.views) : art.views}</span>
+                                        </span>
+                                      )}
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {menuCategories.length > 0 && (
+                          <>
+                            <div className="my-1 border-t border-border/40" />
+                            <div className="px-2.5 py-1 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+                              {lang === "bn" ? "ক্যাটাগরি" : "Categories"}
+                            </div>
+                            {menuCategories.map((c: any) => (
+                              <Link
+                                key={c.id || c.slug}
+                                to="/articles"
+                                search={{ category: c.slug }}
+                                rel="nofollow"
+                                className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+                              >
+                                <span>{lang === "en" && c.name_en ? c.name_en : c.name_bn}</span>
+                              </Link>
+                            ))}
+                          </>
+                        )}
                       </div>
                     </div>
                   </div>

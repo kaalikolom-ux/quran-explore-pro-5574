@@ -1446,13 +1446,11 @@ function SingleArticlePage() {
       className={`mx-auto px-4 py-10 sm:py-14 transition-all duration-300 ${
         isWideArticle
           ? "max-w-7xl xl:max-w-[1450px]"
-          : isAdmin
-          ? "max-w-5xl xl:max-w-6xl"
-          : "max-w-3xl"
+          : "max-w-5xl xl:max-w-6xl"
       }`}
     >
-      <div className={isAdmin && !isWideArticle ? "lg:flex lg:gap-8 lg:items-start" : ""}>
-        <article className={`min-w-0 w-full ${isAdmin && !isWideArticle ? "flex-1 max-w-3xl" : "max-w-3xl mx-auto"}`}>
+      <div className={!isWideArticle ? "lg:flex lg:gap-8 lg:items-start" : ""}>
+        <article className={`min-w-0 w-full ${!isWideArticle ? "flex-1 max-w-3xl" : "max-w-3xl mx-auto"}`}>
       {/* Schema.org Article Structured Data for Search Engine Crawlers */}
       <script
         type="application/ld+json"
@@ -1788,13 +1786,15 @@ function SingleArticlePage() {
         />
       </div>
 
-      {/* অ্যাডমিন সেকশন (মোবাইল ভিউ: পোস্টের শেষে, লেখক পরিচিতির আগে) */}
-      {isAdmin && (
-        <div className="lg:hidden mt-8 space-y-4">
-          {/* ১. পোস্ট ভিজিটর পরিসংখ্যান (প্রথমে) */}
-          <ArticleVisitorStatsWidget slug={article.slug} lang={lang} />
+      {/* পোস্ট ভিজিটর পরিসংখ্যান (মোবাইল ভিউ: পোস্টের শেষে, লেখক পরিচিতির আগে - সাধারণ ভিজিটর ও অ্যাডমিন উভয়ের জন্য) */}
+      <div className="lg:hidden mt-8">
+        <ArticleVisitorStatsWidget slug={article.slug} lang={lang} />
+      </div>
 
-          {/* ২. অ্যাডমিন কন্ট্রোল কুইক অ্যাকশন বক্স (দ্বিতীয়তে) */}
+      {/* অ্যাডমিন সেকশন (মোবাইল ভিউ: শুধুমাত্র অ্যাডমিনদের জন্য) */}
+      {isAdmin && (
+        <div className="lg:hidden mt-4 space-y-4">
+          {/* অ্যাডমিন কন্ট্রোল কুইক অ্যাকশন বক্স */}
           <div className="rounded-2xl border border-primary/30 bg-primary/5 p-4 backdrop-blur-md shadow-xs transition-all space-y-3.5">
             <div className="flex items-center justify-between gap-2 border-b border-primary/15 pb-2.5">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-primary">
@@ -2049,14 +2049,15 @@ function SingleArticlePage() {
       )}
       </article>
 
-      {/* অ্যাডমিন রাইট সাইডবার (ডেস্কটপ ভিউ) */}
-      {isAdmin && !isWideArticle && (
+      {/* রাইট সাইডবার (ডেস্কটপ ভিউ: ভিজিটর পরিসংখ্যান এবং অ্যাডমিন কন্ট্রোল) */}
+      {!isWideArticle && (
         <aside className="hidden lg:block w-72 xl:w-80 shrink-0 sticky top-24 space-y-4">
-          {/* পোস্ট ভিজিটর পরিসংখ্যান (ডেস্কটপ রাইট সাইডবার: প্রথমে) */}
+          {/* পোস্ট ভিজিটর পরিসংখ্যান (ডেস্কটপ রাইট সাইডবার: প্রথমে - সাধারণ ভিজিটর ও অ্যাডমিন উভয়ের জন্য) */}
           <ArticleVisitorStatsWidget slug={article.slug} lang={lang} />
 
-          {/* অ্যাডমিন কন্ট্রোল কুইক ম্যানেজ কার্ড (দ্বিতীয়তে) */}
-          <div className="rounded-2xl border border-primary/30 bg-card/95 p-5 backdrop-blur-md shadow-md space-y-4 transition-all">
+          {/* অ্যাডমিন কন্ট্রোল কুইক ম্যানেজ কার্ড (দ্বিতীয়তে - শুধুমাত্র অ্যাডমিনদের জন্য) */}
+          {isAdmin && (
+            <div className="rounded-2xl border border-primary/30 bg-card/95 p-5 backdrop-blur-md shadow-md space-y-4 transition-all">
             {/* Header */}
             <div className="flex items-center justify-between gap-2 border-b border-border/70 pb-3">
               <div className="flex items-center gap-2">
@@ -2194,8 +2195,9 @@ function SingleArticlePage() {
               )}
             </div>
           </div>
-        </aside>
-      )}
+        )}
+      </aside>
+    )}
       </div>
     </div>
   );

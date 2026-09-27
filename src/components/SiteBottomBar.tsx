@@ -18,6 +18,9 @@ import {
   Download,
   ChevronRight,
   Layers,
+  Flame,
+  Eye,
+  ChevronDown,
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePrefs } from "@/lib/prefs";
@@ -25,6 +28,8 @@ import { useIsAdmin, signOutFast } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useCategories, useMenuItems } from "@/lib/menu";
+import { useFeaturedArticles } from "@/lib/featuredArticles";
+import { formatNumberBn } from "@/lib/visitorTracker";
 
 export function SiteBottomBar() {
   const { lang } = usePrefs();
@@ -33,6 +38,8 @@ export function SiteBottomBar() {
   const headerMenuQuery = useMenuItems("header");
   const menuCategories = (categoriesQuery.data || []).filter((c: any) => Boolean(c.show_in_menu));
   const customMenuItems = headerMenuQuery.data || [];
+  const { data: featuredArticles = [] } = useFeaturedArticles();
+  const [featuredAccordionOpen, setFeaturedAccordionOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [user, setUser] = useState<any>(null);
   const routerState = useRouterState();
@@ -264,9 +271,72 @@ export function SiteBottomBar() {
                       <span>{item.label}</span>
                     </Link>
 
-                    {/* যদি show_in_menu সক্রিয় ক্যাটাগরি থাকে, সাব-লিঙ্ক হিসেবে ড্রয়ারে দেখাবে */}
-                    {item.to === "/articles" && menuCategories.length > 0 && (
-                      <div className="pl-6 space-y-1 my-1 border-l-2 border-primary/20 ml-5">
+                    {/* ফিচার্ড পোস্ট (সর্বাধিক পঠিত ১৫টি) ও ক্যাটাগরিসমূহ */}
+                    {item.to === "/articles" && (
+                      <div className="pl-4 space-y-1.5 my-1.5 border-l-2 border-primary/20 ml-5">
+                        {/* ফিচার্ড পোস্ট অ্যাকর্ডিয়ন */}
+                        <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-1">
+                          <button
+                            type="button"
+                            onClick={() => setFeaturedAccordionOpen(!featuredAccordionOpen)}
+                            className="w-full flex items-center justify-between px-2 py-1.5 text-xs font-semibold text-foreground hover:text-primary transition-colors cursor-pointer"
+                          >
+                            <div className="flex items-center gap-1.5">
+                              <Flame className="size-3.5 text-amber-500 fill-amber-500/20" />
+                              <span>{lang === "bn" ? "ফিচার্ড পোস্ট (সর্বাধিক পঠিত)" : "Featured Posts (Top 15)"}</span>
+                              <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold leading-none">
+                                ১৫
+                              </span>
+                            </div>
+                            <ChevronDown
+                              className={`size-3.5 text-muted-foreground transition-transform duration-200 ${
+                                featuredAccordionOpen ? "rotate-180" : ""
+                              }`}
+                            />
+                          </button>
+
+                          {featuredAccordionOpen && (
+                            <div className="mt-1 space-y-0.5 max-h-60 overflow-y-auto pr-1 border-t border-amber-500/15 pt-1">
+                              {featuredArticles.map((art, idx) => {
+                                const rank = idx + 1;
+                                return (
+                                  <Link
+                                    key={art.slug}
+                                    to="/articles/$slug"
+                                    params={{ slug: art.slug }}
+                                    onClick={() => setMobileOpen(false)}
+                                    className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-secondary/80 text-[11px] transition-colors"
+                                  >
+                                    <span
+                                      className={`size-4.5 rounded text-[10px] font-bold flex items-center justify-center shrink-0 ${
+                                        rank === 1
+                                          ? "bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold"
+                                          : rank === 2
+                                          ? "bg-slate-400/20 text-slate-700 dark:text-slate-300 font-bold"
+                                          : rank === 3
+                                          ? "bg-amber-700/20 text-amber-800 dark:text-amber-500 font-bold"
+                                          : "bg-muted text-muted-foreground"
+                                      }`}
+                                    >
+                                      {lang === "bn" ? formatNumberBn(rank) : rank}
+                                    </span>
+                                    <span className="truncate flex-1 font-medium text-foreground">
+                                      {lang === "en" && art.title_en ? art.title_en : art.title_bn}
+                                    </span>
+                                    {art.views > 0 && (
+                                      <span className="text-[9px] text-muted-foreground font-mono shrink-0 flex items-center gap-0.5">
+                                        <Eye className="size-2.5 opacity-70" />
+                                        <span>{lang === "bn" ? formatNumberBn(art.views) : art.views}</span>
+                                      </span>
+                                    )}
+                                  </Link>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+
+                        {/* ক্যাটাগরিসমূহ */}
                         {menuCategories.map((c: any) => (
                           <Link
                             key={c.id || c.slug}

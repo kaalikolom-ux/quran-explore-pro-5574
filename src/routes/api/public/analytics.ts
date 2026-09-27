@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { ALL_ARTICLES_NAV } from "@/lib/allArticlesNav";
+import { SLUG_ALIASES } from "@/lib/slugAliases";
 
 interface VisitedPage {
   path: string;
@@ -304,6 +306,7 @@ export const Route = createFileRoute("/api/public/analytics")({
           const search = (url.searchParams.get("search") || "").toLowerCase().trim();
           const statusFilter = url.searchParams.get("status") || "all"; // all, online, offline
           const pathParam = (url.searchParams.get("path") || "").toLowerCase().trim();
+          const typeParam = (url.searchParams.get("type") || "").toLowerCase().trim();
 
           let sessions: VisitorSessionData[] = [];
           let tableExists = true;
@@ -526,17 +529,111 @@ export const Route = createFileRoute("/api/public/analytics")({
             .sort((a, b) => b.count - a.count)
             .slice(0, 8);
 
-          // 5. Top Visited Pages
+          // 5. Top Visited Pages & Top 15 Most-Read Articles
           const pageMap: Record<string, number> = {};
+          const articleMetricsMap: Record<string, { views: number; duration: number }> = {};
+
           for (const s of filtered) {
-            const p = s.current_path || "/";
-            pageMap[p] = (pageMap[p] || 0) + 1;
+            const curP = s.current_path || "/";
+            pageMap[curP] = (pageMap[curP] || 0) + 1;
+
+            const pages = Array.isArray(s.visited_pages) ? s.visited_pages : [];
+            for (const p of pages) {
+              if (p.path) {
+                pageMap[p.path] = (pageMap[p.path] || 0) + 1;
+                if (p.path.startsWith("/articles/")) {
+                  const rawSlug = p.path.replace("/articles/", "").split("?")[0].split("#")[0].trim();
+                  const effectiveSlug = SLUG_ALIASES[rawSlug] || rawSlug;
+                  if (effectiveSlug && !effectiveSlug.includes("/")) {
+                    if (!articleMetricsMap[effectiveSlug]) {
+                      articleMetricsMap[effectiveSlug] = { views: 0, duration: 0 };
+                    }
+                    articleMetricsMap[effectiveSlug].views += 1;
+                    articleMetricsMap[effectiveSlug].duration += (p.duration || 0);
+                  }
+                }
+              }
+            }
+
+            if (curP.startsWith("/articles/")) {
+              const rawSlug = curP.replace("/articles/", "").split("?")[0].split("#")[0].trim();
+              const effectiveSlug = SLUG_ALIASES[rawSlug] || rawSlug;
+              if (effectiveSlug && !effectiveSlug.includes("/")) {
+                if (!articleMetricsMap[effectiveSlug]) {
+                  articleMetricsMap[effectiveSlug] = { views: 0, duration: 0 };
+                }
+                const alreadyInPages = pages.some((p) => p.path?.includes(rawSlug));
+                if (!alreadyInPages) {
+                  articleMetricsMap[effectiveSlug].views += 1;
+                  articleMetricsMap[effectiveSlug].duration += (s.duration_seconds || 0);
+                }
+              }
+            }
           }
 
           const topPages = Object.entries(pageMap)
             .map(([path, count]) => ({ path, count }))
             .sort((a, b) => b.count - a.count)
             .slice(0, 8);
+
+          // Top 15 Most-Read Articles calculation (Ranked by views and duration)
+          const rankedArticleSlugs = Object.entries(articleMetricsMap)
+            .sort((a, b) => b[1].views - a[1].views || b[1].duration - a[1].duration);
+
+          const topArticles: Array<{
+            slug: string;
+            title_bn: string;
+            title_en?: string | null;
+            views: number;
+            durationSeconds: number;
+          }> = [];
+
+          const seenSlugs = new Set<string>();
+
+          for (const [slug, metrics] of rankedArticleSlugs) {
+            const articleMeta = ALL_ARTICLES_NAV.find(
+              (a) => a.slug === slug || SLUG_ALIASES[a.slug] === slug || SLUG_ALIASES[slug] === a.slug
+            );
+            if (articleMeta && !seenSlugs.has(articleMeta.slug)) {
+              seenSlugs.add(articleMeta.slug);
+              topArticles.push({
+                slug: articleMeta.slug,
+                title_bn: articleMeta.title_bn,
+                title_en: articleMeta.title_en || null,
+                views: metrics.views,
+                durationSeconds: metrics.duration,
+              });
+              if (topArticles.length >= 15) break;
+            }
+          }
+
+          // If fewer than 15 articles have recorded views, fill the rest from ALL_ARTICLES_NAV to guarantee 15 items
+          if (topArticles.length < 15) {
+            for (const a of ALL_ARTICLES_NAV) {
+              if (!seenSlugs.has(a.slug)) {
+                seenSlugs.add(a.slug);
+                topArticles.push({
+                  slug: a.slug,
+                  title_bn: a.title_bn,
+                  title_en: a.title_en || null,
+                  views: 0,
+                  durationSeconds: 0,
+                });
+                if (topArticles.length >= 15) break;
+              }
+            }
+          }
+
+          if (typeParam === "featured" || typeParam === "top-articles") {
+            return Response.json(
+              { topArticles: topArticles.slice(0, 15) },
+              {
+                headers: {
+                  "Cache-Control": "public, max-age=60, s-maxage=120, stale-while-revalidate=300",
+                },
+              }
+            );
+          }
 
           return Response.json(
             {
@@ -553,6 +650,7 @@ export const Route = createFileRoute("/api/public/analytics")({
               deviceBreakdown,
               countryBreakdown,
               topPages,
+              topArticles: topArticles.slice(0, 15),
               sessions: filtered.slice(0, 100),
               databaseConnected: tableExists,
             },
