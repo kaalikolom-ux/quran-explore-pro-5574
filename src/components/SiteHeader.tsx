@@ -302,19 +302,18 @@ export function SiteHeader() {
 
           {/* ডান পাশের অ্যাকশন আইকনসমূহ */}
           <div className="flex items-center gap-1 sm:gap-1.5 md:gap-2 shrink-0 ml-2 sm:ml-4">
-            {/* ০. মোবাইল ভিউ ও মোবাইল অ্যাপে সেটিংস গিয়ার আইকন (সিঙ্ক আইকনের বামে - ভিজিটর ও অ্যাডমিন উভয়ের জন্য) */}
-            <Link
-              to="/settings"
-              title={lang === "bn" ? (user && isAdmin ? "সেটিংস ও অ্যাডমিন কন্ট্রোল" : "সেটিংস ও পছন্দসমূহ") : (user && isAdmin ? "Settings & Admin Controls" : "Settings & Preferences")}
-              aria-label={lang === "bn" ? "সেটিংস" : "Settings"}
-              className={`flex lg:hidden size-8 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary hover:text-primary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
-                currentPath === "/settings"
-                  ? "border-primary text-primary font-bold bg-secondary"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <Settings className={`size-4 hover:rotate-45 transition-transform ${user && isAdmin ? "text-[#2A6F97] dark:text-[#58b4e8]" : ""}`} />
-            </Link>
+            {/* ০. মোবাইল ভিউ ও মোবাইল অ্যাপে সার্চ আইকন বাটন (সিঙ্ক আইকনের বামে) */}
+            {headerSettings?.showSearch !== false && (
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                title={lang === "bn" ? "অনুসন্ধান (কুরআন, বিষয় ও আর্টিকেল)" : "Search (Quran, Topics & Articles)"}
+                aria-label={lang === "bn" ? "অনুসন্ধান" : "Search"}
+                className="flex lg:hidden size-8 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-primary hover:bg-secondary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+              >
+                <Search className="size-4 hover:scale-110 transition-transform" />
+              </button>
+            )}
 
             {/* ১. ডুয়াল সাপোর্ট অফলাইন/অনলাইন সিঙ্ক আইকন বাটন (মোবাইল ও ডেস্কটপ উভয়েই দৃশ্যমান, নিজস্ব টুলটিপসহ) */}
             <DualSupportSyncBadge className="flex shrink-0" />
@@ -399,14 +398,14 @@ export function SiteHeader() {
               </Link>
             )}
 
-            {/* ৭. লগইন / লগআউট বাটন (মোবাইল ও ডেস্কটপ উভয়েই দৃশ্যমান, নিজস্ব টুলটিপসহ) */}
+            {/* ৭. লগইন / লগআউট বাটন (ডেস্কটপে দৃশ্যমান, মোবাইলে বটম বারে স্থানান্তরিত) */}
             {user ? (
               <button
                 type="button"
                 onClick={handleLogout}
                 title={lang === "bn" ? "লগআউট" : "Log out"}
                 aria-label={lang === "bn" ? "লগআউট" : "Log out"}
-                className="flex size-8 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-muted-foreground hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                className="hidden lg:flex size-8 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-muted-foreground hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
               >
                 <LogOut className="size-3.5 sm:size-4" />
               </button>
@@ -415,7 +414,7 @@ export function SiteHeader() {
                 to="/auth"
                 title={lang === "bn" ? "লগইন করুন" : "Sign In"}
                 aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
-                className="flex size-8 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary hover:text-primary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                className="hidden lg:flex size-8 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary hover:text-primary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
               >
                 <LogIn className="size-3.5 sm:size-4" />
               </Link>
@@ -550,26 +549,38 @@ export function SiteHeader() {
 
       {/* ========================================================================= */}
       {/* মোবাইল বটম নেভিগেশন বার (মোবাইল ভিউ ও মোবাইল অ্যাপ) */}
-      {/* ৫টি আইকন: ১. হোম, ২. সেটিংস/এডমিন, ৩. সার্চ, ৪. লেখকবৃন্দ, ৫. হ্যামবার্গার মেনু */}
+      {/* ৫টি আইকন: ১. লগইন/আউট (খুব বামে), ২. সেটিংস/এডমিন, ৩. হোম (মাঝে), ৪. লেখকবৃন্দ, ৫. হ্যামবার্গার মেনু */}
       {/* কোনো টেক্সট ছাড়া শুধু আইকন এবং সকল ক্ষেত্রে টুলটিপ */}
       {/* ========================================================================= */}
       <nav
         aria-label="Mobile Bottom Navigation"
         className="lg:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-background/95 backdrop-blur-md border-t border-border/80 flex items-center justify-around px-2 safe-area-bottom shadow-lg"
       >
-        {/* ১. হোম (Home) */}
-        <Link
-          to="/"
-          title={lang === "bn" ? "হোম" : "Home"}
-          aria-label={lang === "bn" ? "হোম" : "Home"}
-          className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
-            currentPath === "/"
-              ? "text-primary bg-primary/10 font-bold"
-              : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
-          }`}
-        >
-          <Home className="size-5" />
-        </Link>
+        {/* ১. লগইন / লগআউট (Login / Logout - খুব বামে) */}
+        {user ? (
+          <button
+            type="button"
+            onClick={handleLogout}
+            title={lang === "bn" ? "লগআউট" : "Log out"}
+            aria-label={lang === "bn" ? "লগআউট" : "Log out"}
+            className="flex size-11 items-center justify-center rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all cursor-pointer active:scale-95"
+          >
+            <LogOut className="size-5" />
+          </button>
+        ) : (
+          <Link
+            to="/auth"
+            title={lang === "bn" ? "লগইন করুন" : "Sign In"}
+            aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
+            className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+              currentPath === "/auth"
+                ? "text-primary bg-primary/10 font-bold"
+                : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+            }`}
+          >
+            <LogIn className="size-5" />
+          </Link>
+        )}
 
         {/* ২. সেটিংস / এডমিন ড্যাশবোর্ড (Settings / Admin Dashboard) */}
         {user && isAdmin ? (
@@ -600,16 +611,19 @@ export function SiteHeader() {
           </Link>
         )}
 
-        {/* ৩. সার্চ (Search) */}
-        <button
-          type="button"
-          onClick={() => setSearchOpen(true)}
-          title={lang === "bn" ? "অনুসন্ধান" : "Search"}
-          aria-label={lang === "bn" ? "অনুসন্ধান" : "Search"}
-          className="flex size-11 items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/70 transition-all cursor-pointer active:scale-95"
+        {/* ৩. হোম (Home - মাঝে) */}
+        <Link
+          to="/"
+          title={lang === "bn" ? "হোম" : "Home"}
+          aria-label={lang === "bn" ? "হোম" : "Home"}
+          className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+            currentPath === "/"
+              ? "text-primary bg-primary/10 font-bold"
+              : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+          }`}
         >
-          <Search className="size-5" />
-        </button>
+          <Home className="size-5" />
+        </Link>
 
         {/* ৪. লেখকবৃন্দ (Authors) */}
         <Link
