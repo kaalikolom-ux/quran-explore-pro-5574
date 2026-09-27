@@ -173,4 +173,5 @@ export const PRECOMPILED_DB_SLUG_MAP: Record<string, string> = {
   "b293d134-74ce-431a-8dbe-2fe7664708bb": "meeting-god-means-seeing-god-2",
   "1ae66c2f-a32d-406f-b132-1ac1113a8df1": "islam-indivisible-religion",
   "9e5ce065-ce54-4ff0-8fb1-6ae724c39b8c": "root-one-meaning-many",
+  "e6f7c8d9-1234-4567-89ab-cdef01234567": "surah-al-kawthar-abundance-endowments-development",
 };

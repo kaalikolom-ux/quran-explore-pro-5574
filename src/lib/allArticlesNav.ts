@@ -11,6 +11,15 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "e6f7c8d9-1234-4567-89ab-cdef01234567",
+    "slug": "surah-al-kawthar-abundance-endowments-development",
+    "title_bn": "সূরা আল-কাউসার: প্রাচুর্য, প্রাপ্তি ও তার বিকাশ",
+    "title_en": "Surah Al-Kawthar: Abundance, Endowments, and Their Development",
+    "published_at": "2026-09-27T06:16:39.529Z",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1"
+  },
+{
     "id": "d8b54150-8a67-4ec9-b4f5-901234567ef5",
     "slug": "circumcision-and-the-quran-creation-structure-divine-permission",
     "title_bn": "খতনা ও কুরআন: সৃষ্টি, গঠন এবং আল্লাহর অনুমতির আলোকে একটি পাঠ",
