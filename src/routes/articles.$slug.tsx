@@ -79,6 +79,8 @@ import {
   translateBengaliHtml,
   getCachedArticleTranslation,
   setCachedArticleTranslation,
+  fetchStaticEnglishArticle,
+  hasBengaliCharacters,
 } from "@/lib/articleTranslation";
 
 export function getNavArticles(
@@ -1087,7 +1089,14 @@ function SingleArticlePage() {
     };
   }, []);
 
-  // Automated English Translation for articles without manual content_en
+  // Check if article has genuine manual English content (not Bengali text accidentally stored in content_en)
+  const hasValidEnglishContent = Boolean(
+    article?.content_en &&
+    article.content_en.trim().length > 50 &&
+    !hasBengaliCharacters(article.content_en.slice(0, 1000))
+  );
+
+  // Automated/Precompiled English Translation for articles without manual content_en
   const [autoTranslatedContent, setAutoTranslatedContent] = useState<string | null>(() => {
     return getCachedArticleTranslation(article?.slug || article?.id || slug);
   });
@@ -1096,9 +1105,24 @@ function SingleArticlePage() {
   const [showOriginalBengali, setShowOriginalBengali] = useState(false);
 
   useEffect(() => {
-    // When lang is English and article has no English content, and not showing original
-    if (lang === "en" && article && !article.content_en && article.content_bn && !showOriginalBengali) {
-      const cached = getCachedArticleTranslation(article.slug || article.id || slug);
+    const targetSlug = article?.slug || slug;
+    if (!targetSlug) return;
+
+    // 1. Instant Static Pre-translated / Cache Lookup (0ms)
+    const cached = getCachedArticleTranslation(targetSlug);
+    if (cached) {
+      setAutoTranslatedContent(formatArticleContent(cached));
+    } else {
+      // Check static pre-translated JSON file (/data/articles_en/${slug}.json)
+      fetchStaticEnglishArticle(targetSlug).then((staticData) => {
+        if (staticData?.content_en) {
+          setAutoTranslatedContent(formatArticleContent(staticData.content_en));
+        }
+      });
+    }
+
+    // 2. When lang is English and article needs translation
+    if (lang === "en" && article && !hasValidEnglishContent && article.content_bn && !showOriginalBengali) {
       if (cached) {
         setAutoTranslatedContent(formatArticleContent(cached));
         return;
@@ -1108,14 +1132,23 @@ function SingleArticlePage() {
       setIsTranslating(true);
       setTranslationProgress(10);
 
-      translateBengaliHtml(article.content_bn, (progress) => {
-        if (!isCancelled) setTranslationProgress(progress);
-      })
+      // Fast streaming translation with progressive block updates
+      translateBengaliHtml(
+        article.content_bn,
+        (progress) => {
+          if (!isCancelled) setTranslationProgress(progress);
+        },
+        (partialHtml) => {
+          if (!isCancelled && partialHtml) {
+            setAutoTranslatedContent(partialHtml);
+          }
+        }
+      )
         .then((translated) => {
           if (!isCancelled && translated) {
             const richFormatted = formatArticleContent(translated);
             setAutoTranslatedContent(richFormatted);
-            setCachedArticleTranslation(article.slug || article.id || slug, richFormatted);
+            setCachedArticleTranslation(targetSlug, richFormatted);
           }
         })
         .catch((err) => {
@@ -1128,8 +1161,29 @@ function SingleArticlePage() {
       return () => {
         isCancelled = true;
       };
+    } else if (lang === "bn" && article && !hasValidEnglishContent && article.content_bn) {
+      // 3. BACKGROUND PRE-TRANSLATION (IDLE PRE-FETCH):
+      // When user is reading in Bengali, prepare English version in background!
+      // When they click the Language toggle "BN -> EN", it's ALREADY 100% READY AND INSTANT!
+      if (!cached) {
+        const timer = setTimeout(() => {
+          fetchStaticEnglishArticle(targetSlug).then((staticData) => {
+            if (staticData?.content_en) {
+              setAutoTranslatedContent(formatArticleContent(staticData.content_en));
+            } else {
+              // Pre-translate silently in background
+              translateBengaliHtml(article.content_bn).then((translated) => {
+                if (translated) {
+                  setCachedArticleTranslation(targetSlug, translated);
+                }
+              }).catch(() => {});
+            }
+          });
+        }, 1000);
+        return () => clearTimeout(timer);
+      }
     }
-  }, [lang, article?.id, article?.slug, article?.content_en, article?.content_bn, showOriginalBengali, slug]);
+  }, [lang, article?.id, article?.slug, article?.content_en, article?.content_bn, showOriginalBengali, slug, hasValidEnglishContent]);
 
   // রেস্ট্রিকটেড ক্যাটাগরি পারমিশন চেক
   const isCategoryRestricted = Boolean(article?.category?.is_restricted);
@@ -1323,12 +1377,21 @@ function SingleArticlePage() {
     );
   }
 
-  const title = lang === "en" && article.title_en ? article.title_en : article.title_bn;
-  const excerpt = lang === "en" && article.excerpt_en ? article.excerpt_en : article.excerpt_bn;
+  const title = lang === "en"
+    ? (article.title_en && !hasBengaliCharacters(article.title_en)
+        ? article.title_en
+        : (staticMatch?.title_en || article.title_en || article.title_bn))
+    : (article.title_bn || article.title_en);
+
+  const excerpt = lang === "en"
+    ? (article.excerpt_en && !hasBengaliCharacters(article.excerpt_en)
+        ? article.excerpt_en
+        : (staticMatch?.excerpt_en || article.excerpt_en || article.excerpt_bn))
+    : (article.excerpt_bn || article.excerpt_en);
   
   let content = article.content_bn;
   if (lang === "en") {
-    if (article.content_en) {
+    if (hasValidEnglishContent) {
       content = article.content_en;
     } else if (!showOriginalBengali && autoTranslatedContent) {
       content = autoTranslatedContent;
@@ -1610,7 +1673,7 @@ function SingleArticlePage() {
         </div>
       )}
       {/* Automated English Translation Notice Banner */}
-      {lang === "en" && !article.content_en && (
+      {lang === "en" && !hasValidEnglishContent && (
         <div className="mb-6 rounded-2xl border border-primary/30 bg-primary/5 p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shadow-xs">
           <div className="flex items-center gap-2.5">
             <Sparkles className="size-4 text-primary shrink-0 animate-pulse" />

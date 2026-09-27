@@ -7,11 +7,13 @@
 import { formatArticleContent } from "./contentFormatter";
 
 const STORAGE_PREFIX = "wooniche_article_trans_en_";
+const MEMORY_TRANSLATION_CACHE = new Map<string, string>();
 
 /**
  * Check if text contains Bengali characters
  */
-export function hasBengaliCharacters(text: string): boolean {
+export function hasBengaliCharacters(text: string | null | undefined): boolean {
+  if (!text) return false;
   return /[\u0980-\u09FF]/.test(text);
 }
 
@@ -68,7 +70,7 @@ export async function translateChunkOnline(chunk: string, retries = 2): Promise<
     } catch {}
 
     if (attempt < retries) {
-      await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+      await new Promise((r) => setTimeout(r, 300 * (attempt + 1)));
     }
   }
 
@@ -152,11 +154,13 @@ function splitHtmlIntoBlocks(html: string): string[] {
 }
 
 /**
- * Translate Bengali HTML to English while preserving tags and Arabic text
+ * Translate Bengali HTML to English while preserving tags and Arabic text.
+ * Supports onPartialUpdate callback for progressive incremental rendering.
  */
 export async function translateBengaliHtml(
   html: string,
-  onProgress?: (percent: number) => void
+  onProgress?: (percent: number) => void,
+  onPartialUpdate?: (currentHtml: string) => void
 ): Promise<string> {
   if (!html || !hasBengaliCharacters(html)) return formatArticleContent(html);
 
@@ -167,8 +171,8 @@ export async function translateBengaliHtml(
   const translatedBlocks: string[] = new Array(total);
   let completed = 0;
 
-  // Process in batches of 4 to prevent overwhelming network
-  const BATCH_SIZE = 4;
+  // Process in larger batches of 8 for maximum parallel performance
+  const BATCH_SIZE = 8;
   for (let i = 0; i < total; i += BATCH_SIZE) {
     const batchIndices = [];
     for (let j = i; j < Math.min(i + BATCH_SIZE, total); j++) {
@@ -197,10 +201,20 @@ export async function translateBengaliHtml(
         }
       })
     );
+
+    // Progressive streaming: Emit partially translated content to render instantly
+    if (onPartialUpdate && completed < total) {
+      const interim = blocks.map((b, idx) => translatedBlocks[idx] || b).join("\n\n");
+      onPartialUpdate(formatArticleContent(interim));
+    }
   }
 
   const joined = translatedBlocks.join("\n\n");
-  return formatArticleContent(joined);
+  const finalFormatted = formatArticleContent(joined);
+  if (onPartialUpdate) {
+    onPartialUpdate(finalFormatted);
+  }
+  return finalFormatted;
 }
 
 /**
@@ -231,23 +245,82 @@ export async function translateFullArticle(article: {
 }
 
 /**
- * Retrieve cached automated translation from localStorage
+ * Retrieve cached automated translation from memory or localStorage
  */
 export function getCachedArticleTranslation(slugOrId: string): string | null {
   if (typeof window === "undefined" || !slugOrId) return null;
+  const key = slugOrId.toLowerCase().trim();
+  if (MEMORY_TRANSLATION_CACHE.has(key)) {
+    return MEMORY_TRANSLATION_CACHE.get(key)!;
+  }
   try {
-    return localStorage.getItem(`${STORAGE_PREFIX}${slugOrId}`);
+    const val = localStorage.getItem(`${STORAGE_PREFIX}${key}`);
+    if (val) {
+      MEMORY_TRANSLATION_CACHE.set(key, val);
+      return val;
+    }
   } catch {
     return null;
+  }
+  return null;
+}
+
+/**
+ * Save automated translation to memory and localStorage
+ */
+export function setCachedArticleTranslation(slugOrId: string, translatedHtml: string): void {
+  if (typeof window === "undefined" || !slugOrId || !translatedHtml) return;
+  const key = slugOrId.toLowerCase().trim();
+  MEMORY_TRANSLATION_CACHE.set(key, translatedHtml);
+  try {
+    localStorage.setItem(`${STORAGE_PREFIX}${key}`, translatedHtml);
+  } catch (e) {
+    // If quota exceeded, clean oldest
+    console.warn("Storage quota warning, keeping in memory cache:", e);
   }
 }
 
 /**
- * Save automated translation to localStorage
+ * Fetch static pre-translated English article JSON (0ms to ~30ms CDN edge speed)
  */
-export function setCachedArticleTranslation(slugOrId: string, translatedHtml: string): void {
-  if (typeof window === "undefined" || !slugOrId || !translatedHtml) return;
+export async function fetchStaticEnglishArticle(slugOrId: string): Promise<{
+  id?: string;
+  slug?: string;
+  title_en?: string;
+  excerpt_en?: string;
+  content_en?: string;
+} | null> {
+  if (typeof window === "undefined" || !slugOrId) return null;
+  const key = slugOrId.toLowerCase().trim();
+
+  // 1. Check memory cache (0ms instant)
+  if (MEMORY_TRANSLATION_CACHE.has(key)) {
+    const cachedHtml = MEMORY_TRANSLATION_CACHE.get(key)!;
+    return { content_en: cachedHtml };
+  }
+
+  // 2. Check localStorage (0ms instant)
+  const localHtml = getCachedArticleTranslation(key);
+  if (localHtml) {
+    MEMORY_TRANSLATION_CACHE.set(key, localHtml);
+    return { content_en: localHtml };
+  }
+
+  // 3. Fetch pre-translated static asset JSON (/data/articles_en/${key}.json)
   try {
-    localStorage.setItem(`${STORAGE_PREFIX}${slugOrId}`, translatedHtml);
+    const res = await fetch(`/data/articles_en/${key}.json`, {
+      cache: "force-cache",
+      headers: { Accept: "application/json" },
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.content_en && !hasBengaliCharacters(data.content_en.slice(0, 500))) {
+        MEMORY_TRANSLATION_CACHE.set(key, data.content_en);
+        setCachedArticleTranslation(key, data.content_en);
+        return data;
+      }
+    }
   } catch {}
+
+  return null;
 }

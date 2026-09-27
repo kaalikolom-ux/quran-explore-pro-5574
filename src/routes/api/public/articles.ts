@@ -169,11 +169,19 @@ export const Route = createFileRoute("/api/public/articles")({
           const seen = new Set<string>();
           const merged: any[] = [];
 
-          // Add database articles
+          // Add database articles, preserving authentic English title/excerpt from staticList
           for (const art of dbArticles) {
             const key = art.slug || art.id;
             if (key) seen.add(key);
-            merged.push(art);
+            const staticMatch = staticList.find((s) => s.slug === key || s.id === key);
+            const hasBnInTitleEn = !art.title_en || /[\u0980-\u09FF]/.test(art.title_en);
+            const finalTitleEn = !hasBnInTitleEn ? art.title_en : (staticMatch?.title_en || art.title_en);
+            const finalExcerptEn = art.excerpt_en || staticMatch?.excerpt_en || null;
+            merged.push({
+              ...art,
+              title_en: finalTitleEn,
+              excerpt_en: finalExcerptEn,
+            });
           }
 
           // Add static articles not in database or prioritize newer

@@ -15,6 +15,7 @@ import { STATIC_ARTICLES_META, STATIC_CATEGORIES, STATIC_AUTHORS, isArticleInCat
 import { isTagMatch, generateTagSlug } from "@/lib/tagHelper";
 import { getCachedDynamicArticles, getSyncCachedArticles, getSyncCachedCategories } from "@/lib/dualSupportSync";
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
+import { hasBengaliCharacters } from "@/lib/articleTranslation";
 
 const searchSchema = z.object({
   category: z.string().optional(),
@@ -318,6 +319,34 @@ function ArticlesIndexPage() {
   const rawDbArticles = useMemo(() => {
     const map = new Map<string, any>();
 
+    // Helper to merge an article while preserving genuine English metadata
+    const mergeItem = (item: any) => {
+      const key = String(item.slug || item.id || "").toLowerCase();
+      if (!key) return;
+
+      const existing = map.get(key);
+      const staticMatch = STATIC_ARTICLES_META.find(
+        (s) => s.slug?.toLowerCase() === key || s.id?.toLowerCase() === key
+      );
+
+      // Preserve English title if current item has Bengali characters or missing English title
+      const itemTitleEnValid = item.title_en && !hasBengaliCharacters(item.title_en);
+      const existingTitleEnValid = existing?.title_en && !hasBengaliCharacters(existing.title_en);
+      const finalTitleEn = itemTitleEnValid
+        ? item.title_en
+        : (existingTitleEnValid ? existing.title_en : (staticMatch?.title_en || item.title_en));
+
+      // Preserve English excerpt if current item is missing it
+      const finalExcerptEn = item.excerpt_en || existing?.excerpt_en || staticMatch?.excerpt_en || null;
+
+      map.set(key, {
+        ...(existing || {}),
+        ...item,
+        title_en: finalTitleEn,
+        excerpt_en: finalExcerptEn,
+      });
+    };
+
     // 1. Add static articles metadata first
     for (const item of STATIC_ARTICLES_META) {
       const key = String(item.slug || item.id || "").toLowerCase();
@@ -327,16 +356,14 @@ function ArticlesIndexPage() {
     // 2. Add offline dynamic articles (from IndexedDB / localStorage)
     if (Array.isArray(offlineDynamicArticles)) {
       for (const item of offlineDynamicArticles) {
-        const key = String(item.slug || item.id || "").toLowerCase();
-        if (key) map.set(key, item);
+        mergeItem(item);
       }
     }
 
     // 3. Add live query data (from API / Supabase)
     if (Array.isArray(query.data)) {
       for (const item of query.data) {
-        const key = String(item.slug || item.id || "").toLowerCase();
-        if (key) map.set(key, item);
+        mergeItem(item);
       }
     }
 
@@ -711,9 +738,18 @@ function ArticlesIndexPage() {
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
             {paginatedArticles.map((art: any) => {
-              const title = lang === "en" && art.title_en ? art.title_en : art.title_bn;
+              const staticMatch = STATIC_ARTICLES_META.find(
+                (s) => s.slug === art.slug || s.id === art.id
+              );
+              const title = lang === "en"
+                ? (art.title_en && !hasBengaliCharacters(art.title_en)
+                    ? art.title_en
+                    : (staticMatch?.title_en || art.title_en || art.title_bn))
+                : (art.title_bn || art.title_en);
               const excerpt = getCleanExcerpt(
-                lang === "en" ? art.excerpt_en : art.excerpt_bn,
+                lang === "en"
+                  ? (art.excerpt_en && !hasBengaliCharacters(art.excerpt_en) ? art.excerpt_en : (staticMatch?.excerpt_en || art.excerpt_en))
+                  : art.excerpt_bn,
                 lang === "en" ? art.content_en : art.content_bn
               );
               const author = authors.find((a) => a.id === art.author_id) || art.author;

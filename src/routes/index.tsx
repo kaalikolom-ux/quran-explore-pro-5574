@@ -19,6 +19,7 @@ import { useCategories } from "@/lib/menu";
 import { Pagination } from "@/components/ui/pagination";
 import { getCachedDynamicArticles, cacheDynamicArticles, getSyncCachedArticles } from "@/lib/dualSupportSync";
 import { SocialShareBar } from "@/components/SocialShareBar";
+import { hasBengaliCharacters } from "@/lib/articleTranslation";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -213,24 +214,43 @@ function HomePage() {
         const cachedArticles = (await getCachedDynamicArticles().catch(() => [])) || [];
         const combinedMap = new Map<string, any>();
 
+        const mergeItem = (item: any) => {
+          const key = item.slug || item.id;
+          if (!key) return;
+          const existing = combinedMap.get(key);
+          const staticMatch = STATIC_ARTICLES_META.find(
+            (s) => s.slug === key || s.id === key
+          );
+          const itemTitleEnValid = item.title_en && !hasBengaliCharacters(item.title_en);
+          const existingTitleEnValid = existing?.title_en && !hasBengaliCharacters(existing.title_en);
+          const finalTitleEn = itemTitleEnValid
+            ? item.title_en
+            : (existingTitleEnValid ? existing.title_en : (staticMatch?.title_en || item.title_en));
+          const finalExcerptEn = item.excerpt_en || existing?.excerpt_en || staticMatch?.excerpt_en || null;
+
+          combinedMap.set(key, {
+            ...(existing || {}),
+            ...item,
+            title_en: finalTitleEn,
+            excerpt_en: finalExcerptEn,
+          });
+        };
+
         for (const item of STATIC_ARTICLES_META) {
           const key = item.slug || item.id;
           if (key) combinedMap.set(key, item);
         }
 
         for (const item of cachedArticles) {
-          const key = item.slug || item.id;
-          if (key) combinedMap.set(key, item);
+          mergeItem(item);
         }
 
         for (const item of dbArticles) {
-          const key = item.slug || item.id;
-          if (key) combinedMap.set(key, item);
+          mergeItem(item);
         }
 
         for (const item of apiArticles) {
-          const key = item.slug || item.id;
-          if (key) combinedMap.set(key, item);
+          mergeItem(item);
         }
 
         const sorted = Array.from(combinedMap.values()).sort((a: any, b: any) => {
@@ -734,11 +754,18 @@ function HomePage() {
             <>
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full min-w-0">
                 {displayedHomeArticles.map((a: any) => {
-                  const title = lang === "en" && a.title_en ? a.title_en : a.title_bn;
+                  const staticMatch = STATIC_ARTICLES_META.find((s) => s.slug === a.slug || s.id === a.id);
+                  const title = lang === "en"
+                    ? (a.title_en && !hasBengaliCharacters(a.title_en)
+                        ? a.title_en
+                        : (staticMatch?.title_en || a.title_en || a.title_bn))
+                    : (a.title_bn || a.title_en);
                   const rawBody = a.content_bn || a.body_bn || a.content_en || a.body_en || a.body || "";
                   const excerpt =
                     lang === "en"
-                      ? getCleanExcerpt(a.excerpt_en, rawBody)
+                      ? (a.excerpt_en && !hasBengaliCharacters(a.excerpt_en)
+                          ? a.excerpt_en
+                          : (staticMatch?.excerpt_en || a.excerpt_en || getCleanExcerpt(null, rawBody)))
                       : getCleanExcerpt(a.excerpt_bn, rawBody);
 
                   return (
