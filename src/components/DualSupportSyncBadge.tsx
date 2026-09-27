@@ -40,7 +40,7 @@ export function DualSupportSyncBadge({ className = "", showLabel = false }: Dual
       type="button"
       onClick={handleClick}
       disabled={isSyncing}
-      className={`relative flex size-8 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 hover:bg-secondary text-foreground transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0 ${className}`}
+      className={`relative flex size-7.5 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 hover:bg-secondary text-foreground transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0 ${className}`}
       title={tooltipText}
       aria-label={isOnline ? "Sync Status: Online" : "Sync Status: Offline"}
     >

@@ -202,18 +202,18 @@ export function SiteHeader() {
         )}
 
         {/* টপ ন্যাভবার কন্টেইনার */}
-        <div className="w-full flex h-14 sm:h-16 items-center justify-between px-3 sm:px-5 lg:px-6 xl:px-8">
+        <div className="w-full flex h-14 sm:h-16 items-center justify-between px-2 sm:px-5 lg:px-6 xl:px-8">
           
           {/* লোগো ও ব্র্যান্ডিং (Left side - সবসময় সম্পূর্ণ দৃশ্যমান, shrink-0) */}
           <Link 
             to="/" 
             title={lang === "bn" ? "কুরআন অন্বেষা — হোম" : "Quran Explorer — Home"}
             aria-label={lang === "bn" ? "কুরআন অন্বেষা — হোম" : "Quran Explorer — Home"}
-            className="group flex items-center gap-2 sm:gap-2.5 shrink-0 select-none mr-2 sm:mr-4"
+            className="group flex items-center gap-1.5 sm:gap-2.5 shrink-0 select-none mr-1 sm:mr-4"
           >
-            <QuranLogoBadge className="h-8 w-8 sm:h-9 sm:w-9 rounded-xl shrink-0" iconClassName="size-4.5 sm:size-5" />
+            <QuranLogoBadge className="h-7.5 w-7.5 sm:h-9 sm:w-9 rounded-xl shrink-0" iconClassName="size-4 sm:size-5" />
             <div className="flex flex-col justify-center leading-none shrink-0">
-              <QuranExplorerLogo size="md" className="h-5.5 sm:h-7" />
+              <QuranExplorerLogo size="md" className="h-5 sm:h-7" />
               <span className="hidden xl:block text-[11px] text-muted-foreground font-medium tracking-wide mt-0.5 whitespace-nowrap">
                 {headerSettings?.tagline || (lang === "bn" ? "শব্দে শব্দে কুরআন অন্বেষা" : "Word by Word Exploration")}
               </span>
@@ -300,79 +300,78 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          {/* ডান পাশের অ্যাকশন আইকনসমূহ */}
-          <div className="flex items-center gap-1 sm:gap-1.5 md:gap-2 shrink-0 ml-2 sm:ml-4">
-            {/* ০. মোবাইল ভিউ ও মোবাইল অ্যাপে সার্চ আইকন বাটন (সিঙ্ক আইকনের বামে) */}
-            {headerSettings?.showSearch !== false && (
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                title={lang === "bn" ? "অনুসন্ধান (কুরআন, বিষয় ও আর্টিকেল)" : "Search (Quran, Topics & Articles)"}
-                aria-label={lang === "bn" ? "অনুসন্ধান" : "Search"}
-                className="flex lg:hidden size-8 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-primary hover:bg-secondary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
-              >
-                <Search className="size-4 hover:scale-110 transition-transform" />
-              </button>
-            )}
-
-            {/* ১. ডুয়াল সাপোর্ট অফলাইন/অনলাইন সিঙ্ক আইকন বাটন (মোবাইল ও ডেস্কটপ উভয়েই দৃশ্যমান, নিজস্ব টুলটিপসহ) */}
-            <DualSupportSyncBadge className="flex shrink-0" />
-
-            {/* ২. মোবাইল ভিউ ও মোবাইল অ্যাপে অ্যাপ ডাউনলোড আইকন বাটন (টুলটিপসহ) */}
-            <Link
-              to="/download"
-              title={lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}
-              aria-label={lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}
-              className="flex lg:hidden size-8 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary hover:text-primary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
-            >
-              <Download className="size-4 text-emerald-600 dark:text-emerald-400" />
-            </Link>
-
-            {/* ৩. ডেস্কটপ স্মার্ট সার্চ বাটন */}
-            {headerSettings?.showSearch !== false && (
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                title={lang === "bn" ? "কুরআন, বিষয় ও আর্টিকেল খুঁজুন (Ctrl + K)" : "Search Quran, Topics & Articles (Ctrl + K)"}
-                aria-label="Search"
-                className="hidden lg:flex size-8 sm:size-8.5 2xl:w-auto 2xl:px-2.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer text-xs group shrink-0 shadow-2xs active:scale-95"
-              >
-                <Search className="size-3.5 sm:size-4 text-primary group-hover:scale-110 transition-transform" />
-                <span className="hidden 2xl:inline font-medium text-[11px] ml-1.5">
-                  {lang === "bn" ? "অনুসন্ধান..." : "Search..."}
-                </span>
-                <kbd className="hidden 2xl:inline-flex items-center rounded border border-border/80 bg-muted/80 px-1 text-[9px] font-mono font-semibold text-muted-foreground ml-1.5">
-                  ⌘K
-                </kbd>
-              </button>
-            )}
+          {/* ডান পাশের অ্যাকশন আইকনসমূহ: ১. Theme, ২. Language, ৩. Search, ৪. Downloads, ৫. Sync */}
+          <div className="flex items-center gap-1 sm:gap-1.5 md:gap-2 shrink-0 ml-1 sm:ml-4">
             
-            {/* ৪. ভাষা পরিবর্তন বাটন (মোবাইল ভিউ, মোবাইল অ্যাপ ও ডেস্কটপ উভয়েই দৃশ্যমান) */}
+            {/* ১. Theme (মোবাইল ভিউ, মোবাইল অ্যাপ ও ডেস্কটপ উভয়েই দৃশ্যমান) */}
+            <button
+              type="button"
+              onClick={cycleTheme}
+              title={getThemeDetails().title}
+              aria-label={lang === "bn" ? "থিম পরিবর্তন করুন" : "Toggle Theme"}
+              className="flex size-7.5 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary transition-all cursor-pointer group shrink-0 shadow-2xs active:scale-95"
+            >
+              <span className="transition-transform duration-200 group-hover:scale-115">
+                {getThemeDetails().icon}
+              </span>
+            </button>
+
+            {/* ২. Language (মোবাইল ভিউ, মোবাইল অ্যাপ ও ডেস্কটপ উভয়েই দৃশ্যমান) */}
             {headerSettings?.showLangSwitch !== false && (
               <button
                 type="button"
                 onClick={toggleLang}
                 title={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
                 aria-label={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
-                className="flex h-8 sm:h-8.5 items-center gap-1 rounded-xl border border-border/80 bg-card/90 px-1.5 sm:px-2 text-xs font-semibold text-foreground hover:bg-secondary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                className="flex h-7.5 sm:h-8.5 items-center gap-1 rounded-xl border border-border/80 bg-card/90 px-1.5 sm:px-2 text-xs font-semibold text-foreground hover:bg-secondary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
               >
                 <Languages className="size-3.5 text-primary" />
                 <span className="uppercase font-mono text-[10px] sm:text-[11px]">{lang}</span>
               </button>
             )}
 
-            {/* ৫. থিম পরিবর্তন বাটন (মোবাইল ভিউ, মোবাইল অ্যাপ ও ডেস্কটপ উভয়েই দৃশ্যমান) */}
-            <button
-              type="button"
-              onClick={cycleTheme}
-              title={getThemeDetails().title}
-              aria-label={lang === "bn" ? "থিম পরিবর্তন করুন" : "Toggle Theme"}
-              className="flex size-8 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary transition-all cursor-pointer group shrink-0 shadow-2xs active:scale-95"
+            {/* ৩. Search (মোবাইলে আইকন বাটন, ডেস্কটপে বড় সার্চ ইনপুট/বাটন) */}
+            {headerSettings?.showSearch !== false && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  title={lang === "bn" ? "অনুসন্ধান (কুরআন, বিষয় ও আর্টিকেল)" : "Search (Quran, Topics & Articles)"}
+                  aria-label={lang === "bn" ? "অনুসন্ধান" : "Search"}
+                  className="flex lg:hidden size-7.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-primary hover:bg-secondary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                >
+                  <Search className="size-3.5 sm:size-4 hover:scale-110 transition-transform" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  title={lang === "bn" ? "কুরআন, বিষয় ও আর্টিকেল খুঁজুন (Ctrl + K)" : "Search Quran, Topics & Articles (Ctrl + K)"}
+                  aria-label="Search"
+                  className="hidden lg:flex size-8.5 2xl:w-auto 2xl:px-2.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer text-xs group shrink-0 shadow-2xs active:scale-95"
+                >
+                  <Search className="size-3.5 sm:size-4 text-primary group-hover:scale-110 transition-transform" />
+                  <span className="hidden 2xl:inline font-medium text-[11px] ml-1.5">
+                    {lang === "bn" ? "অনুসন্ধান..." : "Search..."}
+                  </span>
+                  <kbd className="hidden 2xl:inline-flex items-center rounded border border-border/80 bg-muted/80 px-1 text-[9px] font-mono font-semibold text-muted-foreground ml-1.5">
+                    ⌘K
+                  </kbd>
+                </button>
+              </>
+            )}
+
+            {/* ৪. Downloads (মোবাইল ভিউ ও মোবাইল অ্যাপে অ্যাপ ডাউনলোড আইকন বাটন) */}
+            <Link
+              to="/download"
+              title={lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}
+              aria-label={lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}
+              className="flex lg:hidden size-7.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary hover:text-primary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
             >
-              <span className="transition-transform duration-200 group-hover:scale-115">
-                {getThemeDetails().icon}
-              </span>
-            </button>
+              <Download className="size-3.5 sm:size-4 text-emerald-600 dark:text-emerald-400" />
+            </Link>
+
+            {/* ৫. Sync (ডুয়াল সাপোর্ট অফলাইন/অনলাইন সিঙ্ক আইকন বাটন) */}
+            <DualSupportSyncBadge className="flex shrink-0 size-7.5 sm:size-8.5" />
 
             {/* ৬. ডেস্কটপ এডমিন ড্যাশবোর্ড / সেটিংস বাটন */}
             {user && isAdmin ? (
@@ -380,7 +379,7 @@ export function SiteHeader() {
                 to="/admin"
                 title={lang === "bn" ? "ড্যাশবোর্ড (Dashboard)" : "Admin Dashboard"}
                 aria-label="Dashboard"
-                className={`hidden lg:flex size-8 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
+                className={`hidden lg:flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
                   currentPath.startsWith("/admin") ? "border-[#2A6F97] dark:border-[#58b4e8] text-[#1c5576] dark:text-[#58b4e8] font-bold bg-secondary" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -391,7 +390,7 @@ export function SiteHeader() {
                 to="/settings"
                 title={lang === "bn" ? "সেটিংস ও পছন্দসমূহ" : "Settings & Preferences"}
                 aria-label="Settings"
-                className={`hidden lg:flex size-8 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
+                className={`hidden lg:flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
                   currentPath === "/settings" ? "border-primary text-primary font-bold bg-secondary" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -399,14 +398,14 @@ export function SiteHeader() {
               </Link>
             )}
 
-            {/* ৭. লগইন / লগআউট বাটন (ডেস্কটপে দৃশ্যমান, মোবাইলে বটম বারে স্থানান্তরিত) */}
+            {/* ৭. ডেস্কটপ লগইন / লগআউট বাটন */}
             {user ? (
               <button
                 type="button"
                 onClick={handleLogout}
                 title={lang === "bn" ? "লগআউট" : "Log out"}
                 aria-label={lang === "bn" ? "লগআউট" : "Log out"}
-                className="hidden lg:flex size-8 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-muted-foreground hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                className="hidden lg:flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-muted-foreground hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
               >
                 <LogOut className="size-3.5 sm:size-4" />
               </button>
@@ -415,7 +414,7 @@ export function SiteHeader() {
                 to="/auth"
                 title={lang === "bn" ? "লগইন করুন" : "Sign In"}
                 aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
-                className="hidden lg:flex size-8 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary hover:text-primary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                className="hidden lg:flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary hover:text-primary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
               >
                 <LogIn className="size-3.5 sm:size-4" />
               </Link>
