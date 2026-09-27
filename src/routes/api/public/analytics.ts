@@ -5,6 +5,7 @@ interface VisitedPage {
   path: string;
   title?: string;
   timestamp: string;
+  duration?: number;
 }
 
 interface VisitorSessionData {
@@ -208,9 +209,16 @@ export const Route = createFileRoute("/api/public/analytics")({
               path: currentPath,
               title: currentTitle,
               timestamp: nowIso,
+              duration: reportedDuration,
             });
             if (visitedPages.length > 30) {
               visitedPages.shift();
+            }
+          } else {
+            // Update duration and title for current ongoing page visit
+            lastVisited.duration = Math.max(lastVisited.duration || 0, reportedDuration);
+            if (currentTitle && !lastVisited.title) {
+              lastVisited.title = currentTitle;
             }
           }
 
@@ -295,19 +303,23 @@ export const Route = createFileRoute("/api/public/analytics")({
           const timeframe = url.searchParams.get("timeframe") || "today"; // today, 7d, 30d, all
           const search = (url.searchParams.get("search") || "").toLowerCase().trim();
           const statusFilter = url.searchParams.get("status") || "all"; // all, online, offline
+          const pathParam = (url.searchParams.get("path") || "").toLowerCase().trim();
 
           let sessions: VisitorSessionData[] = [];
           let tableExists = true;
 
           // 1. Fetch from Supabase visitor_sessions
           try {
-            const query = supabase
+            let query = supabase
               .from("visitor_sessions" as any)
               .select("*")
-              .order("last_active_at", { ascending: false })
-              .limit(1000);
+              .order("last_active_at", { ascending: false });
 
-            const { data, error } = await query;
+            if (pathParam) {
+              query = query.or(`current_path.ilike.%${pathParam}%,initial_path.ilike.%${pathParam}%`);
+            }
+
+            const { data, error } = await query.limit(1000);
             if (error) {
               tableExists = false;
             } else if (data && data.length > 0) {
@@ -359,6 +371,18 @@ export const Route = createFileRoute("/api/public/analytics")({
             return true;
           });
 
+          // Filter by specific article or page path if provided
+          if (pathParam) {
+            filtered = filtered.filter((s) => {
+              const cur = (s.current_path || "").toLowerCase();
+              const init = (s.initial_path || "").toLowerCase();
+              const inVisited =
+                Array.isArray(s.visited_pages) &&
+                s.visited_pages.some((p) => (p.path || "").toLowerCase().includes(pathParam));
+              return cur.includes(pathParam) || init.includes(pathParam) || inVisited;
+            });
+          }
+
           // Compute real-time status dynamically
           filtered = filtered.map((s) => {
             const diff = now - new Date(s.last_active_at).getTime();
@@ -401,8 +425,27 @@ export const Route = createFileRoute("/api/public/analytics")({
 
           // Compute Summary Metrics
           const uniqueIps = new Set(filtered.map((s) => s.ip_address)).size;
-          const liveNow = filtered.filter((s) => s.is_online).length;
-          const totalDuration = filtered.reduce((acc, s) => acc + (s.duration_seconds || 0), 0);
+          const liveNow = filtered.filter((s) => {
+            if (!s.is_online) return false;
+            if (pathParam) {
+              return (s.current_path || "").toLowerCase().includes(pathParam);
+            }
+            return true;
+          }).length;
+
+          // Compute duration specifically for this path if pathParam is provided
+          const totalDuration = filtered.reduce((acc, s) => {
+            if (pathParam && Array.isArray(s.visited_pages)) {
+              const matchedPage = s.visited_pages.find(
+                (p) => (p.path || "").toLowerCase().includes(pathParam)
+              );
+              if (matchedPage && typeof matchedPage.duration === "number" && matchedPage.duration > 0) {
+                return acc + matchedPage.duration;
+              }
+            }
+            return acc + (s.duration_seconds || 0);
+          }, 0);
+
           const avgDurationSeconds = filtered.length > 0 ? Math.round(totalDuration / filtered.length) : 0;
           const totalPageViews = filtered.reduce((acc, s) => acc + (s.page_views || 1), 0);
 
@@ -502,6 +545,7 @@ export const Route = createFileRoute("/api/public/analytics")({
                 liveNow,
                 uniqueIps,
                 avgDurationSeconds,
+                totalDurationSeconds: totalDuration,
                 totalPageViews,
               },
               durationDistribution,

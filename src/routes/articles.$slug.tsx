@@ -59,6 +59,7 @@ import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { ALL_ARTICLES_NAV, ArticleNavItem } from "@/lib/allArticlesNav";
 import { ArticleInlineEditorModal } from "@/components/ArticleInlineEditorModal";
 import { SocialShareBar } from "@/components/SocialShareBar";
+import { ArticleVisitorStatsWidget } from "@/components/ArticleVisitorStatsWidget";
 import { isUuid } from "@/lib/utils";
 import {
   isArticlePermanentlyDeleted,
@@ -1891,6 +1892,11 @@ function SingleArticlePage() {
               </Link>
             </Button>
           </div>
+
+          {/* পোস্ট ভিজিটর পরিসংখ্যান (মোবাইল ভিউ) */}
+          <div className="pt-2 border-t border-primary/15">
+            <ArticleVisitorStatsWidget slug={article.slug} lang={lang} className="p-3 border-none bg-background/60 shadow-none" />
+          </div>
         </div>
       )}
 
@@ -2183,6 +2189,9 @@ function SingleArticlePage() {
               )}
             </div>
           </div>
+
+          {/* পোস্ট ভিজিটর পরিসংখ্যান (ডেস্কটপ রাইট সাইডবার) */}
+          <ArticleVisitorStatsWidget slug={article.slug} lang={lang} />
         </aside>
       )}
       </div>
