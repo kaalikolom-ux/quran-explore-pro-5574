@@ -189,6 +189,79 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "d8b54150-8a67-4ec9-b4f5-901234567ef5",
+    "slug": "circumcision-and-the-quran-creation-structure-divine-permission",
+    "title_bn": "খতনা ও কুরআন: সৃষ্টি, গঠন এবং আল্লাহর অনুমতির আলোকে একটি পাঠ",
+    "title_en": "Circumcision and the Quran: A Reading in Light of Creation, Structure, and Divine Permission",
+    "excerpt_bn": "খতনা বা খিতান কি কুরআনিক বিধান নাকি সামাজিক-সাংস্কৃতিক প্রথা? আহসান ও তাকওয়ীম (৯৫:৪), খালক ও হুসন (৩২:৭), সুরত ও তাদীল (৪০:৬৪, ৮২:৭-৮), সৃষ্টি পরিবর্তন (৪:১১৯) এবং দ্বীনের বিধানে আল্লাহর অনুমতি (৪২:২১)—কুরআনের অকাট্য আয়াতসমূহের গভীর ভাষাতাত্ত্বিক ও পদ্ধতিগত বিশ্লেষণ। আলম এম.-এর এক তাত্ত্বিক পাঠ।",
+    "excerpt_en": "Is circumcision (Khitan) a divine Quranic injunction or a cultural-historical custom? A deep linguistic and theological inquiry by Alam M analyzing Ahsan Taqwim (95:4), Khalq (32:7), Surah (40:64), Taswiyah & 'Adl (82:7-8), alteration of creation (4:119), and divine legislative authority (42:21).",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-27T05:29:58.019Z",
+    "created_at": "2026-09-27T05:29:58.019Z",
+    "updated_at": "2026-09-27T05:29:58.019Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "category_ids": [
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+    ],
+    "tags": [
+      "কুরআনিক",
+      "গবেষণা",
+      "খতনা",
+      "খিতান",
+      "সৃষ্টির গঠন",
+      "আহসানি তাকওয়ীম",
+      "আল্লাহর অনুমতি",
+      "ভাষাতত্ত্ব",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    "categories": [
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research",
+        "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+        "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+        "sort_order": 4,
+        "is_restricted": false,
+        "show_in_menu": true
+      },
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক সরাসরি বিশ্লেষণ ও তাদাব্বুর।",
+        "description_en": "Direct verse-by-verse Quranic study and reflection.",
+        "sort_order": 1,
+        "is_restricted": false,
+        "show_in_menu": true
+      }
+    ]
+  },
+{
     "id": "c7a45140-9e57-4db8-a4f3-901234567de4",
     "slug": "surah-nisa-101-103-salat-qasr-sajdah-linguistic-perspective",
     "title_bn": "সূরা নিসা ১০১–১০৩: সালাত, কসর ও সিজদার প্রচলিত পাঠের বাইরে একটি ভাষাতাত্ত্বিক পাঠ",

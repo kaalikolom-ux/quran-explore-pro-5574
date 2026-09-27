@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "d8b54150-8a67-4ec9-b4f5-901234567ef5",
+    "slug": "circumcision-and-the-quran-creation-structure-divine-permission",
+    "title_bn": "খতনা ও কুরআন: সৃষ্টি, গঠন এবং আল্লাহর অনুমতির আলোকে একটি পাঠ",
+    "title_en": "Circumcision and the Quran: A Reading in Light of Creation, Structure, and Divine Permission"
+  },
+{
     "id": "c7a45140-9e57-4db8-a4f3-901234567de4",
     "slug": "surah-nisa-101-103-salat-qasr-sajdah-linguistic-perspective",
     "title_bn": "সূরা নিসা ১০১–১০৩: সালাত, কসর ও সিজদার প্রচলিত পাঠের বাইরে একটি ভাষাতাত্ত্বিক পাঠ",
