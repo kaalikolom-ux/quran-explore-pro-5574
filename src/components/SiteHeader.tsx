@@ -361,13 +361,13 @@ export function SiteHeader() {
               </button>
             )}
 
-            {/* ৫. ডেস্কটপ থিম পরিবর্তন বাটন */}
+            {/* ৫. থিম পরিবর্তন বাটন (মোবাইল ভিউ, মোবাইল অ্যাপ ও ডেস্কটপ উভয়েই দৃশ্যমান) */}
             <button
               type="button"
               onClick={cycleTheme}
               title={getThemeDetails().title}
-              aria-label="Toggle Theme"
-              className="hidden lg:flex size-8 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary transition-all cursor-pointer group shrink-0 shadow-2xs active:scale-95"
+              aria-label={lang === "bn" ? "থিম পরিবর্তন করুন" : "Toggle Theme"}
+              className="flex size-8 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary transition-all cursor-pointer group shrink-0 shadow-2xs active:scale-95"
             >
               <span className="transition-transform duration-200 group-hover:scale-115">
                 {getThemeDetails().icon}
