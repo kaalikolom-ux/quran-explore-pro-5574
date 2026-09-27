@@ -1,0 +1,338 @@
+import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
+import React, { useEffect, useState } from "react";
+import {
+  Home,
+  FileText,
+  BookA,
+  PenTool,
+  Bookmark,
+  Settings,
+  Mail,
+  Info,
+  Menu,
+  X,
+  LogIn,
+  LogOut,
+  LayoutGrid,
+  Compass,
+  Download,
+  ChevronRight,
+  Layers,
+} from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { usePrefs } from "@/lib/prefs";
+import { useIsAdmin, signOutFast } from "@/lib/auth";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import { useCategories, useMenuItems } from "@/lib/menu";
+
+export function SiteBottomBar() {
+  const { lang } = usePrefs();
+  const { isAdmin } = useIsAdmin();
+  const categoriesQuery = useCategories();
+  const headerMenuQuery = useMenuItems("header");
+  const menuCategories = (categoriesQuery.data || []).filter((c: any) => Boolean(c.show_in_menu));
+  const customMenuItems = headerMenuQuery.data || [];
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [user, setUser] = useState<any>(null);
+  const routerState = useRouterState();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const currentPath = routerState.location.pathname;
+
+  // Supabase Auth Listener
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user ?? null);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  // Global custom event listeners to toggle/open/close menu from anywhere
+  useEffect(() => {
+    const handleToggle = () => setMobileOpen((prev) => !prev);
+    const handleOpen = () => setMobileOpen(true);
+    const handleClose = () => setMobileOpen(false);
+
+    window.addEventListener("toggle-mobile-menu", handleToggle);
+    window.addEventListener("open-mobile-menu", handleOpen);
+    window.addEventListener("close-mobile-menu", handleClose);
+
+    return () => {
+      window.removeEventListener("toggle-mobile-menu", handleToggle);
+      window.removeEventListener("open-mobile-menu", handleOpen);
+      window.removeEventListener("close-mobile-menu", handleClose);
+    };
+  }, []);
+
+  // Prevent background scroll when mobile drawer is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  const handleLogout = async () => {
+    await signOutFast(queryClient);
+    toast.success(lang === "bn" ? "লগআউট সফল হয়েছে" : "Logged out successfully");
+    navigate({ to: "/" });
+  };
+
+  const navItems = [
+    { to: "/", label: lang === "bn" ? "হোম" : "Home", icon: Home },
+    { to: "/lexicon", label: lang === "bn" ? "অভিধান" : "Lexicon", icon: BookA },
+    { to: "/articles", label: lang === "bn" ? "আর্টিকেল" : "Articles", icon: FileText },
+    { to: "/authors", label: lang === "bn" ? "লেখকবৃন্দ" : "Authors", icon: PenTool },
+    { to: "/bookmarks", label: lang === "bn" ? "বুকমার্ক" : "Bookmarks", icon: Bookmark },
+    ...(user && isAdmin ? [{ to: "/admin", label: lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard", icon: LayoutGrid }] : []),
+    { to: "/download", label: lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App", icon: Download },
+    { to: "/about", label: lang === "bn" ? "পরিচিতি" : "About", icon: Info },
+    { to: "/readme", label: lang === "bn" ? "অন্বেষা" : "Readme", icon: Compass },
+    { to: "/contact", label: lang === "bn" ? "যোগাযোগ" : "Contact", icon: Mail },
+  ];
+
+  return (
+    <>
+      {/* ========================================================================= */}
+      {/* মোবাইল ও সকল পেজের সার্বজনীন বটম নেভিগেশন বার (Bottom Bar) */}
+      {/* ৫টি কলাম: ১. লগইন/আউট (খুব বামে), ২. সেটিংস/এডমিন, ৩. হোম (মাঝে), ৪. লেখকবৃন্দ, ৫. হ্যামবার্গার মেনু */}
+      {/* কোনো টেক্সট ছাড়া শুধু আইকন এবং সকল ক্ষেত্রে অ্যাক্টিভ স্টেট ও টুলটিপ */}
+      {/* ========================================================================= */}
+      <nav
+        aria-label="Universal Bottom Navigation"
+        className="fixed bottom-0 left-0 right-0 z-40 h-14 bg-background/95 backdrop-blur-md border-t border-border/80 flex items-center justify-center px-2 safe-area-bottom shadow-lg select-none"
+      >
+        <div className="w-full max-w-md sm:max-w-lg mx-auto flex items-center justify-around">
+          {/* ১. লগইন / লগআউট (Login / Logout - খুব বামে) */}
+          {user ? (
+            <button
+              type="button"
+              onClick={handleLogout}
+              title={lang === "bn" ? "লগআউট" : "Log out"}
+              aria-label={lang === "bn" ? "লগআউট" : "Log out"}
+              className="flex size-11 items-center justify-center rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all cursor-pointer active:scale-95"
+            >
+              <LogOut className="size-5" />
+            </button>
+          ) : (
+            <Link
+              to="/auth"
+              title={lang === "bn" ? "লগইন করুন" : "Sign In"}
+              aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
+              className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+                currentPath === "/auth"
+                  ? "text-primary bg-primary/10 font-bold"
+                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+              }`}
+            >
+              <LogIn className="size-5" />
+            </Link>
+          )}
+
+          {/* ২. সেটিংস / এডমিন ড্যাশবোর্ড (Settings / Admin Dashboard) */}
+          {user && isAdmin ? (
+            <Link
+              to="/admin"
+              title={lang === "bn" ? "এডমিন ড্যাশবোর্ড" : "Admin Dashboard"}
+              aria-label={lang === "bn" ? "এডমিন ড্যাশবোর্ড" : "Admin Dashboard"}
+              className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+                currentPath.startsWith("/admin")
+                  ? "text-[#1c5576] dark:text-[#58b4e8] bg-primary/10 font-bold"
+                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+              }`}
+            >
+              <LayoutGrid className="size-5" />
+            </Link>
+          ) : (
+            <Link
+              to="/settings"
+              title={lang === "bn" ? "সেটিংস" : "Settings"}
+              aria-label={lang === "bn" ? "সেটিংস" : "Settings"}
+              className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+                currentPath === "/settings"
+                  ? "text-primary bg-primary/10 font-bold"
+                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+              }`}
+            >
+              <Settings className="size-5" />
+            </Link>
+          )}
+
+          {/* ৩. হোম (Home - মাঝে) */}
+          <Link
+            to="/"
+            title={lang === "bn" ? "হোম" : "Home"}
+            aria-label={lang === "bn" ? "হোম" : "Home"}
+            className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+              currentPath === "/"
+                ? "text-primary bg-primary/10 font-bold"
+                : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+            }`}
+          >
+            <Home className="size-5" />
+          </Link>
+
+          {/* ৪. লেখকবৃন্দ (Authors) */}
+          <Link
+            to="/authors"
+            title={lang === "bn" ? "লেখকবৃন্দ" : "Authors"}
+            aria-label={lang === "bn" ? "লেখকবৃন্দ" : "Authors"}
+            className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+              currentPath.startsWith("/authors")
+                ? "text-primary bg-primary/10 font-bold"
+                : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+            }`}
+          >
+            <PenTool className="size-5" />
+          </Link>
+
+          {/* ৫. Hamburger Menu (☰) - ড্রয়ার মেনু টগল */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            title={lang === "bn" ? "মেনু (☰)" : "Menu (☰)"}
+            aria-label={lang === "bn" ? "মেনু (☰)" : "Menu (☰)"}
+            className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+              mobileOpen
+                ? "text-primary bg-primary/10 font-bold"
+                : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+            }`}
+          >
+            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
+      </nav>
+
+      {/* ========================================================================= */}
+      {/* স্লাইড-আউট নেভিগেশন ড্রয়ার প্যানেল (সকল পেজ থেকে উন্মুক্তযোগ্য) */}
+      {/* ========================================================================= */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end">
+          {/* ব্যাকড্রপ ওভারলে (ক্লিক করলে মেনু বন্ধ হবে) */}
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+            onClick={() => setMobileOpen(false)}
+            aria-hidden="true"
+          />
+
+          {/* ড্রয়ার প্যানেল */}
+          <div className="relative w-full max-w-[280px] sm:max-w-xs h-full bg-card text-card-foreground border-l border-border shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-200">
+            {/* ড্রয়ার হেডার */}
+            <div className="flex items-center justify-between px-4 py-3.5 border-b border-border bg-muted/40">
+              <span className="text-sm font-bold text-foreground">
+                {lang === "bn" ? "মেনু" : "Menu"}
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                className="p-1 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                aria-label={lang === "bn" ? "বন্ধ করুন" : "Close"}
+              >
+                <X className="size-5" />
+              </button>
+            </div>
+
+            {/* মেন্যু লিঙ্কসমূহ */}
+            <div className="flex-1 overflow-y-auto p-2.5 space-y-0.5">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
+                return (
+                  <React.Fragment key={item.to}>
+                    <Link
+                      to={item.to}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                        isActive
+                          ? "bg-primary/15 text-primary font-bold"
+                          : "text-foreground/90 hover:bg-secondary hover:text-foreground"
+                      }`}
+                    >
+                      <Icon className="size-4 shrink-0 text-muted-foreground" />
+                      <span>{item.label}</span>
+                    </Link>
+
+                    {/* যদি show_in_menu সক্রিয় ক্যাটাগরি থাকে, সাব-লিঙ্ক হিসেবে ড্রয়ারে দেখাবে */}
+                    {item.to === "/articles" && menuCategories.length > 0 && (
+                      <div className="pl-6 space-y-1 my-1 border-l-2 border-primary/20 ml-5">
+                        {menuCategories.map((c: any) => (
+                          <Link
+                            key={c.id || c.slug}
+                            to="/articles"
+                            search={{ category: c.slug }}
+                            rel="nofollow"
+                            onClick={() => setMobileOpen(false)}
+                            className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
+                          >
+                            <span>{lang === "en" && c.name_en ? c.name_en : c.name_bn}</span>
+                            <ChevronRight className="size-3 opacity-40" />
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </React.Fragment>
+                );
+              })}
+
+              {/* কাস্টম হেডার মেনু আইটেমসমূহ */}
+              {customMenuItems.map((m: any) => (
+                <a
+                  key={m.id}
+                  href={m.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-foreground/90 hover:bg-secondary hover:text-foreground transition-all"
+                >
+                  <Layers className="size-4 shrink-0 text-muted-foreground" />
+                  <span>{lang === "en" && m.label_en ? m.label_en : m.label_bn}</span>
+                </a>
+              ))}
+            </div>
+
+            {/* ড্রয়ার ফুটার: Login / Logout */}
+            <div className="p-3 border-t border-border bg-muted/20">
+              {user ? (
+                <div className="space-y-2">
+                  <div className="px-1 text-[11px] text-muted-foreground truncate">
+                    {user.email}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      handleLogout();
+                    }}
+                    className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-semibold text-destructive hover:bg-destructive/10 border border-destructive/20 transition-colors cursor-pointer"
+                  >
+                    <LogOut className="size-4" />
+                    <span>{lang === "bn" ? "লগআউট" : "Logout"}</span>
+                  </button>
+                </div>
+              ) : (
+                <Link
+                  to="/auth"
+                  onClick={() => setMobileOpen(false)}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-xs"
+                >
+                  <LogIn className="size-4" />
+                  <span>{lang === "bn" ? "লগইন করুন" : "Login"}</span>
+                </Link>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

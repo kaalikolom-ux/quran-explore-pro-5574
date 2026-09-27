@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { PrefsProvider } from "../lib/prefs";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
+import { SiteBottomBar } from "../components/SiteBottomBar";
 import { BackToTop } from "../components/BackToTop";
 import { Toaster } from "../components/ui/sonner";
 import { supabase } from "../integrations/supabase/client";
@@ -111,6 +112,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           </main>
           <SiteFooter />
         </div>
+        <SiteBottomBar />
       </PrefsProvider>
     </QueryClientProvider>
   );
@@ -329,11 +331,12 @@ function RootComponent() {
         <VisitorTrackerMount />
         <div className="flex min-h-screen flex-col bg-background w-full min-w-0">
           {!isBareLayout && <SiteHeader />}
-          <main className="flex-1 pb-16 lg:pb-0">
+          <main className="flex-1 pb-16">
             <Outlet />
           </main>
           {!isBareLayout && <SiteFooter />}
         </div>
+        <SiteBottomBar />
         {!isBareLayout && <BackToTop />}
         <Toaster />
       </PrefsProvider>

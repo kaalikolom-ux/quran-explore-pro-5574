@@ -1207,7 +1207,7 @@ function AdminPage() {
         {/* DESKTOP WORDPRESS ADMIN MENU (#adminmenuwrap) */}
         <aside
           id="adminmenuwrap"
-          className={`fixed top-8 bottom-0 left-0 bg-[#1d2327] text-[#c3c4c7] z-40 hidden md:flex flex-col justify-between select-none border-r border-[#2c3338] transition-all duration-150 ${
+          className={`fixed top-8 bottom-14 left-0 bg-[#1d2327] text-[#c3c4c7] z-40 hidden md:flex flex-col justify-between select-none border-r border-[#2c3338] transition-all duration-150 ${
             isSidebarCollapsed ? "w-12" : "w-[160px]"
           }`}
         >
@@ -1571,7 +1571,7 @@ function AdminPage() {
           )}
 
           {/* MAIN CONTENT AREA CONTAINER */}
-          <main className="p-3 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full min-w-0">
+          <main className="p-3 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full min-w-0 pb-20 sm:pb-24">
             {/* WORDPRESS PAGE HEADER */}
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#c3c4c7]/60 dark:border-[#3c434a]">
               <div className="flex items-center gap-3">
