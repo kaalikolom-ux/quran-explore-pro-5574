@@ -172,25 +172,22 @@ function AuthPage() {
       ? search.redirect
       : "/";
 
-  // যদি ইউজার আগেই লগইন অবস্থায় থাকে, তবে তাকে উপযুক্ত পেজে রিডাইরেক্ট করা
+  // যদি ইউজার আগেই লগইন অবস্থায় থাকে, তবে তাকে হোমপেজে রিডাইরেক্ট করা
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session?.user) {
-        if (session.user.email?.toLowerCase() === "notabene.inc@gmail.com") {
-          navigate({ to: "/admin" });
-        } else {
-          navigate({ to: "/" });
-        }
+        navigate({ to: "/" });
       }
     });
   }, [navigate]);
 
-  function handlePostLoginRedirect(loggedInUser?: any) {
-    const userEmail = (loggedInUser?.email || email || "").toLowerCase();
-    const isOwner = userEmail === "notabene.inc@gmail.com";
-
-    // যদি নির্দিষ্ট কোনো পেজের রিডাইরেক্ট থাকে
-    if (search.redirect && search.redirect !== "/auth") {
+  function handlePostLoginRedirect(_loggedInUser?: any) {
+    // যদি নির্দিষ্ট কোনো পেজের রিডাইরেক্ট থাকে (এবং তা /admin বা /auth না হয়)
+    if (
+      search.redirect &&
+      search.redirect !== "/auth" &&
+      search.redirect !== "/admin"
+    ) {
       if (search.redirect.startsWith("/")) {
         navigate({ to: search.redirect as any });
         return;
@@ -199,13 +196,7 @@ function AuthPage() {
       return;
     }
 
-    // অ্যাডমিন লগইন করলে সরাসরি অ্যাডমিন ড্যাশবোর্ডে পাঠানো
-    if (isOwner) {
-      navigate({ to: "/admin" });
-      return;
-    }
-
-    // সাধারণ ইউজারের ক্ষেত্রে হোমপেজ ওপেন হবে
+    // অ্যাডমিন বা সাধারণ ইউজার সকলের ক্ষেত্রেই লগইনের পর হোমপেজে অবস্থান করবে
     navigate({ to: "/" });
   }
 
