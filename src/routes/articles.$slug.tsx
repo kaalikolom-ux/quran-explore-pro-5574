@@ -63,6 +63,7 @@ const ArticleInlineEditorModal = React.lazy(() =>
   }))
 );
 import { ArticleVisitorStatsWidget } from "@/components/ArticleVisitorStatsWidget";
+import { ArticleReadingProgressBar } from "@/components/ArticleReadingProgressBar";
 import { isUuid } from "@/lib/utils";
 import {
   isArticlePermanentlyDeleted,
@@ -1440,8 +1441,14 @@ function SingleArticlePage() {
   const isWideArticle = article.slug === "quranic-scientific-glossary-master-lexicon" || article.id === "c7b5a1f2-4e89-4b21-9a3d-8e5f2a1b9c34";
 
   return (
-    <div
-      className={`mx-auto px-4 py-10 sm:py-14 transition-all duration-300 ${
+    <>
+      <ArticleReadingProgressBar
+        targetContentId="article-content-root"
+        content={cleanContent || ""}
+        lang={lang}
+      />
+      <div
+        className={`mx-auto px-4 py-10 sm:py-14 transition-all duration-300 ${
         isWideArticle
           ? "max-w-7xl xl:max-w-[1450px]"
           : "max-w-5xl xl:max-w-6xl"
@@ -2200,5 +2207,6 @@ function SingleArticlePage() {
     )}
       </div>
     </div>
-  );
+  </>
+);
 }
