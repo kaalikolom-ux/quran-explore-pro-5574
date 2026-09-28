@@ -28,7 +28,7 @@ import { useSession } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
+import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { bnToEnSlug, generateEnglishSlug } from "@/lib/slugHelper";
 import { formatDurationBn, formatNumberBn, getAnalyticsEndpoint } from "@/lib/visitorTracker";
 
@@ -147,7 +147,7 @@ export function WordPressDashboardOverview({
   };
 
   const dbArticlesCount = articlesQuery.data?.length || 0;
-  const staticCount = STATIC_ARTICLES.length;
+  const staticCount = STATIC_ARTICLES_META.length;
   const totalArticlesEstimate = staticCount + dbArticlesCount;
 
   return (

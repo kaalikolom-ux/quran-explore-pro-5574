@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
 import { STATIC_ARTICLES_META, STATIC_CATEGORIES } from "@/lib/staticArticlesMeta";
 import { SLUG_ALIASES } from "@/lib/slugAliases";
 import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
@@ -37,6 +36,7 @@ export const Route = createFileRoute("/api/public/articles")({
             const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[slugParam] || cleanSlug;
 
             // A. Check in STATIC_ARTICLES
+            const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
             const staticMatch = STATIC_ARTICLES.find(
               (a) =>
                 a.slug === slugParam ||
@@ -163,7 +163,10 @@ export const Route = createFileRoute("/api/public/articles")({
           }
 
           const finalCategories = dbCategories.length > 0 ? dbCategories : STATIC_CATEGORIES;
-          const staticList = fullParam === "1" ? STATIC_ARTICLES : STATIC_ARTICLES_META;
+          const staticList =
+            fullParam === "1"
+              ? (await import("@/lib/staticArticlesData")).STATIC_ARTICLES
+              : STATIC_ARTICLES_META;
 
           // Merge both, deduplicate by slug or id
           const seen = new Set<string>();

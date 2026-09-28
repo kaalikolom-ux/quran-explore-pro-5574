@@ -1,7 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { get, set, del } from "idb-keyval";
 import { getCachedDynamicArticles, cacheDynamicArticles } from "@/lib/dualSupportSync";
-import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
+import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 
 const TRASHED_STORAGE_KEY = "quran_trashed_articles_v1";
 const PERMANENT_DELETED_KEY = "quran_permanently_deleted_articles_v1";
@@ -57,7 +57,7 @@ export function isArticlePermanentlyDeleted(identifier?: string | null): boolean
   if (!identifier) return false;
   const clean = String(identifier).toLowerCase();
   // কোডবেসের সক্রিয় প্রকাশিত স্ট্যাটিক আর্টিকেল কখনোই পার্মানেন্ট ডিলিট হবে না
-  if (STATIC_ARTICLES.some((sa) => sa.slug?.toLowerCase() === clean || sa.id?.toLowerCase() === clean)) {
+  if (STATIC_ARTICLES_META.some((sa) => sa.slug?.toLowerCase() === clean || sa.id?.toLowerCase() === clean)) {
     return false;
   }
   const setKeys = getPermanentlyDeletedKeys();
@@ -72,7 +72,7 @@ export function isArticleTrashed(article?: { id?: string; slug?: string; deleted
   const artSlug = article.slug?.toLowerCase();
   const artId = article.id?.toLowerCase();
   // কোডবেসের সক্রিয় প্রকাশিত স্ট্যাটিক আর্টিকেল কখনোই ট্র্যাশ হবে না
-  if (STATIC_ARTICLES.some((sa) => (artSlug && sa.slug?.toLowerCase() === artSlug) || (artId && sa.id?.toLowerCase() === artId))) {
+  if (STATIC_ARTICLES_META.some((sa) => (artSlug && sa.slug?.toLowerCase() === artSlug) || (artId && sa.id?.toLowerCase() === artId))) {
     return false;
   }
   if (article.deleted_at) return true;

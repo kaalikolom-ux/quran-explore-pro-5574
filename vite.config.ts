@@ -96,25 +96,37 @@ export default defineConfig(({ command }) => ({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes("node_modules")) {
-            if (id.includes("@tiptap") || id.includes("prosemirror") || id.includes("markdown-it")) {
+          const normId = id.replace(/\\/g, "/").toLowerCase();
+          if (normId.includes("node_modules")) {
+            if (
+              normId.includes("/react/") ||
+              normId.includes("/react-dom/") ||
+              normId.includes("/react-is/") ||
+              normId.includes("/scheduler/") ||
+              normId.includes("/use-sync-external-store/")
+            ) {
+              return "vendor-react";
+            }
+            if (normId.includes("@tanstack")) {
+              return "vendor-tanstack";
+            }
+            if (normId.includes("tiptap") || normId.includes("prosemirror") || normId.includes("markdown-it")) {
               return "vendor-editor";
             }
-            if (id.includes("jszip")) {
+            if (normId.includes("jszip")) {
               return "vendor-zip";
             }
-            if (id.includes("lucide-react")) {
+            if (normId.includes("lucide")) {
               return "vendor-icons";
             }
-            if (id.includes("@supabase")) {
+            if (normId.includes("@supabase") || normId.includes("/supabase")) {
               return "vendor-supabase";
             }
-            return "vendor";
           }
-          if (id.includes("staticArticlesData")) {
+          if (normId.includes("staticarticlesdata")) {
             return "data-static-articles";
           }
-          if (id.includes("surahConsistencyData")) {
+          if (normId.includes("surahconsistencydata")) {
             return "data-surah-consistency";
           }
         },

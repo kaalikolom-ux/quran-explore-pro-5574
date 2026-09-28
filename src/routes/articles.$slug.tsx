@@ -53,12 +53,15 @@ import {
   parseArticleDisclaimer,
   stripArticleDisclaimerComment,
 } from "@/components/ArticleDisclaimerBox";
-import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { ALL_ARTICLES_NAV, ArticleNavItem } from "@/lib/allArticlesNav";
-import { ArticleInlineEditorModal } from "@/components/ArticleInlineEditorModal";
 import { SocialShareBar } from "@/components/SocialShareBar";
+const ArticleInlineEditorModal = React.lazy(() =>
+  import("@/components/ArticleInlineEditorModal").then((m) => ({
+    default: m.ArticleInlineEditorModal,
+  }))
+);
 import { ArticleVisitorStatsWidget } from "@/components/ArticleVisitorStatsWidget";
 import { isUuid } from "@/lib/utils";
 import {
@@ -158,14 +161,20 @@ export const Route = createFileRoute("/articles/$slug")({
     const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[params.slug] || cleanSlug;
 
     // 1. Check STATIC_ARTICLES (instant in-memory, 0ms load)
-    const staticMatch = STATIC_ARTICLES.find(
-      (a) =>
-        a.slug === params.slug ||
-        a.slug === cleanSlug ||
-        a.slug === effectiveSlug ||
-        a.id === params.slug ||
-        a.id === cleanSlug
-    );
+    let staticMatch: any = null;
+    try {
+      const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
+      staticMatch = STATIC_ARTICLES.find(
+        (a) =>
+          a.slug === params.slug ||
+          a.slug === cleanSlug ||
+          a.slug === effectiveSlug ||
+          a.id === params.slug ||
+          a.id === cleanSlug
+      );
+    } catch (e) {
+      console.warn("Failed to load static articles data:", e);
+    }
     if (staticMatch) {
       const art = { ...staticMatch, deleted_at: null, published: true };
       return { article: art, navArticles: getNavArticles(params.slug, art) };
@@ -492,24 +501,7 @@ function SingleArticlePage() {
   }, [socialQuery.data?.facebookAppId, socialQuery.data?.facebookPageId]);
 
   // স্ট্যাটিক আর্টিকেলের তাৎক্ষণিক সমাধান (0ms লোড - প্রথম ৬-৭ ইঞ্চি সাথে সাথে রেন্ডার)
-  const initialStaticArticle = useMemo(() => {
-    let cleanSlug = slug;
-    try {
-      cleanSlug = decodeURIComponent(slug);
-    } catch {}
-    const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[slug] || cleanSlug;
-
-    if (isArticlePermanentlyDeleted(slug) || isArticlePermanentlyDeleted(cleanSlug) || isArticlePermanentlyDeleted(effectiveSlug)) {
-      return undefined;
-    }
-
-    const found = STATIC_ARTICLES.find(
-      (a) => a.slug === slug || a.slug === cleanSlug || a.slug === effectiveSlug || a.id === slug || a.id === cleanSlug
-    );
-    if (!found) return undefined;
-    if (!isAdmin && isArticleTrashed(found)) return undefined;
-    return { ...found, deleted_at: null, published: true };
-  }, [slug, isAdmin]);
+  const initialStaticArticle = loaderData?.article;
 
   const [initialCachedArticle, setInitialCachedArticle] = useState<any>(
     () => initialStaticArticle || loaderData?.article
@@ -550,9 +542,15 @@ function SingleArticlePage() {
       const cached = (await getCachedArticleBySlug(effectiveSlug)) || (await getCachedArticleBySlug(cleanSlug || slug));
 
       // ২. লোকাল স্ট্যাটিক বান্ডেল মেলানো
-      const staticMatch = STATIC_ARTICLES.find(
-        (a) => a.slug === slug || a.slug === cleanSlug || a.slug === effectiveSlug || a.id === slug || a.id === cleanSlug
-      );
+      let staticMatch = loaderData?.article;
+      if (!staticMatch) {
+        try {
+          const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
+          staticMatch = STATIC_ARTICLES.find(
+            (a) => a.slug === slug || a.slug === cleanSlug || a.slug === effectiveSlug || a.id === slug || a.id === cleanSlug
+          );
+        } catch {}
+      }
 
       // ৩. wooniche.com API থেকে সরাসরি ফেচ করা (যাতে অ্যাপে সাথে সাথে রিয়েল-টাইম চলে আসে)
       let onlineArt: any = null;
@@ -1998,12 +1996,14 @@ function SingleArticlePage() {
       </div>
 
       {/* অ্যাডমিন ইন-লাইন এডিটর মোডাল (এই পেজ থেকেই সরাসরি এডিটের জন্য) */}
-      {isAdmin && article && (
-        <ArticleInlineEditorModal
-          article={article}
-          open={isEditModalOpen}
-          onOpenChange={setIsEditModalOpen}
-        />
+      {isAdmin && article && isEditModalOpen && (
+        <React.Suspense fallback={null}>
+          <ArticleInlineEditorModal
+            article={article}
+            open={isEditModalOpen}
+            onOpenChange={setIsEditModalOpen}
+          />
+        </React.Suspense>
       )}
 
       {/* মুছে ফেলার নিশ্চিতকরণ ডায়ালগ */}

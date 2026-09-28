@@ -72,9 +72,6 @@ import {
 import { FormattedTranslation } from "@/components/FormattedTranslation";
 import { toast } from "sonner";
 import { z } from "zod";
-import { useEditor, EditorContent } from "@tiptap/react";
-import StarterKit from "@tiptap/starter-kit";
-import { Markdown } from "tiptap-markdown";
 
 import { bnToEnSlug, generateEnglishSlug, cleanEnglishSlug } from "@/lib/slugHelper";
 import { generateTagSlug } from "@/lib/tagHelper";
@@ -82,7 +79,6 @@ import { formatArticleContent } from "@/lib/contentFormatter";
 import { translateFullArticle } from "@/lib/articleTranslation";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin, useSession, signOutFast } from "@/lib/auth";
-import { STATIC_ARTICLES } from "@/lib/staticArticlesData";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { SURAH_META_MAP } from "@/lib/surahMeta";
@@ -611,7 +607,11 @@ function InlineImportModal({
 /* ========================================================================== */
 /* DUAL-MODE RICH TEXT EDITOR (IMPORTED COMPONENT)                            */
 /* ========================================================================== */
-import { RichTextEditor } from "@/components/RichTextEditor";
+const RichTextEditor = React.lazy(() =>
+  import("@/components/RichTextEditor").then((m) => ({
+    default: m.RichTextEditor,
+  }))
+);
 import {
   BANGLA_DISCLAIMER,
   ENGLISH_DISCLAIMER,
@@ -2011,7 +2011,7 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
       const permanentlyDeleted = getPermanentlyDeletedKeys();
       const trashedKeys = getTrashedArticleKeys();
 
-      const staticRemaining = STATIC_ARTICLES.filter((sa) => {
+      const staticRemaining = STATIC_ARTICLES_META.filter((sa) => {
         if (permanentlyDeleted.has(sa.id.toLowerCase()) || permanentlyDeleted.has(sa.slug.toLowerCase())) return false;
         return !rawDbArticles.some((da: any) => da.slug === sa.slug || da.id === sa.id);
       }).map((sa) => {
@@ -2505,10 +2505,12 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
       <Label htmlFor={key} className="text-xs font-semibold">{label}</Label>
       {long ? (
         key.startsWith("content") ? (
-          <RichTextEditor
-            value={form[key]}
-            onChange={(val) => setForm((prev) => ({ ...prev, [key]: val }))}
-          />
+          <React.Suspense fallback={<div className="p-4 text-center text-xs text-muted-foreground animate-pulse border rounded-md">এডিটর লোড হচ্ছে...</div>}>
+            <RichTextEditor
+              value={form[key]}
+              onChange={(val) => setForm((prev) => ({ ...prev, [key]: val }))}
+            />
+          </React.Suspense>
         ) : (
           <Textarea
             id={key}
@@ -3348,7 +3350,7 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
                           size="icon"
                           className="h-7 w-7 cursor-pointer"
                           aria-label="সম্পাদনা"
-                          onClick={() => {
+                          onClick={async () => {
                             setEditingId(a.id);
                             setPublished(a.published);
                             setAuthorId(a.author_id ?? "");
@@ -3357,15 +3359,29 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
                             setSelectedTags(rawTags.map((t: string) => String(t).trim().replace(/^#/, "")).filter(Boolean));
                             const pubDate = a.published_at || a.created_at;
                             setCustomPublishedAt(pubDate ? new Date(pubDate).toISOString().slice(0, 16) : "");
-                            const disc = parseArticleDisclaimer(a.content_bn);
+                            let contentBn = a.content_bn ?? "";
+                            let contentEn = a.content_en ?? "";
+                            if (!contentBn) {
+                              try {
+                                const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
+                                const full = STATIC_ARTICLES.find((sa) => sa.id === a.id || sa.slug === a.slug);
+                                if (full) {
+                                  contentBn = full.content_bn ?? "";
+                                  contentEn = full.content_en ?? "";
+                                }
+                              } catch (e) {
+                                console.warn("Failed to dynamically load static article content for editing:", e);
+                              }
+                            }
+                            const disc = parseArticleDisclaimer(contentBn);
                             setForm({
                               slug: a.slug,
                               title_bn: a.title_bn,
                               title_en: a.title_en ?? "",
                               excerpt_bn: a.excerpt_bn ?? "",
                               excerpt_en: a.excerpt_en ?? "",
-                              content_bn: stripArticleDisclaimerComment(a.content_bn ?? ""),
-                              content_en: a.content_en ?? "",
+                              content_bn: stripArticleDisclaimerComment(contentBn),
+                              content_en: contentEn,
                               cover_image_url: a.cover_image_url ?? "",
                               disclaimer_enabled: disc.enabled,
                               disclaimer_bn: disc.bn,
