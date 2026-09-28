@@ -189,6 +189,52 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+  "id": "7f1e9482-1c4b-4b36-9b12-9c37de8a9042",
+  "slug": "does-wa-mean-two-distinct-entities",
+  "title_bn": "‘ওয়া’ মানেই কি দুটি স্বতন্ত্র সত্তা? — কুরআনের ভাষায় وَ (ওয়া)-এর অর্থ ও “আল্লাহ ও তাঁর রাসূল”, “আল্লাহ ও তাঁর মালাইকা” প্রসঙ্গ",
+  "title_en": "Does 'Wa' Imply Two Independent Entities? — Semantic Conjunction vs Ontological Independence in the Quranic Discourse",
+  "excerpt_bn": "আরবি অব্যয় وَ (ওয়া) কেবল দুটি পদকে সংযুক্ত করে, তাদের সত্তাগত স্বাধীনতা বা দ্বৈত কর্তৃত্ব প্রমাণ করে না। ৪:৫৯, ৬৪:১২, ৩৩:৫৬ এবং ৩৩:৪৩ আয়াতের আলোকে “আল্লাহ ও তাঁর রাসূল” এবং “আল্লাহ ও তাঁর মালাইকা” বাক্যাংশের এক গভীর ভাষাতাত্ত্বিক ও তাত্ত্বিক ব্যবচ্ছেদ।",
+  "excerpt_en": "The Arabic conjunction 'wa' connects syntactic elements without inherently declaring ontological independence or parallel authority. An analytical inquiry into 'Allah and His Messenger' and 'Allah and His Malaikah' across Surahs 4:59, 64:12, 33:56, and 33:43.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-09-28T11:20:00.000Z",
+  "created_at": "2026-09-28T11:20:00.000Z",
+  "updated_at": "2026-09-28T11:20:00.000Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "ভাষাতত্ত্ব ও শব্দমূল",
+    "ওয়া অব্যয়",
+    "আল্লাহ ও তাঁর রাসূল",
+    "আল্লাহ ও তাঁর মালাইকা",
+    "৪:৫৯",
+    "৩৩:৫৬",
+    "৬৪:১২",
+    "আলম এম."
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো পর্যবেক্ষণ করি, হিসাব মেলাই, আর বিস্ময়ে নীরব হই।",
+    "bio_en": "The words and numbers of the Quran invite deep thought. I follow those signs, compute the patterns, and marvel in silence.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790221447/alam.jpg"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "is_restricted": false
+  }
+},
+  {
   "id": "e937a085-9a37-4b37-9e37-da7ab37e9037",
   "slug": "an-nasi-quran-9-37-lexical-research",
   "title_bn": "'নাসি' (ٱلنَّسِيٓءُ) ও ৯:৩৭ এর স্বরূপ: ৩৩টি পদের ব্যুৎপত্তি, শব্দমূল ও পারমুটেশনভিত্তিক গবেষণা",
