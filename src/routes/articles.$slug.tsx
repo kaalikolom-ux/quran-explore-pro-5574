@@ -28,7 +28,7 @@ import {
   Loader2,
   RotateCcw,
 } from "lucide-react";
-import { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, lazy, Suspense } from "react";
 import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
