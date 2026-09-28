@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+  "id": "c9e4b7a1-5f28-4893-b6d1-827364501a9f",
+  "slug": "quran-preservation-or-dhikr-preservation",
+  "title_bn": "কুরআন হেফাজত, না যিকর হেফাজত?",
+  "title_en": "Preservation of the Quran or Preservation of Dhikr? A Reflection on Surah Al-Hijr 15:9"
+},
+  {
     "id": "e6f7c8d9-1234-4567-89ab-cdef01234567",
     "slug": "surah-al-kawthar-abundance-endowments-development",
     "title_bn": "সূরা আল-কাউসার: প্রাচুর্য, প্রাপ্তি ও তার বিকাশ",

@@ -189,6 +189,56 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+  "id": "c9e4b7a1-5f28-4893-b6d1-827364501a9f",
+  "slug": "quran-preservation-or-dhikr-preservation",
+  "title_bn": "কুরআন হেফাজত, না যিকর হেফাজত?",
+  "title_en": "Preservation of the Quran or Preservation of Dhikr? A Reflection on Surah Al-Hijr 15:9",
+  "excerpt_bn": "কুরআন সম্পর্কে প্রচলিত ধারণা হলো আল্লাহ কুরআন সংরক্ষণের প্রতিশ্রুতি দিয়েছেন। কিন্তু ১৫:৯ আয়াতে “কুরআন” নয়, এসেছে “আয-যিকর”। যিকর কি শুধুই একটি গ্রন্থ, নাকি সমগ্র মহাবিশ্ব, ফিতরাহ, কদর ও মানবসত্তার গভীরে স্থাপিত এক জীবন্ত স্মারক? সূরা হিজর ১৫:৯, ফুসসিলাত ৪১:৫৩ ও অন্যান্য আয়াতের আলোকে এক গভীর অনুসন্ধান।",
+  "excerpt_en": "A widely held belief is that Allah promised to protect the Quran. But in 15:9, the word used is not 'Quran', but 'Adh-Dhikr'. Is Dhikr merely a book, or an all-encompassing reality spanning the cosmos, human fitrah, divine qadar, and living remembrance? An in-depth inquiry into 15:9, 41:53, and the cosmic expanse of divine guidance.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-09-28T13:40:00.000Z",
+  "created_at": "2026-09-28T13:40:00.000Z",
+  "updated_at": "2026-09-28T13:40:00.000Z",
+  "author_id": "36db4dd6-c85d-472c-9685-66488486c8b8",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "যিকর",
+    "কুরআন",
+    "হেফাজত",
+    "কদর",
+    "ফিতরাহ",
+    "সুন্নাতুল্লাহ",
+    "১৫:৯",
+    "এম. লিয়াকত"
+  ],
+  "author": {
+    "id": "36db4dd6-c85d-472c-9685-66488486c8b8",
+    "name_bn": "এম. লিয়াকত",
+    "name_en": "Md Liakat",
+    "bio_bn": "পার্থিব জীবনে কর্মব্যস্ত আর আত্মিক জীবনে 'মুফলিহুন' বা সফলতার সন্ধানী। পেশাগত দায়িত্ব পালনের পাশাপাশি রাতের নীরবতায় মহান স্রষ্টার সান্নিধ্য ও প্রার্থনায় প্রশান্তি খোঁজার এক সাধারণ পথিক।",
+    "bio_en": "Busy with worldly duties by day, and a seeker of ultimate success as a 'Muflihun' by night. A simple traveler who balances professional responsibilities with finding peace through prayer and closeness to the Almighty in the silence of the night.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790221446/liakat.jpg"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  }
+},
+  {
   "id": "7f1e9482-1c4b-4b36-9b12-9c37de8a9042",
   "slug": "does-wa-mean-two-distinct-entities",
   "title_bn": "‘ওয়া’ মানেই কি দুটি স্বতন্ত্র সত্তা? — কুরআনের ভাষায় وَ (ওয়া)-এর অর্থ ও “আল্লাহ ও তাঁর রাসূল”, “আল্লাহ ও তাঁর মালাইকা” প্রসঙ্গ",
