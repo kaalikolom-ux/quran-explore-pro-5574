@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+  "id": "9826463c-8df1-4b3b-b3b6-d3ffe50d6c60",
+  "slug": "literal-translation-pitfalls-and-quranic-coherence",
+  "title_bn": "আক্ষরিক অনুবাদের বিভ্রান্তি ও কুরআনের অলৌকিক অবৈপরীত্য: একটি মনস্তাত্ত্বিক ও আধ্যাত্মিক পুনর্পাঠ",
+  "title_en": "The Pitfalls of Literal Translation and the Quran’s Miraculous Incoherence-Free Structure: A Psychological and Spiritual Re-reading"
+},
+  {
   "id": "c9e4b7a1-5f28-4893-b6d1-827364501a9f",
   "slug": "quran-preservation-or-dhikr-preservation",
   "title_bn": "কুরআন হেফাজত, না যিকর হেফাজত?",
