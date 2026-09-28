@@ -189,6 +189,65 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+  "id": "df1ed0cc-aad5-4616-84a0-a7ff66408e2b",
+  "slug": "where-is-allah-why-suffering-why-islam",
+  "title_bn": "আল্লাহ কোথায়, পৃথিবীতে এত কষ্ট কেন, আর ইসলাম কেন?",
+  "title_en": "Where is Allah, Why is There Suffering in the World, and Why Islam? A Quranic & Rational Inquiry",
+  "excerpt_bn": "ইসলাম গ্রহণের পূর্বে একজন জিজ্ঞাসুর তিনটি মৌলিক প্রশ্ন: আল্লাহ কোথায় ও তাঁকে দেখা যায় না কেন? পরম দয়ালু আল্লাহর পৃথিবীতে এত দুঃখ-কষ্ট কেন? এবং এত ধর্মের ভিড়ে ইসলাম কেন? বাহ্যিক কোনো মতবাদ নয়, সরাসরি কুরআনের নিজস্ব ভাষা, শব্দমূল ও যৌক্তিক অবৈপরীত্যের আলোকে এক গভীর অনুসন্ধান।",
+  "excerpt_en": "Three foundational inquiries raised before embracing Islam: Where is Allah and why can't He be seen? Why is there suffering and injustice if Allah is all-merciful? And why choose Islam among countless religions? An exhaustive, coherent examination through the Quran’s own linguistic, root-level, and rational framework.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-09-28T23:10:00.000Z",
+  "created_at": "2026-09-28T23:10:00.000Z",
+  "updated_at": "2026-09-28T23:10:00.000Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "আল্লাহ কোথায়",
+    "কষ্ট ও দুর্ভোগ",
+    "কেন ইসলাম",
+    "বুরহান",
+    "তাদাব্বুর",
+    "তাওহীদ",
+    "সুন্নাতুল্লাহ",
+    "আলম এম."
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic"
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research"
+    }
+  ]
+},
+  {
   "id": "9826463c-8df1-4b3b-b3b6-d3ffe50d6c60",
   "slug": "literal-translation-pitfalls-and-quranic-coherence",
   "title_bn": "আক্ষরিক অনুবাদের বিভ্রান্তি ও কুরআনের অলৌকিক অবৈপরীত্য: একটি মনস্তাত্ত্বিক ও আধ্যাত্মিক পুনর্পাঠ",

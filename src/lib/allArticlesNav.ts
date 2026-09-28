@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+  "id": "df1ed0cc-aad5-4616-84a0-a7ff66408e2b",
+  "slug": "where-is-allah-why-suffering-why-islam",
+  "title_bn": "আল্লাহ কোথায়, পৃথিবীতে এত কষ্ট কেন, আর ইসলাম কেন?",
+  "title_en": "Where is Allah, Why is There Suffering in the World, and Why Islam? A Quranic & Rational Inquiry"
+},
+  {
   "id": "9826463c-8df1-4b3b-b3b6-d3ffe50d6c60",
   "slug": "literal-translation-pitfalls-and-quranic-coherence",
   "title_bn": "আক্ষরিক অনুবাদের বিভ্রান্তি ও কুরআনের অলৌকিক অবৈপরীত্য: একটি মনস্তাত্ত্বিক ও আধ্যাত্মিক পুনর্পাঠ",
