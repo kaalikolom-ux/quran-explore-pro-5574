@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
+import { formatNumberBn } from "@/lib/visitorTracker";
 
 const footerLinkClass =
   "w-fit rounded-md border border-transparent px-3 py-1.5 text-muted-foreground transition-all duration-200 hover:bg-secondary hover:text-foreground hover:translate-x-1 font-medium";
@@ -213,7 +214,7 @@ export function SiteFooter() {
           {/* কপিরাইট ও ডেভেলপার ব্র্যান্ডিং */}
           <div className="pt-3.5 mt-1 text-xs text-muted-foreground border-t border-border space-y-1.5">
             <p className="flex items-center gap-1.5 flex-wrap">
-              <span>© {new Date().getFullYear()}</span>
+              <span>© {lang === "bn" ? formatNumberBn(new Date().getFullYear()) : new Date().getFullYear()}</span>
               <span className="font-logo text-[15px] font-semibold text-[#115360] dark:text-[#38d9c2] tracking-wide select-none">
                 Qur'an Explorer
               </span>

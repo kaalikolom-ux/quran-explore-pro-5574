@@ -118,7 +118,7 @@ function DownloadPage() {
             </span>
             <span>•</span>
             <span className="text-foreground font-medium">
-              © 2026 notabene inc. All rights reserved.
+              © {new Date().getFullYear()} notabene inc. All rights reserved.
             </span>
           </div>
 
@@ -416,7 +416,7 @@ function DownloadPage() {
                 <li className="flex items-start gap-2">
                   <span className="font-bold text-foreground shrink-0">৩.</span>
                   <span>
-                    <strong>"Main store listing"</strong>-এ গিয়ে টাইটেল, শর্ট ও ফুল ডেসক্রিপশন পেস্ট করুন এবং ডেসক্রিপশনের নিচে কপিরাইট নোটিশ দিন: <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground text-[11px]">© 2026 notabene inc. All rights reserved. Developed by notabene inc.</code>
+                    <strong>"Main store listing"</strong>-এ গিয়ে টাইটেল, শর্ট ও ফুল ডেসক্রিপশন পেস্ট করুন এবং ডেসক্রিপশনের নিচে কপিরাইট নোটিশ দিন: <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground text-[11px]">© {new Date().getFullYear()} notabene inc. All rights reserved. Developed by notabene inc.</code>
                   </span>
                 </li>
                 <li className="flex items-start gap-2">

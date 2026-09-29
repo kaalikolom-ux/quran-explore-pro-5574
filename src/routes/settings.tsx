@@ -981,7 +981,7 @@ function SettingsPage() {
           </div>
 
           <div className="border-t border-border/50 pt-2.5 text-[11px] text-muted-foreground flex items-center justify-between flex-wrap gap-2">
-            <span>© 2026 notabene inc. All rights reserved. Developed by notabene inc.</span>
+            <span>© {new Date().getFullYear()} notabene inc. All rights reserved. Developed by notabene inc.</span>
             <span>১০০% অফলাইন + ক্লাউড অটো-সিঙ্ক</span>
           </div>
         </div>
