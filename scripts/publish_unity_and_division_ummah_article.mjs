@@ -289,80 +289,126 @@ const CONTENT_BN = `<!-- Lead Intro Quote -->
 </h2>
 
 <p class="text-base sm:text-lg font-serif leading-relaxed text-foreground/90 mb-4">
-  সময়ের পরিক্রমায় সুন্নি ও শিয়া উভয় ধারার ভেতরেই ফিকহ, দার্শনিক যুক্তি এবং আকিদার ওপর ভিত্তি করে একাধিক উপদলের বিকাশ ঘটে।
+  সময়ের পরিক্রমায় সুন্নি ও শিয়া উভয় ধারার ভেতরেই ফিকহ (আইনশাস্ত্র), ভৌগোলিক বিস্তার এবং আকিদাগত তাত্ত্বিক যুক্তির ওপর ভিত্তি করে একাধিক শাখা-প্রশাখার জন্ম হয়। নিচে প্রধান দুটি ধারার সুসংগঠিত ফ্লোচার্ট ও বিস্তারিত রূপরেখা তুলে ধরা হলো:
 </p>
 
-<!-- Visual ASCII Tree Block -->
-<div class="my-6 p-4 sm:p-5 rounded-2xl bg-secondary/30 border border-border/80 font-mono text-[11px] sm:text-xs overflow-x-auto leading-relaxed shadow-xs text-foreground/90">
-  <pre class="m-0">
-                                   ┌───────────────────────────────────────────────┐
-                                   │           ঐতিহাসিক মুসলিম উম্মাহ             │
-                                   └───────────────────────┬───────────────────────┘
-                                                           │
-                   ┌───────────────────────────────────────┴───────────────────────────────────────┐
-                   ▼                                                                               ▼
-     ┌───────────────────────────┐                                                   ┌───────────────────────────┐
-     │      সুন্নি ধারা (৮৫-৯০%) │                                                   │       শিয়া ধারা (১০-১৫%) │
-     └─────────────┬─────────────┘                                                   └─────────────┬─────────────┘
-                   │                                                                               │
-         ┌─────────┴─────────┐                                           ┌─────────────────────────┼─────────────────────────┐
-         ▼                   ▼                                           ▼                         ▼                         ▼
-   【 ৪ আইনি মাযহাব 】   【 আকিদাগত ধারা 】                        【 দ্বাদশী (ইছনা আশারিয়া) 】 【 সপ্তমী (ইসমাইলি) 】     【 পঞ্চমী (জায়দিয়া) 】
-   ├── হানাফি             ├── আশআরি                                (ইরান, ইরাক, লেবানন - ৮৫%)  ├── নিজারি (আগা খান)         (ইয়েমেনের হুথি)
-   ├── শাফেয়ি            ├── মাতুরিদি                                                         └── বোহরা সম্প্রদায়
-   ├── মালিকি             └── আছারি / সালাফি
-   └── হাম্বলি
-  </pre>
-</div>
-
-<!-- Detailed Branches Cards -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
-  <!-- Sunni Detailed Card -->
-  <div class="p-5 sm:p-6 rounded-2xl border border-primary/30 bg-card shadow-xs">
-    <div class="flex items-center justify-between mb-3 border-b border-border/60 pb-2">
-      <h3 class="text-base font-bold text-primary">ক) সুন্নি ধারার বিভাজন (৮৫–৯০%)</h3>
-      <span class="text-xs font-mono text-muted-foreground">আইন ও আকিদা</span>
-    </div>
-    <div class="space-y-4 text-xs sm:text-sm font-serif text-foreground/85 leading-relaxed">
-      <div>
-        <h4 class="font-bold text-foreground text-xs uppercase tracking-wide mb-1 text-primary">১. ফিকহ বা ৪ আইনি মাযহাব:</h4>
-        <ul class="list-disc pl-5 space-y-1">
-          <li><strong>হানাফি:</strong> ভারতীয় উপমহাদেশ, তুরস্ক, মধ্য এশিয়া ও বলকান অঞ্চল।</li>
-          <li><strong>শাফেয়ি:</strong> ইন্দোনেশিয়া, মালয়েশিয়া, ইয়েমেন, মিসর ও পূর্ব আফ্রিকা।</li>
-          <li><strong>মালিকি:</strong> উত্তর ও পশ্চিম আফ্রিকা (মরক্কো, আলজেরিয়া ইত্যাদি)।</li>
-          <li><strong>হাম্বলি:</strong> সৌদি আরব ও উপসাগরীয় অঞ্চল।</li>
-        </ul>
-        <p class="text-[11px] text-muted-foreground mt-1">※ এই চার মাযহাবের আকিদা এক; কেবল ইবাদতের প্রায়োগিক পদ্ধতিতে সামান্য বৈচিত্র্য রয়েছে।</p>
-      </div>
-
-      <div class="pt-2 border-t border-border/40">
-        <h4 class="font-bold text-foreground text-xs uppercase tracking-wide mb-1 text-primary">২. আকিদাগত চিন্তাধারা:</h4>
-        <p>বিশ্বাসের সূক্ষ্ম তাত্ত্বিক বিশ্লেষণে সুন্নিরা মূলত <strong>আশআরি</strong>, <strong>মাতুরিদি</strong> এবং <strong>আছারি / সালাফি</strong> ধারায় বিভক্ত। এছাড়া দেওবন্দি, বেরলভি কিংবা আহলে হাদিসের মতো আধুনিক উপদলগুলোও সুন্নি কাঠামোরই অন্তর্গত।</p>
-      </div>
-    </div>
+<!-- ৪.১ আহলুস সুন্নাহ ওয়াল জামাআত (সুন্নি ধারা) -->
+<div class="my-6 p-4 sm:p-6 rounded-2xl bg-secondary/30 border border-primary/30 shadow-xs space-y-4">
+  <div class="flex items-center justify-between border-b border-border/60 pb-3">
+    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
+      📊 ৪.১. সুন্নি ধারার অভ্যন্তরীণ রূপরেখা (Sunni Flowchart)
+    </span>
+    <span class="text-xs font-mono text-muted-foreground">৮৫–৯০% মুসলিম বিশ্ব</span>
   </div>
 
-  <!-- Shia Detailed Card -->
-  <div class="p-5 sm:p-6 rounded-2xl border border-accent/40 bg-card shadow-xs">
-    <div class="flex items-center justify-between mb-3 border-b border-border/60 pb-2">
-      <h3 class="text-base font-bold text-accent">খ) শিয়া ধারার বিভাজন (১০–১৫%)</h3>
-      <span class="text-xs font-mono text-muted-foreground">ইমামতের পরম্পরা</span>
+  <!-- Flowchart 1 (Exact User Diagram) -->
+  <div class="overflow-x-auto rounded-xl bg-card border border-border/70 p-4 sm:p-6 shadow-2xs">
+    <pre class="font-mono text-xs sm:text-[13px] leading-relaxed text-foreground m-0 mx-auto text-left sm:text-center select-all whitespace-pre">
+           [ আহলুস সুন্নাহ ওয়াল জামাআত (সুন্নি) ]
+                             |
+             ---------------------------------
+             |                               |
+             ▼                               ▼
+    【 ফিকহ বা আইনি মাযহাব 】          【 আকিদাগত ধারা 】
+    ├── হানাফি (ভারত, পাক, বাংলাদেশ, তুরস্ক) ├── ash'ari (অধিকাংশ সুন্নি)
+    ├── শাফেয়ি (ইন্দোনেশিয়া, মালয়েশিয়া)    ├── মাতুরিদি (হানাফিদের আকিদা)
+    ├── মালিকি (উত্তর ও পশ্চিম আফ্রিকা)        └── আসারী / সালাফি (সৌদি আরব)
+    └── হাম্বলি (সৌদি আরব, উপসাগরীয় অঞ্চল)
+    </pre>
+  </div>
+
+  <!-- Sunni Detailed 2-Column Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+    <!-- Fiqh Madhhabs -->
+    <div class="p-4 rounded-xl bg-card border border-border/70 space-y-2">
+      <h3 class="text-sm font-bold text-primary flex items-center gap-1.5 border-b border-border/50 pb-1.5">
+        <span>⚖️ ফিকহ বা ৪টি আইনি মাযহাব</span>
+      </h3>
+      <ul class="text-xs font-serif space-y-1.5 text-foreground/85 pl-1">
+        <li><strong>১. হানাফি:</strong> ইমাম আবু হানিফা (রহ.)-এর অনুসরণে ভারতীয় উপমহাদেশ (বাংলাদেশ, ভারত, পাকিস্তান), তুরস্ক, মধ্য এশিয়া ও বলকান অঞ্চল।</li>
+        <li><strong>২. শাফেয়ি:</strong> ইমাম শাফেয়ি (রহ.)-এর অনুসরণে ইন্দোনেশিয়া, মালয়েশিয়া, মিসর, ইয়েমেন ও পূর্ব আফ্রিকা।</li>
+        <li><strong>৩. মালিকি:</strong> ইমাম মালিক (রহ.)-এর অনুসরণে উত্তর ও পশ্চিম আফ্রিকা (মরক্কো, আলজেরিয়া, তিউনিসিয়া, সুদান)।</li>
+        <li><strong>৪. হাম্বলি:</strong> ইমাম আহমাদ ইবনে হাম্বল (রহ.)-এর অনুসরণে সৌদি আরব ও উপসাগরীয় দেশসমূহ।</li>
+      </ul>
+      <p class="text-[11px] text-muted-foreground pt-1 border-t border-border/40 italic">
+        ※ চার মাযহাবের আকিদা ও মৌলিক দীন অভিন্ন; কেবল ব্যবহারিক ও প্রায়োগিক ফিকহি ইজতিহাদে বৈচিত্র্য রয়েছে।
+      </p>
     </div>
-    <div class="space-y-4 text-xs sm:text-sm font-serif text-foreground/85 leading-relaxed">
-      <div>
-        <h4 class="font-bold text-foreground text-xs uppercase tracking-wide mb-1 text-accent">১. ইছনা আশারিয়া (দ্বাদশী শিয়া - ৮৫%):</h4>
-        <p>ইরান, ইরাক, বাহরাইন ও লেবাননে এরা সংখ্যাগরিষ্ঠ। হযরত আলী (রা.) থেকে শুরু করে দ্বাদশ ইমাম (মুহাম্মদ আল-মাহদি) পর্যন্ত ১২ জন নিষ্পাপ ইমামে বিশ্বাস করে, যিনি শৈশবে অন্তর্হিত হন এবং শেষ জমানায় পুনরাবির্ভূত হবেন।</p>
-      </div>
 
-      <div class="pt-2 border-t border-border/40">
-        <h4 class="font-bold text-foreground text-xs uppercase tracking-wide mb-1 text-accent">২. ইসমাইলি (সপ্তমী শিয়া):</h4>
-        <p>ষষ্ঠ ইমাম জাফর আস-সাদিকের পর তাঁর জ্যেষ্ঠ পুত্র ইসমাইলকে সপ্তম ইমাম মানে। এদের প্রধান শাখা <strong>নিজারি</strong> (বর্তমান নেতা আগা খান) এবং অপর শাখা <strong>বোহরা</strong> সম্প্রদায়।</p>
-      </div>
+    <!-- Theology / Aqeedah -->
+    <div class="p-4 rounded-xl bg-card border border-border/70 space-y-2">
+      <h3 class="text-sm font-bold text-primary flex items-center gap-1.5 border-b border-border/50 pb-1.5">
+        <span>🏛️ আকিদাগত মূল ধারাসমূহ</span>
+      </h3>
+      <ul class="text-xs font-serif space-y-1.5 text-foreground/85 pl-1">
+        <li><strong>১. Ash'ari (আশআরি):</strong> ইমাম আবুল হাসান আল-আশআরি (রহ.)-এর যৌক্তিক ও কালামভিত্তিক ধারার অনুসারী; সুন্নি বিশ্বের সিংহভাগ আলেম ও জনসাধারণের আকিদা।</li>
+        <li><strong>২. মাতুরিদি:</strong> ইমাম আবু মানসুর আল-মাতুরিদি (রহ.)-এর অনুসারী; মূলত হানাফি মাযহাবের অনুসারীদের সংখ্যাগরিষ্ঠ আকিদা।</li>
+        <li><strong>৩. আসারী / সালাফি:</strong> প্রাচীন সালাফে সালেহিন ও ইমাম আহমাদ ইবনে হাম্বলের পাঠভিত্তিক আক্ষরিক ব্যাখ্যার অনুসারী; সৌদি আরব ও আহলে হাদিস ধারা।</li>
+      </ul>
+      <p class="text-[11px] text-muted-foreground pt-1 border-t border-border/40 italic">
+        ※ উপদলীয় নাম বা চিন্তার ভিন্নতা থাকলেও এরা প্রত্যেকেই আহলুস সুন্নাহর বৃহৎ পরিমণ্ডলে অবস্থান করে।
+      </p>
+    </div>
+  </div>
+</div>
 
-      <div class="pt-2 border-t border-border/40">
-        <h4 class="font-bold text-foreground text-xs uppercase tracking-wide mb-1 text-accent">৩. জায়দিয়া (পঞ্চমী শিয়া):</h4>
-        <p>পঞ্চম ইমাম হিসেবে জায়দ ইবনে আলীকে গ্রহণ করে। শিয়াদের মধ্যে এরাই সুন্নিদের সবচেয়ে কাছাকাছি এবং সাহাবিদের প্রতি চরমপন্থী মনোভাব পোষণ করে না। ইয়েমেনের হুথি সম্প্রদায় এই ধারার অনুসারী।</p>
-      </div>
+<!-- ৪.২ শিয়া সম্প্রদায় -->
+<div class="my-6 p-4 sm:p-6 rounded-2xl bg-secondary/30 border border-accent/30 shadow-xs space-y-4">
+  <div class="flex items-center justify-between border-b border-border/60 pb-3">
+    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-accent/15 text-accent border border-accent/25">
+      📊 ৪.২. শিয়া ধারার অভ্যন্তরীণ রূপরেখা (Shia Flowchart)
+    </span>
+    <span class="text-xs font-mono text-muted-foreground">১০–১৫% মুসলিম বিশ্ব</span>
+  </div>
+
+  <!-- Flowchart 2 (Exact User Diagram) -->
+  <div class="overflow-x-auto rounded-xl bg-card border border-border/70 p-4 sm:p-6 shadow-2xs">
+    <pre class="font-mono text-xs sm:text-[13px] leading-relaxed text-foreground m-0 mx-auto text-left sm:text-center select-all whitespace-pre">
+                     [ শিয়া সম্প্রদায় ]
+                             |
+       ---------------------------------------------
+       |                     |                     |
+       ▼                     ▼                     ▼
+【 ইছনা আশারিয়া (দ্বাদশী) 】 【 ইসমাইলি (সপ্তমী) 】      【 জায়দিয়া (পঞ্চমী) 】
+ (ইরান, ইরাক, লেবানন)        ├── নিজারি (আগা খান অনুসারী)    (ইয়েমেন)
+                             └── বোহরা (দাউদি ও সুলাইমানি)
+    </pre>
+  </div>
+
+  <!-- Shia Detailed 3-Column Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+    <!-- Twelver -->
+    <div class="p-4 rounded-xl bg-card border border-border/70 space-y-2">
+      <h3 class="text-sm font-bold text-accent border-b border-border/50 pb-1.5">
+        ১. ইছনা আশারিয়া (দ্বাদশী)
+      </h3>
+      <p class="text-[11px] font-mono text-primary font-semibold">ইরান, ইরাক, লেবানন, বাহরাইন</p>
+      <p class="text-xs font-serif text-foreground/85 leading-relaxed">
+        হযরত আলী (রা.) থেকে শুরু করে দ্বাদশ ইমাম মুহাম্মদ আল-মাহদি পর্যন্ত ১২ জন নিষ্পাপ ইমামের ঐশ্বরিক নেতৃত্বে বিশ্বাসী। শিয়া জনগোষ্ঠীর প্রায় ৮৫% এই দ্বাদশী ধারার অন্তর্গত।
+      </p>
+    </div>
+
+    <!-- Ismaili -->
+    <div class="p-4 rounded-xl bg-card border border-border/70 space-y-2">
+      <h3 class="text-sm font-bold text-accent border-b border-border/50 pb-1.5">
+        ২. ইসমাইলি (সপ্তমী)
+      </h3>
+      <p class="text-[11px] font-mono text-primary font-semibold">নিজারি ও বোহরা সম্প্রদায়</p>
+      <ul class="text-xs font-serif text-foreground/85 space-y-1 pl-1">
+        <li><strong>• নিজারি শাখা:</strong> বংশানুক্রমিক জীবন্ত ইমামে বিশ্বাসী; বর্তমান নেতা প্রিন্স করিম আগা খান।</li>
+        <li><strong>• বোহরা শাখা:</strong> মূলত ব্যবসায়ী সম্প্রদায়; দাউদি বোহরা ও সুলাইমানি বোহরায় বিভক্ত।</li>
+      </ul>
+    </div>
+
+    <!-- Zaydi -->
+    <div class="p-4 rounded-xl bg-card border border-border/70 space-y-2">
+      <h3 class="text-sm font-bold text-accent border-b border-border/50 pb-1.5">
+        ৩. জায়দিয়া (পঞ্চমী)
+      </h3>
+      <p class="text-[11px] font-mono text-primary font-semibold">ইয়েমেন (হুথি সম্প্রদায়)</p>
+      <p class="text-xs font-serif text-foreground/85 leading-relaxed">
+        ইমাম জায়দ ইবনে আলীকে পঞ্চম ইমাম হিসেবে মানে। শিয়াদের মধ্যে এরা ধর্মীয়ভাবে সুন্নিদের সবচেয়ে কাছাকাছি; সাহাবিদের প্রতি উগ্র মনোভাব পোষণ করে না এবং ফিকহে হানাফিদের সাথে গভীর সাদৃশ্য রয়েছে।
+      </p>
     </div>
   </div>
 </div>
@@ -587,6 +633,124 @@ const CONTENT_EN = `<!-- Lead Intro Quote -->
   </li>
 </ul>
 
+<!-- Section 4: Internal Branches & Tree Visualization -->
+<h2 class="text-xl sm:text-2xl font-bold font-serif text-foreground tracking-tight mt-10 mb-4 flex items-center gap-2">
+  <span class="text-primary">4.</span> Internal Branches and Morphological Framework
+</h2>
+
+<p class="text-base sm:text-lg font-serif leading-relaxed text-foreground/90 mb-4">
+  Over the centuries, both Sunni and Shia traditions developed nuanced legal (Fiqh), doctrinal (Aqeedah), and geopolitical branches. Below are the structural charts and detailed taxonomies for each:
+</p>
+
+<!-- 4.1 Ahlus Sunnah wal Jama'ah (Sunni Framework) -->
+<div class="my-6 p-4 sm:p-6 rounded-2xl bg-secondary/30 border border-primary/30 shadow-xs space-y-4">
+  <div class="flex items-center justify-between border-b border-border/60 pb-3">
+    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
+      📊 4.1. Sunni Structural Flowchart
+    </span>
+    <span class="text-xs font-mono text-muted-foreground">85–90% of Global Muslims</span>
+  </div>
+
+  <div class="overflow-x-auto rounded-xl bg-card border border-border/70 p-4 sm:p-6 shadow-2xs">
+    <pre class="font-mono text-xs sm:text-[13px] leading-relaxed text-foreground m-0 mx-auto text-left sm:text-center select-all whitespace-pre">
+              [ Ahlus Sunnah wal Jama'ah (Sunni) ]
+                                |
+             ----------------------------------------
+             |                                      |
+             ▼                                      ▼
+    【 Legal Schools (Fiqh) 】             【 Theological Streams 】
+    ├── Hanafi (South Asia, Turkey)        ├── Ash'ari (Majority Sunni)
+    ├── Shafi'i (SE Asia, East Africa)     ├── Maturidi (Hanafi Theology)
+    ├── Maliki (North & West Africa)       └── Athari / Salafi (Arabia)
+    └── Hanbali (Saudi Arabia, Gulf)
+    </pre>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+    <div class="p-4 rounded-xl bg-card border border-border/70 space-y-2">
+      <h3 class="text-sm font-bold text-primary border-b border-border/50 pb-1.5">
+        ⚖️ The Four Canonical Legal Madhhabs
+      </h3>
+      <ul class="text-xs font-serif space-y-1 text-foreground/85 pl-1">
+        <li><strong>Hanafi:</strong> Prevalent across Bangladesh, India, Pakistan, Turkey, Central Asia.</li>
+        <li><strong>Shafi'i:</strong> Indonesia, Malaysia, Egypt, Yemen, and East Africa.</li>
+        <li><strong>Maliki:</strong> North and West Africa (Morocco, Algeria, Tunisia, Sudan).</li>
+        <li><strong>Hanbali:</strong> Saudi Arabia and the Arabian Gulf states.</li>
+      </ul>
+      <p class="text-[11px] text-muted-foreground pt-1 border-t border-border/40 italic">
+        ※ All four share the same creed (Aqeedah); differences are confined to interpretive legal jurisprudence.
+      </p>
+    </div>
+
+    <div class="p-4 rounded-xl bg-card border border-border/70 space-y-2">
+      <h3 class="text-sm font-bold text-primary border-b border-border/50 pb-1.5">
+        🏛️ Theological Traditions (Aqeedah)
+      </h3>
+      <ul class="text-xs font-serif space-y-1 text-foreground/85 pl-1">
+        <li><strong>Ash'ari:</strong> Founded by Imam Abu al-Hasan al-Ash'ari; embraced by the majority of Sunni scholarship.</li>
+        <li><strong>Maturidi:</strong> Founded by Imam Abu Mansur al-Maturidi; primary theology of Hanafi adherents.</li>
+        <li><strong>Athari / Salafi:</strong> Textualist traditionalism following early Salaf; prevalent in Saudi Arabia.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 4.2 The Shia Community -->
+<div class="my-6 p-4 sm:p-6 rounded-2xl bg-secondary/30 border border-accent/30 shadow-xs space-y-4">
+  <div class="flex items-center justify-between border-b border-border/60 pb-3">
+    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-accent/15 text-accent border border-accent/25">
+      📊 4.2. Shia Structural Flowchart
+    </span>
+    <span class="text-xs font-mono text-muted-foreground">10–15% of Global Muslims</span>
+  </div>
+
+  <div class="overflow-x-auto rounded-xl bg-card border border-border/70 p-4 sm:p-6 shadow-2xs">
+    <pre class="font-mono text-xs sm:text-[13px] leading-relaxed text-foreground m-0 mx-auto text-left sm:text-center select-all whitespace-pre">
+                        [ The Shia Community ]
+                                   |
+       -----------------------------------------------------------
+       |                           |                             |
+       ▼                           ▼                             ▼
+【 Ithna 'Ashari (Twelver) 】     【 Isma'ili (Sevener) 】       【 Zaydi (Fiver) 】
+ (Iran, Iraq, Lebanon)             ├── Nizari (Aga Khan followers) (Yemen)
+                                   └── Bohra (Dawoodi & Sulaymani)
+    </pre>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+    <div class="p-4 rounded-xl bg-card border border-border/70 space-y-2">
+      <h3 class="text-sm font-bold text-accent border-b border-border/50 pb-1.5">
+        1. Ithna 'Ashariyya (Twelver - 85%)
+      </h3>
+      <p class="text-[11px] font-mono text-primary font-semibold">Iran, Iraq, Lebanon, Bahrain</p>
+      <p class="text-xs font-serif text-foreground/85 leading-relaxed">
+        Adheres to twelve divinely appointed Imams starting with Ali (ra) through Muhammad al-Mahdi.
+      </p>
+    </div>
+
+    <div class="p-4 rounded-xl bg-card border border-border/70 space-y-2">
+      <h3 class="text-sm font-bold text-accent border-b border-border/50 pb-1.5">
+        2. Isma'iliyya (Sevener)
+      </h3>
+      <p class="text-[11px] font-mono text-primary font-semibold">Nizari & Bohra communities</p>
+      <ul class="text-xs font-serif text-foreground/85 space-y-1 pl-1">
+        <li><strong>• Nizari:</strong> Led by the present living Imam, Prince Karim Aga Khan IV.</li>
+        <li><strong>• Bohra:</strong> Prominently Dawoodi and Sulaymani mercantile communities.</li>
+      </ul>
+    </div>
+
+    <div class="p-4 rounded-xl bg-card border border-border/70 space-y-2">
+      <h3 class="text-sm font-bold text-accent border-b border-border/50 pb-1.5">
+        3. Zaydiyya (Fiver)
+      </h3>
+      <p class="text-[11px] font-mono text-primary font-semibold">Yemen (Ansarullah / Houthi)</p>
+      <p class="text-xs font-serif text-foreground/85 leading-relaxed">
+        Follows Zayd ibn Ali as the fifth Imam. Historically closest to Sunni jurisprudence with no denunciation of the early Caliphs.
+      </p>
+    </div>
+  </div>
+</div>
+
 <!-- Grand Synthesis Box -->
 <div class="my-8 rounded-2xl border-2 border-primary/40 bg-gradient-to-b from-primary/10 via-card to-card p-6 sm:p-8 text-center shadow-sm">
   <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-primary/15 text-primary border border-primary/30 uppercase tracking-wider">
@@ -710,37 +874,80 @@ async function main() {
     category: primaryCategory
   };
 
+  function replaceOrInsertArticle(filePath, slug, newObject, arrayHeader) {
+    let content = fs.readFileSync(filePath, 'utf8');
+    const slugPattern = `"slug": "${slug}"`;
+    const slugPos = content.indexOf(slugPattern);
+    const formattedObject = '  ' + JSON.stringify(newObject, null, 2);
+
+    if (slugPos !== -1) {
+      const startBraceIdx = content.lastIndexOf('{', slugPos);
+      let depth = 0;
+      let endBraceIdx = -1;
+      let inString = false;
+      let escape = false;
+
+      for (let i = startBraceIdx; i < content.length; i++) {
+        const char = content[i];
+        if (escape) {
+          escape = false;
+          continue;
+        }
+        if (char === '\\') {
+          escape = true;
+          continue;
+        }
+        if (char === '"') {
+          inString = !inString;
+          continue;
+        }
+        if (!inString) {
+          if (char === '{') {
+            depth++;
+          } else if (char === '}') {
+            depth--;
+            if (depth === 0) {
+              endBraceIdx = i;
+              break;
+            }
+          }
+        }
+      }
+
+      if (endBraceIdx !== -1) {
+        let replaceEnd = endBraceIdx + 1;
+        let hasComma = false;
+        while (replaceEnd < content.length && (content[replaceEnd] === ' ' || content[replaceEnd] === '\t')) {
+          replaceEnd++;
+        }
+        if (content[replaceEnd] === ',') {
+          hasComma = true;
+          replaceEnd++;
+        }
+
+        const before = content.slice(0, startBraceIdx);
+        const after = content.slice(replaceEnd);
+        content = before + formattedObject + (hasComma ? ',' : '') + after;
+        fs.writeFileSync(filePath, content, 'utf8');
+        return;
+      }
+    }
+
+    content = content.replace(arrayHeader, `${arrayHeader}\n${formattedObject},`);
+    fs.writeFileSync(filePath, content, 'utf8');
+  }
+
   // 1. Update src/lib/staticArticlesData.ts
   console.log("1. Updating src/lib/staticArticlesData.ts...");
   const dataPath = path.resolve('src/lib/staticArticlesData.ts');
-  let dataContent = fs.readFileSync(dataPath, 'utf8');
-
-  if (dataContent.includes(SLUG)) {
-    console.log("Article already exists in staticArticlesData.ts, replacing...");
-    const regex = new RegExp(`{\\s*"id":\\s*"[^"]*",\\s*"slug":\\s*"${SLUG}"[\\s\\S]*?\\n  },?`);
-    dataContent = dataContent.replace(regex, JSON.stringify(newArticleData, null, 2) + ',');
-  } else {
-    const target = 'export const STATIC_ARTICLES: StaticArticle[] = [';
-    dataContent = dataContent.replace(target, `${target}\n  ${JSON.stringify(newArticleData, null, 2)},`);
-  }
-  fs.writeFileSync(dataPath, dataContent, 'utf8');
-  console.log("✅ Added to src/lib/staticArticlesData.ts successfully.");
+  replaceOrInsertArticle(dataPath, SLUG, newArticleData, 'export const STATIC_ARTICLES: StaticArticle[] = [');
+  console.log("✅ Synced src/lib/staticArticlesData.ts successfully.");
 
   // 2. Update src/lib/staticArticlesMeta.ts
   console.log("2. Updating src/lib/staticArticlesMeta.ts...");
   const metaPath = path.resolve('src/lib/staticArticlesMeta.ts');
-  let metaContent = fs.readFileSync(metaPath, 'utf8');
-
-  if (metaContent.includes(SLUG)) {
-    console.log("Article already exists in staticArticlesMeta.ts, replacing...");
-    const regex = new RegExp(`{\\s*"id":\\s*"[^"]*",\\s*"slug":\\s*"${SLUG}"[\\s\\S]*?\\n  },?`);
-    metaContent = metaContent.replace(regex, JSON.stringify(newArticleMeta, null, 2) + ',');
-  } else {
-    const target = 'export const STATIC_ARTICLES_META: StaticArticleMeta[] = [';
-    metaContent = metaContent.replace(target, `${target}\n  ${JSON.stringify(newArticleMeta, null, 2)},`);
-  }
-  fs.writeFileSync(metaPath, metaContent, 'utf8');
-  console.log("✅ Added to src/lib/staticArticlesMeta.ts successfully.");
+  replaceOrInsertArticle(metaPath, SLUG, newArticleMeta, 'export const STATIC_ARTICLES_META: StaticArticleMeta[] = [');
+  console.log("✅ Synced src/lib/staticArticlesMeta.ts successfully.");
 
   // 3. Update src/lib/allArticlesNav.ts
   console.log("3. Updating src/lib/allArticlesNav.ts...");

@@ -199,7 +199,7 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 };
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
-  {
+    {
   "id": "0f6097fc-aab6-44ee-b037-76a64012494a",
   "slug": "unity-division-and-the-muslim-ummah-surah-ali-imran-103",
   "title_bn": "ঐক্য, বিভক্তি ও মুসলিম উম্মাহ: সূরা আলে-ইমরানের ১০৩ নম্বর আয়াতের আলোকে একটি পর্যালোচনা",
