@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+  "id": "0f6097fc-aab6-44ee-b037-76a64012494a",
+  "slug": "unity-division-and-the-muslim-ummah-surah-ali-imran-103",
+  "title_bn": "ঐক্য, বিভক্তি ও মুসলিম উম্মাহ: সূরা আলে-ইমরানের ১০৩ নম্বর আয়াতের আলোকে একটি পর্যালোচনা",
+  "title_en": "Unity, Division, and the Muslim Ummah: An Analysis in Light of Surah Ali 'Imran 3:103"
+},
+  {
   "id": "bdf78e04-7b03-4a9a-8996-72bc435badd8",
   "slug": "i-am-corrupt-yet-want-angels-to-govern",
   "title_bn": "আমি চোর, ভেজালকারী, প্রতারক, অথচ চাই দেশ চালাক মালাইকা",

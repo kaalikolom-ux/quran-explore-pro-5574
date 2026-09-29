@@ -200,6 +200,57 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+  "id": "0f6097fc-aab6-44ee-b037-76a64012494a",
+  "slug": "unity-division-and-the-muslim-ummah-surah-ali-imran-103",
+  "title_bn": "ঐক্য, বিভক্তি ও মুসলিম উম্মাহ: সূরা আলে-ইমরানের ১০৩ নম্বর আয়াতের আলোকে একটি পর্যালোচনা",
+  "title_en": "Unity, Division, and the Muslim Ummah: An Analysis in Light of Surah Ali 'Imran 3:103",
+  "excerpt_bn": "ইসলামের মূল বাণী তাওহীদ ও উম্মাহর ঐক্য সত্ত্বেও কেন মুসলিম বিশ্ব সুন্নি ও শিয়া ধারায় বিভক্ত হলো? সূরা আলে-ইমরান ৩:১০৩-এর শব্দভিত্তিক রুট অ্যানালাইসিস (اعْتَصِمُوا, حَبْلِ, تَفَرَّقُوا), সাকীফাহ, সিফফিনের যুদ্ধ, কারবালার ট্র্যাজেডি এবং আধুনিক উপদলীয় কাঠামোর গভীর ঐতিহাসিক, রাজনৈতিক ও কুরআনিক পর্যালোচনা। আলম এম.-এর বিশ্লেষণ।",
+  "excerpt_en": "Despite the core message of Tawheed and unity, why did the Muslim world fracture into Sunni and Shia trajectories? A word-by-word linguistic root analysis of Surah Ali 'Imran 3:103 (I'tasimu, Habl, Tafarraqu), examining Saqifah, the Battle of Siffin, the tragedy of Karbala, and subsequent theological branches by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-09-29T23:55:00.000Z",
+  "created_at": "2026-09-29T23:55:00.000Z",
+  "updated_at": "2026-09-29T23:55:00.000Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "রাজনৈতিক",
+    "উম্মাহর ঐক্য",
+    "সুন্নি ও শিয়া",
+    "৩:১০৩",
+    "সিফফিন",
+    "কারবালা",
+    "মাযহাব",
+    "আলম এম"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  }
+},
+  {
   "id": "bdf78e04-7b03-4a9a-8996-72bc435badd8",
   "slug": "i-am-corrupt-yet-want-angels-to-govern",
   "title_bn": "আমি চোর, ভেজালকারী, প্রতারক, অথচ চাই দেশ চালাক মালাইকা",
