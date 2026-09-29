@@ -769,6 +769,7 @@ function ArticlesIndexPage() {
                   <Link
                     to="/articles/$slug"
                     params={{ slug: art.slug }}
+                    aria-label={title}
                     className="relative aspect-[16/10] w-full overflow-hidden bg-muted/30 flex items-center justify-center border-b border-border/40 cursor-pointer block"
                   >
                     {art.cover_image_url ? (
@@ -779,8 +780,14 @@ function ArticlesIndexPage() {
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     ) : (
-                      <div className="text-xl font-serif text-muted-foreground/60 select-none text-center px-4">
-                        بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+                      <div
+                        className="h-full w-full bg-gradient-to-br from-primary/15 via-primary/10 to-primary/5 dark:from-primary/20 dark:via-primary/10 dark:to-card flex items-center justify-center text-center px-4 select-none relative overflow-hidden"
+                        aria-hidden="true"
+                      >
+                        <div className="absolute inset-2.5 rounded-lg border border-primary/20 pointer-events-none" />
+                        <span className="font-arabic text-lg sm:text-xl font-bold text-foreground tracking-wide relative z-10">
+                          بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+                        </span>
                       </div>
                     )}
                     {artCategoriesList.length > 0 && (
@@ -830,7 +837,7 @@ function ArticlesIndexPage() {
                             );
                           })}
                           {art.tags.length > 3 && (
-                            <span className="text-[10px] text-muted-foreground/60 px-1">
+                            <span className="text-[10px] text-muted-foreground font-medium px-1">
                               +{art.tags.length - 3}
                             </span>
                           )}

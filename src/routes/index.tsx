@@ -790,8 +790,14 @@ function HomePage() {
                           />
                         </div>
                       ) : (
-                        <div className="h-40 w-full bg-muted/40 flex items-center justify-center text-sm font-serif text-muted-foreground/60 select-none">
-                          بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+                        <div
+                          className="h-40 w-full bg-gradient-to-br from-primary/15 via-primary/10 to-primary/5 dark:from-primary/20 dark:via-primary/10 dark:to-card border-b border-primary/20 flex items-center justify-center text-center px-4 select-none relative overflow-hidden"
+                          aria-hidden="true"
+                        >
+                          <div className="absolute inset-2.5 rounded-lg border border-primary/20 pointer-events-none" />
+                          <span className="font-arabic text-base sm:text-lg font-bold text-foreground tracking-wide relative z-10">
+                            بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+                          </span>
                         </div>
                       )}
                       <div className="p-5 flex flex-col flex-1 justify-between">
