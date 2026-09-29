@@ -295,11 +295,19 @@ function AuthSync() {
 }
 
 function OfflineBoot() {
-  runOneTimeStoragePurge();
   useQueryPersistence();
   useDualSupportSync();
   useEffect(() => {
-    void registerOfflineWorker();
+    if (typeof window !== "undefined") {
+      if ("requestIdleCallback" in window) {
+        (window as any).requestIdleCallback(() => {
+          runOneTimeStoragePurge();
+        });
+      } else {
+        setTimeout(runOneTimeStoragePurge, 2000);
+      }
+      void registerOfflineWorker();
+    }
   }, []);
   return null;
 }

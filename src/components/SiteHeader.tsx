@@ -40,7 +40,11 @@ import { useCategories, useMenuItems } from "@/lib/menu";
 import { useFeaturedArticles } from "@/lib/featuredArticles";
 import { formatNumberBn } from "@/lib/visitorTracker";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
-import { GlobalSearchDialog } from "@/components/GlobalSearchDialog";
+const GlobalSearchDialog = React.lazy(() =>
+  import("@/components/GlobalSearchDialog").then((m) => ({
+    default: m.GlobalSearchDialog,
+  }))
+);
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
 import { DualSupportSyncBadge } from "@/components/DualSupportSyncBadge";
 
@@ -522,8 +526,12 @@ export function SiteHeader() {
         </div>
       </header>
 
-      {/* গ্লোবাল সার্চ ডায়ালগ */}
-      <GlobalSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+      {/* গ্লোবাল সার্চ ডায়ালগ (অন-ডিমান্ড লেজি লোড) */}
+      {searchOpen && (
+        <React.Suspense fallback={null}>
+          <GlobalSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+        </React.Suspense>
+      )}
     </>
   );
 }

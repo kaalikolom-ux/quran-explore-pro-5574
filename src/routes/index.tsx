@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useMemo, useState, useDeferredValue, useEffect } from "react";
+import React, { useMemo, useState, useDeferredValue, useEffect } from "react";
 import { ArrowRight, BookOpen, BookA, FileText, Search, Settings, Sparkles, Compass, Flame, Heart, Coins, ShieldAlert, LayoutGrid } from "lucide-react";
 
 import { chaptersQuery, localNumber } from "@/lib/quran";
@@ -10,7 +10,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { Typewriter } from "@/components/Typewriter";
-import { GlobalSearchDialog } from "@/components/GlobalSearchDialog";
+const GlobalSearchDialog = React.lazy(() =>
+  import("@/components/GlobalSearchDialog").then((m) => ({
+    default: m.GlobalSearchDialog,
+  }))
+);
 import { QURAN_THEMATIC_DATABASE } from "@/lib/quranThematicData";
 import { searchQuranSurahs, bnToEnDigits, ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
 import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
@@ -985,12 +989,16 @@ function HomePage() {
         </div>
       </section>
 
-      {/* গ্লোবাল অমনিসার্চ ডায়ালগ */}
-      <GlobalSearchDialog
-        open={searchDialogOpen}
-        onOpenChange={setSearchDialogOpen}
-        initialQuery={searchDialogQuery}
-      />
+      {/* গ্লোবাল অমনিসার্চ ডায়ালগ (অন-ডিমান্ড লেজি লোড) */}
+      {searchDialogOpen && (
+        <React.Suspense fallback={null}>
+          <GlobalSearchDialog
+            open={searchDialogOpen}
+            onOpenChange={setSearchDialogOpen}
+            initialQuery={searchDialogQuery}
+          />
+        </React.Suspense>
+      )}
     </div>
   );
 }

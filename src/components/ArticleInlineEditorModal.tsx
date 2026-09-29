@@ -31,7 +31,11 @@ import { formatArticleContent } from "@/lib/contentFormatter";
 import { bnToEnSlug, generateEnglishSlug, cleanEnglishSlug } from "@/lib/slugHelper";
 import { generateTagSlug } from "@/lib/tagHelper";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
-import { RichTextEditor } from "@/components/RichTextEditor";
+const RichTextEditor = React.lazy(() =>
+  import("@/components/RichTextEditor").then((m) => ({
+    default: m.RichTextEditor,
+  }))
+);
 import { isUuid } from "@/lib/utils";
 import { translateFullArticle } from "@/lib/articleTranslation";
 import {
@@ -952,23 +956,32 @@ export function ArticleInlineEditorModal({
               </div>
             </div>
 
-            {activeTab === "bn" ? (
-              <div className="space-y-1">
-                <RichTextEditor
-                  value={form.content_bn}
-                  onChange={(val) => setForm((prev) => ({ ...prev, content_bn: val }))}
-                  placeholder="বাংলায় আর্টিকেলের সম্পূর্ণ বিষয়বস্তু এখানে লিখুন..."
-                />
-              </div>
-            ) : (
-              <div className="space-y-1">
-                <RichTextEditor
-                  value={form.content_en}
-                  onChange={(val) => setForm((prev) => ({ ...prev, content_en: val }))}
-                  placeholder="Write full article content in English (optional)..."
-                />
-              </div>
-            )}
+            <React.Suspense
+              fallback={
+                <div className="h-64 flex items-center justify-center text-xs text-muted-foreground border border-border/60 rounded-xl bg-card/50">
+                  <Loader2 className="size-4 animate-spin mr-2 text-primary" />
+                  এডিটর লোড হচ্ছে...
+                </div>
+              }
+            >
+              {activeTab === "bn" ? (
+                <div className="space-y-1">
+                  <RichTextEditor
+                    value={form.content_bn}
+                    onChange={(val) => setForm((prev) => ({ ...prev, content_bn: val }))}
+                    placeholder="বাংলায় আর্টিকেলের সম্পূর্ণ বিষয়বস্তু এখানে লিখুন..."
+                  />
+                </div>
+              ) : (
+                <div className="space-y-1">
+                  <RichTextEditor
+                    value={form.content_en}
+                    onChange={(val) => setForm((prev) => ({ ...prev, content_en: val }))}
+                    placeholder="Write full article content in English (optional)..."
+                  />
+                </div>
+              )}
+            </React.Suspense>
           </div>
 
           {/* 🔴 ৪:৮২ কুরআনিক সত্য ঘোষণা ও পাঠকদের প্রতি নিবেদন (স্বয়ংক্রিয় ২ সারি) */}

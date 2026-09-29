@@ -98,20 +98,24 @@ export default defineConfig(({ command }) => ({
         manualChunks(id) {
           const normId = id.replace(/\\/g, "/").toLowerCase();
           if (normId.includes("node_modules")) {
+            // 2. Pure React runtime only (matches real React packages, ignores sub-frameworks)
             if (
-              normId.includes("/react/") ||
-              normId.includes("/react-dom/") ||
-              normId.includes("/react-is/") ||
-              normId.includes("/scheduler/") ||
-              normId.includes("/use-sync-external-store/")
+              ((normId.includes("node_modules/react/") || normId.includes("/react/")) &&
+                !normId.includes("@tiptap") &&
+                !normId.includes("@tanstack") &&
+                !normId.includes("@radix-ui")) ||
+              normId.includes("react-dom") ||
+              normId.includes("react-is") ||
+              normId.includes("scheduler") ||
+              normId.includes("use-sync-external-store")
             ) {
               return "vendor-react";
             }
             if (normId.includes("@tanstack")) {
               return "vendor-tanstack";
             }
-            if (normId.includes("tiptap") || normId.includes("prosemirror") || normId.includes("markdown-it")) {
-              return "vendor-editor";
+            if (normId.includes("@radix-ui") || normId.includes("radix-ui")) {
+              return "vendor-radix";
             }
             if (normId.includes("jszip")) {
               return "vendor-zip";
@@ -125,6 +129,9 @@ export default defineConfig(({ command }) => ({
           }
           if (normId.includes("staticarticlesdata")) {
             return "data-static-articles";
+          }
+          if (normId.includes("staticarticlesmeta")) {
+            return "data-articles-meta";
           }
           if (normId.includes("surahconsistencydata")) {
             return "data-surah-consistency";
