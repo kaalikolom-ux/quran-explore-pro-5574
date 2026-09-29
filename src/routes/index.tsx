@@ -361,19 +361,22 @@ function HomePage() {
   return (
     <div>
       {/* হিরো সেকশন */}
-      <section className="relative overflow-hidden text-white pb-12 sm:pb-16 min-h-[440px] sm:min-h-[500px] contain-paint">
-        {/* শুধুমাত্র পিওর ব্যাকগ্রাউন্ড ইমেজ (হরিজোন্টালি মিরর করা যাতে বামে ডার্ক অংশ থাকে) */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/images/hero-bg.webp"
-            alt="পবিত্র কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ ও গবেষণা"
-            width="1920"
-            height="1080"
-            className="w-full h-full object-cover object-center -scale-x-100 select-none pointer-events-none"
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
-          />
+      <section className="relative overflow-hidden text-white pb-12 sm:pb-16 min-h-[440px] sm:min-h-[500px] contain-paint bg-gradient-to-b from-[#030b0e] via-[#081820] to-[#040f13]">
+        {/* শুধুমাত্র পিওর ব্যাকগ্রাউন্ড ইমেজ (মোবাইলে লাইটওয়েট ১৩KB ওয়েবপি, ডেস্কে পূর্ণাঙ্গ) */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <picture className="w-full h-full">
+            <source media="(max-width: 640px)" srcSet="/images/hero-bg-sm.webp" width="480" height="320" />
+            <source media="(max-width: 1024px)" srcSet="/images/hero-bg-mobile.webp" width="720" height="480" />
+            <img
+              src="/images/hero-bg.webp"
+              alt="পবিত্র কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ ও গবেষণা"
+              width="1024"
+              height="682"
+              className="w-full h-full object-cover object-center -scale-x-100 select-none pointer-events-none"
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-10 sm:pt-14 md:pt-16 flex flex-col items-center text-center sm:items-start sm:text-left">
@@ -676,7 +679,7 @@ function HomePage() {
       </section>
 
       {/* বিষয়ভিত্তিক কুরআন ও গবেষণা অন্বেষা (Thematic & Scientific Quran Explorer) */}
-      <section className="border-t border-border bg-gradient-to-b from-card/60 to-background py-14">
+      <section className="border-t border-border bg-gradient-to-b from-card/60 to-background py-14 section-deferred">
         <div className="mx-auto w-full max-w-6xl px-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
@@ -740,7 +743,7 @@ function HomePage() {
       </section>
 
       {/* আর্টিকেল সেকশন */}
-      <section id="latest-articles-section" className="border-t border-border bg-secondary/40 scroll-mt-6">
+      <section id="latest-articles-section" className="border-t border-border bg-secondary/40 scroll-mt-6 section-deferred">
         <div className="mx-auto w-full max-w-6xl px-4 py-14">
           <div className="flex items-end justify-between gap-4">
             <div>
@@ -851,7 +854,7 @@ function HomePage() {
       </section>
 
       {/* কুরআন অন্বেষা পরিচিতি ও তাদাব্বুর গাইডলাইন (SEO & Educational Overview Section) */}
-      <section id="about-quran-explore" className="border-t border-border bg-gradient-to-b from-background via-card/40 to-background py-16 scroll-mt-6">
+      <section id="about-quran-explore" className="border-t border-border bg-gradient-to-b from-background via-card/40 to-background py-16 scroll-mt-6 section-deferred">
         <div className="mx-auto w-full max-w-6xl px-4">
           <div className="max-w-3xl mb-12">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 px-2.5 py-1 rounded-md mb-3">

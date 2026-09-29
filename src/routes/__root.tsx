@@ -174,8 +174,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "canonical", href: "https://wooniche.com/" },
       { rel: "sitemap", type: "application/xml", title: "Sitemap", href: "https://wooniche.com/sitemap.xml" },
-      { rel: "preconnect", href: "https://jufhlfsqdtubqomdnkuz.supabase.co", crossOrigin: "anonymous" },
-      { rel: "dns-prefetch", href: "https://jufhlfsqdtubqomdnkuz.supabase.co" },
       {
         rel: "preload",
         href: "/fonts/noto-sans-bengali-v33.woff2",
@@ -255,7 +253,6 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="bn" className="dark">
       <head>
         <HeadContent />
-        <link rel="stylesheet" href={appCss} />
         <style
           dangerouslySetInnerHTML={{
             __html: `
