@@ -2,6 +2,11 @@ import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
+import { normalizeHeadersFile } from "./normalize-headers.mjs";
+
+normalizeHeadersFile(path.resolve(".output/public/_headers"));
+normalizeHeadersFile(path.resolve("public/_headers"));
+
 const wranglerConfigPath = path.resolve(".output/server/wrangler.json");
 const targetWorkers = [
   "quran-explore-pro-5574",               // Powers wooniche.com (apex domain)
