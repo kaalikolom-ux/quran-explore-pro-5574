@@ -88,7 +88,7 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t border-border bg-card text-card-foreground">
-      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
+      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 pt-10 pb-32 sm:py-12 sm:grid-cols-3">
         
         {/* ১. পরিচিতি ও সর্ব বামের কলামের সোশ্যাল আইকনসমূহ */}
         <div className="flex flex-col">
@@ -211,22 +211,22 @@ export function SiteFooter() {
           )}
 
           {/* কপিরাইট ও ডেভেলপার ব্র্যান্ডিং */}
-          <div className="pt-2 text-xs text-muted-foreground border-t border-border space-y-1">
+          <div className="pt-3.5 mt-1 text-xs text-muted-foreground border-t border-border space-y-1.5">
             <p className="flex items-center gap-1.5 flex-wrap">
               <span>© {new Date().getFullYear()}</span>
-              <span className="font-logo text-[15px] text-[#115360] dark:text-[#38d9c2] tracking-wide select-none">
+              <span className="font-logo text-[15px] font-semibold text-[#115360] dark:text-[#38d9c2] tracking-wide select-none">
                 Qur'an Explorer
               </span>
               <span>— {lang === "en" ? "All rights reserved." : "সর্বস্বত্ব সংরক্ষিত।"}</span>
             </p>
-            <p className="flex items-center gap-1.5 whitespace-nowrap">
+            <p className="flex items-center gap-1.5 flex-wrap pt-0.5">
               <span>Designed by</span>
               <a
                 href="https://www.upwork.com/freelancers/~01e6f18d96f1c7294f"
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Alam M — Upwork Profile"
-                className="font-logo text-[15px] text-[#115360] dark:text-[#38d9c2] hover:underline hover:opacity-90 transition-opacity tracking-wide"
+                className="font-logo text-[15px] font-bold text-[#115360] dark:text-[#38d9c2] hover:underline hover:opacity-90 transition-opacity tracking-wide inline-flex items-center gap-1"
               >
                 Alam M
               </a>
