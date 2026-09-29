@@ -121,6 +121,7 @@ import { WordPressDashboardOverview } from "@/components/WordPressDashboardOverv
 import { WordPressSettingsAdmin } from "@/components/WordPressSettingsAdmin";
 import { VisitorAnalyticsAdmin } from "@/components/VisitorAnalyticsAdmin";
 import { SeoCenterAdmin } from "@/components/SeoCenterAdmin";
+import { SupabaseStatusAdmin } from "@/components/SupabaseStatusAdmin";
 import { saveSurahOffline } from "@/lib/offline";
 
 export const Route = createFileRoute("/admin")({
@@ -756,6 +757,7 @@ function AdminPage() {
       defaultTab: "dashboard",
       subItems: [
         { tab: "dashboard", label: "হোম (Home)" },
+        { tab: "supabase-status", label: "Supabase ডেটাবেজ ও কোটা" },
         { tab: "offline", label: "আপডেট (Updates)" },
       ],
     },
@@ -861,6 +863,7 @@ function AdminPage() {
       subItems: [
         { tab: "import", label: "পোস্ট ইমপোর্ট" },
         { tab: "offline", label: "অফলাইন সিঙ্ক ও ক্যাশ" },
+        { tab: "supabase-status", label: "Supabase ক্লাউড ও কোটা" },
       ],
     },
     {
@@ -882,6 +885,7 @@ function AdminPage() {
 
   const tabTitleMap: Record<string, string> = {
     dashboard: "এডমিন ড্যাশবোর্ড ওভারভিউ",
+    "supabase-status": "Supabase ক্লাউড ডেটাবেজ ও কোটা স্ট্যাটাস (Supabase Overview)",
     "visitor-analytics": "ভিজিটর ট্র্যাকিং ও অ্যানালিটিক্স (Visitor Analytics)",
     "seo-center": "এসইও ও সার্চ ইঞ্জিন ম্যানেজমেন্ট (SEO Center)",
     articles: "সকল পোস্ট ও প্রবন্ধ (Posts)",
@@ -1738,6 +1742,11 @@ function AdminPage() {
               {/* 17. SUBSCRIBERS */}
               <TabsContent value="subs" className="mt-0 focus-visible:outline-none">
                 <SubscribersAdmin />
+              </TabsContent>
+
+              {/* 18. SUPABASE CLOUD STATUS & EGRESS */}
+              <TabsContent value="supabase-status" className="mt-0 focus-visible:outline-none">
+                <SupabaseStatusAdmin />
               </TabsContent>
             </Tabs>
 
