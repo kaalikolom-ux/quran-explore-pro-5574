@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+  "id": "bdf78e04-7b03-4a9a-8996-72bc435badd8",
+  "slug": "i-am-corrupt-yet-want-angels-to-govern",
+  "title_bn": "আমি চোর, ভেজালকারী, প্রতারক, অথচ চাই দেশ চালাক মালাইকা",
+  "title_en": "I Am a Thief, an Adulterator, a Fraud, Yet I Expect Angels to Rule the Nation"
+},
+  {
   "id": "cc5a8d61-2f4e-40b0-bea9-7164c9b7e9f8",
   "slug": "deen-religion-or-comprehensive-framework-of-accountability",
   "title_bn": "দীন কি শুধু ধর্ম, নাকি দায়বদ্ধতার একটি পূর্ণাঙ্গ কাঠামো?",

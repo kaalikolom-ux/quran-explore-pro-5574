@@ -44,6 +44,17 @@ export interface StaticArticleMeta {
 
 export const STATIC_CATEGORIES: StaticCategory[] = [
   {
+  "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "name_bn": "রাজনৈতিক",
+  "name_en": "Political",
+  "slug": "political",
+  "description_bn": "কুরআনের দৃষ্টিতে রাষ্ট্রনীতি, সুশাসন, সামষ্টিক ন্যায়বিচার ও রাজনৈতিক নৈতিকতার পর্যালোচনা।",
+  "description_en": "Quranic perspectives on governance, justice, political ethics, and socio-economic responsibility.",
+  "sort_order": 5,
+  "is_restricted": false,
+  "show_in_menu": true
+},
+  {
     "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
     "name_bn": "গবেষণা",
     "name_en": "Research",
@@ -188,6 +199,57 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 };
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
+  {
+  "id": "bdf78e04-7b03-4a9a-8996-72bc435badd8",
+  "slug": "i-am-corrupt-yet-want-angels-to-govern",
+  "title_bn": "আমি চোর, ভেজালকারী, প্রতারক, অথচ চাই দেশ চালাক মালাইকা",
+  "title_en": "I Am a Thief, an Adulterator, a Fraud, Yet I Expect Angels to Rule the Nation",
+  "excerpt_bn": "আমি ওজনে কম দিই, খাবারে ভেজাল মেশাই, নকল ওষুধ বিক্রি করি, অন্যের হক নষ্ট করি—অথচ স্বপ্ন দেখি দুর্নীতিমুক্ত রাষ্ট্রের যেখানে শাসন করবে মালাইকা! সূরা বাকারা ২:৩০, আর-রূম ৩০:৪১, আন-নাহল ১৬:৪৯, আনফাল ৮:৫৩, আস-সাফ ৬১:২-৩ ও আত-তূর ৫২:২১-এর আলোকে মানুষের সামষ্টিক দ্বিচারিতা, জীনগত মিথ্যা প্রত্যাশা এবং আত্ম-জবাবদিহির এক কঠোর রাজনৈতিক ও কুরআনিক ব্যবচ্ছেদ। আলম এম.-এর বিশ্লেষণ।",
+  "excerpt_en": "I cheat weights, adulterate food, sell counterfeit medicine, and trample human rights—yet fantasize about an incorruptible utopia governed by angels! An unsparing Quranic, sociological, and political critique analyzing Surahs 2:30, 30:41, 16:49, 8:53, 61:2-3, and 52:21 — probing collective hypocrisy, behavioral inheritance, and systemic transformation by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-09-29T15:25:00.000Z",
+  "created_at": "2026-09-29T15:25:00.000Z",
+  "updated_at": "2026-09-29T15:25:00.000Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "রাজনৈতিক",
+    "রাজনীতি",
+    "মালাইকা",
+    "খলিফাহ",
+    "ফাসাদ",
+    "আত্ম-জবাবদিহি",
+    "সমাজ সংস্কার",
+    "আলম এম"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  }
+},
   {
   "id": "cc5a8d61-2f4e-40b0-bea9-7164c9b7e9f8",
   "slug": "deen-religion-or-comprehensive-framework-of-accountability",
