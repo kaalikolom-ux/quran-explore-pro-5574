@@ -189,6 +189,56 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+  "id": "cc5a8d61-2f4e-40b0-bea9-7164c9b7e9f8",
+  "slug": "deen-religion-or-comprehensive-framework-of-accountability",
+  "title_bn": "দীন কি শুধু ধর্ম, নাকি দায়বদ্ধতার একটি পূর্ণাঙ্গ কাঠামো?",
+  "title_en": "Is Deen Merely Religion, or a Comprehensive Framework of Accountability?",
+  "excerpt_bn": "কুরআনের ভাষায় 'দীন' শব্দটিকে কেবল প্রথাগত ধর্ম হিসেবে অনুবাদ করলে এর মৌলিক অর্থক্ষেত্র আড়ালে থেকে যায়। শব্দমূল د ي ن, س ل م, أ م ن, ص ل ح ও د ب ر-এর ভাষাতাত্ত্বিক বিশ্লেষণ, ১:৪, ৩:১৯, ৩৩:৭২, ৭:৫৬, ৬৭:২ ও ৪:৮২ আয়াতের আলোকে দায়বদ্ধতা, হিসাব, প্রতিদান, পরিবেশ ও মানব কল্যাণের এক সামগ্রিক গবেষণামূলক পাঠ। এম. লিয়াকত-এর বিশ্লেষণ।",
+  "excerpt_en": "Translating 'Deen' merely as ritual religion obscures its profound Quranic semantic field. An exhaustive linguistic and systemic inquiry analyzing root semantics (D-Y-N, S-L-M, A-M-N, S-L-H, D-B-R) across Surahs 1:4, 3:19, 33:72, 7:56, 67:2, and the 4:82 criterion — examining accountability, interpersonal justice, ecological stewardship, and ultimate recompense by Md Liakat.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-09-29T08:20:00.000Z",
+  "created_at": "2026-09-29T08:20:00.000Z",
+  "updated_at": "2026-09-29T08:20:00.000Z",
+  "author_id": "36db4dd6-c85d-472c-9685-66488486c8b8",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "দীন",
+    "ইসলাম",
+    "দায়বদ্ধতা",
+    "হিসাব",
+    "আমানত",
+    "সালিহাত",
+    "১:৪",
+    "এম. লিয়াকত"
+  ],
+  "author": {
+    "id": "36db4dd6-c85d-472c-9685-66488486c8b8",
+    "name_bn": "এম. লিয়াকত",
+    "name_en": "Md Liakat",
+    "bio_bn": "পার্থিব জীবনে কর্মব্যস্ত আর আত্মিক জীবনে 'মুফলিহুন' বা সফলতার সন্ধানী। পেশাগত দায়িত্ব পালনের পাশাপাশি রাতের নীরবতায় মহান স্রষ্টার সান্নিধ্য ও প্রার্থনায় প্রশান্তি খোঁজার এক সাধারণ পথিক।",
+    "bio_en": "Busy with worldly duties by day, and a seeker of ultimate success as a 'Muflihun' by night. A simple traveler who balances professional responsibilities with finding peace through prayer and closeness to the Almighty in the silence of the night.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790221446/liakat.jpg"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  }
+},
+  {
   "id": "df1ed0cc-aad5-4616-84a0-a7ff66408e2b",
   "slug": "where-is-allah-why-suffering-why-islam",
   "title_bn": "আল্লাহ কোথায়, পৃথিবীতে এত কষ্ট কেন, আর ইসলাম কেন?",

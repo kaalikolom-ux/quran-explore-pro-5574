@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+  "id": "cc5a8d61-2f4e-40b0-bea9-7164c9b7e9f8",
+  "slug": "deen-religion-or-comprehensive-framework-of-accountability",
+  "title_bn": "দীন কি শুধু ধর্ম, নাকি দায়বদ্ধতার একটি পূর্ণাঙ্গ কাঠামো?",
+  "title_en": "Is Deen Merely Religion, or a Comprehensive Framework of Accountability?"
+},
+  {
   "id": "df1ed0cc-aad5-4616-84a0-a7ff66408e2b",
   "slug": "where-is-allah-why-suffering-why-islam",
   "title_bn": "আল্লাহ কোথায়, পৃথিবীতে এত কষ্ট কেন, আর ইসলাম কেন?",
