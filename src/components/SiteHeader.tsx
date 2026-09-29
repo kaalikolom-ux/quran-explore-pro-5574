@@ -66,63 +66,68 @@ export function SiteHeader() {
 
   const currentTheme: ThemeMode = themeMode || (prefs.dark ? "dark" : "sepia");
 
-  const THEMES: { id: ThemeMode; bn: string; en: string; icon: typeof Moon }[] = [
-    { id: "dark", bn: "ব্ল্যাক অ্যান্ড গোল্ড", en: "Black & Gold Dark", icon: Moon },
-    { id: "sepia", bn: "মুসহাফ সেপিয়া", en: "Mushaf Sepia", icon: BookOpen },
-    { id: "slate", bn: "নরম স্লেট", en: "Soft Slate", icon: Sparkles },
-    { id: "light", bn: "ইয়েলো লাইট", en: "Yellow Light", icon: Sun },
+  const THEMES: { id: ThemeMode; num: number; bn: string; en: string; icon: typeof Moon }[] = [
+    { id: "sepia", num: 1, bn: "মুসহাফ সেপিয়া", en: "Mushaf Sepia", icon: BookOpen },
+    { id: "slate", num: 2, bn: "নরম স্লেট", en: "Soft Slate", icon: Sparkles },
+    { id: "dark", num: 3, bn: "ব্ল্যাক অ্যান্ড গোল্ড", en: "Black & Gold Dark", icon: Moon },
+    { id: "light", num: 4, bn: "ইয়েলো লাইট", en: "Yellow Light", icon: Sun },
   ];
 
   const cycleTheme = () => {
-    let next: ThemeMode = "dark";
-    if (currentTheme === "dark") next = "sepia";
-    else if (currentTheme === "sepia") next = "slate";
-    else if (currentTheme === "slate") next = "light";
-    else if (currentTheme === "light") next = "dark";
+    let next: ThemeMode = "sepia";
+    if (currentTheme === "sepia") next = "slate";
+    else if (currentTheme === "slate") next = "dark";
+    else if (currentTheme === "dark") next = "light";
+    else if (currentTheme === "light") next = "sepia";
 
     setThemeMode(next);
 
-    const themeNames: Record<ThemeMode, { bn: string; en: string }> = {
-      dark: { bn: "ব্ল্যাক অ্যান্ড গোল্ড", en: "Black & Gold Dark" },
-      sepia: { bn: "মুসহাফ সেপিয়া", en: "Mushaf Sepia" },
-      slate: { bn: "নরম স্লেট", en: "Soft Slate" },
-      light: { bn: "ইয়েলো লাইট", en: "Yellow Light" },
+    const themeNames: Record<ThemeMode, { num: number; bn: string; en: string }> = {
+      sepia: { num: 1, bn: "মুসহাফ সেপিয়া", en: "Mushaf Sepia" },
+      slate: { num: 2, bn: "নরম স্লেট", en: "Soft Slate" },
+      dark: { num: 3, bn: "ব্ল্যাক অ্যান্ড গোল্ড", en: "Black & Gold Dark" },
+      light: { num: 4, bn: "ইয়েলো লাইট", en: "Yellow Light" },
     };
 
+    const target = themeNames[next];
     toast.success(
       lang === "bn"
-        ? `থিম: ${themeNames[next].bn}`
-        : `Theme: ${themeNames[next].en}`,
+        ? `থিম ${target.num}: ${target.bn}`
+        : `Theme ${target.num}: ${target.en}`,
       { duration: 1500 }
     );
   };
 
   const getThemeDetails = () => {
     switch (currentTheme) {
-      case "dark":
-        return {
-          icon: <Moon className="size-4 text-[#eab308]" />,
-          name: lang === "bn" ? "ব্ল্যাক অ্যান্ড গোল্ড" : "Black & Gold Dark",
-          title: lang === "bn" ? "থিম: ব্ল্যাক অ্যান্ড গোল্ড (ক্লিক করলে মুসহাফ সেপিয়া হবে)" : "Theme: Black & Gold Dark (Click for Mushaf Sepia)",
-        };
       case "sepia":
         return {
+          num: 1,
           icon: <BookOpen className="size-4 text-[#1f6f43]" />,
           name: lang === "bn" ? "মুসহাফ সেপিয়া" : "Mushaf Sepia",
-          title: lang === "bn" ? "থিম: মুসহাফ সেপিয়া (ক্লিক করলে নরম স্লেট হবে)" : "Theme: Mushaf Sepia (Click for Soft Slate)",
+          title: lang === "bn" ? "থিম ১: মুসহাফ সেপিয়া (ক্লিক করলে ২: নরম স্লেট হবে)" : "Theme 1: Mushaf Sepia (Click for 2: Soft Slate)",
         };
       case "slate":
         return {
+          num: 2,
           icon: <Sparkles className="size-4 text-[#2563eb]" />,
           name: lang === "bn" ? "নরম স্লেট" : "Soft Slate",
-          title: lang === "bn" ? "থিম: নরম স্লেট (ক্লিক করলে ইয়েলো লাইট হবে)" : "Theme: Soft Slate (Click for Yellow Light)",
+          title: lang === "bn" ? "থিম ২: নরম স্লেট (ক্লিক করলে ৩: ব্ল্যাক অ্যান্ড গোল্ড হবে)" : "Theme 2: Soft Slate (Click for 3: Black & Gold Dark)",
+        };
+      case "dark":
+        return {
+          num: 3,
+          icon: <Moon className="size-4 text-[#eab308]" />,
+          name: lang === "bn" ? "ব্ল্যাক অ্যান্ড গোল্ড" : "Black & Gold Dark",
+          title: lang === "bn" ? "থিম ৩: ব্ল্যাক অ্যান্ড গোল্ড (ক্লিক করলে ৪: ইয়েলো লাইট হবে)" : "Theme 3: Black & Gold Dark (Click for 4: Yellow Light)",
         };
       case "light":
       default:
         return {
+          num: 4,
           icon: <Sun className="size-4 text-[#ca8a04]" />,
           name: lang === "bn" ? "ইয়েলো লাইট" : "Yellow Light",
-          title: lang === "bn" ? "থিম: ইয়েলো লাইট (ক্লিক করলে ব্ল্যাক অ্যান্ড গোল্ড হবে)" : "Theme: Yellow Light (Click for Black & Gold Dark)",
+          title: lang === "bn" ? "থিম ৪: ইয়েলো লাইট (ক্লিক করলে ১: মুসহাফ সেপিয়া হবে)" : "Theme 4: Yellow Light (Click for 1: Mushaf Sepia)",
         };
     }
   };
@@ -365,11 +370,14 @@ export function SiteHeader() {
               type="button"
               onClick={cycleTheme}
               title={getThemeDetails().title}
-              aria-label={lang === "bn" ? "থিম পরিবর্তন করুন" : "Toggle Theme"}
-              className="flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary transition-all cursor-pointer group shrink-0 shadow-2xs active:scale-95"
+              aria-label={lang === "bn" ? `থিম ${getThemeDetails().num} পরিবর্তন করুন` : `Toggle Theme ${getThemeDetails().num}`}
+              className="relative flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary transition-all cursor-pointer group shrink-0 shadow-2xs active:scale-95"
             >
               <span className="transition-transform duration-200 group-hover:scale-115">
                 {getThemeDetails().icon}
+              </span>
+              <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-primary text-primary-foreground text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
+                {getThemeDetails().num}
               </span>
             </button>
 
@@ -472,11 +480,14 @@ export function SiteHeader() {
             type="button"
             onClick={cycleTheme}
             title={getThemeDetails().title}
-            aria-label={lang === "bn" ? "থিম পরিবর্তন করুন" : "Toggle Theme"}
-            className="flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/70 transition-all cursor-pointer group active:scale-95"
+            aria-label={lang === "bn" ? `থিম ${getThemeDetails().num} পরিবর্তন করুন` : `Toggle Theme ${getThemeDetails().num}`}
+            className="relative flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/70 transition-all cursor-pointer group active:scale-95"
           >
             <span className="transition-transform duration-200 group-hover:scale-115 [&>svg]:size-5">
               {getThemeDetails().icon}
+            </span>
+            <span className="absolute top-0.5 right-0.5 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-primary text-primary-foreground text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
+              {getThemeDetails().num}
             </span>
           </button>
 

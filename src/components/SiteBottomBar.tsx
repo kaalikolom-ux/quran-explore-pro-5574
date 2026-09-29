@@ -103,7 +103,25 @@ export function SiteBottomBar() {
     { to: "/articles", label: lang === "bn" ? "আর্টিকেল" : "Articles", icon: FileText },
     { to: "/authors", label: lang === "bn" ? "লেখকবৃন্দ" : "Authors", icon: PenTool },
     { to: "/bookmarks", label: lang === "bn" ? "বুকমার্ক" : "Bookmarks", icon: Bookmark },
-    ...(user && isAdmin ? [{ to: "/admin", label: lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard", icon: LayoutGrid }] : []),
+    ...(user && isAdmin
+      ? [
+          {
+            to: "/admin",
+            search: { tab: "settings-reading" },
+            label:
+              lang === "bn"
+                ? "পঠন ও প্রদর্শন লেয়ার কন্ট্রোল"
+                : "Reading & Display Layers",
+            icon: Layers,
+          },
+          {
+            to: "/admin",
+            search: { tab: "dashboard" },
+            label: lang === "bn" ? "অ্যাডমিন ড্যাশবোর্ড" : "Admin Dashboard",
+            icon: LayoutGrid,
+          },
+        ]
+      : []),
     { to: "/download", label: lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App", icon: Download },
     { to: "/about", label: lang === "bn" ? "পরিচিতি" : "About", icon: Info },
     { to: "/readme", label: lang === "bn" ? "অন্বেষা" : "Readme", icon: Compass },
@@ -114,7 +132,7 @@ export function SiteBottomBar() {
     <>
       {/* ========================================================================= */}
       {/* মোবাইল ও সকল পেজের সার্বজনীন বটম নেভিগেশন বার (Bottom Bar) */}
-      {/* ৫টি কলাম: ১. লগইন/আউট (খুব বামে), ২. সেটিংস/এডমিন, ৩. হোম (মাঝে), ৪. লেখকবৃন্দ, ৫. হ্যামবার্গার মেনু */}
+      {/* ৫টি কলাম: ১. লগইন/আউট (খুব বামে), ২. পঠন ও প্রদর্শন লেয়ার কন্ট্রোল/সেটিংস, ৩. হোম (মাঝে), ৪. লেখকবৃন্দ, ৫. হ্যামবার্গার মেনু */}
       {/* কোনো টেক্সট ছাড়া শুধু আইকন এবং সকল ক্ষেত্রে অ্যাক্টিভ স্টেট ও টুলটিপ */}
       {/* ========================================================================= */}
       <nav
@@ -148,19 +166,28 @@ export function SiteBottomBar() {
             </Link>
           )}
 
-          {/* ২. সেটিংস / এডমিন ড্যাশবোর্ড (Settings / Admin Dashboard) */}
+          {/* ২. পঠন ও প্রদর্শন লেয়ার কন্ট্রোল (এডমিন) / সেটিংস (সাধারণ ইউজার) */}
           {user && isAdmin ? (
             <Link
               to="/admin"
-              title={lang === "bn" ? "এডমিন ড্যাশবোর্ড" : "Admin Dashboard"}
-              aria-label={lang === "bn" ? "এডমিন ড্যাশবোর্ড" : "Admin Dashboard"}
+              search={{ tab: "settings-reading" } as any}
+              title={
+                lang === "bn"
+                  ? "পঠন ও প্রদর্শন লেয়ার কন্ট্রোল (Reading & Display Layers)"
+                  : "Reading & Display Layers Control"
+              }
+              aria-label={
+                lang === "bn"
+                  ? "পঠন ও প্রদর্শন লেয়ার কন্ট্রোল (Reading & Display Layers)"
+                  : "Reading & Display Layers Control"
+              }
               className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
                 currentPath.startsWith("/admin")
                   ? "text-[#1c5576] dark:text-[#58b4e8] bg-primary/10 font-bold"
                   : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
               }`}
             >
-              <LayoutGrid className="size-5" />
+              <Layers className="size-5" />
             </Link>
           ) : (
             <Link
@@ -253,13 +280,17 @@ export function SiteBottomBar() {
 
             {/* মেন্যু লিঙ্কসমূহ */}
             <div className="flex-1 overflow-y-auto p-2.5 space-y-0.5">
-              {navItems.map((item) => {
+              {navItems.map((item: any) => {
                 const Icon = item.icon;
-                const isActive = currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
+                const searchTab = (routerState.location.search as any)?.tab;
+                const isActive = item.search?.tab
+                  ? currentPath === item.to && searchTab === item.search.tab
+                  : currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
                 return (
-                  <React.Fragment key={item.to}>
+                  <React.Fragment key={item.to + (item.search?.tab || "") + item.label}>
                     <Link
                       to={item.to}
+                      search={item.search}
                       onClick={() => setMobileOpen(false)}
                       className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
                         isActive
