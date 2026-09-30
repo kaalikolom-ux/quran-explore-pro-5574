@@ -323,6 +323,7 @@ export function exportToCsv(articles: ArticleExportItem[]): string {
     "Excerpt",
     "Word Count",
     "Cover Image URL",
+    "Content",
   ];
 
   const escapeCsv = (val: any): string => {
@@ -353,6 +354,7 @@ export function exportToCsv(articles: ArticleExportItem[]): string {
       escapeCsv(a.excerpt_bn || a.excerpt_en || ""),
       escapeCsv(wordCount),
       escapeCsv(a.cover_image_url || ""),
+      escapeCsv(a.content_bn || a.content_en || ""),
     ].join(",");
   });
 
