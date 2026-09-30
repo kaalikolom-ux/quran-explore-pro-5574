@@ -200,6 +200,62 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "9d0e1f23-8a9b-4c0d-a3e4-5f6a7b8c9d0e",
+    "slug": "is-paradise-sharab-alcohol-quranic-roots-context",
+    "title_bn": "জান্নাতের ‘সারাব’ কি মদ? কুরআনের শব্দ, মূলধাতু ও প্রসঙ্গের আলোকে একটি পাঠ",
+    "title_en": "Is Paradise's 'Sharab' Wine? A Linguistic Analysis in Light of Quranic Roots and Context",
+    "excerpt_bn": "জান্নাত-বর্ণনায় ৪৭:১৫-এর 'খামর' ও 'শারাব' কি পার্থিব মদ? 'মাসাল' (উপমা), আরবি মূলধাতু (খ-ম-র ও শ-র-ব) এবং তুলনামূলক আয়াতের আলোকে একটি মৌলিক ভাষাতাত্ত্বিক পাঠ। আলম এম.-এর বিশ্লেষণ।",
+    "excerpt_en": "Is Paradise's 'Sharab' wine? A linguistic analysis of Surah Muhammad 47:15, root words (sh-r-b, kh-m-r), and Quranic cross-references by Alam M.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-09-30T13:30:00.000Z",
+    "created_at": "2026-09-30T13:30:00.000Z",
+    "updated_at": "2026-09-30T13:30:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+    ],
+    "tags": [
+      "কুরআনিক",
+      "গবেষণা",
+      "জান্নাত",
+      "শারাব",
+      "খামর",
+      "শব্দার্থ",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    "categories": [
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic"
+      },
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research"
+      }
+    ]
+  },
+  {
   "id": "6a7f8e12-4c5b-4d9e-87a3-9b1c2d3e4f5a",
   "slug": "does-allah-swear-by-his-creation-la-uqsimu",
   "title_bn": "আল্লাহ কি তাঁর সৃষ্টির কসম করেন?",
