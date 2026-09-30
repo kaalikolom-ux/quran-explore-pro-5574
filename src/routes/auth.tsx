@@ -290,7 +290,19 @@ function AuthPage() {
                 display_name: data.user.user_metadata?.display_name || (data.user.email ? data.user.email.split("@")[0] : null),
                 last_sign_in_at: new Date().toISOString(),
               } as any, { onConflict: "id" })
-              .then(() => {});
+              .then(({ error: pErr }) => {
+                if (pErr) {
+                  // Fallback without last_sign_in_at if column not present yet
+                  supabase
+                    .from("profiles")
+                    .upsert({
+                      id: data.user.id,
+                      email: data.user.email,
+                      display_name: data.user.user_metadata?.display_name || (data.user.email ? data.user.email.split("@")[0] : null),
+                    } as any, { onConflict: "id" })
+                    .then(() => {});
+                }
+              });
           } catch {}
         }
         toast.success(lang === "bn" ? "লগইন সফল হয়েছে" : "Signed in successfully");
@@ -323,7 +335,19 @@ function AuthPage() {
                 display_name: data.user.user_metadata?.display_name || (data.user.email ? data.user.email.split("@")[0] : null),
                 last_sign_in_at: new Date().toISOString(),
               } as any, { onConflict: "id" })
-              .then(() => {});
+              .then(({ error: pErr }) => {
+                if (pErr) {
+                  // Fallback without last_sign_in_at if column not present yet
+                  supabase
+                    .from("profiles")
+                    .upsert({
+                      id: data.user.id,
+                      email: data.user.email,
+                      display_name: data.user.user_metadata?.display_name || (data.user.email ? data.user.email.split("@")[0] : null),
+                    } as any, { onConflict: "id" })
+                    .then(() => {});
+                }
+              });
           } catch {}
 
           toast.success(lang === "bn" ? "অ্যাকাউন্ট তৈরি ও লগইন সফল হয়েছে" : "Account created and signed in successfully");

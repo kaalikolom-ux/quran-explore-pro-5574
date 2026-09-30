@@ -19,12 +19,131 @@ import {
   AlertCircle,
   HelpCircle,
   Filter,
-  UserX
+  UserX,
+  ExternalLink,
+  Code2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { useSession } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+
+export const MIGRATION_SQL = `-- Supabase Auth & Users Activity Sync Migration
+-- Run this once in your Supabase SQL Editor:
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS last_sign_in_at timestamptz;
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS email_confirmed_at timestamptz;
+
+DROP POLICY IF EXISTS "own profile insert" ON public.profiles;
+CREATE POLICY "own profile insert" ON public.profiles FOR INSERT TO authenticated WITH CHECK (auth.uid() = id);
+
+DROP POLICY IF EXISTS "own profile update" ON public.profiles;
+CREATE POLICY "own profile update" ON public.profiles FOR UPDATE TO authenticated USING (auth.uid() = id) WITH CHECK (auth.uid() = id);
+
+DROP POLICY IF EXISTS "admins read all profiles" ON public.profiles;
+CREATE POLICY "admins read all profiles" ON public.profiles FOR SELECT TO authenticated 
+USING (public.has_role(auth.uid(), 'admin') OR auth.uid() = id OR (SELECT lower(email) FROM auth.users WHERE id = auth.uid()) = 'notabene.inc@gmail.com');
+
+DROP POLICY IF EXISTS "admins read all user_roles" ON public.user_roles;
+CREATE POLICY "admins read all user_roles" ON public.user_roles FOR SELECT TO authenticated
+USING (public.has_role(auth.uid(), 'admin') OR auth.uid() = user_id OR (SELECT lower(email) FROM auth.users WHERE id = auth.uid()) = 'notabene.inc@gmail.com');
+
+INSERT INTO public.user_roles (user_id, role)
+SELECT id, 'admin'::public.app_role FROM auth.users WHERE lower(email) = 'notabene.inc@gmail.com'
+ON CONFLICT (user_id, role) DO NOTHING;
+
+INSERT INTO public.profiles (id, email, display_name, created_at, last_sign_in_at, email_confirmed_at)
+SELECT 
+  u.id, 
+  u.email, 
+  COALESCE(u.raw_user_meta_data->>'display_name', split_part(u.email, '@', 1)),
+  u.created_at,
+  u.last_sign_in_at,
+  u.email_confirmed_at
+FROM auth.users u
+ON CONFLICT (id) DO UPDATE SET
+  email = EXCLUDED.email,
+  display_name = COALESCE(profiles.display_name, EXCLUDED.display_name),
+  last_sign_in_at = COALESCE(EXCLUDED.last_sign_in_at, profiles.last_sign_in_at),
+  email_confirmed_at = COALESCE(EXCLUDED.email_confirmed_at, profiles.email_confirmed_at);
+
+CREATE OR REPLACE FUNCTION public.handle_user_auth_sync()
+RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, auth AS $$
+BEGIN
+  UPDATE public.profiles
+  SET 
+    last_sign_in_at = COALESCE(NEW.last_sign_in_at, profiles.last_sign_in_at),
+    email_confirmed_at = COALESCE(NEW.email_confirmed_at, profiles.email_confirmed_at),
+    email = COALESCE(NEW.email, profiles.email)
+  WHERE id = NEW.id;
+
+  IF NOT FOUND THEN
+    INSERT INTO public.profiles (id, email, display_name, created_at, last_sign_in_at, email_confirmed_at)
+    VALUES (
+      NEW.id,
+      NEW.email,
+      COALESCE(NEW.raw_user_meta_data->>'display_name', split_part(NEW.email, '@', 1)),
+      NEW.created_at,
+      NEW.last_sign_in_at,
+      NEW.email_confirmed_at
+    )
+    ON CONFLICT (id) DO UPDATE SET
+      last_sign_in_at = EXCLUDED.last_sign_in_at,
+      email_confirmed_at = EXCLUDED.email_confirmed_at;
+  END IF;
+
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS on_auth_user_updated ON auth.users;
+CREATE TRIGGER on_auth_user_updated
+AFTER UPDATE ON auth.users
+FOR EACH ROW EXECUTE FUNCTION public.handle_user_auth_sync();
+
+CREATE OR REPLACE FUNCTION public.get_admin_users_list()
+RETURNS TABLE (
+  id uuid,
+  email text,
+  display_name text,
+  role text,
+  created_at timestamptz,
+  last_sign_in_at timestamptz,
+  email_confirmed_at timestamptz,
+  provider text
+)
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, auth
+AS $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM public.user_roles 
+    WHERE user_id = auth.uid() AND role = 'admin'
+  ) AND (
+    SELECT lower(email) FROM auth.users WHERE id = auth.uid()
+  ) != 'notabene.inc@gmail.com' THEN
+    RAISE EXCEPTION 'Access denied. Administrator privileges required.';
+  END IF;
+
+  RETURN QUERY
+  SELECT 
+    u.id,
+    u.email::text,
+    COALESCE(p.display_name, (u.raw_user_meta_data->>'display_name'), split_part(u.email::text, '@', 1)) AS display_name,
+    COALESCE(r.role::text, CASE WHEN lower(u.email::text) = 'notabene.inc@gmail.com' THEN 'admin' ELSE 'user' END) AS role,
+    u.created_at,
+    u.last_sign_in_at,
+    u.email_confirmed_at,
+    COALESCE(u.raw_app_meta_data->>'provider', 'email')::text AS provider
+  FROM auth.users u
+  LEFT JOIN public.profiles p ON p.id = u.id
+  LEFT JOIN public.user_roles r ON r.user_id = u.id AND r.role = 'admin'
+  ORDER BY COALESCE(u.last_sign_in_at, u.created_at) DESC;
+END;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.get_admin_users_list() TO authenticated;`;
 
 export interface RegisteredUser {
   id: string;
@@ -47,6 +166,8 @@ export function RegisteredUsersAdmin({
   onGoToRoles,
 }: RegisteredUsersAdminProps) {
   const queryClient = useQueryClient();
+  const { user: currentUser } = useSession();
+  const [copiedSql, setCopiedSql] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [roleFilter, setRoleFilter] = useState<string>("all");
   const [loginFilter, setLoginFilter] = useState<string>("all");
@@ -54,6 +175,13 @@ export function RegisteredUsersAdmin({
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [page, setPage] = useState(1);
   const pageSize = 15;
+
+  const handleCopySql = () => {
+    navigator.clipboard.writeText(MIGRATION_SQL);
+    setCopiedSql(true);
+    toast.success("সম্পূর্ণ SQL স্ক্রিপ্ট কপি হয়েছে! Supabase SQL Editor-এ পেস্ট করে Run করুন।");
+    setTimeout(() => setCopiedSql(false), 3000);
+  };
 
   // 1. Fetch Users List (Tries RPC first, then falls back to profiles + user_roles)
   const usersQuery = useQuery({
@@ -104,6 +232,32 @@ export function RegisteredUsersAdmin({
           provider: "email",
         };
       });
+
+      // Augment with currentUser if logged in (guarantees the active admin/user appears with login timestamp)
+      if (currentUser) {
+        const existingIdx = formatted.findIndex(
+          (u) => u.id === currentUser.id || (u.email && u.email.toLowerCase() === currentUser.email?.toLowerCase())
+        );
+        if (existingIdx >= 0) {
+          if (!formatted[existingIdx].last_sign_in_at && currentUser.last_sign_in_at) {
+            formatted[existingIdx].last_sign_in_at = currentUser.last_sign_in_at;
+          }
+          if (currentUser.email?.toLowerCase() === "notabene.inc@gmail.com") {
+            formatted[existingIdx].role = "admin";
+          }
+        } else {
+          formatted.unshift({
+            id: currentUser.id,
+            email: currentUser.email || "",
+            display_name: currentUser.user_metadata?.display_name || (currentUser.email ? currentUser.email.split("@")[0] : "Admin"),
+            role: currentUser.email?.toLowerCase() === "notabene.inc@gmail.com" ? "admin" : "user",
+            created_at: currentUser.created_at || new Date().toISOString(),
+            last_sign_in_at: currentUser.last_sign_in_at || new Date().toISOString(),
+            email_confirmed_at: (currentUser as any).email_confirmed_at || null,
+            provider: (currentUser as any).app_metadata?.provider || "email",
+          });
+        }
+      }
 
       return { users: formatted, source: "profiles" };
     },
@@ -379,6 +533,65 @@ export function RegisteredUsersAdmin({
           </div>
         </div>
       </div>
+
+      {/* SUPABASE AUTH SYNC NOTIFICATION BANNER */}
+      {!isRpcSource ? (
+        <div className="p-4 rounded-lg border border-amber-500/40 bg-amber-500/10 dark:bg-amber-950/20 text-amber-950 dark:text-amber-200 shadow-xs space-y-2.5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 font-semibold text-sm text-amber-800 dark:text-amber-300">
+                <AlertCircle className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                <span>Supabase লাইভ সাইন-ইন হিস্ট্রি সক্রিয় করুন</span>
+              </div>
+              <p className="text-xs text-amber-700 dark:text-amber-300/80 leading-relaxed max-w-3xl">
+                Supabase-এর ডেটাবেজ নিরাপত্তা আর্কিটেকচার অনুযায়ী সকল অ্যাকাউন্টের স্বয়ংক্রিয় লগইন হিস্ট্রি (`auth.users`) এক্সেস করতে মাত্র ১ বার নিচের SQL কোডটি Supabase SQL Editor-এ রান করতে হবে। কোডটি রান করার সাথে সাথে আপনার এইমাত্র লগইন করা ইমেইলসহ সকল অ্যাকাউন্টের লাইভ রেকর্ড এখানে স্বয়ংক্রিয়ভাবে চলে আসবে।
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0 flex-wrap">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={handleCopySql}
+                className="h-8 text-xs border-amber-500/50 bg-amber-500/15 hover:bg-amber-500/25 text-amber-900 dark:text-amber-100 cursor-pointer"
+              >
+                {copiedSql ? (
+                  <>
+                    <Check className="size-3.5 mr-1 text-emerald-600 dark:text-emerald-400" />
+                    <span>কপি হয়েছে!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="size-3.5 mr-1" />
+                    <span>১-ক্লিকে SQL কপি করুন</span>
+                  </>
+                )}
+              </Button>
+
+              <a
+                href="https://supabase.com/dashboard/project/djoshusyzfsndnmwpoxd/sql/new"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-[#2271b1] hover:bg-[#135e96] text-white text-xs font-medium transition-colors shadow-xs"
+              >
+                <ExternalLink className="size-3.5" />
+                <span>Supabase SQL Editor খুলুন</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="flex items-center justify-between gap-2 text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3.5 py-2 rounded-lg">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="size-4 shrink-0" />
+            <span className="font-medium">Supabase Auth লাইভ সিঙ্ক সক্রিয়</span>
+            <span className="hidden sm:inline text-muted-foreground">&bull; সরাসরি auth.users থেকে রিয়েল-টাইম তথ্য প্রদর্শিত হচ্ছে</span>
+          </div>
+          <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-mono">
+            RPC Active
+          </span>
+        </div>
+      )}
 
       {/* FILTER & SEARCH BAR */}
       <div className="p-4 rounded border border-[#c3c4c7] dark:border-[#3c434a] bg-white dark:bg-[#1e1e1e] shadow-xs space-y-3">
