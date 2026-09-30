@@ -113,6 +113,7 @@ import { TagsAdmin } from "@/components/TagsAdmin";
 import { MenuAdmin } from "@/components/MenuAdmin";
 import { PagesAdmin } from "@/components/PagesAdmin";
 import { SocialLinksAdmin } from "@/components/SocialLinksAdmin";
+import { NewsletterBroadcastModal } from "@/components/NewsletterBroadcastModal";
 import { TurnstileAdmin } from "@/components/TurnstileAdmin";
 import { MessagesAdmin } from "@/components/MessagesAdmin";
 import { QuranExportAdmin } from "@/components/QuranExportAdmin";
@@ -1893,6 +1894,9 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
     isPaused: boolean;
   } | null>(null);
 
+  const [notifySubscribers, setNotifySubscribers] = useState<boolean>(true);
+  const [newsletterModalArticle, setNewsletterModalArticle] = useState<any | null>(null);
+
   // Debounced auto-generation of short English slug
   useEffect(() => {
     if (!isAutoSlug) return;
@@ -2466,6 +2470,47 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
         const { error } = await supabase.from("articles").insert(payload);
         if (error) throw error;
       }
+
+      // স্বয়ংক্রিয়ভাবে নিউজলেটার গ্রাহকদের ইমেইল নোটিফিকেশন প্রেরণ (Auto broadcast to newsletter subscribers)
+      if (published && notifySubscribers && typeof navigator !== "undefined" && navigator.onLine) {
+        try {
+          const authorObj = authors.data?.find((a) => a.id === authorId);
+          fetch("/api/public/newsletter", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "broadcast",
+              article: {
+                title_bn: payload.title_bn,
+                title_en: payload.title_en,
+                slug: payload.slug,
+                excerpt_bn: payload.excerpt_bn,
+                excerpt_en: payload.excerpt_en,
+                cover_image_url: payload.cover_image_url,
+                authorName: authorObj?.name_bn || "আলম এম",
+                tags: payload.tags,
+              },
+            }),
+          })
+            .then(async (res) => {
+              const bData = await res.json().catch(() => ({}));
+              if (res.ok && bData?.ok) {
+                toast.success(
+                  `নিউজলেটার গ্রাহকদের ইমেইল নোটিফিকেশন পাঠানো হয়েছে (${bData.sentCount || 0} জন)!`,
+                  { duration: 6000 }
+                );
+              } else if (bData?.error === "missing_api_key") {
+                toast.info(
+                  "Resend API Key কনফিগার করা নেই। গ্রাহকদের ইমেইল পাঠাতে সেটিংস থেকে API Key যুক্ত করুন।",
+                  { duration: 7000 }
+                );
+              }
+            })
+            .catch((e) => console.warn("Background newsletter broadcast error:", e));
+        } catch (e) {
+          console.warn("Newsletter broadcast trigger error:", e);
+        }
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
@@ -3036,51 +3081,66 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
           </div>
         </div>
 
-        <div className="flex items-center gap-2 pt-2">
-          <Button 
-            type="submit" 
-            disabled={save.isPending} 
-            size="sm" 
-            className={`text-white transition-all cursor-pointer ${
-              published
-                ? "bg-[#2271b1] hover:bg-[#135e96]"
-                : "bg-amber-600 hover:bg-amber-700"
-            }`}
-          >
-            {published ? (
-              <>
-                <Plus className="size-3.5 mr-1" />
-                {editingId ? "আপডেট ও প্রকাশ করুন" : "প্রকাশ করুন (Publish)"}
-              </>
-            ) : (
-              <>
-                <Save className="size-3.5 mr-1" />
-                {editingId ? "খসড়া আপডেট করুন" : "খসড়া সংরক্ষণ করুন (Save Draft)"}
-              </>
-            )}
-          </Button>
-
-          {editingId && (
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="cursor-pointer"
-              onClick={() => {
-                setEditingId(null);
-                setForm({ ...EMPTY });
-                setPublished(true);
-                setAuthorId("");
-                setCategoryId("");
-                setTagsInput("");
-                setSelectedTags([]);
-                setNewTagInput("");
-                setTagSearchQuery("");
-                setCustomPublishedAt("");
-              }}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div className="flex items-center gap-2">
+            <Button 
+              type="submit" 
+              disabled={save.isPending} 
+              size="sm" 
+              className={`text-white transition-all cursor-pointer ${
+                published
+                  ? "bg-[#2271b1] hover:bg-[#135e96]"
+                  : "bg-amber-600 hover:bg-amber-700"
+              }`}
             >
-              বাতিল
+              {published ? (
+                <>
+                  <Plus className="size-3.5 mr-1" />
+                  {editingId ? "আপডেট ও প্রকাশ করুন" : "প্রকাশ করুন (Publish)"}
+                </>
+              ) : (
+                <>
+                  <Save className="size-3.5 mr-1" />
+                  {editingId ? "খসড়া আপডেট করুন" : "খসড়া সংরক্ষণ করুন (Save Draft)"}
+                </>
+              )}
             </Button>
+
+            {editingId && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="cursor-pointer"
+                onClick={() => {
+                  setEditingId(null);
+                  setForm({ ...EMPTY });
+                  setPublished(true);
+                  setAuthorId("");
+                  setCategoryId("");
+                  setTagsInput("");
+                  setSelectedTags([]);
+                  setNewTagInput("");
+                  setTagSearchQuery("");
+                  setCustomPublishedAt("");
+                }}
+              >
+                বাতিল
+              </Button>
+            )}
+          </div>
+
+          {published && (
+            <label className="flex items-center gap-2 text-xs font-medium cursor-pointer select-none bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 px-3 py-1.5 rounded-lg shadow-2xs">
+              <input
+                type="checkbox"
+                checked={notifySubscribers}
+                onChange={(e) => setNotifySubscribers(e.target.checked)}
+                className="size-3.5 rounded border-emerald-500 text-emerald-600 accent-emerald-600 cursor-pointer"
+              />
+              <Mail className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span>প্রকাশের সাথে সাথে নিউজলেটার গ্রাহকদের ইমেইল পাঠান</span>
+            </label>
           )}
         </div>
       </form>
@@ -3409,6 +3469,18 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
                         >
                           <Pencil className="size-3.5" />
                         </Button>
+                        {a.published && (
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-7 w-7 text-emerald-600 hover:bg-emerald-500/10 cursor-pointer"
+                            aria-label="গ্রাহকদের ইমেইল পাঠান"
+                            title="নিউজলেটার গ্রাহকদের ইমেইল নোটিফিকেশন পাঠান"
+                            onClick={() => setNewsletterModalArticle(a)}
+                          >
+                            <Mail className="size-3.5" />
+                          </Button>
+                        )}
                         <Button
                           variant="ghost"
                           size="icon"
@@ -3428,6 +3500,14 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
           )}
         </div>
       </div>
+
+      {newsletterModalArticle && (
+        <NewsletterBroadcastModal
+          article={newsletterModalArticle}
+          onClose={() => setNewsletterModalArticle(null)}
+          authorsList={authors.data || []}
+        />
+      )}
     </div>
   );
 }

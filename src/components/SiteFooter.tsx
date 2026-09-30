@@ -38,13 +38,32 @@ export function SiteFooter() {
     }
 
     setLoading(true);
-    try {
-      const { error } = await supabase
-        .from("newsletter_subscribers")
-        .insert({ email: parsed.data });
+    const cleanEmail = parsed.data.trim().toLowerCase();
 
-      if (error) {
-        if (error.code === "23505") {
+    try {
+      let handled = false;
+
+      // Tier 1: Try secure RPC function (SECURITY DEFINER, immune to client RLS issues)
+      try {
+        const { data: rpcData, error: rpcError } = await (supabase.rpc as any)("subscribe_newsletter", {
+          p_email: cleanEmail,
+        });
+        if (!rpcError && rpcData?.success) {
+          handled = true;
+        }
+      } catch {
+        // Fall through to next tier
+      }
+
+      // Tier 2: Try direct Supabase table insert
+      if (!handled) {
+        const { error: insertError } = await supabase
+          .from("newsletter_subscribers")
+          .insert({ email: cleanEmail });
+
+        if (!insertError) {
+          handled = true;
+        } else if (insertError.code === "23505" || insertError.message?.toLowerCase().includes("duplicate")) {
           toast.info(
             lang === "en"
               ? "You are already subscribed!"
@@ -52,21 +71,24 @@ export function SiteFooter() {
           );
           setSubscribed(true);
           return;
+        } else {
+          // Tier 3: If direct insert hits RLS error (42501), fallback to server route which uses supabaseAdmin
+          const res = await fetch("/api/public/newsletter", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "subscribe",
+              email: cleanEmail,
+              target_notification: "newslater+notabene.inc@gmail.com",
+            }),
+          });
+          const resJson = await res.json().catch(() => ({}));
+          if (res.ok && resJson?.ok) {
+            handled = true;
+          } else {
+            throw new Error(resJson?.error || insertError.message);
+          }
         }
-        throw error;
-      }
-
-      try {
-        await fetch("/api/public/newsletter", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: parsed.data,
-            target_notification: "newslater+notabene.inc@gmail.com",
-          }),
-        });
-      } catch (apiErr) {
-        // Handled silently
       }
 
       setSubscribed(true);

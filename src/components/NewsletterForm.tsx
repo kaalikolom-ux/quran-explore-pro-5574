@@ -19,12 +19,48 @@ export function NewsletterForm() {
   const mutation = useMutation({
     mutationFn: async () => {
       const parsed = schema.safeParse({ email });
-      if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Invalid email");
-      const { error } = await supabase
+      if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "সঠিক ইমেইল এড্রেস দিন");
+      const cleanEmail = parsed.data.email.toLowerCase().trim();
+
+      // Tier 1: Try secure RPC function (immune to RLS issues)
+      try {
+        const { data: rpcData, error: rpcError } = await (supabase.rpc as any)("subscribe_newsletter", {
+          p_email: cleanEmail,
+        });
+        if (!rpcError && rpcData?.success) {
+          return true;
+        }
+      } catch {
+        // Fall through
+      }
+
+      // Tier 2: Try direct table insert
+      const { error: insertError } = await supabase
         .from("newsletter_subscribers")
-        .insert({ email: parsed.data.email.toLowerCase() });
-      if (error && !error.message.includes("duplicate")) throw error;
-      return true;
+        .insert({ email: cleanEmail });
+
+      if (!insertError) return true;
+
+      if (insertError.code === "23505" || insertError.message?.toLowerCase().includes("duplicate")) {
+        return true;
+      }
+
+      // Tier 3: Fallback to server route (service-role)
+      const res = await fetch("/api/public/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "subscribe",
+          email: cleanEmail,
+        }),
+      });
+
+      const resJson = await res.json().catch(() => ({}));
+      if (res.ok && resJson?.ok) {
+        return true;
+      }
+
+      throw new Error(resJson?.error || insertError.message || "সাবস্ক্রিপশন ব্যর্থ হয়েছে");
     },
     onSuccess: () => {
       setEmail("");
