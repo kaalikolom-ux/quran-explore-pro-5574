@@ -6,6 +6,22 @@ import {
   type ArticleForNewsletter,
 } from "@/lib/newsletterMailer";
 
+/**
+ * Safely get a Supabase client without throwing if SUPABASE_SERVICE_ROLE_KEY is absent
+ */
+async function getSafeSupabaseClient() {
+  if (process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.SUPABASE_URL) {
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      return supabaseAdmin;
+    } catch (e) {
+      console.warn("[Newsletter] Admin client not available, using standard client:", e);
+    }
+  }
+  const { supabase } = await import("@/integrations/supabase/client");
+  return supabase;
+}
+
 const subscribeSchema = z.object({
   action: z.literal("subscribe").optional().default("subscribe"),
   email: z.string().trim().email().max(255),
@@ -14,6 +30,9 @@ const subscribeSchema = z.object({
 
 const broadcastSchema = z.object({
   action: z.literal("broadcast"),
+  api_key: z.string().optional(),
+  from_email: z.string().optional(),
+  subscribers: z.array(z.string()).optional(),
   article: z.object({
     id: z.string().optional(),
     title_bn: z.string().min(1),
@@ -29,6 +48,8 @@ const broadcastSchema = z.object({
 
 const testSchema = z.object({
   action: z.literal("test"),
+  api_key: z.string().optional(),
+  from_email: z.string().optional(),
   target_email: z.string().trim().email(),
   article: z.object({
     id: z.string().optional(),
@@ -67,10 +88,10 @@ export const Route = createFileRoute("/api/public/newsletter")({
         if (unsubscribeEmail) {
           try {
             const cleanEmail = decodeURIComponent(unsubscribeEmail).trim().toLowerCase();
-            const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-            
+            const client = await getSafeSupabaseClient();
+
             // Delete or mark unsubscribed
-            await supabaseAdmin
+            await client
               .from("newsletter_subscribers")
               .delete()
               .eq("email", cleanEmail);
@@ -121,15 +142,17 @@ export const Route = createFileRoute("/api/public/newsletter")({
 
           // Sub-case 1: Subscriber count
           if (action === "count") {
-            const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-            const { count, error } = await supabaseAdmin
+            const client = await getSafeSupabaseClient();
+            const { count, error } = await client
               .from("newsletter_subscribers")
               .select("*", { count: "exact", head: true });
-            if (error) throw error;
+            if (error) {
+              return Response.json({ ok: true, count: 0 }, { headers: CORS_HEADERS });
+            }
             return Response.json({ ok: true, count: count ?? 0 }, { headers: CORS_HEADERS });
           }
 
-          // Sub-case 2: Subscribe (Fallback with service-role to guarantee zero RLS errors)
+          // Sub-case 2: Subscribe (Fallback)
           if (action === "subscribe") {
             const parsed = subscribeSchema.safeParse(body);
             if (!parsed.success) {
@@ -137,14 +160,26 @@ export const Route = createFileRoute("/api/public/newsletter")({
             }
 
             const cleanEmail = parsed.data.email.trim().toLowerCase();
-            const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+            const client = await getSafeSupabaseClient();
 
-            const { error: insertError } = await supabaseAdmin
+            // Try RPC first
+            try {
+              const { data: rpcRes, error: rpcErr } = await (client.rpc as any)("subscribe_newsletter", {
+                p_email: cleanEmail,
+              });
+              if (!rpcErr && rpcRes?.success) {
+                return Response.json({ ok: true, subscribed: true, email: cleanEmail }, { headers: CORS_HEADERS });
+              }
+            } catch {
+              // Fallback to upsert
+            }
+
+            const { error: insertError } = await client
               .from("newsletter_subscribers")
               .upsert({ email: cleanEmail }, { onConflict: "email" });
 
-            if (insertError) {
-              console.error("[Newsletter API] Server subscribe error:", insertError);
+            if (insertError && insertError.code !== "23505") {
+              console.error("[Newsletter API] Subscribe error:", insertError);
               return Response.json({ ok: false, error: insertError.message }, { status: 500, headers: CORS_HEADERS });
             }
 
@@ -161,20 +196,28 @@ export const Route = createFileRoute("/api/public/newsletter")({
               );
             }
 
-            const article = parsed.data.article;
-            const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+            const { article, api_key, from_email, subscribers } = parsed.data;
+            let apiKey = (api_key || "").trim() || (process.env.RESEND_API_KEY || "").trim();
+            let fromEmail = (from_email || "").trim();
+            let adminNotifyEmail = "";
 
-            // 1. Fetch settings from site_settings
-            const { data: settingsData } = await supabaseAdmin
-              .from("site_settings")
-              .select("key, value")
-              .eq("key", "newsletter_settings")
-              .maybeSingle();
+            const client = await getSafeSupabaseClient();
 
-            const settingsVal = (settingsData?.value ?? {}) as Record<string, any>;
-            const apiKey =
-              (process.env.RESEND_API_KEY || "").trim() ||
-              (settingsVal.resend_api_key ? String(settingsVal.resend_api_key).trim() : "");
+            // If apiKey not provided in body, load from site_settings
+            if (!apiKey) {
+              const { data: settingsData } = await client
+                .from("site_settings")
+                .select("key, value")
+                .eq("key", "newsletter_settings")
+                .maybeSingle();
+
+              const settingsVal = (settingsData?.value ?? {}) as Record<string, any>;
+              apiKey = (settingsVal.resend_api_key ? String(settingsVal.resend_api_key).trim() : "") || (process.env.RESEND_API_KEY || "").trim();
+              if (!fromEmail) {
+                fromEmail = settingsVal.from_email || "Quran Explore <onboarding@resend.dev>";
+              }
+              adminNotifyEmail = String(settingsVal.to_email || "newslater+notabene.inc@gmail.com").trim().toLowerCase();
+            }
 
             if (!apiKey) {
               return Response.json(
@@ -187,26 +230,29 @@ export const Route = createFileRoute("/api/public/newsletter")({
               );
             }
 
-            const fromEmail = settingsVal.from_email || "Quran Explore <onboarding@resend.dev>";
-            const adminNotifyEmail = String(settingsVal.to_email || "newslater+notabene.inc@gmail.com").trim().toLowerCase();
-
-            // 2. Fetch all subscribers
-            const { data: subscribers, error: subErr } = await supabaseAdmin
-              .from("newsletter_subscribers")
-              .select("email");
-
-            if (subErr) {
-              throw subErr;
+            if (!fromEmail) {
+              fromEmail = "Quran Explore <onboarding@resend.dev>";
             }
 
+            // Gather recipient email list
             const emailSet = new Set<string>();
-            (subscribers || []).forEach((s) => {
-              if (s.email && s.email.includes("@")) {
-                emailSet.add(s.email.trim().toLowerCase());
-              }
-            });
 
-            // Always add the admin notification email
+            if (Array.isArray(subscribers) && subscribers.length > 0) {
+              subscribers.forEach((em) => {
+                if (em && em.includes("@")) emailSet.add(em.trim().toLowerCase());
+              });
+            } else {
+              const { data: dbSubscribers } = await client
+                .from("newsletter_subscribers")
+                .select("email");
+
+              (dbSubscribers || []).forEach((s: any) => {
+                if (s.email && s.email.includes("@")) {
+                  emailSet.add(s.email.trim().toLowerCase());
+                }
+              });
+            }
+
             if (adminNotifyEmail && adminNotifyEmail.includes("@")) {
               emailSet.add(adminNotifyEmail);
             }
@@ -220,7 +266,7 @@ export const Route = createFileRoute("/api/public/newsletter")({
               );
             }
 
-            // 3. Dispatch emails
+            // Dispatch emails
             const subject = `[কুরআন অন্বেষা] নতুন প্রবন্ধ: ${article.title_bn}`;
             let sentCount = 0;
             const chunkSize = 50;
@@ -271,19 +317,24 @@ export const Route = createFileRoute("/api/public/newsletter")({
               );
             }
 
-            const { article, target_email } = parsed.data;
-            const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+            const { article, target_email, api_key, from_email } = parsed.data;
+            let apiKey = (api_key || "").trim() || (process.env.RESEND_API_KEY || "").trim();
+            let fromEmail = (from_email || "").trim();
 
-            const { data: settingsData } = await supabaseAdmin
-              .from("site_settings")
-              .select("key, value")
-              .eq("key", "newsletter_settings")
-              .maybeSingle();
+            if (!apiKey) {
+              const client = await getSafeSupabaseClient();
+              const { data: settingsData } = await client
+                .from("site_settings")
+                .select("key, value")
+                .eq("key", "newsletter_settings")
+                .maybeSingle();
 
-            const settingsVal = (settingsData?.value ?? {}) as Record<string, any>;
-            const apiKey =
-              (process.env.RESEND_API_KEY || "").trim() ||
-              (settingsVal.resend_api_key ? String(settingsVal.resend_api_key).trim() : "");
+              const settingsVal = (settingsData?.value ?? {}) as Record<string, any>;
+              apiKey = (settingsVal.resend_api_key ? String(settingsVal.resend_api_key).trim() : "") || (process.env.RESEND_API_KEY || "").trim();
+              if (!fromEmail) {
+                fromEmail = settingsVal.from_email || "Quran Explore <onboarding@resend.dev>";
+              }
+            }
 
             if (!apiKey) {
               return Response.json(
@@ -296,7 +347,10 @@ export const Route = createFileRoute("/api/public/newsletter")({
               );
             }
 
-            const fromEmail = settingsVal.from_email || "Quran Explore <onboarding@resend.dev>";
+            if (!fromEmail) {
+              fromEmail = "Quran Explore <onboarding@resend.dev>";
+            }
+
             const subject = `[টেস্ট নোটিফিকেশন] ${article.title_bn}`;
             const html = renderArticleNewsletterHtml(article as ArticleForNewsletter, target_email);
 

@@ -156,6 +156,11 @@ export function TurnstileAdmin() {
       return;
     }
 
+    if (!form.resend_api_key.trim()) {
+      toast.error("অনুগ্রহ করে প্রথমে Resend API Key লিখুন এবং সংরক্ষণ করুন");
+      return;
+    }
+
     setIsSendingTest(true);
     toast.loading("টেস্ট নোটিফিকেশন ইমেইল পাঠানো হচ্ছে...", { id: "test-email-send" });
 
@@ -174,6 +179,8 @@ export function TurnstileAdmin() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "test",
+          api_key: form.resend_api_key.trim(),
+          from_email: form.newsletter_from.trim(),
           target_email: testEmailAddress.trim().toLowerCase(),
           article: sampleArticle,
         }),

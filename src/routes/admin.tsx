@@ -2475,11 +2475,20 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
       if (published && notifySubscribers && typeof navigator !== "undefined" && navigator.onLine) {
         try {
           const authorObj = authors.data?.find((a) => a.id === authorId);
+          const { data: nSettings } = await supabase
+            .from("site_settings")
+            .select("value")
+            .eq("key", "newsletter_settings")
+            .maybeSingle();
+          const nVal = (nSettings?.value ?? {}) as Record<string, any>;
+
           fetch("/api/public/newsletter", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               action: "broadcast",
+              api_key: nVal.resend_api_key || "",
+              from_email: nVal.from_email || "",
               article: {
                 title_bn: payload.title_bn,
                 title_en: payload.title_en,

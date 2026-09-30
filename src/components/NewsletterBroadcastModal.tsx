@@ -76,6 +76,24 @@ export function NewsletterBroadcastModal({
     enabled: !!article,
   });
 
+  // Fetch newsletter settings for API key and sender info
+  const settingsQuery = useQuery({
+    queryKey: ["admin-newsletter-site-settings"],
+    queryFn: async () => {
+      try {
+        const { data } = await supabase
+          .from("site_settings")
+          .select("key, value")
+          .eq("key", "newsletter_settings")
+          .maybeSingle();
+        return (data?.value ?? {}) as Record<string, any>;
+      } catch {
+        return {};
+      }
+    },
+    enabled: !!article,
+  });
+
   if (!article) return null;
 
   const authorObj = authorsList.find((a) => a.id === article.author_id);
@@ -111,6 +129,8 @@ export function NewsletterBroadcastModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "test",
+          api_key: settingsQuery.data?.resend_api_key || "",
+          from_email: settingsQuery.data?.from_email || "",
           target_email: testEmail.trim().toLowerCase(),
           article: articlePayload,
         }),
@@ -151,6 +171,8 @@ export function NewsletterBroadcastModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "broadcast",
+          api_key: settingsQuery.data?.resend_api_key || "",
+          from_email: settingsQuery.data?.from_email || "",
           article: articlePayload,
         }),
       });
