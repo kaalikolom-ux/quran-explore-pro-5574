@@ -199,6 +199,58 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 };
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
+  {
+  "id": "6a7f8e12-4c5b-4d9e-87a3-9b1c2d3e4f5a",
+  "slug": "does-allah-swear-by-his-creation-la-uqsimu",
+  "title_bn": "আল্লাহ কি তাঁর সৃষ্টির কসম করেন?",
+  "title_en": "Does Allah Swear by His Creation? An In-Depth Linguistic Analysis of 'La Uqsimu' in the Quran",
+  "excerpt_bn": "কুরআনের কিছু আয়াতের প্রচলিত অনুবাদে মনে হয় আল্লাহ তাঁর সৃষ্টির বিভিন্ন বস্তুর কসম করেছেন। কিন্তু আরবি 'لَا أُقْسِمُ' (লা উকসিমু) এবং 'فَلَا أُقْسِمُ'-এর 'لَا' (না)-কে অকার্যকর না ধরে তার স্বাভাবিক অস্বীকৃতির অর্থে পড়লে কী দাঁড়ায়? সূরা আল-হাক্কাহ, আল-ওয়াকিয়াহ, আল-কিয়ামাহ ও আল-মা'আরিজের আলোকে 'কসম' ও 'আকসামা' মূলশব্দের গভীর ভাষাতাত্ত্বিক ও গবেষণামূলক পর্যালোচনা। আলম এম.-এর বিশ্লেষণ।",
+  "excerpt_en": "Conventional translations suggest that Allah swears oaths by worldly creations such as stars, dawn, the Day of Resurrection, or the human soul. But what if the particle 'La' in 'La Uqsimu' is retained in its literal grammatical negative sense? An investigative linguistic analysis of the root Q-S-M and divine oaths across Surahs Al-Haqqah, Al-Waqi'ah, Al-Qiyamah, and Al-Ma'arij by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-09-30T07:45:00.000Z",
+  "created_at": "2026-09-30T07:45:00.000Z",
+  "updated_at": "2026-09-30T07:45:00.000Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "লা উকসিমু",
+    "কসম",
+    "শপথ",
+    "সূরা আল-হাক্কাহ",
+    "সূরা আল-ওয়াকিয়াহ",
+    "সূরা আল-কিয়ামাহ",
+    "সূরা আল-মা'আরিজ",
+    "শব্দতত্ত্ব",
+    "ভাষাতাত্ত্বিক বিশ্লেষণ",
+    "আলম এম"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  }
+},
     {
   "id": "0f6097fc-aab6-44ee-b037-76a64012494a",
   "slug": "unity-division-and-the-muslim-ummah-surah-ali-imran-103",

@@ -375,6 +375,9 @@ export const SLUG_ALIASES: Record<string, string> = {
   "four-letters-life-and-universe": "dna-four-letters-universe",
   "limitations-human-words-and-infinite": "declaring-greatness-allah-words",
   "aptronyms-and-systemic-divine-onomastic": "prophet-names-aptronyms-coding",
+  "does-allah-swear-by-his-creation": "does-allah-swear-by-his-creation-la-uqsimu",
+  "allah-ki-tar-srishtir-kosom-koren": "does-allah-swear-by-his-creation-la-uqsimu",
+  "la-uqsimu-quranic-analysis": "does-allah-swear-by-his-creation-la-uqsimu",
 };
 
 

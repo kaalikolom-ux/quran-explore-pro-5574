@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+  "id": "6a7f8e12-4c5b-4d9e-87a3-9b1c2d3e4f5a",
+  "slug": "does-allah-swear-by-his-creation-la-uqsimu",
+  "title_bn": "আল্লাহ কি তাঁর সৃষ্টির কসম করেন?",
+  "title_en": "Does Allah Swear by His Creation? An In-Depth Linguistic Analysis of 'La Uqsimu' in the Quran"
+},
+  {
   "id": "0f6097fc-aab6-44ee-b037-76a64012494a",
   "slug": "unity-division-and-the-muslim-ummah-surah-ali-imran-103",
   "title_bn": "ঐক্য, বিভক্তি ও মুসলিম উম্মাহ: সূরা আলে-ইমরানের ১০৩ নম্বর আয়াতের আলোকে একটি পর্যালোচনা",
