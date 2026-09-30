@@ -6891,6 +6891,47 @@ export const STATIC_ARTICLES: StaticArticle[] = [
 
 </div>
     `
+  },
+  {
+    "id": "7b8c9d01-5e6f-4a8b-91c2-3d4e5f6a7b8c",
+    "slug": "translation-is-not-merely-word-replacement-quranic-word-weight",
+    "title_bn": "অনুবাদ যখন শুধু শব্দ বদল নয়: কুরআনের একটি শব্দের ওজন",
+    "title_en": "Translation is Not Merely Word Replacement: The Weight of a Single Quranic Word",
+    "excerpt_bn": "অনুবাদকে আমরা অনেক সময় এক ভাষার শব্দকে অন্য ভাষার শব্দ দিয়ে প্রতিস্থাপন ভাবি, কিন্তু কুরআনের শব্দ নির্বাচন, ব্যাকরণিক অবস্থান ও শব্দমূল অত্যন্ত সুনির্দিষ্ট। 'আকছার' বনাম 'কাছীর', 'হাসবুনাল্লাহ' বনাম 'হাসীব' এবং 'ন-যা-ল' মূলের বৈচিত্র্যের ওপর আলম এম.-এর বিশেষ ভাষাতাত্ত্বিক ও গবেষণামূলক প্রবন্ধ।",
+    "excerpt_en": "Translation is often perceived as mere word substitution, yet Quranic lexical roots, grammatical syntactic roles, and context carry profound weight. An analytical research essay examining the roots N-Z-L, Akthar vs Kathir, and Hasbunallah vs Haseeb by Alam M.",
+    "published": true,
+    "published_at": "2026-09-30T17:25:00.000Z",
+    "created_at": "2026-09-30T17:25:00.000Z",
+    "updated_at": "2026-09-30T17:25:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "tags": ["কুরআনিক","গবেষণা","ভাষাতত্ত্ব","অনুবাদ","শব্দার্থ","তাদাব্বুর","আলম এম."],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "quranic",
+      "slug": "quranic",
+      "description_bn": "সরাসরি কুরআনের আয়াত, তাদাব্বুর, ভাষাতত্ত্ব ও কেন্দ্রীয় বার্তা কেন্দ্রিক বিশ্লেষণমূলক সংকলন।",
+      "description_en": "In-depth thematic and textual reflections drawn directly from the Quran.",
+      "sort_order": 2,
+      "is_restricted": false
+    },
+    "content_en": "Translation is often treated as the simple substitution of words from one language to another. However, in a text as syntactically dense and lexically deliberate as the Qur'an, translation is far more demanding. A comprehensive analytical investigation into root derivations (N-Z-L), Akthar vs Kathir, and Hasbunallah vs Haseeb by Alam M.",
+    "content_bn": `<div class="space-y-6 text-foreground font-serif leading-relaxed">
+
+<!-- Lead Intro Quote Box -->
+<div class="my-6">
+  <blockquote class="p-6 sm:p-7 rounded-2xl bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border-l-4 border-primary text-base sm:text-lg font-serif text-foreground font-medium leading-relaxed shadow-xs">
+    “অনুবাদকে আমরা অনেক সময় এক ভাষার শব্দকে অন্য ভাষার শব্দ দিয়ে প্রতিস্থাপন করার কাজ হিসেবে দেখি। কিন্তু কুরআনের মতো একটি গ্রন্থের ক্ষেত্রে বিষয়টি এত সরল নয়। একটি শব্দের নির্বাচন, তার ব্যাকরণগত অবস্থান, শব্দমূল, বাক্যে তার ভূমিকা এবং একই শব্দের অন্যত্র ব্যবহারের ধরন একসঙ্গে বিবেচনা না করলে অনুবাদ মূল বক্তব্য থেকে সরে যেতে পারে।”
+  </blockquote>
+</div>`
   }
 ];
-
