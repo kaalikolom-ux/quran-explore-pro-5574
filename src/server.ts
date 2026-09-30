@@ -71,8 +71,35 @@ export default {
         return Response.redirect(url.toString(), 301);
       }
 
-      // 0. Supabase Edge Reverse Proxy
-      // Bypasses ISP IPv4 routing issues by proxying Supabase requests through Cloudflare Edge
+      const dispatchWaitUntil = (promise: Promise<unknown>) => {
+        try {
+          if (typeof (ctx as any)?.waitUntil === "function") {
+            (ctx as any).waitUntil(promise);
+            return;
+          }
+          if (typeof (request as any)?.waitUntil === "function") {
+            (request as any).waitUntil(promise);
+            return;
+          }
+          const cfContext = (request as any)?.runtime?.cloudflare?.context;
+          if (typeof cfContext?.waitUntil === "function") {
+            cfContext.waitUntil(promise);
+            return;
+          }
+        } catch {
+          // ignore
+        }
+        promise.catch(() => {});
+      };
+
+      // Check Cloudflare Edge Worker Cache (caches.default)
+      const cfCache =
+        typeof caches !== "undefined" && (caches as any).default
+          ? (caches as any).default
+          : null;
+
+      // 0. Supabase Edge Reverse Proxy with Global Edge Caching
+      // Bypasses ISP IPv4 routing issues and caches public GET queries right at Cloudflare Edge
       if (url.pathname.startsWith("/api/supabase")) {
         const origin = request.headers.get("origin") || url.origin;
         const corsHeaders: Record<string, string> = {
@@ -99,6 +126,74 @@ export default {
         const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
         const targetUrl = `https://${upstreamHost}${targetPath}${url.search}`;
 
+        const authHeader = request.headers.get("authorization") || "";
+        const hasPersonalUserToken = Boolean(
+          request.headers.get("cookie")?.includes("sb-access-token") ||
+          (authHeader.startsWith("Bearer ") && !authHeader.includes("anon") && authHeader.length > 50 && !request.headers.get("apikey"))
+        );
+        const isGetMethod = request.method === "GET" || request.method === "HEAD";
+        const isPublicRead = isGetMethod && !hasPersonalUserToken && !targetPath.startsWith("/auth/v1/") && !url.searchParams.has("fresh");
+
+        // A. Check L1 In-Memory RAM Cache for instant sub-millisecond response
+        const sbMemKey = `sb:${targetPath}?${url.searchParams.toString()}`;
+        if (isPublicRead) {
+          const memCached = MEMORY_CACHE.get(sbMemKey);
+          if (memCached && memCached.expiresAt > Date.now()) {
+            const h = new Headers(memCached.headers);
+            h.set("CF-Cache-Status", "HIT");
+            h.set("X-Edge-Cache", "HIT");
+            h.set("X-Cache-Level", "L1-MEMORY");
+            for (const [k, v] of Object.entries(corsHeaders)) {
+              h.set(k, v);
+            }
+            return new Response(memCached.body, {
+              status: memCached.status,
+              statusText: memCached.statusText,
+              headers: h,
+            });
+          }
+        }
+
+        // B. Check L2 Cloudflare Edge Cache (caches.default)
+        const sbCacheUrlString = `https://${url.hostname || "wooniche.com"}/api/supabase${targetPath}${url.search ? url.search + "&" : "?"}__cf_v=${BUILD_VERSION}`;
+        const sbCacheKey = new Request(sbCacheUrlString, { method: "GET" });
+        if (isPublicRead && cfCache) {
+          try {
+            const edgeCached = await cfCache.match(sbCacheKey);
+            if (edgeCached) {
+              const bodyBuffer = await edgeCached.arrayBuffer();
+              const h = new Headers(edgeCached.headers);
+              h.set("CF-Cache-Status", "HIT");
+              h.set("X-Edge-Cache", "HIT");
+              h.set("X-Cache-Level", "L2-EDGE");
+              for (const [k, v] of Object.entries(corsHeaders)) {
+                h.set(k, v);
+              }
+
+              // Populate L1 cache
+              if (MEMORY_CACHE.size >= MEMORY_CACHE_MAX_ENTRIES) {
+                const oldest = MEMORY_CACHE.keys().next().value;
+                if (oldest) MEMORY_CACHE.delete(oldest);
+              }
+              MEMORY_CACHE.set(sbMemKey, {
+                body: new Uint8Array(bodyBuffer),
+                status: edgeCached.status,
+                statusText: edgeCached.statusText,
+                headers: Array.from(h.entries()),
+                expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
+              });
+
+              return new Response(bodyBuffer, {
+                status: edgeCached.status,
+                statusText: edgeCached.statusText,
+                headers: h,
+              });
+            }
+          } catch {
+            // ignore cache lookup error and fall through
+          }
+        }
+
         const forwardHeaders = new Headers(request.headers);
         forwardHeaders.delete("host");
         forwardHeaders.delete("connection");
@@ -109,7 +204,7 @@ export default {
         forwardHeaders.set("Host", upstreamHost);
 
         let body: BodyInit | null | undefined = undefined;
-        if (request.method !== "GET" && request.method !== "HEAD") {
+        if (!isGetMethod) {
           body = await request.arrayBuffer();
         }
 
@@ -141,33 +236,66 @@ export default {
           resHeaders.set(key, val);
         }
 
+        // On mutation (POST, PUT, PATCH, DELETE) purge memory cache so updates appear instantly
+        if (!isGetMethod && upstreamResponse.status < 400) {
+          MEMORY_CACHE.clear();
+        }
+
+        // C. Cache public Supabase read queries at Cloudflare Edge
+        if (isPublicRead && upstreamResponse.status === 200) {
+          resHeaders.set(
+            "Cache-Control",
+            "public, max-age=120, s-maxage=3600, stale-while-revalidate=86400"
+          );
+          resHeaders.set("Cloudflare-CDN-Cache-Control", "max-age=3600, stale-while-revalidate=86400");
+          resHeaders.set("CDN-Cache-Control", "max-age=3600, stale-while-revalidate=86400");
+          resHeaders.set("CF-Cache-Status", "MISS");
+          resHeaders.set("X-Edge-Cache", "MISS");
+          resHeaders.set("X-Cache-Level", "ORIGIN-SUPABASE");
+
+          const bodyBuffer = await upstreamResponse.arrayBuffer();
+          const uint8 = new Uint8Array(bodyBuffer);
+
+          // Populate L1 Memory Cache
+          if (MEMORY_CACHE.size >= MEMORY_CACHE_MAX_ENTRIES) {
+            const oldest = MEMORY_CACHE.keys().next().value;
+            if (oldest) MEMORY_CACHE.delete(oldest);
+          }
+          MEMORY_CACHE.set(sbMemKey, {
+            body: uint8,
+            status: upstreamResponse.status,
+            statusText: upstreamResponse.statusText,
+            headers: Array.from(resHeaders.entries()),
+            expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
+          });
+
+          // Populate L2 Edge Cache (caches.default)
+          if (cfCache) {
+            try {
+              const cacheResponse = new Response(bodyBuffer, {
+                status: upstreamResponse.status,
+                statusText: upstreamResponse.statusText,
+                headers: resHeaders,
+              });
+              dispatchWaitUntil(cfCache.put(sbCacheKey, cacheResponse));
+            } catch {
+              // ignore cache put error
+            }
+          }
+
+          return new Response(bodyBuffer, {
+            status: upstreamResponse.status,
+            statusText: upstreamResponse.statusText,
+            headers: resHeaders,
+          });
+        }
+
         return new Response(upstreamResponse.body, {
           status: upstreamResponse.status,
           statusText: upstreamResponse.statusText,
           headers: resHeaders,
         });
       }
-
-      const dispatchWaitUntil = (promise: Promise<unknown>) => {
-        try {
-          if (typeof (ctx as any)?.waitUntil === "function") {
-            (ctx as any).waitUntil(promise);
-            return;
-          }
-          if (typeof (request as any)?.waitUntil === "function") {
-            (request as any).waitUntil(promise);
-            return;
-          }
-          const cfContext = (request as any)?.runtime?.cloudflare?.context;
-          if (typeof cfContext?.waitUntil === "function") {
-            cfContext.waitUntil(promise);
-            return;
-          }
-        } catch {
-          // ignore
-        }
-        promise.catch(() => {});
-      };
 
       const isGet = request.method === "GET" || request.method === "HEAD";
       const isDynamic =
@@ -176,7 +304,7 @@ export default {
         url.pathname.startsWith("/admin") ||
         url.pathname.startsWith("/auth") ||
         url.pathname.startsWith("/api/admin") ||
-        url.pathname.startsWith("/api/public/settings") ||
+        (url.pathname.startsWith("/api/public/settings") && request.method !== "GET") ||
         url.pathname.startsWith("/api/public/contact") ||
         url.pathname.startsWith("/api/public/analytics") ||
         Boolean(request.headers.get("cookie")?.includes("sb-access-token"));
@@ -219,11 +347,6 @@ export default {
         }
       }
 
-      // Check Cloudflare Edge Worker Cache (caches.default)
-      const cfCache =
-        typeof caches !== "undefined" && (caches as any).default
-          ? (caches as any).default
-          : null;
 
       const cacheUrlString = `https://${url.hostname || "wooniche.com"}${cachePathKey}${queryString ? "&" : "?"}__cf_v=${BUILD_VERSION}`;
       const cacheKey = new Request(cacheUrlString, { method: "GET" });

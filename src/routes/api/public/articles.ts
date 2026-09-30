@@ -213,8 +213,9 @@ export const Route = createFileRoute("/api/public/articles")({
               headers: {
                 ...CORS_HEADERS,
                 "Content-Type": "application/json; charset=utf-8",
-                "Cache-Control": "private, no-cache, no-store, must-revalidate, max-age=0",
-                "Pragma": "no-cache",
+                "Cache-Control": "public, max-age=60, s-maxage=3600, stale-while-revalidate=86400",
+                "Cloudflare-CDN-Cache-Control": "max-age=3600, stale-while-revalidate=86400",
+                "CDN-Cache-Control": "max-age=3600, stale-while-revalidate=86400",
               },
             }
           );
