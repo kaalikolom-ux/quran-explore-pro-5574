@@ -499,7 +499,7 @@ INSERT INTO public.articles (
 </div>
 
 </div>',
-  'Translation is often treated as the simple substitution of words from one language to another. However, in a text as syntactically dense and lexically deliberate as the Qur''an, translation is far more demanding. A comprehensive analytical investigation into root derivations (N-Z-L), Akthar vs Kathir, and Hasbunallah vs Haseeb by Alam M.',
+  NULL,
   true,
   NOW(),
   NOW(),
