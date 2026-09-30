@@ -6325,5 +6325,67 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
         "slug": "research"
       }
     ]
+  },
+  {
+    "id": "a1b2c3d4-e5f6-4789-8012-3456789abcde",
+    "slug": "latent-desires-negativity-4-82-malaika-jinn-iblis-shaitan",
+    "title_bn": "অন্তরালবর্তী প্রবৃত্তি ও নেতিবাচকতার রূপক: ৪:৮২ আয়াতের কষ্টিপাথরে 'মালাইকা', 'জ্বিন', 'ইবলিস' ও 'শয়তান'-এর পুনর্মূল্যায়ন",
+    "title_en": "Latent Desires & Metaphors of Negativity: Re-evaluating 'Malaika', 'Jinn', 'Iblis', and 'Shaitan' Through the Prism of Verse 4:82",
+    "excerpt_bn": "সূরা আন-নিসা ৪:৮২-এর অভ্যন্তরীণ অখণ্ডতার কষ্টিপাথরে 'মালাইকা', 'জ্বিন', 'ইবলিস' ও 'শয়তান'-এর গভীর ভাষাতাত্ত্বিক ও মনস্তাত্ত্বিক পুনর্মূল্যায়ন। 'মিন নার' (অস্থির আগুন) বনাম 'মিন ত্বীন' (স্থির মাটি) এবং সূরা আল-বাকারা ২:৩৪-এর নিখুঁত সমন্বিত ব্যাখ্যা। আলম এম.-এর বিশেষ গবেষণামূলক নিবন্ধ।",
+    "excerpt_en": "A profound linguistic and psychological re-evaluation of 'Malaika', 'Jinn', 'Iblis', and 'Shaitan' under the consistency benchmark of Surah An-Nisa 4:82. Deconstructing 'Min Nar' (restless fire) vs 'Min Teen' (stable clay) and synthesizing Al-Baqarah 2:34 by Alam M.",
+    "published": true,
+    "published_at": "2026-10-01T01:20:00.000Z",
+    "created_at": "2026-10-01T01:20:00.000Z",
+    "updated_at": "2026-10-01T01:20:00.000Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+    ],
+    "tags": [
+      "কুরআনিক",
+      "গবেষণা",
+      "৪:৮২ ফিল্টার",
+      "মালাইকা",
+      "জ্বিন",
+      "ইবলিস",
+      "শয়তান",
+      "ভাষাতত্ত্ব",
+      "মনস্তত্ত্ব",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "quranic",
+      "slug": "quranic",
+      "description_bn": "সরাসরি কুরআনের আয়াত, তাদাব্বুর, ভাষাতত্ত্ব ও কেন্দ্রীয় বার্তা কেন্দ্রিক বিশ্লেষণমূলক সংকলন।",
+      "description_en": "In-depth thematic and textual reflections drawn directly from the Quran.",
+      "sort_order": 2,
+      "is_restricted": false
+    },
+    "categories": [
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic"
+      },
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research"
+      }
+    ]
   }
 ];
