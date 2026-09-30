@@ -6165,5 +6165,48 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
       "sort_order": 2,
       "is_restricted": false
     }
+  },
+  {
+  "id": "8c9d0e12-7f8a-4b9c-92d3-4e5f6a7b8c9d",
+  "slug": "rivers-of-paradise-khamr-and-sharab-quranic-metaphor-semantics",
+  "title_bn": "জান্নাতের নহর, খামর ও শরাব: কুরআনের ভাষায় রূপক ও শব্দার্থের অনুসন্ধান",
+  "title_en": "Rivers of Paradise, Khamr, and Sharab: Exploring Metaphor and Semantics in Quranic Language",
+  "excerpt_bn": "কুরআনের জান্নাতের বর্ণনা, সূরা মুহাম্মদ ৪৭:১৫-এর ৪টি নহর (পানি, দুধ, খামর, মধু), এবং ‘মাছাল’, ‘খামর’, ‘শরাব’ ও ‘মাগফিরাত’ শব্দের মূলধাতুভিত্তিক গভীর ভাষাতাত্ত্বিক বিশ্লেষণ। আলম এম.-এর বিশেষ গবেষণামূলক নিবন্ধ।",
+  "excerpt_en": "An analytical semantic study exploring the four rivers of Paradise in Surah Muhammad 47:15, distinguishing between Khamr and Sharab, and analyzing Mathal, N-H-R, and Maghfirah through Quran-by-Quran intertextuality by Alam M.",
+  "published": true,
+  "published_at": "2026-09-30T17:35:00.000Z",
+  "created_at": "2026-09-30T17:35:00.000Z",
+  "updated_at": "2026-09-30T17:35:00.000Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "জান্নাত",
+    "খামর",
+    "শরাব",
+    "মাগফিরাত",
+    "ভাষাতত্ত্ব",
+    "শব্দার্থ",
+    "আলম এম."
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "quranic",
+    "slug": "quranic",
+    "description_bn": "সরাসরি কুরআনের আয়াত, তাদাব্বুর, ভাষাতত্ত্ব ও কেন্দ্রীয় বার্তা কেন্দ্রিক বিশ্লেষণমূলক সংকলন।",
+    "description_en": "In-depth thematic and textual reflections drawn directly from the Quran.",
+    "sort_order": 2,
+    "is_restricted": false
   }
+}
 ];
