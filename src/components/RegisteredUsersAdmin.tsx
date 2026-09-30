@@ -30,28 +30,65 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 export const MIGRATION_SQL = `-- Supabase Auth & Users Activity Sync Migration
--- Run this once in your Supabase SQL Editor:
+-- Safe & Resilient (No ON CONFLICT dependencies)
+
+-- 1. Ensure columns exist on profiles
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS last_sign_in_at timestamptz;
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS email_confirmed_at timestamptz;
 
+-- 2. Allow authenticated users to insert/update their own profile
 DROP POLICY IF EXISTS "own profile insert" ON public.profiles;
-CREATE POLICY "own profile insert" ON public.profiles FOR INSERT TO authenticated WITH CHECK (auth.uid() = id);
+CREATE POLICY "own profile insert" ON public.profiles
+FOR INSERT TO authenticated
+WITH CHECK (auth.uid() = id);
 
 DROP POLICY IF EXISTS "own profile update" ON public.profiles;
-CREATE POLICY "own profile update" ON public.profiles FOR UPDATE TO authenticated USING (auth.uid() = id) WITH CHECK (auth.uid() = id);
+CREATE POLICY "own profile update" ON public.profiles
+FOR UPDATE TO authenticated
+USING (auth.uid() = id)
+WITH CHECK (auth.uid() = id);
 
+-- 3. Allow admins to read all profiles
 DROP POLICY IF EXISTS "admins read all profiles" ON public.profiles;
-CREATE POLICY "admins read all profiles" ON public.profiles FOR SELECT TO authenticated 
-USING (public.has_role(auth.uid(), 'admin') OR auth.uid() = id OR (SELECT lower(email) FROM auth.users WHERE id = auth.uid()) = 'notabene.inc@gmail.com');
+CREATE POLICY "admins read all profiles" ON public.profiles 
+FOR SELECT TO authenticated 
+USING (
+  public.has_role(auth.uid(), 'admin') 
+  OR auth.uid() = id
+  OR (SELECT lower(email) FROM auth.users WHERE id = auth.uid()) = 'notabene.inc@gmail.com'
+);
 
+-- 4. Allow admins to read all user_roles so roles can be displayed in the user list
 DROP POLICY IF EXISTS "admins read all user_roles" ON public.user_roles;
-CREATE POLICY "admins read all user_roles" ON public.user_roles FOR SELECT TO authenticated
-USING (public.has_role(auth.uid(), 'admin') OR auth.uid() = user_id OR (SELECT lower(email) FROM auth.users WHERE id = auth.uid()) = 'notabene.inc@gmail.com');
+CREATE POLICY "admins read all user_roles" ON public.user_roles
+FOR SELECT TO authenticated
+USING (
+  public.has_role(auth.uid(), 'admin') 
+  OR auth.uid() = user_id
+  OR (SELECT lower(email) FROM auth.users WHERE id = auth.uid()) = 'notabene.inc@gmail.com'
+);
 
+-- 5. Automatically assign admin role to owner in user_roles (Safe: No ON CONFLICT clause)
 INSERT INTO public.user_roles (user_id, role)
-SELECT id, 'admin'::public.app_role FROM auth.users WHERE lower(email) = 'notabene.inc@gmail.com'
-ON CONFLICT (user_id, role) DO NOTHING;
+SELECT id, 'admin'::public.app_role 
+FROM auth.users 
+WHERE lower(email) = 'notabene.inc@gmail.com'
+  AND NOT EXISTS (
+    SELECT 1 FROM public.user_roles ur 
+    WHERE ur.user_id = auth.users.id AND ur.role::text = 'admin'
+  );
 
+-- 6. Update existing profiles with real-time auth data
+UPDATE public.profiles p
+SET 
+  email = COALESCE(u.email, p.email),
+  display_name = COALESCE(p.display_name, (u.raw_user_meta_data->>'display_name'), split_part(u.email, '@', 1)),
+  last_sign_in_at = COALESCE(u.last_sign_in_at, p.last_sign_in_at),
+  email_confirmed_at = COALESCE(u.email_confirmed_at, p.email_confirmed_at)
+FROM auth.users u
+WHERE p.id = u.id;
+
+-- 7. Insert all missing accounts from auth.users into profiles (Safe: No ON CONFLICT clause)
 INSERT INTO public.profiles (id, email, display_name, created_at, last_sign_in_at, email_confirmed_at)
 SELECT 
   u.id, 
@@ -61,12 +98,11 @@ SELECT
   u.last_sign_in_at,
   u.email_confirmed_at
 FROM auth.users u
-ON CONFLICT (id) DO UPDATE SET
-  email = EXCLUDED.email,
-  display_name = COALESCE(profiles.display_name, EXCLUDED.display_name),
-  last_sign_in_at = COALESCE(EXCLUDED.last_sign_in_at, profiles.last_sign_in_at),
-  email_confirmed_at = COALESCE(EXCLUDED.email_confirmed_at, profiles.email_confirmed_at);
+WHERE NOT EXISTS (
+  SELECT 1 FROM public.profiles p WHERE p.id = u.id
+);
 
+-- 8. Trigger to sync auth.users last_sign_in_at into public.profiles on every sign-in
 CREATE OR REPLACE FUNCTION public.handle_user_auth_sync()
 RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, auth AS $$
 BEGIN
@@ -86,10 +122,7 @@ BEGIN
       NEW.created_at,
       NEW.last_sign_in_at,
       NEW.email_confirmed_at
-    )
-    ON CONFLICT (id) DO UPDATE SET
-      last_sign_in_at = EXCLUDED.last_sign_in_at,
-      email_confirmed_at = EXCLUDED.email_confirmed_at;
+    );
   END IF;
 
   RETURN NEW;
@@ -101,6 +134,7 @@ CREATE TRIGGER on_auth_user_updated
 AFTER UPDATE ON auth.users
 FOR EACH ROW EXECUTE FUNCTION public.handle_user_auth_sync();
 
+-- 9. Secure RPC function for administrators to fetch the full accounts and login activity list directly from auth.users
 CREATE OR REPLACE FUNCTION public.get_admin_users_list()
 RETURNS TABLE (
   id uuid,
@@ -117,9 +151,10 @@ SECURITY DEFINER
 SET search_path = public, auth
 AS $$
 BEGIN
+  -- Strict security check: Ensure caller is an admin or project owner
   IF NOT EXISTS (
     SELECT 1 FROM public.user_roles 
-    WHERE user_id = auth.uid() AND role = 'admin'
+    WHERE user_id = auth.uid() AND role::text = 'admin'
   ) AND (
     SELECT lower(email) FROM auth.users WHERE id = auth.uid()
   ) != 'notabene.inc@gmail.com' THEN
@@ -138,7 +173,7 @@ BEGIN
     COALESCE(u.raw_app_meta_data->>'provider', 'email')::text AS provider
   FROM auth.users u
   LEFT JOIN public.profiles p ON p.id = u.id
-  LEFT JOIN public.user_roles r ON r.user_id = u.id AND r.role = 'admin'
+  LEFT JOIN public.user_roles r ON r.user_id = u.id AND r.role::text = 'admin'
   ORDER BY COALESCE(u.last_sign_in_at, u.created_at) DESC;
 END;
 $$;
