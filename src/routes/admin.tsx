@@ -124,6 +124,15 @@ import { VisitorAnalyticsAdmin } from "@/components/VisitorAnalyticsAdmin";
 import { SeoCenterAdmin } from "@/components/SeoCenterAdmin";
 import { SupabaseStatusAdmin } from "@/components/SupabaseStatusAdmin";
 import { RegisteredUsersAdmin } from "@/components/RegisteredUsersAdmin";
+import { PostsExportImportAdmin } from "@/components/PostsExportImportAdmin";
+import {
+  exportToWordPressXml,
+  exportToJson,
+  exportToCsv,
+  exportToMarkdownZip,
+  downloadFile,
+  downloadBlob,
+} from "@/lib/postExportImportEngine";
 import { saveSurahOffline } from "@/lib/offline";
 
 export const Route = createFileRoute("/admin")({
@@ -864,7 +873,8 @@ function AdminPage() {
       icon: Wrench,
       defaultTab: "import",
       subItems: [
-        { tab: "import", label: "পোস্ট ইমপোর্ট" },
+        { tab: "import", label: "পোস্ট ইমপোর্ট ও এক্সপোর্ট" },
+        { tab: "export", label: "পোস্ট এক্সপোর্ট" },
         { tab: "offline", label: "অফলাইন সিঙ্ক ও ক্যাশ" },
         { tab: "supabase-status", label: "Supabase ক্লাউড ও কোটা" },
       ],
@@ -892,7 +902,8 @@ function AdminPage() {
     "visitor-analytics": "ভিজিটর ট্র্যাকিং ও অ্যানালিটিক্স (Visitor Analytics)",
     "seo-center": "এসইও ও সার্চ ইঞ্জিন ম্যানেজমেন্ট (SEO Center)",
     articles: "সকল পোস্ট ও প্রবন্ধ (Posts)",
-    import: "টুলস: পোস্ট ইমপোর্ট (Import Content)",
+    import: "টুলস: পোস্ট ইমপোর্ট ও এক্সপোর্ট (Posts Import & Export)",
+    export: "টুলস: পোস্ট এক্সপোর্ট (Export Posts)",
     translations: "কুরআন আয়াত ও অনুবাদ পরিচালনা",
     "surah-audio": "সুরার অডিও কন্ট্রোল প্যানেল",
     "quran-export": "কুরআন PDF ও E-Book এক্সপোর্টার",
@@ -1633,13 +1644,26 @@ function AdminPage() {
               {/* 2. ALL ARTICLES */}
               <TabsContent value="articles" className="mt-0 focus-visible:outline-none">
                 <div id="article-editor-top">
-                  <ArticlesAdmin onOpenImport={(type) => setImportModalType(type)} />
+                  <ArticlesAdmin
+                    onOpenImport={(type) => setImportModalType(type)}
+                    onGoToExport={() => setActiveTab("export")}
+                  />
                 </div>
               </TabsContent>
 
-              {/* 3. IMPORT POSTS */}
+              {/* 3. IMPORT & EXPORT POSTS */}
               <TabsContent value="import" className="mt-0 focus-visible:outline-none">
-                <ImportTab onSelectType={(type) => setImportModalType(type)} />
+                <PostsExportImportAdmin
+                  initialSubTab="import"
+                  onNavigateToArticles={() => setActiveTab("articles")}
+                />
+              </TabsContent>
+
+              <TabsContent value="export" className="mt-0 focus-visible:outline-none">
+                <PostsExportImportAdmin
+                  initialSubTab="export"
+                  onNavigateToArticles={() => setActiveTab("articles")}
+                />
               </TabsContent>
 
               {/* 4. TRANSLATIONS */}
@@ -1778,61 +1802,7 @@ function AdminPage() {
   );
 }
 
-/* ========================================================================== */
-/* IMPORT TAB                                                                 */
-/* ========================================================================== */
-function ImportTab({ onSelectType }: { onSelectType: (type: "wordpress" | "blogger") => void }) {
-  return (
-    <div className="space-y-6">
-      <div className="rounded border border-border bg-card p-6 shadow-sm space-y-4">
-        <div>
-          <h2 className="text-base font-semibold text-foreground">অন্যান্য প্ল্যাটফর্ম থেকে কনটেন্ট ইমপোর্ট করুন</h2>
-          <p className="text-xs text-muted-foreground mt-1">
-            আপনার ওয়ার্ডপ্রেস বা ব্লগারে প্রকাশিত পোস্টের এক্সপোর্টকৃত XML ফাইল থেকে সরাসরি সব আর্টিকেল একসাথে ইমপোর্ট করুন।
-          </p>
-        </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 pt-2">
-          <div className="rounded-xl border border-border/80 bg-muted/20 p-5 flex flex-col justify-between space-y-4 hover:border-[#2271b1]/50 transition-all">
-            <div className="space-y-2">
-              <span className="inline-block rounded-md bg-[#2271b1]/10 px-2.5 py-1 text-xs font-bold text-[#2271b1]">
-                WordPress (WXR XML)
-              </span>
-              <h3 className="text-sm font-bold text-foreground">ওয়ার্ডপ্রেস থেকে ইমপোর্ট</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Tools &gt; Export থেকে ডাউনলোড করা <code>.xml</code> ফাইল আপলোড করে এক ক্লিকে সব পোস্ট ইমপোর্ট করুন।
-              </p>
-            </div>
-            <Button
-              onClick={() => onSelectType("wordpress")}
-              className="w-full bg-[#2271b1] hover:bg-[#135e96] text-white text-xs cursor-pointer"
-            >
-              <Upload className="size-3.5 mr-1.5" /> WordPress XML আপলোড করুন
-            </Button>
-          </div>
-
-          <div className="rounded-xl border border-border/80 bg-muted/20 p-5 flex flex-col justify-between space-y-4 hover:border-amber-500/50 transition-all">
-            <div className="space-y-2">
-              <span className="inline-block rounded-md bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-600 dark:text-amber-400">
-                Blogger (Atom XML)
-              </span>
-              <h3 className="text-sm font-bold text-foreground">ব্লগার থেকে ইমপোর্ট</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Settings &gt; Back up content থেকে ডাউনলোড করা <code>.xml</code> ব্যাকআপ ফাইল দিয়ে পোস্টগুলো ইমপোর্ট করুন।
-              </p>
-            </div>
-            <Button
-              onClick={() => onSelectType("blogger")}
-              className="w-full bg-amber-600 hover:bg-amber-700 text-white text-xs cursor-pointer"
-            >
-              <Upload className="size-3.5 mr-1.5" /> Blogger XML আপলোড করুন
-            </Button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 /* ========================================================================== */
 /* ARTICLES ADMIN WITH TRASH, RESTORE, TAGS & BULK SELECTION                  */
@@ -1870,7 +1840,13 @@ const EMPTY = {
   disclaimer_en: ENGLISH_DISCLAIMER,
 };
 
-function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "blogger") => void }) {
+function ArticlesAdmin({
+  onOpenImport,
+  onGoToExport,
+}: {
+  onOpenImport: (type: "wordpress" | "blogger") => void;
+  onGoToExport?: () => void;
+}) {
   const { user } = useSession();
   const queryClient = useQueryClient();
   const [form, setForm] = useState({ ...EMPTY });
@@ -2181,6 +2157,54 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
       } else if (bulkAction === "auto-translate-en") {
         const targetArticles = (list.data || []).filter((a) => selectedIds.includes(a.id));
         await handleBatchAutoTranslate(targetArticles);
+        return;
+      } else if (
+        bulkAction === "export-json" ||
+        bulkAction === "export-xml" ||
+        bulkAction === "export-csv" ||
+        bulkAction === "export-zip"
+      ) {
+        const targetArticles = (list.data || []).filter((a) => selectedIds.includes(a.id));
+        if (targetArticles.length === 0) throw new Error("কোনো পোস্ট নির্বাচন করা হয়নি");
+
+        const articlesWithFullContent = await Promise.all(
+          targetArticles.map(async (art) => {
+            if (art.content_bn) return art;
+            try {
+              const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
+              const full = STATIC_ARTICLES.find((sa) => sa.id === art.id || sa.slug === art.slug);
+              if (full) {
+                return {
+                  ...art,
+                  content_bn: full.content_bn,
+                  content_en: full.content_en,
+                };
+              }
+            } catch (e) {
+              console.warn("Could not load full static content for export:", art.slug);
+            }
+            return art;
+          })
+        );
+
+        const dateStr = new Date().toISOString().slice(0, 10);
+        if (bulkAction === "export-json") {
+          const json = exportToJson(articlesWithFullContent as any);
+          downloadFile(json, `selected-articles-${dateStr}.json`, "application/json;charset=utf-8");
+          toast.success(`${articlesWithFullContent.length}টি পোস্টের JSON ফাইল ডাউনলোড হয়েছে`);
+        } else if (bulkAction === "export-xml") {
+          const xml = exportToWordPressXml(articlesWithFullContent as any);
+          downloadFile(xml, `selected-articles-${dateStr}.xml`, "application/xml;charset=utf-8");
+          toast.success(`${articlesWithFullContent.length}টি পোস্টের WordPress XML ডাউনলোড হয়েছে`);
+        } else if (bulkAction === "export-csv") {
+          const csv = exportToCsv(articlesWithFullContent as any);
+          downloadFile(csv, `selected-articles-${dateStr}.csv`, "text/csv;charset=utf-8");
+          toast.success(`${articlesWithFullContent.length}টি পোস্টের CSV স্প্রেডশিট ডাউনলোড হয়েছে`);
+        } else if (bulkAction === "export-zip") {
+          const zipBlob = await exportToMarkdownZip(articlesWithFullContent as any);
+          downloadBlob(zipBlob, `selected-articles-markdown-${dateStr}.zip`);
+          toast.success(`${articlesWithFullContent.length}টি পোস্টের Markdown ZIP প্যাকেজ ডাউনলোড হয়েছে`);
+        }
         return;
       }
     },
@@ -2621,7 +2645,7 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5">
               <span className="text-xs font-medium text-muted-foreground flex items-center gap-1">
-                <Download className="size-3.5 text-[#2271b1]" /> কুইক ইমপোর্ট:
+                <Upload className="size-3.5 text-[#2271b1]" /> কুইক ইমপোর্ট:
               </span>
               <select
                 value=""
@@ -2637,6 +2661,20 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
                 <option value="blogger">ব্লগার / Blogger (.xml)</option>
               </select>
             </div>
+
+            {onGoToExport && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={onGoToExport}
+                className="h-8 gap-1.5 px-2.5 text-xs font-medium text-foreground hover:bg-muted cursor-pointer shadow-2xs"
+                title="পোস্ট এক্সপোর্ট প্যানেলে যান"
+              >
+                <Download className="size-3.5 text-primary" />
+                <span>এক্সপোর্ট হাব (Export)</span>
+              </Button>
+            )}
 
             <div className="h-4 w-px bg-border mx-1" />
 
@@ -3278,6 +3316,12 @@ function ArticlesAdmin({ onOpenImport }: { onOpenImport: (type: "wordpress" | "b
                 <option value="draft">🟡 একসাথে খসড়া (Draft) করুন</option>
                 <option value="change-author">👤 একসাথে লেখক পরিবর্তন করুন</option>
                 <option value="change-category">📁 একসাথে ক্যাটাগরি পরিবর্তন করুন</option>
+                <optgroup label="পোস্ট এক্সপোর্ট (Export)">
+                  <option value="export-json">📥 নির্বাচিতগুলো JSON হিসেবে এক্সপোর্ট</option>
+                  <option value="export-xml">📥 নির্বাচিতগুলো WordPress XML হিসেবে এক্সপোর্ট</option>
+                  <option value="export-csv">📥 নির্বাচিতগুলো CSV স্প্রেডশিট হিসেবে এক্সপোর্ট</option>
+                  <option value="export-zip">📥 নির্বাচিতগুলো Markdown ZIP হিসেবে এক্সপোর্ট</option>
+                </optgroup>
                 <option value="trash">🗑️ ট্র্যাশে পাঠান (Move to Trash)</option>
               </select>
             )}
