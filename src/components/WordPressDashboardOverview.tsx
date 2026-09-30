@@ -116,6 +116,22 @@ export function WordPressDashboardOverview({
     },
   });
 
+  // 4. Registered Users Count
+  const registeredUsersQuery = useQuery({
+    queryKey: ["wp-admin-registered-users-count"],
+    queryFn: async () => {
+      try {
+        const { count, error } = await supabase
+          .from("profiles")
+          .select("*", { count: "exact", head: true });
+        if (error) return 0;
+        return count || 0;
+      } catch {
+        return 0;
+      }
+    },
+  });
+
   // Handle Quick Draft Submission
   const handleSaveDraft = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -247,6 +263,16 @@ export function WordPressDashboardOverview({
                   >
                     <Users className="size-3.5 text-muted-foreground" />
                     <span>লেখক ও গবেষকবৃন্দ পরিচালনা করুন</span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("registered-users")}
+                    className="flex items-center gap-2 text-[#2271b1] hover:underline font-medium"
+                  >
+                    <UserCheck className="size-3.5 text-muted-foreground" />
+                    <span>সকল নিবন্ধিত অ্যাকাউন্ট ও লগইন তালিকা</span>
                   </button>
                 </li>
                 <li>
@@ -429,6 +455,17 @@ export function WordPressDashboardOverview({
                     <Users className="size-4 text-[#8c8f94] group-hover:text-[#2271b1]" />
                     <span>
                       <strong className="font-bold text-[#1d2327] dark:text-white">{authorsQuery.data || 5}+</strong> জন গবেষক ও লেখক
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("registered-users")}
+                    className="flex items-center gap-2.5 text-left group hover:text-[#2271b1] col-span-2 sm:col-span-1"
+                  >
+                    <UserCheck className="size-4 text-[#2271b1]" />
+                    <span>
+                      <strong className="font-bold text-[#1d2327] dark:text-white">{registeredUsersQuery.data || 0}</strong> জন নিবন্ধিত অ্যাকাউন্ট
                     </span>
                   </button>
                 </div>

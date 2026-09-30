@@ -1,0 +1,97 @@
+-- Migration: Admin Users List & Sign-in Activity Tracking
+-- Allows administrators to view all registered accounts, signups, and login timestamps
+
+-- 1. Ensure columns exist on profiles
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS last_sign_in_at timestamptz;
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS email_confirmed_at timestamptz;
+
+-- 2. Allow admins to read all user_roles so roles can be displayed in the user list
+DROP POLICY IF EXISTS "admins read all user_roles" ON public.user_roles;
+CREATE POLICY "admins read all user_roles" ON public.user_roles
+FOR SELECT TO authenticated
+USING (
+  public.has_role(auth.uid(), 'admin') 
+  OR auth.uid() = user_id
+  OR (SELECT lower(email) FROM auth.users WHERE id = auth.uid()) = 'notabene.inc@gmail.com'
+);
+
+-- 3. Trigger to sync auth.users last_sign_in_at into public.profiles
+CREATE OR REPLACE FUNCTION public.handle_user_auth_sync()
+RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, auth AS $$
+BEGIN
+  UPDATE public.profiles
+  SET 
+    last_sign_in_at = COALESCE(NEW.last_sign_in_at, profiles.last_sign_in_at),
+    email_confirmed_at = COALESCE(NEW.email_confirmed_at, profiles.email_confirmed_at),
+    email = COALESCE(NEW.email, profiles.email)
+  WHERE id = NEW.id;
+
+  IF NOT FOUND THEN
+    INSERT INTO public.profiles (id, email, display_name, created_at, last_sign_in_at, email_confirmed_at)
+    VALUES (
+      NEW.id,
+      NEW.email,
+      COALESCE(NEW.raw_user_meta_data->>'display_name', split_part(NEW.email, '@', 1)),
+      NEW.created_at,
+      NEW.last_sign_in_at,
+      NEW.email_confirmed_at
+    )
+    ON CONFLICT (id) DO UPDATE SET
+      last_sign_in_at = EXCLUDED.last_sign_in_at,
+      email_confirmed_at = EXCLUDED.email_confirmed_at;
+  END IF;
+
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS on_auth_user_updated ON auth.users;
+CREATE TRIGGER on_auth_user_updated
+AFTER UPDATE ON auth.users
+FOR EACH ROW EXECUTE FUNCTION public.handle_user_auth_sync();
+
+-- 4. Secure RPC function for administrators to fetch the full accounts and login activity list
+CREATE OR REPLACE FUNCTION public.get_admin_users_list()
+RETURNS TABLE (
+  id uuid,
+  email text,
+  display_name text,
+  role text,
+  created_at timestamptz,
+  last_sign_in_at timestamptz,
+  email_confirmed_at timestamptz,
+  provider text
+)
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, auth
+AS $$
+BEGIN
+  -- Strict security check: Ensure caller is an admin
+  IF NOT EXISTS (
+    SELECT 1 FROM public.user_roles 
+    WHERE user_id = auth.uid() AND role = 'admin'
+  ) AND (
+    SELECT lower(email) FROM auth.users WHERE id = auth.uid()
+  ) != 'notabene.inc@gmail.com' THEN
+    RAISE EXCEPTION 'Access denied. Administrator privileges required.';
+  END IF;
+
+  RETURN QUERY
+  SELECT 
+    u.id,
+    u.email::text,
+    COALESCE(p.display_name, (u.raw_user_meta_data->>'display_name'), split_part(u.email::text, '@', 1)) AS display_name,
+    COALESCE(r.role::text, 'user') AS role,
+    u.created_at,
+    u.last_sign_in_at,
+    u.email_confirmed_at,
+    COALESCE(u.raw_app_meta_data->>'provider', 'email')::text AS provider
+  FROM auth.users u
+  LEFT JOIN public.profiles p ON p.id = u.id
+  LEFT JOIN public.user_roles r ON r.user_id = u.id
+  ORDER BY COALESCE(u.last_sign_in_at, u.created_at) DESC;
+END;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.get_admin_users_list() TO authenticated;

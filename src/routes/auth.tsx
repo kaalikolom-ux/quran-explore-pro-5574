@@ -279,6 +279,19 @@ function AuthPage() {
           } else {
             queryClient.invalidateQueries({ queryKey: ["is-admin"] });
           }
+
+          // Record last sign-in timestamp into profiles
+          try {
+            supabase
+              .from("profiles")
+              .upsert({
+                id: data.user.id,
+                email: data.user.email,
+                display_name: data.user.user_metadata?.display_name || (data.user.email ? data.user.email.split("@")[0] : null),
+                last_sign_in_at: new Date().toISOString(),
+              } as any, { onConflict: "id" })
+              .then(() => {});
+          } catch {}
         }
         toast.success(lang === "bn" ? "লগইন সফল হয়েছে" : "Signed in successfully");
         handlePostLoginRedirect(data.user);
@@ -299,6 +312,20 @@ function AuthPage() {
           } else {
             queryClient.invalidateQueries({ queryKey: ["is-admin"] });
           }
+
+          // Record last sign-in timestamp into profiles
+          try {
+            supabase
+              .from("profiles")
+              .upsert({
+                id: data.user.id,
+                email: data.user.email,
+                display_name: data.user.user_metadata?.display_name || (data.user.email ? data.user.email.split("@")[0] : null),
+                last_sign_in_at: new Date().toISOString(),
+              } as any, { onConflict: "id" })
+              .then(() => {});
+          } catch {}
+
           toast.success(lang === "bn" ? "অ্যাকাউন্ট তৈরি ও লগইন সফল হয়েছে" : "Account created and signed in successfully");
           handlePostLoginRedirect(data.user);
         } else {

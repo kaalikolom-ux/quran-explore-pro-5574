@@ -122,6 +122,7 @@ import { WordPressSettingsAdmin } from "@/components/WordPressSettingsAdmin";
 import { VisitorAnalyticsAdmin } from "@/components/VisitorAnalyticsAdmin";
 import { SeoCenterAdmin } from "@/components/SeoCenterAdmin";
 import { SupabaseStatusAdmin } from "@/components/SupabaseStatusAdmin";
+import { RegisteredUsersAdmin } from "@/components/RegisteredUsersAdmin";
 import { saveSurahOffline } from "@/lib/offline";
 
 export const Route = createFileRoute("/admin")({
@@ -848,11 +849,12 @@ function AdminPage() {
       id: "users",
       title: "ব্যবহারকারী",
       icon: Users,
-      defaultTab: "posts",
+      defaultTab: "registered-users",
       subItems: [
-        { tab: "posts", label: "লেখক ও গবেষক" },
+        { tab: "registered-users", label: "নিবন্ধিত অ্যাকাউন্ট ও লগইন" },
         { tab: "roles", label: "ইউজার রোল ও পারমিশন" },
-        { tab: "subs", label: "গ্রাহক নিয়ন্ত্রণ" },
+        { tab: "subs", label: "নিউজলেটার গ্রাহক" },
+        { tab: "posts", label: "লেখক ও গবেষক" },
       ],
     },
     {
@@ -900,6 +902,7 @@ function AdminPage() {
     messages: "ব্যবহারকারীর বার্তা ও ফিডব্যাক (Messages)",
     menu: "হেডার ও নেভিগেশন মেনু (Menus)",
     social: "সোশ্যাল মিডিয়া প্রোফাইল লিংক",
+    "registered-users": "নিবন্ধিত অ্যাকাউন্ট ও সাইন-ইন তালিকা (Registered Users)",
     roles: "অ্যাডমিন ও ইউজার রোল (Roles & Access)",
     subs: "গ্রাহক ও ইউজার পারমিশন (Subscribers)",
     "settings-general": "সাধারণ সেটিংস (General Settings)",
@@ -1676,7 +1679,12 @@ function AdminPage() {
                 <TagsAdmin />
               </TabsContent>
 
-              {/* 10. ROLES */}
+              {/* 10. REGISTERED USERS & SIGN-IN LIST */}
+              <TabsContent value="registered-users" className="mt-0 focus-visible:outline-none">
+                <RegisteredUsersAdmin onGoToRoles={() => setActiveTab("roles")} />
+              </TabsContent>
+
+              {/* 11. ROLES */}
               <TabsContent value="roles" className="mt-0 focus-visible:outline-none">
                 <RolesAdmin />
               </TabsContent>
