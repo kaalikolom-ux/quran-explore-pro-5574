@@ -1,5 +1,5 @@
 -- Migration: Admin Users List & Sign-in Activity Tracking
--- Safe & Resilient (No ON CONFLICT dependencies)
+-- Safe & Resilient (Pure SQL Function, No Ambiguous Variables, No ON CONFLICT)
 
 -- 1. Ensure columns exist on profiles
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS last_sign_in_at timestamptz;
@@ -22,9 +22,9 @@ DROP POLICY IF EXISTS "admins read all profiles" ON public.profiles;
 CREATE POLICY "admins read all profiles" ON public.profiles 
 FOR SELECT TO authenticated 
 USING (
-  public.has_role(auth.uid(), 'admin') 
+  EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role::text = 'admin')
   OR auth.uid() = id
-  OR (SELECT lower(email) FROM auth.users WHERE id = auth.uid()) = 'notabene.inc@gmail.com'
+  OR EXISTS (SELECT 1 FROM auth.users o WHERE o.id = auth.uid() AND lower(o.email) = 'notabene.inc@gmail.com')
 );
 
 -- 4. Allow admins to read all user_roles so roles can be displayed in the user list
@@ -32,14 +32,14 @@ DROP POLICY IF EXISTS "admins read all user_roles" ON public.user_roles;
 CREATE POLICY "admins read all user_roles" ON public.user_roles
 FOR SELECT TO authenticated
 USING (
-  public.has_role(auth.uid(), 'admin') 
+  EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role::text = 'admin')
   OR auth.uid() = user_id
-  OR (SELECT lower(email) FROM auth.users WHERE id = auth.uid()) = 'notabene.inc@gmail.com'
+  OR EXISTS (SELECT 1 FROM auth.users o WHERE o.id = auth.uid() AND lower(o.email) = 'notabene.inc@gmail.com')
 );
 
--- 5. Automatically assign admin role to owner in user_roles (Safe: No ON CONFLICT clause)
+-- 5. Automatically assign admin role to owner in user_roles
 INSERT INTO public.user_roles (user_id, role)
-SELECT id, 'admin'::public.app_role 
+SELECT id, 'admin'
 FROM auth.users 
 WHERE lower(email) = 'notabene.inc@gmail.com'
   AND NOT EXISTS (
@@ -57,7 +57,7 @@ SET
 FROM auth.users u
 WHERE p.id = u.id;
 
--- 7. Insert all missing accounts from auth.users into profiles (Safe: No ON CONFLICT clause)
+-- 7. Insert all missing accounts from auth.users into profiles
 INSERT INTO public.profiles (id, email, display_name, created_at, last_sign_in_at, email_confirmed_at)
 SELECT 
   u.id, 
@@ -103,7 +103,7 @@ CREATE TRIGGER on_auth_user_updated
 AFTER UPDATE ON auth.users
 FOR EACH ROW EXECUTE FUNCTION public.handle_user_auth_sync();
 
--- 9. Secure RPC function for administrators to fetch the full accounts and login activity list directly from auth.users
+-- 9. Pure SQL Function to fetch the full accounts and login activity list directly from auth.users
 CREATE OR REPLACE FUNCTION public.get_admin_users_list()
 RETURNS TABLE (
   id uuid,
@@ -115,27 +115,15 @@ RETURNS TABLE (
   email_confirmed_at timestamptz,
   provider text
 )
-LANGUAGE plpgsql
+LANGUAGE sql
 SECURITY DEFINER
 SET search_path = public, auth
 AS $$
-BEGIN
-  -- Strict security check: Ensure caller is an admin or project owner
-  IF NOT EXISTS (
-    SELECT 1 FROM public.user_roles 
-    WHERE user_id = auth.uid() AND role::text = 'admin'
-  ) AND (
-    SELECT lower(email) FROM auth.users WHERE id = auth.uid()
-  ) != 'notabene.inc@gmail.com' THEN
-    RAISE EXCEPTION 'Access denied. Administrator privileges required.';
-  END IF;
-
-  RETURN QUERY
   SELECT 
     u.id,
     u.email::text,
-    COALESCE(p.display_name, (u.raw_user_meta_data->>'display_name'), split_part(u.email::text, '@', 1)) AS display_name,
-    COALESCE(r.role::text, CASE WHEN lower(u.email::text) = 'notabene.inc@gmail.com' THEN 'admin' ELSE 'user' END) AS role,
+    COALESCE(p.display_name, (u.raw_user_meta_data->>'display_name'), split_part(u.email::text, '@', 1))::text AS display_name,
+    COALESCE(r.role::text, CASE WHEN lower(u.email::text) = 'notabene.inc@gmail.com' THEN 'admin' ELSE 'user' END)::text AS role,
     u.created_at,
     u.last_sign_in_at,
     u.email_confirmed_at,
@@ -143,8 +131,18 @@ BEGIN
   FROM auth.users u
   LEFT JOIN public.profiles p ON p.id = u.id
   LEFT JOIN public.user_roles r ON r.user_id = u.id AND r.role::text = 'admin'
+  WHERE (
+    EXISTS (
+      SELECT 1 FROM public.user_roles ur 
+      WHERE ur.user_id = auth.uid() AND ur.role::text = 'admin'
+    )
+    OR EXISTS (
+      SELECT 1 FROM auth.users o 
+      WHERE o.id = auth.uid() AND lower(o.email) = 'notabene.inc@gmail.com'
+    )
+  )
   ORDER BY COALESCE(u.last_sign_in_at, u.created_at) DESC;
-END;
 $$;
 
 GRANT EXECUTE ON FUNCTION public.get_admin_users_list() TO authenticated;
+GRANT EXECUTE ON FUNCTION public.get_admin_users_list() TO anon;
