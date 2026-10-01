@@ -7,7 +7,7 @@ import { localNumber } from "@/lib/quran";
 
 type EmbedSearch = {
   ayah?: number;
-  theme?: "dark" | "light" | "sepia";
+  theme?: "sepia" | "dark";
   wbw?: boolean;
   audio?: boolean;
 };
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/embed/surah/$id")({
   validateSearch: (search: Record<string, unknown>): EmbedSearch => {
     return {
       ayah: search.ayah ? Math.max(1, Number(search.ayah)) : 1,
-      theme: (search.theme as "dark" | "light" | "sepia") || "sepia",
+      theme: (search.theme as "sepia" | "dark") || "sepia",
       wbw: search.wbw !== undefined ? search.wbw === true || search.wbw === "true" || search.wbw === "1" : true,
       audio: search.audio !== undefined ? search.audio === true || search.audio === "true" || search.audio === "1" : true,
     };
@@ -104,11 +104,9 @@ function EmbedSurahPage() {
   };
 
   const themeClass =
-    theme === "light"
-      ? "theme-light bg-slate-50 text-slate-900 border-slate-200"
-      : theme === "sepia"
-      ? "theme-sepia bg-[#fbf0d9] text-[#433422] border-[#e4d3b6]"
-      : "dark bg-[#0b1320] text-slate-100 border-slate-800";
+    theme === "sepia"
+      ? "theme-sepia bg-[#fbf7ee] text-[#2c231b] border-[#c4aa82]"
+      : "dark bg-[#131416] text-[#f1f3f5] border-white/10";
 
   if (isLoading) {
     return (

@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react";
-import { ArrowDown, ArrowUp, Clock, BookOpen, Check } from "lucide-react";
+import { ArrowDown, ArrowUp, Clock } from "lucide-react";
 import { formatNumberBn } from "@/lib/visitorTracker";
 
 export interface ArticleReadingProgressBarProps {

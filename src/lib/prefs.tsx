@@ -467,7 +467,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.remove("dark", "theme-sepia", "theme-slate", "theme-light");
+    root.classList.remove("dark", "theme-sepia");
 
     if (themeMode === "dark") {
       root.classList.add("dark");

@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { Copy, Check, Code2, ExternalLink, Sparkles, Moon, Sun, BookOpen } from "lucide-react";
+import { Copy, Check, Code2, ExternalLink, Sparkles, Moon, BookOpen } from "lucide-react";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -30,7 +30,7 @@ export function EmbedAyahDialog({
   arabicText = "",
   translationText = "",
 }: EmbedAyahDialogProps) {
-  const [theme, setTheme] = useState<"dark" | "light" | "sepia">("sepia");
+  const [theme, setTheme] = useState<"sepia" | "dark">("sepia");
   const [showWbw, setShowWbw] = useState(true);
   const [showAudio, setShowAudio] = useState(true);
   const [copiedHtml, setCopiedHtml] = useState(false);
@@ -48,8 +48,8 @@ export function EmbedAyahDialog({
   const directUrl = `https://wooniche.com/surah/${surahId}?ayah=${ayahNum}`;
 
   const embedHtmlCode = useMemo(() => {
-    const borderColor = theme === "light" ? "#e2e8f0" : theme === "sepia" ? "#e4d3b6" : "#334155";
-    const bgAttr = theme === "light" ? "#f8fafc" : theme === "sepia" ? "#fbf0d9" : "#0b1320";
+    const borderColor = theme === "sepia" ? "#c4aa82" : "rgba(255, 255, 255, 0.12)";
+    const bgAttr = theme === "sepia" ? "#fbf7ee" : "#131416";
 
     return `<!-- পবিত্র কুরআন অন্বেষা (Quran Explorer) এম্বেড উইজেট -->
 <div style="max-width:680px;margin:16px auto;font-family:system-ui,-apple-system,sans-serif;">
@@ -108,26 +108,6 @@ export function EmbedAyahDialog({
               <div className="inline-flex rounded-lg border border-border/60 p-0.5 bg-background">
                 <button
                   type="button"
-                  onClick={() => setTheme("dark")}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer flex items-center gap-1 ${
-                    theme === "dark" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  <Moon className="size-3" />
-                  <span>ডার্ক</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setTheme("light")}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer flex items-center gap-1 ${
-                    theme === "light" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  <Sun className="size-3" />
-                  <span>লাইট</span>
-                </button>
-                <button
-                  type="button"
                   onClick={() => setTheme("sepia")}
                   className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer flex items-center gap-1 ${
                     theme === "sepia" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
@@ -135,6 +115,16 @@ export function EmbedAyahDialog({
                 >
                   <BookOpen className="size-3" />
                   <span>সেপিয়া</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTheme("dark")}
+                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer flex items-center gap-1 ${
+                    theme === "dark" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <Moon className="size-3" />
+                  <span>ডার্ক</span>
                 </button>
               </div>
             </div>

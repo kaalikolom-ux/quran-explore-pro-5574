@@ -64,11 +64,6 @@ export function SiteHeader() {
 
   const currentTheme: ThemeMode = themeMode || (prefs.dark ? "dark" : "sepia");
 
-  const THEMES: { id: ThemeMode; num: number; bn: string; en: string; icon: typeof Moon }[] = [
-    { id: "sepia", num: 1, bn: "মুসহাফ সেপিয়া", en: "Mushaf Sepia", icon: BookOpen },
-    { id: "dark", num: 2, bn: "ডীপ চারকোল", en: "Deep Charcoal", icon: Moon },
-  ];
-
   const cycleTheme = () => {
     const next: ThemeMode = currentTheme === "sepia" ? "dark" : "sepia";
     setThemeMode(next);
