@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+  "id": "b8d14f2e-76c9-4b35-829d-6490e1f728ba",
+  "slug": "ilm-linguistic-and-conceptual-analysis-of-knowledge-in-the-quran",
+  "title_bn": "ইলম: কুরআনে জ্ঞানের ভাষাতাত্ত্বিক ও ধারণাগত বিশ্লেষণ",
+  "title_en": "Ilm: A Linguistic and Conceptual Analysis of Knowledge in the Quran"
+},
+  {
   "id": "e7f8a9b0-c1d2-4345-e678-9abcdef01234",
   "slug": "quranic-words-in-quranic-light-zawj-hur-shirk-tathir-tasbih",
   "title_bn": "কুরআনের শব্দ কুরআনের আলোতেই: জাওজ, হূর, শির্ক, তাতহীর ও তাসবীহের ভাষাতাত্ত্বিক অনুসন্ধান",

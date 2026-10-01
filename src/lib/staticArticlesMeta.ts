@@ -6631,5 +6631,64 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
       "slug": "research"
     }
   ]
+},
+  {
+  "id": "b8d14f2e-76c9-4b35-829d-6490e1f728ba",
+  "slug": "ilm-linguistic-and-conceptual-analysis-of-knowledge-in-the-quran",
+  "title_bn": "ইলম: কুরআনে জ্ঞানের ভাষাতাত্ত্বিক ও ধারণাগত বিশ্লেষণ",
+  "title_en": "Ilm: A Linguistic and Conceptual Analysis of Knowledge in the Quran",
+  "excerpt_bn": "কুরআনে ‘ইলম’ এবং এর সংশ্লিষ্ট শব্দগুলো কীভাবে ব্যবহৃত হয়েছে? মূলধাতু ع ل م, সরফ, নাহু এবং কুরআনিক প্রসঙ্গের আলোকে ‘আলিমা’, ‘আল্লামা’, ‘আলিম’, ‘উলামা’ ও ‘আলীম’-এর পুঙ্খানুপুঙ্খ ভাষাতাত্ত্বিক ও ধারণাগত বিশ্লেষণ। আলম এম.-এর নিবন্ধ।",
+  "excerpt_en": "How does the Quran itself employ the term 'Ilm' and its derivative forms? A rigorous linguistic and conceptual exploration of the root 'ayn-lam-mim, morphology, and contextual occurrences by Alam M.",
+  "published": true,
+  "published_at": "2026-10-01T17:35:00.000Z",
+  "created_at": "2026-10-01T17:35:00.000Z",
+  "updated_at": "2026-10-01T17:35:00.000Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "ইলম",
+    "শব্দতত্ত্ব",
+    "উলামা",
+    "জ্ঞানতত্ত্ব",
+    "আলম এম."
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "quranic",
+    "slug": "quranic",
+    "description_bn": "সরাসরি কুরআনের আয়াত, তাদাব্বুর, ভাষাতত্ত্ব ও কেন্দ্রীয় বার্তা কেন্দ্রিক বিশ্লেষণমূলক সংকলন।",
+    "description_en": "In-depth thematic and textual reflections drawn directly from the Quran.",
+    "sort_order": 2,
+    "is_restricted": false
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research"
+    }
+  ]
 }
 ];
