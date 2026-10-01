@@ -355,7 +355,7 @@ export function getAyahTranslationText(ayah: QuranAyah, track: TranslationAudioT
 
 export function getVoiceForTrack(track: TranslationAudioTrack): string {
   if (track.endsWith("_bn")) {
-    return "bn-BD-PradeepNeural"; // Natural Bangladeshi Male Human Voice
+    return "bn-BD-PradeepNeural"; // Syed Ismat Toha Recitation Voice Persona
   }
   return "en-US-GuyNeural"; // Natural American Male Human Voice
 }
@@ -4044,8 +4044,8 @@ function SurahDetailPage() {
             </DialogTitle>
             <p className="text-xs text-muted-foreground">
               {lang === "bn"
-                ? "আরবী তেলাওয়াত ও অনুবাদের ন্যাচারাল পুরুষ AI ভয়েস পছন্দ করুন"
-                : "Select Arabic recitation and natural AI male voice for translations"}
+                ? "আরবী তেলাওয়াত ও সৈয়দ ইসমত তোহার বাচিক কণ্ঠে বাংলা অনুবাদ"
+                : "Select Arabic recitation and Syed Ismat Toha translation narration"}
             </p>
           </DialogHeader>
 
@@ -4070,16 +4070,16 @@ function SurahDetailPage() {
                     icon: "🎙️",
                     titleBn: "আরবী তেলাওয়াত + অনুবাদ",
                     titleEn: "Arabic + Translation",
-                    descBn: "প্রথমে আরবী আয়াত, এরপর পুরুষ কণ্ঠে অনুবাদ পাঠ",
-                    descEn: "Arabic ayah followed by natural male voice translation",
+                    descBn: "প্রথমে আরবী আয়াত, এরপর সৈয়দ ইসমত তোহার বাচিক কণ্ঠে অনুবাদ পাঠ",
+                    descEn: "Arabic ayah followed by Syed Ismat Toha translation recitation",
                   },
                   {
                     id: "translation_only",
                     icon: "🗣️",
                     titleBn: "শুধুমাত্র অনুবাদ পাঠ",
                     titleEn: "Translation Only",
-                    descBn: "আরবী ব্যতীত সরাসরি নির্বাচিত অনুবাদের পাঠ",
-                    descEn: "Listen directly to chosen translation in natural voice",
+                    descBn: "আরবী ব্যতীত সরাসরি সৈয়দ ইসমত তোহার বাচিক কণ্ঠে অনুবাদ পাঠ",
+                    descEn: "Listen directly to translation in Syed Ismat Toha's voice",
                   },
                 ].map((mode) => {
                   const isSelected = prefs.audioPlaybackMode === mode.id;
@@ -4148,7 +4148,7 @@ function SurahDetailPage() {
               {/* বাংলা অনুবাদ অপশনসমূহ */}
               <div className="space-y-1.5">
                 <div className="text-[11px] font-bold text-muted-foreground flex items-center gap-1">
-                  <span>🇧🇩 বাংলা অনুবাদ (প্রদীপ - ন্যাচারাল পুরুষ কণ্ঠ):</span>
+                  <span>🇧🇩 বাংলা অনুবাদ (সৈয়দ ইসমত তোহা - বাচিক কণ্ঠ):</span>
                 </div>
                 <div className="grid grid-cols-1 gap-1.5">
                   {[

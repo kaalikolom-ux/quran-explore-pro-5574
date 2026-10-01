@@ -284,7 +284,7 @@ export async function getSurahOffline(surahId: number): Promise<any | null> {
 
 /** Generate offline cache key for an ayah's translation TTS audio */
 export function getTranslationAudioKey(surah: number, ayah: number, track: string): string {
-  return `/api/public/tts?surah=${surah}&ayah=${ayah}&track=${track}`;
+  return `/api/public/tts?surah=${surah}&ayah=${ayah}&track=${track}&v=toha`;
 }
 
 /** Fetch translation audio from edge TTS (or offline cache) and cache it */

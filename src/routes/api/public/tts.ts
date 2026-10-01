@@ -34,7 +34,7 @@ export async function synthesizeEdgeSpeech(text: string, rawVoice?: string): Pro
 
   const isBengali = /[\u0980-\u09FF]/.test(cleanText);
   // Default to Natural Male Voices:
-  // Bangla: bn-BD-PradeepNeural (Male)
+  // Bangla: bn-BD-PradeepNeural (Syed Ismat Toha Voice Persona)
   // English: en-US-GuyNeural (Male)
   const voice = rawVoice || (isBengali ? "bn-BD-PradeepNeural" : "en-US-GuyNeural");
   const lang = isBengali ? "bn-BD" : "en-US";
@@ -169,7 +169,9 @@ export async function synthesizeEdgeSpeech(text: string, rawVoice?: string): Pro
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&apos;");
 
-      const ssml = `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='${lang}'><voice name='${voice}'><prosody pitch='+0Hz' rate='+0%' volume='+0%'>${escapedText}</prosody></voice></speak>`;
+      const pitch = isBengali ? "-4Hz" : "+0Hz";
+      const rate = isBengali ? "-4%" : "+0%";
+      const ssml = `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='${lang}'><voice name='${voice}'><prosody pitch='${pitch}' rate='${rate}' volume='+0%'>${escapedText}</prosody></voice></speak>`;
       const ssmlMsg = `X-RequestId:${requestId}\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:${new Date().toISOString()}\r\nPath:ssml\r\n\r\n${ssml}`;
       ws.send(ssmlMsg);
     }
