@@ -6508,5 +6508,66 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
       "slug": "research"
     }
   ]
+},
+  {
+  "id": "d6e7f8a9-b0c1-4234-d567-89abcdef0123",
+  "slug": "rasul-ulil-amr-obedience-linguistic-analysis-surah-nisa-4-59",
+  "title_bn": "রাসূল, উলিল-আমর এবং আনুগত্য: সূরা আন-নিসা ৪:৫৯-এর ভাষাগত পাঠ",
+  "title_en": "Messenger, Ulil-Amr, and Obedience: A Linguistic Reading of Surah An-Nisa 4:59",
+  "excerpt_bn": "সূরা আন-নিসা ৪:৫৯-এ 'আতীউল্লাহ', 'আতীউর রাসূল' ও 'উলিল-আমর'-এর ব্যাকরণিক গঠন, 'أَطِيعُوا' শব্দের অপুনরাবৃত্তি, 'أُولِي' বনাম 'أَوَّل' শব্দমূলের সংশোধন এবং বিরোধ মীমাংসায় কেন উলিল-আমরের অনুপস্থিতি? শব্দতাত্ত্বিক ও কাঠামোগত গভীর বিশ্লেষণ। আলম এম.-এর নিবন্ধ।",
+  "excerpt_en": "A rigorous grammatical and linguistic deconstruction of Surah An-Nisa 4:59: analyzing the non-repetition of 'Atee'u' before 'Ulil-Amr', correcting the etymology of 'Uli' vs 'Awwal', and evaluating why disputes return solely to Allah and the Messenger by Alam M.",
+  "published": true,
+  "published_at": "2026-10-01T04:00:00.000Z",
+  "created_at": "2026-10-01T04:00:00.000Z",
+  "updated_at": "2026-10-01T04:00:00.000Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "৪:৫৯",
+    "সূরা আন-নিসা",
+    "রাসূল",
+    "উলিল-আমর",
+    "আনুগত্য",
+    "ভাষাতত্ত্ব",
+    "আলম এম."
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "quranic",
+    "slug": "quranic",
+    "description_bn": "সরাসরি কুরআনের আয়াত, তাদাব্বুর, ভাষাতত্ত্ব ও কেন্দ্রীয় বার্তা কেন্দ্রিক বিশ্লেষণমূলক সংকলন।",
+    "description_en": "In-depth thematic and textual reflections drawn directly from the Quran.",
+    "sort_order": 2,
+    "is_restricted": false
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research"
+    }
+  ]
 }
 ];

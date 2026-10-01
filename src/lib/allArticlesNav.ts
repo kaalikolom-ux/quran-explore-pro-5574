@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+  "id": "d6e7f8a9-b0c1-4234-d567-89abcdef0123",
+  "slug": "rasul-ulil-amr-obedience-linguistic-analysis-surah-nisa-4-59",
+  "title_bn": "রাসূল, উলিল-আমর এবং আনুগত্য: সূরা আন-নিসা ৪:৫৯-এর ভাষাগত পাঠ",
+  "title_en": "Messenger, Ulil-Amr, and Obedience: A Linguistic Reading of Surah An-Nisa 4:59"
+},
+  {
   "id": "c5d6e7f8-a9b0-4123-c456-789abcdef012",
   "slug": "bani-israil-is-it-merely-a-lineage-identity-in-the-quran",
   "title_bn": "বনী ইসরাইল: কুরআনে কি এটি শুধু একটি বংশপরিচয়?",
