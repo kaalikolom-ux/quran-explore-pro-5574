@@ -62,7 +62,7 @@ export function SparkleCtaNotice({ className = "", variant = "hero" }: SparkleCt
         onClick={handleClick}
         className={`group relative z-30 w-full flex items-center justify-center rounded-xl border px-3 sm:px-4 py-2.5 sm:py-3.5 text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-[1.015] active:scale-[0.99] animate-sparkle-burst cursor-pointer select-none text-center shadow-md ${
           isHero
-            ? "backdrop-blur-md text-white"
+            ? "backdrop-blur-md text-[#2c231b] dark:text-white"
             : "shadow-xs"
         }`}
         style={
