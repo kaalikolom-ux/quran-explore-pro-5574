@@ -160,7 +160,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, উচ্চারণ, সহজ অনুবাদ ও আধুনিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা প্ল্যাটফর্মে।",
       },
       { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
-      { name: "theme-color", content: "#131416" },
+      { name: "theme-color", content: "#fbf7ee" },
       ...((typeof process !== "undefined" && (process.env?.GOOGLE_SITE_VERIFICATION || process.env?.VITE_GOOGLE_SITE_VERIFICATION)) ||
       (typeof import.meta !== "undefined" && ((import.meta as any).env?.GOOGLE_SITE_VERIFICATION || (import.meta as any).env?.VITE_GOOGLE_SITE_VERIFICATION))
         ? [{
@@ -247,15 +247,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="bn" className="dark">
+    <html lang="bn" className="theme-sepia">
       <head>
         <HeadContent />
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              :root{--background:#131416;--foreground:#f1f3f5;--primary:#2dd4bf;--card:#1c1d22;--border:rgba(255,255,255,0.10);--gradient-hero:linear-gradient(180deg,#030b0e 0%,#081820 60%,#131416 100%)}
-              html.theme-sepia{--background:#fbf7ee;--foreground:#2d261e;--primary:#1dbb9b;--card:#f5eedb;--border:#dfd2b5;--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(225,175,95,0.32) 0%,transparent 75%),linear-gradient(180deg,#d3b88e 0%,#e1cbb0 35%,#eedfc8 70%,#fbf7ee 100%)}
-              html,body{margin:0;padding:0;background-color:var(--background,#131416);color:var(--foreground,#f1f3f5);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+              :root{--background:#fbf7ee;--foreground:#2c231b;--primary:#125b68;--card:#f4ecdc;--border:#e2d3bb;--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(225,175,95,0.32) 0%,transparent 75%),linear-gradient(180deg,#d3b88e 0%,#e1cbb0 35%,#eedfc8 70%,#fbf7ee 100%)}
+              html.dark{--background:#131416;--foreground:#f1f3f5;--primary:#2dd4bf;--card:#1c1d22;--border:rgba(255,255,255,0.10);--gradient-hero:linear-gradient(180deg,#030b0e 0%,#081820 60%,#131416 100%)}
+              html.theme-sepia{--background:#fbf7ee;--foreground:#2c231b;--primary:#125b68;--card:#f4ecdc;--border:#e2d3bb;--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(225,175,95,0.32) 0%,transparent 75%),linear-gradient(180deg,#d3b88e 0%,#e1cbb0 35%,#eedfc8 70%,#fbf7ee 100%)}
+              html,body{margin:0;padding:0;background-color:var(--background,#fbf7ee);color:var(--foreground,#2c231b);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
               a{color:inherit;text-decoration:none}
               svg{max-width:100%}
             `,
@@ -263,7 +264,7 @@ function RootShell({ children }: { children: ReactNode }) {
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){if(typeof window!=="undefined"&&window.location.hostname==="www.wooniche.com"){window.location.replace(window.location.href.replace("://www.","://"));return;}try{var p=JSON.parse(localStorage.getItem("quran_explorer_unified_prefs_v1")||"{}");var m=p.themeMode||(p.dark===false?"sepia":"dark");document.documentElement.classList.remove("dark","theme-sepia","theme-slate","theme-light");if(m==="sepia"){document.documentElement.classList.add("theme-sepia");}else{document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.add("dark");}})();`,
+            __html: `(function(){if(typeof window!=="undefined"&&window.location.hostname==="www.wooniche.com"){window.location.replace(window.location.href.replace("://www.","://"));return;}try{var p=JSON.parse(localStorage.getItem("quran_explorer_unified_prefs_v1")||"{}");if(!p._defaultThemeV2){p._defaultThemeV2=true;if(!p.themeMode||p.themeMode==="dark"){p.themeMode="sepia";p.dark=false;}try{localStorage.setItem("quran_explorer_unified_prefs_v1",JSON.stringify(p));}catch(err){}}var m=p.themeMode||(p.dark===true?"dark":"sepia");document.documentElement.classList.remove("dark","theme-sepia","theme-slate","theme-light");if(m==="dark"){document.documentElement.classList.add("dark");}else{document.documentElement.classList.add("theme-sepia");}}catch(e){document.documentElement.classList.remove("dark","theme-slate","theme-light");document.documentElement.classList.add("theme-sepia");}})();`,
           }}
         />
       </head>

@@ -16,7 +16,7 @@ export const Route = createFileRoute("/embed/surah/$id")({
   validateSearch: (search: Record<string, unknown>): EmbedSearch => {
     return {
       ayah: search.ayah ? Math.max(1, Number(search.ayah)) : 1,
-      theme: (search.theme as "dark" | "light" | "sepia") || "dark",
+      theme: (search.theme as "dark" | "light" | "sepia") || "sepia",
       wbw: search.wbw !== undefined ? search.wbw === true || search.wbw === "true" || search.wbw === "1" : true,
       audio: search.audio !== undefined ? search.audio === true || search.audio === "true" || search.audio === "1" : true,
     };
@@ -44,7 +44,7 @@ function EmbedSurahPage() {
   const search = Route.useSearch();
   const surahId = Number(id) || 1;
   const targetAyahNum = search.ayah || 1;
-  const theme = search.theme || "dark";
+  const theme = search.theme || "sepia";
   const showWbw = search.wbw ?? true;
   const showAudio = search.audio ?? true;
 

@@ -30,7 +30,7 @@ export function EmbedAyahDialog({
   arabicText = "",
   translationText = "",
 }: EmbedAyahDialogProps) {
-  const [theme, setTheme] = useState<"dark" | "light" | "sepia">("dark");
+  const [theme, setTheme] = useState<"dark" | "light" | "sepia">("sepia");
   const [showWbw, setShowWbw] = useState(true);
   const [showAudio, setShowAudio] = useState(true);
   const [copiedHtml, setCopiedHtml] = useState(false);

@@ -46,8 +46,8 @@ export type Prefs = DisplayLayers & {
 
 export const DEFAULT_PREFS: Prefs = {
   lang: "bn",
-  dark: true,
-  themeMode: "dark",
+  dark: false,
+  themeMode: "sepia",
   arabicFontSize: 22,
   translationFontSize: 12,
   audioPlaybackMode: "arabic_only",
@@ -218,6 +218,18 @@ export function getStoredPrefs(): Prefs {
       if (parsed.showLogicalConsistency === undefined || parsed.showLogicalConsistency === false) parsed.showLogicalConsistency = true;
       if (parsed.showAudioPlayback === undefined) parsed.showAudioPlayback = true;
       parsed._layersMigratedV4 = true;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+      } catch {}
+    }
+
+    // Auto-migrate: Ensure Theme 1 (Mushaf Sepia) is default
+    if (!parsed._defaultThemeV2) {
+      if (!parsed.themeMode || parsed.themeMode === "dark") {
+        parsed.themeMode = "sepia";
+        parsed.dark = false;
+      }
+      parsed._defaultThemeV2 = true;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
       } catch {}
