@@ -206,7 +206,7 @@
   --sidebar-border: #e2d3bb;
   --sidebar-ring: #125b68;
 
-  --gradient-hero: linear-gradient(180deg, #f5ecd8 0%, #faf3e5 50%, #fbf7ee 100%);
+  --gradient-hero: radial-gradient(ellipse 80% 65% at 50% -5%, rgba(225, 175, 95, 0.32) 0%, transparent 75%), linear-gradient(180deg, #d3b88e 0%, #e1cbb0 35%, #eedfc8 70%, #fbf7ee 100%);
 
   --sparkle-glow: rgba(180, 120, 20, 0.55);
   --sparkle-glow-accent: rgba(200, 140, 40, 0.4);
@@ -928,27 +928,27 @@ blockquote::before {
 
 /* Theme 1: Mushaf Sepia overrides for 3D Hero Manifesto */
 .theme-sepia .hero-3d-compact-card {
-  background: rgba(244, 236, 220, 0.88);
+  background: rgba(251, 247, 238, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid #dfd0b7;
-  border-top: 1.5px solid #ede2cf;
-  border-bottom: 2px solid #c9b798;
+  border: 1px solid #c4aa82;
+  border-top: 1.5px solid #dfc7a5;
+  border-bottom: 2px solid #b3946a;
   box-shadow: 
-    0 8px 20px -4px rgba(67, 52, 34, 0.10),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.8),
-    inset 0 -1.5px 2px 0 rgba(139, 94, 10, 0.12);
+    0 10px 24px -4px rgba(67, 45, 20, 0.16),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1.5px 2px 0 rgba(139, 94, 10, 0.15);
 }
 
 .theme-sepia .hero-3d-compact-card:hover {
-  background: rgba(244, 236, 220, 0.98);
+  background: rgba(255, 252, 245, 0.98);
   border-color: #125b68;
   border-top-color: #1a7a8f;
   box-shadow: 
-    0 12px 24px -4px rgba(67, 52, 34, 0.15),
-    0 0 16px rgba(18, 91, 104, 0.18),
-    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -1.5px 2px 0 rgba(18, 91, 104, 0.2);
+    0 14px 28px -4px rgba(67, 45, 20, 0.22),
+    0 0 18px rgba(18, 91, 104, 0.22),
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1.5px 2px 0 rgba(18, 91, 104, 0.25);
 }
 
 .theme-sepia .hero-3d-text-title {

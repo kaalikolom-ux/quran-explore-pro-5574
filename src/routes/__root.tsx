@@ -254,7 +254,7 @@ function RootShell({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{
             __html: `
               :root{--background:#131416;--foreground:#f1f3f5;--primary:#2dd4bf;--card:#1c1d22;--border:rgba(255,255,255,0.10);--gradient-hero:linear-gradient(180deg,#030b0e 0%,#081820 60%,#131416 100%)}
-              html.theme-sepia{--background:#fbf7ee;--foreground:#2d261e;--primary:#1dbb9b;--card:#f5eedb;--border:#dfd2b5;--gradient-hero:linear-gradient(180deg,#f5ecd8 0%,#faf3e5 50%,#fbf7ee 100%)}
+              html.theme-sepia{--background:#fbf7ee;--foreground:#2d261e;--primary:#1dbb9b;--card:#f5eedb;--border:#dfd2b5;--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(225,175,95,0.32) 0%,transparent 75%),linear-gradient(180deg,#d3b88e 0%,#e1cbb0 35%,#eedfc8 70%,#fbf7ee 100%)}
               html,body{margin:0;padding:0;background-color:var(--background,#131416);color:var(--foreground,#f1f3f5);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
               a{color:inherit;text-decoration:none}
               svg{max-width:100%}

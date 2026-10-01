@@ -369,16 +369,16 @@ function HomePage() {
             <source media="(max-width: 1024px)" srcSet="/images/hero-bg-mobile.webp" width="720" height="480" />
             <img
               src="/images/hero-bg.webp"
-              alt="পবিত্র কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ ও গবেষণা"
+              alt="কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ ও গবেষণা"
               width="1024"
               height="682"
-              className="w-full h-full object-cover object-center -scale-x-100 select-none pointer-events-none opacity-20 sm:opacity-25 mix-blend-multiply filter sepia-[0.85] contrast-[1.15] dark:opacity-40 dark:mix-blend-normal dark:filter-none transition-all duration-300"
+              className="w-full h-full object-cover object-center -scale-x-100 select-none pointer-events-none opacity-30 sm:opacity-35 mix-blend-multiply filter sepia-[0.9] contrast-[1.25] dark:opacity-40 dark:mix-blend-normal dark:filter-none transition-all duration-300"
               loading="eager"
               decoding="async"
             />
           </picture>
-          {/* Sepia warm ambient tint overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#f5ecd8]/70 via-transparent to-[#f5ecd8]/70 dark:hidden pointer-events-none" />
+          {/* Sepia warm radiant ambient tint overlay */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#d3b88e]/35 via-transparent to-[#fbf7ee]/70 dark:hidden pointer-events-none" />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-10 sm:pt-14 md:pt-16 flex flex-col items-center text-center sm:items-start sm:text-left">
@@ -392,7 +392,7 @@ function HomePage() {
             </div>
 
             {/* লাইন ২: শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • কুরআন অন্বেষা */}
-            <p className="text-[11px] sm:text-xs font-medium text-[#5c4a38] dark:text-emerald-100/90 leading-normal mb-1">
+            <p className="text-[11px] sm:text-xs font-medium text-[#4b3c2e] dark:text-emerald-100/90 leading-normal mb-1">
               {lang === "bn"
                 ? "শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • কুরআন অন্বেষা"
                 : "Roots • Grammar • Literal Meaning • Interpretive Meaning • Qur'an Explorer"}
@@ -406,9 +406,9 @@ function HomePage() {
             </p>
 
             {/* লাইন ৪: অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড। */}
-            <div className="pt-1.5 border-t border-[#dfd0b7] dark:border-white/15 flex items-center justify-center sm:justify-start gap-1.5">
+            <div className="pt-1.5 border-t border-[#c4aa82] dark:border-white/15 flex items-center justify-center sm:justify-start gap-1.5">
               <span className="size-1.5 rounded-full bg-[#125b68] dark:bg-cyan-400 shadow-[0_0_8px_rgba(18,91,104,0.6)] dark:shadow-[0_0_8px_rgba(34,211,238,0.9)] shrink-0" />
-              <p className="text-[11px] sm:text-xs font-semibold text-[#2c231b] dark:text-white/95 tracking-wide">
+              <p className="text-[11px] sm:text-xs font-semibold text-[#1e150f] dark:text-white/95 tracking-wide">
                 {lang === "bn"
                   ? "অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড।"
                   : "Translation is our endeavor; the Qur’an is our standard."}
@@ -418,7 +418,7 @@ function HomePage() {
 
           {/* max-w-4xl ও whitespace ফিক্স যাতে ইংরেজি লাইন না ভাঙ্গে */}
           <div className="mt-3 sm:mt-4 max-w-4xl">
-            <h1 className="text-3xl font-bold leading-normal text-[#2c231b] dark:text-white sm:text-4xl md:text-5xl font-serif">
+            <h1 className="text-3xl font-bold leading-normal text-[#1e150f] dark:text-white sm:text-4xl md:text-5xl font-serif">
               {lang === "bn" ? (
                 "কুরআন বুঝে পড়ুন — কুরআন অন্বেষা"
               ) : (
@@ -429,7 +429,7 @@ function HomePage() {
             </h1>
 
             {/* ফিক্সড মিনিমাম হাইট দিয়ে লেআউট শিফট প্রতিরোধ */}
-            <div className="mt-3 sm:mt-4 min-h-[40px] sm:min-h-[48px] text-xl font-bold sm:text-2xl md:text-3xl font-serif flex items-center justify-center sm:justify-start text-[#093d47] dark:text-emerald-300">
+            <div className="mt-3 sm:mt-4 min-h-[40px] sm:min-h-[48px] text-xl font-bold sm:text-2xl md:text-3xl font-serif flex items-center justify-center sm:justify-start text-[#063038] dark:text-emerald-300">
               <Typewriter
                 words={
                   lang === "bn"
@@ -447,12 +447,12 @@ function HomePage() {
                       ]
                 }
                 delayBetweenWords={4500}
-                className="text-[#093d47] dark:text-emerald-300 drop-shadow-none dark:drop-shadow-md"
+                className="text-[#063038] dark:text-emerald-300 drop-shadow-none dark:drop-shadow-md"
               />
             </div>
           </div>
 
-          <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-[#5c4e3f] dark:text-white/80">
+          <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-[#4b3c2e] dark:text-white/80 font-medium">
             {lang === "bn" ? (
               <>
                 পবিত্র কুরআন বুঝে পড়ুন সহজ বাংলা অনুবাদ ও গবেষণা সহ।<span className="sr-only">. </span>কুরআন অন্বেষা প্ল্যাটফর্মে প্রতিটি আয়াতের শব্দার্থ ও নির্ভরযোগ্য তাফসির জানুন।<span className="sr-only">. </span>যেকোনো অংশ টগল করে দেখুন বা লুকান।<span className="sr-only">.</span>
@@ -468,7 +468,7 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#dfd0b7] hover:border-[#125b68] bg-[#f4ecdc]/90 hover:bg-[#ede2cf] text-[#2c231b] hover:text-[#125b68] shadow-xs hover:shadow-md dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 dark:hover:text-white dark:hover:border-white/30 backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
+              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#125b68] bg-[#fbf7ee]/92 hover:bg-[#ffffff] text-[#2c231b] hover:text-[#125b68] shadow-xs hover:shadow-md dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 dark:hover:text-white dark:hover:border-white/30 backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
             >
               <Link to="/surah/$id" params={{ id: "1" }}>
                 <BookOpen className="size-4 shrink-0 text-[#125b68] dark:text-[#60a5fa]" />
@@ -480,7 +480,7 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#dfd0b7] hover:border-[#125b68] bg-[#f4ecdc]/90 hover:bg-[#ede2cf] text-[#2c231b] hover:text-[#125b68] shadow-xs hover:shadow-md dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 dark:hover:text-white dark:hover:border-white/30 backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
+              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#125b68] bg-[#fbf7ee]/92 hover:bg-[#ffffff] text-[#2c231b] hover:text-[#125b68] shadow-xs hover:shadow-md dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 dark:hover:text-white dark:hover:border-white/30 backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
             >
               <Link to="/lexicon">
                 <BookA className="size-4 shrink-0 text-[#125b68] dark:text-[#60a5fa]" />
@@ -492,7 +492,7 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#dfd0b7] hover:border-[#125b68] bg-[#f4ecdc]/90 hover:bg-[#ede2cf] text-[#2c231b] hover:text-[#125b68] shadow-xs hover:shadow-md dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 dark:hover:text-white dark:hover:border-white/30 backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
+              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#125b68] bg-[#fbf7ee]/92 hover:bg-[#ffffff] text-[#2c231b] hover:text-[#125b68] shadow-xs hover:shadow-md dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 dark:hover:text-white dark:hover:border-white/30 backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
             >
               <Link to="/articles">
                 <FileText className="size-4 shrink-0 text-[#125b68] dark:text-[#60a5fa]" />
@@ -504,7 +504,7 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#dfd0b7] hover:border-[#125b68] bg-[#f4ecdc]/90 hover:bg-[#ede2cf] text-[#2c231b] hover:text-[#125b68] shadow-xs hover:shadow-md dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 dark:hover:text-white dark:hover:border-white/30 backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
+              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#125b68] bg-[#fbf7ee]/92 hover:bg-[#ffffff] text-[#2c231b] hover:text-[#125b68] shadow-xs hover:shadow-md dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 dark:hover:text-white dark:hover:border-white/30 backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
             >
               <Link to={isAdmin ? "/admin" : "/settings"}>
                 {isAdmin ? (
