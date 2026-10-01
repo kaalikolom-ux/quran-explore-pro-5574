@@ -295,23 +295,16 @@ export function ShareAyahDialog({
         out += `[আক্ষরিক অনুবাদ]:\n${literalBn}\n\n`;
       }
 
-      // 5. কুরআন অন্বেষা অনুবাদ ও তাদাব্বুর
+      // 5. কুরআন অন্বেষা অনুবাদ (শুধুমাত্র প্রস্তুতকৃত অনুবাদ থাকলে আসবে)
       const anweshaBn = cleanText(ay.modern_translation_bn);
-      const lexiconNote = cleanText(ay.lexicon_modern_notes || (ay as any).metadata?.lexicon_modern_notes);
-
-      if (showAnweshaBn) {
-        if (anweshaBn) {
-          out += `[কুরআন অন্বেষা]:\n${anweshaBn}\n\n`;
-        } else if (lexiconNote && !showLexiconNotes) {
-          out += `[কুরআন অন্বেষা (তাদাব্বুর)]:\n${lexiconNote}\n\n`;
-        } else if (!showLexiconNotes) {
-          out += `[কুরআন অন্বেষা]:\n(এই আয়াতের আধুনিক তাদাব্বুর অনুবাদ প্রস্তুত হচ্ছে...)\n\n`;
-        }
+      if (showAnweshaBn && anweshaBn) {
+        out += `[কুরআন অন্বেষা]:\n${anweshaBn}\n\n`;
       }
 
-      // 5.1 লেক্সিকন ও ভাষাতত্ত্ব নোট (যদি আলাদাভাবে সিলেক্ট করা হয়)
+      // 5.1 লেক্সিকন নোট (যদি আলাদাভাবে সিলেক্ট করা হয়)
+      const lexiconNote = cleanText(ay.lexicon_modern_notes || (ay as any).metadata?.lexicon_modern_notes);
       if (showLexiconNotes && lexiconNote) {
-        out += `[লেক্সিকন ও ভাষাতত্ত্ব নোট]:\n${lexiconNote}\n\n`;
+        out += `[লেক্সিকন নোট]:\n${lexiconNote}\n\n`;
       }
 
       // 6. English: Sahih International
@@ -718,7 +711,7 @@ export function ShareAyahDialog({
                 />
                 <div className="flex-1 min-w-0">
                   <span className="font-semibold block text-foreground">কুরআন অন্বেষা</span>
-                  <span className="text-[10px] text-muted-foreground block truncate">আধুনিক তাদাব্বুর ও ভাষাতত্ত্ব</span>
+                  <span className="text-[10px] text-muted-foreground block truncate">কুরআন অন্বেষা বাংলা অনুবাদ</span>
                 </div>
                 <Badge className="bg-primary/15 text-primary text-[10px] px-1.5 py-0 shrink-0 border border-primary/30">অন্বেষা</Badge>
               </label>
@@ -736,8 +729,8 @@ export function ShareAyahDialog({
                   className="size-4 rounded-sm border-primary text-primary accent-primary cursor-pointer"
                 />
                 <div className="flex-1 min-w-0">
-                  <span className="font-semibold block text-foreground">লেক্সিকন ও ভাষাতত্ত্ব নোট</span>
-                  <span className="text-[10px] text-muted-foreground block truncate">শব্দমূল ও বৈজ্ঞানিক বিশ্লেষণ</span>
+                  <span className="font-semibold block text-foreground">লেক্সিকন নোট</span>
+                  <span className="text-[10px] text-muted-foreground block truncate">শব্দমূল ও ভাষাতাত্ত্বিক বিশ্লেষণ</span>
                 </div>
                 <Badge variant="outline" className="text-[10px] px-1 py-0 shrink-0">লেক্সিকন</Badge>
               </label>
