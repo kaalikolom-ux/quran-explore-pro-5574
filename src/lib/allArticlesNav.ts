@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "af404eac-e0d2-4be4-89d6-0b6ebe01c2f0",
+    "slug": "did-ibrahim-really-break-idols-quranic-reconsideration",
+    "title_bn": "ইব্রাহিম কি সত্যিই মূর্তি ভেঙেছিলেন?",
+    "title_en": "Did Abraham Really Break the Idols? A Reconsideration of a Traditional Tale in Quranic Narrative"
+  },
+  {
   "id": "b8d14f2e-76c9-4b35-829d-6490e1f728ba",
   "slug": "ilm-linguistic-and-conceptual-analysis-of-knowledge-in-the-quran",
   "title_bn": "ইলম: কুরআনে জ্ঞানের ভাষাতাত্ত্বিক ও ধারণাগত বিশ্লেষণ",
