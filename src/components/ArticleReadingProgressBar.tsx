@@ -49,37 +49,35 @@ export function ArticleReadingProgressBar({
     let ticking = false;
 
     const calculateProgress = () => {
+      const currentScroll = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
       const contentEl = document.getElementById(targetContentId);
+
       if (!contentEl) {
         // Fallback: document scroll
         const totalDocScroll = document.documentElement.scrollHeight - window.innerHeight;
         if (totalDocScroll <= 0) {
           setProgress(100);
         } else {
-          const p = Math.min(100, Math.max(0, Math.round((window.scrollY / totalDocScroll) * 100)));
+          const p = Math.min(100, Math.max(0, Math.round((currentScroll / totalDocScroll) * 100)));
           setProgress(p);
         }
         return;
       }
 
       const rect = contentEl.getBoundingClientRect();
-      const contentTop = rect.top + window.scrollY;
+      const contentTop = rect.top + currentScroll;
       const contentHeight = contentEl.offsetHeight;
 
-      // Start calculating as user reaches the top of the article body
-      const startScroll = Math.max(0, contentTop - 120);
-      // Reading concludes when the user reaches the end of the article text
-      const endScroll = Math.max(startScroll + 1, contentTop + contentHeight - window.innerHeight * 0.7);
+      // Start calculation smoothly from page top so user sees instant feedback from the first scroll
+      const endScroll = Math.max(1, contentTop + contentHeight - window.innerHeight * 0.6);
 
-      const currentScroll = window.scrollY;
-
-      if (currentScroll <= startScroll) {
+      if (currentScroll <= 0) {
         setProgress(0);
       } else if (currentScroll >= endScroll) {
         setProgress(100);
       } else {
-        const rawPercent = ((currentScroll - startScroll) / (endScroll - startScroll)) * 100;
-        setProgress(Math.min(100, Math.max(0, Math.round(rawPercent))));
+        const rawPercent = (currentScroll / endScroll) * 100;
+        setProgress(Math.min(100, Math.max(1, Math.round(rawPercent))));
       }
     };
 
@@ -97,11 +95,15 @@ export function ArticleReadingProgressBar({
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleScroll, { passive: true });
 
+    // Recalculate after initial layout and font loading
+    const timer = setTimeout(calculateProgress, 250);
+
     return () => {
+      clearTimeout(timer);
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
     };
-  }, [targetContentId]);
+  }, [targetContentId, content]);
 
   // Click handler for top progress bar scrubber (jump to percentage)
   const handleBarClick = useCallback(
@@ -113,12 +115,12 @@ export function ArticleReadingProgressBar({
 
       const contentEl = document.getElementById(targetContentId);
       if (contentEl) {
+        const currentScroll = window.scrollY || document.documentElement.scrollTop || 0;
         const elRect = contentEl.getBoundingClientRect();
-        const contentTop = elRect.top + window.scrollY;
+        const contentTop = elRect.top + currentScroll;
         const contentHeight = contentEl.offsetHeight;
-        const startScroll = Math.max(0, contentTop - 120);
-        const endScroll = Math.max(startScroll + 1, contentTop + contentHeight - window.innerHeight * 0.7);
-        const targetY = startScroll + ratio * (endScroll - startScroll);
+        const endScroll = Math.max(1, contentTop + contentHeight - window.innerHeight * 0.6);
+        const targetY = ratio * endScroll;
         window.scrollTo({ top: targetY, behavior: "smooth" });
       } else {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -179,9 +181,9 @@ export function ArticleReadingProgressBar({
 
   return (
     <>
-      {/* 1. ULTRA-THIN FIXED TOP READING PROGRESS BAR (2.5px / 3px) WITH INTERACTIVE SCRUBBER */}
+      {/* 1. ULTRA-THIN FIXED TOP READING PROGRESS BAR WITH INTERACTIVE SCRUBBER */}
       <div
-        className="fixed top-0 left-0 right-0 z-50 h-2 -mt-0.5 cursor-pointer group select-none"
+        className="fixed top-0 left-0 right-0 z-[100] h-2.5 cursor-pointer group select-none"
         onClick={handleBarClick}
         onMouseMove={handleBarMouseMove}
         onMouseEnter={() => setIsHoveringBar(true)}
@@ -193,15 +195,15 @@ export function ArticleReadingProgressBar({
         }
       >
         {/* Visual track background */}
-        <div className="w-full h-[2.5px] sm:h-[3px] bg-primary/15 dark:bg-primary/25 overflow-hidden transition-all duration-150 group-hover:h-1">
+        <div className="w-full h-[3.5px] sm:h-[4px] bg-primary/20 dark:bg-white/10 overflow-hidden transition-all duration-150 group-hover:h-[6px]">
           {/* Animated gradient progress fill */}
           <div
-            className="h-full bg-gradient-to-r from-primary via-emerald-500 to-amber-500 transition-[width] duration-150 ease-out relative"
+            className="h-full bg-gradient-to-r from-teal-400 via-emerald-400 to-amber-400 transition-[width] duration-100 ease-out relative shadow-[0_0_10px_rgba(45,212,191,0.8)]"
             style={{ width: `${progress}%` }}
           >
             {/* Glowing leading edge pulse */}
-            {progress > 0 && progress < 99 && (
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 size-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.9)] opacity-90" />
+            {progress > 0 && progress < 100 && (
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 size-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(245,158,11,1)]" />
             )}
           </div>
         </div>
