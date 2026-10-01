@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import React, { useMemo, useState, useDeferredValue, useEffect } from "react";
-import { ArrowRight, BookOpen, BookA, FileText, Search, Settings, Sparkles, Compass, Flame, Heart, Coins, ShieldAlert, LayoutGrid } from "lucide-react";
+import { ArrowRight, BookOpen, BookA, FileText, Search, Settings, Sparkles, Compass, LayoutGrid } from "lucide-react";
 
 import { chaptersQuery, localNumber } from "@/lib/quran";
 import { usePrefs } from "@/lib/prefs";

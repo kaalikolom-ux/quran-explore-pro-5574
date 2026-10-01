@@ -9,10 +9,7 @@ import {
   Settings, 
   Mail, 
   Languages, 
-  ShieldCheck,
   Info,
-  Menu,
-  X,
   Search,
   Moon,
   Sun,
@@ -21,10 +18,7 @@ import {
   LayoutGrid,
   Compass,
   Download,
-  Check,
   ChevronRight,
-  User,
-  Layers,
   Flame,
   Eye
 } from "lucide-react";

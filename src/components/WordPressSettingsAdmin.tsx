@@ -37,7 +37,6 @@ import {
   Cloud,
   ChevronDown,
   ChevronUp,
-  Copy,
   HelpCircle,
   Share2,
   PanelTop,

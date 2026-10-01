@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { Copy, Check, Code2, ExternalLink, Sparkles, Moon, Sun } from "lucide-react";
+import { Copy, Check, Code2, ExternalLink, Moon, Sun } from "lucide-react";
 import { toast } from "sonner";
 import {
   Dialog,
