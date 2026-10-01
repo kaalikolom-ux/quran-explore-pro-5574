@@ -563,7 +563,7 @@ function ReadmePage() {
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-rose-500 shrink-0 mt-0.5" />
-                <span><strong>{lang === "bn" ? "৪টি বিশেষায়িত রিডার থিম" : "4 Reader Themes"}</strong>: Charcoal Dark, Mushaf Sepia, Soft Slate, ও Natural Light।</span>
+                <span><strong>{lang === "bn" ? "৪টি বিশেষায়িত রিডার থিম" : "4 Reader Themes"}</strong>: Deep Charcoal, Mushaf Sepia, Soft Slate, ও Natural Light।</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-rose-500 shrink-0 mt-0.5" />

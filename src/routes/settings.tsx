@@ -461,32 +461,32 @@ function SettingsPage() {
             </div>
           </button>
 
-          {/* Option 3: Soft Charcoal Slate Dark */}
+          {/* Option 3: Deep Charcoal Dark */}
           <button
             type="button"
             onClick={() => setThemeMode("dark")}
-            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3 sm:p-3.5 text-left transition-all cursor-pointer bg-[#161b22] ${
+            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3 sm:p-3.5 text-left transition-all cursor-pointer bg-[#131416] ${
               themeMode === "dark"
-                ? "border-[#38bdf8] ring-2 ring-[#38bdf8]/40 shadow-md scale-[1.01]"
-                : "border-white/15 hover:border-[#38bdf8]/60 shadow-xs"
+                ? "border-[#2dd4bf] ring-2 ring-[#2dd4bf]/40 shadow-md scale-[1.01]"
+                : "border-white/15 hover:border-[#2dd4bf]/60 shadow-xs"
             }`}
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#e6edf3]">
-                  <span className="size-3 sm:size-3.5 rounded-full bg-[#1f2733] border border-[#38bdf8] inline-block shadow-xs shrink-0" />
-                  {lang === "bn" ? "চারকোল ও স্লেট ডার্ক" : "Charcoal & Slate Dark"}
+                <span className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#f1f3f5]">
+                  <span className="size-3 sm:size-3.5 rounded-full bg-[#1c1d22] border border-[#2dd4bf] inline-block shadow-xs shrink-0" />
+                  {lang === "bn" ? "ডীপ চারকোল ডার্ক" : "Deep Charcoal Dark"}
                 </span>
-                <Moon className="size-3.5 text-[#38bdf8]" />
+                <Moon className="size-3.5 text-[#2dd4bf]" />
               </div>
-              <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-[11px] text-[#8b9bb0] leading-relaxed">
+              <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-[11px] text-[#9ca3af] leading-relaxed">
                 {lang === "bn"
-                  ? "মার্জিত সফট চারকোল ব্যাকগ্রাউন্ড ও শান্ত আলো। চোখের জন্য আরামদায়ক।"
-                  : "Gentle charcoal slate tone with soothing contrast. Easy on the eyes."}
+                  ? "প্রিমিয়াম ডীপ চারকোল ব্যাকগ্রাউন্ড ও শান্ত আলো। দীর্ঘ সময় পড়ার জন্য আদর্শ।"
+                  : "Premium deep charcoal finish with soothing contrast. Ideal for long reading sessions."}
               </p>
             </div>
             <div className="mt-2.5 sm:mt-3 flex items-center justify-between border-t border-white/15 pt-1.5 sm:pt-2 text-[10px] sm:text-[11px]">
-              <span className="font-mono text-[#38bdf8] font-bold">
+              <span className="font-mono text-[#2dd4bf] font-bold">
                 {themeMode === "dark" ? "✓ " + (lang === "bn" ? "সক্রিয়" : "Active") : (lang === "bn" ? "নির্বাচন করুন" : "Select")}
               </span>
             </div>

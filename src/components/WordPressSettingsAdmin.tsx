@@ -2112,28 +2112,28 @@ export function WordPressSettingsAdmin({
                   </div>
                 </button>
 
-                {/* Option 3: Soft Charcoal Dark */}
+                {/* Option 3: Deep Charcoal Dark */}
                 <button
                   type="button"
                   onClick={() => setThemeMode("dark")}
-                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#161b22] ${
+                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#131416] ${
                     themeMode === "dark"
-                      ? "border-[#38bdf8] ring-2 ring-[#38bdf8]/40 shadow-sm"
-                      : "border-white/15 hover:border-[#38bdf8]/60 shadow-2xs"
+                      ? "border-[#2dd4bf] ring-2 ring-[#2dd4bf]/40 shadow-sm"
+                      : "border-white/15 hover:border-[#2dd4bf]/60 shadow-2xs"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#e6edf3]">
-                      <span className="size-3 rounded-full bg-[#1f2733] border border-[#38bdf8] inline-block shadow-2xs shrink-0" />
-                      চারকোল ডার্ক
+                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#f1f3f5]">
+                      <span className="size-3 rounded-full bg-[#1c1d22] border border-[#2dd4bf] inline-block shadow-2xs shrink-0" />
+                      ডীপ চারকোল
                     </span>
-                    <Moon className="size-3 text-[#38bdf8]" />
+                    <Moon className="size-3 text-[#2dd4bf]" />
                   </div>
-                  <p className="mt-1.5 text-[10px] text-[#8b9bb0] leading-relaxed">
-                    মার্জিত সফট চারকোল ও আরামদায়ক স্লেট ডার্ক।
+                  <p className="mt-1.5 text-[10px] text-[#9ca3af] leading-relaxed">
+                    মার্জিত ডীপ চারকোল ও আরামদায়ক ডার্ক টোন।
                   </p>
                   <div className="mt-2 border-t border-white/15 pt-1.5 text-[10px]">
-                    <span className="font-mono text-[#38bdf8] font-bold">
+                    <span className="font-mono text-[#2dd4bf] font-bold">
                       {themeMode === "dark" ? "✓ সক্রিয়" : "নির্বাচন করুন"}
                     </span>
                   </div>

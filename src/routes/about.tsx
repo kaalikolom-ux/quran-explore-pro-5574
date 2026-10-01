@@ -416,7 +416,7 @@ function AboutPage() {
           <p className="text-xs text-muted-foreground leading-relaxed">
             {lang === "bn"
               ? "মুশাফ সেপিয়া, প্রাকৃতিক স্লেট ও ডার্ক মোডের মাধ্যমে দীর্ঘ সময় একটানা পড়ার পূর্ণ স্বাচ্ছন্দ্য।"
-              : "Eye-comfort themes including Mushaf Sepia, Cool Slate, and Charcoal Dark for effortless study."}
+              : "Eye-comfort themes including Mushaf Sepia, Cool Slate, and Deep Charcoal for effortless study."}
           </p>
         </div>
       </div>

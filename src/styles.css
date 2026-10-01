@@ -302,41 +302,41 @@
   --sparkle-star4: #1a8e80;
 }
 
-/* ৩. সফট চারকোল ও স্লেট ডার্ক মোড (আই-কমফোর্ট ও মার্জিত কালচে-ধূসর টোন) */
+/* ৩. ডীপ চারকোল ডার্ক মোড (Deep Charcoal Eye-Comfort Theme) */
 .dark {
-  --chrome: #121820;
-  --chrome-foreground: #e6edf3;
+  --chrome: #0f1013;
+  --chrome-foreground: #f1f3f5;
   --radius: 0.75rem;
 
-  --background: #161b22;
-  --foreground: #e6edf3;
-  --card: #1f2733;
-  --card-foreground: #e6edf3;
-  --popover: #1f2733;
-  --popover-foreground: #e6edf3;
+  --background: #131416;
+  --foreground: #f1f3f5;
+  --card: #1c1d22;
+  --card-foreground: #f1f3f5;
+  --popover: #1c1d22;
+  --popover-foreground: #f1f3f5;
   --primary: #2dd4bf;
-  --primary-foreground: #0d161b;
-  --secondary: #283240;
-  --secondary-foreground: #e6edf3;
-  --muted: #242d3a;
-  --muted-foreground: #8b9bb0;
-  --accent: #2b3646;
+  --primary-foreground: #0d1216;
+  --secondary: #26282e;
+  --secondary-foreground: #f1f3f5;
+  --muted: #222429;
+  --muted-foreground: #9ca3af;
+  --accent: #282a30;
   --accent-foreground: #38bdf8;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.12);
-  --input: rgba(255, 255, 255, 0.14);
+  --border: rgba(255, 255, 255, 0.10);
+  --input: rgba(255, 255, 255, 0.12);
   --ring: #2dd4bf;
-  --sidebar: #13181f;
-  --sidebar-foreground: #e6edf3;
+  --sidebar: #0f1013;
+  --sidebar-foreground: #f1f3f5;
   --sidebar-primary: #2dd4bf;
-  --sidebar-primary-foreground: #0d161b;
-  --sidebar-accent: #1e2632;
-  --sidebar-accent-foreground: #e6edf3;
-  --sidebar-border: rgba(255, 255, 255, 0.12);
+  --sidebar-primary-foreground: #0d1216;
+  --sidebar-accent: #1a1b20;
+  --sidebar-accent-foreground: #f1f3f5;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
   --sidebar-ring: #2dd4bf;
 
-  --gradient-hero: linear-gradient(180deg, #13181f 0%, #1c232d 100%);
+  --gradient-hero: linear-gradient(180deg, #0e0f12 0%, #17181c 100%);
 
   --sparkle-glow: rgba(45, 212, 191, 0.55);
   --sparkle-glow-accent: rgba(56, 189, 248, 0.45);
