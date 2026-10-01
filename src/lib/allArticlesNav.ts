@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+  "id": "e7f8a9b0-c1d2-4345-e678-9abcdef01234",
+  "slug": "quranic-words-in-quranic-light-zawj-hur-shirk-tathir-tasbih",
+  "title_bn": "কুরআনের শব্দ কুরআনের আলোতেই: জাওজ, হূর, শির্ক, তাতহীর ও তাসবীহের ভাষাতাত্ত্বিক অনুসন্ধান",
+  "title_en": "Understanding Quranic Words Through the Quran: A Linguistic Inquiry into Zawj, Hur, Shirk, Tathir, and Tasbih"
+},
+  {
   "id": "d6e7f8a9-b0c1-4234-d567-89abcdef0123",
   "slug": "rasul-ulil-amr-obedience-linguistic-analysis-surah-nisa-4-59",
   "title_bn": "রাসূল, উলিল-আমর এবং আনুগত্য: সূরা আন-নিসা ৪:৫৯-এর ভাষাগত পাঠ",
