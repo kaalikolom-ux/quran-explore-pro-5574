@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+  "id": "c5d6e7f8-a9b0-4123-c456-789abcdef012",
+  "slug": "bani-israil-is-it-merely-a-lineage-identity-in-the-quran",
+  "title_bn": "বনী ইসরাইল: কুরআনে কি এটি শুধু একটি বংশপরিচয়?",
+  "title_en": "Bani Isra'il: Is It Merely a Lineage Identity in the Quran?"
+},
+  {
   "id": "b4c5d6e7-f8a9-4012-b345-6789abcdef01",
   "slug": "siyam-hajj-qurban-are-quranic-concepts-broader-than-conventional-rituals",
   "title_bn": "সিয়াম, হজ ও কুরবান: কুরআনের শব্দগুলো কি প্রচলিত অর্থের চেয়েও বিস্তৃত?",
