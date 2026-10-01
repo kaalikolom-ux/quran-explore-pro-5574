@@ -200,6 +200,64 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "150f1146-45ce-4c15-a0fb-949809009751",
+    "slug": "ghusl-of-the-deceased-human-dignity-privacy-quranic-analysis",
+    "title_bn": "মৃত্যের গোসল",
+    "title_en": "Ghusl of the Deceased: Human Dignity and Privacy in the Light of the Quran",
+    "excerpt_bn": "মৃত্যুর পর মানবদেহের মর্যাদা ও গোপনীয়তা কীভাবে রক্ষা করা হবে? প্রচলিত গোসল পদ্ধতির নিয়ম বনাম কুরআনে 'সাওআহ' আড়াল ও মানুষের সহজাত মর্যাদার ভাষাতাত্ত্বিক বিশ্লেষণ। আলম এম.-এর গবেষণা।",
+    "excerpt_en": "How should human dignity and bodily privacy be preserved after death? An in-depth linguistic and conceptual analysis of 'Saw'ah', 'Yuwari', and funeral traditions in the Quran by Alam M.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-10-01T23:54:32.184Z",
+    "created_at": "2026-10-01T23:54:32.184Z",
+    "updated_at": "2026-10-01T23:54:32.184Z",
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+    ],
+    "tags": [
+      "কুরআনিক",
+      "গবেষণা",
+      "মৃত্যের গোসল",
+      "মৃতদেহ",
+      "সাওআহ",
+      "ইউওয়ারী",
+      "মানব মর্যাদা",
+      "গোপনীয়তা",
+      "আলম এম."
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    "categories": [
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic"
+      },
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research"
+      }
+    ]
+  },
+  {
     "id": "af404eac-e0d2-4be4-89d6-0b6ebe01c2f0",
     "slug": "did-ibrahim-really-break-idols-quranic-reconsideration",
     "title_bn": "ইব্রাহিম কি সত্যিই মূর্তি ভেঙেছিলেন?",

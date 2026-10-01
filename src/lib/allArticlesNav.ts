@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "150f1146-45ce-4c15-a0fb-949809009751",
+    "slug": "ghusl-of-the-deceased-human-dignity-privacy-quranic-analysis",
+    "title_bn": "মৃত্যের গোসল",
+    "title_en": "Ghusl of the Deceased: Human Dignity and Privacy in the Light of the Quran"
+  },
+  {
     "id": "af404eac-e0d2-4be4-89d6-0b6ebe01c2f0",
     "slug": "did-ibrahim-really-break-idols-quranic-reconsideration",
     "title_bn": "ইব্রাহিম কি সত্যিই মূর্তি ভেঙেছিলেন?",
