@@ -6387,5 +6387,66 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
         "slug": "research"
       }
     ]
-  }
+  },
+  {
+  "id": "b4c5d6e7-f8a9-4012-b345-6789abcdef01",
+  "slug": "siyam-hajj-qurban-are-quranic-concepts-broader-than-conventional-rituals",
+  "title_bn": "সিয়াম, হজ ও কুরবান: কুরআনের শব্দগুলো কি প্রচলিত অর্থের চেয়েও বিস্তৃত?",
+  "title_en": "Siyam, Hajj, and Qurban: Are Quranic Concepts Broader Than Conventional Rituals?",
+  "excerpt_bn": "সিয়াম, রমাদান, হজ, সাফা-মারওয়া, হাদি ও কুরবান—কুরআনের এই কেন্দ্রীয় পরিভাষাগুলো কি কেবল প্রথাবদ্ধ আচার, নাকি এর চেয়েও বিস্তৃত এক জীবনব্যবস্থা? আরবি শব্দমূল (ك-ت-ب, و-ق-ي, ح-ج-ج, ق-ر-ب) এবং আন্তঃআয়াত সম্পর্কের আলোকে একটি ভারসাম্যপূর্ণ ও বিকল্প পাঠ। আলম এম.-এর বিশ্লেষণ।",
+  "excerpt_en": "Siyam, Ramadan, Hajj, Safa-Marwah, Hadi, and Qurban: Are these core Quranic terms merely traditional external rituals, or a comprehensive framework of consciousness, dialogue, and divine proximity? A balanced root-word and inter-textual analysis by Alam M.",
+  "published": true,
+  "published_at": "2026-10-01T02:20:00.000Z",
+  "created_at": "2026-10-01T02:20:00.000Z",
+  "updated_at": "2026-10-01T02:20:00.000Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সিয়াম",
+    "রমাদান",
+    "হজ",
+    "কুরবান",
+    "তাকওয়া",
+    "শব্দমূল",
+    "আলম এম."
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "quranic",
+    "slug": "quranic",
+    "description_bn": "সরাসরি কুরআনের আয়াত, তাদাব্বুর, ভাষাতত্ত্ব ও কেন্দ্রীয় বার্তা কেন্দ্রিক বিশ্লেষণমূলক সংকলন।",
+    "description_en": "In-depth thematic and textual reflections drawn directly from the Quran.",
+    "sort_order": 2,
+    "is_restricted": false
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research"
+    }
+  ]
+}
 ];

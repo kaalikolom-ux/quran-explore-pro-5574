@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+  "id": "b4c5d6e7-f8a9-4012-b345-6789abcdef01",
+  "slug": "siyam-hajj-qurban-are-quranic-concepts-broader-than-conventional-rituals",
+  "title_bn": "সিয়াম, হজ ও কুরবান: কুরআনের শব্দগুলো কি প্রচলিত অর্থের চেয়েও বিস্তৃত?",
+  "title_en": "Siyam, Hajj, and Qurban: Are Quranic Concepts Broader Than Conventional Rituals?"
+},
+  {
   "id": "6a7f8e12-4c5b-4d9e-87a3-9b1c2d3e4f5a",
   "slug": "does-allah-swear-by-his-creation-la-uqsimu",
   "title_bn": "আল্লাহ কি তাঁর সৃষ্টির কসম করেন?",
