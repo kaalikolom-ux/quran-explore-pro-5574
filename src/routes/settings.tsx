@@ -8,6 +8,7 @@ import {
   Layers,
   Database,
   Moon,
+  Sun,
   Check,
   Download,
   Eye,
@@ -405,14 +406,12 @@ function SettingsPage() {
             }`}
           >
             <div>
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2c231b]">
                   <span className="size-3.5 rounded-full bg-[#f4ecdc] border border-[#e2d3bb] inline-block shadow-xs shrink-0" />
                   {lang === "bn" ? "মুসহাফ সেপিয়া" : "Mushaf Sepia"}
                 </span>
-                <span className="self-start sm:self-auto rounded-full bg-[#ede2cf] px-2 py-0.5 text-[9px] font-bold text-[#1f6f43] border border-[#e2d3bb]">
-                  {lang === "bn" ? "চোখের প্রশান্তি" : "Eye Comfort"}
-                </span>
+                <Sun className="size-4 text-[#b07818]" />
               </div>
               <p className="mt-2 text-[11px] sm:text-xs text-[#796c5c] leading-relaxed">
                 {lang === "bn"

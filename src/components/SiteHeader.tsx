@@ -15,7 +15,7 @@ import {
   X,
   Search,
   Moon,
-  BookOpen,
+  Sun,
   LogIn,
   LogOut,
   LayoutGrid,
@@ -87,7 +87,7 @@ export function SiteHeader() {
       case "sepia":
         return {
           num: 1,
-          icon: <BookOpen className="size-4 text-[#1f6f43]" />,
+          icon: <Sun className="size-4 text-[#b07818]" />,
           name: lang === "bn" ? "মুসহাফ সেপিয়া" : "Mushaf Sepia",
           title: lang === "bn" ? "থিম ১: মুসহাফ সেপিয়া (ক্লিক করলে ডীপ চারকোল হবে)" : "Theme 1: Mushaf Sepia (Click for Deep Charcoal)",
         };

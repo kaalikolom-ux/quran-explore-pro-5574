@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { Copy, Check, Code2, ExternalLink, Sparkles, Moon, BookOpen } from "lucide-react";
+import { Copy, Check, Code2, ExternalLink, Sparkles, Moon, Sun } from "lucide-react";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -113,7 +113,7 @@ export function EmbedAyahDialog({
                     theme === "sepia" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  <BookOpen className="size-3" />
+                  <Sun className="size-3" />
                   <span>সেপিয়া</span>
                 </button>
                 <button

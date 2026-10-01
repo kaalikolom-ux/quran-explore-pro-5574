@@ -23,6 +23,7 @@ import {
   Database,
   User,
   Moon,
+  Sun,
   Smartphone,
   EyeOff,
   Zap,
@@ -2068,9 +2069,7 @@ export function WordPressSettingsAdmin({
                       <span className="size-3 rounded-full bg-[#f4ecdc] border border-[#e2d3bb] inline-block shadow-2xs shrink-0" />
                       মুসহাফ সেপিয়া
                     </span>
-                    <span className="rounded-full bg-[#ede2cf] px-1.5 py-0.5 text-[8px] font-bold text-[#1f6f43] border border-[#e2d3bb]">
-                      চোখের প্রশান্তি
-                    </span>
+                    <Sun className="size-3 text-[#b07818]" />
                   </div>
                   <p className="mt-1.5 text-[10px] text-[#796c5c] leading-relaxed">
                     মুদ্রিত কুরআনের মতো উষ্ণ ক্রিম টোন।
