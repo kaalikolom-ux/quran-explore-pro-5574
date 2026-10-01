@@ -166,9 +166,9 @@ export function GlobalSearchDialog({
   }, [cleanQ, articlesQuery.data]);
 
   const totalResults =
+    (cleanQ ? matchedArticles.length : 0) +
     (cleanQ ? matchedTopics.length : 0) +
-    (cleanQ ? matchedSurahs.length : 0) +
-    (cleanQ ? matchedArticles.length : 0);
+    (cleanQ ? matchedSurahs.length : 0);
 
   const handleSelectSurah = (surahId: number, targetAyah?: number) => {
     onOpenChange(false);
@@ -243,6 +243,16 @@ export function GlobalSearchDialog({
             সব ফলাফল {cleanQ && `(${totalResults})`}
           </button>
           <button
+            onClick={() => setActiveTab("articles")}
+            className={`flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
+              activeTab === "articles"
+                ? "bg-primary text-white shadow-xs"
+                : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+            }`}
+          >
+            <FileText className="size-3" /> আর্টিক্যাল ও পোস্ট ({matchedArticles.length})
+          </button>
+          <button
             onClick={() => setActiveTab("topics")}
             className={`flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
               activeTab === "topics"
@@ -261,16 +271,6 @@ export function GlobalSearchDialog({
             }`}
           >
             <BookOpen className="size-3" /> সুরা ও আয়াত ({matchedSurahs.length})
-          </button>
-          <button
-            onClick={() => setActiveTab("articles")}
-            className={`flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
-              activeTab === "articles"
-                ? "bg-primary text-white shadow-xs"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
-            }`}
-          >
-            <FileText className="size-3" /> আর্টিকেল ও পোস্ট ({matchedArticles.length})
           </button>
         </div>
 
@@ -319,11 +319,56 @@ export function GlobalSearchDialog({
             </div>
           )}
 
-          {/* ১. বিষয়ভিত্তিক অন্বেষা (Thematic Topics) */}
+          {/* ১. আর্টিক্যাল ও পোস্ট (Articles & Posts) - এখন সর্বপ্রথমে */}
+          {(activeTab === "all" || activeTab === "articles") && matchedArticles.length > 0 && (
+            <div className="space-y-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
+                <FileText className="size-3.5 text-primary" /> {lang === "en" ? "Articles & Posts" : "আর্টিক্যাল ও পোস্ট"} ({matchedArticles.length})
+              </p>
+
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                {matchedArticles.map((a: any) => {
+                  const title = lang === "en" && a.title_en ? a.title_en : a.title_bn;
+                  const excerpt = lang === "en" && a.excerpt_en ? a.excerpt_en : a.excerpt_bn;
+
+                  return (
+                    <div
+                      key={a.id}
+                      onClick={() => handleSelectArticle(a.slug)}
+                      className="group flex gap-3 p-3 rounded-xl border border-border/70 bg-card hover:bg-primary/5 hover:border-primary/50 transition-all cursor-pointer"
+                    >
+                      {a.cover_image_url && (
+                        <img
+                          src={a.cover_image_url}
+                          alt={title}
+                          className="size-16 rounded-lg object-cover shrink-0 border border-border/40"
+                        />
+                      )}
+                      <div className="min-w-0 flex-1 flex flex-col justify-between">
+                        <div>
+                          <span className="text-[10px] font-semibold text-primary bg-primary/10 px-1.5 py-0.5 rounded">
+                            {a.category?.name_bn || "আর্টিকেল"}
+                          </span>
+                          <h4 className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1 mt-1">
+                            {title}
+                          </h4>
+                          <p className="text-[11px] text-muted-foreground line-clamp-2 mt-0.5">
+                            {excerpt || "বিস্তারিত পড়তে ক্লিক করুন..."}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* ২. বিষয়ভিত্তিক অন্বেষা (Thematic Topics) */}
           {(activeTab === "all" || activeTab === "topics") && matchedTopics.length > 0 && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                   <Sparkles className="size-3.5 text-amber-400" /> বিষয়ভিত্তিক ভাবার্থ ও বিজ্ঞান ({matchedTopics.length})
                 </p>
               </div>
@@ -370,7 +415,7 @@ export function GlobalSearchDialog({
             </div>
           )}
 
-          {/* ২. সুরা ও আয়াত (Surahs) */}
+          {/* ৩. সুরা ও আয়াত (Surahs) */}
           {(activeTab === "all" || activeTab === "surahs") && matchedSurahs.length > 0 && (
             <div className="space-y-3">
               <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
@@ -407,51 +452,6 @@ export function GlobalSearchDialog({
                     </span>
                   </button>
                 ))}
-              </div>
-            </div>
-          )}
-
-          {/* ৩. আর্টিকেল ও রিসার্চ পোস্ট (Articles & Posts) */}
-          {(activeTab === "all" || activeTab === "articles") && matchedArticles.length > 0 && (
-            <div className="space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                <FileText className="size-3.5 text-primary" /> আর্টিকেল ও গবেষণাপত্র ({matchedArticles.length})
-              </p>
-
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                {matchedArticles.map((a: any) => {
-                  const title = lang === "en" && a.title_en ? a.title_en : a.title_bn;
-                  const excerpt = lang === "en" && a.excerpt_en ? a.excerpt_en : a.excerpt_bn;
-
-                  return (
-                    <div
-                      key={a.id}
-                      onClick={() => handleSelectArticle(a.slug)}
-                      className="group flex gap-3 p-3 rounded-xl border border-border/70 bg-card hover:bg-primary/5 hover:border-primary/50 transition-all cursor-pointer"
-                    >
-                      {a.cover_image_url && (
-                        <img
-                          src={a.cover_image_url}
-                          alt={title}
-                          className="size-16 rounded-lg object-cover shrink-0 border border-border/40"
-                        />
-                      )}
-                      <div className="min-w-0 flex-1 flex flex-col justify-between">
-                        <div>
-                          <span className="text-[10px] font-semibold text-primary bg-primary/10 px-1.5 py-0.5 rounded">
-                            {a.category?.name_bn || "আর্টিকেল"}
-                          </span>
-                          <h4 className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1 mt-1">
-                            {title}
-                          </h4>
-                          <p className="text-[11px] text-muted-foreground line-clamp-2 mt-0.5">
-                            {excerpt || "বিস্তারিত পড়তে ক্লিক করুন..."}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
               </div>
             </div>
           )}
