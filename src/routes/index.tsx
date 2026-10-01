@@ -420,7 +420,7 @@ function HomePage() {
           <div className="mt-3 sm:mt-4 max-w-4xl">
             <h1 className="text-3xl font-bold leading-normal text-[#2c231b] dark:text-white sm:text-4xl md:text-5xl font-serif">
               {lang === "bn" ? (
-                "পবিত্র কুরআন বুঝে পড়ুন — কুরআন অন্বেষা"
+                "কুরআন বুঝে পড়ুন — কুরআন অন্বেষা"
               ) : (
                 <span>
                   The Holy Quran — <span className="inline-block sm:inline whitespace-nowrap">understand it</span>
@@ -429,7 +429,7 @@ function HomePage() {
             </h1>
 
             {/* ফিক্সড মিনিমাম হাইট দিয়ে লেআউট শিফট প্রতিরোধ */}
-            <div className="mt-3 sm:mt-4 min-h-[40px] sm:min-h-[48px] text-xl font-semibold sm:text-2xl md:text-3xl font-serif flex items-center justify-center sm:justify-start text-[#125b68] dark:text-emerald-300">
+            <div className="mt-3 sm:mt-4 min-h-[40px] sm:min-h-[48px] text-xl font-bold sm:text-2xl md:text-3xl font-serif flex items-center justify-center sm:justify-start text-[#093d47] dark:text-emerald-300">
               <Typewriter
                 words={
                   lang === "bn"
@@ -447,6 +447,7 @@ function HomePage() {
                       ]
                 }
                 delayBetweenWords={4500}
+                className="text-[#093d47] dark:text-emerald-300 drop-shadow-none dark:drop-shadow-md"
               />
             </div>
           </div>
