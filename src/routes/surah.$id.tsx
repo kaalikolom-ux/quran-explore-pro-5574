@@ -91,6 +91,7 @@ import {
 } from "@/components/ui/dialog";
 import { EmbedAyahDialog } from "@/components/EmbedAyahDialog";
 import { ShareAyahDialog } from "@/components/ShareAyahDialog";
+import { ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
 
 type SurahSearchParams = {
   ayah?: number;
@@ -3991,7 +3992,7 @@ function SurahDetailPage() {
           onOpenChange={(open) => !open && setShareAyah(null)}
           surahId={surahId}
           surahNameBn={meta.name_bn}
-          surahNameEn={meta.name_en}
+          surahNameEn={ALL_SURAHS_DATABASE.find((s) => s.id === surahId)?.name_en || meta.name_ar || ""}
           totalAyahs={meta.total || currentSurahData?.ayahs?.length || 1}
           initialAyah={shareAyah}
           ayahs={currentSurahData?.ayahs || []}

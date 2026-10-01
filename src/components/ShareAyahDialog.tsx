@@ -26,14 +26,15 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { localNumber } from "@/lib/quran";
+import { ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
 import type { QuranAyah } from "@/routes/surah.$id";
 
 interface ShareAyahDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   surahId: number;
-  surahNameBn: string;
-  surahNameEn: string;
+  surahNameBn?: string;
+  surahNameEn?: string;
   totalAyahs: number;
   initialAyah: number;
   ayahs: QuranAyah[];
@@ -49,6 +50,16 @@ export function ShareAyahDialog({
   initialAyah,
   ayahs,
 }: ShareAyahDialogProps) {
+  const surahMeta = useMemo(() => {
+    return ALL_SURAHS_DATABASE.find((s) => s.id === surahId);
+  }, [surahId]);
+
+  const resolvedSurahNameBn = surahNameBn || surahMeta?.name_bn || `সুরা ${surahId}`;
+  const resolvedSurahNameEn =
+    (surahNameEn && surahNameEn !== "undefined" ? surahNameEn : "") ||
+    surahMeta?.name_en ||
+    "";
+
   // 1. Range State
   const [fromAyah, setFromAyah] = useState<number>(initialAyah || 1);
   const [toAyah, setToAyah] = useState<number>(initialAyah || 1);
@@ -61,6 +72,7 @@ export function ShareAyahDialog({
   const [showTransliteration, setShowTransliteration] = useState(false);
   const [showConventionalBn, setShowConventionalBn] = useState(true); // আক্ষরিক অনুবাদ
   const [showAnweshaBn, setShowAnweshaBn] = useState(true); // কুরআন অন্বেষা
+  const [showLexiconNotes, setShowLexiconNotes] = useState(false); // লেক্সিকন ও তাদাব্বুর নোট
   const [showSahih, setShowSahih] = useState(false); // Sahih International
   const [showPickthall, setShowPickthall] = useState(false); // Pickthall
   const [showYusufAli, setShowYusufAli] = useState(false); // Yusuf Ali
@@ -154,6 +166,7 @@ export function ShareAyahDialog({
     setShowTransliteration(enabled);
     setShowConventionalBn(enabled);
     setShowAnweshaBn(enabled);
+    setShowLexiconNotes(enabled);
     setShowSahih(enabled);
     setShowPickthall(enabled);
     setShowYusufAli(enabled);
@@ -168,6 +181,7 @@ export function ShareAyahDialog({
     setShowTransliteration(false);
     setShowConventionalBn(true);
     setShowAnweshaBn(true);
+    setShowLexiconNotes(false);
     setShowSahih(false);
     setShowPickthall(false);
     setShowYusufAli(false);
@@ -216,12 +230,13 @@ export function ShareAyahDialog({
         : `${localNumber(fromAyah, "bn")}–${localNumber(toAyah, "bn")}`;
 
     const isWholeSurah = fromAyah === 1 && toAyah === totalAyahs;
+    const enTitle = resolvedSurahNameEn ? ` (${resolvedSurahNameEn})` : "";
 
     let out = "";
     if (isWholeSurah) {
-      out += `📖 সুরা ${surahNameBn} (${surahNameEn}) [পূর্ণাঙ্গ সুরা — ১–${localNumber(totalAyahs, "bn")} আয়াত]\n\n`;
+      out += `📖 সুরা ${resolvedSurahNameBn}${enTitle} [পূর্ণাঙ্গ সুরা — ১–${localNumber(totalAyahs, "bn")} আয়াত]\n\n`;
     } else {
-      out += `📖 সুরা ${surahNameBn} (${surahId}:${rangeBn})\n\n`;
+      out += `📖 সুরা ${resolvedSurahNameBn}${enTitle} (${localNumber(surahId, "bn")}:${rangeBn})\n\n`;
     }
 
     selectedAyahs.forEach((ay, idx) => {
@@ -231,16 +246,33 @@ export function ShareAyahDialog({
       }
 
       // 1. পুরো আরবি আয়াত
-      if (showArabic && ay.text_uthmani) {
-        out += `${ay.text_uthmani.trim()}\n\n`;
+      const arabicText =
+        (ay.text_uthmani && ay.text_uthmani.trim()) ||
+        (ay.words && ay.words.length > 0
+          ? ay.words
+              .map((w: any) => (w.text_uthmani || w.arabic || w.text || "").trim())
+              .filter(Boolean)
+              .join(" ")
+              .trim()
+          : "");
+
+      if (showArabic && arabicText) {
+        out += `${arabicText}\n\n`;
       }
 
       // 2. শব্দে শব্দে অর্থ
       if (showWbw && ay.words && ay.words.length > 0) {
         const wbwParts = ay.words
-          .map((w) => {
-            const ar = (w.arabic || "").trim();
-            const bn = cleanText(w.translation_bn || w.translation_en);
+          .filter((w: any) => {
+            const isMarker =
+              w.grammar_bn === "মার্কার" ||
+              w.char_type_name === "end" ||
+              /^[\u0660-\u0669\d]+$/.test((w.text_uthmani || "").trim());
+            return !isMarker;
+          })
+          .map((w: any) => {
+            const ar = (w.text_uthmani || (w as any).arabic || (w as any).text || "").trim();
+            const bn = cleanText(w.translation_bn || w.translation_en || "");
             if (!ar) return "";
             return bn ? `${ar} (${bn})` : ar;
           })
@@ -252,24 +284,42 @@ export function ShareAyahDialog({
       }
 
       // 3. উচ্চারণ
-      if (showTransliteration && ay.transliteration) {
-        out += `[উচ্চারণ]:\n${cleanText(ay.transliteration)}\n\n`;
+      const tr = cleanText(ay.transliteration);
+      if (showTransliteration && tr) {
+        out += `[উচ্চারণ]:\n${tr}\n\n`;
       }
 
       // 4. আক্ষরিক অনুবাদ
-      const literalBn = cleanText(ay.conventional_bn || (ay as any).translation_bn);
+      const literalBn = cleanText(ay.conventional_bn || (ay as any).translation_bn || (ay as any).bn_text);
       if (showConventionalBn && literalBn) {
         out += `[আক্ষরিক অনুবাদ]:\n${literalBn}\n\n`;
       }
 
-      // 5. কুরআন অন্বেষা অনুবাদ
+      // 5. কুরআন অন্বেষা অনুবাদ ও তাদাব্বুর
       const anweshaBn = cleanText(ay.modern_translation_bn);
-      if (showAnweshaBn && anweshaBn) {
-        out += `[কুরআন অন্বেষা]:\n${anweshaBn}\n\n`;
+      const lexiconNote = cleanText(ay.lexicon_modern_notes || (ay as any).metadata?.lexicon_modern_notes);
+
+      if (showAnweshaBn) {
+        if (anweshaBn) {
+          out += `[কুরআন অন্বেষা]:\n${anweshaBn}\n\n`;
+        } else if (lexiconNote && !showLexiconNotes) {
+          out += `[কুরআন অন্বেষা (তাদাব্বুর)]:\n${lexiconNote}\n\n`;
+        } else if (!showLexiconNotes) {
+          out += `[কুরআন অন্বেষা]:\n(এই আয়াতের আধুনিক তাদাব্বুর অনুবাদ প্রস্তুত হচ্ছে...)\n\n`;
+        }
+      }
+
+      // 5.1 লেক্সিকন ও ভাষাতত্ত্ব নোট (যদি আলাদাভাবে সিলেক্ট করা হয়)
+      if (showLexiconNotes && lexiconNote) {
+        out += `[লেক্সিকন ও ভাষাতত্ত্ব নোট]:\n${lexiconNote}\n\n`;
       }
 
       // 6. English: Sahih International
-      const sahih = cleanText(ay.english_translations?.sahih_international);
+      const sahih = cleanText(
+        ay.english_translations?.sahih_international ||
+        (ay as any).translation_en ||
+        (ay as any).conventional_en
+      );
       if (showSahih && sahih) {
         out += `[Sahih International]:\n${sahih}\n\n`;
       }
@@ -293,7 +343,7 @@ export function ShareAyahDialog({
       }
 
       // 10. মেটা ডাটা / আয়াত প্রসঙ্গ
-      const metaText = cleanText(ay.meta_bn);
+      const metaText = cleanText(ay.meta_bn || (ay as any).metadata?.theme || ay.meta_en);
       if (showMetaData && metaText) {
         out += `[মেটা ডাটা / প্রসঙ্গ]:\n${metaText}\n\n`;
       }
@@ -315,14 +365,15 @@ export function ShareAyahDialog({
     fromAyah,
     toAyah,
     totalAyahs,
-    surahNameBn,
-    surahNameEn,
+    resolvedSurahNameBn,
+    resolvedSurahNameEn,
     surahId,
     showArabic,
     showWbw,
     showTransliteration,
     showConventionalBn,
     showAnweshaBn,
+    showLexiconNotes,
     showSahih,
     showPickthall,
     showYusufAli,
@@ -339,8 +390,8 @@ export function ShareAyahDialog({
       setCopiedText(true);
       toast.success(
         fromAyah === toAyah
-          ? `সুরা ${surahNameBn} আয়াত ${localNumber(fromAyah, "bn")} এর বিবরণ কপি হয়েছে!`
-          : `সুরা ${surahNameBn} আয়াত ${localNumber(fromAyah, "bn")}–${localNumber(toAyah, "bn")} এর বিবরণ কপি হয়েছে!`
+          ? `সুরা ${resolvedSurahNameBn} আয়াত ${localNumber(fromAyah, "bn")} এর বিবরণ কপি হয়েছে!`
+          : `সুরা ${resolvedSurahNameBn} আয়াত ${localNumber(fromAyah, "bn")}–${localNumber(toAyah, "bn")} এর বিবরণ কপি হয়েছে!`
       );
       setTimeout(() => setCopiedText(false), 2500);
     }
@@ -359,7 +410,7 @@ export function ShareAyahDialog({
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({
-          title: `সুরা ${surahNameBn} (${surahId}:${localNumber(fromAyah, "bn")}${
+          title: `সুরা ${resolvedSurahNameBn} (${localNumber(surahId, "bn")}:${localNumber(fromAyah, "bn")}${
             fromAyah !== toAyah ? `–${localNumber(toAyah, "bn")}` : ""
           })`,
           text: formattedShareText,
@@ -382,13 +433,13 @@ export function ShareAyahDialog({
 
   const whatsappUrl = `https://api.whatsapp.com/send?text=${encodedText}`;
   const telegramUrl = `https://t.me/share/url?url=${encodedUrl}&text=${encodeURIComponent(
-    `সুরা ${surahNameBn} (${surahId}:${localNumber(fromAyah, "bn")}${
+    `সুরা ${resolvedSurahNameBn} (${localNumber(surahId, "bn")}:${localNumber(fromAyah, "bn")}${
       fromAyah !== toAyah ? `–${localNumber(toAyah, "bn")}` : ""
     })\n\n` + formattedShareText.slice(0, 300) + "..."
   )}`;
   const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
   const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
-    `সুরা ${surahNameBn} (${surahId}:${localNumber(fromAyah, "bn")}${
+    `সুরা ${resolvedSurahNameBn} (${localNumber(surahId, "bn")}:${localNumber(fromAyah, "bn")}${
       fromAyah !== toAyah ? `–${localNumber(toAyah, "bn")}` : ""
     }) — কুরআন অন্বেষা\n${shareUrl}`
   )}`;
@@ -416,7 +467,8 @@ export function ShareAyahDialog({
                   )}
                 </DialogTitle>
                 <DialogDescription className="text-xs text-muted-foreground mt-0.5">
-                  সুরা {surahNameBn} ({surahNameEn}) &bull; মোট {localNumber(totalAyahs, "bn")}টি আয়াত
+                  সুরা {resolvedSurahNameBn}
+                  {resolvedSurahNameEn ? ` (${resolvedSurahNameEn})` : ""} &bull; মোট {localNumber(totalAyahs, "bn")}টি আয়াত
                 </DialogDescription>
               </div>
             </div>
@@ -669,6 +721,25 @@ export function ShareAyahDialog({
                   <span className="text-[10px] text-muted-foreground block truncate">আধুনিক তাদাব্বুর ও ভাষাতত্ত্ব</span>
                 </div>
                 <Badge className="bg-primary/15 text-primary text-[10px] px-1.5 py-0 shrink-0 border border-primary/30">অন্বেষা</Badge>
+              </label>
+
+              {/* Option 4.1: Lexicon Notes */}
+              <label
+                className={`flex items-center gap-2.5 p-2 rounded-lg border cursor-pointer select-none transition-colors ${
+                  showLexiconNotes ? "bg-primary/5 border-primary/40 text-foreground" : "border-border/70 text-muted-foreground hover:bg-muted/40"
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  checked={showLexiconNotes}
+                  onChange={(e) => setShowLexiconNotes(e.target.checked)}
+                  className="size-4 rounded-sm border-primary text-primary accent-primary cursor-pointer"
+                />
+                <div className="flex-1 min-w-0">
+                  <span className="font-semibold block text-foreground">লেক্সিকন ও ভাষাতত্ত্ব নোট</span>
+                  <span className="text-[10px] text-muted-foreground block truncate">শব্দমূল ও বৈজ্ঞানিক বিশ্লেষণ</span>
+                </div>
+                <Badge variant="outline" className="text-[10px] px-1 py-0 shrink-0">লেক্সিকন</Badge>
               </label>
 
               {/* Option 5: Transliteration */}
