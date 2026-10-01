@@ -90,6 +90,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { EmbedAyahDialog } from "@/components/EmbedAyahDialog";
+import { ShareAyahDialog } from "@/components/ShareAyahDialog";
 
 type SurahSearchParams = {
   ayah?: number;
@@ -3062,18 +3063,11 @@ function SurahDetailPage() {
     toast.success("আয়াত সম্পূর্ণ কপি করা হয়েছে");
   }, [meta.name_bn, surahId]);
 
+  const [shareAyah, setShareAyah] = useState<number | null>(null);
+
   const handleShareAyah = useCallback((ayahNum: number) => {
-    const shareUrl = `${window.location.origin}/surah/${surahId}?ayah=${ayahNum}`;
-    if (navigator.share) {
-      navigator.share({
-        title: `সুরা ${meta.name_bn} - আয়াত ${ayahNum}`,
-        url: shareUrl,
-      }).catch(() => {});
-    } else {
-      navigator.clipboard.writeText(shareUrl);
-      toast.success("আয়াতের লিংক কপি করা হয়েছে");
-    }
-  }, [meta.name_bn, surahId]);
+    setShareAyah(ayahNum);
+  }, []);
 
   const [embedAyah, setEmbedAyah] = useState<number | null>(null);
 
@@ -3552,6 +3546,18 @@ function SurahDetailPage() {
               <span className="ml-1 text-[11px] font-medium">{lang === "bn" ? "সিঙ্ক" : "Sync"}</span>
             </Button>
 
+            {/* সুরা / আয়াত শেয়ার বাটন */}
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => handleShareAyah(1)}
+              className="h-7 px-2 text-[11px] font-medium transition-all shrink-0 cursor-pointer text-muted-foreground hover:text-foreground hover:border-primary/40 flex items-center gap-1"
+              title={lang === "bn" ? "আয়াত বা সম্পূর্ণ সুরা শেয়ার করুন" : "Share Ayahs or Surah"}
+            >
+              <Share2 className="size-3.5 text-primary" />
+              <span className="hidden sm:inline">{lang === "bn" ? "শেয়ার" : "Share"}</span>
+            </Button>
+
             <Button
               size="sm"
               variant="outline"
@@ -3976,6 +3982,19 @@ function SurahDetailPage() {
           surahId={surahId}
           surahName={meta.name_bn}
           ayahNum={embedAyah}
+        />
+      )}
+
+      {shareAyah !== null && (
+        <ShareAyahDialog
+          open={shareAyah !== null}
+          onOpenChange={(open) => !open && setShareAyah(null)}
+          surahId={surahId}
+          surahNameBn={meta.name_bn}
+          surahNameEn={meta.name_en}
+          totalAyahs={meta.total || currentSurahData?.ayahs?.length || 1}
+          initialAyah={shareAyah}
+          ayahs={currentSurahData?.ayahs || []}
         />
       )}
 
