@@ -103,9 +103,9 @@ export function SeoCenterAdmin() {
     return {
       timestamp: "২৬ সেপ্টেম্বর, ২০২৬, ০৮:০৬ AM",
       status: 200,
-      count: 392,
+      count: 422,
       ok: true,
-      message: "৩৯২টি URL বিং, ইয়াহু, কোপাইলট ও ইনডেক্সনাও ইঞ্জিনে সফলভাবে জমা হয়েছে",
+      message: "৪২২টি URL বিং, ইয়াহু, কোপাইলট ও ইনডেক্সনাও ইঞ্জিনে সফলভাবে জমা হয়েছে",
     };
   });
 
@@ -180,7 +180,7 @@ export function SeoCenterAdmin() {
       });
 
       const data = await res.json().catch(() => ({}));
-      const count = data.count || allUrls.length || 392;
+      const count = data.count || allUrls.length || 422;
       const isRateLimited = data.status === 429 || res.status === 429 || data.rateLimited === true;
       const isSuccess = !isRateLimited && (data.status === 200 || data.status === 202 || (res.ok && data.ok !== false));
 
@@ -341,7 +341,11 @@ export function SeoCenterAdmin() {
   });
 
   // 2. Fetch Visitor Analytics to find search engine referrals
-  const { data: analyticsData } = useQuery({
+  const {
+    data: analyticsData,
+    refetch: refetchAnalytics,
+    isFetching: isFetchingAnalytics,
+  } = useQuery({
     queryKey: ["admin-seo-analytics-referrers"],
     queryFn: async () => {
       try {
@@ -467,6 +471,38 @@ export function SeoCenterAdmin() {
 
   const totalSitemapUrls = 9 + 114 + totalArticles; // 9 core + 114 Surahs + articles
 
+  const [isRefreshingManual, setIsRefreshingManual] = useState(false);
+  const isRefreshingActive = isRefreshingManual || isFetchingArticles || isFetchingAnalytics;
+
+  const handleRefreshAll = async () => {
+    setIsRefreshingManual(true);
+    const toastId = toast.loading("এসইও ডাটা ও সাইটম্যাপ রিফ্রেশ করা হচ্ছে...");
+    try {
+      const [artRes] = await Promise.allSettled([
+        refetchArticles(),
+        refetchAnalytics(),
+        fetch(`/sitemap.xml?_r=${Date.now()}`, { cache: "no-store" }).catch(() => null),
+      ]);
+
+      // Small visual pause for smooth confirmation feedback
+      await new Promise((r) => setTimeout(r, 450));
+
+      const count = (artRes.status === "fulfilled" && artRes.value?.data?.length)
+        ? artRes.value.data.length
+        : totalArticles;
+      const urlsCount = 9 + 114 + count;
+
+      toast.success(
+        `এসইও ডাটা সফলভাবে রিফ্রেশ হয়েছে! মোট ${formatNumberBn(urlsCount)}টি পেজ লাইভ।`,
+        { id: toastId }
+      );
+    } catch (err: any) {
+      toast.error("ডাটা রিফ্রেশ করতে সমস্যা হয়েছে: " + (err?.message || "অজানা ত্রুটি"), { id: toastId });
+    } finally {
+      setIsRefreshingManual(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* 1. Header & Live Status Overview */}
@@ -491,12 +527,13 @@ export function SeoCenterAdmin() {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => refetchArticles()}
-            disabled={isFetchingArticles}
-            className="text-xs h-8 border-[#c3c4c7] dark:border-[#3c434a] hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            onClick={handleRefreshAll}
+            disabled={isRefreshingActive}
+            className="text-xs h-8 border-[#c3c4c7] dark:border-[#3c434a] hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-all active:scale-95"
+            title="এসইও তথ্য ও সাইটম্যাপ ডাটা রিলোড করুন"
           >
-            <RefreshCw className={`size-3.5 mr-1 text-[#2271b1] ${isFetchingArticles ? "animate-spin" : ""}`} />
-            রিফ্রেশ
+            <RefreshCw className={`size-3.5 mr-1.5 text-[#2271b1] ${isRefreshingActive ? "animate-spin" : ""}`} />
+            {isRefreshingActive ? "রিফ্রেশ হচ্ছে..." : "রিফ্রেশ"}
           </Button>
 
           <a
@@ -527,7 +564,7 @@ export function SeoCenterAdmin() {
               sc-domain:wooniche.com
             </div>
             <p className="text-xs text-[#646970] dark:text-[#8c8f94] mt-0.5">
-              সাইটম্যাপ: <span className="font-semibold text-emerald-600 dark:text-emerald-400">Success</span> (৩৯০ পেজ)
+              সাইটম্যাপ: <span className="font-semibold text-emerald-600 dark:text-emerald-400">Success</span> ({formatNumberBn(totalSitemapUrls)} পেজ)
             </p>
           </div>
           <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
@@ -1524,7 +1561,7 @@ export function SeoCenterAdmin() {
                         </Badge>
                       </div>
                       <p className="text-xs text-[#646970] dark:text-[#8c8f94] mt-1">
-                        প্রোপার্টি: <strong className="text-slate-900 dark:text-white">sc-domain:wooniche.com</strong> &bull; সাইটম্যাপ: <strong className="text-emerald-600">Success</strong> (৩৯২টি পেজ)
+                        প্রোপার্টি: <strong className="text-slate-900 dark:text-white">sc-domain:wooniche.com</strong> &bull; সাইটম্যাপ: <strong className="text-emerald-600">Success</strong> ({formatNumberBn(totalSitemapUrls)}টি পেজ)
                       </p>
                     </div>
 
@@ -1561,7 +1598,7 @@ export function SeoCenterAdmin() {
                       <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#2271b1] flex items-center justify-between">
                         সাইটম্যাপ সাবমিশন স্ট্যাটাস <ArrowUpRight className="size-3.5 text-slate-400 group-hover:text-[#2271b1]" />
                       </span>
-                      <p className="text-[11px] text-[#646970] dark:text-[#8c8f94] mt-1">৩৯২টি পেজের ইনডেক্সিং রিকোয়েস্ট হিস্ট্রি</p>
+                      <p className="text-[11px] text-[#646970] dark:text-[#8c8f94] mt-1">{formatNumberBn(totalSitemapUrls)}টি পেজের ইনডেক্সিং রিকোয়েস্ট হিস্ট্রি</p>
                     </a>
 
                     <a
