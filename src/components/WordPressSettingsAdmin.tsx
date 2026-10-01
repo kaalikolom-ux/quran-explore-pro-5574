@@ -2112,28 +2112,28 @@ export function WordPressSettingsAdmin({
                   </div>
                 </button>
 
-                {/* Option 3: Midnight Dark */}
+                {/* Option 3: Soft Charcoal Dark */}
                 <button
                   type="button"
                   onClick={() => setThemeMode("dark")}
-                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#000000] ${
+                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#161b22] ${
                     themeMode === "dark"
-                      ? "border-[#eab308] ring-2 ring-[#eab308]/40 shadow-sm"
-                      : "border-white/15 hover:border-[#eab308]/60 shadow-2xs"
+                      ? "border-[#38bdf8] ring-2 ring-[#38bdf8]/40 shadow-sm"
+                      : "border-white/15 hover:border-[#38bdf8]/60 shadow-2xs"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#f4f4f5]">
-                      <span className="size-3 rounded-full bg-[#0d0d0e] border border-[#eab308] inline-block shadow-2xs shrink-0" />
-                      ব্ল্যাক অ্যান্ড গোল্ড
+                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#e6edf3]">
+                      <span className="size-3 rounded-full bg-[#1f2733] border border-[#38bdf8] inline-block shadow-2xs shrink-0" />
+                      চারকোল ডার্ক
                     </span>
-                    <Moon className="size-3 text-[#eab308]" />
+                    <Moon className="size-3 text-[#38bdf8]" />
                   </div>
-                  <p className="mt-1.5 text-[10px] text-[#a1a1aa] leading-relaxed">
-                    বিশুদ্ধ ব্ল্যাক ও মনোক্রোমে গোল্ডেন ইয়েলো।
+                  <p className="mt-1.5 text-[10px] text-[#8b9bb0] leading-relaxed">
+                    মার্জিত সফট চারকোল ও আরামদায়ক স্লেট ডার্ক।
                   </p>
                   <div className="mt-2 border-t border-white/15 pt-1.5 text-[10px]">
-                    <span className="font-mono text-[#eab308] font-bold">
+                    <span className="font-mono text-[#38bdf8] font-bold">
                       {themeMode === "dark" ? "✓ সক্রিয়" : "নির্বাচন করুন"}
                     </span>
                   </div>

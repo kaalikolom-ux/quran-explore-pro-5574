@@ -69,7 +69,7 @@ export function SiteHeader() {
   const THEMES: { id: ThemeMode; num: number; bn: string; en: string; icon: typeof Moon }[] = [
     { id: "sepia", num: 1, bn: "মুসহাফ সেপিয়া", en: "Mushaf Sepia", icon: BookOpen },
     { id: "slate", num: 2, bn: "নরম স্লেট", en: "Soft Slate", icon: Sparkles },
-    { id: "dark", num: 3, bn: "ব্ল্যাক অ্যান্ড গোল্ড", en: "Black & Gold Dark", icon: Moon },
+    { id: "dark", num: 3, bn: "চারকোল ডার্ক", en: "Charcoal Dark", icon: Moon },
     { id: "light", num: 4, bn: "ইয়েলো লাইট", en: "Yellow Light", icon: Sun },
   ];
 
@@ -85,7 +85,7 @@ export function SiteHeader() {
     const themeNames: Record<ThemeMode, { num: number; bn: string; en: string }> = {
       sepia: { num: 1, bn: "মুসহাফ সেপিয়া", en: "Mushaf Sepia" },
       slate: { num: 2, bn: "নরম স্লেট", en: "Soft Slate" },
-      dark: { num: 3, bn: "ব্ল্যাক অ্যান্ড গোল্ড", en: "Black & Gold Dark" },
+      dark: { num: 3, bn: "চারকোল ডার্ক", en: "Charcoal Dark" },
       light: { num: 4, bn: "ইয়েলো লাইট", en: "Yellow Light" },
     };
 
@@ -112,14 +112,14 @@ export function SiteHeader() {
           num: 2,
           icon: <Sparkles className="size-4 text-[#2563eb]" />,
           name: lang === "bn" ? "নরম স্লেট" : "Soft Slate",
-          title: lang === "bn" ? "থিম ২: নরম স্লেট (ক্লিক করলে ৩: ব্ল্যাক অ্যান্ড গোল্ড হবে)" : "Theme 2: Soft Slate (Click for 3: Black & Gold Dark)",
+          title: lang === "bn" ? "থিম ২: নরম স্লেট (ক্লিক করলে ৩: চারকোল ডার্ক হবে)" : "Theme 2: Soft Slate (Click for 3: Charcoal Dark)",
         };
       case "dark":
         return {
           num: 3,
-          icon: <Moon className="size-4 text-[#eab308]" />,
-          name: lang === "bn" ? "ব্ল্যাক অ্যান্ড গোল্ড" : "Black & Gold Dark",
-          title: lang === "bn" ? "থিম ৩: ব্ল্যাক অ্যান্ড গোল্ড (ক্লিক করলে ৪: ইয়েলো লাইট হবে)" : "Theme 3: Black & Gold Dark (Click for 4: Yellow Light)",
+          icon: <Moon className="size-4 text-[#38bdf8]" />,
+          name: lang === "bn" ? "চারকোল ডার্ক" : "Charcoal Dark",
+          title: lang === "bn" ? "থিম ৩: চারকোল ডার্ক (ক্লিক করলে ৪: ইয়েলো লাইট হবে)" : "Theme 3: Charcoal Dark (Click for 4: Yellow Light)",
         };
       case "light":
       default:

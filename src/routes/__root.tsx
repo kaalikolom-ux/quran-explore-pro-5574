@@ -160,7 +160,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, উচ্চারণ, সহজ অনুবাদ ও আধুনিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা প্ল্যাটফর্মে।",
       },
       { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
-      { name: "theme-color", content: "#091a1f" },
+      { name: "theme-color", content: "#161b22" },
       ...((typeof process !== "undefined" && (process.env?.GOOGLE_SITE_VERIFICATION || process.env?.VITE_GOOGLE_SITE_VERIFICATION)) ||
       (typeof import.meta !== "undefined" && ((import.meta as any).env?.GOOGLE_SITE_VERIFICATION || (import.meta as any).env?.VITE_GOOGLE_SITE_VERIFICATION))
         ? [{
@@ -253,10 +253,10 @@ function RootShell({ children }: { children: ReactNode }) {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              :root{--background:#091a1f;--foreground:#e6f1f2;--primary:#1dbb9b;--card:#0c2229;--border:#183740}
+              :root{--background:#161b22;--foreground:#e6edf3;--primary:#2dd4bf;--card:#1f2733;--border:rgba(255,255,255,0.12)}
               html.theme-sepia{--background:#fbf7ee;--foreground:#2d261e;--primary:#1dbb9b;--card:#f5eedb;--border:#dfd2b5}
               html.theme-light{--background:#f7fafc;--foreground:#0f172a;--primary:#1dbb9b;--card:#ffffff;--border:#e2e8f0}
-              html,body{margin:0;padding:0;background-color:var(--background,#091a1f);color:var(--foreground,#e6f1f2);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+              html,body{margin:0;padding:0;background-color:var(--background,#161b22);color:var(--foreground,#e6edf3);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
               a{color:inherit;text-decoration:none}
               svg{max-width:100%}
             `,
