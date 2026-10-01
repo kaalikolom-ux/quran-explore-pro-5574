@@ -15,9 +15,7 @@ import {
   X,
   Search,
   Moon,
-  Sun,
   BookOpen,
-  Sparkles,
   LogIn,
   LogOut,
   LayoutGrid,
@@ -68,25 +66,16 @@ export function SiteHeader() {
 
   const THEMES: { id: ThemeMode; num: number; bn: string; en: string; icon: typeof Moon }[] = [
     { id: "sepia", num: 1, bn: "মুসহাফ সেপিয়া", en: "Mushaf Sepia", icon: BookOpen },
-    { id: "slate", num: 2, bn: "নরম স্লেট", en: "Soft Slate", icon: Sparkles },
-    { id: "dark", num: 3, bn: "ডীপ চারকোল", en: "Deep Charcoal", icon: Moon },
-    { id: "light", num: 4, bn: "ইয়েলো লাইট", en: "Yellow Light", icon: Sun },
+    { id: "dark", num: 2, bn: "ডীপ চারকোল", en: "Deep Charcoal", icon: Moon },
   ];
 
   const cycleTheme = () => {
-    let next: ThemeMode = "sepia";
-    if (currentTheme === "sepia") next = "slate";
-    else if (currentTheme === "slate") next = "dark";
-    else if (currentTheme === "dark") next = "light";
-    else if (currentTheme === "light") next = "sepia";
-
+    const next: ThemeMode = currentTheme === "sepia" ? "dark" : "sepia";
     setThemeMode(next);
 
     const themeNames: Record<ThemeMode, { num: number; bn: string; en: string }> = {
       sepia: { num: 1, bn: "মুসহাফ সেপিয়া", en: "Mushaf Sepia" },
-      slate: { num: 2, bn: "নরম স্লেট", en: "Soft Slate" },
-      dark: { num: 3, bn: "ডীপ চারকোল", en: "Deep Charcoal" },
-      light: { num: 4, bn: "ইয়েলো লাইট", en: "Yellow Light" },
+      dark: { num: 2, bn: "ডীপ চারকোল", en: "Deep Charcoal" },
     };
 
     const target = themeNames[next];
@@ -105,29 +94,15 @@ export function SiteHeader() {
           num: 1,
           icon: <BookOpen className="size-4 text-[#1f6f43]" />,
           name: lang === "bn" ? "মুসহাফ সেপিয়া" : "Mushaf Sepia",
-          title: lang === "bn" ? "থিম ১: মুসহাফ সেপিয়া (ক্লিক করলে ২: নরম স্লেট হবে)" : "Theme 1: Mushaf Sepia (Click for 2: Soft Slate)",
-        };
-      case "slate":
-        return {
-          num: 2,
-          icon: <Sparkles className="size-4 text-[#2563eb]" />,
-          name: lang === "bn" ? "নরম স্লেট" : "Soft Slate",
-          title: lang === "bn" ? "থিম ২: নরম স্লেট (ক্লিক করলে ৩: ডীপ চারকোল হবে)" : "Theme 2: Soft Slate (Click for 3: Deep Charcoal)",
+          title: lang === "bn" ? "থিম ১: মুসহাফ সেপিয়া (ক্লিক করলে ডীপ চারকোল হবে)" : "Theme 1: Mushaf Sepia (Click for Deep Charcoal)",
         };
       case "dark":
-        return {
-          num: 3,
-          icon: <Moon className="size-4 text-[#2dd4bf]" />,
-          name: lang === "bn" ? "ডীপ চারকোল" : "Deep Charcoal",
-          title: lang === "bn" ? "থিম ৩: ডীপ চারকোল (ক্লিক করলে ৪: ইয়েলো লাইট হবে)" : "Theme 3: Deep Charcoal (Click for 4: Yellow Light)",
-        };
-      case "light":
       default:
         return {
-          num: 4,
-          icon: <Sun className="size-4 text-[#ca8a04]" />,
-          name: lang === "bn" ? "ইয়েলো লাইট" : "Yellow Light",
-          title: lang === "bn" ? "থিম ৪: ইয়েলো লাইট (ক্লিক করলে ১: মুসহাফ সেপিয়া হবে)" : "Theme 4: Yellow Light (Click for 1: Mushaf Sepia)",
+          num: 2,
+          icon: <Moon className="size-4 text-[#2dd4bf]" />,
+          name: lang === "bn" ? "ডীপ চারকোল" : "Deep Charcoal",
+          title: lang === "bn" ? "থিম ২: ডীপ চারকোল (ক্লিক করলে মুসহাফ সেপিয়া হবে)" : "Theme 2: Deep Charcoal (Click for Mushaf Sepia)",
         };
     }
   };

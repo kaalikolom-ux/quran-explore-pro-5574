@@ -7,7 +7,6 @@ import {
   RefreshCw,
   Layers,
   Database,
-  Sun,
   Moon,
   Check,
   Download,
@@ -394,12 +393,12 @@ function SettingsPage() {
           </span>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 max-w-2xl">
           {/* Option 1: Mushaf Sepia (Warm Paper) */}
           <button
             type="button"
             onClick={() => setThemeMode("sepia")}
-            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3 sm:p-3.5 text-left transition-all cursor-pointer bg-[#fbf7ee] ${
+            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3.5 sm:p-4 text-left transition-all cursor-pointer bg-[#fbf7ee] ${
               themeMode === "sepia"
                 ? "border-[#1f6f43] ring-2 ring-[#1f6f43]/40 shadow-md scale-[1.01]"
                 : "border-[#e2d3bb] hover:border-[#1f6f43]/60 shadow-xs"
@@ -407,65 +406,32 @@ function SettingsPage() {
           >
             <div>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                <span className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#2c231b]">
-                  <span className="size-3 sm:size-3.5 rounded-full bg-[#f4ecdc] border border-[#e2d3bb] inline-block shadow-xs shrink-0" />
+                <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2c231b]">
+                  <span className="size-3.5 rounded-full bg-[#f4ecdc] border border-[#e2d3bb] inline-block shadow-xs shrink-0" />
                   {lang === "bn" ? "মুসহাফ সেপিয়া" : "Mushaf Sepia"}
                 </span>
-                <span className="self-start sm:self-auto rounded-full bg-[#ede2cf] px-1.5 py-0.5 text-[8px] sm:text-[9px] font-bold text-[#1f6f43] border border-[#e2d3bb]">
+                <span className="self-start sm:self-auto rounded-full bg-[#ede2cf] px-2 py-0.5 text-[9px] font-bold text-[#1f6f43] border border-[#e2d3bb]">
                   {lang === "bn" ? "চোখের প্রশান্তি" : "Eye Comfort"}
                 </span>
               </div>
-              <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-[11px] text-[#796c5c] leading-relaxed">
+              <p className="mt-2 text-[11px] sm:text-xs text-[#796c5c] leading-relaxed">
                 {lang === "bn"
                   ? "মুদ্রিত কুরআনের মতো উষ্ণ ক্রিম পেপার টোন। চোখে আলো লাগে না।"
                   : "Warm parchment cream tone with zero harsh glare."}
               </p>
             </div>
-            <div className="mt-2.5 sm:mt-3 flex items-center justify-between border-t border-[#e2d3bb] pt-1.5 sm:pt-2 text-[10px] sm:text-[11px]">
+            <div className="mt-3 flex items-center justify-between border-t border-[#e2d3bb] pt-2 text-[11px]">
               <span className="font-mono text-[#1f6f43] font-bold">
                 {themeMode === "sepia" ? "✓ " + (lang === "bn" ? "সক্রিয়" : "Active") : (lang === "bn" ? "নির্বাচন করুন" : "Select")}
               </span>
             </div>
           </button>
 
-          {/* Option 2: Soft Slate / Mist (Blue Filter) */}
-          <button
-            type="button"
-            onClick={() => setThemeMode("slate")}
-            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3 sm:p-3.5 text-left transition-all cursor-pointer bg-[#f1f5f9] ${
-              themeMode === "slate"
-                ? "border-[#2563eb] ring-2 ring-[#2563eb]/40 shadow-md scale-[1.01]"
-                : "border-[#cbd5e1] hover:border-[#2563eb]/60 shadow-xs"
-            }`}
-          >
-            <div>
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                <span className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#1e293b]">
-                  <span className="size-3 sm:size-3.5 rounded-full bg-[#e2e8f0] border border-[#cbd5e1] inline-block shadow-xs shrink-0" />
-                  {lang === "bn" ? "নরম স্লেট" : "Soft Slate"}
-                </span>
-                <span className="self-start sm:self-auto rounded-full bg-[#dbeafe] px-1.5 py-0.5 text-[8px] sm:text-[9px] font-bold text-[#1e40af] border border-[#bfdbfe]">
-                  {lang === "bn" ? "ব্লু-ফিল্টার" : "Blue Filter"}
-                </span>
-              </div>
-              <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-[11px] text-[#64748b] leading-relaxed">
-                {lang === "bn"
-                  ? "নরম কুল পেপার টোন। অতিরিক্ত নীল আলোর ক্লান্তি দূর করে।"
-                  : "Cool pastel slate background, reducing fatigue."}
-              </p>
-            </div>
-            <div className="mt-2.5 sm:mt-3 flex items-center justify-between border-t border-[#cbd5e1] pt-1.5 sm:pt-2 text-[10px] sm:text-[11px]">
-              <span className="font-mono text-[#2563eb] font-bold">
-                {themeMode === "slate" ? "✓ " + (lang === "bn" ? "সক্রিয়" : "Active") : (lang === "bn" ? "নির্বাচন করুন" : "Select")}
-              </span>
-            </div>
-          </button>
-
-          {/* Option 3: Deep Charcoal Dark */}
+          {/* Option 2: Deep Charcoal Dark */}
           <button
             type="button"
             onClick={() => setThemeMode("dark")}
-            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3 sm:p-3.5 text-left transition-all cursor-pointer bg-[#131416] ${
+            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3.5 sm:p-4 text-left transition-all cursor-pointer bg-[#131416] ${
               themeMode === "dark"
                 ? "border-[#2dd4bf] ring-2 ring-[#2dd4bf]/40 shadow-md scale-[1.01]"
                 : "border-white/15 hover:border-[#2dd4bf]/60 shadow-xs"
@@ -473,52 +439,21 @@ function SettingsPage() {
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#f1f3f5]">
-                  <span className="size-3 sm:size-3.5 rounded-full bg-[#1c1d22] border border-[#2dd4bf] inline-block shadow-xs shrink-0" />
+                <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#f1f3f5]">
+                  <span className="size-3.5 rounded-full bg-[#1c1d22] border border-[#2dd4bf] inline-block shadow-xs shrink-0" />
                   {lang === "bn" ? "ডীপ চারকোল ডার্ক" : "Deep Charcoal Dark"}
                 </span>
-                <Moon className="size-3.5 text-[#2dd4bf]" />
+                <Moon className="size-4 text-[#2dd4bf]" />
               </div>
-              <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-[11px] text-[#9ca3af] leading-relaxed">
+              <p className="mt-2 text-[11px] sm:text-xs text-[#9ca3af] leading-relaxed">
                 {lang === "bn"
                   ? "প্রিমিয়াম ডীপ চারকোল ব্যাকগ্রাউন্ড ও শান্ত আলো। দীর্ঘ সময় পড়ার জন্য আদর্শ।"
                   : "Premium deep charcoal finish with soothing contrast. Ideal for long reading sessions."}
               </p>
             </div>
-            <div className="mt-2.5 sm:mt-3 flex items-center justify-between border-t border-white/15 pt-1.5 sm:pt-2 text-[10px] sm:text-[11px]">
+            <div className="mt-3 flex items-center justify-between border-t border-white/15 pt-2 text-[11px]">
               <span className="font-mono text-[#2dd4bf] font-bold">
                 {themeMode === "dark" ? "✓ " + (lang === "bn" ? "সক্রিয়" : "Active") : (lang === "bn" ? "নির্বাচন করুন" : "Select")}
-              </span>
-            </div>
-          </button>
-
-          {/* Option 4: Yellow Light */}
-          <button
-            type="button"
-            onClick={() => setThemeMode("light")}
-            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3 sm:p-3.5 text-left transition-all cursor-pointer bg-[#fefce8] ${
-              themeMode === "light"
-                ? "border-[#ca8a04] ring-2 ring-[#ca8a04]/40 shadow-md scale-[1.01]"
-                : "border-[#fde047] hover:border-[#ca8a04]/60 shadow-xs"
-            }`}
-          >
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#09090b]">
-                  <span className="size-3 sm:size-3.5 rounded-full bg-[#ffffff] border border-[#ca8a04] inline-block shadow-xs shrink-0" />
-                  {lang === "bn" ? "ইয়েলো লাইট" : "Yellow Light"}
-                </span>
-                <Sun className="size-3.5 text-[#ca8a04]" />
-              </div>
-              <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-[11px] text-[#52525b] leading-relaxed">
-                {lang === "bn"
-                  ? "উষ্ণ সফট ইয়েলো ব্যাকগ্রাউন্ড ও গভীর ব্ল্যাক মনোক্রোম টেক্সট।"
-                  : "Warm soft yellow background with deep black monochrome text."}
-              </p>
-            </div>
-            <div className="mt-2.5 sm:mt-3 flex items-center justify-between border-t border-[#fde047] pt-1.5 sm:pt-2 text-[10px] sm:text-[11px]">
-              <span className="font-mono text-[#ca8a04] font-bold">
-                {themeMode === "light" ? "✓ " + (lang === "bn" ? "সক্রিয়" : "Active") : (lang === "bn" ? "নির্বাচন করুন" : "Select")}
               </span>
             </div>
           </button>

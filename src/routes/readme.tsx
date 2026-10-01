@@ -543,7 +543,7 @@ function ReadmePage() {
             </ul>
           </div>
 
-          {/* কার্ড ৪: পোস্ট সোশ্যাল শেয়ার ও ৪টি থিম */}
+          {/* কার্ড ৪: পোস্ট সোশ্যাল শেয়ার ও ২টি থিম */}
           <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-3.5 shadow-xs hover:border-primary/40 transition-colors">
             <div className="flex items-center gap-3">
               <div className="size-10 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center shrink-0">
@@ -551,7 +551,7 @@ function ReadmePage() {
               </div>
               <div>
                 <h3 className="text-base font-bold text-foreground">
-                  {lang === "bn" ? "৪. পোস্ট সোশ্যাল শেয়ার ও ৪টি রিডার থিম" : "4. Social Sharing & 4 Reading Themes"}
+                  {lang === "bn" ? "৪. পোস্ট সোশ্যাল শেয়ার ও ২টি রিডার থিম" : "4. Social Sharing & 2 Reading Themes"}
                 </h3>
                 <span className="text-[11px] text-muted-foreground">SocialShareBar, Themes & Search</span>
               </div>
@@ -563,7 +563,7 @@ function ReadmePage() {
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-rose-500 shrink-0 mt-0.5" />
-                <span><strong>{lang === "bn" ? "৪টি বিশেষায়িত রিডার থিম" : "4 Reader Themes"}</strong>: Deep Charcoal, Mushaf Sepia, Soft Slate, ও Natural Light।</span>
+                <span><strong>{lang === "bn" ? "২টি বিশেষায়িত রিডার থিম" : "2 Reader Themes"}</strong>: Mushaf Sepia ও Deep Charcoal।</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-rose-500 shrink-0 mt-0.5" />

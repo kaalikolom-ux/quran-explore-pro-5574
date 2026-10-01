@@ -24,7 +24,7 @@ export type DisplayLayers = {
   showAudioPlayback: boolean;
 };
 
-export type ThemeMode = "dark" | "sepia" | "slate" | "light";
+export type ThemeMode = "dark" | "sepia";
 
 export type AudioPlaybackMode = "arabic_only" | "arabic_and_translation" | "translation_only";
 
@@ -449,7 +449,9 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const themeMode: ThemeMode = prefs.themeMode || (prefs.dark ? "dark" : "sepia");
+  const themeMode: ThemeMode = (prefs.themeMode === "sepia" || prefs.themeMode === "dark")
+    ? prefs.themeMode
+    : (prefs.dark ? "dark" : "sepia");
 
   useEffect(() => {
     const root = document.documentElement;
@@ -457,12 +459,8 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
 
     if (themeMode === "dark") {
       root.classList.add("dark");
-    } else if (themeMode === "sepia") {
+    } else {
       root.classList.add("theme-sepia");
-    } else if (themeMode === "slate") {
-      root.classList.add("theme-slate");
-    } else if (themeMode === "light") {
-      root.classList.add("theme-light");
     }
   }, [themeMode]);
 
@@ -595,7 +593,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   };
 
   const setDark = (dark: boolean) => {
-    const newMode: ThemeMode = dark ? "dark" : (prefs.themeMode && prefs.themeMode !== "dark" ? prefs.themeMode : "sepia");
+    const newMode: ThemeMode = dark ? "dark" : "sepia";
     const current = getStoredPrefs();
     const updated: Prefs = { ...current, dark, themeMode: newMode };
     setPrefsState(updated);
@@ -862,7 +860,10 @@ export function usePrefs() {
     const fallbackPublicPerms = getStoredPublicPermissions();
     const fallbackSurahAudio = getStoredSurahAudioPermissions();
     const fallbackTranslationAudio = getStoredTranslationAudioPermissions();
-    const fallbackMode = fallbackPrefs.themeMode || (fallbackPrefs.dark ? "dark" : "sepia");
+    const fallbackMode: ThemeMode =
+      fallbackPrefs.themeMode === "sepia" || fallbackPrefs.themeMode === "dark"
+        ? fallbackPrefs.themeMode
+        : (fallbackPrefs.dark ? "dark" : "sepia");
     return {
       prefs: fallbackPrefs,
       publicPermissions: fallbackPublicPerms,

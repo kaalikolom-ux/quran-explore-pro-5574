@@ -22,7 +22,6 @@ import {
   AlertCircle,
   Database,
   User,
-  Sun,
   Moon,
   Smartphone,
   EyeOff,
@@ -2052,8 +2051,8 @@ export function WordPressSettingsAdmin({
                 </span>
               </div>
 
-              {/* 4 Eye Comfort Themes */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+              {/* 2 Eye Comfort Themes */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
                 {/* Option 1: Mushaf Sepia */}
                 <button
                   type="button"
@@ -2083,36 +2082,7 @@ export function WordPressSettingsAdmin({
                   </div>
                 </button>
 
-                {/* Option 2: Soft Slate */}
-                <button
-                  type="button"
-                  onClick={() => setThemeMode("slate")}
-                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#0f172a] ${
-                    themeMode === "slate"
-                      ? "border-[#38bdf8] ring-2 ring-[#38bdf8]/40 shadow-sm"
-                      : "border-[#1e293b] hover:border-[#38bdf8]/60 shadow-2xs"
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#e2e8f0]">
-                      <span className="size-3 rounded-full bg-[#334155] border border-cyan-500/30 inline-block shadow-2xs shrink-0" />
-                      সফট স্লেট
-                    </span>
-                    <span className="rounded-full bg-[#1e293b] px-1.5 py-0.5 text-[8px] font-bold text-[#38bdf8] border border-[#334155]">
-                      ব্লু-লাইট ফিল্টার
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-[10px] text-[#94a3b8] leading-relaxed">
-                    স্মুথ ডার্ক স্লেট ব্যাকগ্রাউন্ড।
-                  </p>
-                  <div className="mt-2 border-t border-cyan-900/40 pt-1.5 text-[10px]">
-                    <span className="font-mono text-[#38bdf8] font-bold">
-                      {themeMode === "slate" ? "✓ সক্রিয়" : "নির্বাচন করুন"}
-                    </span>
-                  </div>
-                </button>
-
-                {/* Option 3: Deep Charcoal Dark */}
+                {/* Option 2: Deep Charcoal Dark */}
                 <button
                   type="button"
                   onClick={() => setThemeMode("dark")}
@@ -2135,33 +2105,6 @@ export function WordPressSettingsAdmin({
                   <div className="mt-2 border-t border-white/15 pt-1.5 text-[10px]">
                     <span className="font-mono text-[#2dd4bf] font-bold">
                       {themeMode === "dark" ? "✓ সক্রিয়" : "নির্বাচন করুন"}
-                    </span>
-                  </div>
-                </button>
-
-                {/* Option 4: Yellow Light */}
-                <button
-                  type="button"
-                  onClick={() => setThemeMode("light")}
-                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#fefce8] ${
-                    themeMode === "light"
-                      ? "border-[#ca8a04] ring-2 ring-[#ca8a04]/40 shadow-sm"
-                      : "border-[#fde047] hover:border-[#ca8a04]/60 shadow-2xs"
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#09090b]">
-                      <span className="size-3 rounded-full bg-[#ffffff] border border-[#ca8a04] inline-block shadow-2xs shrink-0" />
-                      ইয়েলো লাইট
-                    </span>
-                    <Sun className="size-3 text-[#ca8a04]" />
-                  </div>
-                  <p className="mt-1.5 text-[10px] text-[#52525b] leading-relaxed">
-                    সফট ইয়েলো ব্যাকগ্রাউন্ড ও ডিপ ব্ল্যাক টেক্সট।
-                  </p>
-                  <div className="mt-2 border-t border-[#fde047] pt-1.5 text-[10px]">
-                    <span className="font-mono text-[#ca8a04] font-bold">
-                      {themeMode === "light" ? "✓ সক্রিয়" : "নির্বাচন করুন"}
                     </span>
                   </div>
                 </button>

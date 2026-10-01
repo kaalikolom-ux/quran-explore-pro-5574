@@ -255,7 +255,6 @@ function RootShell({ children }: { children: ReactNode }) {
             __html: `
               :root{--background:#131416;--foreground:#f1f3f5;--primary:#2dd4bf;--card:#1c1d22;--border:rgba(255,255,255,0.10)}
               html.theme-sepia{--background:#fbf7ee;--foreground:#2d261e;--primary:#1dbb9b;--card:#f5eedb;--border:#dfd2b5}
-              html.theme-light{--background:#f7fafc;--foreground:#0f172a;--primary:#1dbb9b;--card:#ffffff;--border:#e2e8f0}
               html,body{margin:0;padding:0;background-color:var(--background,#131416);color:var(--foreground,#f1f3f5);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
               a{color:inherit;text-decoration:none}
               svg{max-width:100%}
@@ -264,7 +263,7 @@ function RootShell({ children }: { children: ReactNode }) {
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){if(typeof window!=="undefined"&&window.location.hostname==="www.wooniche.com"){window.location.replace(window.location.href.replace("://www.","://"));return;}try{var p=JSON.parse(localStorage.getItem("quran_explorer_unified_prefs_v1")||"{}");var m=p.themeMode||(p.dark===false?"sepia":"dark");document.documentElement.classList.remove("dark","theme-sepia","theme-slate","theme-light");if(m==="dark"){document.documentElement.classList.add("dark");}else if(m==="sepia"){document.documentElement.classList.add("theme-sepia");}else if(m==="slate"){document.documentElement.classList.add("theme-slate");}else if(m==="light"){document.documentElement.classList.add("theme-light");}else{document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.add("dark");}})();`,
+            __html: `(function(){if(typeof window!=="undefined"&&window.location.hostname==="www.wooniche.com"){window.location.replace(window.location.href.replace("://www.","://"));return;}try{var p=JSON.parse(localStorage.getItem("quran_explorer_unified_prefs_v1")||"{}");var m=p.themeMode||(p.dark===false?"sepia":"dark");document.documentElement.classList.remove("dark","theme-sepia","theme-slate","theme-light");if(m==="sepia"){document.documentElement.classList.add("theme-sepia");}else{document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.add("dark");}})();`,
           }}
         />
       </head>
