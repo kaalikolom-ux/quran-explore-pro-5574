@@ -61,18 +61,20 @@ export function QuranExportAdmin() {
   const [showArabic, setShowArabic] = useState(true);
   const [showBismillah, setShowBismillah] = useState(true);
 
-  // Exact 13 Data Layers from Settings
+  // Exact 15 Data Layers from Settings
   const [showSurahScientificMeaning, setShowSurahScientificMeaning] = useState(true); // ১. সুরার নামের প্রচলিত ও আধুনিক অর্থ
   const [showMetaData, setShowMetaData] = useState(true);                             // ২. মেটাডাটা (Meta Data)
   const [showWordByWord, setShowWordByWord] = useState(false);                        // ৩. শব্দে শব্দে অর্থ
   const [showTransliteration, setShowTransliteration] = useState(true);               // ৪. উচ্চারণ (Transliteration)
   const [showModernBn, setShowModernBn] = useState(true);                             // ৫. কুরআন অন্বেষা
   const [showModernEn, setShowModernEn] = useState(false);                            // ৬. Qur'an Explorer
-  const [showConventionalBn, setShowConventionalBn] = useState(true);                 // ৭. আক্ষরিক অনুবাদ
-  const [showConventionalEn, setShowConventionalEn] = useState(false);                // ৮. Surface Translation
-  const [showLexicon, setShowLexicon] = useState(false);                              // ৯. অভিধান / Lexicon
-  const [showLexiconScientific, setShowLexiconScientific] = useState(true);          // ১০. লেক্সিকন নোট (Lexicon Notes)
-  const [showLogicalConsistency, setShowLogicalConsistency] = useState(true);        // ১১. লজিক্যাল কনসিস্ট্যান্সি (৪:৮২)
+  const [showScientificBn, setShowScientificBn] = useState(true);                     // ৭. বৈজ্ঞানিক অনুবাদ (বাংলা)
+  const [showScientificEn, setShowScientificEn] = useState(false);                    // ৮. Scientific Translation (English)
+  const [showConventionalBn, setShowConventionalBn] = useState(true);                 // ৯. আক্ষরিক অনুবাদ
+  const [showConventionalEn, setShowConventionalEn] = useState(false);                // ১০. Surface Translation
+  const [showLexicon, setShowLexicon] = useState(false);                              // ১১. অভিধান / Lexicon
+  const [showLexiconScientific, setShowLexiconScientific] = useState(true);          // ১২. লেক্সিকন নোট (Lexicon Notes)
+  const [showLogicalConsistency, setShowLogicalConsistency] = useState(true);        // ১৩. লজিক্যাল কনসিস্ট্যান্সি (৪:৮২)
 
   // Processing & Export State
   const [isProcessing, setIsProcessing] = useState(false);
@@ -177,6 +179,8 @@ export function QuranExportAdmin() {
     setShowConventionalEn(true);
     setShowModernBn(true);
     setShowModernEn(true);
+    setShowScientificBn(true);
+    setShowScientificEn(true);
     setShowLexicon(true);
     setShowLexiconScientific(true);
     setShowLogicalConsistency(true);
@@ -194,6 +198,8 @@ export function QuranExportAdmin() {
     setShowConventionalEn(false);
     setShowModernBn(false);
     setShowModernEn(false);
+    setShowScientificBn(false);
+    setShowScientificEn(false);
     setShowLexicon(false);
     setShowLexiconScientific(false);
     setShowLogicalConsistency(false);
@@ -211,6 +217,8 @@ export function QuranExportAdmin() {
     setShowConventionalEn(false);
     setShowModernBn(true);
     setShowModernEn(false);
+    setShowScientificBn(true);
+    setShowScientificEn(false);
     setShowLexicon(false);
     setShowLexiconScientific(true);
     setShowLogicalConsistency(true);
@@ -228,6 +236,8 @@ export function QuranExportAdmin() {
     setShowConventionalEn(true);
     setShowModernBn(false);
     setShowModernEn(false);
+    setShowScientificBn(false);
+    setShowScientificEn(false);
     setShowLexicon(true);
     setShowLexiconScientific(false);
     setShowLogicalConsistency(false);
@@ -251,6 +261,8 @@ export function QuranExportAdmin() {
     showConventionalEn,
     showModernBn,
     showModernEn,
+    showScientificBn,
+    showScientificEn,
     showLexicon,
     showLexiconScientific,
     showLogicalConsistency,
@@ -739,46 +751,64 @@ export function QuranExportAdmin() {
                 <Switch checked={showModernEn} onCheckedChange={setShowModernEn} />
               </label>
 
-              {/* Layer 7 */}
+              {/* Layer 7: বৈজ্ঞানিক অনুবাদ (বাংলা) */}
+              <label className="flex items-center justify-between p-2.5 rounded-lg border border-cyan-500/40 bg-cyan-500/5 hover:bg-cyan-500/10 cursor-pointer transition-colors">
+                <div>
+                  <span className="font-bold text-cyan-700 dark:text-cyan-400">৭. বৈজ্ঞানিক অনুবাদ (বাংলা)</span>
+                  <p className="text-[11px] text-muted-foreground">বিজ্ঞান ও মহাজাগতিক বিষয়ের আধুনিক বৈজ্ঞানিক অনুবাদ</p>
+                </div>
+                <Switch checked={showScientificBn} onCheckedChange={setShowScientificBn} />
+              </label>
+
+              {/* Layer 8: Scientific Translation (English) */}
+              <label className="flex items-center justify-between p-2.5 rounded-lg border border-cyan-500/40 bg-cyan-500/5 hover:bg-cyan-500/10 cursor-pointer transition-colors">
+                <div>
+                  <span className="font-bold text-cyan-700 dark:text-cyan-400">৮. Scientific Translation (English)</span>
+                  <p className="text-[11px] text-muted-foreground">Contemporary scientific, cosmological & natural world English translation</p>
+                </div>
+                <Switch checked={showScientificEn} onCheckedChange={setShowScientificEn} />
+              </label>
+
+              {/* Layer 9 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-border/70 bg-card hover:bg-muted/30 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-foreground">৭. আক্ষরিক অনুবাদ</span>
+                  <span className="font-bold text-foreground">৯. আক্ষরিক অনুবাদ</span>
                   <p className="text-[11px] text-muted-foreground">মুহিউদ্দীন খান / তাইসিরুল কুরআন</p>
                 </div>
                 <Switch checked={showConventionalBn} onCheckedChange={setShowConventionalBn} />
               </label>
 
-              {/* Layer 8 */}
+              {/* Layer 10 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-border/70 bg-card hover:bg-muted/30 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-foreground">৮. Surface Translation</span>
+                  <span className="font-bold text-foreground">১০. Surface Translation</span>
                   <p className="text-[11px] text-muted-foreground">সহীহ ইন্টারন্যাশনাল স্ট্যান্ডার্ড অনুবাদ</p>
                 </div>
                 <Switch checked={showConventionalEn} onCheckedChange={setShowConventionalEn} />
               </label>
 
-              {/* Layer 9 */}
+              {/* Layer 11 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 hover:bg-emerald-500/10 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-emerald-700 dark:text-emerald-400">৯. অভিধান / Lexicon</span>
+                  <span className="font-bold text-emerald-700 dark:text-emerald-400">১১. অভিধান / Lexicon</span>
                   <p className="text-[11px] text-muted-foreground">শব্দকোষ, মূল ধাতু (Root) ও ব্যাকরণ</p>
                 </div>
                 <Switch checked={showLexicon} onCheckedChange={setShowLexicon} />
               </label>
 
-              {/* Layer 10 */}
+              {/* Layer 12 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 hover:bg-emerald-500/10 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-emerald-700 dark:text-emerald-400">১০. লেক্সিকন নোট (Lexicon Notes)</span>
+                  <span className="font-bold text-emerald-700 dark:text-emerald-400">১২. লেক্সিকন নোট (Lexicon Notes)</span>
                   <p className="text-[11px] text-muted-foreground">আধুনিক বিজ্ঞানভিত্তিক ব্যাখ্যা ও প্রেক্ষাপট</p>
                 </div>
                 <Switch checked={showLexiconScientific} onCheckedChange={setShowLexiconScientific} />
               </label>
 
-              {/* Layer 11 */}
+              {/* Layer 13 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-indigo-500/30 bg-indigo-500/5 hover:bg-indigo-500/10 cursor-pointer transition-colors sm:col-span-2">
                 <div>
-                  <span className="font-bold text-indigo-700 dark:text-indigo-400">১১. লজিক্যাল কনসিস্ট্যান্সি (৪:৮২)</span>
+                  <span className="font-bold text-indigo-700 dark:text-indigo-400">১৩. লজিক্যাল কনসিস্ট্যান্সি (৪:৮২)</span>
                   <p className="text-[11px] text-muted-foreground">কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচার ও অভ্যন্তরীণ সামঞ্জস্য বিশ্লেষণ</p>
                 </div>
                 <Switch checked={showLogicalConsistency} onCheckedChange={setShowLogicalConsistency} />

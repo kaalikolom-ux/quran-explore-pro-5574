@@ -814,7 +814,7 @@ export function WordPressSettingsAdmin({
     savePrefs(updated);
     toast.success(
       visible
-        ? "আপনার পড়ার ভিউতে সকল ১৫টি লেয়ার সক্রিয় করা হয়েছে"
+        ? "আপনার পড়ার ভিউতে সকল ডিসপ্লে লেয়ার সক্রিয় করা হয়েছে"
         : "আপনার পড়ার ভিউতে সকল লেয়ার লুকানো/হাইড করা হয়েছে"
     );
   };
@@ -848,7 +848,7 @@ export function WordPressSettingsAdmin({
 
       toast.success(
         allow
-          ? "সকল ১৫টি ডিসপ্লে লেয়ার সাধারণ ভিজিটরদের জন্য উন্মুক্ত করা হয়েছে"
+          ? "সকল ডিসপ্লে লেয়ার সাধারণ ভিজিটরদের জন্য উন্মুক্ত করা হয়েছে"
           : "সকল ডিসপ্লে লেয়ার ভিজিটরদের জন্য সাময়িক স্থগিত করা হয়েছে"
       );
     } catch {
@@ -897,63 +897,73 @@ export function WordPressSettingsAdmin({
       desc: "Contemporary Qur'an Explorer English translation",
     },
     {
+      key: "showScientificBn",
+      title: "৮. বৈজ্ঞানিক অনুবাদ (বাংলা)",
+      desc: "বিজ্ঞান, জ্যোতির্বিজ্ঞান, মহাবিশ্ব ও প্রকৃতির আয়াতের গবেষণালব্ধ বৈজ্ঞানিক অনুবাদ",
+    },
+    {
+      key: "showScientificEn",
+      title: "৯. Scientific Translation (English)",
+      desc: "Contemporary scientific, cosmological & natural world English translation",
+    },
+    {
       key: "showConventionalBn",
-      title: "৮. আক্ষরিক বাংলা অনুবাদ (Literal Bengali)",
+      title: "১০. আক্ষরিক বাংলা অনুবাদ (Literal Bengali)",
       desc: "মুহিউদ্দীন খান / তাইসিরুল কুরআন স্ট্যান্ডার্ড অনুবাদ (Greentech)",
     },
     {
       key: "showSahih",
-      title: "৯.১ Sahih International (সহীহ ইন্টারন্যাশনাল)",
+      title: "১১.১ Sahih International (সহীহ ইন্টারন্যাশনাল)",
       desc: "Corpus Quran স্ট্যান্ডার্ড সহীহ ইন্টারন্যাশনাল আধুনিক স্পষ্ট ইংরেজি অনুবাদ",
     },
     {
       key: "showPickthall",
-      title: "৯.২ Pickthall (মোহাম্মদ মারমাডিউক পিকথল)",
+      title: "১১.২ Pickthall (মোহাম্মদ মারমাডিউক পিকথল)",
       desc: "ব্রিটিশ মুসলিম পণ্ডিত মারমাডিউক পিকথলের ধ্রুপদী প্রামাণ্য ইংরেজি অনুবাদ",
     },
     {
       key: "showYusufAli",
-      title: "৯.৩ Yusuf Ali (আব্দুল্লাহ ইউসুফ আলী)",
+      title: "১১.৩ Yusuf Ali (আব্দুল্লাহ ইউসুফ আলী)",
       desc: "বিশ্বখ্যাত আল্লামা আব্দুল্লাহ ইউসুফ আলীর ঐতিহ্যবাহী সাহিত্যমানসম্পন্ন ইংরেজি অনুবাদ",
     },
     {
       key: "showShakir",
-      title: "৯.৪ Shakir (মোহাম্মদ হাবিব শাকির)",
+      title: "১১.৪ Shakir (মোহাম্মদ হাবিব শাকির)",
       desc: "প্রখ্যাত পণ্ডিত এম. এইচ. শাকিরের প্রাঞ্জল ও সুপরিচিত ইংরেজি অনুবাদ",
     },
     {
       key: "showSarwar",
-      title: "৯.৫ Muhammad Sarwar (শেখ মুহাম্মদ সারওয়ার)",
+      title: "১১.৫ Muhammad Sarwar (শেখ মুহাম্মদ সারওয়ার)",
       desc: "সহজ ও প্রাতিষ্ঠানিক সুখপাঠ্য আধুনিক ইংরেজি অনুবাদ",
     },
     {
       key: "showMohsinKhan",
-      title: "৯.৬ Mohsin Khan (মুহসিন খান ও আল-হিলালী)",
+      title: "১১.৬ Mohsin Khan (মুহসিন খান ও আল-হিলালী)",
       desc: "মদিনা ইসলামিক বিশ্ববিদ্যালয় কর্তৃক স্বীকৃত ড. মুহসিন খান ও ড. হিলালীর ইংরেজি অনুবাদ",
     },
     {
       key: "showArberry",
-      title: "৯.৭ Arberry (আর্থার জন আর্বেরি - The Koran Interpreted)",
+      title: "১১.৭ Arberry (আর্থার জন আর্বেরি - The Koran Interpreted)",
       desc: "কেমব্রিজ বিশ্ববিদ্যালয়ের খ্যাতিমান প্রাচ্যবিদ এ. জে. আর্বেরির ছন্দময় উচ্চাঙ্গ ইংরেজি অনুবাদ",
     },
     {
       key: "showLexicon",
-      title: "১০. অভিধান / Lexicon Vocabulary",
+      title: "১২. অভিধান / Lexicon Vocabulary",
       desc: "শব্দকোষ, আরবি মূল ধাতু (Root Words) ও ব্যাকরণগত উপাদান",
     },
     {
       key: "showLexiconScientific",
-      title: "১১. লেক্সিকন নোট ও গভীর গবেষণা (Lexicon Notes)",
+      title: "১৩. লেক্সিকন নোট ও গভীর গবেষণা (Lexicon Notes)",
       desc: "অভিধানে বিজ্ঞানভিত্তিক গভীর ব্যাখ্যা, প্রেক্ষাপট ও গবেষণা নোট",
     },
     {
       key: "showLogicalConsistency",
-      title: "১২. লজিক্যাল কন্সিসট্যান্সি ফ্রেমওয়ার্ক (৪:৮২)",
+      title: "১৪. লজিক্যাল কন্সিসট্যান্সি ফ্রেমওয়ার্ক (৪:৮২)",
       desc: "কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচার ও অভ্যন্তরীণ সামঞ্জস্য বিশ্লেষণ",
     },
     {
       key: "showAudioPlayback",
-      title: "১৩. সুরার অডিও প্লেব্যাক ও কন্ট্রোল",
+      title: "১৫. সুরার অডিও প্লেব্যাক ও কন্ট্রোল",
       desc: "আরবি তেলাওয়াত ও বহুভাষিক AI অনুবাদ পাঠের সার্বজনীন প্লেয়ার",
     },
   ];

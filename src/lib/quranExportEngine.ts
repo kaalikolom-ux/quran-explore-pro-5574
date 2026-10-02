@@ -913,6 +913,8 @@ body {
           const convEn = ayah.conventional_en || ayah.translation_en || "";
           const modernBn = ayah.modern_translation_bn || "";
           const modernEn = ayah.modern_translation_en || "";
+          const scientificBn = ayah.scientific_translation_bn || "";
+          const scientificEn = ayah.scientific_translation_en || "";
           const lexicon = ayah.lexicon_modern_notes || "";
           const words = ayah.words || [];
 
@@ -922,8 +924,10 @@ body {
           ${options.showMetaData && (metaBn || metaEn) ? `<div class="meta-tag">🏷️ ${options.lang === "bn" ? "মেটা ডাটা" : "Metadata"}: ${escapeXml((options.lang === "bn" ? metaBn : metaEn) || metaBn || metaEn)}</div>` : ""}
           ${options.showArabic && arabic ? `<div class="arabic-text">${escapeXml(arabic)}</div>` : ""}
           ${options.showTransliteration && transliteration ? `<div class="transliteration">${options.lang === "bn" ? "উচ্চারণ" : "Transliteration"}: ${escapeXml(transliteration)}</div>` : ""}
-          ${options.showModernBn && modernBn ? `<div class="layer-row layer-modern"><div class="layer-label">${options.lang === "bn" ? "কুরআন অন্বেষা" : "Qur'an Explorer"}</div><div>${escapeXml(modernBn)}</div></div>` : ""}
-          ${options.showModernEn && modernEn ? `<div class="layer-row layer-modern"><div class="layer-label">Qur'an Explorer</div><div>${escapeXml(modernEn)}</div></div>` : ""}
+          ${options.showModernBn && modernBn ? `<div class="layer-row layer-modern"><div class="layer-label">${options.lang === "bn" ? "কুরআন অন্বেষা" : "Modern Translation (BN)"}</div><div>${escapeXml(modernBn)}</div></div>` : ""}
+          ${options.showModernEn && modernEn ? `<div class="layer-row layer-modern"><div class="layer-label">Modern Translation</div><div>${escapeXml(modernEn)}</div></div>` : ""}
+          ${options.showScientificBn && scientificBn ? `<div class="layer-row layer-modern"><div class="layer-label">${options.lang === "bn" ? "বৈজ্ঞানিক অনুবাদ" : "Scientific Translation (BN)"}</div><div>${escapeXml(scientificBn)}</div></div>` : ""}
+          ${options.showScientificEn && scientificEn ? `<div class="layer-row layer-modern"><div class="layer-label">Scientific Translation</div><div>${escapeXml(scientificEn)}</div></div>` : ""}
           ${options.showConventionalBn && convBn ? `<div class="layer-row layer-conv"><div class="layer-label">${options.lang === "bn" ? "আক্ষরিক অনুবাদ" : "Literal Translation"}</div><div>${escapeXml(convBn)}</div></div>` : ""}
           ${options.showConventionalEn && convEn ? `<div class="layer-row layer-conv"><div class="layer-label">Surface Translation</div><div>${escapeXml(convEn)}</div></div>` : ""}
           ${options.showLexiconScientific && lexicon ? `<div class="layer-row layer-lexicon"><div class="layer-label">🔬 ${options.lang === "bn" ? "লেক্সিকন নোট (Lexicon Notes)" : "Lexicon Notes"}</div><div>${escapeXml(lexicon)}</div></div>` : ""}
