@@ -208,6 +208,80 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "d4a8e219-5f3c-4b77-9b21-89e4c17fa602",
+  "slug": "salatul-wusta-do-we-merely-perform-prayer-or-stand-for-allah",
+  "title_bn": "সালাতুল উস্তা: আমরা কি শুধু সালাত পড়ি, নাকি আল্লাহর জন্য দাঁড়াই?",
+  "title_en": "Salatul Wusta: Do We Merely Perform Salah, or Do We Stand for Allah?",
+  "excerpt_bn": "কুরআনে সামাজিক অধিকার, দায়িত্ব ও অনুগ্রহের বিধানের মাঝে হঠাৎ সালাতুল উস্তার আলোচনা কেন? মূলধাতু و س ط, ح ف ظ ও ق ن ت-এর ভাষাতাত্ত্বিক বিশ্লেষণ, মরুভূমির পানির মশকের রূপক এবং আল্লাহর জন্য কানিত অবস্থায় দাঁড়ানোর নিবিড় পর্যালোচনা। আলম এম.-এর নিবন্ধ।",
+  "excerpt_en": "Why does the discussion of Salatul Wusta emerge directly amidst social covenants and marital rights in Surah Al-Baqarah? A linguistic and conceptual inquiry into w-s-t, h-f-z, and q-n-t by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-02T19:25:00.000Z",
+  "created_at": "2026-10-02T19:25:00.000Z",
+  "updated_at": "2026-10-02T19:25:00.000Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সালাতুল উস্তা",
+    "সালাত",
+    "সূরা আল-বাকারা",
+    "কানিতীন",
+    "কুনুত",
+    "তাদাব্বুর",
+    "ভাষাতত্ত্ব",
+    "আলম এম."
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "In-depth thematic and textual reflections drawn directly from the Quran.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+{
   "id": "fe9ba945-bd96-4e3e-9ba1-52ce3d98233d",
   "slug": "why-allah-says-i-we-he-divine-pronouns-quranic-iltifat",
   "title_bn": "কুরআনে আল্লাহ কখনো “আমি”, কখনো “আমরা”, আবার কখনো “আল্লাহ” বা “তিনি” কেন বলেন?",

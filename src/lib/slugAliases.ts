@@ -3,6 +3,9 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "salatul-wusta": "salatul-wusta-do-we-merely-perform-prayer-or-stand-for-allah",
+  "salatul-wusta-amra-ki-shudhu-salat-pori": "salatul-wusta-do-we-merely-perform-prayer-or-stand-for-allah",
+  "salat-ul-wusta": "salatul-wusta-do-we-merely-perform-prayer-or-stand-for-allah",
   "divine-pronouns-quran": "why-allah-says-i-we-he-divine-pronouns-quranic-iltifat",
   "qurane-allah-ami-amra-tini-keno-bolen": "why-allah-says-i-we-he-divine-pronouns-quranic-iltifat",
   "ami-amra-tini-allah-pronouns": "why-allah-says-i-we-he-divine-pronouns-quranic-iltifat",

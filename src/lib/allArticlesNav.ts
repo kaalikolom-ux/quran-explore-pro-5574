@@ -11,6 +11,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "d4a8e219-5f3c-4b77-9b21-89e4c17fa602",
+  "slug": "salatul-wusta-do-we-merely-perform-prayer-or-stand-for-allah",
+  "title_bn": "সালাতুল উস্তা: আমরা কি শুধু সালাত পড়ি, নাকি আল্লাহর জন্য দাঁড়াই?",
+  "title_en": "Salatul Wusta: Do We Merely Perform Salah, or Do We Stand for Allah?",
+  "published_at": "2026-10-02T19:25:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "fe9ba945-bd96-4e3e-9ba1-52ce3d98233d",
   "slug": "why-allah-says-i-we-he-divine-pronouns-quranic-iltifat",
   "title_bn": "কুরআনে আল্লাহ কখনো “আমি”, কখনো “আমরা”, আবার কখনো “আল্লাহ” বা “তিনি” কেন বলেন?",
