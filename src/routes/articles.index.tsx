@@ -16,6 +16,7 @@ import { isTagMatch, generateTagSlug } from "@/lib/tagHelper";
 import { getCachedDynamicArticles, getSyncCachedArticles, getSyncCachedCategories } from "@/lib/dualSupportSync";
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";
+import { ArticleCardCover } from "@/components/ArticleCardCover";
 
 const searchSchema = z.object({
   category: z.string().optional(),
@@ -764,47 +765,21 @@ function ArticlesIndexPage() {
               return (
                 <div
                   key={art.id}
-                  className="card-soft article-card-progressive group relative flex flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-md"
+                  className="card-soft article-card-progressive group relative flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl border border-border/80 hover:border-primary/40 rounded-2xl"
                 >
                   <Link
                     to="/articles/$slug"
                     params={{ slug: art.slug }}
                     aria-label={title}
-                    className="relative aspect-[16/10] w-full overflow-hidden bg-muted/30 flex items-center justify-center border-b border-border/40 cursor-pointer block"
+                    className="cursor-pointer block relative overflow-hidden"
                   >
-                    {art.cover_image_url ? (
-                      <img
-                        src={art.cover_image_url}
-                        alt={title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div
-                        className="h-full w-full bg-gradient-to-br from-primary/15 via-primary/10 to-primary/5 dark:from-primary/20 dark:via-primary/10 dark:to-card flex items-center justify-center text-center px-4 select-none relative overflow-hidden"
-                        aria-hidden="true"
-                      >
-                        <div className="absolute inset-2.5 rounded-lg border border-primary/20 pointer-events-none" />
-                        <span className="font-arabic text-lg sm:text-xl font-bold text-foreground tracking-wide relative z-10">
-                          بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
-                        </span>
-                      </div>
-                    )}
-                    {artCategoriesList.length > 0 && (
-                      <div className="absolute top-2.5 right-2.5 flex flex-wrap gap-1 justify-end max-w-[85%] z-10">
-                        {artCategoriesList.map((c: any) => {
-                          const cName = lang === "en" && c.name_en ? c.name_en : c.name_bn;
-                          return (
-                            <span
-                              key={c.id || c.slug}
-                              className="rounded-md bg-background/90 backdrop-blur-xs px-2 py-0.5 text-[10px] font-semibold text-foreground shadow-xs"
-                            >
-                              {cName}
-                            </span>
-                          );
-                        })}
-                      </div>
-                    )}
+                    <ArticleCardCover
+                      coverUrl={art.cover_image_url}
+                      title={title}
+                      slugOrId={art.slug || art.id}
+                      categories={artCategoriesList}
+                      lang={lang}
+                    />
                   </Link>
 
                   <div className="flex flex-1 flex-col justify-between p-4">

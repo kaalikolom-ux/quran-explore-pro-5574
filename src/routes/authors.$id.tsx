@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
 import { STATIC_ARTICLES_META, STATIC_AUTHORS } from "@/lib/staticArticlesMeta";
 import { isUuid } from "@/lib/utils";
+import { ArticleCardCover } from "@/components/ArticleCardCover";
 
 const authorSearchSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),
@@ -228,35 +229,28 @@ function AuthorDetailPage() {
                   lang === "en" ? art.excerpt_en : art.excerpt_bn
                 );
 
+                const artCategoriesList: any[] = Array.isArray(art.categories) && art.categories.length > 0
+                  ? art.categories
+                  : (category ? [category] : []);
+
                 return (
                   <div
                     key={art.id}
-                    className="card-soft group relative flex flex-col overflow-hidden transition-all hover:-translate-y-1 hover:shadow-md"
+                    className="card-soft group relative flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl border border-border/80 hover:border-primary/40 rounded-2xl"
                   >
                     <Link
                       to="/articles/$slug"
                       params={{ slug: art.slug }}
                       aria-label={title}
-                      className="relative aspect-[16/10] w-full overflow-hidden bg-muted/30 flex items-center justify-center border-b border-border/40 cursor-pointer block"
+                      className="cursor-pointer block relative overflow-hidden"
                     >
-                      {art.cover_image_url ? (
-                        <img
-                          src={art.cover_image_url}
-                          alt={title}
-                          loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div
-                          className="h-full w-full bg-gradient-to-br from-primary/15 via-primary/10 to-primary/5 dark:from-primary/20 dark:via-primary/10 dark:to-card flex items-center justify-center text-center px-4 select-none relative overflow-hidden"
-                          aria-hidden="true"
-                        >
-                          <div className="absolute inset-2.5 rounded-lg border border-primary/20 pointer-events-none" />
-                          <span className="font-arabic text-lg sm:text-xl font-bold text-foreground tracking-wide relative z-10">
-                            بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
-                          </span>
-                        </div>
-                      )}
+                      <ArticleCardCover
+                        coverUrl={art.cover_image_url}
+                        title={title}
+                        slugOrId={art.slug || art.id}
+                        categories={artCategoriesList}
+                        lang={lang}
+                      />
                     </Link>
 
                     <div className="flex flex-1 flex-col justify-between p-4">

@@ -24,6 +24,7 @@ import { Pagination } from "@/components/ui/pagination";
 import { getCachedDynamicArticles, cacheDynamicArticles, getSyncCachedArticles } from "@/lib/dualSupportSync";
 import { SocialShareBar } from "@/components/SocialShareBar";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";
+import { ArticleCardCover } from "@/components/ArticleCardCover";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -778,41 +779,37 @@ function HomePage() {
                           : (staticMatch?.excerpt_en || a.excerpt_en || getCleanExcerpt(null, rawBody)))
                       : getCleanExcerpt(a.excerpt_bn, rawBody);
 
+                  const aCategoriesList: any[] = Array.isArray(a.categories) && a.categories.length > 0
+                    ? a.categories
+                    : (a.category ? [a.category] : []);
+
                   return (
                     <div
                       key={a.id}
-                      className="card-soft relative flex flex-col overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] group"
+                      className="card-soft relative flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl group border border-border/80 hover:border-primary/40 rounded-2xl"
                     >
-                      {a.cover_image_url ? (
-                        <div className="h-40 w-full overflow-hidden bg-muted/40">
-                          <img
-                            src={a.cover_image_url}
-                            alt={title}
-                            loading="lazy"
-                            decoding="async"
-                            width="380"
-                            height="160"
-                            className="h-40 w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
-                        </div>
-                      ) : (
-                        <div
-                          className="h-40 w-full bg-gradient-to-br from-primary/15 via-primary/10 to-primary/5 dark:from-primary/20 dark:via-primary/10 dark:to-card border-b border-primary/20 flex items-center justify-center text-center px-4 select-none relative overflow-hidden"
-                          aria-hidden="true"
-                        >
-                          <div className="absolute inset-2.5 rounded-lg border border-primary/20 pointer-events-none" />
-                          <span className="font-arabic text-base sm:text-lg font-bold text-foreground tracking-wide relative z-10">
-                            بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
-                          </span>
-                        </div>
-                      )}
+                      <Link
+                        to="/articles/$slug"
+                        params={{ slug: a.slug }}
+                        aria-label={title}
+                        className="cursor-pointer block relative overflow-hidden"
+                      >
+                        <ArticleCardCover
+                          coverUrl={a.cover_image_url}
+                          title={title}
+                          slugOrId={a.slug || a.id}
+                          categories={aCategoriesList}
+                          aspectClass="h-44"
+                          lang={lang}
+                        />
+                      </Link>
                       <div className="p-5 flex flex-col flex-1 justify-between">
                         <div>
                           <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2">
                             <Link
                               to="/articles/$slug"
                               params={{ slug: a.slug }}
-                              className="hover:underline focus:outline-none after:absolute after:inset-0"
+                              className="hover:underline focus:outline-none"
                             >
                               {title}
                             </Link>
