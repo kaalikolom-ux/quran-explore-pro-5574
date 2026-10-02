@@ -6,6 +6,7 @@ export const SLUG_ALIASES: Record<string, string> = {
   "malak-o-malaika": "cosmic-executive-forces-divine-message-malak-malaika",
   "malak-malaika": "cosmic-executive-forces-divine-message-malak-malaika",
   "mohajagotik-nirbahi-shokti-o-oishorik-barta": "cosmic-executive-forces-divine-message-malak-malaika",
+  "analysis-light-surah-ali-imran": "unity-division-and-the-muslim-ummah-surah-ali-imran-103",
   "shoytaner-ibadot-bolte-quran-ki-bojhaye": "what-quran-means-by-worshipping-satan",
   "boni-adam-o-adi-onggikar": "children-of-adam-primordial-covenant-alastu-bi-rabbikum",
   "alastu-bi-rabbikum-quranic-analysis": "children-of-adam-primordial-covenant-alastu-bi-rabbikum",
