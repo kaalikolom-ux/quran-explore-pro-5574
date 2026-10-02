@@ -8,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
-import { STATIC_ARTICLES_META, STATIC_AUTHORS } from "@/lib/staticArticlesMeta";
+import { STATIC_ARTICLES_META, STATIC_AUTHORS, STATIC_CATEGORIES } from "@/lib/staticArticlesMeta";
 import { isUuid } from "@/lib/utils";
 import { ArticleCardCover } from "@/components/ArticleCardCover";
 
@@ -229,9 +229,10 @@ function AuthorDetailPage() {
                   lang === "en" ? art.excerpt_en : art.excerpt_bn
                 );
 
+                const artCategory = art.category || STATIC_CATEGORIES.find((c) => c.id === art.category_id);
                 const artCategoriesList: any[] = Array.isArray(art.categories) && art.categories.length > 0
                   ? art.categories
-                  : (category ? [category] : []);
+                  : (artCategory ? [artCategory] : []);
 
                 return (
                   <div
