@@ -11,6 +11,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "c7b39f18-4e20-4a81-9b62-11c5f3e9a740",
+  "slug": "who-is-allah-and-what-does-the-quran-mean-by-rabb",
+  "title_bn": "আল্লাহ কে, আর ‘রব’ বলতে কুরআন কী বোঝায়?",
+  "title_en": "Who is Allah, and What Does the Quran Mean by 'Rabb'?",
+  "published_at": "2026-10-02T23:30:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "d4a8e219-5f3c-4b77-9b21-89e4c17fa602",
   "slug": "salatul-wusta-do-we-merely-perform-prayer-or-stand-for-allah",
   "title_bn": "সালাতুল উস্তা: আমরা কি শুধু সালাত পড়ি, নাকি আল্লাহর জন্য দাঁড়াই?",

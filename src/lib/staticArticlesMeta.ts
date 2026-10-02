@@ -208,6 +208,80 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "c7b39f18-4e20-4a81-9b62-11c5f3e9a740",
+  "slug": "who-is-allah-and-what-does-the-quran-mean-by-rabb",
+  "title_bn": "আল্লাহ কে, আর ‘রব’ বলতে কুরআন কী বোঝায়?",
+  "title_en": "Who is Allah, and What Does the Quran Mean by 'Rabb'?",
+  "excerpt_bn": "আল্লাহ কে? প্রচলিত ধারণায় আকাশচারী কোনো বিচারক, নাকি সৃষ্টির বিকাশ, লালন ও অন্তর্নিহিত সত্তার চিরঞ্জীব রব্ব? মূলধাতু ر-ب-ب, أ-ل-ه, ح-م-د, أ-ح-د ও ن-ف-س-এর ভাষাতাত্ত্বিক বিশ্লেষণ, ইলাহ ও রব্বের সুনির্দিষ্ট পার্থক্য এবং নফসের নিবিড় আয়নায় আল্লাহর নৈকট্যের স্বরূপ। আলম এম.-এর গবেষণা নিবন্ধ।",
+  "excerpt_en": "Who is Allah, and what does the Quran truly mean by Rabb? A profound linguistic, philosophical, and textual inquiry into roots r-b-b, a-l-h, and n-f-s, distinguishing Ilah from Rabb, and uncovering proximity within the nafs by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-02T23:30:00.000Z",
+  "created_at": "2026-10-02T23:30:00.000Z",
+  "updated_at": "2026-10-02T23:30:00.000Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "আল্লাহ",
+    "রব",
+    "ইলাহ",
+    "তাওহীদ",
+    "নফস",
+    "ফিতরাত",
+    "চেতনা",
+    "আলম এম."
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "In-depth thematic and textual reflections drawn directly from the Quran.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "In-depth thematic and textual reflections drawn directly from the Quran.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+{
   "id": "d4a8e219-5f3c-4b77-9b21-89e4c17fa602",
   "slug": "salatul-wusta-do-we-merely-perform-prayer-or-stand-for-allah",
   "title_bn": "সালাতুল উস্তা: আমরা কি শুধু সালাত পড়ি, নাকি আল্লাহর জন্য দাঁড়াই?",

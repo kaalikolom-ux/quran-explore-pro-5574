@@ -3,6 +3,10 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "allah-ke-ar-rob-bolte-quran-ki-bojhaye": "who-is-allah-and-what-does-the-quran-mean-by-rabb",
+  "who-is-allah-quranic-meaning-of-rabb": "who-is-allah-and-what-does-the-quran-mean-by-rabb",
+  "allah-and-rabb-in-the-quran": "who-is-allah-and-what-does-the-quran-mean-by-rabb",
+  "who-is-allah": "who-is-allah-and-what-does-the-quran-mean-by-rabb",
   "salatul-wusta": "salatul-wusta-do-we-merely-perform-prayer-or-stand-for-allah",
   "salatul-wusta-amra-ki-shudhu-salat-pori": "salatul-wusta-do-we-merely-perform-prayer-or-stand-for-allah",
   "salat-ul-wusta": "salatul-wusta-do-we-merely-perform-prayer-or-stand-for-allah",
