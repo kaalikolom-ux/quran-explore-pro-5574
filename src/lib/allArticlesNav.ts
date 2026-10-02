@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "f1e2d3c4-b5a6-4789-9012-3456789abcde",
+    "slug": "cosmic-executive-forces-divine-message-malak-malaika",
+    "title_bn": "মহাজাগতিক নির্বাহী শক্তি ও ঐশ্বরিক বার্তা: আরবী শব্দমূলের আলোয় 'মালাক' ও 'মালাইকা'",
+    "title_en": "Cosmic Executive Forces and Divine Message: 'Malak' and 'Malaika' in the Light of the Quran"
+  },
+  {
     "id": "d3619a98-876f-4051-ac48-dba15201a966",
     "slug": "what-quran-means-by-worshipping-satan",
     "title_bn": "শয়তানের ইবাদত বলতে কুরআন কী বোঝায়?",

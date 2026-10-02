@@ -3,6 +3,9 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "malak-o-malaika": "cosmic-executive-forces-divine-message-malak-malaika",
+  "malak-malaika": "cosmic-executive-forces-divine-message-malak-malaika",
+  "mohajagotik-nirbahi-shokti-o-oishorik-barta": "cosmic-executive-forces-divine-message-malak-malaika",
   "shoytaner-ibadot-bolte-quran-ki-bojhaye": "what-quran-means-by-worshipping-satan",
   "boni-adam-o-adi-onggikar": "children-of-adam-primordial-covenant-alastu-bi-rabbikum",
   "alastu-bi-rabbikum-quranic-analysis": "children-of-adam-primordial-covenant-alastu-bi-rabbikum",

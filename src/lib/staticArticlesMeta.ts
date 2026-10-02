@@ -6515,7 +6515,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
     "id": "f1e2d3c4-b5a6-4789-9012-3456789abcde",
     "slug": "cosmic-executive-forces-divine-message-malak-malaika",
-    "title_bn": "মহাজাগতিক নির্বাহী শক্তি ও ঐশ্বরিক বার্তা: কুরআনের আলোয় 'মালাক' ও 'মালাইকা'",
+    "title_bn": "মহাজাগতিক নির্বাহী শক্তি ও ঐশ্বরিক বার্তা: আরবী শব্দমূলের আলোয় 'মালাক' ও 'মালাইকা'",
     "title_en": "Cosmic Executive Forces and Divine Message: 'Malak' and 'Malaika' in the Light of the Quran",
     "excerpt_bn": "'মালাক' ও 'মালাইকা' শব্দের প্রচলিত অনুবাদ 'ফেরেশতা' বা ডানাওয়ালা অদৃশ্য স্বর্গীয় জীব হলেও আরবী শব্দমূল (أ-ل-ك ও م-ل-ك) প্রমাণ করে এরা মহাবিশ্বের নির্বাহী চালিকাশক্তি ও ঐশ্বরিক বার্তাবাহক। সূরা ফাতির ৩৫:১, আল-বাকারা ২:৩৪ ও আন-নাহল ১৬:২-এর শব্দার্থতাত্ত্বিক ও তুলনামূলক গবেষণা।",
     "excerpt_en": "While 'Malak' and 'Malaika' are traditionally translated as 'angels' or winged ethereal beings, Arabic root etymology (A-L-K and M-L-K) reveals them as cosmic executive forces and messengers of universal order. An analytical semantic study of Surah Fatir 35:1, Al-Baqarah 2:34, and An-Nahl 16:2 by Alam M.",
