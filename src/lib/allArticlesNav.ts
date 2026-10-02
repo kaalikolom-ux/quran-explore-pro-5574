@@ -11,6 +11,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "3b8eb2f3-3c03-40f4-ae42-9fdb30e1c7e1",
+  "slug": "ibadat-and-khilafat-path-paving-divine-representation-surah-4-82",
+  "title_bn": "সুগম পথ ও ঐশ্বরিক প্রতিনিধিত্ব: ৪:৮২ আয়াতের কষ্টিপাথরে 'ইবাদত' এবং 'খিলাফত' শব্দের পুনর্মূল্যায়ন",
+  "title_en": "Paved Path and Divine Representation: Re-evaluating 'Ibadat' and 'Khilafat' in Light of Verse 4:82",
+  "published_at": "2026-10-02T16:25:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "16cdc889-18bb-4e0c-a61d-d4d83ff72530",
   "slug": "durood-and-salat-theoretical-reevaluation-malaika-surah-4-82",
   "title_bn": "দরুদ ও সালাত: ৪:৮২ আয়াতের কষ্টিপাথরে 'মালাইকা' শব্দের তাত্ত্বিক পুনর্মূল্যায়ন",

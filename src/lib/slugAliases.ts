@@ -3,6 +3,10 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "ibadat-o-khilafat": "ibadat-and-khilafat-path-paving-divine-representation-surah-4-82",
+  "ibadah-o-khilafah": "ibadat-and-khilafat-path-paving-divine-representation-surah-4-82",
+  "ibadat-khilafat": "ibadat-and-khilafat-path-paving-divine-representation-surah-4-82",
+  "ibadah-khilafah": "ibadat-and-khilafat-path-paving-divine-representation-surah-4-82",
   "durood-o-salat": "durood-and-salat-theoretical-reevaluation-malaika-surah-4-82",
   "darood-o-salat": "durood-and-salat-theoretical-reevaluation-malaika-surah-4-82",
   "durood-salat": "durood-and-salat-theoretical-reevaluation-malaika-surah-4-82",
