@@ -3,6 +3,10 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "divine-pronouns-quran": "why-allah-says-i-we-he-divine-pronouns-quranic-iltifat",
+  "qurane-allah-ami-amra-tini-keno-bolen": "why-allah-says-i-we-he-divine-pronouns-quranic-iltifat",
+  "ami-amra-tini-allah-pronouns": "why-allah-says-i-we-he-divine-pronouns-quranic-iltifat",
+  "quranic-iltifat-divine-pronouns": "why-allah-says-i-we-he-divine-pronouns-quranic-iltifat",
   "ibadat-o-khilafat": "ibadat-and-khilafat-path-paving-divine-representation-surah-4-82",
   "ibadah-o-khilafah": "ibadat-and-khilafat-path-paving-divine-representation-surah-4-82",
   "ibadat-khilafat": "ibadat-and-khilafat-path-paving-divine-representation-surah-4-82",

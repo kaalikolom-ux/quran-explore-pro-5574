@@ -208,6 +208,81 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "fe9ba945-bd96-4e3e-9ba1-52ce3d98233d",
+  "slug": "why-allah-says-i-we-he-divine-pronouns-quranic-iltifat",
+  "title_bn": "কুরআনে আল্লাহ কখনো “আমি”, কখনো “আমরা”, আবার কখনো “আল্লাহ” বা “তিনি” কেন বলেন?",
+  "title_en": "Why Does Allah Refer to Himself as 'I', 'We', 'He', or 'Allah'? A Study on Quranic Pronouns and Iltifat",
+  "excerpt_bn": "কুরআনে আল্লাহর জন্য 'আমি' (أَنَا), 'আমরা' (نَحْنُ), 'তিনি' (هُوَ) ও 'আল্লাহ' নামের ব্যবহার: অলংকারিক রীতি বনাম ব্যাকরণিক দৃষ্টিকোণ ও প্রাসঙ্গিক অর্থস্তর। সূরা ত্বা-হা, আল-হিজর, আল-হাদীদ, আল-ফাতিহা ও আন-নিসা ৪:৮২-এর শব্দার্থতাত্ত্বিক ও ইলতিফাত পর্যালোচনা।",
+  "excerpt_en": "An analytical linguistic inquiry into the grammatical shifts between 'I' (Ana), 'We' (Nahnu), 'He' (Huwa), and 'Allah' in the Quran. Examining grammatical perspective, semantic focus, and Iltifat across Surah Taha, Al-Hijr, Al-Hadid, and An-Nisa 4:82 by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-02T16:45:00.000Z",
+  "created_at": "2026-10-02T16:45:00.000Z",
+  "updated_at": "2026-10-02T16:45:00.000Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সর্বনাম",
+    "আমি",
+    "আমরা",
+    "তিনি",
+    "আল্লাহ",
+    "ইলতিফাত",
+    "ভাষাতত্ত্ব",
+    "৪:৮২",
+    "আলম এম."
+],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "quranic",
+    "slug": "quranic",
+    "description_bn": "সরাসরি কুরআনের আয়াত, তাদাব্বুর, ভাষাতত্ত্ব ও কেন্দ্রীয় বার্তা কেন্দ্রিক বিশ্লেষণমূলক সংকলন।",
+    "description_en": "In-depth thematic and textual reflections drawn directly from the Quran.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+{
   "id": "3b8eb2f3-3c03-40f4-ae42-9fdb30e1c7e1",
   "slug": "ibadat-and-khilafat-path-paving-divine-representation-surah-4-82",
   "title_bn": "সুগম পথ ও ঐশ্বরিক প্রতিনিধিত্ব: ৪:৮২ আয়াতের কষ্টিপাথরে 'ইবাদত' এবং 'খিলাফত' শব্দের পুনর্মূল্যায়ন",

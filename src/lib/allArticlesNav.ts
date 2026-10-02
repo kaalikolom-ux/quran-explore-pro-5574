@@ -11,6 +11,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "fe9ba945-bd96-4e3e-9ba1-52ce3d98233d",
+  "slug": "why-allah-says-i-we-he-divine-pronouns-quranic-iltifat",
+  "title_bn": "কুরআনে আল্লাহ কখনো “আমি”, কখনো “আমরা”, আবার কখনো “আল্লাহ” বা “তিনি” কেন বলেন?",
+  "title_en": "Why Does Allah Refer to Himself as 'I', 'We', 'He', or 'Allah'? A Study on Quranic Pronouns and Iltifat",
+  "published_at": "2026-10-02T16:45:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "3b8eb2f3-3c03-40f4-ae42-9fdb30e1c7e1",
   "slug": "ibadat-and-khilafat-path-paving-divine-representation-surah-4-82",
   "title_bn": "সুগম পথ ও ঐশ্বরিক প্রতিনিধিত্ব: ৪:৮২ আয়াতের কষ্টিপাথরে 'ইবাদত' এবং 'খিলাফত' শব্দের পুনর্মূল্যায়ন",
