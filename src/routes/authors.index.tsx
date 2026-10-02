@@ -22,11 +22,13 @@ function getAuthorPublishedArticles(author: any) {
   const authorId = author.id;
   const authorNameBn = (author.name_bn || "").trim().toLowerCase();
   const authorNameEn = (author.name_en || "").trim().toLowerCase();
+  const isAlamM = authorId === "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1";
 
   const staticArticles = STATIC_ARTICLES_META.filter((sa) => {
     if (!sa.published) return false;
     if (sa.author_id && sa.author_id === authorId) return true;
     if (sa.author?.id && sa.author.id === authorId) return true;
+    if (isAlamM && !sa.author_id && !sa.author?.id) return true;
     if (
       authorNameBn &&
       sa.author?.name_bn &&
@@ -89,7 +91,10 @@ function AuthorsDirectoryPage() {
         ...sa,
         articles: getAuthorPublishedArticles(sa),
       })) as any,
-    staleTime: 1000 * 60 * 10,
+    initialDataUpdatedAt: 0,
+    staleTime: 1000 * 30,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: "always",
     queryFn: async () => {
       const { data, error } = await supabase
         .from("authors")

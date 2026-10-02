@@ -75,7 +75,10 @@ function AuthorDetailPage() {
   const { data: author, isLoading } = useQuery({
     queryKey: ["author-detail-page", id],
     initialData: initialAuthorData,
-    staleTime: 1000 * 60 * 5,
+    initialDataUpdatedAt: 0,
+    staleTime: 1000 * 30,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: "always",
     queryFn: async () => {
       let authorData = null;
       if (isUuid(id)) {
@@ -97,7 +100,7 @@ function AuthorDetailPage() {
       if (isUuid(id)) {
         let q = supabase
           .from("articles")
-          .select("*")
+          .select("id, slug, title_bn, title_en, excerpt_bn, excerpt_en, cover_image_url, published, published_at, created_at, updated_at, author_id, category_id, tags")
           .eq("published", true)
           .order("published_at", { ascending: false });
 
