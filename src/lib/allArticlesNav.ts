@@ -10,6 +10,14 @@ export interface ArticleNavItem {
 }
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
+{
+  "id": "16cdc889-18bb-4e0c-a61d-d4d83ff72530",
+  "slug": "durood-and-salat-theoretical-reevaluation-malaika-surah-4-82",
+  "title_bn": "দরুদ ও সালাত: ৪:৮২ আয়াতের কষ্টিপাথরে 'মালাইকা' শব্দের তাত্ত্বিক পুনর্মূল্যায়ন",
+  "title_en": "Durood and Salat: Theoretical Re-evaluation of 'Malaika' in the Light of Verse 4:82",
+  "published_at": "2026-10-02T15:35:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
   {
     "id": "f1e2d3c4-b5a6-4789-9012-3456789abcde",
     "slug": "cosmic-executive-forces-divine-message-malak-malaika",

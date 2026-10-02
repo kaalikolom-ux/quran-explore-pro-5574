@@ -207,6 +207,83 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 };
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
+{
+  "id": "16cdc889-18bb-4e0c-a61d-d4d83ff72530",
+  "slug": "durood-and-salat-theoretical-reevaluation-malaika-surah-4-82",
+  "title_bn": "দরুদ ও সালাত: ৪:৮২ আয়াতের কষ্টিপাথরে 'মালাইকা' শব্দের তাত্ত্বিক পুনর্মূল্যায়ন",
+  "title_en": "Durood and Salat: Theoretical Re-evaluation of 'Malaika' in the Light of Verse 4:82",
+  "excerpt_bn": "সূরা আন-নিসার ৪:৮২ আয়াতের কষ্টিপাথরে সালাত (صَلَاة), ইউসাল্লু (يُصَلِّي) এবং মালাইকা (مَلَائِكَة) শব্দের আরবী শব্দমূলভিত্তিক গভীর তাত্ত্বিক বিশ্লেষণ। সূরা আল-আহযাব ৩৩:৪৩ ও ৩৩:৫৬-এর তুলনামূলক পাঠ, অনারবী ফার্সি 'দরুদ' ধারণার উৎস এবং কুরআনিক দ্বিপাক্ষিক সম্পর্কের স্বরূপ নিয়ে আলম এম.-এর মৌলিক গবেষণা।",
+  "excerpt_en": "A deep linguistic and root-level re-evaluation of Salat, Yusalli, and Malaika in light of Surah An-Nisa 4:82. A comparative analysis of Surah Al-Ahzab 33:43 and 33:56, examining the non-Quranic Persian origin of 'Durood' and universal divine connectivity by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-02T15:35:00.000Z",
+  "created_at": "2026-10-02T15:35:00.000Z",
+  "updated_at": "2026-10-02T15:35:00.000Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "দরুদ",
+    "সালাত",
+    "মালাইকা",
+    "সূরা আহযাব",
+    "৩৩:৪৩",
+    "৩৩:৫৬",
+    "৪:৮২",
+    "ভাষাতত্ত্ব",
+    "শব্দার্থ",
+    "তাদাব্বুর",
+    "আলম এম."
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
   {
     "id": "d3619a98-876f-4051-ac48-dba15201a966",
     "slug": "what-quran-means-by-worshipping-satan",

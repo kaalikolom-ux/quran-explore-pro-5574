@@ -3,6 +3,11 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "durood-o-salat": "durood-and-salat-theoretical-reevaluation-malaika-surah-4-82",
+  "darood-o-salat": "durood-and-salat-theoretical-reevaluation-malaika-surah-4-82",
+  "durood-salat": "durood-and-salat-theoretical-reevaluation-malaika-surah-4-82",
+  "darood-salat": "durood-and-salat-theoretical-reevaluation-malaika-surah-4-82",
+  "dorud-o-salat": "durood-and-salat-theoretical-reevaluation-malaika-surah-4-82",
   "malak-o-malaika": "cosmic-executive-forces-divine-message-malak-malaika",
   "malak-malaika": "cosmic-executive-forces-divine-message-malak-malaika",
   "mohajagotik-nirbahi-shokti-o-oishorik-barta": "cosmic-executive-forces-divine-message-malak-malaika",
