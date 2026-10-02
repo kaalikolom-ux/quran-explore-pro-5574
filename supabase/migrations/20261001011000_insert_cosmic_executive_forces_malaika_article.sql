@@ -467,9 +467,9 @@ VALUES (
   NULL,
   NULL,
   true,
-  '2026-10-01T01:10:00.000Z',
-  '2026-10-01T01:10:00.000Z',
-  '2026-10-01T01:10:00.000Z',
+  '2026-10-02T14:20:00.000Z',
+  '2026-10-02T14:20:00.000Z',
+  '2026-10-02T14:20:00.000Z',
   '38aa28c8-3535-4a1b-ba06-3d1e2792a9c1'::uuid,
   '9397b0e6-f196-47a1-80bd-fdfc98f82015'::uuid,
   ARRAY['কুরআনিক', 'গবেষণা', 'মালাক', 'মালাইকা', 'মহাজাগতিক শক্তি', 'ভাষাতত্ত্ব', 'শব্দার্থ', 'তাদাব্বুর', 'আলম এম.']
@@ -486,4 +486,5 @@ ON CONFLICT (id) DO UPDATE SET
   tags = EXCLUDED.tags,
   author_id = EXCLUDED.author_id,
   published = EXCLUDED.published,
+  published_at = EXCLUDED.published_at,
   updated_at = NOW();
