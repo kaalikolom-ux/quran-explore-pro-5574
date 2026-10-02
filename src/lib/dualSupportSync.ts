@@ -614,7 +614,7 @@ export async function syncQuranVersesAndTranslations(queryClient?: any): Promise
 
     const [transRes, verseRes, metaRes, engRes] = await Promise.all([
       (supabase as any).from("verse_translations").select("surah, ayah, lang, text, note, updated_at"),
-      (supabase as any).from("quran_verses").select("surah, ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, scientific_translation_bn, scientific_translation_en, lexicon_modern_notes, meta_bn, meta_en, updated_at"),
+      (supabase as any).from("quran_verses").select("surah, ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en, updated_at"),
       (supabase as any).from("ayah_metadata").select("surah, ayah, meta_bn, meta_en"),
       (supabase as any).from("quran_english_translations").select("*"),
     ]);

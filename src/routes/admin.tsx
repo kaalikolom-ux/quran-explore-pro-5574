@@ -3667,7 +3667,7 @@ function TranslationsAdmin() {
       const sNum = Number(surah) || 1;
       const { data, error } = await supabase
         .from("quran_verses")
-        .select("ayah, modern_translation_bn, modern_translation_en, conventional_bn, conventional_en, meta_bn, meta_en, scientific_translation_bn, scientific_translation_en")
+        .select("ayah, modern_translation_bn, modern_translation_en, conventional_bn, conventional_en, meta_bn, meta_en")
         .eq("surah", sNum)
         .order("ayah");
       if (error) return [];
@@ -3842,8 +3842,6 @@ function TranslationsAdmin() {
           conventional_en: convEn,
           modern_translation_bn: modBn,
           modern_translation_en: modEn,
-          scientific_translation_bn: a.scientific_translation_bn || null,
-          scientific_translation_en: a.scientific_translation_en || null,
           meta_bn: mBn,
           meta_en: mEn,
           lexicon_modern_notes: lexNotes || null,
@@ -3946,21 +3944,27 @@ function TranslationsAdmin() {
           verseUpdate.modern_translation_bn = parsed.data.text;
         } else if (parsed.data.lang === "en" || parsed.data.lang === "modern_en") {
           verseUpdate.modern_translation_en = parsed.data.text;
-        } else if (parsed.data.lang === "scientific_bn") {
-          verseUpdate.scientific_translation_bn = parsed.data.text;
-        } else if (parsed.data.lang === "scientific_en") {
-          verseUpdate.scientific_translation_en = parsed.data.text;
         }
         if (metaBn.trim()) verseUpdate.meta_bn = metaBn.trim();
         if (metaEn.trim()) verseUpdate.meta_en = metaEn.trim();
 
-        try {
-          const { error: qvErr } = await (supabase as any)
-            .from("quran_verses")
-            .upsert(verseUpdate, { onConflict: "surah,ayah" });
-          if (qvErr) console.warn("Failed to sync quran_verses in admin:", qvErr);
-        } catch (qvErr) {
-          console.warn("Failed to sync quran_verses in admin:", qvErr);
+        // Only upsert to quran_verses if any standard verse fields were modified
+        if (
+          verseUpdate.conventional_bn ||
+          verseUpdate.conventional_en ||
+          verseUpdate.modern_translation_bn ||
+          verseUpdate.modern_translation_en ||
+          verseUpdate.meta_bn ||
+          verseUpdate.meta_en
+        ) {
+          try {
+            const { error: qvErr } = await (supabase as any)
+              .from("quran_verses")
+              .upsert(verseUpdate, { onConflict: "surah,ayah" });
+            if (qvErr) console.warn("Failed to sync quran_verses in admin:", qvErr);
+          } catch (qvErr) {
+            console.warn("Failed to sync quran_verses in admin:", qvErr);
+          }
         }
 
         // ৪. Sync to verse_translations overrides table

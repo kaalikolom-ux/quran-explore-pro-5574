@@ -586,7 +586,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
       (supabase as any).from("ayah_metadata").select("ayah, meta_bn, meta_en").eq("surah", sId),
       (supabase as any)
         .from("quran_verses")
-        .select("ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, scientific_translation_bn, scientific_translation_en, lexicon_modern_notes, meta_bn, meta_en, updated_at")
+        .select("ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en, updated_at")
         .eq("surah", sId),
       (supabase as any).from("verse_translations").select("ayah, lang, text, note, updated_at").eq("surah", sId),
       (supabase as any).from("quran_english_translations").select("*").eq("surah", sId),
@@ -3355,8 +3355,6 @@ function SurahDetailPage() {
             en_text: updatedFields.conventional_en,
             modern_translation_bn: updatedFields.modern_translation_bn || null,
             modern_translation_en: updatedFields.modern_translation_en || null,
-            scientific_translation_bn: updatedFields.scientific_translation_bn || null,
-            scientific_translation_en: updatedFields.scientific_translation_en || null,
             meta_bn: updatedFields.meta_bn || null,
             meta_en: updatedFields.meta_en || null,
             lexicon_modern_notes: updatedFields.lexicon_modern_notes || null,
