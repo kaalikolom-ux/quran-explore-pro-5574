@@ -3,6 +3,7 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "shoytaner-ibadot-bolte-quran-ki-bojhaye": "what-quran-means-by-worshipping-satan",
   "boni-adam-o-adi-onggikar": "children-of-adam-primordial-covenant-alastu-bi-rabbikum",
   "alastu-bi-rabbikum-quranic-analysis": "children-of-adam-primordial-covenant-alastu-bi-rabbikum",
   "ahde-alast-quranic-perspective": "children-of-adam-primordial-covenant-alastu-bi-rabbikum",

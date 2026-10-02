@@ -11,6 +11,12 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "d3619a98-876f-4051-ac48-dba15201a966",
+    "slug": "what-quran-means-by-worshipping-satan",
+    "title_bn": "শয়তানের ইবাদত বলতে কুরআন কী বোঝায়?",
+    "title_en": "What Does the Quran Mean by Worshipping Satan?"
+  },
+  {
     "id": "150f1146-45ce-4c15-a0fb-949809009751",
     "slug": "ghusl-of-the-deceased-human-dignity-privacy-quranic-analysis",
     "title_bn": "মৃত্যের গোসল",

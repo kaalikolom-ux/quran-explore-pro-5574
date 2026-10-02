@@ -180,6 +180,14 @@ export function isArticleInVisibleCategory(art: any, categories: any[]): boolean
 }
 
 export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
+  "947970c2-44be-4b74-bdb5-220f0a98f223": {
+    "id": "947970c2-44be-4b74-bdb5-220f0a98f223",
+    "name_bn": "শফিকুল ইসলাম",
+    "name_en": "Shafiqul Islam",
+    "bio_bn": "স্থানভেদে সংস্কৃতি ভিন্ন হতে পারে, কিন্তু প্রতিটি মানব হৃদয়ের স্পন্দন একই—যা ব্যাকুল হয়ে খোঁজে শান্তি, সৌহার্দ্য আর নিবিড় মেলবন্ধন।",
+    "bio_en": "Different places, different cultures, but the same human heart—seeking peace, kindness, and meaningful connections.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790917437/shafiqul_islam.jpg"
+  },
   "36db4dd6-c85d-472c-9685-66488486c8b8": {
     "id": "36db4dd6-c85d-472c-9685-66488486c8b8",
     "name_bn": "এম. লিয়াকত",
@@ -199,6 +207,65 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 };
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
+  {
+    "id": "d3619a98-876f-4051-ac48-dba15201a966",
+    "slug": "what-quran-means-by-worshipping-satan",
+    "title_bn": "শয়তানের ইবাদত বলতে কুরআন কী বোঝায়?",
+    "title_en": "What Does the Quran Mean by Worshipping Satan?",
+    "excerpt_bn": "কুরআনে ‘শয়তানের ইবাদত’ কথাটি নিছক কোনো দৃশ্যমান মূর্তিপূজা নয়। সূরা ইয়াসীন, বাকারা, মায়িদাহ, নিসা ও মারইয়ামের আলোকে শয়তানের প্ররোচনা, আনুগত্য, পদাঙ্ক অনুসরণ ও কর্তৃত্ব মানার গভীর কুরআন-ভিত্তিক ভাষাতাত্ত্বিক বিশ্লেষণ। লেখক: শফিকুল ইসলাম।",
+    "excerpt_en": "What does the Quran mean by 'worshipping Satan'? A deep linguistic and conceptual Quranic exploration across Surah Ya-Sin, Al-Baqarah, Al-Ma'idah, An-Nisa, and Maryam examining Satanic whispers, blind obedience, and footstep tracking. By Shafiqul Islam.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-10-02T05:30:00.000Z",
+    "created_at": "2026-10-02T05:30:00.000Z",
+    "updated_at": "2026-10-02T05:30:00.000Z",
+    "author_id": "947970c2-44be-4b74-bdb5-220f0a98f223",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+    ],
+    "tags": [
+      "কুরআনিক",
+      "গবেষণা",
+      "শয়তানের ইবাদত",
+      "সূরা ইয়াসীন",
+      "সূরা আল-বাকারা",
+      "সূরা আল-মায়িদাহ",
+      "সূরা মারইয়াম",
+      "শব্দতত্ত্ব",
+      "সিরাতুম মুস্তাকীম",
+      "শফিকুল ইসলাম"
+    ],
+    "author": {
+      "id": "947970c2-44be-4b74-bdb5-220f0a98f223",
+      "name_bn": "শফিকুল ইসলাম",
+      "name_en": "Shafiqul Islam",
+      "bio_bn": "স্থানভেদে সংস্কৃতি ভিন্ন হতে পারে, কিন্তু প্রতিটি মানব হৃদয়ের স্পন্দন একই—যা ব্যাকুল হয়ে খোঁজে শান্তি, সৌহার্দ্য আর নিবিড় মেলবন্ধন।",
+      "bio_en": "Different places, different cultures, but the same human heart—seeking peace, kindness, and meaningful connections.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790917437/shafiqul_islam.jpg"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    "categories": [
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic"
+      },
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research"
+      }
+    ]
+  },
   {
     "id": "150f1146-45ce-4c15-a0fb-949809009751",
     "slug": "ghusl-of-the-deceased-human-dignity-privacy-quranic-analysis",
