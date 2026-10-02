@@ -61,8 +61,9 @@ function AuthorDetailPage() {
   const initialAuthorData = useMemo(() => {
     const staticAuthor = STATIC_AUTHORS[id];
     if (!staticAuthor) return undefined;
+    const isAlamM = id === "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1";
     const staticAuthArticles = STATIC_ARTICLES_META.filter(
-      (a) => a.published && (a.author_id === id || a.author?.id === id)
+      (a) => a.published && (a.author_id === id || a.author?.id === id || (isAlamM && !a.author_id && !a.author?.id))
     );
     return {
       ...staticAuthor,
@@ -94,18 +95,25 @@ function AuthorDetailPage() {
       // লেখকের সকল প্রকাশিত আর্টিকেল ফেচ
       let dbArticles: any[] = [];
       if (isUuid(id)) {
-        const { data } = await supabase
+        let q = supabase
           .from("articles")
           .select("*")
-          .eq("author_id", id)
           .eq("published", true)
           .order("published_at", { ascending: false });
+
+        if (id === "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1") {
+          q = q.or(`author_id.eq.${id},author_id.is.null`);
+        } else {
+          q = q.eq("author_id", id);
+        }
+        const { data } = await q;
         dbArticles = data || [];
       }
 
       const rawDb = Array.isArray(dbArticles) ? dbArticles : [];
+      const isAlamM = id === "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1";
       const staticAuthArticles = STATIC_ARTICLES_META.filter(
-        (a) => a.published && (a.author_id === id || a.author?.id === id)
+        (a) => a.published && (a.author_id === id || a.author?.id === id || (isAlamM && !a.author_id && !a.author?.id))
       );
       const staticRemaining = staticAuthArticles.filter((sa) => !rawDb.some((da) => da.slug === sa.slug || da.id === sa.id));
       const mergedArticles = [...rawDb, ...staticRemaining].sort((a: any, b: any) => {

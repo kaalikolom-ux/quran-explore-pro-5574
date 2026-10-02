@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { get, set, del } from "idb-keyval";
 import { saveSurahOffline, getSurahOffline } from "@/lib/offline";
+import { STATIC_AUTHORS, STATIC_CATEGORIES } from "@/lib/staticArticlesMeta";
 
 export const SYNC_STORAGE_KEY = "quran_offline_dynamic_articles_v1";
 export const SYNC_META_STORAGE_KEY = "quran_offline_articles_meta_v1";
@@ -43,6 +44,71 @@ function notifyListeners() {
 /** Extract lightweight metadata without heavy HTML content for reliable LocalStorage storage */
 export function extractArticleMeta(a: any) {
   if (!a) return null;
+
+  const DEFAULT_ALAM_M_ID = "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1";
+  const DEFAULT_QURANIC_ID = "9397b0e6-f196-47a1-80bd-fdfc98f82015";
+  const DEFAULT_RESEARCH_ID = "e5a19d08-41fb-489d-905e-88c9f52a71b2";
+
+  const isAuthorless = !a.author_id && !a.author?.id;
+  const author_id = a.author_id || (isAuthorless ? DEFAULT_ALAM_M_ID : a.author?.id);
+  const author = a.author || (isAuthorless ? STATIC_AUTHORS[DEFAULT_ALAM_M_ID] : null);
+
+  const isUncategorized =
+    !a.category_id &&
+    !a.category?.id &&
+    (!Array.isArray(a.category_ids) || a.category_ids.length === 0) &&
+    (!Array.isArray(a.categories) || a.categories.length === 0);
+
+  const quranicCat = STATIC_CATEGORIES.find((c) => c.id === DEFAULT_QURANIC_ID);
+  const researchCat = STATIC_CATEGORIES.find((c) => c.id === DEFAULT_RESEARCH_ID);
+
+  const category_id = a.category_id || (isUncategorized ? DEFAULT_QURANIC_ID : null);
+  const category_ids =
+    Array.isArray(a.category_ids) && a.category_ids.length > 0
+      ? a.category_ids
+      : isUncategorized
+      ? [DEFAULT_QURANIC_ID, DEFAULT_RESEARCH_ID]
+      : undefined;
+
+  const categories =
+    Array.isArray(a.categories) && a.categories.length > 0
+      ? a.categories
+      : isUncategorized && quranicCat && researchCat
+      ? [quranicCat, researchCat]
+      : undefined;
+
+  let category = a.category
+    ? {
+        id: a.category.id,
+        name_bn: a.category.name_bn,
+        name_en: a.category.name_en,
+        slug: a.category.slug,
+        show_in_menu: a.category.show_in_menu !== false,
+        is_restricted: a.category.is_restricted || false,
+      }
+    : isUncategorized && quranicCat
+    ? {
+        id: quranicCat.id,
+        name_bn: quranicCat.name_bn,
+        name_en: quranicCat.name_en,
+        slug: quranicCat.slug,
+        show_in_menu: true,
+        is_restricted: false,
+      }
+    : null;
+
+  let tags = Array.isArray(a.tags) ? [...a.tags] : [];
+  if (isAuthorless && !tags.includes("আলম এম.")) {
+    tags.push("আলম এম.");
+  }
+  if (isUncategorized) {
+    if (!tags.includes("কুরআনিক")) tags.unshift("কুরআনিক");
+    if (!tags.includes("গবেষণা")) {
+      const qIdx = tags.indexOf("কুরআনিক");
+      tags.splice(qIdx + 1, 0, "গবেষণা");
+    }
+  }
+
   return {
     id: a.id,
     slug: a.slug,
@@ -55,22 +121,13 @@ export function extractArticleMeta(a: any) {
     published_at: a.published_at || a.created_at,
     created_at: a.created_at,
     updated_at: a.updated_at,
-    author_id: a.author_id,
-    category_id: a.category_id,
-    category_ids: a.category_ids,
-    categories: a.categories,
-    tags: a.tags,
-    author: a.author,
-    category: a.category
-      ? {
-          id: a.category.id,
-          name_bn: a.category.name_bn,
-          name_en: a.category.name_en,
-          slug: a.category.slug,
-          show_in_menu: a.category.show_in_menu !== false,
-          is_restricted: a.category.is_restricted || false,
-        }
-      : null,
+    author_id,
+    category_id,
+    category_ids,
+    categories,
+    tags,
+    author,
+    category,
   };
 }
 

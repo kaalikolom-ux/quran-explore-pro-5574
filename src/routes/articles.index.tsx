@@ -460,7 +460,14 @@ function ArticlesIndexPage() {
           const clean = String(t).trim().toLowerCase();
           return clean === decodedCat;
         });
-        if (!matchesDirect && !matchesTags) {
+        const isUncategorized =
+          !art.category_id &&
+          !art.category?.id &&
+          (!Array.isArray(art.category_ids) || art.category_ids.length === 0);
+        const matchesUncategorized =
+          isUncategorized &&
+          (decodedCat === "quranic" || decodedCat === "কুরআনিক" || decodedCat === "research" || decodedCat === "গবেষণা");
+        if (!matchesDirect && !matchesTags && !matchesUncategorized) {
           return false;
         }
       }
@@ -482,7 +489,12 @@ function ArticlesIndexPage() {
 
     // ৩. নির্দিষ্ট লেখক ফিল্টার
     if (selectedAuthor) {
-      if (art.author_id !== selectedAuthor && art.author?.id !== selectedAuthor) {
+      const isAlamM = selectedAuthor === "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1";
+      const matchesAuthor =
+        art.author_id === selectedAuthor ||
+        art.author?.id === selectedAuthor ||
+        (isAlamM && !art.author_id && !art.author?.id);
+      if (!matchesAuthor) {
         return false;
       }
     }

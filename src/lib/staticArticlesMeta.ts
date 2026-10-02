@@ -5300,6 +5300,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "updated_at": "2026-09-06T09:00:00.000Z",
     "tags": [
       "কুরআনিক",
+      "গবেষণা",
       "যা-লিকা",
       "ذَٰلِكَ",
       "কুরআনের ব্যাকরণ",
@@ -5325,7 +5326,27 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
       "description_en": "Universal philosophy of the Quran, life guidance, spiritual dimensions, and root verse analysis.",
       "sort_order": 2,
       "is_restricted": false
-    }
+    },
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+    ],
+    "categories": [
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic"
+      },
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research"
+      }
+    ]
   },
   {
     "id": "736a91d2-834b-4041-9b3e-03dc40a823ff",
@@ -5341,6 +5362,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "updated_at": "2026-09-06T08:05:00.000Z",
     "tags": [
       "কুরআনিক",
+      "গবেষণা",
       "নবুওয়াত ও রিসালাতের সমাপ্তি",
       "খাতামুন নাবিয়্যীন",
       "সূরা আল-আহযাব ৪০",
@@ -5366,7 +5388,27 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
       "description_en": "Universal philosophy of the Quran, life guidance, spiritual dimensions, and root verse analysis.",
       "sort_order": 2,
       "is_restricted": false
-    }
+    },
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+    ],
+    "categories": [
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic"
+      },
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research"
+      }
+    ]
   },
   {
     "id": "7788d77d-7bdf-4451-bb94-217025773f49",
@@ -5382,6 +5424,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "updated_at": "2026-09-06T08:00:00.000Z",
     "tags": [
       "কুরআনিক",
+      "গবেষণা",
       "বিজ্ঞানভিত্তিক",
       "আমরা কি সত্যিই কুরআন বুঝি",
       "মহাবিশ্বের সম্প্রসারণ",
@@ -5407,7 +5450,27 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
       "description_en": "Universal philosophy of the Quran, life guidance, spiritual dimensions, and root verse analysis.",
       "sort_order": 2,
       "is_restricted": false
-    }
+    },
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+    ],
+    "categories": [
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic"
+      },
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research"
+      }
+    ]
   },
   {
     "id": "01f53584-3814-47fe-b134-013ed0b03e5f",
