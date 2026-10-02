@@ -797,7 +797,6 @@ function SingleArticlePage() {
   });
 
   // অটো-হিলিং: কোনো কারণে আর্টিকেলের মূল বডি খালি থাকলে তাৎক্ষণিক ব্যাকগ্রাউন্ড/অনলাইন রিফেচ ও স্টেট আপডেট
-  const queryClient = useQueryClient();
   useEffect(() => {
     if (article && !isArticleComplete(article) && slug) {
       let isCurrent = true;
