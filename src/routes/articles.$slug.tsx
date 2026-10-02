@@ -343,6 +343,8 @@ export const Route = createFileRoute("/articles/$slug")({
     const pageDesc = meta?.excerpt_bn || meta?.excerpt_en || "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
 
     const canonicalSlug = meta?.slug || effectiveSlug || cleanSlug || params.slug;
+    const articleUrl = `https://wooniche.com/articles/${canonicalSlug}`;
+    const authorName = meta?.author?.name_bn || meta?.author?.name_en || "আলম এম.";
     const articleImage =
       meta?.cover_image_url ||
       `https://wooniche.com/og/articles/${canonicalSlug}.png`;

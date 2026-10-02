@@ -2,6 +2,17 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { STATIC_ARTICLES_META } from "./lib/staticArticlesMeta";
+import { SLUG_ALIASES } from "./lib/slugAliases";
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -45,7 +56,7 @@ function isH3SwallowedErrorBody(body: string): boolean {
 }
 
 declare const __BUILD_ID__: string | undefined;
-const BUILD_VERSION = typeof __BUILD_ID__ !== "undefined" ? __BUILD_ID__ : "2026.09.26.2";
+const BUILD_VERSION = typeof __BUILD_ID__ !== "undefined" ? __BUILD_ID__ : "2026.10.03.2";
 
 interface MemoryCacheEntry {
   body: Uint8Array;
@@ -418,7 +429,70 @@ export default {
           h.set("X-Frame-Options", "SAMEORIGIN");
           h.set("Referrer-Policy", "strict-origin-when-cross-origin");
 
-          const bodyBuffer = await normalized.arrayBuffer();
+          let bodyBuffer = await normalized.arrayBuffer();
+
+          // Edge HTML meta injection for /articles/:slug routes
+          // Ensures search crawlers and social media debuggers (Facebook, Twitter, WhatsApp, etc.)
+          // always receive the exact per-article OG image banner and canonical URL.
+          if (normalizedPath.startsWith("/articles/")) {
+            const rawSlug = normalizedPath.slice("/articles/".length);
+            if (rawSlug && !rawSlug.includes("/")) {
+              let cleanSlug = rawSlug;
+              try {
+                cleanSlug = decodeURIComponent(rawSlug);
+              } catch {}
+              const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[rawSlug] || cleanSlug;
+              const art = STATIC_ARTICLES_META.find(
+                (a) => a.slug === effectiveSlug || a.slug === cleanSlug || a.slug === rawSlug || a.id === cleanSlug || a.id === rawSlug
+              );
+              if (art) {
+                const canonicalSlug = art.slug || effectiveSlug || cleanSlug;
+                const articleUrl = `https://wooniche.com/articles/${canonicalSlug}`;
+                const postTitle = art.title_bn || art.title_en || "";
+                const pageTitle = postTitle ? `কুরআন অন্বেষা — ${postTitle}` : "কুরআন অন্বেষা — আর্টিকেল | Quran Explorer";
+                const pageDesc = art.excerpt_bn || art.excerpt_en || "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
+                const ogImage = `https://wooniche.com/og/articles/${canonicalSlug}.png`;
+
+                let html = new TextDecoder().decode(bodyBuffer);
+
+                // Replace title tag
+                if (html.includes("<title>")) {
+                  html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(pageTitle)}</title>`);
+                } else {
+                  html = html.replace("<head>", `<head><title>${escapeHtml(pageTitle)}</title>`);
+                }
+
+                // Remove existing canonical link or conflicting OG/Twitter meta tags
+                html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/gi, "");
+                html = html.replace(/<meta\s+property=["']og:(url|title|description|image|image:secure_url|image:type|image:width|image:height|image:alt|type)["'][^>]*>/gi, "");
+                html = html.replace(/<meta\s+name=["']twitter:(card|title|description|image)["'][^>]*>/gi, "");
+                html = html.replace(/<meta\s+name=["']description["'][^>]*>/gi, "");
+
+                // Build fresh meta injection tags
+                const metaTags = `
+    <link rel="canonical" href="${articleUrl}" />
+    <meta name="description" content="${escapeHtml(pageDesc)}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="${articleUrl}" />
+    <meta property="og:title" content="${escapeHtml(pageTitle)}" />
+    <meta property="og:description" content="${escapeHtml(pageDesc)}" />
+    <meta property="og:image" content="${ogImage}" />
+    <meta property="og:image:secure_url" content="${ogImage}" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${escapeHtml(pageTitle)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
+    <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
+    <meta name="twitter:image" content="${ogImage}" />`;
+
+                html = html.replace("</head>", `${metaTags}\n  </head>`);
+                bodyBuffer = new TextEncoder().encode(html).buffer as ArrayBuffer;
+              }
+            }
+          }
+
           const uint8 = new Uint8Array(bodyBuffer);
 
           // Populate L1 Memory Cache
