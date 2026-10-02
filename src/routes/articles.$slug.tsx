@@ -342,9 +342,10 @@ export const Route = createFileRoute("/articles/$slug")({
       : "কুরআন অন্বেষা — আর্টিকেল | Quran Explorer";
     const pageDesc = meta?.excerpt_bn || meta?.excerpt_en || "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
 
-    const articleUrl = `https://wooniche.com/articles/${params.slug}`;
-    const authorName = meta?.author?.name_bn || meta?.author?.name_en || "আলম এম.";
-    const articleImage = meta?.cover_image_url || "https://wooniche.com/og-image.jpg";
+    const canonicalSlug = meta?.slug || effectiveSlug || cleanSlug || params.slug;
+    const articleImage =
+      meta?.cover_image_url ||
+      `https://wooniche.com/og/articles/${canonicalSlug}.png`;
     const publishDate = meta?.published_at || meta?.created_at || new Date().toISOString();
     const modifiedDate = meta?.updated_at || meta?.published_at || meta?.created_at || new Date().toISOString();
 
@@ -413,7 +414,7 @@ export const Route = createFileRoute("/articles/$slug")({
         { property: "og:description", content: pageDesc },
         { property: "og:image", content: articleImage },
         { property: "og:image:secure_url", content: articleImage },
-        { property: "og:image:type", content: "image/jpeg" },
+        { property: "og:image:type", content: articleImage.endsWith(".png") ? "image/png" : "image/jpeg" },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
         { property: "og:image:alt", content: pageTitle },
