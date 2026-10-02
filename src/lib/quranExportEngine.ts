@@ -17,8 +17,10 @@ export interface ExportOptions {
   showMetaData: boolean;               // ২. মেটাডাটা (Meta Data)
   showWordByWord: boolean;             // ৩. শব্দে শব্দে অর্থ
   showTransliteration: boolean;        // ৪. উচ্চারণ (Transliteration)
-  showModernBn: boolean;               // ৫. কুরআন অন্বেষা
-  showModernEn: boolean;               // ৬. Qur'an Explorer
+  showModernBn: boolean;               // ৫. আধুনিক অনুবাদ (কুরআন অন্বেষা)
+  showModernEn: boolean;               // ৬. Modern Translation
+  showScientificBn?: boolean;          // ৭. বৈজ্ঞানিক অনুবাদ
+  showScientificEn?: boolean;          // ৮. Scientific Translation
   showConventionalBn: boolean;         // ৭. আক্ষরিক অনুবাদ
   showConventionalEn: boolean;         // ৮. Surface Translation
   showLexicon: boolean;                // ৯. অভিধান / Lexicon (Roots, Grammar)
@@ -537,6 +539,8 @@ export function generateHtmlBook(options: ExportOptions, surahs: SurahExportData
                 const convEn = ayah.conventional_en || ayah.translation_en || "";
                 const modernBn = ayah.modern_translation_bn || "";
                 const modernEn = ayah.modern_translation_en || "";
+                const scientificBn = ayah.scientific_translation_bn || "";
+                const scientificEn = ayah.scientific_translation_en || "";
                 const lexicon = ayah.lexicon_modern_notes || "";
                 const words = ayah.words || [];
 
@@ -579,7 +583,7 @@ export function generateHtmlBook(options: ExportOptions, surahs: SurahExportData
                   options.showModernBn && modernBn
                     ? `
                   <div class="layer-row layer-modern">
-                    <div class="layer-label">${options.lang === "bn" ? "কুরআন অন্বেষা" : "Qur'an Explorer"}</div>
+                    <div class="layer-label">${options.lang === "bn" ? "আধুনিক অনুবাদ" : "Modern Translation (BN)"}</div>
                     <div>${escapeXml(modernBn)}</div>
                   </div>
                 `
@@ -590,8 +594,30 @@ export function generateHtmlBook(options: ExportOptions, surahs: SurahExportData
                   options.showModernEn && modernEn
                     ? `
                   <div class="layer-row layer-modern">
-                    <div class="layer-label">Qur'an Explorer</div>
+                    <div class="layer-label">Modern Translation</div>
                     <div>${escapeXml(modernEn)}</div>
+                  </div>
+                `
+                    : ""
+                }
+
+                ${
+                  options.showScientificBn && scientificBn
+                    ? `
+                  <div class="layer-row layer-modern">
+                    <div class="layer-label">${options.lang === "bn" ? "বৈজ্ঞানিক অনুবাদ" : "Scientific Translation (BN)"}</div>
+                    <div>${escapeXml(scientificBn)}</div>
+                  </div>
+                `
+                    : ""
+                }
+
+                ${
+                  options.showScientificEn && scientificEn
+                    ? `
+                  <div class="layer-row layer-modern">
+                    <div class="layer-label">Scientific Translation</div>
+                    <div>${escapeXml(scientificEn)}</div>
                   </div>
                 `
                     : ""
@@ -1035,11 +1061,19 @@ export function generateMarkdownBook(options: ExportOptions, surahs: SurahExport
       }
 
       if (options.showModernBn && ayah.modern_translation_bn) {
-        md += `**৭. কুরআন অন্বেষা:** ${ayah.modern_translation_bn}\n\n`;
+        md += `**৭. আধুনিক অনুবাদ:** ${ayah.modern_translation_bn}\n\n`;
       }
 
       if (options.showModernEn && ayah.modern_translation_en) {
-        md += `**৮. Qur'an Explorer:** ${ayah.modern_translation_en}\n\n`;
+        md += `**৮. Modern Translation:** ${ayah.modern_translation_en}\n\n`;
+      }
+
+      if (options.showScientificBn && ayah.scientific_translation_bn) {
+        md += `**৯. বৈজ্ঞানিক অনুবাদ:** ${ayah.scientific_translation_bn}\n\n`;
+      }
+
+      if (options.showScientificEn && ayah.scientific_translation_en) {
+        md += `**১০. Scientific Translation:** ${ayah.scientific_translation_en}\n\n`;
       }
 
       if (options.showLexiconScientific && ayah.lexicon_modern_notes) {

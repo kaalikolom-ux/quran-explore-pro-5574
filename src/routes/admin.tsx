@@ -3568,15 +3568,17 @@ function ArticlesAdmin({
 const TRANSLATION_LABELS: Record<string, string> = {
   bn_std: "১. আক্ষরিক অনুবাদ (বাংলা)",
   en_std: "২. Surface Translation (English)",
-  bn: "৩. কুরআন অন্বেষা (বাংলা)",
-  en: "৪. Qur'an Explorer (English)",
-  modern_bn: "৩. কুরআন অন্বেষা (বাংলা)",
-  modern_en: "৪. Qur'an Explorer (English)",
+  bn: "৩. আধুনিক অনুবাদ (বাংলা)",
+  en: "৪. Modern Translation (English)",
+  scientific_bn: "৫. বৈজ্ঞানিক অনুবাদ (বাংলা)",
+  scientific_en: "৬. Scientific Translation (English)",
+  modern_bn: "৩. আধুনিক অনুবাদ (বাংলা)",
+  modern_en: "৪. Modern Translation (English)",
   conventional_bn: "১. আক্ষরিক অনুবাদ (বাংলা)",
   conventional_en: "২. Surface Translation (English)",
 };
 
-type TranslationType = "bn_std" | "en_std" | "bn" | "en";
+type TranslationType = "bn_std" | "en_std" | "bn" | "en" | "scientific_bn" | "scientific_en";
 
 function TranslationsAdmin() {
   const { user } = useSession();
@@ -3665,7 +3667,7 @@ function TranslationsAdmin() {
       const sNum = Number(surah) || 1;
       const { data, error } = await supabase
         .from("quran_verses")
-        .select("ayah, modern_translation_bn, conventional_bn, meta_bn")
+        .select("ayah, modern_translation_bn, modern_translation_en, conventional_bn, conventional_en, meta_bn, meta_en, scientific_translation_bn, scientific_translation_en")
         .eq("surah", sNum)
         .order("ayah");
       if (error) return [];
@@ -3738,6 +3740,8 @@ function TranslationsAdmin() {
         else if (lng === "en_std") fieldText = localObj.conventional_en || localObj.en_text || "";
         else if (lng === "bn") fieldText = localObj.modern_translation_bn || "";
         else if (lng === "en") fieldText = localObj.modern_translation_en || "";
+        else if (lng === "scientific_bn") fieldText = localObj.scientific_translation_bn || "";
+        else if (lng === "scientific_en") fieldText = localObj.scientific_translation_en || "";
 
         if (fieldText && !cancelled) {
           setText(fieldText);
@@ -3764,6 +3768,8 @@ function TranslationsAdmin() {
           else if (lng === "en_std") tVal = a.conventional_en || a.translation_en || a.en_text || "";
           else if (lng === "bn") tVal = a.modern_translation_bn || "";
           else if (lng === "en") tVal = a.modern_translation_en || "";
+          else if (lng === "scientific_bn") tVal = a.scientific_translation_bn || "";
+          else if (lng === "scientific_en") tVal = a.scientific_translation_en || "";
 
           setText(tVal);
         }
@@ -3784,6 +3790,8 @@ function TranslationsAdmin() {
       else if (type === "en_std") tVal = currentAyahData.conventional_en || currentAyahData.translation_en || currentAyahData.en_text || "";
       else if (type === "bn") tVal = currentAyahData.modern_translation_bn || "";
       else if (type === "en") tVal = currentAyahData.modern_translation_en || "";
+      else if (type === "scientific_bn") tVal = currentAyahData.scientific_translation_bn || "";
+      else if (type === "scientific_en") tVal = currentAyahData.scientific_translation_en || "";
 
       const sNum = Number(surah);
       const aNum = Number(ayah);
@@ -3834,6 +3842,8 @@ function TranslationsAdmin() {
           conventional_en: convEn,
           modern_translation_bn: modBn,
           modern_translation_en: modEn,
+          scientific_translation_bn: a.scientific_translation_bn || null,
+          scientific_translation_en: a.scientific_translation_en || null,
           meta_bn: mBn,
           meta_en: mEn,
           lexicon_modern_notes: lexNotes || null,
@@ -3912,7 +3922,7 @@ function TranslationsAdmin() {
         const transSchema = z.object({
           surah: z.coerce.number().int().min(1).max(114),
           ayah: z.coerce.number().int().min(1).max(300),
-          lang: z.enum(["bn", "en", "bn_std", "en_std", "modern_bn", "modern_en"]),
+          lang: z.enum(["bn", "en", "bn_std", "en_std", "modern_bn", "modern_en", "scientific_bn", "scientific_en"]),
           text: z.string().trim().min(1, "অনুবাদ টেক্সট প্রদান করুন").max(8000),
           note: z.string().trim().max(4000).optional().default(""),
         });
@@ -3936,6 +3946,10 @@ function TranslationsAdmin() {
           verseUpdate.modern_translation_bn = parsed.data.text;
         } else if (parsed.data.lang === "en" || parsed.data.lang === "modern_en") {
           verseUpdate.modern_translation_en = parsed.data.text;
+        } else if (parsed.data.lang === "scientific_bn") {
+          verseUpdate.scientific_translation_bn = parsed.data.text;
+        } else if (parsed.data.lang === "scientific_en") {
+          verseUpdate.scientific_translation_en = parsed.data.text;
         }
         if (metaBn.trim()) verseUpdate.meta_bn = metaBn.trim();
         if (metaEn.trim()) verseUpdate.meta_en = metaEn.trim();
@@ -4025,6 +4039,10 @@ function TranslationsAdmin() {
             currentObj.modern_translation_bn = parsed.data.text;
           } else if (parsed.data.lang === "en" || parsed.data.lang === "modern_en") {
             currentObj.modern_translation_en = parsed.data.text;
+          } else if (parsed.data.lang === "scientific_bn") {
+            currentObj.scientific_translation_bn = parsed.data.text;
+          } else if (parsed.data.lang === "scientific_en") {
+            currentObj.scientific_translation_en = parsed.data.text;
           }
           currentObj.saved_at = Date.now();
           localStorage.setItem(`quran_ayah_meta_${sNum}_${aNum}`, JSON.stringify(currentObj));
@@ -4049,6 +4067,8 @@ function TranslationsAdmin() {
               const updated = { ...a };
               if (lng === "bn" || lng === "modern_bn") updated.modern_translation_bn = text.trim();
               else if (lng === "en" || lng === "modern_en") updated.modern_translation_en = text.trim();
+              else if (lng === "scientific_bn") updated.scientific_translation_bn = text.trim();
+              else if (lng === "scientific_en") updated.scientific_translation_en = text.trim();
               else if (lng === "bn_std") {
                 updated.conventional_bn = text.trim();
                 updated.translation_bn = text.trim();
@@ -4357,6 +4377,28 @@ function TranslationsAdmin() {
                 <Pencil className="size-3 mr-1" /> কুরআন অন্বেষা এডিট করুন
               </Button>
             </div>
+
+            {/* ৩. বৈজ্ঞানিক অনুবাদ */}
+            <div className="rounded-lg border border-teal-500/30 bg-teal-500/5 dark:bg-teal-500/10 p-3 space-y-2 flex flex-col justify-between">
+              <div className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-teal-700 dark:text-teal-300">৩. বৈজ্ঞানিক অনুবাদ</span>
+                  <span className="text-[10px] bg-teal-500/20 text-teal-700 dark:text-teal-300 px-1.5 py-0.5 rounded font-bold">Scientific</span>
+                </div>
+                <p className="text-xs text-foreground leading-relaxed italic">
+                  <FormattedTranslation text={currentAyahData.scientific_translation_bn || "—"} />
+                </p>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-7 text-xs w-full mt-2 border-teal-500/40 text-teal-700 dark:text-teal-300 hover:bg-teal-500/15 cursor-pointer font-medium"
+                onClick={() => handleSelectLayerToEdit("scientific_bn")}
+              >
+                <Pencil className="size-3 mr-1" /> বৈজ্ঞানিক অনুবাদ এডিট করুন
+              </Button>
+            </div>
           </div>
         </div>
       )}
@@ -4453,7 +4495,7 @@ function TranslationsAdmin() {
             </div>
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="lng" className="text-xs font-semibold">অনুবাদ স্তর (৪টির যেকোনোটি)</Label>
+            <Label htmlFor="lng" className="text-xs font-semibold">অনুবাদ স্তর (৬টির যেকোনোটি)</Label>
             <select
               id="lng"
               value={lng}
@@ -4462,8 +4504,10 @@ function TranslationsAdmin() {
             >
               <option value="bn_std">১. আক্ষরিক অনুবাদ (বাংলা)</option>
               <option value="en_std">২. Surface Translation (English)</option>
-              <option value="bn">৩. কুরআন অন্বেষা (বাংলা)</option>
-              <option value="en">৪. Qur'an Explorer (English)</option>
+              <option value="bn">৩. আধুনিক অনুবাদ (বাংলা)</option>
+              <option value="en">৪. Modern Translation (English)</option>
+              <option value="scientific_bn">৫. বৈজ্ঞানিক অনুবাদ (বাংলা)</option>
+              <option value="scientific_en">৬. Scientific Translation (English)</option>
             </select>
           </div>
         </div>
@@ -4801,6 +4845,12 @@ function TranslationsAdmin() {
                     <p className="text-muted-foreground leading-relaxed text-[11px]">
                       <span className="font-semibold text-muted-foreground">আক্ষরিক: </span>
                       {a.conventional_bn}
+                    </p>
+                  )}
+                  {a.scientific_translation_bn && (
+                    <p className="text-muted-foreground leading-relaxed italic text-[11px]">
+                      <span className="font-bold text-teal-700 dark:text-teal-400 not-italic">বৈজ্ঞানিক: </span>
+                      {a.scientific_translation_bn}
                     </p>
                   )}
                 </div>

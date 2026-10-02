@@ -16,6 +16,8 @@ export type DisplayLayers = {
   showArberry: boolean;
   showModernBn: boolean;
   showModernEn: boolean;
+  showScientificBn: boolean;
+  showScientificEn: boolean;
   showLexicon: boolean;
   showLexiconScientific: boolean;
   showMetaData: boolean;
@@ -67,6 +69,8 @@ export const DEFAULT_PREFS: Prefs = {
   showArberry: true,
   showModernBn: true,
   showModernEn: true,
+  showScientificBn: true,
+  showScientificEn: true,
   showLexicon: true,
   showLexiconScientific: true,
   showMetaData: true,
@@ -91,6 +95,8 @@ export type PublicDisplayPermissions = {
   showArberry: boolean;
   showModernBn: boolean;
   showModernEn: boolean;
+  showScientificBn: boolean;
+  showScientificEn: boolean;
   showLexicon: boolean;
   showLexiconScientific: boolean;
   showMetaData: boolean;
@@ -115,6 +121,8 @@ export const DEFAULT_PUBLIC_PERMISSIONS: PublicDisplayPermissions = {
   showArberry: true,
   showModernBn: true,
   showModernEn: true,
+  showScientificBn: true,
+  showScientificEn: true,
   showLexicon: true,
   showLexiconScientific: true,
   showMetaData: true,
@@ -211,6 +219,8 @@ export function getStoredPrefs(): Prefs {
       if (parsed.showArberry === undefined) parsed.showArberry = true;
       if (parsed.showModernBn === undefined) parsed.showModernBn = true;
       if (parsed.showModernEn === undefined) parsed.showModernEn = true;
+      if (parsed.showScientificBn === undefined) parsed.showScientificBn = true;
+      if (parsed.showScientificEn === undefined) parsed.showScientificEn = true;
       if (parsed.showLexicon === undefined) parsed.showLexicon = true;
       if (parsed.showLexiconScientific === undefined || parsed.showLexiconScientific === false) parsed.showLexiconScientific = true;
       if (parsed.showMetaData === undefined || parsed.showMetaData === false) parsed.showMetaData = true;
@@ -531,6 +541,8 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       showArberry: allowed,
       showModernBn: allowed,
       showModernEn: allowed,
+      showScientificBn: allowed,
+      showScientificEn: allowed,
       showLexicon: allowed,
       showLexiconScientific: allowed,
       showMetaData: allowed,

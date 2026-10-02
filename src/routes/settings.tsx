@@ -234,13 +234,23 @@ function SettingsPage() {
     },
     {
       key: "showModernBn",
-      title: lang === "bn" ? "কুরআন অন্বেষা" : "Qur'an Explorer",
-      desc: lang === "bn" ? "আমাদের সমসাময়িক কুরআন অন্বেষা বাংলা অনুবাদ" : "Contemporary Qur'an Explorer Bengali translation",
+      title: lang === "bn" ? "আধুনিক অনুবাদ" : "Modern Translation (BN)",
+      desc: lang === "bn" ? "আমাদের সমসাময়িক আধুনিক বাংলা অনুবাদ (কুরআন অন্বেষা)" : "Contemporary Modern Bengali translation",
     },
     {
       key: "showModernEn",
-      title: lang === "bn" ? "Qur'an Explorer" : "Qur'an Explorer",
-      desc: lang === "bn" ? "আমাদের সমসাময়িক Qur'an Explorer ইংরেজি অনুবাদ" : "Contemporary Qur'an Explorer English translation",
+      title: "Modern Translation",
+      desc: lang === "bn" ? "আমাদের সমসাময়িক Modern English translation" : "Contemporary Modern English translation",
+    },
+    {
+      key: "showScientificBn",
+      title: lang === "bn" ? "বৈজ্ঞানিক অনুবাদ" : "Scientific Translation (BN)",
+      desc: lang === "bn" ? "বিজ্ঞানভিত্তিক আধুনিক বিশ্লেষণমূলক বাংলা অনুবাদ" : "Scientific & analytical Bengali translation",
+    },
+    {
+      key: "showScientificEn",
+      title: "Scientific Translation",
+      desc: lang === "bn" ? "বিজ্ঞানভিত্তিক আধুনিক ইংরেজি অনুবাদ" : "Scientific & analytical English translation",
     },
     {
       key: "showConventionalBn",

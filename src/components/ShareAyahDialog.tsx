@@ -295,10 +295,21 @@ export function ShareAyahDialog({
         out += `[আক্ষরিক অনুবাদ]:\n${literalBn}\n\n`;
       }
 
-      // 5. কুরআন অন্বেষা অনুবাদ (শুধুমাত্র প্রস্তুতকৃত অনুবাদ থাকলে আসবে)
+      // 5. আধুনিক অনুবাদ (কুরআন অন্বেষা)
       const anweshaBn = cleanText(ay.modern_translation_bn);
       if (showAnweshaBn && anweshaBn) {
-        out += `[কুরআন অন্বেষা]:\n${anweshaBn}\n\n`;
+        out += `[আধুনিক অনুবাদ]:\n${anweshaBn}\n\n`;
+      }
+
+      // 5.1 বৈজ্ঞানিক অনুবাদ
+      const scientificBn = cleanText((ay as any).scientific_translation_bn);
+      if (scientificBn) {
+        out += `[বৈজ্ঞানিক অনুবাদ]:\n${scientificBn}\n\n`;
+      }
+
+      const scientificEn = cleanText((ay as any).scientific_translation_en);
+      if (scientificEn) {
+        out += `[Scientific Translation]:\n${scientificEn}\n\n`;
       }
 
       // 5.1 লেক্সিকন নোট (যদি আলাদাভাবে সিলেক্ট করা হয়)

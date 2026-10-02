@@ -429,6 +429,8 @@ export type Database = {
           core_meaning_en: string | null
           modern_translation_bn: string | null
           modern_translation_en: string | null
+          scientific_translation_bn: string | null
+          scientific_translation_en: string | null
           meta_bn: string | null
           meta_en: string | null
           lexicon_modern_notes: string | null
@@ -449,6 +451,8 @@ export type Database = {
           core_meaning_en?: string | null
           modern_translation_bn?: string | null
           modern_translation_en?: string | null
+          scientific_translation_bn?: string | null
+          scientific_translation_en?: string | null
           meta_bn?: string | null
           meta_en?: string | null
           lexicon_modern_notes?: string | null
@@ -469,6 +473,8 @@ export type Database = {
           core_meaning_en?: string | null
           modern_translation_bn?: string | null
           modern_translation_en?: string | null
+          scientific_translation_bn?: string | null
+          scientific_translation_en?: string | null
           meta_bn?: string | null
           meta_en?: string | null
           lexicon_modern_notes?: string | null

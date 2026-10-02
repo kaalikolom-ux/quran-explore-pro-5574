@@ -37,6 +37,8 @@ export async function syncSurah(surah: number) {
     const convEn = a.conventional_en || a.translation_en || "";
     const modBn = a.modern_translation_bn || null;
     const modEn = a.modern_translation_en || null;
+    const sciBn = a.scientific_translation_bn || null;
+    const sciEn = a.scientific_translation_en || null;
     const mBn = a.meta_bn || null;
     const mEn = a.meta_en || null;
     const lexNotes =
@@ -58,6 +60,8 @@ export async function syncSurah(surah: number) {
       conventional_en: convEn,
       modern_translation_bn: modBn,
       modern_translation_en: modEn,
+      scientific_translation_bn: sciBn,
+      scientific_translation_en: sciEn,
       meta_bn: mBn,
       meta_en: mEn,
       lexicon_modern_notes: lexNotes,

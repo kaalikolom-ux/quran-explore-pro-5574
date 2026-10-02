@@ -316,6 +316,8 @@ export type QuranAyah = {
   translation_en?: string;
   modern_translation_bn?: string;
   modern_translation_en?: string;
+  scientific_translation_bn?: string;
+  scientific_translation_en?: string;
   lexicon_modern_notes?: string;
   meta_bn?: string;
   meta_en?: string;
@@ -551,6 +553,12 @@ const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
               } catch {}
             }
           }
+          if (parsed.scientific_translation_bn && typeof parsed.scientific_translation_bn === "string" && parsed.scientific_translation_bn.trim().length > 0) {
+            a.scientific_translation_bn = parsed.scientific_translation_bn.trim();
+          }
+          if (parsed.scientific_translation_en && typeof parsed.scientific_translation_en === "string" && parsed.scientific_translation_en.trim().length > 0) {
+            a.scientific_translation_en = parsed.scientific_translation_en.trim();
+          }
           if (parsed.lexicon_modern_notes && typeof parsed.lexicon_modern_notes === "string" && parsed.lexicon_modern_notes.trim().length > 0) {
             a.lexicon_modern_notes = parsed.lexicon_modern_notes.trim();
           }
@@ -578,7 +586,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
       (supabase as any).from("ayah_metadata").select("ayah, meta_bn, meta_en").eq("surah", sId),
       (supabase as any)
         .from("quran_verses")
-        .select("ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en, updated_at")
+        .select("ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, scientific_translation_bn, scientific_translation_en, lexicon_modern_notes, meta_bn, meta_en, updated_at")
         .eq("surah", sId),
       (supabase as any).from("verse_translations").select("ayah, lang, text, note, updated_at").eq("surah", sId),
       (supabase as any).from("quran_english_translations").select("*").eq("surah", sId),
@@ -642,6 +650,12 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
             a.modern_translation_en = cloudVerse.modern_translation_en.trim();
             (a as any).saved_at = cloudUpdatedAt;
           }
+          if (cloudVerse.scientific_translation_bn && typeof cloudVerse.scientific_translation_bn === "string" && cloudVerse.scientific_translation_bn.trim().length > 0 && cloudVerse.scientific_translation_bn.trim() !== "—") {
+            a.scientific_translation_bn = cloudVerse.scientific_translation_bn.trim();
+          }
+          if (cloudVerse.scientific_translation_en && typeof cloudVerse.scientific_translation_en === "string" && cloudVerse.scientific_translation_en.trim().length > 0 && cloudVerse.scientific_translation_en.trim() !== "—") {
+            a.scientific_translation_en = cloudVerse.scientific_translation_en.trim();
+          }
           if (cloudVerse.lexicon_modern_notes && typeof cloudVerse.lexicon_modern_notes === "string" && cloudVerse.lexicon_modern_notes.trim().length > 0) {
             a.lexicon_modern_notes = cloudVerse.lexicon_modern_notes.trim();
           }
@@ -685,6 +699,14 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
             if (tTrim.length > 0 && tTrim !== "—") {
               a.modern_translation_en = tTrim;
               (a as any).saved_at = rowUpdatedAt;
+            }
+          } else if (row.lang === "scientific_bn" || row.lang === "scientific_translation_bn") {
+            if (tTrim.length > 0 && tTrim !== "—") {
+              a.scientific_translation_bn = tTrim;
+            }
+          } else if (row.lang === "scientific_en" || row.lang === "scientific_translation_en") {
+            if (tTrim.length > 0 && tTrim !== "—") {
+              a.scientific_translation_en = tTrim;
             }
           }
         }
@@ -1049,6 +1071,8 @@ interface AyahCardProps {
   showArberry: boolean;
   showModernBn: boolean;
   showModernEn: boolean;
+  showScientificBn: boolean;
+  showScientificEn: boolean;
   showLexicon: boolean;
   showLexiconScientific: boolean;
   showMetaData: boolean;
@@ -1059,6 +1083,8 @@ interface AyahCardProps {
     conventional_en: string;
     modern_translation_bn: string;
     modern_translation_en: string;
+    scientific_translation_bn: string;
+    scientific_translation_en: string;
     lexicon_modern_notes: string;
     meta_bn: string;
     meta_en: string;
@@ -1069,6 +1095,8 @@ interface AyahCardProps {
       conventional_en: string;
       modern_translation_bn: string;
       modern_translation_en: string;
+      scientific_translation_bn: string;
+      scientific_translation_en: string;
       lexicon_modern_notes: string;
       meta_bn: string;
       meta_en: string;
@@ -1124,6 +1152,8 @@ const AyahCard = React.memo(function AyahCard({
   showArberry,
   showModernBn,
   showModernEn,
+  showScientificBn,
+  showScientificEn,
   showLexicon,
   showLexiconScientific,
   showMetaData,
@@ -1162,6 +1192,18 @@ const AyahCard = React.memo(function AyahCard({
       typeof ayah.modern_translation_en === "string" &&
       ayah.modern_translation_en.trim().length > 0 &&
       ayah.modern_translation_en.trim() !== "—"
+  );
+  const hasScientificBnData = Boolean(
+    ayah.scientific_translation_bn &&
+      typeof ayah.scientific_translation_bn === "string" &&
+      ayah.scientific_translation_bn.trim().length > 0 &&
+      ayah.scientific_translation_bn.trim() !== "—"
+  );
+  const hasScientificEnData = Boolean(
+    ayah.scientific_translation_en &&
+      typeof ayah.scientific_translation_en === "string" &&
+      ayah.scientific_translation_en.trim().length > 0 &&
+      ayah.scientific_translation_en.trim() !== "—"
   );
   const hasLexiconNotesData = Boolean(
     ayah.lexicon_modern_notes &&
@@ -1587,6 +1629,102 @@ const AyahCard = React.memo(function AyahCard({
           ) : (
             <p className="text-xs text-muted-foreground/70 font-serif italic leading-relaxed pl-5.5">
               Qur'an Explorer translation in progress...
+            </p>
+          )}
+        </div>
+
+        {/* বৈজ্ঞানিক অনুবাদ (বাংলা) */}
+        <div
+          style={{ display: isEditing || isAdmin || (showScientificBn && hasScientificBnData) ? "block" : "none" }}
+          className="rounded-xl border border-teal-500/20 bg-teal-500/[0.03] dark:bg-teal-500/[0.05] p-4 space-y-1.5 transition-colors hover:border-teal-500/40"
+        >
+          <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <Microscope className="size-3.5 text-teal-600 dark:text-teal-400" />
+              <span className="text-teal-700 dark:text-teal-300 font-bold">{lang === "bn" ? "বৈজ্ঞানিক অনুবাদ" : "Scientific Translation (Bengali)"}</span>
+              <span className="text-[10px] text-muted-foreground/70 font-normal">({lang === "bn" ? "বিজ্ঞান ও মহাবিশ্ব বিষয়ক তাৎপর্য" : "Cosmic & Scientific Context"})</span>
+            </div>
+            {!isEditing && isAdmin && !hasScientificBnData && (
+              <button
+                type="button"
+                onClick={() => onStartEdit(ayah)}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-600 dark:text-teal-400 hover:text-teal-700 bg-teal-500/10 hover:bg-teal-500/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
+                title="বৈজ্ঞানিক বাংলা অনুবাদ যোগ করুন"
+              >
+                <Edit3 className="size-2.5" />
+                <span>{lang === "bn" ? "লিখুন" : "Write"}</span>
+              </button>
+            )}
+          </div>
+          {isEditing ? (
+            <Textarea
+              value={editForm.scientific_translation_bn}
+              onChange={(e) =>
+                setEditForm({ ...editForm, scientific_translation_bn: e.target.value })
+              }
+              className="mt-1 bg-background font-normal text-muted-foreground italic border-teal-500/30 focus-visible:ring-teal-500"
+              style={{ fontSize: `${translationFontSize}px` }}
+              placeholder="বৈজ্ঞানিক বাংলা অনুবাদ ইনপুট দিন..."
+            />
+          ) : hasScientificBnData ? (
+            <p
+              className="text-xs sm:text-sm font-normal italic text-foreground/90 leading-relaxed pl-5.5"
+              style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+            >
+              <FormattedTranslation text={ayah.scientific_translation_bn} />
+            </p>
+          ) : (
+            <p className="text-xs text-muted-foreground/70 italic leading-relaxed pl-5.5">
+              {lang === "bn"
+                ? "এই আয়াতের বৈজ্ঞানিক অনুবাদ প্রস্তুত হচ্ছে..."
+                : "Scientific translation in progress..."}
+            </p>
+          )}
+        </div>
+
+        {/* Scientific Translation (English) */}
+        <div
+          style={{ display: isEditing || isAdmin || (showScientificEn && hasScientificEnData) ? "block" : "none" }}
+          className="rounded-xl border border-teal-500/20 bg-teal-500/[0.03] dark:bg-teal-500/[0.05] p-4 space-y-1.5 transition-colors hover:border-teal-500/40"
+        >
+          <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <Microscope className="size-3.5 text-teal-600 dark:text-teal-400" />
+              <span className="text-teal-700 dark:text-teal-300 font-bold">Scientific Translation</span>
+              <span className="text-[10px] text-muted-foreground/70 font-normal hidden sm:inline">(English)</span>
+            </div>
+            {!isEditing && isAdmin && !hasScientificEnData && (
+              <button
+                type="button"
+                onClick={() => onStartEdit(ayah)}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-600 dark:text-teal-400 hover:text-teal-700 bg-teal-500/10 hover:bg-teal-500/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
+                title="Edit Scientific English translation"
+              >
+                <Edit3 className="size-2.5" />
+                <span>{lang === "bn" ? "লিখুন" : "Write"}</span>
+              </button>
+            )}
+          </div>
+          {isEditing ? (
+            <Textarea
+              value={editForm.scientific_translation_en}
+              onChange={(e) =>
+                setEditForm({ ...editForm, scientific_translation_en: e.target.value })
+              }
+              className="font-serif italic mt-1 bg-background font-normal text-muted-foreground border-teal-500/30 focus-visible:ring-teal-500"
+              style={{ fontSize: `${translationFontSize}px` }}
+              placeholder="Scientific English translation..."
+            />
+          ) : hasScientificEnData ? (
+            <p
+              className="text-xs sm:text-sm font-normal text-muted-foreground font-serif italic leading-relaxed pl-5.5"
+              style={{ fontSize: `${Math.max(12, translationFontSize - 1)}px`, fontWeight: 400 }}
+            >
+              <FormattedTranslation text={ayah.scientific_translation_en} />
+            </p>
+          ) : (
+            <p className="text-xs text-muted-foreground/70 font-serif italic leading-relaxed pl-5.5">
+              Scientific translation in progress...
             </p>
           )}
         </div>
@@ -2112,6 +2250,8 @@ function SurahDetailPage() {
     conventional_en: "",
     modern_translation_bn: "",
     modern_translation_en: "",
+    scientific_translation_bn: "",
+    scientific_translation_en: "",
     lexicon_modern_notes: "",
     meta_bn: "",
     meta_en: "",
@@ -3121,6 +3261,8 @@ function SurahDetailPage() {
       conventional_en: ayah.conventional_en || (ayah as any).translation_en || "",
       modern_translation_bn: ayah.modern_translation_bn || "",
       modern_translation_en: ayah.modern_translation_en || "",
+      scientific_translation_bn: ayah.scientific_translation_bn || "",
+      scientific_translation_en: ayah.scientific_translation_en || "",
       lexicon_modern_notes: ayah.lexicon_modern_notes || "",
       meta_bn: initialMetaBn,
       meta_en: initialMetaEn,
@@ -3146,6 +3288,8 @@ function SurahDetailPage() {
         conventional_en: editForm.conventional_en.trim(),
         modern_translation_bn: editForm.modern_translation_bn.trim(),
         modern_translation_en: editForm.modern_translation_en.trim(),
+        scientific_translation_bn: editForm.scientific_translation_bn.trim(),
+        scientific_translation_en: editForm.scientific_translation_en.trim(),
         lexicon_modern_notes: editForm.lexicon_modern_notes.trim(),
         meta_bn: editForm.meta_bn.trim(),
         meta_en: editForm.meta_en.trim(),
@@ -3211,6 +3355,8 @@ function SurahDetailPage() {
             en_text: updatedFields.conventional_en,
             modern_translation_bn: updatedFields.modern_translation_bn || null,
             modern_translation_en: updatedFields.modern_translation_en || null,
+            scientific_translation_bn: updatedFields.scientific_translation_bn || null,
+            scientific_translation_en: updatedFields.scientific_translation_en || null,
             meta_bn: updatedFields.meta_bn || null,
             meta_en: updatedFields.meta_en || null,
             lexicon_modern_notes: updatedFields.lexicon_modern_notes || null,
@@ -3273,6 +3419,12 @@ function SurahDetailPage() {
         if (updatedFields.modern_translation_en) {
           promises.push(syncTranslationRow("en", updatedFields.modern_translation_en));
         }
+        if (updatedFields.scientific_translation_bn) {
+          promises.push(syncTranslationRow("scientific_bn", updatedFields.scientific_translation_bn));
+        }
+        if (updatedFields.scientific_translation_en) {
+          promises.push(syncTranslationRow("scientific_en", updatedFields.scientific_translation_en));
+        }
 
         await Promise.allSettled(promises);
       };
@@ -3314,6 +3466,8 @@ function SurahDetailPage() {
   const showArberry = isLayerAllowed("showArberry", effectiveIsAdmin) && prefs.showArberry;
   const showModernBn = isLayerAllowed("showModernBn", effectiveIsAdmin) && prefs.showModernBn;
   const showModernEn = isLayerAllowed("showModernEn", effectiveIsAdmin) && prefs.showModernEn;
+  const showScientificBn = isLayerAllowed("showScientificBn", effectiveIsAdmin) && prefs.showScientificBn;
+  const showScientificEn = isLayerAllowed("showScientificEn", effectiveIsAdmin) && prefs.showScientificEn;
   const showLexicon = isLayerAllowed("showLexicon", effectiveIsAdmin) && prefs.showLexicon;
   const showLexiconScientific = isLayerAllowed("showLexiconScientific", effectiveIsAdmin) && prefs.showLexiconScientific;
   const showMetaData = isLayerAllowed("showMetaData", effectiveIsAdmin) && prefs.showMetaData;
@@ -3817,6 +3971,8 @@ function SurahDetailPage() {
               showArberry={showArberry}
               showModernBn={showModernBn}
               showModernEn={showModernEn}
+              showScientificBn={showScientificBn}
+              showScientificEn={showScientificEn}
               showLexicon={showLexicon}
               showLexiconScientific={showLexiconScientific}
               showMetaData={showMetaData}

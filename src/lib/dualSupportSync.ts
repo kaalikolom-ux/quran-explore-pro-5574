@@ -614,7 +614,7 @@ export async function syncQuranVersesAndTranslations(queryClient?: any): Promise
 
     const [transRes, verseRes, metaRes, engRes] = await Promise.all([
       (supabase as any).from("verse_translations").select("surah, ayah, lang, text, note, updated_at"),
-      (supabase as any).from("quran_verses").select("surah, ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en, updated_at"),
+      (supabase as any).from("quran_verses").select("surah, ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, scientific_translation_bn, scientific_translation_en, lexicon_modern_notes, meta_bn, meta_en, updated_at"),
       (supabase as any).from("ayah_metadata").select("surah, ayah, meta_bn, meta_en"),
       (supabase as any).from("quran_english_translations").select("*"),
     ]);
@@ -714,6 +714,14 @@ export async function syncQuranVersesAndTranslations(queryClient?: any): Promise
                     a.modern_translation_en = cv.modern_translation_en.trim();
                     a.saved_at = cloudUpdatedAt;
                   }
+                  if (cv.scientific_translation_bn && typeof cv.scientific_translation_bn === "string" && cv.scientific_translation_bn.trim().length > 0 && cv.scientific_translation_bn.trim() !== "—") {
+                    a.scientific_translation_bn = cv.scientific_translation_bn.trim();
+                    a.saved_at = cloudUpdatedAt;
+                  }
+                  if (cv.scientific_translation_en && typeof cv.scientific_translation_en === "string" && cv.scientific_translation_en.trim().length > 0 && cv.scientific_translation_en.trim() !== "—") {
+                    a.scientific_translation_en = cv.scientific_translation_en.trim();
+                    a.saved_at = cloudUpdatedAt;
+                  }
                   if (cv.lexicon_modern_notes && typeof cv.lexicon_modern_notes === "string" && cv.lexicon_modern_notes.trim().length > 0) {
                     a.lexicon_modern_notes = cv.lexicon_modern_notes.trim();
                   }
@@ -751,6 +759,16 @@ export async function syncQuranVersesAndTranslations(queryClient?: any): Promise
                   } else if (tr.lang === "en" || tr.lang === "modern_en" || tr.lang === "modern_translation_en") {
                     if (tTrim.length > 0 && tTrim !== "—") {
                       a.modern_translation_en = tTrim;
+                      a.saved_at = rowUpdatedAt;
+                    }
+                  } else if (tr.lang === "scientific_bn" || tr.lang === "scientific_translation_bn") {
+                    if (tTrim.length > 0 && tTrim !== "—") {
+                      a.scientific_translation_bn = tTrim;
+                      a.saved_at = rowUpdatedAt;
+                    }
+                  } else if (tr.lang === "scientific_en" || tr.lang === "scientific_translation_en") {
+                    if (tTrim.length > 0 && tTrim !== "—") {
+                      a.scientific_translation_en = tTrim;
                       a.saved_at = rowUpdatedAt;
                     }
                   }
