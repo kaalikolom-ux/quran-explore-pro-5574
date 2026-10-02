@@ -35,6 +35,7 @@ import { Route as ApiPublicArticlesRouteImport } from './routes/api/public/artic
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/indexnow'
 import { Route as ApiPublicNewsletterRouteImport } from './routes/api/public/newsletter'
+import { Route as ApiPublicReactionsRouteImport } from './routes/api/public/reactions'
 import { Route as ApiPublicSettingsRouteImport } from './routes/api/public/settings'
 import { Route as ApiPublicTtsRouteImport } from './routes/api/public/tts'
 import { Route as EmbedSurahIdRouteImport } from './routes/embed.surah.$id'
@@ -170,6 +171,11 @@ const ApiPublicNewsletterRoute = ApiPublicNewsletterRouteImport.update({
   path: '/api/public/newsletter',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicReactionsRoute = ApiPublicReactionsRouteImport.update({
+  id: '/api/public/reactions',
+  path: '/api/public/reactions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSettingsRoute = ApiPublicSettingsRouteImport.update({
   id: '/api/public/settings',
   path: '/api/public/settings',
@@ -219,6 +225,7 @@ export interface FileRoutesByFullPath {
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
+  '/api/public/reactions': typeof ApiPublicReactionsRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/embed/surah/$id': typeof EmbedSurahIdRoute
@@ -251,6 +258,7 @@ export interface FileRoutesByTo {
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
+  '/api/public/reactions': typeof ApiPublicReactionsRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/embed/surah/$id': typeof EmbedSurahIdRoute
@@ -284,6 +292,7 @@ export interface FileRoutesById {
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
+  '/api/public/reactions': typeof ApiPublicReactionsRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/embed/surah/$id': typeof EmbedSurahIdRoute
@@ -318,6 +327,7 @@ export interface FileRouteTypes {
     | '/api/public/contact'
     | '/api/public/indexnow'
     | '/api/public/newsletter'
+    | '/api/public/reactions'
     | '/api/public/settings'
     | '/api/public/tts'
     | '/embed/surah/$id'
@@ -350,6 +360,7 @@ export interface FileRouteTypes {
     | '/api/public/contact'
     | '/api/public/indexnow'
     | '/api/public/newsletter'
+    | '/api/public/reactions'
     | '/api/public/settings'
     | '/api/public/tts'
     | '/embed/surah/$id'
@@ -382,6 +393,7 @@ export interface FileRouteTypes {
     | '/api/public/contact'
     | '/api/public/indexnow'
     | '/api/public/newsletter'
+    | '/api/public/reactions'
     | '/api/public/settings'
     | '/api/public/tts'
     | '/embed/surah/$id'
@@ -415,6 +427,7 @@ export interface RootRouteChildren {
   ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicIndexnowRoute: typeof ApiPublicIndexnowRoute
   ApiPublicNewsletterRoute: typeof ApiPublicNewsletterRoute
+  ApiPublicReactionsRoute: typeof ApiPublicReactionsRoute
   ApiPublicSettingsRoute: typeof ApiPublicSettingsRoute
   ApiPublicTtsRoute: typeof ApiPublicTtsRoute
   EmbedSurahIdRoute: typeof EmbedSurahIdRoute
@@ -605,6 +618,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicNewsletterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/reactions': {
+      id: '/api/public/reactions'
+      path: '/api/public/reactions'
+      fullPath: '/api/public/reactions'
+      preLoaderRoute: typeof ApiPublicReactionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/settings': {
       id: '/api/public/settings'
       path: '/api/public/settings'
@@ -663,6 +683,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicIndexnowRoute: ApiPublicIndexnowRoute,
   ApiPublicNewsletterRoute: ApiPublicNewsletterRoute,
+  ApiPublicReactionsRoute: ApiPublicReactionsRoute,
   ApiPublicSettingsRoute: ApiPublicSettingsRoute,
   ApiPublicTtsRoute: ApiPublicTtsRoute,
   EmbedSurahIdRoute: EmbedSurahIdRoute,

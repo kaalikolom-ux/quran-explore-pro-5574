@@ -57,6 +57,7 @@ import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { ALL_ARTICLES_NAV, ArticleNavItem } from "@/lib/allArticlesNav";
 import { SocialShareBar } from "@/components/SocialShareBar";
+import { ArticleReactionBar } from "@/components/ArticleReactionBar";
 const ArticleInlineEditorModal = React.lazy(() =>
   import("@/components/ArticleInlineEditorModal").then((m) => ({
     default: m.ArticleInlineEditorModal,
@@ -1673,7 +1674,14 @@ function SingleArticlePage() {
             )}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap justify-end">
+            <ArticleReactionBar
+              slug={article.slug}
+              articleId={article.id}
+              lang={lang}
+              variant="compact"
+            />
+
             <button
               type="button"
               onClick={toggleBookmark}
@@ -1754,6 +1762,16 @@ function SingleArticlePage() {
           customEn={articleDisclaimer.en}
         />
       )}
+
+      {/* 👍❤️👎 পাঠক প্রতিক্রিয়া বার (Like, Love, Dislike Reactions) */}
+      <div className="mt-8">
+        <ArticleReactionBar
+          slug={article.slug}
+          articleId={article.id}
+          lang={lang}
+          variant="full"
+        />
+      </div>
 
       {/* ট্যাগসমূহ */}
       {tagsList.length > 0 && (
