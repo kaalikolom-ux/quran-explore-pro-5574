@@ -177,7 +177,11 @@ export const Route = createFileRoute("/articles/$slug")({
     } catch (e) {
       console.warn("Failed to load static articles data:", e);
     }
-    if (staticMatch) {
+    if (
+      staticMatch &&
+      ((staticMatch.content_bn && staticMatch.content_bn.trim().length > 20) ||
+       (staticMatch.content_en && staticMatch.content_en.trim().length > 20))
+    ) {
       const art = { ...staticMatch, deleted_at: null, published: true };
       return { article: art, navArticles: getNavArticles(params.slug, art) };
     }
@@ -185,7 +189,13 @@ export const Route = createFileRoute("/articles/$slug")({
     // 1.5 Check IndexedDB offline cache (0ms instant offline load for over-the-air synced articles)
     try {
       const cached = (await getCachedArticleBySlug(effectiveSlug)) || (await getCachedArticleBySlug(cleanSlug || params.slug));
-      if (cached && !cached.deleted_at && cached.published !== false) {
+      if (
+        cached &&
+        !cached.deleted_at &&
+        cached.published !== false &&
+        ((cached.content_bn && cached.content_bn.trim().length > 20) ||
+         (cached.content_en && cached.content_en.trim().length > 20))
+      ) {
         return { article: cached, navArticles: getNavArticles(params.slug, cached) };
       }
     } catch {}
@@ -209,7 +219,11 @@ export const Route = createFileRoute("/articles/$slug")({
           .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
           .eq("slug", candidate)
           .maybeSingle();
-        if (data) {
+        if (
+          data &&
+          ((data.content_bn && data.content_bn.trim().length > 20) ||
+           (data.content_en && data.content_en.trim().length > 20))
+        ) {
           return { article: data, navArticles: getNavArticles(params.slug, data) };
         }
       }
@@ -222,7 +236,11 @@ export const Route = createFileRoute("/articles/$slug")({
           .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
           .eq("id", targetId)
           .maybeSingle();
-        if (dataId) {
+        if (
+          dataId &&
+          ((dataId.content_bn && dataId.content_bn.trim().length > 20) ||
+           (dataId.content_en && dataId.content_en.trim().length > 20))
+        ) {
           return { article: dataId, navArticles: getNavArticles(params.slug, dataId) };
         }
       }
@@ -235,7 +253,11 @@ export const Route = createFileRoute("/articles/$slug")({
             .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
             .eq("id", id)
             .maybeSingle();
-          if (dataMapped) {
+          if (
+            dataMapped &&
+            ((dataMapped.content_bn && dataMapped.content_bn.trim().length > 20) ||
+             (dataMapped.content_en && dataMapped.content_en.trim().length > 20))
+          ) {
             return { article: dataMapped, navArticles: getNavArticles(params.slug, dataMapped) };
           }
         }
@@ -253,7 +275,11 @@ export const Route = createFileRoute("/articles/$slug")({
             const aSlug = (a.slug || "").toLowerCase();
             return slugTokens.filter((tok) => aSlug.includes(tok.toLowerCase())).length >= Math.min(2, slugTokens.length);
           });
-          if (match) {
+          if (
+            match &&
+            ((match.content_bn && match.content_bn.trim().length > 20) ||
+             (match.content_en && match.content_en.trim().length > 20))
+          ) {
             return { article: match, navArticles: getNavArticles(params.slug, match) };
           }
         }
@@ -276,7 +302,12 @@ export const Route = createFileRoute("/articles/$slug")({
         clearTimeout(timeout);
         if (res.ok) {
           const apiArt = await res.json();
-          if (apiArt && !apiArt.error) {
+          if (
+            apiArt &&
+            !apiArt.error &&
+            ((apiArt.content_bn && apiArt.content_bn.trim().length > 20) ||
+             (apiArt.content_en && apiArt.content_en.trim().length > 20))
+          ) {
             return { article: apiArt, navArticles: getNavArticles(params.slug, apiArt) };
           }
         }
@@ -503,31 +534,42 @@ function SingleArticlePage() {
   }, [socialQuery.data?.facebookAppId, socialQuery.data?.facebookPageId]);
 
   // স্ট্যাটিক আর্টিকেলের তাৎক্ষণিক সমাধান (0ms লোড - প্রথম ৬-৭ ইঞ্চি সাথে সাথে রেন্ডার)
-  const initialStaticArticle = loaderData?.article;
+  const isArticleComplete = (a: any) =>
+    Boolean(
+      a &&
+      ((a.content_bn && (typeof a.content_bn === "string" ? a.content_bn.trim().length > 20 : true)) ||
+       (a.content_en && (typeof a.content_en === "string" ? a.content_en.trim().length > 20 : true)))
+    );
+
+  const initialStaticArticle = isArticleComplete(loaderData?.article) ? loaderData.article : null;
 
   const [initialCachedArticle, setInitialCachedArticle] = useState<any>(
-    () => initialStaticArticle || loaderData?.article
+    () => initialStaticArticle
   );
 
   useEffect(() => {
-    if (!initialStaticArticle && !loaderData?.article) {
+    if (!initialStaticArticle) {
       getCachedArticleBySlug(slug).then((cached) => {
-        if (cached && !isArticlePermanentlyDeleted(cached.slug || cached.id)) {
+        if (cached && isArticleComplete(cached) && !isArticlePermanentlyDeleted(cached.slug || cached.id)) {
           if (isAdmin || !isArticleTrashed(cached)) {
             setInitialCachedArticle(cached);
           }
         }
       });
-    } else if (initialStaticArticle) {
+    } else {
       // যদি স্ট্যাটিক আর্টিকেল কোডে থাকে, ব্রাউজারের অফলাইন ক্যাশকে সাথে সাথে আপডেট করে দেওয়া যাতে পুরনো ক্যাশ মুছে যায়
       saveArticleToOfflineCache(initialStaticArticle).catch(() => {});
     }
-  }, [slug, initialStaticArticle, loaderData?.article, isAdmin]);
+  }, [slug, initialStaticArticle, isAdmin]);
 
   // ১. সিঙ্গেল আর্টিকেল বিস্তারিত ফেচ (১০০% নিরাপদ, ডুয়েল ক্যাশ ও নির্ভরযোগ্য কুয়েরি)
   const { data: article, isLoading } = useQuery({
     queryKey: ["article-single-detail", slug],
-    initialData: initialStaticArticle || loaderData?.article || initialCachedArticle,
+    initialData: isArticleComplete(initialStaticArticle)
+      ? initialStaticArticle
+      : isArticleComplete(initialCachedArticle)
+      ? initialCachedArticle
+      : undefined,
     staleTime: 1000 * 15,
     queryFn: async () => {
       let cleanSlug = slug;
@@ -642,7 +684,7 @@ function SingleArticlePage() {
 
       // ৫. একাধিক উৎসের মধ্যে সর্বশেষ ও পূর্ণাঙ্গ সংস্করণ বাছাই
       // যদি staticMatch উপস্থিত থাকে এবং কোনো DB আপডেট না থাকে, তবে কোডবেসের staticMatch সর্বদা লোকাল ক্যাশের চেয়ে প্রাধান্য পাবে
-      let effectiveCached = cached;
+      let effectiveCached = cached && isArticleComplete(cached) ? cached : null;
       if (staticMatch && effectiveCached && !dbArt) {
         // স্ট্যাটিক আর্টিকেলের ক্ষেত্রে কোডবেসের ভার্সনটিই মূল সত্য, লোকাল ব্রাউজারের পুরনো স্ন্যাপশট নয়
         effectiveCached = null;
@@ -653,17 +695,21 @@ function SingleArticlePage() {
         return null;
       }
 
-      candidates.sort((a, b) => {
+      // কন্টেন্ট সহ প্রার্থীদের সর্বাগ্রে প্রাধান্য দেওয়া
+      const candidatesWithContent = candidates.filter((c) => isArticleComplete(c));
+      const pool = candidatesWithContent.length > 0 ? candidatesWithContent : candidates;
+
+      pool.sort((a, b) => {
         const tA = new Date(a.updated_at || a.created_at || 0).getTime();
         const tB = new Date(b.updated_at || b.created_at || 0).getTime();
         return tB - tA;
       });
 
-      let art: any = { ...candidates[0] };
+      let art: any = { ...pool[0] };
 
       // নিশ্চিত করা যে কন্টেন্ট মিসিং না হয়
-      if (!art.content_bn) {
-        const withContent = candidates.find((c) => Boolean(c.content_bn));
+      if (!isArticleComplete(art)) {
+        const withContent = candidates.find((c) => isArticleComplete(c));
         if (withContent) {
           art.content_bn = withContent.content_bn;
           art.content_en = withContent.content_en || art.content_en;
@@ -714,8 +760,8 @@ function SingleArticlePage() {
 
       const isActuallyDeleted = Boolean(art.deleted_at) || isArticleTrashed(art);
 
-      // অফলাইনে ভবিষ্যতে যাতে ইন্টারনেট ছাড়াই খোলা যায় সেজন্য ক্যাশে সংরক্ষণ (যদি ট্র্যাশ বা পার্মানেন্ট ডিলিট না হয়)
-      if (!isActuallyDeleted && !isArticlePermanentlyDeleted(art.slug || art.id)) {
+      // অফলাইনে ভবিষ্যতে যাতে ইন্টারনেট ছাড়াই খোলা যায় সেজন্য ক্যাশে সংরক্ষণ (যদি ট্র্যাশ বা পার্মানেন্ট ডিলিট না হয় এবং কন্টেন্ট থাকে)
+      if (isArticleComplete(art) && !isActuallyDeleted && !isArticlePermanentlyDeleted(art.slug || art.id)) {
         saveArticleToOfflineCache(art).catch(() => {});
       }
 
@@ -749,6 +795,22 @@ function SingleArticlePage() {
       };
     },
   });
+
+  // অটো-হিলিং: কোনো কারণে আর্টিকেলের মূল বডি খালি থাকলে তাৎক্ষণিক ব্যাকগ্রাউন্ড/অনলাইন রিফেচ ও স্টেট আপডেট
+  const queryClient = useQueryClient();
+  useEffect(() => {
+    if (article && !isArticleComplete(article) && slug) {
+      let isCurrent = true;
+      fetchAndCacheArticle(slug).then((fullArt) => {
+        if (isCurrent && isArticleComplete(fullArt)) {
+          queryClient.setQueryData(["article-single-detail", slug], fullArt);
+        }
+      });
+      return () => {
+        isCurrent = false;
+      };
+    }
+  }, [article, slug, queryClient]);
 
   // ব্রাউজার ট্যাব টাইটেল ডায়নামিক সিঙ্ক ("কুরআন অন্বেষা" কথাটি আগে থাকবে)
   useEffect(() => {
@@ -1733,26 +1795,35 @@ function SingleArticlePage() {
       )}
 
       {/* মূল লেখার বিষয়বস্তু */}
-      <div
-        id="article-content-root"
-        className="prose prose-base sm:prose-lg dark:prose-invert max-w-none leading-relaxed font-serif break-words mb-10"
-        onClick={(e) => {
-          const target = e.target as HTMLElement | null;
-          const btn = target?.closest<HTMLButtonElement>(".glossary-cat-btn, .cat-btn");
-          if (btn) {
-            e.preventDefault();
-            const cat = btn.getAttribute("data-cat") || "all";
-            (window as any).__executeGlossaryFilter?.(btn, cat);
-          }
-        }}
-        onInput={(e) => {
-          const target = e.target as HTMLElement | null;
-          if (target?.id === "glossary-search-input") {
-            (window as any).__executeGlossarySearch?.((target as HTMLInputElement).value);
-          }
-        }}
-        dangerouslySetInnerHTML={{ __html: formatArticleContent(cleanContent || "") }}
-      />
+      {(!cleanContent || cleanContent.trim().length === 0) ? (
+        <div className="py-16 my-8 flex flex-col items-center justify-center gap-3 text-muted-foreground rounded-2xl border border-dashed border-border/60 bg-muted/20 animate-pulse">
+          <Loader2 className="size-6 animate-spin text-primary" />
+          <span className="text-sm font-sans font-medium">
+            {lang === "en" ? "Loading full article content..." : "সম্পূর্ণ লেখাটি লোড হচ্ছে..."}
+          </span>
+        </div>
+      ) : (
+        <div
+          id="article-content-root"
+          className="prose prose-base sm:prose-lg dark:prose-invert max-w-none leading-relaxed font-serif break-words mb-10"
+          onClick={(e) => {
+            const target = e.target as HTMLElement | null;
+            const btn = target?.closest<HTMLButtonElement>(".glossary-cat-btn, .cat-btn");
+            if (btn) {
+              e.preventDefault();
+              const cat = btn.getAttribute("data-cat") || "all";
+              (window as any).__executeGlossaryFilter?.(btn, cat);
+            }
+          }}
+          onInput={(e) => {
+            const target = e.target as HTMLElement | null;
+            if (target?.id === "glossary-search-input") {
+              (window as any).__executeGlossarySearch?.((target as HTMLInputElement).value);
+            }
+          }}
+          dangerouslySetInnerHTML={{ __html: formatArticleContent(cleanContent || "") }}
+        />
+      )}
 
       {/* 🔴 লাল কোটেশন বক্স: ৪:৮২ কুরআনিক শ্বাশত সত্য ও পাঠকদের প্রতি নিবেদন */}
       {articleDisclaimer.enabled && (

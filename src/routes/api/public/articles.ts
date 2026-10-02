@@ -119,6 +119,11 @@ export const Route = createFileRoute("/api/public/articles")({
               resultArticle = dbMatch;
             }
 
+            if (resultArticle && !resultArticle.content_bn) {
+              if (staticMatch?.content_bn) resultArticle.content_bn = staticMatch.content_bn;
+              else if (dbMatch?.content_bn) resultArticle.content_bn = dbMatch.content_bn;
+            }
+
             if (!resultArticle) {
               return Response.json(
                 { error: "Article not found", slug: slugParam },

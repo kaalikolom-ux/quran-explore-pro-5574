@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { get, set } from "idb-keyval";
+import { get, set, del } from "idb-keyval";
 import { saveSurahOffline, getSurahOffline } from "@/lib/offline";
 
 export const SYNC_STORAGE_KEY = "quran_offline_dynamic_articles_v1";
@@ -134,15 +134,55 @@ export async function getCachedDynamicArticles(): Promise<any[]> {
   return [];
 }
 
+/** Check whether an article object contains valid, readable HTML/text body content */
+export function isArticleContentValid(a: any): boolean {
+  if (!a) return false;
+  const bn = typeof a.content_bn === "string" ? a.content_bn.trim() : "";
+  const en = typeof a.content_en === "string" ? a.content_en.trim() : "";
+  return bn.length > 20 || en.length > 20;
+}
+
 /** Cache dynamic articles to IndexedDB (full objects) and LocalStorage (lightweight metadata) */
 export async function cacheDynamicArticles(articles: any[]) {
   if (!Array.isArray(articles) || articles.length === 0) return;
   try {
-    // 1. IndexedDB stores full articles without 5MB quota limitation
-    await set(SYNC_STORAGE_KEY, articles);
+    // 1. Read existing dynamic articles in IndexedDB to preserve full HTML content
+    const existingList = (await get<any[]>(SYNC_STORAGE_KEY)) || [];
+    const existingMap = new Map<string, any>();
+    if (Array.isArray(existingList)) {
+      for (const item of existingList) {
+        if (!item) continue;
+        if (item.slug) existingMap.set(item.slug, item);
+        if (item.id) existingMap.set(item.id, item);
+      }
+    }
 
-    // Also persist individual articles for instant single article loader lookup
-    for (const art of articles.slice(0, 30)) {
+    const mergedArticles = articles.map((incoming) => {
+      if (!incoming) return incoming;
+      const existing = (incoming.slug && existingMap.get(incoming.slug)) || (incoming.id && existingMap.get(incoming.id));
+      if (existing) {
+        // If incoming is missing content but existing has it, preserve existing full content!
+        const hasIncomingContent = isArticleContentValid(incoming);
+        const hasExistingContent = isArticleContentValid(existing);
+        if (!hasIncomingContent && hasExistingContent) {
+          return {
+            ...existing,
+            ...incoming,
+            content_bn: existing.content_bn,
+            content_en: existing.content_en || incoming.content_en,
+          };
+        }
+      }
+      return incoming;
+    });
+
+    // 1. IndexedDB stores merged articles
+    await set(SYNC_STORAGE_KEY, mergedArticles);
+
+    // Persist individual articles ONLY if they have valid readable content
+    // NEVER overwrite an individual cached article with a content-less metadata shell!
+    for (const art of mergedArticles) {
+      if (!art || !isArticleContentValid(art)) continue;
       if (art.slug) {
         set(`quran_offline_art_${art.slug}`, art).catch(() => {});
       }
@@ -165,7 +205,7 @@ export async function cacheDynamicArticles(articles: any[]) {
   }
 }
 
-/** Get a specific cached article by its slug or ID from IndexedDB */
+/** Get a specific cached article by its slug or ID from IndexedDB (only returns if content is valid) */
 export async function getCachedArticleBySlug(slug: string): Promise<any | null> {
   if (!slug) return null;
   try {
@@ -176,20 +216,29 @@ export async function getCachedArticleBySlug(slug: string): Promise<any | null> 
 
     // 1. Check direct individual article key in IndexedDB
     const directSlug = await get<any>(`quran_offline_art_${slug}`);
-    if (directSlug) return directSlug;
+    if (isArticleContentValid(directSlug)) {
+      return directSlug;
+    } else if (directSlug) {
+      // Self-heal: Clean up hollow/empty cached article shell
+      del(`quran_offline_art_${slug}`).catch(() => {});
+    }
 
     if (cleanSlug !== slug) {
       const directClean = await get<any>(`quran_offline_art_${cleanSlug}`);
-      if (directClean) return directClean;
+      if (isArticleContentValid(directClean)) {
+        return directClean;
+      } else if (directClean) {
+        del(`quran_offline_art_${cleanSlug}`).catch(() => {});
+      }
     }
 
     // 2. Check in dynamic articles collection
     const list = await getCachedDynamicArticles();
     if (Array.isArray(list)) {
       const found = list.find(
-        (a) => a.slug === slug || a.slug === cleanSlug || a.id === slug || a.id === cleanSlug
+        (a) => a && (a.slug === slug || a.slug === cleanSlug || a.id === slug || a.id === cleanSlug)
       );
-      if (found) return found;
+      if (isArticleContentValid(found)) return found;
     }
   } catch (e) {
     console.warn("Error reading cached article by slug:", e);
@@ -201,11 +250,13 @@ export async function getCachedArticleBySlug(slug: string): Promise<any | null> 
 export async function saveArticleToOfflineCache(article: any): Promise<void> {
   if (!article) return;
   try {
-    if (article.slug) {
-      await set(`quran_offline_art_${article.slug}`, article);
-    }
-    if (article.id) {
-      await set(`quran_offline_art_${article.id}`, article);
+    if (isArticleContentValid(article)) {
+      if (article.slug) {
+        await set(`quran_offline_art_${article.slug}`, article);
+      }
+      if (article.id) {
+        await set(`quran_offline_art_${article.id}`, article);
+      }
     }
 
     const list = await getCachedDynamicArticles();
@@ -215,7 +266,13 @@ export async function saveArticleToOfflineCache(article: any): Promise<void> {
     let updatedList: any[];
     if (idx >= 0) {
       updatedList = [...list];
-      updatedList[idx] = { ...list[idx], ...article };
+      const prev = list[idx];
+      updatedList[idx] = {
+        ...prev,
+        ...article,
+        content_bn: article.content_bn || prev.content_bn,
+        content_en: article.content_en || prev.content_en,
+      };
     } else {
       updatedList = [article, ...list];
     }
@@ -254,7 +311,7 @@ export async function fetchAndCacheArticle(slug: string): Promise<any | null> {
 
     if (res.ok) {
       const art = await res.json();
-      if (art && !art.error) {
+      if (art && !art.error && isArticleContentValid(art)) {
         await saveArticleToOfflineCache(art);
         return art;
       }
