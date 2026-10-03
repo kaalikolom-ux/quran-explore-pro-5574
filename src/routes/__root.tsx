@@ -24,6 +24,7 @@ import { registerOfflineWorker } from "../lib/pwa";
 import { runOneTimeStoragePurge } from "../lib/offline";
 import { DEFAULT_FB_APP_ID } from "../lib/site";
 import { VisitorTrackerMount } from "../lib/visitorTracker";
+import { GoogleOneTap } from "../components/GoogleOneTap";
 
 function NotFoundComponent() {
   return (
@@ -317,6 +318,7 @@ function RootComponent() {
         </div>
         <SiteBottomBar />
         {!isBareLayout && <BackToTop />}
+        {!isBareLayout && <GoogleOneTap />}
         <Toaster />
       </PrefsProvider>
     </QueryClientProvider>

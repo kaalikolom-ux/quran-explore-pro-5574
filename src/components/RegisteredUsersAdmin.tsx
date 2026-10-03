@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { 
   Users, 
@@ -22,12 +22,19 @@ import {
   UserX,
   ExternalLink,
   Code2,
+  KeyRound,
+  ChevronDown,
+  ChevronUp,
+  Save,
+  Globe,
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+import { GoogleLogoSvg } from "./GoogleOneTap";
 
 export const MIGRATION_SQL = `-- Supabase Auth & Users Activity Sync Migration
 -- Safe & Resilient (No ON CONFLICT dependencies)
@@ -35,6 +42,8 @@ export const MIGRATION_SQL = `-- Supabase Auth & Users Activity Sync Migration
 -- 1. Ensure columns exist on profiles
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS last_sign_in_at timestamptz;
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS email_confirmed_at timestamptz;
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS provider text;
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS avatar_url text;
 
 -- 2. Allow authenticated users to insert/update their own profile
 DROP POLICY IF EXISTS "own profile insert" ON public.profiles;
@@ -82,27 +91,29 @@ WHERE lower(email) = 'notabene.inc@gmail.com'
 UPDATE public.profiles p
 SET 
   email = COALESCE(u.email, p.email),
-  display_name = COALESCE(p.display_name, (u.raw_user_meta_data->>'display_name'), split_part(u.email, '@', 1)),
+  display_name = COALESCE(p.display_name, (u.raw_user_meta_data->>'display_name'), (u.raw_user_meta_data->>'full_name'), split_part(u.email, '@', 1)),
   last_sign_in_at = COALESCE(u.last_sign_in_at, p.last_sign_in_at),
-  email_confirmed_at = COALESCE(u.email_confirmed_at, p.email_confirmed_at)
+  email_confirmed_at = COALESCE(u.email_confirmed_at, p.email_confirmed_at),
+  provider = COALESCE(p.provider, u.raw_app_meta_data->>'provider', CASE WHEN lower(u.email) LIKE '%@gmail.com' THEN 'google' ELSE 'email' END)
 FROM auth.users u
 WHERE p.id = u.id;
 
 -- 7. Insert all missing accounts from auth.users into profiles (Safe: No ON CONFLICT clause)
-INSERT INTO public.profiles (id, email, display_name, created_at, last_sign_in_at, email_confirmed_at)
+INSERT INTO public.profiles (id, email, display_name, created_at, last_sign_in_at, email_confirmed_at, provider)
 SELECT 
   u.id, 
   u.email, 
-  COALESCE(u.raw_user_meta_data->>'display_name', split_part(u.email, '@', 1)),
+  COALESCE(u.raw_user_meta_data->>'display_name', (u.raw_user_meta_data->>'full_name'), split_part(u.email, '@', 1)),
   u.created_at,
   u.last_sign_in_at,
-  u.email_confirmed_at
+  u.email_confirmed_at,
+  COALESCE(u.raw_app_meta_data->>'provider', CASE WHEN lower(u.email) LIKE '%@gmail.com' THEN 'google' ELSE 'email' END)
 FROM auth.users u
 WHERE NOT EXISTS (
   SELECT 1 FROM public.profiles p WHERE p.id = u.id
 );
 
--- 8. Trigger to sync auth.users last_sign_in_at into public.profiles on every sign-in
+-- 8. Trigger to sync auth.users last_sign_in_at and provider into public.profiles on every sign-in
 CREATE OR REPLACE FUNCTION public.handle_user_auth_sync()
 RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, auth AS $$
 BEGIN
@@ -110,18 +121,20 @@ BEGIN
   SET 
     last_sign_in_at = COALESCE(NEW.last_sign_in_at, profiles.last_sign_in_at),
     email_confirmed_at = COALESCE(NEW.email_confirmed_at, profiles.email_confirmed_at),
-    email = COALESCE(NEW.email, profiles.email)
+    email = COALESCE(NEW.email, profiles.email),
+    provider = COALESCE(profiles.provider, NEW.raw_app_meta_data->>'provider', CASE WHEN lower(NEW.email) LIKE '%@gmail.com' THEN 'google' ELSE 'email' END)
   WHERE id = NEW.id;
 
   IF NOT FOUND THEN
-    INSERT INTO public.profiles (id, email, display_name, created_at, last_sign_in_at, email_confirmed_at)
+    INSERT INTO public.profiles (id, email, display_name, created_at, last_sign_in_at, email_confirmed_at, provider)
     VALUES (
       NEW.id,
       NEW.email,
-      COALESCE(NEW.raw_user_meta_data->>'display_name', split_part(NEW.email, '@', 1)),
+      COALESCE(NEW.raw_user_meta_data->>'display_name', (NEW.raw_user_meta_data->>'full_name'), split_part(NEW.email, '@', 1)),
       NEW.created_at,
       NEW.last_sign_in_at,
-      NEW.email_confirmed_at
+      NEW.email_confirmed_at,
+      COALESCE(NEW.raw_app_meta_data->>'provider', CASE WHEN lower(NEW.email) LIKE '%@gmail.com' THEN 'google' ELSE 'email' END)
     );
   END IF;
 
@@ -204,10 +217,69 @@ export function RegisteredUsersAdmin({
   const [searchTerm, setSearchTerm] = useState("");
   const [roleFilter, setRoleFilter] = useState<string>("all");
   const [loginFilter, setLoginFilter] = useState<string>("all");
+  const [providerFilter, setProviderFilter] = useState<string>("all");
   const [sortBy, setSortBy] = useState<"recent_signup" | "recent_login" | "name">("recent_signup");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [page, setPage] = useState(1);
   const pageSize = 15;
+
+  // Google One Tap Configuration State
+  const [googleClientId, setGoogleClientId] = useState<string>("");
+  const [googleOneTapEnabled, setGoogleOneTapEnabled] = useState<boolean>(true);
+  const [savingGoogleSettings, setSavingGoogleSettings] = useState<boolean>(false);
+  const [showGoogleGuide, setShowGoogleGuide] = useState<boolean>(false);
+
+  // Fetch Google One Tap settings from site_settings
+  const googleSettingsQuery = useQuery({
+    queryKey: ["admin-site-settings-google-one-tap"],
+    queryFn: async () => {
+      try {
+        const { data, error } = await supabase
+          .from("site_settings")
+          .select("value")
+          .eq("key", "google_one_tap_settings")
+          .maybeSingle();
+        if (error && (error as any).code !== "PGRST116") throw error;
+        return (data?.value as any) || null;
+      } catch {
+        return null;
+      }
+    },
+  });
+
+  useEffect(() => {
+    if (googleSettingsQuery.data) {
+      const val = googleSettingsQuery.data;
+      if (typeof val.enabled === "boolean") setGoogleOneTapEnabled(val.enabled);
+      if (typeof val.client_id === "string") setGoogleClientId(val.client_id);
+    }
+  }, [googleSettingsQuery.data]);
+
+  const handleSaveGoogleSettings = async () => {
+    setSavingGoogleSettings(true);
+    try {
+      const { error } = await supabase.from("site_settings").upsert(
+        {
+          key: "google_one_tap_settings",
+          value: {
+            enabled: googleOneTapEnabled,
+            client_id: googleClientId.trim(),
+            auto_select: false,
+          },
+          is_public: true,
+        },
+        { onConflict: "key" }
+      );
+      if (error) throw error;
+      queryClient.invalidateQueries({ queryKey: ["admin-site-settings-google-one-tap"] });
+      queryClient.invalidateQueries({ queryKey: ["site-settings-google-one-tap"] });
+      toast.success("🎉 গুগল ওয়ান ট্যাপ সেটিংস সফলভাবে সংরক্ষিত হয়েছে!");
+    } catch (err: any) {
+      toast.error("সেটিংস সংরক্ষণ করতে ব্যর্থ হয়েছে: " + (err?.message || "ত্রুটি"));
+    } finally {
+      setSavingGoogleSettings(false);
+    }
+  };
 
   const handleCopySql = () => {
     navigator.clipboard.writeText(MIGRATION_SQL);
@@ -232,7 +304,7 @@ export function RegisteredUsersAdmin({
             created_at: u.created_at,
             last_sign_in_at: u.last_sign_in_at,
             email_confirmed_at: u.email_confirmed_at,
-            provider: u.provider || "email",
+            provider: u.provider || (u.email?.toLowerCase().endsWith("@gmail.com") ? "google" : "email"),
           }));
           return { users: formatted, source: "rpc" };
         }
@@ -254,6 +326,7 @@ export function RegisteredUsersAdmin({
       const profilesList: any[] = profilesRes.data || [];
       const formatted: RegisteredUser[] = profilesList.map((p) => {
         const userRole = rolesMap.get(p.id) || (p.email?.toLowerCase() === "notabene.inc@gmail.com" ? "admin" : "user");
+        const prov = (p as any).provider || (p.email?.toLowerCase().endsWith("@gmail.com") ? "google" : "email");
         return {
           id: p.id,
           email: p.email || "",
@@ -262,7 +335,7 @@ export function RegisteredUsersAdmin({
           created_at: p.created_at,
           last_sign_in_at: (p as any).last_sign_in_at || null,
           email_confirmed_at: (p as any).email_confirmed_at || null,
-          provider: "email",
+          provider: prov,
         };
       });
 
@@ -287,7 +360,7 @@ export function RegisteredUsersAdmin({
             created_at: currentUser.created_at || new Date().toISOString(),
             last_sign_in_at: currentUser.last_sign_in_at || new Date().toISOString(),
             email_confirmed_at: (currentUser as any).email_confirmed_at || null,
-            provider: (currentUser as any).app_metadata?.provider || "email",
+            provider: (currentUser as any).app_metadata?.provider || (currentUser.email?.toLowerCase().endsWith("@gmail.com") ? "google" : "email"),
           });
         }
       }
@@ -305,6 +378,13 @@ export function RegisteredUsersAdmin({
     const admins = users.filter((u) => u.role === "admin").length;
     const standardUsers = users.filter((u) => u.role !== "admin").length;
     
+    // Google vs Email provider count
+    const googleUsers = users.filter((u) => {
+      const p = (u.provider || "").toLowerCase();
+      return p === "google" || u.email.toLowerCase().endsWith("@gmail.com");
+    }).length;
+    const emailUsers = total - googleUsers;
+
     // Logged in at least once
     const loggedInCount = users.filter((u) => Boolean(u.last_sign_in_at)).length;
 
@@ -316,6 +396,8 @@ export function RegisteredUsersAdmin({
       total,
       admins,
       standardUsers,
+      googleUsers,
+      emailUsers,
       loggedInCount,
       recentSignups,
     };
@@ -336,6 +418,13 @@ export function RegisteredUsersAdmin({
       // Role filter
       if (roleFilter !== "all") {
         if (u.role !== roleFilter) return false;
+      }
+
+      // Provider filter
+      if (providerFilter !== "all") {
+        const isGoogle = (u.provider || "").toLowerCase() === "google" || u.email.toLowerCase().endsWith("@gmail.com");
+        if (providerFilter === "google" && !isGoogle) return false;
+        if (providerFilter === "email" && isGoogle) return false;
       }
 
       // Login status filter
@@ -496,14 +585,36 @@ export function RegisteredUsersAdmin({
           <div className="text-2xl font-bold text-[#1d2327] dark:text-white mt-2">
             {metrics.total} <span className="text-xs font-normal text-muted-foreground">জন</span>
           </div>
-          <div className="text-[11px] text-muted-foreground mt-1 flex items-center gap-1">
+          <div className="text-[11px] text-muted-foreground mt-1 flex items-center gap-1.5 flex-wrap">
             <span>সাধারণ ইউজার: {metrics.standardUsers}</span>
             <span>&bull;</span>
             <span className="text-[#2271b1] font-medium">অ্যাডমিন: {metrics.admins}</span>
           </div>
         </div>
 
-        {/* কার্ড ২: লগইন করেছেন */}
+        {/* কার্ড ২: গুগল একাউন্ট (Google One Tap/OAuth) */}
+        <div className="p-4 rounded border border-blue-200 dark:border-blue-900/50 bg-white dark:bg-[#1e1e1e] shadow-xs">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#646970] dark:text-[#a7aaad]">
+              গুগল সাইন-ইন অ্যাকাউন্ট
+            </span>
+            <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600">
+              <GoogleLogoSvg className="size-4" />
+            </div>
+          </div>
+          <div className="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-2">
+            {metrics.googleUsers} <span className="text-xs font-normal text-muted-foreground">জন</span>
+          </div>
+          <div className="text-[11px] text-muted-foreground mt-1 flex items-center gap-1">
+            <span>ইমেইল: {metrics.emailUsers}</span>
+            <span>&bull;</span>
+            <span className="text-blue-600 dark:text-blue-400 font-medium">
+              {metrics.total > 0 ? `${Math.round((metrics.googleUsers / metrics.total) * 100)}% গুগল ব্যবহারকারী` : "০%"}
+            </span>
+          </div>
+        </div>
+
+        {/* কার্ড ৩: লগইন রেকর্ড পাওয়া গেছে */}
         <div className="p-4 rounded border border-[#c3c4c7] dark:border-[#3c434a] bg-white dark:bg-[#1e1e1e] shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#646970] dark:text-[#a7aaad]">
@@ -521,7 +632,7 @@ export function RegisteredUsersAdmin({
           </div>
         </div>
 
-        {/* কার্ড ৩: নতুন সাইন আপ (গত ৩০ দিন) */}
+        {/* কার্ড ৪: নতুন সাইন আপ (গত ৩০ দিন) */}
         <div className="p-4 rounded border border-[#c3c4c7] dark:border-[#3c434a] bg-white dark:bg-[#1e1e1e] shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#646970] dark:text-[#a7aaad]">
@@ -538,33 +649,141 @@ export function RegisteredUsersAdmin({
             গত ৩০ দিনে নতুন একাউন্ট খুলেছেন
           </div>
         </div>
+      </div>
 
-        {/* কার্ড ৪: অ্যাডমিনিস্ট্রেটর টিম */}
-        <div className="p-4 rounded border border-[#c3c4c7] dark:border-[#3c434a] bg-white dark:bg-[#1e1e1e] shadow-xs">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#646970] dark:text-[#a7aaad]">
-              অ্যাডমিন ও প্রিভিলেজ
-            </span>
-            <div className="p-2 rounded-lg bg-purple-500/10 text-purple-600">
-              <ShieldCheck className="size-4" />
+      {/* GOOGLE ONE TAP CONFIGURATION & MANAGEMENT CARD */}
+      <div className="p-4 sm:p-5 rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/40 dark:bg-blue-950/20 shadow-xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-blue-200/60 dark:border-blue-800/40">
+          <div className="flex items-center gap-3">
+            <div className="size-9 rounded-xl bg-white dark:bg-[#1e1e1e] border border-blue-200 dark:border-blue-800 flex items-center justify-center shrink-0 shadow-xs">
+              <GoogleLogoSvg className="size-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="text-sm font-bold text-foreground">গুগল ওয়ান ট্যাপ (Google One Tap) সাইন-ইন সুবিধা</h3>
+                <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                  googleOneTapEnabled && googleClientId.trim()
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
+                    : "bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30"
+                }`}>
+                  {googleOneTapEnabled && googleClientId.trim() ? "ওয়েবসাইটে সক্রিয় (Active)" : "ক্লায়েন্ট আইডি বাকি (Setup Required)"}
+                </span>
+              </div>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                ভিজিটর ওয়েবসাইটে প্রবেশ করলেই ব্রাউজারের ডান দিকের ওপরের কোনায় Gmail দিয়ে এক ক্লিকে সাইন-ইন করার সুবিধা।
+              </p>
             </div>
           </div>
-          <div className="text-2xl font-bold text-purple-600 dark:text-purple-400 mt-2">
-            {metrics.admins} <span className="text-xs font-normal text-muted-foreground">জন</span>
-          </div>
-          <div className="text-[11px] text-muted-foreground mt-1 flex items-center justify-between">
-            <span>সাইট কন্ট্রোল পারমিশন</span>
-            {onGoToRoles && (
-              <button
-                type="button"
-                onClick={onGoToRoles}
-                className="text-[#2271b1] hover:underline font-medium cursor-pointer"
-              >
-                রোল পরিচালনা →
-              </button>
-            )}
+
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-2 bg-white dark:bg-[#1e1e1e] px-3 py-1.5 rounded-lg border border-border shadow-2xs">
+              <span className="text-xs font-medium text-foreground">সুবিধা চালু রাখুন:</span>
+              <Switch
+                checked={googleOneTapEnabled}
+                onCheckedChange={setGoogleOneTapEnabled}
+              />
+            </div>
           </div>
         </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
+          <div className="lg:col-span-8 space-y-1.5">
+            <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+              <KeyRound className="size-3.5 text-[#2271b1]" />
+              <span>Google OAuth Web Client ID (গুগল ক্লায়েন্ট আইডি)</span>
+            </label>
+            <Input
+              placeholder="যেমন: 1234567890-abcdefg12345.apps.googleusercontent.com"
+              value={googleClientId}
+              onChange={(e) => setGoogleClientId(e.target.value)}
+              className="h-9 text-xs font-mono bg-white dark:bg-[#1e1e1e]"
+            />
+          </div>
+
+          <div className="lg:col-span-4 flex items-center gap-2">
+            <Button
+              type="button"
+              size="sm"
+              disabled={savingGoogleSettings}
+              onClick={handleSaveGoogleSettings}
+              className="h-9 px-4 text-xs bg-[#2271b1] hover:bg-[#135e96] text-white cursor-pointer shadow-xs flex-1"
+            >
+              {savingGoogleSettings ? (
+                <>
+                  <RefreshCw className="size-3.5 mr-1.5 animate-spin" />
+                  <span>সংরক্ষণ হচ্ছে...</span>
+                </>
+              ) : (
+                <>
+                  <Save className="size-3.5 mr-1.5" />
+                  <span>সেটিংস সেভ করুন</span>
+                </>
+              )}
+            </Button>
+
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setShowGoogleGuide(!showGoogleGuide)}
+              className="h-9 text-xs border-blue-200 dark:border-blue-800 bg-white dark:bg-[#1e1e1e] cursor-pointer"
+            >
+              <span>নির্দেশিকা</span>
+              {showGoogleGuide ? <ChevronUp className="size-3.5 ml-1" /> : <ChevronDown className="size-3.5 ml-1" />}
+            </Button>
+          </div>
+        </div>
+
+        {/* Expandable Step-by-step Google One Tap instructions */}
+        {showGoogleGuide && (
+          <div className="rounded-xl border border-blue-200/80 dark:border-blue-800/80 bg-white dark:bg-[#1e1e1e] p-4 text-xs space-y-3 animate-in fade-in-50 duration-200">
+            <div className="flex items-center justify-between font-semibold text-foreground">
+              <div className="flex items-center gap-2">
+                <Sparkles className="size-4 text-[#2271b1]" />
+                <span>কীভাবে Google Web Client ID তৈরি করবেন? (২ মিনিটের সহজ গাইড)</span>
+              </div>
+              <a
+                href="https://console.cloud.google.com/apis/credentials"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[#2271b1] hover:underline"
+              >
+                <span>Google Cloud Credentials খুলুন</span>
+                <ExternalLink className="size-3" />
+              </a>
+            </div>
+
+            <div className="space-y-2.5 text-muted-foreground leading-relaxed">
+              <div className="flex items-start gap-2">
+                <span className="size-5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">১</span>
+                <p><strong className="text-foreground">Google Cloud Console-এ যান:</strong> <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer" className="text-[#2271b1] underline">console.cloud.google.com/apis/credentials</a> পেজে গিয়ে আপনার গুগল অ্যাকাউন্ট দিয়ে লগইন করুন এবং একটি প্রজেক্ট সিলেক্ট করুন।</p>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="size-5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">২</span>
+                <p><strong className="text-foreground">OAuth Client ID তৈরি করুন:</strong> উপরে <strong>"+ Create Credentials"</strong> বাটনে ক্লিক করে <strong>"OAuth client ID"</strong> নির্বাচন করুন। Application type ড্রপডাউনে <strong>"Web application"</strong> সিলেক্ট করুন।</p>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="size-5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">৩</span>
+                <div className="space-y-1">
+                  <p><strong className="text-foreground">Authorized JavaScript origins-এ ডোমেইনগুলো যুক্ত করুন:</strong></p>
+                  <div className="flex flex-wrap gap-2 pt-1 font-mono text-[11px]">
+                    <span className="px-2 py-0.5 rounded bg-muted text-foreground border border-border select-all">https://wooniche.com</span>
+                    <span className="px-2 py-0.5 rounded bg-muted text-foreground border border-border select-all">https://www.wooniche.com</span>
+                    <span className="px-2 py-0.5 rounded bg-muted text-foreground border border-border select-all">http://localhost:5173</span>
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="size-5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">৪</span>
+                <p><strong className="text-foreground">Client ID সংরক্ষণ:</strong> <strong>"Create"</strong> বাটনে চাপলে আপনার একটি Client ID তৈরি হবে (যেমন: <code>...apps.googleusercontent.com</code>)। সেটি কপি করে উপরের বক্সে পেস্ট করে <strong>"সেটিংস সেভ করুন"</strong> বাটনে ক্লিক করুন।</p>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="size-5 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">৫</span>
+                <p><strong className="text-foreground">Supabase Authentication এ সক্রিয়করণ:</strong> <a href="https://supabase.com/dashboard/project/djoshusyzfsndnmwpoxd/auth/providers" target="_blank" rel="noopener noreferrer" className="text-[#2271b1] underline">Supabase Dashboard Providers</a> পেজে Google এনাবল করে Client ID ও Secret বসিয়ে সেভ করুন।</p>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* SUPABASE AUTH SYNC NOTIFICATION BANNER */}
@@ -663,6 +882,24 @@ export function RegisteredUsersAdmin({
               </select>
             </div>
 
+            {/* মাধ্যম (Provider) ফিল্টার */}
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <Globe className="size-3.5" />
+              <span>লগইন মাধ্যম:</span>
+              <select
+                value={providerFilter}
+                onChange={(e) => {
+                  setProviderFilter(e.target.value);
+                  setPage(1);
+                }}
+                className="h-8 rounded border border-[#c3c4c7] dark:border-[#3c434a] bg-background px-2.5 text-xs cursor-pointer"
+              >
+                <option value="all">সকল মাধ্যম</option>
+                <option value="google">গুগল অ্যাকাউন্ট (Google)</option>
+                <option value="email">ইমেইল ও পাসওয়ার্ড (Email)</option>
+              </select>
+            </div>
+
             {/* লগইন স্ট্যাটাস ফিল্টার */}
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <LogIn className="size-3.5" />
@@ -703,13 +940,14 @@ export function RegisteredUsersAdmin({
           <span>
             প্রদর্শিত হচ্ছে <strong>{filteredUsers.length}</strong> জন ব্যবহারকারী (মোট {users.length} জনের মধ্যে)
           </span>
-          {(searchTerm || roleFilter !== "all" || loginFilter !== "all") && (
+          {(searchTerm || roleFilter !== "all" || loginFilter !== "all" || providerFilter !== "all") && (
             <button
               type="button"
               onClick={() => {
                 setSearchTerm("");
                 setRoleFilter("all");
                 setLoginFilter("all");
+                setProviderFilter("all");
               }}
               className="text-[#2271b1] hover:underline cursor-pointer"
             >
@@ -727,23 +965,24 @@ export function RegisteredUsersAdmin({
               <tr>
                 <th className="p-3.5 w-12 text-center">#</th>
                 <th className="p-3.5">ব্যবহারকারী (User / Email)</th>
-                <th className="p-3.5 w-28 text-center">রোল (Role)</th>
-                <th className="p-3.5 w-44">অ্যাকাউন্ট তৈরি (Signed Up)</th>
-                <th className="p-3.5 w-48">সর্বশেষ লগইন (Last Sign-in)</th>
-                <th className="p-3.5 w-32 text-right">অ্যাকশন</th>
+                <th className="p-3.5 w-32 text-center">লগইন মাধ্যম</th>
+                <th className="p-3.5 w-24 text-center">রোল (Role)</th>
+                <th className="p-3.5 w-40">অ্যাকাউন্ট তৈরি (Signed Up)</th>
+                <th className="p-3.5 w-44">সর্বশেষ লগইন (Last Sign-in)</th>
+                <th className="p-3.5 w-28 text-right">অ্যাকশন</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#f0f0f1] dark:divide-[#2c3338]">
               {usersQuery.isLoading ? (
                 <tr>
-                  <td colSpan={6} className="p-8 text-center text-muted-foreground">
+                  <td colSpan={7} className="p-8 text-center text-muted-foreground">
                     <RefreshCw className="size-5 animate-spin mx-auto mb-2 text-[#2271b1]" />
                     <span>ব্যবহারকারী তালিকা লোড হচ্ছে...</span>
                   </td>
                 </tr>
               ) : paginatedUsers.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="p-8 text-center text-muted-foreground">
+                  <td colSpan={7} className="p-8 text-center text-muted-foreground">
                     <Users className="size-8 mx-auto mb-2 text-muted-foreground/50" />
                     <p className="font-semibold text-foreground">কোনো ব্যবহারকারী পাওয়া যায়নি</p>
                     <p className="text-xs mt-1">আপনার সার্চ বা ফিল্টার শর্ত অনুযায়ী কোনো একাউন্ট মেলেনি।</p>
@@ -754,6 +993,7 @@ export function RegisteredUsersAdmin({
                   const serial = (page - 1) * pageSize + idx + 1;
                   const initial = (user.display_name || user.email || "U").charAt(0).toUpperCase();
                   const isAdmin = user.role === "admin";
+                  const isGoogleUser = (user.provider || "").toLowerCase() === "google" || user.email.toLowerCase().endsWith("@gmail.com");
                   const lastLoginText = formatTimeBn(user.last_sign_in_at);
                   const signupText = formatTimeBn(user.created_at);
 
@@ -774,6 +1014,8 @@ export function RegisteredUsersAdmin({
                           <div className={`size-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${
                             isAdmin 
                               ? "bg-[#2271b1] text-white shadow-xs" 
+                              : isGoogleUser
+                              ? "bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800"
                               : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200"
                           }`}>
                             {initial}
@@ -815,6 +1057,21 @@ export function RegisteredUsersAdmin({
                             </div>
                           </div>
                         </div>
+                      </td>
+
+                      {/* লগইন মাধ্যম (Provider) */}
+                      <td className="p-3.5 text-center">
+                        {isGoogleUser ? (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/50 shadow-2xs">
+                            <GoogleLogoSvg className="size-3 shrink-0" />
+                            <span>Google</span>
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                            <Mail className="size-3 shrink-0 text-muted-foreground" />
+                            <span>ইমেইল</span>
+                          </span>
+                        )}
                       </td>
 
                       {/* রোল */}
