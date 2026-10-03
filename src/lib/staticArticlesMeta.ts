@@ -208,6 +208,76 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "adf61200-5da8-437b-85be-cd89d32602ed",
+  "slug": "clothing-religious-identity-or-external-element-alongside-taqwa",
+  "title_bn": "পোশাক—ধর্মের পরিচয়, নাকি তাকওয়ার সঙ্গে একটি বাহ্যিক বিষয়?",
+  "title_en": "Clothing — A Religious Identity or an External Element Alongside Taqwa?",
+  "excerpt_bn": "কুরআনে পোশাকের উদ্দেশ্য দেহের আবরণ (সাওআহ), সৌন্দর্য (রীশ) ও তাকওয়া। পুরুষের জন্য কোনো নির্দিষ্ট সাংস্কৃতিক পোশাকের নাম বা নকশা বাধ্যতামূলক করা হয়নি। পোশাক, শালীনতা ও তাকওয়ার পারস্পরিক সম্পর্কের তুলনামূলক বিশ্লেষণ। শফিকুল ইসলাম-এর গবেষণা নিবন্ধ।",
+  "excerpt_en": "An in-depth Quranic research article by Shafiqul Islam exploring the purpose of clothing as covering (Saw'ah), adornment (Reesh), and Taqwa, debunking cultural exclusivity in religious dress.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-03T02:33:43.261Z",
+  "created_at": "2026-10-03T02:33:43.261Z",
+  "updated_at": "2026-10-03T02:33:43.261Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "পোশাক",
+    "লিবাস",
+    "লিবাসুত-তাকওয়া",
+    "তাকওয়া",
+    "শালীনতা",
+    "শব্দমূল",
+    "শফিকুল ইসলাম"
+  ],
+  "author_id": "947970c2-44be-4b74-bdb5-220f0a98f223",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "947970c2-44be-4b74-bdb5-220f0a98f223",
+    "name_bn": "শফিকুল ইসলাম",
+    "name_en": "Shafiqul Islam",
+    "bio_bn": "স্থানভেদে সংস্কৃতি ভিন্ন হতে পারে, কিন্তু প্রতিটি মানব হৃদয়ের স্পন্দন একই—যা ব্যাকুল হয়ে খোঁজে শান্তি, সৌহার্দ্য আর নিবিড় মেলবন্ধন।",
+    "bio_en": "Different places, different cultures, but the same human heart—seeking peace, kindness, and meaningful connections.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790917437/shafiqul_islam.jpg"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  ]
+},
+{
   "id": "764bf324-ae91-4974-812e-83c8132fc45b",
   "slug": "al-ard-and-al-hayat-ud-dunya-is-dunya-earth-in-the-quran",
   "title_bn": "আল-আরদ ও আল-হায়াতুদ্-দুনইয়া: কুরআনে ‘দুনিয়া’ কি পৃথিবী?",
