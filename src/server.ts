@@ -415,6 +415,32 @@ export default {
         const h = new Headers(normalized.headers);
         const contentType = h.get("content-type") || "";
 
+        // Static Assets: Long 1-year immutable caching for Lighthouse 100% score
+        const isStaticAsset =
+          url.pathname.startsWith("/assets/") ||
+          url.pathname.startsWith("/fonts/") ||
+          url.pathname.startsWith("/data/") ||
+          url.pathname.startsWith("/og/") ||
+          url.pathname.startsWith("/images/") ||
+          url.pathname.startsWith("/illustrations/") ||
+          url.pathname.startsWith("/icons/") ||
+          contentType.startsWith("image/") ||
+          contentType.startsWith("font/") ||
+          /\.(?:ico|png|jpg|jpeg|webp|svg|gif|avif|woff2|woff|ttf|css|js|map|webmanifest)$/i.test(url.pathname);
+
+        if (isStaticAsset) {
+          h.set("Cache-Control", "public, max-age=31536000, immutable");
+          h.set("Expires", "Thu, 31 Dec 2037 23:59:59 GMT");
+          h.set("Cloudflare-CDN-Cache-Control", "max-age=31536000");
+          h.set("CDN-Cache-Control", "max-age=31536000");
+          h.set("Access-Control-Allow-Origin", "*");
+          return new Response(normalized.body, {
+            status: normalized.status,
+            statusText: normalized.statusText,
+            headers: h,
+          });
+        }
+
         // Public HTML documents: Cache at Cloudflare Edge with Stale-While-Revalidate for sub-50ms TTFB worldwide
         if (contentType.includes("text/html")) {
           h.set(

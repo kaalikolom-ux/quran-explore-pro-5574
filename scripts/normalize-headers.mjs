@@ -51,55 +51,48 @@ export function normalizeHeadersFile(filePath) {
     }
   }
 
-  // Ensure /assets/* has explicit Cache-Control and Expires
-  if (sections.has("/assets/*")) {
-    const m = sections.get("/assets/*");
-    m.set("cache-control", {
-      originalName: "Cache-Control",
-      value: "public, max-age=31536000, immutable",
-    });
-    m.set("expires", {
-      originalName: "Expires",
-      value: "Thu, 31 Dec 2037 23:59:59 GMT",
-    });
-    m.set("access-control-allow-origin", {
-      originalName: "Access-Control-Allow-Origin",
-      value: "*",
-    });
+  // Ensure all static assets have explicit 1-year immutable Cache-Control, Expires, and CORS
+  const immutablePaths = [
+    "/assets/*",
+    "/fonts/*",
+    "/data/*",
+    "/*.ico",
+    "/*.png",
+    "/*.jpg",
+    "/*.jpeg",
+    "/*.webp",
+    "/*.svg",
+    "/*.gif",
+    "/*.avif",
+    "/*.webmanifest",
+  ];
+
+  for (const pathKey of immutablePaths) {
+    if (sections.has(pathKey)) {
+      const m = sections.get(pathKey);
+      m.set("cache-control", {
+        originalName: "Cache-Control",
+        value: "public, max-age=31536000, immutable",
+      });
+      m.set("expires", {
+        originalName: "Expires",
+        value: "Thu, 31 Dec 2037 23:59:59 GMT",
+      });
+      m.set("access-control-allow-origin", {
+        originalName: "Access-Control-Allow-Origin",
+        value: "*",
+      });
+    }
   }
 
-  // Ensure /fonts/* has explicit Cache-Control and Expires
-  if (sections.has("/fonts/*")) {
-    const m = sections.get("/fonts/*");
-    m.set("cache-control", {
-      originalName: "Cache-Control",
-      value: "public, max-age=31536000, immutable",
-    });
-    m.set("expires", {
-      originalName: "Expires",
-      value: "Thu, 31 Dec 2037 23:59:59 GMT",
-    });
-    m.set("access-control-allow-origin", {
-      originalName: "Access-Control-Allow-Origin",
-      value: "*",
-    });
-  }
-
-  // Ensure /data/* has explicit Cache-Control and Expires
-  if (sections.has("/data/*")) {
-    const m = sections.get("/data/*");
-    m.set("cache-control", {
-      originalName: "Cache-Control",
-      value: "public, max-age=31536000, immutable",
-    });
-    m.set("expires", {
-      originalName: "Expires",
-      value: "Thu, 31 Dec 2037 23:59:59 GMT",
-    });
-    m.set("access-control-allow-origin", {
-      originalName: "Access-Control-Allow-Origin",
-      value: "*",
-    });
+  // Remove overlapping redundant rules that cause duplicate or conflicting Cache-Control in Cloudflare
+  const redundantRules = ["/og/*", "/*.woff2", "/*.woff", "/*.ttf"];
+  for (const rule of redundantRules) {
+    if (sections.has(rule)) {
+      sections.delete(rule);
+      const idx = pathOrder.indexOf(rule);
+      if (idx !== -1) pathOrder.splice(idx, 1);
+    }
   }
 
   // Rebuild output

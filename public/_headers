@@ -27,38 +27,51 @@
   Expires: Thu, 31 Dec 2037 23:59:59 GMT
   Access-Control-Allow-Origin: *
 
-/og/*
-  Cache-Control: public, max-age=604800, s-maxage=2592000
+/*.ico
+  Cache-Control: public, max-age=31536000, immutable
+  Expires: Thu, 31 Dec 2037 23:59:59 GMT
   Access-Control-Allow-Origin: *
 
-/*.ico
-  Cache-Control: public, max-age=2592000
-  Expires: Thu, 31 Dec 2037 23:59:59 GMT
-
 /*.png
-  Cache-Control: public, max-age=2592000
+  Cache-Control: public, max-age=31536000, immutable
   Expires: Thu, 31 Dec 2037 23:59:59 GMT
+  Access-Control-Allow-Origin: *
 
 /*.jpg
-  Cache-Control: public, max-age=2592000
+  Cache-Control: public, max-age=31536000, immutable
   Expires: Thu, 31 Dec 2037 23:59:59 GMT
+  Access-Control-Allow-Origin: *
 
 /*.jpeg
-  Cache-Control: public, max-age=2592000
+  Cache-Control: public, max-age=31536000, immutable
   Expires: Thu, 31 Dec 2037 23:59:59 GMT
+  Access-Control-Allow-Origin: *
 
 /*.webp
-  Cache-Control: public, max-age=2592000
+  Cache-Control: public, max-age=31536000, immutable
   Expires: Thu, 31 Dec 2037 23:59:59 GMT
+  Access-Control-Allow-Origin: *
 
 /*.svg
-  Cache-Control: public, max-age=2592000
+  Cache-Control: public, max-age=31536000, immutable
   Expires: Thu, 31 Dec 2037 23:59:59 GMT
+  Access-Control-Allow-Origin: *
+
+/*.gif
+  Cache-Control: public, max-age=31536000, immutable
+  Expires: Thu, 31 Dec 2037 23:59:59 GMT
+  Access-Control-Allow-Origin: *
+
+/*.avif
+  Cache-Control: public, max-age=31536000, immutable
+  Expires: Thu, 31 Dec 2037 23:59:59 GMT
+  Access-Control-Allow-Origin: *
 
 /*.webmanifest
   Content-Type: application/manifest+json; charset=utf-8
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=31536000, immutable
   Expires: Thu, 31 Dec 2037 23:59:59 GMT
+  Access-Control-Allow-Origin: *
 
 /*.apk
   Content-Type: application/vnd.android.package-archive
