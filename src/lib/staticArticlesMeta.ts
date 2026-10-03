@@ -208,6 +208,79 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "7c9e12a4-56b8-43d9-a81e-92d5c3f81e02",
+  "slug": "ibadah-meaning-and-true-significance-in-the-quran",
+  "title_bn": "ইবাদত: কুরআনের আলোকে শব্দটির অর্থ ও প্রকৃত তাৎপর্য",
+  "title_en": "Ibadah: Linguistic Meaning and True Quranic Significance",
+  "excerpt_bn": "কুরআনে ‘ইবাদত’ কেবল কিছু আনুষ্ঠানিক ধর্মীয় আচার-অনুষ্ঠানের নাম নয়; বরং আল্লাহর সার্বভৌম কর্তৃত্ব স্বীকার, গভীর তাদাব্বুর, তাফাক্কুর এবং সত্যের (হক) প্রতি নিঃশর্ত আত্মসমর্পণের এক সামগ্রিক জীবনপদ্ধতি। এম. লিয়াকত-এর মৌলিক গবেষণা নিবন্ধ।",
+  "excerpt_en": "A foundational Quranic research article by Md Liakat examining the linguistic root ʿ-B-D versus ʿ-M-R, and uncovering why true Ibadah is not mere ceremonial ritual, but deep reflection (Tadabbur), intellect (Aql), and holistic alignment with the Haqq.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-03T18:15:00.000Z",
+  "created_at": "2026-10-03T18:15:00.000Z",
+  "updated_at": "2026-10-03T18:15:00.000Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "ইবাদত",
+    "তাদাব্বুর",
+    "তাফাক্কুর",
+    "আকল ও বিবেক",
+    "হক",
+    "শব্দমূল",
+    "সূরা সাদ",
+    "সূরা আলে ইমরান",
+    "এম. লিয়াকত"
+  ],
+  "author_id": "36db4dd6-c85d-472c-9685-66488486c8b8",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "36db4dd6-c85d-472c-9685-66488486c8b8",
+    "name_bn": "এম. লিয়াকত",
+    "name_en": "Md Liakat",
+    "bio_bn": "পার্থিব জীবনে কর্মব্যস্ত আর আত্মিক জীবনে 'মুফলিহুন' বা সফলতার সন্ধানী। পেশাগত দায়িত্ব পালনের পাশাপাশি রাতের নীরবতায় মহান স্রষ্টার সান্নিধ্য ও প্রার্থনায় প্রশান্তি খোঁজার এক সাধারণ পথিক।",
+    "bio_en": "Busy with worldly duties by day, and a seeker of ultimate success as a 'Muflihun' by night. A simple traveler who balances professional responsibilities with finding peace through prayer and closeness to the Almighty in the silence of the night.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790221446/liakat.jpg"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  ]
+},
+
+{
   "id": "8d2f5a11-b4c6-4e33-97ae-78c6e289bf01",
   "slug": "why-allah-seals-human-hearts",
   "title_bn": "আল্লাহ কেন মানুষের অন্তরে মোহর লাগিয়ে দেন?",
