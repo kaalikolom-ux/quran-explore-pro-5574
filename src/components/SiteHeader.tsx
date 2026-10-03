@@ -71,11 +71,27 @@ export function SiteHeader() {
   const customMenuItems = headerMenuQuery.data || [];
   const { data: featuredArticles = [] } = useFeaturedArticles();
   const [searchOpen, setSearchOpen] = useState(false);
+  const [articlesDropdownOpen, setArticlesDropdownOpen] = useState(false);
+  const [topicSubmenuOpen, setTopicSubmenuOpen] = useState(false);
+  const [featuredSubmenuOpen, setFeaturedSubmenuOpen] = useState(false);
   const [user, setUser] = useState<any>(null);
   const routerState = useRouterState();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const currentPath = routerState.location.pathname;
+
+  const closeArticlesMenu = () => {
+    setArticlesDropdownOpen(false);
+    setTopicSubmenuOpen(false);
+    setFeaturedSubmenuOpen(false);
+    if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  };
+
+  useEffect(() => {
+    closeArticlesMenu();
+  }, [routerState.location.pathname, routerState.location.search]);
 
   const currentTheme: ThemeMode = themeMode || (prefs.dark ? "dark" : "sepia");
 
@@ -198,10 +214,20 @@ export function SiteHeader() {
 
               if (item.to === "/articles") {
                 return (
-                  <div key={item.to} className="relative group">
+                  <div 
+                    key={item.to} 
+                    className="relative"
+                    onMouseEnter={() => setArticlesDropdownOpen(true)}
+                    onMouseLeave={() => {
+                      setArticlesDropdownOpen(false);
+                      setTopicSubmenuOpen(false);
+                      setFeaturedSubmenuOpen(false);
+                    }}
+                  >
                     <Link
                       to={item.to}
                       title={item.label}
+                      onClick={closeArticlesMenu}
                       className={`flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2.5 py-1.5 text-xs font-medium transition-all whitespace-nowrap ${
                         isActive
                           ? "bg-secondary text-foreground font-semibold"
@@ -210,169 +236,200 @@ export function SiteHeader() {
                     >
                       <Icon className="size-3.5 shrink-0 hidden xl:block" />
                       <span>{item.label}</span>
-                      <ChevronRight className="size-3 rotate-90 opacity-60 ml-0.5" />
+                      <ChevronRight className={`size-3 transition-transform opacity-60 ml-0.5 ${articlesDropdownOpen ? "rotate-90" : ""}`} />
                     </Link>
 
                     {/* ড্রপডাউন মেনু: ফিচার্ড পোস্ট ও ক্যাটাগরিসমূহ */}
-                    <div className="invisible group-hover:visible group-focus-within:visible opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-150 absolute top-full left-0 pt-1 z-50 min-w-[210px]">
-                      <div className="rounded-xl border border-border/80 bg-popover/95 backdrop-blur-md p-1.5 shadow-xl text-xs space-y-0.5">
-                        <Link
-                          to="/articles"
-                          className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-medium text-foreground hover:bg-secondary transition-colors"
-                        >
-                          <FileText className="size-3.5 text-primary" />
-                          <span>{lang === "bn" ? "সকল আর্টিকেল" : "All Articles"}</span>
-                        </Link>
-
-                        {/* বিষয়ভিত্তিক (৯টি বিষয়) সাব-মেন্যু ফ্লাইআউট */}
-                        <div className="relative group/topicmenu">
+                    {articlesDropdownOpen && (
+                      <div className="absolute top-full left-0 pt-1 z-50 min-w-[210px] animate-in fade-in-50 zoom-in-95 duration-100">
+                        <div className="rounded-xl border border-border/80 bg-popover/95 backdrop-blur-md p-1.5 shadow-xl text-xs space-y-0.5">
                           <Link
-                            to="/articles/topics"
-                            className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-medium text-foreground hover:bg-secondary transition-colors cursor-pointer group-hover/topicmenu:bg-secondary group-hover/topicmenu:text-primary"
+                            to="/articles"
+                            onClick={closeArticlesMenu}
+                            className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-medium text-foreground hover:bg-secondary transition-colors"
                           >
-                            <div className="flex items-center gap-2">
-                              <Layers className="size-3.5 text-primary" />
-                              <span>{lang === "bn" ? "বিষয়ভিত্তিক" : "By Topics"}</span>
-                              <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-primary/15 text-primary font-bold leading-none">
-                                ৯
-                              </span>
-                            </div>
-                            <ChevronRight className="size-3 text-muted-foreground group-hover/topicmenu:translate-x-0.5 transition-transform" />
+                            <FileText className="size-3.5 text-primary" />
+                            <span>{lang === "bn" ? "সকল আর্টিকেল" : "All Articles"}</span>
                           </Link>
 
-                          {/* বিষয়ভিত্তিক ফ্লাইআউট প্যানেল (ডানে প্রসারিত) */}
-                          <div className="invisible group-hover/topicmenu:visible group-focus-within/topicmenu:visible opacity-0 group-hover/topicmenu:opacity-100 group-focus-within/topicmenu:opacity-100 transition-all duration-150 absolute top-0 left-full pl-1 z-50 w-72 sm:w-80">
-                            <div className="rounded-xl border border-border/80 bg-popover/98 backdrop-blur-md p-2 shadow-2xl text-xs space-y-1">
-                              <div className="px-2 py-1.5 border-b border-border/50 flex items-center justify-between">
-                                <div className="flex items-center gap-1.5 font-bold text-foreground">
-                                  <Layers className="size-3.5 text-primary" />
-                                  <span>{lang === "bn" ? "বিষয়ভিত্তিক গবেষণা" : "Thematic Clusters"}</span>
-                                </div>
-                                <Link
-                                  to="/articles/topics"
-                                  className="text-[10px] text-primary hover:underline font-semibold"
-                                >
-                                  {lang === "bn" ? "সব বিষয় দেখুন →" : "View All →"}
-                                </Link>
-                              </div>
-
-                              <div className="max-h-[380px] overflow-y-auto pr-1 space-y-0.5">
-                                {ARTICLE_TOPICS.map((topic) => {
-                                  const IconComponent = TOPIC_ICONS[topic.iconName] || Layers;
-                                  return (
-                                    <Link
-                                      key={topic.slug}
-                                      to="/articles"
-                                      search={{ topic: topic.slug }}
-                                      className="flex items-center justify-between p-1.5 rounded-lg hover:bg-secondary transition-colors group/item"
-                                    >
-                                      <div className="flex items-center gap-2 min-w-0">
-                                        <div className={`p-1 rounded-md border ${topic.bgLightClass} shrink-0`}>
-                                          <IconComponent className={`size-3 ${topic.colorClass}`} />
-                                        </div>
-                                        <span className="font-medium text-[11px] truncate text-foreground group-hover/item:text-primary transition-colors">
-                                          {lang === "en" && topic.name_en ? topic.name_en : topic.name_bn}
-                                        </span>
-                                      </div>
-                                      <ChevronRight className="size-3 text-muted-foreground/60 shrink-0 group-hover/item:translate-x-0.5 transition-transform" />
-                                    </Link>
-                                  );
-                                })}
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* ফিচার্ড পোস্ট (সর্বাধিক পঠিত ১৫টি) সাব-মেন্যু ফ্লাইআউট */}
-                        <div className="relative group/submenu">
-                          <button
-                            type="button"
-                            className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-medium text-foreground hover:bg-secondary transition-colors cursor-pointer group-hover/submenu:bg-secondary group-hover/submenu:text-primary"
+                          {/* বিষয়ভিত্তিক (৯টি বিষয়) সাব-মেন্যু ফ্লাইআউট */}
+                          <div 
+                            className="relative"
+                            onMouseEnter={() => {
+                              setTopicSubmenuOpen(true);
+                              setFeaturedSubmenuOpen(false);
+                            }}
+                            onMouseLeave={() => setTopicSubmenuOpen(false)}
                           >
-                            <div className="flex items-center gap-2">
-                              <Flame className="size-3.5 text-amber-500 fill-amber-500/20" />
-                              <span>{lang === "bn" ? "ফিচার্ড পোস্ট" : "Featured Posts"}</span>
-                              <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold leading-none">
-                                ১৫
-                              </span>
-                            </div>
-                            <ChevronRight className="size-3 text-muted-foreground group-hover/submenu:translate-x-0.5 transition-transform" />
-                          </button>
-
-                          {/* ফ্লাইআউট সাব-মেন্যু প্যানেল (ডানে প্রসারিত) */}
-                          <div className="invisible group-hover/submenu:visible group-focus-within/submenu:visible opacity-0 group-hover/submenu:opacity-100 group-focus-within/submenu:opacity-100 transition-all duration-150 absolute top-0 left-full pl-1 z-50 w-72 sm:w-80">
-                            <div className="rounded-xl border border-border/80 bg-popover/98 backdrop-blur-md p-2 shadow-2xl text-xs space-y-1">
-                              <div className="px-2 py-1.5 border-b border-border/50 flex items-center justify-between">
-                                <div className="flex items-center gap-1.5 font-bold text-foreground">
-                                  <Flame className="size-3.5 text-amber-500" />
-                                  <span>{lang === "bn" ? "সর্বাধিক পঠিত ১৫টি আর্টিকেল" : "Top 15 Most-Read Articles"}</span>
-                                </div>
-                                <span className="text-[9px] text-muted-foreground font-mono bg-muted px-1.5 py-0.5 rounded">
-                                  {lang === "bn" ? "লাইভ" : "Live"}
+                            <Link
+                              to="/articles/topics"
+                              onClick={closeArticlesMenu}
+                              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
+                                topicSubmenuOpen ? "bg-secondary text-primary" : "text-foreground hover:bg-secondary"
+                              }`}
+                            >
+                              <div className="flex items-center gap-2">
+                                <Layers className="size-3.5 text-primary" />
+                                <span>{lang === "bn" ? "বিষয়ভিত্তিক" : "By Topics"}</span>
+                                <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-primary/15 text-primary font-bold leading-none">
+                                  ৯
                                 </span>
                               </div>
+                              <ChevronRight className="size-3 text-muted-foreground translate-x-0.5" />
+                            </Link>
 
-                              <div className="max-h-[380px] overflow-y-auto pr-1 space-y-0.5">
-                                {featuredArticles.map((art, idx) => {
-                                  const rank = idx + 1;
-                                  return (
+                            {/* বিষয়ভিত্তিক ফ্লাইআউট প্যানেল (ডানে প্রসারিত) */}
+                            {topicSubmenuOpen && (
+                              <div className="absolute top-0 left-full pl-1 z-50 w-72 sm:w-80 animate-in fade-in-50 zoom-in-95 duration-100">
+                                <div className="rounded-xl border border-border/80 bg-popover/98 backdrop-blur-md p-2 shadow-2xl text-xs space-y-1">
+                                  <div className="px-2 py-1.5 border-b border-border/50 flex items-center justify-between">
+                                    <div className="flex items-center gap-1.5 font-bold text-foreground">
+                                      <Layers className="size-3.5 text-primary" />
+                                      <span>{lang === "bn" ? "বিষয়ভিত্তিক গবেষণা" : "Thematic Clusters"}</span>
+                                    </div>
                                     <Link
-                                      key={art.slug}
-                                      to="/articles/$slug"
-                                      params={{ slug: art.slug }}
-                                      className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-secondary transition-colors group/item"
+                                      to="/articles/topics"
+                                      onClick={closeArticlesMenu}
+                                      className="text-[10px] text-primary hover:underline font-semibold"
                                     >
-                                      <span
-                                        className={`size-5 rounded-md flex items-center justify-center text-[10px] font-bold shrink-0 ${
-                                          rank === 1
-                                            ? "bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30"
-                                            : rank === 2
-                                            ? "bg-slate-400/20 text-slate-700 dark:text-slate-300 border border-slate-400/30"
-                                            : rank === 3
-                                            ? "bg-amber-700/20 text-amber-800 dark:text-amber-500 border border-amber-700/30"
-                                            : "bg-muted text-muted-foreground"
-                                        }`}
-                                      >
-                                        {lang === "bn" ? formatNumberBn(rank) : rank}
-                                      </span>
-                                      <span className="font-medium text-[11px] truncate flex-1 text-foreground group-hover/item:text-primary transition-colors">
-                                        {lang === "en" && art.title_en ? art.title_en : art.title_bn}
-                                      </span>
-                                      {art.views > 0 && (
-                                        <span className="text-[9px] text-muted-foreground font-mono shrink-0 flex items-center gap-0.5">
-                                          <Eye className="size-2.5 opacity-70" />
-                                          <span>{lang === "bn" ? formatNumberBn(art.views) : art.views}</span>
-                                        </span>
-                                      )}
+                                      {lang === "bn" ? "সব বিষয় দেখুন →" : "View All →"}
                                     </Link>
-                                  );
-                                })}
-                              </div>
-                            </div>
-                          </div>
-                        </div>
+                                  </div>
 
-                        {menuCategories.length > 0 && (
-                          <>
-                            <div className="my-1 border-t border-border/40" />
-                            <div className="px-2.5 py-1 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
-                              {lang === "bn" ? "ক্যাটাগরি" : "Categories"}
-                            </div>
-                            {menuCategories.map((c: any) => (
-                              <Link
-                                key={c.id || c.slug}
-                                to="/articles"
-                                search={{ category: c.slug }}
-                                rel="nofollow"
-                                className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
-                              >
-                                <span>{lang === "en" && c.name_en ? c.name_en : c.name_bn}</span>
-                              </Link>
-                            ))}
-                          </>
-                        )}
+                                  <div className="max-h-[380px] overflow-y-auto pr-1 space-y-0.5">
+                                    {ARTICLE_TOPICS.map((topic) => {
+                                      const IconComponent = TOPIC_ICONS[topic.iconName] || Layers;
+                                      return (
+                                        <Link
+                                          key={topic.slug}
+                                          to="/articles"
+                                          search={{ topic: topic.slug }}
+                                          onClick={closeArticlesMenu}
+                                          className="flex items-center justify-between p-1.5 rounded-lg hover:bg-secondary transition-colors group/item"
+                                        >
+                                          <div className="flex items-center gap-2 min-w-0">
+                                            <div className={`p-1 rounded-md border ${topic.bgLightClass} shrink-0`}>
+                                              <IconComponent className={`size-3 ${topic.colorClass}`} />
+                                            </div>
+                                            <span className="font-medium text-[11px] truncate text-foreground group-hover/item:text-primary transition-colors">
+                                              {lang === "en" && topic.name_en ? topic.name_en : topic.name_bn}
+                                            </span>
+                                          </div>
+                                          <ChevronRight className="size-3 text-muted-foreground/60 shrink-0 group-hover/item:translate-x-0.5 transition-transform" />
+                                        </Link>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+
+                          {/* ফিচার্ড পোস্ট (সর্বাধিক পঠিত ১৫টি) সাব-মেন্যু ফ্লাইআউট */}
+                          <div 
+                            className="relative"
+                            onMouseEnter={() => {
+                              setFeaturedSubmenuOpen(true);
+                              setTopicSubmenuOpen(false);
+                            }}
+                            onMouseLeave={() => setFeaturedSubmenuOpen(false)}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => setFeaturedSubmenuOpen((prev) => !prev)}
+                              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
+                                featuredSubmenuOpen ? "bg-secondary text-primary" : "text-foreground hover:bg-secondary"
+                              }`}
+                            >
+                              <div className="flex items-center gap-2">
+                                <Flame className="size-3.5 text-amber-500 fill-amber-500/20" />
+                                <span>{lang === "bn" ? "ফিচার্ড পোস্ট" : "Featured Posts"}</span>
+                                <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold leading-none">
+                                  ১৫
+                                </span>
+                              </div>
+                              <ChevronRight className="size-3 text-muted-foreground translate-x-0.5" />
+                            </button>
+
+                            {/* ফ্লাইআউট সাব-মেন্যু প্যানেল (ডানে প্রসারিত) */}
+                            {featuredSubmenuOpen && (
+                              <div className="absolute top-0 left-full pl-1 z-50 w-72 sm:w-80 animate-in fade-in-50 zoom-in-95 duration-100">
+                                <div className="rounded-xl border border-border/80 bg-popover/98 backdrop-blur-md p-2 shadow-2xl text-xs space-y-1">
+                                  <div className="px-2 py-1.5 border-b border-border/50 flex items-center justify-between">
+                                    <div className="flex items-center gap-1.5 font-bold text-foreground">
+                                      <Flame className="size-3.5 text-amber-500" />
+                                      <span>{lang === "bn" ? "সর্বাধিক পঠিত ১৫টি আর্টিকেল" : "Top 15 Most-Read Articles"}</span>
+                                    </div>
+                                    <span className="text-[9px] text-muted-foreground font-mono bg-muted px-1.5 py-0.5 rounded">
+                                      {lang === "bn" ? "লাইভ" : "Live"}
+                                    </span>
+                                  </div>
+
+                                  <div className="max-h-[380px] overflow-y-auto pr-1 space-y-0.5">
+                                    {featuredArticles.map((art, idx) => {
+                                      const rank = idx + 1;
+                                      return (
+                                        <Link
+                                          key={art.slug}
+                                          to="/articles/$slug"
+                                          params={{ slug: art.slug }}
+                                          onClick={closeArticlesMenu}
+                                          className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-secondary transition-colors group/item"
+                                        >
+                                          <span
+                                            className={`size-5 rounded-md flex items-center justify-center text-[10px] font-bold shrink-0 ${
+                                              rank === 1
+                                                ? "bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30"
+                                                : rank === 2
+                                                ? "bg-slate-400/20 text-slate-700 dark:text-slate-300 border border-slate-400/30"
+                                                : rank === 3
+                                                ? "bg-amber-700/20 text-amber-800 dark:text-amber-500 border border-amber-700/30"
+                                                : "bg-muted text-muted-foreground"
+                                            }`}
+                                          >
+                                            {lang === "bn" ? formatNumberBn(rank) : rank}
+                                          </span>
+                                          <span className="font-medium text-[11px] truncate flex-1 text-foreground group-hover/item:text-primary transition-colors">
+                                            {lang === "en" && art.title_en ? art.title_en : art.title_bn}
+                                          </span>
+                                          {art.views > 0 && (
+                                            <span className="text-[9px] text-muted-foreground font-mono shrink-0 flex items-center gap-0.5">
+                                              <Eye className="size-2.5 opacity-70" />
+                                              <span>{lang === "bn" ? formatNumberBn(art.views) : art.views}</span>
+                                            </span>
+                                          )}
+                                        </Link>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+
+                          {menuCategories.length > 0 && (
+                            <>
+                              <div className="my-1 border-t border-border/40" />
+                              <div className="px-2.5 py-1 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+                                {lang === "bn" ? "ক্যাটাগরি" : "Categories"}
+                              </div>
+                              {menuCategories.map((c: any) => (
+                                <Link
+                                  key={c.id || c.slug}
+                                  to="/articles"
+                                  search={{ category: c.slug }}
+                                  rel="nofollow"
+                                  onClick={closeArticlesMenu}
+                                  className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+                                >
+                                  <span>{lang === "en" && c.name_en ? c.name_en : c.name_bn}</span>
+                                </Link>
+                              ))}
+                            </>
+                          )}
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 );
               }
