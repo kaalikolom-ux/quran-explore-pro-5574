@@ -13,6 +13,7 @@ async function main() {
   const corePages = [
     { url: `${BASE_URL}/`, priority: "1.0", changefreq: "daily" },
     { url: `${BASE_URL}/articles`, priority: "0.9", changefreq: "daily" },
+    { url: `${BASE_URL}/articles/topics`, priority: "0.85", changefreq: "weekly" },
     { url: `${BASE_URL}/lexicon`, priority: "0.9", changefreq: "weekly" },
     { url: `${BASE_URL}/download`, priority: "0.8", changefreq: "weekly" },
     { url: `${BASE_URL}/authors`, priority: "0.8", changefreq: "weekly" },

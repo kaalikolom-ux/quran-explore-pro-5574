@@ -23,8 +23,10 @@ import { Route as ReadmeRouteImport } from './routes/readme'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TopicsRouteImport } from './routes/topics'
 import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles.$slug'
+import { Route as ArticlesTopicsRouteImport } from './routes/articles.topics'
 import { Route as AuthorsIndexRouteImport } from './routes/authors.index'
 import { Route as AuthorsIdRouteImport } from './routes/authors.$id'
 import { Route as PSlugRouteImport } from './routes/p.$slug'
@@ -111,6 +113,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TopicsRoute = TopicsRouteImport.update({
+  id: '/topics',
+  path: '/topics',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
   id: '/articles/',
   path: '/articles/',
@@ -119,6 +126,11 @@ const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
 const ArticlesSlugRoute = ArticlesSlugRouteImport.update({
   id: '/articles/$slug',
   path: '/articles/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArticlesTopicsRoute = ArticlesTopicsRouteImport.update({
+  id: '/articles/topics',
+  path: '/articles/topics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthorsIndexRoute = AuthorsIndexRouteImport.update({
@@ -213,7 +225,9 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/topics': typeof TopicsRoute
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/articles/topics': typeof ArticlesTopicsRoute
   '/authors/$id': typeof AuthorsIdRoute
   '/p/$slug': typeof PSlugRoute
   '/surah/$id': typeof SurahIdRoute
@@ -246,7 +260,9 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/topics': typeof TopicsRoute
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/articles/topics': typeof ArticlesTopicsRoute
   '/authors/$id': typeof AuthorsIdRoute
   '/p/$slug': typeof PSlugRoute
   '/surah/$id': typeof SurahIdRoute
@@ -280,7 +296,9 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/topics': typeof TopicsRoute
   '/articles/$slug': typeof ArticlesSlugRoute
+  '/articles/topics': typeof ArticlesTopicsRoute
   '/authors/$id': typeof AuthorsIdRoute
   '/p/$slug': typeof PSlugRoute
   '/surah/$id': typeof SurahIdRoute
@@ -315,7 +333,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/settings'
     | '/sitemap.xml'
+    | '/topics'
     | '/articles/$slug'
+    | '/articles/topics'
     | '/authors/$id'
     | '/p/$slug'
     | '/surah/$id'
@@ -348,7 +368,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/settings'
     | '/sitemap.xml'
+    | '/topics'
     | '/articles/$slug'
+    | '/articles/topics'
     | '/authors/$id'
     | '/p/$slug'
     | '/surah/$id'
@@ -381,7 +403,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/settings'
     | '/sitemap.xml'
+    | '/topics'
     | '/articles/$slug'
+    | '/articles/topics'
     | '/authors/$id'
     | '/p/$slug'
     | '/surah/$id'
@@ -415,7 +439,9 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TopicsRoute: typeof TopicsRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
+  ArticlesTopicsRoute: typeof ArticlesTopicsRoute
   AuthorsIdRoute: typeof AuthorsIdRoute
   PSlugRoute: typeof PSlugRoute
   SurahIdRoute: typeof SurahIdRoute
@@ -534,6 +560,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/topics': {
+      id: '/topics'
+      path: '/topics'
+      fullPath: '/topics'
+      preLoaderRoute: typeof TopicsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/articles/': {
       id: '/articles/'
       path: '/articles'
@@ -546,6 +579,13 @@ declare module '@tanstack/react-router' {
       path: '/articles/$slug'
       fullPath: '/articles/$slug'
       preLoaderRoute: typeof ArticlesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles/topics': {
+      id: '/articles/topics'
+      path: '/articles/topics'
+      fullPath: '/articles/topics'
+      preLoaderRoute: typeof ArticlesTopicsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/authors/': {
@@ -671,7 +711,9 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TopicsRoute: TopicsRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
+  ArticlesTopicsRoute: ArticlesTopicsRoute,
   AuthorsIdRoute: AuthorsIdRoute,
   PSlugRoute: PSlugRoute,
   SurahIdRoute: SurahIdRoute,

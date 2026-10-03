@@ -30,6 +30,7 @@ import { toast } from "sonner";
 import { useCategories, useMenuItems } from "@/lib/menu";
 import { useFeaturedArticles } from "@/lib/featuredArticles";
 import { formatNumberBn } from "@/lib/visitorTracker";
+import { ARTICLE_TOPICS } from "@/lib/articleTopics";
 
 export function SiteBottomBar() {
   const { lang } = usePrefs();
@@ -40,6 +41,7 @@ export function SiteBottomBar() {
   const customMenuItems = headerMenuQuery.data || [];
   const { data: featuredArticles = [] } = useFeaturedArticles();
   const [featuredAccordionOpen, setFeaturedAccordionOpen] = useState(false);
+  const [topicsAccordionOpen, setTopicsAccordionOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [user, setUser] = useState<any>(null);
   const routerState = useRouterState();
@@ -305,6 +307,55 @@ export function SiteBottomBar() {
                     {/* ফিচার্ড পোস্ট (সর্বাধিক পঠিত ১৫টি) ও ক্যাটাগরিসমূহ */}
                     {item.to === "/articles" && (
                       <div className="pl-4 space-y-1.5 my-1.5 border-l-2 border-primary/20 ml-5">
+                        {/* বিষয়ভিত্তিক গবেষণা (৯টি বিষয়) অ্যাকর্ডিয়ন */}
+                        <div className="rounded-xl border border-primary/25 bg-primary/5 p-1">
+                          <button
+                            type="button"
+                            onClick={() => setTopicsAccordionOpen(!topicsAccordionOpen)}
+                            className="w-full flex items-center justify-between px-2 py-1.5 text-xs font-semibold text-foreground hover:text-primary transition-colors cursor-pointer"
+                          >
+                            <div className="flex items-center gap-1.5">
+                              <Layers className="size-3.5 text-primary" />
+                              <span>{lang === "bn" ? "বিষয়ভিত্তিক গবেষণা" : "By Topics"}</span>
+                              <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-primary/20 text-primary font-bold leading-none">
+                                ৯
+                              </span>
+                            </div>
+                            <ChevronDown
+                              className={`size-3.5 text-muted-foreground transition-transform duration-200 ${
+                                topicsAccordionOpen ? "rotate-180" : ""
+                              }`}
+                            />
+                          </button>
+
+                          {topicsAccordionOpen && (
+                            <div className="mt-1 space-y-0.5 max-h-60 overflow-y-auto pr-1 border-t border-primary/15 pt-1">
+                              <Link
+                                to="/articles/topics"
+                                onClick={() => setMobileOpen(false)}
+                                className="flex items-center justify-between p-1.5 rounded-lg bg-primary/10 text-[11px] font-bold text-primary hover:bg-primary/20 transition-colors mb-1"
+                              >
+                                <span>{lang === "bn" ? "সকল বিষয় বিস্তারিত দেখুন →" : "View All Topics →"}</span>
+                                <ChevronRight className="size-3" />
+                              </Link>
+                              {ARTICLE_TOPICS.map((topic) => (
+                                <Link
+                                  key={topic.slug}
+                                  to="/articles"
+                                  search={{ topic: topic.slug }}
+                                  onClick={() => setMobileOpen(false)}
+                                  className="flex items-center justify-between p-1.5 rounded-lg hover:bg-secondary/80 text-[11px] transition-colors"
+                                >
+                                  <span className="truncate flex-1 font-medium text-foreground">
+                                    {lang === "en" && topic.name_en ? topic.name_en : topic.name_bn}
+                                  </span>
+                                  <ChevronRight className="size-3 text-muted-foreground/60 shrink-0" />
+                                </Link>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+
                         {/* ফিচার্ড পোস্ট অ্যাকর্ডিয়ন */}
                         <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-1">
                           <button

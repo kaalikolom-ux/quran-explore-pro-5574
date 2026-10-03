@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useSearch, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, useEffect, useMemo } from "react";
-import { FileText, EyeOff, User, X, Lock, LogIn, Sparkles, Tag as TagIcon } from "lucide-react";
+import { FileText, EyeOff, User, X, Lock, LogIn, Sparkles, Tag as TagIcon, Layers } from "lucide-react";
 import { z } from "zod";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Pagination } from "@/components/ui/pagination";
 import { STATIC_ARTICLES_META, STATIC_CATEGORIES, STATIC_AUTHORS, isArticleInCategory, isArticleInVisibleCategory } from "@/lib/staticArticlesMeta";
 import { isTagMatch, generateTagSlug } from "@/lib/tagHelper";
+import { ARTICLE_TOPICS, isArticleInTopic, getTopicBySlug } from "@/lib/articleTopics";
 import { getCachedDynamicArticles, getSyncCachedArticles, getSyncCachedCategories } from "@/lib/dualSupportSync";
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";
@@ -23,6 +24,7 @@ const searchSchema = z.object({
   author: z.string().optional(),
   q: z.string().optional(),
   tag: z.string().optional(),
+  topic: z.string().optional(),
   page: z.coerce.number().int().min(1).optional().default(1),
 });
 
@@ -80,6 +82,7 @@ function ArticlesIndexPage() {
   const [selectedAuthor, setSelectedAuthor] = useState<string | null>(searchParams.author || null);
   const [searchQuery, setSearchQuery] = useState<string | null>(searchParams.q || null);
   const [selectedTag, setSelectedTag] = useState<string | null>(searchParams.tag || null);
+  const [selectedTopic, setSelectedTopic] = useState<string | null>(searchParams.topic || null);
   const [showDraftsOnly, setShowDraftsOnly] = useState(false);
   const [adminVisitorPreview, setAdminVisitorPreview] = useState(false);
 
@@ -88,7 +91,8 @@ function ArticlesIndexPage() {
     setSelectedCategory(searchParams.category || null);
     setSearchQuery(searchParams.q || null);
     setSelectedTag(searchParams.tag || null);
-  }, [searchParams.author, searchParams.category, searchParams.q, searchParams.tag]);
+    setSelectedTopic(searchParams.topic || null);
+  }, [searchParams.author, searchParams.category, searchParams.q, searchParams.tag, searchParams.topic]);
 
   // সরাসরি ক্যাটাগরি ফেচ করা (ইনিশিয়াল স্ট্যাটিক ডাটা দিয়ে ইনস্ট্যান্ট রেন্ডার এবং লাইভ সিঙ্ক)
   const categoriesQuery = useQuery({
@@ -513,6 +517,14 @@ function ArticlesIndexPage() {
       if (!hasTag) return false;
     }
 
+    // ৫.৫ বিষয়ভিত্তিক (Topic) ফিল্টার (?topic=...)
+    if (selectedTopic) {
+      const topicObj = getTopicBySlug(selectedTopic);
+      if (topicObj && !isArticleInTopic(art, topicObj)) {
+        return false;
+      }
+    }
+
     // ৬. সার্চ কোয়েরি ফিল্টার (?q=...)
     if (searchQuery && searchQuery.trim()) {
       const qLower = decodeURIComponent(searchQuery).trim().toLowerCase();
@@ -562,6 +574,9 @@ function ArticlesIndexPage() {
   };
 
   const activeAuthorObj = authors.find((a) => a.id === selectedAuthor);
+  const activeTopicObj = useMemo(() => {
+    return selectedTopic ? getTopicBySlug(selectedTopic) : null;
+  }, [selectedTopic]);
 
   const activeDisplayTag = useMemo(() => {
     if (!selectedTag) return "";
@@ -595,7 +610,13 @@ function ArticlesIndexPage() {
           </p>
         </div>
 
-        <div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button asChild variant="outline" size="sm" className="text-xs cursor-pointer">
+            <Link to="/articles/topics">
+              <Layers className="size-3.5 mr-1.5 text-primary" />
+              <span>{lang === "bn" ? "বিষয়ভিত্তিক প্রবন্ধ" : "By Topic"}</span>
+            </Link>
+          </Button>
           <Button asChild variant="outline" size="sm" className="text-xs cursor-pointer">
             <Link to="/authors">
               <User className="size-3.5 mr-1.5" />
@@ -643,6 +664,29 @@ function ArticlesIndexPage() {
             className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
           >
             <X className="size-3.5" /> ফিল্টার মুছুন
+          </button>
+        </div>
+      )}
+
+      {/* যদি নির্দিষ্ট বিষয়ভিত্তিক ফিল্টার হয়ে থাকে (?topic=...) */}
+      {selectedTopic && activeTopicObj && (
+        <div className="mb-6 flex items-center justify-between p-3 rounded-xl border border-primary/30 bg-primary/5 text-xs">
+          <div className="flex items-center gap-2">
+            <Layers className="size-4 text-primary" />
+            <span>বিষয় ফিল্টার: <strong className="text-primary font-semibold">{lang === "en" && activeTopicObj.name_en ? activeTopicObj.name_en : activeTopicObj.name_bn}</strong></span>
+            <Link to="/articles/topics" className="ml-2 text-primary hover:underline font-medium">
+              ({lang === "bn" ? "সব বিষয় দেখুন →" : "View All Topics →"})
+            </Link>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedTopic(null);
+              navigate({ to: "/articles", search: (prev) => ({ ...prev, topic: undefined, page: undefined }) });
+            }}
+            className="flex items-center gap-1 text-xs text-muted-foreground hover:text-destructive cursor-pointer transition-colors"
+          >
+            <X className="size-3.5" /> বিষয় ফিল্টার মুছুন
           </button>
         </div>
       )}
@@ -716,6 +760,13 @@ function ArticlesIndexPage() {
                 </button>
               );
             })}
+
+          <Button asChild variant="outline" size="sm" className="rounded-full text-xs h-7 px-3 border-dashed hover:border-primary/80 transition-colors">
+            <Link to="/articles/topics">
+              <Layers className="size-3.5 mr-1.5 text-primary" />
+              <span>{lang === "bn" ? "বিষয়ভিত্তিক সূচী 📂" : "Topics Index 📂"}</span>
+            </Link>
+          </Button>
 
           {isAdmin && (
             <button

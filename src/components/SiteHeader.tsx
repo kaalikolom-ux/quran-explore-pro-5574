@@ -20,7 +20,15 @@ import {
   Download,
   ChevronRight,
   Flame,
-  Eye
+  Eye,
+  Layers,
+  Sparkles,
+  BookOpen,
+  Atom,
+  Users,
+  ShieldCheck,
+  Clock,
+  HelpCircle
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePrefs, type ThemeMode } from "@/lib/prefs";
@@ -32,6 +40,19 @@ import { useCategories, useMenuItems } from "@/lib/menu";
 import { useFeaturedArticles } from "@/lib/featuredArticles";
 import { formatNumberBn } from "@/lib/visitorTracker";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
+import { ARTICLE_TOPICS } from "@/lib/articleTopics";
+
+const TOPIC_ICONS: Record<string, any> = {
+  Sparkles,
+  BookOpen,
+  Atom,
+  Flame,
+  Users,
+  ShieldCheck,
+  Compass,
+  Clock,
+  HelpCircle,
+};
 const GlobalSearchDialog = React.lazy(() =>
   import("@/components/GlobalSearchDialog").then((m) => ({
     default: m.GlobalSearchDialog,
@@ -202,6 +223,65 @@ export function SiteHeader() {
                           <FileText className="size-3.5 text-primary" />
                           <span>{lang === "bn" ? "সকল আর্টিকেল" : "All Articles"}</span>
                         </Link>
+
+                        {/* বিষয়ভিত্তিক (৯টি বিষয়) সাব-মেন্যু ফ্লাইআউট */}
+                        <div className="relative group/topicmenu">
+                          <Link
+                            to="/articles/topics"
+                            className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-medium text-foreground hover:bg-secondary transition-colors cursor-pointer group-hover/topicmenu:bg-secondary group-hover/topicmenu:text-primary"
+                          >
+                            <div className="flex items-center gap-2">
+                              <Layers className="size-3.5 text-primary" />
+                              <span>{lang === "bn" ? "বিষয়ভিত্তিক" : "By Topics"}</span>
+                              <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-primary/15 text-primary font-bold leading-none">
+                                ৯
+                              </span>
+                            </div>
+                            <ChevronRight className="size-3 text-muted-foreground group-hover/topicmenu:translate-x-0.5 transition-transform" />
+                          </Link>
+
+                          {/* বিষয়ভিত্তিক ফ্লাইআউট প্যানেল (ডানে প্রসারিত) */}
+                          <div className="invisible group-hover/topicmenu:visible group-focus-within/topicmenu:visible opacity-0 group-hover/topicmenu:opacity-100 group-focus-within/topicmenu:opacity-100 transition-all duration-150 absolute top-0 left-full pl-1 z-50 w-72 sm:w-80">
+                            <div className="rounded-xl border border-border/80 bg-popover/98 backdrop-blur-md p-2 shadow-2xl text-xs space-y-1">
+                              <div className="px-2 py-1.5 border-b border-border/50 flex items-center justify-between">
+                                <div className="flex items-center gap-1.5 font-bold text-foreground">
+                                  <Layers className="size-3.5 text-primary" />
+                                  <span>{lang === "bn" ? "বিষয়ভিত্তিক গবেষণা" : "Thematic Clusters"}</span>
+                                </div>
+                                <Link
+                                  to="/articles/topics"
+                                  className="text-[10px] text-primary hover:underline font-semibold"
+                                >
+                                  {lang === "bn" ? "সব বিষয় দেখুন →" : "View All →"}
+                                </Link>
+                              </div>
+
+                              <div className="max-h-[380px] overflow-y-auto pr-1 space-y-0.5">
+                                {ARTICLE_TOPICS.map((topic) => {
+                                  const IconComponent = TOPIC_ICONS[topic.iconName] || Layers;
+                                  return (
+                                    <Link
+                                      key={topic.slug}
+                                      to="/articles"
+                                      search={{ topic: topic.slug }}
+                                      className="flex items-center justify-between p-1.5 rounded-lg hover:bg-secondary transition-colors group/item"
+                                    >
+                                      <div className="flex items-center gap-2 min-w-0">
+                                        <div className={`p-1 rounded-md border ${topic.bgLightClass} shrink-0`}>
+                                          <IconComponent className={`size-3 ${topic.colorClass}`} />
+                                        </div>
+                                        <span className="font-medium text-[11px] truncate text-foreground group-hover/item:text-primary transition-colors">
+                                          {lang === "en" && topic.name_en ? topic.name_en : topic.name_bn}
+                                        </span>
+                                      </div>
+                                      <ChevronRight className="size-3 text-muted-foreground/60 shrink-0 group-hover/item:translate-x-0.5 transition-transform" />
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
 
                         {/* ফিচার্ড পোস্ট (সর্বাধিক পঠিত ১৫টি) সাব-মেন্যু ফ্লাইআউট */}
                         <div className="relative group/submenu">

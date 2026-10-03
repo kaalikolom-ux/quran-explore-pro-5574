@@ -13,6 +13,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           `${BASE_URL}/`,
           `${BASE_URL}/about`,
           `${BASE_URL}/articles`,
+          `${BASE_URL}/articles/topics`,
           `${BASE_URL}/lexicon`,
           `${BASE_URL}/download`,
           `${BASE_URL}/authors`,
