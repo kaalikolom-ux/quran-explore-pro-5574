@@ -65,7 +65,6 @@ const ArticleInlineEditorModal = React.lazy(() =>
 );
 import { ArticleVisitorStatsWidget } from "@/components/ArticleVisitorStatsWidget";
 import { ArticleReadingProgressBar } from "@/components/ArticleReadingProgressBar";
-import { ArticleAudioPlayer } from "@/components/ArticleAudioPlayer";
 import { isUuid } from "@/lib/utils";
 import {
   isArticlePermanentlyDeleted,
@@ -1785,14 +1784,6 @@ function SingleArticlePage() {
           </div>
         </div>
       </header>
-
-      {/* AI অডিও রিডার (Listen to Article) */}
-      <ArticleAudioPlayer
-        title={title}
-        excerpt={excerpt}
-        content={cleanContent}
-        lang={lang}
-      />
 
       {/* কভার ছবি */}
       {article.cover_image_url && (
