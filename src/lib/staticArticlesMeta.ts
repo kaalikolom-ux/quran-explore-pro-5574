@@ -208,6 +208,69 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "34e51ae4-7026-41c6-b7a0-2a442878ac3b",
+  "slug": "what-does-a-person-see-at-the-moment-of-death-quranic-perspective",
+  "title_bn": "মৃত্যুর মুহূর্তে মানুষ কী দেখে? কুরআনের বক্তব্য কোথায়",
+  "title_en": "What Does a Person See at the Moment of Death? The Quranic Perspective",
+  "excerpt_bn": "মৃত্যুর মুহূর্তে আলো, অন্ধকার বা অতীতের স্মৃতি—মানুষ কি নির্দিষ্ট কোনো দৃশ্য প্রত্যক্ষ করে? সূরা ক্বাফ, আল-ওয়াকিয়া, আন-নাহল ও আয-যুমারের আলোকে ‘সাকরাতুল মাওত’, ‘কাশফুল গিতা’ (আবরণ অপসারণ), নফসের তাওয়াফ্ফি ও মহাজাগতিক নির্বাহী শক্তিসমূহের কার্যাবলীর নিবিড় ভাষাতাত্ত্বিক ও গবেষণাধর্মী পর্যালোচনা। আলম এম.-এর নিবন্ধ।",
+  "excerpt_en": "What does a human truly see at the moment of death? Tunnel of light, flashes of memory, or a profound shift in consciousness? An exhaustive Quranic, linguistic, and philosophical inquiry into Sakrat al-Mawt, Kashf al-Ghita, and the transition of the nafs by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-03T05:50:00.000Z",
+  "created_at": "2026-10-03T05:50:00.000Z",
+  "updated_at": "2026-10-03T05:50:00.000Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "মৃত্যু",
+    "সাকরাতুল মাওত",
+    "কাশফুল গিতা",
+    "নফস",
+    "মালাইকা",
+    "সূরা ক্বাফ",
+    "সূরা আল-ওয়াকিয়া",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research"
+    }
+  ]
+},
+{
   "id": "c7b39f18-4e20-4a81-9b62-11c5f3e9a740",
   "slug": "who-is-allah-and-what-does-the-quran-mean-by-rabb",
   "title_bn": "আল্লাহ কে, আর ‘রব’ বলতে কুরআন কী বোঝায়?",

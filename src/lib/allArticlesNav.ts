@@ -11,6 +11,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "34e51ae4-7026-41c6-b7a0-2a442878ac3b",
+  "slug": "what-does-a-person-see-at-the-moment-of-death-quranic-perspective",
+  "title_bn": "মৃত্যুর মুহূর্তে মানুষ কী দেখে? কুরআনের বক্তব্য কোথায়",
+  "title_en": "What Does a Person See at the Moment of Death? The Quranic Perspective",
+  "published_at": "2026-10-03T05:50:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "c7b39f18-4e20-4a81-9b62-11c5f3e9a740",
   "slug": "who-is-allah-and-what-does-the-quran-mean-by-rabb",
   "title_bn": "আল্লাহ কে, আর ‘রব’ বলতে কুরআন কী বোঝায়?",

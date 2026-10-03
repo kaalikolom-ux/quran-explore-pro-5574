@@ -3,6 +3,10 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "mrityur-muhurte-manush-ki-dekhe-quraner-boktobyo-kothay": "what-does-a-person-see-at-the-moment-of-death-quranic-perspective",
+  "mrityur-muhurte-manush-ki-dekhe": "what-does-a-person-see-at-the-moment-of-death-quranic-perspective",
+  "what-does-a-person-see-at-death": "what-does-a-person-see-at-the-moment-of-death-quranic-perspective",
+  "death-in-the-quran-sakratul-mawt": "what-does-a-person-see-at-the-moment-of-death-quranic-perspective",
   "allah-ke-ar-rob-bolte-quran-ki-bojhaye": "who-is-allah-and-what-does-the-quran-mean-by-rabb",
   "who-is-allah-quranic-meaning-of-rabb": "who-is-allah-and-what-does-the-quran-mean-by-rabb",
   "allah-and-rabb-in-the-quran": "who-is-allah-and-what-does-the-quran-mean-by-rabb",
