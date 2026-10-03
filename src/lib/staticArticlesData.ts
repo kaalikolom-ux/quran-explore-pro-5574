@@ -131,9 +131,9 @@ export const STATIC_ARTICLES: StaticArticleData[] = [
   "content_en": null,
   "cover_image_url": null,
   "published": true,
-  "published_at": "2026-10-03T07:35:00.000Z",
-  "created_at": "2026-10-03T07:35:00.000Z",
-  "updated_at": "2026-10-03T07:35:00.000Z",
+  "published_at": "2026-10-03T08:20:00.000Z",
+  "created_at": "2026-10-03T08:20:00.000Z",
+  "updated_at": "2026-10-03T08:20:00.000Z",
   "tags": [
     "কুরআনিক",
     "গবেষণা",

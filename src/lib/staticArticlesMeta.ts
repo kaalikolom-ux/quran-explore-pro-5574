@@ -216,9 +216,9 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   "excerpt_en": "A profound Quranic investigation by Alam M. examining why and how Allah seals human hearts: not as a predetermined injustice, but as the consequence of persistent rejection, arrogance, and transgression.",
   "cover_image_url": null,
   "published": true,
-  "published_at": "2026-10-03T07:35:00.000Z",
-  "created_at": "2026-10-03T07:35:00.000Z",
-  "updated_at": "2026-10-03T07:35:00.000Z",
+  "published_at": "2026-10-03T08:20:00.000Z",
+  "created_at": "2026-10-03T08:20:00.000Z",
+  "updated_at": "2026-10-03T08:20:00.000Z",
   "tags": [
     "কুরআনিক",
     "গবেষণা",
