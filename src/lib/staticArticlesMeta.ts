@@ -219,40 +219,30 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
-  "id": "f2b8c9d0-3e4f-5a6b-7c8d-9e0f1a2b3c4d",
-  "slug": "qul-say-part-10-ash-shura-to-an-nas-grand-finale",
-  "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-১০)",
-  "title_en": "Qul (Say) - Part 10: Ash-Shura to An-Nas (Grand Finale)",
-  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ৩০১ থেকে ৩৩২ নম্বর ‘ক্বুল’ বাণী। সূরা আশ-শূরা থেকে সূরা আন-নাস পর্যন্ত ৩২টি চূড়ান্ত ঐশী নির্দেশের মাধ্যমে ৩৩২টি বাণীর ঐতিহাসিক মহা-সংকলনের সমাপ্তি।",
-  "excerpt_en": "Part 10 (Grand Finale) of the 332 'Qul' divine directives: 32 verses (301 to 332) spanning Surah Ash-Shura to Surah An-Nas, concluding the comprehensive ten-part Quranic series.",
+  "id": "a1c3e5f7-4b6d-4a8c-9e2f-3d5b7a9c1e3f",
+  "slug": "qul-say-part-11-al-ahqaf-to-an-nas-grand-finale",
+  "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-১১ — মহাসমাপ্তি)",
+  "title_en": "Qul (Say) - Part 11: Al-Ahqaf to An-Nas (Grand Finale - Verses 301 to 332)",
+  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ৩০১ থেকে ৩৩২ নম্বর ‘ক্বুল’ বাণী। সূরা আল-আহকাফ থেকে চার-কুল (কাফিরুন, ইখলাস, ফালাক, নাস) হয়ে সমাপনী ৩২টি চূড়ান্ত ঐশী নির্দেশের মাধ্যমে ৩৩২টি বাণীর মহা-সংকলনের ঐতিহাসিক সমাপ্তি। আলম এম.-এর বিশেষ ফিচার্ড গবেষণা সংকলন।",
+  "excerpt_en": "Part 11 (Grand Finale) of the 332 'Qul' divine directives: 32 verses (301 to 332) spanning Surah Al-Ahqaf to An-Nas, completing the historic 11-part Quranic series.",
   "cover_image_url": null,
   "published": true,
-  "published_at": "2026-10-04T10:15:00.000Z",
-  "created_at": "2026-10-04T10:15:00.000Z",
-  "updated_at": "2026-10-04T10:15:00.000Z",
+  "published_at": "2026-10-04T10:30:00.000Z",
+  "created_at": "2026-10-04T10:30:00.000Z",
+  "updated_at": "2026-10-04T10:30:00.000Z",
   "tags": [
     "ফিচার্ড",
     "গবেষণা",
     "কুরআনিক",
     "ক্বুল (قُلْ)",
-    "পর্ব-১০",
+    "পর্ব-১১",
     "মহাসমাপ্তি",
-    "সূরা আশ-শূরা",
-    "সূরা আয-যুখরুফ",
-    "সূরা আল-জাথিয়াহ",
-    "সূরা আল-আহকাফ",
-    "সূরা আল-ফাতহ",
-    "সূরা আল-হুজুরাত",
-    "সূরা আত-তূর",
-    "সূরা আল-জুমুআহ",
-    "সূরা আত-তাগাবুন",
     "সূরা আল-মুলক",
     "সূরা আল-জ্বিন",
     "সূরা আল-কাফিরুন",
     "সূরা আল-ইখলাস",
     "সূরা আল-ফালাক",
-    "সূরা আন-নাস",
-    "আলম এম."
+    "সূরা আন-নাস"
   ],
   "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
   "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
@@ -279,15 +269,137 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "sort_order": 0,
     "is_restricted": false,
     "show_in_menu": true
-  }
+  },
+  "categories": [
+    {
+      "id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+      "name_bn": "ফিচার্ড",
+      "name_en": "Featured",
+      "slug": "featured",
+      "description_bn": "কুরআনের ভেতরে সংরক্ষিত রাসূলুল্লাহ (সা.)-এর সরাসরি বাণী ও মৌলিক গবেষণাধর্মী বিশেষ সংকলন।",
+      "description_en": "Featured and foundational Quranic research, reflections, and key compilations.",
+      "sort_order": 0,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
 },
+
+{
+  "id": "f2b8c9d0-3e4f-5a6b-7c8d-9e0f1a2b3c4d",
+  "slug": "qul-say-part-10-sad-az-zumar-to-al-jathiyah",
+  "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-১০)",
+  "title_en": "Qul (Say) - Part 10: Sad, Az-Zumar to Al-Jathiyah (Verses 271 to 300)",
+  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ২৭১ থেকে ৩০০ নম্বর ‘ক্বুল’ বাণী। সূরা সোয়াদ, আয-যুমার, গাফির, ফুসসিলাত, আশ-শূরা, আয-যুখরুফ ও আল-জাথিয়াহর ৩০টি ঐশী অনুশাসন। আলম এম.-এর বিশেষ গবেষণা সংকলন।",
+  "excerpt_en": "Part 10 of the 332 'Qul' divine directives: 30 verses (271 to 300) spanning Surah Sad, Az-Zumar, Ghafir, Fussilat, Ash-Shura, Az-Zukhruf to Al-Jathiyah.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-04T09:00:00.000Z",
+  "created_at": "2026-10-04T09:00:00.000Z",
+  "updated_at": "2026-10-04T09:00:00.000Z",
+  "tags": [
+    "ফিচার্ড",
+    "গবেষণা",
+    "কুরআনিক",
+    "ক্বুল (قُلْ)",
+    "পর্ব-১০",
+    "সূরা সোয়াদ",
+    "সূরা আয-যুমার",
+    "সূরা আশ-শূরা",
+    "সূরা আল-জাথিয়াহ"
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+  "category_ids": [
+    "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+    "name_bn": "ফিচার্ড",
+    "name_en": "Featured",
+    "slug": "featured",
+    "description_bn": "কুরআনের ভেতরে সংরক্ষিত রাসূলুল্লাহ (সা.)-এর সরাসরি বাণী ও মৌলিক গবেষণাধর্মী বিশেষ সংকলন।",
+    "description_en": "Featured and foundational Quranic research, reflections, and key compilations.",
+    "sort_order": 0,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+      "name_bn": "ফিচার্ড",
+      "name_en": "Featured",
+      "slug": "featured",
+      "description_bn": "কুরআনের ভেতরে সংরক্ষিত রাসূলুল্লাহ (সা.)-এর সরাসরি বাণী ও মৌলিক গবেষণাধর্মী বিশেষ সংকলন।",
+      "description_en": "Featured and foundational Quranic research, reflections, and key compilations.",
+      "sort_order": 0,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+
 {
   "id": "e1a7b8c9-2d3e-4f5a-6b7c-8d9e0f1a2b3c",
-  "slug": "qul-say-part-9-al-anbiya-to-fussilat-supplementary",
+  "slug": "qul-say-part-9-al-ankabut-ar-rum-to-as-saffat",
   "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৯)",
-  "title_en": "Qul (Say) - Part 9: Divine Directives from Al-Anbiya to Fussilat",
-  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ২৭১ থেকে ৩০০ নম্বর ‘ক্বুল’ বাণী। সূরা আল-আম্বিয়া, আল-মুমিনূন, আন-নূর, আল-ফুরকান, আশ-শুয়ারা, আল-কাসাস, আল-আনকাবূত, গাফির ও ফুসসিলাতের ৩০টি প্রামাণ্য ঐশী নির্দেশনার রিচ টেক্সট সংকলন।",
-  "excerpt_en": "Part 9 of the Qul compilation: 30 divine directives (271 to 300) from Surah Al-Anbiya, Al-Mu'minun, An-Nur, Al-Furqan, Ash-Shu'ara, Al-Qasas, Al-Ankabut, Ghafir, and Fussilat.",
+  "title_en": "Qul (Say) - Part 9: Al-Ankabut, Ar-Rum to As-Saffat (Verses 241 to 270)",
+  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ২৪১ থেকে ২৭০ নম্বর ‘ক্বুল’ বাণী। সূরা আল-আনকাবূত, আর-রূম, লোকমান, আস-সাজদাহ, আল-আহযাব, সাবা, ফাত্বির, ইয়াসীন ও আস-সাফফাতের ৩০টি ঐশী অনুশাসন। আলম এম.-এর বিশেষ গবেষণা সংকলন।",
+  "excerpt_en": "Part 9 of the 332 'Qul' divine directives: 30 verses (241 to 270) spanning Surah Al-Ankabut, Ar-Rum, Luqman, As-Sajdah, Al-Ahzab, Saba, Fatir, Ya-Sin to As-Saffat.",
   "cover_image_url": null,
   "published": true,
   "published_at": "2026-10-04T08:00:00.000Z",
@@ -299,16 +411,10 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "কুরআনিক",
     "ক্বুল (قُلْ)",
     "পর্ব-৯",
-    "সূরা আল-আম্বিয়া",
-    "সূরা আল-মুমিনূন",
-    "সূরা আন-নূর",
-    "সূরা আল-ফুরকান",
-    "সূরা আশ-শুয়ারা",
-    "সূরা আল-কাসাস",
-    "সূরা আল-আনকাবূত",
-    "সূরা গাফির",
-    "সূরা ফুসসিলাত",
-    "আলম এম."
+    "সূরা আর-রূম",
+    "সূরা সাবা",
+    "সূরা ফাত্বির",
+    "সূরা ইয়াসীন"
   ],
   "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
   "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
@@ -335,15 +441,51 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "sort_order": 0,
     "is_restricted": false,
     "show_in_menu": true
-  }
+  },
+  "categories": [
+    {
+      "id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+      "name_bn": "ফিচার্ড",
+      "name_en": "Featured",
+      "slug": "featured",
+      "description_bn": "কুরআনের ভেতরে সংরক্ষিত রাসূলুল্লাহ (সা.)-এর সরাসরি বাণী ও মৌলিক গবেষণাধর্মী বিশেষ সংকলন।",
+      "description_en": "Featured and foundational Quranic research, reflections, and key compilations.",
+      "sort_order": 0,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
 },
+
 {
   "id": "d9a3f24b-5c1e-4f7a-8b9e-1e2d3c4b5a6f",
-  "slug": "qul-say-part-8-al-munafiqun-al-mulk-al-jinn-to-surah-taha",
+  "slug": "qul-say-part-8-al-muminun-an-nur-to-al-ankabut",
   "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৮)",
-  "title_en": "Qul (Say) - Part 8: Divine Directives from Al-Mulk, Al-Jinn to the Four Quls & Supplementary Verses",
-  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ২৪১ থেকে ২৭০ নম্বর ‘ক্বুল’ বাণী। সূরা আল-মুলক, আল-জ্বিন, আল-কাফিরুন, আল-ইখলাস, আল-ফালাক, আন-নাস (চার কুল) এবং কোরআনের বিশেষ সম্পূরক নির্দেশনাসমূহের প্রামাণ্য রিচ টেক্সট সংকলন।",
-  "excerpt_en": "Part 8 of the Qul compilation: 30 divine directives (241 to 270) from Surah Al-Mulk, Al-Jinn, Al-Kafirun, Al-Ikhlas, Al-Falaq, An-Nas, and foundational supplementary Quranic directives.",
+  "title_en": "Qul (Say) - Part 8: Al-Mu'minun, An-Nur to Al-Ankabut (Verses 211 to 240)",
+  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ২১১ থেকে ২৪০ নম্বর ‘ক্বুল’ বাণী। সূরা আল-মুমিনূন, আন-নূর, আল-ফুরকান, আশ-শুয়ারা, আন-নামল, আল-কাসাস থেকে আল-আনকাবূত পর্যন্ত ৩০টি ঐশী অনুশাসন। আলম এম.-এর বিশেষ গবেষণা সংকলন।",
+  "excerpt_en": "Part 8 of the 332 'Qul' divine directives: 30 verses (211 to 240) spanning Surah Al-Mu'minun, An-Nur, Al-Furqan, Ash-Shu'ara, An-Naml, Al-Qasas to Al-Ankabut.",
   "cover_image_url": null,
   "published": true,
   "published_at": "2026-10-04T07:45:00.000Z",
@@ -355,15 +497,10 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "কুরআনিক",
     "ক্বুল (قُلْ)",
     "পর্ব-৮",
-    "সূরা আল-মুলক",
-    "সূরা আল-জ্বিন",
-    "সূরা আল-কাফিরুন",
-    "সূরা আল-ইখলাস",
-    "সূরা আল-ফালাক",
-    "সূরা আন-নাস",
-    "চার কুল",
-    "সূরা ত্বোয়া-হা",
-    "আলম এম."
+    "সূরা আল-মুমিনূন",
+    "সূরা আন-নূর",
+    "সূরা আল-ফুরকান",
+    "সূরা আন-নামল"
   ],
   "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
   "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
@@ -390,15 +527,51 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "sort_order": 0,
     "is_restricted": false,
     "show_in_menu": true
-  }
+  },
+  "categories": [
+    {
+      "id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+      "name_bn": "ফিচার্ড",
+      "name_en": "Featured",
+      "slug": "featured",
+      "description_bn": "কুরআনের ভেতরে সংরক্ষিত রাসূলুল্লাহ (সা.)-এর সরাসরি বাণী ও মৌলিক গবেষণাধর্মী বিশেষ সংকলন।",
+      "description_en": "Featured and foundational Quranic research, reflections, and key compilations.",
+      "sort_order": 0,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
 },
+
 {
   "id": "c7b5e31a-9f8d-4e12-b65a-0d9e8f7a6b5c",
-  "slug": "qul-say-part-7-az-zumar-al-ahqaf-to-al-jumuah",
+  "slug": "qul-say-part-7-al-isra-al-kahf-to-al-muminun",
   "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৭)",
-  "title_en": "Qul (Say) - Part 7: Divine Directives from Az-Zumar to Al-Jumu'ah",
-  "excerpt_bn": "পবিত্র কুরআনে সরাসরি আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ২১১ থেকে ২৪০ নম্বর ‘ক্বুল’ বাণী। সূরা আয-যুমার, ফুসসিলাত, আশ-শূরা, আয-যুখরুফ, আল-জাথিয়াহ, আল-আহকাফ, আল-ফাতহ, আল-হুজুরাত, আত-তূর ও আল-জুমুআহর ৩০টি ঐশী নির্দেশনার প্রামাণ্য রিচ টেক্সট সংকলন।",
-  "excerpt_en": "Part 7 of the Qul compilation: 30 divine directives (211 to 240) from Surah Az-Zumar, Fussilat, Ash-Shura, Az-Zukhruf, Al-Jathiyah, Al-Ahqaf, Al-Fat-h, Al-Hujurat, At-Tur, and Al-Jumu'ah.",
+  "title_en": "Qul (Say) - Part 7: Al-Isra, Al-Kahf to Al-Mu'minun (Verses 181 to 210)",
+  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ১৮১ থেকে ২১০ নম্বর ‘ক্বুল’ বাণী। সূরা বনী ইসরাঈল, আল-কাহফ, মারয়াম, ত্বাহা, আল-আম্বিয়া, আল-হজ থেকে আল-মুমিনূন পর্যন্ত ৩০টি ঐশী অনুশাসন। আলম এম.-এর বিশেষ গবেষণা সংকলন।",
+  "excerpt_en": "Part 7 of the 332 'Qul' divine directives: 30 verses (181 to 210) spanning Surah Al-Isra, Al-Kahf, Maryam, Ta-Ha, Al-Anbiya, Al-Hajj to Al-Mu'minun.",
   "cover_image_url": null,
   "published": true,
   "published_at": "2026-10-04T07:30:00.000Z",
@@ -410,17 +583,10 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "কুরআনিক",
     "ক্বুল (قُلْ)",
     "পর্ব-৭",
-    "সূরা আয-যুমার",
-    "সূরা ফুসসিলাত",
-    "সূরা আশ-শূরা",
-    "সূরা আয-যুখরুফ",
-    "সূরা আল-জাথিয়াহ",
-    "সূরা আল-আহকাফ",
-    "সূরা আল-ফাতহ",
-    "সূরা আল-হুজুরাত",
-    "সূরা আত-তূর",
-    "সূরা আল-জুমুআহ",
-    "আলম এম."
+    "সূরা বনী ইসরাঈল",
+    "সূরা আল-কাহফ",
+    "সূরা ত্বাহা",
+    "সূরা আল-আম্বিয়া"
   ],
   "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
   "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
@@ -447,15 +613,51 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "sort_order": 0,
     "is_restricted": false,
     "show_in_menu": true
-  }
+  },
+  "categories": [
+    {
+      "id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+      "name_bn": "ফিচার্ড",
+      "name_en": "Featured",
+      "slug": "featured",
+      "description_bn": "কুরআনের ভেতরে সংরক্ষিত রাসূলুল্লাহ (সা.)-এর সরাসরি বাণী ও মৌলিক গবেষণাধর্মী বিশেষ সংকলন।",
+      "description_en": "Featured and foundational Quranic research, reflections, and key compilations.",
+      "sort_order": 0,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
 },
+
 {
   "id": "b8f4a19c-3e2d-4b8a-9f5e-7a1c6e8d2b40",
-  "slug": "qul-say-part-6-ar-rum-al-ahzab-saba-to-az-zumar",
+  "slug": "qul-say-part-6-hud-yusuf-ar-rad-to-al-isra",
   "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৬)",
-  "title_en": "Qul (Say) - Part 6: Divine Directives from Ar-Rum to Az-Zumar",
-  "excerpt_bn": "পবিত্র কুরআনে সরাসরি আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ১৮১ থেকে ২১০ নম্বর ‘ক্বুল’ বাণী। সূরা আর-রূম, আস-সাজদাহ, আল-আহযাব, সাবা (বিশেষ গুচ্ছ), ফাত্বির, ইয়াছিন, আস-সাফফাত, সোয়াদ ও আয-যুমারের ৩০টি ঐশী নির্দেশনার প্রামাণ্য রিচ টেক্সট সংকলন।",
-  "excerpt_en": "Part 6 of the Qul compilation: 30 divine directives (181 to 210) from Surah Ar-Rum, As-Sajdah, Al-Ahzab, Saba, Fatir, Ya-Sin, As-Saffat, Sad, and Az-Zumar.",
+  "title_en": "Qul (Say) - Part 6: Hud, Yusuf, Ar-Ra'd to Al-Isra (Verses 151 to 180)",
+  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ১৫১ থেকে ১৮০ নম্বর ‘ক্বুল’ বাণী। সূরা হূদ, ইউসুফ, আর-রাদ, ইবরাহিম, আল-হিজর, আন-নাহল থেকে বনী ইসরাঈল পর্যন্ত ৩০টি ঐশী অনুশাসন। আলম এম.-এর বিশেষ গবেষণা সংকলন।",
+  "excerpt_en": "Part 6 of the 332 'Qul' divine directives: 30 verses (151 to 180) spanning Surah Hud, Yusuf, Ar-Ra'd, Ibrahim, Al-Hijr, An-Nahl to Al-Isra.",
   "cover_image_url": null,
   "published": true,
   "published_at": "2026-10-04T07:15:00.000Z",
@@ -467,15 +669,10 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "কুরআনিক",
     "ক্বুল (قُلْ)",
     "পর্ব-৬",
-    "সূরা আর-রূম",
-    "সূরা আস-সাজদাহ",
-    "সূরা আল-আহযাব",
-    "সূরা সাবা",
-    "সূরা ফাত্বির",
-    "সূরা ইয়াছিন",
-    "সূরা সোয়াদ",
-    "সূরা আয-যুমার",
-    "আলম এম."
+    "সূরা হূদ",
+    "সূরা ইউসুফ",
+    "সূরা আর-রাদ",
+    "সূরা বনী ইসরাঈল"
   ],
   "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
   "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
@@ -542,11 +739,11 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 
 {
   "id": "e2b8f9a1-5d3c-4a7b-8c1e-9f4d2a6b8c0e",
-  "slug": "qul-say-part-5-al-kahf-maryam-taha-al-anbiya-to-al-ankabut",
+  "slug": "qul-say-part-5-at-tawbah-yunus-and-hud",
   "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৫)",
-  "title_en": "Qul (Say) - Part 5: Divine Directives from Al-Kahf to Al-Ankabut",
-  "excerpt_bn": "পবিত্র কুরআনে সরাসরি আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ১৫১ থেকে ১৮০ নম্বর ‘ক্বুল’ বাণী। সূরা আল-কাহফ, মারয়াম, ত্বোয়া-হা, আল-আম্বিয়া, আল-হাজ্জ, আল-মুমিনূন, আন-নূর, আল-ফুরকান, আন-নামল, আল-কাসাস ও আল-আনকাবূতের ৩০টি ঐশী নির্দেশনার প্রামাণ্য রিচ টেক্সট সংকলন।",
-  "excerpt_en": "Part 5 of the Qul compilation: 30 divine directives (151 to 180) from Surah Al-Kahf, Maryam, Ta-Ha, Al-Anbiya, Al-Hajj, Al-Mu'minun, An-Nur, Al-Furqan, An-Naml, Al-Qasas, and Al-Ankabut.",
+  "title_en": "Qul (Say) - Part 5: At-Tawbah, Yunus and Hud (Verses 121 to 150)",
+  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ১২১ থেকে ১৫০ নম্বর ‘ক্বুল’ বাণী। সূরা আত-তাওবাহ, ইউনুস ও হূদের ৩০টি ঐশী অনুশাসন। আলম এম.-এর বিশেষ গবেষণা সংকলন।",
+  "excerpt_en": "Part 5 of the 332 'Qul' divine directives: 30 verses (121 to 150) spanning Surah At-Tawbah, Yunus and Hud.",
   "cover_image_url": null,
   "published": true,
   "published_at": "2026-10-04T06:30:00.000Z",
@@ -558,17 +755,9 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "কুরআনিক",
     "ক্বুল (قُلْ)",
     "পর্ব-৫",
-    "সূরা আল-কাহফ",
-    "সূরা মারয়াম",
-    "সূরা ত্বোয়া-হা",
-    "সূরা আল-আম্বিয়া",
-    "সূরা আল-মুমিনূন",
-    "সূরা আন-নূর",
-    "সূরা আল-ফুরকান",
-    "সূরা আন-নামল",
-    "সূরা আল-কাসাস",
-    "সূরা আল-আনকাবূত",
-    "আলম এম."
+    "সূরা আত-তাওবাহ",
+    "সূরা ইউনুস",
+    "সূরা হূদ"
   ],
   "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
   "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
@@ -635,11 +824,11 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 
 {
   "id": "c7a4d521-4a2e-4b67-9640-1a73c1d9b3e8",
-  "slug": "qul-say-part-4-ar-rad-ibrahim-al-isra-and-al-kahf",
+  "slug": "qul-say-part-4-al-anam-al-araf-al-anfal-and-at-tawbah",
   "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৪)",
-  "title_en": "Qul (Say) - Part 4: 30 Divine Directives from Ar-Ra'd, Ibrahim, Al-Isra and Al-Kahf",
-  "excerpt_bn": "কুরআনে সরাসরি আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ১২১ থেকে ১৫০ নম্বর বাণী। সূরা আর-রাদ (একই আয়াতে ৫টি ক্বুল), সূরা ইব্রাহীম, সূরা আল-ইসরা ও সূরা আল-কাহফের ৩০টি ‘ক্বুল’ নির্ঘণ্টের প্রামাণ্য রিচ টেক্সট সংকলন।",
-  "excerpt_en": "Part 4 of the Qul research series: Verses 121 to 150 from Surah Ar-Ra'd, Ibrahim, Al-Isra, and Al-Kahf. Exploring 5 consecutive Quls in 13:16, the nature of the Ruh (17:85), truth over falsehood (17:81), and the greatest losers in deeds (18:103) by Alam M.",
+  "title_en": "Qul (Say) - Part 4: Al-An'am, Al-A'raf, Al-Anfal and At-Tawbah (Verses 91 to 120)",
+  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ৯১ থেকে ১২০ নম্বর ‘ক্বুল’ বাণী। সূরা আল-আনআম, আল-আরাফ, আল-আনফাল ও আত-তাওবাহর ৩০টি তেজোদৃপ্ত ঐশী অনুশাসন। আলম এম.-এর বিশেষ গবেষণা সংকলন।",
+  "excerpt_en": "Part 4 of the 332 'Qul' divine directives: 30 verses (91 to 120) spanning Surah Al-An'am, Al-A'raf, Al-Anfal and At-Tawbah.",
   "cover_image_url": null,
   "published": true,
   "published_at": "2026-10-04T05:30:00.000Z",
@@ -651,13 +840,10 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "কুরআনিক",
     "ক্বুল (قُلْ)",
     "পর্ব-৪",
-    "সূরা আর-রাদ",
-    "সূরা ইব্রাহীম",
-    "সূরা আল-ইসরা",
-    "সূরা আল-কাহফ",
-    "রূহ",
-    "সত্য ও মিথ্যা",
-    "আলম এম."
+    "সূরা আল-আনআম",
+    "সূরা আল-আরাফ",
+    "সূরা আল-আনফাল",
+    "সূরা আত-তাওবাহ"
   ],
   "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
   "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
@@ -724,11 +910,11 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 
 {
   "id": "af5ef8dd-23b2-4e0b-a8a8-0025146e2960",
-  "slug": "qul-say-part-3-al-anam-al-araf-and-al-anfal",
+  "slug": "qul-say-part-3-al-anam-comprehensive",
   "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৩)",
-  "title_en": "Qul (Say) - Part 3: 30 Divine Directives from Al-An'am, Al-A'raf and Al-Anfal",
-  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ৬১ থেকে ৯০ নম্বর ‘ক্বুল’ বাণী। সূরা আল-আনআম, আল-আরাফ ও আল-আনফালের ৩০টি ঐশী নির্দেশনার প্রামাণ্য রিচ টেক্সট সংকলন।",
-  "excerpt_en": "Part 3 of the Qul research series: Verses 61 to 90 from Surah Al-An'am, Al-A'raf, and Al-Anfal. Featuring divine arguments against superstition, the ultimate dedication of life and death (6:162), and judgment day knowledge by Alam M.",
+  "title_en": "Qul (Say) - Part 3: Surah Al-An'am (Verses 61 to 90)",
+  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ৬১ থেকে ৯০ নম্বর ‘ক্বুল’ বাণী। সূরা আল-আনআমের ৬:১৫ থেকে ৬:১৪৫ পর্যন্ত ৩০টি তাৎপর্যপূর্ণ তাওহীদি অনুশাসন। আলম এম.-এর বিশেষ গবেষণা সংকলন।",
+  "excerpt_en": "Part 3 of the 332 'Qul' divine directives: 30 verses (61 to 90) comprehensively covering Surah Al-An'am (6:15 to 6:145).",
   "cover_image_url": null,
   "published": true,
   "published_at": "2026-10-04T04:35:00.000Z",
@@ -740,11 +926,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "কুরআনিক",
     "ক্বুল (قُلْ)",
     "পর্ব-৩",
-    "সূরা আল-আন‘আম",
-    "সূরা আল-আ‘রাফ",
-    "সূরা আল-আনফাল",
-    "রাসূলের বাণী",
-    "আলম এম."
+    "সূরা আল-আনআম"
   ],
   "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
   "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
@@ -813,9 +995,9 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   "id": "de0042d5-e121-4d97-b9ad-06c20b1cbc40",
   "slug": "qul-say-part-2-ali-imran-an-nisa-al-maidah-and-al-anam",
   "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-২)",
-  "title_en": "Qul (Say) - Part 2: 30 Divine Directives from Ali 'Imran, An-Nisa, Al-Ma'idah and Al-An'am",
-  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ৩১ থেকে ৬০ নম্বর ‘ক্বুল’ বাণী। সূরা আলে ইমরান, আন-নিসা, আল-মায়েদাহ ও আল-আনআমের ৩০টি ঐশী নির্দেশনার প্রামাণ্য রিচ টেক্সট সংকলন।",
-  "excerpt_en": "Part 2 of the Qul research series: Verses 31 to 60 from Surah Ali 'Imran, An-Nisa, Al-Ma'idah, and Al-An'am. Featuring the four-fold Qul matrix of 6:19, legal decrees, and revolutionary theological declarations by Alam M.",
+  "title_en": "Qul (Say) - Part 2: Ali 'Imran, An-Nisa, Al-Ma'idah and Al-An'am (Verses 31 to 60)",
+  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ৩১ থেকে ৬০ নম্বর ‘ক্বুল’ বাণী। সূরা আলে ইমরান, আন-নিসা, আল-মায়িদাহ ও আল-আনআমের ৩০টি ঐশী অনুশাসন। আলম এম.-এর বিশেষ গবেষণা সংকলন।",
+  "excerpt_en": "Part 2 of the 332 'Qul' divine directives: 30 verses (31 to 60) spanning Ali 'Imran, An-Nisa, Al-Ma'idah and Al-An'am.",
   "cover_image_url": null,
   "published": true,
   "published_at": "2026-10-04T04:15:00.000Z",
@@ -829,10 +1011,8 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "পর্ব-২",
     "সূরা আলে ইমরান",
     "সূরা আন-নিসা",
-    "সূরা আল-মায়েদাহ",
-    "সূরা আল-আন‘আম",
-    "রাসূলের বাণী",
-    "আলম এম."
+    "সূরা আল-মায়িদাহ",
+    "সূরা আল-আনআম"
   ],
   "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
   "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
@@ -901,9 +1081,9 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   "id": "35b70bdb-d9a9-4969-b0d5-78910b8c5bde",
   "slug": "qul-say-part-1-al-baqarah-and-ali-imran",
   "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-১)",
-  "title_en": "Qul (Say) - Part 1: 30 Divine Directives from Surah Al-Baqarah and Ali 'Imran",
-  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ১ থেকে ৩০ নম্বর ‘ক্বুল’ বাণী। সূরা আল-বাকারাহ ও সূরা আলে ইমরানের ৩০টি ঐশী নির্দেশনার প্রামাণ্য রিচ টেক্সট সংকলন।",
-  "excerpt_en": "Part 1 of the Qul research series: 30 divine directives spoken by Prophet Muhammad under direct command of Allah in Surah Al-Baqarah and Ali 'Imran, including Arabic text, translations, thematic matrices, and deep Tadabbur by Alam M.",
+  "title_en": "Qul (Say) - Part 1: Al-Baqarah and Ali 'Imran (Verses 1 to 30)",
+  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ১ থেকে ৩০ নম্বর ‘ক্বুল’ বাণী। সূরা আল-বাকারা ও আলে ইমরানের ৩০টি ঐশী অনুশাসন। আলম এম.-এর বিশেষ গবেষণা সংকলন।",
+  "excerpt_en": "Part 1 of the 332 'Qul' divine directives: 30 verses (1 to 30) spanning Surah Al-Baqarah and Ali 'Imran.",
   "cover_image_url": null,
   "published": true,
   "published_at": "2026-10-04T04:05:00.000Z",
@@ -916,9 +1096,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
     "ক্বুল (قُلْ)",
     "পর্ব-১",
     "সূরা আল-বাকারা",
-    "সূরা আলে ইমরান",
-    "রাসূলের বাণী",
-    "আলম এম."
+    "সূরা আলে ইমরান"
   ],
   "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
   "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",

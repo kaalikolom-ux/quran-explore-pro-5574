@@ -3,6 +3,14 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "qul-say-part-10-ash-shura-to-an-nas-grand-finale": "qul-say-part-11-al-ahqaf-to-an-nas-grand-finale",
+  "qul-say-part-9-al-anbiya-to-fussilat-supplementary": "qul-say-part-9-al-ankabut-ar-rum-to-as-saffat",
+  "qul-say-part-8-al-munafiqun-al-mulk-al-jinn-to-surah-taha": "qul-say-part-8-al-muminun-an-nur-to-al-ankabut",
+  "qul-say-part-7-az-zumar-al-ahqaf-to-al-jumuah": "qul-say-part-7-al-isra-al-kahf-to-al-muminun",
+  "qul-say-part-6-ar-rum-al-ahzab-saba-to-az-zumar": "qul-say-part-6-hud-yusuf-ar-rad-to-al-isra",
+  "qul-say-part-5-al-kahf-maryam-taha-al-anbiya-to-al-ankabut": "qul-say-part-5-at-tawbah-yunus-and-hud",
+  "qul-say-part-4-ar-rad-ibrahim-al-isra-and-al-kahf": "qul-say-part-4-al-anam-al-araf-al-anfal-and-at-tawbah",
+  "qul-say-part-3-al-anam-al-araf-and-al-anfal": "qul-say-part-3-al-anam-comprehensive",
   "mrityur-muhurte-manush-ki-dekhe-quraner-boktobyo-kothay": "what-does-a-person-see-at-the-moment-of-death-quranic-perspective",
   "mrityur-muhurte-manush-ki-dekhe": "what-does-a-person-see-at-the-moment-of-death-quranic-perspective",
   "what-does-a-person-see-at-death": "what-does-a-person-see-at-the-moment-of-death-quranic-perspective",

@@ -13,85 +13,93 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
-    "id": "f2b8c9d0-3e4f-5a6b-7c8d-9e0f1a2b3c4d",
-    "slug": "qul-say-part-10-ash-shura-to-an-nas-grand-finale",
-    "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-১০)",
-    "title_en": "Qul (Say) - Part 10: Ash-Shura to An-Nas (Grand Finale)",
-    "published_at": "2026-10-04T10:15:00.000Z",
+    "id": "a1c3e5f7-4b6d-4a8c-9e2f-3d5b7a9c1e3f",
+    "slug": "qul-say-part-11-al-ahqaf-to-an-nas-grand-finale",
+    "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-১১ — মহাসমাপ্তি)",
+    "title_en": "Qul (Say) - Part 11: Al-Ahqaf to An-Nas (Grand Finale - Verses 301 to 332)",
+    "published_at": "2026-10-04T10:30:00.000Z",
     "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7"
-  },
-  {
+},
+{
+    "id": "f2b8c9d0-3e4f-5a6b-7c8d-9e0f1a2b3c4d",
+    "slug": "qul-say-part-10-sad-az-zumar-to-al-jathiyah",
+    "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-১০)",
+    "title_en": "Qul (Say) - Part 10: Sad, Az-Zumar to Al-Jathiyah (Verses 271 to 300)",
+    "published_at": "2026-10-04T09:00:00.000Z",
+    "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7"
+},
+{
     "id": "e1a7b8c9-2d3e-4f5a-6b7c-8d9e0f1a2b3c",
-    "slug": "qul-say-part-9-al-anbiya-to-fussilat-supplementary",
+    "slug": "qul-say-part-9-al-ankabut-ar-rum-to-as-saffat",
     "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৯)",
-    "title_en": "Qul (Say) - Part 9: Divine Directives from Al-Anbiya to Fussilat",
+    "title_en": "Qul (Say) - Part 9: Al-Ankabut, Ar-Rum to As-Saffat (Verses 241 to 270)",
     "published_at": "2026-10-04T08:00:00.000Z",
     "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7"
-  },
-  {
+},
+{
     "id": "d9a3f24b-5c1e-4f7a-8b9e-1e2d3c4b5a6f",
-    "slug": "qul-say-part-8-al-munafiqun-al-mulk-al-jinn-to-surah-taha",
+    "slug": "qul-say-part-8-al-muminun-an-nur-to-al-ankabut",
     "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৮)",
-    "title_en": "Qul (Say) - Part 8: Divine Directives from Al-Mulk, Al-Jinn to the Four Quls & Supplementary Verses",
+    "title_en": "Qul (Say) - Part 8: Al-Mu'minun, An-Nur to Al-Ankabut (Verses 211 to 240)",
     "published_at": "2026-10-04T07:45:00.000Z",
     "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7"
-  },
-  {
+},
+{
     "id": "c7b5e31a-9f8d-4e12-b65a-0d9e8f7a6b5c",
-    "slug": "qul-say-part-7-az-zumar-al-ahqaf-to-al-jumuah",
+    "slug": "qul-say-part-7-al-isra-al-kahf-to-al-muminun",
     "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৭)",
-    "title_en": "Qul (Say) - Part 7: Divine Directives from Az-Zumar to Al-Jumu'ah",
+    "title_en": "Qul (Say) - Part 7: Al-Isra, Al-Kahf to Al-Mu'minun (Verses 181 to 210)",
     "published_at": "2026-10-04T07:30:00.000Z",
     "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7"
-  },
-  {
+},
+{
     "id": "b8f4a19c-3e2d-4b8a-9f5e-7a1c6e8d2b40",
-    "slug": "qul-say-part-6-ar-rum-al-ahzab-saba-to-az-zumar",
+    "slug": "qul-say-part-6-hud-yusuf-ar-rad-to-al-isra",
     "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৬)",
-    "title_en": "Qul (Say) - Part 6: Divine Directives from Ar-Rum to Az-Zumar",
+    "title_en": "Qul (Say) - Part 6: Hud, Yusuf, Ar-Ra'd to Al-Isra (Verses 151 to 180)",
     "published_at": "2026-10-04T07:15:00.000Z",
     "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7"
-  },
-  {
+},
+{
     "id": "e2b8f9a1-5d3c-4a7b-8c1e-9f4d2a6b8c0e",
-    "slug": "qul-say-part-5-al-kahf-maryam-taha-al-anbiya-to-al-ankabut",
+    "slug": "qul-say-part-5-at-tawbah-yunus-and-hud",
     "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৫)",
-    "title_en": "Qul (Say) - Part 5: Divine Directives from Al-Kahf to Al-Ankabut",
+    "title_en": "Qul (Say) - Part 5: At-Tawbah, Yunus and Hud (Verses 121 to 150)",
     "published_at": "2026-10-04T06:30:00.000Z",
     "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7"
-  },
-  {
+},
+{
     "id": "c7a4d521-4a2e-4b67-9640-1a73c1d9b3e8",
-    "slug": "qul-say-part-4-ar-rad-ibrahim-al-isra-and-al-kahf",
+    "slug": "qul-say-part-4-al-anam-al-araf-al-anfal-and-at-tawbah",
     "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৪)",
-    "title_en": "Qul (Say) - Part 4: 30 Divine Directives from Ar-Ra'd, Ibrahim, Al-Isra and Al-Kahf",
+    "title_en": "Qul (Say) - Part 4: Al-An'am, Al-A'raf, Al-Anfal and At-Tawbah (Verses 91 to 120)",
     "published_at": "2026-10-04T05:30:00.000Z",
     "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7"
-  },
-  {
+},
+{
     "id": "af5ef8dd-23b2-4e0b-a8a8-0025146e2960",
-    "slug": "qul-say-part-3-al-anam-al-araf-and-al-anfal",
+    "slug": "qul-say-part-3-al-anam-comprehensive",
     "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৩)",
-    "title_en": "Qul (Say) - Part 3: 30 Divine Directives from Al-An'am, Al-A'raf and Al-Anfal",
+    "title_en": "Qul (Say) - Part 3: Surah Al-An'am (Verses 61 to 90)",
     "published_at": "2026-10-04T04:35:00.000Z",
     "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7"
-  },
-  {
+},
+{
     "id": "de0042d5-e121-4d97-b9ad-06c20b1cbc40",
     "slug": "qul-say-part-2-ali-imran-an-nisa-al-maidah-and-al-anam",
     "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-২)",
-    "title_en": "Qul (Say) - Part 2: 30 Divine Directives from Ali 'Imran, An-Nisa, Al-Ma'idah and Al-An'am",
+    "title_en": "Qul (Say) - Part 2: Ali 'Imran, An-Nisa, Al-Ma'idah and Al-An'am (Verses 31 to 60)",
     "published_at": "2026-10-04T04:15:00.000Z",
     "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7"
-  },
-  {
+},
+{
     "id": "35b70bdb-d9a9-4969-b0d5-78910b8c5bde",
     "slug": "qul-say-part-1-al-baqarah-and-ali-imran",
     "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-১)",
-    "title_en": "Qul (Say) - Part 1: 30 Divine Directives from Surah Al-Baqarah and Ali 'Imran",
+    "title_en": "Qul (Say) - Part 1: Al-Baqarah and Ali 'Imran (Verses 1 to 30)",
     "published_at": "2026-10-04T04:05:00.000Z",
     "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7"
-  },
+},
   {
     "id": "5986695a-93bd-4b5d-9170-19ff3f11e449",
     "slug": "qul-say-sayings-of-prophet-muhammad-preserved-in-the-quran",
