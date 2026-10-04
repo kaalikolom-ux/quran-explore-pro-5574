@@ -3,6 +3,9 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "ohir-olongghoniyota-o-surah-yunus-94": "inviolability-of-revelation-surah-yunus-10-94-rhetorical-analysis",
+  "surah-yunus-ayat-94": "inviolability-of-revelation-surah-yunus-10-94-rhetorical-analysis",
+  "surah-yunus-94": "inviolability-of-revelation-surah-yunus-10-94-rhetorical-analysis",
   "qul-say-part-10-ash-shura-to-an-nas-grand-finale": "qul-say-part-11-al-ahqaf-to-an-nas-grand-finale",
   "qul-say-part-9-al-anbiya-to-fussilat-supplementary": "qul-say-part-9-al-ankabut-ar-rum-to-as-saffat",
   "qul-say-part-8-al-munafiqun-al-mulk-al-jinn-to-surah-taha": "qul-say-part-8-al-muminun-an-nur-to-al-ankabut",

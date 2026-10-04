@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "c4b1e8a9-5f2d-4c3e-8a7b-1d9e0f2a3b4c",
+    "slug": "inviolability-of-revelation-surah-yunus-10-94-rhetorical-analysis",
+    "title_bn": "ওহীর অলঙ্ঘনীয়তা ও সূরা ইউনুসের ৯৪ নম্বর আয়াত: একটি অলংকারিক শর্তের মনস্তাত্ত্বিক বিশ্লেষণ",
+    "title_en": "Inviolability of Revelation and Surah Yunus Verse 94: Rhetorical Analysis",
+    "published_at": "2026-10-04T18:00:00.000Z",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+  {
     "id": "a1c3e5f7-4b6d-4a8c-9e2f-3d5b7a9c1e3f",
     "slug": "qul-say-part-11-al-ahqaf-to-an-nas-grand-finale",
     "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-১১ — মহাসমাপ্তি)",
