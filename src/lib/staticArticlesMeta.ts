@@ -44,6 +44,17 @@ export interface StaticArticleMeta {
 
 export const STATIC_CATEGORIES: StaticCategory[] = [
   {
+    "id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+    "name_bn": "ফিচার্ড",
+    "name_en": "Featured",
+    "slug": "featured",
+    "description_bn": "কুরআনের ভেতরে সংরক্ষিত রাসূলুল্লাহ (সা.)-এর সরাসরি বাণী ও মৌলিক গবেষণাধর্মী বিশেষ সংকলন।",
+    "description_en": "Featured and foundational Quranic research, reflections, and key compilations.",
+    "sort_order": 0,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  {
   "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
   "name_bn": "রাজনৈতিক",
   "name_en": "Political",
@@ -207,6 +218,80 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 };
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
+{
+  "id": "5986695a-93bd-4b5d-9170-19ff3f11e449",
+  "slug": "qul-say-sayings-of-prophet-muhammad-preserved-in-the-quran",
+  "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’: কুরআনের ভেতরেই কি রাসূলুল্লাহ (সা.)-এর বাণী সংকলিত রয়েছে?",
+  "title_en": "Qul (Say): Are the Authentic Sayings of Prophet Muhammad Preserved within the Quran?",
+  "excerpt_bn": "রাসূলুল্লাহ (সা.)-এর মুখনিঃসৃত বাণী বা নির্দেশনার জন্য শুধু কুরআনের বাইরের কিতাবের ওপর নির্ভর করতে হবে কেন? স্বয়ং আল্লাহ কুরআনে ৩৩২ বার ‘قُلْ’ (বলুন) নির্দেশ দিয়ে রাসূলের বাণী চিরকালের জন্য সুরক্ষিত করেছেন। কুরআনিক হাদিস বনাম বাইরের বর্ণনার তুলনামূলক বিশ্লেষণ। আলম এম.-এর বিশেষ ফিচার্ড গবেষণা নিবন্ধ।",
+  "excerpt_en": "Do we need external books to seek the sayings of Prophet Muhammad? Allah Himself commanded 'Qul' (Say) 332 times in the Quran, preserving the Prophet's spoken words in divine revelation. A breakthrough featured research article by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-04T03:30:00.000Z",
+  "created_at": "2026-10-04T03:30:00.000Z",
+  "updated_at": "2026-10-04T03:30:00.000Z",
+  "tags": [
+    "ফিচার্ড",
+    "গবেষণা",
+    "কুরআনিক",
+    "ক্বুল (قُلْ)",
+    "হাদিস",
+    "রাসূলুল্লাহর বাণী",
+    "সূরা আয-যুমার",
+    "সূরা আল-মুরসালাত",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+  "category_ids": [
+    "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+    "name_bn": "ফিচার্ড",
+    "name_en": "Featured",
+    "slug": "featured",
+    "description_bn": "কুরআনের ভেতরে সংরক্ষিত রাসূলুল্লাহ (সা.)-এর সরাসরি বাণী ও মৌলিক গবেষণাধর্মী বিশেষ সংকলন।",
+    "description_en": "Featured and foundational Quranic research, reflections, and key compilations.",
+    "sort_order": 0,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+      "name_bn": "ফিচার্ড",
+      "name_en": "Featured",
+      "slug": "featured",
+      "description_bn": "কুরআনের ভেতরে সংরক্ষিত রাসূলুল্লাহ (সা.)-এর সরাসরি বাণী ও মৌলিক গবেষণাধর্মী বিশেষ সংকলন।",
+      "description_en": "Featured and foundational Quranic research, reflections, and key compilations.",
+      "sort_order": 0,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+
 {
   "id": "d7e85a18-4060-47f4-af52-fe1c5caa4a20",
   "slug": "what-is-our-identity-what-does-the-quran-say",

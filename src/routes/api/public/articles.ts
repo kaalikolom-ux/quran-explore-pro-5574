@@ -167,7 +167,12 @@ export const Route = createFileRoute("/api/public/articles")({
             console.warn("Failed to fetch articles/categories from Supabase in /api/public/articles:", dbErr);
           }
 
-          const finalCategories = dbCategories.length > 0 ? dbCategories : STATIC_CATEGORIES;
+          const finalCategories = [
+            ...STATIC_CATEGORIES.filter(
+              (sc) => !dbCategories.some((dc: any) => dc.slug === sc.slug || dc.id === sc.id)
+            ),
+            ...dbCategories,
+          ];
           const staticList =
             fullParam === "1"
               ? (await import("@/lib/staticArticlesData")).STATIC_ARTICLES
