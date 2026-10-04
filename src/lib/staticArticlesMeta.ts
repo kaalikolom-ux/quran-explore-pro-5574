@@ -221,9 +221,9 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
   "id": "c7a4d521-4a2e-4b67-9640-1a73c1d9b3e8",
   "slug": "qul-say-part-4-ar-rad-ibrahim-al-isra-and-al-kahf",
-  "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৪): সূরা আর-রাদ, ইব্রাহীম, আল-ইসরা ও আল-কাহফের ৩০টি ঐশী নির্দেশনা",
+  "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৪)",
   "title_en": "Qul (Say) - Part 4: 30 Divine Directives from Ar-Ra'd, Ibrahim, Al-Isra and Al-Kahf",
-  "excerpt_bn": "কুরআনে সরাসরি আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ১২১ থেকে ১৫০ নম্বর বাণী। সূরা আর-রাদ (একই আয়াতে ৫টি ক্বুল), ইব্রাহীম, বনি ইসরাঈল/আল-ইসরা এবং সূরা আল-কাহফের ৩০টি ‘ক্বুল’ বাণীর আরবি পাঠ, বঙ্গানুবাদ, রূহের স্বরূপ, সত্যের আগমন ও মিথ্যার বিলুপ্তি, এবং আমলের দিক থেকে সবচেয়ে ক্ষতিগ্রস্তদের আত্মিক সতর্কবার্তা। আলম এম.-এর বিশেষ ফিচার্ড গবেষণা (পর্ব-৪)।",
+  "excerpt_bn": "পবিত্র কুরআনে সরাসরি আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ১২১ থেকে ১৫০ নম্বর ‘ক্বুল’ বাণী। সূরা আর-রাদ, সূরা ইব্রাহীম, সূরা আল-ইসরা ও সূরা আল-কাহফের ৩০টি ঐশী নির্দেশনার মূল আরবি ও বঙ্গানুবাদ।",
   "excerpt_en": "Part 4 of the Qul research series: Verses 121 to 150 from Surah Ar-Ra'd, Ibrahim, Al-Isra, and Al-Kahf. Exploring 5 consecutive Quls in 13:16, the nature of the Ruh (17:85), truth over falsehood (17:81), and the greatest losers in deeds (18:103) by Alam M.",
   "cover_image_url": null,
   "published": true,
