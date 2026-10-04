@@ -1,6 +1,9 @@
+import { sanitizeHtmlContent } from "./sanitizer";
+
 /**
  * ফেসবুক, ওয়ার্ড, চ্যাটজিপিটি বা নোটপ্যাড থেকে কপি করা মার্কডাউন টেক্সট
  * (**bold**, *italic*, > blockquote) এবং আন-পার্সড HTML কে ক্লিন ও সুন্দর ফরম্যাটেড HTML-এ রূপান্তর
+ * এবং ক্ষতিকর স্ক্রিপ্ট (XSS, onload/onerror) সম্পূর্ণ স্যানিটাইজ করা
  */
 
 function formatInlineText(str: string): string {
@@ -80,7 +83,7 @@ export function formatArticleContent(rawHtml: string): string {
       htmlBlocks.push(`<p>${linesFormatted}</p>`);
     }
 
-    return htmlBlocks.join("");
+    return sanitizeHtmlContent(htmlBlocks.join(""));
   }
 
   // ৩. যদি টেক্সটের ভেতরে HTML থাকে কিন্তু আন-পার্সড মার্কডাউন চিহ্ন থাকে
@@ -99,5 +102,5 @@ export function formatArticleContent(rawHtml: string): string {
   // **bold** ও *italic* রূপান্তর
   html = formatInlineText(html);
 
-  return html;
+  return sanitizeHtmlContent(html);
 }

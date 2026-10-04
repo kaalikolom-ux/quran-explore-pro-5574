@@ -1606,8 +1606,8 @@ function SingleArticlePage() {
                 "url": "https://wooniche.com/favicon.png",
               },
             },
-            "inLanguage": "bn",
-          }),
+            inLanguage: "bn",
+          }).replace(/</g, "\\u003c"),
         }}
       />
       {isWideArticle && (

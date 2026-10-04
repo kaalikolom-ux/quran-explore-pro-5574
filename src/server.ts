@@ -454,6 +454,11 @@ export default {
           h.set("X-Content-Type-Options", "nosniff");
           h.set("X-Frame-Options", "SAMEORIGIN");
           h.set("Referrer-Policy", "strict-origin-when-cross-origin");
+          h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
+          h.set(
+            "Content-Security-Policy",
+            "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; media-src 'self' https: data: blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self' https://wooniche.com;"
+          );
 
           let bodyBuffer = await normalized.arrayBuffer();
 
