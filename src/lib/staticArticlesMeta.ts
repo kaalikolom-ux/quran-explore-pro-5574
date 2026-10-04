@@ -219,6 +219,63 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "c7b5e31a-9f8d-4e12-b65a-0d9e8f7a6b5c",
+  "slug": "qul-say-part-7-az-zumar-al-ahqaf-to-al-jumuah",
+  "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৭)",
+  "title_en": "Qul (Say) - Part 7: Divine Directives from Az-Zumar to Al-Jumu'ah",
+  "excerpt_bn": "পবিত্র কুরআনে সরাসরি আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ২১১ থেকে ২৪০ নম্বর ‘ক্বুল’ বাণী। সূরা আয-যুমার, ফুসসিলাত, আশ-শূরা, আয-যুখরুফ, আল-জাথিয়াহ, আল-আহকাফ, আল-ফাতহ, আল-হুজুরাত, আত-তূর ও আল-জুমুআহর ৩০টি ঐশী নির্দেশনার প্রামাণ্য রিচ টেক্সট সংকলন।",
+  "excerpt_en": "Part 7 of the Qul compilation: 30 divine directives (211 to 240) from Surah Az-Zumar, Fussilat, Ash-Shura, Az-Zukhruf, Al-Jathiyah, Al-Ahqaf, Al-Fat-h, Al-Hujurat, At-Tur, and Al-Jumu'ah.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-04T07:30:00.000Z",
+  "created_at": "2026-10-04T07:30:00.000Z",
+  "updated_at": "2026-10-04T07:30:00.000Z",
+  "tags": [
+    "ফিচার্ড",
+    "গবেষণা",
+    "কুরআনিক",
+    "ক্বুল (قُلْ)",
+    "পর্ব-৭",
+    "সূরা আয-যুমার",
+    "সূরা ফুসসিলাত",
+    "সূরা আশ-শূরা",
+    "সূরা আয-যুখরুফ",
+    "সূরা আল-জাথিয়াহ",
+    "সূরা আল-আহকাফ",
+    "সূরা আল-ফাতহ",
+    "সূরা আল-হুজুরাত",
+    "সূরা আত-তূর",
+    "সূরা আল-জুমুআহ",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+  "category_ids": [
+    "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+    "name_bn": "ফিচার্ড",
+    "name_en": "Featured",
+    "slug": "featured",
+    "description_bn": "কুরআনের ভেতরে সংরক্ষিত রাসূলুল্লাহ (সা.)-এর সরাসরি বাণী ও মৌলিক গবেষণাধর্মী বিশেষ সংকলন।",
+    "description_en": "Featured and foundational Quranic research, reflections, and key compilations.",
+    "sort_order": 0,
+    "is_restricted": false,
+    "show_in_menu": true
+  }
+},
+{
   "id": "b8f4a19c-3e2d-4b8a-9f5e-7a1c6e8d2b40",
   "slug": "qul-say-part-6-ar-rum-al-ahzab-saba-to-az-zumar",
   "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৬)",
