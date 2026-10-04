@@ -208,6 +208,79 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "d7e85a18-4060-47f4-af52-fe1c5caa4a20",
+  "slug": "what-is-our-identity-what-does-the-quran-say",
+  "title_bn": "আমাদের পরিচয় কী—কুরআন কী বলে?",
+  "title_en": "What Is Our Identity: What Does the Quran Say?",
+  "excerpt_bn": "মানুষের পরিচয় কি কোনো মাজহাব, ফিরকা বা দলের ভিত্তিতে নির্ধারিত? কুরআনে আল্লাহ আমাদের একমাত্র সার্বজনীন পরিচয় নির্ধারণ করেছেন—‘মুসলিম’ (আল্লাহর কাছে আত্মসমর্পণকারী)। ইবরাহীম, ইয়াকুব, ঈসা ও মুহাম্মদ (স)-এর অভিন্ন পরিচয়ের ধারা এবং দলাদলির বিরুদ্ধে কুরআনের সতর্কবার্তার তুলনামূলক গবেষণা। শফিকুল ইসলাম-এর নিবন্ধ।",
+  "excerpt_en": "What is our true identity according to the Quran? Allah has designated our universal identity as 'Muslim' (one who submits to God alone). A comprehensive research article by Shafiqul Islam analyzing the root S-L-M, the continuous legacy from Abraham to Muhammad, and the Quranic warning against sectarian division.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-04T01:30:00.000Z",
+  "created_at": "2026-10-04T01:30:00.000Z",
+  "updated_at": "2026-10-04T01:30:00.000Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "আমাদের পরিচয়",
+    "মুসলিম",
+    "আত্মসমর্পণ",
+    "শব্দমূল س ل م",
+    "সূরা আলে ইমরান",
+    "সূরা আল-হাজ্জ",
+    "সূরা আল-বাকারা",
+    "দলাদলি",
+    "শফিকুল ইসলাম"
+  ],
+  "author_id": "947970c2-44be-4b74-bdb5-220f0a98f223",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "947970c2-44be-4b74-bdb5-220f0a98f223",
+    "name_bn": "শফিকুল ইসলাম",
+    "name_en": "Shafiqul Islam",
+    "bio_bn": "স্থানভেদে সংস্কৃতি ভিন্ন হতে পারে, কিন্তু প্রতিটি মানব হৃদয়ের স্পন্দন একই—যা ব্যাকুল হয়ে খোঁজে শান্তি, সৌহার্দ্য আর নিবিড় মেলবন্ধন।",
+    "bio_en": "Different places, different cultures, but the same human heart—seeking peace, kindness, and meaningful connections.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790917437/shafiqul_islam.jpg"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false
+    }
+  ]
+},
+
+{
   "id": "7c9e12a4-56b8-43d9-a81e-92d5c3f81e02",
   "slug": "ibadah-meaning-and-true-significance-in-the-quran",
   "title_bn": "ইবাদত: কুরআনের আলোকে শব্দটির অর্থ ও প্রকৃত তাৎপর্য",
