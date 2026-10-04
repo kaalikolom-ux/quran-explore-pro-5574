@@ -219,6 +219,61 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "d9a3f24b-5c1e-4f7a-8b9e-1e2d3c4b5a6f",
+  "slug": "qul-say-part-8-al-munafiqun-al-mulk-al-jinn-to-surah-taha",
+  "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৮)",
+  "title_en": "Qul (Say) - Part 8: Divine Directives from Al-Mulk, Al-Jinn to the Four Quls & Supplementary Verses",
+  "excerpt_bn": "পবিত্র কুরআনে সরাসরি মহান আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ২৪১ থেকে ২৭০ নম্বর ‘ক্বুল’ বাণী। সূরা আল-মুলক, আল-জ্বিন, আল-কাফিরুন, আল-ইখলাস, আল-ফালাক, আন-নাস (চার কুল) এবং কোরআনের বিশেষ সম্পূরক নির্দেশনাসমূহের প্রামাণ্য রিচ টেক্সট সংকলন।",
+  "excerpt_en": "Part 8 of the Qul compilation: 30 divine directives (241 to 270) from Surah Al-Mulk, Al-Jinn, Al-Kafirun, Al-Ikhlas, Al-Falaq, An-Nas, and foundational supplementary Quranic directives.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-04T07:45:00.000Z",
+  "created_at": "2026-10-04T07:45:00.000Z",
+  "updated_at": "2026-10-04T07:45:00.000Z",
+  "tags": [
+    "ফিচার্ড",
+    "গবেষণা",
+    "কুরআনিক",
+    "ক্বুল (قُلْ)",
+    "পর্ব-৮",
+    "সূরা আল-মুলক",
+    "সূরা আল-জ্বিন",
+    "সূরা আল-কাফিরুন",
+    "সূরা আল-ইখলাস",
+    "সূরা আল-ফালাক",
+    "সূরা আন-নাস",
+    "চার কুল",
+    "সূরা ত্বোয়া-হা",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+  "category_ids": [
+    "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+    "name_bn": "ফিচার্ড",
+    "name_en": "Featured",
+    "slug": "featured",
+    "description_bn": "কুরআনের ভেতরে সংরক্ষিত রাসূলুল্লাহ (সা.)-এর সরাসরি বাণী ও মৌলিক গবেষণাধর্মী বিশেষ সংকলন।",
+    "description_en": "Featured and foundational Quranic research, reflections, and key compilations.",
+    "sort_order": 0,
+    "is_restricted": false,
+    "show_in_menu": true
+  }
+},
+{
   "id": "c7b5e31a-9f8d-4e12-b65a-0d9e8f7a6b5c",
   "slug": "qul-say-part-7-az-zumar-al-ahqaf-to-al-jumuah",
   "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৭)",
