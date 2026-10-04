@@ -103,25 +103,81 @@ export function getNavArticles(
   const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[currentSlugOrId || ""] || cleanSlug;
   const targetId = currentArticle?.id || (isUuid(currentSlugOrId || "") ? currentSlugOrId : null);
 
-  // Combine ALL_ARTICLES_NAV with any dynamically passed new articles from DB
-  let fullList = ALL_ARTICLES_NAV;
-  if (additionalArticles && additionalArticles.length > 0) {
-    const existingIds = new Set(ALL_ARTICLES_NAV.map((a) => a.id));
-    const newItems: ArticleNavItem[] = [];
-    for (const item of additionalArticles) {
-      if (item && item.id && !existingIds.has(item.id) && item.published !== false && !item.deleted_at) {
-        newItems.push({
-          id: item.id,
-          slug: SLUG_ALIASES[item.slug] || item.slug,
-          title_bn: item.title_bn,
-          title_en: item.title_en || null,
+  // Master list combines STATIC_ARTICLES_META, ALL_ARTICLES_NAV, and any dynamically passed articles
+  const map = new Map<string, ArticleNavItem>();
+
+  // 1. First add from STATIC_ARTICLES_META (primary source of truth)
+  for (const a of STATIC_ARTICLES_META) {
+    if (a && (a.slug || a.id) && a.published !== false && !a.deleted_at) {
+      const key = a.slug || a.id;
+      map.set(key, {
+        id: a.id,
+        slug: SLUG_ALIASES[a.slug] || a.slug,
+        title_bn: a.title_bn,
+        title_en: a.title_en || null,
+        published_at: a.published_at || a.created_at,
+        category_id: a.category_id,
+      });
+    }
+  }
+
+  // 2. Add from ALL_ARTICLES_NAV if missing
+  for (const a of ALL_ARTICLES_NAV) {
+    if (a && (a.slug || a.id)) {
+      const key = a.slug || a.id;
+      if (!map.has(key)) {
+        map.set(key, {
+          id: a.id,
+          slug: SLUG_ALIASES[a.slug] || a.slug,
+          title_bn: a.title_bn,
+          title_en: a.title_en || null,
+          published_at: (a as any).published_at,
+          category_id: (a as any).category_id,
         });
       }
     }
-    if (newItems.length > 0) {
-      fullList = [...newItems, ...ALL_ARTICLES_NAV];
+  }
+
+  // 3. Add any dynamically passed additionalArticles from DB or cache
+  if (additionalArticles && additionalArticles.length > 0) {
+    for (const item of additionalArticles) {
+      if (item && (item.slug || item.id) && item.published !== false && !item.deleted_at) {
+        const key = item.slug || item.id;
+        if (!map.has(key)) {
+          map.set(key, {
+            id: item.id,
+            slug: SLUG_ALIASES[item.slug] || item.slug,
+            title_bn: item.title_bn,
+            title_en: item.title_en || null,
+            published_at: item.published_at || item.created_at,
+            category_id: item.category_id,
+          });
+        }
+      }
     }
   }
+
+  // 4. If currentArticle is passed and not in map, also register it
+  if (currentArticle && (currentArticle.slug || currentArticle.id)) {
+    const key = currentArticle.slug || currentArticle.id;
+    if (!map.has(key)) {
+      map.set(key, {
+        id: currentArticle.id || key,
+        slug: SLUG_ALIASES[currentArticle.slug] || currentArticle.slug || key,
+        title_bn: currentArticle.title_bn,
+        title_en: currentArticle.title_en || null,
+        published_at: currentArticle.published_at || currentArticle.created_at,
+        category_id: currentArticle.category_id,
+      });
+    }
+  }
+
+  // Sort descending by publication date (Newest to Oldest)
+  const fullList = Array.from(map.values()).sort((a, b) => {
+    const timeA = a.published_at ? new Date(a.published_at).getTime() : 0;
+    const timeB = b.published_at ? new Date(b.published_at).getTime() : 0;
+    return timeB - timeA;
+  });
 
   // Find index of current article
   let curIdx = fullList.findIndex((a) => {
@@ -145,11 +201,11 @@ export function getNavArticles(
     return { prev: null, next: null };
   }
 
-  // Reading progression:
-  // "পরবর্তী আর্টিকেল" (Next Article, right button -->): curIdx + 1 (advances forward to next article in feed)
-  // "পূর্ববর্তী আর্টিকেল" (Previous Article, left button <--): curIdx - 1 (goes back to previous article in feed)
-  const prev = curIdx > 0 ? fullList[curIdx - 1] : null;
-  const next = curIdx < fullList.length - 1 ? fullList[curIdx + 1] : null;
+  // In descending list (Newest -> Oldest):
+  // - "পূর্ববর্তী আর্টিকেল" (Previous Article / earlier in time): curIdx + 1
+  // - "পরবর্তী আর্টিকেল" (Next Article / later in time): curIdx - 1
+  const prev = curIdx < fullList.length - 1 ? fullList[curIdx + 1] : null;
+  const next = curIdx > 0 ? fullList[curIdx - 1] : null;
 
   return { prev, next };
 }
@@ -2043,7 +2099,7 @@ function SingleArticlePage() {
       )}
 
       {/* আগের ও পরের পোস্ট নেভিগেশন (Prev / Next Article Navigation Cards) */}
-      {(prevArticle || nextArticle) && (
+      {(prevArticle || nextArticle || article) && (
         <nav
           aria-label="আর্টিকেল নেভিগেশন"
           className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-border/70"
@@ -2064,7 +2120,18 @@ function SingleArticlePage() {
               </h3>
             </Link>
           ) : (
-            <div className="hidden sm:block" />
+            <Link
+              to="/articles"
+              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-dashed border-border/70 bg-muted/20 hover:bg-muted/40 hover:border-primary/40 transition-all duration-200 text-left cursor-pointer"
+            >
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground group-hover:text-primary mb-2">
+                <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
+                <span>{lang === "en" ? "Beginning of Archive" : "প্রথম আর্টিকেল • সকল আর্টিকেল"}</span>
+              </div>
+              <h3 className="text-xs sm:text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors font-serif line-clamp-2 leading-snug">
+                {lang === "en" ? "You have reached the first article. Browse all posts →" : "এটি আর্কাইভের সূচনা পর্ব। সকল প্রকাশিত প্রবন্ধ দেখুন →"}
+              </h3>
+            </Link>
           )}
 
           {/* Next Article Card */}
@@ -2083,7 +2150,18 @@ function SingleArticlePage() {
               </h3>
             </Link>
           ) : (
-            <div className="hidden sm:block" />
+            <Link
+              to="/articles"
+              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-dashed border-border/70 bg-muted/20 hover:bg-muted/40 hover:border-primary/40 transition-all duration-200 text-left sm:text-right cursor-pointer"
+            >
+              <div className="flex items-center sm:justify-end gap-1.5 text-xs font-semibold text-muted-foreground group-hover:text-primary mb-2">
+                <span>{lang === "en" ? "Latest Article • Browse All" : "সর্বশেষ আর্টিকেল • সকল আর্টিকেল"}</span>
+                <ChevronRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </div>
+              <h3 className="text-xs sm:text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors font-serif line-clamp-2 leading-snug">
+                {lang === "en" ? "You are reading the latest article. Browse all posts →" : "আপনি সর্বশেষ প্রকাশিত আর্টিকেলে আছেন। সকল প্রবন্ধ দেখুন →"}
+              </h3>
+            </Link>
           )}
         </nav>
       )}
