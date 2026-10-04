@@ -219,6 +219,93 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "af5ef8dd-23b2-4e0b-a8a8-0025146e2960",
+  "slug": "qul-say-part-3-al-anam-al-araf-and-al-anfal",
+  "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-৩): সূরা আল-আন‘আম, আ‘রাফ ও আনফালের ৩০টি ঐশী নির্দেশনা",
+  "title_en": "Qul (Say) - Part 3: 30 Divine Directives from Al-An'am, Al-A'raf and Al-Anfal",
+  "excerpt_bn": "কুরআনে সরাসরি আল্লাহর আদেশে রাসূলুল্লাহ (সা.)-এর পবিত্র জবান দিয়ে ঘোষিত ৬১ থেকে ৯০ নম্বর বাণী। সূরা আল-আন‘আমের সমাপ্তি, সূরা আল-আ‘রাফ ও আনফালের ৩০টি ‘ক্বুল’ বাণীর আরবি পাঠ, বঙ্গানুবাদ, হুজ্জাতুল বালেগাহ (অকাট্য প্রমাণ), জীবনের পরম নিবেদন ও গভীর তাদাব্বুর। আলম এম.-এর বিশেষ ফিচার্ড গবেষণা (পর্ব-৩)।",
+  "excerpt_en": "Part 3 of the Qul research series: Verses 61 to 90 from Surah Al-An'am, Al-A'raf, and Al-Anfal. Featuring divine arguments against superstition, the ultimate dedication of life and death (6:162), and judgment day knowledge by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-04T04:35:00.000Z",
+  "created_at": "2026-10-04T04:35:00.000Z",
+  "updated_at": "2026-10-04T04:35:00.000Z",
+  "tags": [
+    "ফিচার্ড",
+    "গবেষণা",
+    "কুরআনিক",
+    "ক্বুল (قُلْ)",
+    "পর্ব-৩",
+    "সূরা আল-আন‘আম",
+    "সূরা আল-আ‘রাফ",
+    "সূরা আল-আনফাল",
+    "রাসূলের বাণী",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+  "category_ids": [
+    "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+    "name_bn": "ফিচার্ড",
+    "name_en": "Featured",
+    "slug": "featured",
+    "description_bn": "কুরআনের ভেতরে সংরক্ষিত রাসূলুল্লাহ (সা.)-এর সরাসরি বাণী ও মৌলিক গবেষণাধর্মী বিশেষ সংকলন।",
+    "description_en": "Featured and foundational Quranic research, reflections, and key compilations.",
+    "sort_order": 0,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
+      "name_bn": "ফিচার্ড",
+      "name_en": "Featured",
+      "slug": "featured",
+      "description_bn": "কুরআনের ভেতরে সংরক্ষিত রাসূলুল্লাহ (সা.)-এর সরাসরি বাণী ও মৌলিক গবেষণাধর্মী বিশেষ সংকলন।",
+      "description_en": "Featured and foundational Quranic research, reflections, and key compilations.",
+      "sort_order": 0,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+
+{
   "id": "de0042d5-e121-4d97-b9ad-06c20b1cbc40",
   "slug": "qul-say-part-2-ali-imran-an-nisa-al-maidah-and-al-anam",
   "title_bn": "قُلْ অর্থাৎ ‘বলুন’ বা ‘বল’ (পর্ব-২): সূরা আলে ইমরান, নিসা, মায়েদাহ ও আন‘আমের ৩০টি ঐশী নির্দেশনা",
