@@ -32,7 +32,7 @@ for (const workerName of targetWorkers) {
     };
     fs.writeFileSync(wranglerConfigPath, JSON.stringify(config, null, 2), "utf-8");
   }
-  execSync("npx nitro deploy --prebuilt", { stdio: "inherit" });
+  execSync("npx wrangler deploy --config .output/server/wrangler.json", { stdio: "inherit" });
   console.log(`✅ Successfully deployed to Worker: ${workerName}!`);
 }
 
