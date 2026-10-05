@@ -4,6 +4,81 @@ import type { StaticArticleMeta } from "./staticCategories.ts";
 
 export const STATIC_HOME_ARTICLES: StaticArticleMeta[] = [
 {
+  "id": "477bd9bd-5dfc-4a01-a87e-adfbe8ed505b",
+  "slug": "nature-universe-and-creation-signs-in-quranic-verses",
+  "title_bn": "কুরআনের আয়াতে প্রকৃতি, মহাবিশ্ব ও সৃষ্টির নিদর্শন",
+  "title_en": "Nature, Universe and Signs of Creation in Quranic Verses",
+  "excerpt_bn": "কুরআন নিজেকে এমন এক কিতাব হিসেবে উপস্থাপন করে যার আয়াত মানুষকে চিন্তা ও পর্যবেক্ষণের আহ্বান জানায়। উদয়াচল-অস্তাচল, মহাবিশ্ব সঙ্কোচন, লোহা, সমুদ্রের অন্ধকার, জীবজগৎ ও মানবদেহের সূক্ষ্ম বিন্যাসকে বিচ্ছিন্ন তথ্য হিসেবে নয়, বরং ঐশী নিদর্শন ও তাদাব্বুরের সামগ্রিক প্রেক্ষাপটে আলম এম.-এর বিশ্লেষণধর্মী গবেষণা নিবন্ধ।",
+  "excerpt_en": "An insightful exploration of nature, cosmology, and the signs of creation in Quranic verses, moving beyond isolated scientific claims to examine linguistic roots, balance, and holistic tadabbur by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-05T16:00:00.000Z",
+  "created_at": "2026-10-05T16:00:00.000Z",
+  "updated_at": "2026-10-05T16:00:00.000Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "প্রকৃতি",
+    "মহাবিশ্ব",
+    "সৃষ্টির নিদর্শন",
+    "তাদাব্বুর",
+    "শব্দতত্ত্ব",
+    "বিজ্ঞান ও কুরআন",
+    "আল-হাদীদ",
+    "সূরা আলে ইমরান",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+{
   "id": "b7814b77-d350-47ca-997d-91b40bc1b373",
   "slug": "blowing-of-the-horn-cosmic-transformation-quranic-analysis",
   "title_bn": "শিঙ্গায় ফুঁ, না কি এক মহাজাগতিক রূপান্তরের ঘোষণা?",
