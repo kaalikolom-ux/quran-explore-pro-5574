@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { User, FileText, ChevronRight, PenTool } from "lucide-react";
@@ -87,11 +87,18 @@ function AuthorsDirectoryPage() {
 
   const { data: authors = [], isLoading } = useQuery({
     queryKey: ["authors-directory-list"],
-    initialData: () =>
-      Object.values(STATIC_AUTHORS).map((sa) => ({
-        ...sa,
-        articles: getAuthorPublishedArticles(sa),
-      })) as any,
+    initialData: () => {
+      const list = Object.values(STATIC_AUTHORS).map((sa) => {
+        const articles = getAuthorPublishedArticles(sa);
+        return {
+          ...sa,
+          articles,
+          publishedCount: articles.length,
+        };
+      });
+      // পোস্টের সংখ্যার ভিত্তিতে ডিসেন্ডিং সর্ট (সর্বাধিক পোস্ট যার, তিনি ১ নম্বর পজিশনে)
+      return list.sort((a, b) => (b.publishedCount ?? 0) - (a.publishedCount ?? 0)) as any;
+    },
     initialDataUpdatedAt: 0,
     staleTime: 1000 * 30,
     refetchOnMount: "always",
@@ -99,17 +106,18 @@ function AuthorsDirectoryPage() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("authors")
-        .select("*, articles:articles(id, slug, published, deleted_at)")
-        .order("name_bn");
+        .select("*, articles:articles(id, slug, published, deleted_at)");
 
       const dbAuthors = data && !error ? data : [];
       const authorMap = new Map<string, any>();
 
       // ১. স্ট্যাটিক লেখক ও তাঁদের আর্টিকেলের ডাটা ইনিশিয়ালাইজ
       Object.values(STATIC_AUTHORS).forEach((sa) => {
+        const articles = getAuthorPublishedArticles(sa);
         authorMap.set(sa.id, {
           ...sa,
-          articles: getAuthorPublishedArticles(sa),
+          articles,
+          publishedCount: articles.length,
         });
       });
 
@@ -124,14 +132,38 @@ function AuthorsDirectoryPage() {
           ...(existing || {}),
           ...dbA,
           articles: mergedArticles,
+          publishedCount: mergedArticles.length,
         });
       });
 
-      return Array.from(authorMap.values());
+      const list = Array.from(authorMap.values());
+      // ৩. সর্বাধিক প্রকাশিত পোস্ট যার, তিনি সবার প্রথমে (১ নম্বর পজিশনে) থাকবেন
+      return list.sort((a, b) => {
+        const countDiff = (b.publishedCount ?? 0) - (a.publishedCount ?? 0);
+        if (countDiff !== 0) return countDiff;
+        return (a.name_bn || "").localeCompare(b.name_bn || "");
+      });
     },
   });
 
-  const authorsList = Array.isArray(authors) && authors.length > 0 ? authors : Object.values(STATIC_AUTHORS);
+  const authorsList = useMemo(() => {
+    const rawList = Array.isArray(authors) && authors.length > 0 ? authors : Object.values(STATIC_AUTHORS);
+    return [...rawList].sort((a: any, b: any) => {
+      const countA = typeof a.publishedCount === "number"
+        ? a.publishedCount
+        : (Array.isArray(a.articles) ? a.articles.length : getAuthorPublishedArticles(a).length);
+      const countB = typeof b.publishedCount === "number"
+        ? b.publishedCount
+        : (Array.isArray(b.articles) ? b.articles.length : getAuthorPublishedArticles(b).length);
+
+      // সর্বাধিক পোস্ট যার, তিনি সবার প্রথমে (১ নম্বর পজিশনে) থাকবেন
+      if (countB !== countA) {
+        return countB - countA;
+      }
+      return (a.name_bn || "").localeCompare(b.name_bn || "");
+    });
+  }, [authors]);
+
   const [currentPage, setCurrentPage] = useState(1);
   const authorsPerPage = useResponsivePageSize(12, 9);
   const totalPages = Math.max(1, Math.ceil(authorsList.length / authorsPerPage));
@@ -175,8 +207,9 @@ function AuthorsDirectoryPage() {
             {paginatedAuthors.map((author: any) => {
               const name = lang === "en" && author.name_en ? author.name_en : author.name_bn;
               const bio = lang === "en" && author.bio_en ? author.bio_en : author.bio_bn;
-              const authorArticles = getAuthorPublishedArticles(author);
-              const publishedCount = authorArticles.length;
+              const publishedCount = typeof author.publishedCount === "number"
+                ? author.publishedCount
+                : (Array.isArray(author.articles) ? author.articles.length : getAuthorPublishedArticles(author).length);
 
               return (
                 <Link
