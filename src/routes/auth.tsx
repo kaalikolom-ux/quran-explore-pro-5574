@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useState, useEffect, useCallback } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
-import { Loader2, ShieldCheck, RefreshCw } from "lucide-react";
+import { Loader2, ShieldCheck, RefreshCw, Mail, Smartphone, KeyRound, RotateCcw } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { setCachedSession } from "@/lib/auth";
@@ -150,11 +150,28 @@ function AuthPage() {
   const [sent, setSent] = useState(false);
   const [resetSent, setResetSent] = useState(false);
 
-  // 2FA / Google Authenticator State
+  // 2FA / Google Authenticator & Emergency Email Backup State
   const [showMfa, setShowMfa] = useState(false);
+  const [mfaMethod, setMfaMethod] = useState<"authenticator" | "email">("authenticator");
   const [mfaCode, setMfaCode] = useState("");
   const [mfaBusy, setMfaBusy] = useState(false);
   const [mfaPendingUser, setMfaPendingUser] = useState<any>(null);
+
+  // Email OTP Backup State
+  const [emailOtpCode, setEmailOtpCode] = useState("");
+  const [emailOtpSent, setEmailOtpSent] = useState(false);
+  const [emailOtpSending, setEmailOtpSending] = useState(false);
+  const [emailOtpCooldown, setEmailOtpCooldown] = useState(0);
+  const [resetMfaOnEmailVerify, setResetMfaOnEmailVerify] = useState(false);
+
+  // Email OTP Cooldown Timer
+  useEffect(() => {
+    if (emailOtpCooldown <= 0) return;
+    const timer = setInterval(() => {
+      setEmailOtpCooldown((c) => (c > 1 ? c - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [emailOtpCooldown]);
 
   // গণিত সিকিউরিটি ক্যাপচা স্টেট
   const [captcha, setCaptcha] = useState<MathChallenge>(() => generateMathChallenge());
@@ -277,11 +294,29 @@ function AuthPage() {
         try {
           const aalRes = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
           if (aalRes.data?.currentLevel === "aal1" && aalRes.data?.nextLevel === "aal2") {
-            setShowMfa(true);
-            setMfaCode("");
-            setMfaPendingUser(data.user);
-            setBusy(false);
-            return;
+            // Check if 2FA was emergency reset via email OTP
+            let isEmergencyReset = false;
+            try {
+              const chkRes = await fetch(`/api/public/auth-otp?email=${encodeURIComponent(data.user.email || "")}`);
+              if (chkRes.ok) {
+                const chkJson = await chkRes.json();
+                if (chkJson.isReset) {
+                  isEmergencyReset = true;
+                }
+              }
+            } catch {}
+
+            if (!isEmergencyReset) {
+              setShowMfa(true);
+              setMfaMethod("authenticator");
+              setMfaCode("");
+              setEmailOtpCode("");
+              setEmailOtpSent(false);
+              setResetMfaOnEmailVerify(false);
+              setMfaPendingUser(data.user);
+              setBusy(false);
+              return;
+            }
           }
         } catch {}
 
@@ -434,6 +469,125 @@ function AuthPage() {
     }
   }
 
+  async function handleSendEmailOtp() {
+    const targetEmail = mfaPendingUser?.email || email;
+    if (!targetEmail) {
+      toast.error(lang === "bn" ? "ইমেইল ঠিকানা পাওয়া যায়নি" : "Email not found");
+      return;
+    }
+    setEmailOtpSending(true);
+    try {
+      const res = await fetch("/api/public/auth-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "send", email: targetEmail }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.message || data.error || "Failed to send backup code");
+      }
+      setEmailOtpSent(true);
+      setEmailOtpCooldown(60);
+      toast.success(
+        lang === "bn"
+          ? "আপনার ইমেইলে ৬ সংখ্যার জরুরি ব্যাকআপ কোড পাঠানো হয়েছে!"
+          : "Backup code sent to your email!"
+      );
+    } catch (err: any) {
+      toast.error(err.message || "Failed to send backup code");
+    } finally {
+      setEmailOtpSending(false);
+    }
+  }
+
+  async function handleVerifyEmailOtp(e: React.FormEvent) {
+    e.preventDefault();
+    const targetEmail = mfaPendingUser?.email || email;
+    if (!emailOtpCode.trim() || emailOtpCode.trim().length !== 6) {
+      toast.error(lang === "bn" ? "৬ সংখ্যার ওটিপি কোডটি লিখুন" : "Please enter the 6-digit code");
+      return;
+    }
+    setMfaBusy(true);
+    try {
+      const res = await fetch("/api/public/auth-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "verify",
+          email: targetEmail,
+          code: emailOtpCode.trim(),
+          resetMfa: resetMfaOnEmailVerify,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.message || data.error || "Verification failed");
+      }
+
+      // If user requested to reset 2FA because phone was lost, attempt unenroll on Supabase
+      if (resetMfaOnEmailVerify) {
+        try {
+          const factors = await supabase.auth.mfa.listFactors();
+          if (factors.data?.totp) {
+            for (const f of factors.data.totp) {
+              await supabase.auth.mfa.unenroll({ factorId: f.id });
+            }
+          }
+        } catch {}
+      }
+
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (sessionData?.session) {
+        setCachedSession(sessionData.session);
+      }
+      const user = sessionData?.session?.user || mfaPendingUser;
+      if (user) {
+        const isOwner = user.email?.toLowerCase() === "notabene.inc@gmail.com";
+        if (isOwner) {
+          queryClient.setQueryData(["is-admin", user.id], true);
+          if (typeof window !== "undefined") {
+            localStorage.setItem(`is_admin_${user.id}`, "true");
+          }
+        } else {
+          queryClient.invalidateQueries({ queryKey: ["is-admin"] });
+        }
+
+        try {
+          supabase
+            .from("profiles")
+            .upsert({
+              id: user.id,
+              email: user.email,
+              display_name: user.user_metadata?.display_name || (user.email ? user.email.split("@")[0] : null),
+              last_sign_in_at: new Date().toISOString(),
+            } as any, { onConflict: "id" })
+            .then(() => {});
+        } catch {}
+      }
+
+      toast.success(
+        lang === "bn"
+          ? "জরুরি ব্যাকআপ ওটিপি সফলভাবে যাচাই হয়েছে!"
+          : "Backup OTP verified successfully!"
+      );
+
+      if (resetMfaOnEmailVerify) {
+        toast.info(
+          lang === "bn"
+            ? "হারিয়ে যাওয়া ডিভাইসের ২FA রিসেট করা হয়েছে। আপনি অ্যাডমিন সেটিংস থেকে নতুন ডিভাইস যুক্ত করতে পারবেন।"
+            : "Lost device 2FA reset. You can register a new device in admin settings."
+        );
+      }
+
+      setShowMfa(false);
+      handlePostLoginRedirect(user);
+    } catch (err: any) {
+      toast.error(err.message || "Failed to verify backup code");
+    } finally {
+      setMfaBusy(false);
+    }
+  }
+
   const heading = showMfa
     ? (lang === "bn" ? "২-ফ্যাক্টর নিরাপত্তা যাচাই" : "2FA Verification")
     : mode === "in" ? t("signIn") : mode === "up" ? t("createAccount") : t("resetPassword");
@@ -444,64 +598,215 @@ function AuthPage() {
         <h1 className="text-2xl font-bold text-foreground font-serif">{heading}</h1>
         <p className="mt-1.5 text-xs text-muted-foreground">
           {showMfa
-            ? (lang === "bn" ? "Google Authenticator অ্যাপের ওটিপি দিয়ে পরিচয় নিশ্চিত করুন" : "Verify identity using Google Authenticator code")
+            ? (lang === "bn" ? "Google Authenticator বা জরুরি ইমেইল ওটিপি দিয়ে পরিচয় নিশ্চিত করুন" : "Verify identity using Google Authenticator or Email Backup OTP")
             : t("signInPrompt")}
         </p>
 
         {showMfa ? (
-          <form className="mt-6 space-y-4" onSubmit={handleMfaVerify}>
-            <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-primary/10 border border-primary/20 text-primary">
-              <ShieldCheck className="size-5 shrink-0" />
-              <div className="text-xs leading-relaxed font-sans">
-                <strong className="block font-semibold">
-                  {lang === "bn" ? "Google Authenticator সক্রিয় রয়েছে" : "Google Authenticator Protected"}
-                </strong>
-                <span className="text-muted-foreground">
-                  {lang === "bn"
-                    ? "আপনার মোবাইল ফোনের Authenticator অ্যাপে প্রদর্শিত ৬ সংখ্যার কোডটি লিখুন।"
-                    : "Enter the 6-digit code displayed in your Google Authenticator app."}
-                </span>
-              </div>
+          <div className="mt-6 space-y-5">
+            {/* 2FA Method Selector */}
+            <div className="flex rounded-xl p-1 bg-muted/60 border border-border/60">
+              <button
+                type="button"
+                onClick={() => setMfaMethod("authenticator")}
+                className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                  mfaMethod === "authenticator"
+                    ? "bg-card text-foreground shadow-xs font-bold"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Smartphone className="size-3.5" />
+                <span>{lang === "bn" ? "Google Authenticator" : "Authenticator App"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMfaMethod("email");
+                  if (!emailOtpSent && !emailOtpSending) {
+                    void handleSendEmailOtp();
+                  }
+                }}
+                className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                  mfaMethod === "email"
+                    ? "bg-card text-foreground shadow-xs font-bold"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Mail className="size-3.5 text-primary" />
+                <span>{lang === "bn" ? "ইমেইল ব্যাকআপ কোড" : "Email Backup OTP"}</span>
+              </button>
             </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="mfaCode" className="text-xs font-semibold">
-                {lang === "bn" ? "প্রমাণীকরণ কোড (Authenticator Code)" : "Verification Code"}
-              </Label>
-              <Input
-                id="mfaCode"
-                type="text"
-                maxLength={6}
-                required
-                autoFocus
-                placeholder="123456"
-                value={mfaCode}
-                onChange={(e) => setMfaCode(e.target.value.replace(/\D/g, ""))}
-                className="font-mono text-center tracking-[0.4em] text-xl font-bold h-12 rounded-xl"
-              />
-            </div>
+            {mfaMethod === "authenticator" ? (
+              <form className="space-y-4" onSubmit={handleMfaVerify}>
+                <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-primary/10 border border-primary/20 text-primary">
+                  <ShieldCheck className="size-5 shrink-0" />
+                  <div className="text-xs leading-relaxed font-sans">
+                    <strong className="block font-semibold">
+                      {lang === "bn" ? "Google Authenticator সক্রিয় রয়েছে" : "Google Authenticator Protected"}
+                    </strong>
+                    <span className="text-muted-foreground">
+                      {lang === "bn"
+                        ? "আপনার মোবাইল ফোনের Authenticator অ্যাপে প্রদর্শিত ৬ সংখ্যার কোডটি লিখুন।"
+                        : "Enter the 6-digit code displayed in your Google Authenticator app."}
+                    </span>
+                  </div>
+                </div>
 
-            <Button
-              type="submit"
-              disabled={mfaBusy || mfaCode.length !== 6}
-              className="w-full h-11 text-xs sm:text-sm font-semibold rounded-xl shadow-xs cursor-pointer"
-            >
-              {mfaBusy ? <Loader2 className="size-4 animate-spin mr-2" /> : <ShieldCheck className="size-4 mr-2" />}
-              {lang === "bn" ? "যাচাই করুন ও প্রবেশ করুন" : "Verify & Sign In"}
-            </Button>
+                <div className="space-y-1.5">
+                  <Label htmlFor="mfaCode" className="text-xs font-semibold">
+                    {lang === "bn" ? "প্রমাণীকরণ কোড (Authenticator Code)" : "Verification Code"}
+                  </Label>
+                  <Input
+                    id="mfaCode"
+                    type="text"
+                    maxLength={6}
+                    required
+                    autoFocus
+                    placeholder="123456"
+                    value={mfaCode}
+                    onChange={(e) => setMfaCode(e.target.value.replace(/\D/g, ""))}
+                    className="font-mono text-center tracking-[0.4em] text-xl font-bold h-12 rounded-xl"
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  disabled={mfaBusy || mfaCode.length !== 6}
+                  className="w-full h-11 text-xs sm:text-sm font-semibold rounded-xl shadow-xs cursor-pointer"
+                >
+                  {mfaBusy ? <Loader2 className="size-4 animate-spin mr-2" /> : <ShieldCheck className="size-4 mr-2" />}
+                  {lang === "bn" ? "যাচাই করুন ও প্রবেশ করুন" : "Verify & Sign In"}
+                </Button>
+
+                <div className="pt-2 text-center">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMfaMethod("email");
+                      if (!emailOtpSent && !emailOtpSending) {
+                        void handleSendEmailOtp();
+                      }
+                    }}
+                    className="inline-flex items-center gap-1.5 text-xs text-primary font-medium hover:underline cursor-pointer"
+                  >
+                    <Mail className="size-3.5" />
+                    <span>
+                      {lang === "bn"
+                        ? "📱 মোবাইল হারিয়ে গেছে বা সঙ্গে নেই? ইমেইলে ব্যাকআপ কোড পাঠান →"
+                        : "Lost or don't have phone? Send backup code to email →"}
+                    </span>
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <form className="space-y-4" onSubmit={handleVerifyEmailOtp}>
+                <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200">
+                  <Mail className="size-5 shrink-0 text-amber-600 dark:text-amber-400" />
+                  <div className="text-xs leading-relaxed font-sans">
+                    <strong className="block font-semibold">
+                      {lang === "bn" ? "জরুরি ইমেইল ব্যাকআপ ভেরিফিকেশন" : "Emergency Email Backup OTP"}
+                    </strong>
+                    <span className="text-muted-foreground">
+                      {lang === "bn"
+                        ? `আপনার নিবন্ধিত ইমেইলে (${mfaPendingUser?.email || email}) ৬ সংখ্যার কোড পাঠানো হয়েছে।`
+                        : `A 6-digit backup code has been sent to ${mfaPendingUser?.email || email}.`}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="emailOtpCode" className="text-xs font-semibold">
+                    {lang === "bn" ? "ইমেইলে প্রাপ্ত ৬ সংখ্যার ওটিপি কোড" : "6-Digit Email Backup Code"}
+                  </Label>
+                  <Input
+                    id="emailOtpCode"
+                    type="text"
+                    maxLength={6}
+                    required
+                    autoFocus
+                    placeholder="123456"
+                    value={emailOtpCode}
+                    onChange={(e) => setEmailOtpCode(e.target.value.replace(/\D/g, ""))}
+                    className="font-mono text-center tracking-[0.4em] text-xl font-bold h-12 rounded-xl"
+                  />
+                </div>
+
+                {/* Lost phone / Reset 2FA Checkbox */}
+                <div className="p-3 rounded-xl border border-border/80 bg-muted/30">
+                  <label className="flex items-start gap-2.5 cursor-pointer text-xs select-none">
+                    <input
+                      type="checkbox"
+                      checked={resetMfaOnEmailVerify}
+                      onChange={(e) => setResetMfaOnEmailVerify(e.target.checked)}
+                      className="mt-0.5 rounded border-border size-4 text-primary focus:ring-primary accent-primary cursor-pointer"
+                    />
+                    <div className="leading-tight">
+                      <span className="font-semibold text-foreground">
+                        {lang === "bn"
+                          ? "📱 আমার মোবাইল হারিয়ে গেছে / নষ্ট হয়ে গেছে"
+                          : "My mobile is lost or permanently unavailable"}
+                      </span>
+                      <p className="text-[11px] text-muted-foreground mt-0.5">
+                        {lang === "bn"
+                          ? "পূর্বের অথেনটিকেটর ডিভাইস রিসেট করে স্বাভাবিকভাবে প্রবেশ করুন। পরবর্তীতে অ্যাডমিন প্যানেল থেকে নতুন ডিভাইস যুক্ত করতে পারবেন।"
+                          : "Reset existing 2FA factor. You can re-enroll a new device in admin settings anytime."}
+                      </p>
+                    </div>
+                  </label>
+                </div>
+
+                <Button
+                  type="submit"
+                  disabled={mfaBusy || emailOtpCode.length !== 6}
+                  className="w-full h-11 text-xs sm:text-sm font-semibold rounded-xl shadow-xs cursor-pointer"
+                >
+                  {mfaBusy ? <Loader2 className="size-4 animate-spin mr-2" /> : <KeyRound className="size-4 mr-2" />}
+                  {lang === "bn" ? "যাচাই করুন ও প্রবেশ করুন" : "Verify & Sign In"}
+                </Button>
+
+                {/* Resend & Switch option */}
+                <div className="flex items-center justify-between text-xs pt-1 px-1">
+                  <button
+                    type="button"
+                    onClick={() => setMfaMethod("authenticator")}
+                    className="text-muted-foreground hover:text-foreground cursor-pointer"
+                  >
+                    ← {lang === "bn" ? "Authenticator কোড" : "Authenticator App"}
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={emailOtpSending || emailOtpCooldown > 0}
+                    onClick={handleSendEmailOtp}
+                    className="text-primary hover:underline cursor-pointer disabled:text-muted-foreground disabled:no-underline font-medium inline-flex items-center gap-1"
+                  >
+                    <RotateCcw className={`size-3 ${emailOtpSending ? "animate-spin" : ""}`} />
+                    <span>
+                      {emailOtpSending
+                        ? (lang === "bn" ? "পাঠানো হচ্ছে..." : "Sending...")
+                        : emailOtpCooldown > 0
+                        ? `${lang === "bn" ? "পুনরায় পাঠান" : "Resend"} (${emailOtpCooldown}s)`
+                        : (lang === "bn" ? "পুনরায় কোড পাঠান" : "Resend Code")}
+                    </span>
+                  </button>
+                </div>
+              </form>
+            )}
 
             <button
               type="button"
               onClick={() => {
                 setShowMfa(false);
                 setMfaCode("");
+                setEmailOtpCode("");
                 void supabase.auth.signOut({ scope: "local" });
               }}
               className="w-full text-center text-xs text-muted-foreground hover:text-foreground pt-2 cursor-pointer"
             >
               ← {lang === "bn" ? "লগইন পেজে ফিরে যান" : "Back to Sign In"}
             </button>
-          </form>
+          </div>
         ) : (
           <>
             {/* ও-অথ (OAuth) অটো লগইন / সাইন-আপ বাটনসমূহ */}

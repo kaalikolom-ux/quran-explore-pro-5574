@@ -12,7 +12,8 @@ import {
   AlertTriangle,
   QrCode,
   CheckCircle2,
-  Trash2
+  Trash2,
+  Mail
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -124,6 +125,15 @@ export function TwoFactorAdmin() {
       setQrCode(null);
       setSecret(null);
       setVerifyCode("");
+
+      // Clear emergency reset flag if any
+      try {
+        const u = (await supabase.auth.getUser()).data.user;
+        if (u?.email) {
+          void fetch(`/api/public/auth-otp?email=${encodeURIComponent(u.email)}&action=clear-reset`);
+        }
+      } catch {}
+
       await loadFactors();
     } catch (err: any) {
       toast.error(
@@ -171,6 +181,15 @@ export function TwoFactorAdmin() {
     try {
       const { error } = await supabase.auth.mfa.unenroll({ factorId: factors[0].id });
       if (error) throw error;
+
+      // Clear emergency reset flag if any
+      try {
+        const u = (await supabase.auth.getUser()).data.user;
+        if (u?.email) {
+          void fetch(`/api/public/auth-otp?email=${encodeURIComponent(u.email)}&action=clear-reset`);
+        }
+      } catch {}
+
       toast.success(lang === "bn" ? "2FA সুরক্ষা নিষ্ক্রিয় করা হয়েছে।" : "2FA disabled successfully.");
       setShowConfirmDisable(false);
       await loadFactors();
@@ -264,6 +283,19 @@ export function TwoFactorAdmin() {
                   {new Date(factors[0].created_at).toLocaleDateString("bn-BD")}
                 </span>
               </div>
+            </div>
+
+            {/* Emergency Email Backup Card */}
+            <div className="p-4 rounded-xl bg-primary/5 border border-primary/20 space-y-2">
+              <div className="flex items-center gap-2 text-primary font-semibold text-sm">
+                <Mail className="size-4 shrink-0" />
+                <span>{lang === "bn" ? "জরুরি ইমেইল ব্যাকআপ সক্রিয় রয়েছে" : "Emergency Email Backup Active"}</span>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                {lang === "bn"
+                  ? "আপনার মোবাইল ফোন হারিয়ে গেলে বা নষ্ট হয়ে গেলে চিন্তার কোনো কারণ নেই। লগইন পেজের 'ইমেইলে ব্যাকআপ কোড পাঠান' অপশন ব্যবহার করে আপনার নিবন্ধিত ইমেইলে ওটিপি পাঠিয়ে সহজেই লগইন এবং প্রয়োজনে পুরনো ডিভাইস রিসেট করতে পারবেন।"
+                  : "If your phone is lost or damaged, you can request an emergency 6-digit backup code to your registered email on the login screen to sign in and reset 2FA."}
+              </p>
             </div>
 
             {/* Test Verification Tool */}
