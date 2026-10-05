@@ -3,6 +3,81 @@
 import type { StaticArticleMeta } from "./staticCategories.ts";
 
 export const STATIC_HOME_ARTICLES: StaticArticleMeta[] = [
+{
+  "id": "b7814b77-d350-47ca-997d-91b40bc1b373",
+  "slug": "blowing-of-the-horn-cosmic-transformation-quranic-analysis",
+  "title_bn": "শিঙ্গায় ফুঁ, না কি এক মহাজাগতিক রূপান্তরের ঘোষণা?",
+  "title_en": "Blowing of the Horn or Proclamation of a Cosmic Transformation?",
+  "excerpt_bn": "কুরআনে 'সূরে ফুঁ দেওয়া' বা প্রচলিত অর্থে 'শিঙ্গায় ফুঁ'-কে কেবল বাদ্যযন্ত্রের ধ্বনি হিসেবে নয়, বরং একটি নিখুঁত মহাজাগতিক অবস্থান্তর ও পুনরুত্থানের সামগ্রিক পর্যায় হিসেবে উপস্থাপন করা হয়েছে। শব্দতত্ত্ব, ধাতুমূল ও কুরআনিক তুলনামূলক পর্যালোচনায় আলম এম.-এর বিশ্লেষণধর্মী গবেষণা নিবন্ধ।",
+  "excerpt_en": "A profound linguistic and structural analysis of 'Nufikha fis-Sur' (Blowing into the Horn), exploring whether it represents a mere horn instrument or the proclamation of an all-encompassing cosmic transformation and resurrection by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-05T15:00:00.000Z",
+  "created_at": "2026-10-05T15:00:00.000Z",
+  "updated_at": "2026-10-05T15:00:00.000Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "শিঙ্গায় ফুঁ",
+    "সূর",
+    "মহাজাগতিক রূপান্তর",
+    "পুনরুত্থান",
+    "শব্দতত্ত্ব",
+    "তাদাব্বুর",
+    "আয-যুমার",
+    "ইয়াসীন",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
   {
     "id": "4937ad37-156b-4ae0-84b0-8fd4d3ee6114",
     "slug": "17-topics-quran-nature-and-modern-science",
