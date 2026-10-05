@@ -21,17 +21,30 @@ export const Route = createFileRoute("/api/public/contact")({
           return Response.json({ error: "invalid_input" }, { status: 400 });
         }
 
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        // 1. Get turnstile settings from D1 first, fallback to Supabase
+        let turnstile: Record<string, any> = {};
+        let secret = "";
+        try {
+          const { d1GetSiteSettings } = await import("@/lib/d1");
+          const d1Settings = await d1GetSiteSettings(["turnstile", "turnstile_secret"]);
+          turnstile = d1Settings["turnstile"] || {};
+          secret = String(d1Settings["turnstile_secret"]?.secret_key ?? "");
+        } catch {}
 
-        const { data: settings } = await supabaseAdmin
-          .from("site_settings")
-          .select("key, value")
-          .in("key", ["turnstile", "turnstile_secret"]);
+        if (!secret) {
+          try {
+            const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+            const { data: settings } = await supabaseAdmin
+              .from("site_settings")
+              .select("key, value")
+              .in("key", ["turnstile", "turnstile_secret"]);
 
-        const get = (key: string) =>
-          (settings?.find((s) => s.key === key)?.value ?? {}) as Record<string, unknown>;
-        const turnstile = get("turnstile");
-        const secret = String(get("turnstile_secret")["secret_key"] ?? "");
+            const get = (key: string) =>
+              (settings?.find((s) => s.key === key)?.value ?? {}) as Record<string, unknown>;
+            if (!turnstile["enabled"]) turnstile = get("turnstile") as any;
+            if (!secret) secret = String(get("turnstile_secret")["secret_key"] ?? "");
+          } catch {}
+        }
 
         if (turnstile["enabled"] && secret) {
           if (!parsed.token) {
@@ -50,25 +63,35 @@ export const Route = createFileRoute("/api/public/contact")({
           }
         }
 
-        // Save to Cloudflare D1 first (0-2ms latency)
-        await d1SaveContactMessage({
-          name: parsed.name,
-          email: parsed.email,
-          subject: parsed.subject || undefined,
-          message: parsed.message,
-        });
-
-        // Backup to Supabase
-        const { error: insertError } = await supabaseAdmin
-          .from("contact_messages")
-          .insert({
+        // 2. Save to Cloudflare D1 first (0-2ms latency)
+        let d1Ok = false;
+        try {
+          const res = await d1SaveContactMessage({
             name: parsed.name,
             email: parsed.email,
-            subject: parsed.subject || null,
+            subject: parsed.subject || undefined,
             message: parsed.message,
-          }).catch(() => ({ error: null }));
+          });
+          if (res?.success) d1Ok = true;
+        } catch (d1Err) {
+          console.warn("Failed to save contact message to D1:", d1Err);
+        }
 
-        if (insertError) {
+        // 3. Backup to Supabase (non-blocking mirror)
+        try {
+          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          await supabaseAdmin
+            .from("contact_messages")
+            .insert({
+              name: parsed.name,
+              email: parsed.email,
+              subject: parsed.subject || null,
+              message: parsed.message,
+            });
+        } catch {}
+
+        if (!d1Ok) {
+          // If D1 also failed, return error
           return Response.json({ error: "store_failed" }, { status: 500 });
         }
 

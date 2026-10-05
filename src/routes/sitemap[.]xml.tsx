@@ -32,25 +32,42 @@ export const Route = createFileRoute("/sitemap.xml")({
         }
 
         try {
-          const supabase = createClient<Database>(
-            process.env['SUPABASE_URL']!,
-            process.env['SUPABASE_PUBLISHABLE_KEY']!,
-            { auth: { storage: undefined, persistSession: false, autoRefreshToken: false } },
+          const { d1Query } = await import("@/lib/d1");
+          const d1Rows = await d1Query<{ slug: string }>(
+            "SELECT slug FROM articles WHERE published = 1 AND deleted_at IS NULL LIMIT 500"
           );
-          const { data } = await supabase
-            .from("articles")
-            .select("slug")
-            .eq("published", true)
-            .order("published_at", { ascending: false })
-            .limit(500);
-          for (const a of data ?? []) {
-            const artUrl = `${BASE_URL}/articles/${a.slug}`;
-            if (!urls.includes(artUrl)) {
-              urls.push(artUrl);
+          for (const a of d1Rows ?? []) {
+            if (a.slug) {
+              const artUrl = `${BASE_URL}/articles/${a.slug}`;
+              if (!urls.includes(artUrl)) {
+                urls.push(artUrl);
+              }
+            }
+          }
+        } catch {}
+
+        try {
+          if (process.env['SUPABASE_URL'] && process.env['SUPABASE_PUBLISHABLE_KEY']) {
+            const supabase = createClient(
+              process.env['SUPABASE_URL'],
+              process.env['SUPABASE_PUBLISHABLE_KEY'],
+              { auth: { storage: undefined, persistSession: false, autoRefreshToken: false } },
+            );
+            const { data } = await supabase
+              .from("articles")
+              .select("slug")
+              .eq("published", true)
+              .order("published_at", { ascending: false })
+              .limit(500);
+            for (const a of data ?? []) {
+              const artUrl = `${BASE_URL}/articles/${a.slug}`;
+              if (!urls.includes(artUrl)) {
+                urls.push(artUrl);
+              }
             }
           }
         } catch {
-          // sitemap still serves static routes if the database is unreachable
+          // sitemap still serves static and D1 routes if Supabase is unreachable
         }
 
         const xml = `<?xml version="1.0" encoding="UTF-8"?>

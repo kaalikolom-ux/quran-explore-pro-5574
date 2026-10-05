@@ -210,13 +210,17 @@ function HomePage() {
           // Ignore API fetch error
         }
 
-        const { data } = await supabase
-          .from("articles")
-          .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)")
-          .eq("published", true)
-          .order("created_at", { ascending: false });
-
-        const dbArticles = data || [];
+        let dbArticles: any[] = [];
+        if (apiArticles.length === 0) {
+          try {
+            const { data } = await supabase
+              .from("articles")
+              .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)")
+              .eq("published", true)
+              .order("created_at", { ascending: false });
+            if (data) dbArticles = data;
+          } catch {}
+        }
         const cachedArticles = (await getCachedDynamicArticles().catch(() => [])) || [];
         const combinedMap = new Map<string, any>();
 

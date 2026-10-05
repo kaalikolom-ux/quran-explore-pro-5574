@@ -155,11 +155,21 @@ function ArticlesIndexPage() {
       })),
     staleTime: 1000 * 60 * 10,
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("authors")
-        .select("id, name_bn, name_en");
-      if (error) return [];
-      return data || [];
+      try {
+        const res = await fetch("/api/public/authors");
+        if (res.ok) {
+          const list = await res.json();
+          if (Array.isArray(list) && list.length > 0) return list;
+        }
+      } catch {}
+
+      try {
+        const { data, error } = await supabase
+          .from("authors")
+          .select("id, name_bn, name_en");
+        if (!error && data) return data;
+      } catch {}
+      return [];
     },
   });
 
@@ -221,37 +231,33 @@ function ArticlesIndexPage() {
         // Fall through to Supabase
       }
 
-      // ২. সুপাবেস ডাটাবেজ কুয়েরি
-      let q = supabase
-        .from("articles")
-        .select("*, author:authors(id, name_bn, name_en), category:categories(id, name_bn, name_en, slug)")
-        .order("created_at", { ascending: false });
-
-      if (!isAdmin) {
-        q = q.eq("published", true);
-      }
-
-      const { data, error } = await q;
-      let dbData = data || [];
-      if (error || dbData.length === 0) {
-        // Fallback plain query if joins fail
-        let fallbackQ = supabase
-          .from("articles")
-          .select("*")
-          .order("created_at", { ascending: false });
-        if (!isAdmin) {
-          fallbackQ = fallbackQ.eq("published", true);
-        }
-        const fallbackRes = await fallbackQ;
-        dbData = fallbackRes.data || [];
-        if (dbData.length === 0 && isAdmin) {
-          const pubRes = await supabase
+      // ২. সুপাবেস ডাটাবেজ ফলব্যাক (যদি API-তে আর্টিকেল না পাওয়া যায়)
+      let dbData: any[] = [];
+      if (apiArticles.length === 0) {
+        try {
+          let q = supabase
             .from("articles")
-            .select("*")
-            .eq("published", true)
+            .select("*, author:authors(id, name_bn, name_en), category:categories(id, name_bn, name_en, slug)")
             .order("created_at", { ascending: false });
-          dbData = pubRes.data || [];
-        }
+
+          if (!isAdmin) {
+            q = q.eq("published", true);
+          }
+
+          const { data, error } = await q;
+          dbData = data || [];
+          if (error || dbData.length === 0) {
+            let fallbackQ = supabase
+              .from("articles")
+              .select("*")
+              .order("created_at", { ascending: false });
+            if (!isAdmin) {
+              fallbackQ = fallbackQ.eq("published", true);
+            }
+            const fallbackRes = await fallbackQ;
+            dbData = fallbackRes.data || [];
+          }
+        } catch {}
       }
 
       // ৩. API ও ডাটাবেজের ফলাফল একত্রিত করা
@@ -301,24 +307,26 @@ function ArticlesIndexPage() {
     return () => window.removeEventListener("quran:articles-synced", handleSync);
   }, [queryClient]);
 
-  // রিয়েল-টাইম ক্যাটাগরি ও আর্টিকেল আপডেট হ্যান্ডলার
+  // রিয়েল-টাইম ক্যাটাগরি ও আর্টিকেল আপডেট হ্যান্ডলার (নিরাপদ ট্রাই-ক্যাচ)
   useEffect(() => {
-    const channel = supabase
-      .channel("public:categories-realtime")
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "categories" },
-        () => {
-          queryClient.invalidateQueries({ queryKey: ["categories"] });
-          queryClient.invalidateQueries({ queryKey: ["categories-list"] });
-          queryClient.invalidateQueries({ queryKey: ["articles"] });
-        }
-      )
-      .subscribe();
+    try {
+      const channel = supabase
+        .channel("public:categories-realtime")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "categories" },
+          () => {
+            queryClient.invalidateQueries({ queryKey: ["categories"] });
+            queryClient.invalidateQueries({ queryKey: ["categories-list"] });
+            queryClient.invalidateQueries({ queryKey: ["articles"] });
+          }
+        )
+        .subscribe();
 
-    return () => {
-      supabase.removeChannel(channel);
-    };
+      return () => {
+        try { supabase.removeChannel(channel); } catch {}
+      };
+    } catch {}
   }, [queryClient]);
 
   // Merge live query data with offline dynamic articles to ensure no articles are lost

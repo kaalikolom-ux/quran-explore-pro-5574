@@ -220,20 +220,35 @@ export const Route = createFileRoute("/api/public/newsletter")({
 
             const client = await getSafeSupabaseClient();
 
-            // If apiKey not provided in body, load from site_settings
+            // If apiKey not provided in body, load from site_settings (D1 First)
             if (!apiKey) {
-              const { data: settingsData } = await client
-                .from("site_settings")
-                .select("key, value")
-                .eq("key", "newsletter_settings")
-                .maybeSingle();
+              try {
+                const { d1GetSiteSettings } = await import("@/lib/d1");
+                const d1Settings = await d1GetSiteSettings(["newsletter_settings"]);
+                const settingsVal = (d1Settings["newsletter_settings"] ?? {}) as Record<string, any>;
+                apiKey = (settingsVal.resend_api_key ? String(settingsVal.resend_api_key).trim() : "") || (process.env.RESEND_API_KEY || "").trim();
+                if (!fromEmail) {
+                  fromEmail = settingsVal.from_email || "Quran Explore <onboarding@resend.dev>";
+                }
+                adminNotifyEmail = String(settingsVal.to_email || "newslater+notabene.inc@gmail.com").trim().toLowerCase();
+              } catch {}
 
-              const settingsVal = (settingsData?.value ?? {}) as Record<string, any>;
-              apiKey = (settingsVal.resend_api_key ? String(settingsVal.resend_api_key).trim() : "") || (process.env.RESEND_API_KEY || "").trim();
-              if (!fromEmail) {
-                fromEmail = settingsVal.from_email || "Quran Explore <onboarding@resend.dev>";
+              if (!apiKey) {
+                try {
+                  const { data: settingsData } = await client
+                    .from("site_settings")
+                    .select("key, value")
+                    .eq("key", "newsletter_settings")
+                    .maybeSingle();
+
+                  const settingsVal = (settingsData?.value ?? {}) as Record<string, any>;
+                  apiKey = (settingsVal.resend_api_key ? String(settingsVal.resend_api_key).trim() : "") || (process.env.RESEND_API_KEY || "").trim();
+                  if (!fromEmail) {
+                    fromEmail = settingsVal.from_email || "Quran Explore <onboarding@resend.dev>";
+                  }
+                  adminNotifyEmail = String(settingsVal.to_email || "newslater+notabene.inc@gmail.com").trim().toLowerCase();
+                } catch {}
               }
-              adminNotifyEmail = String(settingsVal.to_email || "newslater+notabene.inc@gmail.com").trim().toLowerCase();
             }
 
             if (!apiKey) {

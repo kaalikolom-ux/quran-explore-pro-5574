@@ -9,16 +9,26 @@ export const Route = createFileRoute("/api/public/settings")({
     handlers: {
       GET: async () => {
         try {
-          // 1. Check if Redis credentials are stored in Supabase site_settings
-          const { data: redisRow } = await supabase
-            .from("site_settings")
-            .select("value")
-            .eq("key", "redis_cache_settings")
-            .maybeSingle();
+          // 1. Check if Redis credentials are stored in D1 site_settings first
+          let redisConfig: { url?: string; token?: string; enabled?: boolean; prefix?: string } | undefined;
+          try {
+            const d1Redis = await d1GetSiteSettings(["redis_cache_settings"]);
+            if (d1Redis["redis_cache_settings"]) {
+              redisConfig = d1Redis["redis_cache_settings"];
+            }
+          } catch {}
 
-          const redisConfig = redisRow?.value as
-            | { url?: string; token?: string; enabled?: boolean; prefix?: string }
-            | undefined;
+          if (!redisConfig) {
+            try {
+              const { data: redisRow } = await supabase
+                .from("site_settings")
+                .select("value")
+                .eq("key", "redis_cache_settings")
+                .maybeSingle();
+
+              redisConfig = redisRow?.value as any;
+            } catch {}
+          }
 
           const redisKey = `${redisConfig?.prefix || "quran_cache:"}public_settings`;
 
@@ -138,15 +148,22 @@ export const Route = createFileRoute("/api/public/settings")({
           }
 
           // 2. Fetch Redis settings and invalidate Redis cache
-          const { data: redisRow } = await supabase
-            .from("site_settings")
-            .select("value")
-            .eq("key", "redis_cache_settings")
-            .maybeSingle();
+          let redisConfig: { url?: string; token?: string; enabled?: boolean; prefix?: string } | undefined;
+          try {
+            const d1Redis = await d1GetSiteSettings(["redis_cache_settings"]);
+            if (d1Redis["redis_cache_settings"]) redisConfig = d1Redis["redis_cache_settings"];
+          } catch {}
 
-          const redisConfig = redisRow?.value as
-            | { url?: string; token?: string; enabled?: boolean; prefix?: string }
-            | undefined;
+          if (!redisConfig) {
+            try {
+              const { data: redisRow } = await supabase
+                .from("site_settings")
+                .select("value")
+                .eq("key", "redis_cache_settings")
+                .maybeSingle();
+              redisConfig = redisRow?.value as any;
+            } catch {}
+          }
 
           if (redisConfig?.url && redisConfig?.token) {
             const redisKey = `${redisConfig.prefix || "quran_cache:"}public_settings`;
@@ -157,12 +174,19 @@ export const Route = createFileRoute("/api/public/settings")({
 
           // 3. Purge Cloudflare Edge cache for settings endpoint if configured
           try {
-            const { data: cfRow } = await supabase
-              .from("site_settings")
-              .select("value")
-              .eq("key", "cloudflare_cache_settings")
-              .maybeSingle();
-            const cfConfig = cfRow?.value as { zoneId?: string; apiToken?: string } | undefined;
+            let cfConfig: { zoneId?: string; apiToken?: string } | undefined;
+            const d1Cf = await d1GetSiteSettings(["cloudflare_cache_settings"]);
+            if (d1Cf["cloudflare_cache_settings"]) cfConfig = d1Cf["cloudflare_cache_settings"];
+
+            if (!cfConfig) {
+              const { data: cfRow } = await supabase
+                .from("site_settings")
+                .select("value")
+                .eq("key", "cloudflare_cache_settings")
+                .maybeSingle();
+              cfConfig = cfRow?.value as any;
+            }
+
             if (cfConfig?.zoneId && cfConfig?.apiToken) {
               await purgeCloudflareCache(cfConfig.zoneId, cfConfig.apiToken);
             }
