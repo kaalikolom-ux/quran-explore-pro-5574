@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";
 import { STATIC_AUTHORS, STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { Pagination } from "@/components/ui/pagination";
+import { useResponsivePageSize } from "@/hooks/use-mobile";
 
 function toBnDigits(num: number | string, isBn: boolean): string {
   if (!isBn) return String(num);
@@ -132,11 +133,12 @@ function AuthorsDirectoryPage() {
 
   const authorsList = Array.isArray(authors) && authors.length > 0 ? authors : Object.values(STATIC_AUTHORS);
   const [currentPage, setCurrentPage] = useState(1);
-  const AUTHORS_PER_PAGE = 6;
-  const totalPages = Math.ceil(authorsList.length / AUTHORS_PER_PAGE);
+  const authorsPerPage = useResponsivePageSize(12, 9);
+  const totalPages = Math.max(1, Math.ceil(authorsList.length / authorsPerPage));
+  const safeCurrentPage = Math.min(currentPage, totalPages);
   const paginatedAuthors = authorsList.slice(
-    (currentPage - 1) * AUTHORS_PER_PAGE,
-    currentPage * AUTHORS_PER_PAGE
+    (safeCurrentPage - 1) * authorsPerPage,
+    safeCurrentPage * authorsPerPage
   );
 
   return (
@@ -226,10 +228,10 @@ function AuthorsDirectoryPage() {
           {totalPages > 1 && (
             <div className="mt-8">
               <Pagination
-                currentPage={currentPage}
+                currentPage={safeCurrentPage}
                 totalPages={totalPages}
                 totalItems={authorsList.length}
-                itemsPerPage={AUTHORS_PER_PAGE}
+                itemsPerPage={authorsPerPage}
                 onPageChange={(p) => {
                   setCurrentPage(p);
                   const el = document.getElementById("authors-directory-top");

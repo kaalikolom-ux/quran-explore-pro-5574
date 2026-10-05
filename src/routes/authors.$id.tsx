@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useEffect } from "react";
 import { createFileRoute, Link, useSearch, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { User, Calendar, BookOpen, ArrowLeft, FileText } from "lucide-react";
@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
+import { useResponsivePageSize } from "@/hooks/use-mobile";
 import { STATIC_ARTICLES_META, STATIC_AUTHORS, STATIC_CATEGORIES } from "@/lib/staticArticlesMeta";
 import { isUuid } from "@/lib/utils";
 import { ArticleCardCover } from "@/components/ArticleCardCover";
@@ -159,13 +160,28 @@ function AuthorDetailPage() {
 
   const searchParams = useSearch({ from: "/authors/$id" });
   const navigate = useNavigate();
-  const POSTS_PER_PAGE = 6;
-  const currentPage = searchParams.page ? Math.max(1, Number(searchParams.page)) : 1;
-  const totalPages = Math.ceil(authorArticles.length / POSTS_PER_PAGE);
+  const postsPerPage = useResponsivePageSize(12, 9);
+  const rawPage = searchParams.page ? Math.max(1, Number(searchParams.page)) : 1;
+  const totalPages = Math.max(1, Math.ceil(authorArticles.length / postsPerPage));
+  const currentPage = Math.min(rawPage, totalPages);
   const paginatedArticles = authorArticles.slice(
-    (currentPage - 1) * POSTS_PER_PAGE,
-    currentPage * POSTS_PER_PAGE
+    (currentPage - 1) * postsPerPage,
+    currentPage * postsPerPage
   );
+
+  useEffect(() => {
+    if (rawPage > totalPages && totalPages > 0) {
+      navigate({
+        to: "/authors/$id",
+        params: { id },
+        search: (prev: any) => ({
+          ...prev,
+          page: totalPages === 1 ? undefined : totalPages,
+        }),
+        replace: true,
+      });
+    }
+  }, [rawPage, totalPages, id, navigate]);
 
   const handlePageChange = (newPage: number) => {
     navigate({
@@ -301,7 +317,7 @@ function AuthorDetailPage() {
               currentPage={currentPage}
               totalPages={totalPages}
               totalItems={authorArticles.length}
-              itemsPerPage={POSTS_PER_PAGE}
+              itemsPerPage={postsPerPage}
               onPageChange={handlePageChange}
               scrollToId="author-articles-section"
             />

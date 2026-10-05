@@ -11,6 +11,7 @@ import { useCategoryAccess } from "@/lib/accessControl";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Pagination } from "@/components/ui/pagination";
+import { useResponsivePageSize } from "@/hooks/use-mobile";
 import { STATIC_ARTICLES_META, STATIC_CATEGORIES, STATIC_AUTHORS, isArticleInCategory, isArticleInVisibleCategory } from "@/lib/staticArticlesMeta";
 import { isTagMatch, generateTagSlug } from "@/lib/tagHelper";
 import { ARTICLE_TOPICS, isArticleInTopic, getTopicBySlug } from "@/lib/articleTopics";
@@ -549,13 +550,27 @@ function ArticlesIndexPage() {
     return true;
   });
 
-  const POSTS_PER_PAGE = 6;
-  const currentPage = searchParams.page ? Math.max(1, Number(searchParams.page)) : 1;
-  const totalPages = Math.ceil(filteredArticles.length / POSTS_PER_PAGE);
+  const postsPerPage = useResponsivePageSize(12, 9);
+  const rawPage = searchParams.page ? Math.max(1, Number(searchParams.page)) : 1;
+  const totalPages = Math.max(1, Math.ceil(filteredArticles.length / postsPerPage));
+  const currentPage = Math.min(rawPage, totalPages);
   const paginatedArticles = filteredArticles.slice(
-    (currentPage - 1) * POSTS_PER_PAGE,
-    currentPage * POSTS_PER_PAGE
+    (currentPage - 1) * postsPerPage,
+    currentPage * postsPerPage
   );
+
+  useEffect(() => {
+    if (rawPage > totalPages && totalPages > 0) {
+      navigate({
+        to: "/articles",
+        search: (prev) => ({
+          ...prev,
+          page: totalPages === 1 ? undefined : totalPages,
+        }),
+        replace: true,
+      });
+    }
+  }, [rawPage, totalPages, navigate]);
 
   const handlePageChange = (newPage: number) => {
     navigate({
@@ -909,7 +924,7 @@ function ArticlesIndexPage() {
             currentPage={currentPage}
             totalPages={totalPages}
             totalItems={filteredArticles.length}
-            itemsPerPage={POSTS_PER_PAGE}
+            itemsPerPage={postsPerPage}
             onPageChange={handlePageChange}
             scrollToId="articles-list-top"
           />

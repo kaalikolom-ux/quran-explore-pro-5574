@@ -21,6 +21,7 @@ import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
 import { STATIC_ARTICLES_META, STATIC_CATEGORIES, isArticleInVisibleCategory } from "@/lib/staticArticlesMeta";
 import { useCategories } from "@/lib/menu";
 import { Pagination } from "@/components/ui/pagination";
+import { useResponsivePageSize } from "@/hooks/use-mobile";
 import { getCachedDynamicArticles, cacheDynamicArticles, getSyncCachedArticles } from "@/lib/dualSupportSync";
 import { SocialShareBar } from "@/components/SocialShareBar";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";
@@ -345,7 +346,7 @@ function HomePage() {
     handleOpenSearchWith(term);
   };
 
-  const HOME_POSTS_PER_PAGE = 6;
+  const homePostsPerPage = useResponsivePageSize(12, 9);
   const categoriesList = categoriesQuery.data || STATIC_CATEGORIES;
   const homeArticlesList = useMemo(() => {
     const list = articles.data || [];
@@ -353,10 +354,11 @@ function HomePage() {
 
     return list.filter((art: any) => isArticleInVisibleCategory(art, categoriesList));
   }, [articles.data, categoriesList, isAdmin]);
-  const homeTotalPages = Math.ceil(homeArticlesList.length / HOME_POSTS_PER_PAGE);
+  const homeTotalPages = Math.max(1, Math.ceil(homeArticlesList.length / homePostsPerPage));
+  const safeHomeArticlePage = Math.min(homeArticlePage, homeTotalPages);
   const displayedHomeArticles = homeArticlesList.slice(
-    (homeArticlePage - 1) * HOME_POSTS_PER_PAGE,
-    homeArticlePage * HOME_POSTS_PER_PAGE
+    (safeHomeArticlePage - 1) * homePostsPerPage,
+    safeHomeArticlePage * homePostsPerPage
   );
 
   return (
@@ -831,10 +833,10 @@ function HomePage() {
               {homeTotalPages > 1 && (
                 <div className="mt-8">
                   <Pagination
-                    currentPage={homeArticlePage}
+                    currentPage={safeHomeArticlePage}
                     totalPages={homeTotalPages}
                     totalItems={homeArticlesList.length}
-                    itemsPerPage={HOME_POSTS_PER_PAGE}
+                    itemsPerPage={homePostsPerPage}
                     onPageChange={(p) => {
                       setHomeArticlePage(p);
                       const el = document.getElementById("latest-articles-section");

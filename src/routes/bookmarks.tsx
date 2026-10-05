@@ -6,6 +6,7 @@ import { usePrefs } from "@/lib/prefs";
 import { useBookmarks } from "@/lib/bookmarks";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
+import { useResponsivePageSize } from "@/hooks/use-mobile";
 
 export const Route = createFileRoute("/bookmarks")({
   head: () => ({
@@ -21,8 +22,8 @@ function BookmarksPage() {
   const { t } = usePrefs();
   const { bookmarks, removeBookmark, clearBookmarks } = useBookmarks();
   const [currentPage, setCurrentPage] = useState(1);
-  const ITEMS_PER_PAGE = 6;
-  const totalPages = Math.ceil(bookmarks.length / ITEMS_PER_PAGE);
+  const itemsPerPage = useResponsivePageSize(12, 9);
+  const totalPages = Math.max(1, Math.ceil(bookmarks.length / itemsPerPage));
 
   useEffect(() => {
     if (currentPage > 1 && currentPage > totalPages) {
@@ -30,9 +31,10 @@ function BookmarksPage() {
     }
   }, [totalPages, currentPage]);
 
+  const safeCurrentPage = Math.min(currentPage, totalPages);
   const paginatedBookmarks = bookmarks.slice(
-    (currentPage - 1) * ITEMS_PER_PAGE,
-    currentPage * ITEMS_PER_PAGE
+    (safeCurrentPage - 1) * itemsPerPage,
+    safeCurrentPage * itemsPerPage
   );
 
   return (
@@ -138,10 +140,10 @@ function BookmarksPage() {
           {totalPages > 1 && (
             <div className="mt-8">
               <Pagination
-                currentPage={currentPage}
+                currentPage={safeCurrentPage}
                 totalPages={totalPages}
                 totalItems={bookmarks.length}
-                itemsPerPage={ITEMS_PER_PAGE}
+                itemsPerPage={itemsPerPage}
                 onPageChange={(p) => {
                   setCurrentPage(p);
                   const el = document.getElementById("bookmarks-top");

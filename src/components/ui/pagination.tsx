@@ -19,7 +19,7 @@ export function Pagination({
   totalPages,
   onPageChange,
   totalItems,
-  itemsPerPage = 6,
+  itemsPerPage = 12,
   className = "",
   showItemCount = true,
   scrollToId,
