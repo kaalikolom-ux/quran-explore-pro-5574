@@ -1,7 +1,7 @@
 // src/routes/api/public/authors.ts
 import { createFileRoute } from "@tanstack/react-router";
 import { d1Query, d1Execute } from "@/lib/d1";
-import { STATIC_AUTHORS } from "@/lib/staticArticlesMeta";
+import { STATIC_AUTHORS } from "@/lib/staticCategories";
 import { verifyAdmin } from "@/lib/edgeAuthServer";
 
 const CORS_HEADERS: Record<string, string> = {

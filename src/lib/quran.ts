@@ -1,6 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import { supabase } from "@/integrations/supabase/client";
 import { ALL_SURAHS_DATABASE } from "./quranSearchEngine";
 
 const API = "https://api.quran.com/api/v4";
@@ -39,51 +38,6 @@ async function getJson<T>(url: string): Promise<T> {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Quran API error ${res.status}`);
   return (await res.json()) as T;
-}
-
-/** Read the local (Supabase) mirror first so the app works offline. */
-async function mirrorChapters(): Promise<Chapter[] | null> {
-  try {
-    const { data, error } = await supabase
-      .from("quran_chapters")
-      .select("id, name_simple, name_arabic, translated_name, verses_count, revelation_place")
-      .order("id");
-    if (error || !data || data.length < 114) return null;
-    return data.map((c) => ({
-      id: c.id,
-      name_simple: c.name_simple,
-      name_arabic: c.name_arabic,
-      verses_count: c.verses_count,
-      revelation_place: c.revelation_place ?? "",
-      translated_name: { name: c.translated_name },
-    }));
-  } catch {
-    return null;
-  }
-}
-
-async function mirrorVerses(surah: number): Promise<Verse[] | null> {
-  try {
-    const { data, error } = await supabase
-      .from("quran_verses")
-      .select("surah, ayah, text_uthmani, words, bn_text, en_text")
-      .eq("surah", surah)
-      .order("ayah");
-    if (error || !data || data.length === 0) return null;
-    return data.map((v) => ({
-      id: v.surah * 1000 + v.ayah,
-      verse_number: v.ayah,
-      verse_key: `${v.surah}:${v.ayah}`,
-      text_uthmani: v.text_uthmani,
-      words: (v.words as unknown as QWord[]) ?? [],
-      translations: [
-        { resource_id: BN_TRANSLATION_ID, text: v.bn_text ?? "" },
-        { resource_id: EN_TRANSLATION_ID, text: v.en_text ?? "" },
-      ],
-    }));
-  } catch {
-    return null;
-  }
 }
 
 export const chaptersQuery = (lang: "bn" | "en") =>
@@ -156,6 +110,7 @@ export const audioQuery = (surah: number) =>
     staleTime: 1000 * 60 * 60 * 24,
     queryFn: async () => {
       try {
+        const { supabase } = await import("@/integrations/supabase/client");
         const { data: rows } = await supabase
           .from("quran_verses")
           .select("ayah, audio_url")

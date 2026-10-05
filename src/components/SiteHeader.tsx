@@ -32,9 +32,8 @@ import {
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePrefs, type ThemeMode } from "@/lib/prefs";
-import { useIsAdmin, signOutFast } from "@/lib/auth";
+import { useIsAdmin, signOutFast, useSession } from "@/lib/auth";
 import { useHeaderSettings } from "@/lib/site";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useCategories, useMenuItems } from "@/lib/menu";
 import { useFeaturedArticles } from "@/lib/featuredArticles";
@@ -74,7 +73,7 @@ export function SiteHeader() {
   const [articlesDropdownOpen, setArticlesDropdownOpen] = useState(false);
   const [topicSubmenuOpen, setTopicSubmenuOpen] = useState(false);
   const [featuredSubmenuOpen, setFeaturedSubmenuOpen] = useState(false);
-  const [user, setUser] = useState<any>(null);
+  const { user } = useSession();
   const routerState = useRouterState();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -132,18 +131,6 @@ export function SiteHeader() {
         };
     }
   };
-
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-    });
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
 
   const handleLogout = async () => {
     await signOutFast(queryClient);

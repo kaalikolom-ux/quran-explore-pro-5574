@@ -7,7 +7,6 @@ import { z } from "zod";
 import { usePrefs } from "@/lib/prefs";
 import { useMenuItems } from "@/lib/menu";
 import { useFooterSettings, useSocialMediaSettings } from "@/lib/site";
-import { supabase } from "@/integrations/supabase/client";
 import { SocialLinks } from "@/components/SocialLinks";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,27 +42,21 @@ export function SiteFooter() {
     try {
       let handled = false;
 
-      // Tier 1: Try secure RPC function (SECURITY DEFINER, immune to client RLS issues)
+      // Tier 1: Try Cloudflare Edge / D1 API
       try {
-        const { data: rpcData, error: rpcError } = await (supabase.rpc as any)("subscribe_newsletter", {
-          p_email: cleanEmail,
+        const res = await fetch("/api/public/newsletter", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "subscribe",
+            email: cleanEmail,
+            target_notification: "newslater+notabene.inc@gmail.com",
+          }),
         });
-        if (!rpcError && rpcData?.success) {
+        const resJson = await res.json().catch(() => ({}));
+        if (res.ok && resJson?.ok) {
           handled = true;
-        }
-      } catch {
-        // Fall through to next tier
-      }
-
-      // Tier 2: Try direct Supabase table insert
-      if (!handled) {
-        const { error: insertError } = await supabase
-          .from("newsletter_subscribers")
-          .insert({ email: cleanEmail });
-
-        if (!insertError) {
-          handled = true;
-        } else if (insertError.code === "23505" || insertError.message?.toLowerCase().includes("duplicate")) {
+        } else if (resJson?.error?.toLowerCase().includes("duplicate") || resJson?.code === "23505") {
           toast.info(
             lang === "en"
               ? "You are already subscribed!"
@@ -71,23 +64,40 @@ export function SiteFooter() {
           );
           setSubscribed(true);
           return;
-        } else {
-          // Tier 3: If direct insert hits RLS error (42501), fallback to server route which uses supabaseAdmin
-          const res = await fetch("/api/public/newsletter", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              action: "subscribe",
-              email: cleanEmail,
-              target_notification: "newslater+notabene.inc@gmail.com",
-            }),
+        }
+      } catch {
+        // Fall through to next tier
+      }
+
+      // Tier 2: Dynamic Supabase fallback
+      if (!handled) {
+        try {
+          const { supabase } = await import("@/integrations/supabase/client");
+          const { data: rpcData, error: rpcError } = await (supabase.rpc as any)("subscribe_newsletter", {
+            p_email: cleanEmail,
           });
-          const resJson = await res.json().catch(() => ({}));
-          if (res.ok && resJson?.ok) {
+          if (!rpcError && rpcData?.success) {
             handled = true;
           } else {
-            throw new Error(resJson?.error || insertError.message);
+            const { error: insertError } = await supabase
+              .from("newsletter_subscribers")
+              .insert({ email: cleanEmail });
+            if (!insertError) {
+              handled = true;
+            } else if (insertError.code === "23505" || insertError.message?.toLowerCase().includes("duplicate")) {
+              toast.info(
+                lang === "en"
+                  ? "You are already subscribed!"
+                  : "আপনি ইতিমধ্যে সাবস্ক্রাইব করেছেন!"
+              );
+              setSubscribed(true);
+              return;
+            } else {
+              throw new Error(insertError.message);
+            }
           }
+        } catch (subErr: any) {
+          throw new Error(subErr.message || "Failed to subscribe");
         }
       }
 

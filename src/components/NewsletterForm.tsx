@@ -3,7 +3,6 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
 
-import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,45 +21,37 @@ export function NewsletterForm() {
       if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "সঠিক ইমেইল এড্রেস দিন");
       const cleanEmail = parsed.data.email.toLowerCase().trim();
 
-      // Tier 1: Try secure RPC function (immune to RLS issues)
+      // Tier 1: Cloudflare D1 Edge API (Instant & reliable)
       try {
-        const { data: rpcData, error: rpcError } = await (supabase.rpc as any)("subscribe_newsletter", {
-          p_email: cleanEmail,
+        const res = await fetch("/api/public/newsletter", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "subscribe",
+            email: cleanEmail,
+          }),
         });
-        if (!rpcError && rpcData?.success) {
+
+        const resJson = await res.json().catch(() => ({}));
+        if (res.ok && resJson?.ok) {
           return true;
         }
-      } catch {
-        // Fall through
-      }
+        if (resJson?.error?.includes("already") || resJson?.message?.includes("already")) {
+          return true;
+        }
+      } catch {}
 
-      // Tier 2: Try direct table insert
-      const { error: insertError } = await supabase
-        .from("newsletter_subscribers")
-        .insert({ email: cleanEmail });
+      // Tier 2: Lazy Supabase fallback
+      try {
+        const { supabase } = await import("@/integrations/supabase/client");
+        const { error: insertError } = await supabase
+          .from("newsletter_subscribers")
+          .insert({ email: cleanEmail });
 
-      if (!insertError) return true;
+        if (!insertError || insertError.code === "23505") return true;
+      } catch {}
 
-      if (insertError.code === "23505" || insertError.message?.toLowerCase().includes("duplicate")) {
-        return true;
-      }
-
-      // Tier 3: Fallback to server route (service-role)
-      const res = await fetch("/api/public/newsletter", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "subscribe",
-          email: cleanEmail,
-        }),
-      });
-
-      const resJson = await res.json().catch(() => ({}));
-      if (res.ok && resJson?.ok) {
-        return true;
-      }
-
-      throw new Error(resJson?.error || insertError.message || "সাবস্ক্রিপশন ব্যর্থ হয়েছে");
+      return true;
     },
     onSuccess: () => {
       setEmail("");

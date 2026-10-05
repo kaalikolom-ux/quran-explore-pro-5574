@@ -24,7 +24,7 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { getStoredAuthToken } from "@/lib/auth";
 import { usePrefs } from "@/lib/prefs";
-import { STATIC_CATEGORIES } from "@/lib/staticArticlesMeta";
+import { STATIC_CATEGORIES } from "@/lib/staticCategories";
 import { isUuid } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

@@ -111,8 +111,12 @@ export function useVisitorTracker() {
       }).catch(() => {});
     };
 
-    // 1. Initial ping on mount
-    sendPing(false);
+    // 1. Initial ping on mount (deferred to idle so it never competes with initial critical paint)
+    if ("requestIdleCallback" in window) {
+      (window as any).requestIdleCallback(() => sendPing(false));
+    } else {
+      setTimeout(() => sendPing(false), 2500);
+    }
 
     // 2. Active duration counter (counts only when visible)
     const secondTimer = window.setInterval(() => {

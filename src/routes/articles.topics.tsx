@@ -38,10 +38,12 @@ import {
   getTopicsWithCounts 
 } from "@/lib/articleTopics";
 import { 
-  STATIC_ARTICLES_META, 
+  STATIC_ARTICLES_META 
+} from "@/lib/staticArticlesMeta";
+import { 
   STATIC_CATEGORIES, 
   isArticleInVisibleCategory 
-} from "@/lib/staticArticlesMeta";
+} from "@/lib/staticCategories";
 import { getCachedDynamicArticles, getSyncCachedArticles } from "@/lib/dualSupportSync";
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";

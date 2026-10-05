@@ -112,6 +112,12 @@ export default defineConfig(({ command }) => ({
           if (normId.includes("staticarticlesdata")) {
             return "data-static-articles";
           }
+          if (normId.includes("statichomearticles")) {
+            return "data-home-articles";
+          }
+          if (normId.includes("staticcategories")) {
+            return "data-categories";
+          }
           if (normId.includes("staticarticlesmeta")) {
             return "data-articles-meta";
           }

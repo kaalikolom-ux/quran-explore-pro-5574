@@ -6,7 +6,6 @@ import { ArrowRight, BookOpen, BookA, FileText, Search, Settings, Sparkles, Comp
 import { chaptersQuery, localNumber } from "@/lib/quran";
 import { usePrefs } from "@/lib/prefs";
 import { useIsAdmin } from "@/lib/auth";
-import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { Typewriter } from "@/components/Typewriter";
@@ -18,7 +17,8 @@ const GlobalSearchDialog = React.lazy(() =>
 import { QURAN_THEMATIC_DATABASE } from "@/lib/quranThematicData";
 import { searchQuranSurahs, bnToEnDigits, ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
 import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
-import { STATIC_ARTICLES_META, STATIC_CATEGORIES, isArticleInVisibleCategory } from "@/lib/staticArticlesMeta";
+import { STATIC_CATEGORIES, isArticleInVisibleCategory } from "@/lib/staticCategories";
+import { STATIC_HOME_ARTICLES } from "@/lib/staticHomeArticles";
 import { useCategories } from "@/lib/menu";
 import { Pagination } from "@/components/ui/pagination";
 import { useResponsivePageSize } from "@/hooks/use-mobile";
@@ -161,22 +161,9 @@ function HomePage() {
     initialData: () => {
       const syncCached = getSyncCachedArticles();
       if (syncCached.length > 0) {
-        const combined = new Map<string, any>();
-        for (const item of STATIC_ARTICLES_META) {
-          const key = item.slug || item.id;
-          if (key) combined.set(key, item);
-        }
-        for (const item of syncCached) {
-          const key = item.slug || item.id;
-          if (key) combined.set(key, item);
-        }
-        return Array.from(combined.values()).sort((a: any, b: any) => {
-          const timeA = new Date(a.created_at || a.published_at || 0).getTime();
-          const timeB = new Date(b.created_at || b.published_at || 0).getTime();
-          return timeB - timeA;
-        }) as any;
+        return syncCached;
       }
-      return STATIC_ARTICLES_META as any;
+      return STATIC_HOME_ARTICLES as any;
     },
     initialDataUpdatedAt: 0,
     refetchOnMount: true,
@@ -213,6 +200,7 @@ function HomePage() {
         let dbArticles: any[] = [];
         if (apiArticles.length === 0) {
           try {
+            const { supabase } = await import("@/integrations/supabase/client");
             const { data } = await supabase
               .from("articles")
               .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)")
@@ -228,7 +216,7 @@ function HomePage() {
           const key = item.slug || item.id;
           if (!key) return;
           const existing = combinedMap.get(key);
-          const staticMatch = STATIC_ARTICLES_META.find(
+          const staticMatch = STATIC_HOME_ARTICLES.find(
             (s) => s.slug === key || s.id === key
           );
           const itemTitleEnValid = item.title_en && !hasBengaliCharacters(item.title_en);
@@ -246,7 +234,7 @@ function HomePage() {
           });
         };
 
-        for (const item of STATIC_ARTICLES_META) {
+        for (const item of STATIC_HOME_ARTICLES) {
           const key = item.slug || item.id;
           if (key) combinedMap.set(key, item);
         }
@@ -273,7 +261,7 @@ function HomePage() {
       } catch {
         const syncCached = getSyncCachedArticles();
         if (syncCached.length > 0) return syncCached;
-        return STATIC_ARTICLES_META;
+        return STATIC_HOME_ARTICLES;
       }
     },
   });
@@ -771,7 +759,7 @@ function HomePage() {
             <>
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full min-w-0">
                 {displayedHomeArticles.map((a: any) => {
-                  const staticMatch = STATIC_ARTICLES_META.find((s) => s.slug === a.slug || s.id === a.id);
+                  const staticMatch = STATIC_HOME_ARTICLES.find((s) => s.slug === a.slug || s.id === a.id);
                   const title = lang === "en"
                     ? (a.title_en && !hasBengaliCharacters(a.title_en)
                         ? a.title_en

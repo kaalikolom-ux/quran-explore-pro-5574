@@ -2,7 +2,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { d1Query, d1Execute } from "@/lib/d1";
-import { STATIC_CATEGORIES } from "@/lib/staticArticlesMeta";
+import { STATIC_CATEGORIES } from "@/lib/staticCategories";
 import { verifyAdmin } from "@/lib/edgeAuthServer";
 
 const CORS_HEADERS: Record<string, string> = {

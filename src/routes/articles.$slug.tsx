@@ -31,7 +31,15 @@ import {
 import React, { useState, useMemo, useEffect, lazy, Suspense } from "react";
 import { toast } from "sonner";
 
-import { supabase } from "@/integrations/supabase/client";
+let _sbClient: any = null;
+async function getSupabase() {
+  if (!_sbClient) {
+    const mod = await import("@/integrations/supabase/client");
+    _sbClient = mod.supabase;
+  }
+  return _sbClient;
+}
+
 import { d1FindArticle } from "@/lib/d1";
 import { usePrefs } from "@/lib/prefs";
 import { useCategoryAccess } from "@/lib/accessControl";
@@ -54,7 +62,6 @@ import {
   parseArticleDisclaimer,
   stripArticleDisclaimerComment,
 } from "@/components/ArticleDisclaimerBox";
-import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { ALL_ARTICLES_NAV, ArticleNavItem } from "@/lib/allArticlesNav";
 import { SocialShareBar } from "@/components/SocialShareBar";
@@ -104,38 +111,21 @@ export function getNavArticles(
   const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[currentSlugOrId || ""] || cleanSlug;
   const targetId = currentArticle?.id || (isUuid(currentSlugOrId || "") ? currentSlugOrId : null);
 
-  // Master list combines STATIC_ARTICLES_META, ALL_ARTICLES_NAV, and any dynamically passed articles
+  // Master list combines ALL_ARTICLES_NAV and any dynamically passed articles
   const map = new Map<string, ArticleNavItem>();
 
-  // 1. First add from STATIC_ARTICLES_META (primary source of truth)
-  for (const a of STATIC_ARTICLES_META) {
-    if (a && (a.slug || a.id) && a.published !== false && !a.deleted_at) {
+  // 1. First add from ALL_ARTICLES_NAV (primary navigation source)
+  for (const a of ALL_ARTICLES_NAV) {
+    if (a && (a.slug || a.id)) {
       const key = a.slug || a.id;
       map.set(key, {
         id: a.id,
         slug: SLUG_ALIASES[a.slug] || a.slug,
         title_bn: a.title_bn,
         title_en: a.title_en || null,
-        published_at: a.published_at || a.created_at,
-        category_id: a.category_id,
+        published_at: (a as any).published_at,
+        category_id: (a as any).category_id,
       });
-    }
-  }
-
-  // 2. Add from ALL_ARTICLES_NAV if missing
-  for (const a of ALL_ARTICLES_NAV) {
-    if (a && (a.slug || a.id)) {
-      const key = a.slug || a.id;
-      if (!map.has(key)) {
-        map.set(key, {
-          id: a.id,
-          slug: SLUG_ALIASES[a.slug] || a.slug,
-          title_bn: a.title_bn,
-          title_en: a.title_en || null,
-          published_at: (a as any).published_at,
-          category_id: (a as any).category_id,
-        });
-      }
     }
   }
 
@@ -317,6 +307,7 @@ export const Route = createFileRoute("/articles/$slug")({
       } catch {}
 
       // 3. Fallback to Supabase Database (if not found in D1)
+      const supabase = await getSupabase();
       for (const candidate of slugCandidates) {
         const { data } = await supabase
           .from("articles")
@@ -404,7 +395,7 @@ export const Route = createFileRoute("/articles/$slug")({
 
     const meta =
       loaderData?.article ||
-      STATIC_ARTICLES_META.find(
+      ALL_ARTICLES_NAV.find(
         (a) =>
           a.slug === params.slug ||
           a.slug === cleanSlug ||
@@ -694,6 +685,7 @@ function SingleArticlePage() {
           }
         }
 
+        const supabase = await getSupabase();
         const slugCandidates = Array.from(
           new Set([effectiveSlug, slug, cleanSlug, ...reverseAliases].filter(Boolean))
         );
@@ -915,6 +907,7 @@ function SingleArticlePage() {
     queryFn: async () => {
       let rawDb: any[] = [];
       try {
+        const supabase = await getSupabase();
         const { data: dbArticles } = await supabase
           .from("articles")
           .select("id, slug, title_bn, title_en, created_at, published_at")
@@ -968,6 +961,7 @@ function SingleArticlePage() {
       const newStatus = !article.published;
 
       // ডাটাবেজে আগে থেকে আছে কিনা চেক করা (slug বা id দিয়ে)
+      const supabase = await getSupabase();
       let dbMatch: any = null;
       if (article.slug) {
         const { data } = await supabase

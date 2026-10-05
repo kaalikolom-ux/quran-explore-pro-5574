@@ -5,7 +5,8 @@ import { User, FileText, ChevronRight, PenTool } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";
-import { STATIC_AUTHORS, STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+import { STATIC_AUTHORS } from "@/lib/staticCategories";
 import { Pagination } from "@/components/ui/pagination";
 import { useResponsivePageSize } from "@/hooks/use-mobile";
 

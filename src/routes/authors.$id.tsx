@@ -9,7 +9,8 @@ import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
 import { useResponsivePageSize } from "@/hooks/use-mobile";
-import { STATIC_ARTICLES_META, STATIC_AUTHORS, STATIC_CATEGORIES } from "@/lib/staticArticlesMeta";
+import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+import { STATIC_AUTHORS, STATIC_CATEGORIES } from "@/lib/staticCategories";
 import { isUuid } from "@/lib/utils";
 import { ArticleCardCover } from "@/components/ArticleCardCover";
 

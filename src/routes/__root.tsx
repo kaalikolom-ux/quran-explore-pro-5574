@@ -8,7 +8,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, lazy, Suspense, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { PrefsProvider } from "../lib/prefs";
@@ -17,14 +17,16 @@ import { SiteFooter } from "../components/SiteFooter";
 import { SiteBottomBar } from "../components/SiteBottomBar";
 import { BackToTop } from "../components/BackToTop";
 import { Toaster } from "../components/ui/sonner";
-import { supabase } from "../integrations/supabase/client";
+import { onAuthChange } from "../lib/auth";
 import { useQueryPersistence } from "../lib/query-persist";
 import { useDualSupportSync } from "../lib/dualSupportSync";
 import { registerOfflineWorker } from "../lib/pwa";
 import { runOneTimeStoragePurge } from "../lib/offline";
 import { DEFAULT_FB_APP_ID } from "../lib/site";
 import { VisitorTrackerMount } from "../lib/visitorTracker";
-import { GoogleOneTap } from "../components/GoogleOneTap";
+const GoogleOneTap = lazy(() =>
+  import("../components/GoogleOneTap").then((m) => ({ default: m.GoogleOneTap }))
+);
 
 function NotFoundComponent() {
   return (
@@ -257,11 +259,9 @@ function RootShell({ children }: { children: ReactNode }) {
 function AuthSync() {
   const router = useRouter();
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
-      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+    return onAuthChange(() => {
       router.invalidate();
     });
-    return () => data.subscription.unsubscribe();
   }, [router]);
   return null;
 }
@@ -318,7 +318,11 @@ function RootComponent() {
         </div>
         <SiteBottomBar />
         {!isBareLayout && <BackToTop />}
-        {!isBareLayout && <GoogleOneTap />}
+        {!isBareLayout && (
+          <Suspense fallback={null}>
+            <GoogleOneTap />
+          </Suspense>
+        )}
         <Toaster />
       </PrefsProvider>
     </QueryClientProvider>

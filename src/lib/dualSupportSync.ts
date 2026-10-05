@@ -1,10 +1,13 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
+async function getSupabase() {
+  const mod = await import("@/integrations/supabase/client");
+  return mod.supabase;
+}
 import { toast } from "sonner";
 import { get, set, del } from "idb-keyval";
 import { saveSurahOffline, getSurahOffline } from "@/lib/offline";
-import { STATIC_AUTHORS, STATIC_CATEGORIES } from "@/lib/staticArticlesMeta";
+import { STATIC_AUTHORS, STATIC_CATEGORIES } from "@/lib/staticCategories";
 
 export const SYNC_STORAGE_KEY = "quran_offline_dynamic_articles_v1";
 export const SYNC_META_STORAGE_KEY = "quran_offline_articles_meta_v1";
@@ -404,6 +407,7 @@ export async function flushPendingSyncQueue(): Promise<number> {
     const queue = (await get<PendingSyncItem[]>(PENDING_QUEUE_KEY)) || [];
     if (queue.length === 0) return 0;
 
+    const supabase = await getSupabase();
     const remaining: PendingSyncItem[] = [];
 
     for (const item of queue) {
@@ -487,6 +491,7 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
     // 3. Fetch fresh published and dynamic articles directly from Supabase
     let dbArticles: any[] = [];
     try {
+      const supabase = await getSupabase();
       const { data, error } = await supabase
         .from("articles")
         .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
@@ -543,6 +548,7 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
 
     // 5.5. Fetch & cache latest categories
     try {
+      const supabase = await getSupabase();
       const { data: dbCats } = await supabase
         .from("categories")
         .select("id, slug, name_bn, name_en, show_in_menu, sort_order, is_restricted")
@@ -612,6 +618,7 @@ export async function syncQuranVersesAndTranslations(queryClient?: any): Promise
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
 
+    const supabase = await getSupabase();
     const [transRes, verseRes, metaRes, engRes] = await Promise.all([
       (supabase as any).from("verse_translations").select("surah, ayah, lang, text, note, updated_at"),
       (supabase as any).from("quran_verses").select("surah, ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en, updated_at"),

@@ -24,8 +24,7 @@ import {
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePrefs } from "@/lib/prefs";
-import { useIsAdmin, signOutFast } from "@/lib/auth";
-import { supabase } from "@/integrations/supabase/client";
+import { useIsAdmin, signOutFast, useSession } from "@/lib/auth";
 import { toast } from "sonner";
 import { useCategories, useMenuItems } from "@/lib/menu";
 import { useFeaturedArticles } from "@/lib/featuredArticles";
@@ -43,26 +42,11 @@ export function SiteBottomBar() {
   const [featuredAccordionOpen, setFeaturedAccordionOpen] = useState(false);
   const [topicsAccordionOpen, setTopicsAccordionOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [user, setUser] = useState<any>(null);
+  const { user } = useSession();
   const routerState = useRouterState();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const currentPath = routerState.location.pathname;
-
-  // Supabase Auth Listener
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
 
   // Global custom event listeners to toggle/open/close menu from anywhere
   useEffect(() => {

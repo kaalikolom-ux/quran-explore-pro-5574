@@ -1,6 +1,20 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { supabase } from "@/integrations/supabase/client";
+let _settingsPromise: Promise<Record<string, any>> | null = null;
+async function fetchPublicSettings(): Promise<Record<string, any>> {
+  if (typeof window === "undefined") return {};
+  if (!_settingsPromise) {
+    _settingsPromise = fetch("/api/public/settings")
+      .then((res) => (res.ok ? res.json() : {}))
+      .catch(() => ({}))
+      .finally(() => {
+        setTimeout(() => {
+          _settingsPromise = null;
+        }, 30000);
+      });
+  }
+  return _settingsPromise;
+}
 
 export interface HeaderSettings {
   siteTitle: string;
@@ -93,24 +107,21 @@ export function useHeaderSettings() {
     staleTime: 5 * 60 * 1000,
     queryFn: async (): Promise<HeaderSettings> => {
       try {
-        const { data, error } = await supabase
-          .from("site_settings")
-          .select("value")
-          .eq("key", "header_settings")
-          .maybeSingle();
-        if (error || !data?.value) return DEFAULT_HEADER_SETTINGS;
-        const val = typeof data.value === "string" ? JSON.parse(data.value) : data.value;
-        return {
-          ...DEFAULT_HEADER_SETTINGS,
-          ...val,
-          announcement: {
-            ...DEFAULT_HEADER_SETTINGS.announcement,
-            ...(val.announcement || {}),
-          },
-        };
-      } catch {
-        return DEFAULT_HEADER_SETTINGS;
-      }
+        const settings = await fetchPublicSettings();
+        const raw = settings.header_settings;
+        if (raw) {
+          const val = typeof raw === "string" ? JSON.parse(raw) : raw;
+          return {
+            ...DEFAULT_HEADER_SETTINGS,
+            ...val,
+            announcement: {
+              ...DEFAULT_HEADER_SETTINGS.announcement,
+              ...(val.announcement || {}),
+            },
+          };
+        }
+      } catch {}
+      return DEFAULT_HEADER_SETTINGS;
     },
   });
 }
@@ -121,20 +132,17 @@ export function useFooterSettings() {
     staleTime: 5 * 60 * 1000,
     queryFn: async (): Promise<FooterSettings> => {
       try {
-        const { data, error } = await supabase
-          .from("site_settings")
-          .select("value")
-          .eq("key", "footer_settings")
-          .maybeSingle();
-        if (error || !data?.value) return DEFAULT_FOOTER_SETTINGS;
-        const val = typeof data.value === "string" ? JSON.parse(data.value) : data.value;
-        return {
-          ...DEFAULT_FOOTER_SETTINGS,
-          ...val,
-        };
-      } catch {
-        return DEFAULT_FOOTER_SETTINGS;
-      }
+        const settings = await fetchPublicSettings();
+        const raw = settings.footer_settings;
+        if (raw) {
+          const val = typeof raw === "string" ? JSON.parse(raw) : raw;
+          return {
+            ...DEFAULT_FOOTER_SETTINGS,
+            ...val,
+          };
+        }
+      } catch {}
+      return DEFAULT_FOOTER_SETTINGS;
     },
   });
 }
@@ -145,24 +153,21 @@ export function useSocialMediaSettings() {
     staleTime: 5 * 60 * 1000,
     queryFn: async (): Promise<SocialMediaSettings> => {
       try {
-        const { data, error } = await supabase
-          .from("site_settings")
-          .select("value")
-          .eq("key", "social_media_settings")
-          .maybeSingle();
-        if (error || !data?.value) return DEFAULT_SOCIAL_MEDIA_SETTINGS;
-        const val = typeof data.value === "string" ? JSON.parse(data.value) : data.value;
-        return {
-          ...DEFAULT_SOCIAL_MEDIA_SETTINGS,
-          ...val,
-          facebookAppId: val.facebookAppId ?? DEFAULT_SOCIAL_MEDIA_SETTINGS.facebookAppId,
-          facebookAdmins: val.facebookAdmins ?? "",
-          facebookPageId: val.facebookPageId ?? "",
-          links: Array.isArray(val.links) ? val.links : DEFAULT_SOCIAL_MEDIA_SETTINGS.links,
-        };
-      } catch {
-        return DEFAULT_SOCIAL_MEDIA_SETTINGS;
-      }
+        const settings = await fetchPublicSettings();
+        const raw = settings.social_media_settings;
+        if (raw) {
+          const val = typeof raw === "string" ? JSON.parse(raw) : raw;
+          return {
+            ...DEFAULT_SOCIAL_MEDIA_SETTINGS,
+            ...val,
+            facebookAppId: val.facebookAppId ?? DEFAULT_SOCIAL_MEDIA_SETTINGS.facebookAppId,
+            facebookAdmins: val.facebookAdmins ?? "",
+            facebookPageId: val.facebookPageId ?? "",
+            links: Array.isArray(val.links) ? val.links : DEFAULT_SOCIAL_MEDIA_SETTINGS.links,
+          };
+        }
+      } catch {}
+      return DEFAULT_SOCIAL_MEDIA_SETTINGS;
     },
   });
 }
@@ -172,49 +177,33 @@ export function useSocialLinks() {
     queryKey: ["social-links"],
     staleTime: 5 * 60 * 1000,
     queryFn: async () => {
-      // 1. First check social_media_settings from site_settings
+      // 1. First check social_media_settings from site_settings (Edge API)
       try {
-        const { data: sData } = await supabase
-          .from("site_settings")
-          .select("value")
-          .eq("key", "social_media_settings")
-          .maybeSingle();
-        if (sData?.value) {
-          const sVal = typeof sData.value === "string" ? JSON.parse(sData.value) : sData.value;
-          if (Array.isArray(sVal.links)) {
-            const activeLinks = sVal.links
-              .filter((l: any) => l.enabled && l.url && l.url.trim() !== "")
-              .map((l: any, idx: number) => ({
-                id: l.id || `social-${l.platform}-${idx}`,
-                platform: l.platform,
-                label: l.label || l.platform,
-                url: l.url,
-                sort_order: l.sort_order ?? idx,
-              }));
-            if (activeLinks.length > 0) {
-              return activeLinks;
-            }
+        const settings = await fetchPublicSettings();
+        const sVal = settings.social_media_settings
+          ? typeof settings.social_media_settings === "string"
+            ? JSON.parse(settings.social_media_settings)
+            : settings.social_media_settings
+          : null;
+        if (sVal && Array.isArray(sVal.links)) {
+          const activeLinks = sVal.links
+            .filter((l: any) => l.enabled && l.url && l.url.trim() !== "")
+            .map((l: any, idx: number) => ({
+              id: l.id || `social-${l.platform}-${idx}`,
+              platform: l.platform,
+              label: l.label || l.platform,
+              url: l.url,
+              sort_order: l.sort_order ?? idx,
+            }));
+          if (activeLinks.length > 0) {
+            return activeLinks;
           }
         }
       } catch {
         // Fallback
       }
 
-      // 2. Query social_links table
-      try {
-        const { data, error } = await supabase
-          .from("social_links")
-          .select("id, platform, label, url, sort_order")
-          .eq("visible", true)
-          .order("sort_order");
-        if (!error && data && data.length > 0) {
-          return data;
-        }
-      } catch {
-        // Fallback
-      }
-
-      // 3. Fallback to default active social links
+      // 2. Fallback to default active social links
       return DEFAULT_SOCIAL_MEDIA_SETTINGS.links
         .filter((l) => l.enabled && l.url)
         .map((l, idx) => ({
@@ -235,14 +224,26 @@ export function useTurnstileConfig() {
     queryKey: ["turnstile-config"],
     staleTime: 5 * 60 * 1000,
     queryFn: async (): Promise<TurnstileConfig> => {
-      const { data, error } = await supabase
-        .from("site_settings")
-        .select("value")
-        .eq("key", "turnstile")
-        .maybeSingle();
-      if (error) throw error;
-      const v = (data?.value ?? {}) as Partial<TurnstileConfig>;
-      return { site_key: v.site_key ?? "", enabled: Boolean(v.enabled) };
+      try {
+        const settings = await fetchPublicSettings();
+        const v = (settings.turnstile ?? {}) as Partial<TurnstileConfig>;
+        if (v && typeof v === "object" && typeof v.enabled !== "undefined") {
+          return { site_key: v.site_key ?? "", enabled: Boolean(v.enabled) };
+        }
+      } catch {}
+      try {
+        const { supabase } = await import("@/integrations/supabase/client");
+        const { data, error } = await supabase
+          .from("site_settings")
+          .select("value")
+          .eq("key", "turnstile")
+          .maybeSingle();
+        if (!error && data?.value) {
+          const v = data.value as Partial<TurnstileConfig>;
+          return { site_key: v.site_key ?? "", enabled: Boolean(v.enabled) };
+        }
+      } catch {}
+      return { site_key: "", enabled: false };
     },
   });
 }
@@ -251,6 +252,7 @@ export function usePage(slug: string) {
   return useQuery({
     queryKey: ["page", slug],
     queryFn: async () => {
+      const { supabase } = await import("@/integrations/supabase/client");
       const { data, error } = await supabase
         .from("pages")
         .select("*")

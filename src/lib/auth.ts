@@ -2,7 +2,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import type { Session, User } from "@supabase/supabase-js";
-import { supabase } from "@/integrations/supabase/client";
 
 export interface EdgeUser {
   id: string;
@@ -111,14 +110,18 @@ if (typeof window !== "undefined") {
       })
       .catch(() => {});
   } else {
-    // Supabase fallback background sync
-    try {
-      supabase.auth.getSession().then(({ data }) => {
-        if (data?.session && !_currentSession) {
-          setCachedSession(toCompatibleSession(data.session));
-        }
-      }).catch(() => {});
-    } catch {}
+    // Supabase fallback background sync (lazy-loaded so it never blocks edge/home hydration)
+    if (typeof window !== "undefined") {
+      try {
+        import("@/integrations/supabase/client").then(({ supabase }) => {
+          supabase.auth.getSession().then(({ data }) => {
+            if (data?.session && !_currentSession) {
+              setCachedSession(toCompatibleSession(data.session));
+            }
+          }).catch(() => {});
+        }).catch(() => {});
+      } catch {}
+    }
   }
 }
 
@@ -158,6 +161,13 @@ export function setCachedSession(session: any) {
   }
 
   _listeners.forEach((fn) => fn(_currentSession));
+}
+
+export function onAuthChange(callback: (session: Session | null) => void) {
+  _listeners.add(callback);
+  return () => {
+    _listeners.delete(callback);
+  };
 }
 
 export function useSession() {
@@ -351,6 +361,7 @@ export async function signOutFast(queryClient?: any) {
   }
 
   try {
+    const { supabase } = await import("@/integrations/supabase/client");
     await Promise.race([
       supabase.auth.signOut({ scope: "local" }).catch(() => {}),
       new Promise((resolve) => setTimeout(resolve, 300)),

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { STATIC_ARTICLES_META, STATIC_CATEGORIES } from "@/lib/staticArticlesMeta";
+import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+import { STATIC_CATEGORIES } from "@/lib/staticCategories";
 import { SLUG_ALIASES } from "@/lib/slugAliases";
 import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { supabase } from "@/integrations/supabase/client";
