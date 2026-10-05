@@ -406,6 +406,10 @@ export async function edgeActivate2Fa(params: { secret: string; code: string; em
   if (!res.ok || !data.ok) {
     throw new Error(data.message || data.error || "2FA অ্যাক্টিভেশন ব্যর্থ হয়েছে।");
   }
+  if (_currentSession?.user) {
+    _currentSession.user.totp_enabled = true;
+    setCachedSession(_currentSession);
+  }
   return data;
 }
 
@@ -423,6 +427,10 @@ export async function edgeDisable2Fa(userEmail?: string) {
   const data = await res.json();
   if (!res.ok || !data.ok) {
     throw new Error(data.message || data.error || "2FA নিষ্ক্রিয়করণ ব্যর্থ হয়েছে।");
+  }
+  if (_currentSession?.user) {
+    _currentSession.user.totp_enabled = false;
+    setCachedSession(_currentSession);
   }
   return data;
 }

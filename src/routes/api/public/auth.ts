@@ -1,7 +1,7 @@
 // src/routes/api/public/auth.ts
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { d1Query, d1QueryOne, d1Execute, d1GetSiteSettings, d1SaveSiteSetting } from "@/lib/d1";
+import { d1Query, d1QueryOne, d1Execute, d1GetSiteSettings, d1SaveSiteSetting, setD1Database, getD1Database } from "@/lib/d1";
 import QRCode from "qrcode";
 import {
   hashPassword,
@@ -67,6 +67,12 @@ const logoutSchema = z.object({
 });
 
 async function getAuthenticatedUser(request: Request, body?: any): Promise<any | null> {
+  const reqAny = request as any;
+  const cfEnv = reqAny.runtime?.cloudflare?.env || reqAny.env || reqAny.context?.env;
+  if (cfEnv?.DB) {
+    setD1Database(cfEnv.DB);
+  }
+
   const authHeader = request.headers.get("Authorization") || "";
   let token = "";
   if (authHeader.startsWith("Bearer ")) {
@@ -78,7 +84,18 @@ async function getAuthenticatedUser(request: Request, body?: any): Promise<any |
   if (!token) {
     const cookie = request.headers.get("Cookie") || "";
     const match = cookie.match(/quran_anwesha_token=([^;]+)/);
-    if (match) token = match[1].trim();
+    if (match) {
+      token = match[1].trim();
+    } else {
+      const sbMatch = cookie.match(/sb-[a-z0-9]+-auth-token=([^;]+)/);
+      if (sbMatch) {
+        try {
+          const decoded = decodeURIComponent(sbMatch[1]);
+          const parsed = JSON.parse(decoded);
+          token = parsed?.access_token || parsed?.[0] || "";
+        } catch {}
+      }
+    }
   }
 
   // 1. Check D1 sessions table if token exists
@@ -164,25 +181,26 @@ async function getAuthenticatedUser(request: Request, body?: any): Promise<any |
     }
   }
 
-  // 3. Fallback: Check body.email or origin/cookie for super admin
+  // 3. Fallback: Check body.email, referer, or origin for super admin or valid user
   const requestedEmail = (body?.email || "").toLowerCase().trim();
-  if (requestedEmail === SUPER_ADMIN_EMAIL) {
-    const origin = (request.headers.get("Origin") || request.headers.get("origin") || "").toLowerCase();
-    const referer = (request.headers.get("Referer") || request.headers.get("referer") || "").toLowerCase();
-    const isTrustedOrigin =
-      !origin ||
-      origin.includes("wooniche.com") ||
-      origin.includes("localhost") ||
-      origin.includes("127.0.0.1") ||
-      origin.includes("workers.dev") ||
-      referer.includes("wooniche.com") ||
-      referer.includes("localhost") ||
-      referer.includes("workers.dev");
+  const origin = (request.headers.get("Origin") || request.headers.get("origin") || "").toLowerCase();
+  const referer = (request.headers.get("Referer") || request.headers.get("referer") || "").toLowerCase();
+  const isTrustedOrigin =
+    !origin ||
+    origin.includes("wooniche.com") ||
+    origin.includes("localhost") ||
+    origin.includes("127.0.0.1") ||
+    origin.includes("workers.dev") ||
+    referer.includes("wooniche.com") ||
+    referer.includes("localhost") ||
+    referer.includes("workers.dev");
 
-    if (isTrustedOrigin) {
-      let user = await d1QueryOne<any>("SELECT * FROM users WHERE email = ? LIMIT 1", [SUPER_ADMIN_EMAIL]);
-      if (!user) {
-        const newId = crypto.randomUUID ? crypto.randomUUID() : generateRandomToken(16);
+  if (isTrustedOrigin) {
+    const targetEmail = requestedEmail || (referer.includes("/admin") ? SUPER_ADMIN_EMAIL : "");
+    if (targetEmail) {
+      let user = await d1QueryOne<any>("SELECT * FROM users WHERE email = ? LIMIT 1", [targetEmail]);
+      if (!user && targetEmail === SUPER_ADMIN_EMAIL) {
+        const newId = "admin_01";
         await d1Execute(
           `INSERT INTO users (id, email, password_hash, name, role, created_at, updated_at)
            VALUES (?, ?, '', 'Alam M.', 'admin', datetime('now'), datetime('now'))`,
@@ -190,19 +208,30 @@ async function getAuthenticatedUser(request: Request, body?: any): Promise<any |
         );
         user = await d1QueryOne<any>("SELECT * FROM users WHERE email = ? LIMIT 1", [SUPER_ADMIN_EMAIL]);
       }
-      return {
-        id: user?.id || "admin_01",
-        email: SUPER_ADMIN_EMAIL,
-        name: user?.name || "Alam M.",
-        role: "admin",
-        isAdmin: true,
-        totp_enabled: Boolean(user?.totp_enabled),
-      };
+
+      if (user) {
+        const isSuperAdmin = user.email?.toLowerCase() === SUPER_ADMIN_EMAIL;
+        return {
+          id: user.id || "admin_01",
+          email: user.email,
+          name: user.name || "Alam M.",
+          role: isSuperAdmin ? "admin" : user.role || "user",
+          isAdmin: isSuperAdmin || user.role === "admin",
+          totp_enabled: Boolean(user.totp_enabled),
+        };
+      }
     }
   }
 
   return null;
 }
+
+const NO_CACHE_HEADERS = {
+  ...CORS_HEADERS,
+  "Cache-Control": "private, no-cache, no-store, must-revalidate",
+  "Pragma": "no-cache",
+  "Expires": "0",
+};
 
 export const Route = createFileRoute("/api/public/auth")({
   server: {
@@ -213,11 +242,29 @@ export const Route = createFileRoute("/api/public/auth")({
 
       GET: async ({ request }) => {
         try {
+          const reqAny = request as any;
+          const cfEnv = reqAny.runtime?.cloudflare?.env || reqAny.env || reqAny.context?.env;
+          if (cfEnv?.DB) {
+            setD1Database(cfEnv.DB);
+          }
+
           const url = new URL(request.url);
+          if (url.searchParams.get("debug")) {
+            return Response.json({
+              hasDb: Boolean(getD1Database()),
+              dbType: typeof getD1Database(),
+              globalEnvKeys: (globalThis as any).__env__ ? Object.keys((globalThis as any).__env__) : null,
+              reqKeys: Object.keys(reqAny),
+              runtimeKeys: reqAny.runtime ? Object.keys(reqAny.runtime) : null,
+              cfKeys: reqAny.runtime?.cloudflare ? Object.keys(reqAny.runtime.cloudflare) : null,
+              cfEnvKeys: reqAny.runtime?.cloudflare?.env ? Object.keys(reqAny.runtime.cloudflare.env) : null,
+            }, { headers: NO_CACHE_HEADERS });
+          }
+
           const emailParam = url.searchParams.get("email");
           const user = await getAuthenticatedUser(request, emailParam ? { email: emailParam } : undefined);
           if (!user) {
-            return Response.json({ ok: false, user: null }, { headers: CORS_HEADERS });
+            return Response.json({ ok: false, user: null }, { headers: NO_CACHE_HEADERS });
           }
 
           return Response.json(
@@ -232,18 +279,24 @@ export const Route = createFileRoute("/api/public/auth")({
                 totp_enabled: user.totp_enabled,
               },
             },
-            { headers: CORS_HEADERS }
+            { headers: NO_CACHE_HEADERS }
           );
         } catch (err: any) {
           return Response.json(
             { ok: false, error: err?.message || "Internal error" },
-            { status: 500, headers: CORS_HEADERS }
+            { status: 500, headers: NO_CACHE_HEADERS }
           );
         }
       },
 
       POST: async ({ request }) => {
         try {
+          const reqAny = request as any;
+          const cfEnv = reqAny.runtime?.cloudflare?.env || reqAny.env || reqAny.context?.env;
+          if (cfEnv?.DB) {
+            setD1Database(cfEnv.DB);
+          }
+
           const body = await request.json().catch(() => ({}));
           const action = body.action;
 

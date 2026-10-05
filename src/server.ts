@@ -76,11 +76,17 @@ const MEMORY_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      if (env) {
+        (globalThis as any).__env__ = env;
+        (globalThis as any).env = env;
+      }
       if ((env as any)?.DB) {
         setD1Database((env as any).DB);
+        (globalThis as any).__D1_DB__ = (env as any).DB;
       }
       if ((env as any)?.AI) {
         setCloudflareAI((env as any).AI);
+        (globalThis as any).__CF_AI__ = (env as any).AI;
       }
 
       const url = new URL(request.url);
@@ -321,13 +327,19 @@ export default {
       const isDynamic =
         url.searchParams.has("fresh") ||
         url.searchParams.has("preview") ||
+        url.searchParams.has("_t") ||
         url.pathname.startsWith("/admin") ||
         url.pathname.startsWith("/auth") ||
         url.pathname.startsWith("/api/admin") ||
+        url.pathname.startsWith("/api/public/auth") ||
+        url.pathname.startsWith("/api/public/2fa") ||
+        url.pathname.startsWith("/api/public/auth-otp") ||
         (url.pathname.startsWith("/api/public/settings") && request.method !== "GET") ||
         url.pathname.startsWith("/api/public/contact") ||
         url.pathname.startsWith("/api/public/analytics") ||
-        Boolean(request.headers.get("cookie")?.includes("sb-access-token"));
+        Boolean(request.headers.get("authorization")) ||
+        Boolean(request.headers.get("cookie")?.includes("sb-access-token")) ||
+        Boolean(request.headers.get("cookie")?.includes("quran_anwesha_token"));
 
       // Clean query parameters to avoid cache fragmentation
       const cleanParams = new URLSearchParams(url.searchParams);

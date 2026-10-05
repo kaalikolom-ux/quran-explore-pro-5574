@@ -60,20 +60,32 @@ export function TwoFactorAdmin() {
 
   useEffect(() => {
     loadFactors();
-  }, []);
+  }, [user?.email, user?.totp_enabled]);
 
   async function loadFactors() {
     setLoading(true);
     try {
       const token = await ensureValidAuthToken();
-      const userEmail = user?.email || "";
-      const url = userEmail ? `/api/public/auth?email=${encodeURIComponent(userEmail)}` : "/api/public/auth";
+      let userEmail = user?.email || "";
+      if (!userEmail && typeof window !== "undefined") {
+        try {
+          const raw = localStorage.getItem("quran_anwesha_edge_session");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            userEmail = parsed?.user?.email || "";
+          }
+        } catch {}
+      }
+      const emailQuery = userEmail ? `email=${encodeURIComponent(userEmail)}&` : "";
+      const url = `/api/public/auth?${emailQuery}_t=${Date.now()}`;
       const res = await fetch(url, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
+        cache: "no-store",
       });
       if (res.ok) {
         const data = await res.json();
-        if (data?.user?.totp_enabled) {
+        const isTotpActive = Boolean(data?.user?.totp_enabled || (data?.ok && user?.totp_enabled));
+        if (isTotpActive) {
           setFactors([
             {
               id: "totp_edge",
@@ -126,6 +138,17 @@ export function TwoFactorAdmin() {
         code: verifyCode.trim(),
         email: user?.email || undefined,
       });
+
+      setFactors([
+        {
+          id: "totp_edge",
+          friendly_name: "Google Authenticator",
+          factor_type: "totp",
+          status: "verified",
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+        },
+      ]);
 
       toast.success(
         lang === "bn"
@@ -195,6 +218,7 @@ export function TwoFactorAdmin() {
     setUnenrollBusy(true);
     try {
       await edgeDisable2Fa(user?.email || undefined);
+      setFactors([]);
 
       // Clear emergency reset flag if any
       try {
