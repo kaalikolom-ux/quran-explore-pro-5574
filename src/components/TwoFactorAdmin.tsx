@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { edgeEnroll2Fa, edgeActivate2Fa, edgeDisable2Fa, getStoredAuthToken, useSession } from "@/lib/auth";
+import { edgeEnroll2Fa, edgeActivate2Fa, edgeDisable2Fa, getStoredAuthToken, ensureValidAuthToken, useSession } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -65,7 +65,7 @@ export function TwoFactorAdmin() {
   async function loadFactors() {
     setLoading(true);
     try {
-      const token = getStoredAuthToken();
+      const token = await ensureValidAuthToken();
       if (!token) {
         setFactors([]);
         return;

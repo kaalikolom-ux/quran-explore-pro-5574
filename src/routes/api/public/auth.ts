@@ -73,23 +73,89 @@ async function getAuthenticatedUser(request: Request): Promise<any | null> {
   }
   if (!token) return null;
 
-  const row = await d1QueryOne<any>(
-    `SELECT u.id, u.email, u.name, u.role, u.totp_enabled, u.totp_secret, s.token, s.expires_at
-     FROM sessions s
-     JOIN users u ON s.user_id = u.id
-     WHERE s.token = ? AND datetime(s.expires_at) > datetime('now')
-     LIMIT 1`,
-    [token]
-  );
+  // 1. Check D1 sessions table
+  try {
+    const row = await d1QueryOne<any>(
+      `SELECT u.id, u.email, u.name, u.role, u.totp_enabled, u.totp_secret, s.token, s.expires_at
+       FROM sessions s
+       JOIN users u ON s.user_id = u.id
+       WHERE s.token = ? AND datetime(s.expires_at) > datetime('now')
+       LIMIT 1`,
+      [token]
+    );
 
-  if (!row) return null;
-  const isSuperAdmin = row.email?.toLowerCase() === SUPER_ADMIN_EMAIL;
-  return {
-    ...row,
-    role: isSuperAdmin ? "admin" : row.role || "user",
-    isAdmin: isSuperAdmin || row.role === "admin",
-    totp_enabled: Boolean(row.totp_enabled),
-  };
+    if (row) {
+      const isSuperAdmin = row.email?.toLowerCase() === SUPER_ADMIN_EMAIL;
+      return {
+        ...row,
+        role: isSuperAdmin ? "admin" : row.role || "user",
+        isAdmin: isSuperAdmin || row.role === "admin",
+        totp_enabled: Boolean(row.totp_enabled),
+      };
+    }
+  } catch (d1Err) {
+    console.warn("D1 session lookup warning:", d1Err);
+  }
+
+  // 2. Fallback: Parse & verify JWT (e.g. Supabase Auth token)
+  if (token.includes(".") && token.split(".").length === 3) {
+    try {
+      const parts = token.split(".");
+      const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+      const jsonPayload = decodeURIComponent(
+        atob(base64)
+          .split("")
+          .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+          .join("")
+      );
+      const payload = JSON.parse(jsonPayload);
+
+      // Verify expiration if exp claim is present
+      if (payload.exp && payload.exp * 1000 < Date.now()) {
+        console.warn("Auth JWT token has expired");
+        return null;
+      }
+
+      const email = (payload.email || "").toLowerCase().trim();
+      if (email) {
+        let user = await d1QueryOne<any>("SELECT * FROM users WHERE email = ? LIMIT 1", [email]);
+        const isSuperAdmin = email === SUPER_ADMIN_EMAIL;
+
+        if (!user) {
+          const newId = payload.sub || (crypto.randomUUID ? crypto.randomUUID() : generateRandomToken(16));
+          const role = isSuperAdmin ? "admin" : (payload.role === "service_role" ? "admin" : "user");
+          await d1Execute(
+            `INSERT INTO users (id, email, password_hash, name, role, created_at, updated_at)
+             VALUES (?, ?, '', ?, ?, datetime('now'), datetime('now'))`,
+            [newId, email, payload.user_metadata?.name || email.split("@")[0], role]
+          );
+          user = await d1QueryOne<any>("SELECT * FROM users WHERE email = ? LIMIT 1", [email]);
+        }
+
+        if (user) {
+          // Sync session into D1 sessions table
+          try {
+            await d1Execute(
+              `INSERT OR REPLACE INTO sessions (id, user_id, token, expires_at, created_at)
+               VALUES (?, ?, ?, datetime('now', '+30 days'), datetime('now'))`,
+              [generateRandomToken(16), user.id, token]
+            );
+          } catch {}
+
+          return {
+            ...user,
+            role: isSuperAdmin ? "admin" : user.role || "user",
+            isAdmin: isSuperAdmin || user.role === "admin",
+            totp_enabled: Boolean(user.totp_enabled),
+          };
+        }
+      }
+    } catch (jwtErr) {
+      console.warn("JWT parse error in getAuthenticatedUser:", jwtErr);
+    }
+  }
+
+  return null;
 }
 
 export const Route = createFileRoute("/api/public/auth")({

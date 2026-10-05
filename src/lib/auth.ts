@@ -127,16 +127,56 @@ if (typeof window !== "undefined") {
 
 export function getStoredAuthToken(): string {
   if (typeof window === "undefined") return "";
+  if (_currentSession?.access_token) return _currentSession.access_token;
+  if (_currentSession?.token) return _currentSession.token;
+
   const direct = localStorage.getItem(TOKEN_KEY);
   if (direct) return direct;
+
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed?.token) return parsed.token;
+      if (parsed?.access_token) return parsed.access_token;
     }
   } catch {}
+
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith("sb-") && key.endsWith("-auth-token")) {
+        const item = localStorage.getItem(key);
+        if (item) {
+          const parsed = JSON.parse(item);
+          if (parsed?.access_token) return parsed.access_token;
+          if (parsed?.token) return parsed.token;
+        }
+      }
+    }
+  } catch {}
+
+  try {
+    const match = document.cookie.match(/quran_anwesha_token=([^;]+)/);
+    if (match) return match[1].trim();
+  } catch {}
+
   return "";
+}
+
+export async function ensureValidAuthToken(): Promise<string> {
+  let token = getStoredAuthToken();
+  if (!token && typeof window !== "undefined") {
+    try {
+      const { supabase } = await import("@/integrations/supabase/client");
+      const { data } = await supabase.auth.getSession();
+      if (data?.session?.access_token) {
+        token = data.session.access_token;
+        setCachedSession(data.session);
+      }
+    } catch {}
+  }
+  return token;
 }
 
 export function setCachedSession(session: any) {
@@ -292,7 +332,7 @@ export async function edgeSignUp(params: { email: string; password: string; name
 }
 
 export async function edgeEnroll2Fa() {
-  const token = getStoredAuthToken();
+  const token = await ensureValidAuthToken();
   const res = await fetch("/api/public/auth", {
     method: "POST",
     headers: {
@@ -309,7 +349,7 @@ export async function edgeEnroll2Fa() {
 }
 
 export async function edgeActivate2Fa(params: { secret: string; code: string }) {
-  const token = getStoredAuthToken();
+  const token = await ensureValidAuthToken();
   const res = await fetch("/api/public/auth", {
     method: "POST",
     headers: {
@@ -326,7 +366,7 @@ export async function edgeActivate2Fa(params: { secret: string; code: string }) 
 }
 
 export async function edgeDisable2Fa() {
-  const token = getStoredAuthToken();
+  const token = await ensureValidAuthToken();
   const res = await fetch("/api/public/auth", {
     method: "POST",
     headers: {
