@@ -32,6 +32,7 @@ import { Route as AuthorsIdRouteImport } from './routes/authors.$id'
 import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as SurahIdRouteImport } from './routes/surah.$id'
 import { Route as ApiAdminCacheRouteImport } from './routes/api/admin/cache'
+import { Route as ApiPublicAiSearchRouteImport } from './routes/api/public/ai-search'
 import { Route as ApiPublicAnalyticsRouteImport } from './routes/api/public/analytics'
 import { Route as ApiPublicArticlesRouteImport } from './routes/api/public/articles'
 import { Route as ApiPublicAuthRouteImport } from './routes/api/public/auth'
@@ -163,6 +164,11 @@ const ApiAdminCacheRoute = ApiAdminCacheRouteImport.update({
   path: '/api/admin/cache',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAiSearchRoute = ApiPublicAiSearchRouteImport.update({
+  id: '/api/public/ai-search',
+  path: '/api/public/ai-search',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAnalyticsRoute = ApiPublicAnalyticsRouteImport.update({
   id: '/api/public/analytics',
   path: '/api/public/analytics',
@@ -264,6 +270,7 @@ export interface FileRoutesByFullPath {
   '/articles/': typeof ArticlesIndexRoute
   '/authors/': typeof AuthorsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
+  '/api/public/ai-search': typeof ApiPublicAiSearchRoute
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/articles': typeof ApiPublicArticlesRoute
   '/api/public/auth': typeof ApiPublicAuthRoute
@@ -304,6 +311,7 @@ export interface FileRoutesByTo {
   '/articles': typeof ArticlesIndexRoute
   '/authors': typeof AuthorsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
+  '/api/public/ai-search': typeof ApiPublicAiSearchRoute
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/articles': typeof ApiPublicArticlesRoute
   '/api/public/auth': typeof ApiPublicAuthRoute
@@ -345,6 +353,7 @@ export interface FileRoutesById {
   '/articles/': typeof ArticlesIndexRoute
   '/authors/': typeof AuthorsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
+  '/api/public/ai-search': typeof ApiPublicAiSearchRoute
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/articles': typeof ApiPublicArticlesRoute
   '/api/public/auth': typeof ApiPublicAuthRoute
@@ -387,6 +396,7 @@ export interface FileRouteTypes {
     | '/articles/'
     | '/authors/'
     | '/api/admin/cache'
+    | '/api/public/ai-search'
     | '/api/public/analytics'
     | '/api/public/articles'
     | '/api/public/auth'
@@ -427,6 +437,7 @@ export interface FileRouteTypes {
     | '/articles'
     | '/authors'
     | '/api/admin/cache'
+    | '/api/public/ai-search'
     | '/api/public/analytics'
     | '/api/public/articles'
     | '/api/public/auth'
@@ -467,6 +478,7 @@ export interface FileRouteTypes {
     | '/articles/'
     | '/authors/'
     | '/api/admin/cache'
+    | '/api/public/ai-search'
     | '/api/public/analytics'
     | '/api/public/articles'
     | '/api/public/auth'
@@ -508,6 +520,7 @@ export interface RootRouteChildren {
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   AuthorsIndexRoute: typeof AuthorsIndexRoute
   ApiAdminCacheRoute: typeof ApiAdminCacheRoute
+  ApiPublicAiSearchRoute: typeof ApiPublicAiSearchRoute
   ApiPublicAnalyticsRoute: typeof ApiPublicAnalyticsRoute
   ApiPublicArticlesRoute: typeof ApiPublicArticlesRoute
   ApiPublicAuthRoute: typeof ApiPublicAuthRoute
@@ -688,6 +701,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminCacheRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/ai-search': {
+      id: '/api/public/ai-search'
+      path: '/api/public/ai-search'
+      fullPath: '/api/public/ai-search'
+      preLoaderRoute: typeof ApiPublicAiSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/analytics': {
       id: '/api/public/analytics'
       path: '/api/public/analytics'
@@ -820,6 +840,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesIndexRoute: ArticlesIndexRoute,
   AuthorsIndexRoute: AuthorsIndexRoute,
   ApiAdminCacheRoute: ApiAdminCacheRoute,
+  ApiPublicAiSearchRoute: ApiPublicAiSearchRoute,
   ApiPublicAnalyticsRoute: ApiPublicAnalyticsRoute,
   ApiPublicArticlesRoute: ApiPublicArticlesRoute,
   ApiPublicAuthRoute: ApiPublicAuthRoute,

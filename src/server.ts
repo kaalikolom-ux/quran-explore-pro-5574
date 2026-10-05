@@ -5,6 +5,7 @@ import { renderErrorPage } from "./lib/error-page";
 import { STATIC_ARTICLES_META } from "./lib/staticArticlesMeta";
 import { SLUG_ALIASES } from "./lib/slugAliases";
 import { setD1Database } from "./lib/d1";
+import { setCloudflareAI } from "./lib/cloudflare-ai";
 
 function escapeHtml(str: string): string {
   return str
@@ -77,6 +78,9 @@ export default {
     try {
       if ((env as any)?.DB) {
         setD1Database((env as any).DB);
+      }
+      if ((env as any)?.AI) {
+        setCloudflareAI((env as any).AI);
       }
 
       const url = new URL(request.url);

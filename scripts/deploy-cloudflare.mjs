@@ -27,6 +27,9 @@ for (const workerName of targetWorkers) {
         database_id: "e973f275-f733-432b-8e61-85ad15dbd013"
       }
     ];
+    config.ai = {
+      binding: "AI"
+    };
     fs.writeFileSync(wranglerConfigPath, JSON.stringify(config, null, 2), "utf-8");
   }
   execSync("npx nitro deploy --prebuilt", { stdio: "inherit" });

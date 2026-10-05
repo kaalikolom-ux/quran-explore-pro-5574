@@ -14,7 +14,8 @@ import {
   CheckCircle2,
   Clock,
   HelpCircle,
-  Tag
+  Tag,
+  Loader2
 } from "lucide-react";
 
 import { usePrefs } from "@/lib/prefs";
@@ -28,6 +29,7 @@ import {
   ALL_SURAHS_DATABASE,
   SearchMatchedSurah
 } from "@/lib/quranSearchEngine";
+import type { TadabburAiResult } from "@/lib/cloudflare-ai";
 import {
   Dialog,
   DialogContent,
@@ -50,7 +52,7 @@ export function GlobalSearchDialog({
   const navigate = useNavigate();
   const [query, setQuery] = useState(initialQuery);
   const deferredQuery = useDeferredValue(query);
-  const [activeTab, setActiveTab] = useState<"all" | "topics" | "surahs" | "articles">("all");
+  const [activeTab, setActiveTab] = useState<"all" | "ai" | "articles" | "topics" | "surahs">("all");
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Sync initial query when opened
@@ -165,6 +167,48 @@ export function GlobalSearchDialog({
     });
   }, [cleanQ, articlesQuery.data]);
 
+  // 4. AI Tadabbur & Semantic Search query
+  const aiSearchQuery = useQuery({
+    queryKey: ["global-ai-search", deferredQuery.trim(), lang],
+    queryFn: async () => {
+      const q = deferredQuery.trim();
+      if (!q) return null;
+      const res = await fetch(`/api/public/ai-search?q=${encodeURIComponent(q)}&lang=${lang}`);
+      if (!res.ok) throw new Error("AI search failed");
+      return (await res.json()) as TadabburAiResult;
+    },
+    enabled: !!deferredQuery.trim() && (activeTab === "ai" || activeTab === "all"),
+    staleTime: 5 * 60 * 1000,
+  });
+
+  const renderFormattedInsight = (text: string) => {
+    return text.split("\n\n").map((para, i) => {
+      return (
+        <p key={i} className="text-sm leading-relaxed text-foreground/90 whitespace-pre-line">
+          {para.split(/(\*\*.*?\*\*)/g).map((part, j) => {
+            if (part.startsWith("**") && part.endsWith("**")) {
+              return (
+                <strong key={j} className="font-bold text-foreground">
+                  {part.slice(2, -2)}
+                </strong>
+              );
+            }
+            return part;
+          })}
+        </p>
+      );
+    });
+  };
+
+  const aiPromptSuggestions = [
+    { label: "মহাবিশ্ব সৃষ্টি ও রূপান্তর", q: "মহাবিশ্ব সৃষ্টি ও রূপান্তর" },
+    { label: "লোহা অবতীর্ণের রহস্য ও বিজ্ঞান", q: "লোহা অবতীর্ণের রহস্য" },
+    { label: "সমুদ্রের অন্ধকার ও অভ্যন্তরীণ তরঙ্গ", q: "সমুদ্রের অন্ধকার ও তরঙ্গ" },
+    { label: "ধৈর্য ও আত্মিক প্রশান্তি", q: "ধৈর্য ও মানসিক প্রশান্তি" },
+    { label: "মানব সৃষ্টি ও ভ্রূণতত্ত্বের ধাপ", q: "মানব সৃষ্টি ও ভ্রূণতত্ত্ব" },
+    { label: "আকাশ ও পৃথিবীর নিখুঁত ভারসাম্য", q: "আকাশ ও পৃথিবীর ভারসাম্য" },
+  ];
+
   const totalResults =
     (cleanQ ? matchedArticles.length : 0) +
     (cleanQ ? matchedTopics.length : 0) +
@@ -243,6 +287,16 @@ export function GlobalSearchDialog({
             সব ফলাফল {cleanQ && `(${totalResults})`}
           </button>
           <button
+            onClick={() => setActiveTab("ai")}
+            className={`flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
+              activeTab === "ai"
+                ? "bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-xs font-bold"
+                : "text-amber-600 dark:text-amber-400 hover:bg-amber-500/10"
+            }`}
+          >
+            <Sparkles className="size-3 animate-pulse text-amber-400" /> তাদাব্বুর এআই
+          </button>
+          <button
             onClick={() => setActiveTab("articles")}
             className={`flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
               activeTab === "articles"
@@ -299,8 +353,8 @@ export function GlobalSearchDialog({
             </div>
           )}
 
-          {/* যদি কিছু না লেখা থাকে: পপুলার সাজেশন চিপস */}
-          {!cleanQ && (
+          {/* যদি কিছু না লেখা থাকে এবং activeTab !== 'ai': পপুলার সাজেশন চিপস */}
+          {!cleanQ && activeTab !== "ai" && (
             <div className="space-y-3">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                 <Flame className="size-3.5 text-amber-500" /> জনপ্রিয় অনুসন্ধানের বিষয়সমূহ
@@ -316,6 +370,186 @@ export function GlobalSearchDialog({
                   </button>
                 ))}
               </div>
+            </div>
+          )}
+
+          {/* AI প্রিভিউ কার্ড (যখন activeTab === 'all' এবং ইউজার সার্চ করছে) */}
+          {activeTab === "all" && cleanQ && (
+            <div className="p-3.5 rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-card to-primary/5 space-y-2 shadow-xs">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="size-4 text-amber-500 animate-pulse" />
+                  <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
+                    তাদাব্বুর এআই ভাবনা
+                  </span>
+                  {aiSearchQuery.data?.source === "cloudflare-workers-ai" && (
+                    <span className="text-[10px] bg-primary/10 text-primary px-1.5 py-0.5 rounded font-medium">
+                      Cloudflare Workers AI
+                    </span>
+                  )}
+                </div>
+                <button
+                  onClick={() => setActiveTab("ai")}
+                  className="text-xs font-semibold text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                >
+                  পূর্ণাঙ্গ বিশ্লেষণ <ArrowRight className="size-3" />
+                </button>
+              </div>
+              {aiSearchQuery.isFetching ? (
+                <div className="flex items-center gap-2 text-xs text-muted-foreground py-1">
+                  <Loader2 className="size-3.5 animate-spin text-amber-500" />
+                  <span>Workers AI বিশ্লেষণ তৈরি হচ্ছে...</span>
+                </div>
+              ) : aiSearchQuery.data ? (
+                <p className="text-xs text-foreground/90 line-clamp-2 leading-relaxed">
+                  {aiSearchQuery.data.insight_bn.replace(/\*\*/g, "")}
+                </p>
+              ) : null}
+            </div>
+          )}
+
+          {/* তাদাব্বুর এআই পূর্ণাঙ্গ সেকশন (যখন activeTab === "ai") */}
+          {activeTab === "ai" && (
+            <div className="space-y-4">
+              {!cleanQ ? (
+                <div className="rounded-2xl border border-amber-500/20 bg-gradient-to-br from-amber-500/10 via-card to-primary/5 p-5 space-y-4">
+                  <div className="flex items-start gap-3">
+                    <div className="size-10 rounded-xl bg-amber-500/20 flex items-center justify-center shrink-0 text-amber-500">
+                      <Sparkles className="size-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold text-foreground">
+                        কুরআন অন্বেষা তাদাব্বুর এআই সহকারী
+                      </h3>
+                      <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                        কুরআনের যেকোনো বিষয়, শব্দমূল বা মহাজাগতিক নিদর্শন সম্পর্কে চিন্তাভাবনা ও তাদাব্বুর করতে পারেন। Cloudflare Workers AI ও গভীর শব্দতাত্ত্বিক গবেষণার সমন্বয়ে এটি আয়াত ও নিবন্ধ নির্দেশ করে।
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 pt-2 border-t border-border/50">
+                    <p className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5">
+                      <Flame className="size-3.5 text-amber-500" /> যেকোনো বিষয়ে ক্লিক করে শুরু করুন:
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {aiPromptSuggestions.map((item) => (
+                        <button
+                          key={item.q}
+                          onClick={() => setQuery(item.q)}
+                          className="flex items-center justify-between p-2.5 rounded-xl border border-border/70 bg-card hover:bg-amber-500/10 hover:border-amber-500/40 text-left transition-all group cursor-pointer"
+                        >
+                          <span className="text-xs font-medium text-foreground group-hover:text-primary">
+                            {item.label}
+                          </span>
+                          <ArrowRight className="size-3 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {aiSearchQuery.isFetching ? (
+                    <div className="py-12 flex flex-col items-center justify-center space-y-3">
+                      <Loader2 className="size-8 animate-spin text-amber-500" />
+                      <p className="text-sm font-semibold text-foreground">
+                        Workers AI বিশ্লেষণ প্রস্তুত হচ্ছে...
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        কুরআনের আয়াত ও বিষয়ভিত্তিক তথ্য সমন্বয় করা হচ্ছে
+                      </p>
+                    </div>
+                  ) : aiSearchQuery.data ? (
+                    <div className="space-y-4">
+                      {/* AI উত্তর কার্ড */}
+                      <div className="rounded-2xl border border-amber-500/30 bg-card p-4 sm:p-5 space-y-3 shadow-xs">
+                        <div className="flex items-center justify-between pb-3 border-b border-border/50">
+                          <div className="flex items-center gap-2">
+                            <Sparkles className="size-4 text-amber-500" />
+                            <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                              তাদাব্বুর এআই অন্তর্দৃষ্টি
+                            </span>
+                          </div>
+                          <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
+                            {aiSearchQuery.data.source === "cloudflare-workers-ai" ? "Cloudflare Workers AI (Llama 3.1)" : "বুদ্ধিমান সিন্থেসাইজার"}
+                          </span>
+                        </div>
+
+                        <div className="space-y-2">
+                          {renderFormattedInsight(aiSearchQuery.data.insight_bn)}
+                        </div>
+                      </div>
+
+                      {/* প্রাসঙ্গিক আয়াতসমূহ */}
+                      {aiSearchQuery.data.matchedVerses && aiSearchQuery.data.matchedVerses.length > 0 && (
+                        <div className="space-y-2.5">
+                          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                            <BookOpen className="size-3.5 text-primary" /> নির্দেশক কুরআনিক আয়াতসমূহ
+                          </p>
+                          <div className="flex flex-wrap gap-2">
+                            {aiSearchQuery.data.matchedVerses.map((v, i) => (
+                              <button
+                                key={i}
+                                onClick={() => handleSelectSurah(v.surahNumber, typeof v.verseNumber === "number" ? v.verseNumber : undefined)}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-primary/20 bg-primary/5 hover:bg-primary hover:text-white transition-all text-xs font-medium text-primary cursor-pointer group"
+                              >
+                                <BookOpen className="size-3" />
+                                <span>{v.refText}</span>
+                                <ArrowRight className="size-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* সম্পর্কিত গবেষণা নিবন্ধ */}
+                      {aiSearchQuery.data.matchedArticles && aiSearchQuery.data.matchedArticles.length > 0 && (
+                        <div className="space-y-2.5">
+                          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                            <FileText className="size-3.5 text-primary" /> সম্পর্কিত প্ল্যাটফর্ম গবেষণা নিবন্ধ
+                          </p>
+                          <div className="grid gap-2 sm:grid-cols-2">
+                            {aiSearchQuery.data.matchedArticles.map((art) => (
+                              <div
+                                key={art.id}
+                                onClick={() => handleSelectArticle(art.slug)}
+                                className="p-3 rounded-xl border border-border/70 bg-card hover:bg-primary/5 hover:border-primary/40 transition-all cursor-pointer group"
+                              >
+                                <h4 className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1">
+                                  {art.title_bn}
+                                </h4>
+                                <p className="text-[11px] text-muted-foreground line-clamp-2 mt-1">
+                                  {art.excerpt_bn}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* প্রস্তাবিত বিষয়সমূহ */}
+                      {aiSearchQuery.data.suggestedTopics && aiSearchQuery.data.suggestedTopics.length > 0 && (
+                        <div className="space-y-2 pt-2">
+                          <p className="text-xs font-semibold text-muted-foreground">
+                            সম্পর্কিত বিষয়বস্তু:
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {aiSearchQuery.data.suggestedTopics.map((top, idx) => (
+                              <button
+                                key={idx}
+                                onClick={() => setQuery(top)}
+                                className="text-xs px-2.5 py-1 rounded-lg border border-border/80 bg-muted/40 hover:bg-muted text-foreground transition-all cursor-pointer"
+                              >
+                                #{top}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ) : null}
+                </div>
+              )}
             </div>
           )}
 
@@ -457,14 +691,14 @@ export function GlobalSearchDialog({
           )}
 
           {/* ফলাফল পাওয়া না গেলে */}
-          {cleanQ && matchedTopics.length === 0 && matchedSurahs.length === 0 && matchedArticles.length === 0 && (
+          {cleanQ && activeTab !== "ai" && matchedTopics.length === 0 && matchedSurahs.length === 0 && matchedArticles.length === 0 && (
             <div className="py-12 text-center space-y-3">
               <HelpCircle className="size-10 text-muted-foreground mx-auto opacity-50" />
               <p className="text-sm font-semibold text-foreground">
                 "{query}" এর জন্য কোনো ফলাফল পাওয়া যায়নি
               </p>
               <p className="text-xs text-muted-foreground max-w-sm mx-auto">
-                অন্য কোনো প্রতিশব্দ দিয়ে চেষ্টা করুন বা সরাসরি সুরার নাম (যেমন: বাকারা), নম্বর (যেমন: 2:183) অথবা সাধারণ বিষয় (যেমন: বিজ্ঞান, পিতা-মাতা, সুদ) লিখে সার্চ করুন।
+                অন্য কোনো প্রতিশব্দ দিয়ে চেষ্টা করুন বা সরাসরি সুরার নাম (যেমন: বাকারা), নম্বর (যেমন: 2:183) অথবা সাধারণ বিষয় (যেমন: বিজ্ঞান, পিতা-মাতা, সুদ) লিখে সার্চ করুন। অথবা <button onClick={() => setActiveTab("ai")} className="text-primary font-bold hover:underline cursor-pointer">তাদাব্বুর এআই</button> দিয়ে খুঁজুন।
               </p>
             </div>
           )}
