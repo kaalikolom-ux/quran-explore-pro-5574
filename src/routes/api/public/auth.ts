@@ -10,7 +10,13 @@ import {
   generateTotpSecret,
   getTotpAuthUri,
   verifyTotp,
+  generateBackupCodes,
 } from "@/lib/edgeCrypto";
+import {
+  normalizePhoneNumber,
+  maskPhoneNumber,
+  dispatchSmsOtp,
+} from "@/lib/smsSender";
 
 const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -29,7 +35,7 @@ const loginSchema = z.object({
 const verify2faSchema = z.object({
   action: z.literal("verify-2fa"),
   email: z.string().trim().email().max(255),
-  code: z.string().trim().min(6).max(10),
+  code: z.string().trim().min(4).max(30),
   tempToken: z.string().optional(),
 });
 
@@ -276,6 +282,21 @@ export const Route = createFileRoute("/api/public/auth")({
             return Response.json({ ok: false, user: null }, { headers: NO_CACHE_HEADERS });
           }
 
+          let backupCodes: string[] = [];
+          try {
+            if (user.backup_codes) {
+              backupCodes = JSON.parse(user.backup_codes);
+            }
+          } catch {}
+
+          let phone = user.phone || "";
+          if (!phone) {
+            try {
+              const settings = await d1GetSiteSettings(["admin_phone"]);
+              phone = settings["admin_phone"] || "";
+            } catch {}
+          }
+
           return Response.json(
             {
               ok: true,
@@ -286,6 +307,10 @@ export const Route = createFileRoute("/api/public/auth")({
                 role: user.role,
                 isAdmin: user.isAdmin,
                 totp_enabled: user.totp_enabled,
+                phone,
+                maskedPhone: maskPhoneNumber(phone),
+                backupCodesCount: backupCodes.length,
+                hasBackupCodes: backupCodes.length > 0,
               },
             },
             { headers: NO_CACHE_HEADERS }
@@ -372,12 +397,32 @@ export const Route = createFileRoute("/api/public/auth")({
                   expiresAt: Date.now() + 10 * 60 * 1000,
                 });
 
+                let backupCodes: string[] = [];
+                try {
+                  if (user.backup_codes) {
+                    backupCodes = JSON.parse(user.backup_codes);
+                  }
+                } catch {}
+
+                let userPhone = user.phone || "";
+                if (!userPhone) {
+                  try {
+                    const settings = await d1GetSiteSettings(["admin_phone"]);
+                    userPhone = settings["admin_phone"] || "";
+                  } catch {}
+                }
+
                 return Response.json(
                   {
                     ok: true,
                     mfaRequired: true,
                     email: user.email,
                     tempToken,
+                    phone: userPhone,
+                    maskedPhone: maskPhoneNumber(userPhone),
+                    hasPhone: Boolean(userPhone),
+                    backupCodesCount: backupCodes.length,
+                    hasBackupCodes: backupCodes.length > 0,
                   },
                   { headers: CORS_HEADERS }
                 );
@@ -431,26 +476,61 @@ export const Route = createFileRoute("/api/public/auth")({
             }
 
             let valid = false;
-            if (user.totp_secret) {
-              valid = await verifyTotp(code, user.totp_secret);
+            let method = "totp";
+
+            // 1. Check Google Authenticator (TOTP)
+            if (user.totp_secret && /^\d{6}$/.test(code.trim())) {
+              valid = await verifyTotp(code.trim(), user.totp_secret);
             }
 
-            // Also check backup codes
+            // 2. Check 8-character Backup Recovery Codes (e.g. 7K9B-2M4P or 7K9B2M4P)
             if (!valid && user.backup_codes) {
               try {
                 const codes: string[] = JSON.parse(user.backup_codes);
-                const codeIndex = codes.indexOf(code.trim().toUpperCase());
+                const rawInput = code.trim().replace(/[\s\-]/g, "").toUpperCase();
+                const codeIndex = codes.findIndex(
+                  (c) => c.replace(/[\s\-]/g, "").toUpperCase() === rawInput
+                );
                 if (codeIndex !== -1) {
                   valid = true;
+                  method = "backup_code";
                   codes.splice(codeIndex, 1);
                   await d1Execute("UPDATE users SET backup_codes = ? WHERE id = ?", [JSON.stringify(codes), user.id]);
                 }
               } catch {}
             }
 
+            // 3. Check SMS OTP (if requested via SMS)
+            if (!valid && /^\d{6}$/.test(code.trim())) {
+              try {
+                const smsKey = `2fa_sms_otp:${cleanEmail}`;
+                const smsSettings = await d1GetSiteSettings([smsKey]);
+                const storedSms = smsSettings[smsKey];
+                if (storedSms && storedSms.code === code.trim() && storedSms.expiresAt > Date.now()) {
+                  valid = true;
+                  method = "sms";
+                  await d1Execute("DELETE FROM site_settings WHERE key = ?", [smsKey]);
+                }
+              } catch {}
+            }
+
+            // 4. Check Email OTP (if requested via Email)
+            if (!valid && /^\d{6}$/.test(code.trim())) {
+              try {
+                const emailKey = `2fa_backup_otp:${cleanEmail}`;
+                const emailSettings = await d1GetSiteSettings([emailKey]);
+                const storedEmail = emailSettings[emailKey];
+                if (storedEmail && storedEmail.code === code.trim() && storedEmail.expiresAt > Date.now()) {
+                  valid = true;
+                  method = "email";
+                  await d1Execute("DELETE FROM site_settings WHERE key = ?", [emailKey]);
+                }
+              } catch {}
+            }
+
             if (!valid) {
               return Response.json(
-                { ok: false, error: "invalid_code", message: "ভুল ওটিপি কোড! অনুগ্রহ করে পুনরায় পরীক্ষা করুন।" },
+                { ok: false, error: "invalid_code", message: "ভুল ওটিপি কোড বা ব্যাকআপ কোড! অনুগ্রহ করে পুনরায় পরীক্ষা করুন।" },
                 { status: 400, headers: CORS_HEADERS }
               );
             }
@@ -652,6 +732,220 @@ export const Route = createFileRoute("/api/public/auth")({
             );
 
             return Response.json({ ok: true, disabled: true }, { headers: CORS_HEADERS });
+          }
+
+          // -------------------------------------------------------------
+          // 8. GENERATE BACKUP CODES
+          // -------------------------------------------------------------
+          if (action === "generate-backup-codes") {
+            const user = await getAuthenticatedUser(request, body);
+            if (!user) {
+              return Response.json({ ok: false, error: "unauthorized" }, { status: 401, headers: CORS_HEADERS });
+            }
+
+            const codes = generateBackupCodes(10);
+            await d1Execute("UPDATE users SET backup_codes = ?, updated_at = datetime('now') WHERE id = ? OR email = ?", [
+              JSON.stringify(codes),
+              user.id,
+              user.email,
+            ]);
+
+            return Response.json(
+              {
+                ok: true,
+                codes,
+                count: codes.length,
+                message: "১০টি নতুন এককালীন ব্যাকআপ কোড সফলভাবে তৈরি হয়েছে।",
+              },
+              { headers: CORS_HEADERS }
+            );
+          }
+
+          // -------------------------------------------------------------
+          // 9. GET BACKUP CODES
+          // -------------------------------------------------------------
+          if (action === "get-backup-codes") {
+            const user = await getAuthenticatedUser(request, body);
+            if (!user) {
+              return Response.json({ ok: false, error: "unauthorized" }, { status: 401, headers: CORS_HEADERS });
+            }
+
+            let codes: string[] = [];
+            try {
+              if (user.backup_codes) {
+                codes = JSON.parse(user.backup_codes);
+              }
+            } catch {}
+
+            return Response.json(
+              {
+                ok: true,
+                codes,
+                count: codes.length,
+              },
+              { headers: CORS_HEADERS }
+            );
+          }
+
+          // -------------------------------------------------------------
+          // 10. UPDATE PHONE NUMBER
+          // -------------------------------------------------------------
+          if (action === "update-phone") {
+            const user = await getAuthenticatedUser(request, body);
+            if (!user) {
+              return Response.json({ ok: false, error: "unauthorized" }, { status: 401, headers: CORS_HEADERS });
+            }
+
+            const rawPhone = String(body?.phone || "").trim();
+            const cleanPhone = normalizePhoneNumber(rawPhone);
+            if (!cleanPhone || cleanPhone.length < 8) {
+              return Response.json(
+                { ok: false, error: "invalid_phone", message: "সঠিক মোবাইল নম্বর লিখুন।" },
+                { status: 400, headers: CORS_HEADERS }
+              );
+            }
+
+            await d1Execute("UPDATE users SET phone = ?, updated_at = datetime('now') WHERE id = ? OR email = ?", [
+              cleanPhone,
+              user.id,
+              user.email,
+            ]);
+            await d1SaveSiteSetting("admin_phone", cleanPhone);
+
+            return Response.json(
+              {
+                ok: true,
+                phone: cleanPhone,
+                maskedPhone: maskPhoneNumber(cleanPhone),
+                message: "মোবাইল নম্বর সফলভাবে সংরক্ষিত হয়েছে।",
+              },
+              { headers: CORS_HEADERS }
+            );
+          }
+
+          // -------------------------------------------------------------
+          // 11. SEND SMS OTP
+          // -------------------------------------------------------------
+          if (action === "send-sms-otp") {
+            const emailParam = String(body?.email || "").toLowerCase().trim() || SUPER_ADMIN_EMAIL;
+            let user = await d1QueryOne<any>("SELECT * FROM users WHERE email = ? LIMIT 1", [emailParam]);
+            let targetPhone = user?.phone;
+
+            if (!targetPhone) {
+              const settings = await d1GetSiteSettings(["admin_phone"]);
+              targetPhone = settings["admin_phone"];
+            }
+
+            if (!targetPhone) {
+              return Response.json(
+                {
+                  ok: false,
+                  error: "no_phone",
+                  message: "কোনো মোবাইল নম্বর সংরক্ষিত নেই। অ্যাডমিন সেটিংস থেকে মোবাইল নম্বর যুক্ত করুন অথবা ইমেইল ব্যাকআপ ব্যবহার করুন।",
+                },
+                { status: 400, headers: CORS_HEADERS }
+              );
+            }
+
+            // Generate 6-digit numeric OTP
+            const array = new Uint32Array(1);
+            crypto.getRandomValues(array);
+            const otpCode = String(100000 + (array[0] % 900000));
+            const expiresAt = Date.now() + 10 * 60 * 1000;
+
+            const smsStorageKey = `2fa_sms_otp:${emailParam}`;
+            await d1SaveSiteSetting(smsStorageKey, {
+              code: otpCode,
+              phone: targetPhone,
+              expiresAt,
+            });
+
+            const sendResult = await dispatchSmsOtp({
+              phone: targetPhone,
+              otpCode,
+              recipientEmail: emailParam,
+            });
+
+            return Response.json(
+              {
+                ok: true,
+                maskedPhone: maskPhoneNumber(targetPhone),
+                expiresInSeconds: 600,
+                message: sendResult.message || `আপনার মোবাইল ${maskPhoneNumber(targetPhone)}-এ ওটিপি কোড পাঠানো হয়েছে।`,
+              },
+              { headers: CORS_HEADERS }
+            );
+          }
+
+          // -------------------------------------------------------------
+          // 12. VERIFY SMS OTP
+          // -------------------------------------------------------------
+          if (action === "verify-sms-otp") {
+            const emailParam = String(body?.email || "").toLowerCase().trim() || SUPER_ADMIN_EMAIL;
+            const code = String(body?.code || "").trim();
+            if (!code || code.length !== 6) {
+              return Response.json(
+                { ok: false, error: "invalid_code", message: "৬ সংখ্যার সঠিক ওটিপি কোড লিখুন।" },
+                { status: 400, headers: CORS_HEADERS }
+              );
+            }
+
+            const smsStorageKey = `2fa_sms_otp:${emailParam}`;
+            const settings = await d1GetSiteSettings([smsStorageKey]);
+            const stored = settings[smsStorageKey];
+
+            if (!stored || stored.code !== code || stored.expiresAt < Date.now()) {
+              return Response.json(
+                { ok: false, error: "invalid_or_expired", message: "কোডটি ভুল অথবা মেয়াদোত্তীর্ণ।" },
+                { status: 400, headers: CORS_HEADERS }
+              );
+            }
+
+            await d1Execute("DELETE FROM site_settings WHERE key = ?", [smsStorageKey]);
+
+            let user = await d1QueryOne<any>("SELECT * FROM users WHERE email = ? LIMIT 1", [emailParam]);
+            const isSuperAdmin = emailParam === SUPER_ADMIN_EMAIL;
+            if (!user && isSuperAdmin) {
+              user = { id: "admin_01", email: SUPER_ADMIN_EMAIL, name: "Alam M.", role: "admin", isAdmin: true };
+            }
+
+            const sessionToken = generateRandomToken(32);
+            const sessionId = crypto.randomUUID ? crypto.randomUUID() : generateRandomToken(16);
+            if (user) {
+              await d1Execute(
+                `INSERT INTO sessions (id, user_id, token, expires_at, created_at)
+                 VALUES (?, ?, ?, datetime('now', '+30 days'), datetime('now'))`,
+                [sessionId, user.id, sessionToken]
+              );
+            }
+
+            return Response.json(
+              {
+                ok: true,
+                verified: true,
+                session: user
+                  ? {
+                      token: sessionToken,
+                      access_token: sessionToken,
+                      user: {
+                        id: user.id,
+                        email: user.email,
+                        name: user.name || "Alam M.",
+                        role: isSuperAdmin ? "admin" : user.role || "user",
+                        isAdmin: isSuperAdmin || user.role === "admin",
+                        totp_enabled: Boolean(user.totp_enabled),
+                      },
+                    }
+                  : null,
+                message: "মোবাইল ওটিপি সফলভাবে যাচাই হয়েছে।",
+              },
+              {
+                headers: {
+                  ...CORS_HEADERS,
+                  "Set-Cookie": `quran_anwesha_token=${sessionToken}; Path=/; Max-Age=${3600 * 24 * 30}; SameSite=Lax; Secure`,
+                },
+              }
+            );
           }
 
           return Response.json({ ok: false, error: "unknown_action" }, { status: 400, headers: CORS_HEADERS });

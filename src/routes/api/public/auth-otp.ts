@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { d1GetSiteSettings, d1SaveSiteSetting, d1Execute } from "@/lib/d1";
+import { d1GetSiteSettings, d1SaveSiteSetting, d1Execute, d1QueryOne } from "@/lib/d1";
 import { sendEmailViaResend } from "@/lib/newsletterMailer";
+import { generateRandomToken } from "@/lib/edgeCrypto";
 
 const bodySchema = z.object({
   action: z.enum(["send", "verify"]),
@@ -259,6 +260,27 @@ export const Route = createFileRoute("/api/public/auth-otp")({
                 resetAt: Date.now(),
                 byEmail: cleanEmail,
               });
+              // Also disable TOTP in users table if requested
+              await d1Execute("UPDATE users SET totp_enabled = 0, totp_secret = NULL WHERE email = ?", [cleanEmail]);
+            }
+
+            // Create 30-day edge session
+            const sessionToken = generateRandomToken(32);
+            const sessionId = crypto.randomUUID ? crypto.randomUUID() : generateRandomToken(16);
+            let user = await d1QueryOne<any>("SELECT * FROM users WHERE email = ? LIMIT 1", [cleanEmail]);
+            const isSuperAdmin = cleanEmail === "notabene.inc@gmail.com";
+            if (!user && isSuperAdmin) {
+              user = { id: "admin_01", email: cleanEmail, name: "Alam M.", role: "admin", isAdmin: true };
+            }
+
+            if (user) {
+              try {
+                await d1Execute(
+                  `INSERT INTO sessions (id, user_id, token, expires_at, created_at)
+                   VALUES (?, ?, ?, datetime('now', '+30 days'), datetime('now'))`,
+                  [sessionId, user.id, sessionToken]
+                );
+              } catch {}
             }
 
             return Response.json(
@@ -266,11 +288,30 @@ export const Route = createFileRoute("/api/public/auth-otp")({
                 ok: true,
                 verified: true,
                 resetMfaRequested: Boolean(resetMfa),
+                session: user
+                  ? {
+                      token: sessionToken,
+                      access_token: sessionToken,
+                      user: {
+                        id: user.id,
+                        email: user.email,
+                        name: user.name || "Alam M.",
+                        role: isSuperAdmin ? "admin" : user.role || "user",
+                        isAdmin: isSuperAdmin || user.role === "admin",
+                        totp_enabled: Boolean(user.totp_enabled),
+                      },
+                    }
+                  : null,
                 message: resetMfa
                   ? "২-ফ্যাক্টর ব্যাকআপ ওটিপি যাচাই হয়েছে এবং ডিভাইস রিসেট সক্রিয় করা হয়েছে।"
                   : "২-ফ্যাক্টর ব্যাকআপ ওটিপি সফলভাবে যাচাই হয়েছে।",
               },
-              { headers: CORS_HEADERS }
+              {
+                headers: {
+                  ...CORS_HEADERS,
+                  "Set-Cookie": `quran_anwesha_token=${sessionToken}; Path=/; Max-Age=${3600 * 24 * 30}; SameSite=Lax; Secure`,
+                },
+              }
             );
           }
 

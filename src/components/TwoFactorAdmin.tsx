@@ -13,11 +13,31 @@ import {
   QrCode,
   CheckCircle2,
   Trash2,
-  Mail
+  Mail,
+  MessageSquare,
+  KeyRound,
+  Download,
+  Printer,
+  Eye,
+  EyeOff,
+  Send,
+  FileText
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { edgeEnroll2Fa, edgeActivate2Fa, edgeDisable2Fa, getStoredAuthToken, ensureValidAuthToken, useSession } from "@/lib/auth";
+import { 
+  edgeEnroll2Fa, 
+  edgeActivate2Fa, 
+  edgeDisable2Fa, 
+  edgeGenerateBackupCodes, 
+  edgeGetBackupCodes, 
+  edgeUpdatePhone, 
+  edgeSendSmsOtp, 
+  edgeVerifySmsOtp, 
+  getStoredAuthToken, 
+  ensureValidAuthToken, 
+  useSession 
+} from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -56,7 +76,39 @@ export function TwoFactorAdmin() {
   const [unenrollBusy, setUnenrollBusy] = useState(false);
   const [showConfirmDisable, setShowConfirmDisable] = useState(false);
 
+  // Backup Codes State
+  const [backupCodes, setBackupCodes] = useState<string[]>([]);
+  const [backupCodesCount, setBackupCodesCount] = useState(0);
+  const [showBackupCodes, setShowBackupCodes] = useState(false);
+  const [generatingBackupCodes, setGeneratingBackupCodes] = useState(false);
+  const [fetchingBackupCodes, setFetchingBackupCodes] = useState(false);
+  const [copiedBackupCodes, setCopiedBackupCodes] = useState(false);
+
+  // Mobile SMS Recovery State
+  const [phone, setPhone] = useState("");
+  const [maskedPhone, setMaskedPhone] = useState("");
+  const [phoneInput, setPhoneInput] = useState("");
+  const [savingPhone, setSavingPhone] = useState(false);
+  const [testSmsCode, setTestSmsCode] = useState("");
+  const [sendingTestSms, setSendingTestSms] = useState(false);
+  const [verifyingTestSms, setVerifyingTestSms] = useState(false);
+  const [smsVerifiedSuccess, setSmsVerifiedSuccess] = useState<boolean | null>(null);
+  const [smsCooldown, setSmsCooldown] = useState(0);
+
+  // Test Email State
+  const [sendingTestEmail, setSendingTestEmail] = useState(false);
+  const [testEmailSuccess, setTestEmailSuccess] = useState<boolean | null>(null);
+
   const { user } = useSession();
+
+  // SMS timer countdown
+  useEffect(() => {
+    if (smsCooldown <= 0) return;
+    const timer = setInterval(() => {
+      setSmsCooldown((c) => (c > 1 ? c - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [smsCooldown]);
 
   useEffect(() => {
     loadFactors();
@@ -100,11 +152,207 @@ export function TwoFactorAdmin() {
         } else {
           setFactors([]);
         }
+
+        if (data?.user) {
+          if (data.user.phone) {
+            setPhone(data.user.phone);
+            setPhoneInput(data.user.phone);
+          }
+          if (data.user.maskedPhone) {
+            setMaskedPhone(data.user.maskedPhone);
+          }
+          if (typeof data.user.backupCodesCount === "number") {
+            setBackupCodesCount(data.user.backupCodesCount);
+          }
+        }
       }
     } catch (err: any) {
       console.warn("Failed to load MFA factors:", err);
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleGenerateBackupCodes() {
+    setGeneratingBackupCodes(true);
+    try {
+      let userEmail = user?.email || "notabene.inc@gmail.com";
+      const data = await edgeGenerateBackupCodes(userEmail);
+      if (data?.codes) {
+        setBackupCodes(data.codes);
+        setBackupCodesCount(data.count || data.codes.length);
+        setShowBackupCodes(true);
+        toast.success(
+          lang === "bn"
+            ? "🎉 ১০টি নতুন এককালীন ব্যাকআপ কোড তৈরি করা হয়েছে!"
+            : "🎉 10 new one-time backup codes generated!"
+        );
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Failed to generate backup codes");
+    } finally {
+      setGeneratingBackupCodes(false);
+    }
+  }
+
+  async function handleFetchBackupCodes() {
+    setFetchingBackupCodes(true);
+    try {
+      let userEmail = user?.email || "notabene.inc@gmail.com";
+      const data = await edgeGetBackupCodes(userEmail);
+      if (data?.codes && data.codes.length > 0) {
+        setBackupCodes(data.codes);
+        setBackupCodesCount(data.count || data.codes.length);
+        setShowBackupCodes(true);
+        toast.success(lang === "bn" ? "সংরক্ষিত ব্যাকআপ কোড দেখানো হচ্ছে" : "Displaying saved backup codes");
+      } else {
+        toast.info(lang === "bn" ? "কোনো ব্যাকআপ কোড অবশিষ্ট নেই। নতুন কোড তৈরি করুন।" : "No backup codes found. Please generate new codes.");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Failed to fetch backup codes");
+    } finally {
+      setFetchingBackupCodes(false);
+    }
+  }
+
+  function handleCopyBackupCodes() {
+    if (!backupCodes.length) return;
+    const text = `Quran Explore Pro - 2FA Emergency Backup Codes:\n` +
+      backupCodes.map((c, i) => `${i + 1}. ${c}`).join("\n") +
+      `\n\nGenerated on: ${new Date().toLocaleString()}\nNote: Each backup code can be used only once.`;
+    navigator.clipboard.writeText(text);
+    setCopiedBackupCodes(true);
+    toast.success(lang === "bn" ? "সবগুলো ব্যাকআপ কোড ক্লিপবোর্ডে কপি করা হয়েছে" : "All backup codes copied to clipboard");
+    setTimeout(() => setCopiedBackupCodes(false), 2000);
+  }
+
+  function handleDownloadBackupCodes() {
+    if (!backupCodes.length) return;
+    const text = `========================================\nQURAN EXPLORE PRO (কুরআন অন্বেষা)\n2FA EMERGENCY BACKUP RECOVERY CODES\n========================================\n\nAccount: ${user?.email || "Admin"}\nGenerated on: ${new Date().toLocaleString()}\n\nEach code below can be used ONCE to sign in if you lose access to Google Authenticator:\n\n` +
+      backupCodes.map((c, i) => `[ ${i + 1 < 10 ? "0" + (i + 1) : i + 1} ]  ${c}`).join("\n") +
+      `\n\nKeep these codes safe and private!\n========================================\n`;
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `quran-explore-backup-codes-${Date.now()}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast.success(lang === "bn" ? "ব্যাকআপ কোড টেক্সট ফাইল ডাউনলোড হয়েছে" : "Backup codes downloaded");
+  }
+
+  function handlePrintBackupCodes() {
+    if (!backupCodes.length) return;
+    const printWindow = window.open("", "_blank");
+    if (!printWindow) return;
+    printWindow.document.write(`
+      <html>
+        <head>
+          <title>Quran Explore Pro - 2FA Backup Codes</title>
+          <style>
+            body { font-family: monospace; padding: 40px; color: #111; }
+            h2 { font-size: 20px; margin-bottom: 4px; font-family: sans-serif; }
+            p { font-size: 13px; color: #555; font-family: sans-serif; margin-bottom: 24px; }
+            .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 500px; }
+            .code { border: 1px solid #ccc; padding: 10px 14px; border-radius: 6px; font-size: 16px; font-weight: bold; background: #fafafa; }
+            .footer { margin-top: 30px; font-size: 12px; color: #888; font-family: sans-serif; }
+          </style>
+        </head>
+        <body>
+          <h2>Quran Explore Pro — 2FA Backup Codes</h2>
+          <p>Account: ${user?.email || "Admin"} | Date: ${new Date().toLocaleDateString()}<br/>Keep these codes safe. Each code can be used once if phone is unavailable.</p>
+          <div class="grid">
+            ${backupCodes.map((c, i) => `<div class="code">${i + 1}. ${c}</div>`).join("")}
+          </div>
+          <div class="footer">Printed from wooniche.com admin security settings.</div>
+          <script>window.onload = function() { window.print(); };</script>
+        </body>
+      </html>
+    `);
+    printWindow.document.close();
+  }
+
+  async function handleSavePhone() {
+    if (!phoneInput.trim()) {
+      toast.error(lang === "bn" ? "মোবাইল নম্বর লিখুন" : "Please enter mobile number");
+      return;
+    }
+    setSavingPhone(true);
+    try {
+      let userEmail = user?.email || "notabene.inc@gmail.com";
+      const data = await edgeUpdatePhone(phoneInput.trim(), userEmail);
+      setPhone(data.phone);
+      setMaskedPhone(data.maskedPhone);
+      toast.success(
+        data.message || (lang === "bn" ? "মোবাইল নম্বর সংরক্ষিত হয়েছে!" : "Phone number saved!")
+      );
+    } catch (err: any) {
+      toast.error(err.message || "Failed to save phone number");
+    } finally {
+      setSavingPhone(false);
+    }
+  }
+
+  async function handleSendTestSms() {
+    let userEmail = user?.email || "notabene.inc@gmail.com";
+    setSendingTestSms(true);
+    setSmsVerifiedSuccess(null);
+    try {
+      const data = await edgeSendSmsOtp(userEmail);
+      setSmsCooldown(60);
+      toast.success(
+        data.message || (lang === "bn" ? "টেস্ট এসএমএস পাঠানো হয়েছে!" : "Test SMS sent!")
+      );
+    } catch (err: any) {
+      toast.error(err.message || "Failed to send test SMS");
+    } finally {
+      setSendingTestSms(false);
+    }
+  }
+
+  async function handleVerifyTestSms() {
+    if (!testSmsCode.trim() || testSmsCode.trim().length !== 6) {
+      toast.error(lang === "bn" ? "৬ সংখ্যার কোড লিখুন" : "Enter 6-digit code");
+      return;
+    }
+    setVerifyingTestSms(true);
+    try {
+      let userEmail = user?.email || "notabene.inc@gmail.com";
+      await edgeVerifySmsOtp({
+        email: userEmail,
+        code: testSmsCode.trim(),
+      });
+      setSmsVerifiedSuccess(true);
+      toast.success(lang === "bn" ? "মোবাইল নম্বর ও এসএমএস ওটিপি সফলভাবে যাচাই হয়েছে!" : "SMS verified successfully!");
+    } catch (err: any) {
+      setSmsVerifiedSuccess(false);
+      toast.error(err.message || "Verification failed");
+    } finally {
+      setVerifyingTestSms(false);
+    }
+  }
+
+  async function handleSendTestEmail() {
+    let userEmail = user?.email || "notabene.inc@gmail.com";
+    setSendingTestEmail(true);
+    setTestEmailSuccess(null);
+    try {
+      const res = await fetch("/api/public/auth-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "send", email: userEmail }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.message || "Failed to send email");
+      setTestEmailSuccess(true);
+      toast.success(lang === "bn" ? "আপনার ইমেইলে টেস্ট ওটিপি পাঠানো হয়েছে!" : "Test OTP sent to email!");
+    } catch (err: any) {
+      setTestEmailSuccess(false);
+      toast.error(err.message || "Failed to send test email");
+    } finally {
+      setSendingTestEmail(false);
     }
   }
 
@@ -623,6 +871,333 @@ export function TwoFactorAdmin() {
           </div>
         </div>
       )}
+
+      {/* SECTION 2: ONE-TIME BACKUP RECOVERY CODES */}
+      <div className="p-6 rounded-2xl bg-card border border-border shadow-xs space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-4">
+          <div className="flex items-center gap-3">
+            <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+              <KeyRound className="size-5" />
+            </div>
+            <div>
+              <h3 className="text-base font-semibold text-foreground">
+                {lang === "bn" ? "এককালীন ব্যাকআপ কোড (Backup Recovery Codes)" : "One-Time Backup Recovery Codes"}
+              </h3>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                {lang === "bn"
+                  ? "মোবাইল ফোন কাছে না থাকলে এই কোডগুলো দিয়ে সরাসরি লগইন করতে পারবেন।"
+                  : "Use these one-time codes to sign in if you ever lose access to your authenticator app."}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <span
+              className={`text-xs px-2.5 py-1 rounded-full font-medium ${
+                backupCodesCount > 0
+                  ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+                  : "bg-muted text-muted-foreground border border-border"
+              }`}
+            >
+              {backupCodesCount > 0 ? `${backupCodesCount}টি কোড উপলব্ধ` : "কোনো কোড নেই"}
+            </span>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            onClick={handleGenerateBackupCodes}
+            disabled={generatingBackupCodes}
+            size="sm"
+            className="bg-amber-600 hover:bg-amber-700 text-white font-medium shadow-xs"
+          >
+            {generatingBackupCodes ? (
+              <Loader2 className="size-4 animate-spin mr-1.5" />
+            ) : (
+              <RefreshCw className="size-4 mr-1.5" />
+            )}
+            {backupCodesCount > 0 ? "নতুন ১০টি কোড জেনারেট করুন" : "১০টি ব্যাকআপ কোড জেনারেট করুন"}
+          </Button>
+
+          {backupCodesCount > 0 && !showBackupCodes && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleFetchBackupCodes}
+              disabled={fetchingBackupCodes}
+            >
+              {fetchingBackupCodes ? (
+                <Loader2 className="size-4 animate-spin mr-1.5" />
+              ) : (
+                <Eye className="size-4 mr-1.5" />
+              )}
+              কোডগুলো দেখুন
+            </Button>
+          )}
+
+          {showBackupCodes && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setShowBackupCodes(false)}
+              className="text-xs text-muted-foreground"
+            >
+              <EyeOff className="size-4 mr-1.5" />
+              লুকান
+            </Button>
+          )}
+        </div>
+
+        {showBackupCodes && backupCodes.length > 0 && (
+          <div className="space-y-4 p-4 rounded-xl bg-muted/30 border border-border/80">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-3">
+              <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                <Key className="size-3.5 text-amber-500" />
+                আপনার অবশিষ্ট ব্যাকআপ কোডসমূহ ({backupCodes.length}টি):
+              </span>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleCopyBackupCodes}
+                  className="h-8 text-xs px-2.5"
+                  title="সবগুলো কপি করুন"
+                >
+                  {copiedBackupCodes ? (
+                    <Check className="size-3.5 text-emerald-500 mr-1" />
+                  ) : (
+                    <Copy className="size-3.5 mr-1" />
+                  )}
+                  {copiedBackupCodes ? "কপি হয়েছে" : "কপি করুন"}
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleDownloadBackupCodes}
+                  className="h-8 text-xs px-2.5"
+                  title="টেক্সট ফাইল ডাউনলোড করুন"
+                >
+                  <Download className="size-3.5 mr-1" />
+                  ডাউনলোড (.txt)
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handlePrintBackupCodes}
+                  className="h-8 text-xs px-2.5"
+                  title="প্রিন্ট করুন"
+                >
+                  <Printer className="size-3.5 mr-1" />
+                  প্রিন্ট
+                </Button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 font-mono text-center">
+              {backupCodes.map((code, idx) => (
+                <div
+                  key={idx}
+                  className="p-2.5 rounded-lg bg-card border border-border shadow-2xs text-xs font-bold tracking-wider select-all text-foreground hover:border-amber-500/50 transition-colors"
+                >
+                  <span className="text-[10px] text-muted-foreground block font-sans font-normal mb-0.5">
+                    #{idx + 1}
+                  </span>
+                  {code}
+                </div>
+              ))}
+            </div>
+
+            <p className="text-[11px] text-muted-foreground bg-amber-500/5 p-2.5 rounded-lg border border-amber-500/20">
+              💡 <strong>পরামর্শ:</strong> এই কোডগুলো একটি নিরাপদ স্থানে লিখে বা ডাউনলোড করে সংরক্ষণ করুন। প্রতিবার একটি কোড লগইনে ব্যবহারের পর তা স্বয়ংক্রিয়ভাবে বাতিল হয়ে যাবে।
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* SECTION 3: MOBILE SMS OTP RECOVERY */}
+      <div className="p-6 rounded-2xl bg-card border border-border shadow-xs space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-4">
+          <div className="flex items-center gap-3">
+            <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <MessageSquare className="size-5" />
+            </div>
+            <div>
+              <h3 className="text-base font-semibold text-foreground">
+                {lang === "bn" ? "মোবাইল এসএমএস রিকভারি (SMS OTP)" : "Mobile SMS OTP Recovery"}
+              </h3>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                {lang === "bn"
+                  ? "লগইনের সময় আপনার মোবাইল ফোনে ৬ সংখ্যার জরুরি ওটিপি এসএমএস পাঠানো হবে।"
+                  : "Receive dynamic 6-digit verification codes on your mobile phone."}
+              </p>
+            </div>
+          </div>
+          <div>
+            <span
+              className={`text-xs px-2.5 py-1 rounded-full font-medium ${
+                phone
+                  ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+                  : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20"
+              }`}
+            >
+              {phone ? "মোবাইল সংযুক্ত" : "সংযুক্ত নেই"}
+            </span>
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <div className="space-y-1.5 max-w-md">
+            <Label htmlFor="phoneInput" className="text-xs font-semibold">
+              {lang === "bn" ? "মোবাইল নম্বর (বাংলাদেশ বা আন্তর্জাতিক)" : "Mobile Number (BD / International)"}
+            </Label>
+            <div className="flex items-center gap-2">
+              <Input
+                id="phoneInput"
+                type="tel"
+                placeholder="017XXXXXXXX বা +88017XXXXXXXX"
+                value={phoneInput}
+                onChange={(e) => setPhoneInput(e.target.value)}
+                className="h-10 text-sm font-mono"
+              />
+              <Button
+                onClick={handleSavePhone}
+                disabled={savingPhone || !phoneInput.trim()}
+                size="sm"
+                className="shrink-0 h-10 px-4 font-medium"
+              >
+                {savingPhone ? <Loader2 className="size-4 animate-spin mr-1" /> : <Check className="size-4 mr-1" />}
+                সংরক্ষণ করুন
+              </Button>
+            </div>
+            {maskedPhone && (
+              <p className="text-[11px] text-muted-foreground">
+                বর্তমান সংরক্ষিত নম্বর:{" "}
+                <span className="font-mono font-semibold text-foreground">{maskedPhone}</span>
+              </p>
+            )}
+          </div>
+
+          {phone && (
+            <div className="p-4 rounded-xl bg-muted/20 border border-border/70 space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h4 className="text-xs font-semibold text-foreground">
+                    {lang === "bn" ? "লাইভ এসএমএস টেস্ট (Send Test SMS OTP)" : "Test SMS OTP Delivery"}
+                  </h4>
+                  <p className="text-[11px] text-muted-foreground">
+                    {lang === "bn"
+                      ? "আপনার নম্বরে একটি টেস্ট ওটিপি কোড পাঠিয়ে এসএমএস গেটওয়ে যাচাই করুন।"
+                      : "Send a live verification SMS to verify gateway delivery."}
+                  </p>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleSendTestSms}
+                  disabled={sendingTestSms || smsCooldown > 0}
+                  className="text-xs shrink-0"
+                >
+                  {sendingTestSms ? (
+                    <Loader2 className="size-3.5 animate-spin mr-1" />
+                  ) : (
+                    <Send className="size-3.5 mr-1" />
+                  )}
+                  {smsCooldown > 0 ? `পুনরায় পাঠান (${smsCooldown}s)` : "টেস্ট এসএমএস পাঠান"}
+                </Button>
+              </div>
+
+              <div className="flex items-center gap-2 max-w-xs">
+                <Input
+                  type="text"
+                  maxLength={6}
+                  placeholder="123456"
+                  value={testSmsCode}
+                  onChange={(e) => setTestSmsCode(e.target.value.replace(/\D/g, ""))}
+                  className="h-9 font-mono text-center tracking-widest text-sm"
+                />
+                <Button
+                  size="sm"
+                  onClick={handleVerifyTestSms}
+                  disabled={verifyingTestSms || testSmsCode.length !== 6}
+                  className="shrink-0 h-9 text-xs"
+                >
+                  {verifyingTestSms ? (
+                    <Loader2 className="size-3.5 animate-spin mr-1" />
+                  ) : (
+                    <Check className="size-3.5 mr-1" />
+                  )}
+                  যাচাই করুন
+                </Button>
+              </div>
+
+              {smsVerifiedSuccess === true && (
+                <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                  <CheckCircle2 className="size-3.5" /> এসএমএস ওটিপি সফলভাবে যাচাই হয়েছে! আপনার নম্বর প্রস্তুত।
+                </p>
+              )}
+              {smsVerifiedSuccess === false && (
+                <p className="text-xs font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1">
+                  <AlertTriangle className="size-3.5" /> কোডটি সঠিক নয় বা মেয়াদোত্তীর্ণ।
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* SECTION 4: EMERGENCY EMAIL BACKUP OTP */}
+      <div className="p-6 rounded-2xl bg-card border border-border shadow-xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-4">
+          <div className="flex items-center gap-3">
+            <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
+              <Mail className="size-5" />
+            </div>
+            <div>
+              <h3 className="text-base font-semibold text-foreground">
+                {lang === "bn" ? "জরুরি ইমেইল ওটিপি (Email OTP)" : "Emergency Email Backup OTP"}
+              </h3>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                {lang === "bn"
+                  ? "ডিভাইস হারিয়ে গেলে বা কোনো ব্যাকআপ না থাকলে ইমেইলে ওটিপি কোড দিয়ে লগইন ও রিসেট করা যাবে।"
+                  : "Fallback OTP delivered directly to your verified admin email address via Resend."}
+              </p>
+            </div>
+          </div>
+          <div>
+            <span className="text-xs px-2.5 py-1 rounded-full font-medium bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+              সর্বদা সক্রিয় (Active)
+            </span>
+          </div>
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="text-xs text-muted-foreground">
+            সংযুক্ত ইমেইল ঠিকানা:{" "}
+            <span className="font-semibold text-foreground">
+              {user?.email || "notabene.inc@gmail.com"}
+            </span>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleSendTestEmail}
+            disabled={sendingTestEmail}
+            className="text-xs shrink-0"
+          >
+            {sendingTestEmail ? (
+              <Loader2 className="size-3.5 animate-spin mr-1" />
+            ) : (
+              <Send className="size-3.5 mr-1" />
+            )}
+            টেস্ট ইমেইল ওটিপি পাঠান
+          </Button>
+        </div>
+
+        {testEmailSuccess === true && (
+          <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+            <CheckCircle2 className="size-3.5" /> টেস্ট ওটিপি কোডটি আপনার ইনবক্সে পাঠানো হয়েছে!
+          </p>
+        )}
+      </div>
     </div>
   );
 }

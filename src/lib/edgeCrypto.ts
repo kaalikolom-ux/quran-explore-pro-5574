@@ -213,3 +213,24 @@ export function generateRandomToken(length = 32): string {
   crypto.getRandomValues(bytes);
   return bufToHex(bytes.buffer);
 }
+
+/**
+ * Generate 10 secure, human-readable 8-character backup recovery codes
+ * Example: 7K9B-2M4P, Q8X3-5H9J
+ */
+export function generateBackupCodes(count = 10): string[] {
+  const chars = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"; // Unambiguous characters
+  const codes: string[] = [];
+  const array = new Uint8Array(8 * count);
+  crypto.getRandomValues(array);
+  for (let i = 0; i < count; i++) {
+    let code = "";
+    for (let j = 0; j < 8; j++) {
+      code += chars[array[i * 8 + j] % chars.length];
+      if (j === 3) code += "-";
+    }
+    codes.push(code);
+  }
+  return codes;
+}
+

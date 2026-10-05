@@ -435,6 +435,99 @@ export async function edgeDisable2Fa(userEmail?: string) {
   return data;
 }
 
+export async function edgeGenerateBackupCodes(email?: string) {
+  const token = await ensureValidAuthToken();
+  const res = await fetch("/api/public/auth", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify({
+      action: "generate-backup-codes",
+      email: email || _currentSession?.user?.email,
+      token,
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) {
+    throw new Error(data.message || data.error || "নতুন ব্যাকআপ কোড তৈরি ব্যর্থ হয়েছে।");
+  }
+  return data;
+}
+
+export async function edgeGetBackupCodes(email?: string) {
+  const token = await ensureValidAuthToken();
+  const res = await fetch("/api/public/auth", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify({
+      action: "get-backup-codes",
+      email: email || _currentSession?.user?.email,
+      token,
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) {
+    throw new Error(data.message || data.error || "ব্যাকআপ কোড আনতে ব্যর্থ হয়েছে।");
+  }
+  return data;
+}
+
+export async function edgeUpdatePhone(phone: string, email?: string) {
+  const token = await ensureValidAuthToken();
+  const res = await fetch("/api/public/auth", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify({
+      action: "update-phone",
+      phone,
+      email: email || _currentSession?.user?.email,
+      token,
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) {
+    throw new Error(data.message || data.error || "মোবাইল নম্বর সংরক্ষণ ব্যর্থ হয়েছে।");
+  }
+  return data;
+}
+
+export async function edgeSendSmsOtp(email: string) {
+  const res = await fetch("/api/public/auth", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "send-sms-otp", email }),
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) {
+    throw new Error(data.message || data.error || "এসএমএস ওটিপি পাঠাতে ব্যর্থ হয়েছে।");
+  }
+  return data;
+}
+
+export async function edgeVerifySmsOtp(params: { email: string; code: string; tempToken?: string }) {
+  const res = await fetch("/api/public/auth", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "verify-sms-otp", ...params }),
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) {
+    throw new Error(data.message || data.error || "এসএমএস ওটিপি যাচাই ব্যর্থ হয়েছে।");
+  }
+  if (data.session) {
+    setCachedSession(data.session);
+  }
+  return data;
+}
+
 /**
  * অতি দ্রুতগতির (Instant 0ms) লগআউট হেলপার
  */
