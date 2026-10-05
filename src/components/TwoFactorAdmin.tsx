@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { supabase } from "@/integrations/supabase/client";
+import { edgeEnroll2Fa, edgeActivate2Fa, edgeDisable2Fa, getStoredAuthToken, useSession } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -56,6 +56,8 @@ export function TwoFactorAdmin() {
   const [unenrollBusy, setUnenrollBusy] = useState(false);
   const [showConfirmDisable, setShowConfirmDisable] = useState(false);
 
+  const { user } = useSession();
+
   useEffect(() => {
     loadFactors();
   }, []);
@@ -63,10 +65,31 @@ export function TwoFactorAdmin() {
   async function loadFactors() {
     setLoading(true);
     try {
-      const { data, error } = await supabase.auth.mfa.listFactors();
-      if (error) throw error;
-      const totpList = (data?.totp || []) as unknown as TotpFactor[];
-      setFactors(totpList.filter((f) => f.status === "verified"));
+      const token = getStoredAuthToken();
+      if (!token) {
+        setFactors([]);
+        return;
+      }
+      const res = await fetch("/api/public/auth", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.user?.totp_enabled) {
+          setFactors([
+            {
+              id: "totp_edge",
+              friendly_name: "Google Authenticator",
+              factor_type: "totp",
+              status: "verified",
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString(),
+            },
+          ]);
+        } else {
+          setFactors([]);
+        }
+      }
     } catch (err: any) {
       console.warn("Failed to load MFA factors:", err);
     } finally {
@@ -78,16 +101,11 @@ export function TwoFactorAdmin() {
     setEnrollBusy(true);
     setVerifyCode("");
     try {
-      const { data, error } = await supabase.auth.mfa.enroll({
-        factorType: "totp",
-        issuer: "Quran Explore Pro",
-        friendlyName: "Google Authenticator",
-      });
-      if (error) throw error;
-      if (data) {
-        setFactorId(data.id);
-        setQrCode(data.totp.qr_code);
-        setSecret(data.totp.secret);
+      const data = await edgeEnroll2Fa();
+      if (data && data.secret) {
+        setFactorId("totp_edge");
+        setQrCode(data.qrCode);
+        setSecret(data.secret);
         setIsEnrolling(true);
       }
     } catch (err: any) {
@@ -98,22 +116,17 @@ export function TwoFactorAdmin() {
   }
 
   async function handleVerifyAndActivate() {
-    if (!factorId || !verifyCode.trim()) {
+    if (!secret || !verifyCode.trim()) {
       toast.error(lang === "bn" ? "৬ সংখ্যার ওটিপি কোডটি লিখুন" : "Please enter the 6-digit code");
       return;
     }
 
     setVerifying(true);
     try {
-      const challengeRes = await supabase.auth.mfa.challenge({ factorId });
-      if (challengeRes.error) throw challengeRes.error;
-
-      const verifyRes = await supabase.auth.mfa.verify({
-        factorId,
-        challengeId: challengeRes.data.id,
+      await edgeActivate2Fa({
+        secret,
         code: verifyCode.trim(),
       });
-      if (verifyRes.error) throw verifyRes.error;
 
       toast.success(
         lang === "bn"
@@ -128,16 +141,15 @@ export function TwoFactorAdmin() {
 
       // Clear emergency reset flag if any
       try {
-        const u = (await supabase.auth.getUser()).data.user;
-        if (u?.email) {
-          void fetch(`/api/public/auth-otp?email=${encodeURIComponent(u.email)}&action=clear-reset`);
+        if (user?.email) {
+          void fetch(`/api/public/auth-otp?email=${encodeURIComponent(user.email)}&action=clear-reset`);
         }
       } catch {}
 
       await loadFactors();
     } catch (err: any) {
       toast.error(
-        err.message?.includes("Invalid") || err.message?.includes("mismatch")
+        err.message?.includes("Invalid") || err.message?.includes("mismatch") || err.message?.includes("ভুল")
           ? (lang === "bn" ? "ভুল কোড! অনুগ্রহ করে বর্তমান ৬ সংখ্যার কোডটি পুনরায় পরীক্ষা করুন।" : "Invalid code. Please re-check the 6-digit code.")
           : err.message || "Verification failed"
       );
@@ -147,19 +159,23 @@ export function TwoFactorAdmin() {
   }
 
   async function handleTestCode() {
-    if (!factors[0] || !testCode.trim()) return;
+    if (!factors[0] || !testCode.trim() || !user?.email) return;
     setTesting(true);
     setTestSuccess(null);
     try {
-      const challengeRes = await supabase.auth.mfa.challenge({ factorId: factors[0].id });
-      if (challengeRes.error) throw challengeRes.error;
-
-      const verifyRes = await supabase.auth.mfa.verify({
-        factorId: factors[0].id,
-        challengeId: challengeRes.data.id,
-        code: testCode.trim(),
+      const res = await fetch("/api/public/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "verify-2fa",
+          email: user.email,
+          code: testCode.trim(),
+        }),
       });
-      if (verifyRes.error) throw verifyRes.error;
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.message || "Invalid code");
+      }
 
       setTestSuccess(true);
       toast.success(
@@ -179,14 +195,12 @@ export function TwoFactorAdmin() {
     if (!factors[0]) return;
     setUnenrollBusy(true);
     try {
-      const { error } = await supabase.auth.mfa.unenroll({ factorId: factors[0].id });
-      if (error) throw error;
+      await edgeDisable2Fa();
 
       // Clear emergency reset flag if any
       try {
-        const u = (await supabase.auth.getUser()).data.user;
-        if (u?.email) {
-          void fetch(`/api/public/auth-otp?email=${encodeURIComponent(u.email)}&action=clear-reset`);
+        if (user?.email) {
+          void fetch(`/api/public/auth-otp?email=${encodeURIComponent(user.email)}&action=clear-reset`);
         }
       } catch {}
 
@@ -194,7 +208,7 @@ export function TwoFactorAdmin() {
       setShowConfirmDisable(false);
       await loadFactors();
     } catch (err: any) {
-      toast.error(err.message || "Failed to disable 2FA");
+      toast.error(err.message || "2FA নিষ্ক্রিয় করতে সমস্যা হয়েছে");
     } finally {
       setUnenrollBusy(false);
     }

@@ -6,7 +6,7 @@ import { z } from "zod";
 import { Loader2, ShieldCheck, RefreshCw, Mail, Smartphone, KeyRound, RotateCcw } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
-import { setCachedSession } from "@/lib/auth";
+import { setCachedSession, edgeSignIn, edgeVerify2Fa, edgeSignUp } from "@/lib/auth";
 import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -287,125 +287,69 @@ function AuthPage() {
       if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? t("error"));
 
       if (mode === "in") {
-        const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
-        if (error) throw error;
-
-        // Check if 2FA (AAL2) is required for this account
+        let authRes: any;
         try {
-          const aalRes = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-          if (aalRes.data?.currentLevel === "aal1" && aalRes.data?.nextLevel === "aal2") {
-            // Check if 2FA was emergency reset via email OTP
-            let isEmergencyReset = false;
-            try {
-              const chkRes = await fetch(`/api/public/auth-otp?email=${encodeURIComponent(data.user.email || "")}`);
-              if (chkRes.ok) {
-                const chkJson = await chkRes.json();
-                if (chkJson.isReset) {
-                  isEmergencyReset = true;
-                }
-              }
-            } catch {}
-
-            if (!isEmergencyReset) {
-              setShowMfa(true);
-              setMfaMethod("authenticator");
-              setMfaCode("");
-              setEmailOtpCode("");
-              setEmailOtpSent(false);
-              setResetMfaOnEmailVerify(false);
-              setMfaPendingUser(data.user);
-              setBusy(false);
-              return;
-            }
+          authRes = await edgeSignIn(parsed.data);
+        } catch (edgeErr: any) {
+          try {
+            const sbRes = await supabase.auth.signInWithPassword(parsed.data);
+            if (sbRes.error) throw edgeErr;
+            authRes = { ok: true, session: sbRes.data.session, user: sbRes.data.user };
+          } catch {
+            throw edgeErr;
           }
-        } catch {}
-
-        if (data.session) {
-          setCachedSession(data.session);
         }
-        if (data.user) {
-          const isOwner = data.user.email?.toLowerCase() === "notabene.inc@gmail.com";
+
+        if (authRes?.mfaRequired) {
+          setShowMfa(true);
+          setMfaMethod("authenticator");
+          setMfaCode("");
+          setEmailOtpCode("");
+          setEmailOtpSent(false);
+          setResetMfaOnEmailVerify(false);
+          setMfaPendingUser({ email: authRes.email, tempToken: authRes.tempToken });
+          setBusy(false);
+          return;
+        }
+
+        if (authRes?.session) {
+          setCachedSession(authRes.session);
+        }
+        const user = authRes?.session?.user || authRes?.user;
+        if (user) {
+          const isOwner = user.email?.toLowerCase() === "notabene.inc@gmail.com";
           if (isOwner) {
-            queryClient.setQueryData(["is-admin", data.user.id], true);
+            queryClient.setQueryData(["is-admin", user.id], true);
             if (typeof window !== "undefined") {
-              localStorage.setItem(`is_admin_${data.user.id}`, "true");
+              localStorage.setItem(`is_admin_${user.id}`, "true");
             }
           } else {
             queryClient.invalidateQueries({ queryKey: ["is-admin"] });
           }
-
-          // Record last sign-in timestamp into profiles
-          try {
-            supabase
-              .from("profiles")
-              .upsert({
-                id: data.user.id,
-                email: data.user.email,
-                display_name: data.user.user_metadata?.display_name || (data.user.email ? data.user.email.split("@")[0] : null),
-                last_sign_in_at: new Date().toISOString(),
-              } as any, { onConflict: "id" })
-              .then(({ error: pErr }) => {
-                if (pErr) {
-                  // Fallback without last_sign_in_at if column not present yet
-                  supabase
-                    .from("profiles")
-                    .upsert({
-                      id: data.user.id,
-                      email: data.user.email,
-                      display_name: data.user.user_metadata?.display_name || (data.user.email ? data.user.email.split("@")[0] : null),
-                    } as any, { onConflict: "id" })
-                    .then(() => {});
-                }
-              });
-          } catch {}
         }
         toast.success(lang === "bn" ? "লগইন সফল হয়েছে" : "Signed in successfully");
-        handlePostLoginRedirect(data.user);
+        handlePostLoginRedirect(user);
       } else {
-        const { data, error } = await supabase.auth.signUp({
-          ...parsed.data,
-          options: { emailRedirectTo: window.location.origin },
-        });
-        if (error) throw error;
-        if (data.session && data.user) {
-          setCachedSession(data.session);
-          const isOwner = data.user.email?.toLowerCase() === "notabene.inc@gmail.com";
-          if (isOwner) {
-            queryClient.setQueryData(["is-admin", data.user.id], true);
-            if (typeof window !== "undefined") {
-              localStorage.setItem(`is_admin_${data.user.id}`, "true");
-            }
-          } else {
-            queryClient.invalidateQueries({ queryKey: ["is-admin"] });
-          }
-
-          // Record last sign-in timestamp into profiles
+        let regRes: any;
+        try {
+          regRes = await edgeSignUp(parsed.data);
+        } catch (edgeErr: any) {
           try {
-            supabase
-              .from("profiles")
-              .upsert({
-                id: data.user.id,
-                email: data.user.email,
-                display_name: data.user.user_metadata?.display_name || (data.user.email ? data.user.email.split("@")[0] : null),
-                last_sign_in_at: new Date().toISOString(),
-              } as any, { onConflict: "id" })
-              .then(({ error: pErr }) => {
-                if (pErr) {
-                  // Fallback without last_sign_in_at if column not present yet
-                  supabase
-                    .from("profiles")
-                    .upsert({
-                      id: data.user.id,
-                      email: data.user.email,
-                      display_name: data.user.user_metadata?.display_name || (data.user.email ? data.user.email.split("@")[0] : null),
-                    } as any, { onConflict: "id" })
-                    .then(() => {});
-                }
-              });
-          } catch {}
+            const sbRes = await supabase.auth.signUp({
+              ...parsed.data,
+              options: { emailRedirectTo: window.location.origin },
+            });
+            if (sbRes.error) throw edgeErr;
+            regRes = { ok: true, session: sbRes.data.session, user: sbRes.data.user };
+          } catch {
+            throw edgeErr;
+          }
+        }
 
+        if (regRes?.session && regRes?.user) {
+          setCachedSession(regRes.session);
           toast.success(lang === "bn" ? "অ্যাকাউন্ট তৈরি ও লগইন সফল হয়েছে" : "Account created and signed in successfully");
-          handlePostLoginRedirect(data.user);
+          handlePostLoginRedirect(regRes.user);
         } else {
           setSent(true);
         }
@@ -426,24 +370,33 @@ function AuthPage() {
     }
     setMfaBusy(true);
     try {
-      const factors = await supabase.auth.mfa.listFactors();
-      const totpFactor = factors.data?.totp?.[0];
-      if (!totpFactor) throw new Error("2FA Factor not found");
-
-      const challenge = await supabase.auth.mfa.challenge({ factorId: totpFactor.id });
-      if (challenge.error) throw challenge.error;
-
-      const verifyRes = await supabase.auth.mfa.verify({
-        factorId: totpFactor.id,
-        challengeId: challenge.data.id,
-        code: mfaCode.trim(),
-      });
-      if (verifyRes.error) throw verifyRes.error;
-
-      if (verifyRes.data?.session) {
-        setCachedSession(verifyRes.data.session);
+      let verifyRes: any;
+      try {
+        verifyRes = await edgeVerify2Fa({
+          email: mfaPendingUser?.email || email,
+          code: mfaCode.trim(),
+          tempToken: mfaPendingUser?.tempToken,
+        });
+      } catch (edgeErr: any) {
+        // Fallback to Supabase MFA if available
+        const factors = await supabase.auth.mfa.listFactors();
+        const totpFactor = factors.data?.totp?.[0];
+        if (!totpFactor) throw edgeErr;
+        const challenge = await supabase.auth.mfa.challenge({ factorId: totpFactor.id });
+        if (challenge.error) throw challenge.error;
+        const sbRes = await supabase.auth.mfa.verify({
+          factorId: totpFactor.id,
+          challengeId: challenge.data.id,
+          code: mfaCode.trim(),
+        });
+        if (sbRes.error) throw edgeErr;
+        verifyRes = { ok: true, session: sbRes.data.session, user: sbRes.data.user };
       }
-      const user = verifyRes.data?.user || mfaPendingUser;
+
+      if (verifyRes?.session) {
+        setCachedSession(verifyRes.session);
+      }
+      const user = verifyRes?.session?.user || verifyRes?.user || mfaPendingUser;
       if (user) {
         const isOwner = user.email?.toLowerCase() === "notabene.inc@gmail.com";
         if (isOwner) {
@@ -460,7 +413,7 @@ function AuthPage() {
       handlePostLoginRedirect(user);
     } catch (err: any) {
       toast.error(
-        err.message?.includes("Invalid") || err.message?.includes("mismatch")
+        err.message?.includes("Invalid") || err.message?.includes("mismatch") || err.message?.includes("ভুল")
           ? (lang === "bn" ? "ভুল কোড! আপনার ফোনের Google Authenticator-এর বর্তমান কোডটি লিখুন।" : "Invalid code. Please check your Google Authenticator app.")
           : err.message || "2FA verification failed"
       );

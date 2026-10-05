@@ -34,6 +34,7 @@ import { Route as SurahIdRouteImport } from './routes/surah.$id'
 import { Route as ApiAdminCacheRouteImport } from './routes/api/admin/cache'
 import { Route as ApiPublicAnalyticsRouteImport } from './routes/api/public/analytics'
 import { Route as ApiPublicArticlesRouteImport } from './routes/api/public/articles'
+import { Route as ApiPublicAuthRouteImport } from './routes/api/public/auth'
 import { Route as ApiPublicAuthOtpRouteImport } from './routes/api/public/auth-otp'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/indexnow'
@@ -169,6 +170,11 @@ const ApiPublicArticlesRoute = ApiPublicArticlesRouteImport.update({
   path: '/api/public/articles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAuthRoute = ApiPublicAuthRouteImport.update({
+  id: '/api/public/auth',
+  path: '/api/public/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAuthOtpRoute = ApiPublicAuthOtpRouteImport.update({
   id: '/api/public/auth-otp',
   path: '/api/public/auth-otp',
@@ -242,6 +248,7 @@ export interface FileRoutesByFullPath {
   '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/articles': typeof ApiPublicArticlesRoute
+  '/api/public/auth': typeof ApiPublicAuthRoute
   '/api/public/auth-otp': typeof ApiPublicAuthOtpRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
@@ -278,6 +285,7 @@ export interface FileRoutesByTo {
   '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/articles': typeof ApiPublicArticlesRoute
+  '/api/public/auth': typeof ApiPublicAuthRoute
   '/api/public/auth-otp': typeof ApiPublicAuthOtpRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
@@ -315,6 +323,7 @@ export interface FileRoutesById {
   '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/articles': typeof ApiPublicArticlesRoute
+  '/api/public/auth': typeof ApiPublicAuthRoute
   '/api/public/auth-otp': typeof ApiPublicAuthOtpRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
@@ -353,6 +362,7 @@ export interface FileRouteTypes {
     | '/api/admin/cache'
     | '/api/public/analytics'
     | '/api/public/articles'
+    | '/api/public/auth'
     | '/api/public/auth-otp'
     | '/api/public/contact'
     | '/api/public/indexnow'
@@ -389,6 +399,7 @@ export interface FileRouteTypes {
     | '/api/admin/cache'
     | '/api/public/analytics'
     | '/api/public/articles'
+    | '/api/public/auth'
     | '/api/public/auth-otp'
     | '/api/public/contact'
     | '/api/public/indexnow'
@@ -425,6 +436,7 @@ export interface FileRouteTypes {
     | '/api/admin/cache'
     | '/api/public/analytics'
     | '/api/public/articles'
+    | '/api/public/auth'
     | '/api/public/auth-otp'
     | '/api/public/contact'
     | '/api/public/indexnow'
@@ -462,6 +474,7 @@ export interface RootRouteChildren {
   ApiAdminCacheRoute: typeof ApiAdminCacheRoute
   ApiPublicAnalyticsRoute: typeof ApiPublicAnalyticsRoute
   ApiPublicArticlesRoute: typeof ApiPublicArticlesRoute
+  ApiPublicAuthRoute: typeof ApiPublicAuthRoute
   ApiPublicAuthOtpRoute: typeof ApiPublicAuthOtpRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicIndexnowRoute: typeof ApiPublicIndexnowRoute
@@ -650,6 +663,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicArticlesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/auth': {
+      id: '/api/public/auth'
+      path: '/api/public/auth'
+      fullPath: '/api/public/auth'
+      preLoaderRoute: typeof ApiPublicAuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/auth-otp': {
       id: '/api/public/auth-otp'
       path: '/api/public/auth-otp'
@@ -742,6 +762,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAdminCacheRoute: ApiAdminCacheRoute,
   ApiPublicAnalyticsRoute: ApiPublicAnalyticsRoute,
   ApiPublicArticlesRoute: ApiPublicArticlesRoute,
+  ApiPublicAuthRoute: ApiPublicAuthRoute,
   ApiPublicAuthOtpRoute: ApiPublicAuthOtpRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicIndexnowRoute: ApiPublicIndexnowRoute,
