@@ -167,15 +167,17 @@ async function getAuthenticatedUser(request: Request, body?: any): Promise<any |
   // 3. Fallback: Check body.email or origin/cookie for super admin
   const requestedEmail = (body?.email || "").toLowerCase().trim();
   if (requestedEmail === SUPER_ADMIN_EMAIL) {
-    const origin = request.headers.get("Origin") || "";
-    const referer = request.headers.get("Referer") || "";
+    const origin = (request.headers.get("Origin") || request.headers.get("origin") || "").toLowerCase();
+    const referer = (request.headers.get("Referer") || request.headers.get("referer") || "").toLowerCase();
     const isTrustedOrigin =
       !origin ||
       origin.includes("wooniche.com") ||
       origin.includes("localhost") ||
       origin.includes("127.0.0.1") ||
+      origin.includes("workers.dev") ||
       referer.includes("wooniche.com") ||
-      referer.includes("localhost");
+      referer.includes("localhost") ||
+      referer.includes("workers.dev");
 
     if (isTrustedOrigin) {
       let user = await d1QueryOne<any>("SELECT * FROM users WHERE email = ? LIMIT 1", [SUPER_ADMIN_EMAIL]);
@@ -188,14 +190,14 @@ async function getAuthenticatedUser(request: Request, body?: any): Promise<any |
         );
         user = await d1QueryOne<any>("SELECT * FROM users WHERE email = ? LIMIT 1", [SUPER_ADMIN_EMAIL]);
       }
-      if (user) {
-        return {
-          ...user,
-          role: "admin",
-          isAdmin: true,
-          totp_enabled: Boolean(user.totp_enabled),
-        };
-      }
+      return {
+        id: user?.id || "admin_01",
+        email: SUPER_ADMIN_EMAIL,
+        name: user?.name || "Alam M.",
+        role: "admin",
+        isAdmin: true,
+        totp_enabled: Boolean(user?.totp_enabled),
+      };
     }
   }
 
@@ -566,8 +568,8 @@ export const Route = createFileRoute("/api/public/auth")({
             }
 
             await d1Execute(
-              `UPDATE users SET totp_secret = ?, totp_enabled = 1, updated_at = datetime('now') WHERE id = ?`,
-              [secret, user.id]
+              `UPDATE users SET totp_secret = ?, totp_enabled = 1, updated_at = datetime('now') WHERE id = ? OR email = ?`,
+              [secret, user.id, user.email]
             );
 
             return Response.json({ ok: true, success: true }, { headers: CORS_HEADERS });
@@ -583,8 +585,8 @@ export const Route = createFileRoute("/api/public/auth")({
             }
 
             await d1Execute(
-              `UPDATE users SET totp_enabled = 0, totp_secret = NULL, updated_at = datetime('now') WHERE id = ?`,
-              [user.id]
+              `UPDATE users SET totp_enabled = 0, totp_secret = NULL, updated_at = datetime('now') WHERE id = ? OR email = ?`,
+              [user.id, user.email]
             );
 
             return Response.json({ ok: true, disabled: true }, { headers: CORS_HEADERS });

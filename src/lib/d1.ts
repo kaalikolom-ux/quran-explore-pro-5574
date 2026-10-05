@@ -45,9 +45,16 @@ export function setD1Database(db: D1Database | null) {
 
 export function getD1Database(): D1Database | null {
   if (_db) return _db;
-  if (typeof globalThis !== "undefined" && (globalThis as any).__D1_DB__) {
-    _db = (globalThis as any).__D1_DB__;
-    return _db;
+  if (typeof globalThis !== "undefined") {
+    const g = globalThis as any;
+    if (g.__env__?.DB) return (_db = g.__env__.DB);
+    if (g.__D1_DB__) return (_db = g.__D1_DB__);
+    if (g.DB) return (_db = g.DB);
+    if (g.env?.DB) return (_db = g.env.DB);
+    if (g.__env__?.quran_explore_db) return (_db = g.__env__.quran_explore_db);
+  }
+  if (typeof process !== "undefined" && (process.env as any)?.DB) {
+    return (_db = (process.env as any).DB);
   }
   return null;
 }

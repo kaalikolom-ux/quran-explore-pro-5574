@@ -20,9 +20,15 @@ export function setCloudflareAI(ai: CloudflareAiBinding | null) {
 
 export function getCloudflareAI(): CloudflareAiBinding | null {
   if (_ai) return _ai;
-  if (typeof globalThis !== "undefined" && (globalThis as any).__CF_AI__) {
-    _ai = (globalThis as any).__CF_AI__;
-    return _ai;
+  if (typeof globalThis !== "undefined") {
+    const g = globalThis as any;
+    if (g.__env__?.AI) return (_ai = g.__env__.AI);
+    if (g.__CF_AI__) return (_ai = g.__CF_AI__);
+    if (g.AI) return (_ai = g.AI);
+    if (g.env?.AI) return (_ai = g.env.AI);
+  }
+  if (typeof process !== "undefined" && (process.env as any)?.AI) {
+    return (_ai = (process.env as any).AI);
   }
   return null;
 }
