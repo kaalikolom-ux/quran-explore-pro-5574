@@ -244,7 +244,7 @@ function RootShell({ children }: { children: ReactNode }) {
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){if(typeof window!=="undefined"&&window.location.hostname==="www.wooniche.com"){window.location.replace(window.location.href.replace("://www.","://"));return;}try{var p=JSON.parse(localStorage.getItem("quran_explorer_unified_prefs_v1")||"{}");if(!p._theme1DefaultSepiaV1){p._theme1DefaultSepiaV1=true;p.themeMode="sepia";p.dark=false;try{localStorage.setItem("quran_explorer_unified_prefs_v1",JSON.stringify(p));}catch(err){}}var m=p.themeMode||"sepia";document.documentElement.classList.remove("dark","theme-sepia");if(m==="dark"){document.documentElement.classList.add("dark");}else{document.documentElement.classList.add("theme-sepia");}}catch(e){document.documentElement.classList.remove("dark");document.documentElement.classList.add("theme-sepia");}})();`,
+            __html: `(function(){if(typeof window!=="undefined"&&window.location.hostname==="www.wooniche.com"){window.location.replace(window.location.href.replace("://www.","://"));return;}try{var p=JSON.parse(localStorage.getItem("quran_explorer_unified_prefs_v1")||"{}");if(!p._theme1DefaultSepiaV3){p._theme1DefaultSepiaV3=true;p.themeMode="sepia";p.dark=false;try{localStorage.setItem("quran_explorer_unified_prefs_v1",JSON.stringify(p));}catch(err){}}var m=p.themeMode==="dark"?"dark":"sepia";document.documentElement.classList.remove("dark","theme-sepia");if(m==="dark"){document.documentElement.classList.add("dark");}else{document.documentElement.classList.add("theme-sepia");}}catch(e){document.documentElement.classList.remove("dark");document.documentElement.classList.add("theme-sepia");}})();`,
           }}
         />
       </head>

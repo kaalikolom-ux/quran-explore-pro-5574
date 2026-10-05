@@ -234,10 +234,10 @@ export function getStoredPrefs(): Prefs {
     }
 
     // Auto-migrate: Ensure Theme 1 (Mushaf Sepia) is the guaranteed default
-    if (!parsed._theme1DefaultSepiaV1) {
+    if (!parsed._theme1DefaultSepiaV3) {
       parsed.themeMode = "sepia";
       parsed.dark = false;
-      parsed._theme1DefaultSepiaV1 = true;
+      parsed._theme1DefaultSepiaV3 = true;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
       } catch {}
@@ -469,9 +469,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const themeMode: ThemeMode = (prefs.themeMode === "sepia" || prefs.themeMode === "dark")
-    ? prefs.themeMode
-    : (prefs.dark ? "dark" : "sepia");
+  const themeMode: ThemeMode = prefs.themeMode === "dark" ? "dark" : "sepia";
 
   useEffect(() => {
     const root = document.documentElement;
@@ -481,6 +479,11 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       root.classList.add("dark");
     } else {
       root.classList.add("theme-sepia");
+    }
+
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute("content", themeMode === "dark" ? "#131416" : "#fbf7ee");
     }
   }, [themeMode]);
 
@@ -882,10 +885,7 @@ export function usePrefs() {
     const fallbackPublicPerms = getStoredPublicPermissions();
     const fallbackSurahAudio = getStoredSurahAudioPermissions();
     const fallbackTranslationAudio = getStoredTranslationAudioPermissions();
-    const fallbackMode: ThemeMode =
-      fallbackPrefs.themeMode === "sepia" || fallbackPrefs.themeMode === "dark"
-        ? fallbackPrefs.themeMode
-        : (fallbackPrefs.dark ? "dark" : "sepia");
+    const fallbackMode: ThemeMode = fallbackPrefs.themeMode === "dark" ? "dark" : "sepia";
     return {
       prefs: fallbackPrefs,
       publicPermissions: fallbackPublicPerms,

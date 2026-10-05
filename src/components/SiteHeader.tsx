@@ -92,7 +92,7 @@ export function SiteHeader() {
     closeArticlesMenu();
   }, [routerState.location.pathname, routerState.location.search]);
 
-  const currentTheme: ThemeMode = themeMode || (prefs.dark ? "dark" : "sepia");
+  const currentTheme: ThemeMode = themeMode === "dark" ? "dark" : "sepia";
 
   const cycleTheme = () => {
     const next: ThemeMode = currentTheme === "sepia" ? "dark" : "sepia";
@@ -114,20 +114,20 @@ export function SiteHeader() {
 
   const getThemeDetails = () => {
     switch (currentTheme) {
-      case "sepia":
-        return {
-          num: 1,
-          icon: <Sun className="size-4 text-[#b07818]" />,
-          name: lang === "bn" ? "মুসহাফ সেপিয়া" : "Mushaf Sepia",
-          title: lang === "bn" ? "থিম ১: মুসহাফ সেপিয়া (ক্লিক করলে ডীপ চারকোল হবে)" : "Theme 1: Mushaf Sepia (Click for Deep Charcoal)",
-        };
       case "dark":
-      default:
         return {
           num: 2,
           icon: <Moon className="size-4 text-[#2dd4bf]" />,
           name: lang === "bn" ? "ডীপ চারকোল" : "Deep Charcoal",
           title: lang === "bn" ? "থিম ২: ডীপ চারকোল (ক্লিক করলে মুসহাফ সেপিয়া হবে)" : "Theme 2: Deep Charcoal (Click for Mushaf Sepia)",
+        };
+      case "sepia":
+      default:
+        return {
+          num: 1,
+          icon: <Sun className="size-4 text-[#b07818]" />,
+          name: lang === "bn" ? "মুসহাফ সেপিয়া" : "Mushaf Sepia",
+          title: lang === "bn" ? "থিম ১: মুসহাফ সেপিয়া (ক্লিক করলে ডীপ চারকোল হবে)" : "Theme 1: Mushaf Sepia (Click for Deep Charcoal)",
         };
     }
   };
