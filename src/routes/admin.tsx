@@ -79,7 +79,7 @@ import { generateTagSlug } from "@/lib/tagHelper";
 import { formatArticleContent } from "@/lib/contentFormatter";
 import { translateFullArticle } from "@/lib/articleTranslation";
 import { supabase } from "@/integrations/supabase/client";
-import { useIsAdmin, useSession, signOutFast } from "@/lib/auth";
+import { useIsAdmin, useSession, signOutFast, getStoredAuthToken } from "@/lib/auth";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { SURAH_META_MAP } from "@/lib/surahMeta";
@@ -2011,14 +2011,30 @@ function ArticlesAdmin({
   const list = useQuery({
     queryKey: ["admin-articles"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("articles")
-        .select("*")
-        .order("created_at", { ascending: false });
-      if (error) {
-        console.error("Error fetching admin articles:", error);
+      let rawDbArticles: any[] = [];
+      const token = getStoredAuthToken();
+      try {
+        const res = await fetch("/api/public/articles?admin=1", {
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+        });
+        if (res.ok) {
+          rawDbArticles = await res.json();
+        }
+      } catch {}
+
+      if (!Array.isArray(rawDbArticles) || rawDbArticles.length === 0) {
+        try {
+          const { data, error } = await supabase
+            .from("articles")
+            .select("*")
+            .order("created_at", { ascending: false });
+          if (error) {
+            console.error("Error fetching admin articles from Supabase:", error);
+          }
+          if (data) rawDbArticles = data;
+        } catch {}
       }
-      let rawDbArticles = data || [];
+
       if (rawDbArticles.length === 0) {
         const cached = await getCachedDynamicArticles();
         if (Array.isArray(cached) && cached.length > 0) {
@@ -2048,25 +2064,56 @@ function ArticlesAdmin({
 
   const togglePublish = useMutation({
     mutationFn: async ({ id, nextStatus }: { id: string; nextStatus: boolean }) => {
-      const artObj = (list.data || []).find((a) => a.id === id);
-      const { data: updated, error } = await supabase
-        .from("articles")
-        .update({
-          published: nextStatus,
-          published_at: nextStatus ? new Date().toISOString() : null,
-        })
-        .eq("id", id)
-        .select();
+      const token = getStoredAuthToken();
+      let toggledOk = false;
+      try {
+        const res = await fetch("/api/public/articles", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            action: "toggle_publish",
+            id,
+            published: nextStatus,
+            published_at: nextStatus ? new Date().toISOString() : null,
+          }),
+        });
+        if (res.ok) {
+          const resJson = await res.json();
+          if (resJson.ok) toggledOk = true;
+        }
+      } catch {}
 
-      if ((!updated || updated.length === 0) && artObj) {
-        const { error: upErr } = await supabase.from("articles").upsert({
-          ...artObj,
-          published: nextStatus,
-          published_at: nextStatus ? new Date().toISOString() : null,
-        }, { onConflict: "slug" });
-        if (upErr) throw upErr;
-      } else if (error) {
-        throw error;
+      if (!toggledOk) {
+        const artObj = (list.data || []).find((a) => a.id === id);
+        const { data: updated, error } = await supabase
+          .from("articles")
+          .update({
+            published: nextStatus,
+            published_at: nextStatus ? new Date().toISOString() : null,
+          })
+          .eq("id", id)
+          .select();
+
+        if ((!updated || updated.length === 0) && artObj) {
+          const { error: upErr } = await supabase.from("articles").upsert({
+            ...artObj,
+            published: nextStatus,
+            published_at: nextStatus ? new Date().toISOString() : null,
+          }, { onConflict: "slug" });
+          if (upErr) throw upErr;
+        } else if (error) {
+          throw error;
+        }
+      } else {
+        try {
+          void supabase.from("articles").update({
+            published: nextStatus,
+            published_at: nextStatus ? new Date().toISOString() : null,
+          }).eq("id", id);
+        } catch {}
       }
     },
     onSuccess: (_, variables) => {
@@ -2504,15 +2551,47 @@ function ArticlesAdmin({
         return;
       }
 
-      if (editingId) {
-        const { data: updated, error } = await supabase.from("articles").update(payload).eq("id", editingId).select();
-        if ((!updated || updated.length === 0) || error) {
-          const { error: upsertErr } = await supabase.from("articles").upsert({ ...payload, slug: payload.slug }, { onConflict: "slug" });
-          if (upsertErr) throw upsertErr;
+      const token = getStoredAuthToken();
+      let d1Saved = false;
+      try {
+        const res = await fetch("/api/public/articles", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            action: "save",
+            ...payload,
+            id: editingId,
+          }),
+        });
+        if (res.ok) {
+          const resJson = await res.json();
+          if (resJson.ok) d1Saved = true;
+        }
+      } catch {}
+
+      if (!d1Saved) {
+        if (editingId) {
+          const { data: updated, error } = await supabase.from("articles").update(payload).eq("id", editingId).select();
+          if ((!updated || updated.length === 0) || error) {
+            const { error: upsertErr } = await supabase.from("articles").upsert({ ...payload, slug: payload.slug }, { onConflict: "slug" });
+            if (upsertErr) throw upsertErr;
+          }
+        } else {
+          const { error } = await supabase.from("articles").insert(payload);
+          if (error) throw error;
         }
       } else {
-        const { error } = await supabase.from("articles").insert(payload);
-        if (error) throw error;
+        // Fire-and-forget mirror to Supabase
+        try {
+          if (editingId) {
+            void supabase.from("articles").update(payload).eq("id", editingId);
+          } else {
+            void supabase.from("articles").insert(payload);
+          }
+        } catch {}
       }
 
       // স্বয়ংক্রিয়ভাবে নিউজলেটার গ্রাহকদের ইমেইল নোটিফিকেশন প্রেরণ (Auto broadcast to newsletter subscribers)

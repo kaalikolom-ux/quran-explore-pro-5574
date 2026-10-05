@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 
 import { supabase } from "@/integrations/supabase/client";
+import { getStoredAuthToken } from "@/lib/auth";
 import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -30,12 +31,25 @@ export function AuthorsAdmin() {
   const list = useQuery({
     queryKey: ["admin-authors"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("authors")
-        .select("*")
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return data;
+      let rawAuthors: any[] = [];
+      try {
+        const res = await fetch("/api/public/authors");
+        if (res.ok) {
+          rawAuthors = await res.json();
+        }
+      } catch {}
+
+      if (!Array.isArray(rawAuthors) || rawAuthors.length === 0) {
+        try {
+          const { data } = await supabase
+            .from("authors")
+            .select("*")
+            .order("created_at", { ascending: false });
+          if (data) rawAuthors = data;
+        } catch {}
+      }
+
+      return rawAuthors;
     },
   });
 
@@ -50,17 +64,48 @@ export function AuthorsAdmin() {
         bio_bn: parsed.data.bio_bn || null,
         bio_en: parsed.data.bio_en || null,
       };
-      if (editingId) {
-        const { error } = await supabase.from("authors").update(payload).eq("id", editingId);
-        if (error) throw error;
+
+      const token = getStoredAuthToken();
+      let savedOk = false;
+      try {
+        const res = await fetch("/api/public/authors", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ action: "save", ...payload, id: editingId }),
+        });
+        if (res.ok) {
+          const resJson = await res.json();
+          if (resJson.ok) savedOk = true;
+        }
+      } catch {}
+
+      if (!savedOk) {
+        if (editingId) {
+          const { error } = await supabase.from("authors").update(payload).eq("id", editingId);
+          if (error) throw error;
+        } else {
+          const { error } = await supabase.from("authors").insert(payload);
+          if (error) throw error;
+        }
       } else {
-        const { error } = await supabase.from("authors").insert(payload);
-        if (error) throw error;
+        // Fire-and-forget mirror to supabase if alive
+        try {
+          if (editingId) {
+            void supabase.from("authors").update(payload).eq("id", editingId);
+          } else {
+            void supabase.from("authors").insert(payload);
+          }
+        } catch {}
       }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-authors"] });
       queryClient.invalidateQueries({ queryKey: ["authors"] });
+      queryClient.invalidateQueries({ queryKey: ["authors-list"] });
+      queryClient.invalidateQueries({ queryKey: ["authors-directory-list"] });
       setForm({ ...EMPTY });
       setEditingId(null);
       toast.success(t("saved"));
@@ -70,12 +115,35 @@ export function AuthorsAdmin() {
 
   const remove = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("authors").delete().eq("id", id);
-      if (error) throw error;
+      const token = getStoredAuthToken();
+      let deletedOk = false;
+      try {
+        const res = await fetch("/api/public/authors", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ action: "delete", id }),
+        });
+        if (res.ok) {
+          const resJson = await res.json();
+          if (resJson.ok) deletedOk = true;
+        }
+      } catch {}
+
+      if (!deletedOk) {
+        const { error } = await supabase.from("authors").delete().eq("id", id);
+        if (error) throw error;
+      } else {
+        try { void supabase.from("authors").delete().eq("id", id); } catch {}
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-authors"] });
       queryClient.invalidateQueries({ queryKey: ["authors"] });
+      queryClient.invalidateQueries({ queryKey: ["authors-list"] });
+      queryClient.invalidateQueries({ queryKey: ["authors-directory-list"] });
     },
     onError: (e: Error) => toast.error(e.message),
   });

@@ -22,6 +22,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 
 import { supabase } from "@/integrations/supabase/client";
+import { getStoredAuthToken } from "@/lib/auth";
 import { usePrefs } from "@/lib/prefs";
 import { STATIC_CATEGORIES } from "@/lib/staticArticlesMeta";
 import { isUuid } from "@/lib/utils";
@@ -349,14 +350,21 @@ export function CategoriesAdmin() {
   const list = useQuery<CategoryItem[]>({
     queryKey: ["admin-categories"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("categories")
-        .select("*")
-        .order("sort_order");
-      if (error) {
-        console.error("Error fetching admin categories:", error);
+      let rawDbCats: any[] = [];
+      try {
+        const res = await fetch("/api/public/categories");
+        if (res.ok) {
+          rawDbCats = await res.json();
+        }
+      } catch {}
+
+      if (!Array.isArray(rawDbCats) || rawDbCats.length === 0) {
+        try {
+          const { data } = await supabase.from("categories").select("*").order("sort_order");
+          if (data) rawDbCats = data;
+        } catch {}
       }
-      const rawDbCats = (data || []) as CategoryItem[];
+
       const merged = [
         ...STATIC_CATEGORIES.filter(
           (sc) => !rawDbCats.some((dc: any) => dc.slug === sc.slug || dc.id === sc.id)
@@ -396,15 +404,42 @@ export function CategoriesAdmin() {
         is_restricted: isRestricted,
       };
 
-      if (editingId) {
-        const { data: updated, error } = await supabase.from("categories").update(payload).eq("id", editingId).select();
-        if ((!updated || updated.length === 0) || error) {
-          const { error: upsertErr } = await supabase.from("categories").upsert({ ...payload, slug: payload.slug }, { onConflict: "slug" });
-          if (upsertErr) throw upsertErr;
+      const token = getStoredAuthToken();
+      let savedOk = false;
+      try {
+        const res = await fetch("/api/public/categories", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ action: "save", ...payload, id: editingId }),
+        });
+        if (res.ok) {
+          const resJson = await res.json();
+          if (resJson.ok) savedOk = true;
+        }
+      } catch {}
+
+      if (!savedOk) {
+        if (editingId) {
+          const { data: updated, error } = await supabase.from("categories").update(payload).eq("id", editingId).select();
+          if ((!updated || updated.length === 0) || error) {
+            const { error: upsertErr } = await supabase.from("categories").upsert({ ...payload, slug: payload.slug }, { onConflict: "slug" });
+            if (upsertErr) throw upsertErr;
+          }
+        } else {
+          const { error } = await supabase.from("categories").insert(payload);
+          if (error) throw error;
         }
       } else {
-        const { error } = await supabase.from("categories").insert(payload);
-        if (error) throw error;
+        try {
+          if (editingId) {
+            void supabase.from("categories").update(payload).eq("id", editingId);
+          } else {
+            void supabase.from("categories").insert(payload);
+          }
+        } catch {}
       }
     },
     onSuccess: () => {
@@ -420,8 +455,29 @@ export function CategoriesAdmin() {
 
   const remove = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("categories").delete().eq("id", id);
-      if (error) throw error;
+      const token = getStoredAuthToken();
+      let deletedOk = false;
+      try {
+        const res = await fetch("/api/public/categories", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ action: "delete", id }),
+        });
+        if (res.ok) {
+          const resJson = await res.json();
+          if (resJson.ok) deletedOk = true;
+        }
+      } catch {}
+
+      if (!deletedOk) {
+        const { error } = await supabase.from("categories").delete().eq("id", id);
+        if (error) throw error;
+      } else {
+        try { void supabase.from("categories").delete().eq("id", id); } catch {}
+      }
     },
     onSuccess: invalidate,
     onError: (error: Error) => toast.error(error.message),
@@ -431,29 +487,50 @@ export function CategoriesAdmin() {
   const toggleVisibility = useMutation({
     mutationFn: async (cat: CategoryItem) => {
       const newStatus = !cat.show_in_menu;
-      // ১. আইডি দিয়ে ডাটাবেজে আপডেট
-      const { data: updated, error } = await supabase
-        .from("categories")
-        .update({ show_in_menu: newStatus, updated_at: new Date().toISOString() })
-        .eq("id", cat.id)
-        .select();
+      const token = getStoredAuthToken();
+      let toggledOk = false;
+      try {
+        const res = await fetch("/api/public/categories", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ action: "toggle_visibility", id: cat.id, show_in_menu: newStatus }),
+        });
+        if (res.ok) {
+          const resJson = await res.json();
+          if (resJson.ok) toggledOk = true;
+        }
+      } catch {}
 
-      // ২. যদি ডাটাবেজে রো না থাকে (স্ট্যাটিক ক্যাটাগরি), স্বয়ংক্রিয়ভাবে আপসার্ট
-      if (!updated || updated.length === 0 || error) {
-        const payload: any = {
-          slug: cat.slug,
-          name_bn: cat.name_bn,
-          name_en: cat.name_en || null,
-          sort_order: cat.sort_order ?? 0,
-          show_in_menu: newStatus,
-          is_restricted: Boolean(cat.is_restricted),
-          updated_at: new Date().toISOString(),
-        };
-        if (isUuid(cat.id)) payload.id = cat.id;
-        const { error: upsertErr } = await supabase
+      if (!toggledOk) {
+        const { data: updated, error } = await supabase
           .from("categories")
-          .upsert(payload, { onConflict: "slug" });
-        if (upsertErr) throw upsertErr;
+          .update({ show_in_menu: newStatus, updated_at: new Date().toISOString() })
+          .eq("id", cat.id)
+          .select();
+
+        if (!updated || updated.length === 0 || error) {
+          const payload: any = {
+            slug: cat.slug,
+            name_bn: cat.name_bn,
+            name_en: cat.name_en || null,
+            sort_order: cat.sort_order ?? 0,
+            show_in_menu: newStatus,
+            is_restricted: Boolean(cat.is_restricted),
+            updated_at: new Date().toISOString(),
+          };
+          if (isUuid(cat.id)) payload.id = cat.id;
+          const { error: upsertErr } = await supabase
+            .from("categories")
+            .upsert(payload, { onConflict: "slug" });
+          if (upsertErr) throw upsertErr;
+        }
+      } else {
+        try {
+          void supabase.from("categories").update({ show_in_menu: newStatus }).eq("id", cat.id);
+        } catch {}
       }
 
       return { newStatus, cat };

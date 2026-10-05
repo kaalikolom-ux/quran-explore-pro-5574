@@ -36,6 +36,9 @@ import { Route as ApiPublicAnalyticsRouteImport } from './routes/api/public/anal
 import { Route as ApiPublicArticlesRouteImport } from './routes/api/public/articles'
 import { Route as ApiPublicAuthRouteImport } from './routes/api/public/auth'
 import { Route as ApiPublicAuthOtpRouteImport } from './routes/api/public/auth-otp'
+import { Route as ApiPublicAuthorsRouteImport } from './routes/api/public/authors'
+import { Route as ApiPublicBookmarksRouteImport } from './routes/api/public/bookmarks'
+import { Route as ApiPublicCategoriesRouteImport } from './routes/api/public/categories'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/indexnow'
 import { Route as ApiPublicNewsletterRouteImport } from './routes/api/public/newsletter'
@@ -180,6 +183,21 @@ const ApiPublicAuthOtpRoute = ApiPublicAuthOtpRouteImport.update({
   path: '/api/public/auth-otp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAuthorsRoute = ApiPublicAuthorsRouteImport.update({
+  id: '/api/public/authors',
+  path: '/api/public/authors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBookmarksRoute = ApiPublicBookmarksRouteImport.update({
+  id: '/api/public/bookmarks',
+  path: '/api/public/bookmarks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCategoriesRoute = ApiPublicCategoriesRouteImport.update({
+  id: '/api/public/categories',
+  path: '/api/public/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
   id: '/api/public/contact',
   path: '/api/public/contact',
@@ -250,6 +268,9 @@ export interface FileRoutesByFullPath {
   '/api/public/articles': typeof ApiPublicArticlesRoute
   '/api/public/auth': typeof ApiPublicAuthRoute
   '/api/public/auth-otp': typeof ApiPublicAuthOtpRoute
+  '/api/public/authors': typeof ApiPublicAuthorsRoute
+  '/api/public/bookmarks': typeof ApiPublicBookmarksRoute
+  '/api/public/categories': typeof ApiPublicCategoriesRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
@@ -287,6 +308,9 @@ export interface FileRoutesByTo {
   '/api/public/articles': typeof ApiPublicArticlesRoute
   '/api/public/auth': typeof ApiPublicAuthRoute
   '/api/public/auth-otp': typeof ApiPublicAuthOtpRoute
+  '/api/public/authors': typeof ApiPublicAuthorsRoute
+  '/api/public/bookmarks': typeof ApiPublicBookmarksRoute
+  '/api/public/categories': typeof ApiPublicCategoriesRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
@@ -325,6 +349,9 @@ export interface FileRoutesById {
   '/api/public/articles': typeof ApiPublicArticlesRoute
   '/api/public/auth': typeof ApiPublicAuthRoute
   '/api/public/auth-otp': typeof ApiPublicAuthOtpRoute
+  '/api/public/authors': typeof ApiPublicAuthorsRoute
+  '/api/public/bookmarks': typeof ApiPublicBookmarksRoute
+  '/api/public/categories': typeof ApiPublicCategoriesRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
@@ -364,6 +391,9 @@ export interface FileRouteTypes {
     | '/api/public/articles'
     | '/api/public/auth'
     | '/api/public/auth-otp'
+    | '/api/public/authors'
+    | '/api/public/bookmarks'
+    | '/api/public/categories'
     | '/api/public/contact'
     | '/api/public/indexnow'
     | '/api/public/newsletter'
@@ -401,6 +431,9 @@ export interface FileRouteTypes {
     | '/api/public/articles'
     | '/api/public/auth'
     | '/api/public/auth-otp'
+    | '/api/public/authors'
+    | '/api/public/bookmarks'
+    | '/api/public/categories'
     | '/api/public/contact'
     | '/api/public/indexnow'
     | '/api/public/newsletter'
@@ -438,6 +471,9 @@ export interface FileRouteTypes {
     | '/api/public/articles'
     | '/api/public/auth'
     | '/api/public/auth-otp'
+    | '/api/public/authors'
+    | '/api/public/bookmarks'
+    | '/api/public/categories'
     | '/api/public/contact'
     | '/api/public/indexnow'
     | '/api/public/newsletter'
@@ -476,6 +512,9 @@ export interface RootRouteChildren {
   ApiPublicArticlesRoute: typeof ApiPublicArticlesRoute
   ApiPublicAuthRoute: typeof ApiPublicAuthRoute
   ApiPublicAuthOtpRoute: typeof ApiPublicAuthOtpRoute
+  ApiPublicAuthorsRoute: typeof ApiPublicAuthorsRoute
+  ApiPublicBookmarksRoute: typeof ApiPublicBookmarksRoute
+  ApiPublicCategoriesRoute: typeof ApiPublicCategoriesRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicIndexnowRoute: typeof ApiPublicIndexnowRoute
   ApiPublicNewsletterRoute: typeof ApiPublicNewsletterRoute
@@ -677,6 +716,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAuthOtpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/authors': {
+      id: '/api/public/authors'
+      path: '/api/public/authors'
+      fullPath: '/api/public/authors'
+      preLoaderRoute: typeof ApiPublicAuthorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/bookmarks': {
+      id: '/api/public/bookmarks'
+      path: '/api/public/bookmarks'
+      fullPath: '/api/public/bookmarks'
+      preLoaderRoute: typeof ApiPublicBookmarksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/categories': {
+      id: '/api/public/categories'
+      path: '/api/public/categories'
+      fullPath: '/api/public/categories'
+      preLoaderRoute: typeof ApiPublicCategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/contact': {
       id: '/api/public/contact'
       path: '/api/public/contact'
@@ -764,6 +824,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicArticlesRoute: ApiPublicArticlesRoute,
   ApiPublicAuthRoute: ApiPublicAuthRoute,
   ApiPublicAuthOtpRoute: ApiPublicAuthOtpRoute,
+  ApiPublicAuthorsRoute: ApiPublicAuthorsRoute,
+  ApiPublicBookmarksRoute: ApiPublicBookmarksRoute,
+  ApiPublicCategoriesRoute: ApiPublicCategoriesRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicIndexnowRoute: ApiPublicIndexnowRoute,
   ApiPublicNewsletterRoute: ApiPublicNewsletterRoute,

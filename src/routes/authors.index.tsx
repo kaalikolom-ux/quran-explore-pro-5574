@@ -104,11 +104,23 @@ function AuthorsDirectoryPage() {
     refetchOnMount: "always",
     refetchOnWindowFocus: "always",
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("authors")
-        .select("*, articles:articles(id, slug, published, deleted_at)");
+      let dbAuthors: any[] = [];
+      try {
+        const res = await fetch("/api/public/authors");
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json) && json.length > 0) dbAuthors = json;
+        }
+      } catch {}
 
-      const dbAuthors = data && !error ? data : [];
+      if (dbAuthors.length === 0) {
+        try {
+          const { data, error } = await supabase
+            .from("authors")
+            .select("*, articles:articles(id, slug, published, deleted_at)");
+          if (data && !error) dbAuthors = data;
+        } catch {}
+      }
       const authorMap = new Map<string, any>();
 
       // ১. স্ট্যাটিক লেখক ও তাঁদের আর্টিকেলের ডাটা ইনিশিয়ালাইজ

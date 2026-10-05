@@ -82,13 +82,25 @@ function AuthorDetailPage() {
     refetchOnWindowFocus: "always",
     queryFn: async () => {
       let authorData = null;
-      if (isUuid(id)) {
-        const { data } = await supabase
-          .from("authors")
-          .select("*")
-          .eq("id", id)
-          .maybeSingle();
-        authorData = data;
+      try {
+        const res = await fetch("/api/public/authors");
+        if (res.ok) {
+          const list = await res.json();
+          if (Array.isArray(list)) {
+            authorData = list.find((a: any) => a.id === id) || null;
+          }
+        }
+      } catch {}
+
+      if (!authorData && isUuid(id)) {
+        try {
+          const { data } = await supabase
+            .from("authors")
+            .select("*")
+            .eq("id", id)
+            .maybeSingle();
+          authorData = data;
+        } catch {}
       }
 
       const staticAuthor = STATIC_AUTHORS[id];
@@ -98,20 +110,36 @@ function AuthorDetailPage() {
 
       // লেখকের সকল প্রকাশিত আর্টিকেল ফেচ
       let dbArticles: any[] = [];
-      if (isUuid(id)) {
-        let q = supabase
-          .from("articles")
-          .select("id, slug, title_bn, title_en, excerpt_bn, excerpt_en, cover_image_url, published, published_at, created_at, updated_at, author_id, category_id, tags")
-          .eq("published", true)
-          .order("published_at", { ascending: false });
-
-        if (id === "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1") {
-          q = q.or(`author_id.eq.${id},author_id.is.null`);
-        } else {
-          q = q.eq("author_id", id);
+      try {
+        const res = await fetch("/api/public/articles");
+        if (res.ok) {
+          const json = await res.json();
+          const allArts = Array.isArray(json.articles) ? json.articles : (Array.isArray(json) ? json : []);
+          dbArticles = allArts.filter((a: any) => {
+            if (id === "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1") {
+              return a.author_id === id || a.author?.id === id || !a.author_id;
+            }
+            return a.author_id === id || a.author?.id === id;
+          });
         }
-        const { data } = await q;
-        dbArticles = data || [];
+      } catch {}
+
+      if (dbArticles.length === 0 && isUuid(id)) {
+        try {
+          let q = supabase
+            .from("articles")
+            .select("id, slug, title_bn, title_en, excerpt_bn, excerpt_en, cover_image_url, published, published_at, created_at, updated_at, author_id, category_id, tags")
+            .eq("published", true)
+            .order("published_at", { ascending: false });
+
+          if (id === "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1") {
+            q = q.or(`author_id.eq.${id},author_id.is.null`);
+          } else {
+            q = q.eq("author_id", id);
+          }
+          const { data } = await q;
+          if (data) dbArticles = data;
+        } catch {}
       }
 
       const rawDb = Array.isArray(dbArticles) ? dbArticles : [];

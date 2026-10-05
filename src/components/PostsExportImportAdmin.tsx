@@ -34,7 +34,7 @@ import {
 import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
-import { useSession } from "@/lib/auth";
+import { useSession, getStoredAuthToken } from "@/lib/auth";
 import { useCategories } from "@/lib/menu";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
@@ -80,31 +80,46 @@ export function PostsExportImportAdmin({
   const articlesQuery = useQuery({
     queryKey: ["admin-articles"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("articles")
-        .select(`
-          id,
-          slug,
-          title_bn,
-          title_en,
-          excerpt_bn,
-          excerpt_en,
-          content_bn,
-          content_en,
-          cover_image_url,
-          published,
-          published_at,
-          created_at,
-          updated_at,
-          deleted_at,
-          author_id,
-          category_id,
-          category_ids,
-          tags
-        `)
-        .order("created_at", { ascending: false });
+      let rawDbArticles: any[] = [];
+      const token = getStoredAuthToken();
+      try {
+        const res = await fetch("/api/public/articles?admin=1", {
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+        });
+        if (res.ok) {
+          rawDbArticles = await res.json();
+        }
+      } catch {}
 
-      let rawDbArticles = data || [];
+      if (!Array.isArray(rawDbArticles) || rawDbArticles.length === 0) {
+        try {
+          const { data, error } = await supabase
+            .from("articles")
+            .select(`
+              id,
+              slug,
+              title_bn,
+              title_en,
+              excerpt_bn,
+              excerpt_en,
+              content_bn,
+              content_en,
+              cover_image_url,
+              published,
+              published_at,
+              created_at,
+              updated_at,
+              deleted_at,
+              author_id,
+              category_id,
+              category_ids,
+              tags
+            `)
+            .order("created_at", { ascending: false });
+          if (data) rawDbArticles = data;
+        } catch {}
+      }
+
       if (rawDbArticles.length === 0) {
         const cached = await getCachedDynamicArticles();
         if (Array.isArray(cached) && cached.length > 0) {
@@ -139,6 +154,13 @@ export function PostsExportImportAdmin({
   const authorsQuery = useQuery({
     queryKey: ["authors"],
     queryFn: async () => {
+      try {
+        const res = await fetch("/api/public/authors");
+        if (res.ok) {
+          const list = await res.json();
+          if (Array.isArray(list) && list.length > 0) return list;
+        }
+      } catch {}
       const { data, error } = await supabase.from("authors").select("id, name_bn, name_en").order("name_bn");
       if (error) return [];
       return data || [];
@@ -426,19 +448,40 @@ export function PostsExportImportAdmin({
       const chunkSize = 50;
       let insertedCount = 0;
 
+      const token = getStoredAuthToken();
       for (let i = 0; i < articlesToInsert.length; i += chunkSize) {
         const chunk = articlesToInsert.slice(i, i + chunkSize);
         
-        let error;
-        if (importOptions.overwriteDuplicates) {
-          const res = await supabase.from("articles").upsert(chunk, { onConflict: "slug" });
-          error = res.error;
-        } else {
-          const res = await supabase.from("articles").insert(chunk);
-          error = res.error;
+        // Save to Cloudflare D1
+        if (token) {
+          for (const item of chunk) {
+            try {
+              await fetch("/api/public/articles", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({ action: "save", ...item }),
+              });
+            } catch {}
+          }
         }
 
-        if (error) throw error;
+        let error;
+        try {
+          if (importOptions.overwriteDuplicates) {
+            const res = await supabase.from("articles").upsert(chunk, { onConflict: "slug" });
+            error = res.error;
+          } else {
+            const res = await supabase.from("articles").insert(chunk);
+            error = res.error;
+          }
+        } catch (sbErr) {
+          if (!token) error = sbErr;
+        }
+
+        if (error && !token) throw error;
 
         insertedCount += chunk.length;
         setImportProgress({ current: insertedCount, total: articlesToInsert.length });

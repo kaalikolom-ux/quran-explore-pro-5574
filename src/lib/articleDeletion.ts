@@ -98,7 +98,23 @@ export async function moveArticleToTrash(article: { id: string; slug?: string; [
     localStorage.setItem(TRASHED_STORAGE_KEY, JSON.stringify(Array.from(trashed)));
   } catch {}
 
-  // 2. Update or upsert into Supabase
+  // 1.5. Update D1 via Edge API
+  try {
+    const { getStoredAuthToken } = await import("@/lib/auth");
+    const token = getStoredAuthToken();
+    if (token) {
+      await fetch("/api/public/articles", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ action: "trash", id: article.id || article.slug }),
+      });
+    }
+  } catch {}
+
+  // 2. Update or upsert into Supabase (mirror / fallback)
   try {
     const { data: updated, error } = await (supabase.from("articles") as any)
       .update({ deleted_at: now, published: false })
@@ -154,7 +170,23 @@ export async function restoreArticleFromTrash(article: { id: string; slug?: stri
     localStorage.setItem(PERMANENT_DELETED_KEY, JSON.stringify(Array.from(perm)));
   } catch {}
 
-  // 2. Update in Supabase
+  // 1.5. Update D1 via Edge API
+  try {
+    const { getStoredAuthToken } = await import("@/lib/auth");
+    const token = getStoredAuthToken();
+    if (token) {
+      await fetch("/api/public/articles", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ action: "restore", id: article.id || article.slug }),
+      });
+    }
+  } catch {}
+
+  // 2. Update in Supabase (mirror / fallback)
   try {
     await (supabase.from("articles") as any)
       .update({ deleted_at: null, published: true })
@@ -195,7 +227,23 @@ export async function permanentlyDeleteArticle(article: { id: string; slug?: str
     localStorage.setItem(TRASHED_STORAGE_KEY, JSON.stringify(Array.from(trashed)));
   } catch {}
 
-  // 2. Delete from Supabase
+  // 1.5. Delete from D1 via Edge API
+  try {
+    const { getStoredAuthToken } = await import("@/lib/auth");
+    const token = getStoredAuthToken();
+    if (token) {
+      await fetch("/api/public/articles", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ action: "delete", id: article.id || article.slug }),
+      });
+    }
+  } catch {}
+
+  // 2. Delete from Supabase (mirror / fallback)
   try {
     await supabase.from("articles").delete().eq("id", article.id);
     if (article.slug) {

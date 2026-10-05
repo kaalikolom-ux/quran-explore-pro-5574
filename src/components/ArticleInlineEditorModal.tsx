@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
-import { useSession } from "@/lib/auth";
+import { useSession, getStoredAuthToken } from "@/lib/auth";
 import { useCategories } from "@/lib/menu";
 import { formatArticleContent } from "@/lib/contentFormatter";
 import { bnToEnSlug, generateEnglishSlug, cleanEnglishSlug } from "@/lib/slugHelper";
@@ -401,44 +401,71 @@ export function ArticleInlineEditorModal({
         payload.created_by = user.id;
       }
 
-      // Check if article exists in DB by slug or valid id
-      let existingId: string | null = null;
-      if (article.slug) {
-        const { data: matchBySlug } = await supabase
-          .from("articles")
-          .select("id")
-          .eq("slug", article.slug)
-          .maybeSingle();
-        if (matchBySlug?.id) {
-          existingId = matchBySlug.id;
+      // 1. First save directly to Cloudflare D1 Edge
+      const token = getStoredAuthToken();
+      let d1Saved = false;
+      const targetId = isUuid(article?.id) ? article.id : undefined;
+      try {
+        const res = await fetch("/api/public/articles", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            action: "save",
+            ...payload,
+            id: targetId,
+          }),
+        });
+        if (res.ok) {
+          const resJson = await res.json();
+          if (resJson.ok) d1Saved = true;
         }
-      }
-      if (!existingId && isUuid(article.id)) {
-        const { data: matchById } = await supabase
-          .from("articles")
-          .select("id")
-          .eq("id", article.id)
-          .maybeSingle();
-        if (matchById?.id) {
-          existingId = matchById.id;
-        }
-      }
+      } catch {}
 
-      if (existingId) {
-        const { error: updateErr } = await supabase
-          .from("articles")
-          .update(payload)
-          .eq("id", existingId);
-        if (updateErr) throw updateErr;
-      } else {
-        const insertPayload: any = { ...payload };
-        if (isUuid(article.id)) {
-          insertPayload.id = article.id;
+      // 2. Check if article exists in DB by slug or valid id for Supabase fallback/mirror
+      try {
+        let existingId: string | null = null;
+        if (article.slug) {
+          const { data: matchBySlug } = await supabase
+            .from("articles")
+            .select("id")
+            .eq("slug", article.slug)
+            .maybeSingle();
+          if (matchBySlug?.id) {
+            existingId = matchBySlug.id;
+          }
         }
-        const { error: insertErr } = await supabase
-          .from("articles")
-          .insert(insertPayload);
-        if (insertErr) throw insertErr;
+        if (!existingId && isUuid(article.id)) {
+          const { data: matchById } = await supabase
+            .from("articles")
+            .select("id")
+            .eq("id", article.id)
+            .maybeSingle();
+          if (matchById?.id) {
+            existingId = matchById.id;
+          }
+        }
+
+        if (existingId) {
+          const { error: updateErr } = await supabase
+            .from("articles")
+            .update(payload)
+            .eq("id", existingId);
+          if (updateErr && !d1Saved) throw updateErr;
+        } else {
+          const insertPayload: any = { ...payload };
+          if (isUuid(article.id)) {
+            insertPayload.id = article.id;
+          }
+          const { error: insertErr } = await supabase
+            .from("articles")
+            .insert(insertPayload);
+          if (insertErr && !d1Saved) throw insertErr;
+        }
+      } catch (sbErr) {
+        if (!d1Saved) throw sbErr;
       }
 
       return payload;

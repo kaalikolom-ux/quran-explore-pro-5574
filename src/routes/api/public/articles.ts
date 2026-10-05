@@ -4,11 +4,12 @@ import { SLUG_ALIASES } from "@/lib/slugAliases";
 import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { supabase } from "@/integrations/supabase/client";
 import { isUuid } from "@/lib/utils";
-import { d1FindArticle, d1Query, d1GetCategories } from "@/lib/d1";
+import { d1FindArticle, d1Query, d1GetCategories, d1Execute } from "@/lib/d1";
+import { verifyAdmin } from "@/lib/edgeAuthServer";
 
 const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Requested-With",
 };
 
@@ -27,6 +28,42 @@ export const Route = createFileRoute("/api/public/articles")({
           const url = new URL(request.url);
           const slugParam = url.searchParams.get("slug");
           const fullParam = url.searchParams.get("full");
+          const adminParam = url.searchParams.get("admin");
+
+          // 0. Admin list requested
+          if (adminParam === "1") {
+            const isAdmin = await verifyAdmin(request);
+            if (!isAdmin) {
+              return Response.json({ error: "unauthorized" }, { status: 401, headers: CORS_HEADERS });
+            }
+            const allArticles = await d1Query<any>(`
+              SELECT a.id, a.slug, a.title_bn, a.title_en, a.excerpt_bn, a.excerpt_en, a.cover_image_url, a.published, a.published_at, a.created_at, a.updated_at, a.deleted_at, a.author_id, a.category_id, a.tags,
+                json_object('id', au.id, 'name_bn', au.name_bn, 'name_en', au.name_en, 'image_url', au.avatar_url, 'bio_bn', au.bio_bn, 'bio_en', au.bio_en) as author,
+                json_object('id', c.id, 'name_bn', c.name_bn, 'name_en', c.name_en, 'slug', c.slug, 'is_restricted', c.is_restricted) as category
+              FROM articles a
+              LEFT JOIN authors au ON a.author_id = au.id
+              LEFT JOIN categories c ON a.category_id = c.id
+              ORDER BY a.created_at DESC
+            `);
+            for (const item of allArticles) {
+              if (typeof item.author === "string") {
+                try { item.author = JSON.parse(item.author); } catch {}
+              }
+              if (typeof item.category === "string") {
+                try { item.category = JSON.parse(item.category); } catch {}
+              }
+              if (typeof item.tags === "string") {
+                try { item.tags = JSON.parse(item.tags); } catch {}
+              }
+            }
+            return Response.json(allArticles, {
+              headers: {
+                ...CORS_HEADERS,
+                "Content-Type": "application/json; charset=utf-8",
+                "Cache-Control": "no-cache, no-store, must-revalidate",
+              },
+            });
+          }
 
           // 1. Single article requested by slug or id
           if (slugParam) {
@@ -276,6 +313,122 @@ export const Route = createFileRoute("/api/public/articles")({
             { error: err?.message || "Failed to fetch articles" },
             { status: 500, headers: CORS_HEADERS }
           );
+        }
+      },
+
+      POST: async ({ request }) => {
+        try {
+          const isAdmin = await verifyAdmin(request);
+          if (!isAdmin) {
+            return Response.json({ ok: false, error: "unauthorized" }, { status: 401, headers: CORS_HEADERS });
+          }
+
+          const body = await request.json().catch(() => ({}));
+          const action = body.action || "save";
+
+          // 1. SAVE / UPSERT
+          if (action === "save") {
+            const {
+              id, slug, title_bn, title_en, content_bn, content_en,
+              excerpt_bn, excerpt_en, cover_image_url, published, published_at,
+              category_id, author_id, tags
+            } = body;
+
+            if (!title_bn || !slug) {
+              return Response.json({ ok: false, error: "title_and_slug_required" }, { status: 400, headers: CORS_HEADERS });
+            }
+
+            const targetId = id || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+            const tagsJson = Array.isArray(tags) ? JSON.stringify(tags) : (typeof tags === "string" ? tags : "[]");
+
+            await d1Execute(`
+              INSERT INTO articles (
+                id, slug, title_bn, title_en, content_bn, content_en,
+                excerpt_bn, excerpt_en, cover_image_url, published, published_at,
+                category_id, author_id, tags, updated_at
+              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+              ON CONFLICT(id) DO UPDATE SET
+                slug = excluded.slug,
+                title_bn = excluded.title_bn,
+                title_en = excluded.title_en,
+                content_bn = excluded.content_bn,
+                content_en = excluded.content_en,
+                excerpt_bn = excluded.excerpt_bn,
+                excerpt_en = excluded.excerpt_en,
+                cover_image_url = excluded.cover_image_url,
+                published = excluded.published,
+                published_at = excluded.published_at,
+                category_id = excluded.category_id,
+                author_id = excluded.author_id,
+                tags = excluded.tags,
+                updated_at = datetime('now')
+            `, [
+              targetId,
+              slug,
+              title_bn,
+              title_en || null,
+              content_bn || null,
+              content_en || null,
+              excerpt_bn || null,
+              excerpt_en || null,
+              cover_image_url || null,
+              published ? 1 : 0,
+              published_at || (published ? new Date().toISOString() : null),
+              category_id || null,
+              author_id || null,
+              tagsJson
+            ]);
+
+            return Response.json({ ok: true, id: targetId, slug }, { headers: CORS_HEADERS });
+          }
+
+          // 2. TOGGLE PUBLISH
+          if (action === "toggle_publish") {
+            const { id, published, published_at } = body;
+            if (!id) return Response.json({ ok: false, error: "id_required" }, { status: 400, headers: CORS_HEADERS });
+            await d1Execute(`
+              UPDATE articles 
+              SET published = ?, published_at = ?, updated_at = datetime('now')
+              WHERE id = ? OR slug = ?
+            `, [published ? 1 : 0, published_at || (published ? new Date().toISOString() : null), id, id]);
+            return Response.json({ ok: true }, { headers: CORS_HEADERS });
+          }
+
+          // 3. TRASH (SOFT DELETE)
+          if (action === "trash") {
+            const { id } = body;
+            if (!id) return Response.json({ ok: false, error: "id_required" }, { status: 400, headers: CORS_HEADERS });
+            await d1Execute(`
+              UPDATE articles 
+              SET deleted_at = datetime('now'), published = 0, updated_at = datetime('now')
+              WHERE id = ? OR slug = ?
+            `, [id, id]);
+            return Response.json({ ok: true }, { headers: CORS_HEADERS });
+          }
+
+          // 4. RESTORE
+          if (action === "restore") {
+            const { id } = body;
+            if (!id) return Response.json({ ok: false, error: "id_required" }, { status: 400, headers: CORS_HEADERS });
+            await d1Execute(`
+              UPDATE articles 
+              SET deleted_at = NULL, updated_at = datetime('now')
+              WHERE id = ? OR slug = ?
+            `, [id, id]);
+            return Response.json({ ok: true }, { headers: CORS_HEADERS });
+          }
+
+          // 5. PERMANENT DELETE
+          if (action === "delete") {
+            const { id } = body;
+            if (!id) return Response.json({ ok: false, error: "id_required" }, { status: 400, headers: CORS_HEADERS });
+            await d1Execute(`DELETE FROM articles WHERE id = ? OR slug = ?`, [id, id]);
+            return Response.json({ ok: true }, { headers: CORS_HEADERS });
+          }
+
+          return Response.json({ ok: false, error: "unknown_action" }, { status: 400, headers: CORS_HEADERS });
+        } catch (err: any) {
+          return Response.json({ ok: false, error: err?.message || "Internal error" }, { status: 500, headers: CORS_HEADERS });
         }
       },
     },
