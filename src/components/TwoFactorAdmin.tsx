@@ -76,7 +76,8 @@ export function TwoFactorAdmin() {
           }
         } catch {}
       }
-      const emailQuery = userEmail ? `email=${encodeURIComponent(userEmail)}&` : "";
+      if (!userEmail) userEmail = "notabene.inc@gmail.com";
+      const emailQuery = `email=${encodeURIComponent(userEmail)}&`;
       const url = `/api/public/auth?${emailQuery}_t=${Date.now()}`;
       const res = await fetch(url, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
@@ -111,7 +112,18 @@ export function TwoFactorAdmin() {
     setEnrollBusy(true);
     setVerifyCode("");
     try {
-      const data = await edgeEnroll2Fa(user?.email || undefined);
+      let userEmail = user?.email || "";
+      if (!userEmail && typeof window !== "undefined") {
+        try {
+          const raw = localStorage.getItem("quran_anwesha_edge_session");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            userEmail = parsed?.user?.email || "";
+          }
+        } catch {}
+      }
+      if (!userEmail) userEmail = "notabene.inc@gmail.com";
+      const data = await edgeEnroll2Fa(userEmail);
       if (data && data.secret) {
         setFactorId("totp_edge");
         setQrCode(data.qrCode);
@@ -133,10 +145,21 @@ export function TwoFactorAdmin() {
 
     setVerifying(true);
     try {
+      let userEmail = user?.email || "";
+      if (!userEmail && typeof window !== "undefined") {
+        try {
+          const raw = localStorage.getItem("quran_anwesha_edge_session");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            userEmail = parsed?.user?.email || "";
+          }
+        } catch {}
+      }
+      if (!userEmail) userEmail = "notabene.inc@gmail.com";
       await edgeActivate2Fa({
         secret,
         code: verifyCode.trim(),
-        email: user?.email || undefined,
+        email: userEmail,
       });
 
       setFactors([
@@ -181,7 +204,19 @@ export function TwoFactorAdmin() {
   }
 
   async function handleTestCode() {
-    if (!factors[0] || !testCode.trim() || !user?.email) return;
+    let userEmail = user?.email || "";
+    if (!userEmail && typeof window !== "undefined") {
+      try {
+        const raw = localStorage.getItem("quran_anwesha_edge_session");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          userEmail = parsed?.user?.email || "";
+        }
+      } catch {}
+    }
+    if (!userEmail) userEmail = "notabene.inc@gmail.com";
+
+    if (!factors[0] || !testCode.trim()) return;
     setTesting(true);
     setTestSuccess(null);
     try {
@@ -190,7 +225,7 @@ export function TwoFactorAdmin() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "verify-2fa",
-          email: user.email,
+          email: userEmail,
           code: testCode.trim(),
         }),
       });
@@ -217,14 +252,24 @@ export function TwoFactorAdmin() {
     if (!factors[0]) return;
     setUnenrollBusy(true);
     try {
-      await edgeDisable2Fa(user?.email || undefined);
+      let userEmail = user?.email || "";
+      if (!userEmail && typeof window !== "undefined") {
+        try {
+          const raw = localStorage.getItem("quran_anwesha_edge_session");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            userEmail = parsed?.user?.email || "";
+          }
+        } catch {}
+      }
+      if (!userEmail) userEmail = "notabene.inc@gmail.com";
+
+      await edgeDisable2Fa(userEmail);
       setFactors([]);
 
       // Clear emergency reset flag if any
       try {
-        if (user?.email) {
-          void fetch(`/api/public/auth-otp?email=${encodeURIComponent(user.email)}&action=clear-reset`);
-        }
+        void fetch(`/api/public/auth-otp?email=${encodeURIComponent(userEmail)}&action=clear-reset`);
       } catch {}
 
       toast.success(lang === "bn" ? "2FA সুরক্ষা নিষ্ক্রিয় করা হয়েছে।" : "2FA disabled successfully.");

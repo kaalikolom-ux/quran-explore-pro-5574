@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "quran-explore-pro-5574",
+  "compatibility_date": "2026-10-05",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "quran-explore-db",
+      "database_id": "e973f275-f733-432b-8e61-85ad15dbd013"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
+}
