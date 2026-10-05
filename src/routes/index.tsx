@@ -376,7 +376,36 @@ function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#d3b88e]/35 via-transparent to-[#fbf7ee]/70 dark:hidden pointer-events-none" />
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-10 sm:pt-14 md:pt-16 flex flex-col items-center text-center sm:items-start sm:text-left">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-6 sm:pt-10 md:pt-12 flex flex-col items-center text-center sm:items-start sm:text-left">
+          
+          {/* গ্লোবাল সার্চ ও তাদাব্বুর এআই বক্স (লাল চিহ্নিত স্থানে) */}
+          <div className="w-full max-w-xl mb-3 sm:mb-3.5 mx-auto sm:mx-0">
+            <button
+              type="button"
+              onClick={() => handleOpenSearchWith("")}
+              aria-label={lang === "bn" ? "কুরআন অন্বেষা গ্লোবাল সার্চ ও তাদাব্বুর এআই" : "Quran Explorer Global Search & Tadabbur AI"}
+              className="group w-full flex items-center justify-between gap-2.5 h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl sm:rounded-2xl border border-[#c4aa82] hover:border-[#125b68] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#4b3c2e] hover:text-[#125b68] shadow-xs hover:shadow-md dark:border-white/20 dark:bg-card/90 dark:hover:bg-card dark:text-foreground dark:hover:border-primary/50 backdrop-blur-md transition-all duration-200 cursor-pointer text-left active:scale-[0.99]"
+            >
+              <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                <Search className="size-4 sm:size-4.5 text-[#125b68] dark:text-emerald-400 group-hover:scale-110 transition-transform shrink-0" />
+                <span className="text-xs sm:text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors truncate">
+                  {lang === "bn"
+                    ? "কুরআন, সুরা, আয়াত (যেমন ২:১৮৩) বা বিষয় খুঁজুন..."
+                    : "Search Quran, Surahs, Ayahs or Topics..."}
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-gradient-to-r from-amber-500/15 to-primary/15 group-hover:from-amber-500/25 group-hover:to-primary/25 text-[10px] sm:text-[11px] font-bold text-amber-700 dark:text-amber-400 border border-amber-500/30 transition-all">
+                  <Sparkles className="size-3 text-amber-500 animate-pulse" />
+                  <span className="hidden xs:inline">তাদাব্বুর</span> এআই
+                </span>
+                <kbd className="hidden sm:inline-flex items-center gap-0.5 rounded-md border border-border/80 bg-muted/60 px-1.5 py-0.5 text-[10px] font-mono font-semibold text-muted-foreground">
+                  Ctrl+K
+                </kbd>
+              </div>
+            </button>
+          </div>
+
           {/* কম্প্যাক্ট 3D ট্রান্সপারেন্ট ম্যানিফেস্টো (মোবাইলে সেন্ট্রাল, ডেস্কটপে লেফট-অ্যালাইন্ড) */}
           <div className="hero-3d-compact-card w-full max-w-xl p-3 sm:py-2.5 sm:px-4 mb-3 sm:mb-4 text-center sm:text-left mx-auto sm:mx-0">
             {/* লাইন ১: কুরআনকে কুরআনের ভাষায় */}
