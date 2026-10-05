@@ -7,6 +7,7 @@ import {
   Trash2,
   UserCheck,
   Shield,
+  ShieldCheck,
   UserX,
   Bold,
   Italic,
@@ -864,6 +865,7 @@ function AdminPage() {
       subItems: [
         { tab: "registered-users", label: "নিবন্ধিত অ্যাকাউন্ট ও লগইন" },
         { tab: "roles", label: "ইউজার রোল ও পারমিশন" },
+        { tab: "2fa-security", label: "2FA সিকিউরিটি (Google Authenticator)" },
         { tab: "subs", label: "নিউজলেটার গ্রাহক" },
         { tab: "posts", label: "লেখক ও গবেষক" },
       ],
@@ -1200,6 +1202,17 @@ function AdminPage() {
                 </div>
               </div>
               <div className="pt-2.5 space-y-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab("2fa-security");
+                    setUserDropdown(false);
+                  }}
+                  className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2271b1] hover:text-white transition-colors cursor-pointer text-xs flex items-center gap-1.5 text-emerald-300 font-medium"
+                >
+                  <ShieldCheck className="size-3" />
+                  <span>২-ফ্যাক্টর নিরাপত্তা (2FA Settings)</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {

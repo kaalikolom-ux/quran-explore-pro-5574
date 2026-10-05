@@ -324,6 +324,16 @@ export function WordPressDashboardOverview({
                   </button>
                 </li>
                 <li>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("2fa-security")}
+                    className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold hover:underline"
+                  >
+                    <ShieldCheck className="size-3.5" />
+                    <span>🛡️ ২-ফ্যাক্টর নিরাপত্তা কনফিগারেশন (2FA Settings)</span>
+                  </button>
+                </li>
+                <li>
                   <Link
                     to="/"
                     className="flex items-center gap-2 text-[#2271b1] hover:underline font-semibold"
