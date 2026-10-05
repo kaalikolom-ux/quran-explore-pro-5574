@@ -233,13 +233,11 @@ export function getStoredPrefs(): Prefs {
       } catch {}
     }
 
-    // Auto-migrate: Ensure Theme 1 (Mushaf Sepia) is default
-    if (!parsed._defaultThemeV2) {
-      if (!parsed.themeMode || parsed.themeMode === "dark") {
-        parsed.themeMode = "sepia";
-        parsed.dark = false;
-      }
-      parsed._defaultThemeV2 = true;
+    // Auto-migrate: Ensure Theme 1 (Mushaf Sepia) is the guaranteed default
+    if (!parsed._theme1DefaultSepiaV1) {
+      parsed.themeMode = "sepia";
+      parsed.dark = false;
+      parsed._theme1DefaultSepiaV1 = true;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
       } catch {}
