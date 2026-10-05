@@ -20,6 +20,13 @@ for (const workerName of targetWorkers) {
     config.name = workerName;
     const utcDate = new Date().toISOString().slice(0, 10);
     config.compatibility_date = utcDate;
+    config.d1_databases = [
+      {
+        binding: "DB",
+        database_name: "quran-explore-db",
+        database_id: "e973f275-f733-432b-8e61-85ad15dbd013"
+      }
+    ];
     fs.writeFileSync(wranglerConfigPath, JSON.stringify(config, null, 2), "utf-8");
   }
   execSync("npx nitro deploy --prebuilt", { stdio: "inherit" });
