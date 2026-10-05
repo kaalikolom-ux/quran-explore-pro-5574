@@ -66,12 +66,10 @@ export function TwoFactorAdmin() {
     setLoading(true);
     try {
       const token = await ensureValidAuthToken();
-      if (!token) {
-        setFactors([]);
-        return;
-      }
-      const res = await fetch("/api/public/auth", {
-        headers: { Authorization: `Bearer ${token}` },
+      const userEmail = user?.email || "";
+      const url = userEmail ? `/api/public/auth?email=${encodeURIComponent(userEmail)}` : "/api/public/auth";
+      const res = await fetch(url, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
       if (res.ok) {
         const data = await res.json();
@@ -101,7 +99,7 @@ export function TwoFactorAdmin() {
     setEnrollBusy(true);
     setVerifyCode("");
     try {
-      const data = await edgeEnroll2Fa();
+      const data = await edgeEnroll2Fa(user?.email || undefined);
       if (data && data.secret) {
         setFactorId("totp_edge");
         setQrCode(data.qrCode);
@@ -126,6 +124,7 @@ export function TwoFactorAdmin() {
       await edgeActivate2Fa({
         secret,
         code: verifyCode.trim(),
+        email: user?.email || undefined,
       });
 
       toast.success(
@@ -195,7 +194,7 @@ export function TwoFactorAdmin() {
     if (!factors[0]) return;
     setUnenrollBusy(true);
     try {
-      await edgeDisable2Fa();
+      await edgeDisable2Fa(user?.email || undefined);
 
       // Clear emergency reset flag if any
       try {

@@ -164,19 +164,49 @@ export function getStoredAuthToken(): string {
   return "";
 }
 
+export function isJwtExpired(token: string): boolean {
+  if (!token) return true;
+  try {
+    const parts = token.split(".");
+    if (parts.length === 3) {
+      const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+      const jsonPayload = decodeURIComponent(
+        atob(base64)
+          .split("")
+          .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+          .join("")
+      );
+      const payload = JSON.parse(jsonPayload);
+      if (payload.exp && payload.exp * 1000 < Date.now() + 60000) {
+        return true;
+      }
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 export async function ensureValidAuthToken(): Promise<string> {
   let token = getStoredAuthToken();
-  if (!token && typeof window !== "undefined") {
+  if ((!token || isJwtExpired(token)) && typeof window !== "undefined") {
     try {
       const { supabase } = await import("@/integrations/supabase/client");
-      const { data } = await supabase.auth.getSession();
-      if (data?.session?.access_token) {
-        token = data.session.access_token;
-        setCachedSession(data.session);
+      const { data: refreshData } = await supabase.auth.refreshSession();
+      if (refreshData?.session?.access_token) {
+        token = refreshData.session.access_token;
+        setCachedSession(refreshData.session);
+        return token;
+      }
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (sessionData?.session?.access_token) {
+        token = sessionData.session.access_token;
+        setCachedSession(sessionData.session);
+        return token;
       }
     } catch {}
   }
-  return token;
+  return token || "";
 }
 
 export function setCachedSession(session: any) {
@@ -331,32 +361,46 @@ export async function edgeSignUp(params: { email: string; password: string; name
   return data;
 }
 
-export async function edgeEnroll2Fa() {
+export async function edgeEnroll2Fa(userEmail?: string) {
   const token = await ensureValidAuthToken();
+  const email = userEmail || _currentSession?.user?.email;
   const res = await fetch("/api/public/auth", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
-    body: JSON.stringify({ action: "2fa-enroll" }),
+    body: JSON.stringify({ action: "2fa-enroll", email, token }),
   });
   const data = await res.json();
   if (!res.ok || !data.ok) {
     throw new Error(data.message || data.error || "2FA এনরোলমেন্ট ব্যর্থ হয়েছে।");
   }
+  if (data.sessionToken) {
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem(TOKEN_KEY, data.sessionToken);
+      } catch {}
+    }
+    if (_currentSession) {
+      _currentSession.token = data.sessionToken;
+      _currentSession.access_token = data.sessionToken;
+      setCachedSession(_currentSession);
+    }
+  }
   return data;
 }
 
-export async function edgeActivate2Fa(params: { secret: string; code: string }) {
+export async function edgeActivate2Fa(params: { secret: string; code: string; email?: string }) {
   const token = await ensureValidAuthToken();
+  const email = params.email || _currentSession?.user?.email;
   const res = await fetch("/api/public/auth", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
-    body: JSON.stringify({ action: "2fa-activate", ...params }),
+    body: JSON.stringify({ action: "2fa-activate", email, token, ...params }),
   });
   const data = await res.json();
   if (!res.ok || !data.ok) {
@@ -365,15 +409,16 @@ export async function edgeActivate2Fa(params: { secret: string; code: string }) 
   return data;
 }
 
-export async function edgeDisable2Fa() {
+export async function edgeDisable2Fa(userEmail?: string) {
   const token = await ensureValidAuthToken();
+  const email = userEmail || _currentSession?.user?.email;
   const res = await fetch("/api/public/auth", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
-    body: JSON.stringify({ action: "2fa-disable" }),
+    body: JSON.stringify({ action: "2fa-disable", email, token }),
   });
   const data = await res.json();
   if (!res.ok || !data.ok) {
