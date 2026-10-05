@@ -150,6 +150,12 @@ function AuthPage() {
   const [sent, setSent] = useState(false);
   const [resetSent, setResetSent] = useState(false);
 
+  // 2FA / Google Authenticator State
+  const [showMfa, setShowMfa] = useState(false);
+  const [mfaCode, setMfaCode] = useState("");
+  const [mfaBusy, setMfaBusy] = useState(false);
+  const [mfaPendingUser, setMfaPendingUser] = useState<any>(null);
+
   // গণিত সিকিউরিটি ক্যাপচা স্টেট
   const [captcha, setCaptcha] = useState<MathChallenge>(() => generateMathChallenge());
   const [captchaInput, setCaptchaInput] = useState("");
@@ -266,6 +272,19 @@ function AuthPage() {
       if (mode === "in") {
         const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
         if (error) throw error;
+
+        // Check if 2FA (AAL2) is required for this account
+        try {
+          const aalRes = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+          if (aalRes.data?.currentLevel === "aal1" && aalRes.data?.nextLevel === "aal2") {
+            setShowMfa(true);
+            setMfaCode("");
+            setMfaPendingUser(data.user);
+            setBusy(false);
+            return;
+          }
+        } catch {}
+
         if (data.session) {
           setCachedSession(data.session);
         }
@@ -364,49 +383,161 @@ function AuthPage() {
     }
   }
 
-  const heading =
-    mode === "in" ? t("signIn") : mode === "up" ? t("createAccount") : t("resetPassword");
+  async function handleMfaVerify(e: React.FormEvent) {
+    e.preventDefault();
+    if (!mfaCode.trim() || mfaCode.trim().length !== 6) {
+      toast.error(lang === "bn" ? "৬ সংখ্যার ওটিপি কোডটি লিখুন" : "Please enter the 6-digit code");
+      return;
+    }
+    setMfaBusy(true);
+    try {
+      const factors = await supabase.auth.mfa.listFactors();
+      const totpFactor = factors.data?.totp?.[0];
+      if (!totpFactor) throw new Error("2FA Factor not found");
+
+      const challenge = await supabase.auth.mfa.challenge({ factorId: totpFactor.id });
+      if (challenge.error) throw challenge.error;
+
+      const verifyRes = await supabase.auth.mfa.verify({
+        factorId: totpFactor.id,
+        challengeId: challenge.data.id,
+        code: mfaCode.trim(),
+      });
+      if (verifyRes.error) throw verifyRes.error;
+
+      if (verifyRes.data?.session) {
+        setCachedSession(verifyRes.data.session);
+      }
+      const user = verifyRes.data?.user || mfaPendingUser;
+      if (user) {
+        const isOwner = user.email?.toLowerCase() === "notabene.inc@gmail.com";
+        if (isOwner) {
+          queryClient.setQueryData(["is-admin", user.id], true);
+          if (typeof window !== "undefined") {
+            localStorage.setItem(`is_admin_${user.id}`, "true");
+          }
+        } else {
+          queryClient.invalidateQueries({ queryKey: ["is-admin"] });
+        }
+      }
+      toast.success(lang === "bn" ? "2FA যাচাই সফল হয়েছে!" : "2FA verification successful!");
+      setShowMfa(false);
+      handlePostLoginRedirect(user);
+    } catch (err: any) {
+      toast.error(
+        err.message?.includes("Invalid") || err.message?.includes("mismatch")
+          ? (lang === "bn" ? "ভুল কোড! আপনার ফোনের Google Authenticator-এর বর্তমান কোডটি লিখুন।" : "Invalid code. Please check your Google Authenticator app.")
+          : err.message || "2FA verification failed"
+      );
+    } finally {
+      setMfaBusy(false);
+    }
+  }
+
+  const heading = showMfa
+    ? (lang === "bn" ? "২-ফ্যাক্টর নিরাপত্তা যাচাই" : "2FA Verification")
+    : mode === "in" ? t("signIn") : mode === "up" ? t("createAccount") : t("resetPassword");
 
   return (
     <div className="mx-auto w-full max-w-md px-4 py-12 sm:py-16">
       <div className="card-soft p-6 sm:p-8 shadow-lg border border-border/80 rounded-2xl bg-card">
         <h1 className="text-2xl font-bold text-foreground font-serif">{heading}</h1>
-        <p className="mt-1.5 text-xs text-muted-foreground">{t("signInPrompt")}</p>
+        <p className="mt-1.5 text-xs text-muted-foreground">
+          {showMfa
+            ? (lang === "bn" ? "Google Authenticator অ্যাপের ওটিপি দিয়ে পরিচয় নিশ্চিত করুন" : "Verify identity using Google Authenticator code")
+            : t("signInPrompt")}
+        </p>
 
-        {/* ও-অথ (OAuth) অটো লগইন / সাইন-আপ বাটনসমূহ */}
-        {mode !== "forgot" && (
-          <div className="mt-6 space-y-3">
-            {/* গুগল ওয়ান-ক্লিক বাটন */}
+        {showMfa ? (
+          <form className="mt-6 space-y-4" onSubmit={handleMfaVerify}>
+            <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-primary/10 border border-primary/20 text-primary">
+              <ShieldCheck className="size-5 shrink-0" />
+              <div className="text-xs leading-relaxed font-sans">
+                <strong className="block font-semibold">
+                  {lang === "bn" ? "Google Authenticator সক্রিয় রয়েছে" : "Google Authenticator Protected"}
+                </strong>
+                <span className="text-muted-foreground">
+                  {lang === "bn"
+                    ? "আপনার মোবাইল ফোনের Authenticator অ্যাপে প্রদর্শিত ৬ সংখ্যার কোডটি লিখুন।"
+                    : "Enter the 6-digit code displayed in your Google Authenticator app."}
+                </span>
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="mfaCode" className="text-xs font-semibold">
+                {lang === "bn" ? "প্রমাণীকরণ কোড (Authenticator Code)" : "Verification Code"}
+              </Label>
+              <Input
+                id="mfaCode"
+                type="text"
+                maxLength={6}
+                required
+                autoFocus
+                placeholder="123456"
+                value={mfaCode}
+                onChange={(e) => setMfaCode(e.target.value.replace(/\D/g, ""))}
+                className="font-mono text-center tracking-[0.4em] text-xl font-bold h-12 rounded-xl"
+              />
+            </div>
+
+            <Button
+              type="submit"
+              disabled={mfaBusy || mfaCode.length !== 6}
+              className="w-full h-11 text-xs sm:text-sm font-semibold rounded-xl shadow-xs cursor-pointer"
+            >
+              {mfaBusy ? <Loader2 className="size-4 animate-spin mr-2" /> : <ShieldCheck className="size-4 mr-2" />}
+              {lang === "bn" ? "যাচাই করুন ও প্রবেশ করুন" : "Verify & Sign In"}
+            </Button>
+
             <button
               type="button"
-              disabled={busy || !!oauthBusy}
-              onClick={() => handleOAuthLogin("google")}
-              className="w-full h-11 rounded-xl border border-border bg-background hover:bg-muted/50 text-foreground font-semibold text-xs sm:text-sm flex items-center justify-center gap-3 transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] shadow-xs cursor-pointer disabled:opacity-50"
+              onClick={() => {
+                setShowMfa(false);
+                setMfaCode("");
+                void supabase.auth.signOut({ scope: "local" });
+              }}
+              className="w-full text-center text-xs text-muted-foreground hover:text-foreground pt-2 cursor-pointer"
             >
-              {oauthBusy === "google" ? (
-                <Loader2 className="size-4 animate-spin text-primary" />
-              ) : (
-                <GoogleIcon />
-              )}
-              <span>
-                {lang === "bn" ? "Google অ্যাকাউন্ট দিয়ে প্রবেশ করুন" : "Continue with Google"}
-              </span>
+              ← {lang === "bn" ? "লগইন পেজে ফিরে যান" : "Back to Sign In"}
             </button>
+          </form>
+        ) : (
+          <>
+            {/* ও-অথ (OAuth) অটো লগইন / সাইন-আপ বাটনসমূহ */}
+            {mode !== "forgot" && (
+              <div className="mt-6 space-y-3">
+                {/* গুগল ওয়ান-ক্লিক বাটন */}
+                <button
+                  type="button"
+                  disabled={busy || !!oauthBusy}
+                  onClick={() => handleOAuthLogin("google")}
+                  className="w-full h-11 rounded-xl border border-border bg-background hover:bg-muted/50 text-foreground font-semibold text-xs sm:text-sm flex items-center justify-center gap-3 transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] shadow-xs cursor-pointer disabled:opacity-50"
+                >
+                  {oauthBusy === "google" ? (
+                    <Loader2 className="size-4 animate-spin text-primary" />
+                  ) : (
+                    <GoogleIcon />
+                  )}
+                  <span>
+                    {lang === "bn" ? "Google অ্যাকাউন্ট দিয়ে প্রবেশ করুন" : "Continue with Google"}
+                  </span>
+                </button>
 
-            {/* বিভাজক দাগ */}
-            <div className="relative my-5 flex items-center justify-center">
-              <div className="w-full border-t border-border" />
-              <span className="absolute bg-card px-3 text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
-                {lang === "bn" ? "অথবা ইমেইল দিয়ে" : "Or with email"}
-              </span>
-            </div>
-          </div>
-        )}
+                {/* বিভাজক দাগ */}
+                <div className="relative my-5 flex items-center justify-center">
+                  <div className="w-full border-t border-border" />
+                  <span className="absolute bg-card px-3 text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
+                    {lang === "bn" ? "অথবা ইমেইল দিয়ে" : "Or with email"}
+                  </span>
+                </div>
+              </div>
+            )}
 
-        {sent ? (
-          <p className="mt-6 rounded-xl border border-primary/30 bg-primary/5 p-4 text-xs leading-relaxed text-foreground">
-            {t("email")}: <strong className="text-primary">{email}</strong> — আপনার ইমেইলে একটি কনফার্মেশন লিংক পাঠানো হয়েছে। অনুগ্রহ করে লিংকটি ক্লিক করে সক্রিয় করুন।
-          </p>
+            {sent ? (
+              <p className="mt-6 rounded-xl border border-primary/30 bg-primary/5 p-4 text-xs leading-relaxed text-foreground">
+                {t("email")}: <strong className="text-primary">{email}</strong> — আপনার ইমেইলে একটি কনফার্মেশন লিংক পাঠানো হয়েছে। অনুগ্রহ করে লিংকটি ক্লিক করে সক্রিয় করুন।
+              </p>
         ) : resetSent ? (
           <p className="mt-6 rounded-xl border border-primary/30 bg-primary/5 p-4 text-xs leading-relaxed text-foreground">
             {t("resetSent")}
@@ -518,8 +649,10 @@ function AuthPage() {
         >
           {mode === "in" ? t("noAccount") : mode === "up" ? t("haveAccount") : t("backToSignIn")}
         </button>
+      </>
+    )}
 
-        <div className="mt-6 pt-4 border-t border-border/50 text-center">
+    <div className="mt-6 pt-4 border-t border-border/50 text-center">
           <Link to="/" className="text-xs text-muted-foreground hover:text-primary transition-colors">
             ← {t("home")}
           </Link>

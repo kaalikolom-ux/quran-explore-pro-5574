@@ -125,6 +125,7 @@ import { SeoCenterAdmin } from "@/components/SeoCenterAdmin";
 import { SupabaseStatusAdmin } from "@/components/SupabaseStatusAdmin";
 import { RegisteredUsersAdmin } from "@/components/RegisteredUsersAdmin";
 import { PostsExportImportAdmin } from "@/components/PostsExportImportAdmin";
+import { TwoFactorAdmin } from "@/components/TwoFactorAdmin";
 import {
   exportToWordPressXml,
   exportToJson,
@@ -892,6 +893,7 @@ function AdminPage() {
         { tab: "settings-offline", label: "ক্লাউডফ্লেয়ার ও রেডিস ক্যাশ (Cloudflare & Redis)" },
         { tab: "settings-discussion", label: "মন্তব্য ও যোগাযোগ (Discussion)" },
         { tab: "turnstile", label: "টার্নস্টাইল সিকিউরিটি (Security)" },
+        { tab: "2fa-security", label: "2FA সিকিউরিটি (Google Authenticator)" },
       ],
     },
   ];
@@ -925,6 +927,7 @@ function AdminPage() {
     "settings-offline": "ক্লাউডফ্লেয়ার ও রেডিস ক্যাশ সেটিংস (Cloudflare & Redis Cache)",
     "settings-discussion": "মন্তব্য ও যোগাযোগ সেটিংস (Discussion Settings)",
     turnstile: "ক্লাউডফ্লেয়ার টার্নস্টাইল সিকিউরিটি কী (Security Settings)",
+    "2fa-security": "২-ফ্যাক্টর নিরাপত্তা ও গুগল প্রমাণীকরণ (2FA / Google Authenticator)",
     offline: "অফলাইন ডেটা সিঙ্ক ও ক্যাশ স্ট্যাটাস",
   };
 
@@ -1760,6 +1763,10 @@ function AdminPage() {
 
               <TabsContent value="turnstile" className="mt-0 focus-visible:outline-none">
                 <WordPressSettingsAdmin initialSubTab="turnstile" setActiveTab={setActiveTab} />
+              </TabsContent>
+
+              <TabsContent value="2fa-security" className="mt-0 focus-visible:outline-none">
+                <TwoFactorAdmin />
               </TabsContent>
 
               {/* 15. MESSAGES */}
