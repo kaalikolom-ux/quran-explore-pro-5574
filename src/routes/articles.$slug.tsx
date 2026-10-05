@@ -32,6 +32,7 @@ import React, { useState, useMemo, useEffect, lazy, Suspense } from "react";
 import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
+import { d1FindArticle } from "@/lib/d1";
 import { usePrefs } from "@/lib/prefs";
 import { useCategoryAccess } from "@/lib/accessControl";
 import { useIsAdmin } from "@/lib/auth";
@@ -256,7 +257,7 @@ export const Route = createFileRoute("/articles/$slug")({
       }
     } catch {}
 
-    // 2. Query Supabase DB on SSR / navigation
+    // 2. Query Cloudflare D1 first (Edge SQLite, sub-1ms)
     try {
       const reverseAliases: string[] = [];
       for (const [k, v] of Object.entries(SLUG_ALIASES)) {
@@ -269,6 +270,53 @@ export const Route = createFileRoute("/articles/$slug")({
         new Set([effectiveSlug, params.slug, cleanSlug, ...reverseAliases].filter(Boolean))
       );
 
+      // A. Direct D1 Edge Query (available on Cloudflare SSR)
+      for (const candidate of slugCandidates) {
+        try {
+          const d1Art = await d1FindArticle(candidate);
+          if (
+            d1Art &&
+            !d1Art.deleted_at &&
+            d1Art.published !== false &&
+            ((d1Art.content_bn && d1Art.content_bn.trim().length > 20) ||
+             (d1Art.content_en && d1Art.content_en.trim().length > 20))
+          ) {
+            return { article: d1Art, navArticles: getNavArticles(params.slug, d1Art) };
+          }
+        } catch {}
+      }
+
+      // B. Edge Public API fetch (sub-5ms worldwide CDN / D1 bridge)
+      try {
+        const isLocalOrApp =
+          typeof window !== "undefined" &&
+          (window.location.hostname.includes("androidplatform.net") ||
+            window.location.hostname === "localhost" ||
+            window.location.protocol === "file:");
+        const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 4000);
+        const res = await fetch(`${baseUrl}/api/public/articles?slug=${encodeURIComponent(effectiveSlug)}&t=${Date.now()}`, {
+          signal: controller.signal,
+          headers: { Accept: "application/json" },
+        });
+        clearTimeout(timeout);
+        if (res.ok) {
+          const apiArt = await res.json();
+          if (
+            apiArt &&
+            !apiArt.error &&
+            !apiArt.deleted_at &&
+            apiArt.published !== false &&
+            ((apiArt.content_bn && apiArt.content_bn.trim().length > 20) ||
+             (apiArt.content_en && apiArt.content_en.trim().length > 20))
+          ) {
+            return { article: apiArt, navArticles: getNavArticles(params.slug, apiArt) };
+          }
+        }
+      } catch {}
+
+      // 3. Fallback to Supabase Database (if not found in D1)
       for (const candidate of slugCandidates) {
         const { data } = await supabase
           .from("articles")
@@ -341,33 +389,6 @@ export const Route = createFileRoute("/articles/$slug")({
         }
       }
 
-      // 6. Direct public API fetch fallback (essential for mobile app & edge sync)
-      try {
-        const isLocalOrApp =
-          typeof window !== "undefined" &&
-          (window.location.hostname.includes("androidplatform.net") ||
-            window.location.hostname === "localhost" ||
-            window.location.protocol === "file:");
-        const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 5000);
-        const res = await fetch(`${baseUrl}/api/public/articles?slug=${encodeURIComponent(effectiveSlug)}&t=${Date.now()}`, {
-          signal: controller.signal,
-          headers: { Accept: "application/json" },
-        });
-        clearTimeout(timeout);
-        if (res.ok) {
-          const apiArt = await res.json();
-          if (
-            apiArt &&
-            !apiArt.error &&
-            ((apiArt.content_bn && apiArt.content_bn.trim().length > 20) ||
-             (apiArt.content_en && apiArt.content_en.trim().length > 20))
-          ) {
-            return { article: apiArt, navArticles: getNavArticles(params.slug, apiArt) };
-          }
-        }
-      } catch {}
     } catch (err) {
       console.warn("Route loader article fetch error:", err);
     }

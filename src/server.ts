@@ -4,6 +4,7 @@ import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { STATIC_ARTICLES_META } from "./lib/staticArticlesMeta";
 import { SLUG_ALIASES } from "./lib/slugAliases";
+import { setD1Database } from "./lib/d1";
 
 function escapeHtml(str: string): string {
   return str
@@ -74,6 +75,10 @@ const MEMORY_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      if ((env as any)?.DB) {
+        setD1Database((env as any).DB);
+      }
+
       const url = new URL(request.url);
 
       // Canonical Domain Redirect: enforce apex domain wooniche.com

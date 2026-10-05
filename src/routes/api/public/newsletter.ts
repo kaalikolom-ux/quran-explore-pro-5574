@@ -5,6 +5,13 @@ import {
   sendEmailViaResend,
   type ArticleForNewsletter,
 } from "@/lib/newsletterMailer";
+import {
+  d1SubscribeNewsletter,
+  d1UnsubscribeNewsletter,
+  d1GetNewsletterCount,
+  d1GetNewsletterSubscribers,
+} from "@/lib/d1";
+
 
 /**
  * Safely get a Supabase client without throwing if SUPABASE_SERVICE_ROLE_KEY is absent
@@ -88,13 +95,18 @@ export const Route = createFileRoute("/api/public/newsletter")({
         if (unsubscribeEmail) {
           try {
             const cleanEmail = decodeURIComponent(unsubscribeEmail).trim().toLowerCase();
-            const client = await getSafeSupabaseClient();
 
-            // Delete or mark unsubscribed
-            await client
-              .from("newsletter_subscribers")
-              .delete()
-              .eq("email", cleanEmail);
+            // 1. Delete from Cloudflare D1 first
+            await d1UnsubscribeNewsletter(cleanEmail);
+
+            // 2. Also delete from Supabase
+            try {
+              const client = await getSafeSupabaseClient();
+              await client
+                .from("newsletter_subscribers")
+                .delete()
+                .eq("email", cleanEmail);
+            } catch {}
 
             const html = `<!DOCTYPE html>
 <html lang="bn">
@@ -140,8 +152,13 @@ export const Route = createFileRoute("/api/public/newsletter")({
           const body = await request.json().catch(() => ({}));
           const action = body?.action || "subscribe";
 
-          // Sub-case 1: Subscriber count
+          // Sub-case 1: Subscriber count (D1-First)
           if (action === "count") {
+            const d1Count = await d1GetNewsletterCount();
+            if (typeof d1Count === "number") {
+              return Response.json({ ok: true, count: d1Count }, { headers: CORS_HEADERS });
+            }
+
             const client = await getSafeSupabaseClient();
             const { count, error } = await client
               .from("newsletter_subscribers")
@@ -152,7 +169,7 @@ export const Route = createFileRoute("/api/public/newsletter")({
             return Response.json({ ok: true, count: count ?? 0 }, { headers: CORS_HEADERS });
           }
 
-          // Sub-case 2: Subscribe (Fallback)
+          // Sub-case 2: Subscribe (D1-First)
           if (action === "subscribe") {
             const parsed = subscribeSchema.safeParse(body);
             if (!parsed.success) {
@@ -160,27 +177,27 @@ export const Route = createFileRoute("/api/public/newsletter")({
             }
 
             const cleanEmail = parsed.data.email.trim().toLowerCase();
-            const client = await getSafeSupabaseClient();
 
-            // Try RPC first
+            // 1. Cloudflare D1 First (Instant Edge insert, 0-2ms)
+            await d1SubscribeNewsletter(cleanEmail);
+
+            // 2. Sync to Supabase in parallel/fallback
             try {
-              const { data: rpcRes, error: rpcErr } = await (client.rpc as any)("subscribe_newsletter", {
-                p_email: cleanEmail,
-              });
-              if (!rpcErr && rpcRes?.success) {
-                return Response.json({ ok: true, subscribed: true, email: cleanEmail }, { headers: CORS_HEADERS });
-              }
-            } catch {
-              // Fallback to upsert
-            }
+              const client = await getSafeSupabaseClient();
+              try {
+                const { data: rpcRes, error: rpcErr } = await (client.rpc as any)("subscribe_newsletter", {
+                  p_email: cleanEmail,
+                });
+                if (!rpcErr && rpcRes?.success) {
+                  return Response.json({ ok: true, subscribed: true, email: cleanEmail }, { headers: CORS_HEADERS });
+                }
+              } catch {}
 
-            const { error: insertError } = await client
-              .from("newsletter_subscribers")
-              .upsert({ email: cleanEmail }, { onConflict: "email" });
-
-            if (insertError && insertError.code !== "23505") {
-              console.error("[Newsletter API] Subscribe error:", insertError);
-              return Response.json({ ok: false, error: insertError.message }, { status: 500, headers: CORS_HEADERS });
+              await client
+                .from("newsletter_subscribers")
+                .upsert({ email: cleanEmail }, { onConflict: "email" });
+            } catch (sbErr) {
+              console.warn("[Newsletter] Supabase sync fallback notice:", sbErr);
             }
 
             return Response.json({ ok: true, subscribed: true, email: cleanEmail }, { headers: CORS_HEADERS });
@@ -242,15 +259,24 @@ export const Route = createFileRoute("/api/public/newsletter")({
                 if (em && em.includes("@")) emailSet.add(em.trim().toLowerCase());
               });
             } else {
-              const { data: dbSubscribers } = await client
-                .from("newsletter_subscribers")
-                .select("email");
+              // 1. D1 First (0-2ms latency)
+              const d1Subscribers = await d1GetNewsletterSubscribers();
+              if (d1Subscribers.length > 0) {
+                d1Subscribers.forEach((em) => {
+                  if (em && em.includes("@")) emailSet.add(em.trim().toLowerCase());
+                });
+              } else {
+                // 2. Supabase Fallback
+                const { data: dbSubscribers } = await client
+                  .from("newsletter_subscribers")
+                  .select("email");
 
-              (dbSubscribers || []).forEach((s: any) => {
-                if (s.email && s.email.includes("@")) {
-                  emailSet.add(s.email.trim().toLowerCase());
-                }
-              });
+                (dbSubscribers || []).forEach((s: any) => {
+                  if (s.email && s.email.includes("@")) {
+                    emailSet.add(s.email.trim().toLowerCase());
+                  }
+                });
+              }
             }
 
             if (adminNotifyEmail && adminNotifyEmail.includes("@")) {

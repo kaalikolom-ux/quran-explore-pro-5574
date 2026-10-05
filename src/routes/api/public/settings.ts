@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getRedisCache, setRedisCache, deleteRedisCache, purgeCloudflareCache } from "@/lib/redis";
 import { supabase } from "@/integrations/supabase/client";
+import { d1GetSiteSettings, d1SaveSiteSetting } from "@/lib/d1";
+
 
 export const Route = createFileRoute("/api/public/settings")({
   server: {
@@ -44,15 +46,34 @@ export const Route = createFileRoute("/api/public/settings")({
             }
           }
 
-          // 3. Fallback to Supabase Database
+          // 3. Try Cloudflare D1 First (0-2ms latency)
+          const targetKeys = [
+            "public_display_permissions",
+            "surah_audio_permissions",
+            "translation_audio_permissions",
+          ];
+          const d1Settings = await d1GetSiteSettings(targetKeys);
+          if (Object.keys(d1Settings).length > 0) {
+            if (hasRedis) {
+              try {
+                await setRedisCache(redisConfig!.url!, redisConfig!.token!, redisKey, d1Settings, 60);
+              } catch {}
+            }
+            return Response.json(d1Settings, {
+              headers: {
+                "X-Cache-Source": "CLOUDFLARE_D1",
+                "Cache-Control": "public, max-age=120, s-maxage=3600, stale-while-revalidate=86400",
+                "Cloudflare-CDN-Cache-Control": "max-age=3600, stale-while-revalidate=86400",
+                "CDN-Cache-Control": "max-age=3600, stale-while-revalidate=86400",
+              },
+            });
+          }
+
+          // 4. Fallback to Supabase Database
           const { data: rows } = await supabase
             .from("site_settings")
             .select("key, value")
-            .in("key", [
-              "public_display_permissions",
-              "surah_audio_permissions",
-              "translation_audio_permissions",
-            ]);
+            .in("key", targetKeys);
 
           const result: Record<string, any> = {};
           if (rows) {
@@ -62,10 +83,12 @@ export const Route = createFileRoute("/api/public/settings")({
               } catch {
                 result[r.key] = r.value;
               }
+              // Seed into D1 for next time
+              void d1SaveSiteSetting(r.key, result[r.key]);
             }
           }
 
-          // 4. Save to Redis for short-term fast responses (60s TTL)
+          // 5. Save to Redis for short-term fast responses (60s TTL)
           if (hasRedis) {
             try {
               await setRedisCache(redisConfig!.url!, redisConfig!.token!, redisKey, result, 60);
@@ -97,14 +120,21 @@ export const Route = createFileRoute("/api/public/settings")({
 
           const { key, value } = body;
 
-          // 1. If key and value provided, upsert to Supabase
+          // 1. If key and value provided, save to D1 first (instant edge update)
           if (key && value !== undefined) {
-            await supabase.from("site_settings").upsert({
-              key,
-              value: typeof value === "string" ? value : JSON.stringify(value),
-              is_public: true,
-              updated_at: new Date().toISOString(),
-            }, { onConflict: "key" });
+            await d1SaveSiteSetting(key, value);
+
+            // Also upsert to Supabase
+            try {
+              await supabase.from("site_settings").upsert({
+                key,
+                value: typeof value === "string" ? value : JSON.stringify(value),
+                is_public: true,
+                updated_at: new Date().toISOString(),
+              }, { onConflict: "key" });
+            } catch (sbErr) {
+              console.warn("[Settings] Supabase sync fallback error:", sbErr);
+            }
           }
 
           // 2. Fetch Redis settings and invalidate Redis cache

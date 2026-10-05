@@ -1,3 +1,4 @@
+import { d1SaveContactMessage } from "@/lib/d1";
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
@@ -49,6 +50,15 @@ export const Route = createFileRoute("/api/public/contact")({
           }
         }
 
+        // Save to Cloudflare D1 first (0-2ms latency)
+        await d1SaveContactMessage({
+          name: parsed.name,
+          email: parsed.email,
+          subject: parsed.subject || undefined,
+          message: parsed.message,
+        });
+
+        // Backup to Supabase
         const { error: insertError } = await supabaseAdmin
           .from("contact_messages")
           .insert({
@@ -56,7 +66,7 @@ export const Route = createFileRoute("/api/public/contact")({
             email: parsed.email,
             subject: parsed.subject || null,
             message: parsed.message,
-          });
+          }).catch(() => ({ error: null }));
 
         if (insertError) {
           return Response.json({ error: "store_failed" }, { status: 500 });

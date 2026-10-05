@@ -4,6 +4,7 @@ import { SLUG_ALIASES } from "@/lib/slugAliases";
 import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { supabase } from "@/integrations/supabase/client";
 import { isUuid } from "@/lib/utils";
+import { d1FindArticle, d1Query, d1GetCategories } from "@/lib/d1";
 
 const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -60,15 +61,27 @@ export const Route = createFileRoute("/api/public/articles")({
               const candidates = Array.from(
                 new Set([effectiveSlug, slugParam, cleanSlug, ...reverseAliases].filter(Boolean))
               );
+              // 1. D1 First (Edge query, ~0.2ms)
               for (const candidate of candidates) {
-                const { data } = await supabase
-                  .from("articles")
-                  .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)")
-                  .eq("slug", candidate)
-                  .maybeSingle();
-                if (data) {
-                  dbMatch = data;
+                const d1Art = await d1FindArticle(candidate);
+                if (d1Art) {
+                  dbMatch = d1Art;
                   break;
+                }
+              }
+
+              // 2. Supabase Fallback (if not matched in D1)
+              if (!dbMatch) {
+                for (const candidate of candidates) {
+                  const { data } = await supabase
+                    .from("articles")
+                    .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)")
+                    .eq("slug", candidate)
+                    .maybeSingle();
+                  if (data) {
+                    dbMatch = data;
+                    break;
+                  }
                 }
               }
 
@@ -145,26 +158,55 @@ export const Route = createFileRoute("/api/public/articles")({
           let dbArticles: any[] = [];
           let dbCategories: any[] = [];
           try {
-            const [artRes, catRes] = await Promise.all([
-              supabase
-                .from("articles")
-                .select(
-                  fullParam === "1"
-                    ? "*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)"
-                    : "id, slug, title_bn, title_en, excerpt_bn, excerpt_en, cover_image_url, published, published_at, created_at, updated_at, author_id, category_id, tags, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)"
-                )
-                .eq("published", true)
-                .is("deleted_at", null)
-                .order("created_at", { ascending: false }),
-              supabase
-                .from("categories")
-                .select("id, slug, name_bn, name_en, show_in_menu, sort_order, is_restricted")
-                .order("sort_order", { ascending: true }),
-            ]);
-            if (Array.isArray(artRes.data)) dbArticles = artRes.data;
-            if (Array.isArray(catRes.data) && catRes.data.length > 0) dbCategories = catRes.data;
+            // 1. D1 First (0-2ms latency)
+            dbCategories = await d1GetCategories();
+            dbArticles = await d1Query(`
+              SELECT a.id, a.slug, a.title_bn, a.title_en, a.excerpt_bn, a.excerpt_en, a.cover_image_url, a.published, a.published_at, a.created_at, a.updated_at, a.author_id, a.category_id, a.tags,
+                json_object('id', au.id, 'name_bn', au.name_bn, 'name_en', au.name_en, 'image_url', au.avatar_url, 'bio_bn', au.bio_bn, 'bio_en', au.bio_en) as author,
+                json_object('id', c.id, 'name_bn', c.name_bn, 'name_en', c.name_en, 'slug', c.slug, 'is_restricted', c.is_restricted) as category
+              FROM articles a
+              LEFT JOIN authors au ON a.author_id = au.id
+              LEFT JOIN categories c ON a.category_id = c.id
+              WHERE a.published = 1 AND a.deleted_at IS NULL
+              ORDER BY a.created_at DESC
+            `);
+
+            // Parse json_object strings from SQLite
+            for (const item of dbArticles) {
+              if (typeof item.author === "string") {
+                try { item.author = JSON.parse(item.author); } catch {}
+              }
+              if (typeof item.category === "string") {
+                try { item.category = JSON.parse(item.category); } catch {}
+              }
+              if (typeof item.tags === "string") {
+                try { item.tags = JSON.parse(item.tags); } catch {}
+              }
+            }
+
+            // 2. Supabase Fallback (only if D1 returned no articles)
+            if (dbArticles.length === 0) {
+              const [artRes, catRes] = await Promise.all([
+                supabase
+                  .from("articles")
+                  .select(
+                    fullParam === "1"
+                      ? "*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)"
+                      : "id, slug, title_bn, title_en, excerpt_bn, excerpt_en, cover_image_url, published, published_at, created_at, updated_at, author_id, category_id, tags, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)"
+                  )
+                  .eq("published", true)
+                  .is("deleted_at", null)
+                  .order("created_at", { ascending: false }),
+                supabase
+                  .from("categories")
+                  .select("id, slug, name_bn, name_en, show_in_menu, sort_order, is_restricted")
+                  .order("sort_order", { ascending: true }),
+              ]);
+              if (Array.isArray(artRes.data)) dbArticles = artRes.data;
+              if (Array.isArray(catRes.data) && catRes.data.length > 0) dbCategories = catRes.data;
+            }
           } catch (dbErr) {
-            console.warn("Failed to fetch articles/categories from Supabase in /api/public/articles:", dbErr);
+            console.warn("Failed to fetch articles/categories from D1/Supabase in /api/public/articles:", dbErr);
           }
 
           const finalCategories = [
