@@ -31,7 +31,7 @@ export function QuranExplorerLogo({ className = "", size = "md", fill }: QuranEx
   }[size];
 
   const titleColor = fill || "text-foreground dark:text-white";
-  const subColor = fill ? "" : "text-[#b88e58]";
+  const subColor = fill ? "" : "text-primary dark:text-[#b88e58]";
 
   return (
     <div

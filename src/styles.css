@@ -381,14 +381,22 @@
 .prose blockquote,
 blockquote {
   position: relative;
-  border: 1px solid rgba(184, 142, 88, 0.35) !important;
-  background-color: rgba(184, 142, 88, 0.05) !important;
-  border-left: 4px solid #b88e58 !important;
+  border: 1px solid rgba(161, 110, 3, 0.35) !important;
+  background-color: rgba(161, 110, 3, 0.05) !important;
+  border-left: 4px solid #a16e03 !important;
   border-radius: 10px !important;
   padding: 1.25rem 1.5rem 1.25rem 3.5rem !important;
   margin: 1.75rem 0 !important;
   font-style: italic;
   color: inherit;
+  box-shadow: 0 4px 16px -3px rgba(0, 0, 0, 0.08);
+}
+
+.dark .prose blockquote,
+.dark blockquote {
+  border: 1px solid rgba(184, 142, 88, 0.35) !important;
+  background-color: rgba(184, 142, 88, 0.05) !important;
+  border-left: 4px solid #b88e58 !important;
   box-shadow: 0 4px 16px -3px rgba(0, 0, 0, 0.25);
 }
 
@@ -401,41 +409,87 @@ blockquote::before {
   font-size: 3.5rem;
   line-height: 1;
   font-family: Georgia, serif;
-  color: #b88e58 !important;
+  color: #a16e03 !important;
   pointer-events: none;
+}
+
+.dark .prose blockquote::before,
+.dark blockquote::before {
+  color: #b88e58 !important;
 }
 
 /* Global divider lines & horizontal borders */
 hr,
 .prose hr {
+  border-color: rgba(161, 110, 3, 0.25) !important;
+}
+
+.dark hr,
+.dark .prose hr {
   border-color: rgba(184, 142, 88, 0.25) !important;
 }
 
-/* Ensure all legacy emerald/teal borders, lines, and accents in articles render as Royal Gold */
+/* Ensure all legacy emerald/teal borders, lines, and accents in articles render harmoniously */
 .prose [class*="border-emerald"],
 .prose [class*="border-teal"],
 .prose [class*="border-cyan"] {
+  border-color: rgba(161, 110, 3, 0.35) !important;
+}
+.dark .prose [class*="border-emerald"],
+.dark .prose [class*="border-teal"],
+.dark .prose [class*="border-cyan"] {
   border-color: rgba(184, 142, 88, 0.35) !important;
 }
 
 .prose [class*="border-l-emerald"],
 .prose [class*="border-l-teal"],
 .prose [class*="border-l-cyan"] {
+  border-left-color: #a16e03 !important;
+}
+.dark .prose [class*="border-l-emerald"],
+.dark .prose [class*="border-l-teal"],
+.dark .prose [class*="border-l-cyan"] {
   border-left-color: #b88e58 !important;
 }
 
 .prose [class*="border-t-emerald"],
 .prose [class*="border-t-teal"] {
+  border-top-color: rgba(161, 110, 3, 0.3) !important;
+}
+.dark .prose [class*="border-t-emerald"],
+.dark .prose [class*="border-t-teal"] {
   border-top-color: rgba(184, 142, 88, 0.3) !important;
 }
 
 .prose [class*="border-b-emerald"],
 .prose [class*="border-b-teal"] {
+  border-bottom-color: rgba(161, 110, 3, 0.3) !important;
+}
+.dark .prose [class*="border-b-emerald"],
+.dark .prose [class*="border-b-teal"] {
   border-bottom-color: rgba(184, 142, 88, 0.3) !important;
 }
 
+/* Light mode text accents: Deep Golden (#855600) with strong visibility */
 .prose [class*="text-emerald"],
 .prose [class*="text-teal"] {
+  color: #855600 !important;
+}
+/* Dark mode text accents: Luminous Royal Gold (#ecd599) */
+.dark .prose [class*="text-emerald"],
+.dark .prose [class*="text-teal"] {
+  color: #ecd599 !important;
+}
+
+/* Dark emerald text (e.g. text-emerald-950, 900, 800) in light mode: deep espresso golden tone for high contrast */
+.prose [class*="text-emerald-950"],
+.prose [class*="text-emerald-900"],
+.prose [class*="text-emerald-800"] {
+  color: #2c1c04 !important;
+}
+.dark .prose [class*="text-emerald-950"],
+.dark .prose [class*="text-emerald-900"],
+.dark .prose [class*="text-emerald-800"] {
   color: #ecd599 !important;
 }
 
@@ -443,7 +497,84 @@ hr,
 .prose [class*="bg-emerald-500/10"],
 .prose [class*="bg-emerald-500/15"],
 .prose [class*="bg-emerald-600/10"] {
+  background-color: rgba(161, 110, 3, 0.12) !important;
+}
+.dark .prose [class*="bg-emerald-500/20"],
+.dark .prose [class*="bg-emerald-500/10"],
+.dark .prose [class*="bg-emerald-500/15"],
+.dark .prose [class*="bg-emerald-600/10"] {
   background-color: rgba(184, 142, 88, 0.15) !important;
+}
+
+/* ========================================================================== */
+/* ARTICLE VERSE CARDS & ARABIC TEXT — HIGH VISIBILITY DEEP GOLDEN PALETTE    */
+/* ========================================================================== */
+
+/* 1. Arabic Quranic Verses in Articles & Cards:
+   Light mode: Deep rich golden espresso (#2c1c04) — needle-sharp legibility for harakat & diacritics.
+   Dark mode: Royal luminous gold (#ecd599) — radiant against obsidian background.
+*/
+.font-arabic,
+.prose .font-arabic,
+.prose [class*="font-arabic"],
+article .font-arabic,
+article [class*="font-arabic"] {
+  font-family: var(--font-arabic);
+  color: #2c1c04 !important;
+}
+
+.dark .font-arabic,
+.dark .prose .font-arabic,
+.dark .prose [class*="font-arabic"],
+.dark article .font-arabic,
+.dark article [class*="font-arabic"] {
+  color: #ecd599 !important;
+}
+
+/* 2. Elevated Contrast for Light Theme:
+   Replaces washed-out sandy gold (#b88e58, contrast ~2.9:1) with rich Deep Golden (#855600, contrast > 5.9:1).
+   Ensures transliterations, verse reference badges, section numbers, etc. are crisp and easily readable.
+*/
+:root:not(.dark) [class*="text-[#b88e58]"],
+html:not(.dark) [class*="text-[#b88e58]"],
+body:not(.dark) [class*="text-[#b88e58]"],
+.prose:not(.dark) [class*="text-[#b88e58]"],
+article:not(.dark) [class*="text-[#b88e58]"] {
+  color: #855600 !important;
+}
+
+:root:not(.dark) [class*="hover:text-[#ecd599]"]:hover,
+html:not(.dark) [class*="hover:text-[#ecd599]"]:hover {
+  color: #5c3b00 !important;
+}
+
+:root:not(.dark) [class*="border-[#b88e58]"],
+html:not(.dark) [class*="border-[#b88e58]"],
+body:not(.dark) [class*="border-[#b88e58]"] {
+  border-color: rgba(161, 110, 3, 0.3) !important;
+}
+
+:root:not(.dark) [class*="bg-[#b88e58]/5"],
+html:not(.dark) [class*="bg-[#b88e58]/5"] {
+  background-color: rgba(161, 110, 3, 0.05) !important;
+}
+
+:root:not(.dark) [class*="bg-[#b88e58]/10"],
+html:not(.dark) [class*="bg-[#b88e58]/10"] {
+  background-color: rgba(161, 110, 3, 0.09) !important;
+}
+
+:root:not(.dark) [class*="bg-[#b88e58]/15"],
+html:not(.dark) [class*="bg-[#b88e58]/15"] {
+  background-color: rgba(161, 110, 3, 0.14) !important;
+}
+
+.dark [class*="text-[#b88e58]"] {
+  color: #b88e58;
+}
+.dark .prose [class*="text-[#b88e58]"],
+.dark article [class*="text-[#b88e58]"] {
+  color: #ecd599 !important;
 }
 
 .font-logo,
@@ -763,7 +894,7 @@ hr,
   overflow-x: auto;
   position: relative;
   scrollbar-width: thin;
-  scrollbar-color: #059669 transparent;
+  scrollbar-color: #a16e03 transparent;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -778,17 +909,21 @@ hr,
 }
 
 .glossary-slim-scroll::-webkit-scrollbar-thumb {
-  background-color: #059669;
+  background-color: #a16e03;
   border-radius: 9999px;
   transition: background-color 0.2s ease;
 }
 
 .glossary-slim-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: #047857;
+  background-color: #7c4d05;
 }
 
 .dark .glossary-slim-scroll {
-  scrollbar-color: #10b981 transparent;
+  scrollbar-color: #b88e58 transparent;
+}
+
+.dark .glossary-slim-scroll::-webkit-scrollbar-thumb {
+  background-color: #b88e58;
 }
 
 .dark .glossary-slim-scroll::-webkit-scrollbar-track {
@@ -815,11 +950,11 @@ hr,
 }
 
 .glossary-cat-btn:hover {
-  border-color: #059669;
-  color: #065f46;
-  background-color: #f0fdf4;
+  border-color: #a16e03;
+  color: #7c4d05;
+  background-color: #fdf8ef;
   transform: translateY(-1.5px);
-  box-shadow: 0 4px 10px rgba(5, 150, 105, 0.15);
+  box-shadow: 0 4px 10px rgba(161, 110, 3, 0.15);
 }
 
 .glossary-cat-btn:active {
@@ -827,10 +962,10 @@ hr,
 }
 
 .glossary-cat-btn.active {
-  background: linear-gradient(135deg, #065f46 0%, #059669 100%) !important;
+  background: linear-gradient(135deg, #a16e03 0%, #855600 100%) !important;
   color: #ffffff !important;
-  border-color: #047857 !important;
-  box-shadow: 0 3px 8px rgba(5, 150, 105, 0.35) !important;
+  border-color: #704703 !important;
+  box-shadow: 0 3px 8px rgba(161, 110, 3, 0.35) !important;
   transform: translateY(-1px);
 }
 
@@ -845,8 +980,8 @@ hr,
 }
 
 .glossary-cat-btn:hover .badge-count {
-  background-color: #d1fae5;
-  color: #065f46;
+  background-color: #faeed7;
+  color: #7c4d05;
 }
 
 .glossary-cat-btn.active .badge-count {
