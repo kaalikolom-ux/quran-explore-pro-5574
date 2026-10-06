@@ -55,4 +55,6 @@ android/build/
 android/local.properties
 dist-apk/
 *.apk
+!public/downloads/Quran-Explorer-Offline-v3.3.5.apk
+!public/downloads/Quran-Explorer-Offline-Latest.apk
 

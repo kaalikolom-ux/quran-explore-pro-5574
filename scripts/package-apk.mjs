@@ -50,32 +50,12 @@ async function packageApk() {
     }
   }
 
-  // Copy to all standard download locations
+  // Copy to active download locations
   const targetPaths = [
     outputApkPath,
-    path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.3.5.apk'),
-    path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.3.4.apk'),
-    path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.3.3.apk'),
-    path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.3.2.apk'),
-    path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.3.1.apk'),
-    path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.3.0.apk'),
-    path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.2.9.apk'),
-    path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.2.8.apk'),
     path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-Latest.apk'),
-    path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline.apk'),
-    path.join(rootDir, 'public', 'downloads', 'quran-explorer.apk'),
-    path.join(rootDir, 'public', 'downloads', 'quran.apk'),
-    path.join(rootDir, 'public', 'quran-explorer.apk'),
-    path.join(rootDir, 'public', 'quran.apk'),
-    path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.3.5.apk'),
-    path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.3.4.apk'),
-    path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.3.3.apk'),
-    path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.3.2.apk'),
-    path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.3.1.apk'),
-    path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.3.0.apk'),
-    path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.2.9.apk'),
-    path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.2.8.apk'),
-    path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline.apk')
+    path.join(rootDir, 'dist-apk', `Quran-Explorer-Offline-v${appVersion}.apk`),
+    path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-Latest.apk')
   ];
 
   fs.mkdirSync(path.join(rootDir, 'dist-apk'), { recursive: true });
