@@ -380,14 +380,15 @@
 .prose blockquote,
 blockquote {
   position: relative;
-  border: 1px solid rgba(16, 185, 129, 0.35) !important;
-  background-color: rgba(16, 185, 129, 0.04) !important;
-  border-radius: 14px !important;
+  border: 1px solid rgba(184, 142, 88, 0.35) !important;
+  background-color: rgba(184, 142, 88, 0.05) !important;
+  border-left: 4px solid #b88e58 !important;
+  border-radius: 10px !important;
   padding: 1.25rem 1.5rem 1.25rem 3.5rem !important;
   margin: 1.75rem 0 !important;
   font-style: italic;
   color: inherit;
-  box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 16px -3px rgba(0, 0, 0, 0.25);
 }
 
 .prose blockquote::before,
@@ -399,8 +400,49 @@ blockquote::before {
   font-size: 3.5rem;
   line-height: 1;
   font-family: Georgia, serif;
-  color: rgba(16, 185, 129, 0.45);
+  color: #b88e58 !important;
   pointer-events: none;
+}
+
+/* Global divider lines & horizontal borders */
+hr,
+.prose hr {
+  border-color: rgba(184, 142, 88, 0.25) !important;
+}
+
+/* Ensure all legacy emerald/teal borders, lines, and accents in articles render as Royal Gold */
+.prose [class*="border-emerald"],
+.prose [class*="border-teal"],
+.prose [class*="border-cyan"] {
+  border-color: rgba(184, 142, 88, 0.35) !important;
+}
+
+.prose [class*="border-l-emerald"],
+.prose [class*="border-l-teal"],
+.prose [class*="border-l-cyan"] {
+  border-left-color: #b88e58 !important;
+}
+
+.prose [class*="border-t-emerald"],
+.prose [class*="border-t-teal"] {
+  border-top-color: rgba(184, 142, 88, 0.3) !important;
+}
+
+.prose [class*="border-b-emerald"],
+.prose [class*="border-b-teal"] {
+  border-bottom-color: rgba(184, 142, 88, 0.3) !important;
+}
+
+.prose [class*="text-emerald"],
+.prose [class*="text-teal"] {
+  color: #ecd599 !important;
+}
+
+.prose [class*="bg-emerald-500/20"],
+.prose [class*="bg-emerald-500/10"],
+.prose [class*="bg-emerald-500/15"],
+.prose [class*="bg-emerald-600/10"] {
+  background-color: rgba(184, 142, 88, 0.15) !important;
 }
 
 .font-logo {

@@ -30,7 +30,7 @@ interface QuranLogoBadgeProps {
 }
 
 export function QuranLogoBadge({
-  className = "h-8 w-8 sm:h-9 sm:w-9 rounded-xl",
+  className = "h-8 w-8 sm:h-9 sm:w-9 rounded-none",
   iconClassName = "size-4.5 sm:size-5",
   style,
 }: QuranLogoBadgeProps) {

@@ -93,41 +93,41 @@ export function ArticleDisclaimerBox({
   return (
     <aside
       aria-label="কুরআনিক ঘোষণা ও পাঠকদের প্রতি বিনীত অনুরোধ"
-      className={`my-8 rounded-2xl border border-red-500/30 bg-gradient-to-br from-red-500/[0.08] via-red-500/[0.03] to-transparent dark:from-red-950/35 dark:via-red-950/20 dark:to-transparent p-5 sm:p-7 border-l-[6px] border-l-red-600 dark:border-l-red-500 shadow-xs relative overflow-hidden not-prose ${className}`}
+      className={`my-8 rounded-none border border-[#b88e58]/35 bg-gradient-to-br from-[#b88e58]/10 via-[#b88e58]/5 to-transparent dark:from-[#b88e58]/15 dark:via-[#141a23]/60 dark:to-transparent p-5 sm:p-7 border-l-[5px] border-l-[#b88e58] shadow-xs relative overflow-hidden not-prose ${className}`}
     >
       {/* Decorative background quote watermark */}
       <Quote
-        className="size-24 text-red-500/10 dark:text-red-500/[0.08] absolute -right-3 -bottom-3 pointer-events-none select-none rotate-180"
+        className="size-24 text-[#b88e58]/12 dark:text-[#b88e58]/15 absolute -right-3 -bottom-3 pointer-events-none select-none rotate-180"
         aria-hidden="true"
       />
 
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 relative z-10 border-b border-red-500/20 pb-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 relative z-10 border-b border-[#b88e58]/25 pb-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="size-8 rounded-xl bg-red-500/15 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0 border border-red-500/25">
+          <div className="size-8 rounded-none bg-[#b88e58]/15 text-[#b88e58] dark:text-[#ecd599] flex items-center justify-center shrink-0 border border-[#b88e58]/35 shadow-2xs">
             <Quote className="size-4 rotate-180" />
           </div>
           <div>
-            <h4 className="text-xs sm:text-sm font-bold text-red-700 dark:text-red-300 font-serif leading-none">
+            <h4 className="text-xs sm:text-sm font-bold text-[#b88e58] dark:text-[#ecd599] font-serif leading-none">
               {activeView === "en"
                 ? "Quranic Principle & Note to Readers"
                 : "কুরআনিক ঘোষণা ও পাঠকদের প্রতি বিনীত অনুরোধ"}
             </h4>
-            <span className="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-700 dark:text-red-300 font-sans">
+            <span className="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-none bg-[#b88e58]/15 border border-[#b88e58]/35 text-[#b88e58] dark:text-[#ecd599] font-sans">
               {activeView === "en" ? "Surah An-Nisa (4:82)" : "সূরা আন-নিসা (৪:৮২)"}
             </span>
           </div>
         </div>
 
         {/* Language selector: [ বাংলা | English | উভয়টি ] */}
-        <div className="inline-flex items-center rounded-lg bg-red-500/10 p-0.5 border border-red-500/20 text-xs font-medium">
+        <div className="inline-flex items-center rounded-none bg-[#b88e58]/10 p-0.5 border border-[#b88e58]/25 text-xs font-medium">
           <button
             type="button"
             onClick={() => setActiveView("bn")}
-            className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+            className={`px-2.5 py-1 rounded-none transition-all cursor-pointer ${
               activeView === "bn"
-                ? "bg-red-600 text-white font-bold shadow-xs"
-                : "text-red-700 dark:text-red-300 hover:bg-red-500/15"
+                ? "bg-[#b88e58] text-[#0b0f13] font-bold shadow-xs"
+                : "text-[#b88e58] dark:text-[#ecd599] hover:bg-[#b88e58]/15"
             }`}
           >
             বাংলা
@@ -135,10 +135,10 @@ export function ArticleDisclaimerBox({
           <button
             type="button"
             onClick={() => setActiveView("en")}
-            className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+            className={`px-2.5 py-1 rounded-none transition-all cursor-pointer ${
               activeView === "en"
-                ? "bg-red-600 text-white font-bold shadow-xs"
-                : "text-red-700 dark:text-red-300 hover:bg-red-500/15"
+                ? "bg-[#b88e58] text-[#0b0f13] font-bold shadow-xs"
+                : "text-[#b88e58] dark:text-[#ecd599] hover:bg-[#b88e58]/15"
             }`}
           >
             English
@@ -146,10 +146,10 @@ export function ArticleDisclaimerBox({
           <button
             type="button"
             onClick={() => setActiveView("both")}
-            className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+            className={`px-2.5 py-1 rounded-none transition-all cursor-pointer ${
               activeView === "both"
-                ? "bg-red-600 text-white font-bold shadow-xs"
-                : "text-red-700 dark:text-red-300 hover:bg-red-500/15"
+                ? "bg-[#b88e58] text-[#0b0f13] font-bold shadow-xs"
+                : "text-[#b88e58] dark:text-[#ecd599] hover:bg-[#b88e58]/15"
             }`}
           >
             উভয়টি (Both)
@@ -162,12 +162,12 @@ export function ArticleDisclaimerBox({
         {(activeView === "bn" || activeView === "both") && (
           <div className="space-y-1.5">
             {activeView === "both" && (
-              <div className="text-[11px] font-bold text-red-600 dark:text-red-400 tracking-wider uppercase">
+              <div className="text-[11px] font-bold text-[#b88e58] dark:text-[#ecd599] tracking-wider uppercase">
                 [ বাংলা সংস্করণ ]
               </div>
             )}
-            <blockquote className="border-none p-0 m-0">
-              <p className="text-sm sm:text-base leading-relaxed text-foreground/95 dark:text-foreground/90 font-serif italic selection:bg-red-500/20">
+            <blockquote className="!border-none !bg-transparent !p-0 !m-0 !shadow-none before:!hidden">
+              <p className="text-sm sm:text-base leading-relaxed text-foreground/95 dark:text-foreground/90 font-serif italic selection:bg-[#b88e58]/20">
                 “{textBn}”
               </p>
             </blockquote>
@@ -175,18 +175,18 @@ export function ArticleDisclaimerBox({
         )}
 
         {activeView === "both" && (
-          <div className="border-t border-red-500/20" />
+          <div className="border-t border-[#b88e58]/25" />
         )}
 
         {(activeView === "en" || activeView === "both") && (
           <div className="space-y-1.5">
             {activeView === "both" && (
-              <div className="text-[11px] font-bold text-red-600 dark:text-red-400 tracking-wider uppercase">
+              <div className="text-[11px] font-bold text-[#b88e58] dark:text-[#ecd599] tracking-wider uppercase">
                 [ English Version ]
               </div>
             )}
-            <blockquote className="border-none p-0 m-0">
-              <p className="text-sm sm:text-base leading-relaxed text-foreground/95 dark:text-foreground/90 font-serif italic selection:bg-red-500/20">
+            <blockquote className="!border-none !bg-transparent !p-0 !m-0 !shadow-none before:!hidden">
+              <p className="text-sm sm:text-base leading-relaxed text-foreground/95 dark:text-foreground/90 font-serif italic selection:bg-[#b88e58]/20">
                 “{textEn}”
               </p>
             </blockquote>
@@ -195,12 +195,12 @@ export function ArticleDisclaimerBox({
       </div>
 
       {/* Footer Navigation Link to Ayah 4:82 */}
-      <div className="mt-4 pt-3.5 border-t border-red-500/20 flex flex-wrap items-center justify-between gap-2 text-xs relative z-10">
+      <div className="mt-4 pt-3.5 border-t border-[#b88e58]/25 flex flex-wrap items-center justify-between gap-2 text-xs relative z-10">
         <Link
           to="/surah/$id"
           params={{ id: "4" }}
           search={{ ayah: 82 } as any}
-          className="inline-flex items-center gap-1.5 font-semibold text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 hover:underline transition-colors"
+          className="inline-flex items-center gap-1.5 font-semibold text-[#b88e58] dark:text-[#ecd599] hover:text-[#d4af6a] hover:underline transition-colors"
         >
           <BookOpen className="size-3.5" />
           <span>

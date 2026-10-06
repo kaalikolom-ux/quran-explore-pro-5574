@@ -997,11 +997,11 @@ function AdminPage() {
               title="কুরআন অন্বেষা — হোমপেজে যান (Visit Site)"
             >
               <QuranLogoBadge
-                className="h-5.5 w-5.5 rounded-md bg-[#38d9c2]/15 text-[#38d9c2] border border-[#38d9c2]/30 shrink-0 shadow-xs"
+                className="h-5.5 w-5.5 rounded-none bg-[#b88e58]/15 text-[#b88e58] border border-[#b88e58]/35 shrink-0 shadow-xs"
                 iconClassName="size-3.5"
               />
               <div className="flex flex-col justify-center leading-none shrink-0">
-                <QuranExplorerLogo size="xs" className="h-3.5" fill="#38d9c2" />
+                <QuranExplorerLogo size="xs" className="h-3.5" fill="#ecd599" />
                 <span className="text-[8px] text-[#8c8f94] group-hover:text-[#a7aaad] font-medium tracking-tight mt-0.5 whitespace-nowrap hidden sm:inline-block">
                   শব্দে শব্দে কুরআন অন্বেষা
                 </span>
@@ -1364,12 +1364,12 @@ function AdminPage() {
                     title="কুরআন অন্বেষা — হোমপেজে যান"
                   >
                     <QuranLogoBadge
-                      className="h-6.5 w-6.5 rounded-md bg-[#38d9c2]/15 text-[#38d9c2] border border-[#38d9c2]/30 shrink-0 shadow-xs"
+                      className="h-6.5 w-6.5 rounded-none bg-[#b88e58]/15 text-[#b88e58] border border-[#b88e58]/35 shrink-0 shadow-xs"
                       iconClassName="size-4"
                     />
                     <div className="flex flex-col justify-center leading-none">
-                      <QuranExplorerLogo size="xs" className="h-3.5" fill="#38d9c2" />
-                      <span className="text-[8.5px] text-[#8c8f94] group-hover:text-[#38d9c2] font-medium tracking-tight mt-0.5 transition-colors">
+                      <QuranExplorerLogo size="xs" className="h-3.5" fill="#ecd599" />
+                      <span className="text-[8.5px] text-[#8c8f94] group-hover:text-[#b88e58] font-medium tracking-tight mt-0.5 transition-colors">
                         শব্দে শব্দে কুরআন অন্বেষা
                       </span>
                     </div>

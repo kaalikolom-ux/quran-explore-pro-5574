@@ -126,7 +126,7 @@ export function SiteFooter() {
         {/* ১. পরিচিতি ও সর্ব বামের কলামের সোশ্যাল আইকনসমূহ */}
         <div className="flex flex-col">
           <Link to="/" className="group inline-flex items-center gap-2.5 transition-opacity hover:opacity-80 select-none shrink-0">
-            <QuranLogoBadge className="h-8 w-8 rounded-lg" iconClassName="size-4.5" />
+            <QuranLogoBadge className="h-8 w-8 rounded-none" iconClassName="size-4.5" />
             <div className="flex flex-col leading-none min-w-0">
               <QuranExplorerLogo size="md" className="h-6 sm:h-7" />
               <span className="mt-1 text-[11px] text-muted-foreground font-medium tracking-wide whitespace-nowrap">

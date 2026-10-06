@@ -183,7 +183,7 @@ export function SiteHeader() {
             aria-label={lang === "bn" ? "কুরআন অন্বেষা — হোম" : "Quran Explorer — Home"}
             className="group flex items-center gap-1.5 sm:gap-2.5 shrink-0 select-none mr-1 sm:mr-4"
           >
-            <QuranLogoBadge className="h-7.5 w-7.5 sm:h-9 sm:w-9 rounded-xl shrink-0" iconClassName="size-4 sm:size-5" />
+            <QuranLogoBadge className="h-7.5 w-7.5 sm:h-9 sm:w-9 rounded-none shrink-0" iconClassName="size-4 sm:size-5" />
             <div className="flex flex-col justify-center leading-none shrink-0">
               <QuranExplorerLogo size="md" className="h-5 sm:h-7" />
               <span className="hidden xl:block text-[11px] text-muted-foreground font-medium tracking-wide mt-0.5 whitespace-nowrap">

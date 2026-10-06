@@ -180,7 +180,7 @@ export function WordPressDashboardOverview({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#f0f0f1] dark:border-[#2c3338] pb-4 mb-5">
             <div className="flex items-center gap-3.5">
               <QuranLogoBadge
-                className="h-10 w-10 sm:h-12 sm:w-12 rounded-xl bg-teal-500/10 dark:bg-[#38d9c2]/15 text-[#115360] dark:text-[#38d9c2] border border-teal-500/20 dark:border-[#38d9c2]/30 shrink-0 shadow-xs"
+                className="h-10 w-10 sm:h-12 sm:w-12 rounded-none bg-teal-500/10 dark:bg-[#b88e58]/15 text-[#115360] dark:text-[#b88e58] border border-teal-500/20 dark:border-[#b88e58]/35 shrink-0 shadow-xs"
                 iconClassName="size-5.5 sm:size-6"
               />
               <div>
