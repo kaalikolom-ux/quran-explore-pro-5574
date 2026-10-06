@@ -664,76 +664,76 @@ export function WordPressDashboardOverview({
             </div>
           )}
 
-          {/* WIDGET: SUPABASE DATABASE & EGRESS QUOTA */}
+          {/* WIDGET: CLOUDFLARE D1 SQLITE DATABASE & EDGE STATUS */}
           {visibleWidgets.supabaseStatus && (
             <div className="rounded border border-[#c3c4c7] dark:border-[#3c434a] bg-white dark:bg-[#1e1e1e] shadow-xs overflow-hidden">
               <div className="bg-[#f6f7f7] dark:bg-[#2c3338] px-4 py-2.5 border-b border-[#c3c4c7] dark:border-[#3c434a] flex items-center justify-between">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
-                  <Database className="size-3.5 text-[#2271b1]" />
-                  <span>Supabase ক্লাউড ও ইগ্রেস কোটা (Cloud Database)</span>
+                  <Database className="size-3.5 text-orange-600" />
+                  <span>Cloudflare D1 SQLite ডেটাবেজ (Edge Database)</span>
                 </h3>
-                <span className="text-[11px] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                  সংযুক্ত (Connected)
+                <span className="text-[11px] font-bold text-orange-600 dark:text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded border border-orange-500/20">
+                  সক্রিয় (Edge Native)
                 </span>
               </div>
               <div className="p-4 space-y-3.5 text-xs">
                 <div className="grid grid-cols-2 gap-3">
                   <div className="p-2.5 rounded bg-blue-500/10 border border-blue-500/20">
                     <span className="text-[10px] font-semibold text-blue-700 dark:text-blue-400 uppercase">
-                      মাসিক ইগ্রেস কোটা
+                      ইগ্রেস / ব্যান্ডউইথ খরচ
                     </span>
                     <div className="text-base font-bold text-blue-800 dark:text-blue-300 mt-0.5">
-                      ৫ GB / মাস
+                      ০ টাকা (ফ্রি)
                     </div>
                     <p className="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5 font-medium">
-                      ✓ জিরো-ইগ্রেস সুরক্ষিত
+                      ✓ ১০০% নো-ইগ্রেস সুরক্ষিত
                     </p>
                   </div>
 
-                  <div className="p-2.5 rounded bg-purple-500/10 border border-purple-500/20">
-                    <span className="text-[10px] font-semibold text-purple-700 dark:text-purple-400 uppercase">
-                      ডেটাবেজ স্টোরেজ
+                  <div className="p-2.5 rounded bg-orange-500/10 border border-orange-500/20">
+                    <span className="text-[10px] font-semibold text-orange-700 dark:text-orange-400 uppercase">
+                      D1 ডেটাবেজ সাইজ
                     </span>
-                    <div className="text-base font-bold text-purple-800 dark:text-purple-300 mt-0.5">
-                      ~২০ MB / ৫০০ MB
+                    <div className="text-base font-bold text-orange-800 dark:text-orange-300 mt-0.5">
+                      ৯৬৬ KB / ৫ GB
                     </div>
                     <p className="text-[10px] text-muted-foreground mt-0.5">
-                      ৩% ব্যবহৃত (খুবই নিরাপদ)
+                      SQLite ৩ সার্ভারলেস
                     </p>
                   </div>
                 </div>
 
                 <div className="space-y-1.5 text-xs border-t border-[#f0f0f1] dark:border-[#2c3338] pt-3">
                   <div className="flex items-center justify-between py-0.5">
-                    <span className="text-[#646970] dark:text-[#a7aaad]">Project Ref:</span>
-                    <code className="font-mono font-bold text-foreground">djoshusyzfsndnmwpoxd</code>
+                    <span className="text-[#646970] dark:text-[#a7aaad]">D1 ডেটাবেজ নাম:</span>
+                    <code className="font-mono font-bold text-foreground">quran-explore-db</code>
                   </div>
                   <div className="flex items-center justify-between py-0.5">
-                    <span className="text-[#646970] dark:text-[#a7aaad]">ডেটাবেজ পোস্ট (Articles):</span>
-                    <span className="font-semibold text-foreground">১৭০ টি সংরক্ষিত</span>
+                    <span className="text-[#646970] dark:text-[#a7aaad]">D1 নিবন্ধ (Articles):</span>
+                    <span className="font-semibold text-foreground">৩২৮ টি সংরক্ষিত</span>
                   </div>
                   <div className="flex items-center justify-between py-0.5">
-                    <span className="text-[#646970] dark:text-[#a7aaad]">Cloudflare ব্যান্ডউইথ:</span>
-                    <span className="font-semibold text-emerald-600">১০০% আনলিমিটেড</span>
+                    <span className="text-[#646970] dark:text-[#a7aaad]">কুয়েরি ল্যাটেন্সি:</span>
+                    <span className="font-semibold text-emerald-600">&lt; ১ ms (এজ এক্সিকিউশন)</span>
                   </div>
                 </div>
 
                 <div className="pt-2 border-t border-[#f0f0f1] dark:border-[#2c3338] flex items-center justify-between">
                   <button
                     type="button"
-                    onClick={() => setActiveTab("supabase-status")}
-                    className="text-xs text-[#2271b1] hover:underline font-semibold flex items-center gap-1 cursor-pointer"
+                    onClick={() => setActiveTab("d1-status")}
+                    className="text-xs text-orange-600 hover:underline font-semibold flex items-center gap-1 cursor-pointer"
                   >
-                    <span>পূর্ণাঙ্গ কোটা ও টেবিল তথ্য দেখুন</span>
+                    <span>পূর্ণাঙ্গ D1 স্ট্যাটাস ও টেবিল তথ্য দেখুন</span>
                     <span>→</span>
                   </button>
                   <a
-                    href="https://supabase.com/dashboard/project/djoshusyzfsndnmwpoxd"
+                    href="https://dash.cloudflare.com/2115a963bbde8014732bf7fd2e7ee93d/workers-and-pages/d1/databases/e973f275-f733-432b-8e61-85ad15dbd013"
                     target="_blank"
                     rel="noreferrer"
                     className="text-[11px] text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
                   >
-                    <span>Supabase কনসোল</span>
+                    <span>Cloudflare D1 কনসোল</span>
                     <ExternalLink className="size-3" />
                   </a>
                 </div>

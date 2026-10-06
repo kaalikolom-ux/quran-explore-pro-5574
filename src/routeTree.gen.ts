@@ -41,6 +41,7 @@ import { Route as ApiPublicAuthorsRouteImport } from './routes/api/public/author
 import { Route as ApiPublicBookmarksRouteImport } from './routes/api/public/bookmarks'
 import { Route as ApiPublicCategoriesRouteImport } from './routes/api/public/categories'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
+import { Route as ApiPublicD1StatusRouteImport } from './routes/api/public/d1-status'
 import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/indexnow'
 import { Route as ApiPublicNewsletterRouteImport } from './routes/api/public/newsletter'
 import { Route as ApiPublicReactionsRouteImport } from './routes/api/public/reactions'
@@ -209,6 +210,11 @@ const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
   path: '/api/public/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicD1StatusRoute = ApiPublicD1StatusRouteImport.update({
+  id: '/api/public/d1-status',
+  path: '/api/public/d1-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicIndexnowRoute = ApiPublicIndexnowRouteImport.update({
   id: '/api/public/indexnow',
   path: '/api/public/indexnow',
@@ -279,6 +285,7 @@ export interface FileRoutesByFullPath {
   '/api/public/bookmarks': typeof ApiPublicBookmarksRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
   '/api/public/contact': typeof ApiPublicContactRoute
+  '/api/public/d1-status': typeof ApiPublicD1StatusRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
   '/api/public/reactions': typeof ApiPublicReactionsRoute
@@ -320,6 +327,7 @@ export interface FileRoutesByTo {
   '/api/public/bookmarks': typeof ApiPublicBookmarksRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
   '/api/public/contact': typeof ApiPublicContactRoute
+  '/api/public/d1-status': typeof ApiPublicD1StatusRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
   '/api/public/reactions': typeof ApiPublicReactionsRoute
@@ -362,6 +370,7 @@ export interface FileRoutesById {
   '/api/public/bookmarks': typeof ApiPublicBookmarksRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
   '/api/public/contact': typeof ApiPublicContactRoute
+  '/api/public/d1-status': typeof ApiPublicD1StatusRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
   '/api/public/reactions': typeof ApiPublicReactionsRoute
@@ -405,6 +414,7 @@ export interface FileRouteTypes {
     | '/api/public/bookmarks'
     | '/api/public/categories'
     | '/api/public/contact'
+    | '/api/public/d1-status'
     | '/api/public/indexnow'
     | '/api/public/newsletter'
     | '/api/public/reactions'
@@ -446,6 +456,7 @@ export interface FileRouteTypes {
     | '/api/public/bookmarks'
     | '/api/public/categories'
     | '/api/public/contact'
+    | '/api/public/d1-status'
     | '/api/public/indexnow'
     | '/api/public/newsletter'
     | '/api/public/reactions'
@@ -487,6 +498,7 @@ export interface FileRouteTypes {
     | '/api/public/bookmarks'
     | '/api/public/categories'
     | '/api/public/contact'
+    | '/api/public/d1-status'
     | '/api/public/indexnow'
     | '/api/public/newsletter'
     | '/api/public/reactions'
@@ -529,6 +541,7 @@ export interface RootRouteChildren {
   ApiPublicBookmarksRoute: typeof ApiPublicBookmarksRoute
   ApiPublicCategoriesRoute: typeof ApiPublicCategoriesRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
+  ApiPublicD1StatusRoute: typeof ApiPublicD1StatusRoute
   ApiPublicIndexnowRoute: typeof ApiPublicIndexnowRoute
   ApiPublicNewsletterRoute: typeof ApiPublicNewsletterRoute
   ApiPublicReactionsRoute: typeof ApiPublicReactionsRoute
@@ -764,6 +777,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/d1-status': {
+      id: '/api/public/d1-status'
+      path: '/api/public/d1-status'
+      fullPath: '/api/public/d1-status'
+      preLoaderRoute: typeof ApiPublicD1StatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/indexnow': {
       id: '/api/public/indexnow'
       path: '/api/public/indexnow'
@@ -849,6 +869,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicBookmarksRoute: ApiPublicBookmarksRoute,
   ApiPublicCategoriesRoute: ApiPublicCategoriesRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
+  ApiPublicD1StatusRoute: ApiPublicD1StatusRoute,
   ApiPublicIndexnowRoute: ApiPublicIndexnowRoute,
   ApiPublicNewsletterRoute: ApiPublicNewsletterRoute,
   ApiPublicReactionsRoute: ApiPublicReactionsRoute,

@@ -123,7 +123,7 @@ import { WordPressDashboardOverview } from "@/components/WordPressDashboardOverv
 import { WordPressSettingsAdmin } from "@/components/WordPressSettingsAdmin";
 import { VisitorAnalyticsAdmin } from "@/components/VisitorAnalyticsAdmin";
 import { SeoCenterAdmin } from "@/components/SeoCenterAdmin";
-import { SupabaseStatusAdmin } from "@/components/SupabaseStatusAdmin";
+import { CloudflareD1StatusAdmin } from "@/components/CloudflareD1StatusAdmin";
 import { RegisteredUsersAdmin } from "@/components/RegisteredUsersAdmin";
 import { PostsExportImportAdmin } from "@/components/PostsExportImportAdmin";
 import { TwoFactorAdmin } from "@/components/TwoFactorAdmin";
@@ -771,7 +771,7 @@ function AdminPage() {
       defaultTab: "dashboard",
       subItems: [
         { tab: "dashboard", label: "হোম (Home)" },
-        { tab: "supabase-status", label: "Supabase ডেটাবেজ ও কোটা" },
+        { tab: "d1-status", label: "Cloudflare D1 ডেটাবেজ" },
         { tab: "offline", label: "আপডেট (Updates)" },
       ],
     },
@@ -880,7 +880,7 @@ function AdminPage() {
         { tab: "import", label: "পোস্ট ইমপোর্ট ও এক্সপোর্ট" },
         { tab: "export", label: "পোস্ট এক্সপোর্ট" },
         { tab: "offline", label: "অফলাইন সিঙ্ক ও ক্যাশ" },
-        { tab: "supabase-status", label: "Supabase ক্লাউড ও কোটা" },
+        { tab: "d1-status", label: "Cloudflare D1 ও এজ স্ট্যাটাস" },
       ],
     },
     {
@@ -903,7 +903,8 @@ function AdminPage() {
 
   const tabTitleMap: Record<string, string> = {
     dashboard: "এডমিন ড্যাশবোর্ড ওভারভিউ",
-    "supabase-status": "Supabase ক্লাউড ডেটাবেজ ও কোটা স্ট্যাটাস (Supabase Overview)",
+    "d1-status": "Cloudflare D1 SQLite ডেটাবেজ ও এজ স্ট্যাটাস (Cloudflare D1 Overview)",
+    "supabase-status": "Cloudflare D1 SQLite ডেটাবেজ ও এজ স্ট্যাটাস (Cloudflare D1 Overview)",
     "visitor-analytics": "ভিজিটর ট্র্যাকিং ও অ্যানালিটিক্স (Visitor Analytics)",
     "seo-center": "এসইও ও সার্চ ইঞ্জিন ম্যানেজমেন্ট (SEO Center)",
     articles: "সকল পোস্ট ও প্রবন্ধ (Posts)",
@@ -1791,9 +1792,12 @@ function AdminPage() {
                 <SubscribersAdmin />
               </TabsContent>
 
-              {/* 18. SUPABASE CLOUD STATUS & EGRESS */}
+              {/* 18. CLOUDFLARE D1 SQLITE STATUS & OVERVIEW */}
+              <TabsContent value="d1-status" className="mt-0 focus-visible:outline-none">
+                <CloudflareD1StatusAdmin />
+              </TabsContent>
               <TabsContent value="supabase-status" className="mt-0 focus-visible:outline-none">
-                <SupabaseStatusAdmin />
+                <CloudflareD1StatusAdmin />
               </TabsContent>
             </Tabs>
 
