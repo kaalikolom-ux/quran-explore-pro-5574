@@ -3,6 +3,80 @@ import type { StaticArticleMeta } from "./staticCategories.ts";
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "b019c7f8-dd77-4a84-b643-4bcccb134e1d",
+  "slug": "salat-two-spellings-two-meanings",
+  "title_bn": "সালাত: দুই বানান, দুই অর্থ?",
+  "title_en": "Salat: Two Spellings, Two Meanings?",
+  "excerpt_bn": "কুরআনে সালাত শব্দের বিভিন্ন লিখিত রূপ—الصَّلَوٰة বনাম সর্বনামযুক্ত صَلَاتِي، صَلَاتِكَ، صَلَاتِهِمْ—বানানের এই পার্থক্য কি কেবল লিখনরীতি, নাকি অর্থগত কোনো গভীর সূক্ষ্মতা নির্দেশ করে? ভাষাতত্ত্ব, ব্যাকরণ ও কুরআনিক সমন্বয়ের আলোকে আলম এম.-এর বিশ্লেষণধর্মী গবেষণা নিবন্ধ।",
+  "excerpt_en": "An in-depth linguistic and contextual investigation into the varying orthographic forms of the word Salat in the Quran—الصَّلَوٰة versus pronoun-attached forms like صَلَاتِي and صَلَاتِكَ—exploring whether spelling distinctions imply subtle shades of meaning or comprehensive systemic coherence by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-06T18:00:00.000Z",
+  "created_at": "2026-10-06T18:00:00.000Z",
+  "updated_at": "2026-10-06T18:00:00.000Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সালাত",
+    "শব্দতত্ত্ব",
+    "বানানরীতি",
+    "আকিমুস সালাত",
+    "সূরা আল-ইসরা",
+    "সূরা আল-মাআরিজ",
+    "সূরা আল-মাউন",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+{
   "id": "477bd9bd-5dfc-4a01-a87e-adfbe8ed505b",
   "slug": "nature-universe-and-creation-signs-in-quranic-verses",
   "title_bn": "কুরআনের আয়াতে প্রকৃতি, মহাবিশ্ব ও সৃষ্টির নিদর্শন",
