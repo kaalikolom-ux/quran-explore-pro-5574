@@ -782,7 +782,7 @@ function QuranLexiconPage() {
                 onClick={() => handleLetterClick(letter)}
                 className={`min-w-8 h-8 px-2 rounded-lg text-xs font-semibold transition-all shrink-0 cursor-pointer ${
                   selectedLetter === letter
-                    ? "bg-[#2A6F97] text-white shadow-xs scale-105"
+                    ? "bg-[#b88e58] text-[#0b0f13] font-bold shadow-xs scale-105"
                     : "border border-border/70 bg-card text-foreground hover:bg-muted/70"
                 }`}
               >
@@ -923,7 +923,7 @@ function QuranLexiconPage() {
                               </span>
                               <div className="min-w-0">
                                 {w.pronunciation_bn && (
-                                  <span className="text-xs font-semibold text-[#1c5576] dark:text-[#58b4e8] block truncate">
+                                  <span className="text-xs font-semibold text-[#b88e58] dark:text-[#ecd599] block truncate">
                                     [{w.pronunciation_bn}]
                                   </span>
                                 )}
@@ -956,9 +956,9 @@ function QuranLexiconPage() {
                     {/* ৪. বিজ্ঞানভিত্তিক অর্থ ও গবেষণা সারি (Strict Conditional Visibility) */}
                     {/* নিয়ম: এই সারিতে কিছু না থাকলে সাধারণ বা লগইন করা কোনো ভিজিটরই দেখতে পাবে না। */}
                     {hasSciContent && isLayerAllowed("showLexiconScientific", isAdmin) && prefs.showLexiconScientific && (
-                      <div className="mt-4 rounded-xl border border-[#2A6F97]/30 bg-[#2A6F97]/5 dark:bg-[#58b4e8]/10 p-3.5 space-y-1.5">
+                      <div className="mt-4 rounded-xl border border-[#b88e58]/30 bg-[#b88e58]/5 dark:bg-[#b88e58]/10 p-3.5 space-y-1.5">
                         <div className="flex items-center justify-between gap-2 flex-wrap">
-                          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1c5576] dark:text-[#58b4e8]">
+                          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#b88e58] dark:text-[#ecd599]">
                             <Microscope className="size-3.5" />
                             <span>বিজ্ঞানভিত্তিক অর্থ ও গবেষণা:</span>
                             {isAdmin && !isLayerAllowed("showLexiconScientific", false) && (
@@ -1046,7 +1046,7 @@ function QuranLexiconPage() {
                     onClick={() => setPage(pNum)}
                     className={`size-8 rounded-lg text-xs font-semibold cursor-pointer ${
                       page === pNum
-                        ? "bg-[#2A6F97] text-white"
+                        ? "bg-[#b88e58] text-[#0b0f13] font-bold"
                         : "border border-border bg-card text-foreground hover:bg-muted"
                     }`}
                   >
@@ -1160,7 +1160,7 @@ function QuranLexiconPage() {
                     size="sm"
                     onClick={handleSaveModal}
                     disabled={saveScientificMutation.isPending}
-                    className="bg-[#2A6F97] hover:bg-[#1f5575] text-white cursor-pointer"
+                    className="bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] font-bold cursor-pointer"
                   >
                     <Save className="size-3.5 mr-1" />
                     {saveScientificMutation.isPending ? "সংরক্ষণ হচ্ছে..." : "সংরক্ষণ করুন"}

@@ -133,9 +133,9 @@ export function SiteBottomBar() {
               onClick={handleLogout}
               title={lang === "bn" ? "লগআউট" : "Log out"}
               aria-label={lang === "bn" ? "লগআউট" : "Log out"}
-              className="flex size-11 items-center justify-center rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all cursor-pointer active:scale-95"
+              className="flex size-11 items-center justify-center rounded-xl text-[#b88e58] hover:text-destructive hover:bg-destructive/10 transition-all cursor-pointer active:scale-95"
             >
-              <LogOut className="size-5" />
+              <LogOut className="size-5 text-[#b88e58] dark:text-[#ecd599]" />
             </button>
           ) : (
             <Link
@@ -144,11 +144,11 @@ export function SiteBottomBar() {
               aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
               className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
                 currentPath === "/auth"
-                  ? "text-primary bg-primary/10 font-bold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+                  ? "text-[#b88e58] bg-[#b88e58]/10 font-bold"
+                  : "text-[#b88e58] hover:text-[#ecd599] hover:bg-secondary/70"
               }`}
             >
-              <LogIn className="size-5" />
+              <LogIn className="size-5 text-[#b88e58] dark:text-[#ecd599]" />
             </Link>
           )}
 
@@ -169,7 +169,7 @@ export function SiteBottomBar() {
               }
               className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
                 currentPath.startsWith("/admin")
-                  ? "text-[#1c5576] dark:text-[#58b4e8] bg-primary/10 font-bold"
+                  ? "text-[#b88e58] dark:text-[#ecd599] bg-[#b88e58]/10 font-bold"
                   : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
               }`}
             >

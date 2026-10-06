@@ -590,7 +590,7 @@ function HomePage() {
                 <button
                   type="submit"
                   aria-label={lang === "bn" ? "সুরা বা আয়াত খুঁজুন" : "Search surah or ayah"}
-                  className="rounded-lg bg-[#2A6F97] hover:bg-[#1f5575] text-white dark:bg-[#b88e58] dark:hover:bg-[#c99f66] dark:text-[#0b0f13] dark:font-bold px-3 py-1 text-xs font-semibold transition-colors shrink-0 cursor-pointer shadow-xs"
+                  className="rounded-lg bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] font-bold px-3 py-1 text-xs transition-colors shrink-0 cursor-pointer shadow-xs"
                 >
                   যান
                 </button>
@@ -686,7 +686,7 @@ function HomePage() {
                       <span className="block truncate font-medium text-sm sm:text-base text-foreground">
                         {c.name_simple}
                         {targetAyah && (
-                          <span className="ml-1.5 text-xs font-semibold text-[#1c5576] dark:text-[#58b4e8]">
+                          <span className="ml-1.5 text-xs font-semibold text-[#b88e58] dark:text-[#ecd599]">
                             ({localNumber(targetAyah, lang)} নং আয়াত)
                           </span>
                         )}
@@ -728,9 +728,9 @@ function HomePage() {
             <button
               type="button"
               onClick={() => handleOpenSearchWith("")}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#2A6F97] hover:bg-[#1f5575] text-white px-4 py-2 text-xs font-semibold shadow-xs transition-all cursor-pointer shrink-0"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] font-bold px-4 py-2 text-xs shadow-xs transition-all cursor-pointer shrink-0"
             >
-              <Search className="size-3.5" />
+              <Search className="size-3.5 text-[#0b0f13]" />
               <span>{lang === "bn" ? "সকল বিষয় ও আর্টিকেল সার্চ" : "Search All Topics & Articles"}</span>
             </button>
           </div>

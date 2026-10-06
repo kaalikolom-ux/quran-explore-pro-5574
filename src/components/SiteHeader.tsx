@@ -506,22 +506,22 @@ export function SiteHeader() {
                 to="/admin"
                 title={lang === "bn" ? "ড্যাশবোর্ড (Dashboard)" : "Admin Dashboard"}
                 aria-label="Dashboard"
-                className={`flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
-                  currentPath.startsWith("/admin") ? "border-[#2A6F97] dark:border-[#58b4e8] text-[#1c5576] dark:text-[#58b4e8] font-bold bg-secondary" : "text-muted-foreground hover:text-foreground"
+                className={`flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
+                  currentPath.startsWith("/admin") ? "border-[#b88e58] text-[#b88e58] font-bold bg-[#b88e58]/10" : "text-[#b88e58] hover:text-[#ecd599] hover:bg-secondary"
                 }`}
               >
-                <LayoutGrid className="size-4 hover:scale-110 transition-transform text-[#1c5576] dark:text-[#58b4e8]" />
+                <LayoutGrid className="size-4 hover:scale-110 transition-transform text-[#b88e58] dark:text-[#ecd599]" />
               </Link>
             ) : (
               <Link
                 to="/settings"
                 title={lang === "bn" ? "সেটিংস ও পছন্দসমূহ" : "Settings & Preferences"}
                 aria-label="Settings"
-                className={`flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
-                  currentPath === "/settings" ? "border-primary text-primary font-bold bg-secondary" : "text-muted-foreground hover:text-foreground"
+                className={`flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
+                  currentPath === "/settings" ? "border-[#b88e58] text-[#b88e58] font-bold bg-[#b88e58]/10" : "text-[#b88e58] hover:text-[#ecd599] hover:bg-secondary"
                 }`}
               >
-                <Settings className="size-4 hover:rotate-45 transition-transform" />
+                <Settings className="size-4 hover:rotate-45 transition-transform text-[#b88e58] dark:text-[#ecd599]" />
               </Link>
             )}
 
@@ -532,18 +532,18 @@ export function SiteHeader() {
                 onClick={handleLogout}
                 title={lang === "bn" ? "লগআউট" : "Log out"}
                 aria-label={lang === "bn" ? "লগআউট" : "Log out"}
-                className="flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-muted-foreground hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                className="flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58]/15 hover:text-[#ecd599] hover:border-[#b88e58]/40 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
               >
-                <LogOut className="size-3.5 sm:size-4" />
+                <LogOut className="size-3.5 sm:size-4 text-[#b88e58] dark:text-[#ecd599]" />
               </button>
             ) : (
               <Link
                 to="/auth"
                 title={lang === "bn" ? "লগইন করুন" : "Sign In"}
                 aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
-                className="flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary hover:text-primary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                className="flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58]/15 hover:text-[#ecd599] hover:border-[#b88e58]/40 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
               >
-                <LogIn className="size-3.5 sm:size-4" />
+                <LogIn className="size-3.5 sm:size-4 text-[#b88e58] dark:text-[#ecd599]" />
               </Link>
             )}
           </div>
@@ -612,7 +612,7 @@ export function SiteHeader() {
                 : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
             }`}
           >
-            <Download className="size-5 text-emerald-600 dark:text-emerald-400" />
+            <Download className="size-5 text-[#b88e58] dark:text-[#ecd599]" />
           </Link>
 
           {/* ৫. Sync */}

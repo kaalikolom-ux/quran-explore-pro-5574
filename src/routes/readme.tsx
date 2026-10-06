@@ -288,7 +288,7 @@ function ReadmePage() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2 border-t border-border/60">
           <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
             <div className="text-[10px] uppercase font-bold text-muted-foreground">Domain</div>
-            <div className="text-xs font-bold text-[#2A6F97] dark:text-[#58b4e8] truncate">wooniche.com</div>
+            <div className="text-xs font-bold text-[#b88e58] dark:text-[#ecd599] truncate">wooniche.com</div>
           </div>
           <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
             <div className="text-[10px] uppercase font-bold text-muted-foreground">GTmetrix</div>

@@ -993,7 +993,7 @@ function AdminPage() {
           >
             <Link
               to="/"
-              className="flex items-center gap-2 h-8 px-2.5 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#38d9c2] cursor-pointer transition-colors group select-none"
+              className="flex items-center gap-2 h-8 px-2.5 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#ecd599] cursor-pointer transition-colors group select-none"
               title="কুরআন অন্বেষা — হোমপেজে যান (Visit Site)"
             >
               <QuranLogoBadge
@@ -1003,23 +1003,23 @@ function AdminPage() {
               <div className="flex flex-col justify-center leading-none shrink-0">
                 <QuranExplorerLogo size="xs" />
               </div>
-              <ChevronDown className="size-2.5 text-[#8c8f94] group-hover:text-[#38d9c2] transition-transform ml-0.5" />
+              <ChevronDown className="size-2.5 text-[#8c8f94] group-hover:text-[#ecd599] transition-transform ml-0.5" />
             </Link>
             {siteDropdown && (
               <div
-                className="absolute left-0 top-8 w-52 bg-[#2c3338] text-[#c3c4c7] py-1 shadow-xl border-t border-[#38d9c2] z-50 text-xs rounded-b"
+                className="absolute left-0 top-8 w-52 bg-[#2c3338] text-[#c3c4c7] py-1 shadow-xl border-t border-[#b88e58] z-50 text-xs rounded-b"
               >
                 <div className="px-3 py-1.5 font-bold text-white border-b border-[#3c434a] flex items-center justify-between">
                   <span>কুরআন অন্বেষা</span>
-                  <span className="text-[10px] text-[#38d9c2] font-mono">v3.3.0</span>
+                  <span className="text-[10px] text-[#ecd599] font-mono">v3.3.4</span>
                 </div>
                 <Link
                   to="/"
-                  className="flex items-center justify-between px-3 py-1.5 hover:bg-[#2271b1] hover:text-white transition-colors"
+                  className="flex items-center justify-between px-3 py-1.5 hover:bg-[#b88e58]/30 hover:text-white transition-colors"
                   onClick={() => setSiteDropdown(false)}
                 >
                   <span className="flex items-center gap-1.5">
-                    <Home className="size-3 text-[#38d9c2]" />
+                    <Home className="size-3 text-[#ecd599]" />
                     <span>ওয়েবসাইট দেখুন (Visit Site)</span>
                   </span>
                   <ExternalLink className="size-3 opacity-60" />

@@ -45,8 +45,8 @@ export function DualSupportSyncBadge({ className = "", showLabel = false, varian
       disabled={isSyncing}
       className={
         isGhost
-          ? `relative flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/70 transition-all cursor-pointer active:scale-95 shrink-0 ${className}`
-          : `relative flex size-7.5 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 hover:bg-secondary text-foreground transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0 ${className}`
+          ? `relative flex size-10 items-center justify-center rounded-xl text-[#b88e58] hover:text-[#ecd599] hover:bg-secondary/70 transition-all cursor-pointer active:scale-95 shrink-0 ${className}`
+          : `relative flex size-7.5 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 hover:bg-secondary text-[#b88e58] hover:text-[#ecd599] transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0 ${className}`
       }
       title={tooltipText}
       aria-label={isOnline ? "Sync Status: Online" : "Sync Status: Offline"}
@@ -54,21 +54,21 @@ export function DualSupportSyncBadge({ className = "", showLabel = false, varian
       <RefreshCw
         className={`${
           isGhost ? "size-4.5" : "size-3.5 sm:size-4"
-        } text-foreground/80 transition-transform ${
-          isSyncing ? "animate-spin text-primary" : "hover:rotate-45"
+        } text-[#b88e58] dark:text-[#ecd599] transition-transform ${
+          isSyncing ? "animate-spin text-[#b88e58]" : "hover:rotate-45"
         }`}
       />
       
-      {/* ছোট স্ট্যাটাস ডট (অনলাইনে সবুজ, অফলাইনে অ্যাম্বার) */}
+      {/* ছোট স্ট্যাটাস ডট (অনলাইনে গোল্ডেন, অফলাইনে অ্যাম্বার) */}
       <span className={`absolute ${isGhost ? "top-1.5 right-1.5" : "top-1 right-1"} flex size-2 pointer-events-none`}>
         <span
           className={`absolute inline-flex size-full rounded-full opacity-75 ${
-            isOnline ? "animate-ping bg-emerald-400" : "bg-amber-400"
+            isOnline ? "animate-ping bg-[#b88e58]" : "bg-amber-400"
           }`}
         />
         <span
           className={`relative inline-flex size-2 rounded-full ring-1 ring-card ${
-            isOnline ? "bg-emerald-500" : "bg-amber-500"
+            isOnline ? "bg-[#b88e58]" : "bg-amber-500"
           }`}
         />
       </span>
