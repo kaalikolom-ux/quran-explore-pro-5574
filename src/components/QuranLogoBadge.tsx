@@ -26,15 +26,17 @@ export function QafIcon({ className = "size-5" }: { className?: string }) {
 interface QuranLogoBadgeProps {
   className?: string;
   iconClassName?: string;
+  style?: React.CSSProperties;
 }
 
 export function QuranLogoBadge({
   className = "h-8 w-8 sm:h-9 sm:w-9 rounded-xl",
   iconClassName = "size-4.5 sm:size-5",
+  style,
 }: QuranLogoBadgeProps) {
   return (
     <div
-      style={{ width: "32px", height: "32px", minWidth: "32px", minHeight: "32px" }}
+      style={style}
       className={`flex shrink-0 items-center justify-center bg-[#115360]/15 dark:bg-[#1a9e8f]/20 text-[#115360] dark:text-[#1a9e8f] border border-[#115360]/30 dark:border-[#1a9e8f]/40 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
     >
       <QafIcon className={`${iconClassName} shrink-0`} />

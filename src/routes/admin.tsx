@@ -127,6 +127,8 @@ import { SupabaseStatusAdmin } from "@/components/SupabaseStatusAdmin";
 import { RegisteredUsersAdmin } from "@/components/RegisteredUsersAdmin";
 import { PostsExportImportAdmin } from "@/components/PostsExportImportAdmin";
 import { TwoFactorAdmin } from "@/components/TwoFactorAdmin";
+import { QuranLogoBadge } from "@/components/QuranLogoBadge";
+import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 import {
   exportToWordPressXml,
   exportToJson,
@@ -672,7 +674,6 @@ function AdminPage() {
   const [activeHelpTab, setActiveHelpTab] = useState<"overview" | "navigation">("overview");
 
   // Dropdown states for Top Admin Bar
-  const [wpMenuDropdown, setWpMenuDropdown] = useState(false);
   const [siteDropdown, setSiteDropdown] = useState(false);
   const [newDropdown, setNewDropdown] = useState(false);
   const [userDropdown, setUserDropdown] = useState(false);
@@ -984,78 +985,68 @@ function AdminPage() {
             <MenuIcon className="size-4" />
           </button>
 
-          {/* Website Logo with hover dropdown */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setWpMenuDropdown(!wpMenuDropdown)}
-              className="flex items-center justify-center h-8 px-2 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer transition-colors"
-              title="কুরআন অন্বেষা সম্পর্কে"
+          {/* Qur'an Explorer Branded Logo with Dropdown */}
+          <div
+            className="relative flex items-center"
+            onMouseEnter={() => setSiteDropdown(true)}
+            onMouseLeave={() => setSiteDropdown(false)}
+          >
+            <Link
+              to="/"
+              className="flex items-center gap-2 h-8 px-2.5 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#38d9c2] cursor-pointer transition-colors group select-none"
+              title="কুরআন অন্বেষা — হোমপেজে যান (Visit Site)"
             >
-              <img
-                src="/favicon.svg"
-                alt="কুরআন অন্বেষা লোগো"
-                className="size-5 rounded-md object-contain select-none shadow-xs"
+              <QuranLogoBadge
+                className="h-5.5 w-5.5 rounded-md bg-[#38d9c2]/15 text-[#38d9c2] border border-[#38d9c2]/30 shrink-0 shadow-xs"
+                iconClassName="size-3.5"
               />
-            </button>
-            {wpMenuDropdown && (
+              <div className="flex flex-col justify-center leading-none shrink-0">
+                <QuranExplorerLogo size="xs" className="h-3.5" fill="#38d9c2" />
+                <span className="text-[8px] text-[#8c8f94] group-hover:text-[#a7aaad] font-medium tracking-tight mt-0.5 whitespace-nowrap hidden sm:inline-block">
+                  শব্দে শব্দে কুরআন অন্বেষা
+                </span>
+              </div>
+              <ChevronDown className="size-2.5 text-[#8c8f94] group-hover:text-[#38d9c2] transition-transform ml-0.5" />
+            </Link>
+            {siteDropdown && (
               <div
-                className="absolute left-0 top-8 w-48 bg-[#2c3338] text-[#c3c4c7] py-1 shadow-lg border-t border-[#2271b1] z-50 text-xs"
-                onMouseLeave={() => setWpMenuDropdown(false)}
+                className="absolute left-0 top-8 w-52 bg-[#2c3338] text-[#c3c4c7] py-1 shadow-xl border-t border-[#38d9c2] z-50 text-xs rounded-b"
               >
-                <div className="px-3 py-1.5 font-bold text-white border-b border-[#3c434a]">
-                  কুরআন অন্বেষা
+                <div className="px-3 py-1.5 font-bold text-white border-b border-[#3c434a] flex items-center justify-between">
+                  <span>কুরআন অন্বেষা</span>
+                  <span className="text-[10px] text-[#38d9c2] font-mono">v3.3.0</span>
                 </div>
+                <Link
+                  to="/"
+                  className="flex items-center justify-between px-3 py-1.5 hover:bg-[#2271b1] hover:text-white transition-colors"
+                  onClick={() => setSiteDropdown(false)}
+                >
+                  <span className="flex items-center gap-1.5">
+                    <Home className="size-3 text-[#38d9c2]" />
+                    <span>ওয়েবসাইট দেখুন (Visit Site)</span>
+                  </span>
+                  <ExternalLink className="size-3 opacity-60" />
+                </Link>
                 <Link
                   to="/about"
                   className="block px-3 py-1.5 hover:bg-[#2271b1] hover:text-white transition-colors"
-                  onClick={() => setWpMenuDropdown(false)}
+                  onClick={() => setSiteDropdown(false)}
                 >
                   আমাদের সম্পর্কে (About)
                 </Link>
                 <Link
                   to="/readme"
                   className="block px-3 py-1.5 hover:bg-[#2271b1] hover:text-white transition-colors"
-                  onClick={() => setWpMenuDropdown(false)}
+                  onClick={() => setSiteDropdown(false)}
                 >
                   অন্বেষা ও বিবরণী (Readme)
                 </Link>
                 <Link
                   to="/contact"
                   className="block px-3 py-1.5 hover:bg-[#2271b1] hover:text-white transition-colors"
-                  onClick={() => setWpMenuDropdown(false)}
-                >
-                  সহায়তা ফোরাম (Support)
-                </Link>
-              </div>
-            )}
-          </div>
-
-          {/* Site Name & Visit Site (Opens in same tab) */}
-          <div
-            className="relative"
-            onMouseEnter={() => setSiteDropdown(true)}
-            onMouseLeave={() => setSiteDropdown(false)}
-          >
-            <Link
-              to="/"
-              className="flex items-center gap-1.5 h-8 px-2.5 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer transition-colors"
-              title="হোমপেজে যান (Visit Site)"
-            >
-              <Home className="size-3.5 text-[#2271b1]" />
-              <span className="font-medium text-white text-xs">কুরআন অন্বেষা</span>
-            </Link>
-            {siteDropdown && (
-              <div
-                className="absolute left-0 top-8 w-44 bg-[#2c3338] text-[#c3c4c7] py-1 shadow-lg border-t border-[#2271b1] z-50 text-xs"
-              >
-                <Link
-                  to="/"
-                  className="flex items-center justify-between px-3 py-1.5 hover:bg-[#2271b1] hover:text-white transition-colors"
                   onClick={() => setSiteDropdown(false)}
                 >
-                  <span>ওয়েবসাইট দেখুন</span>
-                  <Home className="size-3 text-[#72aee6]" />
+                  সহায়তা ফোরাম (Support)
                 </Link>
               </div>
             )}
@@ -1246,6 +1237,39 @@ function AdminPage() {
             isSidebarCollapsed ? "w-12" : "w-[160px]"
           }`}
         >
+          {/* Sidebar Brand Header */}
+          <div className="border-b border-[#2c3338] bg-[#14181c]/60 shrink-0">
+            {!isSidebarCollapsed ? (
+              <Link
+                to="/"
+                className="flex items-center gap-2 px-3 py-2.5 group hover:bg-[#13171a] transition-colors select-none"
+                title="কুরআন অন্বেষা — হোমপেজে যান"
+              >
+                <QuranLogoBadge
+                  className="h-6 w-6 rounded-md bg-[#38d9c2]/15 text-[#38d9c2] border border-[#38d9c2]/30 shrink-0 shadow-xs"
+                  iconClassName="size-3.5"
+                />
+                <div className="flex flex-col justify-center leading-none min-w-0">
+                  <QuranExplorerLogo size="xs" className="h-3" fill="#38d9c2" />
+                  <span className="text-[8.5px] text-[#8c8f94] group-hover:text-[#38d9c2] font-medium tracking-tight mt-0.5 truncate transition-colors">
+                    শব্দে শব্দে কুরআন অন্বেষা
+                  </span>
+                </div>
+              </Link>
+            ) : (
+              <Link
+                to="/"
+                className="flex items-center justify-center h-10 hover:bg-[#13171a] transition-colors select-none"
+                title="কুরআন অন্বেষা — হোমপেজে যান"
+              >
+                <QuranLogoBadge
+                  className="h-6 w-6 rounded-md bg-[#38d9c2]/15 text-[#38d9c2] border border-[#38d9c2]/30 shrink-0 shadow-xs"
+                  iconClassName="size-3.5"
+                />
+              </Link>
+            )}
+          </div>
+
           <ul id="adminmenu" className="py-2 overflow-y-auto overflow-x-hidden flex-1">
             {wpNavMenu.map((item) => {
               const Icon = item.icon;
@@ -1365,15 +1389,24 @@ function AdminPage() {
             />
             <div className="relative w-64 bg-[#1d2327] text-[#c3c4c7] h-full overflow-y-auto flex flex-col justify-between z-10 border-r border-[#2c3338] shadow-2xl">
               <div>
-                <div className="flex items-center justify-between p-3 border-b border-[#2c3338]">
-                  <div className="flex items-center gap-2">
-                    <img
-                      src="/favicon.svg"
-                      alt="কুরআন অন্বেষা লোগো"
-                      className="size-5 rounded-md object-contain select-none shadow-xs"
+                <div className="flex items-center justify-between p-3 border-b border-[#2c3338] bg-[#14181c]/60">
+                  <Link
+                    to="/"
+                    className="flex items-center gap-2 select-none group"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    title="কুরআন অন্বেষা — হোমপেজে যান"
+                  >
+                    <QuranLogoBadge
+                      className="h-6.5 w-6.5 rounded-md bg-[#38d9c2]/15 text-[#38d9c2] border border-[#38d9c2]/30 shrink-0 shadow-xs"
+                      iconClassName="size-4"
                     />
-                    <span className="font-bold text-white text-xs">কুরআন অন্বেষা</span>
-                  </div>
+                    <div className="flex flex-col justify-center leading-none">
+                      <QuranExplorerLogo size="xs" className="h-3.5" fill="#38d9c2" />
+                      <span className="text-[8.5px] text-[#8c8f94] group-hover:text-[#38d9c2] font-medium tracking-tight mt-0.5 transition-colors">
+                        শব্দে শব্দে কুরআন অন্বেষা
+                      </span>
+                    </div>
+                  </Link>
                   <button
                     type="button"
                     onClick={() => setIsMobileMenuOpen(false)}
@@ -1610,9 +1643,24 @@ function AdminPage() {
             {/* WORDPRESS PAGE HEADER */}
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#c3c4c7]/60 dark:border-[#3c434a]">
               <div className="flex items-center gap-3">
-                <h1 className="text-[23px] font-normal leading-[1.3] text-[#1d2327] dark:text-[#f0f0f1]">
-                  {tabTitleMap[activeTab] || "ড্যাশবোর্ড"}
-                </h1>
+                {activeTab === "dashboard" ? (
+                  <div className="flex items-center gap-2.5">
+                    <QuranLogoBadge
+                      className="h-8 w-8 rounded-lg bg-teal-500/10 dark:bg-[#38d9c2]/15 text-[#115360] dark:text-[#38d9c2] border border-teal-500/20 dark:border-[#38d9c2]/30 shrink-0 shadow-xs"
+                      iconClassName="size-4.5"
+                    />
+                    <div className="flex items-center gap-2">
+                      <QuranExplorerLogo size="xs" className="h-4.5" />
+                      <span className="text-[23px] font-normal leading-[1.3] text-[#1d2327] dark:text-[#f0f0f1]">
+                        ড্যাশবোর্ড
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  <h1 className="text-[23px] font-normal leading-[1.3] text-[#1d2327] dark:text-[#f0f0f1]">
+                    {tabTitleMap[activeTab] || "ড্যাশবোর্ড"}
+                  </h1>
+                )}
                 {activeTab === "articles" && (
                   <button
                     type="button"

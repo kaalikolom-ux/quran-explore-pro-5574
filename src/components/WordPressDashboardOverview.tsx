@@ -33,6 +33,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { bnToEnSlug, generateEnglishSlug } from "@/lib/slugHelper";
 import { formatDurationBn, formatNumberBn, getAnalyticsEndpoint } from "@/lib/visitorTracker";
+import { QuranLogoBadge } from "@/components/QuranLogoBadge";
+import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 
 interface WordPressDashboardOverviewProps {
   setActiveTab: (tab: string) => void;
@@ -175,18 +177,26 @@ export function WordPressDashboardOverview({
       {/* 1. WELCOME TO WORDPRESS PANEL */}
       {visibleWidgets.welcome && (
         <div className="relative overflow-hidden rounded border border-[#c3c4c7] dark:border-[#3c434a] bg-white dark:bg-[#1e1e1e] p-6 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#f0f0f1] dark:border-[#2c3338] pb-4 mb-5">
-            <div>
-              <h2 className="text-xl font-semibold text-[#1d2327] dark:text-white flex items-center gap-2">
-                <Sparkles className="size-5 text-[#2271b1]" />
-                <span>কুরআন অন্বেষা ড্যাশবোর্ডে স্বাগতম!</span>
-              </h2>
-              <p className="text-xs text-[#646970] dark:text-[#a7aaad] mt-1">
-                কুরআনের গবেষণা, অনুবাদ, তাফসির ও প্রবন্ধসমূহ পরিচালনার জন্য আপনার নিজস্ব ডিজিটাল কন্ট্রোল প্যানেল।
-              </p>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#f0f0f1] dark:border-[#2c3338] pb-4 mb-5">
+            <div className="flex items-center gap-3.5">
+              <QuranLogoBadge
+                className="h-10 w-10 sm:h-12 sm:w-12 rounded-xl bg-teal-500/10 dark:bg-[#38d9c2]/15 text-[#115360] dark:text-[#38d9c2] border border-teal-500/20 dark:border-[#38d9c2]/30 shrink-0 shadow-xs"
+                iconClassName="size-5.5 sm:size-6"
+              />
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <QuranExplorerLogo size="sm" className="h-5 sm:h-6" />
+                  <span className="text-lg sm:text-xl font-bold text-[#1d2327] dark:text-white">
+                    ড্যাশবোর্ডে স্বাগতম!
+                  </span>
+                </div>
+                <p className="text-xs text-[#646970] dark:text-[#a7aaad] mt-0.5">
+                  শব্দে শব্দে কুরআন অন্বেষা &bull; কুরআনের গবেষণা, অনুবাদ ও প্রবন্ধ পরিচালনার ডিজিটাল কন্ট্রোল প্যানেল
+                </p>
+              </div>
             </div>
-            <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20 w-fit">
-              ● সংস্করণ ৩.০.১ (Active)
+            <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20 w-fit shrink-0">
+              ● সংস্করণ ৩.৩.০ (Active)
             </div>
           </div>
 
