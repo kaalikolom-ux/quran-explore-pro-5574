@@ -30,16 +30,16 @@ interface QuranLogoBadgeProps {
 }
 
 export function QuranLogoBadge({
-  className = "h-8 w-8 sm:h-9 sm:w-9 rounded-none",
+  className = "h-8.5 w-8.5 sm:h-9.5 sm:w-9.5 rounded-[5px]",
   iconClassName = "size-4.5 sm:size-5",
   style,
 }: QuranLogoBadgeProps) {
   return (
     <div
       style={style}
-      className={`flex shrink-0 items-center justify-center bg-[#115360]/15 dark:bg-[#b88e58]/15 text-[#115360] dark:text-[#b88e58] border border-[#115360]/30 dark:border-[#b88e58]/40 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
+      className={`flex shrink-0 items-center justify-center bg-gradient-to-br from-[#c99f66] via-[#b88e58] to-[#9e743f] text-[#0b0f13] border border-[#d4af6a]/70 shadow-[0_2px_8px_rgba(184,142,88,0.25)] transition-transform duration-200 group-hover:scale-105 ${className}`}
     >
-      <QafIcon className={`${iconClassName} shrink-0`} />
+      <QafIcon className={`${iconClassName} shrink-0 text-[#0b0f13] fill-current`} />
     </div>
   );
 }

@@ -180,12 +180,12 @@ export function WordPressDashboardOverview({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#f0f0f1] dark:border-[#2c3338] pb-4 mb-5">
             <div className="flex items-center gap-3.5">
               <QuranLogoBadge
-                className="h-10 w-10 sm:h-12 sm:w-12 rounded-none bg-teal-500/10 dark:bg-[#b88e58]/15 text-[#115360] dark:text-[#b88e58] border border-teal-500/20 dark:border-[#b88e58]/35 shrink-0 shadow-xs"
+                className="h-10 w-10 sm:h-11 sm:w-11 rounded-[5px] shrink-0 shadow-sm"
                 iconClassName="size-5.5 sm:size-6"
               />
               <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <QuranExplorerLogo size="sm" className="h-5 sm:h-6" />
+                <div className="flex flex-wrap items-center gap-3">
+                  <QuranExplorerLogo size="sm" />
                   <span className="text-lg sm:text-xl font-bold text-[#1d2327] dark:text-white">
                     ড্যাশবোর্ডে স্বাগতম!
                   </span>
