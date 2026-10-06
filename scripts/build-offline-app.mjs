@@ -163,6 +163,28 @@ async function main() {
   if (fs.existsSync(engTransDir)) fs.rmSync(engTransDir, { recursive: true, force: true });
   const initDir = path.join(androidAssetsDir, 'data', 'quran', 'surahs', 'init');
   if (fs.existsSync(initDir)) fs.rmSync(initDir, { recursive: true, force: true });
+  const engArticlesDir = path.join(androidAssetsDir, 'data', 'articles_en');
+  if (fs.existsSync(engArticlesDir)) fs.rmSync(engArticlesDir, { recursive: true, force: true });
+
+  // Exclude web admin chunks from mobile offline assets
+  if (fs.existsSync(targetAssetsDir)) {
+    for (const filename of fs.readdirSync(targetAssetsDir)) {
+      if (filename.startsWith('admin-')) {
+        fs.rmSync(path.join(targetAssetsDir, filename), { force: true });
+      }
+    }
+  }
+
+  // Minify lexicon.json to save ~1-2 MB
+  const lexiconJson = path.join(androidAssetsDir, 'data', 'quran', 'lexicon.json');
+  if (fs.existsSync(lexiconJson)) {
+    try {
+      const content = fs.readFileSync(lexiconJson, 'utf-8');
+      fs.writeFileSync(lexiconJson, JSON.stringify(JSON.parse(content)));
+    } catch (e) {
+      console.warn('Warning: could not minify lexicon.json:', e.message);
+    }
+  }
 
   // Minify JSON files inside androidAssetsDir/data/quran/surahs to shave whitespace and keep APK under Cloudflare limit
   const surahsDir = path.join(androidAssetsDir, 'data', 'quran', 'surahs');

@@ -19,11 +19,54 @@ function formatInlineText(str: string): string {
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-primary underline">$1</a>');
 }
 
+/**
+ * পোস্টের ভেতরে থাকা ডুপ্লিকেট/রিডান্ডেন্ট লেখক পরিচিতি কার্ড, সিগনেচার ও অথর ব্যাজ ফিল্টার করা।
+ * পোস্টের শেষে অলরেডি অফিশিয়াল ডায়নামিক অথর প্রোফাইল কম্পোনেন্ট প্রদর্শিত হয়।
+ */
+export function stripRedundantAuthorCards(html: string): string {
+  if (!html || typeof html !== "string") return "";
+
+  let cleaned = html;
+
+  // ১. "Author Note & Signature Card" ব্লক (i_am_alam.webp / আলম এম. (Alam M) / কুরআন অন্বেষা)
+  cleaned = cleaned.replace(
+    /(?:<!--\s*Author Note[^\n>]*-->\s*)?<div[^>]*class="[^"]*(?:bg-card|bg-muted)[^"]*"[^>]*>[\s\S]*?(?:i_am_alam\.webp|গবেষক ও লেখক,\s*কুরআন অন্বেষা)[\s\S]*?চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে[\s\S]*?<\/p>\s*<\/div>/gi,
+    ""
+  );
+
+  // ২. "Author Signature Badge" ব্লক (<span>আলম</span> / গবেষক ও লেখক / নিবন্ধ বিভাগ)
+  cleaned = cleaned.replace(
+    /(?:<!--\s*Author Signature[^\n>]*-->\s*)?<div[^>]*class="[^"]*(?:bg-card|bg-muted)[^"]*"[^>]*>[\s\S]*?(?:<span>আলম<\/span>|গবেষক ও লেখক)[\s\S]*?নিবন্ধ বিভাগ[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/gi,
+    ""
+  );
+
+  // ৩. "✍️ লেখক ও গবেষক:" পিল ব্যাজ ব্লক
+  cleaned = cleaned.replace(
+    /<div[^>]*class="[^"]*(?:pt-[0-9]+|flex\s+justify-center)[^"]*"[^>]*>\s*<div[^>]*class="[^"]*inline-flex\s+items-center[^"]*"[^>]*>[\s\S]*?✍️\s*লেখক ও গবেষক:[\s\S]*?<\/div>\s*<\/div>/gi,
+    ""
+  );
+
+  // ৪. ট্রেইলিং সাইন-অফ "— আলম এম." বক্স
+  cleaned = cleaned.replace(
+    /<div[^>]*class="[^"]*border-primary\/20[^"]*"[^>]*>\s*—\s*আলম এম\.[\s\S]*?<\/div>/gi,
+    ""
+  );
+
+  // ৫. অতিরিক্ত কমেন্ট ট্যাগ দূর করা
+  cleaned = cleaned.replace(/<!--\s*Author Note[^\n>]*-->/gi, "");
+  cleaned = cleaned.replace(/<!--\s*Author Signature[^\n>]*-->/gi, "");
+
+  return cleaned;
+}
+
 export function formatArticleContent(rawHtml: string): string {
   if (!rawHtml || typeof rawHtml !== "string") return "";
 
+  // ০. আর্টিকেলের বডি থেকে রিডান্ডেন্ট লেখক পরিচিতি ও সিগনেচার কার্ড দূর করা
+  let text = stripRedundantAuthorCards(rawHtml);
+
   // ১. জিরো-উইডথ ও অদৃশ্য ক্ষতিকর চিহ্ন দূর করা
-  let text = rawHtml
+  text = text
     .replace(/[\u200B-\u200D\uFEFF\u200E\u200F\u202A-\u202E]/g, "")
     .replace(/\u00A0/g, " ");
 
