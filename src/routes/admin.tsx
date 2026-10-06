@@ -1237,39 +1237,6 @@ function AdminPage() {
             isSidebarCollapsed ? "w-12" : "w-[160px]"
           }`}
         >
-          {/* Sidebar Brand Header */}
-          <div className="border-b border-[#2c3338] bg-[#14181c]/60 shrink-0">
-            {!isSidebarCollapsed ? (
-              <Link
-                to="/"
-                className="flex items-center gap-2 px-3 py-2.5 group hover:bg-[#13171a] transition-colors select-none"
-                title="কুরআন অন্বেষা — হোমপেজে যান"
-              >
-                <QuranLogoBadge
-                  className="h-6 w-6 rounded-md bg-[#38d9c2]/15 text-[#38d9c2] border border-[#38d9c2]/30 shrink-0 shadow-xs"
-                  iconClassName="size-3.5"
-                />
-                <div className="flex flex-col justify-center leading-none min-w-0">
-                  <QuranExplorerLogo size="xs" className="h-3" fill="#38d9c2" />
-                  <span className="text-[8.5px] text-[#8c8f94] group-hover:text-[#38d9c2] font-medium tracking-tight mt-0.5 truncate transition-colors">
-                    শব্দে শব্দে কুরআন অন্বেষা
-                  </span>
-                </div>
-              </Link>
-            ) : (
-              <Link
-                to="/"
-                className="flex items-center justify-center h-10 hover:bg-[#13171a] transition-colors select-none"
-                title="কুরআন অন্বেষা — হোমপেজে যান"
-              >
-                <QuranLogoBadge
-                  className="h-6 w-6 rounded-md bg-[#38d9c2]/15 text-[#38d9c2] border border-[#38d9c2]/30 shrink-0 shadow-xs"
-                  iconClassName="size-3.5"
-                />
-              </Link>
-            )}
-          </div>
-
           <ul id="adminmenu" className="py-2 overflow-y-auto overflow-x-hidden flex-1">
             {wpNavMenu.map((item) => {
               const Icon = item.icon;
@@ -1643,24 +1610,9 @@ function AdminPage() {
             {/* WORDPRESS PAGE HEADER */}
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#c3c4c7]/60 dark:border-[#3c434a]">
               <div className="flex items-center gap-3">
-                {activeTab === "dashboard" ? (
-                  <div className="flex items-center gap-2.5">
-                    <QuranLogoBadge
-                      className="h-8 w-8 rounded-lg bg-teal-500/10 dark:bg-[#38d9c2]/15 text-[#115360] dark:text-[#38d9c2] border border-teal-500/20 dark:border-[#38d9c2]/30 shrink-0 shadow-xs"
-                      iconClassName="size-4.5"
-                    />
-                    <div className="flex items-center gap-2">
-                      <QuranExplorerLogo size="xs" className="h-4.5" />
-                      <span className="text-[23px] font-normal leading-[1.3] text-[#1d2327] dark:text-[#f0f0f1]">
-                        ড্যাশবোর্ড
-                      </span>
-                    </div>
-                  </div>
-                ) : (
-                  <h1 className="text-[23px] font-normal leading-[1.3] text-[#1d2327] dark:text-[#f0f0f1]">
-                    {tabTitleMap[activeTab] || "ড্যাশবোর্ড"}
-                  </h1>
-                )}
+                <h1 className="text-[23px] font-normal leading-[1.3] text-[#1d2327] dark:text-[#f0f0f1]">
+                  {tabTitleMap[activeTab] || "ড্যাশবোর্ড"}
+                </h1>
                 {activeTab === "articles" && (
                   <button
                     type="button"
