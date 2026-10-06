@@ -140,41 +140,41 @@
   --card-foreground: #2c231b;
   --popover: #f6eedf;
   --popover-foreground: #2c231b;
-  --primary: #946726;
+  --primary: #a16e03;
   --primary-foreground: #ffffff;
   --secondary: #ede2cf;
   --secondary-foreground: #2c231b;
   --muted: #eee4d1;
   --muted-foreground: #675b4c;
   --accent: #e5d8be;
-  --accent-foreground: #946726;
+  --accent-foreground: #a16e03;
   --destructive: #b02a37;
   --destructive-foreground: #ffffff;
   --border: #e2d3bb;
   --input: #e2d3bb;
-  --ring: #946726;
+  --ring: #b8860b;
   --sidebar: #f5ece0;
   --sidebar-foreground: #2c231b;
-  --sidebar-primary: #946726;
+  --sidebar-primary: #a16e03;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #e8dbca;
-  --sidebar-accent-foreground: #946726;
+  --sidebar-accent-foreground: #a16e03;
   --sidebar-border: #e2d3bb;
-  --sidebar-ring: #946726;
+  --sidebar-ring: #a16e03;
 
   --gradient-hero: radial-gradient(ellipse 80% 65% at 50% -5%, rgba(225, 175, 95, 0.32) 0%, transparent 75%), linear-gradient(180deg, #d3b88e 0%, #e1cbb0 35%, #eedfc8 70%, #fbf7ee 100%);
 
-  /* Sparkle burst animation colors — sepia default */
-  --sparkle-glow: rgba(180, 120, 20, 0.55);
-  --sparkle-glow-accent: rgba(200, 140, 40, 0.4);
-  --sparkle-border: rgba(160, 100, 20, 0.45);
-  --sparkle-bg: rgba(160, 100, 20, 0.1);
-  --sparkle-text: #8b5e0a;
-  --sparkle-accent: #a67212;
-  --sparkle-star1: #c08820;
-  --sparkle-star2: #b07818;
-  --sparkle-star3: #d09830;
-  --sparkle-star4: #a06810;
+  /* Sparkle burst animation colors — deep golden sepia default */
+  --sparkle-glow: rgba(184, 134, 11, 0.55);
+  --sparkle-glow-accent: rgba(201, 159, 102, 0.4);
+  --sparkle-border: rgba(161, 110, 3, 0.45);
+  --sparkle-bg: rgba(161, 110, 3, 0.1);
+  --sparkle-text: #a16e03;
+  --sparkle-accent: #b8860b;
+  --sparkle-star1: #c49326;
+  --sparkle-star2: #b8860b;
+  --sparkle-star3: #d4af37;
+  --sparkle-star4: #a16e03;
 }
 
 /* ১. মুসহাফ ওয়ার্ম পেপার / সেপিয়া (চোখের জন্য সেরা প্রশান্তিদায়ক থিম) */
@@ -185,40 +185,40 @@
   --card-foreground: #2c231b;
   --popover: #f6eedf;
   --popover-foreground: #2c231b;
-  --primary: #946726;
+  --primary: #a16e03;
   --primary-foreground: #ffffff;
   --secondary: #ede2cf;
   --secondary-foreground: #2c231b;
   --muted: #eee4d1;
   --muted-foreground: #675b4c;
   --accent: #e5d8be;
-  --accent-foreground: #946726;
+  --accent-foreground: #a16e03;
   --destructive: #b02a37;
   --destructive-foreground: #ffffff;
   --border: #e2d3bb;
   --input: #e2d3bb;
-  --ring: #946726;
+  --ring: #b8860b;
   --sidebar: #f5ece0;
   --sidebar-foreground: #2c231b;
-  --sidebar-primary: #946726;
+  --sidebar-primary: #a16e03;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #e8dbca;
-  --sidebar-accent-foreground: #946726;
+  --sidebar-accent-foreground: #a16e03;
   --sidebar-border: #e2d3bb;
-  --sidebar-ring: #946726;
+  --sidebar-ring: #a16e03;
 
   --gradient-hero: radial-gradient(ellipse 80% 65% at 50% -5%, rgba(225, 175, 95, 0.32) 0%, transparent 75%), linear-gradient(180deg, #d3b88e 0%, #e1cbb0 35%, #eedfc8 70%, #fbf7ee 100%);
 
-  --sparkle-glow: rgba(180, 120, 20, 0.55);
-  --sparkle-glow-accent: rgba(200, 140, 40, 0.4);
-  --sparkle-border: rgba(160, 100, 20, 0.45);
-  --sparkle-bg: rgba(160, 100, 20, 0.1);
-  --sparkle-text: #8b5e0a;
-  --sparkle-accent: #a67212;
-  --sparkle-star1: #c08820;
-  --sparkle-star2: #b07818;
-  --sparkle-star3: #d09830;
-  --sparkle-star4: #a06810;
+  --sparkle-glow: rgba(184, 134, 11, 0.55);
+  --sparkle-glow-accent: rgba(201, 159, 102, 0.4);
+  --sparkle-border: rgba(161, 110, 3, 0.45);
+  --sparkle-bg: rgba(161, 110, 3, 0.1);
+  --sparkle-text: #a16e03;
+  --sparkle-accent: #b8860b;
+  --sparkle-star1: #c49326;
+  --sparkle-star2: #b8860b;
+  --sparkle-star3: #d4af37;
+  --sparkle-star4: #a16e03;
 }
 
 /* ২. লাক্সারি ও গোল্ডেন ডার্ক মোড (Luxury Obsidian & Royal Gold Theme) */

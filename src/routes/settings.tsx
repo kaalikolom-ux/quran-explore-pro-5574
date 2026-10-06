@@ -411,8 +411,8 @@ function SettingsPage() {
             onClick={() => setThemeMode("sepia")}
             className={`group relative flex flex-col justify-between rounded-xl border-2 p-3.5 sm:p-4 text-left transition-all cursor-pointer bg-[#fbf7ee] ${
               themeMode === "sepia"
-                ? "border-[#1f6f43] ring-2 ring-[#1f6f43]/40 shadow-md scale-[1.01]"
-                : "border-[#e2d3bb] hover:border-[#1f6f43]/60 shadow-xs"
+                ? "border-[#a16e03] ring-2 ring-[#a16e03]/40 shadow-md scale-[1.01]"
+                : "border-[#e2d3bb] hover:border-[#a16e03]/60 shadow-xs"
             }`}
           >
             <div>
@@ -430,7 +430,7 @@ function SettingsPage() {
               </p>
             </div>
             <div className="mt-3 flex items-center justify-between border-t border-[#e2d3bb] pt-2 text-[11px]">
-              <span className="font-mono text-[#1f6f43] font-bold">
+              <span className="font-mono text-[#a16e03] font-bold">
                 {themeMode === "sepia" ? "✓ " + (lang === "bn" ? "সক্রিয়" : "Active") : (lang === "bn" ? "নির্বাচন করুন" : "Select")}
               </span>
             </div>
@@ -901,7 +901,7 @@ function SettingsPage() {
               <span className="text-sm font-bold text-foreground">কুরআন অন্বেষা — Quran Explorer</span>
             </div>
             <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-500/20">
-              v3.3.0 (ডুয়েল সাপোর্ট)
+              v3.3.5 (ডুয়েল সাপোর্ট)
             </span>
           </div>
 

@@ -241,7 +241,7 @@ function RootShell({ children }: { children: ReactNode }) {
             __html: `
               :root{--background:#0b0f13;--foreground:#f4f4f6;--primary:#b88e58;--card:#12171f;--border:rgba(184,142,88,0.22);--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(184,142,88,0.20) 0%,transparent 75%),linear-gradient(180deg,#18140e 0%,#111419 45%,#0b0f13 100%)}
               html.dark{--background:#0b0f13;--foreground:#f4f4f6;--primary:#b88e58;--card:#12171f;--border:rgba(184,142,88,0.22);--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(184,142,88,0.20) 0%,transparent 75%),linear-gradient(180deg,#18140e 0%,#111419 45%,#0b0f13 100%)}
-              html.theme-sepia{--background:#fbf7ee;--foreground:#2c231b;--primary:#946726;--card:#f4ecdc;--border:#e2d3bb;--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(225,175,95,0.32) 0%,transparent 75%),linear-gradient(180deg,#d3b88e 0%,#e1cbb0 35%,#eedfc8 70%,#fbf7ee 100%)}
+              html.theme-sepia{--background:#fbf7ee;--foreground:#2c231b;--primary:#a16e03;--card:#f4ecdc;--border:#e2d3bb;--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(225,175,95,0.32) 0%,transparent 75%),linear-gradient(180deg,#d3b88e 0%,#e1cbb0 35%,#eedfc8 70%,#fbf7ee 100%)}
               html,body{margin:0;padding:0;background-color:var(--background,#0b0f13);color:var(--foreground,#f4f4f6);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
               a{color:inherit;text-decoration:none}
               svg{max-width:100%}

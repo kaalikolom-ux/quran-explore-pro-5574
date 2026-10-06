@@ -53,6 +53,7 @@ async function packageApk() {
   // Copy to all standard download locations
   const targetPaths = [
     outputApkPath,
+    path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.3.5.apk'),
     path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.3.4.apk'),
     path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.3.3.apk'),
     path.join(rootDir, 'public', 'downloads', 'Quran-Explorer-Offline-v3.3.2.apk'),
@@ -66,6 +67,8 @@ async function packageApk() {
     path.join(rootDir, 'public', 'downloads', 'quran.apk'),
     path.join(rootDir, 'public', 'quran-explorer.apk'),
     path.join(rootDir, 'public', 'quran.apk'),
+    path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.3.5.apk'),
+    path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.3.4.apk'),
     path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.3.3.apk'),
     path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.3.2.apk'),
     path.join(rootDir, 'dist-apk', 'Quran-Explorer-Offline-v3.3.1.apk'),

@@ -22,13 +22,13 @@ import { QuranLogoBadge } from "@/components/QuranLogoBadge";
 export const Route = createFileRoute("/download")({
   head: () => ({
     meta: [
-      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.3.4) — notabene inc." },
+      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.3.5) — notabene inc." },
       {
         name: "description",
-        content: "Download official কুরআন Dual Support Android App APK installer (Version 3.3.4). Published by notabene inc., Created by Alam M. Package: com.notabene.quranexplorer. 100% Offline + Automatic Online Cloud Sync.",
+        content: "Download official কুরআন Dual Support Android App APK installer (Version 3.3.5). Published by notabene inc., Created by Alam M. Package: com.notabene.quranexplorer. 100% Offline + Automatic Online Cloud Sync.",
       },
-      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.3.4) — notabene inc." },
-      { property: "og:description", content: "Download official কুরআন Dual Support Android App APK installer (Version 3.3.4). Published by notabene inc., Created by Alam M. Package: com.notabene.quranexplorer." },
+      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.3.5) — notabene inc." },
+      { property: "og:description", content: "Download official কুরআন Dual Support Android App APK installer (Version 3.3.5). Published by notabene inc., Created by Alam M. Package: com.notabene.quranexplorer." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -51,7 +51,7 @@ function DownloadPage() {
           {/* ব্যাজ */}
           <div className="inline-flex items-center gap-2 rounded-full border border-[#b88e58]/40 bg-[#b88e58]/10 px-3.5 py-1 text-xs font-semibold text-[#b88e58] dark:text-[#ecd599] mb-6">
             <Sparkles className="size-3.5 animate-pulse text-[#b88e58]" />
-            <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + অটো-সিঙ্ক + notabene inc. (v3.3.4)" : "Dual Support: Offline + Auto-Sync + notabene inc. (v3.3.4)"}</span>
+            <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + অটো-সিঙ্ক + notabene inc. (v3.3.5)" : "Dual Support: Offline + Auto-Sync + notabene inc. (v3.3.5)"}</span>
           </div>
 
           {/* অ্যাপ আইকন */}
@@ -80,7 +80,7 @@ function DownloadPage() {
           {/* মেটাডাটা ব্যাজ গ্রিড */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs">
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              🏷️ Version: <strong className="text-[#b88e58] dark:text-[#ecd599] font-bold">3.3.4</strong>
+              🏷️ Version: <strong className="text-[#b88e58] dark:text-[#ecd599] font-bold">3.3.5</strong>
             </span>
             <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
               🏢 Publisher: <strong className="text-foreground font-bold">notabene inc.</strong>
@@ -99,9 +99,9 @@ function DownloadPage() {
           {/* ডাউনলোড অ্যাকশন বাটন */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <Button asChild size="lg" className="w-full sm:w-auto h-12 px-8 text-sm font-bold rounded-2xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] shadow-lg shadow-[rgba(184,142,88,0.35)] cursor-pointer">
-              <a href="/downloads/Quran-Explorer-Offline-v3.3.4.apk" download="Quran-Explorer-Offline-v3.3.4.apk">
+              <a href="/downloads/Quran-Explorer-Offline-v3.3.5.apk" download="Quran-Explorer-Offline-v3.3.5.apk">
                 <Download className="size-4.5 mr-2 text-[#0b0f13]" />
-                <span>{lang === "bn" ? "অ্যান্ড্রয়েড APK ডাউনলোড (v3.3.4)" : "Download Android APK (v3.3.4)"}</span>
+                <span>{lang === "bn" ? "অ্যান্ড্রয়েড APK ডাউনলোড (v3.3.5)" : "Download Android APK (v3.3.5)"}</span>
               </a>
             </Button>
             <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-12 px-6 text-sm font-bold rounded-2xl border-border bg-card/80 hover:bg-secondary/80 text-foreground cursor-pointer shadow-sm">

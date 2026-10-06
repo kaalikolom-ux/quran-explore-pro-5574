@@ -1,12 +1,12 @@
 {
   "name": "tanstack_start_ts",
-  "version": "3.3.4",
+  "version": "3.3.5",
   "private": true,
   "sideEffects": false,
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "node ./scripts/generate-sitemap.mjs && node ./scripts/generate-surah-init-data.mjs && node ./scripts/generate-article-og-images.mjs && vite build && node ./scripts/normalize-headers.mjs",
+    "build": "node ./scripts/generate-favicons.mjs && node ./scripts/generate-sitemap.mjs && node ./scripts/generate-surah-init-data.mjs && node ./scripts/generate-article-og-images.mjs && vite build && node ./scripts/normalize-headers.mjs",
     "generate:og": "node ./scripts/generate-article-og-images.mjs",
     "build:dev": "vite build --mode development",
     "build:offline": "bun run build && node ./scripts/build-offline-app.mjs && node ./scripts/package-apk.mjs",
