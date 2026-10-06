@@ -440,28 +440,28 @@ function SettingsPage() {
           <button
             type="button"
             onClick={() => setThemeMode("dark")}
-            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3.5 sm:p-4 text-left transition-all cursor-pointer bg-[#131416] ${
+            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3.5 sm:p-4 text-left transition-all cursor-pointer bg-[#0b0f13] ${
               themeMode === "dark"
-                ? "border-[#2dd4bf] ring-2 ring-[#2dd4bf]/40 shadow-md scale-[1.01]"
-                : "border-white/15 hover:border-[#2dd4bf]/60 shadow-xs"
+                ? "border-[#b88e58] ring-2 ring-[#b88e58]/40 shadow-md scale-[1.01]"
+                : "border-white/15 hover:border-[#b88e58]/60 shadow-xs"
             }`}
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#f1f3f5]">
-                  <span className="size-3.5 rounded-full bg-[#1c1d22] border border-[#2dd4bf] inline-block shadow-xs shrink-0" />
-                  {lang === "bn" ? "ডীপ চারকোল ডার্ক" : "Deep Charcoal Dark"}
+                <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#f4f4f6]">
+                  <span className="size-3.5 rounded-full bg-[#12171f] border border-[#b88e58] inline-block shadow-xs shrink-0" />
+                  {lang === "bn" ? "লাক্সারি ও গোল্ডেন ডার্ক" : "Luxury Obsidian & Gold"}
                 </span>
-                <Moon className="size-4 text-[#2dd4bf]" />
+                <Moon className="size-4 text-[#b88e58]" />
               </div>
               <p className="mt-2 text-[11px] sm:text-xs text-[#9ca3af] leading-relaxed">
                 {lang === "bn"
-                  ? "প্রিমিয়াম ডীপ চারকোল ব্যাকগ্রাউন্ড ও শান্ত আলো। দীর্ঘ সময় পড়ার জন্য আদর্শ।"
-                  : "Premium deep charcoal finish with soothing contrast. Ideal for long reading sessions."}
+                  ? "প্রিমিয়াম অবসিডিয়ান ব্যাকগ্রাউন্ড ও রয়্যাল গোল্ডেন কন্ট্রাস্ট। রাজকীয় ও মার্জিত পাঠ অভিজ্ঞতা।"
+                  : "Premium obsidian black finish with royal gold accents. Elegant and prestigious reading experience."}
               </p>
             </div>
             <div className="mt-3 flex items-center justify-between border-t border-white/15 pt-2 text-[11px]">
-              <span className="font-mono text-[#2dd4bf] font-bold">
+              <span className="font-mono text-[#b88e58] font-bold">
                 {themeMode === "dark" ? "✓ " + (lang === "bn" ? "সক্রিয়" : "Active") : (lang === "bn" ? "নির্বাচন করুন" : "Select")}
               </span>
             </div>

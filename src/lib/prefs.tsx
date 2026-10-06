@@ -48,8 +48,8 @@ export type Prefs = DisplayLayers & {
 
 export const DEFAULT_PREFS: Prefs = {
   lang: "bn",
-  dark: false,
-  themeMode: "sepia",
+  dark: true,
+  themeMode: "dark",
   arabicFontSize: 22,
   translationFontSize: 12,
   audioPlaybackMode: "arabic_only",
@@ -233,11 +233,11 @@ export function getStoredPrefs(): Prefs {
       } catch {}
     }
 
-    // Auto-migrate: Ensure Theme 1 (Mushaf Sepia) is the guaranteed default
-    if (!parsed._theme1DefaultSepiaV3) {
-      parsed.themeMode = "sepia";
-      parsed.dark = false;
-      parsed._theme1DefaultSepiaV3 = true;
+    // Auto-migrate: Ensure Luxury Obsidian & Gold is the guaranteed default
+    if (!parsed._themeLuxuryGoldV1) {
+      parsed.themeMode = "dark";
+      parsed.dark = true;
+      parsed._themeLuxuryGoldV1 = true;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
       } catch {}
@@ -483,7 +483,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
 
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
-      metaThemeColor.setAttribute("content", themeMode === "dark" ? "#131416" : "#fbf7ee");
+      metaThemeColor.setAttribute("content", themeMode === "dark" ? "#0b0f13" : "#fbf7ee");
     }
   }, [themeMode]);
 

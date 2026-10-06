@@ -17,7 +17,7 @@ export function QuranExplorerLogo({ className = "", size = "md", fill }: QuranEx
     lg: "h-8 sm:h-10",
   }[size];
 
-  const fillClass = fill ? "" : "fill-[#115360] dark:fill-[#38d9c2]";
+  const fillClass = fill ? "" : "fill-[#115360] dark:fill-[#ecd599]";
 
   return (
     <div className={`inline-flex items-center shrink-0 select-none ${className}`}>

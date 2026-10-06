@@ -220,52 +220,52 @@
   --sparkle-star4: #a06810;
 }
 
-/* ২. ডীপ চারকোল ডার্ক মোড (Deep Charcoal Eye-Comfort Theme) */
+/* ২. লাক্সারি ও গোল্ডেন ডার্ক মোড (Luxury Obsidian & Royal Gold Theme) */
 .dark {
-  --chrome: #0f1013;
-  --chrome-foreground: #f1f3f5;
+  --chrome: #0b0f13;
+  --chrome-foreground: #f4f4f6;
   --radius: 0.75rem;
 
-  --background: #131416;
-  --foreground: #f1f3f5;
-  --card: #1c1d22;
-  --card-foreground: #f1f3f5;
-  --popover: #1c1d22;
-  --popover-foreground: #f1f3f5;
-  --primary: #2dd4bf;
-  --primary-foreground: #0d1216;
-  --secondary: #26282e;
-  --secondary-foreground: #f1f3f5;
-  --muted: #222429;
+  --background: #0b0f13;
+  --foreground: #f4f4f6;
+  --card: #12171f;
+  --card-foreground: #f4f4f6;
+  --popover: #141a23;
+  --popover-foreground: #f4f4f6;
+  --primary: #b88e58;
+  --primary-foreground: #0b0f13;
+  --secondary: #1a202a;
+  --secondary-foreground: #ecd599;
+  --muted: #161c24;
   --muted-foreground: #9ca3af;
-  --accent: #282a30;
-  --accent-foreground: #38bdf8;
+  --accent: #1e2532;
+  --accent-foreground: #ecd599;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.10);
-  --input: rgba(255, 255, 255, 0.12);
-  --ring: #2dd4bf;
-  --sidebar: #0f1013;
-  --sidebar-foreground: #f1f3f5;
-  --sidebar-primary: #2dd4bf;
-  --sidebar-primary-foreground: #0d1216;
-  --sidebar-accent: #1a1b20;
-  --sidebar-accent-foreground: #f1f3f5;
-  --sidebar-border: rgba(255, 255, 255, 0.08);
-  --sidebar-ring: #2dd4bf;
+  --border: rgba(184, 142, 88, 0.22);
+  --input: rgba(184, 142, 88, 0.25);
+  --ring: #b88e58;
+  --sidebar: #0b0f13;
+  --sidebar-foreground: #f4f4f6;
+  --sidebar-primary: #b88e58;
+  --sidebar-primary-foreground: #0b0f13;
+  --sidebar-accent: #141a23;
+  --sidebar-accent-foreground: #ecd599;
+  --sidebar-border: rgba(184, 142, 88, 0.18);
+  --sidebar-ring: #b88e58;
 
-  --gradient-hero: linear-gradient(180deg, #030b0e 0%, #081820 60%, #131416 100%);
+  --gradient-hero: radial-gradient(ellipse 80% 65% at 50% -5%, rgba(184, 142, 88, 0.22) 0%, transparent 75%), linear-gradient(180deg, #18140e 0%, #111419 45%, #0b0f13 100%);
 
-  --sparkle-glow: rgba(45, 212, 191, 0.55);
-  --sparkle-glow-accent: rgba(56, 189, 248, 0.45);
-  --sparkle-border: rgba(45, 212, 191, 0.4);
-  --sparkle-bg: rgba(45, 212, 191, 0.12);
-  --sparkle-text: #2dd4bf;
-  --sparkle-accent: #38bdf8;
-  --sparkle-star1: #5eead4;
-  --sparkle-star2: #7dd3fc;
-  --sparkle-star3: #a7f3d0;
-  --sparkle-star4: #5eead4;
+  --sparkle-glow: rgba(184, 142, 88, 0.65);
+  --sparkle-glow-accent: rgba(236, 213, 153, 0.5);
+  --sparkle-border: rgba(184, 142, 88, 0.45);
+  --sparkle-bg: rgba(184, 142, 88, 0.12);
+  --sparkle-text: #d4af6a;
+  --sparkle-accent: #ecd599;
+  --sparkle-star1: #d4af6a;
+  --sparkle-star2: #ecd599;
+  --sparkle-star3: #f3e5c0;
+  --sparkle-star4: #b88e58;
 }
 
 @layer base {
@@ -809,33 +809,33 @@ blockquote::before {
 }
 
 .dark .glossary-cat-btn {
-  background-color: #1f2937;
-  color: #e5e7eb;
-  border-color: #374151;
+  background-color: #161c24;
+  color: #f4f4f6;
+  border-color: rgba(184, 142, 88, 0.25);
 }
 
 .dark .glossary-cat-btn:hover {
-  background-color: #064e3b;
-  color: #ffffff;
-  border-color: #10b981;
+  background-color: #1e2633;
+  color: #ecd599;
+  border-color: #b88e58;
 }
 
 .dark .glossary-cat-btn .badge-count {
-  background-color: #374151;
-  color: #9ca3af;
+  background-color: #252e3d;
+  color: #ecd599;
 }
 
 .dark .glossary-cat-btn.active {
-  background: linear-gradient(135deg, #065f46 0%, #059669 100%) !important;
-  color: #ffffff !important;
-  border-color: #047857 !important;
-  box-shadow: 0 3px 8px rgba(5, 150, 105, 0.35) !important;
+  background: linear-gradient(135deg, #b88e58 0%, #9c733f 100%) !important;
+  color: #0b0f13 !important;
+  border-color: #b88e58 !important;
+  box-shadow: 0 3px 8px rgba(184, 142, 88, 0.35) !important;
   transform: translateY(-1px);
 }
 
 .dark .glossary-cat-btn.active .badge-count {
-  background-color: rgba(255, 255, 255, 0.25) !important;
-  color: #ffffff !important;
+  background-color: rgba(11, 15, 19, 0.35) !important;
+  color: #0b0f13 !important;
 }
 
 /* ========================================================================== */
@@ -844,30 +844,31 @@ blockquote::before {
 
 .hero-3d-compact-card {
   position: relative;
-  background: rgba(3, 18, 22, 0.40);
+  background: rgba(18, 23, 31, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-radius: 0.875rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-top: 1.5px solid rgba(255, 255, 255, 0.35);
-  border-bottom: 2px solid rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(184, 142, 88, 0.32);
+  border-top: 1.5px solid rgba(236, 213, 153, 0.55);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.7);
   box-shadow: 
-    0 8px 24px -4px rgba(0, 0, 0, 0.5),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.5);
+    0 10px 28px -4px rgba(0, 0, 0, 0.7),
+    0 0 18px rgba(184, 142, 88, 0.12),
+    inset 0 1px 1px 0 rgba(236, 213, 153, 0.22),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.6);
   transform: perspective(1000px) translateZ(0);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
 
 .hero-3d-compact-card:hover {
-  background: rgba(3, 18, 22, 0.52);
-  border-color: rgba(52, 211, 153, 0.4);
-  border-top-color: rgba(110, 231, 183, 0.6);
+  background: rgba(22, 28, 38, 0.95);
+  border-color: rgba(184, 142, 88, 0.6);
+  border-top-color: rgba(236, 213, 153, 0.85);
   box-shadow: 
-    0 12px 28px -4px rgba(0, 0, 0, 0.6),
-    0 0 18px rgba(16, 185, 129, 0.2),
-    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.32),
-    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.6);
+    0 14px 32px -4px rgba(0, 0, 0, 0.8),
+    0 0 22px rgba(184, 142, 88, 0.25),
+    inset 0 1.5px 1px 0 rgba(236, 213, 153, 0.35),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.7);
   transform: perspective(1000px) translateY(-1px);
 }
 
@@ -902,11 +903,11 @@ blockquote::before {
 
 .quran-word-3d-active {
   transform: translateY(-5px) scale(1.08) !important;
-  background: linear-gradient(180deg, rgba(16, 185, 129, 0.20) 0%, rgba(16, 185, 129, 0.08) 100%) !important;
+  background: linear-gradient(180deg, rgba(184, 142, 88, 0.25) 0%, rgba(184, 142, 88, 0.08) 100%) !important;
   border: none !important;
   outline: none !important;
   box-shadow: 
-    0 12px 24px -2px rgba(16, 185, 129, 0.38),
+    0 12px 24px -2px rgba(184, 142, 88, 0.38),
     0 4px 10px rgba(0, 0, 0, 0.08) !important;
   border-radius: 0.85rem !important;
   z-index: 20 !important;
@@ -917,23 +918,23 @@ blockquote::before {
 }
 
 .dark .quran-word-3d-active {
-  background: linear-gradient(180deg, rgba(16, 185, 129, 0.28) 0%, rgba(6, 78, 59, 0.32) 100%) !important;
+  background: linear-gradient(180deg, rgba(184, 142, 88, 0.35) 0%, rgba(156, 115, 63, 0.25) 100%) !important;
   border: none !important;
   outline: none !important;
   box-shadow: 
-    0 14px 28px -3px rgba(16, 185, 129, 0.52),
-    0 6px 14px rgba(0, 0, 0, 0.45) !important;
+    0 14px 28px -3px rgba(184, 142, 88, 0.52),
+    0 6px 14px rgba(0, 0, 0, 0.5) !important;
 }
 
 .quran-word-3d-active .arabic {
   color: var(--primary) !important;
   font-weight: 700 !important;
-  filter: drop-shadow(0 3px 6px rgba(16, 185, 129, 0.55)) !important;
+  filter: drop-shadow(0 3px 6px rgba(184, 142, 88, 0.55)) !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
 .dark .quran-word-3d-active .arabic {
-  filter: drop-shadow(0 3px 8px rgba(52, 211, 153, 0.70)) !important;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  filter: drop-shadow(0 3px 8px rgba(236, 213, 153, 0.80)) !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
 }
 

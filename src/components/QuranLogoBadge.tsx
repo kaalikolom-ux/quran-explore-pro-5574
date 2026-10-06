@@ -37,7 +37,7 @@ export function QuranLogoBadge({
   return (
     <div
       style={style}
-      className={`flex shrink-0 items-center justify-center bg-[#115360]/15 dark:bg-[#1a9e8f]/20 text-[#115360] dark:text-[#1a9e8f] border border-[#115360]/30 dark:border-[#1a9e8f]/40 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
+      className={`flex shrink-0 items-center justify-center bg-[#115360]/15 dark:bg-[#b88e58]/15 text-[#115360] dark:text-[#b88e58] border border-[#115360]/30 dark:border-[#b88e58]/40 shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
     >
       <QafIcon className={`${iconClassName} shrink-0`} />
     </div>

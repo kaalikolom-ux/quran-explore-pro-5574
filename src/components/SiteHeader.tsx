@@ -99,8 +99,8 @@ export function SiteHeader() {
     setThemeMode(next);
 
     const themeNames: Record<ThemeMode, { num: number; bn: string; en: string }> = {
-      sepia: { num: 1, bn: "মুসহাফ সেপিয়া", en: "Mushaf Sepia" },
-      dark: { num: 2, bn: "ডীপ চারকোল", en: "Deep Charcoal" },
+      dark: { num: 1, bn: "লাক্সারি ও গোল্ডেন", en: "Luxury Obsidian & Gold" },
+      sepia: { num: 2, bn: "মুসহাফ সেপিয়া", en: "Mushaf Sepia" },
     };
 
     const target = themeNames[next];
@@ -115,19 +115,19 @@ export function SiteHeader() {
   const getThemeDetails = () => {
     switch (currentTheme) {
       case "dark":
-        return {
-          num: 2,
-          icon: <Moon className="size-4 text-[#2dd4bf]" />,
-          name: lang === "bn" ? "ডীপ চারকোল" : "Deep Charcoal",
-          title: lang === "bn" ? "থিম ২: ডীপ চারকোল (ক্লিক করলে মুসহাফ সেপিয়া হবে)" : "Theme 2: Deep Charcoal (Click for Mushaf Sepia)",
-        };
-      case "sepia":
       default:
         return {
           num: 1,
+          icon: <Moon className="size-4 text-[#b88e58]" />,
+          name: lang === "bn" ? "লাক্সারি গোল্ড" : "Luxury Gold",
+          title: lang === "bn" ? "থিম ১: লাক্সারি ও গোল্ডেন (ক্লিক করলে মুসহাফ সেপিয়া হবে)" : "Theme 1: Luxury Obsidian & Gold (Click for Mushaf Sepia)",
+        };
+      case "sepia":
+        return {
+          num: 2,
           icon: <Sun className="size-4 text-[#b07818]" />,
           name: lang === "bn" ? "মুসহাফ সেপিয়া" : "Mushaf Sepia",
-          title: lang === "bn" ? "থিম ১: মুসহাফ সেপিয়া (ক্লিক করলে ডীপ চারকোল হবে)" : "Theme 1: Mushaf Sepia (Click for Deep Charcoal)",
+          title: lang === "bn" ? "থিম ২: মুসহাফ সেপিয়া (ক্লিক করলে লাক্সারি গোল্ড হবে)" : "Theme 2: Mushaf Sepia (Click for Luxury Gold)",
         };
     }
   };

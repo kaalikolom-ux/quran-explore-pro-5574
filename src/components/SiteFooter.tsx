@@ -154,7 +154,7 @@ export function SiteFooter() {
         {footerSettings?.showMenuLinks !== false ? (
           <nav className="flex flex-col gap-1 text-sm">
             <div className="mb-2">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1dbb9b] dark:bg-[#1a9e8f] text-white dark:text-gray-950 font-bold text-xs shadow-xs select-none">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#125b68] dark:bg-[#b88e58] text-white dark:text-[#0b0f13] font-bold text-xs shadow-xs select-none">
                 <BookOpen className="size-3.5" />
                 <span>{lang === "en" ? "Menu Links" : "মেনু লিংক"}</span>
               </span>

@@ -227,16 +227,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="bn" className="theme-sepia">
+    <html lang="bn" className="dark">
       <head>
         <HeadContent />
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              :root{--background:#fbf7ee;--foreground:#2c231b;--primary:#125b68;--card:#f4ecdc;--border:#e2d3bb;--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(225,175,95,0.32) 0%,transparent 75%),linear-gradient(180deg,#d3b88e 0%,#e1cbb0 35%,#eedfc8 70%,#fbf7ee 100%)}
-              html.dark{--background:#131416;--foreground:#f1f3f5;--primary:#2dd4bf;--card:#1c1d22;--border:rgba(255,255,255,0.10);--gradient-hero:linear-gradient(180deg,#030b0e 0%,#081820 60%,#131416 100%)}
+              :root{--background:#0b0f13;--foreground:#f4f4f6;--primary:#b88e58;--card:#12171f;--border:rgba(184,142,88,0.22);--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(184,142,88,0.20) 0%,transparent 75%),linear-gradient(180deg,#18140e 0%,#111419 45%,#0b0f13 100%)}
+              html.dark{--background:#0b0f13;--foreground:#f4f4f6;--primary:#b88e58;--card:#12171f;--border:rgba(184,142,88,0.22);--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(184,142,88,0.20) 0%,transparent 75%),linear-gradient(180deg,#18140e 0%,#111419 45%,#0b0f13 100%)}
               html.theme-sepia{--background:#fbf7ee;--foreground:#2c231b;--primary:#125b68;--card:#f4ecdc;--border:#e2d3bb;--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(225,175,95,0.32) 0%,transparent 75%),linear-gradient(180deg,#d3b88e 0%,#e1cbb0 35%,#eedfc8 70%,#fbf7ee 100%)}
-              html,body{margin:0;padding:0;background-color:var(--background,#fbf7ee);color:var(--foreground,#2c231b);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+              html,body{margin:0;padding:0;background-color:var(--background,#0b0f13);color:var(--foreground,#f4f4f6);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
               a{color:inherit;text-decoration:none}
               svg{max-width:100%}
             `,
@@ -244,7 +244,7 @@ function RootShell({ children }: { children: ReactNode }) {
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){if(typeof window!=="undefined"&&window.location.hostname==="www.wooniche.com"){window.location.replace(window.location.href.replace("://www.","://"));return;}try{var p=JSON.parse(localStorage.getItem("quran_explorer_unified_prefs_v1")||"{}");if(!p._theme1DefaultSepiaV3){p._theme1DefaultSepiaV3=true;p.themeMode="sepia";p.dark=false;try{localStorage.setItem("quran_explorer_unified_prefs_v1",JSON.stringify(p));}catch(err){}}var m=p.themeMode==="dark"?"dark":"sepia";document.documentElement.classList.remove("dark","theme-sepia");if(m==="dark"){document.documentElement.classList.add("dark");}else{document.documentElement.classList.add("theme-sepia");}}catch(e){document.documentElement.classList.remove("dark");document.documentElement.classList.add("theme-sepia");}})();`,
+            __html: `(function(){if(typeof window!=="undefined"&&window.location.hostname==="www.wooniche.com"){window.location.replace(window.location.href.replace("://www.","://"));return;}try{var p=JSON.parse(localStorage.getItem("quran_explorer_unified_prefs_v1")||"{}");if(!p._themeLuxuryGoldV1){p._themeLuxuryGoldV1=true;p.themeMode="dark";p.dark=true;try{localStorage.setItem("quran_explorer_unified_prefs_v1",JSON.stringify(p));}catch(err){}}var m=p.themeMode==="sepia"?"sepia":"dark";document.documentElement.classList.remove("dark","theme-sepia");if(m==="sepia"){document.documentElement.classList.add("theme-sepia");}else{document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.remove("theme-sepia");document.documentElement.classList.add("dark");}})();`,
           }}
         />
       </head>

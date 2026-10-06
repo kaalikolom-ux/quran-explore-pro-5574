@@ -2090,28 +2090,28 @@ export function WordPressSettingsAdmin({
                   </div>
                 </button>
 
-                {/* Option 2: Deep Charcoal Dark */}
+                {/* Option 2: Luxury Obsidian & Royal Gold Dark */}
                 <button
                   type="button"
                   onClick={() => setThemeMode("dark")}
-                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#131416] ${
+                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#0b0f13] ${
                     themeMode === "dark"
-                      ? "border-[#2dd4bf] ring-2 ring-[#2dd4bf]/40 shadow-sm"
-                      : "border-white/15 hover:border-[#2dd4bf]/60 shadow-2xs"
+                      ? "border-[#b88e58] ring-2 ring-[#b88e58]/40 shadow-sm"
+                      : "border-white/15 hover:border-[#b88e58]/60 shadow-2xs"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#f1f3f5]">
-                      <span className="size-3 rounded-full bg-[#1c1d22] border border-[#2dd4bf] inline-block shadow-2xs shrink-0" />
-                      ডীপ চারকোল
+                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#f4f4f6]">
+                      <span className="size-3 rounded-full bg-[#12171f] border border-[#b88e58] inline-block shadow-2xs shrink-0" />
+                      লাক্সারি ও গোল্ডেন
                     </span>
-                    <Moon className="size-3 text-[#2dd4bf]" />
+                    <Moon className="size-3 text-[#b88e58]" />
                   </div>
                   <p className="mt-1.5 text-[10px] text-[#9ca3af] leading-relaxed">
-                    মার্জিত ডীপ চারকোল ও আরামদায়ক ডার্ক টোন।
+                    প্রিমিয়াম অবসিডিয়ান ও রয়্যাল গোল্ডেন কন্ট্রাস্ট।
                   </p>
                   <div className="mt-2 border-t border-white/15 pt-1.5 text-[10px]">
-                    <span className="font-mono text-[#2dd4bf] font-bold">
+                    <span className="font-mono text-[#b88e58] font-bold">
                       {themeMode === "dark" ? "✓ সক্রিয়" : "নির্বাচন করুন"}
                     </span>
                   </div>
