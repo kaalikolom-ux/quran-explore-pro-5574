@@ -544,25 +544,25 @@ function QuranLexiconPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       
-      {/* ১. পেইজ হিরো ব্যানার (কমপ্যাক্ট ও ক্লিন মার্জিন) */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#030712] via-[#0b1a2d] to-[#030712] text-white pt-6 pb-8 sm:pt-8 sm:pb-10">
+      {/* ১. পেইজ হিরো ব্যানার (কমপ্যাক্ট ও ক্লিন মার্জিন, লাইট ও ডার্ক উভয় থিমেই শতভাগ নিখুঁত) */}
+      <section className="relative overflow-hidden bg-[var(--gradient-hero)] text-foreground border-b border-border/60 pt-6 pb-8 sm:pt-8 sm:pb-10 transition-colors duration-300">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute left-1/2 top-0 -translate-x-1/2 h-[300px] w-[600px] rounded-full bg-[#1d4ed8]/15 blur-[120px]" />
-          <div className="absolute -right-20 top-1/3 h-[250px] w-[250px] rounded-full bg-[#0284c7]/15 blur-[100px]" />
+          <div className="absolute left-1/2 top-0 -translate-x-1/2 h-[300px] w-[600px] rounded-full bg-[#b88e58]/15 dark:bg-[#1d4ed8]/15 blur-[120px]" />
+          <div className="absolute -right-20 top-1/3 h-[250px] w-[250px] rounded-full bg-emerald-500/10 dark:bg-[#0284c7]/15 blur-[100px]" />
         </div>
 
         <div className={`relative z-10 mx-auto px-4 text-center transition-all duration-300 ${isGlossaryExpanded ? "max-w-7xl xl:max-w-[1450px]" : "max-w-5xl"}`}>
           <div className="max-w-3xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/40 px-3 py-0.5 text-[11px] font-semibold tracking-wide text-white/90 backdrop-blur-md mb-2.5 shadow-xs">
-              <BookA className="size-3.5 text-[#60a5fa]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-card/80 dark:border-white/20 dark:bg-black/40 px-3 py-0.5 text-[11px] font-semibold tracking-wide text-primary dark:text-white/90 backdrop-blur-md mb-2.5 shadow-xs">
+              <BookA className="size-3.5 text-primary dark:text-[#60a5fa]" />
               {lang === "bn" ? "শব্দে শব্দে কুরআনিক অভিধান, উচ্চারণ ও বিজ্ঞান" : "Quranic Lexicon & Scientific Research"}
             </span>
 
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-white leading-snug">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-foreground leading-snug">
               {lang === "bn" ? "কুরআনিক আরবি শব্দকোষ ও বিজ্ঞানভিত্তিক অর্থ" : "Quranic Arabic Lexicon & Scientific Notes"}
             </h1>
 
-            <p className="mt-2 text-xs sm:text-sm text-white/75 leading-relaxed font-normal">
+            <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed font-normal">
               {lang === "bn"
                 ? "পবিত্র কুরআনের ১,৬৪২টি মূল ধাতু (Roots) ও শব্দের সহজ বাংলা উচ্চারণ, অর্থ এবং আধুনিক বিজ্ঞানভিত্তিক গবেষণামূলক ব্যাখ্যা।"
                 : "Explore 1,642 Quranic roots with Bengali phonetics, meanings, grammar, and modern scientific contextual research."}
@@ -582,47 +582,47 @@ function QuranLexiconPage() {
                   handleToggleGlossary();
                 }
               }}
-              className={`relative overflow-hidden rounded-2xl border transition-all duration-300 cursor-pointer select-none group shadow-xl ${
+              className={`relative overflow-hidden rounded-2xl border transition-all duration-300 cursor-pointer select-none group shadow-lg sm:shadow-xl ${
                 isGlossaryExpanded
-                  ? "border-emerald-500/60 bg-gradient-to-br from-emerald-950/90 via-[#071d2b]/95 to-emerald-950/90 shadow-2xl ring-2 ring-emerald-500/25"
-                  : "border-emerald-500/35 bg-gradient-to-br from-emerald-950/70 via-[#071926]/85 to-emerald-950/70 hover:border-emerald-400/60 hover:shadow-2xl hover:scale-[1.008]"
+                  ? "border-emerald-600/40 bg-card/95 ring-2 ring-emerald-600/25 shadow-2xl dark:border-emerald-500/60 dark:bg-gradient-to-br dark:from-emerald-950/90 dark:via-[#071d2b]/95 dark:to-emerald-950/90 dark:ring-emerald-500/25"
+                  : "border-border/90 bg-card/90 hover:border-emerald-600/40 hover:shadow-2xl hover:scale-[1.008] dark:border-emerald-500/35 dark:bg-gradient-to-br dark:from-emerald-950/70 dark:via-[#071926]/85 dark:to-emerald-950/70 dark:hover:border-emerald-400/60"
               } p-5 sm:p-6 backdrop-blur-xl`}
             >
               {/* ব্যাকগ্রাউন্ড ডেকোরেশন লাইট গ্লো */}
-              <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-emerald-500/15 blur-2xl group-hover:bg-emerald-500/25 transition-all" />
+              <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-emerald-500/10 dark:bg-emerald-500/15 blur-2xl group-hover:bg-emerald-500/20 transition-all" />
 
               <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="space-y-2.5 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 px-3 py-0.5 text-xs font-bold text-emerald-300 shadow-xs">
-                      <Sparkles className="size-3.5 text-emerald-400 animate-pulse" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600/10 border border-emerald-600/25 dark:bg-emerald-500/20 dark:border-emerald-500/40 px-3 py-0.5 text-xs font-bold text-emerald-800 dark:text-emerald-300 shadow-xs">
+                      <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400 animate-pulse" />
                       {lang === "bn" ? "বিশেষ বৈজ্ঞানিক অভিধান সংকলন" : "Featured Scientific Lexicon"}
                     </span>
-                    <span className="rounded-full bg-emerald-400/15 border border-emerald-400/25 px-2.5 py-0.5 text-xs font-bold text-emerald-300">
+                    <span className="rounded-full bg-emerald-600/10 border border-emerald-600/20 dark:bg-emerald-400/15 dark:border-emerald-400/25 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
                       {lang === "bn" ? "২,১৫০+ শব্দ" : "2,150+ Words"}
                     </span>
-                    <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-0.5 text-xs font-semibold text-white/80">
+                    <span className="rounded-full bg-muted/80 border border-border/80 dark:bg-white/10 dark:border-white/15 px-2.5 py-0.5 text-xs font-semibold text-muted-foreground dark:text-white/80">
                       {lang === "bn" ? "৩-কলাম স্ক্রোলিং টেবিল" : "3-Column Scrolling View"}
                     </span>
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold font-serif text-white group-hover:text-emerald-300 transition-colors leading-snug">
+                  <h3 className="text-lg sm:text-xl font-bold font-serif text-foreground group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors leading-snug">
                     {lang === "bn"
                       ? "পবিত্র কুরআনের বৈজ্ঞানিক পরিভাষা অভিধান — ৩-কলাম বিশিষ্ট পূর্ণাঙ্গ বিজ্ঞানভিত্তিক মাস্টার গ্লোসারি (Scrolling System)"
                       : "The Quranic Scientific Lexicon — Comprehensive 3-Column Master Glossary"}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-white/75 line-clamp-2 leading-relaxed font-normal">
+                  <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 leading-relaxed font-normal">
                     {lang === "bn"
                       ? "সূরা আন-নিসা (৪:৮২)-এর মূলনীতি অনুসারে কুরআনে কোনো অসঙ্গতি নেই। মালাক/মালাইকা, জ্বীন, ইবলিস, শয়তান, সালাত, রুকু, সিজদা, আদম সহ ২,১৫০+ বিজ্ঞানভিত্তিক পরিভাষার পূর্ণাঙ্গ সংকলন, লাইভ সার্চ ও ক্যাটাগরি ফিল্টারিং ব্যবস্থা।"
                       : "A comprehensive 3-column scientific lexicon and scrolling glossary of 2,150+ Quranic terms aligned with Surah 4:82 root-level coherence, featuring instant search and category filtering."}
                   </p>
                 </div>
 
-                <div className="flex sm:flex-col items-center sm:items-end gap-2.5 shrink-0 self-stretch sm:self-auto justify-between sm:justify-center border-t sm:border-t-0 border-white/10 pt-3 sm:pt-0">
+                <div className="flex sm:flex-col items-center sm:items-end gap-2.5 shrink-0 self-stretch sm:self-auto justify-between sm:justify-center border-t sm:border-t-0 border-border/60 dark:border-white/10 pt-3 sm:pt-0">
                   <button
                     type="button"
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-emerald-950/50 group-hover:from-emerald-500 group-hover:to-teal-500 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-emerald-950/20 dark:shadow-emerald-950/50 group-hover:from-emerald-500 group-hover:to-teal-500 transition-all cursor-pointer"
                   >
                     <span>
                       {isGlossaryExpanded
@@ -640,7 +640,7 @@ function QuranLexiconPage() {
                     to="/articles/$slug"
                     params={{ slug: "quranic-scientific-glossary-master-lexicon" }}
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-1 text-[11px] text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer underline underline-offset-2"
+                    className="inline-flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors cursor-pointer underline underline-offset-2"
                     title="আলাদা পেজে পুরো পোস্টটি দেখুন"
                   >
                     <span>{lang === "bn" ? "আলাদা পেজে পড়ুন" : "Open Full Page"}</span>
@@ -652,7 +652,7 @@ function QuranLexiconPage() {
 
             {/* ২. এক্সপ্যান্ডেড পোস্ট কন্টেন্ট (নিচের দিকে scrolling খুলে যাবে) */}
             {isGlossaryExpanded && (
-              <div className="mt-4 rounded-3xl border border-emerald-500/40 bg-card text-card-foreground shadow-2xl p-4 sm:p-6 lg:p-7 backdrop-blur-xl transition-all animate-in fade-in-50 slide-in-from-top-4 duration-300">
+              <div className="mt-4 rounded-3xl border border-emerald-600/30 dark:border-emerald-500/40 bg-card text-card-foreground shadow-2xl p-4 sm:p-6 lg:p-7 backdrop-blur-xl transition-all animate-in fade-in-50 slide-in-from-top-4 duration-300">
                 <style>{`
                   @media (min-width: 1024px) {
                     #article-content-root #master-glossary-table {
