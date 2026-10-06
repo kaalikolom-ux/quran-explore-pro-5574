@@ -63,7 +63,7 @@ console.log('✅ Git Bundle created: ' + (bundleSize / (1024 * 1024)).toFixed(2)
 console.log('🗜️ Creating Local ZIP Archive (.zip)...');
 const zip = new JSZip();
 
-const includeTopDirs = ['src', 'public', 'android', 'scripts', 'supabase', '.lovable'];
+const includeTopDirs = ['src', 'public', 'android', 'scripts', 'supabase'];
 const includeFiles = [
   '.env',
   '.gitignore',

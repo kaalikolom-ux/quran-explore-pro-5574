@@ -65,7 +65,6 @@ const itemsToInclude = [
   "public",
   "scripts",
   "supabase",
-  ".lovable",
   ".env",
   ".gitignore",
   ".prettierignore",
