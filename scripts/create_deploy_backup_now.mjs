@@ -49,35 +49,26 @@ const day = days[nowBst.getDay()];
 const date = `${nowBst.getFullYear()}-${pad(nowBst.getMonth() + 1)}-${pad(nowBst.getDate())}`;
 const time = `${pad(nowBst.getHours())}-${pad(nowBst.getMinutes())}-${pad(nowBst.getSeconds())}`;
 
-// Filename formats:
-// Pattern A: cloudflareID+GithubCommitID+Day+Date+Time
+// Filename format: cloudflareID+GithubCommitID+Day+Date+Time
 const backupPlusName = `${cfBuildNumber}+${commitHashShort}+${day}+${date}+${time}`;
-// Pattern B (Standard hyphen): cloudflareID-GithubCommitID-Day-Date_Time
-const backupBaseName = `${cfBuildNumber}-${commitHashShort}-${day}-${date}_${time}`;
-const cfBackupName = `cf-build-${backupBaseName}`;
 
 console.log(`=============================================================`);
 console.log(`📦 Creating Backup & Branch`);
-console.log(`🏷️  Primary Plus Name   : ${backupPlusName}`);
-console.log(`🏷️  Standard Base Name  : ${backupBaseName}`);
+console.log(`🏷️  Backup Name         : ${backupPlusName}`);
 console.log(`⚡ Cloudflare ID       : ${cfBuildNumber}`);
 console.log(`📌 Git Commit Short    : ${commitHashShort}`);
 console.log(`📅 Day / Date          : ${day.toUpperCase()} (${date})`);
 console.log(`⏰ Time (BST)          : ${time.replace(/-/g, ":")}`);
 console.log(`=============================================================\n`);
 
-// 5. Create Git branches and push to GitHub
-const branchesToPush = [backupPlusName, backupBaseName, cfBackupName];
-
-for (const bName of branchesToPush) {
-  console.log(`🌿 Creating and pushing Git branch: ${bName}...`);
-  try {
-    execSync(`git branch -f "${bName}" HEAD`, { stdio: "inherit", cwd: rootDir });
-    execSync(`git push -u origin "${bName}"`, { stdio: "inherit", cwd: rootDir });
-    console.log(`✅ Git branch '${bName}' pushed to GitHub successfully!\n`);
-  } catch (err) {
-    console.error(`⚠️ Git branch push error for ${bName}:`, err.message);
-  }
+// 5. Create Git branch and push to GitHub
+console.log(`🌿 Creating and pushing Git branch: ${backupPlusName}...`);
+try {
+  execSync(`git branch -f "${backupPlusName}" HEAD`, { stdio: "inherit", cwd: rootDir });
+  execSync(`git push -u origin "${backupPlusName}"`, { stdio: "inherit", cwd: rootDir });
+  console.log(`✅ Git branch '${backupPlusName}' pushed to GitHub successfully!\n`);
+} catch (err) {
+  console.error(`⚠️ Git branch push error for ${backupPlusName}:`, err.message);
 }
 
 // 6. Create Git Bundle (.bundle) in backups/
@@ -91,21 +82,11 @@ execSync(`git bundle create "${bundlePath}" HEAD main "${backupPlusName}"`, {
 const bundleSizeMb = (fs.statSync(bundlePath).size / (1024 * 1024)).toFixed(2);
 console.log(`✅ Git bundle created successfully! (${bundleSizeMb} MB)`);
 
-// Also create hyphen-separated alias for backwards compatibility
-const altBundlePath = path.join(backupsDir, `${backupBaseName}.bundle`);
-try {
-  fs.copyFileSync(bundlePath, altBundlePath);
-  console.log(`✅ Hyphen-compatible bundle copy created: ${backupBaseName}.bundle`);
-} catch (e) {
-  console.warn("Could not copy bundle:", e.message);
-}
-
 // If Site_Backups exists, copy there too
 if (fs.existsSync(siteBackupsDir)) {
   try {
     fs.copyFileSync(bundlePath, path.join(siteBackupsDir, bundleFilename));
-    fs.copyFileSync(bundlePath, path.join(siteBackupsDir, `${backupBaseName}.bundle`));
-    console.log(`✅ Copied bundles to ${siteBackupsDir}`);
+    console.log(`✅ Copied bundle to ${siteBackupsDir}`);
   } catch (e) {
     console.warn("Could not copy to Site_Backups:", e.message);
   }
@@ -160,21 +141,11 @@ execSync(`tar.exe -a -c -f "${zipPath}" ${excludeArgs} ${tarArgs}`, {
 const zipSizeMb = (fs.statSync(zipPath).size / (1024 * 1024)).toFixed(2);
 console.log(`✅ Zip archive created successfully! (${zipSizeMb} MB)`);
 
-// Also create hyphen-separated alias for backwards compatibility
-const altZipPath = path.join(backupsDir, `${backupBaseName}.zip`);
-try {
-  fs.copyFileSync(zipPath, altZipPath);
-  console.log(`✅ Hyphen-compatible zip copy created: ${backupBaseName}.zip`);
-} catch (e) {
-  console.warn("Could not copy zip:", e.message);
-}
-
 // If Site_Backups exists, copy there too
 if (fs.existsSync(siteBackupsDir)) {
   try {
     fs.copyFileSync(zipPath, path.join(siteBackupsDir, zipFilename));
-    fs.copyFileSync(zipPath, path.join(siteBackupsDir, `${backupBaseName}.zip`));
-    console.log(`✅ Copied zip archives to ${siteBackupsDir}`);
+    console.log(`✅ Copied zip archive to ${siteBackupsDir}`);
   } catch (e) {
     console.warn("Could not copy to Site_Backups:", e.message);
   }
@@ -183,8 +154,6 @@ if (fs.existsSync(siteBackupsDir)) {
 // 8. Write BACKUP_METADATA.json in backups/
 const metadata = {
   backup_name: backupPlusName,
-  backup_name_alt: backupBaseName,
-  cf_backup_name: cfBackupName,
   created_at_utc: now.toISOString(),
   created_at_local: `${date} ${time.replace(/-/g, ":")} BST (+06:00)`,
   day,
@@ -194,7 +163,7 @@ const metadata = {
     commit_hash_full: commitHashFull,
     commit_hash_short: commitHashShort,
     active_branch: "main",
-    backup_branches: branchesToPush,
+    backup_branch: backupPlusName,
     repository: "kaalikolom-ux/quran-explore-pro-5574",
     github_url: `https://github.com/kaalikolom-ux/quran-explore-pro-5574/tree/${backupPlusName}`
   },
