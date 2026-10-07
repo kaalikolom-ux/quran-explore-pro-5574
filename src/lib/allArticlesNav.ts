@@ -13,6 +13,30 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
   {
+    "id": "880fd638-5c84-40d1-ad98-4e22ccd9940c",
+    "slug": "animals-in-the-quran",
+    "title_bn": "কুরআনে প্রাণী: সৃষ্টিজগত, উপমা ও মানবচেতনার আয়না",
+    "title_en": "Animals in the Quran: Creation, Parables, and the Mirror of Human Consciousness",
+    "published_at": "2026-10-07T03:15:00.000Z",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+  },
+  {
+    "id": "b019c7f8-dd77-4a84-b643-4bcccb134e1d",
+    "slug": "salat-two-spellings-two-meanings",
+    "title_bn": "সালাত: দুই বানান, দুই অর্থ?",
+    "title_en": "Salat: Two Spellings, Two Meanings?",
+    "published_at": "2026-10-06T18:00:00.000Z",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+  },
+  {
+    "id": "477bd9bd-5dfc-4a01-a87e-adfbe8ed505b",
+    "slug": "nature-universe-and-creation-signs-in-quranic-verses",
+    "title_bn": "কুরআনের আয়াতে প্রকৃতি, মহাবিশ্ব ও সৃষ্টির নিদর্শন",
+    "title_en": "Nature, Universe and Signs of Creation in Quranic Verses",
+    "published_at": "2026-10-05T16:00:00.000Z",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+  },
+  {
     "id": "c4b1e8a9-5f2d-4c3e-8a7b-1d9e0f2a3b4c",
     "slug": "inviolability-of-revelation-surah-yunus-10-94-rhetorical-analysis",
     "title_bn": "ওহীর অলঙ্ঘনীয়তা ও সূরা ইউনুসের ৯৪ নম্বর আয়াত: একটি অলংকারিক শর্তের মনস্তাত্ত্বিক বিশ্লেষণ",
