@@ -1012,7 +1012,7 @@ function AdminPage() {
               >
                 <div className="px-3 py-1.5 font-bold text-white border-b border-[#3c434a] flex items-center justify-between">
                   <span>কুরআন অন্বেষা</span>
-                  <span className="text-[10px] text-[#ecd599] font-mono">v3.3.5</span>
+                  <span className="text-[10px] text-[#ecd599] font-mono">v3.3.6</span>
                 </div>
                 <Link
                   to="/"
@@ -1435,7 +1435,7 @@ function AdminPage() {
                 </ul>
               </div>
               <div className="p-3 border-t border-[#2c3338] text-[11px] text-[#a7aaad] text-center">
-                এডমিন ড্যাশবোর্ড &bull; v3.3.5
+                এডমিন ড্যাশবোর্ড &bull; v3.3.6
               </div>
             </div>
           </div>
@@ -1627,7 +1627,7 @@ function AdminPage() {
                 <span>Admin Dashboard Interface</span>
                 <span>&bull;</span>
                 <span className="font-mono text-[11px] bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded">
-                  v3.3.5
+                  v3.3.6
                 </span>
               </div>
             </div>

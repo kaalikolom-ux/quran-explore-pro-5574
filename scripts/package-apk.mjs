@@ -26,7 +26,7 @@ async function packageApk() {
   // Run Gradle assembleDebug
   console.log('⚙️ Running Gradle assembleDebug with Android SDK 34 & v2 Signature Scheme...');
   const env = { ...process.env, ANDROID_HOME: sdkDir };
-  execSync(`"${gradleBat}" assembleDebug`, {
+  execSync(`"${gradleBat}" --no-daemon assembleDebug`, {
     cwd: androidDir,
     env,
     stdio: 'inherit'
@@ -65,7 +65,7 @@ async function packageApk() {
     fs.copyFileSync(builtApk, target);
   }
 
-  console.log(`🚀 Copied compliant v3.2.8 APK to ${targetPaths.length} download mirrors.`);
+  console.log(`🚀 Copied compliant v${appVersion} APK to ${targetPaths.length} download mirrors.`);
   console.log('==================================================');
 }
 
