@@ -3,6 +3,81 @@ import type { StaticArticleMeta } from "./staticCategories.ts";
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "4c577b20-f482-4c89-9a3a-79374ec414cc",
+  "slug": "namaz-salat-and-ancient-zoroastrian-prayer",
+  "title_bn": "নামাজ কি কুরআনের বিষয়? সালাত, সালাওয়াত এবং প্রাচীন জরথুস্ত্রীয় প্রার্থনার একটি তুলনামূলক পাঠ",
+  "title_en": "Is Namaz a Subject of the Quran? A Comparative Reading of Salat, Salawat, and Ancient Zoroastrian Prayer",
+  "excerpt_bn": "কুরআনের আরবি পাঠে “নামাজ” শব্দটি একবারও নেই; রয়েছে صَلَاة ও صَلَوَات। সালাত কি কেবল নির্দিষ্ট শারীরিক অঙ্গভঙ্গি, নাকি এক সামগ্রিক কুরআনিক বিধান? প্রাচীন জরথুস্ত্রীয় (Avesta) ৫টি গাহের প্রার্থনা, শুদ্ধিকরণ ও সিজদার বিশ্বজনীন তাৎপর্যের আলোকে আলম এম.-এর তুলনামূলক গবেষণা নিবন্ধ।",
+  "excerpt_en": "An investigative analysis into whether the Persian term Namaz equates to Quranic Salat and Salawat, examining universal cosmic submission (Sujud of shadows, stars, and mountains) alongside historical parallels in ancient Zoroastrian liturgical prayer by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-07T18:00:00.000Z",
+  "created_at": "2026-10-07T18:00:00.000Z",
+  "updated_at": "2026-10-07T18:00:00.000Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সালাত",
+    "নামাজ",
+    "সালাওয়াত",
+    "সিজদা",
+    "রুকূ",
+    "জরথুস্ত্রীয় প্রার্থনা",
+    "আভেস্তা",
+    "শব্দতত্ত্ব",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+{
   "id": "880fd638-5c84-40d1-ad98-4e22ccd9940c",
   "slug": "animals-in-the-quran",
   "title_bn": "কুরআনে প্রাণী: সৃষ্টিজগত, উপমা ও মানবচেতনার আয়না",

@@ -12,6 +12,14 @@ export interface ArticleNavItem {
 }
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
+{
+  "id": "4c577b20-f482-4c89-9a3a-79374ec414cc",
+  "slug": "namaz-salat-and-ancient-zoroastrian-prayer",
+  "title_bn": "নামাজ কি কুরআনের বিষয়? সালাত, সালাওয়াত এবং প্রাচীন জরথুস্ত্রীয় প্রার্থনার একটি তুলনামূলক পাঠ",
+  "title_en": "Is Namaz a Subject of the Quran? A Comparative Reading of Salat, Salawat, and Ancient Zoroastrian Prayer",
+  "published_at": "2026-10-07T18:00:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
   {
     "id": "880fd638-5c84-40d1-ad98-4e22ccd9940c",
     "slug": "animals-in-the-quran",
