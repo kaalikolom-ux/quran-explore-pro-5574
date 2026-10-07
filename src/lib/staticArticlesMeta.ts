@@ -3,6 +3,80 @@ import type { StaticArticleMeta } from "./staticCategories.ts";
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "c809dfce-1a79-4d77-a904-628c85b9e5b3",
+  "slug": "zoroastrianism-history-theology-and-ancient-iranian-thought",
+  "title_bn": "জরাথুস্ট্রবাদ: ইতিহাস, ধর্মতত্ত্ব ও প্রাচীন ইরানি চিন্তার একটি একাডেমিক পাঠ",
+  "title_en": "Zoroastrianism: History, Theology, and an Academic Reading of Ancient Iranian Thought",
+  "excerpt_bn": "জরাথুস্ট্রবাদ কি শুধুই “অগ্নিপূজা”, নাকি এক সুগভীর নৈতিক-দার্শনিক মহাজাগতিক দর্শন? আবেস্তা, গাথা, আহুরা মাজদা, আশা বনাম দ্রুজ, ভালো-মন্দের দ্বৈততা, চিনভাত সেতু এবং ইসলামের সঙ্গে তুলনামূলক ঐতিহাসিক পরিপ্রেক্ষিত নিয়ে আলম এম.-এর বস্তুনিষ্ঠ একাডেমিক গবেষণা নিবন্ধ।",
+  "excerpt_en": "An objective academic inquiry into Zoroastrianism by Alam M., exploring the Gathas, Avesta, Ahura Mazda, Asha vs Druj, moral agency, cosmic renewal (Frashokereti), and historical parallels with Abrahamic theology.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-07T19:30:00.000Z",
+  "created_at": "2026-10-07T19:30:00.000Z",
+  "updated_at": "2026-10-07T19:30:00.000Z",
+  "tags": [
+    "একাডেমিক",
+    "গবেষণা",
+    "জরাথুস্ট্রবাদ",
+    "জরথুস্ত্র",
+    "আবেস্তা",
+    "গাথা",
+    "আহুরা মাজদা",
+    "ইতিহাস",
+    "ধর্মতত্ত্ব",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "ac88073f-6774-4f58-ae95-c86495bf7e31",
+  "category_ids": [
+    "ac88073f-6774-4f58-ae95-c86495bf7e31",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "ac88073f-6774-4f58-ae95-c86495bf7e31",
+    "name_bn": "একাডেমিক",
+    "name_en": "Academic",
+    "slug": "academic",
+    "description_bn": "ধর্মতত্ত্ব, ইতিহাস, তুলনামূলক ধর্মতত্ত্ব ও প্রাচীন সভ্যতার দার্শনিক চিন্তার বস্তুনিষ্ঠ একাডেমিক গবেষণা ও বিশ্লেষণ।",
+    "description_en": "Academic research, theology, comparative religion, and philosophical studies of ancient civilizations by Alam M.",
+    "sort_order": 6,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "ac88073f-6774-4f58-ae95-c86495bf7e31",
+      "name_bn": "একাডেমিক",
+      "name_en": "Academic",
+      "slug": "academic",
+      "description_bn": "ধর্মতত্ত্ব, ইতিহাস, তুলনামূলক ধর্মতত্ত্ব ও প্রাচীন সভ্যতার দার্শনিক চিন্তার বস্তুনিষ্ঠ একাডেমিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Academic research, theology, comparative religion, and philosophical studies of ancient civilizations by Alam M.",
+      "sort_order": 6,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+{
   "id": "4c577b20-f482-4c89-9a3a-79374ec414cc",
   "slug": "namaz-salat-and-ancient-zoroastrian-prayer",
   "title_bn": "নামাজ কি কুরআনের বিষয়? সালাত, সালাওয়াত এবং প্রাচীন জরথুস্ত্রীয় প্রার্থনার একটি তুলনামূলক পাঠ",

@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "c809dfce-1a79-4d77-a904-628c85b9e5b3",
+  "slug": "zoroastrianism-history-theology-and-ancient-iranian-thought",
+  "title_bn": "জরাথুস্ট্রবাদ: ইতিহাস, ধর্মতত্ত্ব ও প্রাচীন ইরানি চিন্তার একটি একাডেমিক পাঠ",
+  "title_en": "Zoroastrianism: History, Theology, and an Academic Reading of Ancient Iranian Thought",
+  "published_at": "2026-10-07T19:30:00.000Z",
+  "category_id": "ac88073f-6774-4f58-ae95-c86495bf7e31"
+},
+{
   "id": "4c577b20-f482-4c89-9a3a-79374ec414cc",
   "slug": "namaz-salat-and-ancient-zoroastrian-prayer",
   "title_bn": "নামাজ কি কুরআনের বিষয়? সালাত, সালাওয়াত এবং প্রাচীন জরথুস্ত্রীয় প্রার্থনার একটি তুলনামূলক পাঠ",

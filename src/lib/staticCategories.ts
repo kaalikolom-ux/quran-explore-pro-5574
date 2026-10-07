@@ -43,6 +43,17 @@ export interface StaticArticleMeta {
 
 export const STATIC_CATEGORIES: StaticCategory[] = [
   {
+      "id": "ac88073f-6774-4f58-ae95-c86495bf7e31",
+      "name_bn": "একাডেমিক",
+      "name_en": "Academic",
+      "slug": "academic",
+      "description_bn": "ধর্মতত্ত্ব, ইতিহাস, তুলনামূলক ধর্মতত্ত্ব ও প্রাচীন সভ্যতার দার্শনিক চিন্তার বস্তুনিষ্ঠ একাডেমিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Academic research, theology, comparative religion, and philosophical studies of ancient civilizations by Alam M.",
+      "sort_order": 6,
+      "is_restricted": false,
+      "show_in_menu": true
+  },
+  {
     "id": "026ab14b-6fa0-47b4-bced-d27d9d90fff7",
     "name_bn": "ফিচার্ড",
     "name_en": "Featured",
