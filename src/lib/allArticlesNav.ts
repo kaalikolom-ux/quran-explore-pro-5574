@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "30294b14-344a-478d-8a53-205dc2788708",
+  "slug": "primordial-element-of-creation-and-the-throne-hud-11-7",
+  "title_bn": "সৃষ্টির আদি উপাদান ও আরশ: সূরা হূদ ১১:৭-এর একটি কুরআনভিত্তিক ভাষাতাত্ত্বিক বিশ্লেষণ",
+  "title_en": "The Primordial Element of Creation and the Throne: A Quranic Linguistic Analysis of Surah Hud 11:7",
+  "published_at": "2026-10-07T22:10:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "c809dfce-1a79-4d77-a904-628c85b9e5b3",
   "slug": "zoroastrianism-history-theology-and-ancient-iranian-thought",
   "title_bn": "জরাথুস্ট্রবাদ: ইতিহাস, ধর্মতত্ত্ব ও প্রাচীন ইরানি চিন্তার একটি একাডেমিক পাঠ",
