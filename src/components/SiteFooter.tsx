@@ -12,10 +12,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
+import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { formatNumberBn } from "@/lib/visitorTracker";
 
 const footerLinkClass =
-  "w-fit rounded-md border border-transparent px-3 py-1.5 text-muted-foreground transition-all duration-200 hover:bg-secondary hover:text-foreground hover:translate-x-1 font-medium";
+  "w-fit rounded-md border border-transparent px-3 py-1.5 text-[#5c4a38] dark:text-muted-foreground transition-all duration-200 hover:bg-[#b88e58]/15 dark:hover:bg-primary/15 hover:text-foreground hover:translate-x-1 font-medium";
 
 const emailSchema = z.string().trim().email("সঠিক ইমেইল এড্রেস লিখুন");
 
@@ -120,8 +121,9 @@ export function SiteFooter() {
     socialSettings?.showFooterSocial !== false;
 
   return (
-    <footer className="border-t border-border bg-card text-card-foreground">
-      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 pt-10 pb-32 sm:py-12 sm:grid-cols-3">
+    <footer className="relative overflow-hidden border-t border-[#c4aa82]/40 dark:border-primary/20 bg-[var(--gradient-hero)] text-foreground contain-paint transition-colors duration-300">
+      <PageHeroBackground alt="কুরআন অন্বেষা ফুটার আবহ" />
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-8 px-4 pt-10 pb-32 sm:py-12 sm:grid-cols-3">
         
         {/* ১. পরিচিতি ও সর্ব বামের কলামের সোশ্যাল আইকনসমূহ */}
         <div className="flex flex-col">
@@ -130,14 +132,14 @@ export function SiteFooter() {
             <QuranExplorerLogo size="md" />
           </Link>
 
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground font-normal">
+          <p className="mt-3 text-sm leading-relaxed text-[#4b3c2e]/90 dark:text-muted-foreground font-normal">
             {footerSettings?.aboutText || t("tagline")}
           </p>
 
           {/* ফুটারের সর্ব বামের কলামের নিচে সোশ্যাল মিডিয়া আইকন এড/প্রদর্শন */}
           {showFooterSocial && (
             <div className="mt-5">
-              <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+              <div className="text-[11px] font-semibold text-[#6d553b] dark:text-muted-foreground uppercase tracking-wider mb-2">
                 {lang === "en" ? "Connect With Us" : "সোশ্যাল মিডিয়া"}
               </div>
               <SocialLinks />
@@ -201,7 +203,7 @@ export function SiteFooter() {
                 <p className="font-semibold text-foreground">
                   {lang === "en" ? "Subscribe to Newsletter" : "নিউজলেটার সাবস্ক্রাইব করুন"}
                 </p>
-                <p className="mt-1 text-xs text-muted-foreground">
+                <p className="mt-1 text-xs text-[#5c4a38] dark:text-muted-foreground">
                   {lang === "en"
                     ? "Get updates on new articles and scientific Quran translations."
                     : "নতুন আর্টিকেল এবং বিজ্ঞানভিত্তিক অনুবাদের আপডেট সরাসরি ইমেইলে পান।"}
@@ -209,7 +211,7 @@ export function SiteFooter() {
               </div>
 
               {subscribed ? (
-                <div className="flex items-center gap-2 rounded-xl bg-secondary p-3 text-xs text-foreground border border-border">
+                <div className="flex items-center gap-2 rounded-xl bg-[#fbf7ee]/90 dark:bg-[#12171f]/90 backdrop-blur-xs p-3 text-xs text-foreground border border-[#c4aa82]/40 dark:border-border/80">
                   <CheckCircle2 className="size-4 text-[#b88e58] dark:text-[#ecd599]" />
                   <span>{lang === "en" ? "Subscribed successfully!" : "সফলভাবে সাবস্ক্রাইব করা হয়েছে!"}</span>
                 </div>
@@ -221,7 +223,7 @@ export function SiteFooter() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="h-10 rounded-xl border-border bg-background text-foreground placeholder:text-muted-foreground text-xs"
+                    className="h-10 rounded-xl border-[#c4aa82]/50 dark:border-border/80 bg-[#fbf7ee]/90 dark:bg-[#12171f]/90 text-foreground placeholder:text-muted-foreground text-xs backdrop-blur-xs focus-visible:border-primary"
                   />
                   <Button
                     type="submit"
@@ -239,7 +241,7 @@ export function SiteFooter() {
           )}
 
           {/* কপিরাইট ও ডেভেলপার ব্র্যান্ডিং */}
-          <div className="pt-3.5 mt-1 text-xs text-muted-foreground border-t border-border space-y-1.5">
+          <div className="pt-3.5 mt-1 text-xs text-[#5c4a38] dark:text-muted-foreground border-t border-[#c4aa82]/30 dark:border-border/80 space-y-1.5">
             <p className="flex items-center gap-1.5 flex-wrap">
               <span>© {lang === "bn" ? formatNumberBn(new Date().getFullYear()) : new Date().getFullYear()}</span>
               <span className="font-logo text-[15px] font-semibold text-[#b88e58] dark:text-[#ecd599] tracking-wide select-none">

@@ -4,6 +4,7 @@ interface PageHeroBackgroundProps {
   className?: string;
   alt?: string;
   fadeBottom?: boolean;
+  fadeTop?: boolean;
   intensity?: "normal" | "subtle";
 }
 
@@ -20,6 +21,7 @@ export function PageHeroBackground({
   className = "",
   alt = "কুরআন অন্বেষা — ব্যাকগ্রাউন্ড আবহ",
   fadeBottom = false,
+  fadeTop = false,
   intensity = "normal",
 }: PageHeroBackgroundProps) {
   const isSubtle = intensity === "subtle";
@@ -49,6 +51,11 @@ export function PageHeroBackground({
 
       {/* Sepia warm radiant ambient tint overlay for Light theme */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#d3b88e]/35 via-transparent to-[#fbf7ee]/70 dark:hidden pointer-events-none" />
+
+      {/* Optional smooth top fade into body background */}
+      {fadeTop && (
+        <div className="absolute inset-x-0 top-0 h-16 sm:h-24 bg-gradient-to-b from-background via-background/60 to-transparent pointer-events-none" />
+      )}
 
       {/* Optional smooth bottom fade into body background */}
       {fadeBottom && (
