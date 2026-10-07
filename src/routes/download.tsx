@@ -18,6 +18,7 @@ import { usePrefs } from "@/lib/prefs";
 import { useIsAdmin } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
+import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 export const Route = createFileRoute("/download")({
   head: () => ({
@@ -45,88 +46,90 @@ function DownloadPage() {
       <div className="max-w-3xl mx-auto space-y-10">
         
         {/* হিরো সেকশন */}
-        <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-gradient-to-b from-card via-card/90 to-card p-6 sm:p-10 text-center shadow-xl backdrop-blur-xl">
-          <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-48 w-96 rounded-full bg-[#b88e58]/15 blur-3xl" />
+        <div className="relative overflow-hidden rounded-3xl border border-[#c4aa82]/40 dark:border-primary/20 bg-[var(--gradient-hero)] contain-paint transition-colors duration-300 p-6 sm:p-10 text-center shadow-xl backdrop-blur-xl">
+          <PageHeroBackground alt="কুরআন অ্যান্ড্রয়েড অ্যাপ ডাউনলোড" />
 
-          {/* ব্যাজ */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#b88e58]/40 bg-[#b88e58]/10 px-3.5 py-1 text-xs font-semibold text-[#b88e58] dark:text-[#ecd599] mb-6">
-            <Sparkles className="size-3.5 animate-pulse text-[#b88e58]" />
-            <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + অটো-সিঙ্ক + notabene inc. (v3.3.5)" : "Dual Support: Offline + Auto-Sync + notabene inc. (v3.3.5)"}</span>
+          <div className="relative z-10">
+            {/* ব্যাজ */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold shadow-xs backdrop-blur-md mb-6 transition-colors">
+              <Sparkles className="size-3.5 animate-pulse text-[#a16e03] dark:text-[#b88e58]" />
+              <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + অটো-সিঙ্ক + notabene inc. (v3.3.5)" : "Dual Support: Offline + Auto-Sync + notabene inc. (v3.3.5)"}</span>
+            </div>
+
+            {/* অ্যাপ আইকন */}
+            <div className="relative mx-auto mb-5 flex items-center justify-center">
+              <QuranLogoBadge 
+                className="size-24 sm:size-28 rounded-3xl shadow-2xl border-2 border-[#d4af6a]/80"
+                iconClassName="size-14 sm:size-16"
+              />
+            </div>
+
+            {/* অ্যাপের নাম */}
+            <h1 className="text-3xl sm:text-5xl font-extrabold font-serif tracking-tight text-foreground leading-tight">
+              <span>কুরআন</span>
+            </h1>
+
+            <p className="mt-2 text-xs sm:text-sm font-semibold text-[#a16e03] dark:text-[#ecd599]">
+              Published by notabene inc. • Created by Alam M
+            </p>
+
+            <p className="mt-3 text-xs sm:text-sm text-[#4b3c2e]/90 dark:text-[#f4f4f6]/85 max-w-md mx-auto leading-relaxed font-medium">
+              {lang === "bn" 
+                ? "সম্পূর্ণ ১০০% অফলাইন ও অনলাইন অটো-সিঙ্ক — ইন্টারনেট ছাড়াই ১১৪টি সূরার পূর্ণাঙ্গ পাঠ, শব্দে শব্দে অর্থ ও অনুবাদ এবং অনলাইনে গেলেই স্বয়ংক্রিয় ব্যাকগ্রাউন্ড সিঙ্ক্রোনাইজেশন।"
+                : "100% Offline + Online Auto-Sync — Read all 114 Surahs, word-by-word meanings, verified translations completely offline, with seamless automatic background synchronization when connected."}
+            </p>
+
+            {/* মেটাডাটা ব্যাজ গ্রিড */}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs">
+              <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
+                🏷️ Version: <strong className="text-[#a16e03] dark:text-[#ecd599] font-bold">3.3.5</strong>
+              </span>
+              <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
+                🏢 Publisher: <strong className="text-foreground font-bold">notabene inc.</strong>
+              </span>
+              <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
+                📦 Package: <code className="text-[#a16e03] dark:text-[#ecd599] font-mono font-bold">com.notabene.quranexplorer</code>
+              </span>
+              <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
+                👤 Creator: <strong className="text-foreground font-bold">Alam M</strong>
+              </span>
+              <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
+                ⚡ All 114 Surahs Offline
+              </span>
+            </div>
+
+            {/* ডাউনলোড অ্যাকশন বাটন */}
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <Button asChild size="lg" className="w-full sm:w-auto h-12 px-8 text-sm font-bold rounded-2xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] shadow-lg shadow-[rgba(184,142,88,0.35)] cursor-pointer">
+                <a href="/downloads/Quran-Explorer-Offline-v3.3.5.apk" download="Quran-Explorer-Offline-v3.3.5.apk">
+                  <Download className="size-4.5 mr-2 text-[#0b0f13]" />
+                  <span>{lang === "bn" ? "অ্যান্ড্রয়েড APK ডাউনলোড (v3.3.5)" : "Download Android APK (v3.3.5)"}</span>
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-12 px-6 text-sm font-bold rounded-2xl border-[#c4aa82]/60 dark:border-border bg-card/80 hover:bg-secondary/80 text-foreground cursor-pointer shadow-sm">
+                <a href="#ios-guide">
+                  <Apple className="size-4.5 mr-2 text-foreground" />
+                  <span>{lang === "bn" ? "iPhone / iPad এ ইনস্টল" : "Install on iPhone / iPad"}</span>
+                </a>
+              </Button>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
+              <span className="text-[#a16e03] dark:text-[#ecd599] font-medium">
+                ✓ {lang === "bn" ? "১০০% অফলাইন + অনলাইন অটো-সিঙ্ক" : "100% Offline + Online Auto-Sync"}
+              </span>
+              <span>•</span>
+              <span className="text-foreground font-medium">
+                © {new Date().getFullYear()} notabene inc. All rights reserved.
+              </span>
+            </div>
+
+            <p className="mt-3 text-[11px] text-muted-foreground/80">
+              {lang === "bn" 
+                ? "✓ সরাসরি ডিভাইসে ইনস্টলযোগ্য • ভাইরাস ও ম্যালওয়্যার মুক্ত অফিসিয়াল রিলিজ"
+                : "✓ Direct installable • Safe & verified official release"}
+            </p>
           </div>
-
-          {/* অ্যাপ আইকন */}
-          <div className="relative mx-auto mb-5 flex items-center justify-center">
-            <QuranLogoBadge 
-              className="size-24 sm:size-28 rounded-3xl shadow-2xl border-2 border-[#d4af6a]/80"
-              iconClassName="size-14 sm:size-16"
-            />
-          </div>
-
-          {/* অ্যাপের নাম */}
-          <h1 className="text-3xl sm:text-5xl font-extrabold font-serif tracking-tight text-foreground leading-tight">
-            <span>কুরআন</span>
-          </h1>
-
-          <p className="mt-2 text-xs sm:text-sm font-semibold text-[#b88e58] dark:text-[#ecd599]">
-            Published by notabene inc. • Created by Alam M
-          </p>
-
-          <p className="mt-3 text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed font-medium">
-            {lang === "bn" 
-              ? "সম্পূর্ণ ১০০% অফলাইন ও অনলাইন অটো-সিঙ্ক — ইন্টারনেট ছাড়াই ১১৪টি সূরার পূর্ণাঙ্গ পাঠ, শব্দে শব্দে অর্থ ও অনুবাদ এবং অনলাইনে গেলেই স্বয়ংক্রিয় ব্যাকগ্রাউন্ড সিঙ্ক্রোনাইজেশন।"
-              : "100% Offline + Online Auto-Sync — Read all 114 Surahs, word-by-word meanings, verified translations completely offline, with seamless automatic background synchronization when connected."}
-          </p>
-
-          {/* মেটাডাটা ব্যাজ গ্রিড */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs">
-            <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              🏷️ Version: <strong className="text-[#b88e58] dark:text-[#ecd599] font-bold">3.3.5</strong>
-            </span>
-            <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              🏢 Publisher: <strong className="text-foreground font-bold">notabene inc.</strong>
-            </span>
-            <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              📦 Package: <code className="text-[#b88e58] dark:text-[#ecd599] font-mono font-bold">com.notabene.quranexplorer</code>
-            </span>
-            <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              👤 Creator: <strong className="text-foreground font-bold">Alam M</strong>
-            </span>
-            <span className="px-3 py-1 rounded-xl bg-secondary text-foreground border border-border/80 font-medium">
-              ⚡ All 114 Surahs Offline
-            </span>
-          </div>
-
-          {/* ডাউনলোড অ্যাকশন বাটন */}
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-            <Button asChild size="lg" className="w-full sm:w-auto h-12 px-8 text-sm font-bold rounded-2xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] shadow-lg shadow-[rgba(184,142,88,0.35)] cursor-pointer">
-              <a href="/downloads/Quran-Explorer-Offline-v3.3.5.apk" download="Quran-Explorer-Offline-v3.3.5.apk">
-                <Download className="size-4.5 mr-2 text-[#0b0f13]" />
-                <span>{lang === "bn" ? "অ্যান্ড্রয়েড APK ডাউনলোড (v3.3.5)" : "Download Android APK (v3.3.5)"}</span>
-              </a>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-12 px-6 text-sm font-bold rounded-2xl border-border bg-card/80 hover:bg-secondary/80 text-foreground cursor-pointer shadow-sm">
-              <a href="#ios-guide">
-                <Apple className="size-4.5 mr-2 text-foreground" />
-                <span>{lang === "bn" ? "iPhone / iPad এ ইনস্টল" : "Install on iPhone / iPad"}</span>
-              </a>
-            </Button>
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
-            <span className="text-[#b88e58] dark:text-[#ecd599] font-medium">
-              ✓ {lang === "bn" ? "১০০% অফলাইন + অনলাইন অটো-সিঙ্ক" : "100% Offline + Online Auto-Sync"}
-            </span>
-            <span>•</span>
-            <span className="text-foreground font-medium">
-              © {new Date().getFullYear()} notabene inc. All rights reserved.
-            </span>
-          </div>
-
-          <p className="mt-3 text-[11px] text-muted-foreground/80">
-            {lang === "bn" 
-              ? "✓ সরাসরি ডিভাইসে ইনস্টলযোগ্য • ভাইরাস ও ম্যালওয়্যার মুক্ত অফিসিয়াল রিলিজ"
-              : "✓ Direct installable • Safe & verified official release"}
-          </p>
         </div>
 
         {/* অ্যাপের বিশেষ বৈশিষ্ট্যসমূহ */}

@@ -7,6 +7,7 @@ import { useBookmarks } from "@/lib/bookmarks";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
 import { useResponsivePageSize } from "@/hooks/use-mobile";
+import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 export const Route = createFileRoute("/bookmarks")({
   head: () => ({
@@ -38,22 +39,36 @@ function BookmarksPage() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-12">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-semibold flex items-center gap-2">
-            <Bookmark className="size-7 text-primary" /> {t("bookmarks")}
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            আপনার পছন্দের সুরা, আয়াত এবং আর্টিকেলসমূহ এখানে সংরক্ষিত থাকবে।
-          </p>
+    <div className="min-h-screen bg-background text-foreground">
+      {/* হিরো ব্যানার সেকশন — হোম পেইজের আদলে লাইট ও ডার্ক মোডের ব্র্যান্ড ব্যাকগ্রাউন্ড */}
+      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border/40">
+        <PageHeroBackground alt="বুকমার্কসমূহ — কুরআন অন্বেষা" fadeBottom />
+
+        <div className="relative z-10 mx-auto max-w-4xl px-4">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
+                <Bookmark className="size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
+                <span>সংরক্ষিত তালিকা</span>
+              </span>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-foreground leading-snug">
+                {t("bookmarks")}
+              </h1>
+              <p className="mt-2 text-xs sm:text-sm text-[#4b3c2e]/90 dark:text-[#f4f4f6]/85 max-w-xl leading-relaxed font-normal">
+                আপনার পছন্দের সুরা, আয়াত এবং গবেষণামূলক প্রবন্ধসমূহ এখানে নিরাপদে সংরক্ষিত থাকবে।
+              </p>
+            </div>
+
+            {bookmarks.length > 0 && (
+              <Button variant="outline" size="sm" onClick={clearBookmarks} className="text-xs cursor-pointer border-destructive/40 text-destructive hover:bg-destructive/10 shrink-0">
+                <Trash2 className="size-3.5 mr-1.5 text-destructive" /> সব মুছে ফেলুন
+              </Button>
+            )}
+          </div>
         </div>
-        {bookmarks.length > 0 && (
-          <Button variant="outline" size="sm" onClick={clearBookmarks}>
-            <Trash2 className="size-4 mr-1.5 text-destructive" /> সব মুছে ফেলুন
-          </Button>
-        )}
-      </div>
+      </section>
+
+      <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:py-12">
 
       {bookmarks.length === 0 ? (
         <div className="card-soft mt-8 p-12 text-center">
@@ -157,6 +172,7 @@ function BookmarksPage() {
           )}
         </>
       )}
+      </div>
     </div>
   );
 }

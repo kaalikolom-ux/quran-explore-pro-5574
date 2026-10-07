@@ -13,6 +13,7 @@ import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { STATIC_AUTHORS, STATIC_CATEGORIES } from "@/lib/staticCategories";
 import { isUuid } from "@/lib/utils";
 import { ArticleCardCover } from "@/components/ArticleCardCover";
+import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 const authorSearchSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),
@@ -237,30 +238,34 @@ function AuthorDetailPage() {
         </Button>
       </div>
 
-      {/* লেখক পরিচিতি হেডার বক্স */}
-      <div className="card-soft p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
-        {author.image_url ? (
-          <img
-            src={author.image_url}
-            alt={name}
-            className="size-24 rounded-full object-cover border-2 border-primary/30 shadow-md"
-          />
-        ) : (
-          <div className="flex size-24 items-center justify-center rounded-full bg-primary/10 text-primary border border-primary/20">
-            <User className="size-12" />
-          </div>
-        )}
+      {/* লেখক পরিচিতি হিরো হেডার বক্স — হোম পেইজের আদলে লাইট ও ডার্ক মোডের ব্র্যান্ড ব্যাকগ্রাউন্ড */}
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#c4aa82]/40 dark:border-primary/20 bg-[var(--gradient-hero)] p-6 sm:p-8 shadow-xs contain-paint transition-colors duration-300">
+        <PageHeroBackground alt={name} fadeBottom />
 
-        <div className="space-y-2 flex-1">
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-foreground">{name}</h1>
-          <p className="text-xs text-primary font-medium inline-flex items-center gap-1 bg-primary/10 px-2.5 py-0.5 rounded-full">
-            <FileText className="size-3" /> {toBnDigits(authorArticles.length, lang !== "en")} {lang === "en" ? "Published Articles" : "টি প্রকাশিত আর্টিকেল"}
-          </p>
-          {bio && (
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed pt-1 font-serif max-w-2xl">
-              {bio}
-            </p>
+        <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+          {author.image_url ? (
+            <img
+              src={author.image_url}
+              alt={name}
+              className="size-24 rounded-full object-cover border-2 border-[#c4aa82] dark:border-primary/40 shadow-md"
+            />
+          ) : (
+            <div className="flex size-24 items-center justify-center rounded-full bg-primary/10 text-primary border border-primary/20">
+              <User className="size-12" />
+            </div>
           )}
+
+          <div className="space-y-2 flex-1">
+            <h1 className="text-2xl sm:text-3xl font-bold font-serif text-foreground">{name}</h1>
+            <p className="text-xs text-primary font-semibold inline-flex items-center gap-1 bg-[#fbf7ee]/95 dark:bg-[#12171f]/90 border border-[#c4aa82]/40 dark:border-primary/30 px-3 py-1 rounded-full shadow-xs">
+              <FileText className="size-3" /> {toBnDigits(authorArticles.length, lang !== "en")} {lang === "en" ? "Published Articles" : "টি প্রকাশিত আর্টিকেল"}
+            </p>
+            {bio && (
+              <p className="text-xs sm:text-sm text-[#4b3c2e]/90 dark:text-[#f4f4f6]/85 leading-relaxed pt-1 font-serif max-w-2xl font-normal">
+                {bio}
+              </p>
+            )}
+          </div>
         </div>
       </div>
 

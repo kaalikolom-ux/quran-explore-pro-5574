@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { usePrefs } from "@/lib/prefs";
 import { usePage } from "@/lib/site";
+import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 export const Route = createFileRoute("/p/$slug")({
   head: () => ({
@@ -54,18 +55,30 @@ function PageView() {
     lang === "en" && page.data.content_en ? page.data.content_en : page.data.content_bn;
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-4 py-12">
-      <h1 className="font-display text-3xl font-semibold">{title}</h1>
-      <div className="mt-6 space-y-4 text-base leading-relaxed">
-        {(content ?? "")
-          .split(/\n{2,}/)
-          .filter(Boolean)
-          .map((para, i) => (
-            <p key={i} className="whitespace-pre-line">
-              {para}
-            </p>
-          ))}
-      </div>
-    </article>
+    <div className="min-h-screen bg-background text-foreground">
+      {/* হিরো ব্যানার সেকশন — হোম পেইজের আদলে লাইট ও ডার্ক মোডের ব্র্যান্ড ব্যাকগ্রাউন্ড */}
+      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border/40">
+        <PageHeroBackground alt={title || "কুরআন অন্বেষা"} fadeBottom />
+
+        <div className="relative z-10 mx-auto max-w-3xl px-4 text-center">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-foreground leading-snug">
+            {title}
+          </h1>
+        </div>
+      </section>
+
+      <article className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
+        <div className="space-y-4 text-base leading-relaxed">
+          {(content ?? "")
+            .split(/\n{2,}/)
+            .filter(Boolean)
+            .map((para, i) => (
+              <p key={i} className="whitespace-pre-line">
+                {para}
+              </p>
+            ))}
+        </div>
+      </article>
+    </div>
   );
 }

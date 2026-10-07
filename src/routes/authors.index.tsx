@@ -9,6 +9,7 @@ import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { STATIC_AUTHORS } from "@/lib/staticCategories";
 import { Pagination } from "@/components/ui/pagination";
 import { useResponsivePageSize } from "@/hooks/use-mobile";
+import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 function toBnDigits(num: number | string, isBn: boolean): string {
   if (!isBn) return String(num);
@@ -187,21 +188,31 @@ function AuthorsDirectoryPage() {
   );
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12">
-      <div id="authors-directory-top" className="scroll-mt-6" />
+    <div className="min-h-screen bg-background text-foreground">
+      {/* হিরো ব্যানার সেকশন — হোম পেইজের আদলে লাইট ও ডার্ক মোডের পূর্ণাঙ্গ লাক্সারি থিম */}
+      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border/40">
+        <PageHeroBackground alt="লেখক ও গবেষকবৃন্দ" fadeBottom />
 
-      {/* কলম আইকনসহ ডেডিকেটেড পেইজ হেডার */}
-      <div className="mb-10 text-center max-w-2xl mx-auto space-y-2">
-        <div className="inline-flex items-center justify-center size-12 rounded-2xl bg-primary/10 text-primary mb-2 shadow-xs border border-primary/20">
-          <PenTool className="size-6" />
+        <div className="relative z-10 mx-auto max-w-5xl px-4 text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
+            <PenTool className="size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
+            <span>{lang === "en" ? "Authors & Scholars" : "লেখক ও গবেষকবৃন্দ"}</span>
+          </span>
+
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-foreground leading-snug">
+            {lang === "en" ? "Authors & Contributors" : "লেখক ও গবেষকবৃন্দ"}
+          </h1>
+
+          <p className="mt-2 text-xs sm:text-sm text-[#4b3c2e]/90 dark:text-[#f4f4f6]/85 max-w-xl mx-auto leading-relaxed font-normal">
+            {lang === "en"
+              ? "Distinguished scholars and reflective researchers contributing deep Tadabbur articles."
+              : "পবিত্র কুরআনের জ্ঞানগর্ভ তাদাব্বুর ও গবেষণাধর্মী লেখালেখির সাথে যুক্ত বিজ্ঞ লেখক ও চিন্তকগণ।"}
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-bold font-serif text-foreground">
-          {lang === "en" ? "Authors & Contributors" : "লেখক ও গবেষকবৃন্দ"}
-        </h1>
-        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-          কুরআনের জ্ঞানগর্ভ তাদাব্বুর ও গবেষণাধর্মী লেখালেখির সাথে যুক্ত বিজ্ঞ লেখক ও চিন্তকগণ।
-        </p>
-      </div>
+      </section>
+
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
+        <div id="authors-directory-top" className="scroll-mt-6" />
 
       {isLoading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -291,6 +302,7 @@ function AuthorsDirectoryPage() {
           )}
         </>
       )}
+      </div>
     </div>
   );
 }

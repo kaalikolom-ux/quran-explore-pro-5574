@@ -26,6 +26,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
+import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 export const Route = createFileRoute("/settings")({
   component: SettingsPage,
@@ -335,24 +336,36 @@ function SettingsPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-8 space-y-8">
-      <div className="flex items-center justify-between border-b border-border/60 pb-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
-            <Sliders className="size-6 text-primary" />
-            {lang === "bn" ? "সেটিংস ও পছন্দসমূহ" : "Settings & Preferences"}
-          </h1>
-          <p className="text-xs text-muted-foreground mt-1">
-            {lang === "bn"
-              ? "অফলাইন ডাটা, ফন্ট সাইজ এবং ডিসপ্লে লেয়ার কাস্টমাইজ করুন"
-              : "Manage offline data, font scaling and customize display layers"}
-          </p>
+    <div className="min-h-screen bg-background text-foreground">
+      {/* হিরো ব্যানার সেকশন — হোম পেইজের আদলে লাইট ও ডার্ক মোডের ব্র্যান্ড ব্যাকগ্রাউন্ড */}
+      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border/40">
+        <PageHeroBackground alt="সেটিংস ও পছন্দসমূহ — কুরআন অন্বেষা" fadeBottom />
+
+        <div className="relative z-10 mx-auto max-w-4xl px-4">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
+                <Sliders className="size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
+                <span>কনফিগারেশন</span>
+              </span>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-foreground leading-snug">
+                {lang === "bn" ? "সেটিংস ও পছন্দসমূহ" : "Settings & Preferences"}
+              </h1>
+              <p className="mt-2 text-xs sm:text-sm text-[#4b3c2e]/90 dark:text-[#f4f4f6]/85 max-w-xl leading-relaxed font-normal">
+                {lang === "bn"
+                  ? "অফলাইন ডাটা, ফন্ট সাইজ এবং ডিসপ্লে লেয়ার কাস্টমাইজ করুন"
+                  : "Manage offline data, font scaling and customize display layers"}
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 self-start sm:self-auto shadow-xs">
+              <Check className="size-3.5" />
+              {lang === "bn" ? "স্বয়ংক্রিয় সংরক্ষিত" : "Auto saved"}
+            </span>
+          </div>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-          <Check className="size-3" />
-          {lang === "bn" ? "স্বয়ংক্রিয় সংরক্ষিত" : "Auto saved"}
-        </span>
-      </div>
+      </section>
+
+      <div className="mx-auto w-full max-w-4xl px-4 py-8 space-y-8">
 
       {/* অ্যাডমিন কন্ট্রোল ব্যানার (Admin Banner) */}
       {isAdmin && (
@@ -931,5 +944,6 @@ function SettingsPage() {
         </div>
       </div>
     </div>
+  </div>
   );
 }

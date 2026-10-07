@@ -73,6 +73,7 @@ const ArticleInlineEditorModal = React.lazy(() =>
 );
 import { ArticleVisitorStatsWidget } from "@/components/ArticleVisitorStatsWidget";
 import { ArticleReadingProgressBar } from "@/components/ArticleReadingProgressBar";
+import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { isUuid } from "@/lib/utils";
 import {
   isArticlePermanentlyDeleted,
@@ -1770,88 +1771,92 @@ function SingleArticlePage() {
         </div>
       </div>
 
-      {/* আর্টিকেল হেডার */}
-      <header className="mb-8 space-y-4">
-        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-foreground font-serif leading-tight">
-          {title}
-        </h1>
+      {/* আর্টিকেল হিরো ব্যানার — হোম পেইজের আদলে লাইট ও ডার্ক মোডের ব্র্যান্ড ব্যাকগ্রাউন্ড */}
+      <header className="relative overflow-hidden text-foreground mb-8 rounded-2xl sm:rounded-3xl border border-[#c4aa82]/40 dark:border-primary/20 bg-[var(--gradient-hero)] p-5 sm:p-8 shadow-xs contain-paint transition-colors duration-300">
+        <PageHeroBackground alt={title} fadeBottom />
 
-        {/* লেখক, তারিখ ও অ্যাকশন বার */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-y border-border/60 py-3 text-xs text-muted-foreground">
-          <div className="flex flex-wrap items-center gap-4">
-            {author && (
-              <Link
-                to="/authors/$id"
-                params={{ id: author.id }}
-                className="inline-flex items-center gap-1.5 font-semibold text-foreground hover:text-primary transition-colors cursor-pointer group"
-                title={`${authorName} এর সকল লেখা দেখুন`}
-              >
-                {author.image_url ? (
-                  <img
-                    src={author.image_url}
-                    alt={authorName || ""}
-                    className="size-5 rounded-full object-cover border border-border"
-                  />
-                ) : (
-                  <User className="size-3.5 text-primary group-hover:scale-110 transition-transform" />
-                )}
-                <span className="underline decoration-muted-foreground/40 underline-offset-4 group-hover:decoration-primary">
-                  {authorName}
+        <div className="relative z-10 space-y-4">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground font-serif leading-tight">
+            {title}
+          </h1>
+
+          {/* লেখক, তারিখ ও অ্যাকশন বার */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-y border-[#c4aa82]/30 dark:border-border/60 py-3 text-xs text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-4">
+              {author && (
+                <Link
+                  to="/authors/$id"
+                  params={{ id: author.id }}
+                  className="inline-flex items-center gap-1.5 font-semibold text-foreground hover:text-primary transition-colors cursor-pointer group"
+                  title={`${authorName} এর সকল লেখা দেখুন`}
+                >
+                  {author.image_url ? (
+                    <img
+                      src={author.image_url}
+                      alt={authorName || ""}
+                      className="size-6 rounded-full object-cover border border-[#c4aa82]/50 dark:border-border"
+                    />
+                  ) : (
+                    <User className="size-4 text-primary group-hover:scale-110 transition-transform" />
+                  )}
+                  <span className="underline decoration-muted-foreground/40 underline-offset-4 group-hover:decoration-primary">
+                    {authorName}
+                  </span>
+                </Link>
+              )}
+
+              {article.published_at && formatArticleDate(article.published_at, lang) && (
+                <span className="inline-flex items-center gap-1 text-[#4b3c2e]/80 dark:text-muted-foreground">
+                  <Calendar className="size-3.5" />
+                  {formatArticleDate(article.published_at, lang)}
                 </span>
-              </Link>
-            )}
-
-            {article.published_at && formatArticleDate(article.published_at, lang) && (
-              <span className="inline-flex items-center gap-1">
-                <Calendar className="size-3.5" />
-                {formatArticleDate(article.published_at, lang)}
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap justify-end">
-            <ArticleReactionBar
-              slug={article.slug}
-              articleId={article.id}
-              lang={lang}
-              variant="compact"
-            />
-
-            <button
-              type="button"
-              onClick={toggleBookmark}
-              className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs hover:bg-secondary transition-colors cursor-pointer"
-            >
-              {isBookmarked ? (
-                <>
-                  <BookmarkCheck className="size-3.5 text-primary fill-primary" />
-                  <span className="text-primary font-semibold">{lang === "en" ? "Saved" : "সংরক্ষিত"}</span>
-                </>
-              ) : (
-                <>
-                  <Bookmark className="size-3.5" />
-                  <span>{lang === "en" ? "Save" : "বুকমার্ক"}</span>
-                </>
               )}
-            </button>
+            </div>
 
-            <button
-              type="button"
-              onClick={handleShare}
-              className="inline-flex items-center gap-1 rounded-md border border-border px-2 py-1 text-xs hover:bg-secondary transition-colors cursor-pointer"
-            >
-              {copied ? (
-                <>
-                  <Check className="size-3.5 text-primary" />
-                  <span className="text-primary font-semibold">{lang === "en" ? "Copied" : "কপি হয়েছে"}</span>
-                </>
-              ) : (
-                <>
-                  <Share2 className="size-3.5" />
-                  <span>{lang === "en" ? "Share" : "শেয়ার"}</span>
-                </>
-              )}
-            </button>
+            <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap justify-end">
+              <ArticleReactionBar
+                slug={article.slug}
+                articleId={article.id}
+                lang={lang}
+                variant="compact"
+              />
+
+              <button
+                type="button"
+                onClick={toggleBookmark}
+                className="inline-flex items-center gap-1 rounded-md border border-[#c4aa82]/40 dark:border-border bg-background/80 px-2.5 py-1 text-xs hover:bg-secondary transition-colors cursor-pointer shadow-xs"
+              >
+                {isBookmarked ? (
+                  <>
+                    <BookmarkCheck className="size-3.5 text-primary fill-primary" />
+                    <span className="text-primary font-semibold">{lang === "en" ? "Saved" : "সংরক্ষিত"}</span>
+                  </>
+                ) : (
+                  <>
+                    <Bookmark className="size-3.5" />
+                    <span>{lang === "en" ? "Save" : "বুকমার্ক"}</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleShare}
+                className="inline-flex items-center gap-1 rounded-md border border-[#c4aa82]/40 dark:border-border bg-background/80 px-2.5 py-1 text-xs hover:bg-secondary transition-colors cursor-pointer shadow-xs"
+              >
+                {copied ? (
+                  <>
+                    <Check className="size-3.5 text-primary" />
+                    <span className="text-primary font-semibold">{lang === "en" ? "Copied" : "কপি হয়েছে"}</span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="size-3.5" />
+                    <span>{lang === "en" ? "Share" : "শেয়ার"}</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </header>

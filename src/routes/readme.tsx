@@ -40,6 +40,7 @@ import { toast } from "sonner";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
 import { useIsAdmin } from "@/lib/auth";
 import { formatNumberBn } from "@/lib/visitorTracker";
+import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 export const Route = createFileRoute("/readme")({
   head: () => ({
@@ -235,80 +236,84 @@ function ReadmePage() {
       </div>
 
       {/* ২. হিরো সেকশন ও লাইভ মেট্রিক ব্যাজ */}
-      <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-linear-to-b from-primary/10 via-primary/5 to-card p-6 sm:p-10 shadow-sm space-y-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <QuranLogoBadge className="h-14 w-14 sm:h-16 sm:w-16 rounded-[8px] shadow-md shrink-0" iconClassName="size-7 sm:size-8" />
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight font-display">
-                {lang === "bn" ? "কুরআন অন্বেষা — Quran Explorer" : "Quran Explorer Platform"}
-              </h1>
-              <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 font-medium">
-                {lang === "bn" 
-                  ? "বিজ্ঞানভিত্তিক গবেষণা, শব্দে শব্দে অর্থ ও কুরআন অন্বেষা প্ল্যাটফর্ম" 
-                  : "A Scientific Research, Word-by-Word Interlinear & Qur'an Explorer Digital Platform"}
-              </p>
+      <div className="relative overflow-hidden rounded-3xl border border-[#c4aa82]/40 dark:border-primary/20 bg-[var(--gradient-hero)] contain-paint transition-colors duration-300 p-6 sm:p-10 shadow-sm space-y-6">
+        <PageHeroBackground alt="কুরআন অন্বেষা আর্কিটেকচার" />
+
+        <div className="relative z-10 space-y-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-4">
+              <QuranLogoBadge className="h-14 w-14 sm:h-16 sm:w-16 rounded-[8px] shadow-md shrink-0" iconClassName="size-7 sm:size-8" />
+              <div>
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight font-display">
+                  {lang === "bn" ? "কুরআন অন্বেষা — Quran Explorer" : "Quran Explorer Platform"}
+                </h1>
+                <p className="text-xs sm:text-sm text-[#4b3c2e]/90 dark:text-[#f4f4f6]/85 mt-0.5 font-medium">
+                  {lang === "bn" 
+                    ? "বিজ্ঞানভিত্তিক গবেষণা, শব্দে শব্দে অর্থ ও কুরআন অন্বেষা প্ল্যাটফর্ম" 
+                    : "A Scientific Research, Word-by-Word Interlinear & Qur'an Explorer Digital Platform"}
+                </p>
+              </div>
+            </div>
+
+            {/* লাইভ অ্যাকশন বাটনসমূহ */}
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <Link
+                to="/surah/$id"
+                params={{ id: "1" }}
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs sm:text-sm font-semibold text-primary-foreground shadow-sm hover:opacity-90 transition-all"
+              >
+                <BookOpen className="size-4" />
+                <span>{lang === "bn" ? "কুরআন পাঠ" : "Read Quran"}</span>
+              </Link>
+              <Link
+                to="/lexicon"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#c4aa82]/60 dark:border-border bg-card/90 px-3.5 py-2 text-xs sm:text-sm font-semibold text-foreground hover:bg-secondary transition-all"
+              >
+                <BookA className="size-4 text-primary" />
+                <span>{lang === "bn" ? "শব্দকোষ" : "Lexicon"}</span>
+              </Link>
+              {isAdmin && (
+                <a
+                  href="https://github.com/kaalikolom-ux/quran-explore-pro-5574"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-primary/30 bg-card/90 px-3 py-2 text-xs font-semibold text-primary hover:text-foreground hover:bg-secondary transition-all"
+                  title={lang === "bn" ? "GitHub রিপোজিটরি (শুধুমাত্র অ্যাডমিন)" : "GitHub Repository (Admin Only)"}
+                >
+                  <Code2 className="size-4 text-primary" />
+                  <span>GitHub</span>
+                  <ExternalLink className="size-3 opacity-60" />
+                </a>
+              )}
             </div>
           </div>
 
-          {/* লাইভ অ্যাকশন বাটনসমূহ */}
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Link
-              to="/surah/$id"
-              params={{ id: "1" }}
-              className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs sm:text-sm font-semibold text-primary-foreground shadow-sm hover:opacity-90 transition-all"
-            >
-              <BookOpen className="size-4" />
-              <span>{lang === "bn" ? "কুরআন পাঠ" : "Read Quran"}</span>
-            </Link>
-            <Link
-              to="/lexicon"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-3.5 py-2 text-xs sm:text-sm font-semibold text-foreground hover:bg-secondary transition-all"
-            >
-              <BookA className="size-4 text-primary" />
-              <span>{lang === "bn" ? "শব্দকোষ" : "Lexicon"}</span>
-            </Link>
-            {isAdmin && (
-              <a
-                href="https://github.com/kaalikolom-ux/quran-explore-pro-5574"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-primary/30 bg-card px-3 py-2 text-xs font-semibold text-primary hover:text-foreground hover:bg-secondary transition-all"
-                title={lang === "bn" ? "GitHub রিপোজিটরি (শুধুমাত্র অ্যাডমিন)" : "GitHub Repository (Admin Only)"}
-              >
-                <Code2 className="size-4 text-primary" />
-                <span>GitHub</span>
-                <ExternalLink className="size-3 opacity-60" />
-              </a>
-            )}
-          </div>
-        </div>
-
-        {/* ব্যাজ ম্যাট্রিক্স */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2 border-t border-border/60">
-          <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
-            <div className="text-[10px] uppercase font-bold text-muted-foreground">Domain</div>
-            <div className="text-xs font-bold text-[#b88e58] dark:text-[#ecd599] truncate">wooniche.com</div>
-          </div>
-          <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
-            <div className="text-[10px] uppercase font-bold text-muted-foreground">GTmetrix</div>
-            <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Grade A (100%)</div>
-          </div>
-          <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
-            <div className="text-[10px] uppercase font-bold text-muted-foreground">Edge CDN</div>
-            <div className="text-xs font-bold text-amber-600 dark:text-amber-400">Cloudflare 300+</div>
-          </div>
-          <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
-            <div className="text-[10px] uppercase font-bold text-muted-foreground">Redis Cache</div>
-            <div className="text-xs font-bold text-purple-600 dark:text-purple-400">Upstash REST</div>
-          </div>
-          <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
-            <div className="text-[10px] uppercase font-bold text-muted-foreground">Database</div>
-            <div className="text-xs font-bold text-teal-600 dark:text-teal-400">Postgres RLS</div>
-          </div>
-          <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
-            <div className="text-[10px] uppercase font-bold text-muted-foreground">Runtime</div>
-            <div className="text-xs font-bold text-blue-600 dark:text-blue-400">React 19 + Bun</div>
+          {/* ব্যাজ ম্যাট্রিক্স */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2 border-t border-border/60">
+            <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
+              <div className="text-[10px] uppercase font-bold text-muted-foreground">Domain</div>
+              <div className="text-xs font-bold text-[#b88e58] dark:text-[#ecd599] truncate">wooniche.com</div>
+            </div>
+            <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
+              <div className="text-[10px] uppercase font-bold text-muted-foreground">GTmetrix</div>
+              <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Grade A (100%)</div>
+            </div>
+            <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
+              <div className="text-[10px] uppercase font-bold text-muted-foreground">Edge CDN</div>
+              <div className="text-xs font-bold text-amber-600 dark:text-amber-400">Cloudflare 300+</div>
+            </div>
+            <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
+              <div className="text-[10px] uppercase font-bold text-muted-foreground">Redis Cache</div>
+              <div className="text-xs font-bold text-purple-600 dark:text-purple-400">Upstash REST</div>
+            </div>
+            <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
+              <div className="text-[10px] uppercase font-bold text-muted-foreground">Database</div>
+              <div className="text-xs font-bold text-teal-600 dark:text-teal-400">Postgres RLS</div>
+            </div>
+            <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
+              <div className="text-[10px] uppercase font-bold text-muted-foreground">Runtime</div>
+              <div className="text-xs font-bold text-blue-600 dark:text-blue-400">React 19 + Bun</div>
+            </div>
           </div>
         </div>
       </div>

@@ -48,6 +48,7 @@ import { getCachedDynamicArticles, getSyncCachedArticles } from "@/lib/dualSuppo
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";
 import { ArticleCardCover } from "@/components/ArticleCardCover";
+import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { formatNumberBn } from "@/lib/visitorTracker";
 
 const topicSearchSchema = z.object({
@@ -214,54 +215,62 @@ function ArticlesTopicsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
-      {/* ব্রেডক্রাম্ব */}
-      <nav className="mb-6 flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Link to="/" className="hover:text-foreground transition-colors">
-          {lang === "bn" ? "হোম" : "Home"}
-        </Link>
-        <ChevronRight className="size-3" />
-        <Link to="/articles" className="hover:text-foreground transition-colors">
-          {lang === "bn" ? "আর্টিকেল" : "Articles"}
-        </Link>
-        <ChevronRight className="size-3" />
-        <span className="text-foreground font-medium">
-          {lang === "bn" ? "বিষয়ভিত্তিক সূচী" : "Thematic Index"}
-        </span>
-      </nav>
+    <div className="min-h-screen bg-background text-foreground">
+      {/* হিরো ব্যানার সেকশন — হোম পেইজের আদলে লাইট ও ডার্ক মোডের পূর্ণাঙ্গ লাক্সারি থিম */}
+      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border/40">
+        <PageHeroBackground alt="বিষয়ভিত্তিক প্রবন্ধমালা" fadeBottom />
 
-      {/* পৃষ্ঠা শীর্ষ ব্যানার ও হেডার */}
-      <div className="mb-10 text-center sm:text-left sm:flex sm:items-end sm:justify-between border-b border-border/50 pb-8 gap-4">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-3 border border-primary/20">
-            <Layers className="size-3.5" />
-            <span>{lang === "bn" ? "বিষয়ভিত্তিক গবেষণা ও সূচী" : "Thematic Quranic Index"}</span>
+        <div className="relative z-10 mx-auto max-w-6xl px-4">
+          {/* ব্রেডক্রাম্ব */}
+          <nav className="mb-4 flex items-center gap-1.5 text-xs text-[#4b3c2e]/80 dark:text-muted-foreground">
+            <Link to="/" className="hover:text-primary transition-colors">
+              {lang === "bn" ? "হোম" : "Home"}
+            </Link>
+            <ChevronRight className="size-3" />
+            <Link to="/articles" className="hover:text-primary transition-colors">
+              {lang === "bn" ? "আর্টিকেল" : "Articles"}
+            </Link>
+            <ChevronRight className="size-3" />
+            <span className="text-foreground font-semibold">
+              {lang === "bn" ? "বিষয়ভিত্তিক সূচী" : "Thematic Index"}
+            </span>
+          </nav>
+
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
+                <Layers className="size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
+                <span>{lang === "bn" ? "বিষয়ভিত্তিক গবেষণা ও সূচী" : "Thematic Quranic Index"}</span>
+              </span>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-foreground leading-snug">
+                {lang === "bn" ? "বিষয়ভিত্তিক প্রবন্ধমালা" : "Articles by Topic"}
+              </h1>
+              <p className="mt-2 text-xs sm:text-sm text-[#4b3c2e]/90 dark:text-[#f4f4f6]/85 max-w-2xl leading-relaxed font-normal">
+                {lang === "bn"
+                  ? "পবিত্র কুরআনের মূল বিষয়ভিত্তিক অনুপুঙ্খ আলোচনা, শব্দতত্ত্ব, মহাজাগতিক দর্শন, সালাত ও জীবনবিধানের ৯টি মৌলিক ধারায় সাজানো গবেষণামূলক প্রবন্ধসমূহ।"
+                  : "Explore Quranic research organized systematically into 9 core thematic clusters."}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <Button asChild variant="outline" size="sm" className="text-xs cursor-pointer border-[#c4aa82]/60 dark:border-border bg-background/80 backdrop-blur-xs">
+                <Link to="/articles">
+                  <FileText className="size-3.5 mr-1.5 text-primary" />
+                  <span>{lang === "bn" ? "সকল পোস্ট দেখুন" : "View All Posts"}</span>
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="sm" className="text-xs cursor-pointer border-[#c4aa82]/60 dark:border-border bg-background/80 backdrop-blur-xs">
+                <Link to="/lexicon">
+                  <BookA className="size-3.5 mr-1.5" />
+                  <span>{lang === "bn" ? "কুরআনিক অভিধান" : "Quranic Lexicon"}</span>
+                </Link>
+              </Button>
+            </div>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground font-serif">
-            {lang === "bn" ? "বিষয়ভিত্তিক প্রবন্ধমালা" : "Articles by Topic"}
-          </h1>
-          <p className="mt-2 text-sm sm:text-base text-muted-foreground max-w-2xl leading-relaxed">
-            {lang === "bn"
-              ? "পবিত্র কুরআনের মূল বিষয়ভিত্তিক অনুপুঙ্খ আলোচনা, শব্দতত্ত্ব, মহাজাগতিক দর্শন, সালাত ও জীবনবিধানের ৯টি মৌলিক ধারায় সাজানো গবেষণামূলক প্রবন্ধসমূহ।"
-              : "Explore Quranic research organized systematically into 9 core thematic clusters."}
-          </p>
         </div>
+      </section>
 
-        <div className="mt-4 sm:mt-0 flex flex-wrap gap-2 shrink-0 justify-center sm:justify-end">
-          <Button asChild variant="outline" size="sm" className="text-xs">
-            <Link to="/articles">
-              <FileText className="size-3.5 mr-1.5" />
-              <span>{lang === "bn" ? "সকল পোস্ট দেখুন" : "View All Posts"}</span>
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="sm" className="text-xs">
-            <Link to="/lexicon">
-              <BookA className="size-3.5 mr-1.5" />
-              <span>{lang === "bn" ? "কুরআনিক অভিধান" : "Quranic Lexicon"}</span>
-            </Link>
-          </Button>
-        </div>
-      </div>
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
 
       {/* বিষয় খোঁজার দ্রুত সার্চ বক্স */}
       <div className="mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -535,6 +544,7 @@ function ArticlesTopicsPage() {
             </p>
           </div>
         )}
+      </div>
       </div>
     </div>
   );

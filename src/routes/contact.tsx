@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -150,19 +151,36 @@ function ContactPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-12">
-      <h1 className="font-display text-3xl font-semibold">{t("contact")}</h1>
+    <div className="min-h-screen bg-background text-foreground">
+      {/* হিরো ব্যানার সেকশন — হোম পেইজের আদলে লাইট ও ডার্ক মোডের ব্র্যান্ড ব্যাকগ্রাউন্ড */}
+      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border/40">
+        <PageHeroBackground alt="যোগাযোগ — কুরআন অন্বেষা" fadeBottom />
 
-      <div className="card-soft mt-6 space-y-3 p-6">
-        <div className="flex items-center gap-2 text-primary">
-          <Mail className="size-5" />
-          <span className="text-sm font-semibold">{t("contactIntroTitle")}</span>
+        <div className="relative z-10 mx-auto max-w-3xl px-4 text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
+            <Mail className="size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
+            <span>{t("contact")}</span>
+          </span>
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-foreground leading-snug">
+            {t("contact")}
+          </h1>
+          <p className="mt-2 text-xs sm:text-sm text-[#4b3c2e]/90 dark:text-[#f4f4f6]/85 max-w-xl mx-auto leading-relaxed font-normal">
+            {t("contactIntro")}
+          </p>
         </div>
-        <p className="text-sm leading-relaxed text-muted-foreground">{t("contactIntro")}</p>
-        <SocialLinks className="pt-1 [&_a]:border-border [&_a]:text-muted-foreground [&_a:hover]:bg-primary/10 [&_a:hover]:text-primary" />
-      </div>
+      </section>
 
-      <form className="card-soft mt-6 space-y-4 p-6" onSubmit={submit}>
+      <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-10 space-y-6">
+        <div className="card-soft space-y-3 p-6">
+          <div className="flex items-center gap-2 text-primary">
+            <Mail className="size-5" />
+            <span className="text-sm font-semibold">{t("contactIntroTitle")}</span>
+          </div>
+          <p className="text-sm leading-relaxed text-muted-foreground">{t("contactIntro")}</p>
+          <SocialLinks className="pt-1 [&_a]:border-border [&_a]:text-muted-foreground [&_a:hover]:bg-primary/10 [&_a:hover]:text-primary" />
+        </div>
+
+        <form className="card-soft space-y-4 p-6" onSubmit={submit}>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="c-name">{t("yourName")}</Label>
@@ -220,6 +238,7 @@ function ContactPage() {
             : "সাধারণত কয়েক দিনের মধ্যেই উত্তর দেওয়া হয়।"}
         </p>
       </form>
+      </div>
     </div>
   );
 }

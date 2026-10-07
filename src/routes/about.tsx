@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
+import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -204,9 +205,10 @@ function AboutPage() {
         </div>
       </div>
 
-      {/* ২. হিরো সেকশন */}
-      <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-linear-to-b from-primary/10 via-primary/5 to-card p-6 sm:p-12 text-center shadow-md">
-        <div className="mx-auto max-w-3xl space-y-4">
+      {/* ২. হিরো সেকশন — হোম পেইজের আদলে লাইট ও ডার্ক মোডের ব্র্যান্ড ব্যাকগ্রাউন্ড */}
+      <div className="relative overflow-hidden rounded-3xl border border-[#c4aa82]/40 dark:border-primary/20 bg-[var(--gradient-hero)] p-6 sm:p-12 text-center shadow-md contain-paint transition-colors duration-300">
+        <PageHeroBackground alt="কুরআন অন্বেষা প্ল্যাটফর্ম পরিচিতি" fadeBottom />
+        <div className="relative z-10 mx-auto max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
             <Sparkles className="size-3.5" />
             <span>{lang === "bn" ? "কুরআন অন্বেষা প্ল্যাটফর্ম পরিচিতি" : "Quran Explorer Platform Overview"}</span>

@@ -20,6 +20,7 @@ import { getCachedDynamicArticles, getSyncCachedArticles, getSyncCachedCategorie
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";
 import { ArticleCardCover } from "@/components/ArticleCardCover";
+import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 const searchSchema = z.object({
   category: z.string().optional(),
@@ -622,35 +623,48 @@ function ArticlesIndexPage() {
   }, [selectedTag, allArticles]);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
-      {/* হেডার */}
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl text-foreground font-serif">
-            {t("articles")}
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            কুরআনের গভীর তাদাব্বুর ও নতুন গবেষণামূলক আর্টিকেল সরাসরি আপনার ইনবক্সে পান।
-          </p>
-        </div>
+    <div className="min-h-screen bg-background text-foreground">
+      {/* হিরো ব্যানার সেকশন — হোম পেইজের আদলে লাইট ও ডার্ক মোডের পূর্ণাঙ্গ লাক্সারি থিম */}
+      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border/40">
+        <PageHeroBackground alt="কুরআন অন্বেষা — প্রবন্ধ ও গবেষণা" fadeBottom />
 
-        <div className="flex flex-wrap items-center gap-2">
-          <Button asChild variant="outline" size="sm" className="text-xs cursor-pointer">
-            <Link to="/articles/topics">
-              <Layers className="size-3.5 mr-1.5 text-primary" />
-              <span>{lang === "bn" ? "বিষয়ভিত্তিক প্রবন্ধ" : "By Topic"}</span>
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="sm" className="text-xs cursor-pointer">
-            <Link to="/authors">
-              <User className="size-3.5 mr-1.5" />
-              <span>লেখক ও গবেষকবৃন্দ</span>
-            </Link>
-          </Button>
-        </div>
-      </div>
+        <div className="relative z-10 mx-auto max-w-5xl px-4">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
+                <FileText className="size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
+                <span>{lang === "bn" ? "কুরআনিক গবেষণা ও প্রবন্ধমালা" : "Quranic Research Articles"}</span>
+              </span>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-foreground leading-snug">
+                {t("articles")}
+              </h1>
+              <p className="mt-2 text-xs sm:text-sm text-[#4b3c2e]/90 dark:text-[#f4f4f6]/85 max-w-2xl leading-relaxed font-normal">
+                {lang === "bn"
+                  ? "পবিত্র কুরআনের গভীর আলোচনা, ভাষাতাত্ত্বিক বিশ্লেষণ ও আধুনিক তাদাব্বুর প্রবন্ধসমূহ।"
+                  : "Deep Tadabbur, linguistic reflections, and Quranic research articles."}
+              </p>
+            </div>
 
-      <div id="articles-list-top" className="scroll-mt-6" />
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <Button asChild variant="outline" size="sm" className="text-xs cursor-pointer border-[#c4aa82]/60 dark:border-border bg-background/80 backdrop-blur-xs">
+                <Link to="/articles/topics">
+                  <Layers className="size-3.5 mr-1.5 text-primary" />
+                  <span>{lang === "bn" ? "বিষয়ভিত্তিক প্রবন্ধ" : "By Topic"}</span>
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="sm" className="text-xs cursor-pointer border-[#c4aa82]/60 dark:border-border bg-background/80 backdrop-blur-xs">
+                <Link to="/authors">
+                  <User className="size-3.5 mr-1.5" />
+                  <span>{lang === "bn" ? "লেখক ও গবেষকবৃন্দ" : "Authors"}</span>
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:py-10">
+        <div id="articles-list-top" className="scroll-mt-6" />
 
       {/* যদি নির্দিষ্ট সার্চ কোয়েরি থাকে (?q=...) */}
       {searchQuery && (
@@ -939,6 +953,7 @@ function ArticlesIndexPage() {
           />
         </>
       )}
+      </div>
     </div>
   );
 }
