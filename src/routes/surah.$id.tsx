@@ -3592,7 +3592,57 @@ function SurahDetailPage() {
         </div>
       </header>
 
-      {/* ২. ফ্লোটিং স্টিকি হেডার (হেডারের নিচে মোবাইল ও ডেস্কটপ উভয় ভিউতে স্টিকি) */}
+      {/* ২. পূর্ববর্তী ও পরবর্তী সূরা নেভিগেশন কার্ড (Header Surah Indicator Box) */}
+      <nav
+        aria-label={lang === "bn" ? "সূরা নেভিগেশন" : "Surah Navigation"}
+        className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+      >
+        {surahId > 1 ? (
+          <Link
+            to="/surah/$id"
+            params={{ id: String(surahId - 1) }}
+            className="group flex items-center justify-start gap-3 p-3.5 rounded-2xl border border-[#c4aa82]/40 dark:border-border/80 bg-card/90 hover:bg-card hover:border-primary/50 text-left transition-all shadow-2xs cursor-pointer backdrop-blur-xs"
+          >
+            <div className="size-8 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+              <ChevronLeft className="size-5 text-primary transition-transform group-hover:-translate-x-0.5" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[11px] text-muted-foreground font-medium">
+                {lang === "bn" ? "পূর্ববর্তী সূরা" : "Previous Surah"}
+              </p>
+              <h3 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors truncate font-serif">
+                {formatNumber(surahId - 1, lang)}. {lang === "bn" ? (SURAH_META_MAP[surahId - 1]?.name_bn || `সূরা ${surahId - 1}`) : (SURAH_META_MAP[surahId - 1]?.name_ar || `Surah ${surahId - 1}`)}
+              </h3>
+            </div>
+          </Link>
+        ) : (
+          <div className="hidden sm:block" />
+        )}
+
+        {surahId < 114 ? (
+          <Link
+            to="/surah/$id"
+            params={{ id: String(surahId + 1) }}
+            className="group flex items-center justify-end gap-3 p-3.5 rounded-2xl border border-[#c4aa82]/40 dark:border-border/80 bg-card/90 hover:bg-card hover:border-primary/50 text-right transition-all shadow-2xs cursor-pointer backdrop-blur-xs"
+          >
+            <div className="min-w-0 text-right">
+              <p className="text-[11px] text-muted-foreground font-medium">
+                {lang === "bn" ? "পরবর্তী সূরা" : "Next Surah"}
+              </p>
+              <h3 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors truncate font-serif">
+                {formatNumber(surahId + 1, lang)}. {lang === "bn" ? (SURAH_META_MAP[surahId + 1]?.name_bn || `সূরা ${surahId + 1}`) : (SURAH_META_MAP[surahId + 1]?.name_ar || `Surah ${surahId + 1}`)}
+              </h3>
+            </div>
+            <div className="size-8 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+              <ChevronRight className="size-5 text-primary transition-transform group-hover:translate-x-0.5" />
+            </div>
+          </Link>
+        ) : (
+          <div className="hidden sm:block" />
+        )}
+      </nav>
+
+      {/* ৩. ফ্লোটিং স্টিকি হেডার (হেডারের নিচে মোবাইল ও ডেস্কটপ উভয় ভিউতে স্টিকি) */}
       <div className="sticky top-[102px] lg:top-16 z-40 bg-card/95 backdrop-blur-md border border-[#c4aa82]/40 dark:border-border/80 rounded-2xl p-2.5 sm:px-4 sm:py-2.5 shadow-md transition-all">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
           
@@ -4123,7 +4173,7 @@ function SurahDetailPage() {
           <Link
             to="/surah/$id"
             params={{ id: String(surahId - 1) }}
-            className="group flex items-center justify-start gap-3 p-3.5 rounded-2xl border border-border/80 bg-card hover:bg-card/90 hover:border-primary/50 text-left transition-all shadow-2xs cursor-pointer"
+            className="group flex items-center justify-start gap-3 p-3.5 rounded-2xl border border-[#c4aa82]/40 dark:border-border/80 bg-card/90 hover:bg-card hover:border-primary/50 text-left transition-all shadow-2xs cursor-pointer backdrop-blur-xs"
           >
             <div className="size-8 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
               <ChevronLeft className="size-5 text-primary transition-transform group-hover:-translate-x-0.5" />
@@ -4145,7 +4195,7 @@ function SurahDetailPage() {
           <Link
             to="/surah/$id"
             params={{ id: String(surahId + 1) }}
-            className="group flex items-center justify-end gap-3 p-3.5 rounded-2xl border border-border/80 bg-card hover:bg-card/90 hover:border-primary/50 text-right transition-all shadow-2xs cursor-pointer"
+            className="group flex items-center justify-end gap-3 p-3.5 rounded-2xl border border-[#c4aa82]/40 dark:border-border/80 bg-card/90 hover:bg-card hover:border-primary/50 text-right transition-all shadow-2xs cursor-pointer backdrop-blur-xs"
           >
             <div className="min-w-0 text-right">
               <p className="text-[11px] text-muted-foreground font-medium">
