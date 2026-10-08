@@ -70,6 +70,8 @@ import {
   Layers,
   Activity,
   Smartphone,
+  Video,
+  FileImage,
 } from "lucide-react";
 import { FormattedTranslation } from "@/components/FormattedTranslation";
 import { toast } from "sonner";
@@ -129,6 +131,8 @@ import { CloudflareD1StatusAdmin } from "@/components/CloudflareD1StatusAdmin";
 import { RegisteredUsersAdmin } from "@/components/RegisteredUsersAdmin";
 import { PostsExportImportAdmin } from "@/components/PostsExportImportAdmin";
 import { TwoFactorAdmin } from "@/components/TwoFactorAdmin";
+import { VideoTranscriberAdmin } from "@/components/VideoTranscriberAdmin";
+import { ImageToTextAdmin } from "@/components/ImageToTextAdmin";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 import {
@@ -913,6 +917,8 @@ function AdminPage() {
       icon: Wrench,
       defaultTab: "import",
       subItems: [
+        { tab: "video-transcriber", label: "ভিডিও ট্রান্সক্রিপশন ও টাইমস্ট্যাম্প" },
+        { tab: "image-to-text", label: "ইমেজ টু টেক্সট (OCR)" },
         { tab: "import", label: "পোস্ট ইমপোর্ট ও এক্সপোর্ট" },
         { tab: "export", label: "পোস্ট এক্সপোর্ট" },
         { tab: "offline", label: "অফলাইন সিঙ্ক ও ক্যাশ" },
@@ -939,6 +945,8 @@ function AdminPage() {
 
   const tabTitleMap: Record<string, string> = {
     dashboard: "এডমিন ড্যাশবোর্ড ওভারভিউ",
+    "video-transcriber": "ভিডিও ট্রান্সক্রিপশন ও টাইমস্ট্যাম্প (Video Transcriber)",
+    "image-to-text": "ইমেজ টু টেক্সট ও ওসিআর (Image to Text OCR)",
     "d1-status": "Cloudflare D1 SQLite ডেটাবেজ ও এজ স্ট্যাটাস (Cloudflare D1 Overview)",
     "supabase-status": "Cloudflare D1 SQLite ডেটাবেজ ও এজ স্ট্যাটাস (Cloudflare D1 Overview)",
     "visitor-analytics": "ভিজিটর ট্র্যাকিং ও অ্যানালিটিক্স (Visitor Analytics)",
@@ -1710,6 +1718,80 @@ function AdminPage() {
 
           {/* MAIN CONTENT AREA CONTAINER */}
           <main className="p-3 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full min-w-0 pb-20 sm:pb-24 lg:pb-8">
+            {/* LUXURY HERO-STYLE DUAL CTA ACTIONS (ভিডিও ট্রান্সক্রিপশন ও ইমেজ টু টেক্সট) */}
+            <div className="mb-6 relative overflow-hidden rounded-2xl border border-[#c4aa82] dark:border-[#b88e58]/40 bg-gradient-to-r from-[#fbf7ee] via-[#f7f0e3] to-[#fbf7ee] dark:from-[#12171f] dark:via-[#161d27] dark:to-[#12171f] p-4 sm:p-5 shadow-lg">
+              <div className="absolute -top-12 -right-12 w-48 h-48 bg-gradient-to-br from-amber-500/15 to-transparent rounded-full blur-2xl pointer-events-none" />
+              <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[11px] font-bold text-amber-800 dark:text-[#ecd599]">
+                    <Sparkles className="size-3 text-amber-500 dark:text-[#ecd599] animate-pulse" />
+                    <span>কুরআন অন্বেষা — এআই ও মাল্টিমিডিয়া কনভার্টার</span>
+                  </div>
+                  <h2 className="text-base sm:text-lg font-bold text-[#1e150f] dark:text-white font-serif">
+                    ভিডিও ট্রান্সক্রিপশন ও ইমেজ টু টেক্সট (OCR)
+                  </h2>
+                  <p className="text-xs text-[#50575e] dark:text-[#c3c4c7] max-w-xl">
+                    ইউটিউব ও ফেসবুক ভিডিওর টাইমস্ট্যাম্পসহ নিখুঁত স্ক্রিপ্ট এবং যেকোনো পাতার ছবি থেকে তাত্ক্ষণিক বাংলা, আরবি ও ইংরেজি টেক্সট এক্সট্রাক্ট করুন।
+                  </p>
+                </div>
+
+                {/* 2 PROMINENT CTA BUTTONS */}
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full md:w-auto shrink-0">
+                  {/* CTA BUTTON 1: VIDEO TRANSCRIBER */}
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("video-transcriber")}
+                    className={`group relative flex-1 sm:flex-initial flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all duration-200 cursor-pointer shadow-md hover:shadow-xl active:scale-[0.98] ${
+                      activeTab === "video-transcriber"
+                        ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white border-transparent ring-2 ring-[#b88e58]/50"
+                        : "bg-[#1e150f] hover:bg-[#2c2017] dark:bg-[#18202c] dark:hover:bg-[#1e2736] text-white border-[#c4aa82]/40 dark:border-[#b88e58]/40 hover:border-[#b88e58]"
+                    }`}
+                  >
+                    <div className="p-2 rounded-lg bg-amber-500/20 text-[#ecd599] shrink-0 group-hover:scale-110 transition-transform">
+                      <Video className="size-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-xs sm:text-sm font-bold tracking-tight">
+                          ভিডিও ট্রান্সক্রিপশন ও টাইমস্ট্যাম্প
+                        </span>
+                        <Sparkles className="size-3 text-[#ecd599] animate-pulse shrink-0" />
+                      </div>
+                      <p className="text-[10px] text-[#ecd599]/90 truncate">
+                        YouTube ও FB ভিডিও • ১+ ঘণ্টা • সব ভাষা
+                      </p>
+                    </div>
+                  </button>
+
+                  {/* CTA BUTTON 2: IMAGE TO TEXT OCR */}
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("image-to-text")}
+                    className={`group relative flex-1 sm:flex-initial flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all duration-200 cursor-pointer shadow-md hover:shadow-xl active:scale-[0.98] ${
+                      activeTab === "image-to-text"
+                        ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white border-transparent ring-2 ring-[#b88e58]/50"
+                        : "bg-white hover:bg-[#fbf7ee] dark:bg-[#18202c] dark:hover:bg-[#1e2736] text-[#1e150f] dark:text-white border-[#c4aa82] dark:border-[#b88e58]/40 hover:border-[#b88e58]"
+                    }`}
+                  >
+                    <div className="p-2 rounded-lg bg-amber-500/15 dark:bg-amber-500/20 text-[#a16e03] dark:text-[#ecd599] shrink-0 group-hover:scale-110 transition-transform">
+                      <FileImage className="size-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-xs sm:text-sm font-bold tracking-tight">
+                          ইমেজ টু টেক্সট (OCR)
+                        </span>
+                        <Sparkles className="size-3 text-[#b07818] dark:text-[#ecd599] animate-pulse shrink-0" />
+                      </div>
+                      <p className="text-[10px] text-muted-foreground truncate">
+                        ছবি আপলোড / Ctrl+V • বাংলা, আরবি ও ইংরেজি
+                      </p>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
             {/* WORDPRESS PAGE HEADER */}
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#c3c4c7]/60 dark:border-[#3c434a]">
               <div className="flex items-center gap-3">
@@ -1769,6 +1851,36 @@ function AdminPage() {
                 <WordPressDashboardOverview
                   setActiveTab={setActiveTab}
                   visibleWidgets={visibleWidgets}
+                />
+              </TabsContent>
+
+              {/* 1.A VIDEO TRANSCRIBER WITH TIMESTAMPS */}
+              <TabsContent value="video-transcriber" className="mt-0 focus-visible:outline-none">
+                <VideoTranscriberAdmin
+                  onSendToArticleDraft={(content, title) => {
+                    try {
+                      sessionStorage.setItem("admin_draft_content", content);
+                      if (title) sessionStorage.setItem("admin_draft_title", title);
+                    } catch {}
+                    setActiveTab("articles");
+                    toast.success("ট্রান্সক্রিপশন টেক্সট আর্টিকেল এডিটরে পাঠানো হয়েছে!");
+                  }}
+                  onBackToDashboard={() => setActiveTab("dashboard")}
+                />
+              </TabsContent>
+
+              {/* 1.B IMAGE TO TEXT OCR */}
+              <TabsContent value="image-to-text" className="mt-0 focus-visible:outline-none">
+                <ImageToTextAdmin
+                  onSendToArticleDraft={(content, title) => {
+                    try {
+                      sessionStorage.setItem("admin_draft_content", content);
+                      if (title) sessionStorage.setItem("admin_draft_title", title);
+                    } catch {}
+                    setActiveTab("articles");
+                    toast.success("ওসিআর টেক্সট আর্টিকেল এডিটরে পাঠানো হয়েছে!");
+                  }}
+                  onBackToDashboard={() => setActiveTab("dashboard")}
                 />
               </TabsContent>
 
@@ -2042,6 +2154,27 @@ function ArticlesAdmin({
 
     return () => clearTimeout(timer);
   }, [form.title_bn, form.title_en, isAutoSlug]);
+
+  // স্বয়ংক্রিয় ড্রাফট প্রিপোপুলেশন (ভিডিও ট্রান্সক্রিপশন বা ওসিআর থেকে পাঠানো হলে)
+  useEffect(() => {
+    try {
+      const draftContent = sessionStorage.getItem("admin_draft_content");
+      const draftTitle = sessionStorage.getItem("admin_draft_title");
+      if (draftContent) {
+        setForm((prev) => ({
+          ...prev,
+          title_bn: draftTitle || prev.title_bn || "নতুন নিবন্ধ / নোট",
+          content_bn: draftContent,
+        }));
+        sessionStorage.removeItem("admin_draft_content");
+        sessionStorage.removeItem("admin_draft_title");
+        const editorTop = document.getElementById("article-editor-top");
+        if (editorTop) {
+          editorTop.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    } catch {}
+  }, []);
 
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft" | "trash">("all");
 

@@ -46,6 +46,7 @@ import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/index
 import { Route as ApiPublicNewsletterRouteImport } from './routes/api/public/newsletter'
 import { Route as ApiPublicReactionsRouteImport } from './routes/api/public/reactions'
 import { Route as ApiPublicSettingsRouteImport } from './routes/api/public/settings'
+import { Route as ApiPublicTranscribeVideoRouteImport } from './routes/api/public/transcribe-video'
 import { Route as ApiPublicTtsRouteImport } from './routes/api/public/tts'
 import { Route as EmbedSurahIdRouteImport } from './routes/embed.surah.$id'
 import { Route as ApiPublicRecitationSurahAyahRouteImport } from './routes/api/public/recitation.$surah.$ayah'
@@ -235,6 +236,12 @@ const ApiPublicSettingsRoute = ApiPublicSettingsRouteImport.update({
   path: '/api/public/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicTranscribeVideoRoute =
+  ApiPublicTranscribeVideoRouteImport.update({
+    id: '/api/public/transcribe-video',
+    path: '/api/public/transcribe-video',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicTtsRoute = ApiPublicTtsRouteImport.update({
   id: '/api/public/tts',
   path: '/api/public/tts',
@@ -290,6 +297,7 @@ export interface FileRoutesByFullPath {
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
   '/api/public/reactions': typeof ApiPublicReactionsRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
+  '/api/public/transcribe-video': typeof ApiPublicTranscribeVideoRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/embed/surah/$id': typeof EmbedSurahIdRoute
   '/api/public/recitation/$surah/$ayah': typeof ApiPublicRecitationSurahAyahRoute
@@ -332,6 +340,7 @@ export interface FileRoutesByTo {
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
   '/api/public/reactions': typeof ApiPublicReactionsRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
+  '/api/public/transcribe-video': typeof ApiPublicTranscribeVideoRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/embed/surah/$id': typeof EmbedSurahIdRoute
   '/api/public/recitation/$surah/$ayah': typeof ApiPublicRecitationSurahAyahRoute
@@ -375,6 +384,7 @@ export interface FileRoutesById {
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
   '/api/public/reactions': typeof ApiPublicReactionsRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
+  '/api/public/transcribe-video': typeof ApiPublicTranscribeVideoRoute
   '/api/public/tts': typeof ApiPublicTtsRoute
   '/embed/surah/$id': typeof EmbedSurahIdRoute
   '/api/public/recitation/$surah/$ayah': typeof ApiPublicRecitationSurahAyahRoute
@@ -419,6 +429,7 @@ export interface FileRouteTypes {
     | '/api/public/newsletter'
     | '/api/public/reactions'
     | '/api/public/settings'
+    | '/api/public/transcribe-video'
     | '/api/public/tts'
     | '/embed/surah/$id'
     | '/api/public/recitation/$surah/$ayah'
@@ -461,6 +472,7 @@ export interface FileRouteTypes {
     | '/api/public/newsletter'
     | '/api/public/reactions'
     | '/api/public/settings'
+    | '/api/public/transcribe-video'
     | '/api/public/tts'
     | '/embed/surah/$id'
     | '/api/public/recitation/$surah/$ayah'
@@ -503,6 +515,7 @@ export interface FileRouteTypes {
     | '/api/public/newsletter'
     | '/api/public/reactions'
     | '/api/public/settings'
+    | '/api/public/transcribe-video'
     | '/api/public/tts'
     | '/embed/surah/$id'
     | '/api/public/recitation/$surah/$ayah'
@@ -546,6 +559,7 @@ export interface RootRouteChildren {
   ApiPublicNewsletterRoute: typeof ApiPublicNewsletterRoute
   ApiPublicReactionsRoute: typeof ApiPublicReactionsRoute
   ApiPublicSettingsRoute: typeof ApiPublicSettingsRoute
+  ApiPublicTranscribeVideoRoute: typeof ApiPublicTranscribeVideoRoute
   ApiPublicTtsRoute: typeof ApiPublicTtsRoute
   EmbedSurahIdRoute: typeof EmbedSurahIdRoute
   ApiPublicRecitationSurahAyahRoute: typeof ApiPublicRecitationSurahAyahRoute
@@ -812,6 +826,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/transcribe-video': {
+      id: '/api/public/transcribe-video'
+      path: '/api/public/transcribe-video'
+      fullPath: '/api/public/transcribe-video'
+      preLoaderRoute: typeof ApiPublicTranscribeVideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/tts': {
       id: '/api/public/tts'
       path: '/api/public/tts'
@@ -874,6 +895,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicNewsletterRoute: ApiPublicNewsletterRoute,
   ApiPublicReactionsRoute: ApiPublicReactionsRoute,
   ApiPublicSettingsRoute: ApiPublicSettingsRoute,
+  ApiPublicTranscribeVideoRoute: ApiPublicTranscribeVideoRoute,
   ApiPublicTtsRoute: ApiPublicTtsRoute,
   EmbedSurahIdRoute: EmbedSurahIdRoute,
   ApiPublicRecitationSurahAyahRoute: ApiPublicRecitationSurahAyahRoute,
