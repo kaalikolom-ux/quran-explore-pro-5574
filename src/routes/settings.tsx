@@ -15,13 +15,19 @@ import {
   ShieldCheck,
   User,
   Globe,
+  Smartphone,
+  Sparkles,
+  Palette,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { usePrefs, type Prefs, type ThemeMode, type PublicDisplayPermissions } from "@/lib/prefs";
 import { useIsAdmin } from "@/lib/auth";
 import { saveSurahOffline } from "@/lib/offline";
 import { supabase } from "@/integrations/supabase/client";
+import { triggerDualSync } from "@/lib/dualSupportSync";
+import { useAppDesignSettings, syncAppDesignSettings } from "@/lib/designSync";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -33,7 +39,9 @@ export const Route = createFileRoute("/settings")({
 });
 
 function SettingsPage() {
+  const queryClient = useQueryClient();
   const { isAdmin } = useIsAdmin();
+  const { settings: designSettings, updateSettings: updateDesignSettings } = useAppDesignSettings();
   const {
     prefs,
     updatePref,
@@ -111,14 +119,26 @@ function SettingsPage() {
     }
 
     setIsSyncingAll(true);
-    setSyncProgress(0);
+    setSyncProgress(5);
     toast.info(
       lang === "bn"
-        ? "ক্লাউড থেকে সর্বশেষ অনুবাদ ও মেটাডাটা সিঙ্ক শুরু হয়েছে..."
-        : "Starting cloud sync for translations and metadata..."
+        ? "সার্বিক ক্লাউড সিঙ্ক (অনুবাদ, আর্টিক্যাল ও ডিজাইন সেটিংস) শুরু হয়েছে..."
+        : "Starting All-in-One cloud sync (translations, articles & design settings)..."
     );
 
     try {
+      // ১. আর্টিক্যাল, ক্যাটাগরি ও ডিজাইন সেটিংস ক্লাউড থেকে সিঙ্ক
+      try {
+        await Promise.allSettled([
+          triggerDualSync(queryClient),
+          syncAppDesignSettings(),
+        ]);
+      } catch (dualErr) {
+        console.warn("Dual/design sync step notice:", dualErr);
+      }
+      setSyncProgress(20);
+
+      // ২. সুরা অনুবাদ ও আয়াত মেটাডাটা সিঙ্ক
       const [transRes, verseRes] = await Promise.all([
         (supabase as any).from("verse_translations").select("surah, ayah, lang, text, note"),
         (supabase as any).from("quran_verses").select("surah, ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en"),
@@ -196,8 +216,8 @@ function SettingsPage() {
       }
       toast.success(
         lang === "bn"
-          ? "ক্লাউডের সকল নতুন ও সংশোধিত অনুবাদ সফলভাবে সিঙ্ক ও অফলাইনে সেভ হয়েছে!"
-          : "All cloud translations synced and saved offline successfully!"
+          ? "অনুবাদ, সকল নতুন আর্টিক্যাল ও লেটেস্ট ডিজাইন সেটিংস সফলভাবে সিঙ্ক ও অফলাইনে সেভ হয়েছে!"
+          : "All translations, articles, and latest design settings synced and saved offline successfully!"
       );
     } catch (err) {
       console.error("Sync all cloud translations error:", err);
@@ -649,19 +669,97 @@ function SettingsPage() {
             </Button>
           </div>
 
-          {/* ৩. ক্লাউড থেকে সব অনুবাদ সিঙ্ক (Sync Now) */}
-          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/[0.04] p-4 space-y-3 shadow-xs col-span-1 sm:col-span-2">
-            <div className="flex items-start justify-between">
+          {/* ৩. ক্লাউড থেকে সার্বিক সিঙ্ক (All-in-One Cloud Sync) */}
+          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/[0.04] p-4 space-y-3.5 shadow-xs col-span-1 sm:col-span-2">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
               <div>
-                <h3 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+                <h3 className="text-sm font-bold text-foreground flex items-center gap-1.5 flex-wrap">
                   <RefreshCw className="size-4 text-emerald-500" />
-                  <span>{lang === "bn" ? "৩. ক্লাউড থেকে সব অনুবাদ সিঙ্ক (Sync Now)" : "3. Cloud Sync (Sync Now)"}</span>
+                  <span>{lang === "bn" ? "৩. ক্লাউড থেকে সার্বিক সিঙ্ক (All-in-One Auto Sync)" : "3. All-in-One Cloud Sync (Zero Reinstall)"}</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    OTA Live Update
+                  </span>
                 </h3>
-                <p className="text-xs text-muted-foreground mt-0.5">
+                <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                   {lang === "bn"
-                    ? "ডেস্কটপ এডমিন থেকে যুক্ত বা এডিট করা নতুন অনুবাদ ও সংশোধিত অর্থ এক ক্লিকে সিঙ্ক করে মোবাইলে স্থায়ী অফলাইন হিসেবে সংরক্ষণ করুন।"
-                    : "Sync latest translations and edits from the cloud database and save them permanently offline on your device."}
+                    ? "অনুবাদ, সকল নতুন প্রকাশিত আর্টিক্যাল ও লেটেস্ট ডিজাইন সেটিংস (কভার লুক, টাইটেল ও মোবাইল পপআপ) ১-ক্লিকে সিঙ্ক করে মোবাইলে স্থায়ীভাবে সেভ করুন। বারবার APK আপডেট বা রি-ইনস্টল করা লাগবে না।"
+                    : "Sync latest translations, newly published articles, and UI design tweaks (cover, titles, mobile popup) in 1-click. Zero APK reinstallations required."}
                 </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5 self-start sm:self-auto shrink-0">
+                <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-background/80 border border-border/70 text-foreground">
+                  📖 ১১৪ সূরা
+                </span>
+                <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-background/80 border border-border/70 text-foreground">
+                  📝 সকল আর্টিক্যাল
+                </span>
+                <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-background/80 border border-border/70 text-foreground">
+                  🎨 ডিজাইন ও লেআউট
+                </span>
+              </div>
+            </div>
+
+            {/* ডিজাইন সেটিংস প্রিভিউ ও কুইক টগল কার্ড */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-border/40 text-xs">
+              <div className="flex items-center justify-between p-2 rounded-lg bg-background/60 border border-border/60">
+                <div className="space-y-0.5 pr-2">
+                  <div className="flex items-center gap-1.5 font-semibold text-[11px] text-foreground">
+                    <Smartphone className="size-3 text-primary" />
+                    <span>মোবাইল পপআপ</span>
+                  </div>
+                  <span className="text-[10px] text-muted-foreground block">
+                    {designSettings.mobileFloatingPopupEnabled ? "চালু (ON)" : "বন্ধ (পড়ার সুবিধা)"}
+                  </span>
+                </div>
+                <Switch
+                  checked={designSettings.mobileFloatingPopupEnabled}
+                  onCheckedChange={(checked) => {
+                    updateDesignSettings({ mobileFloatingPopupEnabled: checked });
+                    toast.success(checked ? "মোবাইল পপআপ চালু করা হয়েছে" : "মোবাইল পপআপ বন্ধ করা হয়েছে");
+                  }}
+                  aria-label="মোবাইল পপআপ অন বা অফ করুন"
+                />
+              </div>
+
+              <div className="flex items-center justify-between p-2 rounded-lg bg-background/60 border border-border/60">
+                <div className="space-y-0.5 pr-2">
+                  <div className="flex items-center gap-1.5 font-semibold text-[11px] text-foreground">
+                    <Sparkles className="size-3 text-amber-500" />
+                    <span>কভার হিরো লুক</span>
+                  </div>
+                  <span className="text-[10px] text-muted-foreground block">
+                    {designSettings.articleCoverHeroBg ? "সক্রিয় (লাক্সারি)" : "সাধারণ"}
+                  </span>
+                </div>
+                <Switch
+                  checked={designSettings.articleCoverHeroBg}
+                  onCheckedChange={(checked) => {
+                    updateDesignSettings({ articleCoverHeroBg: checked });
+                    toast.success(checked ? "কভার হিরো লুক সক্রিয়" : "কভার হিরো লুক নিষ্ক্রিয়");
+                  }}
+                  aria-label="কভার হিরো লুক অন বা অফ করুন"
+                />
+              </div>
+
+              <div className="flex items-center justify-between p-2 rounded-lg bg-background/60 border border-border/60">
+                <div className="space-y-0.5 pr-2">
+                  <div className="flex items-center gap-1.5 font-semibold text-[11px] text-foreground">
+                    <Palette className="size-3 text-emerald-500" />
+                    <span>বিসমিল্লাহর নিচে শিরোনাম</span>
+                  </div>
+                  <span className="text-[10px] text-muted-foreground block">
+                    {designSettings.articleCardShowFullTitle ? "সম্পূর্ণ দৃশ্যমান" : "লুকানো"}
+                  </span>
+                </div>
+                <Switch
+                  checked={designSettings.articleCardShowFullTitle}
+                  onCheckedChange={(checked) => {
+                    updateDesignSettings({ articleCardShowFullTitle: checked });
+                    toast.success(checked ? "শিরোনাম দৃশ্যমান করা হয়েছে" : "শিরোনাম লুকানো হয়েছে");
+                  }}
+                  aria-label="বিসমিল্লাহর নিচে শিরোনাম অন বা অফ করুন"
+                />
               </div>
             </div>
 
@@ -687,12 +785,12 @@ function SettingsPage() {
               {isSyncingAll ? (
                 <>
                   <RefreshCw className="size-3.5 mr-1.5 animate-spin" />
-                  {lang === "bn" ? `ক্লাউড থেকে সিঙ্ক হচ্ছে (${syncProgress}%)...` : `Syncing from cloud (${syncProgress}%)...`}
+                  {lang === "bn" ? `ক্লাউড থেকে সার্বিক সিঙ্ক হচ্ছে (${syncProgress}%)...` : `All-in-One Cloud Sync in progress (${syncProgress}%)...`}
                 </>
               ) : (
                 <>
                   <RefreshCw className="size-3.5 mr-1.5" />
-                  {lang === "bn" ? "ক্লাউড থেকে সর্বশেষ অনুবাদ সিঙ্ক করুন (১-ক্লিক সিঙ্ক)" : "Sync Latest Translations from Cloud (1-Click)"}
+                  {lang === "bn" ? "অনুবাদ, আর্টিক্যাল ও ডিজাইন সার্বিক সিঙ্ক করুন (১-ক্লিক সিঙ্ক)" : "Sync All (Translations, Articles & Design) from Cloud"}
                 </>
               )}
             </Button>

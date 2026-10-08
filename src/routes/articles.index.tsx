@@ -16,11 +16,11 @@ import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { STATIC_CATEGORIES, STATIC_AUTHORS, isArticleInCategory, isArticleInVisibleCategory } from "@/lib/staticCategories";
 import { isTagMatch, generateTagSlug } from "@/lib/tagHelper";
 import { ARTICLE_TOPICS, isArticleInTopic, getTopicBySlug } from "@/lib/articleTopics";
-import { getCachedDynamicArticles, getSyncCachedArticles, getSyncCachedCategories } from "@/lib/dualSupportSync";
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";
 import { ArticleCardCover } from "@/components/ArticleCardCover";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
+import { useAppDesignSettings } from "@/lib/designSync";
 
 const searchSchema = z.object({
   category: z.string().optional(),
@@ -78,6 +78,7 @@ function ArticlesIndexPage() {
   const { lang, t } = usePrefs();
   const { isAdmin } = useIsAdmin();
   const { canAccessCategory, isLoggedIn, isLoading: accessLoading } = useCategoryAccess();
+  const { settings: designSettings } = useAppDesignSettings();
   const searchParams = useSearch({ from: "/articles/" });
   const navigate = useNavigate();
 
@@ -885,6 +886,11 @@ function ArticlesIndexPage() {
 
                   <div className="flex flex-1 flex-col justify-between p-4">
                     <div>
+                      {designSettings.articleCardShowBottomTitle && (
+                        <h3 className="font-serif font-bold text-sm text-foreground mb-2 leading-snug line-clamp-2">
+                          {title}
+                        </h3>
+                      )}
                       <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground">
                         {excerpt}
                       </p>

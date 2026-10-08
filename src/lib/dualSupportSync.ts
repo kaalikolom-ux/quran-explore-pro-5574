@@ -560,6 +560,14 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
       console.warn("Dual sync categories cache notice:", catErr);
     }
 
+    // 5.6. Fetch & cache latest App Design & Layout Settings (Zero-Reinstall OTA sync)
+    try {
+      const { syncAppDesignSettings } = await import("@/lib/designSync");
+      await syncAppDesignSettings();
+    } catch (designErr) {
+      console.warn("Dual sync design settings notice:", designErr);
+    }
+
     // 6. Invalidate TanStack Query caches so UI updates everywhere
     if (queryClient) {
       queryClient.invalidateQueries({ queryKey: ["articles"] });
@@ -600,6 +608,8 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
     return false;
   }
 }
+
+export const triggerDualSync = performDualSync;
 
 /**
  * Sync all Ayah translations, modern translations, lexicon notes, and metadata from Supabase

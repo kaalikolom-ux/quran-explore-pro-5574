@@ -1,6 +1,7 @@
 // src/components/ArticleCardCover.tsx
 import React, { useId, useMemo } from "react";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
+import { useAppDesignSettings } from "@/lib/designSync";
 import { cn } from "@/lib/utils";
 
 interface ArticleCardCoverProps {
@@ -26,14 +27,18 @@ export function ArticleCardCover({
   slug,
   categories,
   categoryName,
-  aspectClass = "aspect-[16/11] min-h-[195px] sm:min-h-[210px]",
+  aspectClass,
   className,
   lang = "bn",
 }: ArticleCardCoverProps) {
+  const { settings } = useAppDesignSettings();
   const rawId = useId();
   const geomPatternId = rawId.replace(/:/g, "_");
   const finalCoverUrl = coverUrl || src || null;
   const displayTitle = title || alt || "";
+  const effectiveAspect = aspectClass || settings.articleCardCoverAspect || "aspect-[16/11] min-h-[195px] sm:min-h-[210px]";
+  const showHeroBg = settings.articleCoverHeroBg !== false;
+  const showFullTitleInCover = settings.articleCardShowFullTitle !== false;
 
   const categoriesList: any[] = useMemo(() => {
     if (Array.isArray(categories) && categories.length > 0) return categories;
@@ -45,7 +50,7 @@ export function ArticleCardCover({
     <div
       className={cn(
         "relative w-full overflow-hidden flex items-center justify-center border-b border-[#c4aa82]/40 dark:border-primary/20 select-none",
-        aspectClass,
+        effectiveAspect,
         className
       )}
     >
@@ -71,11 +76,13 @@ export function ArticleCardCover({
           aria-hidden="true"
         >
           {/* ১. হোম পেইজের হিরো সেকশনের আদলে পূর্ণাঙ্গ ব্যাকগ্রাউন্ড আবহ ও সেপিয়া টিঙ্ক (লাইট ও ডার্ক উভয়ের জন্য অপ্টিমাইজড) */}
-          <PageHeroBackground
-            alt={displayTitle || "কুরআন অন্বেষা"}
-            loading="lazy"
-            className="transition-transform duration-700 group-hover:scale-105"
-          />
+          {showHeroBg && (
+            <PageHeroBackground
+              alt={displayTitle || "কুরআন অন্বেষা"}
+              loading="lazy"
+              className="transition-transform duration-700 group-hover:scale-105"
+            />
+          )}
 
           {/* ২. সেন্টার অ্যাম্বিয়েন্ট সফট রেডিয়াল গ্লো */}
           <div
@@ -139,7 +146,7 @@ export function ArticleCardCover({
             </span>
 
             {/* বিসমিল্লাহর নীচে পোষ্টের পুরো শিরোনাম */}
-            {displayTitle && (
+            {showFullTitleInCover && displayTitle && (
               <h2
                 className="font-serif font-bold text-xs sm:text-sm md:text-[15px] leading-snug sm:leading-normal text-foreground group-hover:text-primary transition-colors text-center line-clamp-3 sm:line-clamp-4 px-1"
                 title={displayTitle}

@@ -86,6 +86,7 @@ import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { SURAH_META_MAP } from "@/lib/surahMeta";
 import { useCategories } from "@/lib/menu";
 import { queuePendingSync, cacheDynamicArticles, getCachedDynamicArticles } from "@/lib/dualSupportSync";
+import { useAppDesignSettings } from "@/lib/designSync";
 import {
   getPermanentlyDeletedKeys,
   getTrashedArticleKeys,
@@ -673,12 +674,11 @@ function AdminPage() {
   const [screenOptionsOpen, setScreenOptionsOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [activeHelpTab, setActiveHelpTab] = useState<"overview" | "navigation">("overview");
-  const [mobileFloatingPopupEnabled, setMobileFloatingPopupEnabled] = useState<boolean>(() => {
-    if (typeof window !== "undefined") {
-      return localStorage.getItem("admin_mobile_floating_popup_enabled") === "true";
-    }
-    return false;
-  });
+  const { settings: designSettings, updateSettings: updateDesignSettings } = useAppDesignSettings();
+  const mobileFloatingPopupEnabled = designSettings.mobileFloatingPopupEnabled;
+  const setMobileFloatingPopupEnabled = (val: boolean) => {
+    updateDesignSettings({ mobileFloatingPopupEnabled: val });
+  };
 
   // Dropdown states for Top Admin Bar
   const [siteDropdown, setSiteDropdown] = useState(false);

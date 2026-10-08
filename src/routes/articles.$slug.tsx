@@ -48,6 +48,7 @@ import { d1FindArticle } from "@/lib/d1";
 import { usePrefs } from "@/lib/prefs";
 import { useCategoryAccess } from "@/lib/accessControl";
 import { useIsAdmin } from "@/lib/auth";
+import { useAppDesignSettings } from "@/lib/designSync";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -773,31 +774,19 @@ function SingleArticlePage() {
   const [isScrolledForAdmin, setIsScrolledForAdmin] = useState(false);
   const [isAdminFloatingMinimized, setIsAdminFloatingMinimized] = useState(false);
   const [showStatsWhileScrolled, setShowStatsWhileScrolled] = useState(false);
-  // মোবাইল ভিউতে ভাসমান পপআপ ডিফল্টভাবে বন্ধ (false) থাকবে যাতে পোস্ট পড়তে কোনো বাধা না হয়
-  const [isMobileFloatingEnabled, setIsMobileFloatingEnabled] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      return localStorage.getItem("admin_mobile_floating_popup_enabled") === "true";
-    } catch {
-      return false;
-    }
-  });
+  const { settings: designSettings, updateSettings: updateDesignSettings } = useAppDesignSettings();
+  const isMobileFloatingEnabled = designSettings.mobileFloatingPopupEnabled;
 
   const handleToggleMobileFloating = (enabled: boolean) => {
-    setIsMobileFloatingEnabled(enabled);
-    try {
-      localStorage.setItem("admin_mobile_floating_popup_enabled", String(enabled));
-    } catch (e) {
-      console.error("Failed to save mobile floating preference", e);
-    }
+    updateDesignSettings({ mobileFloatingPopupEnabled: enabled });
     toast.success(
       enabled
-        ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
-        : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
+        ? "মোবাইলে ভাসমান পপআপ চালু ও ক্লাউডে সিঙ্ক করা হয়েছে"
+        : "মোবাইলে ভাসমান পপআপ বন্ধ ও ক্লাউডে সিঙ্ক করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
     );
   };
 
-  // স্ক্রল লিসেনার: শুরুতে 'ভিজিটর স্ট্যাটিক্স' স্টিকি থাকবে, নিচে নামার সাথে সাথে (scrollY > 620px)
+  // স্ক্রল লিসেনার: শুরুতে 'ভিজিটর স্ট্যাটিক্স' স্টিকি থাকবে, নিচে নামার সাথে সাথে (scrollY > scrollThreshold)
   // স্টিকি আইটেমের অবস্থান বদলে যাবে - 'এডমিন এডিটর' সামনে চলে আসবে আর 'ভিজিটর স্ট্যাটিক্স' ওপরের দিকে চলে যাবে।
   useEffect(() => {
     if (!isAdmin || typeof window === "undefined") return;
@@ -807,7 +796,8 @@ function SingleArticlePage() {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
-          const isScrolled = scrollY > 620;
+          const threshold = designSettings.mobilePopupScrollThreshold || 620;
+          const isScrolled = scrollY > threshold;
           setIsScrolledForAdmin(isScrolled);
           if (!isScrolled) {
             setShowStatsWhileScrolled(false);

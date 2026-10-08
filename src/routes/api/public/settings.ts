@@ -65,6 +65,7 @@ export const Route = createFileRoute("/api/public/settings")({
             "footer_settings",
             "social_media_settings",
             "turnstile",
+            "app_design_settings",
           ];
           const d1Settings = await d1GetSiteSettings(targetKeys);
           if (Object.keys(d1Settings).length > 0) {

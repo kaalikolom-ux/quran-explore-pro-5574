@@ -31,6 +31,7 @@ import { useSession } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
+import { useAppDesignSettings } from "@/lib/designSync";
 import { Textarea } from "@/components/ui/textarea";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { bnToEnSlug, generateEnglishSlug } from "@/lib/slugHelper";
@@ -78,23 +79,16 @@ export function WordPressDashboardOverview({
     refetchInterval: 30000,
   });
 
-  // Mobile Floating Popup State
-  const [mobileFloatingPopupEnabled, setMobileFloatingPopupEnabled] = useState<boolean>(() => {
-    if (typeof window !== "undefined") {
-      return localStorage.getItem("admin_mobile_floating_popup_enabled") === "true";
-    }
-    return false;
-  });
+  // Mobile Floating Popup State (Synced with Cloud & All Devices)
+  const { settings: designSettings, updateSettings: updateDesignSettings } = useAppDesignSettings();
+  const mobileFloatingPopupEnabled = designSettings.mobileFloatingPopupEnabled;
 
   const handleToggleMobileFloating = (enabled: boolean) => {
-    setMobileFloatingPopupEnabled(enabled);
-    try {
-      localStorage.setItem("admin_mobile_floating_popup_enabled", String(enabled));
-    } catch {}
+    updateDesignSettings({ mobileFloatingPopupEnabled: enabled });
     toast.success(
       enabled
-        ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
-        : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
+        ? "মোবাইলে ভাসমান পপআপ চালু ও ক্লাউডে সিঙ্ক করা হয়েছে"
+        : "মোবাইলে ভাসমান পপআপ বন্ধ ও ক্লাউডে সিঙ্ক করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
     );
   };
 
