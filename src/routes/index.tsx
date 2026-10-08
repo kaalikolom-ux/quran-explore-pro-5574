@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import React, { useMemo, useState, useDeferredValue, useEffect } from "react";
-import { ArrowRight, BookOpen, BookA, FileText, Search, Settings, Sparkles, Compass, LayoutGrid } from "lucide-react";
+import { ArrowRight, BookOpen, BookA, FileText, Search, Settings, Sparkles, Compass, LayoutGrid, X } from "lucide-react";
 
 import { chaptersQuery, localNumber } from "@/lib/quran";
 import { usePrefs } from "@/lib/prefs";
@@ -566,7 +566,7 @@ function HomePage() {
               {t("surahs")} <span className="text-muted-foreground">({localNumber(114, lang)})</span>
             </h2>
 
-            <div className="w-full max-w-sm space-y-1.5">
+            <div className="w-full max-w-sm space-y-1.5 relative">
               <form
                 onSubmit={handleSearchSubmit}
                 className="relative flex items-center rounded-xl border border-border bg-card px-3 py-1.5 shadow-xs focus-within:border-foreground/60 transition-all"
@@ -581,8 +581,18 @@ function HomePage() {
                       ? "সুরা খুঁজুন... / আয়াত খুঁজুন..."
                       : "Search Surah... / Ayah..."
                   }
-                  className="w-full bg-transparent border-none outline-none text-sm text-foreground placeholder:text-muted-foreground"
+                  className="w-full bg-transparent border-none outline-none text-sm text-foreground placeholder:text-muted-foreground pr-7"
                 />
+                {term && (
+                  <button
+                    type="button"
+                    onClick={() => setTerm("")}
+                    className="mr-2 text-muted-foreground hover:text-foreground p-0.5 rounded cursor-pointer"
+                    title="মুছুন"
+                  >
+                    <X className="size-3.5" />
+                  </button>
+                )}
                 <button
                   type="submit"
                   aria-label={lang === "bn" ? "সুরা বা আয়াত খুঁজুন" : "Search surah or ayah"}
@@ -591,6 +601,90 @@ function HomePage() {
                   যান
                 </button>
               </form>
+
+              {/* তাত্ক্ষণিক ০ms ভাসমান রেজাল্ট ড্রপডাউন (২/২৫৫, ২ঃ২৫৫ সাথে সাথে দৃশ্যমান হবে) */}
+              {term.trim() && (
+                <div className="absolute left-0 right-0 top-full mt-1.5 z-50 rounded-2xl border-2 border-[#b88e58]/80 bg-card/95 backdrop-blur-md shadow-2xl p-2.5 space-y-2 animate-in fade-in zoom-in-95 duration-100">
+                  {searchAyahTarget && filtered.length > 0 ? (
+                    <div className="p-2.5 rounded-xl bg-gradient-to-r from-[#b88e58]/20 via-amber-500/10 to-primary/10 border border-[#b88e58]/60 flex items-center justify-between gap-2.5">
+                      <div className="min-w-0 flex items-center gap-2.5">
+                        <span className="flex size-9 items-center justify-center rounded-lg bg-[#b88e58] text-[#0b0f13] font-bold text-sm shrink-0 shadow-xs">
+                          {localNumber(filtered[0].id, lang)}
+                        </span>
+                        <div className="min-w-0 truncate">
+                          <p className="text-xs font-bold text-foreground truncate">
+                            {filtered[0].name_simple} —{" "}
+                            <span className="text-[#b88e58] font-bold">
+                              {localNumber(searchAyahTarget.ayah, lang)} নং আয়াত
+                            </span>
+                          </p>
+                          <p className="text-[11px] text-muted-foreground truncate">
+                            {filtered[0].translated_name?.name || ""} · তাত্ক্ষণিক জাম্প
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigate({
+                            to: "/surah/$id",
+                            params: { id: String(filtered[0].id) },
+                            search: { ayah: searchAyahTarget.ayah },
+                          });
+                        }}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] font-bold text-xs shadow-sm transition-transform active:scale-95 shrink-0 cursor-pointer"
+                      >
+                        <span>যান</span>
+                        <ArrowRight className="size-3.5" />
+                        <kbd className="hidden sm:inline-block ml-0.5 text-[9px] opacity-80">↵</kbd>
+                      </button>
+                    </div>
+                  ) : filtered.length > 0 ? (
+                    <div className="space-y-1">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground px-1">
+                        সুরা ফলাফল ({filtered.length})
+                      </p>
+                      <div className="max-h-48 overflow-y-auto space-y-1">
+                        {filtered.slice(0, 4).map((c: any) => (
+                          <Link
+                            key={c.id}
+                            to="/surah/$id"
+                            params={{ id: String(c.id) }}
+                            className="flex items-center justify-between p-2 rounded-lg hover:bg-muted/80 transition-colors text-left group cursor-pointer"
+                          >
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="flex size-6 items-center justify-center rounded-md bg-muted text-[11px] font-bold text-muted-foreground group-hover:bg-[#b88e58] group-hover:text-[#0b0f13]">
+                                {localNumber(c.id, lang)}
+                              </span>
+                              <span className="text-xs font-semibold text-foreground truncate group-hover:text-primary">
+                                {c.name_simple}
+                              </span>
+                            </div>
+                            <span className="text-[11px] font-serif text-muted-foreground shrink-0">
+                              {c.name_arabic}
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="p-3 text-center space-y-2">
+                      <p className="text-xs text-muted-foreground">
+                        সরাসরি সুরা বা আয়াত মেলেনি
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => handleOpenSearchWith(term)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold cursor-pointer"
+                      >
+                        <Search className="size-3" />
+                        <span>গ্লোবাল সার্চে খুঁজুন</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+
               <p className="text-xs leading-normal text-muted-foreground px-1 font-medium">
                 {lang === "bn"
                   ? "💡 সুরা খুঁজতে নাম বা নম্বর (৩৩ বা 33) লিখুন। আয়াত খুঁজতে ৩৩ঃ৪০ বা 33:40 লিখে ইন্টার চাপুন।"

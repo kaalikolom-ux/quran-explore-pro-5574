@@ -91,7 +91,7 @@ import {
 } from "@/components/ui/dialog";
 import { EmbedAyahDialog } from "@/components/EmbedAyahDialog";
 import { ShareAyahDialog } from "@/components/ShareAyahDialog";
-import { ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
+import { ALL_SURAHS_DATABASE, normalizeQuranQuery } from "@/lib/quranSearchEngine";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 type SurahSearchParams = {
@@ -804,9 +804,11 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
       const freshData: SurahData = await res.json();
       sanitizeSurahData(freshData, sId);
       applyLocalMetaOverrides(sId, freshData);
-      // Cloud overrides run first, then save to offline storage!
-      await applyCloudOverrides(sId, freshData);
+      // Fast non-blocking save and background cloud overrides
       saveSurahOffline(sId, freshData).catch(() => {});
+      applyCloudOverrides(sId, freshData)
+        .then((updated) => saveSurahOffline(sId, updated))
+        .catch(() => {});
       return freshData;
     }
   } catch (err) {
@@ -818,8 +820,9 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
   if (offlineData?.ayahs && offlineData.ayahs.length > 0) {
     sanitizeSurahData(offlineData, sId);
     applyLocalMetaOverrides(sId, offlineData);
-    await applyCloudOverrides(sId, offlineData);
-    saveSurahOffline(sId, offlineData).catch(() => {});
+    applyCloudOverrides(sId, offlineData)
+      .then((updated) => saveSurahOffline(sId, updated))
+      .catch(() => {});
     return offlineData;
   }
 
@@ -829,15 +832,22 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
     const freshData: SurahData = await fallbackRes.json();
     sanitizeSurahData(freshData, sId);
     applyLocalMetaOverrides(sId, freshData);
-    await applyCloudOverrides(sId, freshData);
     saveSurahOffline(sId, freshData).catch(() => {});
+    applyCloudOverrides(sId, freshData)
+      .then((updated) => saveSurahOffline(sId, updated))
+      .catch(() => {});
     return freshData;
   }
 
   throw new Error(`Failed to load Surah ${sId}`);
 };
 
-const fetchSurahInitData = async (sId: number): Promise<SurahData> => {
+const fetchSurahInitData = async (sId: number, targetAyah?: number): Promise<SurahData> => {
+  // যদি টার্গেট আয়াত প্রথম ৫টি আয়াতের বাইরে হয়, সরাসরি সম্পূর্ণ সুরার ডাটা লোড করা হবে যাতে সাথে সাথে স্ক্রল করা যায়
+  if (targetAyah && targetAyah > 5) {
+    return fetchSurahData(sId);
+  }
+
   // 1. Offline fallback (IndexedDB) - if user has visited or downloaded before, instant!
   try {
     const offlineData = await getSurahOffline(sId);
@@ -906,25 +916,27 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
     const raw = text.trim();
     if (!raw) return;
 
-    const normalized = toEnglishNumber(raw);
-    const match = normalized.match(/^(\d{1,3})\s*[:\/ঃ\.\-]\s*(\d{1,3})$/);
+    // স্মার্ট নরম্যালাইজেশন (২/২৫৫, ২ঃ২৫৫, বাকারা ২৫৫, ২ ২৫৫ ইত্যাদি সকল ফরম্যাট সাপোর্ট)
+    const { targetSurah, targetAyah } = normalizeQuranQuery(raw);
 
-    if (match) {
-      const targetSurah = Number(match[1]);
-      const targetAyah = Number(match[2]);
-
-      if (targetSurah >= 1 && targetSurah <= 114) {
-        if (targetSurah === surahId) {
-          onScrollToAyah(targetAyah);
-          onNavigate(targetSurah, targetAyah);
-        } else {
-          onNavigate(targetSurah, targetAyah);
-        }
+    if (targetSurah && targetAyah) {
+      if (targetSurah === surahId) {
+        onScrollToAyah(targetAyah);
+        onNavigate(targetSurah, targetAyah);
+      } else {
+        onNavigate(targetSurah, targetAyah);
       }
       setText("");
       return;
     }
 
+    if (targetSurah && !targetAyah) {
+      onNavigate(targetSurah);
+      setText("");
+      return;
+    }
+
+    const normalized = toEnglishNumber(raw);
     const singleNum = Number(normalized);
     if (!isNaN(singleNum) && singleNum > 0) {
       if (singleNum <= totalAyahs && singleNum > 114) {
@@ -2261,10 +2273,12 @@ function SurahDetailPage() {
   const meta = SURAH_META_MAP[surahId] || SURAH_META_MAP[1];
   const surahNameEn = ALL_SURAHS_DATABASE.find((s) => s.id === surahId)?.name_en || "";
 
-  // ১. প্রাথমিক ইনস্ট্যান্ট লোড (প্রথম ৫টি আয়াত - মাত্র ~১৫ KB, যা ১৫-২০ মিলিসেকেন্ডে চলে আসে)
+  const targetAyahFromSearch = search.ayah ? Number(search.ayah) : undefined;
+
+  // ১. প্রাথমিক ইনস্ট্যান্ট লোড (যদি টার্গেট আয়াত ৫ এর বেশি হয়, তবে সাথে সাথে পূর্ণাঙ্গ সুরা লোড হবে)
   const initQuery = useQuery<SurahData>({
-    queryKey: ["local-surah-init", surahId],
-    queryFn: () => fetchSurahInitData(surahId),
+    queryKey: ["local-surah-init", surahId, targetAyahFromSearch && targetAyahFromSearch > 5 ? "full" : "init"],
+    queryFn: () => fetchSurahInitData(surahId, targetAyahFromSearch),
     staleTime: 1000 * 60 * 5, // ৫ মিনিট পর স্বয়ংক্রিয় রিভ্যালিডেট
   });
 
@@ -2293,10 +2307,15 @@ function SurahDetailPage() {
   const currentSurahData = surahQuery.data || initQuery.data;
   const isFullDataLoaded = Boolean(surahQuery.data?.ayahs && surahQuery.data.ayahs.length > 5);
 
-  // প্রগ্রেসিভ ভার্চুয়ালাইজড স্ক্রল রেন্ডারিং (শুরুতে ৫টি, স্ক্রল করার সাথে সাথে ১০টি করে লোড হবে)
+  // প্রগ্রেসিভ ভার্চুয়ালাইজড স্ক্রল রেন্ডারিং (যদি সার্চে নির্দিষ্ট আয়াত চাওয়া হয়, শুরুতেই দৃশ্যমান কাউন্ট সেই পর্যন্ত সেট থাকবে)
   const INITIAL_BATCH_SIZE = 5;
   const BATCH_INCREMENT = 10;
-  const [visibleCount, setVisibleCount] = useState<number>(INITIAL_BATCH_SIZE);
+  const [visibleCount, setVisibleCount] = useState<number>(() => {
+    if (targetAyahFromSearch && targetAyahFromSearch > 0) {
+      return Math.max(INITIAL_BATCH_SIZE, targetAyahFromSearch + 10);
+    }
+    return INITIAL_BATCH_SIZE;
+  });
   const sentinelRef = useRef<HTMLDivElement>(null);
 
   // সুরা পরিবর্তন বা সার্চ প্যারামে আয়াত স্পেসিফাই করা হলে রেন্ডার কাউন্ট অ্যাডজাস্ট
@@ -2613,26 +2632,28 @@ function SurahDetailPage() {
       const el = document.getElementById(`ayah-${ayahNum}`);
       if (el) {
         // Native scrollIntoView with scroll-margin-top (scroll-mt-36 on AyahCard is 144px)
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        const rect = el.getBoundingClientRect();
+        const isFar = Math.abs(rect.top) > 1200;
+        el.scrollIntoView({ behavior: isFar ? "auto" : "smooth", block: "start" });
 
-        el.classList.add("ring-2", "ring-primary", "bg-primary/[0.06]");
+        el.classList.add("ring-2", "ring-[#b88e58]", "bg-[#b88e58]/10");
         setTimeout(() => {
-          el.classList.remove("ring-2", "ring-primary", "bg-primary/[0.06]");
+          el.classList.remove("ring-2", "ring-[#b88e58]", "bg-[#b88e58]/10");
         }, 3000);
 
         // সেকেন্ডারি অ্যালাইনমেন্ট চেক (ডাইনামিক ফন্ট ও ওয়ার্ড লেআউট লোড হওয়ার পর)
         setTimeout(() => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < 60 || rect.top > 220) {
-            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          const updatedRect = el.getBoundingClientRect();
+          if (updatedRect.top < 60 || updatedRect.top > 220) {
+            el.scrollIntoView({ behavior: "auto", block: "start" });
           }
-        }, 400);
+        }, 300);
 
         clearInterval(interval);
       }
       attempts++;
       if (attempts > 50) clearInterval(interval);
-    }, 50);
+    }, 40);
   }, []);
 
   useEffect(() => {

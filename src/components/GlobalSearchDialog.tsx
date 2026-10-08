@@ -137,9 +137,10 @@ export function GlobalSearchDialog({
 
   // 1. Topic search matches
   const matchedTopics = useMemo(() => {
+    if (isVerseOrSurahQuery) return [];
     if (!cleanQ) return QURAN_THEMATIC_DATABASE.slice(0, 4);
     return searchQuranTopics(query);
-  }, [cleanQ, query]);
+  }, [cleanQ, query, isVerseOrSurahQuery]);
 
   // 2. Surah & Ayah reference matches (query থেকে সরাসরি সিনক্রোনাসলি ০ms এ সম্পন্ন)
   const { matchedSurahs, didYouMean, isDirectAyahMatch } = useMemo(() => {
@@ -161,6 +162,7 @@ export function GlobalSearchDialog({
 
   // 3. Articles & Posts matches
   const matchedArticles = useMemo(() => {
+    if (isVerseOrSurahQuery) return [];
     const list = articlesQuery.data || [];
     if (!cleanQ) return list.slice(0, 3);
 
@@ -181,7 +183,7 @@ export function GlobalSearchDialog({
         cEn.includes(cleanQ)
       );
     });
-  }, [cleanQ, articlesQuery.data]);
+  }, [cleanQ, articlesQuery.data, isVerseOrSurahQuery]);
 
   // 4. AI Tadabbur & Semantic Search query
   const aiSearchQuery = useQuery({
