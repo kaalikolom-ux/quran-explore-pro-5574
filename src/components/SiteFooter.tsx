@@ -174,7 +174,7 @@ export function SiteFooter() {
             <Link
               to="/download"
               className={`${footerLinkClass} text-[#b88e58] dark:text-[#ecd599] font-semibold flex items-center gap-1.5`}
-              title="কুরআন অ্যান্ড্রয়েড অ্যাপ (১০০% অফলাইন APK v3.3.6)"
+              title="কুরআন অ্যান্ড্রয়েড অ্যাপ (১০০% অফলাইন APK v3.3.7)"
             >
               <Download className="size-3.5" />
               <span>{lang === "en" ? "Android App (Offline APK)" : "অ্যান্ড্রয়েড অ্যাপ (অফলাইন APK)"}</span>

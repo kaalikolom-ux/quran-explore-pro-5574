@@ -588,7 +588,7 @@ function ReadmePage() {
           </div>
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
-              <span>১০০% অফলাইন APK v3.3.6</span>
+              <span>১০০% অফলাইন APK v3.3.7</span>
               <span>•</span>
               <span>PWA Ready</span>
             </div>
@@ -598,19 +598,19 @@ function ReadmePage() {
             <p className="text-xs sm:text-sm text-muted-foreground">
               {lang === "bn"
                 ? "কোন ইন্টারনেট ছাড়াই সম্পূর্ণ ১১৪ সূরা পাঠের সুবিধাসম্পন্ন নেটিভ অফলাইন অ্যান্ড্রয়েড APK এবং যেকোনো ব্রাউজারে ইনস্টলযোগ্য PWA।"
-                : "Install directly from browser as a PWA, or download the 100% Offline Android Native APK (v3.3.6 by Alam M)."}
+                : "Install directly from browser as a PWA, or download the 100% Offline Android Native APK (v3.3.7 by Alam M)."}
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
           <a
-            href="/downloads/Quran-Explorer-Offline-v3.3.6.apk"
-            download="Quran-Explorer-Offline-v3.3.6.apk"
+            href="/downloads/Quran-Explorer-Offline-v3.3.7.apk"
+            download="Quran-Explorer-Offline-v3.3.7.apk"
             className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm transition-all"
           >
             <Download className="size-4" />
-            <span>{lang === "bn" ? "অফলাইন APK (v3.3.6)" : "Download Offline APK (v3.3.6)"}</span>
+            <span>{lang === "bn" ? "অফলাইন APK (v3.3.7)" : "Download Offline APK (v3.3.7)"}</span>
           </a>
           <Link
             to="/download"

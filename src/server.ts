@@ -97,13 +97,13 @@ export default {
         return Response.redirect(url.toString(), 301);
       }
 
-      // APK Downloads Redirect: Redirect all generic or legacy APK URLs to current official v3.3.6 release
+      // APK Downloads Redirect: Redirect all generic or legacy APK URLs to current official v3.3.7 release
       if (
         (url.pathname.startsWith("/downloads/") || url.pathname.startsWith("/")) &&
         url.pathname.endsWith(".apk") &&
-        url.pathname !== "/downloads/Quran-Explorer-Offline-v3.3.6.apk"
+        url.pathname !== "/downloads/Quran-Explorer-Offline-v3.3.7.apk"
       ) {
-        url.pathname = "/downloads/Quran-Explorer-Offline-v3.3.6.apk";
+        url.pathname = "/downloads/Quran-Explorer-Offline-v3.3.7.apk";
         return Response.redirect(url.toString(), 302);
       }
 

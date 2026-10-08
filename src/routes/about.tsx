@@ -456,7 +456,7 @@ function AboutPage() {
           <Button asChild variant="secondary" size="default" className="text-xs h-9 px-5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20">
             <Link to="/download">
               <Download className="size-3.5 mr-1.5" />
-              {lang === "bn" ? "অফলাইন অ্যাপ (APK v3.3.6)" : "Offline App (APK v3.3.6)"}
+              {lang === "bn" ? "অফলাইন অ্যাপ (APK v3.3.7)" : "Offline App (APK v3.3.7)"}
             </Link>
           </Button>
         </div>
