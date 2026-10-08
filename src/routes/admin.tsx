@@ -69,6 +69,7 @@ import {
   Home,
   Layers,
   Activity,
+  Smartphone,
 } from "lucide-react";
 import { FormattedTranslation } from "@/components/FormattedTranslation";
 import { toast } from "sonner";
@@ -672,6 +673,12 @@ function AdminPage() {
   const [screenOptionsOpen, setScreenOptionsOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [activeHelpTab, setActiveHelpTab] = useState<"overview" | "navigation">("overview");
+  const [mobileFloatingPopupEnabled, setMobileFloatingPopupEnabled] = useState<boolean>(() => {
+    if (typeof window !== "undefined") {
+      return localStorage.getItem("admin_mobile_floating_popup_enabled") === "true";
+    }
+    return false;
+  });
 
   // Dropdown states for Top Admin Bar
   const [siteDropdown, setSiteDropdown] = useState(false);
@@ -1609,18 +1616,40 @@ function AdminPage() {
                   {tabTitleMap[activeTab] || "ড্যাশবোর্ড"}
                 </h1>
                 {activeTab === "articles" && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const el = document.getElementById("article-editor-top");
-                      if (el) {
-                        el.scrollIntoView({ behavior: "smooth" });
-                      }
-                    }}
-                    className="border border-[#2271b1] text-[#2271b1] hover:bg-[#2271b1] hover:text-white text-xs px-2.5 py-1 rounded bg-[#f6f7f7] dark:bg-[#2c3338] font-medium transition-colors cursor-pointer shadow-2xs"
-                  >
-                    নতুন যোগ করুন (Add New)
-                  </button>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const el = document.getElementById("article-editor-top");
+                        if (el) {
+                          el.scrollIntoView({ behavior: "smooth" });
+                        }
+                      }}
+                      className="border border-[#2271b1] text-[#2271b1] hover:bg-[#2271b1] hover:text-white text-xs px-2.5 py-1 rounded bg-[#f6f7f7] dark:bg-[#2c3338] font-medium transition-colors cursor-pointer shadow-2xs"
+                    >
+                      নতুন যোগ করুন (Add New)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const next = !mobileFloatingPopupEnabled;
+                        setMobileFloatingPopupEnabled(next);
+                        try {
+                          localStorage.setItem("admin_mobile_floating_popup_enabled", String(next));
+                        } catch {}
+                        toast.success(
+                          next
+                            ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
+                            : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
+                        );
+                      }}
+                      className="border border-border text-xs px-2.5 py-1 rounded bg-[#f6f7f7] dark:bg-[#2c3338] text-foreground hover:bg-muted font-medium transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                      title="মোবাইল ভিউতে আর্টিকেলে ফ্লোটিং অ্যাডমিন পপআপ নিয়ন্ত্রণ"
+                    >
+                      <Smartphone className="size-3.5 text-primary" />
+                      <span>মোবাইল ফ্লোটিং পপআপ: {mobileFloatingPopupEnabled ? "চালু" : "বন্ধ"}</span>
+                    </button>
+                  </div>
                 )}
               </div>
               <div className="flex items-center gap-2 text-xs text-[#646970] dark:text-[#8c8f94]">

@@ -30,6 +30,7 @@ import {
   Loader2,
   RotateCcw,
   BarChart3,
+  Smartphone,
 } from "lucide-react";
 import React, { useState, useMemo, useEffect, lazy, Suspense } from "react";
 import { toast } from "sonner";
@@ -49,6 +50,7 @@ import { useCategoryAccess } from "@/lib/accessControl";
 import { useIsAdmin } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 import {
   Dialog,
   DialogContent,
@@ -556,6 +558,8 @@ interface ArticleAdminQuickManageCardProps {
   onOpenDeleteDialog: () => void;
   onMinimize?: () => void;
   isFloating?: boolean;
+  isMobileFloatingEnabled?: boolean;
+  onToggleMobileFloating?: (enabled: boolean) => void;
 }
 
 function ArticleAdminQuickManageCard({
@@ -569,6 +573,8 @@ function ArticleAdminQuickManageCard({
   onOpenDeleteDialog,
   onMinimize,
   isFloating = false,
+  isMobileFloatingEnabled = false,
+  onToggleMobileFloating,
 }: ArticleAdminQuickManageCardProps) {
   return (
     <div
@@ -703,6 +709,30 @@ function ArticleAdminQuickManageCard({
         </Button>
       </div>
 
+      {/* মোবাইল ভাসমান পপআপ নিয়ন্ত্রণ টগল (Toggle ON/OFF) */}
+      {onToggleMobileFloating !== undefined && (
+        <div className="pt-2 border-t border-border/60">
+          <div className="flex items-center justify-between p-2.5 rounded-xl bg-muted/40 border border-border/70 hover:border-primary/30 transition-colors">
+            <div className="space-y-0.5 pr-2">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
+                <Smartphone className="size-3.5 text-primary" />
+                <span>মোবাইল ভাসমান পপআপ</span>
+              </div>
+              <p className="text-[10px] text-muted-foreground leading-tight">
+                {isMobileFloatingEnabled
+                  ? "চালু: স্ক্রল করার সময় নিচে পপআপ দেখাবে"
+                  : "বন্ধ: কোনো পপআপ আসবে না (পড়ার সুবিধা)"}
+              </p>
+            </div>
+            <Switch
+              checked={!!isMobileFloatingEnabled}
+              onCheckedChange={(checked) => onToggleMobileFloating(checked)}
+              aria-label="মোবাইলে ভাসমান পপআপ অন বা অফ করুন"
+            />
+          </div>
+        </div>
+      )}
+
       {/* Quick Article Meta / Slug info */}
       <div className="pt-3 border-t border-border/60 text-[11px] text-muted-foreground space-y-1.5">
         <div className="flex items-center justify-between">
@@ -743,6 +773,29 @@ function SingleArticlePage() {
   const [isScrolledForAdmin, setIsScrolledForAdmin] = useState(false);
   const [isAdminFloatingMinimized, setIsAdminFloatingMinimized] = useState(false);
   const [showStatsWhileScrolled, setShowStatsWhileScrolled] = useState(false);
+  // মোবাইল ভিউতে ভাসমান পপআপ ডিফল্টভাবে বন্ধ (false) থাকবে যাতে পোস্ট পড়তে কোনো বাধা না হয়
+  const [isMobileFloatingEnabled, setIsMobileFloatingEnabled] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      return localStorage.getItem("admin_mobile_floating_popup_enabled") === "true";
+    } catch {
+      return false;
+    }
+  });
+
+  const handleToggleMobileFloating = (enabled: boolean) => {
+    setIsMobileFloatingEnabled(enabled);
+    try {
+      localStorage.setItem("admin_mobile_floating_popup_enabled", String(enabled));
+    } catch (e) {
+      console.error("Failed to save mobile floating preference", e);
+    }
+    toast.success(
+      enabled
+        ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
+        : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
+    );
+  };
 
   // স্ক্রল লিসেনার: শুরুতে 'ভিজিটর স্ট্যাটিক্স' স্টিকি থাকবে, নিচে নামার সাথে সাথে (scrollY > 620px)
   // স্টিকি আইটেমের অবস্থান বদলে যাবে - 'এডমিন এডিটর' সামনে চলে আসবে আর 'ভিজিটর স্ট্যাটিক্স' ওপরের দিকে চলে যাবে।
@@ -2071,6 +2124,18 @@ function SingleArticlePage() {
                   </>
                 )}
               </button>
+
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => setIsEditModalOpen(true)}
+                  className="inline-flex items-center gap-1 rounded-md border border-primary/40 bg-primary/10 text-primary px-2.5 py-1 text-xs hover:bg-primary/20 transition-colors cursor-pointer shadow-xs font-semibold"
+                  title="এই পেজেই আর্টিকেল এডিট করুন (Ctrl+E)"
+                >
+                  <Edit3 className="size-3.5" />
+                  <span>এডিট</span>
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -2178,7 +2243,7 @@ function SingleArticlePage() {
         <ArticleVisitorStatsWidget slug={article.slug} lang={lang} />
       </div>
 
-      {/* অ্যাডমিন সেকশন (মোবাইল ভিউ: শুধুমাত্র অ্যাডমিনদের জন্য) */}
+      {/* অ্যাডমিন সেকশন (মোবাইল ভিউ: শুধুমাত্র অ্যাডমিনদের জন্য - পোস্টের নিচে স্বাভাবিকভাবে প্রদর্শিত হবে) */}
       {isAdmin && (
         <div className="lg:hidden mt-6 space-y-4">
           <ArticleAdminQuickManageCard
@@ -2190,6 +2255,8 @@ function SingleArticlePage() {
             trashMutation={trashMutation}
             onOpenEditModal={() => setIsEditModalOpen(true)}
             onOpenDeleteDialog={() => setIsDeleteDialogOpen(true)}
+            isMobileFloatingEnabled={isMobileFloatingEnabled}
+            onToggleMobileFloating={handleToggleMobileFloating}
           />
         </div>
       )}
@@ -2416,6 +2483,8 @@ function SingleArticlePage() {
                 trashMutation={trashMutation}
                 onOpenEditModal={() => setIsEditModalOpen(true)}
                 onOpenDeleteDialog={() => setIsDeleteDialogOpen(true)}
+                isMobileFloatingEnabled={isMobileFloatingEnabled}
+                onToggleMobileFloating={handleToggleMobileFloating}
               />
             </div>
           )}
@@ -2424,12 +2493,14 @@ function SingleArticlePage() {
       </div>
     </div>
 
-    {/* ফ্লোটিং অ্যাডমিন কন্ট্রোল প্যানেল (মোবাইল/ট্যাবলেট ও ওয়াইড আর্টিকেলে স্ক্রল করার পরপরই ভেসে উঠবে) */}
-    {isAdmin && (
+    {/* ফ্লোটিং অ্যাডমিন কন্ট্রোল প্যানেল (মোবাইল/ট্যাবলেট ও ওয়াইড আর্টিকেলে স্ক্রল করার পরপরই ভেসে উঠবে - শুধুমাত্র টগল চালু থাকলে) */}
+    {isAdmin && (isWideArticle || isMobileFloatingEnabled) && (
       <aside
         aria-label="অ্যাডমিন কুইক কন্ট্রোল"
         className={`${
-          isWideArticle ? "block" : "lg:hidden block"
+          isWideArticle
+            ? (isMobileFloatingEnabled ? "block" : "hidden lg:block")
+            : (isMobileFloatingEnabled ? "lg:hidden block" : "hidden")
         } fixed bottom-16 right-3 sm:bottom-20 sm:right-6 z-50 max-w-[340px] w-[calc(100vw-24px)] transition-all duration-300 ease-out select-none ${
           isScrolledForAdmin
             ? "opacity-100 translate-y-0 pointer-events-auto scale-100"
@@ -2469,6 +2540,8 @@ function SingleArticlePage() {
             onOpenDeleteDialog={() => setIsDeleteDialogOpen(true)}
             onMinimize={() => setIsAdminFloatingMinimized(true)}
             isFloating={true}
+            isMobileFloatingEnabled={isMobileFloatingEnabled}
+            onToggleMobileFloating={handleToggleMobileFloating}
           />
         )}
       </aside>
