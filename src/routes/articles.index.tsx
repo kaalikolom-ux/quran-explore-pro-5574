@@ -17,6 +17,7 @@ import { STATIC_CATEGORIES, STATIC_AUTHORS, isArticleInCategory, isArticleInVisi
 import { isTagMatch, generateTagSlug } from "@/lib/tagHelper";
 import { ARTICLE_TOPICS, isArticleInTopic, getTopicBySlug } from "@/lib/articleTopics";
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
+import { getCachedDynamicArticles, getSyncCachedArticles, getSyncCachedCategories } from "@/lib/dualSupportSync";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";
 import { ArticleCardCover } from "@/components/ArticleCardCover";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
