@@ -30,6 +30,10 @@ for (const workerName of targetWorkers) {
     config.ai = {
       binding: "AI"
     };
+    config.vars = {
+      ...(config.vars || {}),
+      BUILD_TIMESTAMP: String(Date.now())
+    };
     fs.writeFileSync(wranglerConfigPath, JSON.stringify(config, null, 2), "utf-8");
   }
   execSync("npx -y wrangler deploy --config .output/server/wrangler.json", { stdio: "inherit" });

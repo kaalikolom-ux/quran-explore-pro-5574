@@ -58,7 +58,7 @@ function isH3SwallowedErrorBody(body: string): boolean {
 }
 
 declare const __BUILD_ID__: string | undefined;
-const BUILD_VERSION = typeof __BUILD_ID__ !== "undefined" ? __BUILD_ID__ : "2026.10.03.2";
+const BUILD_VERSION = typeof __BUILD_ID__ !== "undefined" ? __BUILD_ID__ : ("v" + Date.now());
 
 interface MemoryCacheEntry {
   body: Uint8Array;
@@ -472,14 +472,14 @@ export default {
           });
         }
 
-        // Public HTML documents: Cache at Cloudflare Edge with Stale-While-Revalidate for sub-50ms TTFB worldwide
+        // Public HTML documents: Ensure HTML is never pinned to obsolete JS bundles at Cloudflare Edge
         if (contentType.includes("text/html")) {
           h.set(
             "Cache-Control",
-            "public, max-age=120, s-maxage=86400, stale-while-revalidate=604800"
+            "public, max-age=0, must-revalidate"
           );
-          h.set("Cloudflare-CDN-Cache-Control", "max-age=86400, stale-while-revalidate=604800");
-          h.set("CDN-Cache-Control", "max-age=86400, stale-while-revalidate=604800");
+          h.set("Cloudflare-CDN-Cache-Control", "no-cache");
+          h.set("CDN-Cache-Control", "no-cache");
           h.set("X-Edge-Cache", "MISS");
           h.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
           h.set("X-Content-Type-Options", "nosniff");

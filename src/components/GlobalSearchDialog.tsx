@@ -195,8 +195,8 @@ export function GlobalSearchDialog({
       if (!res.ok) throw new Error("AI search failed");
       return (await res.json()) as TadabburAiResult;
     },
-    // CRITICAL: সুরহ বা আয়াতের জন্য ধীরগতির এআই রিকোয়েস্ট বন্ধ থাকবে যাতে ০ms ইনস্ট্যান্ট রেসপন্স পাওয়া যায়
-    enabled: !!deferredQuery.trim() && (activeTab === "ai" || (activeTab === "all" && !isVerseOrSurahQuery)),
+    // CRITICAL: শুধুমাত্র ইউজার স্পষ্টভাবে "তাদাব্বুর এআই" ট্যাবে গেলে তবেই এটি চলবে। সাধারণ সার্চে কোনো ব্যাকএন্ড এআই রিকোয়েস্ট যাবে না (০ms রেজাল্ট)।
+    enabled: !!deferredQuery.trim() && activeTab === "ai",
     staleTime: 5 * 60 * 1000,
   });
 
@@ -594,38 +594,23 @@ export function GlobalSearchDialog({
             </div>
           )}
 
-          {/* AI প্রিভিউ কার্ড (যখন activeTab === 'all' এবং ইউজার সার্চ করছে এবং সরাসরি আয়াত কুয়েরি নয়) */}
+          {/* AI ভাবনা অপশন (যদি ইউজার এই বিষয়ে এআই বিশ্লেষণ দেখতে চান) */}
           {activeTab === "all" && cleanQ && !isVerseOrSurahQuery && (
-            <div className="p-3.5 rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-card to-primary/5 space-y-2 shadow-xs">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="size-4 text-amber-500 animate-pulse" />
-                  <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
-                    তাদাব্বুর এআই ভাবনা
-                  </span>
-                  {aiSearchQuery.data?.source === "cloudflare-workers-ai" && (
-                    <span className="text-[10px] bg-primary/10 text-primary px-1.5 py-0.5 rounded font-medium">
-                      Cloudflare Workers AI
-                    </span>
-                  )}
-                </div>
-                <button
-                  onClick={() => setActiveTab("ai")}
-                  className="text-xs font-semibold text-primary hover:underline flex items-center gap-1 cursor-pointer"
-                >
-                  পূর্ণাঙ্গ বিশ্লেষণ <ArrowRight className="size-3" />
-                </button>
+            <div className="p-3 rounded-xl border border-amber-500/30 bg-amber-500/5 flex items-center justify-between gap-2 shadow-xs">
+              <div className="flex items-center gap-2 text-xs">
+                <Sparkles className="size-4 text-amber-500 shrink-0" />
+                <span className="text-foreground/80">
+                  "{query.trim()}" বিষয়ে তাদাব্বুর ও গভীর এআই ভাবনা দেখতে চান?
+                </span>
               </div>
-              {aiSearchQuery.isFetching ? (
-                <div className="flex items-center gap-2 text-xs text-muted-foreground py-1">
-                  <Loader2 className="size-3.5 animate-spin text-amber-500" />
-                  <span>Workers AI বিশ্লেষণ তৈরি হচ্ছে...</span>
-                </div>
-              ) : aiSearchQuery.data ? (
-                <p className="text-xs text-foreground/90 line-clamp-2 leading-relaxed">
-                  {aiSearchQuery.data.insight_bn.replace(/\*\*/g, "")}
-                </p>
-              ) : null}
+              <button
+                type="button"
+                onClick={() => setActiveTab("ai")}
+                className="shrink-0 text-xs font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 hover:bg-amber-500/20 px-2.5 py-1 rounded-lg flex items-center gap-1 transition-colors cursor-pointer"
+              >
+                <span>এআই বিশ্লেষণ</span>
+                <ArrowRight className="size-3" />
+              </button>
             </div>
           )}
 
