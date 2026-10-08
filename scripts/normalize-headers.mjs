@@ -95,6 +95,22 @@ export function normalizeHeadersFile(filePath) {
     }
   }
 
+  // Ensure HTML entry pages are never cached long-term at Cloudflare Edge so new bundles load immediately
+  const htmlRoutes = ["/", "/surah/*", "/articles/*"];
+  for (const hr of htmlRoutes) {
+    if (sections.has(hr)) {
+      const m = sections.get(hr);
+      m.set("cache-control", {
+        originalName: "Cache-Control",
+        value: "public, max-age=0, must-revalidate",
+      });
+      m.set("cloudflare-cdn-cache-control", {
+        originalName: "Cloudflare-CDN-Cache-Control",
+        value: "no-cache",
+      });
+    }
+  }
+
   // Rebuild output
   const outputLines = [];
   for (const p of pathOrder) {

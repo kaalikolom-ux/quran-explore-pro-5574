@@ -27,20 +27,20 @@ export default defineConfig(({ command }) => ({
             routeRules: {
               "/": {
                 headers: {
-                  "cache-control": "public, max-age=120, s-maxage=86400, stale-while-revalidate=604800",
-                  "cloudflare-cdn-cache-control": "max-age=86400, stale-while-revalidate=604800",
+                  "cache-control": "public, max-age=0, must-revalidate",
+                  "cloudflare-cdn-cache-control": "no-cache",
                 },
               },
               "/surah/**": {
                 headers: {
-                  "cache-control": "public, max-age=120, s-maxage=86400, stale-while-revalidate=604800",
-                  "cloudflare-cdn-cache-control": "max-age=86400, stale-while-revalidate=604800",
+                  "cache-control": "public, max-age=0, must-revalidate",
+                  "cloudflare-cdn-cache-control": "no-cache",
                 },
               },
               "/articles/**": {
                 headers: {
-                  "cache-control": "public, max-age=120, s-maxage=86400, stale-while-revalidate=604800",
-                  "cloudflare-cdn-cache-control": "max-age=86400, stale-while-revalidate=604800",
+                  "cache-control": "public, max-age=0, must-revalidate",
+                  "cloudflare-cdn-cache-control": "no-cache",
                 },
               },
             },
