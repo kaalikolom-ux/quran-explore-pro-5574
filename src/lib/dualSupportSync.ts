@@ -873,7 +873,7 @@ export function useDualSupportSync() {
   const handleSyncNow = useCallback(async () => {
     return toast.promise(performDualSync(queryClient), {
       loading: "সার্ভারের সাথে সিঙ্ক হচ্ছে...",
-      success: "সবশেষ আর্টিকেল ও আয়াতের অনুবাদ সফলভাবে সিঙ্ক সম্পন্ন হয়েছে!",
+      success: "সবশেষ আর্টিকেল, অনুবাদ ও লেটেস্ট ডিজাইন সফলভাবে সিঙ্ক সম্পন্ন হয়েছে!",
       error: "সিঙ্ক করতে ব্যর্থ হয়েছে (ইন্টারনেট কানেকশন চেক করুন)",
     });
   }, [queryClient]);
@@ -897,7 +897,7 @@ export function useDualSupportSync() {
       toast.info("ইন্টারনেটে সংযুক্ত হয়েছে — ক্লাউড ডাটা সিঙ্ক হচ্ছে...");
       const success = await performDualSync(queryClient);
       if (success) {
-        toast.success("সবশেষ আর্টিকেল ও আয়াতের অনুবাদ স্বয়ংক্রিয়ভাবে সিঙ্ক সম্পন্ন হয়েছে!");
+        toast.success("সবশেষ আর্টিকেল, অনুবাদ ও লেটেস্ট ডিজাইন স্বয়ংক্রিয়ভাবে সিঙ্ক সম্পন্ন হয়েছে!");
       }
     };
 
