@@ -1219,61 +1219,83 @@ function SingleArticlePage() {
       }
       const newStatus = !article.published;
 
-      // ডাটাবেজে আগে থেকে আছে কিনা চেক করা (slug বা id দিয়ে)
-      const supabase = await getSupabase();
-      let dbMatch: any = null;
-      if (article.slug) {
-        const { data } = await supabase
-          .from("articles")
-          .select("id, slug")
-          .eq("slug", article.slug)
-          .maybeSingle();
-        dbMatch = data;
-      }
-      if (!dbMatch && isUuid(article.id)) {
-        const { data } = await supabase
-          .from("articles")
-          .select("id, slug")
-          .eq("id", article.id)
-          .maybeSingle();
-        dbMatch = data;
+      // 1. Update Cloudflare D1 directly via Edge API
+      let d1Updated = false;
+      try {
+        const token = (await import("@/lib/auth")).getStoredAuthToken();
+        const res = await fetch("/api/public/articles", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            action: "toggle_publish",
+            id: article.id || article.slug,
+            published: newStatus,
+            published_at: newStatus ? (article.published_at || new Date().toISOString()) : null,
+          }),
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json.ok) d1Updated = true;
+        }
+      } catch (err) {
+        console.warn("Notice: Cloudflare D1 toggle publish notice:", err);
       }
 
-      const updateData = {
-        published: newStatus,
-        published_at: newStatus ? (article.published_at || new Date().toISOString()) : null,
-        updated_at: new Date().toISOString(),
-      };
+      // 2. Non-blocking mirror to Supabase
+      try {
+        const supabase = await getSupabase();
+        let dbMatch: any = null;
+        if (article.slug) {
+          const { data } = await supabase
+            .from("articles")
+            .select("id, slug")
+            .eq("slug", article.slug)
+            .maybeSingle();
+          dbMatch = data;
+        }
+        if (!dbMatch && isUuid(article.id)) {
+          const { data } = await supabase
+            .from("articles")
+            .select("id, slug")
+            .eq("id", article.id)
+            .maybeSingle();
+          dbMatch = data;
+        }
 
-      if (dbMatch) {
-        const { error } = await supabase
-          .from("articles")
-          .update(updateData)
-          .eq("id", dbMatch.id);
-        if (error) throw error;
-      } else {
-        const insertPayload: any = {
-          title_bn: article.title_bn,
-          title_en: article.title_en || null,
-          slug: article.slug,
-          excerpt_bn: article.excerpt_bn || null,
-          excerpt_en: article.excerpt_en || null,
-          content_bn: article.content_bn || null,
-          content_en: article.content_en || null,
-          cover_image_url: article.cover_image_url || null,
+        const updateData = {
           published: newStatus,
           published_at: newStatus ? (article.published_at || new Date().toISOString()) : null,
-          author_id: isUuid(article.author_id) ? article.author_id : (isUuid(article.author?.id) ? article.author.id : null),
-          category_id: isUuid(article.category_id) ? article.category_id : (isUuid(article.category?.id) ? article.category.id : null),
-          tags: Array.isArray(article.tags) ? article.tags : [],
           updated_at: new Date().toISOString(),
         };
-        if (isUuid(article.id)) {
-          insertPayload.id = article.id;
+
+        if (dbMatch) {
+          void supabase.from("articles").update(updateData).eq("id", dbMatch.id);
+        } else {
+          const insertPayload: any = {
+            title_bn: article.title_bn,
+            title_en: article.title_en || null,
+            slug: article.slug,
+            excerpt_bn: article.excerpt_bn || null,
+            excerpt_en: article.excerpt_en || null,
+            content_bn: article.content_bn || null,
+            content_en: article.content_en || null,
+            cover_image_url: article.cover_image_url || null,
+            published: newStatus,
+            published_at: newStatus ? (article.published_at || new Date().toISOString()) : null,
+            author_id: isUuid(article.author_id) ? article.author_id : (isUuid(article.author?.id) ? article.author.id : null),
+            category_id: isUuid(article.category_id) ? article.category_id : (isUuid(article.category?.id) ? article.category.id : null),
+            tags: Array.isArray(article.tags) ? article.tags : [],
+            updated_at: new Date().toISOString(),
+          };
+          if (isUuid(article.id)) {
+            insertPayload.id = article.id;
+          }
+          void supabase.from("articles").insert(insertPayload);
         }
-        const { error } = await supabase.from("articles").insert(insertPayload);
-        if (error) throw error;
-      }
+      } catch {}
 
       return newStatus;
     },

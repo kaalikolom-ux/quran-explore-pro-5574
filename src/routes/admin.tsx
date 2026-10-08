@@ -191,6 +191,15 @@ function InlineImportModal({
   const authors = useQuery({
     queryKey: ["authors"],
     queryFn: async () => {
+      try {
+        const res = await fetch("/api/public/authors");
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json) && json.length > 0) {
+            return json;
+          }
+        }
+      } catch {}
       const { data, error } = await supabase.from("authors").select("id, name_bn, name_en").order("name_bn");
       if (error) return [];
       return data || [];
@@ -424,8 +433,28 @@ function InlineImportModal({
 
       if (articlesToInsert.length === 0) throw new Error("ফাইলটিতে কোনো পোস্ট পাওয়া যায়নি।");
 
-      const { error } = await supabase.from("articles").insert(articlesToInsert);
-      if (error) throw error;
+      // ১. Cloudflare D1 এজ-এ সংরক্ষণ (Edge-First)
+      const token = getStoredAuthToken();
+      for (const item of articlesToInsert) {
+        try {
+          await fetch("/api/public/articles", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: token ? `Bearer ${token}` : "",
+            },
+            body: JSON.stringify({
+              action: "save",
+              ...item,
+            }),
+          });
+        } catch {}
+      }
+
+      // ২. সুপাবেস মিরর (ঐচ্ছিক ব্যাকআপ)
+      try {
+        await supabase.from("articles").insert(articlesToInsert);
+      } catch {}
 
       setImportedCount(articlesToInsert.length);
       queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
@@ -2101,9 +2130,18 @@ function ArticlesAdmin({
   const authors = useQuery({
     queryKey: ["authors"],
     queryFn: async () => {
+      try {
+        const res = await fetch("/api/public/authors");
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json) && json.length > 0) {
+            return json;
+          }
+        }
+      } catch {}
       const { data, error } = await supabase.from("authors").select("id, name_bn").order("name_bn");
-      if (error) throw error;
-      return data;
+      if (error) return [];
+      return data || [];
     },
   });
 

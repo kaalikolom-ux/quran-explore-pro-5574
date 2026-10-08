@@ -95,34 +95,7 @@ export function saveLocalDesignSettings(settings: AppDesignSettings): void {
 export async function syncAppDesignSettings(): Promise<AppDesignSettings> {
   const current = getLocalDesignSettings();
 
-  try {
-    const mod = await import("@/integrations/supabase/client");
-    const supabase = mod.supabase;
-
-    // 1. Fetch from Supabase site_settings
-    const { data, error } = await supabase
-      .from("site_settings")
-      .select("value, updated_at")
-      .eq("key", SITE_SETTINGS_KEY)
-      .maybeSingle();
-
-    if (!error && data?.value) {
-      const cloudVal = typeof data.value === "string" ? JSON.parse(data.value) : data.value;
-      const merged: AppDesignSettings = {
-        ...DEFAULT_DESIGN_SETTINGS,
-        ...current,
-        ...cloudVal,
-        updatedAt: data.updated_at || cloudVal.updatedAt || new Date().toISOString(),
-      };
-
-      saveLocalDesignSettings(merged);
-      return merged;
-    }
-  } catch (err) {
-    console.warn("Design sync notice (Supabase):", err);
-  }
-
-  // 2. Fallback: Edge API or Cloudflare D1
+  // 1. Fetch from Cloudflare Edge / D1 site_settings (Primary, sub-1ms)
   try {
     const isLocalOrApp =
       typeof window !== "undefined" &&
@@ -150,14 +123,39 @@ export async function syncAppDesignSettings(): Promise<AppDesignSettings> {
       }
     }
   } catch (err) {
-    console.warn("Design sync notice (Edge API):", err);
+    console.warn("Design sync notice (Cloudflare D1):", err);
   }
+
+  // 2. Fallback: Supabase site_settings (legacy mirror)
+  try {
+    const mod = await import("@/integrations/supabase/client");
+    const supabase = mod.supabase;
+
+    const { data, error } = await supabase
+      .from("site_settings")
+      .select("value, updated_at")
+      .eq("key", SITE_SETTINGS_KEY)
+      .maybeSingle();
+
+    if (!error && data?.value) {
+      const cloudVal = typeof data.value === "string" ? JSON.parse(data.value) : data.value;
+      const merged: AppDesignSettings = {
+        ...DEFAULT_DESIGN_SETTINGS,
+        ...current,
+        ...cloudVal,
+        updatedAt: data.updated_at || cloudVal.updatedAt || new Date().toISOString(),
+      };
+
+      saveLocalDesignSettings(merged);
+      return merged;
+    }
+  } catch {}
 
   return current;
 }
 
 /**
- * Save updated design settings to Cloud (Supabase + Cloudflare D1 site_settings)
+ * Save updated design settings to Cloud (Cloudflare D1 primary + Supabase mirror)
  * and update local storage immediately.
  */
 export async function saveCloudDesignSettings(
@@ -173,11 +171,31 @@ export async function saveCloudDesignSettings(
   // Immediate local update
   saveLocalDesignSettings(updated);
 
+  let d1Saved = false;
+  // 1. Save directly to Cloudflare D1 via Edge API
+  try {
+    const isLocalOrApp =
+      typeof window !== "undefined" &&
+      (window.location.hostname.includes("androidplatform.net") ||
+        window.location.hostname === "localhost" ||
+        window.location.protocol === "file:");
+    const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+
+    const res = await fetch(`${baseUrl}/api/public/settings`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: SITE_SETTINGS_KEY, value: updated }),
+    });
+    if (res.ok) d1Saved = true;
+  } catch (d1Err) {
+    console.warn("Notice: Error saving design settings to Cloudflare D1:", d1Err);
+  }
+
+  // 2. Non-blocking mirror to Supabase
   try {
     const mod = await import("@/integrations/supabase/client");
     const supabase = mod.supabase;
-
-    const { error } = await supabase.from("site_settings").upsert(
+    void supabase.from("site_settings").upsert(
       {
         key: SITE_SETTINGS_KEY,
         value: updated,
@@ -185,22 +203,9 @@ export async function saveCloudDesignSettings(
       },
       { onConflict: "key" }
     );
+  } catch {}
 
-    if (error) {
-      console.warn("Error saving design settings to Supabase:", error);
-      return false;
-    }
-
-    try {
-      const { d1SaveSiteSetting } = await import("@/lib/d1");
-      await d1SaveSiteSetting(SITE_SETTINGS_KEY, updated);
-    } catch {}
-
-    return true;
-  } catch (err) {
-    console.warn("Failed saving design settings to cloud:", err);
-    return false;
-  }
+  return d1Saved;
 }
 
 /**

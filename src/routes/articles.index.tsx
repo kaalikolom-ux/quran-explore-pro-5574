@@ -311,27 +311,6 @@ function ArticlesIndexPage() {
     return () => window.removeEventListener("quran:articles-synced", handleSync);
   }, [queryClient]);
 
-  // রিয়েল-টাইম ক্যাটাগরি ও আর্টিকেল আপডেট হ্যান্ডলার (নিরাপদ ট্রাই-ক্যাচ)
-  useEffect(() => {
-    try {
-      const channel = supabase
-        .channel("public:categories-realtime")
-        .on(
-          "postgres_changes",
-          { event: "*", schema: "public", table: "categories" },
-          () => {
-            queryClient.invalidateQueries({ queryKey: ["categories"] });
-            queryClient.invalidateQueries({ queryKey: ["categories-list"] });
-            queryClient.invalidateQueries({ queryKey: ["articles"] });
-          }
-        )
-        .subscribe();
-
-      return () => {
-        try { supabase.removeChannel(channel); } catch {}
-      };
-    } catch {}
-  }, [queryClient]);
 
   // Merge live query data with offline dynamic articles to ensure no articles are lost
   const rawDbArticles = useMemo(() => {

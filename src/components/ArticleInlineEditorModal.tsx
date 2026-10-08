@@ -200,11 +200,20 @@ export function ArticleInlineEditorModal({
   const authorsQuery = useQuery({
     queryKey: ["authors"],
     queryFn: async () => {
+      try {
+        const res = await fetch("/api/public/authors");
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json) && json.length > 0) {
+            return json;
+          }
+        }
+      } catch {}
       const { data, error } = await supabase
         .from("authors")
         .select("id, name_bn, name_en")
         .order("name_bn");
-      if (error) throw error;
+      if (error) return [];
       return data || [];
     },
   });

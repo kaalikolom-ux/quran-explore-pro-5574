@@ -138,14 +138,19 @@ function SettingsPage() {
       }
       setSyncProgress(20);
 
-      // ২. সুরা অনুবাদ ও আয়াত মেটাডাটা সিঙ্ক
-      const [transRes, verseRes] = await Promise.all([
-        (supabase as any).from("verse_translations").select("surah, ayah, lang, text, note"),
-        (supabase as any).from("quran_verses").select("surah, ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en"),
-      ]);
-
-      const transRows = transRes.data || [];
-      const verseRows = verseRes.data || [];
+      // ২. সুরা অনুবাদ ও আয়াত মেটাডাটা সিঙ্ক (ঐচ্ছিক ক্লাউড ওভাররাইড)
+      let transRows: any[] = [];
+      let verseRows: any[] = [];
+      try {
+        const [transRes, verseRes] = await Promise.all([
+          (supabase as any).from("verse_translations").select("surah, ayah, lang, text, note"),
+          (supabase as any).from("quran_verses").select("surah, ayah, conventional_bn, conventional_en, modern_translation_bn, modern_translation_en, lexicon_modern_notes, meta_bn, meta_en"),
+        ]);
+        transRows = transRes.data || [];
+        verseRows = verseRes.data || [];
+      } catch (cloudErr) {
+        console.warn("Notice: Cloud verse sync skipped:", cloudErr);
+      }
 
       const surahsToSync = new Set<number>();
       for (const r of transRows) if (r.surah) surahsToSync.add(r.surah);

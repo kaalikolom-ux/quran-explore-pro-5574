@@ -400,36 +400,58 @@ export async function queuePendingSync(item: Omit<PendingSyncItem, "id" | "creat
   }
 }
 
-/** Flush and push all queued actions to Supabase when network is restored */
+/** Flush and push all queued actions to Cloudflare D1 when network is restored */
 export async function flushPendingSyncQueue(): Promise<number> {
   let flushed = 0;
   try {
     const queue = (await get<PendingSyncItem[]>(PENDING_QUEUE_KEY)) || [];
     if (queue.length === 0) return 0;
 
-    const supabase = await getSupabase();
     const remaining: PendingSyncItem[] = [];
+
+    const isLocalOrApp =
+      typeof window !== "undefined" &&
+      (window.location.hostname.includes("androidplatform.net") ||
+        window.location.hostname === "localhost" ||
+        window.location.protocol === "file:");
+    const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
 
     for (const item of queue) {
       try {
-        if (item.type === "create_article") {
-          const { error } = await supabase.from("articles").insert(item.payload);
-          if (error) throw error;
-          flushed++;
-        } else if (item.type === "update_article") {
-          const { error } = await supabase
-            .from("articles")
-            .update(item.payload.data)
-            .eq("id", item.payload.id);
-          if (error) throw error;
-          flushed++;
+        let synced = false;
+        // 1. Push to Cloudflare D1 via Edge API
+        if (item.type === "create_article" || item.type === "update_article") {
+          const payload = item.payload?.data || item.payload || {};
+          const res = await fetch(`${baseUrl}/api/public/articles`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "save", ...payload, id: item.payload?.id || payload.id }),
+          });
+          if (res.ok) synced = true;
         } else if (item.type === "trash_article") {
-          const { error } = await supabase
-            .from("articles")
-            .update({ deleted_at: new Date().toISOString() })
-            .eq("id", item.payload.id);
-          if (error) throw error;
+          const res = await fetch(`${baseUrl}/api/public/articles`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "trash", id: item.payload?.id }),
+          });
+          if (res.ok) synced = true;
+        }
+
+        if (synced) {
           flushed++;
+          // Non-blocking mirror to Supabase
+          try {
+            const supabase = await getSupabase();
+            if (item.type === "create_article") {
+              void supabase.from("articles").insert(item.payload);
+            } else if (item.type === "update_article") {
+              void supabase.from("articles").update(item.payload.data).eq("id", item.payload.id);
+            } else if (item.type === "trash_article") {
+              void supabase.from("articles").update({ deleted_at: new Date().toISOString() }).eq("id", item.payload.id);
+            }
+          } catch {}
+        } else {
+          remaining.push(item);
         }
       } catch (err) {
         console.warn("Failed to sync item:", item, err);
@@ -446,7 +468,7 @@ export async function flushPendingSyncQueue(): Promise<number> {
   return flushed;
 }
 
-/** Perform full bidirectional sync with wooniche.com API and Supabase */
+/** Perform full bidirectional sync with Cloudflare D1 (wooniche.com Edge API) */
 export async function performDualSync(queryClient?: any): Promise<boolean> {
   if (currentStatus.isSyncing) return false;
 
@@ -457,7 +479,7 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
     // 1. Flush any pending offline changes
     await flushPendingSyncQueue();
 
-    // 2. Fetch fresh published articles metadata from wooniche.com public API (contains all static + DB articles)
+    // 2. Fetch fresh published articles from Cloudflare D1 Edge API (all 328+ articles)
     let apiArticles: any[] = [];
     try {
       const isLocalOrApp =
@@ -485,49 +507,21 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
         }
       }
     } catch (apiErr) {
-      console.warn("Dual sync: API fetch error, will fallback to Supabase:", apiErr);
+      console.warn("D1 sync: Edge API fetch notice:", apiErr);
     }
 
-    // 3. Fetch fresh published and dynamic articles directly from Supabase
-    let dbArticles: any[] = [];
-    try {
-      const supabase = await getSupabase();
-      const { data, error } = await supabase
-        .from("articles")
-        .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
-        .order("created_at", { ascending: false });
-
-      if (!error && Array.isArray(data)) {
-        dbArticles = data;
-      }
-    } catch (dbErr) {
-      console.warn("Dual sync: Supabase query error:", dbErr);
-    }
-
-    // 4. Merge API articles and DB articles cleanly (deduplicating by slug/id, latest timestamp wins)
     const combinedMap = new Map<string, any>();
-    for (const art of dbArticles) {
-      const key = art.slug || art.id;
-      if (key) combinedMap.set(key, art);
-    }
     for (const art of apiArticles) {
       const key = art.slug || art.id;
       if (key) {
-        const existing = combinedMap.get(key);
-        if (existing) {
-          const tExist = new Date(existing.updated_at || existing.created_at || 0).getTime();
-          const tNew = new Date(art.updated_at || art.created_at || 0).getTime();
-          if (tNew >= tExist) combinedMap.set(key, art);
-        } else {
-          combinedMap.set(key, art);
-        }
+        combinedMap.set(key, art);
       }
     }
 
     const mergedArticles = Array.from(combinedMap.values());
 
     if (mergedArticles.length > 0) {
-      // 5. Cache them locally for offline persistence
+      // 3. Cache them locally for offline persistence
       await cacheDynamicArticles(mergedArticles);
 
       // Pre-cache full content for top 15 newest articles in background for instant offline opening
@@ -546,21 +540,27 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
       }
     }
 
-    // 5.5. Fetch & cache latest categories
+    // 4. Fetch & cache latest categories directly from Cloudflare D1 Edge API
     try {
-      const supabase = await getSupabase();
-      const { data: dbCats } = await supabase
-        .from("categories")
-        .select("id, slug, name_bn, name_en, show_in_menu, sort_order, is_restricted")
-        .order("sort_order", { ascending: true });
-      if (Array.isArray(dbCats) && dbCats.length > 0) {
-        await cacheDynamicCategories(dbCats);
+      const isLocalOrApp =
+        typeof window !== "undefined" &&
+        (window.location.hostname.includes("androidplatform.net") ||
+          window.location.hostname === "localhost" ||
+          window.location.protocol === "file:");
+      const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+
+      const catRes = await fetch(`${baseUrl}/api/public/categories?t=${Date.now()}`);
+      if (catRes.ok) {
+        const dbCats = await catRes.json();
+        if (Array.isArray(dbCats) && dbCats.length > 0) {
+          await cacheDynamicCategories(dbCats);
+        }
       }
     } catch (catErr) {
       console.warn("Dual sync categories cache notice:", catErr);
     }
 
-    // 5.6. Fetch & cache latest App Design & Layout Settings (Zero-Reinstall OTA sync)
+    // 5. Fetch & cache latest App Design & Layout Settings (Zero-Reinstall OTA sync via Cloudflare D1)
     try {
       const { syncAppDesignSettings } = await import("@/lib/designSync");
       await syncAppDesignSettings();

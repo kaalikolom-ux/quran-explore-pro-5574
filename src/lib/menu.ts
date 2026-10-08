@@ -52,18 +52,31 @@ export function useCategories() {
         const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 4000);
-        const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
+        let res = await fetch(`${baseUrl}/api/public/categories?t=${Date.now()}`, {
           cache: "no-store",
           signal: controller.signal,
           headers: { Accept: "application/json", "Cache-Control": "no-cache" },
         });
-        clearTimeout(timeout);
         if (res.ok) {
           const json = await res.json();
-          if (json && Array.isArray(json.categories) && json.categories.length > 0) {
-            apiCategories = json.categories;
+          if (Array.isArray(json) && json.length > 0) {
+            apiCategories = json;
           }
         }
+        if (apiCategories.length === 0) {
+          res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
+            cache: "no-store",
+            signal: controller.signal,
+            headers: { Accept: "application/json", "Cache-Control": "no-cache" },
+          });
+          if (res.ok) {
+            const json = await res.json();
+            if (json && Array.isArray(json.categories) && json.categories.length > 0) {
+              apiCategories = json.categories;
+            }
+          }
+        }
+        clearTimeout(timeout);
       } catch (e) {}
 
       // 2. Direct Supabase query (fallback)
