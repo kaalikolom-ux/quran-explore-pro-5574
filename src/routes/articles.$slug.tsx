@@ -29,6 +29,7 @@ import {
   Trash2,
   Loader2,
   RotateCcw,
+  BarChart3,
 } from "lucide-react";
 import React, { useState, useMemo, useEffect, lazy, Suspense } from "react";
 import { toast } from "sonner";
@@ -741,8 +742,10 @@ function SingleArticlePage() {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [isScrolledForAdmin, setIsScrolledForAdmin] = useState(false);
   const [isAdminFloatingMinimized, setIsAdminFloatingMinimized] = useState(false);
+  const [showStatsWhileScrolled, setShowStatsWhileScrolled] = useState(false);
 
-  // স্ক্রল লিসেনার: অল্প কিছু স্ক্রল করার পরপরই (scrollY > 120px) অ্যাডমিনের জন্য কন্ট্রোল প্যানেল ভিজিবল হওয়া
+  // স্ক্রল লিসেনার: শুরুতে 'ভিজিটর স্ট্যাটিক্স' স্টিকি থাকবে, অল্প কিছু স্ক্রল করে নীচে নামার সাথে সাথে (scrollY > 180px)
+  // স্টিকি আইটেমের অবস্থান বদলে যাবে - 'এডমিন এডিটর' সামনে চলে আসবে আর 'ভিজিটর স্ট্যাটিক্স' ওপরের দিকে চলে যাবে।
   useEffect(() => {
     if (!isAdmin || typeof window === "undefined") return;
 
@@ -751,7 +754,11 @@ function SingleArticlePage() {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
-          setIsScrolledForAdmin(scrollY > 120);
+          const isScrolled = scrollY > 180;
+          setIsScrolledForAdmin(isScrolled);
+          if (!isScrolled) {
+            setShowStatsWhileScrolled(false);
+          }
           ticking = false;
         });
         ticking = true;
@@ -2359,18 +2366,47 @@ function SingleArticlePage() {
       )}
       </article>
 
-      {/* রাইট সাইডবার (ডেস্কটপ ভিউ: অ্যাডমিন কন্ট্রোল এবং ভিজিটর পরিসংখ্যান) */}
+      {/* রাইট সাইডবার (ডেস্কটপ ভিউ: ভিজিটর পরিসংখ্যান এবং অ্যাডমিন এডিটর) */}
       {!isWideArticle && (
         <aside className="hidden lg:block w-72 xl:w-80 shrink-0 sticky top-24 space-y-4">
-          {/* অ্যাডমিন কন্ট্রোল কুইক ম্যানেজ কার্ড (স্ক্রল করার পরপরই প্রথম সারিতে ভিজিবল হবে - শুধুমাত্র অ্যাডমিনদের জন্য) */}
+          {/* ১. পোস্ট ভিজিটর পরিসংখ্যান (প্রথম আইটেম: পেজ লোড ও শুরুতে স্টিকি থাকবে; অল্প স্ক্রল করার সাথে সাথে ওপরের দিকে চলে যাবে) */}
+          <div
+            className={`transition-all duration-500 ease-in-out transform ${
+              isAdmin && isScrolledForAdmin && !showStatsWhileScrolled
+                ? "-translate-y-6 opacity-0 max-h-0 overflow-hidden pointer-events-none mb-0 scale-95"
+                : "translate-y-0 opacity-100 max-h-[1400px] pointer-events-auto mb-4 scale-100"
+            }`}
+          >
+            <ArticleVisitorStatsWidget slug={article.slug} lang={lang} />
+          </div>
+
+          {/* ২. অ্যাডমিন কন্ট্রোল কুইক ম্যানেজ কার্ড (দ্বিতীয় আইটেম: শুরুতে নিচে থাকবে; স্ক্রল করে নামার সাথে সাথে ওপরের দিকে উঠে সামনে স্টিকি হবে) */}
           {isAdmin && (
             <div
-              className={`transition-all duration-300 ease-out ${
+              className={`transition-all duration-500 ease-in-out transform ${
                 isScrolledForAdmin
-                  ? "opacity-100 max-h-[700px] translate-y-0 pointer-events-auto"
-                  : "opacity-0 max-h-0 -translate-y-4 overflow-hidden pointer-events-none"
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-0 opacity-95"
               }`}
             >
+              {isScrolledForAdmin && (
+                <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-primary/10 border border-primary/20 text-xs font-medium text-primary mb-2 shadow-xs animate-in fade-in slide-in-from-top-2 duration-300">
+                  <div className="flex items-center gap-1.5">
+                    <Shield className="size-3.5 text-primary" />
+                    <span className="font-bold">এডমিন এডিটর (স্টিকি)</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowStatsWhileScrolled((prev) => !prev)}
+                    className="text-[11px] font-semibold text-primary/80 hover:text-primary hover:underline cursor-pointer flex items-center gap-1"
+                    title={showStatsWhileScrolled ? "ভিজিটর পরিসংখ্যান লুকান" : "ভিজিটর পরিসংখ্যান দেখুন"}
+                  >
+                    <BarChart3 className="size-3" />
+                    <span>{showStatsWhileScrolled ? "স্ট্যাটস লুকান" : "স্ট্যাটস দেখুন"}</span>
+                  </button>
+                </div>
+              )}
+
               <ArticleAdminQuickManageCard
                 article={article}
                 categoryName={categoryName}
@@ -2383,9 +2419,6 @@ function SingleArticlePage() {
               />
             </div>
           )}
-
-          {/* পোস্ট ভিজিটর পরিসংখ্যান (ডেস্কটপ রাইট সাইডবার: সাধারণ ভিজিটর ও অ্যাডমিন উভয়ের জন্য) */}
-          <ArticleVisitorStatsWidget slug={article.slug} lang={lang} />
         </aside>
       )}
       </div>
