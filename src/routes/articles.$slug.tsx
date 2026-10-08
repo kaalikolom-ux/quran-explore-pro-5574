@@ -744,7 +744,7 @@ function SingleArticlePage() {
   const [isAdminFloatingMinimized, setIsAdminFloatingMinimized] = useState(false);
   const [showStatsWhileScrolled, setShowStatsWhileScrolled] = useState(false);
 
-  // স্ক্রল লিসেনার: শুরুতে 'ভিজিটর স্ট্যাটিক্স' স্টিকি থাকবে, অল্প কিছু স্ক্রল করে নীচে নামার সাথে সাথে (scrollY > 180px)
+  // স্ক্রল লিসেনার: শুরুতে 'ভিজিটর স্ট্যাটিক্স' স্টিকি থাকবে, নিচে নামার সাথে সাথে (scrollY > 620px)
   // স্টিকি আইটেমের অবস্থান বদলে যাবে - 'এডমিন এডিটর' সামনে চলে আসবে আর 'ভিজিটর স্ট্যাটিক্স' ওপরের দিকে চলে যাবে।
   useEffect(() => {
     if (!isAdmin || typeof window === "undefined") return;
@@ -754,7 +754,7 @@ function SingleArticlePage() {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
-          const isScrolled = scrollY > 480;
+          const isScrolled = scrollY > 620;
           setIsScrolledForAdmin(isScrolled);
           if (!isScrolled) {
             setShowStatsWhileScrolled(false);
