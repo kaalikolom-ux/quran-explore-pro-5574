@@ -22,12 +22,14 @@ import {
   Layers,
   Database,
   UserCheck,
+  Smartphone,
 } from "lucide-react";
 import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
@@ -75,6 +77,26 @@ export function WordPressDashboardOverview({
     },
     refetchInterval: 30000,
   });
+
+  // Mobile Floating Popup State
+  const [mobileFloatingPopupEnabled, setMobileFloatingPopupEnabled] = useState<boolean>(() => {
+    if (typeof window !== "undefined") {
+      return localStorage.getItem("admin_mobile_floating_popup_enabled") === "true";
+    }
+    return false;
+  });
+
+  const handleToggleMobileFloating = (enabled: boolean) => {
+    setMobileFloatingPopupEnabled(enabled);
+    try {
+      localStorage.setItem("admin_mobile_floating_popup_enabled", String(enabled));
+    } catch {}
+    toast.success(
+      enabled
+        ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
+        : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
+    );
+  };
 
   // Quick Draft State
   const [draftTitle, setDraftTitle] = useState("");
@@ -351,6 +373,24 @@ export function WordPressDashboardOverview({
                     <Home className="size-3.5" />
                     <span>লাইভ ওয়েবসাইট ব্রাউজ করুন (হোম)</span>
                   </Link>
+                </li>
+                <li className="pt-2 border-t border-[#f0f0f1] dark:border-[#2c3338]">
+                  <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-[#2c3338] border border-[#c3c4c7]/60 dark:border-[#3c434a] shadow-2xs">
+                    <div className="space-y-0.5 pr-2">
+                      <div className="flex items-center gap-1.5 font-bold text-xs text-[#1d2327] dark:text-white">
+                        <Smartphone className="size-3.5 text-primary" />
+                        <span>মোবাইল ভাসমান পপআপ</span>
+                      </div>
+                      <p className="text-[10px] text-muted-foreground leading-tight">
+                        {mobileFloatingPopupEnabled ? "চালু: স্ক্রল করার সময় নিচে পপআপ দেখাবে" : "বন্ধ: কোনো পপআপ দেখাবে না (পড়ার সুবিধা)"}
+                      </p>
+                    </div>
+                    <Switch
+                      checked={mobileFloatingPopupEnabled}
+                      onCheckedChange={handleToggleMobileFloating}
+                      aria-label="মোবাইল ভাসমান পপআপ অন বা অফ করুন"
+                    />
+                  </div>
                 </li>
               </ul>
             </div>

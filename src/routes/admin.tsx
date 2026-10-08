@@ -1169,6 +1169,34 @@ function AdminPage() {
           </div>
         </div>
 
+        {/* Center/Right - Mobile Floating Popup Quick Toggle */}
+        <div className="flex items-center ml-auto mr-3">
+          <button
+            type="button"
+            onClick={() => {
+              const next = !mobileFloatingPopupEnabled;
+              setMobileFloatingPopupEnabled(next);
+              try {
+                localStorage.setItem("admin_mobile_floating_popup_enabled", String(next));
+              } catch {}
+              toast.success(
+                next
+                  ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
+                  : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
+              );
+            }}
+            className={`flex items-center gap-1.5 h-6.5 px-2.5 rounded text-xs font-semibold cursor-pointer transition-all border ${
+              mobileFloatingPopupEnabled
+                ? "bg-amber-500/20 text-amber-300 border-amber-500/40 hover:bg-amber-500/30"
+                : "bg-emerald-500/20 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30"
+            }`}
+            title="মোবাইল ভিউতে আর্টিকেলে ফ্লোটিং অ্যাডমিন পপআপ চালু বা বন্ধ করুন"
+          >
+            <Smartphone className="size-3.5" />
+            <span>মোবাইল পপআপ: {mobileFloatingPopupEnabled ? "চালু (ON)" : "বন্ধ (OFF)"}</span>
+          </button>
+        </div>
+
         {/* Right Side - Howdy, Admin */}
         <div className="relative">
           <button
@@ -1456,7 +1484,31 @@ function AdminPage() {
           }`}
         >
           {/* SCREEN META: SCREEN OPTIONS & HELP TOGGLE BUTTONS */}
-          <div className="flex justify-end gap-1 px-4 sm:px-6 pt-1 select-none">
+          <div className="flex justify-end gap-1 px-4 sm:px-6 pt-1 select-none flex-wrap">
+            <button
+              type="button"
+              onClick={() => {
+                const next = !mobileFloatingPopupEnabled;
+                setMobileFloatingPopupEnabled(next);
+                try {
+                  localStorage.setItem("admin_mobile_floating_popup_enabled", String(next));
+                } catch {}
+                toast.success(
+                  next
+                    ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
+                    : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
+                );
+              }}
+              className={`inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold border border-t-0 border-[#c3c4c7] dark:border-[#3c434a] rounded-b transition-colors cursor-pointer shadow-2xs ${
+                mobileFloatingPopupEnabled
+                  ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 hover:bg-amber-500/25"
+                  : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25"
+              }`}
+              title="মোবাইল ভিউতে আর্টিকেলে ভাসমান অ্যাডমিন পপআপ প্রদর্শন নিয়ন্ত্রণ করুন"
+            >
+              <Smartphone className="size-3" />
+              <span>মোবাইল পপআপ: {mobileFloatingPopupEnabled ? "চালু (ON)" : "বন্ধ (OFF)"}</span>
+            </button>
             <button
               type="button"
               onClick={() => {
@@ -1602,6 +1654,26 @@ function AdminPage() {
                     className="rounded border-[#8c8f94] text-[#2271b1] focus:ring-[#2271b1]"
                   />
                   <span>লাইভ ভিজিটর ও ব্রাউজিং সময়</span>
+                </label>
+                <label className="flex items-center gap-1.5 cursor-pointer border-l border-[#dcdcde] dark:border-[#3c434a] pl-3 ml-2 font-medium">
+                  <input
+                    type="checkbox"
+                    checked={mobileFloatingPopupEnabled}
+                    onChange={(e) => {
+                      const next = e.target.checked;
+                      setMobileFloatingPopupEnabled(next);
+                      try {
+                        localStorage.setItem("admin_mobile_floating_popup_enabled", String(next));
+                      } catch {}
+                      toast.success(
+                        next
+                          ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
+                          : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
+                      );
+                    }}
+                    className="rounded border-[#8c8f94] text-[#2271b1] focus:ring-[#2271b1]"
+                  />
+                  <span>মোবাইল ভিউতে ভাসমান পপআপ (Mobile Popup)</span>
                 </label>
               </div>
             </div>
