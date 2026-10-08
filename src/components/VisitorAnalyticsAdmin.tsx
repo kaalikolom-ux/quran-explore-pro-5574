@@ -116,7 +116,7 @@ interface AnalyticsApiResponse {
 
 export function VisitorAnalyticsAdmin() {
   const queryClient = useQueryClient();
-  const [timeframe, setTimeframe] = useState<"today" | "7d" | "30d" | "all">("today");
+  const [timeframe, setTimeframe] = useState<"today" | "7d" | "30d" | "90d" | "1y" | "all">("today");
   const [statusFilter, setStatusFilter] = useState<"all" | "online" | "offline">("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [copiedIp, setCopiedIp] = useState<string | null>(null);
@@ -253,6 +253,8 @@ export function VisitorAnalyticsAdmin() {
                 { id: "today", label: "আজ (২৪ ঘণ্টা)" },
                 { id: "7d", label: "৭ দিন" },
                 { id: "30d", label: "৩০ দিন" },
+                { id: "90d", label: "৩ মাস" },
+                { id: "1y", label: "১ বছর" },
                 { id: "all", label: "সব" },
               ] as const
             ).map((t) => (
@@ -336,7 +338,7 @@ export function VisitorAnalyticsAdmin() {
         <div className="rounded border border-[#c3c4c7] dark:border-[#3c434a] bg-white dark:bg-[#1e1e1e] p-4 shadow-xs flex items-center justify-between">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-wider text-[#646970] dark:text-[#a7aaad]">
-              ইউনিক আইপি এড্রেস ({timeframe === "today" ? "আজ" : timeframe})
+              ইউনিক আইপি এড্রেস ({timeframe === "today" ? "আজ" : timeframe === "7d" ? "৭ দিন" : timeframe === "30d" ? "৩০ দিন" : timeframe === "90d" ? "৩ মাস" : timeframe === "1y" ? "১ বছর" : "ALL"})
             </span>
             <div className="text-2xl font-bold text-[#1d2327] dark:text-white mt-1">
               {formatNumberBn(summary.uniqueIps)}
@@ -995,7 +997,7 @@ export function VisitorAnalyticsAdmin() {
               <span>ভিজিটর সেশন ডেটাবেস স্কিমা (Postgres / Supabase)</span>
             </DialogTitle>
             <DialogDescription className="text-xs">
-              এই টেবিলটিতে ৩০ দিনের ভিজিটর আইপি, সময় ও সেশন ডেটা সংরক্ষিত হয়। ১ মাসের বেশি পুরানো ডেটা স্বয়ংক্রিয়ভাবে মুছে যায়।
+              এই টেবিলটিতে কমপক্ষে ১ বছর (৩৬৫ দিন) এর ভিজিটর আইপি, সময় ও সেশন ডেটা সংরক্ষিত হয়। ১ বছরের বেশি পুরানো ডেটা স্বয়ংক্রিয়ভাবে মুছে যায়।
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3 text-xs pt-1">
@@ -1019,12 +1021,12 @@ CREATE TABLE public.visitor_sessions (
   is_online BOOLEAN DEFAULT true
 );
 
--- ২. ১ মাসের (৩০ দিন) বেশি পুরানো ডেটা স্বয়ংক্রিয়ভাবে মুছে ফেলার ট্রিগার
+-- ২. ১ বছর (৩৬৫ দিন) এর বেশি পুরানো ডেটা স্বয়ংক্রিয়ভাবে মুছে ফেলার ফাংশন
 CREATE OR REPLACE FUNCTION public.cleanup_old_visitor_sessions()
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER AS $$
 BEGIN
   DELETE FROM public.visitor_sessions
-  WHERE last_active_at < now() - INTERVAL '30 days';
+  WHERE last_active_at < now() - INTERVAL '365 days';
 END;
 $$;`}
             </div>

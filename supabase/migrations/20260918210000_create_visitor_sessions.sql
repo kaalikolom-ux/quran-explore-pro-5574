@@ -50,23 +50,23 @@ BEGIN
   END IF;
 END $$;
 
--- 6. Automated 30-Day Retention Cleanup Function (পুরানো ডেটা স্বয়ংক্রিয়ভাবে মুছে ফেলা)
+-- 6. Automated 1-Year Retention Cleanup Function (৩৬৫ দিনের বেশি পুরানো ডেটা স্বয়ংক্রিয়ভাবে মুছে ফেলা)
 CREATE OR REPLACE FUNCTION public.cleanup_old_visitor_sessions()
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER AS $$
 BEGIN
   DELETE FROM public.visitor_sessions
-  WHERE last_active_at < now() - INTERVAL '30 days';
+  WHERE last_active_at < now() - INTERVAL '365 days';
 END;
 $$;
 
--- 7. Automated Trigger: Purges expired records (>30 days) periodically on writes
+-- 7. Automated Trigger: Purges expired records (>365 days) periodically on writes
 CREATE OR REPLACE FUNCTION public.trigger_cleanup_old_visitor_sessions()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER AS $$
 BEGIN
   -- Execute cleanup periodically (~5% chance on insert/update) to keep table bounded
   IF random() < 0.05 THEN
     DELETE FROM public.visitor_sessions
-    WHERE last_active_at < now() - INTERVAL '30 days';
+    WHERE last_active_at < now() - INTERVAL '365 days';
   END IF;
   RETURN NEW;
 END;

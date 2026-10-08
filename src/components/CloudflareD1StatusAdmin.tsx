@@ -144,6 +144,7 @@ export function CloudflareD1StatusAdmin() {
     { name: "article_reactions", labelBn: "নিবন্ধ রিঅ্যাকশন (Reactions)", descriptionBn: "লাইক, লাভ ও পাঠক প্রতিক্রিয়া সংখ্যা", count: 0, category: "user" },
     { name: "newsletter_subscribers", labelBn: "নিউজলেটার গ্রাহক (Subscribers)", descriptionBn: "ইমেইল বিজ্ঞপ্তির জন্য সাবস্ক্রাইব করা পাঠক তালিকা", count: 0, category: "user" },
     { name: "contact_messages", labelBn: "পাঠক বার্তা (Contact Messages)", descriptionBn: "ওয়েবসাইটে পাঠানো পাঠক মতামত ও যোগাযোগ বার্তা", count: 0, category: "user" },
+    { name: "visitor_sessions", labelBn: "ভিজিটর সেশন ও অ্যানালিটিক্স (Visitor Sessions)", descriptionBn: "১ বছরের ভিজিটর আইপি, ব্রাউজিং সময় ও পৃষ্ঠা ভিজিট পরিসংখ্যান", count: 0, category: "user" },
   ];
 
   const articlesCount = tables.find((t) => t.name === "articles")?.count ?? 328;

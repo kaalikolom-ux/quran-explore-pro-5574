@@ -89,6 +89,13 @@ export const Route = createFileRoute("/api/public/d1-status")({
             count: 0,
             category: "user",
           },
+          {
+            name: "visitor_sessions",
+            labelBn: "ভিজিটর সেশন ও অ্যানালিটিক্স (Visitor Sessions)",
+            descriptionBn: "১ বছরের ভিজিটর আইপি, ব্রাউজিং সময় ও পৃষ্ঠা ভিজিট পরিসংখ্যান",
+            count: 0,
+            category: "user",
+          },
         ];
 
         let isLiveD1 = false;

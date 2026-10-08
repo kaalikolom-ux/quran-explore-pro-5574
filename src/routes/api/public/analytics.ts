@@ -110,7 +110,7 @@ function extractClientIp(request: Request): string {
 // In-memory fallback cache for fast analytics aggregation and resilience
 const fallbackSessionsMap = new Map<string, VisitorSessionData>();
 
-// 30-Day Auto Retention: Purges sessions older than 30 days once per hour
+// 1-Year Auto Retention: Retains sessions for at least 1 year (365 days), purges older records once per hour
 let lastCleanupTimestamp = 0;
 async function autoCleanupOldSessions() {
   const now = Date.now();
@@ -119,14 +119,22 @@ async function autoCleanupOldSessions() {
   lastCleanupTimestamp = now;
 
   try {
-    const thirtyDaysAgoIso = new Date(now - 30 * 24 * 60 * 60 * 1000).toISOString();
+    const oneYearAgoIso = new Date(now - 365 * 24 * 60 * 60 * 1000).toISOString();
     await supabase
       .from("visitor_sessions" as any)
       .delete()
-      .lt("last_active_at", thirtyDaysAgoIso);
+      .lt("last_active_at", oneYearAgoIso);
+
+    // Clean up D1 database records older than 365 days
+    try {
+      const { d1Execute } = await import("@/lib/d1");
+      await d1Execute(
+        "DELETE FROM visitor_sessions WHERE last_active_at < datetime('now', '-365 days')"
+      );
+    } catch {}
 
     // Also clean up in-memory map
-    const cutoff = now - 30 * 24 * 60 * 60 * 1000;
+    const cutoff = now - 365 * 24 * 60 * 60 * 1000;
     for (const [id, s] of fallbackSessionsMap.entries()) {
       if (new Date(s.last_active_at).getTime() < cutoff) {
         fallbackSessionsMap.delete(id);
@@ -246,7 +254,47 @@ export const Route = createFileRoute("/api/public/analytics")({
             referrer: body.referrer || existingSession?.referrer || "",
           };
 
-          // Try upserting to Supabase visitor_sessions
+          // 1. Persist directly to Cloudflare D1
+          try {
+            const { d1Execute } = await import("@/lib/d1");
+            const targetId = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+            await d1Execute(`
+              INSERT INTO visitor_sessions (
+                id, session_id, ip_address, country, city, user_agent, device_type, browser, os,
+                initial_path, current_path, page_views, visited_pages, first_seen_at, last_active_at,
+                duration_seconds, is_online, referrer, updated_at
+              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+              ON CONFLICT(session_id) DO UPDATE SET
+                current_path = excluded.current_path,
+                page_views = excluded.page_views,
+                visited_pages = excluded.visited_pages,
+                last_active_at = excluded.last_active_at,
+                duration_seconds = excluded.duration_seconds,
+                is_online = excluded.is_online,
+                updated_at = datetime('now')
+            `, [
+              targetId,
+              sessionPayload.session_id,
+              sessionPayload.ip_address,
+              sessionPayload.country,
+              sessionPayload.city,
+              sessionPayload.user_agent,
+              sessionPayload.device_type,
+              sessionPayload.browser,
+              sessionPayload.os,
+              sessionPayload.initial_path,
+              sessionPayload.current_path,
+              sessionPayload.page_views,
+              JSON.stringify(sessionPayload.visited_pages || []),
+              sessionPayload.first_seen_at,
+              sessionPayload.last_active_at,
+              sessionPayload.duration_seconds,
+              sessionPayload.is_online ? 1 : 0,
+              sessionPayload.referrer || null,
+            ]);
+          } catch {}
+
+          // 2. Mirror to Supabase visitor_sessions
           if (tableExists) {
             try {
               const { error: upsertErr } = await supabase
@@ -302,7 +350,7 @@ export const Route = createFileRoute("/api/public/analytics")({
         void autoCleanupOldSessions();
         try {
           const url = new URL(request.url);
-          const timeframe = url.searchParams.get("timeframe") || "today"; // today, 7d, 30d, all
+          const timeframe = url.searchParams.get("timeframe") || "today"; // today, 7d, 30d, 90d, 1y, all
           const search = (url.searchParams.get("search") || "").toLowerCase().trim();
           const statusFilter = url.searchParams.get("status") || "all"; // all, online, offline
           const pathParam = (url.searchParams.get("path") || "").toLowerCase().trim();
@@ -311,25 +359,50 @@ export const Route = createFileRoute("/api/public/analytics")({
           let sessions: VisitorSessionData[] = [];
           let tableExists = true;
 
-          // 1. Fetch from Supabase visitor_sessions
+          // 1. Fetch from Cloudflare D1 first (Edge-First, 0-2ms latency)
           try {
-            let query = supabase
-              .from("visitor_sessions" as any)
-              .select("*")
-              .order("last_active_at", { ascending: false });
-
+            const { d1Query } = await import("@/lib/d1");
+            let d1Sql = "SELECT * FROM visitor_sessions";
+            const params: any[] = [];
             if (pathParam) {
-              query = query.or(`current_path.ilike.%${pathParam}%,initial_path.ilike.%${pathParam}%`);
+              d1Sql += " WHERE current_path LIKE ? OR initial_path LIKE ?";
+              params.push(`%${pathParam}%`, `%${pathParam}%`);
             }
+            d1Sql += " ORDER BY last_active_at DESC LIMIT 10000";
+            const d1Rows = await d1Query<any>(d1Sql, params);
+            if (Array.isArray(d1Rows) && d1Rows.length > 0) {
+              sessions = d1Rows.map((r) => ({
+                ...r,
+                is_online: Boolean(r.is_online),
+                visited_pages:
+                  typeof r.visited_pages === "string"
+                    ? JSON.parse(r.visited_pages || "[]")
+                    : r.visited_pages || [],
+              }));
+            }
+          } catch {}
 
-            const { data, error } = await query.limit(1000);
-            if (error) {
+          // 2. Fallback to Supabase visitor_sessions if D1 empty
+          if (sessions.length === 0) {
+            try {
+              let query = supabase
+                .from("visitor_sessions" as any)
+                .select("*")
+                .order("last_active_at", { ascending: false });
+
+              if (pathParam) {
+                query = query.or(`current_path.ilike.%${pathParam}%,initial_path.ilike.%${pathParam}%`);
+              }
+
+              const { data, error } = await query.limit(10000);
+              if (error) {
+                tableExists = false;
+              } else if (data && data.length > 0) {
+                sessions = data as unknown as VisitorSessionData[];
+              }
+            } catch {
               tableExists = false;
-            } else if (data && data.length > 0) {
-              sessions = data as unknown as VisitorSessionData[];
             }
-          } catch {
-            tableExists = false;
           }
 
           // Fallback to site_settings or memory if table query failed or empty
@@ -365,12 +438,16 @@ export const Route = createFileRoute("/api/public/analytics")({
           const rolling24Hours = now - 24 * 60 * 60 * 1000;
           const sevenDays = now - 7 * 86400000;
           const thirtyDays = now - 30 * 86400000;
+          const ninetyDays = now - 90 * 86400000;
+          const oneYear = now - 365 * 86400000;
 
           let filtered = sessions.filter((s) => {
             const lastActiveTime = new Date(s.last_active_at).getTime();
             if (timeframe === "today") return lastActiveTime >= rolling24Hours;
             if (timeframe === "7d") return lastActiveTime >= sevenDays;
             if (timeframe === "30d") return lastActiveTime >= thirtyDays;
+            if (timeframe === "90d") return lastActiveTime >= ninetyDays;
+            if (timeframe === "1y" || timeframe === "365d" || timeframe === "year") return lastActiveTime >= oneYear;
             return true;
           });
 
