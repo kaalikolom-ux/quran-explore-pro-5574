@@ -885,12 +885,7 @@ function ArticlesIndexPage() {
 
                   <div className="flex flex-1 flex-col justify-between p-4">
                     <div>
-                      <h2 className="text-sm font-bold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
-                        <Link to="/articles/$slug" params={{ slug: art.slug }}>
-                          {title}
-                        </Link>
-                      </h2>
-                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                      <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground">
                         {excerpt}
                       </p>
                       {Array.isArray(art.tags) && art.tags.length > 0 && (

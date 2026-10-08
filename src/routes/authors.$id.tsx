@@ -317,12 +317,7 @@ function AuthorDetailPage() {
 
                     <div className="flex flex-1 flex-col justify-between p-4">
                       <div>
-                        <h3 className="text-sm font-bold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
-                          <Link to="/articles/$slug" params={{ slug: art.slug }}>
-                            {title}
-                          </Link>
-                        </h3>
-                        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                        <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground">
                           {excerpt}
                         </p>
                       </div>

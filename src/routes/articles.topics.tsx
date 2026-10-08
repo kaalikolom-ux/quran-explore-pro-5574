@@ -478,13 +478,14 @@ function ArticlesTopicsPage() {
                       <Link
                         to="/articles/$slug"
                         params={{ slug: art.slug }}
-                        className="block aspect-16/9 w-full overflow-hidden bg-muted relative"
+                        className="block w-full overflow-hidden relative cursor-pointer"
                       >
                         <ArticleCardCover
                           src={art.cover_image_url || staticMatch?.cover_image_url}
+                          title={title}
                           alt={title}
                           slug={art.slug}
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          lang={lang}
                         />
                       </Link>
 
@@ -499,13 +500,7 @@ function ArticlesTopicsPage() {
                           </span>
                         </div>
 
-                        <h3 className="font-bold text-sm sm:text-base text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
-                          <Link to="/articles/$slug" params={{ slug: art.slug }}>
-                            {title}
-                          </Link>
-                        </h3>
-
-                        <p className="mt-2 text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+                        <p className="line-clamp-3 text-xs text-muted-foreground leading-relaxed">
                           {excerpt}
                         </p>
 

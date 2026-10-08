@@ -26,14 +26,14 @@ export function ArticleCardCover({
   slug,
   categories,
   categoryName,
-  aspectClass = "aspect-[16/10]",
+  aspectClass = "aspect-[16/11] min-h-[195px] sm:min-h-[210px]",
   className,
   lang = "bn",
 }: ArticleCardCoverProps) {
   const rawId = useId();
   const geomPatternId = rawId.replace(/:/g, "_");
   const finalCoverUrl = coverUrl || src || null;
-  const displayTitle = title || alt || "কুরআন অন্বেষা";
+  const displayTitle = title || alt || "";
 
   const categoriesList: any[] = useMemo(() => {
     if (Array.isArray(categories) && categories.length > 0) return categories;
@@ -50,20 +50,29 @@ export function ArticleCardCover({
       )}
     >
       {finalCoverUrl ? (
-        <img
-          src={finalCoverUrl}
-          alt={displayTitle}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+        <div className="relative w-full h-full">
+          <img
+            src={finalCoverUrl}
+            alt={displayTitle || "কুরআন অন্বেষা"}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          {displayTitle && (
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent flex items-end p-4">
+              <h2 className="text-xs sm:text-sm md:text-base font-bold text-white font-serif leading-snug line-clamp-3 sm:line-clamp-4">
+                {displayTitle}
+              </h2>
+            </div>
+          )}
+        </div>
       ) : (
         <div
-          className="h-full w-full relative flex items-center justify-center text-center px-4 overflow-hidden transition-all duration-500 bg-[var(--gradient-hero)]"
+          className="h-full w-full relative flex items-center justify-center text-center px-3.5 sm:px-5 py-4 overflow-hidden transition-all duration-500 bg-[var(--gradient-hero)]"
           aria-hidden="true"
         >
           {/* ১. হোম পেইজের হিরো সেকশনের আদলে পূর্ণাঙ্গ ব্যাকগ্রাউন্ড আবহ ও সেপিয়া টিঙ্ক (লাইট ও ডার্ক উভয়ের জন্য অপ্টিমাইজড) */}
           <PageHeroBackground
-            alt={displayTitle}
+            alt={displayTitle || "কুরআন অন্বেষা"}
             loading="lazy"
             className="transition-transform duration-700 group-hover:scale-105"
           />
@@ -108,24 +117,37 @@ export function ArticleCardCover({
 
           {/* ৪. ইসলামিক পাণ্ডুলিপি ডাবল ফ্রেম বর্ডার */}
           <div
-            className="absolute inset-2.5 sm:inset-3 rounded-xl border pointer-events-none transition-all duration-300 group-hover:inset-2 border-[#c4aa82]/60 dark:border-[#b88e58]/35"
+            className="absolute inset-2 sm:inset-2.5 rounded-xl border pointer-events-none transition-all duration-300 group-hover:inset-1.5 border-[#c4aa82]/60 dark:border-[#b88e58]/35"
           />
           <div
-            className="absolute inset-3.5 sm:inset-4 rounded-lg border border-dashed pointer-events-none opacity-50 dark:opacity-40 transition-all duration-300 border-[#b88e58]/40 dark:border-[#b88e58]/25"
+            className="absolute inset-3 sm:inset-3.5 rounded-lg border border-dashed pointer-events-none opacity-50 dark:opacity-40 transition-all duration-300 border-[#b88e58]/40 dark:border-[#b88e58]/25"
           />
 
           {/* ৫. চার কোণায় সোনালী ডায়মন্ড অ্যাকসেন্ট */}
-          <span className="absolute top-3.5 left-3.5 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
-          <span className="absolute top-3.5 right-3.5 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
-          <span className="absolute bottom-3.5 left-3.5 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
-          <span className="absolute bottom-3.5 right-3.5 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
+          <span className="absolute top-3 left-3 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
+          <span className="absolute top-3 right-3 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
+          <span className="absolute bottom-3 left-3 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
+          <span className="absolute bottom-3 right-3 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
 
-          {/* ৬. রাজকীয় আরবি ক্যালিগ্রাফি: বিসমিল্লাহির রাহমানির রাহিম (লাইট ও ডার্ক থিমের জন্য উচ্চ কন্ট্রাস্ট ও গ্লো) */}
-          <span
-            className="font-arabic text-xl sm:text-2xl font-bold tracking-wider relative z-10 transition-transform duration-500 group-hover:scale-105 text-[#6c440b] dark:text-[#f3e5c0] drop-shadow-[0_1px_1px_rgba(255,255,255,0.7)] dark:drop-shadow-[0_2px_10px_rgba(184,142,88,0.55)]"
-          >
-            بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
-          </span>
+          {/* ৬. সেন্ট্রাল কন্টেন্ট: বিসমিল্লাহির রাহমানির রাহিম এবং এর ঠিক নীচে সম্পূর্ণ শিরোনাম */}
+          <div className="relative z-10 flex flex-col items-center justify-center text-center w-full max-w-[92%] mx-auto pt-6 pb-2">
+            {/* আরবি ক্যালিগ্রাফি */}
+            <span
+              className="font-arabic text-lg sm:text-xl font-bold tracking-wider transition-transform duration-500 group-hover:scale-105 text-[#6c440b] dark:text-[#f3e5c0] drop-shadow-[0_1px_1px_rgba(255,255,255,0.7)] dark:drop-shadow-[0_2px_10px_rgba(184,142,88,0.55)] leading-relaxed mb-2"
+            >
+              بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+            </span>
+
+            {/* বিসমিল্লাহর নীচে পোষ্টের পুরো শিরোনাম */}
+            {displayTitle && (
+              <h2
+                className="font-serif font-bold text-xs sm:text-sm md:text-[15px] leading-snug sm:leading-normal text-foreground group-hover:text-primary transition-colors text-center line-clamp-3 sm:line-clamp-4 px-1"
+                title={displayTitle}
+              >
+                {displayTitle}
+              </h2>
+            )}
+          </div>
         </div>
       )}
 

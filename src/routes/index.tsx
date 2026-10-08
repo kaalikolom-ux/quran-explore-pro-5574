@@ -823,22 +823,12 @@ function HomePage() {
                           title={title}
                           slugOrId={a.slug || a.id}
                           categories={aCategoriesList}
-                          aspectClass="h-44"
                           lang={lang}
                         />
                       </Link>
                       <div className="p-5 flex flex-col flex-1 justify-between">
                         <div>
-                          <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2">
-                            <Link
-                              to="/articles/$slug"
-                              params={{ slug: a.slug }}
-                              className="hover:underline focus:outline-none"
-                            >
-                              {title}
-                            </Link>
-                          </h3>
-                          <p className="mt-2 line-clamp-3 text-xs text-muted-foreground leading-relaxed">
+                          <p className="line-clamp-3 text-xs text-muted-foreground leading-relaxed">
                             {excerpt}
                           </p>
                         </div>
