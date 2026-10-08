@@ -6,6 +6,7 @@ interface PageHeroBackgroundProps {
   fadeBottom?: boolean;
   fadeTop?: boolean;
   intensity?: "normal" | "subtle";
+  loading?: "eager" | "lazy";
 }
 
 /**
@@ -23,6 +24,7 @@ export function PageHeroBackground({
   fadeBottom = false,
   fadeTop = false,
   intensity = "normal",
+  loading = "eager",
 }: PageHeroBackgroundProps) {
   const isSubtle = intensity === "subtle";
 
@@ -44,7 +46,7 @@ export function PageHeroBackground({
               ? "opacity-20 sm:opacity-25 dark:opacity-25"
               : "opacity-30 sm:opacity-35 dark:opacity-40"
           }`}
-          loading="eager"
+          loading={loading}
           decoding="async"
         />
       </picture>
