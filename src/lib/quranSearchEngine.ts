@@ -1283,11 +1283,19 @@ export function normalizeQuranQuery(rawQuery: string): {
   isAyahQuery: boolean;
   targetSurah?: number;
   targetAyah?: number;
+  isPartialAyahQuery?: boolean;
 } {
   let q = bnToEnDigits(rawQuery.trim().toLowerCase());
-  
-  // 1. Direct Verse Number Match e.g. "2:183", "2.183", "2/183", "2-183", "2 / 183", "২/৩৪"
-  const directAyahMatch = q.match(/^(\d{1,3})\s*[:ঃ\/\.\-]\s*(\d{1,3})$/);
+  if (!q) {
+    return { clean: "", strippedPrefix: "", isAyahQuery: false };
+  }
+
+  // 1. Remove conversational prefixes (সুরা, সূরা, সুরাহ, সূরাহ, surah, surat, ইত্যাদি)
+  const prefixRegex = /^(সুরাহ্|সুরাহ|সূরাহ|সূরা|সুরা|সুরত|surah|surat|sura|অধ্যায়|অধ্যায়|পারা|আয়াত|আয়াত|verse|ayah)\s+/i;
+  let stripped = q.replace(prefixRegex, "").trim();
+
+  // 2. Direct Verse Number Match e.g. "2:183", "2.183", "2/183", "2-183", "2 / 183", "2 183", "২/২৫৫", "২ঃ২৫৫", "২,২৫৫"
+  const directAyahMatch = stripped.match(/^(\d{1,3})\s*[:ঃ\/\.\-,\s]\s*(\d{1,3})$/);
   if (directAyahMatch) {
     const s = Number(directAyahMatch[1]);
     const a = Number(directAyahMatch[2]);
@@ -1297,41 +1305,77 @@ export function normalizeQuranQuery(rawQuery: string): {
         strippedPrefix: `${s}:${a}`,
         isAyahQuery: true,
         targetSurah: s,
-        targetAyah: a
+        targetAyah: a,
       };
     }
   }
 
-  // 2. Direct Surah number e.g. "2" or "114"
-  if (/^\d{1,3}$/.test(q)) {
-    const num = Number(q);
+  // 3. Partial verse typing e.g. "2/", "2:", "2ঃ", "2-", "2."
+  const partialAyahMatch = stripped.match(/^(\d{1,3})\s*[:ঃ\/\.\-]$/);
+  if (partialAyahMatch) {
+    const s = Number(partialAyahMatch[1]);
+    if (s >= 1 && s <= 114) {
+      return {
+        clean: `${s}:`,
+        strippedPrefix: `${s}`,
+        isAyahQuery: false,
+        isPartialAyahQuery: true,
+        targetSurah: s,
+      };
+    }
+  }
+
+  // 4. Direct Surah number e.g. "2" or "114"
+  if (/^\d{1,3}$/.test(stripped)) {
+    const num = Number(stripped);
     if (num >= 1 && num <= 114) {
       return {
-        clean: q,
-        strippedPrefix: q,
+        clean: String(num),
+        strippedPrefix: String(num),
         isAyahQuery: false,
-        targetSurah: num
+        targetSurah: num,
       };
     }
   }
 
-  // 3. Remove conversational prefixes (সুরা, সূরা, সুরাহ, সূরাহ, surah, surat, ইত্যাদি)
-  const prefixRegex = /^(সুরাহ্|সুরাহ|সূরাহ|সূরা|সুরা|সুরত|surah|surat|sura|অধ্যায়|অধ্যায়|পারা|আয়াত|আয়াত|verse|ayah)\s+/i;
-  let stripped = q.replace(prefixRegex, "").trim();
-
-  // Check if query had format like "সুরা বাকারা ১৮৩", "বাকারা ১৮৩", "বাকারা:৩৪", "বাকারা/৩৪"
-  const surahNameAndAyahMatch = stripped.match(/^(.+?)\s*[:ঃ\/\.\-\s]\s*(\d{1,3})$/);
+  // 5. Named Surah + Ayah e.g. "বাকারা ১৮৩", "বাকারা:৩৪", "বাকারা/৩৪", "baqarah 255", "baqarah:255"
+  const surahNameAndAyahMatch = stripped.match(/^(.+?)\s*[:ঃ\/\.\-,\s]\s*(\d{1,3})$/);
   let parsedAyah: number | undefined;
   if (surahNameAndAyahMatch) {
-    stripped = surahNameAndAyahMatch[1].trim();
-    parsedAyah = Number(surahNameAndAyahMatch[2]);
+    const potentialName = surahNameAndAyahMatch[1].trim();
+    const potentialAyah = Number(surahNameAndAyahMatch[2]);
+
+    const foundSurah = ALL_SURAHS_DATABASE.find((s) => {
+      const nameBnClean = s.name_bn.replace(/^আল-|^আন-|^আত-|^আশ-|^আস-|^আদ-|^আয-/, "").toLowerCase();
+      const nameEnClean = s.name_en.replace(/^Al-|^An-|^At-|^Ash-|^As-|^Ad-|^Az-|^Ar-/, "").toLowerCase();
+      return (
+        s.name_bn.toLowerCase() === potentialName ||
+        nameBnClean === potentialName ||
+        s.name_en.toLowerCase() === potentialName ||
+        nameEnClean === potentialName ||
+        s.aliases.some((a) => a.toLowerCase() === potentialName)
+      );
+    });
+
+    if (foundSurah) {
+      return {
+        clean: `${foundSurah.id}:${potentialAyah}`,
+        strippedPrefix: potentialName,
+        isAyahQuery: true,
+        targetSurah: foundSurah.id,
+        targetAyah: potentialAyah,
+      };
+    }
+
+    stripped = potentialName;
+    parsedAyah = potentialAyah;
   }
 
   return {
     clean: q,
     strippedPrefix: stripped,
     isAyahQuery: Boolean(parsedAyah),
-    targetAyah: parsedAyah
+    targetAyah: parsedAyah,
   };
 }
 
@@ -1365,6 +1409,7 @@ export interface SearchMatchedSurah extends SurahMeta {
 export function searchQuranSurahs(query: string): {
   matches: SearchMatchedSurah[];
   didYouMean?: string;
+  isDirectAyahMatch?: boolean;
 } {
   const { clean, strippedPrefix, targetSurah, targetAyah } = normalizeQuranQuery(query);
   if (!clean) return { matches: [] };
@@ -1378,7 +1423,10 @@ export function searchQuranSurahs(query: string): {
   // If directly resolved to surah + ayah
   if (targetSurah && targetAyah) {
     const s = ALL_SURAHS_DATABASE.find(item => item.id === targetSurah);
-    return { matches: s ? [{ ...s, targetAyah, score: 100 }] : [] };
+    return {
+      matches: s ? [{ ...s, targetAyah, score: 100 }] : [],
+      isDirectAyahMatch: Boolean(s),
+    };
   }
 
   const results: SearchMatchedSurah[] = [];

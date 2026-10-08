@@ -26,6 +26,7 @@ import { QURAN_THEMATIC_DATABASE, ThematicTopic } from "@/lib/quranThematicData"
 import {
   searchQuranSurahs,
   searchQuranTopics,
+  normalizeQuranQuery,
   ALL_SURAHS_DATABASE,
   SearchMatchedSurah
 } from "@/lib/quranSearchEngine";
@@ -120,28 +121,43 @@ export function GlobalSearchDialog({
     refetchOnMount: true,
   });
 
-  const cleanQ = deferredQuery.trim().toLowerCase();
+  const cleanQ = query.trim().toLowerCase();
+
+  // সুরহ বা আয়াতের কুয়েরি কিনা তাৎক্ষণিক যাচাই (০ms রেসপন্সের জন্য)
+  const normalizedInfo = useMemo(() => {
+    return normalizeQuranQuery(query);
+  }, [query]);
+
+  const isVerseOrSurahQuery = Boolean(
+    normalizedInfo.isAyahQuery ||
+    normalizedInfo.targetAyah ||
+    normalizedInfo.isPartialAyahQuery ||
+    normalizedInfo.targetSurah
+  );
 
   // 1. Topic search matches
   const matchedTopics = useMemo(() => {
     if (!cleanQ) return QURAN_THEMATIC_DATABASE.slice(0, 4);
-    return searchQuranTopics(deferredQuery);
-  }, [cleanQ, deferredQuery]);
+    return searchQuranTopics(query);
+  }, [cleanQ, query]);
 
-  // 2. Surah & Ayah reference matches
-  const { matchedSurahs, didYouMean } = useMemo(() => {
-    if (!cleanQ) {
+  // 2. Surah & Ayah reference matches (query থেকে সরাসরি সিনক্রোনাসলি ০ms এ সম্পন্ন)
+  const { matchedSurahs, didYouMean, isDirectAyahMatch } = useMemo(() => {
+    const trimmed = query.trim();
+    if (!trimmed) {
       return {
         matchedSurahs: ALL_SURAHS_DATABASE.slice(0, 6) as SearchMatchedSurah[],
         didYouMean: undefined,
+        isDirectAyahMatch: false,
       };
     }
-    const searchRes = searchQuranSurahs(deferredQuery);
+    const searchRes = searchQuranSurahs(trimmed);
     return {
       matchedSurahs: searchRes.matches,
       didYouMean: searchRes.didYouMean,
+      isDirectAyahMatch: Boolean(searchRes.isDirectAyahMatch),
     };
-  }, [cleanQ, deferredQuery]);
+  }, [query]);
 
   // 3. Articles & Posts matches
   const matchedArticles = useMemo(() => {
@@ -177,7 +193,8 @@ export function GlobalSearchDialog({
       if (!res.ok) throw new Error("AI search failed");
       return (await res.json()) as TadabburAiResult;
     },
-    enabled: !!deferredQuery.trim() && (activeTab === "ai" || activeTab === "all"),
+    // CRITICAL: সুরহ বা আয়াতের জন্য ধীরগতির এআই রিকোয়েস্ট বন্ধ থাকবে যাতে ০ms ইনস্ট্যান্ট রেসপন্স পাওয়া যায়
+    enabled: !!deferredQuery.trim() && (activeTab === "ai" || (activeTab === "all" && !isVerseOrSurahQuery)),
     staleTime: 5 * 60 * 1000,
   });
 
@@ -231,6 +248,21 @@ export function GlobalSearchDialog({
     });
   };
 
+  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      // সুরহ বা নির্দিষ্ট আয়াতে তাত্ক্ষণিক গমন
+      if (matchedSurahs.length > 0 && query.trim()) {
+        handleSelectSurah(matchedSurahs[0].id, matchedSurahs[0].targetAyah);
+        return;
+      }
+      if (matchedArticles.length > 0 && query.trim()) {
+        handleSelectArticle(matchedArticles[0].slug);
+        return;
+      }
+    }
+  };
+
   const popularSuggestions = [
     { label: "পিতা-মাতার অধিকার", q: "পিতা মাতা" },
     { label: "মহাবিশ্ব সৃষ্টি ও বিজ্ঞান", q: "মহাবিশ্ব" },
@@ -240,6 +272,149 @@ export function GlobalSearchDialog({
     { label: "রোজা ও রমজান", q: "রোজা" },
     { label: "হযরত মূসা (আঃ)", q: "মুসা" },
   ];
+
+  const renderSurahsSection = () => {
+    if ((activeTab !== "all" && activeTab !== "surahs") || matchedSurahs.length === 0) return null;
+    return (
+      <div className="space-y-3">
+        <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+          <BookOpen className="size-3.5 text-primary" /> {lang === "en" ? "Surahs & Verses" : "সুরা ও আয়াত"} ({matchedSurahs.length})
+        </p>
+
+        <div className="grid gap-2 sm:grid-cols-3">
+          {matchedSurahs.map((s: SearchMatchedSurah) => (
+            <button
+              key={s.id}
+              onClick={() => handleSelectSurah(s.id, s.targetAyah)}
+              className="flex items-center justify-between p-3 rounded-xl border border-border/70 bg-card hover:bg-muted/50 hover:border-primary/40 transition-all text-left group cursor-pointer"
+            >
+              <div className="min-w-0 flex items-center gap-2.5">
+                <span className="flex size-7 items-center justify-center rounded-lg bg-accent text-xs font-bold text-accent-foreground shrink-0">
+                  {localNumber(s.id, lang)}
+                </span>
+                <div className="min-w-0">
+                  <span className="block text-sm font-semibold text-foreground truncate group-hover:text-primary transition-colors">
+                    {lang === "bn" ? s.name_bn : s.name_en}
+                    {s.targetAyah && (
+                      <span className="ml-1 text-xs font-bold text-primary">
+                        ({localNumber(s.targetAyah, lang)} নং আয়াত)
+                      </span>
+                    )}
+                  </span>
+                  <span className="block text-[11px] text-muted-foreground truncate">
+                    {lang === "bn" ? s.meaning_bn : s.meaning_en} · {localNumber(s.total_verses, lang)} আয়াত
+                  </span>
+                </div>
+              </div>
+              <span className="arabic text-sm text-primary/80 shrink-0 ml-2">
+                {s.name_arabic}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
+  const renderArticlesSection = () => {
+    if ((activeTab !== "all" && activeTab !== "articles") || matchedArticles.length === 0) return null;
+    return (
+      <div className="space-y-3">
+        <p className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
+          <FileText className="size-3.5 text-primary" /> {lang === "en" ? "Articles & Posts" : "আর্টিক্যাল ও পোস্ট"} ({matchedArticles.length})
+        </p>
+
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          {matchedArticles.map((a: any) => {
+            const title = lang === "en" && a.title_en ? a.title_en : a.title_bn;
+            const excerpt = lang === "en" && a.excerpt_en ? a.excerpt_en : a.excerpt_bn;
+
+            return (
+              <div
+                key={a.id}
+                onClick={() => handleSelectArticle(a.slug)}
+                className="group flex gap-3 p-3 rounded-xl border border-border/70 bg-card hover:bg-primary/5 hover:border-primary/50 transition-all cursor-pointer"
+              >
+                {a.cover_image_url && (
+                  <img
+                    src={a.cover_image_url}
+                    alt={title}
+                    className="size-16 rounded-lg object-cover shrink-0 border border-border/40"
+                  />
+                )}
+                <div className="min-w-0 flex-1 flex flex-col justify-between">
+                  <div>
+                    <span className="text-[10px] font-semibold text-primary bg-primary/10 px-1.5 py-0.5 rounded">
+                      {a.category?.name_bn || "আর্টিকেল"}
+                    </span>
+                    <h4 className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1 mt-1">
+                      {title}
+                    </h4>
+                    <p className="text-[11px] text-muted-foreground line-clamp-2 mt-0.5">
+                      {excerpt || "বিস্তারিত পড়তে ক্লিক করুন..."}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  };
+
+  const renderTopicsSection = () => {
+    if ((activeTab !== "all" && activeTab !== "topics") || matchedTopics.length === 0) return null;
+    return (
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+            <Sparkles className="size-3.5 text-amber-400" /> বিষয়ভিত্তিক ভাবার্থ ও বিজ্ঞান ({matchedTopics.length})
+          </p>
+        </div>
+
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          {matchedTopics.map((topic) => (
+            <div
+              key={topic.id}
+              className="group flex flex-col justify-between rounded-xl border border-border/70 bg-card p-3.5 transition-all hover:border-primary/50 hover:bg-primary/5 hover:shadow-xs"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="text-[11px] font-semibold text-primary/90 bg-primary/10 px-2 py-0.5 rounded-md">
+                    {lang === "en" ? topic.category_en : topic.category_bn}
+                  </span>
+                  <span className="text-[11px] text-muted-foreground font-mono">
+                    {topic.references.length}টি রেফারেন্স
+                  </span>
+                </div>
+                <h4 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                  {lang === "en" ? topic.title_en : topic.title_bn}
+                </h4>
+                <p className="text-xs text-muted-foreground leading-relaxed mt-1 line-clamp-2">
+                  {lang === "en" ? topic.description_en : topic.description_bn}
+                </p>
+              </div>
+
+              <div className="mt-3 pt-2.5 border-t border-border/40 flex items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-1">
+                  {topic.references.slice(0, 2).map((ref, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => handleSelectSurah(ref.surah, ref.ayahs[0])}
+                      className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-foreground hover:bg-primary hover:text-white transition-all cursor-pointer"
+                    >
+                      <span>সুরা {ref.surah_name_bn} ({ref.ayah_range})</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -253,10 +428,11 @@ export function GlobalSearchDialog({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={handleInputKeyDown}
             placeholder={
               lang === "bn"
-                ? "কুরআন, সুরা, বিষয়ভিত্তিক ভাবার্থ বা আর্টিকেল খুঁজুন... (যেমন: পিতা-মাতা, বিজ্ঞান, সুদ, ২:১৮৩)"
-                : "Search Quran, Surahs, Thematic Topics or Articles... (e.g. parents, science, 2:183)"
+                ? "কুরআন, সুরা, আয়াত (যেমন ২/২৫৫, ২ঃ২৫৫, বাকারা ২৫৫) বা বিষয় খুঁজুন..."
+                : "Search Quran, Surahs, Ayahs (e.g. 2:255, 2/255, Baqarah 255) or Topics..."
             }
             className="w-full bg-transparent text-base sm:text-lg text-foreground placeholder:text-muted-foreground outline-none border-none font-medium"
           />
@@ -353,6 +529,49 @@ export function GlobalSearchDialog({
             </div>
           )}
 
+          {/* ০ মিলিসেকেন্ডে সরাসরি আয়াত ফলাফল কার্ড */}
+          {cleanQ && matchedSurahs.length > 0 && matchedSurahs[0].targetAyah && (
+            <div className="p-4 rounded-2xl border-2 border-[#b88e58]/80 bg-gradient-to-r from-[#b88e58]/20 via-amber-500/10 to-primary/10 shadow-lg">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3.5">
+                  <span className="flex size-12 items-center justify-center rounded-xl bg-[#b88e58] text-[#0b0f13] font-bold text-base shadow-sm shrink-0">
+                    {localNumber(matchedSurahs[0].id, lang)}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] font-bold text-[#b88e58] uppercase tracking-wider">
+                        {lang === "bn" ? "তাৎক্ষণিক আয়াত ফলাফল" : "Direct Verse Jump"}
+                      </span>
+                      <span className="text-[10px] bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold px-2 py-0.5 rounded-full">
+                        ০ms instant
+                      </span>
+                    </div>
+                    <h3 className="text-base sm:text-lg font-bold text-foreground">
+                      {lang === "bn" ? matchedSurahs[0].name_bn : matchedSurahs[0].name_en} —{" "}
+                      <span className="text-[#b88e58] font-serif">
+                        {localNumber(matchedSurahs[0].targetAyah, lang)} নং আয়াত
+                      </span>
+                    </h3>
+                    <p className="text-xs text-muted-foreground truncate">
+                      {lang === "bn" ? matchedSurahs[0].meaning_bn : matchedSurahs[0].meaning_en} · মোট {localNumber(matchedSurahs[0].total_verses, lang)} আয়াত
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleSelectSurah(matchedSurahs[0].id, matchedSurahs[0].targetAyah)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] font-bold text-sm shadow-md transition-all hover:scale-[1.02] cursor-pointer"
+                >
+                  <span>{lang === "bn" ? "আয়াতে যান" : "Go to Verse"}</span>
+                  <ArrowRight className="size-4" />
+                  <kbd className="hidden sm:inline-block ml-1 px-1.5 py-0.5 text-[10px] font-mono rounded bg-black/15 text-[#0b0f13]">
+                    Enter ↵
+                  </kbd>
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* যদি কিছু না লেখা থাকে এবং activeTab !== 'ai': পপুলার সাজেশন চিপস */}
           {!cleanQ && activeTab !== "ai" && (
             <div className="space-y-3">
@@ -373,8 +592,8 @@ export function GlobalSearchDialog({
             </div>
           )}
 
-          {/* AI প্রিভিউ কার্ড (যখন activeTab === 'all' এবং ইউজার সার্চ করছে) */}
-          {activeTab === "all" && cleanQ && (
+          {/* AI প্রিভিউ কার্ড (যখন activeTab === 'all' এবং ইউজার সার্চ করছে এবং সরাসরি আয়াত কুয়েরি নয়) */}
+          {activeTab === "all" && cleanQ && !isVerseOrSurahQuery && (
             <div className="p-3.5 rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-card to-primary/5 space-y-2 shadow-xs">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -553,141 +772,23 @@ export function GlobalSearchDialog({
             </div>
           )}
 
-          {/* ১. আর্টিক্যাল ও পোস্ট (Articles & Posts) - এখন সর্বপ্রথমে */}
-          {(activeTab === "all" || activeTab === "articles") && matchedArticles.length > 0 && (
-            <div className="space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
-                <FileText className="size-3.5 text-primary" /> {lang === "en" ? "Articles & Posts" : "আর্টিক্যাল ও পোস্ট"} ({matchedArticles.length})
-              </p>
-
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                {matchedArticles.map((a: any) => {
-                  const title = lang === "en" && a.title_en ? a.title_en : a.title_bn;
-                  const excerpt = lang === "en" && a.excerpt_en ? a.excerpt_en : a.excerpt_bn;
-
-                  return (
-                    <div
-                      key={a.id}
-                      onClick={() => handleSelectArticle(a.slug)}
-                      className="group flex gap-3 p-3 rounded-xl border border-border/70 bg-card hover:bg-primary/5 hover:border-primary/50 transition-all cursor-pointer"
-                    >
-                      {a.cover_image_url && (
-                        <img
-                          src={a.cover_image_url}
-                          alt={title}
-                          className="size-16 rounded-lg object-cover shrink-0 border border-border/40"
-                        />
-                      )}
-                      <div className="min-w-0 flex-1 flex flex-col justify-between">
-                        <div>
-                          <span className="text-[10px] font-semibold text-primary bg-primary/10 px-1.5 py-0.5 rounded">
-                            {a.category?.name_bn || "আর্টিকেল"}
-                          </span>
-                          <h4 className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1 mt-1">
-                            {title}
-                          </h4>
-                          <p className="text-[11px] text-muted-foreground line-clamp-2 mt-0.5">
-                            {excerpt || "বিস্তারিত পড়তে ক্লিক করুন..."}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* ২. বিষয়ভিত্তিক অন্বেষা (Thematic Topics) */}
-          {(activeTab === "all" || activeTab === "topics") && matchedTopics.length > 0 && (
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                  <Sparkles className="size-3.5 text-amber-400" /> বিষয়ভিত্তিক ভাবার্থ ও বিজ্ঞান ({matchedTopics.length})
-                </p>
-              </div>
-
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                {matchedTopics.map((topic) => (
-                  <div
-                    key={topic.id}
-                    className="group flex flex-col justify-between rounded-xl border border-border/70 bg-card p-3.5 transition-all hover:border-primary/50 hover:bg-primary/5 hover:shadow-xs"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <span className="text-[11px] font-semibold text-primary/90 bg-primary/10 px-2 py-0.5 rounded-md">
-                          {lang === "en" ? topic.category_en : topic.category_bn}
-                        </span>
-                        <span className="text-[11px] text-muted-foreground font-mono">
-                          {topic.references.length}টি রেফারেন্স
-                        </span>
-                      </div>
-                      <h4 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
-                        {lang === "en" ? topic.title_en : topic.title_bn}
-                      </h4>
-                      <p className="text-xs text-muted-foreground leading-relaxed mt-1 line-clamp-2">
-                        {lang === "en" ? topic.description_en : topic.description_bn}
-                      </p>
-                    </div>
-
-                    <div className="mt-3 pt-2.5 border-t border-border/40 flex items-center justify-between gap-2">
-                      <div className="flex flex-wrap gap-1">
-                        {topic.references.slice(0, 2).map((ref, idx) => (
-                          <button
-                            key={idx}
-                            onClick={() => handleSelectSurah(ref.surah, ref.ayahs[0])}
-                            className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-foreground hover:bg-primary hover:text-white transition-all cursor-pointer"
-                          >
-                            <span>সুরা {ref.surah_name_bn} ({ref.ayah_range})</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* ৩. সুরা ও আয়াত (Surahs) */}
-          {(activeTab === "all" || activeTab === "surahs") && matchedSurahs.length > 0 && (
-            <div className="space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                <BookOpen className="size-3.5 text-primary" /> সুরা ও আয়াত ({matchedSurahs.length})
-              </p>
-
-              <div className="grid gap-2 sm:grid-cols-3">
-                {matchedSurahs.map((s: SearchMatchedSurah) => (
-                  <button
-                    key={s.id}
-                    onClick={() => handleSelectSurah(s.id, s.targetAyah)}
-                    className="flex items-center justify-between p-3 rounded-xl border border-border/70 bg-card hover:bg-muted/50 hover:border-primary/40 transition-all text-left group cursor-pointer"
-                  >
-                    <div className="min-w-0 flex items-center gap-2.5">
-                      <span className="flex size-7 items-center justify-center rounded-lg bg-accent text-xs font-bold text-accent-foreground shrink-0">
-                        {localNumber(s.id, lang)}
-                      </span>
-                      <div className="min-w-0">
-                        <span className="block text-sm font-semibold text-foreground truncate group-hover:text-primary transition-colors">
-                          {lang === "bn" ? s.name_bn : s.name_en}
-                          {s.targetAyah && (
-                            <span className="ml-1 text-xs font-bold text-primary">
-                              ({localNumber(s.targetAyah, lang)} নং আয়াত)
-                            </span>
-                          )}
-                        </span>
-                        <span className="block text-[11px] text-muted-foreground truncate">
-                          {lang === "bn" ? s.meaning_bn : s.meaning_en} · {localNumber(s.total_verses, lang)} আয়াত
-                        </span>
-                      </div>
-                    </div>
-                    <span className="arabic text-sm text-primary/80 shrink-0 ml-2">
-                      {s.name_arabic}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
+          {/* ফলাফল সেকশনসমূহ - সুরহ/আয়াত সার্চে সবার আগে সুরা ও আয়াত দৃশ্যমান */}
+          {activeTab !== "ai" && (
+            <>
+              {isVerseOrSurahQuery ? (
+                <>
+                  {renderSurahsSection()}
+                  {renderArticlesSection()}
+                  {renderTopicsSection()}
+                </>
+              ) : (
+                <>
+                  {renderArticlesSection()}
+                  {renderTopicsSection()}
+                  {renderSurahsSection()}
+                </>
+              )}
+            </>
           )}
 
           {/* ফলাফল পাওয়া না গেলে */}
@@ -698,7 +799,7 @@ export function GlobalSearchDialog({
                 "{query}" এর জন্য কোনো ফলাফল পাওয়া যায়নি
               </p>
               <p className="text-xs text-muted-foreground max-w-sm mx-auto">
-                অন্য কোনো প্রতিশব্দ দিয়ে চেষ্টা করুন বা সরাসরি সুরার নাম (যেমন: বাকারা), নম্বর (যেমন: 2:183) অথবা সাধারণ বিষয় (যেমন: বিজ্ঞান, পিতা-মাতা, সুদ) লিখে সার্চ করুন। অথবা <button onClick={() => setActiveTab("ai")} className="text-primary font-bold hover:underline cursor-pointer">তাদাব্বুর এআই</button> দিয়ে খুঁজুন।
+                অন্য কোনো প্রতিশব্দ দিয়ে চেষ্টা করুন বা সরাসরি সুরার নাম (যেমন: বাকারা), নম্বর (যেমন: ২/২৫৫, ২ঃ২৫৫, বাকারা ২৫৫, 2:183) অথবা সাধারণ বিষয় (যেমন: বিজ্ঞান, পিতা-মাতা, সুদ) লিখে সার্চ করুন। অথবা <button onClick={() => setActiveTab("ai")} className="text-primary font-bold hover:underline cursor-pointer">তাদাব্বুর এআই</button> দিয়ে খুঁজুন।
               </p>
             </div>
           )}

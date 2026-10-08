@@ -277,7 +277,8 @@ function HomePage() {
 
   const { filtered, searchAyahTarget, homeDidYouMean } = useMemo(() => {
     const list = chapters.data ?? [];
-    if (!deferredTerm.trim()) {
+    const trimmed = term.trim();
+    if (!trimmed) {
       return {
         filtered: list,
         searchAyahTarget: null,
@@ -285,7 +286,7 @@ function HomePage() {
       };
     }
 
-    const { matches, didYouMean } = searchQuranSurahs(deferredTerm);
+    const { matches, didYouMean } = searchQuranSurahs(trimmed);
     const chapterMap = new Map(list.map((c) => [c.id, c]));
 
     const matchedList = matches.map((m) => {
@@ -310,32 +311,27 @@ function HomePage() {
       searchAyahTarget: targetAyah ? { surah: matches[0]?.id, ayah: targetAyah } : null,
       homeDidYouMean: didYouMean,
     };
-  }, [chapters.data, deferredTerm]);
+  }, [chapters.data, term]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!term.trim()) return;
+    const rawTerm = term.trim();
+    if (!rawTerm) return;
 
-    if (searchAyahTarget) {
+    // তাৎক্ষণিক সিনক্রোনাস সুরহ ও আয়াত ম্যাচ বের করা
+    const { matches } = searchQuranSurahs(rawTerm);
+    if (matches.length > 0) {
+      const topMatch = matches[0];
       navigate({
         to: "/surah/$id",
-        params: { id: String(searchAyahTarget.surah) },
-        search: { ayah: Number(searchAyahTarget.ayah) },
+        params: { id: String(topMatch.id) },
+        search: topMatch.targetAyah ? { ayah: topMatch.targetAyah } : undefined,
       });
       return;
     }
 
-    if (filtered.length > 0) {
-      navigate({
-        to: "/surah/$id",
-        params: { id: String(filtered[0].id) },
-        search: (filtered[0] as any).targetAyah ? { ayah: (filtered[0] as any).targetAyah } : undefined,
-      });
-      return;
-    }
-
-    // Direct match not found in surahs, open modal with term
-    handleOpenSearchWith(term);
+    // সরাসরি সুরার সাথে না মিললে গ্লোবাল সার্চ ডায়ালগ ওপেন করা
+    handleOpenSearchWith(rawTerm);
   };
 
   const homePostsPerPage = useResponsivePageSize(12, 9);
