@@ -754,7 +754,7 @@ function SingleArticlePage() {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
-          const isScrolled = scrollY > 180;
+          const isScrolled = scrollY > 480;
           setIsScrolledForAdmin(isScrolled);
           if (!isScrolled) {
             setShowStatsWhileScrolled(false);
@@ -2369,9 +2369,9 @@ function SingleArticlePage() {
       {/* রাইট সাইডবার (ডেস্কটপ ভিউ: ভিজিটর পরিসংখ্যান এবং অ্যাডমিন এডিটর) */}
       {!isWideArticle && (
         <aside className="hidden lg:block w-72 xl:w-80 shrink-0 sticky top-24 space-y-4">
-          {/* ১. পোস্ট ভিজিটর পরিসংখ্যান (প্রথম আইটেম: পেজ লোড ও শুরুতে স্টিকি থাকবে; অল্প স্ক্রল করার সাথে সাথে ওপরের দিকে চলে যাবে) */}
+          {/* ১. পোস্ট ভিজিটর পরিসংখ্যান (প্রথম আইটেম: পেজ লোড ও শুরুতে স্টিকি থাকবে; আরেকটু নিচে স্ক্রল করার পর ওপরের দিকে চলে যাবে) */}
           <div
-            className={`transition-all duration-500 ease-in-out transform ${
+            className={`transition-all duration-700 ease-in-out transform ${
               isAdmin && isScrolledForAdmin && !showStatsWhileScrolled
                 ? "-translate-y-6 opacity-0 max-h-0 overflow-hidden pointer-events-none mb-0 scale-95"
                 : "translate-y-0 opacity-100 max-h-[1400px] pointer-events-auto mb-4 scale-100"
@@ -2380,10 +2380,10 @@ function SingleArticlePage() {
             <ArticleVisitorStatsWidget slug={article.slug} lang={lang} />
           </div>
 
-          {/* ২. অ্যাডমিন কন্ট্রোল কুইক ম্যানেজ কার্ড (দ্বিতীয় আইটেম: শুরুতে নিচে থাকবে; স্ক্রল করে নামার সাথে সাথে ওপরের দিকে উঠে সামনে স্টিকি হবে) */}
+          {/* ২. অ্যাডমিন কন্ট্রোল কুইক ম্যানেজ কার্ড (দ্বিতীয় আইটেম: শুরুতে নিচে থাকবে; স্ক্রল করে নামার পর ওপরের দিকে উঠে সামনে স্টিকি হবে) */}
           {isAdmin && (
             <div
-              className={`transition-all duration-500 ease-in-out transform ${
+              className={`transition-all duration-700 ease-in-out transform ${
                 isScrolledForAdmin
                   ? "translate-y-0 opacity-100"
                   : "translate-y-0 opacity-95"
