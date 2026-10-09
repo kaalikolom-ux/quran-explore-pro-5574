@@ -468,10 +468,19 @@ function HomePage() {
               variant="ghost"
               className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#ffffff] text-[#2c231b] hover:text-[#a16e03] shadow-xs hover:shadow-md dark:border-[#b88e58] dark:bg-[#b88e58] dark:hover:bg-[#c99f66] dark:text-[#0b0f13] dark:hover:text-[#0b0f13] dark:hover:border-[#c99f66] dark:shadow-[0_4px_16px_rgba(184,142,88,0.35)] dark:font-bold backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
             >
-              <Link to="/surah/$id" params={{ id: "1" }}>
+              <a
+                href="#surah-list-section"
+                onClick={(e) => {
+                  e.preventDefault();
+                  const el = document.getElementById("surah-list-section");
+                  if (el) {
+                    el.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }
+                }}
+              >
                 <BookOpen className="size-4 shrink-0 text-[#a16e03] dark:text-[#0b0f13]" />
                 <span>{lang === "bn" ? "কুরআন পাঠ" : "Read Quran"}</span>
-              </Link>
+              </a>
             </Button>
 
             <Button
@@ -532,7 +541,7 @@ function HomePage() {
       </section>
 
       {/* সুরা তালিকা ও সার্চ */}
-      <section className="mx-auto w-full max-w-6xl px-3 sm:px-4 py-8 sm:py-14">
+      <section id="surah-list-section" className="mx-auto w-full max-w-6xl px-3 sm:px-4 py-8 sm:py-14 scroll-mt-16 sm:scroll-mt-20">
         <div className="w-full min-w-0">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <h2 className="text-2xl font-semibold text-foreground">
