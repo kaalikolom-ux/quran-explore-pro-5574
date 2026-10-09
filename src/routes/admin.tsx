@@ -1744,20 +1744,20 @@ function AdminPage() {
                     className={`group relative flex-1 sm:flex-initial flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all duration-200 cursor-pointer shadow-md hover:shadow-xl active:scale-[0.98] ${
                       activeTab === "video-transcriber"
                         ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white border-transparent ring-2 ring-[#b88e58]/50"
-                        : "bg-[#1e150f] hover:bg-[#2c2017] dark:bg-[#18202c] dark:hover:bg-[#1e2736] text-white border-[#c4aa82]/40 dark:border-[#b88e58]/40 hover:border-[#b88e58]"
+                        : "bg-[var(--gradient-hero)] text-[#1e150f] dark:text-white border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/60 hover:border-[#b88e58] dark:hover:border-[#ecd599]/80"
                     }`}
                   >
-                    <div className="p-2 rounded-lg bg-amber-500/20 text-[#ecd599] shrink-0 group-hover:scale-110 transition-transform">
+                    <div className="p-2 rounded-lg bg-amber-500/15 dark:bg-amber-500/20 text-[#a16e03] dark:text-[#ecd599] shrink-0 group-hover:scale-110 transition-transform">
                       <Video className="size-5" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs sm:text-sm font-bold tracking-tight">
+                        <span className="text-xs sm:text-sm font-bold tracking-tight text-[#1e150f] dark:text-white">
                           ভিডিও ট্রান্সক্রিপশন ও টাইমস্ট্যাম্প
                         </span>
-                        <Sparkles className="size-3 text-[#ecd599] animate-pulse shrink-0" />
+                        <Sparkles className="size-3 text-[#b07818] dark:text-[#ecd599] animate-pulse shrink-0" />
                       </div>
-                      <p className="text-[10px] text-[#ecd599]/90 truncate">
+                      <p className="text-[10px] text-[#675b4c] dark:text-[#ecd599]/90 truncate">
                         YouTube ও FB ভিডিও • ১+ ঘণ্টা • সব ভাষা
                       </p>
                     </div>
@@ -1770,7 +1770,7 @@ function AdminPage() {
                     className={`group relative flex-1 sm:flex-initial flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all duration-200 cursor-pointer shadow-md hover:shadow-xl active:scale-[0.98] ${
                       activeTab === "image-to-text"
                         ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white border-transparent ring-2 ring-[#b88e58]/50"
-                        : "bg-white hover:bg-[#fbf7ee] dark:bg-[#18202c] dark:hover:bg-[#1e2736] text-[#1e150f] dark:text-white border-[#c4aa82] dark:border-[#b88e58]/40 hover:border-[#b88e58]"
+                        : "bg-[var(--gradient-hero)] text-[#1e150f] dark:text-white border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/60 hover:border-[#b88e58] dark:hover:border-[#ecd599]/80"
                     }`}
                   >
                     <div className="p-2 rounded-lg bg-amber-500/15 dark:bg-amber-500/20 text-[#a16e03] dark:text-[#ecd599] shrink-0 group-hover:scale-110 transition-transform">
@@ -1778,12 +1778,12 @@ function AdminPage() {
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs sm:text-sm font-bold tracking-tight">
+                        <span className="text-xs sm:text-sm font-bold tracking-tight text-[#1e150f] dark:text-white">
                           ইমেজ টু টেক্সট (OCR)
                         </span>
                         <Sparkles className="size-3 text-[#b07818] dark:text-[#ecd599] animate-pulse shrink-0" />
                       </div>
-                      <p className="text-[10px] text-muted-foreground truncate">
+                      <p className="text-[10px] text-[#675b4c] dark:text-muted-foreground truncate">
                         ছবি আপলোড / Ctrl+V • বাংলা, আরবি ও ইংরেজি
                       </p>
                     </div>
