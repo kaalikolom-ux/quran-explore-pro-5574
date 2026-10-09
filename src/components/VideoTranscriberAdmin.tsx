@@ -128,7 +128,12 @@ export function VideoTranscriberAdmin({
     setResult(null);
 
     try {
-      const res = await fetch("/api/public/transcribe-video", {
+      const targetEndpoint =
+        typeof window !== "undefined" && window.location.hostname.includes("wooniche.com")
+          ? "https://wooniche.com/api/public/transcribe-video"
+          : "/api/public/transcribe-video";
+
+      const res = await fetch(targetEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: urlToFetch, lang: selectedLang }),

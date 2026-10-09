@@ -310,11 +310,99 @@ const reqSchema = z.object({
   lang: z.string().trim().optional().default(""),
 });
 
+async function processTranscribeRequest(url: string, lang = "") {
+  if (!url || url.length < 3) {
+    return Response.json(
+      { ok: false, error: "invalid_url", message: "সঠিক ভিডিও লিংক প্রদান করুন।" },
+      { status: 400, headers: CORS_HEADERS }
+    );
+  }
+
+  const ytId = extractYouTubeId(url);
+
+  // 1. TIER 1: Edge Native YouTube Fetch (Sub-second latency)
+  if (ytId) {
+    const edgeData = await fetchYouTubeCaptionsEdge(ytId, lang);
+    if (edgeData && edgeData.segments && edgeData.segments.length > 0) {
+      const fullText = edgeData.segments.map((s) => s.text).join(" ");
+      const duration = edgeData.duration || edgeData.segments[edgeData.segments.length - 1]?.end || 0;
+
+      return Response.json(
+        {
+          ok: true,
+          source: "youtube",
+          videoId: ytId,
+          title: edgeData.title || `YouTube Video (${ytId})`,
+          thumbnail: edgeData.thumbnail || `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`,
+          duration,
+          durationFormatted: formatTimestamp(duration),
+          totalSegments: edgeData.segments.length,
+          fullText,
+          segments: edgeData.segments,
+          available_languages: edgeData.availableLanguages || [],
+        },
+        { headers: CORS_HEADERS }
+      );
+    }
+  }
+
+  // 2. TIER 2: Invoke Python helper script (handles long Facebook & YouTube videos)
+  try {
+    const scriptPath = path.resolve(process.cwd(), "scripts", "transcribe_video.py");
+    const pythonBin =
+      process.env.PYTHON_BIN ||
+      (process.platform === "win32"
+        ? "C:\\Users\\Alam M\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        : "python3");
+    const cmd = `"${pythonBin}" "${scriptPath}" --url "${url.replace(/"/g, '\\"')}" ${lang ? `--lang "${lang}"` : ""}`;
+
+    const { stdout } = await execAsync(cmd, {
+      timeout: 45000,
+      maxBuffer: 10 * 1024 * 1024,
+    });
+
+    if (stdout) {
+      const jsonRes = JSON.parse(stdout.trim());
+      if (jsonRes.ok) {
+        return Response.json(jsonRes, { headers: CORS_HEADERS });
+      }
+    }
+  } catch (pyErr: any) {
+    console.warn("[Python Transcribe Fallback Notice]:", pyErr?.message);
+  }
+
+  // If no transcript found
+  return Response.json(
+    {
+      ok: false,
+      source: ytId ? "youtube" : "video",
+      videoId: ytId || undefined,
+      message:
+        "ভিডিওটিতে কোনো পূর্ব-রেকর্ডকৃত অটো বা ম্যানুয়াল ক্যাপশন পাওয়া যায়নি। নিচে লাইভ অডিও প্লেয়ার বা স্পিচ রিকগনিশন ব্যবহার করুন।",
+    },
+    { status: 200, headers: CORS_HEADERS }
+  );
+}
+
 export const Route = createFileRoute("/api/public/transcribe-video")({
   server: {
     handlers: {
       OPTIONS: async () => {
         return new Response(null, { status: 204, headers: CORS_HEADERS });
+      },
+
+      GET: async ({ request }) => {
+        try {
+          const urlObj = new URL(request.url);
+          const url = urlObj.searchParams.get("url") || "";
+          const lang = urlObj.searchParams.get("lang") || "";
+          return await processTranscribeRequest(url, lang);
+        } catch (err: any) {
+          return Response.json(
+            { ok: false, error: err?.message || "Internal server error" },
+            { status: 500, headers: CORS_HEADERS }
+          );
+        }
       },
 
       POST: async ({ request }) => {
@@ -327,72 +415,7 @@ export const Route = createFileRoute("/api/public/transcribe-video")({
               { status: 400, headers: CORS_HEADERS }
             );
           }
-
-          const { url, lang } = parsed.data;
-          const ytId = extractYouTubeId(url);
-
-          // 1. TIER 1: Edge Native YouTube Fetch (Sub-second latency)
-          if (ytId) {
-            const edgeData = await fetchYouTubeCaptionsEdge(ytId, lang);
-            if (edgeData && edgeData.segments && edgeData.segments.length > 0) {
-              const fullText = edgeData.segments.map((s) => s.text).join(" ");
-              const duration = edgeData.duration || edgeData.segments[edgeData.segments.length - 1]?.end || 0;
-
-              return Response.json(
-                {
-                  ok: true,
-                  source: "youtube",
-                  videoId: ytId,
-                  title: edgeData.title || `YouTube Video (${ytId})`,
-                  thumbnail: edgeData.thumbnail || `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`,
-                  duration,
-                  durationFormatted: formatTimestamp(duration),
-                  totalSegments: edgeData.segments.length,
-                  fullText,
-                  segments: edgeData.segments,
-                  available_languages: edgeData.availableLanguages || [],
-                },
-                { headers: CORS_HEADERS }
-              );
-            }
-          }
-
-          // 2. TIER 2: Invoke Python helper script (handles long Facebook & YouTube videos)
-          try {
-            const scriptPath = path.resolve(process.cwd(), "scripts", "transcribe_video.py");
-            const pythonBin =
-              process.env.PYTHON_BIN ||
-              (process.platform === "win32"
-                ? "C:\\Users\\Alam M\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
-                : "python3");
-            const cmd = `"${pythonBin}" "${scriptPath}" --url "${url.replace(/"/g, '\\"')}" ${lang ? `--lang "${lang}"` : ""}`;
-
-            const { stdout } = await execAsync(cmd, {
-              timeout: 45000,
-              maxBuffer: 10 * 1024 * 1024,
-            });
-
-            if (stdout) {
-              const jsonRes = JSON.parse(stdout.trim());
-              if (jsonRes.ok) {
-                return Response.json(jsonRes, { headers: CORS_HEADERS });
-              }
-            }
-          } catch (pyErr: any) {
-            console.warn("[Python Transcribe Fallback Notice]:", pyErr?.message);
-          }
-
-          // If no transcript found
-          return Response.json(
-            {
-              ok: false,
-              source: ytId ? "youtube" : "video",
-              videoId: ytId || undefined,
-              message:
-                "ভিডিওটিতে কোনো পূর্ব-রেকর্ডকৃত অটো বা ম্যানুয়াল ক্যাপশন পাওয়া যায়নি। নিচে লাইভ অডিও প্লেয়ার বা স্পিচ রিকগনিশন ব্যবহার করুন।",
-            },
-            { status: 200, headers: CORS_HEADERS }
-          );
+          return await processTranscribeRequest(parsed.data.url, parsed.data.lang);
         } catch (err: any) {
           return Response.json(
             { ok: false, error: err?.message || "Internal server error" },
