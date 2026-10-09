@@ -202,20 +202,25 @@ export function VideoTranscriberAdmin({
     toast.info("ট্রান্সক্রিপশন বাংলায় অনুবাদ করা হচ্ছে...");
     try {
       const newMap: Record<number, string> = {};
-      // Translate in batches
-      for (let i = 0; i < result.segments.length; i++) {
-        const seg = result.segments[i];
-        try {
-          const res = await fetch(
-            `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(seg.text)}`
-          );
-          if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data) && Array.isArray(data[0])) {
-              newMap[i] = data[0].map((item: any) => item[0]).join("");
-            }
-          }
-        } catch {}
+      const batchSize = 6;
+      for (let i = 0; i < result.segments.length; i += batchSize) {
+        const slice = result.segments.slice(i, i + batchSize);
+        await Promise.all(
+          slice.map(async (seg, offset) => {
+            const index = i + offset;
+            try {
+              const res = await fetch(
+                `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(seg.text)}`
+              );
+              if (res.ok) {
+                const data = await res.json();
+                if (Array.isArray(data) && Array.isArray(data[0])) {
+                  newMap[index] = data[0].map((item: any) => item[0]).join("");
+                }
+              }
+            } catch {}
+          })
+        );
       }
       setTranslatedMap(newMap);
       toast.success("সবগুলো বাক্যের বাংলা অনুবাদ সফলভাবে সম্পন্ন হয়েছে!");

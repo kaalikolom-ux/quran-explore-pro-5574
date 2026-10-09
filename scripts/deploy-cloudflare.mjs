@@ -36,7 +36,9 @@ for (const workerName of targetWorkers) {
     };
     fs.writeFileSync(wranglerConfigPath, JSON.stringify(config, null, 2), "utf-8");
   }
-  execSync("npx -y wrangler deploy --config .output/server/wrangler.json", { stdio: "inherit" });
+  const bunPath = process.execPath;
+  const deployCmd = `"${bunPath}" x wrangler deploy --config .output/server/wrangler.json`;
+  execSync(deployCmd, { stdio: "inherit" });
   console.log(`✅ Successfully deployed to Worker: ${workerName}!`);
 }
 

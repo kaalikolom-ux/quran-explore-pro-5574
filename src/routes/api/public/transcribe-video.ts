@@ -121,49 +121,31 @@ async function fetchYouTubeCaptionsEdge(videoId: string, lang = ""): Promise<Edg
   try {
     const ua =
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36";
-
-    // 1. Visit video page to capture session cookies
-    const videoPageRes = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
-      headers: {
-        "User-Agent": ua,
-        "Accept-Language": "en-US,en;q=0.9,bn;q=0.8,ar;q=0.7",
-      },
-    });
-
-    if (!videoPageRes.ok) return null;
-
-    // Extract cookies from Set-Cookie header
-    const rawCookies = (videoPageRes.headers as any).getSetCookie
-      ? (videoPageRes.headers as any).getSetCookie()
-      : [videoPageRes.headers.get("set-cookie") || ""];
-
-    const cookieHeader = (Array.isArray(rawCookies) ? rawCookies : [rawCookies])
-      .map((c: string) => (c || "").split(";")[0])
-      .filter(Boolean)
-      .join("; ");
-
-    const html = await videoPageRes.text();
+    const mobileUa = "com.google.android.youtube/20.10.38 (Linux; U; Android 14) gzip";
 
     let title = "";
     let duration = 0;
     let thumbnail = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
     let captionTracks: any[] = [];
+    let cookieHeader = "";
 
-    // Extract InnerTube API key from HTML
-    const apiKeyMatch = html.match(/"INNERTUBE_API_KEY":\s*"([^"]+)"/);
-    const apiKey = apiKeyMatch ? apiKeyMatch[1] : "";
+    // 1. Direct InnerTube Player API with official Android keys (never blocked by web consent walls)
+    const innertubeKeys = [
+      "AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8",
+      "AIzaSyAO_FJ2SlqU8Q4VhANkdif-Fvqq1828jzo",
+    ];
 
-    // 2. Query InnerTube Player API for accurate caption tracklist & metadata
-    if (apiKey) {
+    for (const apiKey of innertubeKeys) {
       try {
-        const innertubeRes = await fetch(
+        const itRes = await fetch(
           `https://www.youtube.com/youtubei/v1/player?key=${apiKey}`,
           {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              "User-Agent": ua,
-              ...(cookieHeader ? { Cookie: cookieHeader } : {}),
+              "User-Agent": mobileUa,
+              "X-YouTube-Client-Name": "3",
+              "X-YouTube-Client-Version": "20.10.38",
             },
             body: JSON.stringify({
               context: {
@@ -179,10 +161,13 @@ async function fetchYouTubeCaptionsEdge(videoId: string, lang = ""): Promise<Edg
           }
         );
 
-        if (innertubeRes.ok) {
-          const playerJson = (await innertubeRes.json()) as any;
-          captionTracks =
-            playerJson?.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
+        if (itRes.ok) {
+          const playerJson = (await itRes.json()) as any;
+          const tracks =
+            playerJson?.captions?.playerCaptionsTracklistRenderer?.captionTracks;
+          if (Array.isArray(tracks) && tracks.length > 0) {
+            captionTracks = tracks;
+          }
           if (playerJson?.videoDetails) {
             title = playerJson.videoDetails.title || "";
             duration = parseInt(playerJson.videoDetails.lengthSeconds || "0", 10);
@@ -191,19 +176,45 @@ async function fetchYouTubeCaptionsEdge(videoId: string, lang = ""): Promise<Edg
               thumbnail = thumbs[thumbs.length - 1].url || thumbnail;
             }
           }
+          if (captionTracks.length > 0) break;
         }
       } catch (err) {
-        console.warn("[InnerTube API Call Error]:", err);
+        console.warn("[InnerTube Android API Error]:", err);
       }
     }
 
-    // Fallback: parse captionTracks from HTML if InnerTube returned empty
+    // 2. Fallback: Visit video page if InnerTube didn't return tracks
     if (captionTracks.length === 0) {
-      const trackMatch = html.match(/"captionTracks":\s*(\[.+?\])\s*,\s*"/);
-      if (trackMatch) {
-        try {
-          captionTracks = JSON.parse(trackMatch[1]);
-        } catch {}
+      try {
+        const videoPageRes = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
+          headers: {
+            "User-Agent": ua,
+            "Accept-Language": "en-US,en;q=0.9,bn;q=0.8,ar;q=0.7",
+          },
+        });
+
+        if (videoPageRes.ok) {
+          const rawCookies = (videoPageRes.headers as any).getSetCookie
+            ? (videoPageRes.headers as any).getSetCookie()
+            : [videoPageRes.headers.get("set-cookie") || ""];
+
+          cookieHeader = (Array.isArray(rawCookies) ? rawCookies : [rawCookies])
+            .map((c: string) => (c || "").split(";")[0])
+            .filter(Boolean)
+            .join("; ");
+
+          const html = await videoPageRes.text();
+          const trackMatch = html.match(/"captionTracks":\s*(\[.+?\])\s*,\s*"/);
+          if (trackMatch) {
+            captionTracks = JSON.parse(trackMatch[1]);
+          }
+          const titleMatch = html.match(/<title>([^<]+)<\/title>/);
+          if (titleMatch && !title) {
+            title = titleMatch[1].replace(" - YouTube", "").trim();
+          }
+        }
+      } catch (htmlErr) {
+        console.warn("[Watch HTML fallback error]:", htmlErr);
       }
     }
 
@@ -217,7 +228,7 @@ async function fetchYouTubeCaptionsEdge(videoId: string, lang = ""): Promise<Edg
       name: t.name?.runs?.[0]?.text || t.name?.simpleText || t.languageCode || "",
     }));
 
-    // Select track: user preferred or first available
+    // Select track: exact or prefix match if lang requested, else first track
     let selectedTrack = captionTracks[0];
     if (lang) {
       const matched = captionTracks.find(
