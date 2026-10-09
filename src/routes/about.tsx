@@ -150,52 +150,52 @@ function AboutPage() {
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:py-12 space-y-12 sm:space-y-16">
       
-      {/* ১. শীর্ষ নোটিশ বক্স (Theme Sparkle Blast - Centered) */}
-      <div className="relative w-full max-w-4xl mx-auto">
+      {/* ১. শীর্ষ নোটিশ বক্স (Theme Still Sparkle Card - Centered) */}
+      <div className="relative w-full max-w-4xl mx-auto rounded-3xl">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -left-2 -top-2 animate-star-fly-1 select-none z-10 text-sm"
+          className="pointer-events-none absolute -left-2 -top-2 select-none z-10 text-sm font-bold opacity-90 transition-none"
           style={{ color: "var(--sparkle-star1)" }}
         >
           ✦
         </span>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -right-2 -top-2 animate-star-fly-2 select-none z-10 text-sm"
+          className="pointer-events-none absolute -right-2 -top-2 select-none z-10 text-sm font-bold opacity-90 transition-none"
           style={{ color: "var(--sparkle-star2)" }}
         >
           ✦
         </span>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -left-2 -bottom-2 animate-star-fly-3 select-none z-10 text-sm"
+          className="pointer-events-none absolute -left-2 -bottom-2 select-none z-10 text-sm font-bold opacity-90 transition-none"
           style={{ color: "var(--sparkle-star3)" }}
         >
           ★
         </span>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -right-2 -bottom-2 animate-star-fly-4 select-none z-10 text-sm"
+          className="pointer-events-none absolute -right-2 -bottom-2 select-none z-10 text-sm font-bold opacity-90 transition-none"
           style={{ color: "var(--sparkle-star4)" }}
         >
           ★
         </span>
 
         <div
-          className="relative z-0 rounded-3xl border p-6 sm:p-8 text-center backdrop-blur-md animate-sparkle-burst transition-all duration-300 space-y-3.5"
+          className="relative z-0 rounded-3xl border p-6 sm:p-8 text-center backdrop-blur-md transition-colors duration-200 space-y-3.5"
           style={{
             borderColor: "var(--sparkle-border)",
-            backgroundColor: "var(--sparkle-bg)",
-            boxShadow: "0 0 25px var(--sparkle-glow)",
+            background: "var(--sparkle-bg)",
+            boxShadow: "0 2px 16px var(--sparkle-glow)",
           }}
         >
           <h2
-            className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center justify-center gap-2.5"
+            className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center justify-center gap-2.5 font-sans"
             style={{ color: "var(--sparkle-text)" }}
           >
-            <Sparkles className="size-6 animate-pulse shrink-0" style={{ color: "var(--sparkle-text)" }} />
+            <Sparkles className="size-6 shrink-0" style={{ color: "var(--sparkle-text)" }} />
             <span>{lang === "bn" ? "অনুবাদ পরিমার্জন ও ৪:৮২ সামঞ্জস্য নীতি" : "Translation Refinement & 4:82 Consistency Principle"}</span>
-            <Sparkles className="size-6 animate-pulse shrink-0" style={{ color: "var(--sparkle-accent)" }} />
+            <Sparkles className="size-6 shrink-0" style={{ color: "var(--sparkle-accent)" }} />
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-normal max-w-3xl mx-auto">
             {lang === "bn"

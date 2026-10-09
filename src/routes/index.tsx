@@ -406,9 +406,9 @@ function HomePage() {
           <div className="hero-3d-compact-card w-full max-w-xl p-3 sm:py-2.5 sm:px-4 mb-3 sm:mb-4 text-center sm:text-left mx-auto sm:mx-0">
             {/* লাইন ১: কুরআনকে কুরআনের ভাষায় */}
             <div className="flex items-center justify-center sm:justify-start gap-1.5 mb-1 font-bold text-xs sm:text-sm text-[#a16e03] dark:text-[#ecd599] tracking-wide font-serif">
-              <Sparkles className="size-3.5 sm:size-4 animate-pulse shrink-0 text-[#b07818] dark:text-[#b88e58]" />
+              <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#b07818] dark:text-[#b88e58]" />
               <span>{lang === "bn" ? "কুরআনকে কুরআনের ভাষায়" : "The Qur’an in the Language of the Qur’an"}</span>
-              <Sparkles className="size-3.5 sm:size-4 animate-pulse shrink-0 text-[#a16e03] dark:text-[#ecd599]" />
+              <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#a16e03] dark:text-[#ecd599]" />
             </div>
 
             {/* লাইন ২: শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • কুরআন অন্বেষা */}
@@ -693,53 +693,53 @@ function HomePage() {
             </div>
           </div>
 
-          {/* অনুবাদ উন্নয়ন ও ৪:৮২ সম্পর্কিত নোটিশ বক্স (Theme Sparkle Blast) */}
-          <div className="relative mt-6 w-full overflow-hidden rounded-2xl">
-            {/* চার কোণায় উড়ে যাওয়া থিম তারাবাত্তি */}
+          {/* অনুবাদ উন্নয়ন ও ৪:৮২ সম্পর্কিত নোটিশ বক্স (Theme Still Sparkle Card) */}
+          <div className="relative mt-6 w-full rounded-2xl">
+            {/* চার কোণায় স্থির থিম তারাবাত্তি (Still & Fixed Sparkles) */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -left-2 -top-2 animate-star-fly-1 select-none z-10 text-sm"
+              className="pointer-events-none absolute -left-1.5 -top-1.5 select-none z-10 text-xs sm:text-sm font-bold opacity-90 transition-none"
               style={{ color: "var(--sparkle-star1)" }}
             >
               ✦
             </span>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -right-2 -top-2 animate-star-fly-2 select-none z-10 text-sm"
+              className="pointer-events-none absolute -right-1.5 -top-1.5 select-none z-10 text-xs sm:text-sm font-bold opacity-90 transition-none"
               style={{ color: "var(--sparkle-star2)" }}
             >
               ✦
             </span>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -left-2 -bottom-2 animate-star-fly-3 select-none z-10 text-sm"
+              className="pointer-events-none absolute -left-1.5 -bottom-1.5 select-none z-10 text-xs sm:text-sm font-bold opacity-90 transition-none"
               style={{ color: "var(--sparkle-star3)" }}
             >
               ★
             </span>
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -right-2 -bottom-2 animate-star-fly-4 select-none z-10 text-sm"
+              className="pointer-events-none absolute -right-1.5 -bottom-1.5 select-none z-10 text-xs sm:text-sm font-bold opacity-90 transition-none"
               style={{ color: "var(--sparkle-star4)" }}
             >
               ★
             </span>
 
             <div
-              className="relative z-0 rounded-2xl border p-4 sm:p-5 text-center backdrop-blur-md animate-sparkle-burst transition-all duration-300"
+              className="relative z-0 rounded-2xl border p-4 sm:p-5 text-center backdrop-blur-md transition-colors duration-200"
               style={{
                 borderColor: "var(--sparkle-border)",
-                backgroundColor: "var(--sparkle-bg)",
-                boxShadow: "0 0 22px var(--sparkle-glow)",
+                background: "var(--sparkle-bg)",
+                boxShadow: "0 2px 14px var(--sparkle-glow)",
               }}
             >
               <div
-                className="flex items-center justify-center gap-2 mb-2 font-bold text-sm sm:text-base"
+                className="flex items-center justify-center gap-2 mb-2 font-bold text-sm sm:text-base font-sans"
                 style={{ color: "var(--sparkle-text)" }}
               >
-                <Sparkles className="size-4 animate-pulse shrink-0" style={{ color: "var(--sparkle-text)" }} />
+                <Sparkles className="size-4 shrink-0" style={{ color: "var(--sparkle-text)" }} />
                 <span>{lang === "bn" ? "অনুবাদ পরিমার্জন ও ৪:৮২ সামঞ্জস্য নীতি" : "Translation Refinement & 4:82 Consistency Principle"}</span>
-                <Sparkles className="size-4 animate-pulse shrink-0" style={{ color: "var(--sparkle-accent)" }} />
+                <Sparkles className="size-4 shrink-0" style={{ color: "var(--sparkle-accent)" }} />
               </div>
               <p className="text-xs sm:text-sm text-foreground/90 dark:text-foreground/90 leading-relaxed font-normal">
                 {lang === "bn" ? (
