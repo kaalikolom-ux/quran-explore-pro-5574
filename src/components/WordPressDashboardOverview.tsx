@@ -23,6 +23,7 @@ import {
   Database,
   UserCheck,
   Smartphone,
+  ChevronRight,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -219,30 +220,54 @@ export function WordPressDashboardOverview({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-[#2c3338] dark:text-[#f0f0f1]">
             {/* কলাম ১: শুরু করুন */}
             <div className="space-y-3">
-              <h3 className="font-bold text-sm text-[#1d2327] dark:text-white">শুরু করুন</h3>
-              <div className="flex flex-col sm:flex-row flex-wrap gap-2 pt-0.5">
-                <Button
-                  onClick={() => setActiveTab("settings-reading")}
-                  className="h-9 px-4 text-xs font-semibold bg-[#2271b1] hover:bg-[#135e96] text-white rounded shadow-xs w-full sm:w-auto flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  <Layers className="size-3.5" />
-                  <span>পঠন ও লেয়ার অনুমতি</span>
-                </Button>
-                <Button
-                  onClick={() => setActiveTab("articles")}
-                  variant="outline"
-                  className="h-9 px-4 text-xs font-semibold border-[#c3c4c7] dark:border-[#3c434a] hover:bg-slate-100 dark:hover:bg-[#2c3338] text-[#2c3338] dark:text-[#f0f0f1] rounded shadow-xs w-full sm:w-auto flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  <Plus className="size-3.5" />
-                  <span>একটি নতুন প্রবন্ধ লিখুন</span>
-                </Button>
+              <div className="flex items-center justify-between pb-1 border-b border-border/40">
+                <h3 className="font-bold text-sm text-[#1d2327] dark:text-white flex items-center gap-2">
+                  <span className="w-1.5 h-3.5 rounded-full bg-gradient-to-b from-[#b07818] to-[#b88e58]" />
+                  <span>শুরু করুন</span>
+                </h3>
+                <span className="text-[10px] text-muted-foreground font-medium">প্রাথমিক কাজ</span>
               </div>
-              <p className="text-muted-foreground text-[11px] leading-relaxed">
+
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("settings-reading")}
+                  className="w-full group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-[#c4aa82]/50 dark:border-[#b88e58]/35 hover:border-[#b88e58] bg-gradient-to-r from-amber-500/10 to-primary/10 hover:from-amber-500/20 hover:to-primary/20 text-[#1e150f] dark:text-[#f0f0f1] shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer active:scale-[0.99] text-left"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-1.5 rounded-lg bg-amber-500/15 text-[#a16e03] dark:text-[#ecd599] group-hover:scale-110 transition-transform shrink-0">
+                      <Layers className="size-3.5" />
+                    </div>
+                    <span className="text-xs font-bold truncate">
+                      পঠন ও লেয়ার অনুমতি
+                    </span>
+                  </div>
+                  <ChevronRight className="size-3.5 text-muted-foreground/60 group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] group-hover:translate-x-0.5 transition-all shrink-0" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("articles")}
+                  className="w-full group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-[#c4aa82]/40 dark:border-[#b88e58]/25 hover:border-[#b88e58] dark:hover:border-[#ecd599]/60 bg-white/70 hover:bg-[#fbf7ee] dark:bg-[#151c28]/70 dark:hover:bg-[#1c2536] shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer active:scale-[0.99] text-left"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-1.5 rounded-lg bg-amber-500/10 text-[#a16e03] dark:text-[#ecd599] group-hover:scale-110 transition-transform shrink-0">
+                      <Plus className="size-3.5" />
+                    </div>
+                    <span className="text-xs font-semibold text-[#1e150f] dark:text-[#f0f0f1] group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] transition-colors truncate">
+                      একটি নতুন প্রবন্ধ লিখুন
+                    </span>
+                  </div>
+                  <ChevronRight className="size-3.5 text-muted-foreground/60 group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] group-hover:translate-x-0.5 transition-all shrink-0" />
+                </button>
+              </div>
+
+              <div className="pt-1.5 text-muted-foreground text-[11px] leading-relaxed">
                 অথবা আপনার ওয়েবসাইটের{" "}
                 <button
                   type="button"
                   onClick={() => setActiveTab("pages")}
-                  className="text-[#2271b1] hover:underline font-medium"
+                  className="text-[#a16e03] dark:text-[#ecd599] font-bold hover:underline"
                 >
                   স্থির পেজসমূহ
                 </button>{" "}
@@ -250,126 +275,202 @@ export function WordPressDashboardOverview({
                 <button
                   type="button"
                   onClick={() => setActiveTab("menu")}
-                  className="text-[#2271b1] hover:underline font-medium"
+                  className="text-[#a16e03] dark:text-[#ecd599] font-bold hover:underline"
                 >
                   মেনু
                 </button>{" "}
                 কাস্টমাইজ করুন।
-              </p>
+              </div>
             </div>
 
             {/* কলাম ২: পরবর্তী ধাপসমূহ */}
-            <div className="space-y-2.5">
-              <h3 className="font-bold text-sm text-[#1d2327] dark:text-white">পরবর্তী ধাপসমূহ</h3>
-              <ul className="space-y-2">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("translations")}
-                    className="flex items-center gap-2 text-[#2271b1] hover:underline"
-                  >
-                    <Languages className="size-3.5 text-muted-foreground" />
-                    <span>কুরআন আয়াত ও অনুবাদ পরীক্ষা করুন</span>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("categories")}
-                    className="flex items-center gap-2 text-[#2271b1] hover:underline"
-                  >
-                    <FolderTree className="size-3.5 text-muted-foreground" />
-                    <span>বিষয়ভিত্তিক ক্যাটাগরি ও বিষয় বিন্যাস</span>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("posts")}
-                    className="flex items-center gap-2 text-[#2271b1] hover:underline"
-                  >
-                    <Users className="size-3.5 text-muted-foreground" />
-                    <span>লেখক ও গবেষকবৃন্দ পরিচালনা করুন</span>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("registered-users")}
-                    className="flex items-center gap-2 text-[#2271b1] hover:underline font-medium"
-                  >
-                    <UserCheck className="size-3.5 text-muted-foreground" />
-                    <span>সকল নিবন্ধিত অ্যাকাউন্ট ও লগইন তালিকা</span>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("surah-audio")}
-                    className="flex items-center gap-2 text-[#2271b1] hover:underline"
-                  >
-                    <Headphones className="size-3.5 text-muted-foreground" />
-                    <span>ক্বারীদের সুরার অডিও কন্ট্রোল করুন</span>
-                  </button>
-                </li>
-              </ul>
+            <div className="space-y-3">
+              <div className="flex items-center justify-between pb-1 border-b border-border/40">
+                <h3 className="font-bold text-sm text-[#1d2327] dark:text-white flex items-center gap-2">
+                  <span className="w-1.5 h-3.5 rounded-full bg-gradient-to-b from-[#b07818] to-[#b88e58]" />
+                  <span>পরবর্তী ধাপসমূহ</span>
+                </h3>
+                <span className="text-[10px] text-muted-foreground font-medium">কুইক অ্যাক্সেস</span>
+              </div>
+
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("translations")}
+                  className="w-full group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-[#c4aa82]/40 dark:border-[#b88e58]/25 hover:border-[#b88e58] dark:hover:border-[#ecd599]/60 bg-white/70 hover:bg-[#fbf7ee] dark:bg-[#151c28]/70 dark:hover:bg-[#1c2536] shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer active:scale-[0.99] text-left"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-1.5 rounded-lg bg-amber-500/10 text-[#a16e03] dark:text-[#ecd599] group-hover:scale-110 transition-transform shrink-0">
+                      <Languages className="size-3.5" />
+                    </div>
+                    <span className="text-xs font-semibold text-[#1e150f] dark:text-[#f0f0f1] group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] transition-colors truncate">
+                      কুরআন আয়াত ও অনুবাদ পরীক্ষা করুন
+                    </span>
+                  </div>
+                  <ChevronRight className="size-3.5 text-muted-foreground/60 group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] group-hover:translate-x-0.5 transition-all shrink-0" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("categories")}
+                  className="w-full group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-[#c4aa82]/40 dark:border-[#b88e58]/25 hover:border-[#b88e58] dark:hover:border-[#ecd599]/60 bg-white/70 hover:bg-[#fbf7ee] dark:bg-[#151c28]/70 dark:hover:bg-[#1c2536] shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer active:scale-[0.99] text-left"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-1.5 rounded-lg bg-amber-500/10 text-[#a16e03] dark:text-[#ecd599] group-hover:scale-110 transition-transform shrink-0">
+                      <FolderTree className="size-3.5" />
+                    </div>
+                    <span className="text-xs font-semibold text-[#1e150f] dark:text-[#f0f0f1] group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] transition-colors truncate">
+                      বিষয়ভিত্তিক ক্যাটাগরি ও বিষয় বিন্যাস
+                    </span>
+                  </div>
+                  <ChevronRight className="size-3.5 text-muted-foreground/60 group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] group-hover:translate-x-0.5 transition-all shrink-0" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("posts")}
+                  className="w-full group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-[#c4aa82]/40 dark:border-[#b88e58]/25 hover:border-[#b88e58] dark:hover:border-[#ecd599]/60 bg-white/70 hover:bg-[#fbf7ee] dark:bg-[#151c28]/70 dark:hover:bg-[#1c2536] shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer active:scale-[0.99] text-left"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-1.5 rounded-lg bg-amber-500/10 text-[#a16e03] dark:text-[#ecd599] group-hover:scale-110 transition-transform shrink-0">
+                      <Users className="size-3.5" />
+                    </div>
+                    <span className="text-xs font-semibold text-[#1e150f] dark:text-[#f0f0f1] group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] transition-colors truncate">
+                      লেখক ও গবেষকবৃন্দ পরিচালনা করুন
+                    </span>
+                  </div>
+                  <ChevronRight className="size-3.5 text-muted-foreground/60 group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] group-hover:translate-x-0.5 transition-all shrink-0" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("registered-users")}
+                  className="w-full group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-[#c4aa82]/40 dark:border-[#b88e58]/25 hover:border-[#b88e58] dark:hover:border-[#ecd599]/60 bg-white/70 hover:bg-[#fbf7ee] dark:bg-[#151c28]/70 dark:hover:bg-[#1c2536] shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer active:scale-[0.99] text-left"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-1.5 rounded-lg bg-amber-500/10 text-[#a16e03] dark:text-[#ecd599] group-hover:scale-110 transition-transform shrink-0">
+                      <UserCheck className="size-3.5" />
+                    </div>
+                    <span className="text-xs font-semibold text-[#1e150f] dark:text-[#f0f0f1] group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] transition-colors truncate">
+                      সকল নিবন্ধিত অ্যাকাউন্ট ও লগইন তালিকা
+                    </span>
+                  </div>
+                  <ChevronRight className="size-3.5 text-muted-foreground/60 group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] group-hover:translate-x-0.5 transition-all shrink-0" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("surah-audio")}
+                  className="w-full group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-[#c4aa82]/40 dark:border-[#b88e58]/25 hover:border-[#b88e58] dark:hover:border-[#ecd599]/60 bg-white/70 hover:bg-[#fbf7ee] dark:bg-[#151c28]/70 dark:hover:bg-[#1c2536] shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer active:scale-[0.99] text-left"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-1.5 rounded-lg bg-amber-500/10 text-[#a16e03] dark:text-[#ecd599] group-hover:scale-110 transition-transform shrink-0">
+                      <Headphones className="size-3.5" />
+                    </div>
+                    <span className="text-xs font-semibold text-[#1e150f] dark:text-[#f0f0f1] group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] transition-colors truncate">
+                      ক্বারীদের সুরার অডিও কন্ট্রোল করুন
+                    </span>
+                  </div>
+                  <ChevronRight className="size-3.5 text-muted-foreground/60 group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] group-hover:translate-x-0.5 transition-all shrink-0" />
+                </button>
+              </div>
             </div>
 
             {/* কলাম ৩: অন্যান্য অ্যাকশন */}
-            <div className="space-y-2.5">
-              <h3 className="font-bold text-sm text-[#1d2327] dark:text-white">অন্যান্য অ্যাকশন</h3>
-              <ul className="space-y-2">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("import")}
-                    className="flex items-center gap-2 text-[#2271b1] hover:underline"
-                  >
-                    <Download className="size-3.5 text-muted-foreground" />
-                    <span>ওয়ার্ডপ্রেস বা ব্লগারে প্রকাশিত পোস্ট ইমপোর্ট</span>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("messages")}
-                    className="flex items-center gap-2 text-[#2271b1] hover:underline"
-                  >
-                    <Mail className="size-3.5 text-muted-foreground" />
-                    <span>পাঠকদের নতুন বার্তা ও প্রতিক্রিয়া দেখুন</span>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("quran-export")}
-                    className="flex items-center gap-2 text-[#2271b1] hover:underline"
-                  >
-                    <BookOpen className="size-3.5 text-muted-foreground" />
-                    <span>কুরআন PDF ও ই-বুক এক্সপোর্টার</span>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("2fa-security")}
-                    className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold hover:underline"
-                  >
-                    <ShieldCheck className="size-3.5" />
-                    <span>🛡️ ২-ফ্যাক্টর নিরাপত্তা কনফিগারেশন (2FA Settings)</span>
-                  </button>
-                </li>
-                <li>
-                  <Link
-                    to="/"
-                    className="flex items-center gap-2 text-[#2271b1] hover:underline font-semibold"
-                  >
-                    <Home className="size-3.5" />
-                    <span>লাইভ ওয়েবসাইট ব্রাউজ করুন (হোম)</span>
-                  </Link>
-                </li>
-                <li className="pt-2 border-t border-[#f0f0f1] dark:border-[#2c3338]">
-                  <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-[#2c3338] border border-[#c3c4c7]/60 dark:border-[#3c434a] shadow-2xs">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between pb-1 border-b border-border/40">
+                <h3 className="font-bold text-sm text-[#1d2327] dark:text-white flex items-center gap-2">
+                  <span className="w-1.5 h-3.5 rounded-full bg-emerald-500" />
+                  <span>অন্যান্য অ্যাকশন</span>
+                </h3>
+                <span className="text-[10px] text-muted-foreground font-medium">টুলস ও নিরাপত্তা</span>
+              </div>
+
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("import")}
+                  className="w-full group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-[#c4aa82]/40 dark:border-[#b88e58]/25 hover:border-[#b88e58] dark:hover:border-[#ecd599]/60 bg-white/70 hover:bg-[#fbf7ee] dark:bg-[#151c28]/70 dark:hover:bg-[#1c2536] shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer active:scale-[0.99] text-left"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-1.5 rounded-lg bg-amber-500/10 text-[#a16e03] dark:text-[#ecd599] group-hover:scale-110 transition-transform shrink-0">
+                      <Download className="size-3.5" />
+                    </div>
+                    <span className="text-xs font-semibold text-[#1e150f] dark:text-[#f0f0f1] group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] transition-colors truncate">
+                      ওয়ার্ডপ্রেস বা ব্লগারে প্রকাশিত পোস্ট ইমপোর্ট
+                    </span>
+                  </div>
+                  <ChevronRight className="size-3.5 text-muted-foreground/60 group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] group-hover:translate-x-0.5 transition-all shrink-0" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("messages")}
+                  className="w-full group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-[#c4aa82]/40 dark:border-[#b88e58]/25 hover:border-[#b88e58] dark:hover:border-[#ecd599]/60 bg-white/70 hover:bg-[#fbf7ee] dark:bg-[#151c28]/70 dark:hover:bg-[#1c2536] shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer active:scale-[0.99] text-left"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-1.5 rounded-lg bg-amber-500/10 text-[#a16e03] dark:text-[#ecd599] group-hover:scale-110 transition-transform shrink-0">
+                      <Mail className="size-3.5" />
+                    </div>
+                    <span className="text-xs font-semibold text-[#1e150f] dark:text-[#f0f0f1] group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] transition-colors truncate">
+                      পাঠকদের নতুন বার্তা ও প্রতিক্রিয়া দেখুন
+                    </span>
+                  </div>
+                  <ChevronRight className="size-3.5 text-muted-foreground/60 group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] group-hover:translate-x-0.5 transition-all shrink-0" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("quran-export")}
+                  className="w-full group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-[#c4aa82]/40 dark:border-[#b88e58]/25 hover:border-[#b88e58] dark:hover:border-[#ecd599]/60 bg-white/70 hover:bg-[#fbf7ee] dark:bg-[#151c28]/70 dark:hover:bg-[#1c2536] shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer active:scale-[0.99] text-left"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-1.5 rounded-lg bg-amber-500/10 text-[#a16e03] dark:text-[#ecd599] group-hover:scale-110 transition-transform shrink-0">
+                      <BookOpen className="size-3.5" />
+                    </div>
+                    <span className="text-xs font-semibold text-[#1e150f] dark:text-[#f0f0f1] group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] transition-colors truncate">
+                      কুরআন PDF ও ই-বুক এক্সপোর্টার
+                    </span>
+                  </div>
+                  <ChevronRight className="size-3.5 text-muted-foreground/60 group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] group-hover:translate-x-0.5 transition-all shrink-0" />
+                </button>
+
+                {/* ২-ফ্যাক্টর নিরাপত্তা কনফিগারেশন (2FA Settings) - হাইলাইটেড এমারেল্ড বাটন */}
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("2fa-security")}
+                  className="w-full group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-emerald-500/40 dark:border-emerald-500/35 hover:border-emerald-500 bg-emerald-500/5 hover:bg-emerald-500/10 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/15 shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer active:scale-[0.99] text-left"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-1.5 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform shrink-0">
+                      <ShieldCheck className="size-3.5" />
+                    </div>
+                    <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 group-hover:text-emerald-800 dark:group-hover:text-emerald-200 transition-colors truncate">
+                      🛡️ ২-ফ্যাক্টর নিরাপত্তা কনফিগারেশন (2FA Settings)
+                    </span>
+                  </div>
+                  <ChevronRight className="size-3.5 text-emerald-600/70 dark:text-emerald-400/70 group-hover:text-emerald-600 dark:group-hover:text-emerald-300 group-hover:translate-x-0.5 transition-all shrink-0" />
+                </button>
+
+                {/* লাইভ ওয়েবসাইট ব্রাউজ করুন (হোম) - লাক্সারি গোল্ড বাটন */}
+                <Link
+                  to="/"
+                  className="w-full group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl border border-[#c4aa82]/50 dark:border-[#b88e58]/35 hover:border-[#b88e58] bg-gradient-to-r from-amber-500/10 to-primary/10 hover:from-amber-500/15 hover:to-primary/15 shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer active:scale-[0.99] text-left"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-1.5 rounded-lg bg-amber-500/15 text-[#a16e03] dark:text-[#ecd599] group-hover:scale-110 transition-transform shrink-0">
+                      <Home className="size-3.5" />
+                    </div>
+                    <span className="text-xs font-bold text-[#1e150f] dark:text-[#ecd599] group-hover:text-[#a16e03] dark:group-hover:text-white transition-colors truncate">
+                      লাইভ ওয়েবসাইট ব্রাউজ করুন (হোম)
+                    </span>
+                  </div>
+                  <ExternalLink className="size-3 text-muted-foreground/60 group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] group-hover:translate-x-0.5 transition-all shrink-0" />
+                </Link>
+
+                {/* মোবাইল ভাসমান পপআপ কার্ড */}
+                <div className="pt-1">
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-[#1a2332]/60 border border-[#c3c4c7]/60 dark:border-[#3c434a] shadow-2xs">
                     <div className="space-y-0.5 pr-2">
                       <div className="flex items-center gap-1.5 font-bold text-xs text-[#1d2327] dark:text-white">
                         <Smartphone className="size-3.5 text-primary" />
@@ -385,8 +486,8 @@ export function WordPressDashboardOverview({
                       aria-label="মোবাইল ভাসমান পপআপ অন বা অফ করুন"
                     />
                   </div>
-                </li>
-              </ul>
+                </div>
+              </div>
             </div>
           </div>
         </div>
