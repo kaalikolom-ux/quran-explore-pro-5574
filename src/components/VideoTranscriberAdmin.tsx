@@ -67,6 +67,8 @@ export function VideoTranscriberAdmin({
   const [copyMode, setCopyMode] = useState<"with-timestamps" | "text-only">("with-timestamps");
   const [searchTerm, setSearchTerm] = useState("");
   const [activePlayerTime, setActivePlayerTime] = useState(0);
+  const [translatedMap, setTranslatedMap] = useState<Record<number, string>>({});
+  const [isTranslating, setIsTranslating] = useState(false);
 
   // Fallback Web Speech Recognition
   const [isRecording, setIsRecording] = useState(false);
@@ -191,6 +193,37 @@ export function VideoTranscriberAdmin({
         : "সম্পূর্ণ প্লেইন টেক্সট কপি করা হয়েছে!"
     );
     setTimeout(() => setCopiedAll(false), 2500);
+  };
+
+  // Translate all cues into Bengali
+  const handleTranslateAll = async (targetLang = "bn") => {
+    if (!result?.segments || result.segments.length === 0) return;
+    setIsTranslating(true);
+    toast.info("ট্রান্সক্রিপশন বাংলায় অনুবাদ করা হচ্ছে...");
+    try {
+      const newMap: Record<number, string> = {};
+      // Translate in batches
+      for (let i = 0; i < result.segments.length; i++) {
+        const seg = result.segments[i];
+        try {
+          const res = await fetch(
+            `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(seg.text)}`
+          );
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && Array.isArray(data[0])) {
+              newMap[i] = data[0].map((item: any) => item[0]).join("");
+            }
+          }
+        } catch {}
+      }
+      setTranslatedMap(newMap);
+      toast.success("সবগুলো বাক্যের বাংলা অনুবাদ সফলভাবে সম্পন্ন হয়েছে!");
+    } catch {
+      toast.error("অনুবাদে সমস্যা হয়েছে।");
+    } finally {
+      setIsTranslating(false);
+    }
   };
 
   // Copy individual segment
@@ -518,6 +551,17 @@ export function VideoTranscriberAdmin({
               </button>
               <button
                 type="button"
+                onClick={() => {
+                  const url = "https://youtube.com/shorts/BDTXW8qySFs?si=OtOG0gtflBgPY6G6";
+                  setVideoUrl(url);
+                  handleTranscribe(url);
+                }}
+                className="px-2.5 py-1 rounded-lg border border-[#c4aa82]/60 dark:border-[#b88e58]/30 hover:bg-[#b88e58]/15 text-[#a16e03] dark:text-[#ecd599] transition-colors cursor-pointer"
+              >
+                🎥 নমুনা ২ (শর্টস ভিডিও)
+              </button>
+              <button
+                type="button"
                 onClick={toggleSpeechRecognition}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
                   isRecording
@@ -668,6 +712,18 @@ export function VideoTranscriberAdmin({
                 </div>
               </div>
 
+              {/* Translate to Bengali Button */}
+              <button
+                type="button"
+                onClick={() => handleTranslateAll("bn")}
+                disabled={isTranslating}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-[#ecd599] transition-colors cursor-pointer"
+                title="সম্পূর্ণ ট্রান্সক্রিপশন বাংলায় অনুবাদ করুন"
+              >
+                <Languages className="size-3.5" />
+                <span>{isTranslating ? "অনুবাদ হচ্ছে..." : "বাংলায় অনুবাদ"}</span>
+              </button>
+
               {/* Create Article Draft */}
               <button
                 type="button"
@@ -785,7 +841,12 @@ export function VideoTranscriberAdmin({
 
                       {/* Segment Text */}
                       <div className="flex-1 min-w-0 text-xs sm:text-sm text-foreground leading-relaxed pt-0.5 select-text">
-                        {seg.text}
+                        <div className="font-medium">{seg.text}</div>
+                        {translatedMap[index] && (
+                          <div className="mt-1 text-xs text-amber-800 dark:text-[#ecd599] font-medium bg-amber-500/10 p-1.5 rounded-lg border border-amber-500/25">
+                            {translatedMap[index]}
+                          </div>
+                        )}
                       </div>
 
                       {/* Individual Copy Button */}
