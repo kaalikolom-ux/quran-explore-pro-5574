@@ -504,23 +504,26 @@ export function WordPressDashboardOverview({
         <div className="space-y-6">
           {/* WIDGET: LIVE VISITORS & BROWSING TIME */}
           {visibleWidgets.visitorAnalytics && (
-            <div className="rounded-2xl border border-[#c4aa82]/40 dark:border-[#b88e58]/25 bg-card shadow-xs overflow-hidden">
-              <div className="bg-muted/40 px-4 py-2.5 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/20 flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
-                  <Activity className="size-3.5 text-[#2271b1]" />
-                  <span>লাইভ ভিজিটর ও ব্রাউজিং সময় (Live Traffic)</span>
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("visitor-analytics")}
-                  className="text-[11px] text-[#2271b1] hover:underline font-semibold cursor-pointer"
-                >
-                  পূর্ণাঙ্গ চার্ট ও আইপি দেখুন →
-                </button>
-              </div>
-              <div className="p-4">
-                <div className="grid grid-cols-3 gap-3 text-xs mb-3.5">
-                  <div className="p-3 rounded-xl bg-[var(--gradient-hero)] border border-emerald-500/35 border-t-[1.5px] border-t-emerald-400 dark:border-t-emerald-300/80 border-b-2 border-b-emerald-800/30 dark:border-b-black/50 text-center shadow-xs">
+            <div className="relative overflow-hidden rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 bg-[var(--gradient-hero)] p-5 shadow-xl contain-paint transition-colors duration-300">
+              <PageHeroBackground intensity="subtle" fadeBottom={false} />
+
+              <div className="relative z-10 space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/20">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
+                    <Activity className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <span>লাইভ ভিজিটর ও ব্রাউজিং সময় (Live Traffic)</span>
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("visitor-analytics")}
+                    className="text-[11px] text-[#a16e03] dark:text-[#ecd599] hover:underline font-bold cursor-pointer"
+                  >
+                    পূর্ণাঙ্গ চার্ট ও আইপি দেখুন →
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-3 gap-3 text-xs">
+                  <div className="p-3.5 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-emerald-500/40 dark:border-emerald-500/30 border-t-[1.5px] border-t-emerald-400 dark:border-t-emerald-300/80 border-b-2 border-b-emerald-800/30 dark:border-b-black/50 text-center shadow-md">
                     <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 uppercase flex items-center justify-center gap-1">
                       <span className="size-1.5 rounded-full bg-emerald-500 animate-ping inline-block" />
                       অনলাইন
@@ -530,7 +533,7 @@ export function WordPressDashboardOverview({
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-[var(--gradient-hero)] border border-blue-500/35 border-t-[1.5px] border-t-blue-400 dark:border-t-blue-300/80 border-b-2 border-b-blue-800/30 dark:border-b-black/50 text-center shadow-xs">
+                  <div className="p-3.5 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-blue-500/40 dark:border-blue-500/30 border-t-[1.5px] border-t-blue-400 dark:border-t-blue-300/80 border-b-2 border-b-blue-800/30 dark:border-b-black/50 text-center shadow-md">
                     <span className="text-[10px] font-semibold text-blue-700 dark:text-blue-400 uppercase">
                       ইউনিক আইপি
                     </span>
@@ -539,8 +542,8 @@ export function WordPressDashboardOverview({
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-[var(--gradient-hero)] border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/50 text-center shadow-xs">
-                    <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-400 uppercase">
+                  <div className="p-3.5 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/50 text-center shadow-md">
+                    <span className="text-[10px] font-semibold text-amber-700 dark:text-[#ecd599] uppercase">
                       গড় সময়
                     </span>
                     <div className="text-xs sm:text-sm font-bold text-amber-700 dark:text-amber-300 mt-1 truncate">
@@ -549,12 +552,12 @@ export function WordPressDashboardOverview({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-[#c4aa82]/30 dark:border-[#b88e58]/20 text-[11px] text-[#646970] dark:text-[#a7aaad]">
-                  <span>মোট পেজভিউ: <strong>{formatNumberBn(visitorAnalyticsQuery.data?.summary?.totalPageViews || 0)}</strong></span>
+                <div className="flex items-center justify-between pt-2.5 border-t border-[#c4aa82]/30 dark:border-[#b88e58]/20 text-[11px] text-[#646970] dark:text-[#a7aaad]">
+                  <span>মোট পেজভিউ: <strong className="text-foreground">{formatNumberBn(visitorAnalyticsQuery.data?.summary?.totalPageViews || 0)}</strong></span>
                   <button
                     type="button"
                     onClick={() => setActiveTab("visitor-analytics")}
-                    className="text-[#2271b1] hover:underline font-medium cursor-pointer"
+                    className="text-[#a16e03] dark:text-[#ecd599] hover:underline font-bold cursor-pointer"
                   >
                     সকল ভিজিটরের আইপি ও তালিকা →
                   </button>
@@ -565,20 +568,23 @@ export function WordPressDashboardOverview({
 
           {/* WIDGET: AT A GLANCE (এক নজরে) */}
           {visibleWidgets.atAGlance && (
-            <div className="rounded-2xl border border-[#c4aa82]/40 dark:border-[#b88e58]/25 bg-card shadow-xs overflow-hidden">
-              <div className="bg-muted/40 px-4 py-2.5 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/20 flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
-                  <Activity className="size-3.5 text-[#2271b1]" />
-                  <span>এক নজরে (At a Glance)</span>
-                </h3>
-                <span className="text-[11px] text-muted-foreground">কুরআন অন্বেষা ডেটাবেস</span>
-              </div>
-              <div className="p-4">
+            <div className="relative overflow-hidden rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 bg-[var(--gradient-hero)] p-5 shadow-xl contain-paint transition-colors duration-300">
+              <PageHeroBackground intensity="subtle" fadeBottom={false} />
+
+              <div className="relative z-10 space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/20">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
+                    <Activity className="size-3.5 text-[#a16e03] dark:text-[#ecd599]" />
+                    <span>এক নজরে (At a Glance)</span>
+                  </h3>
+                  <span className="text-[11px] font-semibold text-amber-800 dark:text-[#ecd599]">কুরআন অন্বেষা ডেটাবেস</span>
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                   <button
                     type="button"
                     onClick={() => setActiveTab("articles")}
-                    className="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/50 bg-[var(--gradient-hero)] shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer text-left hover:-translate-y-0.5"
+                    className="flex items-center gap-2.5 p-3 rounded-xl border border-[#c4aa82]/50 dark:border-[#b88e58]/30 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/50 bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md shadow-xs hover:shadow-md hover:border-[#b88e58] dark:hover:border-[#ecd599] transition-all duration-200 cursor-pointer text-left hover:-translate-y-0.5"
                   >
                     <div className="p-1.5 rounded-lg bg-amber-500/15 dark:bg-amber-500/20 text-[#a16e03] dark:text-[#ecd599] shrink-0">
                       <FileText className="size-3.5" />
@@ -591,7 +597,7 @@ export function WordPressDashboardOverview({
                   <button
                     type="button"
                     onClick={() => setActiveTab("translations")}
-                    className="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/50 bg-[var(--gradient-hero)] shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer text-left hover:-translate-y-0.5"
+                    className="flex items-center gap-2.5 p-3 rounded-xl border border-[#c4aa82]/50 dark:border-[#b88e58]/30 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/50 bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md shadow-xs hover:shadow-md hover:border-[#b88e58] dark:hover:border-[#ecd599] transition-all duration-200 cursor-pointer text-left hover:-translate-y-0.5"
                   >
                     <div className="p-1.5 rounded-lg bg-amber-500/15 dark:bg-amber-500/20 text-[#a16e03] dark:text-[#ecd599] shrink-0">
                       <BookOpen className="size-3.5" />
@@ -604,7 +610,7 @@ export function WordPressDashboardOverview({
                   <button
                     type="button"
                     onClick={() => setActiveTab("categories")}
-                    className="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/50 bg-[var(--gradient-hero)] shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer text-left hover:-translate-y-0.5"
+                    className="flex items-center gap-2.5 p-3 rounded-xl border border-[#c4aa82]/50 dark:border-[#b88e58]/30 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/50 bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md shadow-xs hover:shadow-md hover:border-[#b88e58] dark:hover:border-[#ecd599] transition-all duration-200 cursor-pointer text-left hover:-translate-y-0.5"
                   >
                     <div className="p-1.5 rounded-lg bg-amber-500/15 dark:bg-amber-500/20 text-[#a16e03] dark:text-[#ecd599] shrink-0">
                       <FolderTree className="size-3.5" />
@@ -617,7 +623,7 @@ export function WordPressDashboardOverview({
                   <button
                     type="button"
                     onClick={() => setActiveTab("posts")}
-                    className="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/50 bg-[var(--gradient-hero)] shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer text-left hover:-translate-y-0.5"
+                    className="flex items-center gap-2.5 p-3 rounded-xl border border-[#c4aa82]/50 dark:border-[#b88e58]/30 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/50 bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md shadow-xs hover:shadow-md hover:border-[#b88e58] dark:hover:border-[#ecd599] transition-all duration-200 cursor-pointer text-left hover:-translate-y-0.5"
                   >
                     <div className="p-1.5 rounded-lg bg-amber-500/15 dark:bg-amber-500/20 text-[#a16e03] dark:text-[#ecd599] shrink-0">
                       <Users className="size-3.5" />
@@ -630,7 +636,7 @@ export function WordPressDashboardOverview({
                   <button
                     type="button"
                     onClick={() => setActiveTab("registered-users")}
-                    className="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/50 bg-[var(--gradient-hero)] shadow-2xs hover:shadow-xs transition-all duration-200 cursor-pointer text-left hover:-translate-y-0.5 col-span-1 sm:col-span-2"
+                    className="flex items-center gap-2.5 p-3 rounded-xl border border-[#c4aa82]/50 dark:border-[#b88e58]/30 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/50 bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md shadow-xs hover:shadow-md hover:border-[#b88e58] dark:hover:border-[#ecd599] transition-all duration-200 cursor-pointer text-left hover:-translate-y-0.5 col-span-1 sm:col-span-2"
                   >
                     <div className="p-1.5 rounded-lg bg-amber-500/15 dark:bg-amber-500/20 text-[#a16e03] dark:text-[#ecd599] shrink-0">
                       <UserCheck className="size-3.5" />
@@ -641,9 +647,9 @@ export function WordPressDashboardOverview({
                   </button>
                 </div>
 
-                <div className="mt-4 pt-3.5 border-t border-[#c4aa82]/30 dark:border-[#b88e58]/20 text-[11px] text-[#646970] dark:text-[#a7aaad] flex items-center justify-between">
-                  <span>চলমান ইঞ্জিন: <strong>Cloudflare Edge Workers + React 19</strong></span>
-                  <span>থিম: <strong>এডমিন ড্যাশবোর্ড মোড</strong></span>
+                <div className="mt-4 pt-3 border-t border-[#c4aa82]/30 dark:border-[#b88e58]/20 text-[11px] text-[#646970] dark:text-[#a7aaad] flex items-center justify-between">
+                  <span>চলমান ইঞ্জিন: <strong className="text-foreground">Cloudflare Edge Workers + React 19</strong></span>
+                  <span>থিম: <strong className="text-foreground">এডমিন ড্যাশবোর্ড মোড</strong></span>
                 </div>
               </div>
             </div>
@@ -651,36 +657,39 @@ export function WordPressDashboardOverview({
 
           {/* WIDGET: RECENT ACTIVITY (সাম্প্রতিক কার্যকলাপ) */}
           {visibleWidgets.recentActivity && (
-            <div className="rounded-2xl border border-[#c4aa82]/40 dark:border-[#b88e58]/25 bg-card shadow-xs overflow-hidden">
-              <div className="bg-muted/40 px-4 py-2.5 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/20 flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
-                  <Clock className="size-3.5 text-[#2271b1]" />
-                  <span>সাম্প্রতিক কার্যকলাপ (Activity)</span>
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("articles")}
-                  className="text-[11px] text-[#2271b1] hover:underline font-semibold"
-                >
-                  সবগুলো দেখুন →
-                </button>
-              </div>
-              <div className="p-4">
-                <div className="text-xs font-semibold text-muted-foreground mb-2.5">সাম্প্রতিক প্রবন্ধসমূহ:</div>
+            <div className="relative overflow-hidden rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 bg-[var(--gradient-hero)] p-5 shadow-xl contain-paint transition-colors duration-300">
+              <PageHeroBackground intensity="subtle" fadeBottom={false} />
+
+              <div className="relative z-10 space-y-3.5">
+                <div className="flex items-center justify-between pb-3 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/20">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
+                    <Clock className="size-3.5 text-[#a16e03] dark:text-[#ecd599]" />
+                    <span>সাম্প্রতিক কার্যকলাপ (Activity)</span>
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("articles")}
+                    className="text-[11px] text-[#a16e03] dark:text-[#ecd599] hover:underline font-bold"
+                  >
+                    সবগুলো দেখুন →
+                  </button>
+                </div>
+
+                <div className="text-xs font-semibold text-muted-foreground">সাম্প্রতিক প্রবন্ধসমূহ:</div>
                 {articlesQuery.isLoading ? (
                   <div className="text-xs text-muted-foreground py-4 text-center">লোড হচ্ছে...</div>
                 ) : articlesQuery.data && articlesQuery.data.length > 0 ? (
-                  <ul className="divide-y divide-[#c4aa82]/20 dark:divide-[#b88e58]/15 text-xs">
+                  <ul className="space-y-2 text-xs">
                     {articlesQuery.data.map((art: any) => (
-                      <li key={art.id} className="py-2.5 flex items-center justify-between gap-3 group">
+                      <li key={art.id} className="p-3 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-[#c4aa82]/40 dark:border-[#b88e58]/25 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/60 shadow-xs flex items-center justify-between gap-3 group">
                         <div className="min-w-0 flex-1">
-                          <div className="font-medium text-[#1d2327] dark:text-white truncate group-hover:text-[#2271b1]">
+                          <div className="font-medium text-[#1d2327] dark:text-white truncate group-hover:text-[#a16e03] dark:group-hover:text-[#ecd599] transition-colors">
                             {art.title_bn}
                           </div>
                           <div className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-2">
                             <span>{new Date(art.created_at).toLocaleDateString("bn-BD")}</span>
                             <span>•</span>
-                            <span className={art.published ? "text-emerald-600 font-semibold" : "text-amber-600 font-semibold"}>
+                            <span className={art.published ? "text-emerald-600 dark:text-emerald-400 font-semibold" : "text-amber-600 dark:text-amber-400 font-semibold"}>
                               {art.published ? "প্রকাশিত" : "খসড়া (Draft)"}
                             </span>
                           </div>
@@ -689,7 +698,7 @@ export function WordPressDashboardOverview({
                           size="sm"
                           variant="ghost"
                           onClick={() => setActiveTab("articles")}
-                          className="h-7 px-2.5 text-xs text-[#2271b1] hover:bg-[#2271b1]/10 shrink-0"
+                          className="h-7 px-2.5 text-xs text-[#a16e03] dark:text-[#ecd599] hover:bg-amber-500/10 shrink-0 font-medium"
                         >
                           <Pencil className="size-3 mr-1" />
                           সম্পাদনা
@@ -711,104 +720,114 @@ export function WordPressDashboardOverview({
         <div className="space-y-6">
           {/* WIDGET: QUICK DRAFT (দ্রুত খসড়া) */}
           {visibleWidgets.quickDraft && (
-            <div className="rounded-2xl border border-[#c4aa82]/40 dark:border-[#b88e58]/25 bg-card shadow-xs overflow-hidden">
-              <div className="bg-muted/40 px-4 py-2.5 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/20 flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
-                  <Pencil className="size-3.5 text-[#2271b1]" />
-                  <span>দ্রুত খসড়া তৈরি (Quick Draft)</span>
-                </h3>
-                <span className="text-[11px] text-muted-foreground">ইনস্ট্যান্ট ড্রাফট</span>
+            <div className="relative overflow-hidden rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 bg-[var(--gradient-hero)] p-5 shadow-xl contain-paint transition-colors duration-300">
+              <PageHeroBackground intensity="subtle" fadeBottom={false} />
+
+              <div className="relative z-10 space-y-3.5">
+                <div className="flex items-center justify-between pb-3 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/20">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
+                    <Pencil className="size-3.5 text-[#a16e03] dark:text-[#ecd599]" />
+                    <span>দ্রুত খসড়া তৈরি (Quick Draft)</span>
+                  </h3>
+                  <span className="text-[11px] font-semibold text-amber-800 dark:text-[#ecd599]">ইনস্ট্যান্ট ড্রাফট</span>
+                </div>
+
+                <form onSubmit={handleSaveDraft} className="space-y-3.5">
+                  <div>
+                    <label htmlFor="quick-draft-title" className="block text-xs font-semibold text-[#1d2327] dark:text-white mb-1">
+                      শিরোনাম
+                    </label>
+                    <Input
+                      id="quick-draft-title"
+                      value={draftTitle}
+                      onChange={(e) => setDraftTitle(e.target.value)}
+                      placeholder="আর্টিকেলের শিরোনাম লিখুন..."
+                      className="h-9 text-xs rounded-xl bg-white/60 dark:bg-[#12171f]/70 backdrop-blur-md border border-[#c4aa82]/50 dark:border-[#b88e58]/35 text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-[#b88e58] shadow-2xs"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="quick-draft-content" className="block text-xs font-semibold text-[#1d2327] dark:text-white mb-1">
+                      মূল বক্তব্য বা নোট
+                    </label>
+                    <Textarea
+                      id="quick-draft-content"
+                      value={draftContent}
+                      onChange={(e) => setDraftContent(e.target.value)}
+                      placeholder="আপনার মনে কী ভাবনা রয়েছে? দ্রুত লিখে ড্রাফট হিসেবে সেভ করুন..."
+                      rows={4}
+                      className="text-xs rounded-xl bg-white/60 dark:bg-[#12171f]/70 backdrop-blur-md border border-[#c4aa82]/50 dark:border-[#b88e58]/35 text-foreground placeholder:text-muted-foreground/60 focus-visible:ring-[#b88e58] resize-none shadow-2xs"
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between pt-1">
+                    <Button
+                      type="submit"
+                      disabled={isSavingDraft || !draftTitle.trim()}
+                      className="h-9 px-4 text-xs font-bold bg-gradient-to-r from-[#b07818] to-[#b88e58] hover:from-[#c4871c] hover:to-[#ca9e66] text-white rounded-xl shadow-md border-t border-[#ecd599]/60 active:scale-[0.98] transition-all cursor-pointer"
+                    >
+                      {isSavingDraft ? "সংরক্ষণ হচ্ছে..." : "খসড়া সংরক্ষণ করুন (Save Draft)"}
+                    </Button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("articles")}
+                      className="text-xs text-[#a16e03] dark:text-[#ecd599] hover:underline font-bold cursor-pointer"
+                    >
+                      পূর্ণাঙ্গ এডিটরে যান →
+                    </button>
+                  </div>
+                </form>
               </div>
-              <form onSubmit={handleSaveDraft} className="p-4 space-y-3.5">
-                <div>
-                  <label htmlFor="quick-draft-title" className="block text-xs font-medium text-[#1d2327] dark:text-white mb-1">
-                    শিরোনাম
-                  </label>
-                  <Input
-                    id="quick-draft-title"
-                    value={draftTitle}
-                    onChange={(e) => setDraftTitle(e.target.value)}
-                    placeholder="আর্টিকেলের শিরোনাম লিখুন..."
-                    className="h-8 text-xs rounded border-[#8c8f94] focus-visible:ring-[#2271b1]"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="quick-draft-content" className="block text-xs font-medium text-[#1d2327] dark:text-white mb-1">
-                    মূল বক্তব্য বা নোট
-                  </label>
-                  <Textarea
-                    id="quick-draft-content"
-                    value={draftContent}
-                    onChange={(e) => setDraftContent(e.target.value)}
-                    placeholder="আপনার মনে কী ভাবনা রয়েছে? দ্রুত লিখে ড্রাফট হিসেবে সেভ করুন..."
-                    rows={4}
-                    className="text-xs rounded border-[#8c8f94] focus-visible:ring-[#2271b1] resize-none"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between pt-1">
-                  <Button
-                    type="submit"
-                    disabled={isSavingDraft || !draftTitle.trim()}
-                    className="h-8 px-4 text-xs font-semibold bg-[#2271b1] hover:bg-[#135e96] text-white rounded shadow-xs"
-                  >
-                    {isSavingDraft ? "সংরক্ষণ হচ্ছে..." : "খসড়া সংরক্ষণ করুন (Save Draft)"}
-                  </Button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("articles")}
-                    className="text-xs text-[#2271b1] hover:underline font-medium"
-                  >
-                    পূর্ণাঙ্গ এডিটরে যান →
-                  </button>
-                </div>
-              </form>
             </div>
           )}
 
           {/* WIDGET: SITE HEALTH & SERVER STATUS */}
           {visibleWidgets.siteHealth && (
-            <div className="rounded-2xl border border-[#c4aa82]/40 dark:border-[#b88e58]/25 bg-card shadow-xs overflow-hidden">
-              <div className="bg-muted/40 px-4 py-2.5 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/20 flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
-                  <ShieldCheck className="size-3.5 text-emerald-600" />
-                  <span>সাইট হেলথ ও সার্ভার স্ট্যাটাস (Site Health)</span>
-                </h3>
-                <span className="text-[11px] font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded">
-                  চমৎকার (Good)
-                </span>
-              </div>
-              <div className="p-4 space-y-3 text-xs">
-                <div className="flex items-center justify-between py-1.5 border-b border-[#c4aa82]/20 dark:border-[#b88e58]/15">
-                  <span className="text-[#646970] dark:text-[#a7aaad]">Cloudflare Edge Worker (Apex):</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-emerald-600">
-                    <CheckCircle2 className="size-3.5" /> অনলাইন (wooniche.com)
+            <div className="relative overflow-hidden rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 bg-[var(--gradient-hero)] p-5 shadow-xl contain-paint transition-colors duration-300">
+              <PageHeroBackground intensity="subtle" fadeBottom={false} />
+
+              <div className="relative z-10 space-y-3.5">
+                <div className="flex items-center justify-between pb-3 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/20">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
+                    <ShieldCheck className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <span>সাইট হেলথ ও সার্ভার স্ট্যাটাস (Site Health)</span>
+                  </h3>
+                  <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/15 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
+                    চমৎকার (Good)
                   </span>
                 </div>
-                <div className="flex items-center justify-between py-1.5 border-b border-[#c4aa82]/20 dark:border-[#b88e58]/15">
-                  <span className="text-[#646970] dark:text-[#a7aaad]">Cloudflare Edge Worker (WWW):</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-emerald-600">
-                    <CheckCircle2 className="size-3.5" /> অনলাইন (www.wooniche.com)
-                  </span>
-                </div>
-                <div className="flex items-center justify-between py-1.5 border-b border-[#c4aa82]/20 dark:border-[#b88e58]/15">
-                  <span className="text-[#646970] dark:text-[#a7aaad]">Supabase Database & Auth:</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-emerald-600">
-                    <CheckCircle2 className="size-3.5" /> সংযুক্ত (Connected)
-                  </span>
-                </div>
-                <div className="flex items-center justify-between py-1.5 border-b border-[#c4aa82]/20 dark:border-[#b88e58]/15">
-                  <span className="text-[#646970] dark:text-[#a7aaad]">অ্যান্ড্রয়েড APK ও AAB রিলিজ:</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400">
-                    v3.3.7 (লাইভ ও ডাউনলোডযোগ্য)
-                  </span>
-                </div>
-                <div className="flex items-center justify-between py-1.5">
-                  <span className="text-[#646970] dark:text-[#a7aaad]">অফলাইন PWA ক্যাশিং:</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-emerald-600">
-                    <CheckCircle2 className="size-3.5" /> সক্রিয় (ServiceWorker Ready)
-                  </span>
+
+                <div className="space-y-2 text-xs">
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-[#c4aa82]/40 dark:border-[#b88e58]/25 shadow-2xs">
+                    <span className="text-[#646970] dark:text-[#a7aaad]">Cloudflare Edge Worker (Apex):</span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400">
+                      <CheckCircle2 className="size-3.5" /> অনলাইন (wooniche.com)
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-[#c4aa82]/40 dark:border-[#b88e58]/25 shadow-2xs">
+                    <span className="text-[#646970] dark:text-[#a7aaad]">Cloudflare Edge Worker (WWW):</span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400">
+                      <CheckCircle2 className="size-3.5" /> অনলাইন (www.wooniche.com)
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-[#c4aa82]/40 dark:border-[#b88e58]/25 shadow-2xs">
+                    <span className="text-[#646970] dark:text-[#a7aaad]">Supabase Database & Auth:</span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400">
+                      <CheckCircle2 className="size-3.5" /> সংযুক্ত (Connected)
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-[#c4aa82]/40 dark:border-[#b88e58]/25 shadow-2xs">
+                    <span className="text-[#646970] dark:text-[#a7aaad]">অ্যান্ড্রয়েড APK ও AAB রিলিজ:</span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400">
+                      v3.3.7 (লাইভ ও ডাউনলোডযোগ্য)
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-[#c4aa82]/40 dark:border-[#b88e58]/25 shadow-2xs">
+                    <span className="text-[#646970] dark:text-[#a7aaad]">অফলাইন PWA ক্যাশিং:</span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400">
+                      <CheckCircle2 className="size-3.5" /> সক্রিয় (ServiceWorker Ready)
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -816,19 +835,22 @@ export function WordPressDashboardOverview({
 
           {/* WIDGET: CLOUDFLARE D1 SQLITE DATABASE & EDGE STATUS */}
           {visibleWidgets.supabaseStatus && (
-            <div className="rounded-2xl border border-[#c4aa82]/40 dark:border-[#b88e58]/25 bg-card shadow-xs overflow-hidden">
-              <div className="bg-muted/40 px-4 py-2.5 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/20 flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
-                  <Database className="size-3.5 text-orange-600" />
-                  <span>Cloudflare D1 SQLite ডেটাবেজ (Edge Database)</span>
-                </h3>
-                <span className="text-[11px] font-bold text-orange-600 dark:text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded border border-orange-500/20">
-                  সক্রিয় (Edge Native)
-                </span>
-              </div>
-              <div className="p-4 space-y-3.5 text-xs">
+            <div className="relative overflow-hidden rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 bg-[var(--gradient-hero)] p-5 shadow-xl contain-paint transition-colors duration-300">
+              <PageHeroBackground intensity="subtle" fadeBottom={false} />
+
+              <div className="relative z-10 space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/20">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#1d2327] dark:text-white flex items-center gap-2">
+                    <Database className="size-3.5 text-orange-600 dark:text-orange-400" />
+                    <span>Cloudflare D1 SQLite ডেটাবেজ (Edge Database)</span>
+                  </h3>
+                  <span className="text-[11px] font-bold text-orange-600 dark:text-orange-400 bg-orange-500/15 px-2.5 py-0.5 rounded-full border border-orange-500/30">
+                    সক্রিয় (Edge Native)
+                  </span>
+                </div>
+
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3 rounded-xl bg-[var(--gradient-hero)] border border-blue-500/35 border-t-[1.5px] border-t-blue-400 dark:border-t-blue-300/80 border-b-2 border-b-blue-800/30 dark:border-b-black/50 shadow-xs">
+                  <div className="p-3.5 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-blue-500/40 dark:border-blue-500/30 border-t-[1.5px] border-t-blue-400 dark:border-t-blue-300/80 border-b-2 border-b-blue-800/30 dark:border-b-black/50 shadow-md">
                     <span className="text-[10px] font-semibold text-blue-700 dark:text-blue-400 uppercase">
                       ইগ্রেস / ব্যান্ডউইথ খরচ
                     </span>
@@ -840,7 +862,7 @@ export function WordPressDashboardOverview({
                     </p>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-[var(--gradient-hero)] border border-orange-500/35 border-t-[1.5px] border-t-orange-400 dark:border-t-orange-300/80 border-b-2 border-b-orange-800/30 dark:border-b-black/50 shadow-xs">
+                  <div className="p-3.5 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-orange-500/40 dark:border-orange-500/30 border-t-[1.5px] border-t-orange-400 dark:border-t-orange-300/80 border-b-2 border-b-orange-800/30 dark:border-b-black/50 shadow-md">
                     <span className="text-[10px] font-semibold text-orange-700 dark:text-orange-400 uppercase">
                       D1 ডেটাবেজ সাইজ
                     </span>
@@ -864,7 +886,7 @@ export function WordPressDashboardOverview({
                   </div>
                   <div className="flex items-center justify-between py-0.5">
                     <span className="text-[#646970] dark:text-[#a7aaad]">কুয়েরি ল্যাটেন্সি:</span>
-                    <span className="font-semibold text-emerald-600">&lt; ১ ms (এজ এক্সিকিউশন)</span>
+                    <span className="font-semibold text-emerald-600 dark:text-emerald-400">&lt; ১ ms (এজ এক্সিকিউশন)</span>
                   </div>
                 </div>
 
@@ -872,7 +894,7 @@ export function WordPressDashboardOverview({
                   <button
                     type="button"
                     onClick={() => setActiveTab("d1-status")}
-                    className="text-xs text-orange-600 hover:underline font-semibold flex items-center gap-1 cursor-pointer"
+                    className="text-xs text-orange-600 dark:text-orange-400 hover:underline font-bold flex items-center gap-1 cursor-pointer"
                   >
                     <span>পূর্ণাঙ্গ D1 স্ট্যাটাস ও টেবিল তথ্য দেখুন</span>
                     <span>→</span>
@@ -881,7 +903,7 @@ export function WordPressDashboardOverview({
                     href="https://dash.cloudflare.com/2115a963bbde8014732bf7fd2e7ee93d/workers-and-pages/d1/databases/e973f275-f733-432b-8e61-85ad15dbd013"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[11px] text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
+                    className="text-[11px] text-[#a16e03] dark:text-[#ecd599] hover:underline font-semibold inline-flex items-center gap-1"
                   >
                     <span>Cloudflare D1 কনসোল</span>
                     <ExternalLink className="size-3" />

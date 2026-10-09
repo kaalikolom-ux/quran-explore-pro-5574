@@ -135,6 +135,7 @@ import { VideoTranscriberAdmin } from "@/components/VideoTranscriberAdmin";
 import { ImageToTextAdmin } from "@/components/ImageToTextAdmin";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
+import { PageHeroBackground } from "@/components/PageHeroBackground";
 import {
   exportToWordPressXml,
   exportToJson,
@@ -1719,11 +1720,12 @@ function AdminPage() {
           {/* MAIN CONTENT AREA CONTAINER */}
           <main className="p-3 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full min-w-0 pb-20 sm:pb-24 lg:pb-8">
             {/* LUXURY HERO-STYLE DUAL CTA ACTIONS (ভিডিও ট্রান্সক্রিপশন ও ইমেজ টু টেক্সট) */}
-            <div className="mb-6 relative overflow-hidden rounded-2xl border border-[#c4aa82] dark:border-[#b88e58]/40 bg-gradient-to-r from-[#fbf7ee] via-[#f7f0e3] to-[#fbf7ee] dark:from-[#12171f] dark:via-[#161d27] dark:to-[#12171f] p-4 sm:p-5 shadow-lg">
-              <div className="absolute -top-12 -right-12 w-48 h-48 bg-gradient-to-br from-amber-500/15 to-transparent rounded-full blur-2xl pointer-events-none" />
+            <div className="mb-6 relative overflow-hidden rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 bg-[var(--gradient-hero)] p-5 shadow-xl contain-paint transition-colors duration-300">
+              <PageHeroBackground intensity="subtle" fadeBottom={false} />
+
               <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[11px] font-bold text-amber-800 dark:text-[#ecd599]">
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[11px] font-bold text-amber-800 dark:text-[#ecd599] shadow-2xs">
                     <Sparkles className="size-3 text-amber-500 dark:text-[#ecd599] animate-pulse" />
                     <span>কুরআন অন্বেষা — এআই ও মাল্টিমিডিয়া কনভার্টার</span>
                   </div>
@@ -1744,7 +1746,7 @@ function AdminPage() {
                     className={`group relative flex-1 sm:flex-initial flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all duration-200 cursor-pointer shadow-md hover:shadow-xl active:scale-[0.98] ${
                       activeTab === "video-transcriber"
                         ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white border-transparent ring-2 ring-[#b88e58]/50"
-                        : "bg-[var(--gradient-hero)] text-[#1e150f] dark:text-white border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/60 hover:border-[#b88e58] dark:hover:border-[#ecd599]/80"
+                        : "bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md text-[#1e150f] dark:text-white border-[#c4aa82]/50 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/60 hover:border-[#b88e58] dark:hover:border-[#ecd599]"
                     }`}
                   >
                     <div className="p-2 rounded-lg bg-amber-500/15 dark:bg-amber-500/20 text-[#a16e03] dark:text-[#ecd599] shrink-0 group-hover:scale-110 transition-transform">
@@ -1770,7 +1772,7 @@ function AdminPage() {
                     className={`group relative flex-1 sm:flex-initial flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all duration-200 cursor-pointer shadow-md hover:shadow-xl active:scale-[0.98] ${
                       activeTab === "image-to-text"
                         ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white border-transparent ring-2 ring-[#b88e58]/50"
-                        : "bg-[var(--gradient-hero)] text-[#1e150f] dark:text-white border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/60 hover:border-[#b88e58] dark:hover:border-[#ecd599]/80"
+                        : "bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md text-[#1e150f] dark:text-white border-[#c4aa82]/50 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/60 hover:border-[#b88e58] dark:hover:border-[#ecd599]"
                     }`}
                   >
                     <div className="p-2 rounded-lg bg-amber-500/15 dark:bg-amber-500/20 text-[#a16e03] dark:text-[#ecd599] shrink-0 group-hover:scale-110 transition-transform">
