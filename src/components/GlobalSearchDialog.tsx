@@ -420,11 +420,15 @@ export function GlobalSearchDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl p-0 gap-0 border border-border/80 bg-card shadow-2xl overflow-hidden rounded-2xl">
+      <DialogContent 
+        hideCloseButton={true}
+        className="w-[calc(100vw-1.25rem)] sm:w-full max-w-3xl p-0 gap-0 border border-border/80 bg-card shadow-2xl overflow-hidden rounded-2xl max-h-[85vh] sm:max-h-[88vh] flex flex-col"
+      >
         
         {/* সার্চ হেডার ইনপুট বার */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-border/70 bg-muted/20">
-          <Search className="size-5 text-primary shrink-0 animate-pulse" />
+        <div className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2.5 sm:py-3.5 border-b border-border/70 bg-muted/20 shrink-0">
+          <Search className="size-4.5 sm:size-5 text-primary shrink-0 animate-pulse" />
+          
           <input
             ref={inputRef}
             type="text"
@@ -433,23 +437,43 @@ export function GlobalSearchDialog({
             onKeyDown={handleInputKeyDown}
             placeholder={
               lang === "bn"
-                ? "কুরআন, সুরা, আয়াত (যেমন ২/২৫৫, ২ঃ২৫৫, বাকারা ২৫৫) বা বিষয় খুঁজুন..."
-                : "Search Quran, Surahs, Ayahs (e.g. 2:255, 2/255, Baqarah 255) or Topics..."
+                ? "কুরআন, সুরা, আয়াত বা বিষয় খুঁজুন..."
+                : "Search Quran, Surahs, Ayahs or Topics..."
             }
-            className="w-full bg-transparent text-base sm:text-lg text-foreground placeholder:text-muted-foreground outline-none border-none font-medium"
+            className="min-w-0 flex-1 bg-transparent text-sm sm:text-base md:text-lg text-foreground placeholder:text-muted-foreground outline-none border-none font-medium pr-1"
           />
-          {query ? (
+
+          {/* ইনপুট ক্লিয়ার বাটন (যদি টেক্সট থাকে) */}
+          {query && (
             <button
-              onClick={() => setQuery("")}
-              className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer"
+              type="button"
+              onClick={() => {
+                setQuery("");
+                inputRef.current?.focus();
+              }}
+              title={lang === "bn" ? "মুছুন" : "Clear"}
+              aria-label={lang === "bn" ? "টেক্সট মুছুন" : "Clear text"}
+              className="size-7 sm:size-7.5 rounded-full bg-muted/80 hover:bg-muted text-muted-foreground hover:text-foreground flex items-center justify-center shrink-0 cursor-pointer transition-colors active:scale-95"
             >
-              <X className="size-4" />
+              <X className="size-3.5 sm:size-4" />
             </button>
-          ) : (
-            <kbd className="hidden sm:inline-flex items-center gap-1 rounded border border-border bg-muted/60 px-1.5 py-0.5 text-[10px] font-mono font-semibold text-muted-foreground">
-              ESC
-            </kbd>
           )}
+
+          {/* ডেস্কটপে ESC কি-বোর্ড শর্টকাট ইন্ডিকেটর */}
+          <kbd className="hidden sm:inline-flex items-center gap-1 rounded border border-border bg-muted/60 px-1.5 py-0.5 text-[10px] font-mono font-semibold text-muted-foreground shrink-0 select-none">
+            ESC
+          </kbd>
+
+          {/* নিবেদিত ডায়ালগ ক্লোজ বাটন — মোবাইলে ১০০% দৃশ্যমান ও সহজে ট্যাপযোগ্য */}
+          <button
+            type="button"
+            onClick={() => onOpenChange(false)}
+            title={lang === "bn" ? "বন্ধ করুন" : "Close"}
+            aria-label={lang === "bn" ? "সার্চ ডায়ালগ বন্ধ করুন" : "Close search dialog"}
+            className="size-8 sm:size-8.5 rounded-xl border border-border/80 bg-muted/70 hover:bg-muted text-foreground hover:text-primary flex items-center justify-center shrink-0 cursor-pointer transition-all active:scale-95 shadow-2xs hover:border-primary/40"
+          >
+            <X className="size-4.5" />
+          </button>
         </div>
 
         {/* ফিল্টার ট্যাব বার */}
