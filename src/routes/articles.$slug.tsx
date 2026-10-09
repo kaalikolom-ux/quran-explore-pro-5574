@@ -579,181 +579,184 @@ function ArticleAdminQuickManageCard({
 }: ArticleAdminQuickManageCardProps) {
   return (
     <div
-      className={`rounded-2xl border border-primary/30 bg-card/95 p-5 backdrop-blur-md shadow-md space-y-4 transition-all ${
-        isFloating ? "shadow-2xl border-primary/40 ring-1 ring-primary/20" : ""
+      className={`relative overflow-hidden rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 bg-[var(--gradient-hero)] p-5 shadow-xl contain-paint transition-colors duration-300 space-y-4 ${
+        isFloating ? "shadow-2xl ring-1 ring-[#b88e58]/40" : ""
       }`}
     >
-      {/* Header */}
-      <div className="flex items-center justify-between gap-2 border-b border-border/70 pb-3">
-        <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded-lg bg-primary/10 text-primary border border-primary/20">
-            <Shield className="size-4" />
+      <PageHeroBackground intensity="subtle" fadeBottom={false} />
+      <div className="relative z-10 space-y-4">
+        {/* Header */}
+        <div className="flex items-center justify-between gap-2 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25 pb-3">
+          <div className="flex items-center gap-2.5">
+            <div className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#b07818] to-[#b88e58] text-white shadow-xs">
+              <Shield className="size-4" />
+            </div>
+            <div>
+              <span className="text-xs font-bold text-stone-900 dark:text-stone-100 block">অ্যাডমিন কন্ট্রোল</span>
+              <span className="text-[10px] text-[#8e5a07] dark:text-[#ecd599] block font-mono font-medium">Quick Manage</span>
+            </div>
           </div>
-          <div>
-            <span className="text-xs font-bold text-foreground block">অ্যাডমিন কন্ট্রোল</span>
-            <span className="text-[10px] text-muted-foreground block font-mono">Quick Manage</span>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              disabled={togglePublishMutation.isPending}
+              onClick={() => togglePublishMutation.mutate()}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer hover:scale-105 active:scale-95 shadow-xs backdrop-blur-xs ${
+                article.published
+                  ? "bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border-emerald-500/30"
+                  : "bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border-amber-500/30"
+              }`}
+              title={article.published ? "ক্লিক করে পোস্টটি খসড়া করুন" : "ক্লিক করে পোস্টটি লাইভ প্রকাশ করুন"}
+            >
+              {togglePublishMutation.isPending ? (
+                <Loader2 className="size-3 animate-spin" />
+              ) : article.published ? (
+                <>
+                  <Eye className="size-3 text-emerald-600 dark:text-emerald-400" />
+                  <span>লাইভ</span>
+                </>
+              ) : (
+                <>
+                  <EyeOff className="size-3 text-amber-600 dark:text-amber-400" />
+                  <span>খসড়া</span>
+                </>
+              )}
+            </button>
+            {onMinimize && (
+              <button
+                type="button"
+                onClick={onMinimize}
+                className="p-1 rounded-md text-stone-600 dark:text-stone-400 hover:text-[#8e5a07] dark:hover:text-[#ecd599] hover:bg-white/40 dark:hover:bg-white/10 cursor-pointer transition-colors"
+                title="মিনিমাইজ করুন"
+              >
+                <ChevronDown className="size-4" />
+              </button>
+            )}
           </div>
         </div>
-        <div className="flex items-center gap-1.5">
-          <button
+
+        {isCategoryRestricted && (
+          <div className="inline-flex items-center gap-1.5 w-full px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25">
+            <Lock className="size-3 shrink-0" />
+            <span>রেস্ট্রিকটেড ক্যাটাগরি</span>
+          </div>
+        )}
+
+        {/* Action Buttons */}
+        <div className="space-y-2">
+          {/* Edit On-Page Modal */}
+          <Button
             type="button"
+            onClick={onOpenEditModal}
+            className="w-full justify-between h-9 text-xs font-semibold bg-gradient-to-r from-[#b07818] to-[#b88e58] hover:from-[#9e6912] hover:to-[#a87d46] text-white shadow-md cursor-pointer hover:scale-[1.01] active:scale-95 transition-all border border-[#dfc7a5]/40"
+          >
+            <span className="flex items-center gap-2">
+              <Edit3 className="size-3.5" />
+              <span>এই পেজেই এডিট</span>
+            </span>
+            <kbd className="rounded bg-black/25 px-1.5 py-0.5 text-[9px] font-mono text-white/90">
+              Ctrl+E
+            </kbd>
+          </Button>
+
+          {/* 1-click Toggle Visibility */}
+          <Button
+            type="button"
+            variant="outline"
             disabled={togglePublishMutation.isPending}
             onClick={() => togglePublishMutation.mutate()}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer hover:scale-105 active:scale-95 shadow-xs ${
+            className={`w-full justify-start h-9 text-xs font-semibold cursor-pointer border backdrop-blur-md transition-all hover:scale-[1.01] active:scale-95 bg-white/45 dark:bg-[#12171f]/60 ${
               article.published
-                ? "bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-400 border-emerald-500/30"
-                : "bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-400 border-amber-500/30"
+                ? "hover:bg-amber-500/15 hover:border-amber-500 text-amber-700 dark:text-amber-300 border-amber-500/40"
+                : "hover:bg-emerald-500/15 hover:border-emerald-500 text-emerald-700 dark:text-emerald-300 border-emerald-500/40"
             }`}
-            title={article.published ? "ক্লিক করে পোস্টটি খসড়া করুন" : "ক্লিক করে পোস্টটি লাইভ প্রকাশ করুন"}
           >
             {togglePublishMutation.isPending ? (
-              <Loader2 className="size-3 animate-spin" />
+              <Loader2 className="size-3.5 mr-2 animate-spin" />
             ) : article.published ? (
               <>
-                <Eye className="size-3 text-emerald-600 dark:text-emerald-400" />
-                <span>লাইভ</span>
+                <EyeOff className="size-3.5 mr-2 text-amber-500" />
+                <span>ভিজিটর থেকে লুকান (খসড়া)</span>
               </>
             ) : (
               <>
-                <EyeOff className="size-3 text-amber-600 dark:text-amber-400" />
-                <span>খসড়া</span>
+                <Eye className="size-3.5 mr-2 text-emerald-500" />
+                <span>লাইভ প্রকাশ করুন</span>
               </>
             )}
-          </button>
-          {onMinimize && (
-            <button
-              type="button"
-              onClick={onMinimize}
-              className="p-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/50 cursor-pointer transition-colors"
-              title="মিনিমাইজ করুন"
-            >
-              <ChevronDown className="size-4" />
-            </button>
-          )}
+          </Button>
+
+          {/* Open in Admin Panel */}
+          <Button
+            asChild
+            variant="outline"
+            className="w-full justify-start h-9 text-xs font-semibold text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer border-[#c4aa82]/60 dark:border-[#b88e58]/35 hover:border-[#b88e58] bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md transition-all"
+          >
+            <Link to="/admin" search={{ tab: "articles" } as any} target="_blank">
+              <Settings className="size-3.5 mr-2 text-[#b07818] dark:text-[#ecd599]" />
+              <span>অ্যাডমিন ড্যাশবোর্ড</span>
+              <ExternalLink className="size-3 ml-auto opacity-60" />
+            </Link>
+          </Button>
+
+          {/* Delete / Move to Trash */}
+          <Button
+            type="button"
+            variant="outline"
+            disabled={trashMutation.isPending}
+            onClick={onOpenDeleteDialog}
+            className="w-full justify-start h-9 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/15 hover:border-red-500/50 border-red-500/30 bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md cursor-pointer hover:scale-[1.01] active:scale-95 transition-all"
+          >
+            <Trash2 className="size-3.5 mr-2" />
+            <span>মুছে ট্র্যাশে পাঠান</span>
+          </Button>
         </div>
-      </div>
 
-      {isCategoryRestricted && (
-        <div className="inline-flex items-center gap-1.5 w-full px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-500/10 text-amber-600 border border-amber-500/20">
-          <Lock className="size-3 shrink-0" />
-          <span>রেস্ট্রিকটেড ক্যাটাগরি</span>
-        </div>
-      )}
-
-      {/* Action Buttons */}
-      <div className="space-y-2">
-        {/* Edit On-Page Modal */}
-        <Button
-          type="button"
-          onClick={onOpenEditModal}
-          className="w-full justify-between h-9 text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-xs cursor-pointer hover:scale-[1.02] active:scale-95 transition-all"
-        >
-          <span className="flex items-center gap-2">
-            <Edit3 className="size-3.5" />
-            <span>এই পেজেই এডিট</span>
-          </span>
-          <kbd className="rounded bg-primary-foreground/20 px-1.5 py-0.5 text-[9px] font-mono">
-            Ctrl+E
-          </kbd>
-        </Button>
-
-        {/* 1-click Toggle Visibility */}
-        <Button
-          type="button"
-          variant="outline"
-          disabled={togglePublishMutation.isPending}
-          onClick={() => togglePublishMutation.mutate()}
-          className={`w-full justify-start h-9 text-xs font-semibold cursor-pointer border transition-all hover:scale-[1.02] active:scale-95 ${
-            article.published
-              ? "hover:bg-amber-500/15 hover:border-amber-500 text-amber-700 dark:text-amber-300 border-amber-500/40"
-              : "hover:bg-emerald-500/15 hover:border-emerald-500 text-emerald-700 dark:text-emerald-300 border-emerald-500/40"
-          }`}
-        >
-          {togglePublishMutation.isPending ? (
-            <Loader2 className="size-3.5 mr-2 animate-spin" />
-          ) : article.published ? (
-            <>
-              <EyeOff className="size-3.5 mr-2 text-amber-500" />
-              <span>ভিজিটর থেকে লুকান (খসড়া)</span>
-            </>
-          ) : (
-            <>
-              <Eye className="size-3.5 mr-2 text-emerald-500" />
-              <span>লাইভ প্রকাশ করুন</span>
-            </>
-          )}
-        </Button>
-
-        {/* Open in Admin Panel */}
-        <Button
-          asChild
-          variant="outline"
-          className="w-full justify-start h-9 text-xs text-muted-foreground hover:text-foreground cursor-pointer border-border/80 hover:border-border transition-all"
-        >
-          <Link to="/admin" search={{ tab: "articles" } as any} target="_blank">
-            <Settings className="size-3.5 mr-2" />
-            <span>অ্যাডমিন ড্যাশবোর্ড</span>
-            <ExternalLink className="size-3 ml-auto opacity-60" />
-          </Link>
-        </Button>
-
-        {/* Delete / Move to Trash */}
-        <Button
-          type="button"
-          variant="outline"
-          disabled={trashMutation.isPending}
-          onClick={onOpenDeleteDialog}
-          className="w-full justify-start h-9 text-xs font-semibold text-destructive hover:bg-destructive/15 hover:border-destructive/50 border-destructive/30 cursor-pointer hover:scale-[1.02] active:scale-95 transition-all"
-        >
-          <Trash2 className="size-3.5 mr-2" />
-          <span>মুছে ট্র্যাশে পাঠান</span>
-        </Button>
-      </div>
-
-      {/* মোবাইল ভাসমান পপআপ নিয়ন্ত্রণ টগল (Toggle ON/OFF) */}
-      {onToggleMobileFloating !== undefined && (
-        <div className="pt-2 border-t border-border/60">
-          <div className="flex items-center justify-between p-2.5 rounded-xl bg-muted/40 border border-border/70 hover:border-primary/30 transition-colors">
-            <div className="space-y-0.5 pr-2">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-                <Smartphone className="size-3.5 text-primary" />
-                <span>মোবাইল ভাসমান পপআপ</span>
+        {/* মোবাইল ভাসমান পপআপ নিয়ন্ত্রণ টগল (Toggle ON/OFF) */}
+        {onToggleMobileFloating !== undefined && (
+          <div className="pt-2 border-t border-[#c4aa82]/30 dark:border-[#b88e58]/25">
+            <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-[#c4aa82]/60 dark:border-[#b88e58]/35 hover:border-[#b88e58] transition-colors shadow-xs">
+              <div className="space-y-0.5 pr-2">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-stone-900 dark:text-stone-100">
+                  <Smartphone className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
+                  <span>মোবাইল ভাসমান পপআপ</span>
+                </div>
+                <p className="text-[10px] text-stone-500 dark:text-stone-400 leading-tight">
+                  {isMobileFloatingEnabled
+                    ? "চালু: স্ক্রল করার সময় নিচে পপআপ দেখাবে"
+                    : "বন্ধ: কোনো পপআপ আসবে না (পড়ার সুবিধা)"}
+                </p>
               </div>
-              <p className="text-[10px] text-muted-foreground leading-tight">
-                {isMobileFloatingEnabled
-                  ? "চালু: স্ক্রল করার সময় নিচে পপআপ দেখাবে"
-                  : "বন্ধ: কোনো পপআপ আসবে না (পড়ার সুবিধা)"}
-              </p>
+              <Switch
+                checked={!!isMobileFloatingEnabled}
+                onCheckedChange={(checked) => onToggleMobileFloating(checked)}
+                aria-label="মোবাইলে ভাসমান পপআপ অন বা অফ করুন"
+              />
             </div>
-            <Switch
-              checked={!!isMobileFloatingEnabled}
-              onCheckedChange={(checked) => onToggleMobileFloating(checked)}
-              aria-label="মোবাইলে ভাসমান পপআপ অন বা অফ করুন"
-            />
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Quick Article Meta / Slug info */}
-      <div className="pt-3 border-t border-border/60 text-[11px] text-muted-foreground space-y-1.5">
-        <div className="flex items-center justify-between">
-          <span>স্লাগ:</span>
-          <span className="font-mono text-[10px] truncate max-w-[170px]" title={article.slug}>
-            {article.slug}
-          </span>
+        {/* Quick Article Meta / Slug info */}
+        <div className="pt-3 border-t border-[#c4aa82]/30 dark:border-[#b88e58]/25 text-[11px] text-stone-600 dark:text-stone-400 space-y-1.5">
+          <div className="flex items-center justify-between">
+            <span className="font-medium">স্লাগ:</span>
+            <span className="font-mono text-[10px] truncate max-w-[170px] text-stone-800 dark:text-stone-300" title={article.slug}>
+              {article.slug}
+            </span>
+          </div>
+          {categoryName && (
+            <div className="flex items-center justify-between">
+              <span className="font-medium">ক্যাটাগরি:</span>
+              <span className="font-semibold text-stone-900 dark:text-stone-100">{categoryName}</span>
+            </div>
+          )}
+          {authorName && (
+            <div className="flex items-center justify-between">
+              <span className="font-medium">লেখক:</span>
+              <span className="font-semibold text-stone-900 dark:text-stone-100">{authorName}</span>
+            </div>
+          )}
         </div>
-        {categoryName && (
-          <div className="flex items-center justify-between">
-            <span>ক্যাটাগরি:</span>
-            <span className="font-medium text-foreground">{categoryName}</span>
-          </div>
-        )}
-        {authorName && (
-          <div className="flex items-center justify-between">
-            <span>লেখক:</span>
-            <span className="font-medium text-foreground">{authorName}</span>
-          </div>
-        )}
       </div>
     </div>
   );
@@ -2469,15 +2472,15 @@ function SingleArticlePage() {
               }`}
             >
               {isScrolledForAdmin && (
-                <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-primary/10 border border-primary/20 text-xs font-medium text-primary mb-2 shadow-xs animate-in fade-in slide-in-from-top-2 duration-300">
+                <div className="flex items-center justify-between px-3.5 py-1.5 rounded-xl bg-[var(--gradient-hero)] border border-[#c4aa82]/60 dark:border-[#b88e58]/35 text-xs font-medium text-[#8e5a07] dark:text-[#ecd599] mb-2 shadow-md backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-300">
                   <div className="flex items-center gap-1.5">
-                    <Shield className="size-3.5 text-primary" />
+                    <Shield className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
                     <span className="font-bold">এডমিন এডিটর (স্টিকি)</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setShowStatsWhileScrolled((prev) => !prev)}
-                    className="text-[11px] font-semibold text-primary/80 hover:text-primary hover:underline cursor-pointer flex items-center gap-1"
+                    className="text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599] hover:underline cursor-pointer flex items-center gap-1"
                     title={showStatsWhileScrolled ? "ভিজিটর পরিসংখ্যান লুকান" : "ভিজিটর পরিসংখ্যান দেখুন"}
                   >
                     <BarChart3 className="size-3" />
@@ -2523,22 +2526,22 @@ function SingleArticlePage() {
           <button
             type="button"
             onClick={() => setIsAdminFloatingMinimized(false)}
-            className="flex items-center gap-2 px-3 py-2 rounded-2xl border border-primary/40 bg-card/95 text-foreground backdrop-blur-md shadow-xl hover:border-primary cursor-pointer active:scale-95 transition-all ml-auto"
+            className="flex items-center gap-2 px-3 py-2 rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 backdrop-blur-md shadow-2xl hover:border-[#b88e58] cursor-pointer active:scale-95 transition-all ml-auto"
           >
-            <div className="flex size-6 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <div className="flex size-6 items-center justify-center rounded-lg bg-gradient-to-br from-[#b07818] to-[#b88e58] text-white shadow-xs">
               <Shield className="size-3.5" />
             </div>
-            <span className="text-xs font-bold text-foreground">অ্যাডমিন কন্ট্রোল</span>
+            <span className="text-xs font-bold text-stone-900 dark:text-stone-100">অ্যাডমিন কন্ট্রোল</span>
             <span
               className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border ${
                 article.published
-                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30"
-                  : "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30"
+                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30"
+                  : "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30"
               }`}
             >
               {article.published ? "🟢 লাইভ" : "🟡 খসড়া"}
             </span>
-            <ChevronUp className="size-3.5 text-muted-foreground ml-0.5" />
+            <ChevronUp className="size-3.5 text-[#8e5a07] dark:text-[#ecd599] ml-0.5" />
           </button>
         ) : (
           <ArticleAdminQuickManageCard
