@@ -850,7 +850,7 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
 #wpbody,
 .admin-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.2) transparent !important;
+  scrollbar-color: rgba(184, 142, 88, 0.35) transparent !important;
 }
 
 #adminmenu::-webkit-scrollbar,
@@ -866,13 +866,13 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
 
 #adminmenu::-webkit-scrollbar-thumb,
 #adminmenuwrap::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.2) !important;
+  background-color: rgba(184, 142, 88, 0.35) !important;
   border-radius: 9999px !important;
 }
 
 #adminmenu::-webkit-scrollbar-thumb:hover,
 #adminmenuwrap::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.38) !important;
+  background-color: rgba(184, 142, 88, 0.6) !important;
 }
 
 /* ৪. no-scrollbar ইউটিলিটি ক্লাস (স্ক্রোলবার না দেখিয়েও ফুল স্ক্রোল ফাংশন সচল রাখা) */

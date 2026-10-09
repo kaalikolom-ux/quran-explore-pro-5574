@@ -1017,15 +1017,16 @@ function AdminPage() {
       {/* 1. TOP WORDPRESS ADMIN BAR (#wpadminbar) */}
       <div
         id="wpadminbar"
-        className="fixed top-0 left-0 right-0 h-8 bg-[#1d2327] text-[#c3c4c7] z-50 flex items-center justify-between px-2 text-[13px] border-b border-[#2c3338] select-none"
+        className="fixed top-0 left-0 right-0 h-8 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 z-50 flex items-center justify-between px-2 text-[13px] border-b border-[#c4aa82]/60 dark:border-[#b88e58]/35 select-none backdrop-blur-md shadow-xs contain-paint"
       >
+        <PageHeroBackground intensity="subtle" fadeBottom={false} />
         {/* Left Side */}
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 relative z-10">
           {/* Mobile hamburger toggle */}
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden flex items-center justify-center h-8 px-2 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer"
+            className="md:hidden flex items-center justify-center h-8 px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
             title="মেনু টগল"
           >
             <MenuIcon className="size-4" />
@@ -1039,7 +1040,7 @@ function AdminPage() {
           >
             <Link
               to="/"
-              className="flex items-center gap-2 h-8 px-2.5 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#ecd599] cursor-pointer transition-colors group select-none"
+              className="flex items-center gap-2 h-8 px-2.5 hover:bg-white/40 dark:hover:bg-white/10 text-stone-800 dark:text-stone-200 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors group select-none"
               title="কুরআন অন্বেষা — হোমপেজে যান (Visit Site)"
             >
               <QuranLogoBadge
@@ -1053,40 +1054,40 @@ function AdminPage() {
             </Link>
             {siteDropdown && (
               <div
-                className="absolute left-0 top-8 w-52 bg-[#2c3338] text-[#c3c4c7] py-1 shadow-xl border-t border-[#b88e58] z-50 text-xs rounded-b"
+                className="absolute left-0 top-8 w-52 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 py-1 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
               >
-                <div className="px-3 py-1.5 font-bold text-white border-b border-[#3c434a] flex items-center justify-between">
+                <div className="px-3 py-1.5 font-bold text-stone-900 dark:text-stone-100 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25 bg-white/30 dark:bg-black/30 flex items-center justify-between">
                   <span>কুরআন অন্বেষা</span>
-                  <span className="text-[10px] text-[#ecd599] font-mono">v3.3.7</span>
+                  <span className="text-[10px] text-[#8e5a07] dark:text-[#ecd599] font-mono">v3.3.7</span>
                 </div>
                 <Link
                   to="/"
-                  className="flex items-center justify-between px-3 py-1.5 hover:bg-[#b88e58]/30 hover:text-white transition-colors"
+                  className="flex items-center justify-between px-3 py-1.5 hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors"
                   onClick={() => setSiteDropdown(false)}
                 >
                   <span className="flex items-center gap-1.5">
-                    <Home className="size-3 text-[#ecd599]" />
+                    <Home className="size-3 text-[#b07818] dark:text-[#ecd599]" />
                     <span>ওয়েবসাইট দেখুন (Visit Site)</span>
                   </span>
                   <ExternalLink className="size-3 opacity-60" />
                 </Link>
                 <Link
                   to="/about"
-                  className="block px-3 py-1.5 hover:bg-[#2271b1] hover:text-white transition-colors"
+                  className="block px-3 py-1.5 hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors"
                   onClick={() => setSiteDropdown(false)}
                 >
                   আমাদের সম্পর্কে (About)
                 </Link>
                 <Link
                   to="/readme"
-                  className="block px-3 py-1.5 hover:bg-[#2271b1] hover:text-white transition-colors"
+                  className="block px-3 py-1.5 hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors"
                   onClick={() => setSiteDropdown(false)}
                 >
                   অন্বেষা ও বিবরণী (Readme)
                 </Link>
                 <Link
                   to="/contact"
-                  className="block px-3 py-1.5 hover:bg-[#2271b1] hover:text-white transition-colors"
+                  className="block px-3 py-1.5 hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors"
                   onClick={() => setSiteDropdown(false)}
                 >
                   সহায়তা ফোরাম (Support)
@@ -1099,7 +1100,7 @@ function AdminPage() {
           <button
             type="button"
             onClick={() => setActiveTab("offline")}
-            className="flex items-center gap-1 h-8 px-2 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer transition-colors"
+            className="flex items-center gap-1 h-8 px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
             title="আপডেট ও অফলাইন সিঙ্ক"
           >
             <RefreshCw className="size-3" />
@@ -1110,12 +1111,12 @@ function AdminPage() {
           <button
             type="button"
             onClick={() => setActiveTab("messages")}
-            className="flex items-center gap-1 h-8 px-2 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer transition-colors"
+            className="flex items-center gap-1 h-8 px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
             title="বার্তা ও ফিডব্যাক"
           >
             <MessageSquare className="size-3.5" />
             {unreadMessagesCount > 0 && (
-              <span className="rounded-full bg-[#d63638] px-1.5 py-0.2 text-[10px] font-bold text-white leading-none">
+              <span className="rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-1.5 py-0.2 text-[10px] font-bold text-white leading-none shadow-xs">
                 {unreadMessagesCount}
               </span>
             )}
@@ -1126,14 +1127,14 @@ function AdminPage() {
             <button
               type="button"
               onClick={() => setNewDropdown(!newDropdown)}
-              className="flex items-center gap-1 h-8 px-2.5 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer transition-colors"
+              className="flex items-center gap-1 h-8 px-2.5 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
             >
-              <Plus className="size-3.5 text-white" />
+              <Plus className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
               <span className="text-xs">নতুন</span>
             </button>
             {newDropdown && (
               <div
-                className="absolute left-0 top-8 w-44 bg-[#2c3338] text-[#c3c4c7] py-1 shadow-lg border-t border-[#2271b1] z-50 text-xs"
+                className="absolute left-0 top-8 w-44 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 py-1 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
                 onMouseLeave={() => setNewDropdown(false)}
               >
                 <button
@@ -1142,9 +1143,9 @@ function AdminPage() {
                     setActiveTab("articles");
                     setNewDropdown(false);
                   }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-[#2271b1] hover:text-white transition-colors cursor-pointer"
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer"
                 >
-                  <Pin className="size-3" />
+                  <Pin className="size-3 text-[#b07818] dark:text-[#ecd599]" />
                   <span>পোস্ট (Post)</span>
                 </button>
                 <button
@@ -1153,9 +1154,9 @@ function AdminPage() {
                     setActiveTab("surah-audio");
                     setNewDropdown(false);
                   }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-[#2271b1] hover:text-white transition-colors cursor-pointer"
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer"
                 >
-                  <Headphones className="size-3" />
+                  <Headphones className="size-3 text-[#b07818] dark:text-[#ecd599]" />
                   <span>সুরার অডিও</span>
                 </button>
                 <button
@@ -1164,9 +1165,9 @@ function AdminPage() {
                     setActiveTab("pages");
                     setNewDropdown(false);
                   }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-[#2271b1] hover:text-white transition-colors cursor-pointer"
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer"
                 >
-                  <FileCode className="size-3" />
+                  <FileCode className="size-3 text-[#b07818] dark:text-[#ecd599]" />
                   <span>পেজ (Page)</span>
                 </button>
                 <button
@@ -1175,9 +1176,9 @@ function AdminPage() {
                     setActiveTab("posts");
                     setNewDropdown(false);
                   }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-[#2271b1] hover:text-white transition-colors cursor-pointer"
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer"
                 >
-                  <Users className="size-3" />
+                  <Users className="size-3 text-[#b07818] dark:text-[#ecd599]" />
                   <span>লেখক ও গবেষক</span>
                 </button>
                 <button
@@ -1186,9 +1187,9 @@ function AdminPage() {
                     setActiveTab("categories");
                     setNewDropdown(false);
                   }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-[#2271b1] hover:text-white transition-colors cursor-pointer"
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer"
                 >
-                  <FolderTree className="size-3" />
+                  <FolderTree className="size-3 text-[#b07818] dark:text-[#ecd599]" />
                   <span>ক্যাটাগরি</span>
                 </button>
                 <button
@@ -1197,9 +1198,9 @@ function AdminPage() {
                     setActiveTab("tags");
                     setNewDropdown(false);
                   }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-[#2271b1] hover:text-white transition-colors cursor-pointer"
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer"
                 >
-                  <TagIcon className="size-3" />
+                  <TagIcon className="size-3 text-[#b07818] dark:text-[#ecd599]" />
                   <span>ট্যাগ (Tag)</span>
                 </button>
               </div>
@@ -1208,7 +1209,7 @@ function AdminPage() {
         </div>
 
         {/* Center/Right - Mobile Floating Popup Quick Toggle */}
-        <div className="flex items-center ml-auto mr-3">
+        <div className="flex items-center ml-auto mr-3 relative z-10">
           <button
             type="button"
             onClick={() => {
@@ -1225,8 +1226,8 @@ function AdminPage() {
             }}
             className={`flex items-center gap-1.5 h-6.5 px-2.5 rounded text-xs font-semibold cursor-pointer transition-all border ${
               mobileFloatingPopupEnabled
-                ? "bg-amber-500/20 text-amber-300 border-amber-500/40 hover:bg-amber-500/30"
-                : "bg-emerald-500/20 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30"
+                ? "bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/40 hover:bg-amber-500/30"
+                : "bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30"
             }`}
             title="মোবাইল ভিউতে আর্টিকেলে ফ্লোটিং অ্যাডমিন পপআপ চালু বা বন্ধ করুন"
           >
@@ -1236,31 +1237,31 @@ function AdminPage() {
         </div>
 
         {/* Right Side - Howdy, Admin */}
-        <div className="relative">
+        <div className="relative z-10">
           <button
             type="button"
             onClick={() => setUserDropdown(!userDropdown)}
-            className="flex items-center gap-2 h-8 px-2 hover:bg-[#13171a] text-[#c3c4c7] hover:text-[#72aee6] cursor-pointer transition-colors"
+            className="flex items-center gap-2 h-8 px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
           >
             <span className="text-xs hidden sm:inline">
-              হ্যালো, <strong className="text-white font-medium">{user.email?.split("@")[0] || "admin"}</strong>
+              হ্যালো, <strong className="text-stone-900 dark:text-stone-100 font-semibold">{user.email?.split("@")[0] || "admin"}</strong>
             </span>
-            <div className="size-5 rounded-sm bg-[#2271b1] text-white flex items-center justify-center text-[10px] font-bold uppercase select-none">
+            <div className="size-5 rounded-sm bg-gradient-to-br from-[#b07818] to-[#b88e58] text-white flex items-center justify-center text-[10px] font-bold uppercase select-none shadow-xs">
               {(user.email?.[0] || "A").toUpperCase()}
             </div>
           </button>
           {userDropdown && (
             <div
-              className="absolute right-0 top-8 w-60 bg-[#2c3338] text-[#c3c4c7] p-3 shadow-lg border-t border-[#2271b1] z-50 text-xs"
+              className="absolute right-0 top-8 w-60 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 p-3 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
               onMouseLeave={() => setUserDropdown(false)}
             >
-              <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#3c434a]">
-                <div className="size-9 rounded-sm bg-[#2271b1] text-white flex items-center justify-center text-sm font-bold uppercase select-none">
+              <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25">
+                <div className="size-9 rounded-sm bg-gradient-to-br from-[#b07818] to-[#b88e58] text-white flex items-center justify-center text-sm font-bold uppercase select-none shadow-xs">
                   {(user.email?.[0] || "A").toUpperCase()}
                 </div>
                 <div className="overflow-hidden">
-                  <p className="font-semibold text-white truncate text-xs">{user.email}</p>
-                  <p className="text-[11px] text-[#72aee6]">সুপার অ্যাডমিনিস্ট্রেটর</p>
+                  <p className="font-semibold text-stone-900 dark:text-stone-100 truncate text-xs">{user.email}</p>
+                  <p className="text-[11px] text-[#8e5a07] dark:text-[#ecd599] font-medium">সুপার অ্যাডমিনিস্ট্রেটর</p>
                 </div>
               </div>
               <div className="pt-2.5 space-y-1">
@@ -1270,7 +1271,7 @@ function AdminPage() {
                     setActiveTab("2fa-security");
                     setUserDropdown(false);
                   }}
-                  className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2271b1] hover:text-white transition-colors cursor-pointer text-xs flex items-center gap-1.5 text-emerald-300 font-medium"
+                  className="w-full text-left px-2 py-1.5 rounded hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer text-xs flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300 font-medium"
                 >
                   <ShieldCheck className="size-3" />
                   <span>২-ফ্যাক্টর নিরাপত্তা (2FA Settings)</span>
@@ -1281,14 +1282,14 @@ function AdminPage() {
                     setActiveTab("roles");
                     setUserDropdown(false);
                   }}
-                  className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2271b1] hover:text-white transition-colors cursor-pointer text-xs"
+                  className="w-full text-left px-2 py-1.5 rounded hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer text-xs"
                 >
                   প্রোফাইল ও পারমিশন দেখুন
                 </button>
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="w-full text-left px-2 py-1.5 rounded text-red-400 hover:bg-red-950/40 hover:text-red-300 transition-colors cursor-pointer text-xs flex items-center gap-1.5"
+                  className="w-full text-left px-2 py-1.5 rounded text-red-500 hover:bg-red-500/15 hover:text-red-600 dark:hover:text-red-400 transition-colors cursor-pointer text-xs flex items-center gap-1.5"
                 >
                   <LogOut className="size-3" />
                   <span>লগআউট (Log Out)</span>
@@ -1304,11 +1305,12 @@ function AdminPage() {
         {/* DESKTOP WORDPRESS ADMIN MENU (#adminmenuwrap) */}
         <aside
           id="adminmenuwrap"
-          className={`fixed top-8 bottom-14 lg:bottom-0 left-0 bg-[#1d2327] text-[#c3c4c7] z-40 hidden md:flex flex-col justify-between select-none border-r border-[#2c3338] transition-all duration-150 ${
+          className={`fixed top-8 bottom-0 left-0 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 z-40 hidden md:flex flex-col justify-between select-none border-r border-[#c4aa82]/60 dark:border-[#b88e58]/35 shadow-xl transition-all duration-150 contain-paint ${
             isSidebarCollapsed ? "w-12" : "w-[160px]"
           }`}
         >
-          <ul id="adminmenu" className="py-2 overflow-y-auto overflow-x-hidden flex-1">
+          <PageHeroBackground intensity="subtle" fadeBottom={false} />
+          <ul id="adminmenu" className="relative z-10 py-2 overflow-y-auto overflow-x-hidden flex-1">
             {wpNavMenu.map((item) => {
               const Icon = item.icon;
               const isCurrent =
@@ -1320,23 +1322,23 @@ function AdminPage() {
                   <button
                     type="button"
                     onClick={() => setActiveTab(item.defaultTab)}
-                    className={`relative flex w-full items-center transition-colors cursor-pointer ${
+                    className={`relative flex w-full items-center transition-all duration-150 cursor-pointer ${
                       isSidebarCollapsed ? "justify-center h-10 px-0" : "justify-between h-9 px-3"
                     } ${
                       isCurrent
-                        ? "bg-[#2271b1] text-white font-semibold after:content-[''] after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:border-y-[5px] after:border-y-transparent after:border-r-[5px] after:border-r-[#f0f0f1] dark:after:border-r-[#121212]"
-                        : "hover:bg-[#13171a] hover:text-[#72aee6]"
+                        ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white font-semibold shadow-xs after:content-[''] after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:border-y-[5px] after:border-y-transparent after:border-r-[5px] after:border-r-[#f0f0f1] dark:after:border-r-[#121212]"
+                        : "text-stone-700 dark:text-stone-300 hover:bg-white/45 dark:hover:bg-white/5 hover:text-[#8e5a07] dark:hover:text-[#ecd599]"
                     }`}
                     title={isSidebarCollapsed ? item.title : undefined}
                   >
                     <div className="flex items-center gap-2">
-                      <Icon className={`size-4 shrink-0 ${isCurrent ? "text-white" : "text-[#a7aaad] group-hover:text-[#72aee6]"}`} />
+                      <Icon className={`size-4 shrink-0 transition-colors ${isCurrent ? "text-white" : "text-[#94764d] dark:text-[#c4aa82]/85 group-hover:text-[#8e5a07] dark:group-hover:text-[#ecd599]"}`} />
                       {!isSidebarCollapsed && (
                         <span className="text-xs truncate">{item.title}</span>
                       )}
                     </div>
                     {!isSidebarCollapsed && typeof item.badge === "number" && item.badge > 0 && (
-                      <span className="rounded-full bg-[#d63638] px-1.5 py-0.2 text-[10px] font-bold text-white leading-none">
+                      <span className="rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-1.5 py-0.2 text-[10px] font-bold text-white leading-none shadow-xs">
                         {item.badge}
                       </span>
                     )}
@@ -1344,7 +1346,7 @@ function AdminPage() {
 
                   {/* Expanded Submenu */}
                   {!isSidebarCollapsed && isCurrent && item.subItems.length > 0 && (
-                    <ul className="bg-[#2c3338] py-1">
+                    <ul className="bg-white/35 dark:bg-[#12171f]/65 backdrop-blur-md py-1 border-y border-[#c4aa82]/30 dark:border-[#b88e58]/20">
                       {item.subItems.map((sub, sIdx) => {
                         const isSubActive = activeTab === sub.tab;
                         return (
@@ -1352,10 +1354,10 @@ function AdminPage() {
                             <button
                               type="button"
                               onClick={() => setActiveTab(sub.tab)}
-                              className={`flex w-full items-center pl-8 pr-3 py-1.5 text-left text-[11px] transition-colors cursor-pointer ${
+                              className={`flex w-full items-center pl-7 pr-3 py-1.5 text-left text-[11px] transition-all cursor-pointer ${
                                 isSubActive
-                                  ? "text-white font-bold"
-                                  : "text-[#c3c4c7] hover:text-[#72aee6]"
+                                  ? "text-[#8e5a07] dark:text-[#ecd599] font-bold bg-[#b88e58]/15 border-l-2 border-[#b88e58]"
+                                  : "text-stone-600 dark:text-stone-400 hover:text-[#8e5a07] dark:hover:text-[#ecd599] hover:bg-white/35 dark:hover:bg-white/5"
                               }`}
                             >
                               <span>{sub.label}</span>
@@ -1368,8 +1370,8 @@ function AdminPage() {
 
                   {/* Hover Floating Flyout in Collapsed Mode */}
                   {isSidebarCollapsed && (
-                    <div className="absolute left-12 top-0 hidden group-hover:block w-48 bg-[#2c3338] text-[#c3c4c7] shadow-xl border-l border-[#2271b1] z-50 rounded-r py-1">
-                      <div className="px-3 py-1.5 font-bold text-xs text-white border-b border-[#3c434a]">
+                    <div className="absolute left-12 top-0 hidden group-hover:block w-48 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-l-2 border-l-[#b88e58] z-50 rounded-r-lg py-1 backdrop-blur-md overflow-hidden">
+                      <div className="px-3 py-1.5 font-bold text-xs text-[#8e5a07] dark:text-[#ecd599] border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25 bg-white/20 dark:bg-black/20">
                         {item.title}
                       </div>
                       <ul>
@@ -1380,8 +1382,8 @@ function AdminPage() {
                               onClick={() => setActiveTab(sub.tab)}
                               className={`block w-full text-left px-3 py-1.5 text-xs transition-colors cursor-pointer ${
                                 activeTab === sub.tab
-                                  ? "bg-[#2271b1] text-white font-semibold"
-                                  : "hover:bg-[#1d2327] hover:text-[#72aee6]"
+                                  ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white font-semibold"
+                                  : "hover:bg-white/40 dark:hover:bg-white/5 hover:text-[#8e5a07] dark:hover:text-[#ecd599]"
                               }`}
                             >
                               {sub.label}
@@ -1397,11 +1399,11 @@ function AdminPage() {
           </ul>
 
           {/* WordPress Collapse Menu Button */}
-          <div className="border-t border-[#2c3338] p-1.5">
+          <div className="relative z-10 border-t border-[#c4aa82]/40 dark:border-[#b88e58]/25 p-1.5 bg-white/20 dark:bg-black/20 backdrop-blur-xs">
             <button
               type="button"
               onClick={toggleSidebar}
-              className={`flex w-full items-center gap-2 px-2.5 py-1.5 text-[11px] text-[#a7aaad] hover:text-[#72aee6] hover:bg-[#13171a] rounded transition-colors cursor-pointer ${
+              className={`flex w-full items-center gap-2 px-2.5 py-1.5 text-[11px] text-stone-600 dark:text-stone-400 hover:text-[#8e5a07] dark:hover:text-[#ecd599] hover:bg-white/40 dark:hover:bg-white/10 rounded transition-colors cursor-pointer ${
                 isSidebarCollapsed ? "justify-center" : ""
               }`}
               title={isSidebarCollapsed ? "মেনু প্রসারিত করুন" : "মেনু সংকুচিত করুন"}
@@ -1425,9 +1427,10 @@ function AdminPage() {
               className="fixed inset-0 bg-black/60 backdrop-blur-xs"
               onClick={() => setIsMobileMenuOpen(false)}
             />
-            <div className="relative w-64 bg-[#1d2327] text-[#c3c4c7] h-full overflow-y-auto flex flex-col justify-between z-10 border-r border-[#2c3338] shadow-2xl">
-              <div>
-                <div className="flex items-center justify-between p-3 border-b border-[#2c3338] bg-[#14181c]/60">
+            <div className="relative w-64 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 h-full overflow-y-auto flex flex-col justify-between z-10 border-r border-[#c4aa82]/60 dark:border-[#b88e58]/35 shadow-2xl contain-paint">
+              <PageHeroBackground intensity="subtle" fadeBottom={false} />
+              <div className="relative z-10">
+                <div className="flex items-center justify-between p-3 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25 bg-white/20 dark:bg-black/30 backdrop-blur-xs">
                   <Link
                     to="/"
                     className="flex items-center gap-2 select-none group"
@@ -1445,7 +1448,7 @@ function AdminPage() {
                   <button
                     type="button"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="p-1 hover:bg-[#2c3338] text-[#a7aaad] hover:text-white rounded"
+                    className="p-1 hover:bg-black/10 dark:hover:bg-white/10 text-stone-600 dark:text-stone-300 rounded transition-colors"
                   >
                     <X className="size-4" />
                   </button>
@@ -1464,24 +1467,24 @@ function AdminPage() {
                             setActiveTab(item.defaultTab);
                             setIsMobileMenuOpen(false);
                           }}
-                          className={`flex w-full items-center justify-between px-3 py-2 text-xs transition-colors cursor-pointer ${
+                          className={`flex w-full items-center justify-between px-3.5 py-2 text-xs transition-all cursor-pointer ${
                             isCurrent
-                              ? "bg-[#2271b1] text-white font-semibold"
-                              : "hover:bg-[#13171a] hover:text-[#72aee6]"
+                              ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white font-semibold shadow-xs"
+                              : "text-stone-700 dark:text-stone-300 hover:bg-white/40 dark:hover:bg-white/5 hover:text-[#8e5a07] dark:hover:text-[#ecd599]"
                           }`}
                         >
                           <div className="flex items-center gap-2.5">
-                            <Icon className="size-4" />
+                            <Icon className={`size-4 ${isCurrent ? "text-white" : "text-[#94764d] dark:text-[#c4aa82]/85"}`} />
                             <span>{item.title}</span>
                           </div>
                           {typeof item.badge === "number" && item.badge > 0 && (
-                            <span className="rounded-full bg-[#d63638] px-1.5 py-0.2 text-[10px] font-bold text-white">
+                            <span className="rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-1.5 py-0.2 text-[10px] font-bold text-white shadow-xs">
                               {item.badge}
                             </span>
                           )}
                         </button>
                         {isCurrent && item.subItems.length > 0 && (
-                          <ul className="bg-[#2c3338] py-1">
+                          <ul className="bg-white/35 dark:bg-[#12171f]/65 backdrop-blur-md py-1 border-y border-[#c4aa82]/30 dark:border-[#b88e58]/20">
                             {item.subItems.map((sub, sIdx) => (
                               <li key={sIdx}>
                                 <button
@@ -1490,10 +1493,10 @@ function AdminPage() {
                                     setActiveTab(sub.tab);
                                     setIsMobileMenuOpen(false);
                                   }}
-                                  className={`block w-full text-left pl-9 pr-3 py-1.5 text-[11px] ${
+                                  className={`block w-full text-left pl-9 pr-3 py-1.5 text-[11px] transition-colors ${
                                     activeTab === sub.tab
-                                      ? "text-white font-bold"
-                                      : "text-[#c3c4c7] hover:text-[#72aee6]"
+                                      ? "text-[#8e5a07] dark:text-[#ecd599] font-bold bg-[#b88e58]/15 border-l-2 border-[#b88e58]"
+                                      : "text-stone-600 dark:text-stone-400 hover:text-[#8e5a07] dark:hover:text-[#ecd599] hover:bg-white/35 dark:hover:bg-white/5"
                                   }`}
                                 >
                                   {sub.label}
@@ -1507,7 +1510,7 @@ function AdminPage() {
                   })}
                 </ul>
               </div>
-              <div className="p-3 border-t border-[#2c3338] text-[11px] text-[#a7aaad] text-center">
+              <div className="relative z-10 p-3 border-t border-[#c4aa82]/30 dark:border-[#b88e58]/20 text-[11px] text-stone-500 dark:text-stone-400 text-center bg-white/10 dark:bg-black/20">
                 এডমিন ড্যাশবোর্ড &bull; v3.3.7
               </div>
             </div>
