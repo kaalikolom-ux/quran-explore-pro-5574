@@ -795,65 +795,126 @@ const getSurahJsonUrl = (sId: number, isInit = false): string => {
   return `/data/quran/surahs/${sub}${sId}.json?v=${APP_DATA_VERSION}`;
 };
 
+// In-memory RAM cache for instantaneous (0ms) surah verse loads across components
+const inMemorySurahCache = new Map<number, SurahData>();
+const inFlightSurahFetches = new Map<number, Promise<SurahData>>();
+
 const fetchSurahData = async (sId: number): Promise<SurahData> => {
-  // 1. Fetch directly from static JSON (Cloudflare Edge CDN / Capacitor remote)
-  const url = getSurahJsonUrl(sId, false);
+  // 1. In-memory RAM Cache (Instant 0ms)
+  if (inMemorySurahCache.has(sId)) {
+    return inMemorySurahCache.get(sId)!;
+  }
+
+  // 2. Offline / Persistent Cache (IndexedDB + Cache Storage - 10-20ms)
   try {
-    const res = await fetch(url);
-    if (res.ok) {
-      const freshData: SurahData = await res.json();
-      sanitizeSurahData(freshData, sId);
-      applyLocalMetaOverrides(sId, freshData);
-      // Fast non-blocking save and background cloud overrides
-      saveSurahOffline(sId, freshData).catch(() => {});
-      applyCloudOverrides(sId, freshData)
-        .then((updated) => saveSurahOffline(sId, updated))
-        .catch(() => {});
-      return freshData;
+    const offlineData = await getSurahOffline(sId);
+    if (offlineData?.ayahs && offlineData.ayahs.length > 5) {
+      sanitizeSurahData(offlineData, sId);
+      applyLocalMetaOverrides(sId, offlineData);
+      inMemorySurahCache.set(sId, offlineData);
+
+      // Non-blocking background sync if online
+      if (typeof navigator === "undefined" || navigator.onLine) {
+        fetch(getSurahJsonUrl(sId, false))
+          .then((r) => (r.ok ? r.json() : null))
+          .then(async (fresh) => {
+            if (fresh?.ayahs && fresh.ayahs.length > 0) {
+              sanitizeSurahData(fresh, sId);
+              applyLocalMetaOverrides(sId, fresh);
+              await applyCloudOverrides(sId, fresh);
+              await saveSurahOffline(sId, fresh);
+              inMemorySurahCache.set(sId, fresh);
+            }
+          })
+          .catch(() => {});
+      }
+      return offlineData;
     }
-  } catch (err) {
-    console.warn(`Static fetch failed for Surah ${sId}, checking offline storage...`, err);
+  } catch {}
+
+  // 3. Deduplicate in-flight fetch promise to prevent duplicate network round-trips
+  if (inFlightSurahFetches.has(sId)) {
+    return inFlightSurahFetches.get(sId)!;
   }
 
-  // 2. Offline fallback (IndexedDB + Cache Storage)
-  const offlineData = await getSurahOffline(sId);
-  if (offlineData?.ayahs && offlineData.ayahs.length > 0) {
-    sanitizeSurahData(offlineData, sId);
-    applyLocalMetaOverrides(sId, offlineData);
-    applyCloudOverrides(sId, offlineData)
-      .then((updated) => saveSurahOffline(sId, updated))
-      .catch(() => {});
-    return offlineData;
-  }
+  const fetchPromise = (async () => {
+    // 4. Fetch directly from static JSON (Cloudflare Edge CDN / Capacitor remote)
+    const url = getSurahJsonUrl(sId, false);
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        const freshData: SurahData = await res.json();
+        sanitizeSurahData(freshData, sId);
+        applyLocalMetaOverrides(sId, freshData);
+        inMemorySurahCache.set(sId, freshData);
+        saveSurahOffline(sId, freshData).catch(() => {});
+        applyCloudOverrides(sId, freshData)
+          .then((updated) => {
+            saveSurahOffline(sId, updated).catch(() => {});
+            inMemorySurahCache.set(sId, updated);
+          })
+          .catch(() => {});
+        return freshData;
+      }
+    } catch (err) {
+      console.warn(`Static fetch failed for Surah ${sId}, checking offline storage...`, err);
+    }
 
-  // 3. Fallback to unversioned local static path (bundled in APK)
-  const fallbackRes = await fetch(`/data/quran/surahs/${sId}.json`);
-  if (fallbackRes.ok) {
-    const freshData: SurahData = await fallbackRes.json();
-    sanitizeSurahData(freshData, sId);
-    applyLocalMetaOverrides(sId, freshData);
-    saveSurahOffline(sId, freshData).catch(() => {});
-    applyCloudOverrides(sId, freshData)
-      .then((updated) => saveSurahOffline(sId, updated))
-      .catch(() => {});
-    return freshData;
-  }
+    // 5. Fallback to unversioned local static path (bundled in APK)
+    try {
+      const fallbackRes = await fetch(`/data/quran/surahs/${sId}.json`);
+      if (fallbackRes.ok) {
+        const freshData: SurahData = await fallbackRes.json();
+        sanitizeSurahData(freshData, sId);
+        applyLocalMetaOverrides(sId, freshData);
+        inMemorySurahCache.set(sId, freshData);
+        saveSurahOffline(sId, freshData).catch(() => {});
+        applyCloudOverrides(sId, freshData)
+          .then((updated) => saveSurahOffline(sId, updated))
+          .catch(() => {});
+        return freshData;
+      }
+    } catch {}
 
-  throw new Error(`Failed to load Surah ${sId}`);
+    throw new Error(`Failed to load Surah ${sId}`);
+  })().finally(() => {
+    inFlightSurahFetches.delete(sId);
+  });
+
+  inFlightSurahFetches.set(sId, fetchPromise);
+  return fetchPromise;
 };
 
 const fetchSurahInitData = async (sId: number, targetAyah?: number): Promise<SurahData> => {
-  // যদি টার্গেট আয়াত প্রথম ৫টি আয়াতের বাইরে হয়, সরাসরি সম্পূর্ণ সুরার ডাটা লোড করা হবে যাতে সাথে সাথে স্ক্রল করা যায়
+  // যদি টার্গেট আয়াত প্রথম ৫টি আয়াতের বাইরে হয়, মেমরি ও অফলাইন ক্যাশ দিয়ে অবিলম্বে রিটার্ন করা হবে
   if (targetAyah && targetAyah > 5) {
+    if (inMemorySurahCache.has(sId)) {
+      return inMemorySurahCache.get(sId)!;
+    }
+    try {
+      const offlineData = await getSurahOffline(sId);
+      if (offlineData?.ayahs && offlineData.ayahs.length >= targetAyah) {
+        sanitizeSurahData(offlineData, sId);
+        applyLocalMetaOverrides(sId, offlineData);
+        inMemorySurahCache.set(sId, offlineData);
+        return offlineData;
+      }
+    } catch {}
     return fetchSurahData(sId);
   }
 
-  // 1. Offline fallback (IndexedDB) - if user has visited or downloaded before, instant!
+  // 1. In-memory check (0ms)
+  if (inMemorySurahCache.has(sId)) {
+    return inMemorySurahCache.get(sId)!;
+  }
+
+  // 2. Offline fallback (IndexedDB) - if user has visited or downloaded before, instant!
   try {
     const offlineData = await getSurahOffline(sId);
     if (offlineData?.ayahs && offlineData.ayahs.length > 0) {
       sanitizeSurahData(offlineData, sId);
       applyLocalMetaOverrides(sId, offlineData);
+      inMemorySurahCache.set(sId, offlineData);
       // Non-blocking background sync: when online, fetch newest data from remote server and refresh cache
       if (typeof navigator === "undefined" || navigator.onLine) {
         fetch(getSurahJsonUrl(sId, false))
@@ -864,6 +925,7 @@ const fetchSurahInitData = async (sId: number, targetAyah?: number): Promise<Sur
               applyLocalMetaOverrides(sId, fresh);
               await applyCloudOverrides(sId, fresh);
               await saveSurahOffline(sId, fresh);
+              inMemorySurahCache.set(sId, fresh);
             }
           })
           .catch(() => {});
@@ -877,7 +939,7 @@ const fetchSurahInitData = async (sId: number, targetAyah?: number): Promise<Sur
     return fetchSurahData(sId);
   }
 
-  // 2. Fetch lightweight init JSON (~15 KB, first 5 ayahs) - returns in 5-15ms!
+  // 3. Fetch lightweight init JSON (~15 KB, first 5 ayahs) - returns in 5-15ms!
   const initUrl = getSurahJsonUrl(sId, true);
   try {
     const res = await fetch(initUrl);
@@ -894,7 +956,7 @@ const fetchSurahInitData = async (sId: number, targetAyah?: number): Promise<Sur
     console.warn(`Init fetch failed for Surah ${sId}, falling back to full static...`, err);
   }
 
-  // 3. Fallback to full static
+  // 4. Fallback to full static
   return fetchSurahData(sId);
 };
 
@@ -916,9 +978,10 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
     const raw = text.trim();
     if (!raw) return;
 
-    // স্মার্ট নরম্যালাইজেশন (২/২৫৫, ২ঃ২৫৫, বাকারা ২৫৫, ২ ২৫৫ ইত্যাদি সকল ফরম্যাট সাপোর্ট)
+    // স্মার্ট নরম্যালাইজেশন (২/২৫৫, ২ঃ২৫৫, বাকারা ২৫৫, ২ ২৫৫, আয়াত ২৫৫, ৫০ ইত্যাদি সকল ফরম্যাট সাপোর্ট)
     const { targetSurah, targetAyah } = normalizeQuranQuery(raw);
 
+    // ১. সুরা ও আয়াত উভয়ই স্পেসিফাইড (যেমন: ২:২৫৫, বাকারা ২৫৫, ২/২৫৫)
     if (targetSurah && targetAyah) {
       if (targetSurah === surahId) {
         onScrollToAyah(targetAyah);
@@ -930,31 +993,39 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
       return;
     }
 
+    // ২. শুধুমাত্র সুরার নম্বর বা নাম (যেমন: সুরা ১৮, আল কাহফ)
     if (targetSurah && !targetAyah) {
       onNavigate(targetSurah);
       setText("");
       return;
     }
 
+    // ৩. শুধুমাত্র আয়াত নম্বর স্পেসিফাইড (যেমন: আয়াত ২৫৫, ২৫৫ নং আয়াত)
+    if (!targetSurah && targetAyah) {
+      if (targetAyah <= totalAyahs) {
+        onScrollToAyah(targetAyah);
+        onNavigate(surahId, targetAyah);
+      } else {
+        toast.error(`এই সুরার মোট আয়াত সংখ্যা ${totalAyahs}`);
+      }
+      setText("");
+      return;
+    }
+
+    // ৪. সরাসরি সংখ্যা ইনপুট (যেমন: ৫০, ১৮৩, ২৫৫)
     const normalized = toEnglishNumber(raw);
     const singleNum = Number(normalized);
     if (!isNaN(singleNum) && singleNum > 0) {
-      if (singleNum <= totalAyahs && singleNum > 114) {
-        onScrollToAyah(singleNum);
-        setText("");
-        return;
-      }
-      if (singleNum <= 114) {
-        onNavigate(singleNum);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        setText("");
-        return;
-      }
       if (singleNum <= totalAyahs) {
+        // চলতি সুরার মধ্যে আয়াত সংখ্যা হলে সরাসরি সেই আয়াতে জাম্প ও স্ক্রল হবে
         onScrollToAyah(singleNum);
+        onNavigate(surahId, singleNum);
         setText("");
         return;
       }
+      toast.error(`এই সুরার মোট আয়াত সংখ্যা ${totalAyahs}`);
+      setText("");
+      return;
     }
   };
 
@@ -1228,7 +1299,7 @@ const AyahCard = React.memo(function AyahCard({
   return (
     <div
       id={`ayah-${ayah.ayah}`}
-      className={`ayah-card-container scroll-mt-36 rounded-2xl border bg-card p-4 sm:p-5 space-y-4 shadow-sm transition-all duration-300 ${
+      className={`ayah-card-container scroll-mt-36 rounded-2xl border bg-card p-4 sm:p-5 space-y-4 shadow-sm transition-all duration-300 [content-visibility:auto] [contain-intrinsic-size:auto_220px] ${
         isPlaying
           ? "border-primary/80 ring-2 ring-primary/20 bg-primary/[0.02] shadow-md"
           : hasNote
@@ -2623,12 +2694,18 @@ function SurahDetailPage() {
     }
   }, [surahId, queryClient]);
 
+  const scrollIntervalRef = useRef<any>(null);
+
   const scrollToAyah = useCallback((ayahNum: number) => {
     // নিশ্চিত করা যেন স্ক্রলের টার্গেট আয়াতটি DOM-এ মাউন্ট করা থাকে
     setVisibleCount((prev) => Math.max(prev, ayahNum + 10));
 
+    if (scrollIntervalRef.current) {
+      clearInterval(scrollIntervalRef.current);
+    }
+
     let attempts = 0;
-    const interval = setInterval(() => {
+    scrollIntervalRef.current = setInterval(() => {
       const el = document.getElementById(`ayah-${ayahNum}`);
       if (el) {
         // Native scrollIntoView with scroll-margin-top (scroll-mt-36 on AyahCard is 144px)
@@ -2649,10 +2726,14 @@ function SurahDetailPage() {
           }
         }, 300);
 
-        clearInterval(interval);
+        clearInterval(scrollIntervalRef.current);
+        scrollIntervalRef.current = null;
       }
       attempts++;
-      if (attempts > 50) clearInterval(interval);
+      if (attempts > 100) {
+        clearInterval(scrollIntervalRef.current);
+        scrollIntervalRef.current = null;
+      }
     }, 40);
   }, []);
 
