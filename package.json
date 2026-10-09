@@ -14,7 +14,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "deploy": "bun run build && node ./scripts/deploy-cloudflare.mjs"
+    "deploy": "bun run build && node ./scripts/deploy-cloudflare.mjs",
+    "backup": "node ./scripts/create_deploy_backup_now.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

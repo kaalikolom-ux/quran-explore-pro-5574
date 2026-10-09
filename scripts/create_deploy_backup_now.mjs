@@ -38,7 +38,29 @@ const commitHashFull = execSync("git rev-parse HEAD", { cwd: rootDir }).toString
 const commitHashShort = commitHashFull.substring(0, 7);
 
 // 3. Cloudflare Deployment ID (Active production worker version)
-const cfBuildNumber = "7ff80a5b";
+function getLatestWorkerVersion(workerName, fallbackId) {
+  try {
+    const raw = execSync(`bun x wrangler deployments list --name ${workerName} --json`, {
+      encoding: "utf-8",
+      cwd: rootDir,
+      stdio: ["pipe", "pipe", "ignore"],
+    });
+    const list = JSON.parse(raw);
+    if (Array.isArray(list) && list.length > 0) {
+      const latest = list[list.length - 1];
+      if (latest?.versions?.[0]?.version_id) {
+        return latest.versions[0].version_id;
+      }
+    }
+  } catch (err) {
+    console.warn(`⚠️ Could not query wrangler deployments for ${workerName}, using fallback:`, fallbackId);
+  }
+  return fallbackId;
+}
+
+const apexVersionFull = getLatestWorkerVersion("quran-explore-pro-5574", "294bbc09-da5e-4947-9fa4-6373f09af295");
+const subdomainVersionFull = getLatestWorkerVersion("kaalikolom-ux-quran-explore-pro-5574", "17d41413-686b-46fd-9c94-d89665477cf8");
+const cfBuildNumber = apexVersionFull.substring(0, 8);
 
 // 4. Timestamps in BST (+06:00)
 const now = new Date();
@@ -109,15 +131,22 @@ const itemsToInclude = [
   ".prettierrc",
   "AGENTS.md",
   "README.md",
+  "bun.lock",
+  "bunfig.toml",
   "components.json",
+  "eslint.config.js",
   "index.html",
   "package.json",
+  "package-lock.json",
   "postcss.config.js",
+  "schema_d1.sql",
+  "seed_base.sql",
   "tailwind.config.ts",
   "tsconfig.app.json",
   "tsconfig.json",
   "tsconfig.node.json",
-  "vite.config.ts"
+  "vite.config.ts",
+  "wrangler.json"
 ].filter((item) => fs.existsSync(path.join(rootDir, item)));
 
 const tarArgs = itemsToInclude.map((i) => `"${i}"`).join(" ");
@@ -172,12 +201,12 @@ const metadata = {
     worker_apex: {
       name: "quran-explore-pro-5574",
       domain: "https://wooniche.com",
-      version_id: "7ff80a5b-2e07-476f-b244-d2dfe295051f"
+      version_id: apexVersionFull
     },
     worker_subdomain: {
       name: "kaalikolom-ux-quran-explore-pro-5574",
       domain: "https://www.wooniche.com",
-      version_id: "ff4e273e-18d4-4a4b-8c98-9ff3b74aebaa"
+      version_id: subdomainVersionFull
     }
   },
   files: {
