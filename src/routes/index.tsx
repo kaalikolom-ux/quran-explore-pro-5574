@@ -881,9 +881,12 @@ function HomePage() {
                 {lang === "bn" ? "কুরআনের গবেষণা, তাফসির ও সমসাময়িক প্রবন্ধসমূহ" : "Quranic research, reflections, and contemporary articles"}
               </p>
             </div>
-            <Link to="/articles" className="inline-flex items-center gap-1 text-sm text-primary hover:underline font-semibold">
-              <span>{lang === "bn" ? "সকল প্রবন্ধ পড়ুন" : "Browse All Articles"}</span>
-              <ArrowRight className="size-4" />
+            <Link
+              to="/articles"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#b88e58] bg-[#b88e58] hover:bg-[#c99f66] hover:border-[#c99f66] text-[#0b0f13] font-bold px-4 py-2 text-xs sm:text-sm shadow-[0_4px_14px_rgba(184,142,88,0.3)] hover:shadow-[0_6px_18px_rgba(184,142,88,0.45)] transition-all duration-200 hover:scale-[1.02] active:scale-95 shrink-0 cursor-pointer"
+            >
+              <span>{lang === "bn" ? "সকল প্রবন্ধ" : "All Articles"}</span>
+              <ArrowRight className="size-4 shrink-0 text-[#0b0f13]" />
             </Link>
           </div>
           {homeArticlesList.length > 0 ? (
