@@ -5,7 +5,6 @@ import {
   FileDown,
   Download,
   Printer,
-  Sparkles,
   Layers,
   Settings2,
   FileCode,

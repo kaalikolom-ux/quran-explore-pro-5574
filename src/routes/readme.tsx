@@ -176,37 +176,8 @@ function ReadmePage() {
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:py-12 space-y-12 sm:space-y-16">
       
-      {/* ১. শীর্ষ নোটিশ ও দর্শন বক্স (Theme Still Sparkle Banner) */}
+      {/* ১. শীর্ষ নোটিশ ও দর্শন বক্স */}
       <div className="relative w-full max-w-4xl mx-auto rounded-3xl">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-2 -top-2 select-none z-10 text-sm font-bold opacity-90 transition-none"
-          style={{ color: "var(--sparkle-star1)" }}
-        >
-          ✦
-        </span>
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-2 -top-2 select-none z-10 text-sm font-bold opacity-90 transition-none"
-          style={{ color: "var(--sparkle-star2)" }}
-        >
-          ✦
-        </span>
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-2 -bottom-2 select-none z-10 text-sm font-bold opacity-90 transition-none"
-          style={{ color: "var(--sparkle-star3)" }}
-        >
-          ★
-        </span>
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-2 -bottom-2 select-none z-10 text-sm font-bold opacity-90 transition-none"
-          style={{ color: "var(--sparkle-star4)" }}
-        >
-          ★
-        </span>
-
         <div
           className="relative z-0 rounded-3xl border p-6 sm:p-8 text-center backdrop-blur-md transition-colors duration-200 space-y-3.5"
           style={{

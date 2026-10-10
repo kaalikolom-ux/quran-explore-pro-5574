@@ -13,7 +13,6 @@ import {
   Loader2,
   ChevronRight,
   Info,
-  Sparkles,
 } from "lucide-react";
 import { toast } from "sonner";
 import {

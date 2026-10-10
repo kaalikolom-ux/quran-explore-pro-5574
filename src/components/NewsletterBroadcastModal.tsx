@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import {
   Mail,
   Send,
-  Sparkles,
   Users,
   CheckCircle2,
   AlertCircle,

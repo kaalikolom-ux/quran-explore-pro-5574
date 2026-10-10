@@ -18,7 +18,6 @@ import {
   Filter,
   CheckSquare,
   Square,
-  Sparkles,
   ArrowRight,
   Database,
   ExternalLink,

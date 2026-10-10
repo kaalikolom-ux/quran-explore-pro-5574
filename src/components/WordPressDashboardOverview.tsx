@@ -7,7 +7,6 @@ import {
   FolderTree, 
   BookOpen, 
   Headphones, 
-  Sparkles, 
   Clock, 
   Activity, 
   CheckCircle2, 

@@ -61,7 +61,6 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { CommentsSection } from "@/components/CommentsSection";
-import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
 import { formatArticleContent } from "@/lib/contentFormatter";
 import {
   ArticleDisclaimerBox,

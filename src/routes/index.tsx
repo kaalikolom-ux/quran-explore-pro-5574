@@ -704,38 +704,8 @@ function HomePage() {
             </div>
           </div>
 
-          {/* অনুবাদ উন্নয়ন ও ৪:৮২ সম্পর্কিত নোটিশ বক্স (Theme Still Sparkle Card) */}
+          {/* অনুবাদ উন্নয়ন ও ৪:৮২ সম্পর্কিত নোটিশ বক্স */}
           <div className="relative mt-6 w-full rounded-2xl">
-            {/* চার কোণায় স্থির থিম তারাবাত্তি (Still & Fixed Sparkles) */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -left-1.5 -top-1.5 select-none z-10 text-xs sm:text-sm font-bold opacity-90 transition-none"
-              style={{ color: "var(--sparkle-star1)" }}
-            >
-              ✦
-            </span>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-1.5 -top-1.5 select-none z-10 text-xs sm:text-sm font-bold opacity-90 transition-none"
-              style={{ color: "var(--sparkle-star2)" }}
-            >
-              ✦
-            </span>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -left-1.5 -bottom-1.5 select-none z-10 text-xs sm:text-sm font-bold opacity-90 transition-none"
-              style={{ color: "var(--sparkle-star3)" }}
-            >
-              ★
-            </span>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-1.5 -bottom-1.5 select-none z-10 text-xs sm:text-sm font-bold opacity-90 transition-none"
-              style={{ color: "var(--sparkle-star4)" }}
-            >
-              ★
-            </span>
-
             <div
               className="relative z-0 rounded-2xl border p-4 sm:p-5 text-center backdrop-blur-md transition-colors duration-200"
               style={{
