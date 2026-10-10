@@ -1,5 +1,4 @@
 // src/lib/quranSearchEngine.ts
-import { QURAN_THEMATIC_DATABASE, ThematicTopic } from "./quranThematicData";
 
 export interface SurahMeta {
   id: number;
@@ -1586,42 +1585,4 @@ export function searchQuranSurahs(query: string): {
     matches: results,
     didYouMean: results.length === 0 && bestFuzzyMatch ? bestFuzzyMatch.name : undefined
   };
-}
-
-// Master Quran Thematic Topics Search
-export function searchQuranTopics(query: string): ThematicTopic[] {
-  const { clean, strippedPrefix } = normalizeQuranQuery(query);
-  if (!clean) return QURAN_THEMATIC_DATABASE.slice(0, 4);
-
-  const tokens = clean.split(/\s+/).filter(Boolean);
-
-  return QURAN_THEMATIC_DATABASE.filter(topic => {
-    const tBn = topic.title_bn.toLowerCase();
-    const tEn = topic.title_en.toLowerCase();
-    const cBn = topic.category_bn.toLowerCase();
-    const cEn = topic.category_en.toLowerCase();
-    const dBn = topic.description_bn.toLowerCase();
-    const dEn = topic.description_en.toLowerCase();
-
-    // 1. Direct contains check
-    const matchSimple =
-      tBn.includes(strippedPrefix) ||
-      tEn.includes(strippedPrefix) ||
-      cBn.includes(strippedPrefix) ||
-      cEn.includes(strippedPrefix) ||
-      dBn.includes(strippedPrefix) ||
-      dEn.includes(strippedPrefix);
-
-    // 2. Keyword exact / token match
-    const matchKeywords = topic.keywords.some(k => {
-      const kLower = k.toLowerCase();
-      return (
-        kLower.includes(strippedPrefix) ||
-        strippedPrefix.includes(kLower) ||
-        tokens.some(tok => kLower.includes(tok))
-      );
-    });
-
-    return matchSimple || matchKeywords;
-  });
 }

@@ -24,7 +24,6 @@ import {
   BookA,
   Tag
 } from "lucide-react";
-import { z } from "zod";
 
 import { usePrefs } from "@/lib/prefs";
 import { useIsAdmin } from "@/lib/auth";
@@ -51,13 +50,11 @@ import { ArticleCardCover } from "@/components/ArticleCardCover";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { formatNumberBn } from "@/lib/visitorTracker";
 
-const topicSearchSchema = z.object({
-  t: z.string().optional(),
-  q: z.string().optional(),
-});
-
 export const Route = createFileRoute("/articles/topics")({
-  validateSearch: (search) => topicSearchSchema.parse(search),
+  validateSearch: (search: Record<string, unknown>) => ({
+    t: typeof search.t === "string" ? search.t : undefined,
+    q: typeof search.q === "string" ? search.q : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "বিষয়ভিত্তিক কুরআন গবেষণা ও প্রবন্ধমালা | কুরআন অন্বেষা — Quran Explorer" },

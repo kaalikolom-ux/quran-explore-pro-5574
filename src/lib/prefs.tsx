@@ -429,43 +429,49 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // 2. Individual user permissions if logged in
+  // 2. Individual user permissions if logged in (only loads vendor-supabase when user is signed in)
   useEffect(() => {
-    let authSub: any;
-    import("@/integrations/supabase/client").then(({ supabase }) => {
-      const syncUserPermissions = async () => {
-        try {
-          const { data: sessionData } = await supabase.auth.getSession();
-          const uid = sessionData?.session?.user?.id;
-          if (uid) {
-            const { data } = await supabase
-              .from("user_display_permissions" as any)
-              .select("permissions")
-              .eq("user_id", uid)
-              .maybeSingle();
-            if (data && (data as any).permissions) {
-              setUserPermissions((data as any).permissions);
-            } else {
-              setUserPermissions(null);
-            }
+    let isCancelled = false;
+    let unsubscribeAuth: (() => void) | undefined;
+
+    const syncForUser = async (uid: string | undefined) => {
+      if (!uid) {
+        if (!isCancelled) setUserPermissions(null);
+        return;
+      }
+      try {
+        const { supabase } = await import("@/integrations/supabase/client");
+        const { data } = await supabase
+          .from("user_display_permissions" as any)
+          .select("permissions")
+          .eq("user_id", uid)
+          .maybeSingle();
+        if (!isCancelled) {
+          if (data && (data as any).permissions) {
+            setUserPermissions((data as any).permissions);
           } else {
             setUserPermissions(null);
           }
-        } catch {
-          setUserPermissions(null);
         }
-      };
+      } catch {
+        if (!isCancelled) setUserPermissions(null);
+      }
+    };
 
-      syncUserPermissions();
-
-      const sub = supabase.auth.onAuthStateChange(() => {
-        syncUserPermissions();
+    import("./auth").then(({ getCachedSession, onAuthChange }) => {
+      if (isCancelled) return;
+      const current = getCachedSession();
+      if (current?.user?.id) {
+        syncForUser(current.user.id);
+      }
+      unsubscribeAuth = onAuthChange((session) => {
+        syncForUser(session?.user?.id);
       });
-      authSub = sub?.data?.subscription;
-    });
+    }).catch(() => {});
 
     return () => {
-      authSub?.unsubscribe();
+      isCancelled = true;
+      unsubscribeAuth?.();
     };
   }, []);
 

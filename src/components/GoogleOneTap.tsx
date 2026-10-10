@@ -3,8 +3,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouterState } from "@tanstack/react-router";
 import { LogIn, X, Loader2, Sparkles, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
 import { useSession, setCachedSession } from "@/lib/auth";
+import { fetchPublicSettings } from "@/lib/site";
 
 export interface GoogleOneTapConfig {
   enabled: boolean;
@@ -51,31 +51,23 @@ export function GoogleOneTap() {
   const [gisLoaded, setGisLoaded] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // 1. Fetch Google One Tap Settings from Supabase site_settings
+  // 1. Fetch Google One Tap Settings from Cloudflare D1 / Public Settings first
   const settingsQuery = useQuery({
     queryKey: ["site-settings-google-one-tap"],
     staleTime: 5 * 60 * 1000,
     queryFn: async (): Promise<GoogleOneTapConfig> => {
       try {
-        const { data, error } = await supabase
-          .from("site_settings")
-          .select("value")
-          .eq("key", "google_one_tap_settings")
-          .maybeSingle();
-
-        if (error || !data?.value) {
-          return DEFAULT_GOOGLE_ONE_TAP_CONFIG;
+        const settings = await fetchPublicSettings();
+        const val = settings?.google_one_tap_settings as Partial<GoogleOneTapConfig> | undefined;
+        if (val && typeof val === "object") {
+          return {
+            enabled: val.enabled ?? true,
+            client_id: val.client_id || DEFAULT_GOOGLE_ONE_TAP_CONFIG.client_id,
+            auto_select: val.auto_select ?? false,
+          };
         }
-
-        const val = data.value as Partial<GoogleOneTapConfig>;
-        return {
-          enabled: val.enabled ?? true,
-          client_id: val.client_id || DEFAULT_GOOGLE_ONE_TAP_CONFIG.client_id,
-          auto_select: val.auto_select ?? false,
-        };
-      } catch {
-        return DEFAULT_GOOGLE_ONE_TAP_CONFIG;
-      }
+      } catch {}
+      return DEFAULT_GOOGLE_ONE_TAP_CONFIG;
     },
   });
 
@@ -127,6 +119,7 @@ export function GoogleOneTap() {
           if (!response?.credential) return;
           setIsSigningIn(true);
           try {
+            const { supabase } = await import("@/integrations/supabase/client");
             const { data, error } = await supabase.auth.signInWithIdToken({
               provider: "google",
               token: response.credential,
@@ -219,6 +212,7 @@ export function GoogleOneTap() {
 
     try {
       setIsSigningIn(true);
+      const { supabase } = await import("@/integrations/supabase/client");
       const targetRedirect =
         pathname && pathname !== "/auth" && !pathname.startsWith("/admin")
           ? `${window.location.origin}${pathname}`

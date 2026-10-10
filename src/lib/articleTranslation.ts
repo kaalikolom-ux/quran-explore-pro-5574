@@ -4,8 +4,6 @@
  * Features client-side local caching for 0ms instant loading on repeat visits.
  */
 
-import { formatArticleContent } from "./contentFormatter";
-
 const STORAGE_PREFIX = "wooniche_article_trans_en_";
 const MEMORY_TRANSLATION_CACHE = new Map<string, string>();
 
@@ -204,11 +202,13 @@ export async function translateBengaliHtml(
 
     // Progressive streaming: Emit partially translated content to render instantly
     if (onPartialUpdate && completed < total) {
+      const { formatArticleContent } = await import("./contentFormatter");
       const interim = blocks.map((b, idx) => translatedBlocks[idx] || b).join("\n\n");
       onPartialUpdate(formatArticleContent(interim));
     }
   }
 
+  const { formatArticleContent } = await import("./contentFormatter");
   const joined = translatedBlocks.join("\n\n");
   const finalFormatted = formatArticleContent(joined);
   if (onPartialUpdate) {
@@ -229,6 +229,7 @@ export async function translateFullArticle(article: {
   excerpt_en: string;
   content_en: string;
 }> {
+  const { formatArticleContent } = await import("./contentFormatter");
   const cleanBnContent = article.content_bn ? formatArticleContent(article.content_bn) : "";
 
   const [title_en, excerpt_en, content_en] = await Promise.all([

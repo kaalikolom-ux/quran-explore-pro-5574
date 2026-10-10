@@ -2,7 +2,6 @@ import { createFileRoute, Link, useSearch, useNavigate } from "@tanstack/react-r
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, useEffect, useMemo } from "react";
 import { FileText, EyeOff, User, X, Lock, LogIn, Sparkles, Tag as TagIcon, Layers } from "lucide-react";
-import { z } from "zod";
 
 import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";
@@ -23,17 +22,15 @@ import { ArticleCardCover } from "@/components/ArticleCardCover";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { useAppDesignSettings } from "@/lib/designSync";
 
-const searchSchema = z.object({
-  category: z.string().optional(),
-  author: z.string().optional(),
-  q: z.string().optional(),
-  tag: z.string().optional(),
-  topic: z.string().optional(),
-  page: z.coerce.number().int().min(1).optional().default(1),
-});
-
 export const Route = createFileRoute("/articles/")({
-  validateSearch: (search) => searchSchema.parse(search),
+  validateSearch: (search: Record<string, unknown>) => ({
+    category: typeof search.category === "string" ? search.category : undefined,
+    author: typeof search.author === "string" ? search.author : undefined,
+    q: typeof search.q === "string" ? search.q : undefined,
+    tag: typeof search.tag === "string" ? search.tag : undefined,
+    topic: typeof search.topic === "string" ? search.topic : undefined,
+    page: Math.max(1, Math.floor(Number(search.page) || 1)),
+  }),
   head: () => ({
     meta: [
       { title: "কুরআন অন্বেষা — কুরআনের প্রবন্ধ ও গবেষণা | Quran Explorer" },

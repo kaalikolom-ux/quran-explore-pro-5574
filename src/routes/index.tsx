@@ -14,8 +14,7 @@ const GlobalSearchDialog = React.lazy(() =>
     default: m.GlobalSearchDialog,
   }))
 );
-import { QURAN_THEMATIC_DATABASE } from "@/lib/quranThematicData";
-import { searchQuranSurahs, bnToEnDigits, ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
+import { searchQuranSurahs, ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
 import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
 import { STATIC_CATEGORIES, isArticleInVisibleCategory } from "@/lib/staticCategories";
 import { STATIC_HOME_ARTICLES } from "@/lib/staticHomeArticles";
@@ -26,6 +25,69 @@ import { getCachedDynamicArticles, cacheDynamicArticles, getSyncCachedArticles }
 import { SocialShareBar } from "@/components/SocialShareBar";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";
 import { ArticleCardCover } from "@/components/ArticleCardCover";
+
+const HOME_FEATURED_TOPICS = [
+  {
+    id: "universe-expansion",
+    title_bn: "মহাবিশ্ব সম্প্রসারণ (Expanding Universe)",
+    title_en: "Expanding Universe & Cosmology",
+    category_bn: "বিজ্ঞান ও সৃষ্টিতত্ত্ব",
+    category_en: "Science & Cosmology",
+    description_bn: "মহাবিশ্ব যে প্রতিনিয়ত সম্প্রসারিত হচ্ছে সে সম্পর্কে কুরআনের বৈজ্ঞানিক নিদর্শন।",
+    description_en: "Scientific Quranic verses about the continuous expansion of the universe.",
+    refCount: 1,
+  },
+  {
+    id: "big-bang-creation",
+    title_bn: "বিগ ব্যাং ও সৃষ্টিতত্ত্ব (Big Bang & Origins)",
+    title_en: "The Big Bang & Origins of Life",
+    category_bn: "বিজ্ঞান ও সৃষ্টিতত্ত্ব",
+    category_en: "Science & Cosmology",
+    description_bn: "আসমান ও জমিনের একত্রিত অবস্থা থেকে বিস্ফোরণ এবং পানি থেকে সমস্ত প্রাণের সৃষ্টি।",
+    description_en: "The heavens and the earth joined together, split apart, and life created from water.",
+    refCount: 1,
+  },
+  {
+    id: "embryology-human-development",
+    title_bn: "ভ্রূণতত্ত্ব ও মানব সৃষ্টি (Embryology)",
+    title_en: "Human Embryology & Biology",
+    category_bn: "বিজ্ঞান ও সৃষ্টিতত্ত্ব",
+    category_en: "Science & Biology",
+    description_bn: "মায়ের গর্ভে পর্যায়ক্রমে মানব ভ্রূণ বিকাশের নিখুঁত বিবরণ।",
+    description_en: "Precise biological stages of human embryonic development in the womb.",
+    refCount: 2,
+  },
+  {
+    id: "mountains-pegs-geology",
+    title_bn: "পর্বতের ভূমিকা ও ভূতত্ত্ব (Mountains as Pegs)",
+    title_en: "Geology & Mountains as Stabilizers",
+    category_bn: "বিজ্ঞান ও সৃষ্টিতত্ত্ব",
+    category_en: "Science & Geology",
+    description_bn: "পৃথিবীর ভূত্বককে স্থিতিশীল রাখতে পেরেকের মতো পর্বতের গভীর শিকড় ও ভূমিকা।",
+    description_en: "Mountains acting as stabilizing pegs to prevent the shaking of Earth's crust.",
+    refCount: 2,
+  },
+  {
+    id: "seas-barrier-oceanography",
+    title_bn: "সমুদ্রের অদৃশ্য প্রাচীর (Barrier between Oceans)",
+    title_en: "Oceanography & Marine Barriers",
+    category_bn: "বিজ্ঞান ও সৃষ্টিতত্ত্ব",
+    category_en: "Science & Oceanography",
+    description_bn: "মিষ্টি ও নোনা পানির এবং দুই সমুদ্রের মিলনস্থলে অদৃশ্য ঘনত্বের প্রাচীর।",
+    description_en: "The invisible barrier between meeting seas preventing them from transgressing.",
+    refCount: 2,
+  },
+  {
+    id: "iron-sent-down",
+    title_bn: "লোহার উৎপত্তি ও মহাজাগতিক অবতরণ (Iron Origin)",
+    title_en: "Origin of Iron & Astronomy",
+    category_bn: "বিজ্ঞান ও সৃষ্টিতত্ত্ব",
+    category_en: "Science & Astronomy",
+    description_bn: "লোহা পৃথিবীতে তৈরি হয়নি বরং মহাকাশ থেকে সুপারনোভার মাধ্যমে নাযিল বা প্রেরিত হয়েছে।",
+    description_en: "Iron was sent down from space with great power and immense human benefit.",
+    refCount: 1,
+  },
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -809,7 +871,7 @@ function HomePage() {
 
           {/* থিমেটিক টপিক গ্রিড */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 w-full min-w-0">
-            {QURAN_THEMATIC_DATABASE.slice(0, 6).map((topic) => (
+            {HOME_FEATURED_TOPICS.map((topic) => (
               <div
                 key={topic.id}
                 onClick={() => handleOpenSearchWith(topic.title_bn.split(" ")[0])}
@@ -821,7 +883,7 @@ function HomePage() {
                       {lang === "en" ? topic.category_en : topic.category_bn}
                     </span>
                     <span className="text-[11px] text-muted-foreground font-medium">
-                      {localNumber(topic.references.length, lang)}টি রেফারেন্স
+                      {localNumber(topic.refCount, lang)}টি রেফারেন্স
                     </span>
                   </div>
                   <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">

@@ -2,7 +2,6 @@ import { useMemo, useEffect } from "react";
 import { createFileRoute, Link, useSearch, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { User, Calendar, BookOpen, ArrowLeft, FileText } from "lucide-react";
-import { z } from "zod";
 
 import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";
@@ -15,12 +14,10 @@ import { isUuid } from "@/lib/utils";
 import { ArticleCardCover } from "@/components/ArticleCardCover";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 
-const authorSearchSchema = z.object({
-  page: z.coerce.number().int().min(1).optional().default(1),
-});
-
 export const Route = createFileRoute("/authors/$id")({
-  validateSearch: (search) => authorSearchSchema.parse(search),
+  validateSearch: (search: Record<string, unknown>) => ({
+    page: Math.max(1, Math.floor(Number(search.page) || 1)),
+  }),
   head: () => ({
     meta: [
       { title: "লেখক প্রোফাইল ও রচনাবলী — কুরআন অন্বেষা | Quran Explorer" },

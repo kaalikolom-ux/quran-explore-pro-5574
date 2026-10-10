@@ -1,42 +1,81 @@
-import sanitizeHtml from "sanitize-html";
+export const ALLOWED_TAGS = [
+  "address",
+  "article",
+  "aside",
+  "footer",
+  "header",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "hgroup",
+  "main",
+  "nav",
+  "section",
+  "blockquote",
+  "dd",
+  "div",
+  "dl",
+  "dt",
+  "figcaption",
+  "figure",
+  "hr",
+  "li",
+  "ol",
+  "p",
+  "pre",
+  "ul",
+  "a",
+  "abbr",
+  "b",
+  "bdi",
+  "bdo",
+  "br",
+  "cite",
+  "code",
+  "data",
+  "dfn",
+  "em",
+  "i",
+  "kbd",
+  "mark",
+  "q",
+  "rb",
+  "rp",
+  "rt",
+  "rtc",
+  "ruby",
+  "s",
+  "samp",
+  "small",
+  "span",
+  "strong",
+  "sub",
+  "sup",
+  "time",
+  "u",
+  "var",
+  "wbr",
+  "caption",
+  "col",
+  "colgroup",
+  "table",
+  "tbody",
+  "td",
+  "tfoot",
+  "th",
+  "thead",
+  "tr",
+  "img",
+  "details",
+  "summary",
+  "del",
+  "ins",
+];
 
-export const ALLOWED_TAGS = Array.from(
-  new Set([
-    ...sanitizeHtml.defaults.allowedTags,
-    "h1",
-    "h2",
-    "h3",
-    "h4",
-    "h5",
-    "h6",
-    "span",
-    "img",
-    "table",
-    "thead",
-    "tbody",
-    "tfoot",
-    "tr",
-    "th",
-    "td",
-    "div",
-    "section",
-    "article",
-    "aside",
-    "figure",
-    "figcaption",
-    "details",
-    "summary",
-    "mark",
-    "sub",
-    "sup",
-    "del",
-    "ins",
-    "kbd",
-    "small",
-    "code",
-    "pre",
-  ])
-);
+const ALLOWED_TAGS_SET = new Set(ALLOWED_TAGS);
 
 export const ALLOWED_ATTRIBUTES: Record<string, string[]> = {
   "*": [
@@ -51,11 +90,35 @@ export const ALLOWED_ATTRIBUTES: Record<string, string[]> = {
     "aria-*",
   ],
   a: ["href", "name", "target", "rel", "download"],
-  img: ["src", "srcset", "alt", "title", "width", "height", "loading", "sizes"],
+  img: ["src", "srcset", "alt", "title", "width", "height", "loading", "sizes", "decoding"],
   th: ["colspan", "rowspan", "scope", "align", "valign"],
   td: ["colspan", "rowspan", "scope", "align", "valign"],
   details: ["open"],
 };
+
+function isAllowedAttr(tag: string, attrName: string): boolean {
+  const lower = attrName.toLowerCase();
+  if (lower.startsWith("on")) return false;
+  if (lower.startsWith("data-") || lower.startsWith("aria-")) return true;
+  if (ALLOWED_ATTRIBUTES["*"].includes(lower)) return true;
+  const tagAllowed = ALLOWED_ATTRIBUTES[tag];
+  return Boolean(tagAllowed && tagAllowed.includes(lower));
+}
+
+function isSafeUri(tag: string, attrName: string, val: string): boolean {
+  const cleaned = val.replace(/[\u0000-\u0020]+/g, "").toLowerCase();
+  if (
+    cleaned.startsWith("javascript:") ||
+    cleaned.startsWith("vbscript:") ||
+    cleaned.startsWith("data:text/html")
+  ) {
+    return false;
+  }
+  if (cleaned.startsWith("data:")) {
+    return tag === "img" && (attrName === "src" || attrName === "srcset") && cleaned.startsWith("data:image/");
+  }
+  return true;
+}
 
 /**
  * Universal security sanitizer to prevent Stored & Reflected XSS
@@ -65,21 +128,74 @@ export const ALLOWED_ATTRIBUTES: Record<string, string[]> = {
 export function sanitizeHtmlContent(dirty: string): string {
   if (!dirty || typeof dirty !== "string") return "";
 
-  return sanitizeHtml(dirty, {
-    allowedTags: ALLOWED_TAGS,
-    allowedAttributes: ALLOWED_ATTRIBUTES,
-    allowedSchemes: ["http", "https", "mailto", "tel"],
-    allowedSchemesByTag: {
-      a: ["http", "https", "mailto", "tel"],
-      img: ["http", "https", "data"],
-    },
-    transformTags: {
-      a: (tagName, attribs) => {
-        if (attribs.target === "_blank") {
-          attribs.rel = "noopener noreferrer";
-        }
-        return { tagName, attribs };
-      },
-    },
+  // 1. Strip dangerous container blocks and comments completely
+  let clean = dirty
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<(script|style|iframe|object|embed|applet|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
+    .replace(/<\/?(script|style|iframe|object|embed|applet|noscript|meta|link|base|form|input|button|textarea|select)\b[^>]*\/?>/gi, "");
+
+  // 2. Sanitize remaining HTML tags and attributes
+  clean = clean.replace(/<\/?([a-zA-Z][a-zA-Z0-9:-]*)(\s[^>]*)?\/?>/g, (fullMatch, rawTag, rawAttrs) => {
+    const tag = String(rawTag).toLowerCase();
+    if (!ALLOWED_TAGS_SET.has(tag)) {
+      return "";
+    }
+
+    const isClosing = fullMatch.startsWith("</");
+    if (isClosing) {
+      return `</${tag}>`;
+    }
+
+    const isSelfClosing =
+      fullMatch.endsWith("/>") ||
+      tag === "br" ||
+      tag === "hr" ||
+      tag === "img" ||
+      tag === "wbr" ||
+      tag === "col";
+
+    if (!rawAttrs || !rawAttrs.trim()) {
+      return isSelfClosing && (tag === "br" || tag === "hr" || tag === "img") ? `<${tag} />` : `<${tag}>`;
+    }
+
+    const safeAttrs: string[] = [];
+    let hasTargetBlank = false;
+    let hasRel = false;
+
+    const attrRegex = /([a-zA-Z0-9_:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+    let match: RegExpExecArray | null;
+    while ((match = attrRegex.exec(rawAttrs)) !== null) {
+      const attrName = match[1].toLowerCase();
+      if (!isAllowedAttr(tag, attrName)) continue;
+
+      const rawVal = match[2] ?? match[3] ?? match[4] ?? "";
+      if (attrName === "href" || attrName === "src" || attrName === "srcset") {
+        if (!isSafeUri(tag, attrName, rawVal)) continue;
+      }
+      if (attrName === "style") {
+        if (/expression\s*\(|javascript\s*:|vbscript\s*:/i.test(rawVal)) continue;
+      }
+
+      if (tag === "a" && attrName === "target" && rawVal.toLowerCase() === "_blank") {
+        hasTargetBlank = true;
+      }
+      if (tag === "a" && attrName === "rel") {
+        hasRel = true;
+        safeAttrs.push(`rel="noopener noreferrer"`);
+        continue;
+      }
+
+      const escapedVal = rawVal.replace(/"/g, "&quot;");
+      safeAttrs.push(`${attrName}="${escapedVal}"`);
+    }
+
+    if (tag === "a" && hasTargetBlank && !hasRel) {
+      safeAttrs.push(`rel="noopener noreferrer"`);
+    }
+
+    const attrStr = safeAttrs.length > 0 ? " " + safeAttrs.join(" ") : "";
+    return `<${tag}${attrStr}>`;
   });
+
+  return clean;
 }

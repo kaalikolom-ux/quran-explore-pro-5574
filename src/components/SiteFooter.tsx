@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import React, { useState } from "react";
 import { Send, CheckCircle2, BookOpen, Download } from "lucide-react";
 import { toast } from "sonner";
-import { z } from "zod";
 
 import { usePrefs } from "@/lib/prefs";
 import { useMenuItems } from "@/lib/menu";
@@ -19,7 +18,7 @@ import { scrollToHero } from "@/lib/utils";
 const footerLinkClass =
   "w-fit rounded-md border border-transparent px-3 py-1.5 text-[#5c4a38] dark:text-muted-foreground transition-all duration-200 hover:bg-[#b88e58]/15 dark:hover:bg-primary/15 hover:text-foreground hover:translate-x-1 font-medium";
 
-const emailSchema = z.string().trim().email("সঠিক ইমেইল এড্রেস লিখুন");
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function SiteFooter() {
   const { t, lang } = usePrefs();
@@ -32,14 +31,13 @@ export function SiteFooter() {
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = emailSchema.safeParse(email);
-    if (!parsed.success) {
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail || cleanEmail.length > 255 || !EMAIL_REGEX.test(cleanEmail)) {
       toast.error(lang === "en" ? "Please enter a valid email address" : "সঠিক ইমেইল এড্রেস দিন");
       return;
     }
 
     setLoading(true);
-    const cleanEmail = parsed.data.trim().toLowerCase();
 
     try {
       let handled = false;

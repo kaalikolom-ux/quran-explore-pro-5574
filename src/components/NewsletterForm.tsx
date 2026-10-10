@@ -1,15 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { z } from "zod";
 
 import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-const schema = z.object({
-  email: z.string().trim().email().max(255),
-});
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function NewsletterForm() {
   const { t } = usePrefs();
@@ -17,9 +14,10 @@ export function NewsletterForm() {
 
   const mutation = useMutation({
     mutationFn: async () => {
-      const parsed = schema.safeParse({ email });
-      if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "সঠিক ইমেইল এড্রেস দিন");
-      const cleanEmail = parsed.data.email.toLowerCase().trim();
+      const cleanEmail = email.trim().toLowerCase();
+      if (!cleanEmail || cleanEmail.length > 255 || !EMAIL_REGEX.test(cleanEmail)) {
+        throw new Error("সঠিক ইমেইল এড্রেস দিন");
+      }
 
       // Tier 1: Cloudflare D1 Edge API (Instant & reliable)
       try {

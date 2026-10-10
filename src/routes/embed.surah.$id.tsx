@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { Play, Pause, ExternalLink, Sparkles, Volume2 } from "lucide-react";
 import { ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
+import { SURAH_META_MAP } from "@/lib/surahMeta";
 import { localNumber } from "@/lib/quran";
 
 type EmbedSearch = {
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/embed/surah/$id")({
   },
   head: ({ params, search }) => {
     const sId = Number(params.id) || 1;
-    const surahMeta = ALL_SURAHS_DATABASE.find((s) => s.id === sId) || ALL_SURAHS_DATABASE[0];
+    const surahMeta = SURAH_META_MAP[sId] || SURAH_META_MAP[1];
     const ayahNum = search.ayah || 1;
     return {
       meta: [

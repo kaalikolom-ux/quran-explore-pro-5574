@@ -66,6 +66,7 @@ export const Route = createFileRoute("/api/public/settings")({
             "social_media_settings",
             "turnstile",
             "app_design_settings",
+            "google_one_tap_settings",
           ];
           const d1Settings = await d1GetSiteSettings(targetKeys);
           if (Object.keys(d1Settings).length > 0) {

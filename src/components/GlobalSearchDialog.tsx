@@ -22,10 +22,9 @@ import { usePrefs } from "@/lib/prefs";
 import { localNumber } from "@/lib/quran";
 import { supabase } from "@/integrations/supabase/client";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
-import { QURAN_THEMATIC_DATABASE, ThematicTopic } from "@/lib/quranThematicData";
+import { QURAN_THEMATIC_DATABASE, ThematicTopic, searchQuranTopics } from "@/lib/quranThematicData";
 import {
   searchQuranSurahs,
-  searchQuranTopics,
   normalizeQuranQuery,
   ALL_SURAHS_DATABASE,
   SearchMatchedSurah

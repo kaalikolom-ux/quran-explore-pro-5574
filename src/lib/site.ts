@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 let _settingsPromise: Promise<Record<string, any>> | null = null;
-async function fetchPublicSettings(): Promise<Record<string, any>> {
+export async function fetchPublicSettings(): Promise<Record<string, any>> {
   if (typeof window === "undefined") return {};
   if (!_settingsPromise) {
     _settingsPromise = fetch("/api/public/settings")

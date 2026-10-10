@@ -15,15 +15,26 @@ export function useMenuItems(location: MenuLocation) {
     staleTime: 5 * 60 * 1000,
     queryFn: async () => {
       try {
-        const supabase = await getSupabase();
-        const { data, error } = await supabase
-          .from("menu_items")
-          .select("id, label_bn, label_en, href, sort_order")
-          .eq("location", location)
-          .eq("visible", true)
-          .order("sort_order");
-        if (error) return [];
-        return data || [];
+        const isLocalOrApp =
+          typeof window !== "undefined" &&
+          (window.location.hostname.includes("androidplatform.net") ||
+            window.location.hostname === "localhost" ||
+            window.location.protocol === "file:");
+        const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+        const anonKey =
+          (typeof import.meta !== "undefined" && (import.meta as any).env?.VITE_SUPABASE_PUBLISHABLE_KEY) || "";
+        const res = await fetch(
+          `${baseUrl}/api/supabase/rest/v1/menu_items?select=id,label_bn,label_en,href,sort_order&location=eq.${encodeURIComponent(location)}&visible=eq.true&order=sort_order.asc`,
+          {
+            headers: {
+              Accept: "application/json",
+              ...(anonKey ? { apikey: anonKey, Authorization: `Bearer ${anonKey}` } : {}),
+            },
+          }
+        );
+        if (!res.ok) return [];
+        const data = await res.json();
+        return Array.isArray(data) ? data : [];
       } catch {
         return [];
       }
@@ -36,12 +47,11 @@ export function useCategories() {
     queryKey: ["categories"],
     initialData: STATIC_CATEGORIES as any,
     initialDataUpdatedAt: 0,
-    staleTime: 0,
+    staleTime: 60 * 1000,
     refetchOnMount: "always",
-    refetchOnWindowFocus: "always",
-    refetchInterval: 15 * 1000,
+    refetchOnWindowFocus: false,
     queryFn: async () => {
-      // 1. Try public API first
+      // 1. Try public API first (Cloudflare D1 Edge)
       let apiCategories: any[] = [];
       try {
         const isLocalOrApp =
@@ -52,10 +62,9 @@ export function useCategories() {
         const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 4000);
-        let res = await fetch(`${baseUrl}/api/public/categories?t=${Date.now()}`, {
-          cache: "no-store",
+        let res = await fetch(`${baseUrl}/api/public/categories`, {
           signal: controller.signal,
-          headers: { Accept: "application/json", "Cache-Control": "no-cache" },
+          headers: { Accept: "application/json" },
         });
         if (res.ok) {
           const json = await res.json();
@@ -64,10 +73,9 @@ export function useCategories() {
           }
         }
         if (apiCategories.length === 0) {
-          res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
-            cache: "no-store",
+          res = await fetch(`${baseUrl}/api/public/articles`, {
             signal: controller.signal,
-            headers: { Accept: "application/json", "Cache-Control": "no-cache" },
+            headers: { Accept: "application/json" },
           });
           if (res.ok) {
             const json = await res.json();
@@ -79,16 +87,18 @@ export function useCategories() {
         clearTimeout(timeout);
       } catch (e) {}
 
-      // 2. Direct Supabase query (fallback)
+      // 2. Direct Supabase query ONLY as fallback when D1 API returned empty
       let data: any[] | null = null;
-      try {
-        const supabase = await getSupabase();
-        const res = await supabase
-          .from("categories")
-          .select("id, slug, name_bn, name_en, show_in_menu, sort_order, is_restricted")
-          .order("sort_order");
-        data = res.data;
-      } catch (e) {}
+      if (apiCategories.length === 0) {
+        try {
+          const supabase = await getSupabase();
+          const res = await supabase
+            .from("categories")
+            .select("id, slug, name_bn, name_en, show_in_menu, sort_order, is_restricted")
+            .order("sort_order");
+          data = res.data;
+        } catch (e) {}
+      }
       const rawDbCats = (data && data.length > 0) ? data : apiCategories;
       const merged = [
         ...STATIC_CATEGORIES.filter(

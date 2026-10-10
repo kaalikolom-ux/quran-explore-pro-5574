@@ -108,6 +108,9 @@ export default defineConfig(({ command }) => ({
             if (normId.includes("@supabase") || normId.includes("/supabase")) {
               return "vendor-supabase";
             }
+            if (normId.includes("node_modules/zod") || normId.includes("/zod/")) {
+              return "vendor-zod";
+            }
           }
           if (normId.includes("staticarticlesdata")) {
             return "data-static-articles";

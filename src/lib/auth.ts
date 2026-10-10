@@ -110,16 +110,30 @@ if (typeof window !== "undefined") {
       })
       .catch(() => {});
   } else {
-    // Supabase fallback background sync (lazy-loaded so it never blocks edge/home hydration)
+    // Supabase fallback background sync — only load vendor-supabase if a Supabase session or OAuth callback exists
     if (typeof window !== "undefined") {
       try {
-        import("@/integrations/supabase/client").then(({ supabase }) => {
-          supabase.auth.getSession().then(({ data }) => {
-            if (data?.session && !_currentSession) {
-              setCachedSession(toCompatibleSession(data.session));
-            }
+        const hasOAuthCallback =
+          window.location.hash.includes("access_token=") ||
+          window.location.search.includes("code=") ||
+          window.location.hash.includes("type=recovery");
+        let hasSbStorage = false;
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith("sb-") && k.endsWith("-auth-token")) {
+            hasSbStorage = true;
+            break;
+          }
+        }
+        if (hasOAuthCallback || hasSbStorage) {
+          import("@/integrations/supabase/client").then(({ supabase }) => {
+            supabase.auth.getSession().then(({ data }) => {
+              if (data?.session && !_currentSession) {
+                setCachedSession(toCompatibleSession(data.session));
+              }
+            }).catch(() => {});
           }).catch(() => {});
-        }).catch(() => {});
+        }
       } catch {}
     }
   }

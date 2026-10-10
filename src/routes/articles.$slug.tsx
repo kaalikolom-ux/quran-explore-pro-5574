@@ -67,8 +67,30 @@ import {
   parseArticleDisclaimer,
   stripArticleDisclaimerComment,
 } from "@/components/ArticleDisclaimerBox";
-import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
-import { ALL_ARTICLES_NAV, ArticleNavItem } from "@/lib/allArticlesNav";
+import type { ArticleNavItem } from "@/lib/allArticlesNav";
+
+let _allArticlesNavCache: ArticleNavItem[] = [];
+async function ensureAllArticlesNav(): Promise<ArticleNavItem[]> {
+  if (_allArticlesNavCache.length === 0) {
+    try {
+      const mod = await import("@/lib/allArticlesNav");
+      _allArticlesNavCache = mod.ALL_ARTICLES_NAV || [];
+    } catch {}
+  }
+  return _allArticlesNavCache;
+}
+
+let _precompiledDbSlugMapCache: Record<string, string> = {};
+async function ensurePrecompiledDbSlugMap(): Promise<Record<string, string>> {
+  if (Object.keys(_precompiledDbSlugMapCache).length === 0) {
+    try {
+      const mod = await import("@/lib/precompiledDbSlugMap");
+      _precompiledDbSlugMapCache = mod.PRECOMPILED_DB_SLUG_MAP || {};
+    } catch {}
+  }
+  return _precompiledDbSlugMapCache;
+}
+
 import { SocialShareBar } from "@/components/SocialShareBar";
 import { ArticleReactionBar } from "@/components/ArticleReactionBar";
 const ArticleInlineEditorModal = React.lazy(() =>
@@ -121,7 +143,7 @@ export function getNavArticles(
   const map = new Map<string, ArticleNavItem>();
 
   // 1. First add from ALL_ARTICLES_NAV (primary navigation source)
-  for (const a of ALL_ARTICLES_NAV) {
+  for (const a of _allArticlesNavCache) {
     if (a && (a.slug || a.id)) {
       const key = a.slug || a.id;
       map.set(key, {
@@ -209,6 +231,7 @@ export function getNavArticles(
 
 export const Route = createFileRoute("/articles/$slug")({
   loader: async ({ params }) => {
+    await ensureAllArticlesNav();
     let cleanSlug = params.slug;
     try {
       cleanSlug = decodeURIComponent(params.slug);
@@ -351,7 +374,8 @@ export const Route = createFileRoute("/articles/$slug")({
       }
 
       // 4. Try PRECOMPILED_DB_SLUG_MAP reverse lookup
-      for (const [id, s] of Object.entries(PRECOMPILED_DB_SLUG_MAP)) {
+      const precompiledSlugMap = await ensurePrecompiledDbSlugMap();
+      for (const [id, s] of Object.entries(precompiledSlugMap)) {
         if (s === effectiveSlug || s === cleanSlug || s === params.slug) {
           const { data: dataMapped } = await supabase
             .from("articles")
@@ -405,7 +429,7 @@ export const Route = createFileRoute("/articles/$slug")({
 
     const meta =
       loaderData?.article ||
-      ALL_ARTICLES_NAV.find(
+      _allArticlesNavCache.find(
         (a) =>
           a.slug === params.slug ||
           a.slug === cleanSlug ||
@@ -979,7 +1003,8 @@ function SingleArticlePage() {
 
           // Try PRECOMPILED_DB_SLUG_MAP reverse lookup
           if (!dbArt) {
-            for (const [id, s] of Object.entries(PRECOMPILED_DB_SLUG_MAP)) {
+            const precompiledSlugMap = await ensurePrecompiledDbSlugMap();
+            for (const [id, s] of Object.entries(precompiledSlugMap)) {
               if (s === effectiveSlug || s === cleanSlug || s === slug) {
                 const { data: dataMapped } = await supabase
                   .from("articles")
@@ -1172,6 +1197,7 @@ function SingleArticlePage() {
     initialData: initialNavArticles,
     enabled: Boolean(article?.id || slug),
     queryFn: async () => {
+      await ensureAllArticlesNav();
       let rawDb: any[] = [];
       try {
         const supabase = await getSupabase();
