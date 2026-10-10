@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Link } from "@tanstack/react-router";
 import { Quote, BookOpen } from "lucide-react";
 
@@ -78,21 +78,18 @@ export function ArticleDisclaimerBox({
   customBn,
   customEn,
 }: ArticleDisclaimerBoxProps) {
-  const [activeView, setActiveView] = useState<"bn" | "en" | "both">(() =>
-    lang === "en" ? "en" : "bn"
-  );
+  const isEn = lang === "en";
 
   const textBn = customBn?.trim() || BANGLA_DISCLAIMER;
   const textEn = customEn?.trim() || ENGLISH_DISCLAIMER;
 
-  // Sync default view when site language changes
-  useEffect(() => {
-    setActiveView(lang === "en" ? "en" : "bn");
-  }, [lang]);
-
   return (
     <aside
-      aria-label="কুরআনিক ঘোষণা ও পাঠকদের প্রতি বিনীত অনুরোধ"
+      aria-label={
+        isEn
+          ? "Quranic Principle & Note to Readers"
+          : "কুরআনিক ঘোষণা ও পাঠকদের প্রতি বিনীত অনুরোধ"
+      }
       className={`my-8 rounded-none border border-[#b88e58]/35 bg-gradient-to-br from-[#b88e58]/10 via-[#b88e58]/5 to-transparent dark:from-[#b88e58]/15 dark:via-[#141a23]/60 dark:to-transparent p-5 sm:p-7 border-l-[5px] border-l-[#b88e58] shadow-xs relative overflow-hidden not-prose ${className}`}
     >
       {/* Decorative background quote watermark */}
@@ -109,89 +106,26 @@ export function ArticleDisclaimerBox({
           </div>
           <div>
             <h4 className="text-xs sm:text-sm font-bold text-[#b88e58] dark:text-[#ecd599] font-serif leading-none">
-              {activeView === "en"
+              {isEn
                 ? "Quranic Principle & Note to Readers"
                 : "কুরআনিক ঘোষণা ও পাঠকদের প্রতি বিনীত অনুরোধ"}
             </h4>
             <span className="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-none bg-[#b88e58]/15 border border-[#b88e58]/35 text-[#b88e58] dark:text-[#ecd599] font-sans">
-              {activeView === "en" ? "Surah An-Nisa (4:82)" : "সূরা আন-নিসা (৪:৮২)"}
+              {isEn ? "Surah An-Nisa (4:82)" : "সূরা আন-নিসা (৪:৮২)"}
             </span>
           </div>
-        </div>
-
-        {/* Language selector: [ বাংলা | English | উভয়টি ] */}
-        <div className="inline-flex items-center rounded-none bg-[#b88e58]/10 p-0.5 border border-[#b88e58]/25 text-xs font-medium">
-          <button
-            type="button"
-            onClick={() => setActiveView("bn")}
-            className={`px-2.5 py-1 rounded-none transition-all cursor-pointer ${
-              activeView === "bn"
-                ? "bg-[#b88e58] text-[#0b0f13] font-bold shadow-xs"
-                : "text-[#b88e58] dark:text-[#ecd599] hover:bg-[#b88e58]/15"
-            }`}
-          >
-            বাংলা
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveView("en")}
-            className={`px-2.5 py-1 rounded-none transition-all cursor-pointer ${
-              activeView === "en"
-                ? "bg-[#b88e58] text-[#0b0f13] font-bold shadow-xs"
-                : "text-[#b88e58] dark:text-[#ecd599] hover:bg-[#b88e58]/15"
-            }`}
-          >
-            English
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveView("both")}
-            className={`px-2.5 py-1 rounded-none transition-all cursor-pointer ${
-              activeView === "both"
-                ? "bg-[#b88e58] text-[#0b0f13] font-bold shadow-xs"
-                : "text-[#b88e58] dark:text-[#ecd599] hover:bg-[#b88e58]/15"
-            }`}
-          >
-            উভয়টি (Both)
-          </button>
         </div>
       </div>
 
       {/* Content Block */}
       <div className="space-y-4 relative z-10">
-        {(activeView === "bn" || activeView === "both") && (
-          <div className="space-y-1.5">
-            {activeView === "both" && (
-              <div className="text-[11px] font-bold text-[#b88e58] dark:text-[#ecd599] tracking-wider uppercase">
-                [ বাংলা সংস্করণ ]
-              </div>
-            )}
-            <blockquote className="!border-none !bg-transparent !p-0 !m-0 !shadow-none before:!hidden">
-              <p className="text-sm sm:text-base leading-relaxed text-foreground/95 dark:text-foreground/90 font-serif italic selection:bg-[#b88e58]/20">
-                “{textBn}”
-              </p>
-            </blockquote>
-          </div>
-        )}
-
-        {activeView === "both" && (
-          <div className="border-t border-[#b88e58]/25" />
-        )}
-
-        {(activeView === "en" || activeView === "both") && (
-          <div className="space-y-1.5">
-            {activeView === "both" && (
-              <div className="text-[11px] font-bold text-[#b88e58] dark:text-[#ecd599] tracking-wider uppercase">
-                [ English Version ]
-              </div>
-            )}
-            <blockquote className="!border-none !bg-transparent !p-0 !m-0 !shadow-none before:!hidden">
-              <p className="text-sm sm:text-base leading-relaxed text-foreground/95 dark:text-foreground/90 font-serif italic selection:bg-[#b88e58]/20">
-                “{textEn}”
-              </p>
-            </blockquote>
-          </div>
-        )}
+        <div className="space-y-1.5">
+          <blockquote className="!border-none !bg-transparent !p-0 !m-0 !shadow-none before:!hidden">
+            <p className="text-sm sm:text-base leading-relaxed text-foreground/95 dark:text-foreground/90 font-serif italic selection:bg-[#b88e58]/20">
+              “{isEn ? textEn : textBn}”
+            </p>
+          </blockquote>
+        </div>
       </div>
 
       {/* Footer Navigation Link to Ayah 4:82 */}
@@ -204,7 +138,7 @@ export function ArticleDisclaimerBox({
         >
           <BookOpen className="size-3.5" />
           <span>
-            {activeView === "en"
+            {isEn
               ? "Read Surah An-Nisa (4:82) with translation & word-by-word meaning →"
               : "পবিত্র কুরআনে সূরা আন-নিসা (৪:৮২) আয়াতটি পড়ুন ও গবেষণা করুন →"}
           </span>
