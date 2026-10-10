@@ -125,12 +125,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
+      { httpEquiv: "content-type", content: "text/html; charset=utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "কুরআন অন্বেষা — প্রতিটি শব্দের অর্থ, সহজ অনুবাদ ও গবেষণা" },
+      { title: "কুরআন অন্বেষা — প্রতিটি শব্দের অর্থ, সহজ অনুবাদ ও গবেষণা | Quran Explorer" },
       {
         name: "description",
         content:
-          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, উচ্চারণ, সহজ অনুবাদ ও আধুনিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা প্ল্যাটফর্মে।",
+          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, উচ্চারণ, সহজ অনুবাদ ও আধুনিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer) প্ল্যাটফর্মে।",
       },
       { name: "keywords", content: "কুরআন, শব্দে শব্দে কুরআন, কুরআন অনুবাদ, বাংলা কুরআন, আল কুরআন, Quran Bangla, Word by word Quran, Quran Explorer, কুরআন অন্বেষা" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },

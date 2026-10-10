@@ -59,6 +59,7 @@ export function ArticleCardCover({
           <img
             src={finalCoverUrl}
             alt={displayTitle || "কুরআন অন্বেষা"}
+            title={displayTitle || "কুরআন অন্বেষা"}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />

@@ -39,6 +39,7 @@ export function PageHeroBackground({
         <img
           src="/images/hero-bg.webp"
           alt={alt}
+          title={alt}
           width="1024"
           height="682"
           className={`w-full h-full object-cover object-center -scale-x-100 select-none pointer-events-none mix-blend-multiply filter sepia-[0.9] contrast-[1.25] dark:mix-blend-normal dark:filter-none transition-all duration-300 ${
