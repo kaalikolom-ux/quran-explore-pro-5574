@@ -514,10 +514,26 @@ function HomePage() {
               variant="ghost"
               className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#ffffff] text-[#2c231b] hover:text-[#a16e03] shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#1a222e] dark:hover:text-[#ecd599] dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
             >
-              <Link to="/articles">
+              <a
+                href="#latest-articles-section"
+                onClick={(e) => {
+                  e.preventDefault();
+                  const el = document.getElementById("latest-articles-section");
+                  if (el) {
+                    el.scrollIntoView({ behavior: "smooth", block: "start" });
+                    setTimeout(() => {
+                      const rect = el.getBoundingClientRect();
+                      const headerOffset = window.innerWidth < 1024 ? 100 : 64;
+                      if (Math.abs(rect.top - headerOffset) > 40) {
+                        el.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }
+                    }, 450);
+                  }
+                }}
+              >
                 <FileText className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58]" />
                 <span>{lang === "bn" ? "আর্টিকেল" : "Articles"}</span>
-              </Link>
+              </a>
             </Button>
 
             <Button
@@ -856,7 +872,7 @@ function HomePage() {
       </section>
 
       {/* আর্টিকেল সেকশন */}
-      <section id="latest-articles-section" className="border-t border-border bg-secondary/40 scroll-mt-6 section-deferred">
+      <section id="latest-articles-section" className="border-t border-border bg-secondary/40 scroll-mt-24 lg:scroll-mt-16 section-deferred">
         <div className="mx-auto w-full max-w-6xl px-4 py-14">
           <div className="flex items-end justify-between gap-4">
             <div>
