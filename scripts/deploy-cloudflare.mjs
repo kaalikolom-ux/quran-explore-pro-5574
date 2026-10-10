@@ -9,8 +9,7 @@ normalizeHeadersFile(path.resolve("public/_headers"));
 
 const wranglerConfigPath = path.resolve(".output/server/wrangler.json");
 const targetWorkers = [
-  "quran-explore-pro-5574",               // Powers wooniche.com (apex domain)
-  "kaalikolom-ux-quran-explore-pro-5574", // Powers www.wooniche.com
+  "quran-explore-pro-5574", // Powers wooniche.com & www.wooniche.com
 ];
 
 for (const workerName of targetWorkers) {
