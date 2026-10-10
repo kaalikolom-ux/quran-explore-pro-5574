@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useRouterState } from "@tanstack/react-router";
 
 const SESSION_STORAGE_KEY = "qe_visitor_session_id_v1";
-const HEARTBEAT_INTERVAL_MS = 20000; // 20 seconds
+const HEARTBEAT_INTERVAL_MS = 60000; // 60 seconds
 
 export function getOrCreateSessionId(): string {
   if (typeof window === "undefined") return "";

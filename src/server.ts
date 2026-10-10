@@ -447,8 +447,11 @@ export default {
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);
 
-      // Purge L1 & L2 caches immediately when any mutation (POST/PUT/PATCH/DELETE) succeeds
-      if (!isGet && normalized.status < 400) {
+      // Purge L1 & L2 caches immediately when any admin/content mutation (POST/PUT/PATCH/DELETE) succeeds
+      const isVisitorBeacon =
+        url.pathname.startsWith("/api/public/analytics") ||
+        url.pathname.startsWith("/api/public/contact");
+      if (!isGet && !isVisitorBeacon && normalized.status < 400) {
         const prevVersion = effectiveBuildVersion;
         MEMORY_CACHE.clear();
         cacheEpoch++;

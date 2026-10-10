@@ -469,8 +469,12 @@ export async function flushPendingSyncQueue(): Promise<number> {
 }
 
 /** Perform full bidirectional sync with Cloudflare D1 (wooniche.com Edge API) */
-export async function performDualSync(queryClient?: any): Promise<boolean> {
+export async function performDualSync(
+  queryClient?: any,
+  options?: { lightBoot?: boolean }
+): Promise<boolean> {
   if (currentStatus.isSyncing) return false;
+  const isLightBoot = Boolean(options?.lightBoot);
 
   currentStatus.isSyncing = true;
   notifyListeners();
@@ -479,7 +483,7 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
     // 1. Flush any pending offline changes
     await flushPendingSyncQueue();
 
-    // 2. Fetch fresh published articles from Cloudflare D1 Edge API (all 328+ articles)
+    // 2. Fetch fresh published articles metadata from Cloudflare D1 Edge API
     let apiArticles: any[] = [];
     try {
       const isLocalOrApp =
@@ -505,6 +509,9 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
         if (json && Array.isArray(json.articles)) {
           apiArticles = json.articles;
         }
+        if (json && Array.isArray(json.categories) && json.categories.length > 0) {
+          await cacheDynamicCategories(json.categories);
+        }
       }
     } catch (apiErr) {
       console.warn("D1 sync: Edge API fetch notice:", apiErr);
@@ -521,13 +528,15 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
     const mergedArticles = Array.from(combinedMap.values());
 
     if (mergedArticles.length > 0) {
-      // 3. Cache them locally for offline persistence
+      // 3. Cache metadata locally for offline persistence
       await cacheDynamicArticles(mergedArticles);
 
-      // Pre-cache full content for top 15 newest articles in background for instant offline opening
-      for (const art of mergedArticles.slice(0, 15)) {
-        if (art.slug) {
-          fetchAndCacheArticle(art.slug).catch(() => {});
+      // Only pre-download full HTML for 15 articles when manual sync is requested (not on every visitor's initial page load)
+      if (!isLightBoot) {
+        for (const art of mergedArticles.slice(0, 15)) {
+          if (art.slug) {
+            fetchAndCacheArticle(art.slug).catch(() => {});
+          }
         }
       }
 
@@ -540,26 +549,6 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
       }
     }
 
-    // 4. Fetch & cache latest categories directly from Cloudflare D1 Edge API
-    try {
-      const isLocalOrApp =
-        typeof window !== "undefined" &&
-        (window.location.hostname.includes("androidplatform.net") ||
-          window.location.hostname === "localhost" ||
-          window.location.protocol === "file:");
-      const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
-
-      const catRes = await fetch(`${baseUrl}/api/public/categories?t=${Date.now()}`);
-      if (catRes.ok) {
-        const dbCats = await catRes.json();
-        if (Array.isArray(dbCats) && dbCats.length > 0) {
-          await cacheDynamicCategories(dbCats);
-        }
-      }
-    } catch (catErr) {
-      console.warn("Dual sync categories cache notice:", catErr);
-    }
-
     // 5. Fetch & cache latest App Design & Layout Settings (Zero-Reinstall OTA sync via Cloudflare D1)
     try {
       const { syncAppDesignSettings } = await import("@/lib/designSync");
@@ -568,8 +557,8 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
       console.warn("Dual sync design settings notice:", designErr);
     }
 
-    // 6. Invalidate TanStack Query caches so UI updates everywhere
-    if (queryClient) {
+    // 6. Invalidate TanStack Query caches on manual sync so UI updates everywhere
+    if (queryClient && !isLightBoot) {
       queryClient.invalidateQueries({ queryKey: ["articles"] });
       queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
       queryClient.invalidateQueries({ queryKey: ["article-single-detail"] });
@@ -590,11 +579,13 @@ export async function performDualSync(queryClient?: any): Promise<boolean> {
       );
     }
 
-    // 7. Full bidirectional sync of Quran ayah translations & metadata overrides from Supabase
-    try {
-      await syncQuranVersesAndTranslations(queryClient);
-    } catch (versesErr) {
-      console.warn("Verses sync notice during dual sync:", versesErr);
+    // 7. Full bidirectional sync of Quran ayah translations & metadata overrides from Supabase (only on manual sync)
+    if (!isLightBoot) {
+      try {
+        await syncQuranVersesAndTranslations(queryClient);
+      } catch (versesErr) {
+        console.warn("Verses sync notice during dual sync:", versesErr);
+      }
     }
 
     currentStatus.isOnline = true;
@@ -910,10 +901,18 @@ export function useDualSupportSync() {
     window.addEventListener("online", onOnline);
     window.addEventListener("offline", onOffline);
 
-    // Initial check on mount: perform background sync once (gracefully fails if offline)
+    // Initial check on mount: perform lightweight background sync once (deferred to idle)
     if (isInitialMount.current) {
       isInitialMount.current = false;
-      performDualSync(queryClient).catch(() => {});
+      if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+        (window as any).requestIdleCallback(() => {
+          performDualSync(queryClient, { lightBoot: true }).catch(() => {});
+        });
+      } else {
+        setTimeout(() => {
+          performDualSync(queryClient, { lightBoot: true }).catch(() => {});
+        }, 2500);
+      }
     }
 
     return () => {

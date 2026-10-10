@@ -177,32 +177,28 @@ export const Route = createFileRoute("/api/public/analytics")({
           const reportedDuration = Math.max(0, Math.round(body.duration || 0));
           const isClosing = Boolean(body.isClosing);
 
-          // Check if session exists in Supabase
-          let existingSession: VisitorSessionData | null = null;
-          let tableExists = true;
+          // Check if session exists in Cloudflare D1 first (sub-1ms), then in-memory map
+          let existingSession: VisitorSessionData | null = fallbackSessionsMap.get(sessionId) || null;
+          let d1Available = false;
 
           try {
-            const { data, error } = await supabase
-              .from("visitor_sessions" as any)
-              .select("*")
-              .eq("session_id", sessionId)
-              .maybeSingle();
-
-            if (error) {
-              if (error.code === "PGRST205") {
-                tableExists = false;
-              }
-            } else if (data) {
-              existingSession = data as unknown as VisitorSessionData;
+            const { d1QueryOne } = await import("@/lib/d1");
+            const d1Row = await d1QueryOne<any>(
+              "SELECT * FROM visitor_sessions WHERE session_id = ? LIMIT 1",
+              [sessionId]
+            );
+            if (d1Row) {
+              d1Available = true;
+              existingSession = {
+                ...d1Row,
+                is_online: Boolean(d1Row.is_online),
+                visited_pages:
+                  typeof d1Row.visited_pages === "string"
+                    ? JSON.parse(d1Row.visited_pages || "[]")
+                    : d1Row.visited_pages || [],
+              };
             }
-          } catch {
-            tableExists = false;
-          }
-
-          // Fallback to in-memory map if table doesn't exist yet
-          if (!tableExists && !existingSession) {
-            existingSession = fallbackSessionsMap.get(sessionId) || null;
-          }
+          } catch {}
 
           const firstSeenAt = existingSession?.first_seen_at || nowIso;
           const firstSeenTime = new Date(firstSeenAt).getTime();
@@ -254,11 +250,12 @@ export const Route = createFileRoute("/api/public/analytics")({
             referrer: body.referrer || existingSession?.referrer || "",
           };
 
-          // 1. Persist directly to Cloudflare D1
+          // 1. Persist directly to Cloudflare D1 (Edge SQLite, sub-1ms)
+          let d1Saved = false;
           try {
             const { d1Execute } = await import("@/lib/d1");
             const targetId = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
-            await d1Execute(`
+            const res = await d1Execute(`
               INSERT INTO visitor_sessions (
                 id, session_id, ip_address, country, city, user_agent, device_type, browser, os,
                 initial_path, current_path, page_views, visited_pages, first_seen_at, last_active_at,
@@ -292,21 +289,16 @@ export const Route = createFileRoute("/api/public/analytics")({
               sessionPayload.is_online ? 1 : 0,
               sessionPayload.referrer || null,
             ]);
+            d1Saved = Boolean(res?.success);
           } catch {}
 
-          // 2. Mirror to Supabase visitor_sessions
-          if (tableExists) {
+          // 2. Fallback to Supabase ONLY if Cloudflare D1 is not available
+          if (!d1Saved && !d1Available) {
             try {
-              const { error: upsertErr } = await supabase
+              await supabase
                 .from("visitor_sessions" as any)
                 .upsert(sessionPayload as any, { onConflict: "session_id" });
-
-              if (upsertErr && upsertErr.code === "PGRST205") {
-                tableExists = false;
-              }
-            } catch {
-              tableExists = false;
-            }
+            } catch {}
           }
 
           // Always store in memory fallback map for redundancy and instant queries
@@ -314,22 +306,6 @@ export const Route = createFileRoute("/api/public/analytics")({
           if (fallbackSessionsMap.size > 500) {
             const firstKey = fallbackSessionsMap.keys().next().value;
             if (firstKey) fallbackSessionsMap.delete(firstKey);
-          }
-
-          // Also backup in site_settings if table does not exist
-          if (!tableExists) {
-            try {
-              const recentList = Array.from(fallbackSessionsMap.values()).slice(-100);
-              await supabase.from("site_settings").upsert(
-                {
-                  key: "visitor_live_sessions_backup",
-                  value: JSON.stringify(recentList),
-                  is_public: true,
-                  updated_at: nowIso,
-                },
-                { onConflict: "key" }
-              );
-            } catch {}
           }
 
           return Response.json(
@@ -431,7 +407,7 @@ export const Route = createFileRoute("/api/public/analytics")({
           }
 
           const now = Date.now();
-          const onlineThreshold = 45 * 1000; // 45 seconds
+          const onlineThreshold = 90 * 1000; // 90 seconds
           const idleThreshold = 5 * 60 * 1000; // 5 minutes
 
           // Filter by timeframe: "today" uses a 24-hour window so daytime visitors don't vanish on UTC midnight
