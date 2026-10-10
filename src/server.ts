@@ -59,6 +59,13 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 declare const __BUILD_ID__: string | undefined;
 const BUILD_VERSION = typeof __BUILD_ID__ !== "undefined" ? __BUILD_ID__ : ("v" + Date.now());
+let cacheEpoch = 0;
+
+const STATIC_META_MAP = new Map<string, (typeof STATIC_ARTICLES_META)[number]>();
+for (const item of STATIC_ARTICLES_META) {
+  if (item.slug) STATIC_META_MAP.set(item.slug, item);
+  if (item.id) STATIC_META_MAP.set(item.id, item);
+}
 
 interface MemoryCacheEntry {
   body: Uint8Array;
@@ -89,6 +96,7 @@ export default {
         (globalThis as any).__CF_AI__ = (env as any).AI;
       }
 
+      const effectiveBuildVersion = `${(env as any)?.BUILD_TIMESTAMP || BUILD_VERSION}-${cacheEpoch}`;
       const url = new URL(request.url);
 
       // Canonical Domain Redirect: enforce apex domain wooniche.com
@@ -191,7 +199,7 @@ export default {
         }
 
         // B. Check L2 Cloudflare Edge Cache (caches.default)
-        const sbCacheUrlString = `https://${url.hostname || "wooniche.com"}/api/supabase${targetPath}${url.search ? url.search + "&" : "?"}__cf_v=${BUILD_VERSION}`;
+        const sbCacheUrlString = `https://${url.hostname || "wooniche.com"}/api/supabase${targetPath}${url.search ? url.search + "&" : "?"}__cf_v=${effectiveBuildVersion}`;
         const sbCacheKey = new Request(sbCacheUrlString, { method: "GET" });
         if (isPublicRead && cfCache) {
           try {
@@ -275,6 +283,7 @@ export default {
         // On mutation (POST, PUT, PATCH, DELETE) purge memory cache so updates appear instantly
         if (!isGetMethod && upstreamResponse.status < 400) {
           MEMORY_CACHE.clear();
+          cacheEpoch++;
         }
 
         // C. Cache public Supabase read queries at Cloudflare Edge
@@ -338,6 +347,7 @@ export default {
         url.searchParams.has("fresh") ||
         url.searchParams.has("preview") ||
         url.searchParams.has("_t") ||
+        url.searchParams.get("admin") === "1" ||
         url.pathname.startsWith("/admin") ||
         url.pathname.startsWith("/auth") ||
         url.pathname.startsWith("/api/admin") ||
@@ -363,6 +373,7 @@ export default {
         "gclid",
         "_speed_test",
         "_t",
+        "t",
         "ref",
       ];
       for (const p of trackingParams) {
@@ -389,8 +400,7 @@ export default {
         }
       }
 
-
-      const cacheUrlString = `https://${url.hostname || "wooniche.com"}${cachePathKey}${queryString ? "&" : "?"}__cf_v=${BUILD_VERSION}`;
+      const cacheUrlString = `https://${url.hostname || "wooniche.com"}${cachePathKey}${queryString ? "&" : "?"}__cf_v=${effectiveBuildVersion}`;
       const cacheKey = new Request(cacheUrlString, { method: "GET" });
 
       // 2. L2 Cloudflare Worker Cache Lookup (caches.default)
@@ -400,6 +410,11 @@ export default {
           if (edgeCached) {
             const bodyBuffer = await edgeCached.arrayBuffer();
             const h = new Headers(edgeCached.headers);
+            if ((h.get("content-type") || "").includes("text/html")) {
+              h.set("Cache-Control", "public, max-age=0, must-revalidate");
+              h.set("Cloudflare-CDN-Cache-Control", "no-cache");
+              h.set("CDN-Cache-Control", "no-cache");
+            }
             h.set("CF-Cache-Status", "HIT");
             h.set("X-Edge-Cache", "HIT");
             h.set("X-Cache-Level", "L2-EDGE");
@@ -431,6 +446,24 @@ export default {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);
+
+      // Purge L1 & L2 caches immediately when any mutation (POST/PUT/PATCH/DELETE) succeeds
+      if (!isGet && normalized.status < 400) {
+        const prevVersion = effectiveBuildVersion;
+        MEMORY_CACHE.clear();
+        cacheEpoch++;
+        if (cfCache) {
+          const host = url.hostname || "wooniche.com";
+          const pathsToPurge = ["/", "/articles", "/api/public/articles", "/api/public/settings"];
+          dispatchWaitUntil(
+            Promise.allSettled(
+              pathsToPurge.map((p) =>
+                cfCache.delete(new Request(`https://${host}${p}?__cf_v=${prevVersion}`, { method: "GET" }))
+              )
+            )
+          );
+        }
+      }
 
       if (isDynamic) {
         const h = new Headers(normalized.headers);
@@ -504,9 +537,10 @@ export default {
                 cleanSlug = decodeURIComponent(rawSlug);
               } catch {}
               const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[rawSlug] || cleanSlug;
-              const art = STATIC_ARTICLES_META.find(
-                (a) => a.slug === effectiveSlug || a.slug === cleanSlug || a.slug === rawSlug || a.id === cleanSlug || a.id === rawSlug
-              );
+              const art =
+                STATIC_META_MAP.get(effectiveSlug) ||
+                STATIC_META_MAP.get(cleanSlug) ||
+                STATIC_META_MAP.get(rawSlug);
               if (art) {
                 const canonicalSlug = art.slug || effectiveSlug || cleanSlug;
                 const articleUrl = `https://wooniche.com/articles/${canonicalSlug}`;
@@ -570,13 +604,18 @@ export default {
             expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
           });
 
-          // Populate L2 Edge Cache (caches.default)
+          // Populate L2 Edge Cache (caches.default) using cacheable headers
+          // (The cacheKey already includes __cf_v=effectiveBuildVersion so it auto-invalidates on deploy/mutation)
           if (cfCache) {
             try {
+              const edgeHeaders = new Headers(h);
+              edgeHeaders.set("Cache-Control", "public, max-age=180, s-maxage=180");
+              edgeHeaders.delete("Cloudflare-CDN-Cache-Control");
+              edgeHeaders.delete("CDN-Cache-Control");
               const cacheResponse = new Response(bodyBuffer, {
                 status: normalized.status,
                 statusText: normalized.statusText,
-                headers: h,
+                headers: edgeHeaders,
               });
               dispatchWaitUntil(cfCache.put(cacheKey, cacheResponse));
             } catch {

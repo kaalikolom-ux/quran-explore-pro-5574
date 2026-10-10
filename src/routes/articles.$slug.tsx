@@ -216,7 +216,52 @@ export const Route = createFileRoute("/articles/$slug")({
     } catch {}
     const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[params.slug] || cleanSlug;
 
-    // 1. Check STATIC_ARTICLES (instant in-memory, 0ms load)
+    const reverseAliases: string[] = [];
+    for (const [k, v] of Object.entries(SLUG_ALIASES)) {
+      if (v === effectiveSlug || v === cleanSlug || v === params.slug) {
+        reverseAliases.push(k);
+      }
+    }
+
+    const slugCandidates = Array.from(
+      new Set([effectiveSlug, params.slug, cleanSlug, ...reverseAliases].filter(Boolean))
+    );
+
+    // 1. Direct Cloudflare D1 Edge Query first (sub-1ms on Cloudflare SSR without loading 14.7MB static bundle)
+    for (const candidate of slugCandidates) {
+      try {
+        const d1Art = await d1FindArticle(candidate);
+        if (d1Art) {
+          if (d1Art.deleted_at) {
+            return { article: null, navArticles: getNavArticles(params.slug, null) };
+          }
+          if (
+            d1Art.published !== false &&
+            d1Art.published !== 0 &&
+            ((d1Art.content_bn && d1Art.content_bn.trim().length > 20) ||
+             (d1Art.content_en && d1Art.content_en.trim().length > 20))
+          ) {
+            return { article: d1Art, navArticles: getNavArticles(params.slug, d1Art) };
+          }
+        }
+      } catch {}
+    }
+
+    // 1.5 Check IndexedDB offline cache (0ms instant offline load on client browser)
+    try {
+      const cached = (await getCachedArticleBySlug(effectiveSlug)) || (await getCachedArticleBySlug(cleanSlug || params.slug));
+      if (
+        cached &&
+        !cached.deleted_at &&
+        cached.published !== false &&
+        ((cached.content_bn && cached.content_bn.trim().length > 20) ||
+         (cached.content_en && cached.content_en.trim().length > 20))
+      ) {
+        return { article: cached, navArticles: getNavArticles(params.slug, cached) };
+      }
+    } catch {}
+
+    // 2. Fallback to STATIC_ARTICLES bundle (only loaded if D1 and IndexedDB did not match)
     let staticMatch: any = null;
     try {
       const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
@@ -240,49 +285,8 @@ export const Route = createFileRoute("/articles/$slug")({
       return { article: art, navArticles: getNavArticles(params.slug, art) };
     }
 
-    // 1.5 Check IndexedDB offline cache (0ms instant offline load for over-the-air synced articles)
+    // 3. Query Edge API or Supabase fallback
     try {
-      const cached = (await getCachedArticleBySlug(effectiveSlug)) || (await getCachedArticleBySlug(cleanSlug || params.slug));
-      if (
-        cached &&
-        !cached.deleted_at &&
-        cached.published !== false &&
-        ((cached.content_bn && cached.content_bn.trim().length > 20) ||
-         (cached.content_en && cached.content_en.trim().length > 20))
-      ) {
-        return { article: cached, navArticles: getNavArticles(params.slug, cached) };
-      }
-    } catch {}
-
-    // 2. Query Cloudflare D1 first (Edge SQLite, sub-1ms)
-    try {
-      const reverseAliases: string[] = [];
-      for (const [k, v] of Object.entries(SLUG_ALIASES)) {
-        if (v === effectiveSlug || v === cleanSlug || v === params.slug) {
-          reverseAliases.push(k);
-        }
-      }
-
-      const slugCandidates = Array.from(
-        new Set([effectiveSlug, params.slug, cleanSlug, ...reverseAliases].filter(Boolean))
-      );
-
-      // A. Direct D1 Edge Query (available on Cloudflare SSR)
-      for (const candidate of slugCandidates) {
-        try {
-          const d1Art = await d1FindArticle(candidate);
-          if (
-            d1Art &&
-            !d1Art.deleted_at &&
-            d1Art.published !== false &&
-            ((d1Art.content_bn && d1Art.content_bn.trim().length > 20) ||
-             (d1Art.content_en && d1Art.content_en.trim().length > 20))
-          ) {
-            return { article: d1Art, navArticles: getNavArticles(params.slug, d1Art) };
-          }
-        } catch {}
-      }
-
       // B. Edge Public API fetch (sub-5ms worldwide CDN / D1 bridge)
       try {
         const isLocalOrApp =
@@ -918,9 +922,17 @@ function SingleArticlePage() {
       // ১. অফলাইন ডায়নামিক ক্যাশ চেক করা (IndexedDB / LocalStorage)
       const cached = (await getCachedArticleBySlug(effectiveSlug)) || (await getCachedArticleBySlug(cleanSlug || slug));
 
-      // ২. লোকাল স্ট্যাটিক বান্ডেল মেলানো
+      // ২. wooniche.com Edge D1 API থেকে সরাসরি ফেচ করা (যাতে অ্যাপে ও ওয়েবে সাথে সাথে রিয়েল-টাইম চলে আসে)
+      let onlineArt: any = null;
+      try {
+        onlineArt = (await fetchAndCacheArticle(effectiveSlug)) || (await fetchAndCacheArticle(cleanSlug || slug));
+      } catch (netErr) {
+        console.warn("Direct online article fetch failed:", netErr);
+      }
+
+      // ৩. লোকাল স্ট্যাটিক বান্ডেল মেলানো (কেবল প্রয়োজন হলে ১৪.৭ মেগাবাইট মডিউল লোড করা হবে)
       let staticMatch = loaderData?.article;
-      if (!staticMatch) {
+      if (!isArticleComplete(staticMatch) && !isArticleComplete(onlineArt) && !isArticleComplete(cached)) {
         try {
           const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
           staticMatch = STATIC_ARTICLES.find(
@@ -929,97 +941,91 @@ function SingleArticlePage() {
         } catch {}
       }
 
-      // ৩. wooniche.com API থেকে সরাসরি ফেচ করা (যাতে অ্যাপে সাথে সাথে রিয়েল-টাইম চলে আসে)
-      let onlineArt: any = null;
-      try {
-        onlineArt = (await fetchAndCacheArticle(effectiveSlug)) || (await fetchAndCacheArticle(cleanSlug || slug));
-      } catch (netErr) {
-        console.warn("Direct online article fetch failed:", netErr);
-      }
-
-      // ৪. ডাটাবেজ (Supabase) চেক করা
+      // ৪. ডাটাবেজ (Supabase) ফলব্যাক চেক করা (কেবল তখনই যখন D1 Edge API বা স্ট্যাটিক ডেটাতে পাওয়া যায়নি)
       let dbArt: any = null;
-      try {
-        const reverseAliases: string[] = [];
-        for (const [k, v] of Object.entries(SLUG_ALIASES)) {
-          if (v === effectiveSlug || v === cleanSlug || v === slug) {
-            reverseAliases.push(k);
-          }
-        }
-
-        const supabase = await getSupabase();
-        const slugCandidates = Array.from(
-          new Set([effectiveSlug, slug, cleanSlug, ...reverseAliases].filter(Boolean))
-        );
-        for (const candidate of slugCandidates) {
-          const { data } = await supabase
-            .from("articles")
-            .select("*")
-            .eq("slug", candidate)
-            .maybeSingle();
-          if (data) {
-            dbArt = data;
-            break;
-          }
-        }
-
-        if (!dbArt && (isUuid(cleanSlug) || isUuid(slug))) {
-          const targetId = isUuid(cleanSlug) ? cleanSlug : slug;
-          const { data: dbArtById } = await supabase
-            .from("articles")
-            .select("*")
-            .eq("id", targetId)
-            .maybeSingle();
-          if (dbArtById) dbArt = dbArtById;
-        }
-
-        // Try PRECOMPILED_DB_SLUG_MAP reverse lookup
-        if (!dbArt) {
-          for (const [id, s] of Object.entries(PRECOMPILED_DB_SLUG_MAP)) {
-            if (s === effectiveSlug || s === cleanSlug || s === slug) {
-              const { data: dataMapped } = await supabase
-                .from("articles")
-                .select("*")
-                .eq("id", id)
-                .maybeSingle();
-              if (dataMapped) {
-                dbArt = dataMapped;
-                break;
-              }
+      if (!isArticleComplete(onlineArt) && !isArticleComplete(staticMatch)) {
+        try {
+          const reverseAliases: string[] = [];
+          for (const [k, v] of Object.entries(SLUG_ALIASES)) {
+            if (v === effectiveSlug || v === cleanSlug || v === slug) {
+              reverseAliases.push(k);
             }
           }
-        }
 
-        // Fallback: match by title keywords or partial slug
-        if (!dbArt) {
-          const slugTokens = cleanSlug.split("-").filter((t) => t.length > 3);
-          if (slugTokens.length > 0) {
-            const { data: dbAll } = await supabase
+          const supabase = await getSupabase();
+          const slugCandidates = Array.from(
+            new Set([effectiveSlug, slug, cleanSlug, ...reverseAliases].filter(Boolean))
+          );
+          for (const candidate of slugCandidates) {
+            const { data } = await supabase
               .from("articles")
               .select("*")
-              .limit(100);
-            if (Array.isArray(dbAll)) {
-              const match = dbAll.find((a) => {
-                const aSlug = (a.slug || "").toLowerCase();
-                return (
-                  slugTokens.filter((tok) => aSlug.includes(tok.toLowerCase())).length >=
-                  Math.min(2, slugTokens.length)
-                );
-              });
-              if (match) {
-                dbArt = match;
+              .eq("slug", candidate)
+              .maybeSingle();
+            if (data) {
+              dbArt = data;
+              break;
+            }
+          }
+
+          if (!dbArt && (isUuid(cleanSlug) || isUuid(slug))) {
+            const targetId = isUuid(cleanSlug) ? cleanSlug : slug;
+            const { data: dbArtById } = await supabase
+              .from("articles")
+              .select("*")
+              .eq("id", targetId)
+              .maybeSingle();
+            if (dbArtById) dbArt = dbArtById;
+          }
+
+          // Try PRECOMPILED_DB_SLUG_MAP reverse lookup
+          if (!dbArt) {
+            for (const [id, s] of Object.entries(PRECOMPILED_DB_SLUG_MAP)) {
+              if (s === effectiveSlug || s === cleanSlug || s === slug) {
+                const { data: dataMapped } = await supabase
+                  .from("articles")
+                  .select("*")
+                  .eq("id", id)
+                  .maybeSingle();
+                if (dataMapped) {
+                  dbArt = dataMapped;
+                  break;
+                }
               }
             }
           }
+
+          // Fallback: match by title keywords or partial slug
+          if (!dbArt) {
+            const slugTokens = cleanSlug.split("-").filter((t) => t.length > 3);
+            if (slugTokens.length > 0) {
+              const { data: dbAll } = await supabase
+                .from("articles")
+                .select("*")
+                .limit(100);
+              if (Array.isArray(dbAll)) {
+                const match = dbAll.find((a) => {
+                  const aSlug = (a.slug || "").toLowerCase();
+                  return (
+                    slugTokens.filter((tok) => aSlug.includes(tok.toLowerCase())).length >=
+                    Math.min(2, slugTokens.length)
+                  );
+                });
+                if (match) {
+                  dbArt = match;
+                }
+              }
+            }
+          }
+        } catch (dbErr) {
+          console.warn("Supabase query error in articles.$slug:", dbErr);
         }
-      } catch (dbErr) {
-        console.warn("Supabase query error in articles.$slug:", dbErr);
       }
 
       // ৫. একাধিক উৎসের মধ্যে সর্বশেষ ও পূর্ণাঙ্গ সংস্করণ বাছাই
       // যদি staticMatch উপস্থিত থাকে এবং কোনো DB আপডেট না থাকে, তবে কোডবেসের staticMatch সর্বদা লোকাল ক্যাশের চেয়ে প্রাধান্য পাবে
       let effectiveCached = cached && isArticleComplete(cached) ? cached : null;
-      if (staticMatch && effectiveCached && !dbArt) {
+      if (staticMatch && effectiveCached && !dbArt && !onlineArt) {
         // স্ট্যাটিক আর্টিকেলের ক্ষেত্রে কোডবেসের ভার্সনটিই মূল সত্য, লোকাল ব্রাউজারের পুরনো স্ন্যাপশট নয়
         effectiveCached = null;
       }

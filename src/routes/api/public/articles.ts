@@ -14,6 +14,16 @@ const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Requested-With",
 };
 
+const STATIC_META_MAP = new Map<string, (typeof STATIC_ARTICLES_META)[number]>();
+for (const item of STATIC_ARTICLES_META) {
+  if (item.slug) STATIC_META_MAP.set(item.slug, item);
+  if (item.id) STATIC_META_MAP.set(item.id, item);
+}
+
+let cachedPublicListJson: string | null = null;
+let cachedPublicListExpiresAt = 0;
+const PUBLIC_LIST_CACHE_TTL_MS = 60 * 1000;
+
 export const Route = createFileRoute("/api/public/articles")({
   server: {
     handlers: {
@@ -74,21 +84,15 @@ export const Route = createFileRoute("/api/public/articles")({
             } catch {}
             const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[slugParam] || cleanSlug;
 
-            // A. Check in STATIC_ARTICLES
-            const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
-            const staticMatch = STATIC_ARTICLES.find(
-              (a) =>
-                a.slug === slugParam ||
-                a.slug === cleanSlug ||
-                a.slug === effectiveSlug ||
-                a.id === slugParam ||
-                a.id === cleanSlug
-            );
+            // Check lightweight STATIC_META_MAP in O(1) (0ms, no 14.7MB module load)
+            const metaMatch =
+              STATIC_META_MAP.get(effectiveSlug) ||
+              STATIC_META_MAP.get(cleanSlug) ||
+              STATIC_META_MAP.get(slugParam);
 
-            // B. Also check Supabase DB
+            // Check Cloudflare D1 first (sub-1ms), then Supabase fallback if needed
             let dbMatch: any = null;
             try {
-              // Find reverse alias matches
               const reverseAliases: string[] = [];
               for (const [k, v] of Object.entries(SLUG_ALIASES)) {
                 if (v === effectiveSlug || v === cleanSlug || v === slugParam) {
@@ -161,11 +165,33 @@ export const Route = createFileRoute("/api/public/articles")({
               );
             }
 
+            // Only load 14.7MB staticArticlesData if D1/DB doesn't have the article content
+            // or if static meta indicates a newer static update timestamp
+            const dbTime = dbMatch ? new Date(dbMatch.updated_at || dbMatch.created_at || 0).getTime() : 0;
+            const metaTime = metaMatch ? new Date(metaMatch.updated_at || metaMatch.created_at || 0).getTime() : 0;
+            const needsFullStaticLoad = !dbMatch || !dbMatch.content_bn || (metaMatch && metaTime > dbTime);
+
+            let staticMatch: any = metaMatch || null;
+            if (needsFullStaticLoad) {
+              const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
+              staticMatch =
+                STATIC_ARTICLES.find(
+                  (a) =>
+                    a.slug === slugParam ||
+                    a.slug === cleanSlug ||
+                    a.slug === effectiveSlug ||
+                    a.id === slugParam ||
+                    a.id === cleanSlug
+                ) || staticMatch;
+            }
+
             let resultArticle = staticMatch;
             if (dbMatch && staticMatch) {
-              const dbTime = new Date(dbMatch.updated_at || dbMatch.created_at || 0).getTime();
-              const staticTime = new Date(staticMatch.updated_at || staticMatch.created_at || 0).getTime();
-              resultArticle = staticTime >= dbTime ? { ...dbMatch, ...staticMatch } : { ...staticMatch, ...dbMatch };
+              const staticFullTime = new Date(staticMatch.updated_at || staticMatch.created_at || 0).getTime();
+              resultArticle =
+                needsFullStaticLoad && staticFullTime >= dbTime
+                  ? { ...dbMatch, ...staticMatch }
+                  : { ...staticMatch, ...dbMatch };
             } else if (dbMatch) {
               resultArticle = dbMatch;
             }
@@ -192,7 +218,22 @@ export const Route = createFileRoute("/api/public/articles")({
           }
 
           // 2. All articles list requested
-          // Fetch Supabase published articles (excluding trashed ones)
+          const listHeaders = {
+            ...CORS_HEADERS,
+            "Content-Type": "application/json; charset=utf-8",
+            "Cache-Control": "public, max-age=60, s-maxage=3600, stale-while-revalidate=86400",
+            "Cloudflare-CDN-Cache-Control": "max-age=3600, stale-while-revalidate=86400",
+            "CDN-Cache-Control": "max-age=3600, stale-while-revalidate=86400",
+          };
+
+          if (fullParam !== "1" && cachedPublicListJson && cachedPublicListExpiresAt > Date.now()) {
+            return new Response(cachedPublicListJson, {
+              status: 200,
+              headers: listHeaders,
+            });
+          }
+
+          // Fetch D1 / Supabase published articles (excluding trashed ones)
           let dbArticles: any[] = [];
           let dbCategories: any[] = [];
           try {
@@ -258,15 +299,27 @@ export const Route = createFileRoute("/api/public/articles")({
               ? (await import("@/lib/staticArticlesData")).STATIC_ARTICLES
               : STATIC_ARTICLES_META;
 
-          // Merge both, deduplicate by slug or id
+          let fullStaticMap: Map<string, any> | null = null;
+          if (fullParam === "1") {
+            fullStaticMap = new Map();
+            for (const item of staticList) {
+              if (item.slug) fullStaticMap.set(item.slug, item);
+              if (item.id) fullStaticMap.set(item.id, item);
+            }
+          }
+
+          // Merge both, deduplicate by slug and id in O(N) time
           const seen = new Set<string>();
           const merged: any[] = [];
 
           // Add database articles, preserving authentic English title/excerpt from staticList
           for (const art of dbArticles) {
-            const key = art.slug || art.id;
-            if (key) seen.add(key);
-            const staticMatch = staticList.find((s) => s.slug === key || s.id === key);
+            if (art.slug) seen.add(art.slug);
+            if (art.id) seen.add(art.id);
+            const lookupMap = fullStaticMap || STATIC_META_MAP;
+            const staticMatch =
+              (art.slug ? lookupMap.get(art.slug) : undefined) ||
+              (art.id ? lookupMap.get(art.id) : undefined);
             const hasBnInTitleEn = !art.title_en || /[\u0980-\u09FF]/.test(art.title_en);
             const finalTitleEn = !hasBnInTitleEn ? art.title_en : (staticMatch?.title_en || art.title_en);
             const finalExcerptEn = art.excerpt_en || staticMatch?.excerpt_en || null;
@@ -277,11 +330,12 @@ export const Route = createFileRoute("/api/public/articles")({
             });
           }
 
-          // Add static articles not in database or prioritize newer
+          // Add static articles not in database
           for (const sa of staticList) {
-            const key = sa.slug || sa.id;
-            if (key && !seen.has(key)) {
-              seen.add(key);
+            const isSeen = (sa.slug && seen.has(sa.slug)) || (sa.id && seen.has(sa.id));
+            if (!isSeen) {
+              if (sa.slug) seen.add(sa.slug);
+              if (sa.id) seen.add(sa.id);
               merged.push(sa);
             }
           }
@@ -292,23 +346,22 @@ export const Route = createFileRoute("/api/public/articles")({
             return tB - tA;
           });
 
-          return Response.json(
-            {
-              articles: merged,
-              categories: finalCategories,
-              total: merged.length,
-              synced_at: new Date().toISOString(),
-            },
-            {
-              headers: {
-                ...CORS_HEADERS,
-                "Content-Type": "application/json; charset=utf-8",
-                "Cache-Control": "public, max-age=60, s-maxage=3600, stale-while-revalidate=86400",
-                "Cloudflare-CDN-Cache-Control": "max-age=3600, stale-while-revalidate=86400",
-                "CDN-Cache-Control": "max-age=3600, stale-while-revalidate=86400",
-              },
-            }
-          );
+          const responsePayload = JSON.stringify({
+            articles: merged,
+            categories: finalCategories,
+            total: merged.length,
+            synced_at: new Date().toISOString(),
+          });
+
+          if (fullParam !== "1") {
+            cachedPublicListJson = responsePayload;
+            cachedPublicListExpiresAt = Date.now() + PUBLIC_LIST_CACHE_TTL_MS;
+          }
+
+          return new Response(responsePayload, {
+            status: 200,
+            headers: listHeaders,
+          });
         } catch (err: any) {
           return Response.json(
             { error: err?.message || "Failed to fetch articles" },
@@ -323,6 +376,10 @@ export const Route = createFileRoute("/api/public/articles")({
           if (!isAdmin) {
             return Response.json({ ok: false, error: "unauthorized" }, { status: 401, headers: CORS_HEADERS });
           }
+
+          // Invalidate cached public list immediately on any admin mutation
+          cachedPublicListJson = null;
+          cachedPublicListExpiresAt = 0;
 
           const body = await request.json().catch(() => ({}));
           const action = body.action || "save";
