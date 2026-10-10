@@ -40,6 +40,7 @@ import { useFeaturedArticles } from "@/lib/featuredArticles";
 import { formatNumberBn } from "@/lib/visitorTracker";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 import { ARTICLE_TOPICS } from "@/lib/articleTopics";
+import { scrollToHero } from "@/lib/utils";
 
 const TOPIC_ICONS: Record<string, any> = {
   Sparkles,
@@ -179,9 +180,16 @@ export function SiteHeader() {
           {/* লোগো ও ব্র্যান্ডিং (Left side - সবসময় সম্পূর্ণ দৃশ্যমান, shrink-0) */}
           <Link 
             to="/" 
+            resetScroll={true}
             title={lang === "bn" ? "কুরআন অন্বেষা — হোম" : "Quran Explorer — Home"}
             aria-label={lang === "bn" ? "কুরআন অন্বেষা — হোম" : "Quran Explorer — Home"}
-            className="group flex items-center gap-2 sm:gap-2.5 shrink-0 select-none mr-1 sm:mr-4"
+            onClick={(e) => {
+              if (currentPath === "/") {
+                e.preventDefault();
+                scrollToHero();
+              }
+            }}
+            className="group flex items-center gap-2 sm:gap-2.5 shrink-0 select-none mr-1 sm:mr-4 cursor-pointer"
           >
             <QuranLogoBadge className="h-8.5 w-8.5 sm:h-9.5 sm:w-9.5 rounded-[5px] shrink-0" iconClassName="size-4.5 sm:size-5" />
             <QuranExplorerLogo size="md" />
@@ -416,12 +424,24 @@ export function SiteHeader() {
                 );
               }
 
+              const isHome = item.to === "/";
               return (
                 <Link
                   key={item.to}
                   to={item.to}
+                  resetScroll={isHome ? true : undefined}
                   title={item.label}
-                  className={`flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2.5 py-1.5 text-xs font-medium transition-all whitespace-nowrap ${
+                  onClick={
+                    isHome
+                      ? (e) => {
+                          if (currentPath === "/") {
+                            e.preventDefault();
+                            scrollToHero();
+                          }
+                        }
+                      : undefined
+                  }
+                  className={`flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2.5 py-1.5 text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
                     isActive
                       ? "bg-secondary text-foreground font-semibold"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"

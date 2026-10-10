@@ -30,6 +30,7 @@ import { useCategories, useMenuItems } from "@/lib/menu";
 import { useFeaturedArticles } from "@/lib/featuredArticles";
 import { formatNumberBn } from "@/lib/visitorTracker";
 import { ARTICLE_TOPICS } from "@/lib/articleTopics";
+import { scrollToHero } from "@/lib/utils";
 
 export function SiteBottomBar() {
   const { lang } = usePrefs();
@@ -193,8 +194,15 @@ export function SiteBottomBar() {
           {/* ৩. হোম (Home - মাঝে) */}
           <Link
             to="/"
+            resetScroll={true}
             title={lang === "bn" ? "হোম" : "Home"}
             aria-label={lang === "bn" ? "হোম" : "Home"}
+            onClick={(e) => {
+              if (currentPath === "/") {
+                e.preventDefault();
+                scrollToHero();
+              }
+            }}
             className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
               currentPath === "/"
                 ? "text-primary bg-primary/10 font-bold"
@@ -272,13 +280,23 @@ export function SiteBottomBar() {
                 const isActive = item.search?.tab
                   ? currentPath === item.to && searchTab === item.search.tab
                   : currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
+                const isHome = item.to === "/";
                 return (
                   <React.Fragment key={item.to + (item.search?.tab || "") + item.label}>
                     <Link
                       to={item.to}
+                      resetScroll={isHome ? true : undefined}
                       search={item.search}
-                      onClick={() => setMobileOpen(false)}
-                      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                      onClick={(e) => {
+                        setMobileOpen(false);
+                        if (isHome && currentPath === "/") {
+                          e.preventDefault();
+                          setTimeout(() => {
+                            scrollToHero();
+                          }, 50);
+                        }
+                      }}
+                      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
                         isActive
                           ? "bg-primary/15 text-primary font-bold"
                           : "text-foreground/90 hover:bg-secondary hover:text-foreground"

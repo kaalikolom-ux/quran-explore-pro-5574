@@ -275,6 +275,19 @@ function HomePage() {
     return () => window.removeEventListener("quran:articles-synced", handleSync);
   }, [articles, categoriesQuery]);
 
+  useEffect(() => {
+    const handleScrollHero = () => {
+      const el = document.getElementById("hero-section");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+    window.addEventListener("scroll-to-hero", handleScrollHero);
+    return () => window.removeEventListener("scroll-to-hero", handleScrollHero);
+  }, []);
+
   const { filtered, searchAyahTarget, homeDidYouMean } = useMemo(() => {
     const list = chapters.data ?? [];
     const trimmed = term.trim();
@@ -352,7 +365,7 @@ function HomePage() {
   return (
     <div>
       {/* হিরো সেকশন */}
-      <section className="relative overflow-hidden text-foreground pb-12 sm:pb-16 min-h-[440px] sm:min-h-[500px] contain-paint bg-[var(--gradient-hero)] transition-colors duration-300">
+      <section id="hero-section" className="relative overflow-hidden text-foreground pb-12 sm:pb-16 min-h-[440px] sm:min-h-[500px] contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 scroll-mt-16 sm:scroll-mt-20">
         {/* শুধুমাত্র পিওর ব্যাকগ্রাউন্ড ইমেজ (মোবাইলে লাইটওয়েট ১৩KB ওয়েবপি, ডেস্কে পূর্ণাঙ্গ) */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
           <picture className="w-full h-full">

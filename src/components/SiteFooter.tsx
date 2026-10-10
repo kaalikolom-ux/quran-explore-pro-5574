@@ -14,6 +14,7 @@ import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { formatNumberBn } from "@/lib/visitorTracker";
+import { scrollToHero } from "@/lib/utils";
 
 const footerLinkClass =
   "w-fit rounded-md border border-transparent px-3 py-1.5 text-[#5c4a38] dark:text-muted-foreground transition-all duration-200 hover:bg-[#b88e58]/15 dark:hover:bg-primary/15 hover:text-foreground hover:translate-x-1 font-medium";
@@ -127,7 +128,17 @@ export function SiteFooter() {
         
         {/* ১. পরিচিতি ও সর্ব বামের কলামের সোশ্যাল আইকনসমূহ */}
         <div className="flex flex-col">
-          <Link to="/" className="group inline-flex items-center gap-3 transition-opacity hover:opacity-90 select-none shrink-0">
+          <Link 
+            to="/" 
+            resetScroll={true}
+            onClick={(e) => {
+              if (typeof window !== "undefined" && window.location.pathname === "/") {
+                e.preventDefault();
+                scrollToHero();
+              }
+            }}
+            className="group inline-flex items-center gap-3 transition-opacity hover:opacity-90 select-none shrink-0 cursor-pointer"
+          >
             <QuranLogoBadge className="h-9.5 w-9.5 rounded-[5px]" iconClassName="size-5" />
             <QuranExplorerLogo size="md" />
           </Link>
@@ -156,7 +167,17 @@ export function SiteFooter() {
                 <span>{lang === "en" ? "Menu Links" : "মেনু লিংক"}</span>
               </span>
             </div>
-            <Link to="/" className={footerLinkClass}>
+            <Link 
+              to="/" 
+              resetScroll={true}
+              onClick={(e) => {
+                if (typeof window !== "undefined" && window.location.pathname === "/") {
+                  e.preventDefault();
+                  scrollToHero();
+                }
+              }}
+              className={footerLinkClass}
+            >
               {t("home")}
             </Link>
             <Link to="/about" className={footerLinkClass}>
