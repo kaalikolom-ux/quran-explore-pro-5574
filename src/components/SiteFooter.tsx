@@ -273,15 +273,14 @@ export function SiteFooter() {
             </p>
             <p className="flex items-center gap-1.5 flex-wrap pt-0.5">
               <span>Designed by</span>
-              <a
-                href="https://www.upwork.com/freelancers/~01e6f18d96f1c7294f"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Alam M — Upwork Profile"
+              <Link
+                to="/authors/$id"
+                params={{ id: "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1" }}
+                title="Alam M — Author Profile"
                 className="font-logo text-[15px] font-bold text-[#b88e58] dark:text-[#ecd599] hover:underline hover:opacity-90 transition-opacity tracking-wide inline-flex items-center gap-1"
               >
                 Alam M
-              </a>
+              </Link>
             </p>
           </div>
         </div>

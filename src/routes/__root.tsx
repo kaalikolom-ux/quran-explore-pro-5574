@@ -131,7 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
+          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
       },
       { name: "keywords", content: "কুরআন, শব্দে শব্দে কুরআন, কুরআন অনুবাদ, বাংলা কুরআন, আল কুরআন, Quran Bangla, Word by word Quran, Quran Explorer, কুরআন অন্বেষা" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
@@ -218,9 +218,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 "https://x.com/quranexplore",
                 "https://youtube.com/@quranexplore",
                 "https://instagram.com/quranexplore",
-                "https://linkedin.com/company/quranexplore",
                 "https://t.me/quranexplore",
-                "https://github.com/kaalikolom-ux/quran-explore-pro-5574",
+                "https://github.com/kaalikolom-ux",
               ],
             },
           ],

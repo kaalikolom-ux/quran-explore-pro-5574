@@ -533,6 +533,15 @@ export default {
           );
 
           let bodyBuffer = await normalized.arrayBuffer();
+          let html = new TextDecoder().decode(bodyBuffer);
+          let canonicalUrl = normalizedPath === "/" ? "https://wooniche.com/" : `https://wooniche.com${normalizedPath}`;
+
+          // Extract existing canonical URL if present in SSR output
+          const existingCanonicalMatch = html.match(/<link\s+[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["'][^>]*>/i) ||
+            html.match(/<link\s+[^>]*href=["']([^"']+)["'][^>]*rel=["']canonical["'][^>]*>/i);
+          if (existingCanonicalMatch?.[1]) {
+            canonicalUrl = existingCanonicalMatch[1];
+          }
 
           // Edge HTML meta injection for /articles/:slug routes
           // Ensures search crawlers and social media debuggers (Facebook, Twitter, WhatsApp, etc.)
@@ -552,12 +561,11 @@ export default {
               if (art) {
                 const canonicalSlug = art.slug || effectiveSlug || cleanSlug;
                 const articleUrl = `https://wooniche.com/articles/${canonicalSlug}`;
+                canonicalUrl = articleUrl;
                 const postTitle = art.title_bn || art.title_en || "";
                 const pageTitle = postTitle ? `কুরআন অন্বেষা — ${postTitle}` : "কুরআন অন্বেষা — আর্টিকেল | Quran Explorer";
                 const pageDesc = art.excerpt_bn || art.excerpt_en || "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
                 const ogImage = `https://wooniche.com/og/articles/${canonicalSlug}.png`;
-
-                let html = new TextDecoder().decode(bodyBuffer);
 
                 // Replace title tag
                 if (html.includes("<title>")) {
@@ -566,15 +574,13 @@ export default {
                   html = html.replace("<head>", `<head><title>${escapeHtml(pageTitle)}</title>`);
                 }
 
-                // Remove existing canonical link or conflicting OG/Twitter meta tags
-                html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/gi, "");
+                // Remove existing conflicting OG/Twitter/description meta tags
                 html = html.replace(/<meta\s+property=["']og:(url|title|description|image|image:secure_url|image:type|image:width|image:height|image:alt|type)["'][^>]*>/gi, "");
                 html = html.replace(/<meta\s+name=["']twitter:(card|title|description|image)["'][^>]*>/gi, "");
                 html = html.replace(/<meta\s+name=["']description["'][^>]*>/gi, "");
 
                 // Build fresh meta injection tags
                 const metaTags = `
-    <link rel="canonical" href="${articleUrl}" />
     <meta name="description" content="${escapeHtml(pageDesc)}" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="${articleUrl}" />
@@ -592,10 +598,23 @@ export default {
     <meta name="twitter:image" content="${ogImage}" />`;
 
                 html = html.replace("</head>", `${metaTags}\n  </head>`);
-                bodyBuffer = new TextEncoder().encode(html).buffer as ArrayBuffer;
               }
             }
           }
+
+          // Guarantee a single <link rel="canonical"> and <link rel="sitemap"> right at the top of <head> (immediately after </title>)
+          // so every SEO crawler immediately detects canonical and sitemap before any modulepreload tags.
+          html = html.replace(/<link\s+[^>]*rel=["']canonical["'][^>]*>/gi, "");
+          html = html.replace(/<link\s+[^>]*rel=["']sitemap["'][^>]*>/gi, "");
+          const topSeoLinks = `<link rel="canonical" href="${canonicalUrl}" /><link rel="sitemap" type="application/xml" title="Sitemap" href="https://wooniche.com/sitemap.xml" />`;
+          if (/<\/title>/i.test(html)) {
+            html = html.replace(/<\/title>/i, `</title>${topSeoLinks}`);
+          } else {
+            html = html.replace(/<head>/i, `<head>${topSeoLinks}`);
+          }
+
+          h.set("Link", `<${canonicalUrl}>; rel="canonical"`);
+          bodyBuffer = new TextEncoder().encode(html).buffer as ArrayBuffer;
 
           const uint8 = new Uint8Array(bodyBuffer);
 

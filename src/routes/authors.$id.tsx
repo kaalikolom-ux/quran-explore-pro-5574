@@ -16,7 +16,7 @@ import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 export const Route = createFileRoute("/authors/$id")({
   validateSearch: (search: Record<string, unknown>) => ({
-    page: Math.max(1, Math.floor(Number(search.page) || 1)),
+    page: search.page ? Math.max(1, Math.floor(Number(search.page) || 1)) : undefined,
   }),
   head: ({ params }) => {
     const authorObj = STATIC_AUTHORS[params.id];

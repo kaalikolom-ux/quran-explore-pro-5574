@@ -14,7 +14,6 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 import { useSocialLinks } from "@/lib/site";
-import { useIsAdmin } from "@/lib/auth";
 
 const ICONS: Record<string, LucideIcon> = {
   facebook: Facebook,
@@ -55,15 +54,32 @@ export const BRAND_DEFAULT_SOCIAL = [
   { id: "def-x", platform: "twitter", label: "X (Twitter)", url: "https://x.com/quranexplore" },
   { id: "def-yt", platform: "youtube", label: "YouTube", url: "https://youtube.com/@quranexplore" },
   { id: "def-ig", platform: "instagram", label: "Instagram", url: "https://instagram.com/quranexplore" },
-  { id: "def-li", platform: "linkedin", label: "LinkedIn", url: "https://linkedin.com/company/quranexplore" },
   { id: "def-tg", platform: "telegram", label: "Telegram", url: "https://t.me/quranexplore" },
-  { id: "def-gh", platform: "github", label: "GitHub", url: "https://github.com/kaalikolom-ux/quran-explore-pro-5574" },
+  { id: "def-gh", platform: "github", label: "GitHub", url: "https://github.com/kaalikolom-ux" },
 ];
+
+function sanitizeSocialUrl(url: string): string {
+  const trimmed = url.trim();
+  if (trimmed === "https://github.com/kaalikolom-ux/quran-explore-pro-5574") {
+    return "https://github.com/kaalikolom-ux";
+  }
+  return trimmed;
+}
 
 export function SocialLinks({ className = "" }: { className?: string }) {
   const links = useSocialLinks();
 
-  const dynamicLinks = (links.data || []).filter((l) => l.url && l.url.trim() !== "");
+  const dynamicLinks = (links.data || [])
+    .filter((l) => {
+      if (!l.url || l.url.trim() === "") return false;
+      const u = l.url.trim();
+      if (u === "https://linkedin.com/company/quranexplore" || u === "https://wa.me") return false;
+      return true;
+    })
+    .map((l) => ({
+      ...l,
+      url: sanitizeSocialUrl(l.url),
+    }));
   const visibleLinks = dynamicLinks.length > 0 ? dynamicLinks : BRAND_DEFAULT_SOCIAL;
 
   if (!visibleLinks.length) return null;

@@ -96,7 +96,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
+          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
       },
       { name: "keywords", content: "কুরআন, শব্দে শব্দে কুরআন, কুরআন অনুবাদ, বাংলা কুরআন, আল কুরআন, Quran Bangla, Word by word Quran, Quran Explorer, কুরআন অন্বেষা" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
@@ -112,7 +112,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
+          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
       },
       { property: "og:image", content: "https://wooniche.com/og-image.jpg" },
       { property: "og:image:secure_url", content: "https://wooniche.com/og-image.jpg" },
@@ -125,7 +125,7 @@ export const Route = createFileRoute("/")({
       {
         name: "twitter:description",
         content:
-          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
+          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
       },
       { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
     ],
@@ -499,7 +499,7 @@ function HomePage() {
               {lang === "bn" ? (
                 <>
                   কুরআন বুঝে পড়ুন — কুরআন অন্বেষা
-                  <span className="sr-only"> (শব্দে শব্দে বাংলা অনুবাদ | Quran Explorer)</span>
+                  <span className="sr-only"> (বাংলা অনুবাদ | Quran Explorer)</span>
                 </>
               ) : (
                 <span>

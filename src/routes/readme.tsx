@@ -245,11 +245,11 @@ function ReadmePage() {
               </Link>
               {isAdmin && (
                 <a
-                  href="https://github.com/kaalikolom-ux/quran-explore-pro-5574"
+                  href="https://github.com/kaalikolom-ux"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-xl border border-primary/30 bg-card/90 px-3 py-2 text-xs font-semibold text-primary hover:text-foreground hover:bg-secondary transition-all"
-                  title={lang === "bn" ? "GitHub রিপোজিটরি (শুধুমাত্র অ্যাডমিন)" : "GitHub Repository (Admin Only)"}
+                  title={lang === "bn" ? "GitHub প্রোফাইল (শুধুমাত্র অ্যাডমিন)" : "GitHub Profile (Admin Only)"}
                 >
                   <Code2 className="size-4 text-primary" />
                   <span>GitHub</span>
@@ -784,15 +784,13 @@ function ReadmePage() {
             : `Development & Publishing by notabene inc. • Research & Concept: Alam M • Package: com.notabene.quranexplorer • Website: wooniche.com • All Rights Reserved © ${new Date().getFullYear()}.`}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <a
-            href="https://www.upwork.com/freelancers/~01e6f18d96f1c7294f"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/authors/$id"
+            params={{ id: "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1" }}
             className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline font-semibold"
           >
-            <span>Alam M (Upwork Profile)</span>
-            <ExternalLink className="size-3" />
-          </a>
+            <span>Alam M (Author Profile)</span>
+          </Link>
           <span className="text-muted-foreground">•</span>
           <Link to="/about" className="text-xs text-muted-foreground hover:text-foreground">
             {lang === "bn" ? "পরিচিতি (About)" : "About"}

@@ -95,8 +95,8 @@ export function normalizeHeadersFile(filePath) {
     }
   }
 
-  // Ensure HTML entry pages are never cached long-term at Cloudflare Edge so new bundles load immediately
-  const htmlRoutes = ["/", "/surah/*", "/articles/*"];
+  // Ensure HTML entry pages and SEO discovery files are never cached long-term at Cloudflare Edge
+  const htmlRoutes = ["/", "/surah/*", "/articles/*", "/sitemap.xml", "/robots.txt"];
   for (const hr of htmlRoutes) {
     if (sections.has(hr)) {
       const m = sections.get(hr);

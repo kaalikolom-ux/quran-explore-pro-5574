@@ -29,7 +29,7 @@ export const Route = createFileRoute("/articles/")({
     q: typeof search.q === "string" ? search.q : undefined,
     tag: typeof search.tag === "string" ? search.tag : undefined,
     topic: typeof search.topic === "string" ? search.topic : undefined,
-    page: Math.max(1, Math.floor(Number(search.page) || 1)),
+    page: search.page ? Math.max(1, Math.floor(Number(search.page) || 1)) : undefined,
   }),
   head: () => ({
     meta: [

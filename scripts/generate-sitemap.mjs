@@ -89,14 +89,11 @@ async function main() {
   const allArticles = Array.from(articlesMap.values());
   const allUrls = [...corePages, ...surahPages, ...allArticles];
 
-  // 4. Build XML output
+  // 4. Build clean XML output without non-ASCII comments or multi-line urlset attributes
   const today = new Date().toISOString().slice(0, 10);
   const xmlLines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-    '        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"',
-    '        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">',
-    "  <!-- মূল পেজসমূহ -->",
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ];
 
   for (const page of corePages) {
@@ -108,29 +105,26 @@ async function main() {
     xmlLines.push("  </url>");
   }
 
-  xmlLines.push("  <!-- ১১৪টি সূরার লিংকসমূহ -->");
   for (const surah of surahPages) {
     xmlLines.push("  <url>");
     xmlLines.push(`    <loc>${surah.url}</loc>`);
+    xmlLines.push(`    <lastmod>${today}</lastmod>`);
     xmlLines.push(`    <changefreq>${surah.changefreq}</changefreq>`);
     xmlLines.push(`    <priority>${surah.priority}</priority>`);
     xmlLines.push("  </url>");
   }
 
-  xmlLines.push(`  <!-- সর্বমোট ${allArticles.length}টি প্রকাশিত আর্টিকেল -->`);
   for (const art of allArticles) {
     xmlLines.push("  <url>");
     xmlLines.push(`    <loc>${art.url}</loc>`);
-    if (art.lastmod) {
-      xmlLines.push(`    <lastmod>${art.lastmod}</lastmod>`);
-    }
+    xmlLines.push(`    <lastmod>${art.lastmod || today}</lastmod>`);
     xmlLines.push(`    <changefreq>${art.changefreq}</changefreq>`);
     xmlLines.push(`    <priority>${art.priority}</priority>`);
     xmlLines.push("  </url>");
   }
 
   xmlLines.push("</urlset>");
-  const xmlContent = xmlLines.join("\n");
+  const xmlContent = xmlLines.join("\n") + "\n";
 
   const sitemapPath = path.resolve("public/sitemap.xml");
   fs.writeFileSync(sitemapPath, xmlContent, "utf-8");
