@@ -115,6 +115,11 @@ export default {
         return Response.redirect(url.toString(), 302);
       }
 
+      if (url.pathname === "/sitemap_index.xml" || url.pathname === "/wp-sitemap.xml") {
+        url.pathname = "/sitemap.xml";
+        return Response.redirect(url.toString(), 301);
+      }
+
       const dispatchWaitUntil = (promise: Promise<unknown>) => {
         try {
           if (typeof (ctx as any)?.waitUntil === "function") {

@@ -209,6 +209,9 @@ export function SiteFooter() {
             <Link to="/contact" className={footerLinkClass}>
               {t("contact")}
             </Link>
+            <a href="/sitemap.xml" className="sr-only">
+              XML Sitemap
+            </a>
           </nav>
         ) : (
           <div />
