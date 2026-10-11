@@ -349,11 +349,12 @@ async function processTranscribeRequest(url: string, lang = "") {
   // 2. TIER 2: Invoke Python helper script (handles long Facebook & YouTube videos)
   try {
     const scriptPath = path.resolve(process.cwd(), "scripts", "transcribe_video.py");
+    const winDefaultPython = process.env.LOCALAPPDATA
+      ? path.join(process.env.LOCALAPPDATA, "Programs", "Python", "Python312", "python.exe")
+      : "python";
     const pythonBin =
       process.env.PYTHON_BIN ||
-      (process.platform === "win32"
-        ? "C:\\Users\\Alam M\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
-        : "python3");
+      (process.platform === "win32" ? winDefaultPython : "python3");
     const cmd = `"${pythonBin}" "${scriptPath}" --url "${url.replace(/"/g, '\\"')}" ${lang ? `--lang "${lang}"` : ""}`;
 
     const { stdout } = await execAsync(cmd, {
