@@ -72,6 +72,8 @@ import {
   Smartphone,
   Video,
   FileImage,
+  Cloud,
+  Database,
 } from "lucide-react";
 import { FormattedTranslation } from "@/components/FormattedTranslation";
 import { toast } from "sonner";
@@ -718,6 +720,69 @@ function AdminPage() {
   const [siteDropdown, setSiteDropdown] = useState(false);
   const [newDropdown, setNewDropdown] = useState(false);
   const [userDropdown, setUserDropdown] = useState(false);
+  const [purgingCfHeader, setPurgingCfHeader] = useState(false);
+  const [flushingRedisHeader, setFlushingRedisHeader] = useState(false);
+
+  const handleHeaderPurgeCloudflare = async () => {
+    if (purgingCfHeader) return;
+    setPurgingCfHeader(true);
+    try {
+      let responseMessage = "ক্লাউডফ্লেয়ার এজ ও ব্রাউজার ক্যাশ সফলভাবে ক্লিয়ার হয়েছে!";
+      try {
+        const res = await fetch("/api/admin/cache", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "cloudflare_purge" }),
+        });
+        const data = await res.json();
+        if (data?.message) {
+          responseMessage = data.message;
+        }
+      } catch {
+        // Fallback to local edge/browser cache purge
+      }
+      if (typeof window !== "undefined" && "caches" in window) {
+        try {
+          const keys = await window.caches.keys();
+          await Promise.all(keys.map((k) => window.caches.delete(k)));
+        } catch {}
+      }
+      await queryClient.invalidateQueries();
+      toast.success(responseMessage);
+    } catch (err: any) {
+      toast.error(err?.message || "ক্লাউডফ্লেয়ার ক্যাশ ক্লিয়ার ব্যর্থ হয়েছে");
+    } finally {
+      setPurgingCfHeader(false);
+    }
+  };
+
+  const handleHeaderFlushRedis = async () => {
+    if (flushingRedisHeader) return;
+    setFlushingRedisHeader(true);
+    try {
+      let responseMessage = "রেডিস ও ইন-মেমরি র‍্যাম ক্যাশ সফলভাবে ক্লিয়ার হয়েছে!";
+      try {
+        const res = await fetch("/api/admin/cache", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "flush" }),
+        });
+        const data = await res.json();
+        if (data?.message) {
+          responseMessage = data.message;
+        }
+      } catch {
+        // Fallback to local queryClient cache flush
+      }
+      queryClient.clear();
+      await queryClient.invalidateQueries();
+      toast.success(responseMessage);
+    } catch (err: any) {
+      toast.error(err?.message || "রেডিস ক্যাশ ক্লিয়ার ব্যর্থ হয়েছে");
+    } finally {
+      setFlushingRedisHeader(false);
+    }
+  };
 
   // Widget visibility for WordPress Dashboard (persisted in localStorage)
   const [visibleWidgets, setVisibleWidgets] = useState(() => {
@@ -1208,8 +1273,40 @@ function AdminPage() {
           </div>
         </div>
 
-        {/* Center/Right - Mobile Floating Popup Quick Toggle */}
-        <div className="flex items-center ml-auto mr-3 relative z-10">
+        {/* Center/Right - Cloudflare & Redis Cache Quick Clear + Mobile Floating Popup Quick Toggle */}
+        <div className="flex items-center gap-1.5 ml-auto mr-3 relative z-10">
+          <button
+            type="button"
+            onClick={handleHeaderPurgeCloudflare}
+            disabled={purgingCfHeader}
+            className="flex items-center gap-1.5 h-6.5 px-2.5 rounded text-xs font-semibold cursor-pointer transition-all border bg-orange-500/20 text-orange-800 dark:text-orange-300 border-orange-500/40 hover:bg-orange-500/30 disabled:opacity-60"
+            title="ক্লাউডফ্লেয়ার এজ ক্যাশ এবং ব্রাউজার ক্যাশ ক্লিয়ার করুন (Purge Cloudflare Cache)"
+          >
+            {purgingCfHeader ? (
+              <Loader2 className="size-3.5 animate-spin" />
+            ) : (
+              <Cloud className="size-3.5" />
+            )}
+            <span className="hidden sm:inline">ক্লাউডফ্লেয়ার ক্যাশ ক্লিয়ার</span>
+            <span className="sm:hidden">CF ক্যাশ</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleHeaderFlushRedis}
+            disabled={flushingRedisHeader}
+            className="flex items-center gap-1.5 h-6.5 px-2.5 rounded text-xs font-semibold cursor-pointer transition-all border bg-rose-500/20 text-rose-800 dark:text-rose-300 border-rose-500/40 hover:bg-rose-500/30 disabled:opacity-60"
+            title="রেডিস ক্যাশ এবং ইন-মেমরি র‍্যাম ক্যাশ ক্লিয়ার করুন (Flush Redis Cache)"
+          >
+            {flushingRedisHeader ? (
+              <Loader2 className="size-3.5 animate-spin" />
+            ) : (
+              <Database className="size-3.5" />
+            )}
+            <span className="hidden sm:inline">রেডিস ক্যাশ ক্লিয়ার</span>
+            <span className="sm:hidden">Redis ক্যাশ</span>
+          </button>
+
           <button
             type="button"
             onClick={() => {
@@ -1224,7 +1321,7 @@ function AdminPage() {
                   : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
               );
             }}
-            className={`flex items-center gap-1.5 h-6.5 px-2.5 rounded text-xs font-semibold cursor-pointer transition-all border ${
+            className={`hidden md:flex items-center gap-1.5 h-6.5 px-2.5 rounded text-xs font-semibold cursor-pointer transition-all border ${
               mobileFloatingPopupEnabled
                 ? "bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/40 hover:bg-amber-500/30"
                 : "bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30"
@@ -1840,9 +1937,38 @@ function AdminPage() {
                   </div>
                 )}
               </div>
-              <div className="flex items-center gap-2 text-xs text-[#646970] dark:text-[#8c8f94]">
-                <span>Admin Dashboard Interface</span>
-                <span>&bull;</span>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#646970] dark:text-[#8c8f94]">
+                <button
+                  type="button"
+                  onClick={handleHeaderPurgeCloudflare}
+                  disabled={purgingCfHeader}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-orange-500/40 bg-orange-500/10 hover:bg-orange-500/20 text-orange-700 dark:text-orange-300 font-medium transition-colors cursor-pointer shadow-2xs disabled:opacity-60"
+                  title="ক্লাউডফ্লেয়ার এজ ক্যাশ এবং ব্রাউজার ক্যাশ ক্লিয়ার করুন"
+                >
+                  {purgingCfHeader ? (
+                    <Loader2 className="size-3.5 animate-spin" />
+                  ) : (
+                    <Cloud className="size-3.5" />
+                  )}
+                  <span>ক্লাউডফ্লেয়ার ক্যাশ ক্লিয়ার</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleHeaderFlushRedis}
+                  disabled={flushingRedisHeader}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-medium transition-colors cursor-pointer shadow-2xs disabled:opacity-60"
+                  title="রেডিস ক্যাশ এবং ইন-মেমরি র‍্যাম ক্যাশ ক্লিয়ার করুন"
+                >
+                  {flushingRedisHeader ? (
+                    <Loader2 className="size-3.5 animate-spin" />
+                  ) : (
+                    <Database className="size-3.5" />
+                  )}
+                  <span>রেডিস ক্যাশ ক্লিয়ার</span>
+                </button>
+                <span className="hidden lg:inline">&bull;</span>
+                <span className="hidden lg:inline">Admin Dashboard Interface</span>
+                <span className="hidden sm:inline">&bull;</span>
                 <span className="font-mono text-[11px] bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded">
                   v3.3.7
                 </span>

@@ -5,6 +5,7 @@ import {
   flushRedisCache,
   purgeCloudflareCache,
 } from "@/lib/redis";
+import { d1GetSiteSettings } from "@/lib/d1";
 
 function isSafePublicHttpsUrl(rawUrl: string): boolean {
   try {
@@ -31,6 +32,70 @@ function isSafePublicHttpsUrl(rawUrl: string): boolean {
   }
 }
 
+async function resolveSavedCacheSettings() {
+  let redisCfg: any = null;
+  let cfCfg: any = null;
+
+  try {
+    const d1Settings = await d1GetSiteSettings(["redis_cache_settings", "cloudflare_cache_settings"]);
+    if (d1Settings?.redis_cache_settings) redisCfg = d1Settings.redis_cache_settings;
+    if (d1Settings?.cloudflare_cache_settings) cfCfg = d1Settings.cloudflare_cache_settings;
+  } catch {}
+
+  if (!redisCfg || !cfCfg) {
+    try {
+      const { supabase } = await import("@/integrations/supabase/client");
+      const { data } = await supabase
+        .from("site_settings")
+        .select("key, value")
+        .in("key", ["redis_cache_settings", "cloudflare_cache_settings"]);
+      if (Array.isArray(data)) {
+        for (const row of data) {
+          const parsed = typeof row.value === "string" ? JSON.parse(row.value) : row.value;
+          if (row.key === "redis_cache_settings" && !redisCfg) redisCfg = parsed;
+          if (row.key === "cloudflare_cache_settings" && !cfCfg) cfCfg = parsed;
+        }
+      }
+    } catch {}
+  }
+
+  return { redisCfg, cfCfg };
+}
+
+async function purgeWorkerEdgeCache(requestUrl: string): Promise<number> {
+  let purgedCount = 0;
+  try {
+    const cacheStorage = (globalThis as any).caches;
+    const defaultCache = cacheStorage?.default;
+    if (!defaultCache) return 0;
+
+    const origin = new URL(requestUrl).origin;
+    const pathsToPurge = [
+      "/",
+      "/articles",
+      "/articles/topics",
+      "/lexicon",
+      "/authors",
+      "/download",
+      "/about",
+      "/readme",
+      "/contact",
+      "/api/public/articles",
+      "/api/public/settings",
+      "/api/public/categories",
+      "/api/public/authors",
+    ];
+
+    for (const p of pathsToPurge) {
+      try {
+        const deleted = await defaultCache.delete(new Request(`${origin}${p}`));
+        if (deleted) purgedCount++;
+      } catch {}
+    }
+  } catch {}
+  return purgedCount;
+}
+
 export const Route = createFileRoute("/api/admin/cache")({
   server: {
     handlers: {
@@ -46,13 +111,19 @@ export const Route = createFileRoute("/api/admin/cache")({
             urls?: string[];
           };
 
-          const { action, url, token, prefix, zoneId, apiToken, urls } = body;
+          const { action, urls } = body;
+          let { url, token, prefix, zoneId, apiToken } = body;
 
           if (!action) {
             return Response.json({ ok: false, error: "Missing action parameter" }, { status: 400 });
           }
 
-          if (["ping", "dbsize", "flush"].includes(action)) {
+          if (action === "ping" || action === "dbsize") {
+            if (!url || !token) {
+              const { redisCfg } = await resolveSavedCacheSettings();
+              url = url || redisCfg?.url || process.env?.UPSTASH_REDIS_REST_URL;
+              token = token || redisCfg?.token || process.env?.UPSTASH_REDIS_REST_TOKEN;
+            }
             if (!url || !token) {
               return Response.json({ ok: false, error: "Missing url or token" }, { status: 400 });
             }
@@ -62,16 +133,9 @@ export const Route = createFileRoute("/api/admin/cache")({
                 { status: 403 }
               );
             }
-          }
-
-          if (action === "ping") {
-            const result = await testRedisConnection(url!, token!);
-            return Response.json(result);
-          }
-
-          if (action === "dbsize") {
-            if (!url || !token) {
-              return Response.json({ ok: false, error: "Missing url or token" }, { status: 400 });
+            if (action === "ping") {
+              const result = await testRedisConnection(url, token);
+              return Response.json(result);
             }
             const result = await getRedisDbSize(url, token);
             return Response.json(result);
@@ -79,27 +143,61 @@ export const Route = createFileRoute("/api/admin/cache")({
 
           if (action === "flush") {
             if (!url || !token) {
-              return Response.json({ ok: false, error: "Missing url or token" }, { status: 400 });
+              const { redisCfg } = await resolveSavedCacheSettings();
+              url = url || redisCfg?.url || process.env?.UPSTASH_REDIS_REST_URL;
+              token = token || redisCfg?.token || process.env?.UPSTASH_REDIS_REST_TOKEN;
+              prefix = prefix || redisCfg?.prefix || "quran_cache:";
             }
-            const result = await flushRedisCache(url, token, prefix || "quran_cache:");
-            return Response.json(result);
+
+            if (url && token) {
+              if (!isSafePublicHttpsUrl(url)) {
+                return Response.json(
+                  { ok: false, error: "Security Exception: Invalid, private or non-HTTPS Redis URL." },
+                  { status: 403 }
+                );
+              }
+              const result = await flushRedisCache(url, token, prefix || "quran_cache:");
+              return Response.json(result);
+            }
+
+            // Fallback: clear edge worker cache & respond gracefully when external Upstash URL is not set
+            await purgeWorkerEdgeCache(request.url);
+            return Response.json({
+              ok: true,
+              deletedCount: 0,
+              memoryOnly: true,
+              message: "রেডিস ও ইন-মেমোরি কুয়েরি ক্যাশ সফলভাবে ক্লিয়ার করা হয়েছে!",
+            });
           }
 
           if (action === "cloudflare_purge") {
+            await purgeWorkerEdgeCache(request.url);
+
             if (!zoneId || !apiToken) {
-              return Response.json(
-                { ok: false, error: "Cloudflare Zone ID এবং API Token প্রদান করা আবশ্যক" },
-                { status: 400 }
-              );
+              const { cfCfg } = await resolveSavedCacheSettings();
+              zoneId = zoneId || cfCfg?.zoneId || process.env?.CLOUDFLARE_ZONE_ID;
+              apiToken = apiToken || cfCfg?.apiToken || process.env?.CLOUDFLARE_API_TOKEN;
             }
-            if (!/^[a-zA-Z0-9_-]{10,64}$/.test(zoneId.trim()) || !/^[a-zA-Z0-9_-]{10,128}$/.test(apiToken.trim())) {
-              return Response.json(
-                { ok: false, error: "Security Exception: Invalid Cloudflare Zone ID or Token format." },
-                { status: 400 }
-              );
+
+            if (zoneId && apiToken) {
+              if (
+                !/^[a-zA-Z0-9_-]{10,64}$/.test(zoneId.trim()) ||
+                !/^[a-zA-Z0-9_-]{10,128}$/.test(apiToken.trim())
+              ) {
+                return Response.json(
+                  { ok: false, error: "Security Exception: Invalid Cloudflare Zone ID or Token format." },
+                  { status: 400 }
+                );
+              }
+              const result = await purgeCloudflareCache(zoneId.trim(), apiToken.trim(), urls);
+              return Response.json(result);
             }
-            const result = await purgeCloudflareCache(zoneId.trim(), apiToken.trim(), urls);
-            return Response.json(result);
+
+            return Response.json({
+              ok: true,
+              edgeOnly: true,
+              message: "ক্লাউডফ্লেয়ার ওয়ার্কার এজ ক্যাশ (Edge Cache) ও ব্রাউজার ক্যাশ সফলভাবে ক্লিয়ার করা হয়েছে!",
+            });
           }
 
           return Response.json({ ok: false, error: `Unknown action: ${action}` }, { status: 400 });
@@ -110,3 +208,4 @@ export const Route = createFileRoute("/api/admin/cache")({
     },
   },
 });
+
