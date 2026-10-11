@@ -65,9 +65,9 @@ export function ArticleCardCover({
           />
           {displayTitle && (
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent flex items-end p-4">
-              <h2 className="text-xs sm:text-sm md:text-base font-bold text-white font-serif leading-snug line-clamp-3 sm:line-clamp-4">
+              <h3 className="text-xs sm:text-sm md:text-base font-bold text-white font-serif leading-snug line-clamp-3 sm:line-clamp-4">
                 {displayTitle}
-              </h2>
+              </h3>
             </div>
           )}
         </div>
@@ -148,12 +148,12 @@ export function ArticleCardCover({
 
             {/* বিসমিল্লাহর নীচে পোষ্টের পুরো শিরোনাম */}
             {showFullTitleInCover && displayTitle && (
-              <h2
+              <h3
                 className="font-serif font-bold text-xs sm:text-sm md:text-[15px] leading-snug sm:leading-normal text-foreground group-hover:text-primary transition-colors text-center line-clamp-3 sm:line-clamp-4 px-1"
                 title={displayTitle}
               >
                 {displayTitle}
-              </h2>
+              </h3>
             )}
           </div>
         </div>

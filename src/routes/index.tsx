@@ -92,11 +92,11 @@ const HOME_FEATURED_TOPICS = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "কুরআন অন্বেষা — প্রতিটি শব্দের অর্থ, সহজ অনুবাদ ও গবেষণা | Quran Explorer" },
+      { title: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ | Quran Explorer" },
       {
         name: "description",
         content:
-          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, উচ্চারণ, সহজ অনুবাদ ও আধুনিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer) প্ল্যাটফর্মে।",
+          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
       },
       { name: "keywords", content: "কুরআন, শব্দে শব্দে কুরআন, কুরআন অনুবাদ, বাংলা কুরআন, আল কুরআন, Quran Bangla, Word by word Quran, Quran Explorer, কুরআন অন্বেষা" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
@@ -108,11 +108,11 @@ export const Route = createFileRoute("/")({
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
       { property: "og:locale", content: "bn_BD" },
       { property: "og:locale:alternate", content: "en_US" },
-      { property: "og:title", content: "কুরআন অন্বেষা — প্রতিটি শব্দের অর্থ, সহজ অনুবাদ ও গবেষণা | Quran Explorer" },
+      { property: "og:title", content: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ | Quran Explorer" },
       {
         property: "og:description",
         content:
-          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, উচ্চারণ, সহজ অনুবাদ ও আধুনিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer) প্ল্যাটফর্মে।",
+          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
       },
       { property: "og:image", content: "https://wooniche.com/og-image.jpg" },
       { property: "og:image:secure_url", content: "https://wooniche.com/og-image.jpg" },
@@ -121,11 +121,11 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "পবিত্র কুরআন অন্বেষা — শব্দার্থ ও সহজ বাংলা অনুবাদ | Quran Explorer" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "কুরআন অন্বেষা — প্রতিটি শব্দের অর্থ, সহজ অনুবাদ ও গবেষণা | Quran Explorer" },
+      { name: "twitter:title", content: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ | Quran Explorer" },
       {
         name: "twitter:description",
         content:
-          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, উচ্চারণ, সহজ অনুবাদ ও আধুনিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer) প্ল্যাটফর্মে।",
+          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
       },
       { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
     ],
@@ -493,7 +493,10 @@ function HomePage() {
           <div className="mt-3 sm:mt-4 max-w-4xl">
             <h1 className="text-3xl font-bold leading-normal text-[#1e150f] dark:text-white sm:text-4xl md:text-5xl font-serif">
               {lang === "bn" ? (
-                "কুরআন বুঝে পড়ুন — কুরআন অন্বেষা"
+                <>
+                  কুরআন বুঝে পড়ুন — কুরআন অন্বেষা
+                  <span className="sr-only"> (শব্দে শব্দে বাংলা অনুবাদ | Quran Explorer)</span>
+                </>
               ) : (
                 <span>
                   The Holy Quran — <span className="inline-block sm:inline whitespace-nowrap">understand it</span>
@@ -528,7 +531,7 @@ function HomePage() {
           <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-[#4b3c2e] dark:text-white/80 font-medium">
             {lang === "bn" ? (
               <>
-                পবিত্র কুরআন বুঝে পড়ুন সহজ বাংলা অনুবাদ ও গবেষণা সহ।<span className="sr-only">. </span>কুরআন অন্বেষা প্ল্যাটফর্মে প্রতিটি আয়াতের শব্দার্থ ও নির্ভরযোগ্য তাফসির জানুন।<span className="sr-only">. </span>যেকোনো অংশ টগল করে দেখুন বা লুকান।<span className="sr-only">.</span>
+                পবিত্র কুরআন বুঝে পড়ুন <strong className="font-medium">সহজ বাংলা অনুবাদ</strong> ও গবেষণা সহ।<span className="sr-only">. </span><strong className="font-medium">কুরআন অন্বেষা</strong> প্ল্যাটফর্মে প্রতিটি আয়াতের <strong className="font-medium">শব্দে শব্দে অর্থ</strong> ও নির্ভরযোগ্য তাফসির জানুন।<span className="sr-only">. </span>যেকোনো অংশ টগল করে দেখুন বা লুকান।<span className="sr-only">.</span>
               </>
             ) : (
               t("heroSub")
@@ -638,6 +641,7 @@ function HomePage() {
           <div className="flex flex-wrap items-start justify-between gap-4">
             <h2 className="text-2xl font-semibold text-foreground">
               {t("surahs")} <span className="text-muted-foreground">({localNumber(114, lang)})</span>
+              <span className="sr-only">{lang === "bn" ? " — পবিত্র কুরআনের পূর্ণাঙ্গ সুরা তালিকা" : " — Complete Quran Chapters"}</span>
             </h2>
 
             <div className="w-full max-w-sm space-y-1.5 relative">
@@ -1016,9 +1020,13 @@ function HomePage() {
               {lang === "bn" ? "কুরআন অন্বেষা — প্রতিটি শব্দের গভীর অর্থ ও কুরআনিক তাদাব্বুর" : "Quran Explorer — In-depth Word-by-Word Study & Tadabbur"}
             </h2>
             <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed font-serif">
-              {lang === "bn"
-                ? "কুরআন কেবল তিলাওয়াতের জন্য নয়, বরং গভীর চিন্তা, শব্দমূলের অনুসন্ধান ও জীবনের বাস্তবতায় প্রয়োগের ঐশ্বরিক হেদায়েত। কুরআন অন্বেষা প্রথাগত অনুবাদের গণ্ডি পেরিয়ে প্রতিটি আরবি শব্দের নিজস্ব মূলধাতু (Root Word) ও সামগ্রিক কুরআনিক সামঞ্জস্যের আলোকে পাঠকদের জন্য উন্মোচন করে এক অনন্য জ্ঞানভাণ্ডার।"
-                : "A modern digital sanctuary for deep contemplation, word-by-word linguistic morphology, and scientific analysis of the Noble Quran."}
+              {lang === "bn" ? (
+                <>
+                  কুরআন কেবল তিলাওয়াতের জন্য নয়, বরং গভীর চিন্তা, শব্দমূলের অনুসন্ধান ও জীবনের বাস্তবতায় প্রয়োগের ঐশ্বরিক হেদায়েত। <strong className="font-normal">কুরআন অন্বেষা (Quran Explorer)</strong> প্রথাগত অনুবাদের গণ্ডি পেরিয়ে প্রতিটি আরবি শব্দের নিজস্ব মূলধাতু (Root Word) ও সামগ্রিক কুরআনিক সামঞ্জস্যের আলোকে পাঠকদের জন্য উন্মোচন করে এক অনন্য জ্ঞানভাণ্ডার।
+                </>
+              ) : (
+                "A modern digital sanctuary for deep contemplation, word-by-word linguistic morphology, and scientific analysis of the Noble Quran."
+              )}
             </p>
           </div>
 
@@ -1106,9 +1114,13 @@ function HomePage() {
                   {lang === "bn" ? "১. শব্দে শব্দে অর্থ পড়ার সুবিধা কী?" : "1. What is the benefit of word-by-word reading?"}
                 </h4>
                 <p className="mt-2 text-xs sm:text-sm text-foreground/80 leading-relaxed font-serif">
-                  {lang === "bn"
-                    ? "প্রথাগত ভাবানুবাদে অনেক সময় মূল আরবী শব্দের সূক্ষ্ম ভাব হারিয়ে যায়। শব্দে শব্দে অর্থ ও মূলধাতু জানার মাধ্যমে কুরআনের প্রতিটি শব্দের প্রকৃত ব্যঞ্জনা ও ব্যাকরণিক অবস্থান পরিষ্কার হয়।"
-                    : "Word-by-word breakdown reveals the nuances of root words, allowing direct connection to the divine text without losing semantic subtleties."}
+                  {lang === "bn" ? (
+                    <>
+                      প্রথাগত ভাবানুবাদে অনেক সময় মূল আরবী শব্দের সূক্ষ্ম ভাব হারিয়ে যায়। <strong className="font-normal">শব্দে শব্দে বাংলা অনুবাদ</strong> ও মূলধাতু জানার মাধ্যমে কুরআনের প্রতিটি শব্দের প্রকৃত ব্যঞ্জনা ও ব্যাকরণিক অবস্থান পরিষ্কার হয়।
+                    </>
+                  ) : (
+                    "Word-by-word breakdown reveals the nuances of root words, allowing direct connection to the divine text without losing semantic subtleties."
+                  )}
                 </p>
               </div>
 

@@ -150,6 +150,7 @@ export function SiteBottomBar() {
               }`}
             >
               <LogIn className="size-5 text-[#b88e58] dark:text-[#ecd599]" />
+              <span className="sr-only">{lang === "bn" ? "লগইন করুন" : "Sign In"}</span>
             </Link>
           )}
 
@@ -175,6 +176,7 @@ export function SiteBottomBar() {
               }`}
             >
               <Layers className="size-5" />
+              <span className="sr-only">{lang === "bn" ? "লেয়ার কন্ট্রোল" : "Display Layers"}</span>
             </Link>
           ) : (
             <Link
@@ -188,6 +190,7 @@ export function SiteBottomBar() {
               }`}
             >
               <Settings className="size-5" />
+              <span className="sr-only">{lang === "bn" ? "সেটিংস" : "Settings"}</span>
             </Link>
           )}
 
@@ -210,6 +213,7 @@ export function SiteBottomBar() {
             }`}
           >
             <Home className="size-5" />
+            <span className="sr-only">{lang === "bn" ? "হোম" : "Home"}</span>
           </Link>
 
           {/* ৪. লেখকবৃন্দ (Authors) */}
@@ -224,6 +228,7 @@ export function SiteBottomBar() {
             }`}
           >
             <PenTool className="size-5" />
+            <span className="sr-only">{lang === "bn" ? "লেখকবৃন্দ" : "Authors"}</span>
           </Link>
 
           {/* ৫. Hamburger Menu (☰) - ড্রয়ার মেনু টগল */}

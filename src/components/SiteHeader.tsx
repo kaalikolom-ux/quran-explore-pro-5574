@@ -531,6 +531,7 @@ export function SiteHeader() {
                 }`}
               >
                 <LayoutGrid className="size-4 hover:scale-110 transition-transform text-[#b88e58] dark:text-[#ecd599]" />
+                <span className="sr-only">{lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard"}</span>
               </Link>
             ) : (
               <Link
@@ -542,6 +543,7 @@ export function SiteHeader() {
                 }`}
               >
                 <Settings className="size-4 hover:rotate-45 transition-transform text-[#b88e58] dark:text-[#ecd599]" />
+                <span className="sr-only">{lang === "bn" ? "সেটিংস ও পছন্দসমূহ" : "Settings"}</span>
               </Link>
             )}
 
@@ -564,6 +566,7 @@ export function SiteHeader() {
                 className="flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58]/15 hover:text-[#ecd599] hover:border-[#b88e58]/40 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
               >
                 <LogIn className="size-3.5 sm:size-4 text-[#b88e58] dark:text-[#ecd599]" />
+                <span className="sr-only">{lang === "bn" ? "লগইন করুন" : "Sign In"}</span>
               </Link>
             )}
           </div>
@@ -633,6 +636,7 @@ export function SiteHeader() {
             }`}
           >
             <Download className="size-5 text-[#b88e58] dark:text-[#ecd599]" />
+            <span className="sr-only">{lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}</span>
           </Link>
 
           {/* ৫. Sync */}
