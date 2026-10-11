@@ -22,7 +22,6 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReadmeRouteImport } from './routes/readme'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TopicsRouteImport } from './routes/topics'
 import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles.$slug'
@@ -114,11 +113,6 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TopicsRoute = TopicsRouteImport.update({
@@ -273,7 +267,6 @@ export interface FileRoutesByFullPath {
   '/readme': typeof ReadmeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/topics': typeof TopicsRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/topics': typeof ArticlesTopicsRoute
@@ -316,7 +309,6 @@ export interface FileRoutesByTo {
   '/readme': typeof ReadmeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/topics': typeof TopicsRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/topics': typeof ArticlesTopicsRoute
@@ -360,7 +352,6 @@ export interface FileRoutesById {
   '/readme': typeof ReadmeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/topics': typeof TopicsRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/topics': typeof ArticlesTopicsRoute
@@ -405,7 +396,6 @@ export interface FileRouteTypes {
     | '/readme'
     | '/reset-password'
     | '/settings'
-    | '/sitemap.xml'
     | '/topics'
     | '/articles/$slug'
     | '/articles/topics'
@@ -448,7 +438,6 @@ export interface FileRouteTypes {
     | '/readme'
     | '/reset-password'
     | '/settings'
-    | '/sitemap.xml'
     | '/topics'
     | '/articles/$slug'
     | '/articles/topics'
@@ -491,7 +480,6 @@ export interface FileRouteTypes {
     | '/readme'
     | '/reset-password'
     | '/settings'
-    | '/sitemap.xml'
     | '/topics'
     | '/articles/$slug'
     | '/articles/topics'
@@ -535,7 +523,6 @@ export interface RootRouteChildren {
   ReadmeRoute: typeof ReadmeRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TopicsRoute: typeof TopicsRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
   ArticlesTopicsRoute: typeof ArticlesTopicsRoute
@@ -656,13 +643,6 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/topics': {
@@ -871,7 +851,6 @@ const rootRouteChildren: RootRouteChildren = {
   ReadmeRoute: ReadmeRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TopicsRoute: TopicsRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
   ArticlesTopicsRoute: ArticlesTopicsRoute,
