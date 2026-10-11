@@ -14,7 +14,6 @@ import {
   HardDrive, 
   Smartphone, 
   Download, 
-  Share2, 
   Check, 
   Copy, 
   ExternalLink, 
@@ -25,13 +24,10 @@ import {
   Lock, 
   GitBranch, 
   Archive, 
-  FileText, 
-  PenTool, 
   BookA, 
   Palette, 
   Search, 
   ArrowRight,
-  Info,
   Clock,
   Code2
 } from "lucide-react";

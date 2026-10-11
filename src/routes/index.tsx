@@ -135,7 +135,6 @@ export const Route = createFileRoute("/")({
       { rel: "alternate", hrefLang: "bn-BD", href: "https://wooniche.com/" },
       { rel: "alternate", hrefLang: "en", href: "https://wooniche.com/" },
       { rel: "alternate", hrefLang: "x-default", href: "https://wooniche.com/" },
-      { rel: "sitemap", type: "application/xml", title: "Sitemap", href: "https://wooniche.com/sitemap.xml" },
     ],
     scripts: [
       {

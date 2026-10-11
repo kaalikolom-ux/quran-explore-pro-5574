@@ -12,8 +12,7 @@ import {
   RefreshCw,
   ChevronDown,
   ChevronUp,
-  BarChart3,
-  Calendar,
+  BarChart3
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,7 +21,7 @@ import {
   formatDurationBn,
   formatDurationEn,
   formatNumberBn,
-  getAnalyticsEndpoint,
+  getAnalyticsEndpoint
 } from "@/lib/visitorTracker";
 
 interface ArticleVisitorStatsWidgetProps {

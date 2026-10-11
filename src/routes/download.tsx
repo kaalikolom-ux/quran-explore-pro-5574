@@ -6,11 +6,9 @@ import {
   Sparkles, 
   Cpu, 
   Info,
-  ExternalLink,
   Package,
   Archive,
   CheckCircle2,
-  FileText,
   Lock,
   Apple,
 } from "lucide-react";

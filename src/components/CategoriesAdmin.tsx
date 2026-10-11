@@ -1,22 +1,19 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { 
-  Pencil, 
-  Trash2, 
-  ShieldAlert, 
-  Users, 
-  X, 
-  Check, 
-  Search, 
-  Plus, 
-  Lock, 
-  Unlock, 
+import {
+  Pencil,
+  Trash2,
+  Users,
+  X,
+  Check,
+  Search,
+  Plus,
+  Lock,
+  Unlock,
   Mail,
   UserCheck,
-  UserX,
   Eye,
-  EyeOff,
-  Globe
+  EyeOff
 } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";

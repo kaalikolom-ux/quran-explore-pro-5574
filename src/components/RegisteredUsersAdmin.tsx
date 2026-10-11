@@ -1,32 +1,28 @@
 import { useState, useMemo, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { 
-  Users, 
-  UserCheck, 
-  ShieldCheck, 
-  Clock, 
-  Search, 
-  Download, 
-  RefreshCw, 
-  Copy, 
-  Check, 
-  Mail, 
-  LogIn, 
-  Calendar, 
+import {
+  Users,
+  ShieldCheck,
+  Clock,
+  Search,
+  Download,
+  RefreshCw,
+  Copy,
+  Check,
+  Mail,
+  LogIn,
+  Calendar,
   SlidersHorizontal,
   Sparkles,
   CheckCircle2,
   AlertCircle,
-  HelpCircle,
   Filter,
-  UserX,
   ExternalLink,
-  Code2,
   KeyRound,
   ChevronDown,
   ChevronUp,
   Save,
-  Globe,
+  Globe
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";

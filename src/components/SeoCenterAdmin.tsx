@@ -11,28 +11,21 @@ import {
   FileText,
   Sparkles,
   RefreshCw,
-  Sliders,
   ShieldCheck,
-  BarChart2,
   TrendingUp,
   Eye,
-  Link2,
-  Compass,
   Code,
   Laptop,
   Smartphone,
-  Share2,
   Zap,
   Info,
   CheckCheck,
   FileCode2,
-  Layers,
   ArrowUpRight,
   Filter,
   Gauge,
   Activity,
-  Clock,
-  Send,
+  Clock
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -44,7 +37,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
+  DialogDescription
 } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";

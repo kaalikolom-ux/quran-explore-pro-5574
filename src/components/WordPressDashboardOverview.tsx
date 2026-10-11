@@ -1,28 +1,28 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { 
-  FileText, 
-  Users, 
-  FolderTree, 
-  BookOpen, 
-  Headphones, 
-  Clock, 
-  Activity, 
-  CheckCircle2, 
-  Plus, 
-  ExternalLink, 
+import {
+  FileText,
+  Users,
+  FolderTree,
+  BookOpen,
+  Headphones,
+  Clock,
+  Activity,
+  CheckCircle2,
+  Plus,
+  ExternalLink,
   Home,
-  Pencil, 
-  ShieldCheck, 
-  Languages, 
+  Pencil,
+  ShieldCheck,
+  Languages,
   Download,
   Mail,
   Layers,
   Database,
   UserCheck,
   Smartphone,
-  ChevronRight,
+  ChevronRight
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -34,7 +34,7 @@ import { Input } from "@/components/ui/input";
 import { useAppDesignSettings } from "@/lib/designSync";
 import { Textarea } from "@/components/ui/textarea";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
-import { bnToEnSlug, generateEnglishSlug } from "@/lib/slugHelper";
+import { generateEnglishSlug } from "@/lib/slugHelper";
 import { formatDurationBn, formatNumberBn, getAnalyticsEndpoint } from "@/lib/visitorTracker";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";

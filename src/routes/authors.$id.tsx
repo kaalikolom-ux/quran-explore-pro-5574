@@ -1,7 +1,7 @@
 import { useMemo, useEffect } from "react";
 import { createFileRoute, Link, useSearch, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { User, Calendar, BookOpen, ArrowLeft, FileText } from "lucide-react";
+import { User, ArrowLeft, FileText } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";

@@ -1,10 +1,9 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Activity,
   Users,
   Clock,
-  Globe,
   Smartphone,
   Monitor,
   Tablet,
@@ -12,18 +11,14 @@ import {
   RefreshCw,
   Copy,
   Check,
-  ExternalLink,
-  ChevronRight,
   TrendingUp,
-  PieChart,
   BarChart3,
-  Calendar,
   FileSpreadsheet,
   Layers,
   ArrowUpRight,
   Eye,
   Info,
-  Database,
+  Database
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -34,13 +29,13 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
+  DialogDescription
 } from "@/components/ui/dialog";
 import {
   formatDurationBn,
   formatDurationEn,
   formatNumberBn,
-  getAnalyticsEndpoint,
+  getAnalyticsEndpoint
 } from "@/lib/visitorTracker";
 
 interface VisitedPage {

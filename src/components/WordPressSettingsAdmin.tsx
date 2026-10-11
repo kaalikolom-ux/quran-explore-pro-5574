@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Settings,
   Globe,
@@ -41,7 +41,7 @@ import {
   Share2,
   PanelTop,
   PanelBottom,
-  Plus,
+  Plus
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -55,7 +55,7 @@ import {
   DEFAULT_SOCIAL_MEDIA_SETTINGS,
   useHeaderSettings,
   useFooterSettings,
-  useSocialMediaSettings,
+  useSocialMediaSettings
 } from "@/lib/site";
 import { socialIconFor } from "@/components/SocialLinks";
 import {
@@ -68,7 +68,7 @@ import {
   type BenchmarkResults,
   type CloudflareCacheSettings,
   DEFAULT_CLOUDFLARE_SETTINGS,
-  purgeCloudflareCache,
+  purgeCloudflareCache
 } from "@/lib/redis";
 import {
   usePrefs,
@@ -78,7 +78,7 @@ import {
   type PublicDisplayPermissions,
   savePrefs,
   PUBLIC_PERMS_STORAGE_KEY,
-  getBaseApiUrl,
+  getBaseApiUrl
 } from "@/lib/prefs";
 import { useSession } from "@/lib/auth";
 import { saveSurahOffline, clearAllOfflineStorage } from "@/lib/offline";

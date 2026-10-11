@@ -10,19 +10,10 @@ import {
   FileCode,
   FileText,
   Eye,
-  CheckCircle2,
-  AlertCircle,
   Loader2,
   ListFilter,
-  Sliders,
-  CheckSquare,
-  Square,
-  RefreshCw,
-  BookMarked,
-  Share2,
   Search,
-  Check,
-  X,
+  X
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -40,7 +31,7 @@ import {
   generateEpub,
   generateMarkdownBook,
   openPrintPdfWindow,
-  downloadBlob,
+  downloadBlob
 } from "@/lib/quranExportEngine";
 
 export function QuranExportAdmin() {

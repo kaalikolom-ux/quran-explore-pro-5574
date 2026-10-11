@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouterState } from "@tanstack/react-router";
-import { LogIn, X, Loader2, Sparkles, CheckCircle2 } from "lucide-react";
+import { X, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { useSession, setCachedSession } from "@/lib/auth";
 import { fetchPublicSettings } from "@/lib/site";

@@ -9,20 +9,12 @@ import {
   RotateCw,
   Sliders,
   Type,
-  FileText,
   Trash2,
   Send,
-  AlertCircle,
-  HelpCircle,
-  CheckCircle2,
   RefreshCw,
   Languages,
-  Eye,
-  ZoomIn,
-  ZoomOut,
-  Maximize2,
   FileCode,
-  Scan,
+  Scan
 } from "lucide-react";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { toast } from "sonner";

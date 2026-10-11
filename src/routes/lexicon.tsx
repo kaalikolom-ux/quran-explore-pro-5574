@@ -10,18 +10,14 @@ import {
   ExternalLink,
   Filter,
   Pencil,
-  Plus,
   Save,
   Trash2,
   X,
-  Check,
   Microscope,
-  Info,
   ShieldCheck,
   ArrowRight,
   ChevronDown,
   ChevronUp,
-  Layers,
   Lock,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -32,7 +28,6 @@ import { usePrefs } from "@/lib/prefs";
 import { localNumber } from "@/lib/quran";
 import { useIsAdmin } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
-import { Typewriter } from "@/components/Typewriter";
 import {
   Dialog,
   DialogContent,

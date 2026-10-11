@@ -6,15 +6,10 @@ import {
   BookOpen,
   Sparkles,
   FileText,
-  Compass,
   ArrowRight,
   X,
-  Layers,
   Flame,
-  CheckCircle2,
-  Clock,
   HelpCircle,
-  Tag,
   Loader2
 } from "lucide-react";
 
@@ -22,7 +17,7 @@ import { usePrefs } from "@/lib/prefs";
 import { localNumber } from "@/lib/quran";
 import { supabase } from "@/integrations/supabase/client";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
-import { QURAN_THEMATIC_DATABASE, ThematicTopic, searchQuranTopics } from "@/lib/quranThematicData";
+import { QURAN_THEMATIC_DATABASE, searchQuranTopics } from "@/lib/quranThematicData";
 import {
   searchQuranSurahs,
   normalizeQuranQuery,
@@ -32,9 +27,7 @@ import {
 import type { TadabburAiResult } from "@/lib/cloudflare-ai";
 import {
   Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
+  DialogContent
 } from "@/components/ui/dialog";
 
 interface GlobalSearchDialogProps {

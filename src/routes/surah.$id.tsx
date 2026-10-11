@@ -31,7 +31,6 @@ import {
   CheckCircle2,
   FileAudio,
   Repeat,
-  Square,
   Cpu,
   Scale,
   Compass,
@@ -41,7 +40,6 @@ import {
   Lock,
   ShieldCheck,
   Microscope,
-  FolderOpen,
   RefreshCw,
   Eye,
   EyeOff,
@@ -54,21 +52,16 @@ import { getSurahConsistency, saveCustomSurahConsistency, type SurahConsistencyI
 import { 
   resolveAudioSrc, 
   downloadSurahAudio, 
-  isSurahAudioDownloaded, 
   isAudioSavedOffline, 
   saveAudioOffline, 
   deleteAudioOffline, 
   saveSurahOffline, 
   getSurahOffline,
   getOrFetchTranslationAudio, 
-  getFullSurahAudioPath,
   getFullSurahRemoteUrl,
   isFullSurahAudioSaved,
   saveFullSurahAudioOffline,
   resolveFullSurahAudioSrc,
-  deleteFullSurahAudioOffline,
-  AUDIO_CACHE, 
-  SURAH_TEXT_CACHE 
 } from "@/lib/offline";
 import {
   getSurahTimings,

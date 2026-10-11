@@ -6,7 +6,6 @@ import {
   Copy,
   Check,
   Download,
-  FileText,
   Clock,
   Play,
   RotateCcw,
@@ -15,13 +14,9 @@ import {
   Trash2,
   Send,
   AlertCircle,
-  HelpCircle,
-  FileDown,
   Filter,
-  CheckCircle2,
   Mic,
-  MicOff,
-  Volume2,
+  MicOff
 } from "lucide-react";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { toast } from "sonner";

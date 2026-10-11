@@ -1,14 +1,13 @@
 import React, { useState, useEffect } from "react";
-import { 
-  ShieldCheck, 
-  ShieldAlert, 
-  Smartphone, 
-  Key, 
-  Copy, 
-  Check, 
-  RefreshCw, 
-  Loader2, 
-  Lock, 
+import {
+  ShieldCheck,
+  ShieldAlert,
+  Smartphone,
+  Key,
+  Copy,
+  Check,
+  RefreshCw,
+  Loader2,
   AlertTriangle,
   QrCode,
   CheckCircle2,
@@ -20,23 +19,21 @@ import {
   Printer,
   Eye,
   EyeOff,
-  Send,
-  FileText
+  Send
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { 
-  edgeEnroll2Fa, 
-  edgeActivate2Fa, 
-  edgeDisable2Fa, 
-  edgeGenerateBackupCodes, 
-  edgeGetBackupCodes, 
-  edgeUpdatePhone, 
-  edgeSendSmsOtp, 
-  edgeVerifySmsOtp, 
-  getStoredAuthToken, 
-  ensureValidAuthToken, 
-  useSession 
+import {
+  edgeEnroll2Fa,
+  edgeActivate2Fa,
+  edgeDisable2Fa,
+  edgeGenerateBackupCodes,
+  edgeGetBackupCodes,
+  edgeUpdatePhone,
+  edgeSendSmsOtp,
+  edgeVerifySmsOtp,
+  ensureValidAuthToken,
+  useSession
 } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

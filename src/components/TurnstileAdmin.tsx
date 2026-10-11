@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { ShieldCheck, Mail, Send, Key, Sparkles, CheckCircle2, AlertCircle, Users } from "lucide-react";
+import { ShieldCheck, Mail, Send, Key, Sparkles, Users } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 

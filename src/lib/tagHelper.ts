@@ -1,7 +1,7 @@
 // src/lib/tagHelper.ts
 // Intelligent English slug generator and resolver for tags
 
-import { cleanEnglishSlug, generateConciseEnglishSlugSync } from "@/lib/slugHelper";
+import { cleanEnglishSlug } from "@/lib/slugHelper";
 
 // Bengali-to-Latin phonetic transliteration dictionary
 const BN_TO_EN_PHONETIC: Record<string, string> = {

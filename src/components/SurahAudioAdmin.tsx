@@ -14,15 +14,14 @@ import {
   Square,
   BookOpen,
   Layers,
-  AlertCircle,
+  AlertCircle
 } from "lucide-react";
 import { toast } from "sonner";
 
 import {
   usePrefs,
   TRACK_TO_LAYER_MAP,
-  type TranslationAudioTrack,
-  type TranslationAudioPermissions,
+  type TranslationAudioPermissions
 } from "@/lib/prefs";
 import { SURAH_META_MAP, type SurahMeta } from "@/lib/surahMeta";
 import { Switch } from "@/components/ui/switch";

@@ -8,27 +8,18 @@ import {
   ExternalLink,
   RefreshCw,
   CheckCircle2,
-  AlertCircle,
   ShieldCheck,
   Copy,
   Check,
   Activity,
-  Clock,
   ArrowUpRight,
   Zap,
-  Lock,
   Layers,
-  FileText,
   Users,
-  FolderTree,
-  MessageSquare,
   Globe,
   Gauge,
   Sliders,
-  Cpu,
-  Bookmark,
-  Heart,
-  Mail,
+  Cpu
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";

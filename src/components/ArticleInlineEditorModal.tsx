@@ -3,25 +3,24 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
 import { toast } from "sonner";
-import { 
-  X, 
-  Save, 
-  Plus, 
-  Tag as TagIcon, 
-  Check, 
-  Image as ImageIcon, 
-  Sparkles, 
-  Globe, 
-  Calendar, 
-  Layers, 
-  User, 
-  Eye, 
-  EyeOff, 
+import {
+  X,
+  Save,
+  Plus,
+  Tag as TagIcon,
+  Check,
+  Image as ImageIcon,
+  Sparkles,
+  Calendar,
+  Layers,
+  User,
+  Eye,
+  EyeOff,
   FileEdit,
   ExternalLink,
   ShieldCheck,
   Loader2,
-  Quote,
+  Quote
 } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -43,14 +42,14 @@ import {
   ENGLISH_DISCLAIMER,
   parseArticleDisclaimer,
   injectArticleDisclaimer,
-  stripArticleDisclaimerComment,
+  stripArticleDisclaimerComment
 } from "@/components/ArticleDisclaimerBox";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
+  DialogDescription
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

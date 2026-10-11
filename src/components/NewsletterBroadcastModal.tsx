@@ -5,21 +5,19 @@ import {
   Send,
   Users,
   CheckCircle2,
-  AlertCircle,
   ExternalLink,
   Eye,
   Loader2,
-  X,
+  X
 } from "lucide-react";
 import { toast } from "sonner";
 
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
   DialogTitle,
   DialogDescription,
-  DialogFooter,
+  DialogFooter
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,7 +25,7 @@ import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import {
   renderArticleNewsletterHtml,
-  type ArticleForNewsletter,
+  type ArticleForNewsletter
 } from "@/lib/newsletterMailer";
 
 interface NewsletterBroadcastModalProps {

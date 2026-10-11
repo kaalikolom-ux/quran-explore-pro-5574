@@ -2,7 +2,6 @@ import React from "react";
 import { RefreshCw } from "lucide-react";
 import { useDualSupportSync } from "@/lib/dualSupportSync";
 import { usePrefs } from "@/lib/prefs";
-import { toast } from "sonner";
 
 interface DualSupportSyncBadgeProps {
   className?: string;

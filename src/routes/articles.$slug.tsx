@@ -13,7 +13,6 @@ import {
   BookOpen,
   Lock,
   LogIn,
-  ShieldAlert,
   Sparkles,
   ChevronLeft,
   ChevronRight,
@@ -113,7 +112,6 @@ import {
   getCachedArticleBySlug,
   saveArticleToOfflineCache,
   fetchAndCacheArticle,
-  getCachedDynamicArticles,
 } from "@/lib/dualSupportSync";
 import { DEFAULT_FB_APP_ID, useSocialMediaSettings } from "@/lib/site";
 import { SLUG_ALIASES } from "@/lib/slugAliases";

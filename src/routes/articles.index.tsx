@@ -1,20 +1,19 @@
 import { createFileRoute, Link, useSearch, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, useEffect, useMemo } from "react";
-import { FileText, EyeOff, User, X, Lock, LogIn, Sparkles, Tag as TagIcon, Layers } from "lucide-react";
+import { FileText, User, X, Lock, Sparkles, Tag as TagIcon, Layers } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";
 import { useIsAdmin } from "@/lib/auth";
 import { useCategoryAccess } from "@/lib/accessControl";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Pagination } from "@/components/ui/pagination";
 import { useResponsivePageSize } from "@/hooks/use-mobile";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { STATIC_CATEGORIES, STATIC_AUTHORS, isArticleInCategory, isArticleInVisibleCategory } from "@/lib/staticCategories";
-import { isTagMatch, generateTagSlug } from "@/lib/tagHelper";
-import { ARTICLE_TOPICS, isArticleInTopic, getTopicBySlug } from "@/lib/articleTopics";
+import { isTagMatch } from "@/lib/tagHelper";
+import { isArticleInTopic, getTopicBySlug } from "@/lib/articleTopics";
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
 import { getCachedDynamicArticles, getSyncCachedArticles, getSyncCachedCategories } from "@/lib/dualSupportSync";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";

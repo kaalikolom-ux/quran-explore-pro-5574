@@ -21,8 +21,7 @@ import {
   CheckCircle2,
   Layers,
   ChevronRight,
-  BookA,
-  Tag
+  BookA
 } from "lucide-react";
 
 import { usePrefs } from "@/lib/prefs";
@@ -30,20 +29,14 @@ import { useIsAdmin } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { 
-  ARTICLE_TOPICS, 
-  ArticleTopic, 
-  isArticleInTopic, 
-  getArticlesByTopic, 
+  ARTICLE_TOPICS,
+  isArticleInTopic,
   getTopicsWithCounts 
 } from "@/lib/articleTopics";
 import { 
   STATIC_ARTICLES_META 
 } from "@/lib/staticArticlesMeta";
-import { 
-  STATIC_CATEGORIES, 
-  isArticleInVisibleCategory 
-} from "@/lib/staticCategories";
-import { getCachedDynamicArticles, getSyncCachedArticles } from "@/lib/dualSupportSync";
+import { getSyncCachedArticles } from "@/lib/dualSupportSync";
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";
 import { ArticleCardCover } from "@/components/ArticleCardCover";

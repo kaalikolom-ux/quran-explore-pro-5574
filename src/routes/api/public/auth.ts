@@ -1,7 +1,7 @@
 // src/routes/api/public/auth.ts
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { d1Query, d1QueryOne, d1Execute, d1GetSiteSettings, d1SaveSiteSetting, setD1Database, getD1Database } from "@/lib/d1";
+import { d1QueryOne, d1Execute, d1GetSiteSettings, d1SaveSiteSetting, setD1Database, getD1Database } from "@/lib/d1";
 import QRCode from "qrcode";
 import {
   hashPassword,

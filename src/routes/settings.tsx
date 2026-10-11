@@ -22,7 +22,7 @@ import {
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 
-import { usePrefs, type Prefs, type ThemeMode, type PublicDisplayPermissions } from "@/lib/prefs";
+import { usePrefs, type Prefs, type ThemeMode } from "@/lib/prefs";
 import { useIsAdmin } from "@/lib/auth";
 import { saveSurahOffline } from "@/lib/offline";
 import { supabase } from "@/integrations/supabase/client";

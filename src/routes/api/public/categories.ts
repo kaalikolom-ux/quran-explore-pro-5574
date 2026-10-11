@@ -1,6 +1,5 @@
 // src/routes/api/public/categories.ts
 import { createFileRoute } from "@tanstack/react-router";
-import { z } from "zod";
 import { d1Query, d1Execute } from "@/lib/d1";
 import { STATIC_CATEGORIES } from "@/lib/staticCategories";
 import { verifyAdmin } from "@/lib/edgeAuthServer";

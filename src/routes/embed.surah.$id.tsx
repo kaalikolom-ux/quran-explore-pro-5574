@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useRef, useEffect, useMemo } from "react";
-import { Play, Pause, ExternalLink, Sparkles, Volume2 } from "lucide-react";
+import { Play, Pause, ExternalLink, Sparkles } from "lucide-react";
 import { ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
 import { SURAH_META_MAP } from "@/lib/surahMeta";
 import { localNumber } from "@/lib/quran";

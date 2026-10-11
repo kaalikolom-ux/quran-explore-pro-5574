@@ -1,6 +1,6 @@
 // src/lib/quranExportEngine.ts
 import JSZip from "jszip";
-import { ALL_SURAHS_DATABASE, SurahMeta } from "./quranSearchEngine";
+import { ALL_SURAHS_DATABASE } from "./quranSearchEngine";
 
 export interface ExportOptions {
   bookTitle: string;

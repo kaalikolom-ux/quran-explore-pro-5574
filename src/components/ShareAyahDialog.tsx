@@ -7,12 +7,9 @@ import {
   Layers,
   FileText,
   SlidersHorizontal,
-  Globe,
   Send,
   MessageCircle,
-  Loader2,
-  ChevronRight,
-  Info,
+  Loader2
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -20,7 +17,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
+  DialogDescription
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
