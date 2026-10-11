@@ -54,6 +54,8 @@ export const BRAND_DEFAULT_SOCIAL = [
   { id: "def-fb", platform: "facebook", label: "Facebook", url: "https://facebook.com/quranexplore" },
   { id: "def-x", platform: "twitter", label: "X (Twitter)", url: "https://x.com/quranexplore" },
   { id: "def-yt", platform: "youtube", label: "YouTube", url: "https://youtube.com/@quranexplore" },
+  { id: "def-ig", platform: "instagram", label: "Instagram", url: "https://instagram.com/quranexplore" },
+  { id: "def-li", platform: "linkedin", label: "LinkedIn", url: "https://linkedin.com/company/quranexplore" },
   { id: "def-tg", platform: "telegram", label: "Telegram", url: "https://t.me/quranexplore" },
   { id: "def-gh", platform: "github", label: "GitHub", url: "https://github.com/kaalikolom-ux/quran-explore-pro-5574" },
 ];
