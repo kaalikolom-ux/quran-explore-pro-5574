@@ -155,10 +155,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "sitemap", type: "application/xml", title: "Sitemap", href: "https://wooniche.com/sitemap.xml" },
-      { rel: "alternate", hrefLang: "bn", href: "https://wooniche.com/" },
-      { rel: "alternate", hrefLang: "bn-BD", href: "https://wooniche.com/" },
-      { rel: "alternate", hrefLang: "en", href: "https://wooniche.com/" },
-      { rel: "alternate", hrefLang: "x-default", href: "https://wooniche.com/" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

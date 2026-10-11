@@ -35,6 +35,18 @@ import { Slider } from "@/components/ui/slider";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 export const Route = createFileRoute("/settings")({
+  head: () => ({
+    meta: [
+      { title: "পঠন সেটিংস ও ডিসপ্লে কাস্টমাইজেশন — কুরআন অন্বেষা | Quran Explorer" },
+      {
+        name: "description",
+        content: "কুরআন অন্বেষায় আরবী ফন্ট সাইজ, থিম (ডার্ক/সেপিয়া), অনুবাদ লেয়ার ও অফলাইন ডাটা ডাউনলোড সেটিংস কাস্টমাইজ করুন।",
+      },
+    ],
+    links: [
+      { rel: "canonical", href: "https://wooniche.com/settings" },
+    ],
+  }),
   component: SettingsPage,
 });
 

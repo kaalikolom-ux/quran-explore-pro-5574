@@ -26,6 +26,9 @@ export const Route = createFileRoute("/auth")({
       { property: "og:title", content: "সাইন ইন / সাবস্ক্রাইব — কুরআন অন্বেষা" },
       { property: "og:description", content: "বুকমার্ক ও পূর্ণ কনটেন্ট পড়তে অ্যাকাউন্ট খুলুন।" },
     ],
+    links: [
+      { rel: "canonical", href: "https://wooniche.com/auth" },
+    ],
   }),
   component: AuthPage,
 });

@@ -12,8 +12,11 @@ import { PageHeroBackground } from "@/components/PageHeroBackground";
 export const Route = createFileRoute("/bookmarks")({
   head: () => ({
     meta: [
-      { title: "বুকমার্কসমূহ — কুরআন অন্বেষা" },
-      { name: "description", content: "আপনার সংরক্ষিত সুরা, আয়াত ও আর্টিকেলসমূহ।" },
+      { title: "বুকমার্কসমূহ — কুরআন অন্বেষা | Quran Explorer" },
+      { name: "description", content: "আপনার সংরক্ষিত পবিত্র কুরআনের সুরা, আয়াত ও গবেষণামূলক আর্টিকেলসমূহ।" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://wooniche.com/bookmarks" },
     ],
   }),
   component: BookmarksPage,

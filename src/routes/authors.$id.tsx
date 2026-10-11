@@ -18,26 +18,38 @@ export const Route = createFileRoute("/authors/$id")({
   validateSearch: (search: Record<string, unknown>) => ({
     page: Math.max(1, Math.floor(Number(search.page) || 1)),
   }),
-  head: () => ({
-    meta: [
-      { title: "লেখক প্রোফাইল ও রচনাবলী — কুরআন অন্বেষা | Quran Explorer" },
-      { name: "description", content: "নির্দিষ্ট লেখকের সকল প্রকাশিত আর্টিকেল ও প্রবন্ধ।" },
-      { property: "og:type", content: "profile" },
-      { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
-      { property: "og:title", content: "লেখক প্রোফাইল ও রচনাবলী — কুরআন অন্বেষা | Quran Explorer" },
-      { property: "og:description", content: "নির্দিষ্ট লেখকের সকল প্রকাশিত আর্টিকেল ও প্রবন্ধ।" },
-      { property: "og:image", content: "https://wooniche.com/og-image.jpg" },
-      { property: "og:image:secure_url", content: "https://wooniche.com/og-image.jpg" },
-      { property: "og:image:type", content: "image/jpeg" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "পবিত্র কুরআন — বুঝে পড়ুন | কুরআন অন্বেষা" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "লেখক প্রোফাইল ও রচনাবলী — কুরআন অন্বেষা | Quran Explorer" },
-      { name: "twitter:description", content: "নির্দিষ্ট লেখকের সকল প্রকাশিত আর্টিকেল ও প্রবন্ধ।" },
-      { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
-    ],
-  }),
+  head: ({ params }) => {
+    const authorObj = STATIC_AUTHORS[params.id];
+    const authorName = authorObj?.name_bn || authorObj?.name_en || "লেখক";
+    const pageTitle = `${authorName} — লেখক প্রোফাইল ও প্রবন্ধসমূহ | কুরআন অন্বেষা`;
+    const pageDesc = authorObj?.bio_bn
+      ? `${authorName}: ${authorObj.bio_bn.slice(0, 110)}`
+      : `${authorName}-এর প্রকাশিত সকল কুরআনিক গবেষণা ও প্রবন্ধ পড়ুন কুরআন অন্বেষায়।`;
+    return {
+      meta: [
+        { title: pageTitle },
+        { name: "description", content: pageDesc },
+        { property: "og:type", content: "profile" },
+        { property: "og:url", content: `https://wooniche.com/authors/${params.id}` },
+        { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
+        { property: "og:title", content: pageTitle },
+        { property: "og:description", content: pageDesc },
+        { property: "og:image", content: "https://wooniche.com/og-image.jpg" },
+        { property: "og:image:secure_url", content: "https://wooniche.com/og-image.jpg" },
+        { property: "og:image:type", content: "image/jpeg" },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:image:alt", content: pageTitle },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: pageTitle },
+        { name: "twitter:description", content: pageDesc },
+        { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
+      ],
+      links: [
+        { rel: "canonical", href: `https://wooniche.com/authors/${params.id}` },
+      ],
+    };
+  },
   component: AuthorDetailPage,
 });
 
