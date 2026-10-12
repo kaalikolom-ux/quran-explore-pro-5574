@@ -35,8 +35,10 @@ for (const workerName of targetWorkers) {
     };
     fs.writeFileSync(wranglerConfigPath, JSON.stringify(config, null, 2), "utf-8");
   }
-  const bunPath = process.execPath;
-  const deployCmd = `"${bunPath}" x wrangler deploy --config .output/server/wrangler.json`;
+  const wranglerBin = path.resolve("node_modules/wrangler/bin/wrangler.js");
+  const deployCmd = fs.existsSync(wranglerBin)
+    ? `"${process.execPath}" "${wranglerBin}" deploy --config .output/server/wrangler.json`
+    : `bun x wrangler deploy --config .output/server/wrangler.json`;
   execSync(deployCmd, { stdio: "inherit" });
   console.log(`✅ Successfully deployed to Worker: ${workerName}!`);
 }
