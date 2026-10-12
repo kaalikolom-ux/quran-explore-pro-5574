@@ -3,6 +3,78 @@ import type { StaticArticleMeta } from "./staticCategories.ts";
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "a7e41c92-8b50-4d3e-9a16-5f20c8491b74",
+  "slug": "aqimud-deen-in-the-light-of-the-quran",
+  "title_bn": "কুরআনের আলোকে ‘আকীমুদ্দীন’",
+  "title_en": "‘Aqimud-Deen’ in the Light of the Quran: Establishing Divine Law Without Division",
+  "excerpt_bn": "আল্লাহর বিধান প্রতিষ্ঠা এবং দ্বীনের মধ্যে বিভেদ না করার নির্দেশ: সূরা আশ-শূরা ৪২:১৩, আন-নিসা ৪:১২৫, আল-ফাতিহা ১:৪, আল-বাকারা ২:২৮২, ২:২০৮, ২:৮৫, আল-মায়িদা ৫:৩ এবং আলে ইমরান ৩:১৯-এর মূল আরবি রূট ও ব্যাকরণগত বিশ্লেষণ।",
+  "excerpt_en": "Establishing Divine Law and forbidding division in Deen: A root and grammatical analysis of Surah Ash-Shura 42:13, An-Nisa 4:125, Al-Fatihah 1:4, Al-Baqarah 2:282, 2:208, 2:85, Al-Ma'idah 5:3, and Ali 'Imran 3:19 by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-12T08:35:00.000Z",
+  "created_at": "2026-10-12T08:35:00.000Z",
+  "updated_at": "2026-10-12T08:35:00.000Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "আকীমুদ্দীন",
+    "দীন",
+    "সূরা আশ-শূরা",
+    "৪২:১৩",
+    "রূট বিশ্লেষণ",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+{
   "id": "30294b14-344a-478d-8a53-205dc2788708",
   "slug": "primordial-element-of-creation-and-the-throne-hud-11-7",
   "title_bn": "সৃষ্টির আদি উপাদান ও আরশ: সূরা হূদ ১১:৭-এর একটি কুরআনভিত্তিক ভাষাতাত্ত্বিক বিশ্লেষণ",

@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "a7e41c92-8b50-4d3e-9a16-5f20c8491b74",
+  "slug": "aqimud-deen-in-the-light-of-the-quran",
+  "title_bn": "কুরআনের আলোকে ‘আকীমুদ্দীন’",
+  "title_en": "‘Aqimud-Deen’ in the Light of the Quran: Establishing Divine Law Without Division",
+  "published_at": "2026-10-12T08:35:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "30294b14-344a-478d-8a53-205dc2788708",
   "slug": "primordial-element-of-creation-and-the-throne-hud-11-7",
   "title_bn": "সৃষ্টির আদি উপাদান ও আরশ: সূরা হূদ ১১:৭-এর একটি কুরআনভিত্তিক ভাষাতাত্ত্বিক বিশ্লেষণ",
