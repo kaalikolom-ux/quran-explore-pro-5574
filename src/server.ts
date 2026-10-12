@@ -29,7 +29,8 @@ async function getSurahSeoData(sId: number, env: unknown): Promise<any | null> {
   }
   const assetReq = new Request(`https://wooniche.com/data/quran/surahs/${sId}.json`);
   try {
-    const assetsBinding = (env as any)?.ASSETS;
+    const effectiveEnv = (env || (globalThis as any).__env__ || (globalThis as any).env) as any;
+    const assetsBinding = effectiveEnv?.ASSETS;
     const res =
       typeof assetsBinding?.fetch === "function"
         ? await assetsBinding.fetch(assetReq)
@@ -125,6 +126,8 @@ const MEMORY_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      env = env || (request as any)?.runtime?.cloudflare?.env || (globalThis as any).__env__ || (globalThis as any).env;
+      ctx = ctx || (request as any)?.runtime?.cloudflare?.context;
       if (env) {
         (globalThis as any).__env__ = env;
         (globalThis as any).env = env;
