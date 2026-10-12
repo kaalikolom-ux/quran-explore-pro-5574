@@ -1416,11 +1416,35 @@ export function SeoCenterAdmin() {
                         type="text"
                         value={customIndexCheckQuery}
                         onChange={(e) => setCustomIndexCheckQuery(e.target.value)}
-                        placeholder="যেকোনো আর্টিকেলের স্লাগ বা লিংক লিখুন (যেমন: /articles/quran-mahr...)"
+                        placeholder="যেকোনো আর্টিকেলের লিংক, স্লাগ বা শিরোনাম লিখুন (যেমন: https://wooniche.com/articles/...)"
                         className="h-8 text-xs bg-slate-50 dark:bg-slate-900"
                       />
                       <a
-                        href={`https://www.google.com/search?q=site:wooniche.com+${encodeURIComponent(customIndexCheckQuery.trim())}`}
+                        href={(() => {
+                          const raw = customIndexCheckQuery.trim();
+                          if (!raw) return "https://www.google.com/search?q=site:wooniche.com";
+                          // If user pasted a full URL, domain path, or /path, format as site:wooniche.com/path (no space!)
+                          if (
+                            raw.startsWith("http://") ||
+                            raw.startsWith("https://") ||
+                            raw.startsWith("wooniche.com") ||
+                            raw.startsWith("www.wooniche.com") ||
+                            raw.startsWith("/")
+                          ) {
+                            const cleanPath = raw
+                              .replace(/^https?:\/\/(www\.)?wooniche\.com/i, "")
+                              .replace(/^(www\.)?wooniche\.com/i, "")
+                              .replace(/^\/+/, "");
+                            const targetSiteQuery = cleanPath ? `site:wooniche.com/${cleanPath}` : "site:wooniche.com";
+                            return `https://www.google.com/search?q=${encodeURIComponent(targetSiteQuery)}`;
+                          }
+                          // If user typed a single slug without spaces (e.g. primordial-element-of-creation-...)
+                          if (!raw.includes(" ") && /^[a-z0-9-_]+$/i.test(raw)) {
+                            return `https://www.google.com/search?q=${encodeURIComponent(`site:wooniche.com/articles/${raw}`)}`;
+                          }
+                          // Otherwise treat as title/keyword search on wooniche.com
+                          return `https://www.google.com/search?q=${encodeURIComponent(`site:wooniche.com ${raw}`)}`;
+                        })()}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 text-xs h-8 px-3 rounded-md bg-slate-800 text-white hover:bg-slate-900 font-medium shrink-0 w-full sm:w-auto justify-center"
