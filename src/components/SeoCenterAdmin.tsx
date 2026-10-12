@@ -462,7 +462,7 @@ export function SeoCenterAdmin() {
     ? Math.round(auditedArticles.reduce((acc, a) => acc + a.seo.score, 0) / totalArticles)
     : 100;
 
-  const totalSitemapUrls = 9 + 114 + totalArticles; // 9 core + 114 Surahs + articles
+  const totalSitemapUrls = 10 + 114 + 6236 + totalArticles; // 10 core + 114 Surahs + 6,236 Ayahs + articles
 
   const [isRefreshingManual, setIsRefreshingManual] = useState(false);
   const isRefreshingActive = isRefreshingManual || isFetchingArticles || isFetchingAnalytics;
@@ -483,7 +483,7 @@ export function SeoCenterAdmin() {
       const count = (artRes.status === "fulfilled" && artRes.value?.data?.length)
         ? artRes.value.data.length
         : totalArticles;
-      const urlsCount = 9 + 114 + count;
+      const urlsCount = 10 + 114 + 6236 + count;
 
       toast.success(
         `এসইও ডাটা সফলভাবে রিফ্রেশ হয়েছে! মোট ${formatNumberBn(urlsCount)}টি পেজ লাইভ।`,
@@ -615,12 +615,12 @@ export function SeoCenterAdmin() {
             </div>
             <span className="text-xs text-[#646970] dark:text-[#8c8f94]">টি ইউআরএল</span>
           </div>
-          <div className="mt-1 flex items-center gap-2 text-[11px] text-[#646970] dark:text-[#8c8f94]">
+          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-[#646970] dark:text-[#8c8f94]">
             <span>১১৪ সুরা</span>
             <span>&bull;</span>
-            <span>{formatNumberBn(totalArticles)} আর্টিকেল</span>
+            <span>৬,২৩৬ আয়াত</span>
             <span>&bull;</span>
-            <span>৯ মূল পেজ</span>
+            <span>{formatNumberBn(totalArticles)} আর্টিকেল</span>
           </div>
         </div>
 

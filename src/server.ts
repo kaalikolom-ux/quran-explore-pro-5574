@@ -4,8 +4,50 @@ import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { STATIC_ARTICLES_META } from "./lib/staticArticlesMeta";
 import { SLUG_ALIASES } from "./lib/slugAliases";
+import { ALL_SURAHS_DATABASE } from "./lib/quranSearchEngine";
 import { setD1Database } from "./lib/d1";
 import { setCloudflareAI } from "./lib/cloudflare-ai";
+
+const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+function toBnDigits(n: number | string): string {
+  return String(n).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
+}
+
+function cleanTextForSeo(str?: string | null): string {
+  if (!str) return "";
+  return String(str)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const SURAH_SEO_CACHE = new Map<number, any>();
+
+async function getSurahSeoData(sId: number, env: unknown): Promise<any | null> {
+  if (SURAH_SEO_CACHE.has(sId)) {
+    return SURAH_SEO_CACHE.get(sId);
+  }
+  const assetReq = new Request(`https://wooniche.com/data/quran/surahs/${sId}.json`);
+  try {
+    const assetsBinding = (env as any)?.ASSETS;
+    const res =
+      typeof assetsBinding?.fetch === "function"
+        ? await assetsBinding.fetch(assetReq)
+        : await fetch(assetReq);
+    if (res && res.ok) {
+      const json = await res.json();
+      if (json && Array.isArray(json.ayahs)) {
+        if (SURAH_SEO_CACHE.size > 40) {
+          const firstKey = SURAH_SEO_CACHE.keys().next().value;
+          if (firstKey) SURAH_SEO_CACHE.delete(firstKey);
+        }
+        SURAH_SEO_CACHE.set(sId, json);
+        return json;
+      }
+    }
+  } catch {}
+  return null;
+}
 
 function escapeHtml(str: string): string {
   return str
@@ -615,6 +657,170 @@ export default {
     <meta name="twitter:image" content="${ogImage}" />`;
 
                 html = html.replace("</head>", `${metaTags}\n  </head>`);
+              }
+            }
+          }
+
+          // Edge HTML meta & full SSR content injection for /surah/:id and /surah/:id?ayah=:ayah
+          // Ensures Googlebot indexes every surah AND every individual ayah (all 6,236 verses) with
+          // full Arabic text, transliteration, Bengali/English translations, word-by-word roots, and canonical links.
+          if (normalizedPath.startsWith("/surah/")) {
+            const sId = Number(normalizedPath.slice("/surah/".length));
+            const surahMeta = ALL_SURAHS_DATABASE.find((s) => s.id === sId);
+            if (surahMeta) {
+              const surahData = await getSurahSeoData(sId, env);
+              const rawAyah = Number(cleanParams.get("ayah") || url.searchParams.get("ayah") || "0");
+              const isValidAyah = rawAyah >= 1 && rawAyah <= surahMeta.total_verses;
+              const sIdBn = toBnDigits(sId);
+
+              const extractAyahFields = (ayahObj: any) => {
+                const words: any[] = Array.isArray(ayahObj?.words) ? ayahObj.words : [];
+                const arabicText =
+                  cleanTextForSeo(ayahObj?.text_uthmani) ||
+                  words
+                    .filter((w) => w?.grammar_bn !== "মার্কার")
+                    .map((w) => w?.text_uthmani || "")
+                    .filter(Boolean)
+                    .join(" ");
+                const translit = cleanTextForSeo(ayahObj?.transliteration);
+                const bnText = cleanTextForSeo(ayahObj?.conventional_bn || ayahObj?.translation_bn);
+                const modernBn = cleanTextForSeo(ayahObj?.modern_translation_bn);
+                const enText = cleanTextForSeo(
+                  ayahObj?.conventional_en ||
+                    ayahObj?.translation_en ||
+                    ayahObj?.english_translations?.sahih_international
+                );
+                const notes =
+                  typeof ayahObj?.lexicon_modern_notes === "string"
+                    ? cleanTextForSeo(ayahObj.lexicon_modern_notes)
+                    : "";
+                return { arabicText, translit, bnText, modernBn, enText, notes, words };
+              };
+
+              if (isValidAyah) {
+                const ayahBn = toBnDigits(rawAyah);
+                const ayahUrl = `https://wooniche.com/surah/${sId}?ayah=${rawAyah}`;
+                canonicalUrl = ayahUrl;
+
+                const targetAyahObj = surahData?.ayahs?.find((a: any) => Number(a.ayah) === rawAyah);
+                const { arabicText, translit, bnText, modernBn, enText, notes, words } =
+                  extractAyahFields(targetAyahObj);
+
+                const shortBn = bnText
+                  ? bnText.length > 65
+                    ? bnText.slice(0, 65) + "..."
+                    : bnText
+                  : "বাংলা অনুবাদ, উচ্চারণ ও শব্দে শব্দে অর্থ";
+                const pageTitle = `সূরা ${surahMeta.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}) — ${shortBn} | Surah ${surahMeta.name_en} ${sId}:${rawAyah} | কুরআন অন্বেষা`;
+                const pageDesc = [
+                  `সূরা ${surahMeta.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn})`,
+                  arabicText,
+                  translit ? `উচ্চারণ: ${translit}` : "",
+                  bnText ? `অনুবাদ: ${bnText}` : "",
+                  enText,
+                ]
+                  .filter(Boolean)
+                  .join(" — ")
+                  .slice(0, 320);
+
+                if (html.includes("<title>")) {
+                  html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(pageTitle)}</title>`);
+                } else {
+                  html = html.replace("<head>", `<head><title>${escapeHtml(pageTitle)}</title>`);
+                }
+
+                html = html.replace(
+                  /<meta\s+property=["']og:(url|title|description|alt|type)["'][^>]*>/gi,
+                  ""
+                );
+                html = html.replace(
+                  /<meta\s+name=["']twitter:(title|description)["'][^>]*>/gi,
+                  ""
+                );
+                html = html.replace(/<meta\s+name=["']description["'][^>]*>/gi, "");
+
+                const ayahJsonLd = JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "Article",
+                  mainEntityOfPage: {
+                    "@type": "WebPage",
+                    "@id": ayahUrl,
+                  },
+                  headline: `সূরা ${surahMeta.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}) — Surah ${surahMeta.name_en} ${sId}:${rawAyah}`,
+                  description: pageDesc,
+                  inLanguage: ["bn-BD", "ar", "en"],
+                  isPartOf: {
+                    "@type": "Book",
+                    name: `সূরা ${surahMeta.name_bn} (${surahMeta.name_arabic}) — Surah ${surahMeta.name_en}`,
+                    url: `https://wooniche.com/surah/${sId}`,
+                  },
+                  articleBody: [arabicText, translit, bnText, modernBn, notes, enText]
+                    .filter(Boolean)
+                    .join("\n\n"),
+                });
+
+                const ayahMetaTags = `
+    <meta name="description" content="${escapeHtml(pageDesc)}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="${ayahUrl}" />
+    <meta property="og:title" content="${escapeHtml(pageTitle)}" />
+    <meta property="og:description" content="${escapeHtml(pageDesc)}" />
+    <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
+    <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
+    <script type="application/ld+json">${ayahJsonLd}</script>`;
+
+                html = html.replace("</head>", `${ayahMetaTags}\n  </head>`);
+
+                const wordsHtml = words
+                  .filter((w) => w?.grammar_bn !== "মার্কার")
+                  .map(
+                    (w) =>
+                      `<li><span lang="ar" dir="rtl">${escapeHtml(w.text_uthmani || "")}</span> (${escapeHtml(w.transliteration || "")}) — ${escapeHtml(w.translation_bn || "")} / ${escapeHtml(w.translation_en || "")}${w.root && w.root !== "—" ? ` [রূট: ${escapeHtml(w.root)}]` : ""}</li>`
+                  )
+                  .join("");
+
+                const allAyahLinksHtml = Array.from({ length: surahMeta.total_verses }, (_, idx) => {
+                  const num = idx + 1;
+                  return `<a href="https://wooniche.com/surah/${sId}?ayah=${num}">সূরা ${escapeHtml(surahMeta.name_bn)} ${sIdBn}:${toBnDigits(num)}</a>`;
+                }).join(" | ");
+
+                const ssrAyahBlock = `<article id="ssr-ayah-seo-content" class="sr-only">
+  <h1>সূরা ${escapeHtml(surahMeta.name_bn)} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}) — Surah ${escapeHtml(surahMeta.name_en)} Verse ${sId}:${rawAyah}</h1>
+  <p lang="ar" dir="rtl">${escapeHtml(arabicText)}</p>
+  ${translit ? `<p>উচ্চারণ: ${escapeHtml(translit)}</p>` : ""}
+  ${bnText ? `<p>বাংলা অনুবাদ: ${escapeHtml(bnText)}</p>` : ""}
+  ${modernBn ? `<p>কুরআন অন্বেষা অনুবাদ: ${escapeHtml(modernBn)}</p>` : ""}
+  ${notes ? `<p>শব্দ ও রূট বিশ্লেষণ: ${escapeHtml(notes)}</p>` : ""}
+  ${enText ? `<p lang="en">English Translation: ${escapeHtml(enText)}</p>` : ""}
+  ${wordsHtml ? `<h2>শব্দে শব্দে অর্থ (Word by Word Meaning ${sId}:${rawAyah})</h2><ul>${wordsHtml}</ul>` : ""}
+  <nav aria-label="সূরা ${escapeHtml(surahMeta.name_bn)}-এর সকল আয়াত">${allAyahLinksHtml}</nav>
+</article>`;
+
+                html = html.replace("</body>", `${ssrAyahBlock}\n</body>`);
+              } else if (surahData?.ayahs && Array.isArray(surahData.ayahs)) {
+                canonicalUrl = `https://wooniche.com/surah/${sId}`;
+                const allAyahArticlesHtml = surahData.ayahs
+                  .map((a: any) => {
+                    const aNum = Number(a.ayah) || 1;
+                    const aBn = toBnDigits(aNum);
+                    const { arabicText, translit, bnText, modernBn, enText } = extractAyahFields(a);
+                    return `<article id="seo-ayah-${sId}-${aNum}">
+  <h2><a href="https://wooniche.com/surah/${sId}?ayah=${aNum}">সূরা ${escapeHtml(surahMeta.name_bn)} আয়াত ${aBn} (${sIdBn}:${aBn}) — Surah ${escapeHtml(surahMeta.name_en)} ${sId}:${aNum}</a></h2>
+  <p lang="ar" dir="rtl">${escapeHtml(arabicText)}</p>
+  ${translit ? `<p>${escapeHtml(translit)}</p>` : ""}
+  ${bnText ? `<p>${escapeHtml(bnText)}</p>` : ""}
+  ${modernBn ? `<p>${escapeHtml(modernBn)}</p>` : ""}
+  ${enText ? `<p lang="en">${escapeHtml(enText)}</p>` : ""}
+</article>`;
+                  })
+                  .join("\n");
+
+                const ssrSurahBlock = `<section id="ssr-surah-seo-content" class="sr-only">
+  <h1>সূরা ${escapeHtml(surahMeta.name_bn)} (${escapeHtml(surahMeta.name_arabic)}) — Surah ${escapeHtml(surahMeta.name_en)} (মোট আয়াত ${toBnDigits(surahMeta.total_verses)})</h1>
+  ${allAyahArticlesHtml}
+</section>`;
+
+                html = html.replace("</body>", `${ssrSurahBlock}\n</body>`);
               }
             }
           }

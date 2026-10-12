@@ -23,14 +23,33 @@ async function main() {
     { url: `${BASE_URL}/readme`, priority: "0.5", changefreq: "monthly" },
   ];
 
-  // 2. All 114 Surahs
+  // 2. All 114 Surahs & All 6,236 Individual Ayahs
+  const SURAH_AYAH_COUNTS = [
+    7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128,
+    111, 110, 98, 135, 112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73,
+    54, 45, 83, 182, 88, 75, 85, 54, 53, 89, 59, 37, 35, 38, 29, 18, 45, 60,
+    49, 62, 55, 78, 96, 29, 22, 24, 13, 14, 11, 11, 18, 12, 12, 30, 52, 52, 44,
+    28, 28, 20, 56, 40, 31, 50, 40, 46, 42, 29, 19, 36, 25, 22, 17, 19, 26, 30,
+    20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11, 11, 8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4,
+    5, 6,
+  ];
+
   const surahPages = [];
+  const ayahPages = [];
   for (let s = 1; s <= 114; s++) {
     surahPages.push({
       url: `${BASE_URL}/surah/${s}`,
       priority: "0.9",
-      changefreq: "monthly",
+      changefreq: "weekly",
     });
+    const totalAyahs = SURAH_AYAH_COUNTS[s - 1] || 0;
+    for (let a = 1; a <= totalAyahs; a++) {
+      ayahPages.push({
+        url: `${BASE_URL}/surah/${s}?ayah=${a}`,
+        priority: "0.75",
+        changefreq: "monthly",
+      });
+    }
   }
 
   // 3. Articles (Static + Supabase Database)
@@ -107,7 +126,7 @@ async function main() {
   }
 
   const allArticles = Array.from(articlesMap.values());
-  const allUrls = [...corePages, ...surahPages, ...allArticles];
+  const allUrls = [...corePages, ...surahPages, ...allArticles, ...ayahPages];
 
   // 4. Build clean XML output without non-ASCII comments or multi-line urlset attributes
   const today = new Date().toISOString().slice(0, 10);
@@ -143,6 +162,15 @@ async function main() {
     xmlLines.push("  </url>");
   }
 
+  for (const ayah of ayahPages) {
+    xmlLines.push("  <url>");
+    xmlLines.push(`    <loc>${ayah.url}</loc>`);
+    xmlLines.push(`    <lastmod>${today}</lastmod>`);
+    xmlLines.push(`    <changefreq>${ayah.changefreq}</changefreq>`);
+    xmlLines.push(`    <priority>${ayah.priority}</priority>`);
+    xmlLines.push("  </url>");
+  }
+
   xmlLines.push("</urlset>");
   const xmlContent = xmlLines.join("\n") + "\n";
 
@@ -153,6 +181,7 @@ async function main() {
   console.log(`   - Core Pages : ${corePages.length}`);
   console.log(`   - Surahs     : ${surahPages.length}`);
   console.log(`   - Articles   : ${allArticles.length}`);
+  console.log(`   - Ayahs      : ${ayahPages.length}`);
   console.log(`   - Total URLs : ${allUrls.length}`);
 }
 

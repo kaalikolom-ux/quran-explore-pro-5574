@@ -214,18 +214,64 @@ export const Route = createFileRoute("/surah/$id")({
       ayah: search.ayah ? Number(search.ayah) : undefined,
     };
   },
-  head: ({ params }) => {
+  head: ({ params, match }) => {
     const sId = Number(params.id) || 1;
+    const rawAyah = Number((match as any)?.search?.ayah || 0);
     const metaObj = SURAH_META_MAP[sId] || { name_bn: `সুরা ${sId}`, name_ar: "", type: "কুরআন", total: 0 };
-    const pageTitle = `সুরা ${metaObj.name_bn} (${metaObj.name_ar}) — শব্দে শব্দে বাংলা উচ্চারণ, অর্থ ও অনুবাদ | কুরআন অন্বেষা`;
-    const pageDesc = `পবিত্র কুরআনের সুরা ${metaObj.name_bn} (${metaObj.type}, মোট আয়াত ${metaObj.total}) এর প্রতিটি আয়াত ও শব্দের বাংলা অর্থ, উচ্চারণ, প্রামাণ্য অনুবাদ ও অডিও শুনুন — কুরআন অন্বেষা।`;
+    const isValidAyah = rawAyah >= 1 && (metaObj.total === 0 || rawAyah <= metaObj.total);
+    const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    const toBn = (n: number) => String(n).replace(/\d/g, (d) => bnDigits[Number(d)]);
+    const sIdBn = toBn(sId);
+    const ayahBn = isValidAyah ? toBn(rawAyah) : "";
+
+    const canonicalHref = isValidAyah
+      ? `https://wooniche.com/surah/${sId}?ayah=${rawAyah}`
+      : `https://wooniche.com/surah/${sId}`;
+
+    const pageTitle = isValidAyah
+      ? `সূরা ${metaObj.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}) — বাংলা অনুবাদ, উচ্চারণ ও শব্দে শব্দে অর্থ | কুরআন অন্বেষা`
+      : `সুরা ${metaObj.name_bn} (${metaObj.name_ar}) — শব্দে শব্দে বাংলা উচ্চারণ, অর্থ ও অনুবাদ | কুরআন অন্বেষা`;
+
+    const pageDesc = isValidAyah
+      ? `পবিত্র কুরআনের সূরা ${metaObj.name_bn} এর ${ayahBn} নং আয়াত (${sIdBn}:${ayahBn}) — আরবি টেক্সট, বাংলা উচ্চারণ, শব্দে শব্দে অর্থ, প্রামাণ্য বাংলা ও ইংরেজি অনুবাদ এবং রূট বিশ্লেষণ পড়ুন।`
+      : `পবিত্র কুরআনের সুরা ${metaObj.name_bn} (${metaObj.type}, মোট আয়াত ${metaObj.total}) এর প্রতিটি আয়াত ও শব্দের বাংলা অর্থ, উচ্চারণ, প্রামাণ্য অনুবাদ ও অডিও শুনুন — কুরআন অন্বেষা।`;
+
+    const breadcrumbItems: Array<Record<string, unknown>> = [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "হোম",
+        item: "https://wooniche.com",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "কুরআন",
+        item: "https://wooniche.com/#surahs",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: `সুরা ${metaObj.name_bn}`,
+        item: `https://wooniche.com/surah/${sId}`,
+      },
+    ];
+
+    if (isValidAyah) {
+      breadcrumbItems.push({
+        "@type": "ListItem",
+        position: 4,
+        name: `আয়াত ${ayahBn} (${sIdBn}:${ayahBn})`,
+        item: canonicalHref,
+      });
+    }
 
     return {
       meta: [
         { title: pageTitle },
         { name: "description", content: pageDesc },
         { property: "og:type", content: "article" },
-        { property: "og:url", content: `https://wooniche.com/surah/${sId}` },
+        { property: "og:url", content: canonicalHref },
         { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
         { property: "og:title", content: pageTitle },
         { property: "og:description", content: pageDesc },
@@ -234,14 +280,14 @@ export const Route = createFileRoute("/surah/$id")({
         { property: "og:image:type", content: "image/jpeg" },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
-        { property: "og:image:alt", content: "পবিত্র কুরআন — বুঝে পড়ুন | কুরআন অন্বেষা" },
+        { property: "og:image:alt", content: pageTitle },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: pageTitle },
         { name: "twitter:description", content: pageDesc },
         { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
       ],
       links: [
-        { rel: "canonical", href: `https://wooniche.com/surah/${sId}` },
+        { rel: "canonical", href: canonicalHref },
       ],
       scripts: [
         {
@@ -249,26 +295,7 @@ export const Route = createFileRoute("/surah/$id")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
-            itemListElement: [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: "হোম",
-                item: "https://wooniche.com",
-              },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: "কুরআন",
-                item: "https://wooniche.com/#surahs",
-              },
-              {
-                "@type": "ListItem",
-                position: 3,
-                name: `সুরা ${metaObj.name_bn}`,
-                item: `https://wooniche.com/surah/${sId}`,
-              },
-            ],
+            itemListElement: breadcrumbItems,
           }),
         },
       ],
@@ -1304,7 +1331,13 @@ const AyahCard = React.memo(function AyahCard({
         {/* [শীর্ষ সারি] আয়াতের নম্বর ও মেটা ডাটা (Meta Data) */}
         <div className="flex items-start sm:items-center gap-2.5 sm:gap-3">
           <div className="flex items-center gap-1.5 text-sm font-bold text-primary shrink-0 pt-0.5 sm:pt-0">
-            <span>{formatNumber(surahId, lang)}:{formatNumber(ayah.ayah, lang)}</span>
+            <a
+              href={`/surah/${surahId}?ayah=${ayah.ayah}`}
+              className="hover:underline focus:underline"
+              title={`সূরা ${SURAH_META_MAP[surahId]?.name_bn || surahId} আয়াত ${ayah.ayah} (${surahId}:${ayah.ayah})`}
+            >
+              {formatNumber(surahId, lang)}:{formatNumber(ayah.ayah, lang)}
+            </a>
           </div>
 
           {/* মেটা ডাটা / Metadata বক্স */}
