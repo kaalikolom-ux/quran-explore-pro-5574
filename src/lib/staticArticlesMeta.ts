@@ -3,6 +3,78 @@ import type { StaticArticleMeta } from "./staticCategories.ts";
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "c8f92d14-6a73-4e91-b502-7d31e952c816",
+  "slug": "quran-5-6-is-wudu-merely-physical-or-integrated-purification",
+  "title_bn": "কুরআনের আয়াত ৫:৬ - অজু কি কেবল শারীরিক, নাকি একটি সমন্বিত পরিশুদ্ধি?",
+  "title_en": "Quran 5:6 — Is Wudu Merely Physical, or an Integrated System of Purification?",
+  "excerpt_bn": "সূরা আল-মায়েদা ৫:৬ আয়াতের ভাষাগত গঠন, শর্তীয় কাঠামো এবং শব্দমূল (Root) বিশ্লেষণ—যেখানে ওয়াজহ, আইদী, রুউস, আরজুল, জুনুব, সাফার, নিসা, মা এবং তায়াম্মুমের মাধ্যমে ব্যক্তি, নেতৃত্ব, দল ও মানসিক অবস্থার সমন্বিত পরিশুদ্ধি ব্যবস্থা উন্মোচিত হয়েছে।",
+  "excerpt_en": "A root-level linguistic and structural analysis of Surah Al-Ma'idah 5:6 exploring Surface, Core, and Underlying layers of Wudu as a complete human preparation and integrated purification system by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-12T16:22:00.000Z",
+  "created_at": "2026-10-12T16:22:00.000Z",
+  "updated_at": "2026-10-12T16:22:00.000Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সূরা আল-মায়েদা",
+    "৫:৬",
+    "অজু",
+    "তায়াম্মুম",
+    "রূট বিশ্লেষণ",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+{
   "id": "a7e41c92-8b50-4d3e-9a16-5f20c8491b74",
   "slug": "aqimud-deen-in-the-light-of-the-quran",
   "title_bn": "কুরআনের আলোকে ‘আকীমুদ্দীন’",
