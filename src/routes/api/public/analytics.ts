@@ -91,6 +91,50 @@ function parseUserAgent(ua: string): {
   return { device_type, browser, os };
 }
 
+const BOT_UA_REGEX =
+  /bot|crawler|spider|slurp|facebookexternalhit|facebot|whatsapp|telegrambot|twitterbot|linkedinbot|discordbot|embedly|pinterest|slackbot|vkshare|w3c_validator|redditbot|applebot|bingpreview|headlesschrome|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|statuscake|curl|wget|python-requests|axios|go-http-client|okhttp|apache-httpclient|scrapy|ahrefs|semrush|mj12bot|dotbot|petalbot|bytespider|yandex|baiduspider|duckduckbot|ia_archiver|sogou|exabot/i;
+
+function isBotUserAgent(ua?: string | null): boolean {
+  if (!ua || !ua.trim()) return true;
+  return BOT_UA_REGEX.test(ua);
+}
+
+/**
+ * Computes true human active browsing duration (in seconds) for a session.
+ * Recovers exact client-reported active seconds from `visited_pages` and strips
+ * any wall-clock background-tab inflation (`now - firstSeenTime`) from legacy records.
+ */
+function computeTrueActiveDuration(s: Partial<VisitorSessionData>): number {
+  const pages = Array.isArray(s.visited_pages) ? s.visited_pages : [];
+  let activeFromPages = 0;
+  let prevDur = 0;
+
+  for (const p of pages) {
+    const d = Math.max(0, Math.round(Number(p?.duration) || 0));
+    if (d >= prevDur) {
+      activeFromPages += d - prevDur;
+    } else {
+      // Counter reset after page reload within the same session
+      activeFromPages += d;
+    }
+    prevDur = d;
+  }
+
+  const rawDuration = Math.max(0, Math.round(Number(s.duration_seconds) || 0));
+  const pv = Math.max(1, Number(s.page_views) || pages.length || 1);
+
+  let effective: number;
+  if (activeFromPages > 0) {
+    effective = activeFromPages;
+  } else {
+    // Legacy rows before per-page duration tracking: keep short durations, cap wall-clock outliers
+    effective = rawDuration <= 300 ? rawDuration : Math.min(rawDuration, pv * 45);
+  }
+
+  // Cap per-session active time to realistic reading bounds (max 15m per pageview, max 2h per session)
+  return Math.min(effective, pv * 900, 7200);
+}
+
 function extractClientIp(request: Request): string {
   const cfIp = request.headers.get("cf-connecting-ip");
   if (cfIp) return cfIp.trim();
@@ -150,6 +194,11 @@ export const Route = createFileRoute("/api/public/analytics")({
       POST: async ({ request }) => {
         void autoCleanupOldSessions();
         try {
+          const userAgent = request.headers.get("user-agent") || "";
+          if (isBotUserAgent(userAgent)) {
+            return Response.json({ ok: true, ignored: "bot" });
+          }
+
           const body = (await request.json().catch(() => ({}))) as {
             sessionId?: string;
             path?: string;
@@ -167,14 +216,13 @@ export const Route = createFileRoute("/api/public/analytics")({
           const rawIp = extractClientIp(request);
           const countryCode = (request.headers.get("cf-ipcountry") || "BD").toUpperCase();
           const city = request.headers.get("cf-ipcity") || "ঢাকা";
-          const userAgent = request.headers.get("user-agent") || "";
           const { device_type, browser, os } = parseUserAgent(userAgent);
 
           const now = new Date();
           const nowIso = now.toISOString();
           const currentPath = body.path || "/";
           const currentTitle = body.title || "";
-          const reportedDuration = Math.max(0, Math.round(body.duration || 0));
+          const reportedDuration = Math.min(7200, Math.max(0, Math.round(body.duration || 0)));
           const isClosing = Boolean(body.isClosing);
 
           // Check if session exists in Cloudflare D1 first (sub-1ms), then in-memory map
@@ -201,13 +249,8 @@ export const Route = createFileRoute("/api/public/analytics")({
           } catch {}
 
           const firstSeenAt = existingSession?.first_seen_at || nowIso;
-          const firstSeenTime = new Date(firstSeenAt).getTime();
-          const calculatedDuration = Math.max(
-            reportedDuration,
-            Math.round((now.getTime() - firstSeenTime) / 1000)
-          );
 
-          // Update visited pages history
+          // Update visited pages history with client-reported active seconds
           const visitedPages: VisitedPage[] = existingSession?.visited_pages || [];
           const lastVisited = visitedPages[visitedPages.length - 1];
           if (!lastVisited || lastVisited.path !== currentPath) {
@@ -221,14 +264,27 @@ export const Route = createFileRoute("/api/public/analytics")({
               visitedPages.shift();
             }
           } else {
-            // Update duration and title for current ongoing page visit
+            // Update active duration and title for current ongoing page visit
             lastVisited.duration = Math.max(lastVisited.duration || 0, reportedDuration);
             if (currentTitle && !lastVisited.title) {
               lastVisited.title = currentTitle;
             }
           }
 
-          const pageViews = (existingSession?.page_views || 0) + (lastVisited?.path !== currentPath ? 1 : 0);
+          const pageViews = Math.max(
+            1,
+            (existingSession?.page_views || 0) + (lastVisited?.path !== currentPath ? 1 : 0)
+          );
+
+          // Use only true active browsing duration (never wall-clock `now - firstSeenTime`)
+          const calculatedDuration = Math.max(
+            reportedDuration,
+            computeTrueActiveDuration({
+              visited_pages: visitedPages,
+              page_views: pageViews,
+              duration_seconds: reportedDuration,
+            })
+          );
 
           const sessionPayload: VisitorSessionData = {
             session_id: sessionId,
@@ -241,7 +297,7 @@ export const Route = createFileRoute("/api/public/analytics")({
             os,
             initial_path: existingSession?.initial_path || currentPath,
             current_path: currentPath,
-            page_views: Math.max(1, pageViews),
+            page_views: pageViews,
             visited_pages: visitedPages,
             first_seen_at: firstSeenAt,
             last_active_at: nowIso,
@@ -418,6 +474,7 @@ export const Route = createFileRoute("/api/public/analytics")({
           const oneYear = now - 365 * 86400000;
 
           let filtered = sessions.filter((s) => {
+            if (isBotUserAgent(s.user_agent)) return false;
             const lastActiveTime = new Date(s.last_active_at).getTime();
             if (timeframe === "today") return lastActiveTime >= rolling24Hours;
             if (timeframe === "7d") return lastActiveTime >= sevenDays;
@@ -439,12 +496,13 @@ export const Route = createFileRoute("/api/public/analytics")({
             });
           }
 
-          // Compute real-time status dynamically
+          // Compute real-time status and true active browsing duration dynamically
           filtered = filtered.map((s) => {
             const diff = now - new Date(s.last_active_at).getTime();
             const isOnline = diff < onlineThreshold && s.is_online !== false;
             return {
               ...s,
+              duration_seconds: computeTrueActiveDuration(s),
               is_online: isOnline,
               status_label: isOnline ? "online" : diff < idleThreshold ? "idle" : "offline",
             };
