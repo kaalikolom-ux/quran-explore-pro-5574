@@ -926,8 +926,45 @@ function ArticlesIndexPage() {
             totalItems={filteredArticles.length}
             itemsPerPage={postsPerPage}
             onPageChange={handlePageChange}
+            getPageHref={(p) => (p <= 1 ? "/articles" : `/articles?page=${p}`)}
             scrollToId="articles-list-top"
           />
+
+          {/* সম্পূর্ণ আর্টিকেল আর্কাইভ ও SEO ইন্ডেক্স ডিরেক্টরি — যাতে গুগলবট ও পাঠক এক ক্লিকেই সব প্রবন্ধের পূর্ণ শিরোনাম ও লিংক পায় */}
+          <details className="mt-12 rounded-2xl border border-border/70 bg-card/40 p-4 sm:p-6">
+            <summary className="cursor-pointer select-none text-xs sm:text-sm font-bold text-foreground hover:text-primary transition-colors flex items-center justify-between">
+              <span>
+                {lang === "en"
+                  ? `Complete Articles Archive Directory (${publicVisibleArticles.length} Articles)`
+                  : `সকল প্রকাশিত প্রবন্ধের সম্পূর্ণ সূচী (${publicVisibleArticles.length}টি প্রবন্ধ)`}
+              </span>
+              <span className="text-xs font-normal text-primary">
+                {lang === "en" ? "Expand Index ↓" : "তালিকা দেখুন ↓"}
+              </span>
+            </summary>
+            <nav
+              aria-label={lang === "en" ? "Complete Articles Archive" : "সকল প্রবন্ধের সম্পূর্ণ সূচী"}
+              className="mt-4 pt-4 border-t border-border/50 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm"
+            >
+              {publicVisibleArticles.map((art: any, idx: number) => {
+                const itemTitle =
+                  lang === "en" && art.title_en && !hasBengaliCharacters(art.title_en)
+                    ? art.title_en
+                    : art.title_bn || art.title_en;
+                if (!art.slug || !itemTitle) return null;
+                return (
+                  <Link
+                    key={art.id || art.slug || idx}
+                    to="/articles/$slug"
+                    params={{ slug: art.slug }}
+                    className="py-1 text-muted-foreground hover:text-primary hover:underline transition-colors line-clamp-1 font-serif"
+                  >
+                    {idx + 1}. {itemTitle}
+                  </Link>
+                );
+              })}
+            </nav>
+          </details>
         </>
       )}
       </div>

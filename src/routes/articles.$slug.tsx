@@ -438,8 +438,9 @@ export const Route = createFileRoute("/articles/$slug")({
 
     const postTitle = meta?.title_bn || meta?.title_en;
     const pageTitle = postTitle
-      ? `কুরআন অন্বেষা — ${postTitle}`
+      ? `${postTitle} | কুরআন অন্বেষা`
       : "কুরআন অন্বেষা — আর্টিকেল | Quran Explorer";
+    const socialTitle = postTitle || pageTitle;
     const pageDesc = meta?.excerpt_bn || meta?.excerpt_en || "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
 
     const canonicalSlug = meta?.slug || effectiveSlug || cleanSlug || params.slug;
@@ -512,16 +513,16 @@ export const Route = createFileRoute("/articles/$slug")({
         { property: "og:url", content: articleUrl },
         { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
         ...(DEFAULT_FB_APP_ID ? [{ property: "fb:app_id", content: DEFAULT_FB_APP_ID }] : []),
-        { property: "og:title", content: pageTitle },
+        { property: "og:title", content: socialTitle },
         { property: "og:description", content: pageDesc },
         { property: "og:image", content: articleImage },
         { property: "og:image:secure_url", content: articleImage },
         { property: "og:image:type", content: articleImage.endsWith(".png") ? "image/png" : "image/jpeg" },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
-        { property: "og:image:alt", content: pageTitle },
+        { property: "og:image:alt", content: socialTitle },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: pageTitle },
+        { name: "twitter:title", content: socialTitle },
         { name: "twitter:description", content: pageDesc },
         { name: "twitter:image", content: articleImage },
       ],
@@ -1173,12 +1174,12 @@ function SingleArticlePage() {
     }
   }, [article, slug, queryClient]);
 
-  // ব্রাউজার ট্যাব টাইটেল ডায়নামিক সিঙ্ক ("কুরআন অন্বেষা" কথাটি আগে থাকবে)
+  // ব্রাউজার ট্যাব টাইটেল ডায়নামিক সিঙ্ক (প্রবন্ধের শিরোনাম প্রথমে থাকবে)
   useEffect(() => {
     if (article && typeof document !== "undefined") {
       const artTitle = lang === "en" && article.title_en ? article.title_en : article.title_bn || article.title_en;
       if (artTitle) {
-        document.title = lang === "en" ? `Qur'an Explorer — ${artTitle}` : `কুরআন অন্বেষা — ${artTitle}`;
+        document.title = lang === "en" ? `${artTitle} | Qur'an Explorer` : `${artTitle} | কুরআন অন্বেষা`;
       }
     }
   }, [article?.title_bn, article?.title_en, lang]);
@@ -1905,39 +1906,6 @@ function SingleArticlePage() {
     >
       <div className={!isWideArticle ? "lg:flex lg:gap-8 lg:items-start" : ""}>
         <article className={`min-w-0 w-full ${!isWideArticle ? "flex-1 max-w-3xl" : "max-w-3xl mx-auto"}`}>
-      {/* Schema.org Article Structured Data for Search Engine Crawlers */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Article",
-            "mainEntityOfPage": {
-              "@type": "WebPage",
-              "@id": `https://wooniche.com/articles/${slug}`,
-            },
-            "headline": title || article.title_bn,
-            "description": excerpt || article.excerpt_bn,
-            "image": [article.cover_image_url || "https://wooniche.com/og-image.jpg"],
-            "datePublished": article.published_at || article.created_at,
-            "dateModified": article.updated_at || article.published_at || article.created_at,
-            "author": {
-              "@type": "Person",
-              "name": author?.name_bn || author?.name_en || "আলম এম.",
-              "url": "https://wooniche.com/authors",
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "কুরআন অন্বেষা — Quran Explorer",
-              "logo": {
-                "@type": "ImageObject",
-                "url": "https://wooniche.com/favicon.png",
-              },
-            },
-            inLanguage: "bn",
-          }).replace(/</g, "\\u003c"),
-        }}
-      />
       {isWideArticle && (
         <style>{`
           @media (min-width: 1024px) {

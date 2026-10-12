@@ -517,16 +517,60 @@ function ArticlesTopicsPage() {
             )}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-border/80 p-8 sm:p-12 text-center bg-card/40">
-            <Layers className="mx-auto size-12 text-primary/40 mb-3" />
-            <h3 className="text-lg font-bold text-foreground">
-              {lang === "bn" ? "যেকোনো একটি বিষয় নির্বাচন করুন" : "Select a Topic to View Articles"}
-            </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto mt-1 leading-relaxed">
-              {lang === "bn"
-                ? "উপরের ৯টি বিষয়ের যেকোনো কার্ডে ক্লিক করে সেই বিষয়ের আওতাভুক্ত সকল গবেষণামূলক প্রবন্ধসমূহ সরাসরি দেখতে পারবেন।"
-                : "Click on any topic card above to see all the research articles classified under that subject."}
-            </p>
+          <div className="space-y-8">
+            <div className="rounded-2xl border border-dashed border-border/80 p-6 sm:p-8 text-center bg-card/40">
+              <Layers className="mx-auto size-10 text-primary/40 mb-2.5" />
+              <h2 className="text-base sm:text-lg font-bold text-foreground">
+                {lang === "bn" ? "যেকোনো একটি বিষয় নির্বাচন করুন অথবা নিচের সম্পূর্ণ সূচী দেখুন" : "Select a Topic Card Above or Browse the Complete Thematic Index Below"}
+              </h2>
+              <p className="text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto mt-1 leading-relaxed">
+                {lang === "bn"
+                  ? "উপরের ৯টি বিষয়ের যেকোনো কার্ডে ক্লিক করে ফিল্টার করতে পারেন, অথবা নিচে বিষয়ভিত্তিক সকল গবেষণামূলক প্রবন্ধের পূর্ণাঙ্গ তালিকা থেকে সরাসরি পড়তে পারেন।"
+                  : "Click on any topic card above to filter, or browse the complete thematic directory of all research articles below."}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {filteredTopics.map((topic) => {
+                const tArticles = allArticles.filter((art) => isArticleInTopic(art, topic));
+                if (tArticles.length === 0) return null;
+                return (
+                  <section
+                    key={topic.id}
+                    className="rounded-2xl border border-border/70 bg-card/50 p-5 space-y-3"
+                  >
+                    <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
+                      <h3 className="font-bold text-sm sm:text-base text-foreground">
+                        {lang === "en" && topic.name_en ? topic.name_en : topic.name_bn}
+                      </h3>
+                      <Badge variant="secondary" className="text-[10px] font-mono">
+                        {lang === "bn" ? `${formatNumberBn(tArticles.length)}টি প্রবন্ধ` : `${tArticles.length} posts`}
+                      </Badge>
+                    </div>
+                    <ul className="space-y-1.5 text-xs sm:text-sm font-serif">
+                      {tArticles.map((art: any) => {
+                        const tTitle =
+                          lang === "en" && art.title_en && !hasBengaliCharacters(art.title_en)
+                            ? art.title_en
+                            : art.title_bn || art.title_en;
+                        if (!art.slug || !tTitle) return null;
+                        return (
+                          <li key={art.id || art.slug}>
+                            <Link
+                              to="/articles/$slug"
+                              params={{ slug: art.slug }}
+                              className="text-muted-foreground hover:text-primary hover:underline transition-colors line-clamp-1 block py-0.5"
+                            >
+                              • {tTitle}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                );
+              })}
+            </div>
           </div>
         )}
       </div>

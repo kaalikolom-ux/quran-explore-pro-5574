@@ -35,6 +35,20 @@ async function main() {
 
   // 3. Articles (Static + Supabase Database)
   const articlesMap = new Map();
+  let slugAliases = {};
+  try {
+    const aliasMod = await import("../src/lib/slugAliases.ts");
+    slugAliases = aliasMod.SLUG_ALIASES || {};
+  } catch {}
+
+  const normalizeSlug = (s) => {
+    if (!s) return "";
+    let clean = String(s).trim();
+    try {
+      clean = decodeURIComponent(clean);
+    } catch {}
+    return slugAliases[clean] || slugAliases[s] || clean;
+  };
 
   // Load from staticArticlesMeta.ts
   try {
@@ -42,12 +56,15 @@ async function main() {
     const staticList = metaMod.STATIC_ARTICLES_META || [];
     for (const a of staticList) {
       if (a.published && a.slug) {
-        articlesMap.set(a.slug, {
-          url: `${BASE_URL}/articles/${a.slug}`,
-          priority: "0.8",
-          changefreq: "weekly",
-          lastmod: (a.updated_at || a.published_at || a.created_at || "").slice(0, 10),
-        });
+        const canonicalSlug = normalizeSlug(a.slug);
+        if (canonicalSlug && canonicalSlug !== "topics") {
+          articlesMap.set(canonicalSlug, {
+            url: `${BASE_URL}/articles/${canonicalSlug}`,
+            priority: "0.8",
+            changefreq: "weekly",
+            lastmod: (a.updated_at || a.published_at || a.created_at || "").slice(0, 10),
+          });
+        }
       }
     }
   } catch (err) {
@@ -72,12 +89,15 @@ async function main() {
       if (Array.isArray(dbArticles)) {
         for (const a of dbArticles) {
           if (a.slug) {
-            articlesMap.set(a.slug, {
-              url: `${BASE_URL}/articles/${a.slug}`,
-              priority: "0.8",
-              changefreq: "weekly",
-              lastmod: (a.updated_at || a.published_at || a.created_at || "").slice(0, 10),
-            });
+            const canonicalSlug = normalizeSlug(a.slug);
+            if (canonicalSlug && canonicalSlug !== "topics" && !articlesMap.has(canonicalSlug)) {
+              articlesMap.set(canonicalSlug, {
+                url: `${BASE_URL}/articles/${canonicalSlug}`,
+                priority: "0.8",
+                changefreq: "weekly",
+                lastmod: (a.updated_at || a.published_at || a.created_at || "").slice(0, 10),
+              });
+            }
           }
         }
       }

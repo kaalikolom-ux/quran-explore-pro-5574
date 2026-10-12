@@ -74,7 +74,6 @@ export function ArticleCardCover({
       ) : (
         <div
           className="h-full w-full relative flex items-center justify-center text-center px-3.5 sm:px-5 py-4 overflow-hidden transition-all duration-500 bg-[var(--gradient-hero)]"
-          aria-hidden="true"
         >
           {/* ১. হোম পেইজের হিরো সেকশনের আদলে পূর্ণাঙ্গ ব্যাকগ্রাউন্ড আবহ ও সেপিয়া টিঙ্ক (লাইট ও ডার্ক উভয়ের জন্য অপ্টিমাইজড) */}
           {showHeroBg && (
@@ -87,11 +86,13 @@ export function ArticleCardCover({
 
           {/* ২. সেন্টার অ্যাম্বিয়েন্ট সফট রেডিয়াল গ্লো */}
           <div
+            aria-hidden="true"
             className="absolute inset-0 pointer-events-none transition-opacity duration-500 group-hover:opacity-100 opacity-70 bg-[radial-gradient(ellipse_at_center,rgba(225,175,95,0.28)_0%,transparent_70%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(184,142,88,0.22)_0%,transparent_70%)]"
           />
 
           {/* ৩. সূক্ষ্ম ইসলামিক জ্যামিতিক স্টার ল্যাটিস ওয়াটারমার্ক */}
           <svg
+            aria-hidden="true"
             className="absolute inset-0 w-full h-full pointer-events-none opacity-[0.05] dark:opacity-[0.09] text-[#a16e03] dark:text-[#ecd599] transition-transform duration-700 group-hover:scale-105"
             xmlns="http://www.w3.org/2000/svg"
             width="100%"
@@ -125,22 +126,25 @@ export function ArticleCardCover({
 
           {/* ৪. ইসলামিক পাণ্ডুলিপি ডাবল ফ্রেম বর্ডার */}
           <div
+            aria-hidden="true"
             className="absolute inset-2 sm:inset-2.5 rounded-xl border pointer-events-none transition-all duration-300 group-hover:inset-1.5 border-[#c4aa82]/60 dark:border-[#b88e58]/35"
           />
           <div
+            aria-hidden="true"
             className="absolute inset-3 sm:inset-3.5 rounded-lg border border-dashed pointer-events-none opacity-50 dark:opacity-40 transition-all duration-300 border-[#b88e58]/40 dark:border-[#b88e58]/25"
           />
 
           {/* ৫. চার কোণায় সোনালী ডায়মন্ড অ্যাকসেন্ট */}
-          <span className="absolute top-3 left-3 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
-          <span className="absolute top-3 right-3 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
-          <span className="absolute bottom-3 left-3 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
-          <span className="absolute bottom-3 right-3 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
+          <span aria-hidden="true" className="absolute top-3 left-3 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
+          <span aria-hidden="true" className="absolute top-3 right-3 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
+          <span aria-hidden="true" className="absolute bottom-3 left-3 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
+          <span aria-hidden="true" className="absolute bottom-3 right-3 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
 
           {/* ৬. সেন্ট্রাল কন্টেন্ট: বিসমিল্লাহির রাহমানির রাহিম এবং এর ঠিক নীচে সম্পূর্ণ শিরোনাম */}
           <div className="relative z-10 flex flex-col items-center justify-center text-center w-full max-w-[92%] mx-auto pt-6 pb-2">
             {/* আরবি ক্যালিগ্রাফি */}
             <span
+              aria-hidden="true"
               className="font-arabic text-lg sm:text-xl font-bold tracking-wider transition-transform duration-500 group-hover:scale-105 text-[#6c440b] dark:text-[#f3e5c0] drop-shadow-[0_1px_1px_rgba(255,255,255,0.7)] dark:drop-shadow-[0_2px_10px_rgba(184,142,88,0.55)] leading-relaxed mb-2"
             >
               بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ

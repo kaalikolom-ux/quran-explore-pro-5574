@@ -7,6 +7,7 @@ export interface PaginationProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
+  getPageHref?: (page: number) => string;
   totalItems?: number;
   itemsPerPage?: number;
   className?: string;
@@ -18,6 +19,7 @@ export function Pagination({
   currentPage,
   totalPages,
   onPageChange,
+  getPageHref,
   totalItems,
   itemsPerPage = 12,
   className = "",
@@ -30,7 +32,8 @@ export function Pagination({
     return null;
   }
 
-  const handlePageSelect = (page: number) => {
+  const handlePageSelect = (page: number, e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
     if (page < 1 || page > totalPages || page === currentPage) return;
     onPageChange(page);
     if (scrollToId) {
@@ -119,6 +122,31 @@ export function Pagination({
             const pageNum = Number(p);
             const isActive = pageNum === currentPage;
 
+            if (getPageHref) {
+              return (
+                <Button
+                  key={pageNum}
+                  asChild
+                  variant={isActive ? "default" : "outline"}
+                  size="sm"
+                  className={`h-8.5 min-w-[34px] px-2.5 text-xs font-semibold cursor-pointer transition-all ${
+                    isActive
+                      ? "bg-primary text-primary-foreground shadow-xs font-bold pointer-events-none"
+                      : "border-border/70 text-foreground/80 hover:bg-secondary/70 hover:text-foreground"
+                  }`}
+                >
+                  <a
+                    href={getPageHref(pageNum)}
+                    onClick={(e) => handlePageSelect(pageNum, e)}
+                    aria-current={isActive ? "page" : undefined}
+                    aria-label={`Page ${pageNum}`}
+                  >
+                    {localNumber(pageNum, lang)}
+                  </a>
+                </Button>
+              );
+            }
+
             return (
               <Button
                 key={pageNum}
@@ -141,18 +169,36 @@ export function Pagination({
         </div>
 
         {/* Next Button */}
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          disabled={currentPage === totalPages}
-          onClick={() => handlePageSelect(currentPage + 1)}
-          className="h-8.5 px-2.5 sm:px-3 text-xs font-medium cursor-pointer border-border/70 hover:bg-secondary/70 disabled:opacity-40 flex items-center gap-1"
-          aria-label="Next page"
-        >
-          <span>{lang === "en" ? "Next" : "পরবর্তী"}</span>
-          <ChevronRight className="size-3.5" />
-        </Button>
+        {getPageHref && currentPage < totalPages ? (
+          <Button
+            asChild
+            variant="outline"
+            size="sm"
+            className="h-8.5 px-2.5 sm:px-3 text-xs font-medium cursor-pointer border-border/70 hover:bg-secondary/70 flex items-center gap-1"
+          >
+            <a
+              href={getPageHref(currentPage + 1)}
+              onClick={(e) => handlePageSelect(currentPage + 1, e)}
+              aria-label="Next page"
+            >
+              <span>{lang === "en" ? "Next" : "পরবর্তী"}</span>
+              <ChevronRight className="size-3.5" />
+            </a>
+          </Button>
+        ) : (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={currentPage === totalPages}
+            onClick={() => handlePageSelect(currentPage + 1)}
+            className="h-8.5 px-2.5 sm:px-3 text-xs font-medium cursor-pointer border-border/70 hover:bg-secondary/70 disabled:opacity-40 flex items-center gap-1"
+            aria-label="Next page"
+          >
+            <span>{lang === "en" ? "Next" : "পরবর্তী"}</span>
+            <ChevronRight className="size-3.5" />
+          </Button>
+        )}
 
         {/* Last Page Button (on larger screens) */}
         {totalPages > 4 && (

@@ -120,6 +120,22 @@ export default {
         return Response.redirect(url.toString(), 301);
       }
 
+      // 301 Canonical Slug Redirect for legacy / Banglish / alias article URLs
+      if (url.pathname.startsWith("/articles/")) {
+        const rawSlug = url.pathname.slice("/articles/".length).replace(/\/+$/, "");
+        if (rawSlug && !rawSlug.includes("/")) {
+          let cleanSlug = rawSlug;
+          try {
+            cleanSlug = decodeURIComponent(rawSlug);
+          } catch {}
+          const canonicalSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[rawSlug];
+          if (canonicalSlug && canonicalSlug !== rawSlug && canonicalSlug !== cleanSlug) {
+            url.pathname = `/articles/${canonicalSlug}`;
+            return Response.redirect(url.toString(), 301);
+          }
+        }
+      }
+
       const dispatchWaitUntil = (promise: Promise<unknown>) => {
         try {
           if (typeof (ctx as any)?.waitUntil === "function") {
@@ -563,7 +579,8 @@ export default {
                 const articleUrl = `https://wooniche.com/articles/${canonicalSlug}`;
                 canonicalUrl = articleUrl;
                 const postTitle = art.title_bn || art.title_en || "";
-                const pageTitle = postTitle ? `কুরআন অন্বেষা — ${postTitle}` : "কুরআন অন্বেষা — আর্টিকেল | Quran Explorer";
+                const pageTitle = postTitle ? `${postTitle} | কুরআন অন্বেষা` : "কুরআন অন্বেষা — আর্টিকেল | Quran Explorer";
+                const socialTitle = postTitle || pageTitle;
                 const pageDesc = art.excerpt_bn || art.excerpt_en || "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
                 const ogImage = `https://wooniche.com/og/articles/${canonicalSlug}.png`;
 
@@ -584,16 +601,16 @@ export default {
     <meta name="description" content="${escapeHtml(pageDesc)}" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="${articleUrl}" />
-    <meta property="og:title" content="${escapeHtml(pageTitle)}" />
+    <meta property="og:title" content="${escapeHtml(socialTitle)}" />
     <meta property="og:description" content="${escapeHtml(pageDesc)}" />
     <meta property="og:image" content="${ogImage}" />
     <meta property="og:image:secure_url" content="${ogImage}" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="${escapeHtml(pageTitle)}" />
+    <meta property="og:image:alt" content="${escapeHtml(socialTitle)}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
+    <meta name="twitter:title" content="${escapeHtml(socialTitle)}" />
     <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
     <meta name="twitter:image" content="${ogImage}" />`;
 
