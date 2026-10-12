@@ -165,6 +165,20 @@ export default {
         return Response.redirect(url.toString(), 301);
       }
 
+      // Legacy cPanel suspendedpage.cgi (Soft 404 cleanup from July 2026)
+      if (url.pathname.startsWith("/cgi-sys/")) {
+        return Response.redirect("https://wooniche.com/", 301);
+      }
+
+      // Legacy WordPress Surah URLs at root path (e.g. /37-surah-as-saffat-1-30-out-of-182-3)
+      const wpSurahMatch = url.pathname.match(/^\/(\d{1,3})-surah-[^/]+\/?$/i);
+      if (wpSurahMatch) {
+        const wpSurahId = Number(wpSurahMatch[1]);
+        if (wpSurahId >= 1 && wpSurahId <= 114) {
+          return Response.redirect(`https://wooniche.com/surah/${wpSurahId}`, 301);
+        }
+      }
+
       // 301 Canonical Slug Redirect for legacy / Banglish / alias article URLs
       if (url.pathname.startsWith("/articles/")) {
         const rawSlug = url.pathname.slice("/articles/".length).replace(/\/+$/, "");
@@ -177,6 +191,24 @@ export default {
           if (canonicalSlug && canonicalSlug !== rawSlug && canonicalSlug !== cleanSlug) {
             url.pathname = `/articles/${canonicalSlug}`;
             return Response.redirect(url.toString(), 301);
+          }
+        }
+      } else {
+        // Legacy WordPress root-level article URLs (/<slug> -> /articles/<canonicalSlug>)
+        const rootMatch = url.pathname.match(/^\/([^/.]+)\/?$/);
+        if (rootMatch) {
+          const rawRootSlug = rootMatch[1];
+          let cleanRootSlug = rawRootSlug;
+          try {
+            cleanRootSlug = decodeURIComponent(rawRootSlug);
+          } catch {}
+          const canonicalSlug =
+            SLUG_ALIASES[cleanRootSlug] ||
+            SLUG_ALIASES[rawRootSlug] ||
+            STATIC_META_MAP.get(cleanRootSlug)?.slug ||
+            STATIC_META_MAP.get(rawRootSlug)?.slug;
+          if (canonicalSlug) {
+            return Response.redirect(`https://wooniche.com/articles/${canonicalSlug}`, 301);
           }
         }
       }
