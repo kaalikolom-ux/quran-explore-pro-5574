@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "d4e83a19-7c24-4f86-9b15-8e62a047c935",
+  "slug": "divine-light-metaphor-mystery-surah-an-nur-35",
+  "title_bn": "ঐশ্বরিক আলোর উপমা-রহস্য: সূরা আন-নূর, আয়াত ৩৫",
+  "title_en": "The Metaphorical Mystery of Divine Light: Surah An-Nur, Verse 35 (Ayat an-Nur)",
+  "published_at": "2026-10-13T00:10:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "c8f92d14-6a73-4e91-b502-7d31e952c816",
   "slug": "quran-5-6-is-wudu-merely-physical-or-integrated-purification",
   "title_bn": "কুরআনের আয়াত ৫:৬ - অজু কি কেবল শারীরিক, নাকি একটি সমন্বিত পরিশুদ্ধি?",

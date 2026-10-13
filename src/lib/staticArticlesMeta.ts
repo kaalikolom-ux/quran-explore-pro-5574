@@ -3,6 +3,78 @@ import type { StaticArticleMeta } from "./staticCategories.ts";
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "d4e83a19-7c24-4f86-9b15-8e62a047c935",
+  "slug": "divine-light-metaphor-mystery-surah-an-nur-35",
+  "title_bn": "ঐশ্বরিক আলোর উপমা-রহস্য: সূরা আন-নূর, আয়াত ৩৫",
+  "title_en": "The Metaphorical Mystery of Divine Light: Surah An-Nur, Verse 35 (Ayat an-Nur)",
+  "excerpt_bn": "সূরা আন-নূরের ৩৫ নম্বর আয়াত ('আয়াহ আল-নূর')-এর আক্ষরিক ও উপমাভিত্তিক ভাবানুবাদ, ৫টি মূল শব্দের (নূর, মিশকাত, মিসবাহ, জুজাজাহ, যাইতূন) আরবী রুট বিশ্লেষণ এবং মানবদেহ, বিশুদ্ধ অন্তর, ফিতরাত ও ওহীর মিলনে 'নূরুন আলা নূর'-এর গভীর আধ্যাত্মিক মানচিত্র।",
+  "excerpt_en": "An in-depth linguistic, root-based, and allegorical study of Ayat an-Nur (Surah An-Nur 24:35) exploring Noor, Mishkat, Misbah, Zujajah, and Zaytun, and the spiritual architecture of 'Noorun Ala Noor' by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-13T00:10:00.000Z",
+  "created_at": "2026-10-13T00:10:00.000Z",
+  "updated_at": "2026-10-13T00:10:00.000Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সূরা আন-নূর",
+    "আয়াত ৩৫",
+    "আয়াতুল নূর",
+    "নূরুন আলা নূর",
+    "রূট বিশ্লেষণ",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+{
   "id": "c8f92d14-6a73-4e91-b502-7d31e952c816",
   "slug": "quran-5-6-is-wudu-merely-physical-or-integrated-purification",
   "title_bn": "কুরআনের আয়াত ৫:৬ - অজু কি কেবল শারীরিক, নাকি একটি সমন্বিত পরিশুদ্ধি?",
