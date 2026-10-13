@@ -3,17 +3,17 @@ import type { StaticArticleMeta } from "./staticCategories.ts";
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
-  "id": "d4e83a19-7c24-4f86-9b15-8e62a047c935",
+  "id": "f2a94e61-9d38-4b72-8c54-1a73e859b420",
   "slug": "divine-light-metaphor-mystery-surah-an-nur-35",
   "title_bn": "ঐশ্বরিক আলোর উপমা-রহস্য: সূরা আন-নূর, আয়াত ৩৫",
   "title_en": "The Metaphorical Mystery of Divine Light: Surah An-Nur, Verse 35 (Ayat an-Nur)",
-  "excerpt_bn": "সূরা আন-নূরের ৩৫ নম্বর আয়াত ('আয়াহ আল-নূর')-এর আক্ষরিক ও উপমাভিত্তিক ভাবানুবাদ, ৫টি মূল শব্দের আরবী রুট বিশ্লেষণ, 'নূরুন আলা নূর'-এর আধ্যাত্মিক মানচিত্র এবং আলোর সর্বব্যাপী উপস্থিতি বনাম গতির দার্শনিক-বৈজ্ঞানিক তত্ত্ব।",
-  "excerpt_en": "An in-depth linguistic, root-based, allegorical, and philosophical-scientific study of Ayat an-Nur (Surah An-Nur 24:35) exploring Noor, Mishkat, Misbah, Zujajah, Zaytun, and Omnipresent Light vs Perception Delay by Alam M.",
+  "excerpt_bn": "সূরা আন-নূরের ৩৫ নম্বর আয়াত ('আয়াহ আল-নূর')-এর প্রচলিত আক্ষরিক, দেহতাত্ত্বিক-মরমী (সুফি) ও কোয়ান্টাম বৈজ্ঞানিক অনুবাদ, ৫টি মূল শব্দের আরবী রুট বিশ্লেষণ, 'নূরুন আলা নূর'-এর আধ্যাত্মিক মানচিত্র এবং আলোর সর্বব্যাপী উপস্থিতি বনাম গতির দার্শনিক-বৈজ্ঞানিক তত্ত্ব।",
+  "excerpt_en": "A multidimensional study of Ayat an-Nur (Surah An-Nur 24:35) featuring literal, mystical-physiological, and quantum-scientific translations, root analysis of Noor, Mishkat, Misbah, Zujajah, and Zaytun, and the Omnipresent Light paradigm by Alam M.",
   "cover_image_url": null,
   "published": true,
-  "published_at": "2026-10-13T00:10:00.000Z",
-  "created_at": "2026-10-13T00:10:00.000Z",
-  "updated_at": "2026-10-13T00:24:00.000Z",
+  "published_at": "2026-10-13T00:45:00.000Z",
+  "created_at": "2026-10-13T00:45:00.000Z",
+  "updated_at": "2026-10-13T00:45:00.000Z",
   "tags": [
     "কুরআনিক",
     "গবেষণা",
