@@ -2465,6 +2465,7 @@ function SingleArticlePage() {
         <aside id="article-right-sidebar" className="hidden lg:block w-72 xl:w-80 shrink-0 sticky top-24 space-y-4">
           {/* ১. পোস্ট ভিজিটর পরিসংখ্যান (প্রথম আইটেম: পেজ লোড ও শুরুতে স্টিকি থাকবে; আরেকটু নিচে স্ক্রল করার পর ওপরের দিকে চলে যাবে) */}
           <div
+            id="article-sidebar-stats-card"
             className={`transition-all duration-700 ease-in-out transform ${
               isAdmin && isScrolledForAdmin && !showStatsWhileScrolled
                 ? "-translate-y-6 opacity-0 max-h-0 overflow-hidden pointer-events-none mb-0 scale-95"
@@ -2477,6 +2478,7 @@ function SingleArticlePage() {
           {/* ২. অ্যাডমিন কন্ট্রোল কুইক ম্যানেজ কার্ড (দ্বিতীয় আইটেম: শুরুতে নিচে থাকবে; স্ক্রল করে নামার পর ওপরের দিকে উঠে সামনে স্টিকি হবে) */}
           {isAdmin && (
             <div
+              id="article-sidebar-admin-card"
               className={`transition-all duration-700 ease-in-out transform ${
                 isScrolledForAdmin
                   ? "translate-y-0 opacity-100"

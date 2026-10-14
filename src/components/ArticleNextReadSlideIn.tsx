@@ -108,29 +108,51 @@ export function ArticleNextReadSlideIn({
     if (typeof window === "undefined") return;
 
     const measureSidebar = () => {
-      if (window.innerWidth >= 1024) {
-        const sidebarEl = document.getElementById("article-right-sidebar");
-        if (sidebarEl) {
-          const rect = sidebarEl.getBoundingClientRect();
-          if (rect.width > 0) {
-            // Exact pixels from viewport right edge to the sidebar's right border
-            const rightOffset = Math.max(56, Math.round(window.innerWidth - rect.right));
-            const width = Math.round(rect.width);
-            setSidebarLayout({ right: rightOffset, width });
-            return;
-          }
+      if (window.innerWidth < 1024) {
+        setSidebarLayout(null);
+        return;
+      }
+
+      const clientWidth = document.documentElement.clientWidth || window.innerWidth;
+      const targetCard =
+        document.getElementById("article-sidebar-admin-card") ||
+        document.getElementById("article-sidebar-stats-card") ||
+        document.getElementById("article-right-sidebar");
+
+      if (targetCard) {
+        const rect = targetCard.getBoundingClientRect();
+        if (rect.width > 0) {
+          // Exact pixels from canvas right edge to target card's right border
+          const rightOffset = Math.max(0, Math.round(clientWidth - rect.right));
+          const cardWidth = Math.round(rect.width);
+          setSidebarLayout({ right: rightOffset, width: cardWidth });
+          return;
         }
       }
       setSidebarLayout(null);
     };
 
     measureSidebar();
-    const timer = setTimeout(measureSidebar, 250);
+    const timer1 = setTimeout(measureSidebar, 100);
+    const timer2 = setTimeout(measureSidebar, 350);
+
+    let ro: ResizeObserver | null = null;
+    const targetCard =
+      document.getElementById("article-sidebar-admin-card") ||
+      document.getElementById("article-sidebar-stats-card") ||
+      document.getElementById("article-right-sidebar");
+    if (targetCard && typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(measureSidebar);
+      ro.observe(targetCard);
+    }
+
     window.addEventListener("resize", measureSidebar, { passive: true });
     window.addEventListener("scroll", measureSidebar, { passive: true });
 
     return () => {
-      clearTimeout(timer);
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+      ro?.disconnect();
       window.removeEventListener("resize", measureSidebar);
       window.removeEventListener("scroll", measureSidebar);
     };
@@ -177,7 +199,7 @@ export function ArticleNextReadSlideIn({
           : "opacity-0 translate-y-8 pointer-events-none scale-95 shadow-none"
       }`}
     >
-      <div className="relative rounded-2xl border border-primary/40 bg-card/95 dark:bg-card/95 text-foreground backdrop-blur-md p-4 overflow-hidden group hover:border-primary/60 transition-all duration-300">
+      <div className="relative w-full rounded-2xl border border-primary/40 bg-card/95 dark:bg-card/95 text-foreground backdrop-blur-md p-4 overflow-hidden group hover:border-primary/60 transition-all duration-300">
         {/* Subtle decorative golden gradient ambient light */}
         <div
           aria-hidden="true"
