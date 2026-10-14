@@ -4,10 +4,9 @@ interface QuranExplorerLogoProps {
   className?: string;
   size?: "xs" | "sm" | "md" | "lg";
   fill?: string;
-  variant?: "auto" | "light" | "dark";
 }
 
-export function QuranExplorerLogo({ className = "", size = "md", fill, variant = "auto" }: QuranExplorerLogoProps) {
+export function QuranExplorerLogo({ className = "", size = "md", fill }: QuranExplorerLogoProps) {
   const sizeConfig = {
     xs: {
       title: "text-[11px] sm:text-[12px]",
@@ -31,21 +30,8 @@ export function QuranExplorerLogo({ className = "", size = "md", fill, variant =
     },
   }[size];
 
-  const titleColor = fill
-    ? fill
-    : variant === "dark"
-    ? "text-white"
-    : variant === "light"
-    ? "text-[#2c231b]"
-    : "text-foreground dark:text-white";
-
-  const subColor = fill
-    ? ""
-    : variant === "dark"
-    ? "text-[#ecd599]"
-    : variant === "light"
-    ? "text-[#a16e03]"
-    : "text-primary dark:text-[#b88e58]";
+  const titleColor = fill || "text-foreground dark:text-white";
+  const subColor = fill ? "" : "text-primary dark:text-[#b88e58]";
 
   return (
     <div
