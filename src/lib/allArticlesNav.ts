@@ -14,7 +14,7 @@ export interface ArticleNavItem {
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
   "id": "cbdee3ea-6725-44c2-a85c-e5650b72766a",
-  "slug": "lawh-al-mahfuz-and-human-free-will-quranic-research",
+  "slug": "lawh-al-mahfuz",
   "title_bn": "লওহে মাহফুজ",
   "title_en": "Lawh al-Mahfuz: Cosmic Blueprint and Preservation of Revelation under Surah An-Nisa 4:82",
   "published_at": "2026-10-14T13:00:00.000Z",

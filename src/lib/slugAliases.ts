@@ -3,6 +3,9 @@
 // Guarantees zero 404s when users or search engines visit old links.
 
 export const SLUG_ALIASES: Record<string, string> = {
+  "lawh-al-mahfuz-and-human-free-will-quranic-research": "lawh-al-mahfuz",
+  "lawhe-mahfuz": "lawh-al-mahfuz",
+  "lawh-mahfuz": "lawh-al-mahfuz",
   "ohir-olongghoniyota-o-surah-yunus-94": "inviolability-of-revelation-surah-yunus-10-94-rhetorical-analysis",
   "surah-yunus-ayat-94": "inviolability-of-revelation-surah-yunus-10-94-rhetorical-analysis",
   "surah-yunus-94": "inviolability-of-revelation-surah-yunus-10-94-rhetorical-analysis",

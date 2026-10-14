@@ -4,7 +4,7 @@ import type { StaticArticleMeta } from "./staticCategories.ts";
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
   "id": "cbdee3ea-6725-44c2-a85c-e5650b72766a",
-  "slug": "lawh-al-mahfuz-and-human-free-will-quranic-research",
+  "slug": "lawh-al-mahfuz",
   "title_bn": "লওহে মাহফুজ",
   "title_en": "Lawh al-Mahfuz: Cosmic Blueprint and Preservation of Revelation under Surah An-Nisa 4:82",
   "excerpt_bn": "সূরা আন-নিসার ৮২ নম্বর আয়াতের কষ্টিপাথরে লওহে মাহফুজ সংক্রান্ত আয়াতসমূহের দ্বন্দ্বহীন পাঠ, মূল শব্দসমূহের (লওহ, মাহফুজ, কিতাব, নাবরাআহা) আরবী রুট বিশ্লেষণ এবং লওহে মাহফুজ (মহাজাগতিক নিয়ম ও ওহী) বনাম আমলনামার (ব্যক্তিগত কর্মের খাতা) মৌলিক পার্থক্য।",
