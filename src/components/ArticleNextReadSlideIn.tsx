@@ -101,6 +101,41 @@ export function ArticleNextReadSlideIn({
     };
   }, [isDismissed, nextArticle, targetContentId]);
 
+  const [sidebarLayout, setSidebarLayout] = useState<{ right: number; width: number } | null>(null);
+
+  // Measure desktop sidebar position so the slide-in aligns 100% pixel-perfect with right sidebar widgets
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const measureSidebar = () => {
+      if (window.innerWidth >= 1024) {
+        const sidebarEl = document.getElementById("article-right-sidebar");
+        if (sidebarEl) {
+          const rect = sidebarEl.getBoundingClientRect();
+          if (rect.width > 0) {
+            // Exact pixels from viewport right edge to the sidebar's right border
+            const rightOffset = Math.max(56, Math.round(window.innerWidth - rect.right));
+            const width = Math.round(rect.width);
+            setSidebarLayout({ right: rightOffset, width });
+            return;
+          }
+        }
+      }
+      setSidebarLayout(null);
+    };
+
+    measureSidebar();
+    const timer = setTimeout(measureSidebar, 250);
+    window.addEventListener("resize", measureSidebar, { passive: true });
+    window.addEventListener("scroll", measureSidebar, { passive: true });
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("resize", measureSidebar);
+      window.removeEventListener("scroll", measureSidebar);
+    };
+  }, []);
+
   const handleDismiss = (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsVisible(false);
@@ -127,7 +162,16 @@ export function ArticleNextReadSlideIn({
   return (
     <aside
       aria-label={lang === "en" ? "Recommended Next Read" : "পরবর্তী প্রস্তাবিত পাঠ"}
-      className={`fixed bottom-4 right-12 sm:bottom-6 sm:right-14 lg:bottom-6 lg:right-[max(3.5rem,calc((100vw-1024px)/2))] xl:right-[max(3.5rem,calc((100vw-1152px)/2))] z-30 w-[calc(100vw-56px)] max-w-[320px] sm:max-w-[340px] lg:w-72 xl:w-80 lg:max-w-72 xl:max-w-80 transition-all duration-500 ease-out select-none ${
+      style={
+        sidebarLayout
+          ? {
+              right: `${sidebarLayout.right}px`,
+              width: `${sidebarLayout.width}px`,
+              maxWidth: `${sidebarLayout.width}px`,
+            }
+          : undefined
+      }
+      className={`fixed bottom-4 right-12 sm:bottom-6 sm:right-14 lg:bottom-6 lg:right-[max(3.5rem,calc((100vw-1024px)/2+8px))] xl:right-[max(3.5rem,calc((100vw-1152px)/2+8px))] z-30 w-[calc(100vw-56px)] max-w-[320px] sm:max-w-[340px] lg:w-72 xl:w-80 lg:max-w-72 xl:max-w-80 transition-all duration-500 ease-out select-none ${
         isVisible
           ? "opacity-100 translate-y-0 pointer-events-auto scale-100 shadow-2xl"
           : "opacity-0 translate-y-8 pointer-events-none scale-95 shadow-none"

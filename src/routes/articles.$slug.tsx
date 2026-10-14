@@ -2462,7 +2462,7 @@ function SingleArticlePage() {
 
       {/* রাইট সাইডবার (ডেস্কটপ ভিউ: ভিজিটর পরিসংখ্যান এবং অ্যাডমিন এডিটর) */}
       {!isWideArticle && (
-        <aside className="hidden lg:block w-72 xl:w-80 shrink-0 sticky top-24 space-y-4">
+        <aside id="article-right-sidebar" className="hidden lg:block w-72 xl:w-80 shrink-0 sticky top-24 space-y-4">
           {/* ১. পোস্ট ভিজিটর পরিসংখ্যান (প্রথম আইটেম: পেজ লোড ও শুরুতে স্টিকি থাকবে; আরেকটু নিচে স্ক্রল করার পর ওপরের দিকে চলে যাবে) */}
           <div
             className={`transition-all duration-700 ease-in-out transform ${
