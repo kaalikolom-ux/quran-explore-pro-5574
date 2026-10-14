@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react";
-import { ArrowDown, ArrowUp, Clock } from "lucide-react";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import { formatNumberBn } from "@/lib/visitorTracker";
 
 export interface ArticleReadingProgressBarProps {
@@ -219,20 +219,20 @@ export function ArticleReadingProgressBar({
         )}
       </div>
 
-      {/* 2. FLOATING CAPSULE: VERTICAL ARROW WITH LIVE PERCENT FORWARDER & POST LENGTH */}
+      {/* 2. CIRCULAR READING PROGRESS GAUGE (Placed directly above BackToTop button) */}
       <aside
         id="article-reading-forwarder"
         data-testid="article-reading-forwarder"
         aria-label={tooltipText}
         title={tooltipText}
-        className="fixed bottom-36 right-2 sm:bottom-40 sm:right-3 lg:bottom-28 lg:right-3.5 z-40 flex items-center rounded-2xl border border-border/80 bg-card/90 dark:bg-card/95 text-foreground backdrop-blur-md shadow-lg transition-all duration-300 hover:border-primary/50 hover:shadow-2xl select-none p-1 group"
+        className="fixed bottom-[134px] right-2 sm:bottom-[154px] sm:right-3 lg:bottom-[98px] lg:right-3.5 z-40 flex items-center justify-center rounded-xl border border-border/80 bg-card/85 text-foreground backdrop-blur-md shadow-md transition-all duration-300 hover:border-primary/50 hover:shadow-xl p-0.5 select-none group"
       >
         {/* Forwarder Button with Circular Progress Gauge & Vertical Arrow */}
         <button
           type="button"
           onClick={handleForwarderClick}
           aria-label={tooltipText}
-          className="flex items-center gap-1.5 px-1.5 sm:px-2 py-1 rounded-xl text-foreground hover:text-primary hover:bg-primary/10 active:scale-95 transition-all duration-200 cursor-pointer"
+          className="flex size-7 sm:size-7.5 items-center justify-center rounded-lg text-foreground hover:text-primary hover:bg-primary/15 active:scale-95 transition-all duration-200 cursor-pointer relative"
         >
           {/* Circular dial with vertical arrow inside */}
           <div className="relative size-6 shrink-0 flex items-center justify-center">
@@ -267,41 +267,13 @@ export function ArticleReadingProgressBar({
             {/* Vertical arrow icon (downward when reading forward, upward when finished) */}
             <div className="absolute inset-0 flex items-center justify-center">
               {isCompleted ? (
-                <ArrowUp className="size-3 text-emerald-600 dark:text-emerald-400 group-hover:-translate-y-0.5 transition-transform duration-200" />
+                <ArrowUp className="size-3.5 text-emerald-600 dark:text-emerald-400 group-hover:-translate-y-0.5 transition-transform duration-200" />
               ) : (
-                <ArrowDown className="size-3 text-primary group-hover:translate-y-0.5 transition-transform duration-200" />
+                <ArrowDown className="size-3.5 text-primary group-hover:translate-y-0.5 transition-transform duration-200" />
               )}
             </div>
           </div>
-
-          {/* Live Reading Percentage */}
-          <span className="text-xs font-bold font-mono tracking-tight text-foreground group-hover:text-primary transition-colors">
-            {progressText}
-          </span>
         </button>
-
-        {/* Subtle vertical divider */}
-        <div className="w-[1px] h-4 bg-border/70 dark:bg-border/50 shrink-0 mx-0.5" />
-
-        {/* Post Length Indicator (helps readers understand article length) */}
-        <div
-          className="flex items-center gap-1 px-1.5 py-1 text-muted-foreground"
-          title={
-            lang === "bn"
-              ? `পোস্টের মোট দৈর্ঘ্য: ${timeText} (মোট ${formatNumberBn(wordCount)} শব্দ)`
-              : `Post total length: ${timeText} (${wordCount} words)`
-          }
-        >
-          <Clock className="size-3 text-primary/70 shrink-0" />
-          {/* Mobile short length */}
-          <span className="sm:hidden text-[10px] font-medium leading-none">
-            {shortTimeText}
-          </span>
-          {/* Desktop full length */}
-          <span className="hidden sm:inline text-[11px] font-medium leading-none whitespace-nowrap">
-            {timeText}
-          </span>
-        </div>
       </aside>
     </>
   );
