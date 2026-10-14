@@ -418,6 +418,26 @@ export const SLUG_ALIASES: Record<string, string> = {
   "does-allah-swear-by-his-creation": "does-allah-swear-by-his-creation-la-uqsimu",
   "allah-ki-tar-srishtir-kosom-koren": "does-allah-swear-by-his-creation-la-uqsimu",
   "la-uqsimu-quranic-analysis": "does-allah-swear-by-his-creation-la-uqsimu",
+
+  // Ayat 5:6 Wudu and Purification Canonical Aliases
+  "surah-maidah-5-6-purification": "quran-5-6-is-wudu-merely-physical-or-integrated-purification",
+  "surah-maidah-5-6-wudu": "quran-5-6-is-wudu-merely-physical-or-integrated-purification",
+  "quranic-verse-5-6": "quran-5-6-is-wudu-merely-physical-or-integrated-purification",
+  "wudu-physical-process-or-integrated": "quran-5-6-is-wudu-merely-physical-or-integrated-purification",
+  "sura-al-maidah-5-6-manob-prostuti-bebostha": "quran-5-6-is-wudu-merely-physical-or-integrated-purification",
+  "6-integrated-human-purification": "quran-5-6-is-wudu-merely-physical-or-integrated-purification",
+  "surah-al-ma-idah-5-6": "quran-5-6-is-wudu-merely-physical-or-integrated-purification",
+  "surah-maidah-5-6-integrated-purification-and-wudu": "quran-5-6-is-wudu-merely-physical-or-integrated-purification",
+  "oju-sharirik-prkrija-naki-smnbit-prishuddhi-bjbstha": "quran-5-6-is-wudu-merely-physical-or-integrated-purification",
+  "quraner-ayat-56-oju-ki-kebl-sharirik-naki-ekti-smnbit-prishuddhi": "quran-5-6-is-wudu-merely-physical-or-integrated-purification",
+
+  // Other Canonical Slugs
+  "sujud-ruku-oos-memory-rules": "sujud-ruku-dual-rules",
+  "cessation-prophethood-messengership": "finality-prophethood-messengership",
+  "mutashabihatun-allegorical-mystical-or": "mutashabihatun-allegorical-mystical-or-allegorical",
+  "prophet-and-messenger-3": "prophet-and-messenger",
+  "swear": "quranic-waw-oath-vs-witness",
+  "meeting-god-means-seeing-god-2": "meeting-god-means-seeing-god",
 };
 
 

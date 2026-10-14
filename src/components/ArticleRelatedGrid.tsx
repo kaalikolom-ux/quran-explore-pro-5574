@@ -9,18 +9,20 @@ import { formatNumberBn } from "@/lib/visitorTracker";
 
 interface ArticleRelatedGridProps {
   currentArticle: TargetArticleInfo;
+  currentSlug?: string;
   lang?: "bn" | "en";
   limit?: number;
 }
 
 export function ArticleRelatedGrid({
   currentArticle,
+  currentSlug,
   lang = "bn",
   limit = 3,
 }: ArticleRelatedGridProps) {
   const relatedArticles = useMemo(() => {
-    return findRelatedArticles(currentArticle, limit);
-  }, [currentArticle, limit]);
+    return findRelatedArticles(currentArticle, limit, currentSlug);
+  }, [currentArticle, limit, currentSlug]);
 
   if (!relatedArticles || relatedArticles.length === 0) {
     return null;

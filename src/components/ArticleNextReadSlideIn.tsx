@@ -5,9 +5,11 @@ import { X, Sparkles, ArrowRight, Clock, BookOpen } from "lucide-react";
 import { findRelatedArticles, TargetArticleInfo } from "@/lib/relatedArticles";
 import { formatNumberBn } from "@/lib/visitorTracker";
 import { StaticArticleMeta } from "@/lib/staticCategories";
+import { SLUG_ALIASES } from "@/lib/slugAliases";
 
 interface ArticleNextReadSlideInProps {
   currentArticle: TargetArticleInfo;
+  currentSlug?: string;
   targetContentId?: string;
   lang?: "bn" | "en";
   fallbackNextArticle?: {
@@ -17,42 +19,122 @@ interface ArticleNextReadSlideInProps {
   } | null;
 }
 
+const READ_STORAGE_KEY = "qep_read_articles";
+const DISMISSED_ARTICLES_KEY = "qep_dismissed_articles";
+
+function getCanonical(slug?: string | null): string {
+  if (!slug) return "";
+  let clean = slug.trim();
+  try {
+    clean = decodeURIComponent(clean);
+  } catch {}
+  return SLUG_ALIASES[clean] || clean;
+}
+
 export function ArticleNextReadSlideIn({
   currentArticle,
+  currentSlug,
   targetContentId = "article-content-root",
   lang = "bn",
   fallbackNextArticle,
 }: ArticleNextReadSlideInProps) {
   const [isVisible, setIsVisible] = useState<boolean>(false);
   const [isDismissed, setIsDismissed] = useState<boolean>(true); // start true until client mount checks sessionStorage
+  const [readSlugs, setReadSlugs] = useState<Set<string>>(new Set());
+  const [dismissedSlugs, setDismissedSlugs] = useState<Set<string>>(new Set());
 
-  // Pick the most relevant article
-  const nextArticle: StaticArticleMeta | null = useMemo(() => {
-    const list = findRelatedArticles(currentArticle, 1);
-    if (list && list.length > 0) return list[0];
-    if (fallbackNextArticle) {
-      return {
-        id: "fallback-next",
-        slug: fallbackNextArticle.slug,
-        title_bn: fallbackNextArticle.title_bn,
-        title_en: fallbackNextArticle.title_en,
-        excerpt_bn: "",
-        excerpt_en: "",
-        published: true,
-        published_at: "",
-        created_at: "",
-      } as StaticArticleMeta;
-    }
-    return null;
-  }, [currentArticle, fallbackNextArticle]);
+  const activeSlug = currentSlug || currentArticle?.slug || "";
+  const currentCanonical = getCanonical(activeSlug);
+  const articleKey = currentArticle?.id || currentCanonical || activeSlug;
 
-  // Check sessionStorage on client mount
+  // Initialize and track read & dismissed articles in sessionStorage
   useEffect(() => {
-    if (typeof window === "undefined" || !currentArticle?.id) return;
-    const dismissedKey = `dismissed_next_read_${currentArticle.id}`;
-    const dismissed = sessionStorage.getItem(dismissedKey) === "true";
-    setIsDismissed(dismissed);
-  }, [currentArticle?.id]);
+    if (typeof window === "undefined" || !articleKey) return;
+
+    try {
+      // 1. Check if user dismissed suggestions on this specific article page
+      const pageDismissed = sessionStorage.getItem(`dismissed_next_read_${articleKey}`) === "true";
+      setIsDismissed(pageDismissed);
+
+      // 2. Read visited/read articles in session
+      const readList: string[] = JSON.parse(sessionStorage.getItem(READ_STORAGE_KEY) || "[]");
+      const readSet = new Set<string>(readList.map(getCanonical));
+
+      // Mark current article as read
+      if (currentCanonical && !readSet.has(currentCanonical)) {
+        readList.push(currentCanonical);
+        readSet.add(currentCanonical);
+        sessionStorage.setItem(READ_STORAGE_KEY, JSON.stringify(readList.slice(-50)));
+      }
+      setReadSlugs(readSet);
+
+      // 3. Read individually dismissed suggestions
+      const dismissedList: string[] = JSON.parse(sessionStorage.getItem(DISMISSED_ARTICLES_KEY) || "[]");
+      setDismissedSlugs(new Set<string>(dismissedList.map(getCanonical)));
+    } catch {
+      setIsDismissed(false);
+    }
+  }, [articleKey, currentCanonical]);
+
+  // Pick the most relevant, unread, diverse article
+  const nextArticle: StaticArticleMeta | null = useMemo(() => {
+    if (!currentArticle) return null;
+
+    // Fetch top candidates using the new scoring & strict negative-exclusion engine
+    const candidates = findRelatedArticles(currentArticle, 12, {
+      currentSlug: activeSlug,
+      excludeSlugs: [activeSlug, currentCanonical].filter(Boolean),
+      excludeIds: currentArticle?.id ? [currentArticle.id] : [],
+    });
+
+    if (candidates && candidates.length > 0) {
+      // 1. Filter out dismissed suggestions
+      const nonDismissed = candidates.filter((c) => {
+        const canonical = getCanonical(c.slug);
+        return !dismissedSlugs.has(canonical) && !dismissedSlugs.has(c.slug);
+      });
+      const pool = nonDismissed.length > 0 ? nonDismissed : candidates;
+
+      // 2. Filter out articles the user has already read during this session
+      const unreadCandidates = pool.filter((c) => {
+        const canonical = getCanonical(c.slug);
+        return !readSlugs.has(canonical) && !readSlugs.has(c.slug);
+      });
+
+      // 3. Select candidate: Prioritize top unread candidate.
+      // If user has read all candidates, pick the top pool candidate
+      const targetPool = unreadCandidates.length > 0 ? unreadCandidates : pool;
+
+      // Rotate among the top 3 qualifying candidates based on article slug hash
+      // so recommendations are diverse across different articles instead of static
+      if (targetPool.length > 0) {
+        const hashSeed = (activeSlug || "").split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+        const topSlice = targetPool.slice(0, Math.min(3, targetPool.length));
+        const selected = topSlice[hashSeed % topSlice.length] || targetPool[0];
+        return selected;
+      }
+    }
+
+    // Fallback: only if fallback is not identical to current article
+    if (fallbackNextArticle) {
+      const fallbackCanonical = getCanonical(fallbackNextArticle.slug);
+      if (fallbackCanonical !== currentCanonical && fallbackNextArticle.slug !== activeSlug) {
+        return {
+          id: "fallback-next",
+          slug: fallbackNextArticle.slug,
+          title_bn: fallbackNextArticle.title_bn,
+          title_en: fallbackNextArticle.title_en,
+          excerpt_bn: "",
+          excerpt_en: "",
+          published: true,
+          published_at: "",
+          created_at: "",
+        } as StaticArticleMeta;
+      }
+    }
+
+    return null;
+  }, [currentArticle, activeSlug, currentCanonical, readSlugs, dismissedSlugs, fallbackNextArticle]);
 
   // Scroll listener: trigger slide-in at 60% reading depth
   useEffect(() => {
@@ -162,8 +244,23 @@ export function ArticleNextReadSlideIn({
     e.stopPropagation();
     setIsVisible(false);
     setIsDismissed(true);
-    if (typeof window !== "undefined" && currentArticle?.id) {
-      sessionStorage.setItem(`dismissed_next_read_${currentArticle.id}`, "true");
+
+    if (typeof window !== "undefined") {
+      try {
+        // Remember dismissal on this article page
+        if (articleKey) {
+          sessionStorage.setItem(`dismissed_next_read_${articleKey}`, "true");
+        }
+        // Also remember the specific article that was dismissed so it won't be recommended again
+        if (nextArticle?.slug) {
+          const canonical = getCanonical(nextArticle.slug);
+          const dismissedList: string[] = JSON.parse(sessionStorage.getItem(DISMISSED_ARTICLES_KEY) || "[]");
+          if (!dismissedList.includes(canonical)) {
+            dismissedList.push(canonical);
+            sessionStorage.setItem(DISMISSED_ARTICLES_KEY, JSON.stringify(dismissedList.slice(-30)));
+          }
+        }
+      } catch {}
     }
   };
 

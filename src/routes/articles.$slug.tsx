@@ -1901,6 +1901,7 @@ function SingleArticlePage() {
       />
       <ArticleNextReadSlideIn
         currentArticle={article}
+        currentSlug={slug}
         targetContentId="article-content-root"
         lang={lang}
         fallbackNextArticle={nextArticle}
@@ -2397,6 +2398,7 @@ function SingleArticlePage() {
       {/* সম্পর্কিত গবেষণা ও প্রাসঙ্গিক বিষয়সমূহ গ্রিড (Smart Related Articles Grid) */}
       <ArticleRelatedGrid
         currentArticle={article}
+        currentSlug={slug}
         lang={lang}
         limit={3}
       />

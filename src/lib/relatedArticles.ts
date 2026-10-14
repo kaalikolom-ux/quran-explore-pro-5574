@@ -1,5 +1,6 @@
 // src/lib/relatedArticles.ts
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+import { SLUG_ALIASES } from "@/lib/slugAliases";
 import type { StaticArticleMeta } from "@/lib/staticCategories";
 
 export interface TargetArticleInfo {
@@ -13,33 +14,161 @@ export interface TargetArticleInfo {
   title_en?: string | null;
 }
 
+export interface RelatedArticlesOptions {
+  currentSlug?: string;
+  excludeSlugs?: string[];
+  excludeIds?: string[];
+}
+
+/**
+ * Common broad tags that should receive minimal weighting so they don't drown
+ * out specific, highly relevant topical tags.
+ */
+const GENERIC_TAGS = new Set([
+  "কুরআনিক",
+  "গবেষণা",
+  "রূট বিশ্লেষণ",
+  "শব্দমূল বিশ্লেষণ",
+  "আলম এম.",
+  "alam m",
+  "alam m.",
+  "quranic",
+  "research",
+  "root analysis",
+  "কুরআন",
+  "ইসলাম",
+]);
+
+/**
+ * Common Bengali/English stop words to avoid artificial title matches on generic glue words.
+ */
+const TITLE_STOP_WORDS = new Set([
+  "কুরআন",
+  "কুরআনের",
+  "কুরআনিক",
+  "আয়াত",
+  "আয়াতে",
+  "আয়াতের",
+  "সূরা",
+  "সূরার",
+  "একটি",
+  "নাকি",
+  "হলো",
+  "হচ্ছে",
+  "হবে",
+  "হলে",
+  "থেকে",
+  "বনাম",
+  "এবং",
+  "কোনো",
+  "কিভাবে",
+  "কেন",
+  "কী",
+  "কি",
+  "এই",
+  "সেই",
+  "এর",
+  "ও",
+  "বা",
+  "পর",
+  "আলোচনা",
+  "বিশ্লেষণ",
+  "অনুবাদ",
+  "অর্থ",
+  "পাঠ",
+  "পর্ব",
+]);
+
+function normalizeString(str?: string | null): string {
+  if (!str) return "";
+  return str
+    .toLowerCase()
+    .replace(/[\s\p{P}\p{S}\p{M}]+/gu, "")
+    .trim();
+}
+
+function getCanonicalSlug(slug?: string | null): string {
+  if (!slug) return "";
+  let clean = slug.trim();
+  try {
+    clean = decodeURIComponent(clean);
+  } catch {}
+  return SLUG_ALIASES[clean] || clean;
+}
+
+function extractVerseCitations(txt?: string | null): string[] {
+  if (!txt) return [];
+  const matches = txt.match(/(\d+[:：]\d+|[০-৯]+[:：][০-৯]+)/g) || [];
+  return matches.map((m) =>
+    m.replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d).toString()).replace("：", ":")
+  );
+}
+
 /**
  * Calculates high-relevance related articles for a given article based on:
- * 1. Tag overlap (highest weight)
- * 2. Category matching
- * 3. Author continuity
- * 4. Title keywords
- * Backfills with latest posts in same category/all posts to ensure requested limit is met.
+ * 1. Specific topical tag matches (highest weight)
+ * 2. Meaningful title keyword alignment
+ * 3. Primary/secondary category matching
+ * 4. Author continuity
+ *
+ * Guaranteed Strict Exclusion:
+ * - Excludes current article regardless of slug aliases, URL variations, D1 vs static ID differences
+ * - Excludes historical duplicates and articles with identical verse citation + topic words
  */
 export function findRelatedArticles(
   currentArticle: TargetArticleInfo | null | undefined,
-  limit: number = 3
+  limit: number = 3,
+  currentSlugOrOptions?: string | RelatedArticlesOptions
 ): StaticArticleMeta[] {
   if (!currentArticle) {
     return STATIC_ARTICLES_META.filter((a) => a.published !== false).slice(0, limit);
   }
 
-  const currentId = currentArticle.id || "";
-  const currentSlug = currentArticle.slug || "";
+  const extraSlug =
+    typeof currentSlugOrOptions === "string"
+      ? currentSlugOrOptions
+      : currentSlugOrOptions?.currentSlug;
+  const optExcludeSlugs =
+    typeof currentSlugOrOptions === "object" && Array.isArray(currentSlugOrOptions.excludeSlugs)
+      ? currentSlugOrOptions.excludeSlugs
+      : [];
+  const optExcludeIds =
+    typeof currentSlugOrOptions === "object" && Array.isArray(currentSlugOrOptions.excludeIds)
+      ? currentSlugOrOptions.excludeIds
+      : [];
 
-  // Normalize current article tags
-  const currentTags = new Set(
-    (currentArticle.tags || [])
-      .map((t) => (typeof t === "string" ? t.trim().toLowerCase().replace(/^#/, "") : ""))
-      .filter((t) => t.length > 0)
+  // 1. Build comprehensive set of excluded slugs (including all aliases both forward and reverse)
+  const rawSlugs = [currentArticle.slug, extraSlug, ...optExcludeSlugs].filter(
+    (s): s is string => Boolean(s && s.trim().length > 0)
+  );
+  const excludedSlugs = new Set<string>(rawSlugs);
+  for (const s of rawSlugs) {
+    const c = getCanonicalSlug(s);
+    if (c) excludedSlugs.add(c);
+  }
+  for (const [k, v] of Object.entries(SLUG_ALIASES)) {
+    if (excludedSlugs.has(v)) excludedSlugs.add(k);
+    if (excludedSlugs.has(k)) excludedSlugs.add(v);
+  }
+
+  // 2. Build set of excluded IDs
+  const excludedIds = new Set<string>(
+    [currentArticle.id, ...optExcludeIds].filter((id): id is string => Boolean(id && id.trim().length > 0))
   );
 
-  // Normalize category IDs
+  // 3. Normalization for duplicate and topic exclusion
+  const currentBnNorm = normalizeString(currentArticle.title_bn);
+  const currentEnNorm = normalizeString(currentArticle.title_en);
+  const currVerses = extractVerseCitations(currentArticle.title_bn);
+
+  // 4. Normalize current article tags (split specific vs generic)
+  const currentTags = (currentArticle.tags || [])
+    .map((t) => (typeof t === "string" ? t.trim().toLowerCase().replace(/^#/, "") : ""))
+    .filter((t) => t.length > 0);
+  const specificTags = new Set<string>(currentTags.filter((t) => !GENERIC_TAGS.has(t)));
+  const genericTags = new Set<string>(currentTags.filter((t) => GENERIC_TAGS.has(t)));
+
+  // 5. Target category IDs
   const targetCategoryIds = new Set<string>();
   if (currentArticle.category_id) targetCategoryIds.add(currentArticle.category_id);
   if (Array.isArray(currentArticle.category_ids)) {
@@ -48,13 +177,12 @@ export function findRelatedArticles(
     });
   }
 
-  // Current title words for thematic relevance
+  // 6. Meaningful title words (>= 3 chars and not in stop words)
   const titleWords = (currentArticle.title_bn || "")
-    .split(/[\s,।:;-]+/)
+    .split(/[\s,।:;—\-]+/)
     .map((w) => w.trim().toLowerCase())
-    .filter((w) => w.length >= 3);
+    .filter((w) => w.length >= 3 && !TITLE_STOP_WORDS.has(w));
 
-  // Score candidate articles
   interface ScoredArticle {
     article: StaticArticleMeta;
     score: number;
@@ -64,52 +192,92 @@ export function findRelatedArticles(
   const candidates: ScoredArticle[] = [];
 
   for (const article of STATIC_ARTICLES_META) {
-    // Exclude current article & unpublished
+    // Basic validity
     if (article.published === false) continue;
-    if (currentId && article.id === currentId) continue;
-    if (currentSlug && article.slug === currentSlug) continue;
 
-    let score = 0;
+    // Strict ID & Slug exclusions
+    if (article.id && excludedIds.has(article.id)) continue;
+    if (article.slug && excludedSlugs.has(article.slug)) continue;
 
-    // 1. Tag matches (high relevance)
-    if (Array.isArray(article.tags) && currentTags.size > 0) {
-      for (const t of article.tags) {
-        const clean = typeof t === "string" ? t.trim().toLowerCase().replace(/^#/, "") : "";
-        if (clean && currentTags.has(clean)) {
-          score += 10;
-        }
+    const candCanonical = getCanonicalSlug(article.slug);
+    if (candCanonical && excludedSlugs.has(candCanonical)) continue;
+
+    // Strict Normalized Title match (catches duplicates with slight punctuation/spacing differences)
+    const candBnNorm = normalizeString(article.title_bn);
+    if (candBnNorm && currentBnNorm && candBnNorm === currentBnNorm) continue;
+
+    const candEnNorm = normalizeString(article.title_en);
+    if (candEnNorm && currentEnNorm && candEnNorm === currentEnNorm) continue;
+
+    // Verse citation match + shared words (e.g. historical revisions of same ayah study)
+    const candVerses = extractVerseCitations(article.title_bn);
+    if (currVerses.length > 0 && candVerses.length > 0) {
+      if (currVerses.some((v) => candVerses.includes(v))) {
+        const candWords = (article.title_bn || "")
+          .split(/[\s,।:;—\-]+/)
+          .map((w) => w.trim().toLowerCase())
+          .filter((w) => w.length >= 3 && !TITLE_STOP_WORDS.has(w));
+        const currTitle = currentArticle.title_bn || "";
+        const commonWordCount = candWords.filter((w) => currTitle.includes(w)).length;
+        if (commonWordCount >= 2) continue;
       }
     }
 
-    // 2. Category match
+    let score = 0;
+    let specificTagMatches = 0;
+
+    // 1. Tag matching: High weight for specific topical tags, low weight for generic markers
+    if (Array.isArray(article.tags)) {
+      for (const t of article.tags) {
+        const clean = typeof t === "string" ? t.trim().toLowerCase().replace(/^#/, "") : "";
+        if (!clean) continue;
+        if (specificTags.has(clean)) {
+          score += 12;
+          specificTagMatches++;
+        } else if (genericTags.has(clean)) {
+          score += 1;
+        }
+      }
+    }
+    // Thematic tag resonance bonus
+    if (specificTagMatches >= 2) {
+      score += 10;
+    }
+
+    // 2. Meaningful title keyword matches
+    if (titleWords.length > 0 && article.title_bn) {
+      const candTitleLower = article.title_bn.toLowerCase();
+      let matchedWords = 0;
+      for (const word of titleWords) {
+        if (candTitleLower.includes(word)) {
+          score += 6;
+          matchedWords++;
+        }
+      }
+      if (matchedWords >= 2) {
+        score += 8;
+      }
+    }
+
+    // 3. Category matching
     if (targetCategoryIds.size > 0) {
       if (article.category_id && targetCategoryIds.has(article.category_id)) {
-        score += 6;
+        score += 4;
       }
       const candidateCatIds = (article as any).category_ids;
       if (Array.isArray(candidateCatIds)) {
         for (const cid of candidateCatIds) {
           if (cid && targetCategoryIds.has(cid)) {
-            score += 3;
+            score += 2;
             break;
           }
         }
       }
     }
 
-    // 3. Author continuity
+    // 4. Author continuity (gentle weight)
     if (currentArticle.author_id && article.author_id === currentArticle.author_id) {
-      score += 2;
-    }
-
-    // 4. Title keyword matches
-    if (titleWords.length > 0 && article.title_bn) {
-      const candidateTitle = article.title_bn.toLowerCase();
-      for (const word of titleWords) {
-        if (candidateTitle.includes(word)) {
-          score += 2;
-        }
-      }
+      score += 1;
     }
 
     const publishedTime = article.published_at ? new Date(article.published_at).getTime() : 0;
