@@ -119,14 +119,14 @@ export function SiteHeader() {
       default:
         return {
           num: 1,
-          icon: <Moon className="size-4 text-[#ecd599]" />,
+          icon: <Moon className="size-4 text-[#b88e58]" />,
           name: lang === "bn" ? "লাক্সারি গোল্ড" : "Luxury Gold",
           title: lang === "bn" ? "থিম ১: লাক্সারি ও গোল্ডেন (ক্লিক করলে মুসহাফ সেপিয়া হবে)" : "Theme 1: Luxury Obsidian & Gold (Click for Mushaf Sepia)",
         };
       case "sepia":
         return {
           num: 2,
-          icon: <Sun className="size-4 text-[#e0a838]" />,
+          icon: <Sun className="size-4 text-[#b07818]" />,
           name: lang === "bn" ? "মুসহাফ সেপিয়া" : "Mushaf Sepia",
           title: lang === "bn" ? "থিম ২: মুসহাফ সেপিয়া (ক্লিক করলে লাক্সারি গোল্ড হবে)" : "Theme 2: Mushaf Sepia (Click for Luxury Gold)",
         };
@@ -154,16 +154,16 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className={`${headerSettings?.stickyHeader !== false ? "sticky top-0" : "relative"} z-40 w-full border-b border-[#b88e58]/25 bg-[#0b0f13]/95 backdrop-blur-md transition-colors text-stone-100`}>
+      <header className={`${headerSettings?.stickyHeader !== false ? "sticky top-0" : "relative"} z-40 w-full border-b border-border/40 bg-background/95 backdrop-blur-md transition-colors`}>
         {/* জরুরি নোটিশ / ঘোষণা বার (যদি সক্রিয় থাকে) */}
         {headerSettings?.announcement?.enabled && headerSettings?.announcement?.text && (
-          <div className="bg-[#12171f] text-[#ecd599] py-1.5 px-4 text-center text-xs font-medium flex items-center justify-center gap-2 border-b border-[#b88e58]/30">
+          <div className="bg-primary/95 text-primary-foreground py-1.5 px-4 text-center text-xs font-medium flex items-center justify-center gap-2 border-b border-primary/20">
             {headerSettings.announcement.link ? (
               <a
                 href={headerSettings.announcement.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:underline inline-flex items-center gap-1.5 text-[#ecd599]"
+                className="hover:underline inline-flex items-center gap-1.5"
               >
                 <span>{headerSettings.announcement.text}</span>
                 <span className="text-[10px] opacity-80 underline">বিস্তারিত →</span>
@@ -192,7 +192,7 @@ export function SiteHeader() {
             className="group flex items-center gap-2 sm:gap-2.5 shrink-0 select-none mr-1 sm:mr-4 cursor-pointer"
           >
             <QuranLogoBadge className="h-8.5 w-8.5 sm:h-9.5 sm:w-9.5 rounded-[5px] shrink-0" iconClassName="size-4.5 sm:size-5" />
-            <QuranExplorerLogo size="md" variant="dark" />
+            <QuranExplorerLogo size="md" />
           </Link>
 
           {/* প্রধান ন্যাভিগেশন মেনু (ডেস্কটপ - lg স্ক্রিন থেকে দৃশ্যমান) */}
@@ -220,25 +220,25 @@ export function SiteHeader() {
                       onClick={closeArticlesMenu}
                       className={`flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2.5 py-1.5 text-xs font-medium transition-all whitespace-nowrap ${
                         isActive
-                          ? "bg-[#b88e58]/20 text-[#ecd599] font-semibold border border-[#b88e58]/35"
-                          : "text-stone-300 hover:bg-white/10 hover:text-white"
+                          ? "bg-secondary text-foreground font-semibold"
+                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
                       }`}
                     >
                       <Icon className="size-3.5 shrink-0 hidden xl:block" />
                       <span>{item.label}</span>
-                      <ChevronRight className={`size-3 transition-transform opacity-70 ml-0.5 ${articlesDropdownOpen ? "rotate-90" : ""}`} />
+                      <ChevronRight className={`size-3 transition-transform opacity-60 ml-0.5 ${articlesDropdownOpen ? "rotate-90" : ""}`} />
                     </Link>
 
                     {/* ড্রপডাউন মেনু: ফিচার্ড পোস্ট ও ক্যাটাগরিসমূহ */}
                     {articlesDropdownOpen && (
                       <div className="absolute top-full left-0 pt-1 z-50 min-w-[210px] animate-in fade-in-50 zoom-in-95 duration-100">
-                        <div className="rounded-xl border border-[#b88e58]/30 bg-[#12171f]/98 backdrop-blur-md p-1.5 shadow-2xl text-xs space-y-0.5 text-stone-200">
+                        <div className="rounded-xl border border-border/80 bg-popover/95 backdrop-blur-md p-1.5 shadow-xl text-xs space-y-0.5">
                           <Link
                             to="/articles"
                             onClick={closeArticlesMenu}
-                            className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-medium text-stone-200 hover:bg-white/10 hover:text-[#ecd599] transition-colors"
+                            className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-medium text-foreground hover:bg-secondary transition-colors"
                           >
-                            <FileText className="size-3.5 text-[#ecd599]" />
+                            <FileText className="size-3.5 text-primary" />
                             <span>{lang === "bn" ? "সকল আর্টিকেল" : "All Articles"}</span>
                           </Link>
 
@@ -255,32 +255,32 @@ export function SiteHeader() {
                               to="/articles/topics"
                               onClick={closeArticlesMenu}
                               className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
-                                topicSubmenuOpen ? "bg-[#b88e58]/20 text-[#ecd599]" : "text-stone-200 hover:bg-white/10 hover:text-[#ecd599]"
+                                topicSubmenuOpen ? "bg-secondary text-primary" : "text-foreground hover:bg-secondary"
                               }`}
                             >
                               <div className="flex items-center gap-2">
-                                <Layers className="size-3.5 text-[#ecd599]" />
+                                <Layers className="size-3.5 text-primary" />
                                 <span>{lang === "bn" ? "বিষয়ভিত্তিক" : "By Topics"}</span>
-                                <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-[#b88e58]/25 text-[#ecd599] font-bold leading-none">
+                                <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-primary/15 text-primary font-bold leading-none">
                                   ৯
                                 </span>
                               </div>
-                              <ChevronRight className="size-3 text-stone-400 translate-x-0.5" />
+                              <ChevronRight className="size-3 text-muted-foreground translate-x-0.5" />
                             </Link>
 
                             {/* বিষয়ভিত্তিক ফ্লাইআউট প্যানেল (ডানে প্রসারিত) */}
                             {topicSubmenuOpen && (
                               <div className="absolute top-0 left-full pl-1 z-50 w-72 sm:w-80 animate-in fade-in-50 zoom-in-95 duration-100">
-                                <div className="rounded-xl border border-[#b88e58]/30 bg-[#12171f]/98 backdrop-blur-md p-2 shadow-2xl text-xs space-y-1 text-stone-200">
-                                  <div className="px-2 py-1.5 border-b border-[#b88e58]/20 flex items-center justify-between">
-                                    <div className="flex items-center gap-1.5 font-bold text-stone-100">
-                                      <Layers className="size-3.5 text-[#ecd599]" />
+                                <div className="rounded-xl border border-border/80 bg-popover/98 backdrop-blur-md p-2 shadow-2xl text-xs space-y-1">
+                                  <div className="px-2 py-1.5 border-b border-border/50 flex items-center justify-between">
+                                    <div className="flex items-center gap-1.5 font-bold text-foreground">
+                                      <Layers className="size-3.5 text-primary" />
                                       <span>{lang === "bn" ? "বিষয়ভিত্তিক গবেষণা" : "Thematic Clusters"}</span>
                                     </div>
                                     <Link
                                       to="/articles/topics"
                                       onClick={closeArticlesMenu}
-                                      className="text-[10px] text-[#ecd599] hover:underline font-semibold"
+                                      className="text-[10px] text-primary hover:underline font-semibold"
                                     >
                                       {lang === "bn" ? "সব বিষয় দেখুন →" : "View All →"}
                                     </Link>
@@ -295,17 +295,17 @@ export function SiteHeader() {
                                           to="/articles"
                                           search={{ topic: topic.slug }}
                                           onClick={closeArticlesMenu}
-                                          className="flex items-center justify-between p-1.5 rounded-lg hover:bg-white/10 transition-colors group/item"
+                                          className="flex items-center justify-between p-1.5 rounded-lg hover:bg-secondary transition-colors group/item"
                                         >
                                           <div className="flex items-center gap-2 min-w-0">
-                                            <div className="p-1 rounded-md border border-[#b88e58]/25 bg-black/30 shrink-0">
-                                              <IconComponent className="size-3 text-[#ecd599]" />
+                                            <div className={`p-1 rounded-md border ${topic.bgLightClass} shrink-0`}>
+                                              <IconComponent className={`size-3 ${topic.colorClass}`} />
                                             </div>
-                                            <span className="font-medium text-[11px] truncate text-stone-200 group-hover/item:text-[#ecd599] transition-colors">
+                                            <span className="font-medium text-[11px] truncate text-foreground group-hover/item:text-primary transition-colors">
                                               {lang === "en" && topic.name_en ? topic.name_en : topic.name_bn}
                                             </span>
                                           </div>
-                                          <ChevronRight className="size-3 text-stone-400 shrink-0 group-hover/item:translate-x-0.5 transition-transform" />
+                                          <ChevronRight className="size-3 text-muted-foreground/60 shrink-0 group-hover/item:translate-x-0.5 transition-transform" />
                                         </Link>
                                       );
                                     })}
@@ -328,29 +328,29 @@ export function SiteHeader() {
                               type="button"
                               onClick={() => setFeaturedSubmenuOpen((prev) => !prev)}
                               className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
-                                featuredSubmenuOpen ? "bg-[#b88e58]/20 text-[#ecd599]" : "text-stone-200 hover:bg-white/10 hover:text-[#ecd599]"
+                                featuredSubmenuOpen ? "bg-secondary text-primary" : "text-foreground hover:bg-secondary"
                               }`}
                             >
                               <div className="flex items-center gap-2">
-                                <Flame className="size-3.5 text-amber-400 fill-amber-400/20" />
+                                <Flame className="size-3.5 text-amber-500 fill-amber-500/20" />
                                 <span>{lang === "bn" ? "ফিচার্ড পোস্ট" : "Featured Posts"}</span>
-                                <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-amber-500/25 text-amber-300 font-bold leading-none">
+                                <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold leading-none">
                                   ১৫
                                 </span>
                               </div>
-                              <ChevronRight className="size-3 text-stone-400 translate-x-0.5" />
+                              <ChevronRight className="size-3 text-muted-foreground translate-x-0.5" />
                             </button>
 
                             {/* ফ্লাইআউট সাব-মেন্যু প্যানেল (ডানে প্রসারিত) */}
                             {featuredSubmenuOpen && (
                               <div className="absolute top-0 left-full pl-1 z-50 w-72 sm:w-80 animate-in fade-in-50 zoom-in-95 duration-100">
-                                <div className="rounded-xl border border-[#b88e58]/30 bg-[#12171f]/98 backdrop-blur-md p-2 shadow-2xl text-xs space-y-1 text-stone-200">
-                                  <div className="px-2 py-1.5 border-b border-[#b88e58]/20 flex items-center justify-between">
-                                    <div className="flex items-center gap-1.5 font-bold text-stone-100">
-                                      <Flame className="size-3.5 text-amber-400" />
+                                <div className="rounded-xl border border-border/80 bg-popover/98 backdrop-blur-md p-2 shadow-2xl text-xs space-y-1">
+                                  <div className="px-2 py-1.5 border-b border-border/50 flex items-center justify-between">
+                                    <div className="flex items-center gap-1.5 font-bold text-foreground">
+                                      <Flame className="size-3.5 text-amber-500" />
                                       <span>{lang === "bn" ? "সর্বাধিক পঠিত ১৫টি আর্টিকেল" : "Top 15 Most-Read Articles"}</span>
                                     </div>
-                                    <span className="text-[9px] text-stone-400 font-mono bg-white/10 px-1.5 py-0.5 rounded">
+                                    <span className="text-[9px] text-muted-foreground font-mono bg-muted px-1.5 py-0.5 rounded">
                                       {lang === "bn" ? "লাইভ" : "Live"}
                                     </span>
                                   </div>
@@ -364,26 +364,26 @@ export function SiteHeader() {
                                           to="/articles/$slug"
                                           params={{ slug: art.slug }}
                                           onClick={closeArticlesMenu}
-                                          className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white/10 transition-colors group/item"
+                                          className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-secondary transition-colors group/item"
                                         >
                                           <span
                                             className={`size-5 rounded-md flex items-center justify-center text-[10px] font-bold shrink-0 ${
                                               rank === 1
-                                                ? "bg-amber-500/25 text-amber-300 border border-amber-500/40"
+                                                ? "bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30"
                                                 : rank === 2
-                                                ? "bg-slate-400/25 text-slate-200 border border-slate-400/40"
+                                                ? "bg-slate-400/20 text-slate-700 dark:text-slate-300 border border-slate-400/30"
                                                 : rank === 3
-                                                ? "bg-amber-700/30 text-amber-300 border border-amber-700/40"
-                                                : "bg-white/10 text-stone-400"
+                                                ? "bg-amber-700/20 text-amber-800 dark:text-amber-500 border border-amber-700/30"
+                                                : "bg-muted text-muted-foreground"
                                             }`}
                                           >
                                             {lang === "bn" ? formatNumberBn(rank) : rank}
                                           </span>
-                                          <span className="font-medium text-[11px] truncate flex-1 text-stone-200 group-hover/item:text-[#ecd599] transition-colors">
+                                          <span className="font-medium text-[11px] truncate flex-1 text-foreground group-hover/item:text-primary transition-colors">
                                             {lang === "en" && art.title_en ? art.title_en : art.title_bn}
                                           </span>
                                           {art.views > 0 && (
-                                            <span className="text-[9px] text-stone-400 font-mono shrink-0 flex items-center gap-0.5">
+                                            <span className="text-[9px] text-muted-foreground font-mono shrink-0 flex items-center gap-0.5">
                                               <Eye className="size-2.5 opacity-70" />
                                               <span>{lang === "bn" ? formatNumberBn(art.views) : art.views}</span>
                                             </span>
@@ -399,8 +399,8 @@ export function SiteHeader() {
 
                           {menuCategories.length > 0 && (
                             <>
-                              <div className="my-1 border-t border-[#b88e58]/20" />
-                              <div className="px-2.5 py-1 text-[10px] font-semibold text-stone-400 uppercase tracking-wider">
+                              <div className="my-1 border-t border-border/40" />
+                              <div className="px-2.5 py-1 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
                                 {lang === "bn" ? "ক্যাটাগরি" : "Categories"}
                               </div>
                               {menuCategories.map((c: any) => (
@@ -410,7 +410,7 @@ export function SiteHeader() {
                                   search={{ category: c.slug }}
                                   rel="nofollow"
                                   onClick={closeArticlesMenu}
-                                  className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-[#ecd599] hover:bg-white/10 transition-colors"
+                                  className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
                                 >
                                   <span>{lang === "en" && c.name_en ? c.name_en : c.name_bn}</span>
                                 </Link>
@@ -443,8 +443,8 @@ export function SiteHeader() {
                   }
                   className={`flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2.5 py-1.5 text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? "bg-[#b88e58]/20 text-[#ecd599] font-semibold border border-[#b88e58]/35"
-                      : "text-stone-300 hover:bg-white/10 hover:text-white"
+                      ? "bg-secondary text-foreground font-semibold"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                 >
                   <Icon className="size-3.5 shrink-0 hidden xl:block" />
@@ -458,7 +458,7 @@ export function SiteHeader() {
               <a
                 key={m.id}
                 href={m.href}
-                className="flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2.5 py-1.5 text-xs font-medium text-stone-300 hover:bg-white/10 hover:text-white transition-all whitespace-nowrap"
+                className="flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-all whitespace-nowrap"
               >
                 <span>{lang === "en" && m.label_en ? m.label_en : m.label_bn}</span>
               </a>
@@ -474,12 +474,12 @@ export function SiteHeader() {
               onClick={cycleTheme}
               title={getThemeDetails().title}
               aria-label={lang === "bn" ? `থিম ${getThemeDetails().num} পরিবর্তন করুন` : `Toggle Theme ${getThemeDetails().num}`}
-              className="relative flex size-8.5 items-center justify-center rounded-xl border border-[#b88e58]/35 bg-[#12171f] text-stone-200 hover:bg-white/10 hover:text-[#ecd599] hover:border-[#b88e58]/60 transition-all cursor-pointer group shrink-0 shadow-2xs active:scale-95"
+              className="relative flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary transition-all cursor-pointer group shrink-0 shadow-2xs active:scale-95"
             >
               <span className="transition-transform duration-200 group-hover:scale-115">
                 {getThemeDetails().icon}
               </span>
-              <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-[#b88e58] text-white text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-[#0b0f13]">
+              <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-primary text-primary-foreground text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
                 {getThemeDetails().num}
               </span>
             </button>
@@ -491,10 +491,10 @@ export function SiteHeader() {
                 onClick={toggleLang}
                 title={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
                 aria-label={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
-                className="flex h-8.5 items-center gap-1 rounded-xl border border-[#b88e58]/35 bg-[#12171f] px-2 text-xs font-semibold text-stone-200 hover:bg-white/10 hover:text-[#ecd599] hover:border-[#b88e58]/60 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                className="flex h-8.5 items-center gap-1 rounded-xl border border-border/80 bg-card/90 px-2 text-xs font-semibold text-foreground hover:bg-secondary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
               >
-                <Languages className="size-3.5 text-[#ecd599]" />
-                <span className="uppercase font-mono text-[11px] text-stone-200">{lang}</span>
+                <Languages className="size-3.5 text-primary" />
+                <span className="uppercase font-mono text-[11px]">{lang}</span>
               </button>
             )}
 
@@ -505,20 +505,20 @@ export function SiteHeader() {
                 onClick={() => setSearchOpen(true)}
                 title={lang === "bn" ? "কুরআন, বিষয় ও আর্টিকেল খুঁজুন (Ctrl + K)" : "Search Quran, Topics & Articles (Ctrl + K)"}
                 aria-label="Search"
-                className="flex size-8.5 2xl:w-auto 2xl:px-2.5 items-center justify-center rounded-xl border border-[#b88e58]/35 bg-[#12171f] text-stone-300 hover:text-white hover:bg-white/10 hover:border-[#b88e58]/60 transition-all cursor-pointer text-xs group shrink-0 shadow-2xs active:scale-95"
+                className="flex size-8.5 2xl:w-auto 2xl:px-2.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer text-xs group shrink-0 shadow-2xs active:scale-95"
               >
-                <Search className="size-3.5 sm:size-4 text-[#ecd599] group-hover:scale-110 transition-transform" />
-                <span className="hidden 2xl:inline font-medium text-[11px] ml-1.5 text-stone-300">
+                <Search className="size-3.5 sm:size-4 text-primary group-hover:scale-110 transition-transform" />
+                <span className="hidden 2xl:inline font-medium text-[11px] ml-1.5">
                   {lang === "bn" ? "অনুসন্ধান..." : "Search..."}
                 </span>
-                <kbd className="hidden 2xl:inline-flex items-center rounded border border-[#b88e58]/30 bg-black/40 px-1 text-[9px] font-mono font-semibold text-stone-400 ml-1.5">
+                <kbd className="hidden 2xl:inline-flex items-center rounded border border-border/80 bg-muted/80 px-1 text-[9px] font-mono font-semibold text-muted-foreground ml-1.5">
                   ⌘K
                 </kbd>
               </button>
             )}
 
             {/* ৪. Sync (ডেস্কটপ ডুয়াল সাপোর্ট অফলাইন/অনলাইন সিঙ্ক আইকন বাটন) */}
-            <DualSupportSyncBadge variant="headerDark" className="flex shrink-0 size-8.5" />
+            <DualSupportSyncBadge className="flex shrink-0 size-8.5" />
 
             {/* ৫. ডেস্কটপ এডমিন ড্যাশবোর্ড / সেটিংস বাটন */}
             {user && isAdmin ? (
@@ -526,13 +526,11 @@ export function SiteHeader() {
                 to="/admin"
                 title={lang === "bn" ? "ড্যাশবোর্ড (Dashboard)" : "Admin Dashboard"}
                 aria-label="Dashboard"
-                className={`flex size-8.5 items-center justify-center rounded-xl border transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
-                  currentPath.startsWith("/admin")
-                    ? "border-[#b88e58] text-[#ecd599] font-bold bg-[#b88e58]/20"
-                    : "border-[#b88e58]/35 bg-[#12171f] text-stone-300 hover:text-[#ecd599] hover:bg-white/10 hover:border-[#b88e58]/60"
+                className={`flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
+                  currentPath.startsWith("/admin") ? "border-[#b88e58] text-[#b88e58] font-bold bg-[#b88e58]/10" : "text-[#b88e58] hover:text-[#ecd599] hover:bg-secondary"
                 }`}
               >
-                <LayoutGrid className="size-4 hover:scale-110 transition-transform text-[#ecd599]" />
+                <LayoutGrid className="size-4 hover:scale-110 transition-transform text-[#b88e58] dark:text-[#ecd599]" />
                 <span className="sr-only">{lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard"}</span>
               </Link>
             ) : (
@@ -540,13 +538,11 @@ export function SiteHeader() {
                 to="/settings"
                 title={lang === "bn" ? "সেটিংস ও পছন্দসমূহ" : "Settings & Preferences"}
                 aria-label="Settings"
-                className={`flex size-8.5 items-center justify-center rounded-xl border transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
-                  currentPath === "/settings"
-                    ? "border-[#b88e58] text-[#ecd599] font-bold bg-[#b88e58]/20"
-                    : "border-[#b88e58]/35 bg-[#12171f] text-stone-300 hover:text-[#ecd599] hover:bg-white/10 hover:border-[#b88e58]/60"
+                className={`flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
+                  currentPath === "/settings" ? "border-[#b88e58] text-[#b88e58] font-bold bg-[#b88e58]/10" : "text-[#b88e58] hover:text-[#ecd599] hover:bg-secondary"
                 }`}
               >
-                <Settings className="size-4 hover:rotate-45 transition-transform text-[#ecd599]" />
+                <Settings className="size-4 hover:rotate-45 transition-transform text-[#b88e58] dark:text-[#ecd599]" />
                 <span className="sr-only">{lang === "bn" ? "সেটিংস ও পছন্দসমূহ" : "Settings"}</span>
               </Link>
             )}
@@ -558,18 +554,18 @@ export function SiteHeader() {
                 onClick={handleLogout}
                 title={lang === "bn" ? "লগআউট" : "Log out"}
                 aria-label={lang === "bn" ? "লগআউট" : "Log out"}
-                className="flex size-8.5 items-center justify-center rounded-xl border border-rose-500/30 bg-[#12171f] text-rose-400 hover:bg-rose-500/15 hover:text-rose-300 hover:border-rose-500/50 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                className="flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58]/15 hover:text-[#ecd599] hover:border-[#b88e58]/40 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
               >
-                <LogOut className="size-3.5 sm:size-4 text-rose-400" />
+                <LogOut className="size-3.5 sm:size-4 text-[#b88e58] dark:text-[#ecd599]" />
               </button>
             ) : (
               <Link
                 to="/auth"
                 title={lang === "bn" ? "লগইন করুন" : "Sign In"}
                 aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
-                className="flex size-8.5 items-center justify-center rounded-xl border border-[#b88e58]/35 bg-[#12171f] text-[#ecd599] hover:bg-white/10 hover:text-white hover:border-[#b88e58]/60 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                className="flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58]/15 hover:text-[#ecd599] hover:border-[#b88e58]/40 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
               >
-                <LogIn className="size-3.5 sm:size-4 text-[#ecd599]" />
+                <LogIn className="size-3.5 sm:size-4 text-[#b88e58] dark:text-[#ecd599]" />
                 <span className="sr-only">{lang === "bn" ? "লগইন করুন" : "Sign In"}</span>
               </Link>
             )}
@@ -583,7 +579,7 @@ export function SiteHeader() {
         {/* ========================================================================= */}
         <div
           aria-label="Mobile Top Sub-Navigation"
-          className="lg:hidden w-full h-11 bg-[#0b0f13]/95 backdrop-blur-md border-t border-[#b88e58]/20 flex items-center justify-around px-2 shadow-2xs"
+          className="lg:hidden w-full h-11 bg-background/95 backdrop-blur-md border-t border-border/60 flex items-center justify-around px-2 shadow-2xs"
         >
           {/* ১. Theme */}
           <button
@@ -591,12 +587,12 @@ export function SiteHeader() {
             onClick={cycleTheme}
             title={getThemeDetails().title}
             aria-label={lang === "bn" ? `থিম ${getThemeDetails().num} পরিবর্তন করুন` : `Toggle Theme ${getThemeDetails().num}`}
-            className="relative flex size-10 items-center justify-center rounded-xl text-stone-300 hover:text-[#ecd599] hover:bg-white/10 transition-all cursor-pointer group active:scale-95"
+            className="relative flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/70 transition-all cursor-pointer group active:scale-95"
           >
-            <span className="transition-transform duration-200 group-hover:scale-115 [&>svg]:size-5 text-stone-200">
+            <span className="transition-transform duration-200 group-hover:scale-115 [&>svg]:size-5">
               {getThemeDetails().icon}
             </span>
-            <span className="absolute top-0.5 right-0.5 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-[#b88e58] text-white text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-[#0b0f13]">
+            <span className="absolute top-0.5 right-0.5 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-primary text-primary-foreground text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
               {getThemeDetails().num}
             </span>
           </button>
@@ -608,10 +604,10 @@ export function SiteHeader() {
               onClick={toggleLang}
               title={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
               aria-label={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
-              className="flex h-10 px-2.5 items-center justify-center gap-1.5 rounded-xl text-stone-300 hover:text-[#ecd599] hover:bg-white/10 transition-colors cursor-pointer active:scale-95"
+              className="flex h-10 px-2.5 items-center justify-center gap-1.5 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/70 transition-colors cursor-pointer active:scale-95"
             >
-              <Languages className="size-4.5 text-[#ecd599]" />
-              <span className="uppercase font-mono text-xs font-bold text-stone-200">{lang}</span>
+              <Languages className="size-4.5 text-primary" />
+              <span className="uppercase font-mono text-xs font-bold text-foreground">{lang}</span>
             </button>
           )}
 
@@ -622,7 +618,7 @@ export function SiteHeader() {
               onClick={() => setSearchOpen(true)}
               title={lang === "bn" ? "অনুসন্ধান (কুরআন, বিষয় ও আর্টিকেল)" : "Search (Quran, Topics & Articles)"}
               aria-label={lang === "bn" ? "অনুসন্ধান" : "Search"}
-              className="flex size-10 items-center justify-center rounded-xl text-[#ecd599] hover:bg-white/10 transition-colors cursor-pointer active:scale-95"
+              className="flex size-10 items-center justify-center rounded-xl text-primary hover:bg-secondary/70 transition-colors cursor-pointer active:scale-95"
             >
               <Search className="size-5 hover:scale-110 transition-transform" />
             </button>
@@ -635,11 +631,11 @@ export function SiteHeader() {
             aria-label={lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}
             className={`flex size-10 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
               currentPath === "/download"
-                ? "text-[#ecd599] bg-[#b88e58]/20 font-bold border border-[#b88e58]/35"
-                : "text-stone-300 hover:text-[#ecd599] hover:bg-white/10"
+                ? "text-primary bg-primary/10 font-bold"
+                : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
             }`}
           >
-            <Download className="size-5 text-[#ecd599]" />
+            <Download className="size-5 text-[#b88e58] dark:text-[#ecd599]" />
             <span className="sr-only">{lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}</span>
           </Link>
 
