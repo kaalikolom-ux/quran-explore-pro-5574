@@ -3,6 +3,78 @@ import type { StaticArticleMeta } from "./staticCategories.ts";
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "cbdee3ea-6725-44c2-a85c-e5650b72766a",
+  "slug": "lawh-al-mahfuz-and-human-free-will-quranic-research",
+  "title_bn": "লওহে মাহফুজ এবং মানুষের কর্মের স্বাধীনতা",
+  "title_en": "Lawh al-Mahfuz and Human Free Will: A Harmonious Reconciliation in Light of Surah An-Nisa 4:82",
+  "excerpt_bn": "সূরা আন-নিসার ৮২ নম্বর আয়াতের কষ্টিপাথরে লওহে মাহফুজ ও মানুষের কর্মের স্বাধীনতার দ্বন্দ্বহীন সমন্বয়, মূল শব্দসমূহের (লওহ, মাহফুজ, কিতাব, নাবরাআহা) আরবী রুট বিশ্লেষণ এবং আল্লাহর সর্বগ্রাসী পরম জ্ঞান বনাম বাধ্যবাধকতাহীন স্বাধীন ইচ্ছাশক্তির গভীর দার্শনিক-কুরআনিক অনুসন্ধান।",
+  "excerpt_en": "A profound Quranic and root-based linguistic exploration of Lawh al-Mahfuz (The Preserved Tablet) and human free agency under the non-contradiction filter of Surah An-Nisa 4:82, examining divine omniscience vs compulsory determinism by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-14T13:00:00.000Z",
+  "created_at": "2026-10-14T13:00:00.000Z",
+  "updated_at": "2026-10-14T13:00:00.000Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "লওহে মাহফুজ",
+    "কর্মের স্বাধীনতা",
+    "সূরা আন-নিসা",
+    "আয়াত ৮২",
+    "রূট বিশ্লেষণ",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+{
   "id": "f2a94e61-9d38-4b72-8c54-1a73e859b420",
   "slug": "divine-light-metaphor-mystery-surah-an-nur-35",
   "title_bn": "ঐশ্বরিক আলোর উপমা-রহস্য: সূরা আন-নূর, আয়াত ৩৫",
