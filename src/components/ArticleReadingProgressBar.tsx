@@ -225,7 +225,7 @@ export function ArticleReadingProgressBar({
         data-testid="article-reading-forwarder"
         aria-label={tooltipText}
         title={tooltipText}
-        className="fixed bottom-36 right-2.5 sm:bottom-40 sm:right-6 lg:bottom-28 lg:right-6 z-40 flex items-center rounded-2xl border border-border/80 bg-card/90 dark:bg-card/95 text-foreground backdrop-blur-md shadow-lg transition-all duration-300 hover:border-primary/50 hover:shadow-2xl select-none p-1 group"
+        className="fixed bottom-36 right-2 sm:bottom-40 sm:right-3 lg:bottom-28 lg:right-3.5 z-40 flex items-center rounded-2xl border border-border/80 bg-card/90 dark:bg-card/95 text-foreground backdrop-blur-md shadow-lg transition-all duration-300 hover:border-primary/50 hover:shadow-2xl select-none p-1 group"
       >
         {/* Forwarder Button with Circular Progress Gauge & Vertical Arrow */}
         <button
