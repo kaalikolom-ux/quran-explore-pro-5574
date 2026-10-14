@@ -99,6 +99,8 @@ const ArticleInlineEditorModal = React.lazy(() =>
 );
 import { ArticleVisitorStatsWidget } from "@/components/ArticleVisitorStatsWidget";
 import { ArticleReadingProgressBar } from "@/components/ArticleReadingProgressBar";
+import { ArticleRelatedGrid } from "@/components/ArticleRelatedGrid";
+import { ArticleNextReadSlideIn } from "@/components/ArticleNextReadSlideIn";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { isUuid } from "@/lib/utils";
 import {
@@ -1897,6 +1899,12 @@ function SingleArticlePage() {
         content={cleanContent || ""}
         lang={lang}
       />
+      <ArticleNextReadSlideIn
+        currentArticle={article}
+        targetContentId="article-content-root"
+        lang={lang}
+        fallbackNextArticle={nextArticle}
+      />
       <div
         className={`mx-auto px-4 py-10 sm:py-14 transition-all duration-300 ${
         isWideArticle
@@ -2385,6 +2393,13 @@ function SingleArticlePage() {
           )}
         </nav>
       )}
+
+      {/* সম্পর্কিত গবেষণা ও প্রাসঙ্গিক বিষয়সমূহ গ্রিড (Smart Related Articles Grid) */}
+      <ArticleRelatedGrid
+        currentArticle={article}
+        lang={lang}
+        limit={3}
+      />
 
       {/* মন্তব্য সেকশন */}
       <div className="mt-12 pt-8 border-t border-border/60">

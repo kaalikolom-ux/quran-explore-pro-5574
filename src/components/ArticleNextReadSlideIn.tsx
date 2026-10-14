@@ -1,0 +1,209 @@
+// src/components/ArticleNextReadSlideIn.tsx
+import React, { useState, useEffect, useMemo } from "react";
+import { Link } from "@tanstack/react-router";
+import { X, Sparkles, ArrowRight, Clock, BookOpen } from "lucide-react";
+import { findRelatedArticles, TargetArticleInfo } from "@/lib/relatedArticles";
+import { formatNumberBn } from "@/lib/visitorTracker";
+import { StaticArticleMeta } from "@/lib/staticCategories";
+
+interface ArticleNextReadSlideInProps {
+  currentArticle: TargetArticleInfo;
+  targetContentId?: string;
+  lang?: "bn" | "en";
+  fallbackNextArticle?: {
+    slug: string;
+    title_bn: string;
+    title_en?: string | null;
+  } | null;
+}
+
+export function ArticleNextReadSlideIn({
+  currentArticle,
+  targetContentId = "article-content-root",
+  lang = "bn",
+  fallbackNextArticle,
+}: ArticleNextReadSlideInProps) {
+  const [isVisible, setIsVisible] = useState<boolean>(false);
+  const [isDismissed, setIsDismissed] = useState<boolean>(true); // start true until client mount checks sessionStorage
+
+  // Pick the most relevant article
+  const nextArticle: StaticArticleMeta | null = useMemo(() => {
+    const list = findRelatedArticles(currentArticle, 1);
+    if (list && list.length > 0) return list[0];
+    if (fallbackNextArticle) {
+      return {
+        id: "fallback-next",
+        slug: fallbackNextArticle.slug,
+        title_bn: fallbackNextArticle.title_bn,
+        title_en: fallbackNextArticle.title_en,
+        excerpt_bn: "",
+        excerpt_en: "",
+        published: true,
+        published_at: "",
+        created_at: "",
+      } as StaticArticleMeta;
+    }
+    return null;
+  }, [currentArticle, fallbackNextArticle]);
+
+  // Check sessionStorage on client mount
+  useEffect(() => {
+    if (typeof window === "undefined" || !currentArticle?.id) return;
+    const dismissedKey = `dismissed_next_read_${currentArticle.id}`;
+    const dismissed = sessionStorage.getItem(dismissedKey) === "true";
+    setIsDismissed(dismissed);
+  }, [currentArticle?.id]);
+
+  // Scroll listener: trigger slide-in at 60% reading depth
+  useEffect(() => {
+    if (typeof window === "undefined" || isDismissed || !nextArticle) return;
+
+    let ticking = false;
+
+    const handleScroll = () => {
+      if (ticking) return;
+      ticking = true;
+
+      window.requestAnimationFrame(() => {
+        const currentScroll = window.scrollY || document.documentElement.scrollTop || 0;
+        const contentEl = document.getElementById(targetContentId);
+
+        let progressPercent = 0;
+        if (contentEl) {
+          const rect = contentEl.getBoundingClientRect();
+          const contentTop = rect.top + currentScroll;
+          const contentHeight = contentEl.offsetHeight;
+          const endScroll = Math.max(1, contentTop + contentHeight - window.innerHeight * 0.6);
+          progressPercent = (currentScroll / endScroll) * 100;
+        } else {
+          const totalDocScroll = document.documentElement.scrollHeight - window.innerHeight;
+          progressPercent = totalDocScroll > 0 ? (currentScroll / totalDocScroll) * 100 : 0;
+        }
+
+        // Show when user scrolls past 60%
+        // Hide if user scrolls back up near the top (< 25%)
+        if (progressPercent >= 60) {
+          setIsVisible(true);
+        } else if (progressPercent < 25) {
+          setIsVisible(false);
+        }
+
+        ticking = false;
+      });
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    // Initial check in case page opened directly scrolled
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [isDismissed, nextArticle, targetContentId]);
+
+  const handleDismiss = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsVisible(false);
+    setIsDismissed(true);
+    if (typeof window !== "undefined" && currentArticle?.id) {
+      sessionStorage.setItem(`dismissed_next_read_${currentArticle.id}`, "true");
+    }
+  };
+
+  if (!nextArticle || isDismissed) return null;
+
+  const title = lang === "en" && nextArticle.title_en ? nextArticle.title_en : nextArticle.title_bn;
+  const excerpt = lang === "en" && nextArticle.excerpt_en ? nextArticle.excerpt_en : nextArticle.excerpt_bn;
+  const categoryName = nextArticle.category
+    ? lang === "en" && (nextArticle.category as any).name_en
+      ? (nextArticle.category as any).name_en
+      : (nextArticle.category as any).name_bn
+    : null;
+
+  const wordCount = excerpt ? excerpt.split(/\s+/).length : 50;
+  const estimatedMinutes = Math.max(3, Math.min(10, Math.ceil(wordCount / 20)));
+  const timeText = lang === "bn" ? `~${formatNumberBn(estimatedMinutes)} মিনিট পাঠ` : `~${estimatedMinutes} min read`;
+
+  return (
+    <aside
+      aria-label={lang === "en" ? "Recommended Next Read" : "পরবর্তী প্রস্তাবিত পাঠ"}
+      className={`fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-40 max-w-[340px] sm:max-w-sm w-[calc(100vw-24px)] transition-all duration-500 ease-out select-none ${
+        isVisible
+          ? "opacity-100 translate-y-0 pointer-events-auto scale-100 shadow-2xl"
+          : "opacity-0 translate-y-8 pointer-events-none scale-95 shadow-none"
+      }`}
+    >
+      <div className="relative rounded-2xl border border-primary/40 bg-card/95 dark:bg-card/95 text-foreground backdrop-blur-md p-4 overflow-hidden group hover:border-primary/60 transition-all duration-300">
+        {/* Subtle decorative golden gradient ambient light */}
+        <div
+          aria-hidden="true"
+          className="absolute -right-12 -top-12 w-28 h-28 rounded-full bg-primary/15 blur-2xl pointer-events-none"
+        />
+
+        {/* Top Header: Badge & Close Button */}
+        <div className="flex items-center justify-between gap-2 mb-2 relative z-10">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
+            <span className="flex size-5 items-center justify-center rounded-md bg-primary/15 text-primary">
+              <Sparkles className="size-3" />
+            </span>
+            <span>{lang === "en" ? "Next Recommended Read" : "পরবর্তী প্রস্তাবিত পাঠ"}</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleDismiss}
+            aria-label={lang === "en" ? "Dismiss suggestion" : "পরামর্শ বন্ধ করুন"}
+            title={lang === "en" ? "Dismiss" : "লুকান"}
+            className="flex size-6 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-colors cursor-pointer"
+          >
+            <X className="size-3.5" />
+          </button>
+        </div>
+
+        {/* Card Body: Clickable to go to the article */}
+        <Link
+          to="/articles/$slug"
+          params={{ slug: nextArticle.slug }}
+          className="block relative z-10 text-left group/link"
+        >
+          {/* Category & Time */}
+          <div className="flex items-center gap-2 text-[11px] text-muted-foreground mb-1.5">
+            {categoryName && (
+              <span className="font-medium text-primary/90 bg-primary/10 px-1.5 py-0.2 rounded text-[10px]">
+                {categoryName}
+              </span>
+            )}
+            <span className="inline-flex items-center gap-1 font-mono text-[10px]">
+              <Clock className="size-3 text-muted-foreground" />
+              <span>{timeText}</span>
+            </span>
+          </div>
+
+          {/* Title */}
+          <h4 className="font-serif font-bold text-xs sm:text-sm text-foreground group-hover/link:text-primary transition-colors line-clamp-2 leading-snug">
+            {title}
+          </h4>
+
+          {/* Excerpt if present */}
+          {excerpt && (
+            <p className="mt-1 text-[11px] sm:text-xs text-muted-foreground line-clamp-2 font-serif leading-relaxed">
+              {excerpt}
+            </p>
+          )}
+
+          {/* CTA Button */}
+          <div className="mt-3 flex items-center justify-between pt-2 border-t border-border/50 text-xs font-semibold text-primary">
+            <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground group-hover/link:text-primary transition-colors">
+              <BookOpen className="size-3" />
+              <span>{lang === "en" ? "Continue Reading" : "পড়া চালিয়ে যান"}</span>
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-lg bg-primary/10 group-hover/link:bg-primary group-hover/link:text-primary-foreground px-2.5 py-1 text-xs font-medium transition-all duration-200">
+              <span>{lang === "en" ? "Read Now" : "এখনই পড়ুন"}</span>
+              <ArrowRight className="size-3 transition-transform duration-200 group-hover/link:translate-x-1" />
+            </span>
+          </div>
+        </Link>
+      </div>
+    </aside>
+  );
+}
