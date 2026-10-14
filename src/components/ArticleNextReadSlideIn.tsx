@@ -127,7 +127,7 @@ export function ArticleNextReadSlideIn({
   return (
     <aside
       aria-label={lang === "en" ? "Recommended Next Read" : "পরবর্তী প্রস্তাবিত পাঠ"}
-      className={`fixed bottom-4 right-12 sm:bottom-6 sm:right-14 lg:bottom-6 lg:right-[max(3.5rem,calc((100vw-1024px)/2+1rem))] xl:right-[max(3.5rem,calc((100vw-1152px)/2+1rem))] z-30 w-[calc(100vw-56px)] max-w-[320px] sm:max-w-[340px] lg:w-72 xl:w-80 lg:max-w-72 xl:max-w-80 transition-all duration-500 ease-out select-none ${
+      className={`fixed bottom-4 right-12 sm:bottom-6 sm:right-14 lg:bottom-6 lg:right-[max(3.5rem,calc((100vw-1024px)/2))] xl:right-[max(3.5rem,calc((100vw-1152px)/2))] z-30 w-[calc(100vw-56px)] max-w-[320px] sm:max-w-[340px] lg:w-72 xl:w-80 lg:max-w-72 xl:max-w-80 transition-all duration-500 ease-out select-none ${
         isVisible
           ? "opacity-100 translate-y-0 pointer-events-auto scale-100 shadow-2xl"
           : "opacity-0 translate-y-8 pointer-events-none scale-95 shadow-none"
