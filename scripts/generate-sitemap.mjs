@@ -1,13 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const BASE_URL = "https://wooniche.com";
+const BASE_URL = "https://quraan.bd";
 const SUPABASE_KEY = "sb_publishable_AGmD3MCDM_5-9yqQuqnDLw_WDAIfNGp";
 const SUPABASE_REST_URL =
   "https://djoshusyzfsndnmwpoxd.supabase.co/rest/v1/articles?select=slug,published_at,updated_at,created_at&published=eq.true&deleted_at=is.null&order=published_at.desc";
 
 async function main() {
-  console.log("🗺️ Generating production sitemap for wooniche.com...");
+  console.log("🗺️ Generating production sitemap for quraan.bd...");
 
   // 1. Static Core Pages
   const corePages = [

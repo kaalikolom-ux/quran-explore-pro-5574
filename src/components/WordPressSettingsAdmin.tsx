@@ -164,8 +164,8 @@ export function WordPressSettingsAdmin({
   const [generalSettings, setGeneralSettings] = useState({
     siteTitle: "কুরআন অন্বেষা — Quran Explorer",
     tagline: "বিজ্ঞানভিত্তিক গবেষণা, শব্দে শব্দে অর্থ ও কুরআন অন্বেষা",
-    siteUrl: "https://wooniche.com",
-    adminEmail: user?.email || "admin@wooniche.com",
+    siteUrl: "https://quraan.bd",
+    adminEmail: user?.email || "admin@quraan.bd",
     membership: true,
     defaultRole: "subscriber",
     siteLanguage: "bn",
@@ -1427,7 +1427,7 @@ export function WordPressSettingsAdmin({
                             },
                           })
                         }
-                        placeholder="https://wooniche.com/articles/... অথবা /surah/1"
+                        placeholder="https://quraan.bd/articles/... অথবা /surah/1"
                         className="md:col-span-3 h-8 text-xs bg-background"
                       />
                     </div>
@@ -2955,7 +2955,7 @@ export function WordPressSettingsAdmin({
                 <div className="flex items-center gap-2 self-start sm:self-auto">
                   <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#f38020]/10 text-[#f38020] border border-[#f38020]/20 flex items-center gap-1.5">
                     <Globe className="size-3" />
-                    <span>wooniche.com Edge Active</span>
+                    <span>quraan.bd Edge Active</span>
                   </span>
                 </div>
               </div>
@@ -2990,7 +2990,7 @@ export function WordPressSettingsAdmin({
                             dash.cloudflare.com
                             <ExternalLink className="size-3" />
                           </a>{" "}
-                          এ গিয়ে আপনার অ্যাকাউন্ট থেকে ডোমেন <strong>wooniche.com</strong> নির্বাচন করুন।
+                          এ গিয়ে আপনার অ্যাকাউন্ট থেকে ডোমেন <strong>quraan.bd</strong> (বা wooniche.com) নির্বাচন করুন।
                         </p>
                       </div>
                     </div>
@@ -3019,7 +3019,7 @@ export function WordPressSettingsAdmin({
                             dash.cloudflare.com/profile/api-tokens
                             <ExternalLink className="size-3" />
                           </a>{" "}
-                          এ গিয়ে <strong>"Create Token"</strong> চাপুন। <strong>"Cache Purge"</strong> টেমপ্লেট নির্বাচন করে Zone হিসেবে <strong>wooniche.com</strong> সিলেক্ট করুন এবং টোকেনটি কপি করে এখানে পেস্ট করুন।
+                          এ গিয়ে <strong>"Create Token"</strong> চাপুন। <strong>"Cache Purge"</strong> টেমপ্লেট নির্বাচন করে Zone হিসেবে <strong>quraan.bd</strong> (বা wooniche.com) সিলেক্ট করুন এবং টোকেনটি কপি করে এখানে পেস্ট করুন।
                         </p>
                       </div>
                     </div>
@@ -3124,7 +3124,7 @@ export function WordPressSettingsAdmin({
                   rows={2}
                   value={customPurgeUrls}
                   onChange={(e) => setCustomPurgeUrls(e.target.value)}
-                  placeholder={"https://wooniche.com/\nhttps://wooniche.com/download\nhttps://wooniche.com/api/public/tts"}
+                  placeholder={"https://quraan.bd/\nhttps://quraan.bd/download\nhttps://quraan.bd/api/public/tts"}
                   className="w-full p-2 text-xs font-mono rounded-md border border-input bg-background text-foreground resize-y"
                 />
                 <div className="flex items-center justify-between flex-wrap gap-2">

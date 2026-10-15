@@ -299,7 +299,7 @@ export function TurnstileAdmin() {
               onChange={(e) => setForm({ ...form, newsletter_from: e.target.value })}
             />
             <p className="text-[11px] text-muted-foreground">
-              ডিফল্ট: <code className="text-primary font-mono">Quran Explore &lt;onboarding@resend.dev&gt;</code> বা ডোমেইন ভেরিফাই করা থাকলে <code className="text-primary font-mono">newsletter@wooniche.com</code>
+              ডিফল্ট: <code className="text-primary font-mono">Quran Explore &lt;onboarding@resend.dev&gt;</code> বা ডোমেইন ভেরিফাই করা থাকলে <code className="text-primary font-mono">newsletter@quraan.bd</code>
             </p>
           </div>
         </div>

@@ -13,21 +13,21 @@ export const Route = createFileRoute("/privacy")({
         content: "কুরআন অন্বেষা প্ল্যাটফর্মের গোপনীয়তা নীতি এবং ব্যবহারকারীর তথ্যের সুরক্ষা সংক্রান্ত বিস্তারিত বিবরণ।",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://wooniche.com/privacy" },
+      { property: "og:url", content: "https://quraan.bd/privacy" },
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
       { property: "og:title", content: "গোপনীয়তা নীতি (Privacy Policy) — কুরআন অন্বেষা | Quran Explorer" },
       { property: "og:description", content: "কুরআন অন্বেষা প্ল্যাটফর্মের গোপনীয়তা নীতি এবং ব্যবহারকারীর তথ্যের সুরক্ষা সংক্রান্ত বিস্তারিত বিবরণ।" },
-      { property: "og:image", content: "https://wooniche.com/og-image.jpg" },
-      { property: "og:image:secure_url", content: "https://wooniche.com/og-image.jpg" },
+      { property: "og:image", content: "https://quraan.bd/og-image.jpg" },
+      { property: "og:image:secure_url", content: "https://quraan.bd/og-image.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "পবিত্র কুরআন — বুঝে পড়ুন | কুরআন অন্বেষা" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
+      { name: "twitter:image", content: "https://quraan.bd/og-image.jpg" },
     ],
     links: [
-      { rel: "canonical", href: "https://wooniche.com/privacy" }
+      { rel: "canonical", href: "https://quraan.bd/privacy" }
     ],
   }),
   component: PrivacyPolicyPage,
@@ -154,8 +154,8 @@ function PrivacyPolicyPage() {
               support@notabene.com
             </a>
             <span>•</span>
-            <a href="mailto:contact@wooniche.com" className="text-primary font-mono font-medium hover:underline">
-              contact@wooniche.com
+            <a href="mailto:contact@quraan.bd" className="text-primary font-mono font-medium hover:underline">
+              contact@quraan.bd
             </a>
             <span>•</span>
             <Button asChild variant="outline" size="sm" className="h-7 text-xs">

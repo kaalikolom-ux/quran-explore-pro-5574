@@ -96,8 +96,8 @@ export const DEFAULT_SOCIAL_MEDIA_SETTINGS: SocialMediaSettings = {
     { platform: "telegram", label: "Telegram", url: "https://t.me/quranexplore", enabled: true, sort_order: 6 },
     { platform: "whatsapp", label: "WhatsApp", url: "https://wa.me", enabled: false, sort_order: 7 },
     { platform: "github", label: "GitHub", url: "https://github.com/kaalikolom-ux", enabled: true, sort_order: 8 },
-    { platform: "email", label: "Email", url: "mailto:info@wooniche.com", enabled: false, sort_order: 9 },
-    { platform: "website", label: "Website", url: "https://wooniche.com", enabled: false, sort_order: 10 },
+    { platform: "email", label: "Email", url: "mailto:info@quraan.bd", enabled: false, sort_order: 9 },
+    { platform: "website", label: "Website", url: "https://quraan.bd", enabled: false, sort_order: 10 },
   ],
 };
 

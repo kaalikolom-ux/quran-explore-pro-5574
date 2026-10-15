@@ -32,7 +32,7 @@ export const Route = createFileRoute("/download")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "canonical", href: "https://wooniche.com/download" },
+      { rel: "canonical", href: "https://quraan.bd/download" },
     ],
   }),
   component: DownloadPage,
@@ -426,7 +426,7 @@ function DownloadPage() {
                 <li className="flex items-start gap-2">
                   <span className="font-bold text-foreground shrink-0">৪.</span>
                   <span>
-                    <strong>Developer / Store settings:</strong> Support Email হিসেবে <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">support@notabene.com</code> (অথবা <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">contact@wooniche.com</code>), Website: <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">https://wooniche.com</code> এবং Privacy policy: <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">https://wooniche.com/privacy</code> যুক্ত করে রিভিউয়ের জন্য জমা দিন!
+                    <strong>Developer / Store settings:</strong> Support Email হিসেবে <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">support@notabene.com</code> (অথবা <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">contact@quraan.bd</code>), Website: <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">https://quraan.bd</code> এবং Privacy policy: <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground">https://quraan.bd/privacy</code> যুক্ত করে রিভিউয়ের জন্য জমা দিন!
                   </span>
                 </li>
               </ul>

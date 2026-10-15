@@ -193,10 +193,12 @@ async function getAuthenticatedUser(request: Request, body?: any): Promise<any |
   const referer = (request.headers.get("Referer") || request.headers.get("referer") || "").toLowerCase();
   const isTrustedOrigin =
     !origin ||
+    origin.includes("quraan.bd") ||
     origin.includes("wooniche.com") ||
     origin.includes("localhost") ||
     origin.includes("127.0.0.1") ||
     origin.includes("workers.dev") ||
+    referer.includes("quraan.bd") ||
     referer.includes("wooniche.com") ||
     referer.includes("localhost") ||
     referer.includes("workers.dev");

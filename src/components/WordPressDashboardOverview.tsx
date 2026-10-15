@@ -798,15 +798,15 @@ export function WordPressDashboardOverview({
 
                 <div className="space-y-2 text-xs">
                   <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-[#c4aa82]/40 dark:border-[#b88e58]/25 shadow-2xs">
-                    <span className="text-[#646970] dark:text-[#a7aaad]">Cloudflare Edge Worker (Apex):</span>
+                    <span className="text-[#646970] dark:text-[#a7aaad]">Cloudflare Edge Worker (Primary):</span>
                     <span className="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400">
-                      <CheckCircle2 className="size-3.5" /> অনলাইন (wooniche.com)
+                      <CheckCircle2 className="size-3.5" /> অনলাইন (quraan.bd)
                     </span>
                   </div>
                   <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-[#c4aa82]/40 dark:border-[#b88e58]/25 shadow-2xs">
-                    <span className="text-[#646970] dark:text-[#a7aaad]">Cloudflare Edge Worker (WWW):</span>
+                    <span className="text-[#646970] dark:text-[#a7aaad]">Cloudflare Edge (301 Permanent Redirect):</span>
                     <span className="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400">
-                      <CheckCircle2 className="size-3.5" /> অনলাইন (www.wooniche.com)
+                      <CheckCircle2 className="size-3.5" /> সক্রিয় (wooniche.com ➔ quraan.bd)
                     </span>
                   </div>
                   <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-[#c4aa82]/40 dark:border-[#b88e58]/25 shadow-2xs">

@@ -104,7 +104,7 @@ export const Route = createFileRoute("/")({
       { name: "publisher", content: "কুরআন অন্বেষা — Quran Explorer" },
       { httpEquiv: "content-language", content: "bn" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://wooniche.com/" },
+      { property: "og:url", content: "https://quraan.bd/" },
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
       { property: "og:locale", content: "bn_BD" },
       { property: "og:locale:alternate", content: "en_US" },
@@ -114,8 +114,8 @@ export const Route = createFileRoute("/")({
         content:
           "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
       },
-      { property: "og:image", content: "https://wooniche.com/og-image.jpg" },
-      { property: "og:image:secure_url", content: "https://wooniche.com/og-image.jpg" },
+      { property: "og:image", content: "https://quraan.bd/og-image.jpg" },
+      { property: "og:image:secure_url", content: "https://quraan.bd/og-image.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -127,14 +127,14 @@ export const Route = createFileRoute("/")({
         content:
           "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
       },
-      { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
+      { name: "twitter:image", content: "https://quraan.bd/og-image.jpg" },
     ],
     links: [
-      { rel: "canonical", href: "https://wooniche.com/" },
-      { rel: "alternate", hrefLang: "bn", href: "https://wooniche.com/" },
-      { rel: "alternate", hrefLang: "bn-BD", href: "https://wooniche.com/" },
-      { rel: "alternate", hrefLang: "en", href: "https://wooniche.com/" },
-      { rel: "alternate", hrefLang: "x-default", href: "https://wooniche.com/" },
+      { rel: "canonical", href: "https://quraan.bd/" },
+      { rel: "alternate", hrefLang: "bn", href: "https://quraan.bd/" },
+      { rel: "alternate", hrefLang: "bn-BD", href: "https://quraan.bd/" },
+      { rel: "alternate", hrefLang: "en", href: "https://quraan.bd/" },
+      { rel: "alternate", hrefLang: "x-default", href: "https://quraan.bd/" },
     ],
     scripts: [
       {
@@ -242,7 +242,7 @@ function HomePage() {
             (window.location.hostname.includes("androidplatform.net") ||
               window.location.hostname === "localhost" ||
               window.location.protocol === "file:");
-          const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+          const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
           const controller = new AbortController();
           const timeout = setTimeout(() => controller.abort(), 6000);
           const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {

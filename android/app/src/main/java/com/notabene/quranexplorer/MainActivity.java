@@ -43,7 +43,7 @@ public class MainActivity extends AppCompatActivity {
     private static final String TAG = "QuranExplorer";
     private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String LOCAL_OFFLINE_URL = "https://" + APP_HOST + "/";
-    private static final String LIVE_ONLINE_URL = "https://wooniche.com/";
+    private static final String LIVE_ONLINE_URL = "https://quraan.bd/";
     private static final String APP_URL = LOCAL_OFFLINE_URL;
 
     private WebView webView;
@@ -190,7 +190,7 @@ public class MainActivity extends AppCompatActivity {
                 if (request != null && request.isForMainFrame()) {
                     Uri failedUrl = request.getUrl();
                     String host = failedUrl != null ? failedUrl.getHost() : null;
-                    if (host != null && (host.contains("wooniche.com") || host.contains("localhost"))) {
+                    if (host != null && (host.contains("quraan.bd") || host.contains("wooniche.com") || host.contains("localhost"))) {
                         Log.w(TAG, "Live host network failure: " + failedUrl + ". Seamlessly falling back to local offline assets.");
                         String path = failedUrl.getPath();
                         if (path == null) path = "";
@@ -202,7 +202,7 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
-                if (failingUrl != null && (failingUrl.contains("wooniche.com") || failingUrl.contains("localhost"))) {
+                if (failingUrl != null && (failingUrl.contains("quraan.bd") || failingUrl.contains("wooniche.com") || failingUrl.contains("localhost"))) {
                     Log.w(TAG, "Legacy network failure (" + errorCode + ": " + description + "). Falling back to local offline assets.");
                     view.post(() -> view.loadUrl(LOCAL_OFFLINE_URL));
                 }
@@ -256,7 +256,7 @@ public class MainActivity extends AppCompatActivity {
                 }
 
                 // Keep local app navigation inside the WebView
-                if (host == null || APP_HOST.equalsIgnoreCase(host) || "localhost".equalsIgnoreCase(host) || "wooniche.com".equalsIgnoreCase(host) || "www.wooniche.com".equalsIgnoreCase(host)) {
+                if (host == null || APP_HOST.equalsIgnoreCase(host) || "localhost".equalsIgnoreCase(host) || "quraan.bd".equalsIgnoreCase(host) || "www.quraan.bd".equalsIgnoreCase(host) || "wooniche.com".equalsIgnoreCase(host) || "www.wooniche.com".equalsIgnoreCase(host)) {
                     return false;
                 }
 
@@ -313,7 +313,7 @@ public class MainActivity extends AppCompatActivity {
         if (is == null) {
             // Online Fallback: If device is online and asset was missing or dynamically split, stream from remote host
             try {
-                java.net.URL onlineUrl = new java.net.URL("https://wooniche.com/" + path);
+                java.net.URL onlineUrl = new java.net.URL("https://quraan.bd/" + path);
                 java.net.HttpURLConnection conn = (java.net.HttpURLConnection) onlineUrl.openConnection();
                 conn.setConnectTimeout(5000);
                 conn.setReadTimeout(10000);

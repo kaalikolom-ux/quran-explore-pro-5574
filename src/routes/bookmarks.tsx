@@ -16,7 +16,7 @@ export const Route = createFileRoute("/bookmarks")({
       { name: "description", content: "আপনার সংরক্ষিত পবিত্র কুরআনের সুরা, আয়াত ও গবেষণামূলক আর্টিকেলসমূহ।" },
     ],
     links: [
-      { rel: "canonical", href: "https://wooniche.com/bookmarks" },
+      { rel: "canonical", href: "https://quraan.bd/bookmarks" },
     ],
   }),
   component: BookmarksPage,

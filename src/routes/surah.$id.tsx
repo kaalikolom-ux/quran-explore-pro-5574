@@ -225,8 +225,8 @@ export const Route = createFileRoute("/surah/$id")({
     const ayahBn = isValidAyah ? toBn(rawAyah) : "";
 
     const canonicalHref = isValidAyah
-      ? `https://wooniche.com/surah/${sId}?ayah=${rawAyah}`
-      : `https://wooniche.com/surah/${sId}`;
+      ? `https://quraan.bd/surah/${sId}?ayah=${rawAyah}`
+      : `https://quraan.bd/surah/${sId}`;
 
     const pageTitle = isValidAyah
       ? `সূরা ${metaObj.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}) — বাংলা অনুবাদ, উচ্চারণ ও শব্দে শব্দে অর্থ | কুরআন অন্বেষা`
@@ -241,19 +241,19 @@ export const Route = createFileRoute("/surah/$id")({
         "@type": "ListItem",
         position: 1,
         name: "হোম",
-        item: "https://wooniche.com",
+        item: "https://quraan.bd",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "কুরআন",
-        item: "https://wooniche.com/#surahs",
+        item: "https://quraan.bd/#surahs",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: `সুরা ${metaObj.name_bn}`,
-        item: `https://wooniche.com/surah/${sId}`,
+        item: `https://quraan.bd/surah/${sId}`,
       },
     ];
 
@@ -275,8 +275,8 @@ export const Route = createFileRoute("/surah/$id")({
         { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
         { property: "og:title", content: pageTitle },
         { property: "og:description", content: pageDesc },
-        { property: "og:image", content: "https://wooniche.com/og-image.jpg" },
-        { property: "og:image:secure_url", content: "https://wooniche.com/og-image.jpg" },
+        { property: "og:image", content: "https://quraan.bd/og-image.jpg" },
+        { property: "og:image:secure_url", content: "https://quraan.bd/og-image.jpg" },
         { property: "og:image:type", content: "image/jpeg" },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
@@ -284,7 +284,7 @@ export const Route = createFileRoute("/surah/$id")({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: pageTitle },
         { name: "twitter:description", content: pageDesc },
-        { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
+        { name: "twitter:image", content: "https://quraan.bd/og-image.jpg" },
       ],
       links: [
         { rel: "canonical", href: canonicalHref },
@@ -2662,7 +2662,7 @@ function SurahDetailPage() {
     try {
       // 1. Fetch fresh JSON from live Cloudflare Edge (supporting Capacitor mobile app)
       const isCap = isCapacitorPlatform();
-      const baseUrl = isCap ? "https://wooniche.com" : "";
+      const baseUrl = isCap ? "https://quraan.bd" : "";
       const res = await fetch(`${baseUrl}/data/quran/surahs/${surahId}.json?v=${Date.now()}`, {
         cache: "no-store",
       });

@@ -138,7 +138,7 @@ export async function runTadabburAI(query: string, lang: "bn" | "en" = "bn"): Pr
     try {
       const model = "@cf/meta/llama-3.1-8b-instruct";
       const promptContext = `
-You are the scholarly AI Tadabbur & Quranic Research Assistant for "Quran Explore Pro" (কুরআন অন্বেষা - wooniche.com).
+You are the scholarly AI Tadabbur & Quranic Research Assistant for "Quran Explore Pro" (কুরআন অন্বেষা - quraan.bd).
 The user is asking a research query about the Quran.
 User query: "${query}"
 Context information available in the platform:

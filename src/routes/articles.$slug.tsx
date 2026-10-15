@@ -316,7 +316,7 @@ export const Route = createFileRoute("/articles/$slug")({
           (window.location.hostname.includes("androidplatform.net") ||
             window.location.hostname === "localhost" ||
             window.location.protocol === "file:");
-        const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+        const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 4000);
         const res = await fetch(`${baseUrl}/api/public/articles?slug=${encodeURIComponent(effectiveSlug)}&t=${Date.now()}`, {
@@ -446,11 +446,11 @@ export const Route = createFileRoute("/articles/$slug")({
     const pageDesc = meta?.excerpt_bn || meta?.excerpt_en || "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
 
     const canonicalSlug = meta?.slug || effectiveSlug || cleanSlug || params.slug;
-    const articleUrl = `https://wooniche.com/articles/${canonicalSlug}`;
+    const articleUrl = `https://quraan.bd/articles/${canonicalSlug}`;
     const authorName = meta?.author?.name_bn || meta?.author?.name_en || "আলম এম.";
     const articleImage =
       meta?.cover_image_url ||
-      `https://wooniche.com/og/articles/${canonicalSlug}.png`;
+      `https://quraan.bd/og/articles/${canonicalSlug}.png`;
     const publishDate = meta?.published_at || meta?.created_at || new Date().toISOString();
     const modifiedDate = meta?.updated_at || meta?.published_at || meta?.created_at || new Date().toISOString();
 
@@ -469,14 +469,14 @@ export const Route = createFileRoute("/articles/$slug")({
       "author": {
         "@type": "Person",
         "name": authorName,
-        "url": "https://wooniche.com/authors",
+        "url": "https://quraan.bd/authors",
       },
       "publisher": {
         "@type": "Organization",
         "name": "কুরআন অন্বেষা — Quran Explorer",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://wooniche.com/favicon.png",
+          "url": "https://quraan.bd/favicon.png",
         },
       },
       "inLanguage": "bn",
@@ -490,13 +490,13 @@ export const Route = createFileRoute("/articles/$slug")({
           "@type": "ListItem",
           "position": 1,
           "name": "হোম",
-          "item": "https://wooniche.com",
+          "item": "https://quraan.bd",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "আর্টিকেল",
-          "item": "https://wooniche.com/articles",
+          "item": "https://quraan.bd/articles",
         },
         {
           "@type": "ListItem",
@@ -946,7 +946,7 @@ function SingleArticlePage() {
       // ১. অফলাইন ডায়নামিক ক্যাশ চেক করা (IndexedDB / LocalStorage)
       const cached = (await getCachedArticleBySlug(effectiveSlug)) || (await getCachedArticleBySlug(cleanSlug || slug));
 
-      // ২. wooniche.com Edge D1 API থেকে সরাসরি ফেচ করা (যাতে অ্যাপে ও ওয়েবে সাথে সাথে রিয়েল-টাইম চলে আসে)
+      // ২. quraan.bd Edge D1 API থেকে সরাসরি ফেচ করা (যাতে অ্যাপে ও ওয়েবে সাথে সাথে রিয়েল-টাইম চলে আসে)
       let onlineArt: any = null;
       try {
         onlineArt = (await fetchAndCacheArticle(effectiveSlug)) || (await fetchAndCacheArticle(cleanSlug || slug));
@@ -1223,7 +1223,7 @@ function SingleArticlePage() {
 
   // শেয়ার হ্যান্ডলার
   const handleShare = () => {
-    const postUrl = `https://wooniche.com/articles/${article.slug}`;
+    const postUrl = `https://quraan.bd/articles/${article.slug}`;
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(postUrl);
       setCopied(true);
@@ -2252,7 +2252,7 @@ function SingleArticlePage() {
       {/* সোশ্যাল মিডিয়া শেয়ার বার (Social Share Bar) */}
       <div className="mt-8">
         <SocialShareBar
-          url={`https://wooniche.com/articles/${article.slug}`}
+          url={`https://quraan.bd/articles/${article.slug}`}
           title={lang === "en" && article.title_en ? `Qur'an Explorer — ${article.title_en}` : `কুরআন অন্বেষা — ${article.title_bn || ""}`}
           summary={lang === "en" && article.excerpt_en ? article.excerpt_en : article.excerpt_bn}
           lang={lang}

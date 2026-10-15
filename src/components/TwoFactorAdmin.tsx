@@ -263,7 +263,7 @@ export function TwoFactorAdmin() {
           <div class="grid">
             ${backupCodes.map((c, i) => `<div class="code">${i + 1}. ${c}</div>`).join("")}
           </div>
-          <div class="footer">Printed from wooniche.com admin security settings.</div>
+          <div class="footer">Printed from quraan.bd admin security settings.</div>
           <script>window.onload = function() { window.print(); };</script>
         </body>
       </html>

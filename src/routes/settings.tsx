@@ -44,7 +44,7 @@ export const Route = createFileRoute("/settings")({
       },
     ],
     links: [
-      { rel: "canonical", href: "https://wooniche.com/settings" },
+      { rel: "canonical", href: "https://quraan.bd/settings" },
     ],
   }),
   component: SettingsPage,
@@ -181,7 +181,7 @@ function SettingsPage() {
           window.location.origin.startsWith("ionic://") ||
           window.location.origin.startsWith("file:") ||
           (window as any).Capacitor !== undefined);
-      const baseUrl = isCapacitor ? "https://wooniche.com" : "";
+      const baseUrl = isCapacitor ? "https://quraan.bd" : "";
 
       for (const sId of list) {
         count++;
@@ -1044,11 +1044,11 @@ function SettingsPage() {
             </div>
             <div>
               <span className="block font-medium text-foreground">সাপোর্ট ও যোগাযোগ:</span>
-              <a href="mailto:support@notabene.com" className="text-primary hover:underline">support@notabene.com</a> / <a href="mailto:contact@wooniche.com" className="text-primary hover:underline">contact@wooniche.com</a>
+              <a href="mailto:support@notabene.com" className="text-primary hover:underline">support@notabene.com</a> / <a href="mailto:contact@quraan.bd" className="text-primary hover:underline">contact@quraan.bd</a>
             </div>
             <div>
               <span className="block font-medium text-foreground">অফিসিয়াল ওয়েবসাইট:</span>
-              <a href="https://wooniche.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">wooniche.com</a>
+              <a href="https://quraan.bd" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">quraan.bd</a>
             </div>
           </div>
 

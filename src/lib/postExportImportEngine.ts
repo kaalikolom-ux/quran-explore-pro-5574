@@ -177,7 +177,7 @@ export function exportToWordPressXml(articles: ArticleExportItem[]): string {
     <wp:author>
       <wp:author_id>${Math.abs(hashString(a.slug))}</wp:author_id>
       <wp:author_login><![CDATA[${a.slug}]]></wp:author_login>
-      <wp:author_email><![CDATA[${a.slug}@wooniche.com]]></wp:author_email>
+      <wp:author_email><![CDATA[${a.slug}@quraan.bd]]></wp:author_email>
       <wp:author_display_name><![CDATA[${a.name}]]></wp:author_display_name>
       <wp:author_first_name><![CDATA[${a.name}]]></wp:author_first_name>
       <wp:author_last_name><![CDATA[]]></wp:author_last_name>
@@ -206,10 +206,10 @@ export function exportToWordPressXml(articles: ArticleExportItem[]): string {
       return `
     <item>
       <title><![CDATA[${art.title_bn || art.title_en || "শিরোনামহীন"}]]></title>
-      <link>https://wooniche.com/articles/${art.slug}</link>
+      <link>https://quraan.bd/articles/${art.slug}</link>
       <pubDate>${pubDate.toUTCString()}</pubDate>
       <dc:creator><![CDATA[${authName}]]></dc:creator>
-      <guid isPermaLink="false">https://wooniche.com/?p=${art.id}</guid>
+      <guid isPermaLink="false">https://quraan.bd/?p=${art.id}</guid>
       <description></description>
       <content:encoded><![CDATA[${art.content_bn || art.content_en || ""}]]></content:encoded>
       <excerpt:encoded><![CDATA[${art.excerpt_bn || art.excerpt_en || ""}]]></excerpt:encoded>
@@ -242,13 +242,13 @@ export function exportToWordPressXml(articles: ArticleExportItem[]): string {
 >
   <channel>
     <title>কুরআন অন্বেষা (Quran Explore Pro)</title>
-    <link>https://wooniche.com</link>
+    <link>https://quraan.bd</link>
     <description>পবিত্র কুরআন অন্বেষা, অনুবাদ ও শব্দার্থতাত্ত্বিক গবেষণা প্ল্যাটফর্ম</description>
     <pubDate>${now}</pubDate>
     <language>bn</language>
     <wp:wxr_version>1.2</wp:wxr_version>
-    <wp:base_site_url>https://wooniche.com</wp:base_site_url>
-    <wp:base_blog_url>https://wooniche.com</wp:base_blog_url>
+    <wp:base_site_url>https://quraan.bd</wp:base_site_url>
+    <wp:base_blog_url>https://quraan.bd</wp:base_blog_url>
     ${authorsXml}
     ${categoriesXml}
     ${itemsXml}

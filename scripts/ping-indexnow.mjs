@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const HOST = "wooniche.com";
+const HOST = "quraan.bd";
 const KEY = "c7e48b3f2a1d6e9a0c2e5b7f1d4a8e3c";
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const SITEMAP_PATH = path.resolve(process.cwd(), "public", "sitemap.xml");
@@ -19,7 +19,7 @@ async function pingIndexNow() {
 
   if (fs.existsSync(SITEMAP_PATH)) {
     const sitemapContent = fs.readFileSync(SITEMAP_PATH, "utf8");
-    const matches = sitemapContent.matchAll(/<loc>(https:\/\/wooniche\.com[^<]+)<\/loc>/g);
+    const matches = sitemapContent.matchAll(/<loc>(https:\/\/quraan\.bd[^<]+)<\/loc>/g);
     const parsedUrls = [];
     for (const match of matches) {
       if (match[1]) parsedUrls.push(match[1]);
@@ -55,7 +55,7 @@ async function pingIndexNow() {
           method: "POST",
           headers: {
             "Content-Type": "application/json; charset=utf-8",
-            "User-Agent": "QuranExplorer-IndexNow/1.0 (+https://wooniche.com)",
+            "User-Agent": "QuranExplorer-IndexNow/1.0 (+https://quraan.bd)",
             "Accept": "application/json, text/plain, */*",
           },
           body: JSON.stringify(payload),

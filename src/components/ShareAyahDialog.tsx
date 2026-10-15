@@ -206,7 +206,7 @@ export function ShareAyahDialog({
 
   // Share URL for the selected range
   const shareUrl = useMemo(() => {
-    const origin = typeof window !== "undefined" ? window.location.origin : "https://wooniche.com";
+    const origin = typeof window !== "undefined" ? window.location.origin : "https://quraan.bd";
     if (fromAyah === toAyah) {
       return `${origin}/surah/${surahId}?ayah=${fromAyah}`;
     }

@@ -77,7 +77,7 @@ export function generateArticleOgSvg({
   excerpt = '',
   categoryName = 'কুরআনিক ও গবেষণা',
   authorName = 'আলম এম.',
-  domain = 'wooniche.com'
+  domain = 'quraan.bd'
 }) {
   const titleLines = wrapTitle(title, 32, 3);
   const subtitleLines = wrapSubtitle(excerpt, 66, 2);
@@ -306,7 +306,7 @@ async function main() {
         excerpt,
         categoryName,
         authorName,
-        domain: 'wooniche.com'
+        domain: 'quraan.bd'
       });
 
       await sharp(Buffer.from(svg))

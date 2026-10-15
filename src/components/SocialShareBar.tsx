@@ -19,18 +19,18 @@ export function SocialShareBar({
 }: SocialShareBarProps) {
   const [copied, setCopied] = useState(false);
   const [activeUrl, setActiveUrl] = useState<string>(() => {
-    if (url && url !== "https://wooniche.com/" && url !== "https://wooniche.com") {
+    if (url && url !== "https://quraan.bd/" && url !== "https://quraan.bd" && url !== "https://wooniche.com/" && url !== "https://wooniche.com") {
       return url;
     }
     if (typeof window !== "undefined" && window.location.href) {
       return window.location.href;
     }
-    return url || "https://wooniche.com/";
+    return url || "https://quraan.bd/";
   });
 
   React.useEffect(() => {
     if (typeof window !== "undefined") {
-      if (url && url !== "https://wooniche.com/" && url !== "https://wooniche.com") {
+      if (url && url !== "https://quraan.bd/" && url !== "https://quraan.bd" && url !== "https://wooniche.com/" && url !== "https://wooniche.com") {
         setActiveUrl(url);
       } else {
         setActiveUrl(window.location.href);
@@ -42,7 +42,7 @@ export function SocialShareBar({
   const encodedTitle = encodeURIComponent(title);
 
   const handleCopy = () => {
-    const targetUrl = activeUrl || (typeof window !== "undefined" ? window.location.href : "https://wooniche.com/");
+    const targetUrl = activeUrl || (typeof window !== "undefined" ? window.location.href : "https://quraan.bd/");
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(targetUrl);
       setCopied(true);

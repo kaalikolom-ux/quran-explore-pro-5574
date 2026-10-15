@@ -35,7 +35,7 @@ export const Route = createFileRoute("/about")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "canonical", href: "https://wooniche.com/about" },
+      { rel: "canonical", href: "https://quraan.bd/about" },
     ],
   }),
   component: AboutPage,
@@ -446,7 +446,7 @@ function AboutPage() {
             <span>Version: <strong className="text-foreground">3.3.0 (ডুয়েল সাপোর্ট)</strong></span>
           </div>
           <div className="text-[11px] text-muted-foreground pt-1">
-            © {new Date().getFullYear()} <strong>notabene inc.</strong> All rights reserved. Developed by notabene inc. • Support: <a href="mailto:support@notabene.com" className="text-primary hover:underline">support@notabene.com</a> / <a href="mailto:contact@wooniche.com" className="text-primary hover:underline">contact@wooniche.com</a>
+            © {new Date().getFullYear()} <strong>notabene inc.</strong> All rights reserved. Developed by notabene inc. • Support: <a href="mailto:support@notabene.com" className="text-primary hover:underline">support@notabene.com</a> / <a href="mailto:contact@quraan.bd" className="text-primary hover:underline">contact@quraan.bd</a>
           </div>
         </div>
       </div>

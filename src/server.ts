@@ -113,7 +113,7 @@ async function getSurahSeoData(sId: number, env: unknown): Promise<any | null> {
   if (SURAH_SEO_CACHE.has(sId)) {
     return SURAH_SEO_CACHE.get(sId);
   }
-  const assetReq = new Request(`https://wooniche.com/data/quran/surahs/${sId}.json`);
+  const assetReq = new Request(`https://quraan.bd/data/quran/surahs/${sId}.json`);
   try {
     const effectiveEnv = (env || (globalThis as any).__env__ || (globalThis as any).env) as any;
     const assetsBinding = effectiveEnv?.ASSETS;
@@ -231,11 +231,32 @@ export default {
       const effectiveBuildVersion = `${(env as any)?.BUILD_TIMESTAMP || BUILD_VERSION}-${cacheEpoch}`;
       const url = new URL(request.url);
 
-      // Canonical Domain Redirect: enforce apex domain wooniche.com
-      if (url.hostname === "www.wooniche.com" || url.hostname === "quran.wooniche.com") {
+      // Check if incoming request is from the native Android APK WebView
+      // Native Android app continues to work smoothly without disruption
+      const userAgent = request.headers.get("user-agent") || "";
+      const isNativeApp =
+        userAgent.includes("QuranExplorer") ||
+        (userAgent.includes("Android") && userAgent.includes("; wv"));
+
+      // Canonical Primary Domain Redirect:
+      // Permanent (301) redirect from wooniche.com, www.wooniche.com, www.quraan.bd, quran.wooniche.com to quraan.bd
+      // Full pathname and query parameters are preserved so 100% of SEO equity is transferred to quraan.bd.
+      if (
+        !isNativeApp &&
+        (url.hostname === "wooniche.com" ||
+          url.hostname === "www.wooniche.com" ||
+          url.hostname === "www.quraan.bd" ||
+          url.hostname === "quran.wooniche.com")
+      ) {
         url.protocol = "https:";
-        url.hostname = "wooniche.com";
-        return Response.redirect(url.toString(), 301);
+        url.hostname = "quraan.bd";
+        return new Response(null, {
+          status: 301,
+          headers: {
+            Location: url.toString(),
+            "Cache-Control": "public, max-age=31536000, immutable",
+          },
+        });
       }
 
       // APK Downloads Redirect: Redirect all generic or legacy APK URLs to current official v3.3.7 release
@@ -255,7 +276,7 @@ export default {
 
       // Legacy cPanel suspendedpage.cgi (Soft 404 cleanup from July 2026)
       if (url.pathname.startsWith("/cgi-sys/")) {
-        return Response.redirect("https://wooniche.com/", 301);
+        return Response.redirect("https://quraan.bd/", 301);
       }
 
       // Legacy WordPress Surah URLs at root path (e.g. /37-surah-as-saffat-1-30-out-of-182-3)
@@ -263,7 +284,7 @@ export default {
       if (wpSurahMatch) {
         const wpSurahId = Number(wpSurahMatch[1]);
         if (wpSurahId >= 1 && wpSurahId <= 114) {
-          return Response.redirect(`https://wooniche.com/surah/${wpSurahId}`, 301);
+          return Response.redirect(`https://quraan.bd/surah/${wpSurahId}`, 301);
         }
       }
 
@@ -296,7 +317,7 @@ export default {
             STATIC_META_MAP.get(cleanRootSlug)?.slug ||
             STATIC_META_MAP.get(rawRootSlug)?.slug;
           if (canonicalSlug) {
-            return Response.redirect(`https://wooniche.com/articles/${canonicalSlug}`, 301);
+            return Response.redirect(`https://quraan.bd/articles/${canonicalSlug}`, 301);
           }
         }
       }
@@ -385,7 +406,7 @@ export default {
         }
 
         // B. Check L2 Cloudflare Edge Cache (caches.default)
-        const sbCacheUrlString = `https://${url.hostname || "wooniche.com"}/api/supabase${targetPath}${url.search ? url.search + "&" : "?"}__cf_v=${effectiveBuildVersion}`;
+        const sbCacheUrlString = `https://${url.hostname || "quraan.bd"}/api/supabase${targetPath}${url.search ? url.search + "&" : "?"}__cf_v=${effectiveBuildVersion}`;
         const sbCacheKey = new Request(sbCacheUrlString, { method: "GET" });
         if (isPublicRead && cfCache) {
           try {
@@ -448,8 +469,8 @@ export default {
           });
         } catch (fetchErr) {
           if (isLocal) {
-            const fallbackEdgeUrl = `https://wooniche.com/api/supabase${targetPath}${url.search}`;
-            forwardHeaders.set("Host", "wooniche.com");
+            const fallbackEdgeUrl = `https://quraan.bd/api/supabase${targetPath}${url.search}`;
+            forwardHeaders.set("Host", "quraan.bd");
             upstreamResponse = await fetch(fallbackEdgeUrl, {
               method: request.method,
               headers: forwardHeaders,
@@ -586,7 +607,7 @@ export default {
         }
       }
 
-      const cacheUrlString = `https://${url.hostname || "wooniche.com"}${cachePathKey}${queryString ? "&" : "?"}__cf_v=${effectiveBuildVersion}`;
+      const cacheUrlString = `https://${url.hostname || "quraan.bd"}${cachePathKey}${queryString ? "&" : "?"}__cf_v=${effectiveBuildVersion}`;
       const cacheKey = new Request(cacheUrlString, { method: "GET" });
 
       // 2. L2 Cloudflare Worker Cache Lookup (caches.default)
@@ -642,7 +663,7 @@ export default {
         MEMORY_CACHE.clear();
         cacheEpoch++;
         if (cfCache) {
-          const host = url.hostname || "wooniche.com";
+          const host = url.hostname || "quraan.bd";
           const pathsToPurge = ["/", "/articles", "/api/public/articles", "/api/public/settings"];
           dispatchWaitUntil(
             Promise.allSettled(
@@ -710,18 +731,18 @@ export default {
           h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
           h.set(
             "Content-Security-Policy",
-            "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; media-src 'self' https: data: blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self' https://wooniche.com;"
+            "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; media-src 'self' https: data: blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self' https://quraan.bd https://wooniche.com;"
           );
 
           let bodyBuffer = await normalized.arrayBuffer();
           let html = new TextDecoder().decode(bodyBuffer);
-          let canonicalUrl = normalizedPath === "/" ? "https://wooniche.com/" : `https://wooniche.com${normalizedPath}`;
+          let canonicalUrl = normalizedPath === "/" ? "https://quraan.bd/" : `https://quraan.bd${normalizedPath}`;
 
           // Extract existing canonical URL if present in SSR output
           const existingCanonicalMatch = html.match(/<link\s+[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["'][^>]*>/i) ||
             html.match(/<link\s+[^>]*href=["']([^"']+)["'][^>]*rel=["']canonical["'][^>]*>/i);
           if (existingCanonicalMatch?.[1]) {
-            canonicalUrl = existingCanonicalMatch[1];
+            canonicalUrl = existingCanonicalMatch[1].replace(/https?:\/\/(?:www\.)?wooniche\.com/gi, "https://quraan.bd");
           }
 
           // Edge HTML meta injection for /articles/:slug routes
@@ -741,13 +762,13 @@ export default {
                 STATIC_META_MAP.get(rawSlug);
               if (art) {
                 const canonicalSlug = art.slug || effectiveSlug || cleanSlug;
-                const articleUrl = `https://wooniche.com/articles/${canonicalSlug}`;
+                const articleUrl = `https://quraan.bd/articles/${canonicalSlug}`;
                 canonicalUrl = articleUrl;
                 const postTitle = art.title_bn || art.title_en || "";
                 const pageTitle = postTitle ? `${postTitle} | কুরআন অন্বেষা` : "কুরআন অন্বেষা — আর্টিকেল | Quran Explorer";
                 const socialTitle = postTitle || pageTitle;
                 const pageDesc = art.excerpt_bn || art.excerpt_en || "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
-                const ogImage = `https://wooniche.com/og/articles/${canonicalSlug}.png`;
+                const ogImage = `https://quraan.bd/og/articles/${canonicalSlug}.png`;
 
                 // Replace title tag
                 if (html.includes("<title>")) {
@@ -840,7 +861,7 @@ export default {
 
               if (isValidAyah) {
                 const ayahBn = toBnDigits(rawAyah);
-                const ayahUrl = `https://wooniche.com/surah/${sId}?ayah=${rawAyah}`;
+                const ayahUrl = `https://quraan.bd/surah/${sId}?ayah=${rawAyah}`;
                 canonicalUrl = ayahUrl;
 
                 const targetAyahObj = surahData?.ayahs?.find((a: any) => Number(a.ayah) === rawAyah);
@@ -912,7 +933,7 @@ export default {
                   isPartOf: {
                     "@type": "Book",
                     name: `সূরা ${surahMeta.name_bn} (${surahMeta.name_arabic}) — Surah ${surahMeta.name_en}`,
-                    url: `https://wooniche.com/surah/${sId}`,
+                    url: `https://quraan.bd/surah/${sId}`,
                   },
                   articleBody: [
                     metaBn ? `বিষয়বস্তু (মেটা ডাটা): ${metaBn}` : "",
@@ -953,7 +974,7 @@ export default {
 
                 const allAyahLinksHtml = Array.from({ length: surahMeta.total_verses }, (_, idx) => {
                   const num = idx + 1;
-                  return `<a href="https://wooniche.com/surah/${sId}?ayah=${num}">সূরা ${escapeHtml(surahMeta.name_bn)} ${sIdBn}:${toBnDigits(num)}</a>`;
+                  return `<a href="https://quraan.bd/surah/${sId}?ayah=${num}">সূরা ${escapeHtml(surahMeta.name_bn)} ${sIdBn}:${toBnDigits(num)}</a>`;
                 }).join(" | ");
 
                 const ssrAyahBlock = `<article id="ssr-ayah-seo-content" class="sr-only">
@@ -975,7 +996,7 @@ export default {
 
                 html = html.replace("</body>", `${ssrAyahBlock}\n</body>`);
               } else if (surahData?.ayahs && Array.isArray(surahData.ayahs)) {
-                canonicalUrl = `https://wooniche.com/surah/${sId}`;
+                canonicalUrl = `https://quraan.bd/surah/${sId}`;
                 const allAyahArticlesHtml = surahData.ayahs
                   .map((a: any) => {
                     const aNum = Number(a.ayah) || 1;
@@ -993,7 +1014,7 @@ export default {
                       scientificEn,
                     } = extractAyahFields(a);
                     return `<article id="seo-ayah-${sId}-${aNum}">
-  <h2><a href="https://wooniche.com/surah/${sId}?ayah=${aNum}">সূরা ${escapeHtml(surahMeta.name_bn)} আয়াত ${aBn} (${sIdBn}:${aBn})${metaBn ? ` — ${escapeHtml(metaBn)}` : ""} — Surah ${escapeHtml(surahMeta.name_en)} ${sId}:${aNum}</a></h2>
+  <h2><a href="https://quraan.bd/surah/${sId}?ayah=${aNum}">সূরা ${escapeHtml(surahMeta.name_bn)} আয়াত ${aBn} (${sIdBn}:${aBn})${metaBn ? ` — ${escapeHtml(metaBn)}` : ""} — Surah ${escapeHtml(surahMeta.name_en)} ${sId}:${aNum}</a></h2>
   ${metaBn ? `<p><strong>বিষয়ভিত্তিক মেটা ডাটা:</strong> ${escapeHtml(metaBn)}</p>` : ""}
   ${metaEn ? `<p lang="en"><strong>Theme / Metadata:</strong> ${escapeHtml(metaEn)}</p>` : ""}
   <p lang="ar" dir="rtl">${escapeHtml(arabicText)}</p>
@@ -1022,7 +1043,7 @@ export default {
           // so every SEO crawler immediately detects canonical and sitemap before any modulepreload tags.
           html = html.replace(/<link\s+[^>]*rel=["']canonical["'][^>]*>/gi, "");
           html = html.replace(/<link\s+[^>]*rel=["']sitemap["'][^>]*>/gi, "");
-          const topSeoLinks = `<link rel="canonical" href="${canonicalUrl}" /><link rel="sitemap" type="application/xml" title="Sitemap" href="https://wooniche.com/sitemap.xml" />`;
+          const topSeoLinks = `<link rel="canonical" href="${canonicalUrl}" /><link rel="sitemap" type="application/xml" title="Sitemap" href="https://quraan.bd/sitemap.xml" />`;
           if (/<\/title>/i.test(html)) {
             html = html.replace(/<\/title>/i, `</title>${topSeoLinks}`);
           } else {

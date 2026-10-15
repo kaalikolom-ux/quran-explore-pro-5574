@@ -73,7 +73,7 @@ export function SeoCenterAdmin() {
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
   const [selectedArticleForPreview, setSelectedArticleForPreview] = useState<ArticleSeoItem | null>(null);
   const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">("desktop");
-  const [richTestUrl, setRichTestUrl] = useState("https://wooniche.com");
+  const [richTestUrl, setRichTestUrl] = useState("https://quraan.bd");
   const [isPingingIndexNow, setIsPingingIndexNow] = useState(false);
   const [selectedToolKey, setSelectedToolKey] = useState<
     "indexnow" | "pagespeed" | "google-index" | "gsc" | "bing" | "seobility"
@@ -152,16 +152,16 @@ export function SeoCenterAdmin() {
     setSelectedToolKey("indexnow");
     try {
       const coreUrls = [
-        "https://wooniche.com/",
-        "https://wooniche.com/articles",
-        "https://wooniche.com/lexicon",
-        "https://wooniche.com/download",
-        "https://wooniche.com/about",
-        "https://wooniche.com/sitemap.xml",
+        "https://quraan.bd/",
+        "https://quraan.bd/articles",
+        "https://quraan.bd/lexicon",
+        "https://quraan.bd/download",
+        "https://quraan.bd/about",
+        "https://quraan.bd/sitemap.xml",
       ];
 
       const articleUrls = (articlesData || [])
-        .map((a) => (a.slug ? `https://wooniche.com/articles/${a.slug}` : null))
+        .map((a) => (a.slug ? `https://quraan.bd/articles/${a.slug}` : null))
         .filter((u): u is string => Boolean(u));
 
       const allUrls = Array.from(new Set([...coreUrls, ...articleUrls]));
@@ -530,7 +530,7 @@ export function SeoCenterAdmin() {
           </Button>
 
           <a
-            href="https://wooniche.com/sitemap.xml"
+            href="https://quraan.bd/sitemap.xml"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-xs h-8 px-3 rounded-md bg-[#2271b1] text-white hover:bg-[#135e96] font-medium shadow-xs transition-colors"
@@ -554,7 +554,7 @@ export function SeoCenterAdmin() {
           </div>
           <div className="mt-2">
             <div className="text-base font-bold text-[#1d2327] dark:text-white truncate">
-              sc-domain:wooniche.com
+              sc-domain:quraan.bd
             </div>
             <p className="text-xs text-[#646970] dark:text-[#8c8f94] mt-0.5">
               সাইটম্যাপ: <span className="font-semibold text-emerald-600 dark:text-emerald-400">Success</span> ({formatNumberBn(totalSitemapUrls)} পেজ)
@@ -562,7 +562,7 @@ export function SeoCenterAdmin() {
           </div>
           <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
             <a
-              href="https://search.google.com/search-console?resource_id=sc-domain:wooniche.com"
+              href="https://search.google.com/search-console?resource_id=sc-domain:quraan.bd"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#2271b1] hover:underline inline-flex items-center gap-1 font-medium"
@@ -584,7 +584,7 @@ export function SeoCenterAdmin() {
           </div>
           <div className="mt-2">
             <div className="text-base font-bold text-[#1d2327] dark:text-white truncate">
-              wooniche.com
+              quraan.bd
             </div>
             <p className="text-xs text-[#646970] dark:text-[#8c8f94] mt-0.5">
               DuckDuckGo + Yahoo + Copilot সিঙ্ক
@@ -691,23 +691,23 @@ export function SeoCenterAdmin() {
 
               <div className="p-3 bg-slate-50 dark:bg-slate-900 rounded-md border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
                 <code className="text-xs font-mono text-[#2271b1] dark:text-blue-400 break-all select-all">
-                  https://wooniche.com/sitemap.xml
+                  https://quraan.bd/sitemap.xml
                 </code>
                 <div className="flex items-center gap-1 shrink-0">
                   <Button
                     size="sm"
                     variant="ghost"
                     className="h-7 px-2 text-xs"
-                    onClick={() => handleCopy("https://wooniche.com/sitemap.xml", "সাইটম্যাপ ইউআরএল")}
+                    onClick={() => handleCopy("https://quraan.bd/sitemap.xml", "সাইটম্যাপ ইউআরএল")}
                   >
-                    {copiedUrl === "https://wooniche.com/sitemap.xml" ? (
+                    {copiedUrl === "https://quraan.bd/sitemap.xml" ? (
                       <Check className="size-3.5 text-emerald-600" />
                     ) : (
                       <Copy className="size-3.5 text-slate-500" />
                     )}
                   </Button>
                   <a
-                    href="https://wooniche.com/sitemap.xml"
+                    href="https://quraan.bd/sitemap.xml"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center size-7 rounded text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800"
@@ -761,23 +761,23 @@ export function SeoCenterAdmin() {
 
               <div className="p-3 bg-slate-50 dark:bg-slate-900 rounded-md border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
                 <code className="text-xs font-mono text-purple-600 dark:text-purple-400 break-all select-all">
-                  https://wooniche.com/robots.txt
+                  https://quraan.bd/robots.txt
                 </code>
                 <div className="flex items-center gap-1 shrink-0">
                   <Button
                     size="sm"
                     variant="ghost"
                     className="h-7 px-2 text-xs"
-                    onClick={() => handleCopy("https://wooniche.com/robots.txt", "robots.txt ইউআরএল")}
+                    onClick={() => handleCopy("https://quraan.bd/robots.txt", "robots.txt ইউআরএল")}
                   >
-                    {copiedUrl === "https://wooniche.com/robots.txt" ? (
+                    {copiedUrl === "https://quraan.bd/robots.txt" ? (
                       <Check className="size-3.5 text-emerald-600" />
                     ) : (
                       <Copy className="size-3.5 text-slate-500" />
                     )}
                   </Button>
                   <a
-                    href="https://wooniche.com/robots.txt"
+                    href="https://quraan.bd/robots.txt"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center size-7 rounded text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800"
@@ -792,7 +792,7 @@ export function SeoCenterAdmin() {
                 <p><span className="text-purple-400">User-agent:</span> Googlebot, Bingbot, Twitterbot, Meta</p>
                 <p><span className="text-emerald-400">Allow:</span> /</p>
                 <p><span className="text-rose-400">Disallow:</span> /admin, /bookmarks, /reset-password</p>
-                <p><span className="text-blue-400">Sitemap:</span> https://wooniche.com/sitemap.xml</p>
+                <p><span className="text-blue-400">Sitemap:</span> https://quraan.bd/sitemap.xml</p>
               </div>
             </div>
           </div>
@@ -831,7 +831,7 @@ export function SeoCenterAdmin() {
                 <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
                   <span className="text-[11px] text-[#2271b1] font-semibold">ফলাফল দেখুন &darr;</span>
                   <a
-                    href="https://search.google.com/search-console?resource_id=sc-domain:wooniche.com"
+                    href="https://search.google.com/search-console?resource_id=sc-domain:quraan.bd"
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
@@ -941,7 +941,7 @@ export function SeoCenterAdmin() {
                 <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
                   <span className="text-[11px] text-[#2271b1] font-semibold">ফলাফল দেখুন &darr;</span>
                   <a
-                    href="https://www.google.com/search?q=site:wooniche.com"
+                    href="https://www.google.com/search?q=site:quraan.bd"
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
@@ -1243,7 +1243,7 @@ export function SeoCenterAdmin() {
                         {isRunningSpeedTest ? "টেস্ট চলছে..." : "পুনরায় টেস্ট চালান"}
                       </Button>
                       <a
-                        href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fwooniche.com"
+                        href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fquraan.bd"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs h-8 px-3 rounded-md border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-slate-700 dark:text-slate-200"
@@ -1356,7 +1356,7 @@ export function SeoCenterAdmin() {
                     </div>
 
                     <a
-                      href="https://www.google.com/search?q=site:wooniche.com"
+                      href="https://www.google.com/search?q=site:quraan.bd"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs h-8 px-3 rounded-md bg-[#2271b1] text-white hover:bg-[#135e96] font-medium shrink-0 shadow-xs"
@@ -1373,16 +1373,16 @@ export function SeoCenterAdmin() {
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                       <a
-                        href="https://www.google.com/search?q=site:wooniche.com"
+                        href="https://www.google.com/search?q=site:quraan.bd"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-[#2271b1] hover:bg-slate-50 dark:hover:bg-slate-900 flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200 group"
                       >
-                        <span className="truncate">site:wooniche.com</span>
+                        <span className="truncate">site:quraan.bd</span>
                         <ExternalLink className="size-3 text-slate-400 group-hover:text-[#2271b1] shrink-0 ml-1" />
                       </a>
                       <a
-                        href="https://www.google.com/search?q=site:wooniche.com/articles"
+                        href="https://www.google.com/search?q=site:quraan.bd/articles"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-[#2271b1] hover:bg-slate-50 dark:hover:bg-slate-900 flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200 group"
@@ -1391,7 +1391,7 @@ export function SeoCenterAdmin() {
                         <ExternalLink className="size-3 text-slate-400 group-hover:text-[#2271b1] shrink-0 ml-1" />
                       </a>
                       <a
-                        href="https://www.google.com/search?q=site:wooniche.com/surah"
+                        href="https://www.google.com/search?q=site:quraan.bd/surah"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-[#2271b1] hover:bg-slate-50 dark:hover:bg-slate-900 flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200 group"
@@ -1400,7 +1400,7 @@ export function SeoCenterAdmin() {
                         <ExternalLink className="size-3 text-slate-400 group-hover:text-[#2271b1] shrink-0 ml-1" />
                       </a>
                       <a
-                        href="https://www.google.com/search?q=site:wooniche.com+%22কুরআন+অন্বেষা%22"
+                        href="https://www.google.com/search?q=site:quraan.bd+%22কুরআন+অন্বেষা%22"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-[#2271b1] hover:bg-slate-50 dark:hover:bg-slate-900 flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200 group"
@@ -1416,34 +1416,38 @@ export function SeoCenterAdmin() {
                         type="text"
                         value={customIndexCheckQuery}
                         onChange={(e) => setCustomIndexCheckQuery(e.target.value)}
-                        placeholder="যেকোনো আর্টিকেলের লিংক, স্লাগ বা শিরোনাম লিখুন (যেমন: https://wooniche.com/articles/...)"
+                        placeholder="যেকোনো আর্টিকেলের লিংক, স্লাগ বা শিরোনাম লিখুন (যেমন: https://quraan.bd/articles/...)"
                         className="h-8 text-xs bg-slate-50 dark:bg-slate-900"
                       />
                       <a
                         href={(() => {
                           const raw = customIndexCheckQuery.trim();
-                          if (!raw) return "https://www.google.com/search?q=site:wooniche.com";
-                          // If user pasted a full URL, domain path, or /path, format as site:wooniche.com/path (no space!)
+                          if (!raw) return "https://www.google.com/search?q=site:quraan.bd";
+                          // If user pasted a full URL, domain path, or /path, format as site:quraan.bd/path (no space!)
                           if (
                             raw.startsWith("http://") ||
                             raw.startsWith("https://") ||
+                            raw.startsWith("quraan.bd") ||
+                            raw.startsWith("www.quraan.bd") ||
                             raw.startsWith("wooniche.com") ||
                             raw.startsWith("www.wooniche.com") ||
                             raw.startsWith("/")
                           ) {
                             const cleanPath = raw
+                              .replace(/^https?:\/\/(www\.)?quraan\.bd/i, "")
+                              .replace(/^(www\.)?quraan\.bd/i, "")
                               .replace(/^https?:\/\/(www\.)?wooniche\.com/i, "")
                               .replace(/^(www\.)?wooniche\.com/i, "")
                               .replace(/^\/+/, "");
-                            const targetSiteQuery = cleanPath ? `site:wooniche.com/${cleanPath}` : "site:wooniche.com";
+                            const targetSiteQuery = cleanPath ? `site:quraan.bd/${cleanPath}` : "site:quraan.bd";
                             return `https://www.google.com/search?q=${encodeURIComponent(targetSiteQuery)}`;
                           }
                           // If user typed a single slug without spaces (e.g. primordial-element-of-creation-...)
                           if (!raw.includes(" ") && /^[a-z0-9-_]+$/i.test(raw)) {
-                            return `https://www.google.com/search?q=${encodeURIComponent(`site:wooniche.com/articles/${raw}`)}`;
+                            return `https://www.google.com/search?q=${encodeURIComponent(`site:quraan.bd/articles/${raw}`)}`;
                           }
-                          // Otherwise treat as title/keyword search on wooniche.com
-                          return `https://www.google.com/search?q=${encodeURIComponent(`site:wooniche.com ${raw}`)}`;
+                          // Otherwise treat as title/keyword search on quraan.bd
+                          return `https://www.google.com/search?q=${encodeURIComponent(`site:quraan.bd ${raw}`)}`;
                         })()}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -1481,7 +1485,7 @@ export function SeoCenterAdmin() {
                     </div>
 
                     <a
-                      href="https://www.seobility.net/en/seocheck/?url=https%3A%2F%2Fwooniche.com"
+                      href="https://www.seobility.net/en/seocheck/?url=https%3A%2F%2Fquraan.bd"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs h-8 px-3 rounded-md bg-purple-600 text-white hover:bg-purple-700 font-medium shrink-0 shadow-xs"
@@ -1524,7 +1528,7 @@ export function SeoCenterAdmin() {
                         <CheckCircle2 className="size-4 text-emerald-600 shrink-0 mt-0.5" />
                         <div>
                           <span className="font-bold text-slate-900 dark:text-white">ক্যানোনিকাল ট্যাগ (Canonical URL)</span>
-                          <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">https://wooniche.com/ সেলফ-রেফারেন্সিয়াল ক্যানোনিকাল সক্রিয়।</p>
+                          <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">https://quraan.bd/ সেলফ-রেফারেন্সিয়াল ক্যানোনিকাল সক্রিয়।</p>
                         </div>
                       </div>
 
@@ -1578,12 +1582,12 @@ export function SeoCenterAdmin() {
                         </Badge>
                       </div>
                       <p className="text-xs text-[#646970] dark:text-[#8c8f94] mt-1">
-                        প্রোপার্টি: <strong className="text-slate-900 dark:text-white">sc-domain:wooniche.com</strong> &bull; সাইটম্যাপ: <strong className="text-emerald-600">Success</strong> ({formatNumberBn(totalSitemapUrls)}টি পেজ)
+                        প্রোপার্টি: <strong className="text-slate-900 dark:text-white">sc-domain:quraan.bd</strong> (ও wooniche.com) &bull; সাইটম্যাপ: <strong className="text-emerald-600">Success</strong> ({formatNumberBn(totalSitemapUrls)}টি পেজ)
                       </p>
                     </div>
 
                     <a
-                      href="https://search.google.com/search-console?resource_id=sc-domain:wooniche.com"
+                      href="https://search.google.com/search-console?resource_id=sc-domain:quraan.bd"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs h-8 px-3 rounded-md bg-[#2271b1] text-white hover:bg-[#135e96] font-medium shrink-0 shadow-xs"
@@ -1595,7 +1599,7 @@ export function SeoCenterAdmin() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                     <a
-                      href="https://search.google.com/search-console/performance/search-result?resource_id=sc-domain:wooniche.com"
+                      href="https://search.google.com/search-console/performance/search-result?resource_id=sc-domain:quraan.bd"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="p-3 bg-white dark:bg-[#1d2327] rounded-lg border border-slate-200 dark:border-slate-800 hover:border-[#2271b1] block group"
@@ -1607,7 +1611,7 @@ export function SeoCenterAdmin() {
                     </a>
 
                     <a
-                      href="https://search.google.com/search-console/sitemaps?resource_id=sc-domain:wooniche.com"
+                      href="https://search.google.com/search-console/sitemaps?resource_id=sc-domain:quraan.bd"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="p-3 bg-white dark:bg-[#1d2327] rounded-lg border border-slate-200 dark:border-slate-800 hover:border-[#2271b1] block group"
@@ -1619,7 +1623,7 @@ export function SeoCenterAdmin() {
                     </a>
 
                     <a
-                      href="https://search.google.com/search-console/inspect?resource_id=sc-domain:wooniche.com&id=https://wooniche.com/"
+                      href="https://search.google.com/search-console/inspect?resource_id=sc-domain:quraan.bd&id=https://quraan.bd/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="p-3 bg-white dark:bg-[#1d2327] rounded-lg border border-slate-200 dark:border-slate-800 hover:border-[#2271b1] block group"
@@ -1647,7 +1651,7 @@ export function SeoCenterAdmin() {
                         </Badge>
                       </div>
                       <p className="text-xs text-[#646970] dark:text-[#8c8f94] mt-1">
-                        প্রোপার্টি: <strong className="text-slate-900 dark:text-white">wooniche.com</strong> &bull; IndexNow প্রটোকল সক্রিয়
+                        প্রোপার্টি: <strong className="text-slate-900 dark:text-white">quraan.bd</strong> &bull; IndexNow প্রটোকল সক্রিয়
                       </p>
                     </div>
 
@@ -1684,7 +1688,7 @@ export function SeoCenterAdmin() {
                       <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#2271b1] flex items-center justify-between">
                         বিং সাইটম্যাপ স্ট্যাটাস <ArrowUpRight className="size-3.5 text-slate-400 group-hover:text-[#2271b1]" />
                       </span>
-                      <p className="text-[11px] text-[#646970] dark:text-[#8c8f94] mt-1">https://wooniche.com/sitemap.xml প্রসেসিং রিপোর্ট</p>
+                      <p className="text-[11px] text-[#646970] dark:text-[#8c8f94] mt-1">https://quraan.bd/sitemap.xml প্রসেসিং রিপোর্ট</p>
                     </a>
                   </div>
                 </div>
@@ -1937,7 +1941,7 @@ export function SeoCenterAdmin() {
                     type="text"
                     value={richTestUrl}
                     onChange={(e) => setRichTestUrl(e.target.value)}
-                    placeholder="https://wooniche.com/articles/..."
+                    placeholder="https://quraan.bd/articles/..."
                     className="h-8 text-xs bg-slate-50 dark:bg-slate-900"
                   />
                   <a
@@ -2029,7 +2033,7 @@ export function SeoCenterAdmin() {
                   <div className="leading-tight truncate">
                     <div className="text-xs font-medium text-slate-800 dark:text-slate-200">কুরআন অন্বেষা</div>
                     <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono truncate">
-                      https://wooniche.com &gt; articles &gt; {selectedArticleForPreview.slug}
+                      https://quraan.bd &gt; articles &gt; {selectedArticleForPreview.slug}
                     </div>
                   </div>
                 </div>
@@ -2074,7 +2078,7 @@ export function SeoCenterAdmin() {
 
               <div className="flex justify-end gap-2 pt-2">
                 <a
-                  href={`https://wooniche.com/articles/${selectedArticleForPreview.slug}`}
+                  href={`https://quraan.bd/articles/${selectedArticleForPreview.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 font-medium"

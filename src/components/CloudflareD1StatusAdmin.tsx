@@ -296,7 +296,7 @@ export function CloudflareD1StatusAdmin() {
                 </span>
               </div>
               <p className="text-xs text-foreground/80 leading-relaxed font-serif">
-                আমাদের ওয়েবসাইট wooniche.com সম্পূর্ণভাবে Cloudflare Workers ও Edge-এ ডিপ্লয় করা। তাই ক্লাউডফ্লেয়ারের নিজস্ব সার্ভারলেস <strong>D1 SQLite ডেটাবেজ</strong> এজ নেটওয়ার্কে সরাসরি ৩৩০+ শহরে ইউজারদের কাছাকাছি থেকে রান করে। এর ফলে কুয়েরি ল্যাটেন্সি মাত্র <strong>০.২ থেকে ১.৫ মিলিমেকেন্ড</strong> এবং ডাটা ট্রান্সফারের কোনো ইগ্রেস বিলিং নেই।
+                আমাদের ওয়েবসাইট quraan.bd সম্পূর্ণভাবে Cloudflare Workers ও Edge-এ ডিপ্লয় করা। তাই ক্লাউডফ্লেয়ারের নিজস্ব সার্ভারলেস <strong>D1 SQLite ডেটাবেজ</strong> এজ নেটওয়ার্কে সরাসরি ৩৩০+ শহরে ইউজারদের কাছাকাছি থেকে রান করে। এর ফলে কুয়েরি ল্যাটেন্সি মাত্র <strong>০.২ থেকে ১.৫ মিলিমেকেন্ড</strong> এবং ডাটা ট্রান্সফারের কোনো ইগ্রেস বিলিং নেই।
               </p>
               <div className="text-[11px] text-muted-foreground pt-1.5 border-t border-orange-500/20 font-sans space-y-1">
                 <div>• সম্পূর্ণ ফ্রি ব্যান্ডউইথ ও জিরো-ইগ্রেস (Zero Data Transfer Fee)</div>

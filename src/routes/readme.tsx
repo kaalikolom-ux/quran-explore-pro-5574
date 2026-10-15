@@ -48,7 +48,7 @@ export const Route = createFileRoute("/readme")({
           "কুরআন অন্বেষা প্ল্যাটফর্মের পূর্ণাঙ্গ রূপরেখা, বিজ্ঞানভিত্তিক অনুবাদ পদ্ধতি, ৫-স্তরের ক্যাশিং আর্কিটেকচার ও আধুনিক টেক স্ট্যাক নির্দেশিকা।",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://wooniche.com/readme" },
+      { property: "og:url", content: "https://quraan.bd/readme" },
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
       { property: "og:title", content: "অন্বেষা ও প্ল্যাটফর্ম নির্দেশিকা — কুরআন অন্বেষা | Readme" },
       {
@@ -56,16 +56,16 @@ export const Route = createFileRoute("/readme")({
         content:
           "বিজ্ঞানভিত্তিক গবেষণা, শব্দে শব্দে অর্থ, ৫-স্তরের ক্যাশিং ও আধুনিক আর্কিটেকচার সম্বলিত কুরআন অন্বেষার সম্পূর্ণ নির্দেশিকা।",
       },
-      { property: "og:image", content: "https://wooniche.com/og-image.jpg" },
-      { property: "og:image:secure_url", content: "https://wooniche.com/og-image.jpg" },
+      { property: "og:image", content: "https://quraan.bd/og-image.jpg" },
+      { property: "og:image:secure_url", content: "https://quraan.bd/og-image.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://wooniche.com/og-image.jpg" },
+      { name: "twitter:image", content: "https://quraan.bd/og-image.jpg" },
     ],
     links: [
-      { rel: "canonical", href: "https://wooniche.com/readme" }
+      { rel: "canonical", href: "https://quraan.bd/readme" }
     ],
   }),
   component: ReadmePage,
@@ -196,8 +196,8 @@ function ReadmePage() {
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-normal max-w-3xl mx-auto">
             {lang === "bn"
-              ? "কুরআন অন্বেষা (wooniche.com) হলো আধুনিক বিজ্ঞান, ভাষাতাত্ত্বিক শব্দমূল (Root Words), শব্দে শব্দে ইন্টারলিনিয়ার অর্থ ও ক্লাউডফ্লেয়ার এজ আর্কিটেকচারে পরিচালিত একটি দ্রুতগতির উন্মুক্ত কুরআন গবেষণা প্ল্যাটফর্ম।"
-              : "Quran Explorer (wooniche.com) is an ultra-fast, modern Quranic research platform built on Cloudflare Edge Workers, Upstash Serverless Redis, and Supabase PostgreSQL with scientific interlinear analysis."}
+              ? "কুরআন অন্বেষা (quraan.bd) হলো আধুনিক বিজ্ঞান, ভাষাতাত্ত্বিক শব্দমূল (Root Words), শব্দে শব্দে ইন্টারলিনিয়ার অর্থ ও ক্লাউডফ্লেয়ার এজ আর্কিটেকচারে পরিচালিত একটি দ্রুতগতির উন্মুক্ত কুরআন গবেষণা প্ল্যাটফর্ম।"
+              : "Quran Explorer (quraan.bd) is an ultra-fast, modern Quranic research platform built on Cloudflare Edge Workers, Upstash Serverless Redis, and Supabase PostgreSQL with scientific interlinear analysis."}
           </p>
         </div>
       </div>
@@ -259,7 +259,7 @@ function ReadmePage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2 border-t border-border/60">
             <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
               <div className="text-[10px] uppercase font-bold text-muted-foreground">Domain</div>
-              <div className="text-xs font-bold text-[#b88e58] dark:text-[#ecd599] truncate">wooniche.com</div>
+              <div className="text-xs font-bold text-[#b88e58] dark:text-[#ecd599] truncate">quraan.bd</div>
             </div>
             <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
               <div className="text-[10px] uppercase font-bold text-muted-foreground">GTmetrix</div>
@@ -776,8 +776,8 @@ function ReadmePage() {
         </h3>
         <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
           {lang === "bn"
-            ? `ডেভেলপমেন্ট ও প্রকাশনা: notabene inc. • গবেষণা ও পরিকল্পনা: Alam M • প্যাকেজ: com.notabene.quranexplorer • ওয়েবসাইট: wooniche.com • সর্বস্বত্ব সংরক্ষিত © ${formatNumberBn(new Date().getFullYear())}।`
-            : `Development & Publishing by notabene inc. • Research & Concept: Alam M • Package: com.notabene.quranexplorer • Website: wooniche.com • All Rights Reserved © ${new Date().getFullYear()}.`}
+            ? `ডেভেলপমেন্ট ও প্রকাশনা: notabene inc. • গবেষণা ও পরিকল্পনা: Alam M • প্যাকেজ: com.notabene.quranexplorer • ওয়েবসাইট: quraan.bd • সর্বস্বত্ব সংরক্ষিত © ${formatNumberBn(new Date().getFullYear())}।`
+            : `Development & Publishing by notabene inc. • Research & Concept: Alam M • Package: com.notabene.quranexplorer • Website: quraan.bd • All Rights Reserved © ${new Date().getFullYear()}.`}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link

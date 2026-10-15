@@ -48,7 +48,7 @@ export function getAnalyticsEndpoint(): string {
       origin.startsWith("file:") ||
       (window as any).Capacitor !== undefined
     ) {
-      return "https://wooniche.com/api/public/analytics";
+      return "https://quraan.bd/api/public/analytics";
     }
   }
   return "/api/public/analytics";

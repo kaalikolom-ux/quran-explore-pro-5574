@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const HOST = "wooniche.com";
+const HOST = "quraan.bd";
 const KEY = "c7e48b3f2a1d6e9a0c2e5b7f1d4a8e3c";
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 
@@ -72,7 +72,7 @@ export const Route = createFileRoute("/api/public/indexnow")({
                   method: "POST",
                   headers: {
                     "Content-Type": "application/json; charset=utf-8",
-                    "User-Agent": "QuranExplorer-IndexNow/1.0 (+https://wooniche.com; contact@wooniche.com)",
+                    "User-Agent": "QuranExplorer-IndexNow/1.0 (+https://quraan.bd; contact@quraan.bd)",
                     "Accept": "application/json, text/plain, */*",
                   },
                   body: JSON.stringify(payload),

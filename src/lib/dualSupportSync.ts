@@ -342,7 +342,7 @@ export async function saveArticleToOfflineCache(article: any): Promise<void> {
   }
 }
 
-/** Fetch an article online from wooniche.com API and immediately cache it for offline reading */
+/** Fetch an article online from quraan.bd API and immediately cache it for offline reading */
 export async function fetchAndCacheArticle(slug: string): Promise<any | null> {
   if (!slug) return null;
   try {
@@ -357,7 +357,7 @@ export async function fetchAndCacheArticle(slug: string): Promise<any | null> {
         window.location.hostname === "localhost" ||
         window.location.protocol === "file:");
 
-    const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+    const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
     const apiUrl = `${baseUrl}/api/public/articles?slug=${encodeURIComponent(cleanSlug)}&t=${Date.now()}`;
 
     const controller = new AbortController();
@@ -414,7 +414,7 @@ export async function flushPendingSyncQueue(): Promise<number> {
       (window.location.hostname.includes("androidplatform.net") ||
         window.location.hostname === "localhost" ||
         window.location.protocol === "file:");
-    const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+    const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
 
     for (const item of queue) {
       try {
@@ -468,7 +468,7 @@ export async function flushPendingSyncQueue(): Promise<number> {
   return flushed;
 }
 
-/** Perform full bidirectional sync with Cloudflare D1 (wooniche.com Edge API) */
+/** Perform full bidirectional sync with Cloudflare D1 (quraan.bd Edge API) */
 export async function performDualSync(
   queryClient?: any,
   options?: { lightBoot?: boolean }
@@ -492,7 +492,7 @@ export async function performDualSync(
           window.location.hostname === "localhost" ||
           window.location.protocol === "file:");
 
-      const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+      const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
       const apiUrl = `${baseUrl}/api/public/articles?t=${Date.now()}`;
 
       const controller = new AbortController();
@@ -613,7 +613,7 @@ export async function syncQuranVersesAndTranslations(queryClient?: any): Promise
       (window.location.hostname.includes("androidplatform.net") ||
         window.location.hostname === "localhost" ||
         window.location.protocol === "file:");
-    const baseUrl = isLocalOrApp ? "https://wooniche.com" : "";
+    const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
 
     // 1. Fetch all cloud overrides across translation & verse tables from Supabase with timeout
     const controller = new AbortController();

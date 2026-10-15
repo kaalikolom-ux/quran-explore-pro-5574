@@ -21,7 +21,7 @@ export interface ArticleForNewsletter {
 }
 
 const DEFAULT_SENDER = "Quran Explore <onboarding@resend.dev>";
-const SITE_BASE_URL = "https://wooniche.com";
+const SITE_BASE_URL = "https://quraan.bd";
 
 /**
  * Clean and truncate plain text excerpt from HTML/markdown
@@ -175,7 +175,7 @@ export function renderArticleNewsletterHtml(
         <td style="background-color: #f9fafb; border-top: 1px solid #e5e7eb; padding: 24px; text-align: center;">
           <p style="margin: 0 0 12px 0; font-size: 12px; color: #6b7280; line-height: 1.5;">
             কুরআন অন্বেষা (Quran Explore Pro) — একটি উন্মুক্ত, অলাভজনক মুক্ত চিন্তামূলক কুরআনিক প্ল্যাটফর্ম।<br>
-            ওয়েবসাইট: <a href="${SITE_BASE_URL}" target="_blank" style="color: #059669; text-decoration: none; font-weight: 600;">wooniche.com</a>
+            ওয়েবসাইট: <a href="${SITE_BASE_URL}" target="_blank" style="color: #059669; text-decoration: none; font-weight: 600;">quraan.bd</a>
           </p>
 
           <div style="font-size: 12px; color: #9ca3af; margin-bottom: 12px;">

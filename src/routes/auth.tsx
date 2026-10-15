@@ -27,7 +27,7 @@ export const Route = createFileRoute("/auth")({
       { property: "og:description", content: "বুকমার্ক ও পূর্ণ কনটেন্ট পড়তে অ্যাকাউন্ট খুলুন।" },
     ],
     links: [
-      { rel: "canonical", href: "https://wooniche.com/auth" },
+      { rel: "canonical", href: "https://quraan.bd/auth" },
     ],
   }),
   component: AuthPage,

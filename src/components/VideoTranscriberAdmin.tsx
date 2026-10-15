@@ -124,8 +124,8 @@ export function VideoTranscriberAdmin({
 
     try {
       const targetEndpoint =
-        typeof window !== "undefined" && window.location.hostname.includes("wooniche.com")
-          ? "https://wooniche.com/api/public/transcribe-video"
+        typeof window !== "undefined" && (window.location.hostname.includes("quraan.bd") || window.location.hostname.includes("wooniche.com"))
+          ? "https://quraan.bd/api/public/transcribe-video"
           : "/api/public/transcribe-video";
 
       const res = await fetch(targetEndpoint, {
