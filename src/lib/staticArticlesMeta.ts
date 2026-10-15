@@ -3,6 +3,79 @@ import type { StaticArticleMeta } from "./staticCategories.ts";
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
 {
+  "id": "099874f2-f9fa-4416-ae80-44f90675293b",
+  "slug": "divine-education-and-literacy-of-the-prophet",
+  "title_bn": "রাসূলুল্লাহ (সা.)-এর ঐশ্বরিক শিক্ষা ও অক্ষরজ্ঞান",
+  "title_en": "The Divine Education and Literacy of Prophet Muhammad (PBUH): A Quranic Linguistic Exploration",
+  "excerpt_bn": "রাসূলুল্লাহ (সা.) কি নিরক্ষর ছিলেন? ‘বলো’ (কুল) বনাম ‘পড়ো’ (ইকরা)-এর মনস্তাত্ত্বিক পার্থক্য, জিবরাঈল (আল্লাহর রূপান্তরকারী শক্তি) ও কলমের শিক্ষা, ‘উম্মী’ শব্দের মূল ধাতু এবং নবুয়ত-পূর্ব বনাম নবুয়ত-পরবর্তী অবস্থার গভীর কুরআনিক ও ভাষাতাত্ত্বিক বিশ্লেষণ।",
+  "excerpt_en": "A Quranic linguistic and thematic study analyzing 'Qul' vs 'Iqra', the semantic root of Gabriel (Gibr-El as Divine transformative power), the pen (al-Qalam), and the true meaning of 'Ummi' regarding the literacy and divine pedagogy of Prophet Muhammad (PBUH) by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-15T01:55:03.233Z",
+  "created_at": "2026-10-15T01:55:03.233Z",
+  "updated_at": "2026-10-15T01:55:03.233Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "রাসূলুল্লাহ (সা.)",
+    "ঐশ্বরিক শিক্ষা",
+    "অক্ষরজ্ঞান",
+    "ইকরা",
+    "উম্মী",
+    "আল-কলম",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+{
   "id": "cbdee3ea-6725-44c2-a85c-e5650b72766a",
   "slug": "lawh-al-mahfuz",
   "title_bn": "লওহে মাহফুজ",

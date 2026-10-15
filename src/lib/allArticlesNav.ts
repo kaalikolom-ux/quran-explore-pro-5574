@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "099874f2-f9fa-4416-ae80-44f90675293b",
+  "slug": "divine-education-and-literacy-of-the-prophet",
+  "title_bn": "রাসূলুল্লাহ (সা.)-এর ঐশ্বরিক শিক্ষা ও অক্ষরজ্ঞান",
+  "title_en": "The Divine Education and Literacy of Prophet Muhammad (PBUH): A Quranic Linguistic Exploration",
+  "published_at": "2026-10-15T01:55:03.233Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "cbdee3ea-6725-44c2-a85c-e5650b72766a",
   "slug": "lawh-al-mahfuz",
   "title_bn": "লওহে মাহফুজ",
