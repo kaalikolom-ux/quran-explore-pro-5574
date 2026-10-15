@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "0d7e48b1-5fa9-441d-9e6b-e8d1c925d481",
+  "slug": "unified-sovereign-matrix",
+  "title_bn": "একীভূত সার্বভৌম ম্যাট্রিক্স",
+  "title_en": "Unified Sovereign Matrix: Reassessing Malaikah, Wahy, and Ruh in the Light of Cosmic Jurisprudence",
+  "published_at": "2026-10-15T15:00:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "099874f2-f9fa-4416-ae80-44f90675293b",
   "slug": "divine-education-and-literacy-of-the-prophet",
   "title_bn": "রাসূলুল্লাহ (সা.)-এর ঐশ্বরিক শিক্ষা ও অক্ষরজ্ঞান",
