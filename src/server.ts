@@ -22,6 +22,92 @@ function cleanTextForSeo(str?: string | null): string {
 }
 
 const SURAH_SEO_CACHE = new Map<number, any>();
+const SUPABASE_ANON_KEY = "sb_publishable_AGmD3MCDM_5-9yqQuqnDLw_WDAIfNGp";
+const SUPABASE_REST_BASE = "https://djoshusyzfsndnmwpoxd.supabase.co/rest/v1";
+
+async function applyCloudSeoOverrides(sId: number, data: any): Promise<void> {
+  if (!data || !Array.isArray(data.ayahs) || data.ayahs.length === 0) return;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2000);
+
+    const headers = {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      Accept: "application/json",
+    };
+
+    const [transRes, metaRes] = await Promise.all([
+      fetch(`${SUPABASE_REST_BASE}/verse_translations?surah=eq.${sId}&select=ayah,lang,text,note`, {
+        signal: controller.signal,
+        headers,
+      }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+      fetch(`${SUPABASE_REST_BASE}/ayah_metadata?surah=eq.${sId}&select=ayah,meta_bn,meta_en`, {
+        signal: controller.signal,
+        headers,
+      }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+    ]);
+
+    clearTimeout(timer);
+
+    // 1. Metadata overrides
+    if (Array.isArray(metaRes) && metaRes.length > 0) {
+      const metaMap = new Map<number, any>();
+      for (const m of metaRes) {
+        if (m && m.ayah) metaMap.set(Number(m.ayah), m);
+      }
+      for (const a of data.ayahs) {
+        const m = metaMap.get(Number(a.ayah));
+        if (m) {
+          if (m.meta_bn && typeof m.meta_bn === "string" && m.meta_bn.trim().length > 0) {
+            a.meta_bn = m.meta_bn.trim();
+          }
+          if (m.meta_en && typeof m.meta_en === "string" && m.meta_en.trim().length > 0) {
+            a.meta_en = m.meta_en.trim();
+          }
+        }
+      }
+    }
+
+    // 2. Translation overrides
+    if (Array.isArray(transRes) && transRes.length > 0) {
+      for (const row of transRes) {
+        if (!row || !row.ayah || !row.lang) continue;
+        const a = data.ayahs.find((item: any) => Number(item.ayah) === Number(row.ayah));
+        if (!a) continue;
+
+        const textTrim = typeof row.text === "string" ? row.text.trim() : "";
+        const noteTrim = typeof row.note === "string" ? row.note.trim() : "";
+
+        if (noteTrim && noteTrim.length > 0) {
+          if ((row.lang === "bn_std" || row.lang === "bn") && !a.meta_bn) {
+            a.meta_bn = noteTrim;
+          } else if ((row.lang === "en_std" || row.lang === "en") && !a.meta_en) {
+            a.meta_en = noteTrim;
+          }
+        }
+
+        if (!textTrim || textTrim === "—") continue;
+
+        if (row.lang === "bn" || row.lang === "modern_bn" || row.lang === "modern_translation_bn") {
+          a.modern_translation_bn = textTrim;
+        } else if (row.lang === "en" || row.lang === "modern_en" || row.lang === "modern_translation_en") {
+          a.modern_translation_en = textTrim;
+        } else if (row.lang === "scientific_bn" || row.lang === "scientific_translation_bn") {
+          a.scientific_translation_bn = textTrim;
+        } else if (row.lang === "scientific_en" || row.lang === "scientific_translation_en") {
+          a.scientific_translation_en = textTrim;
+        } else if (row.lang === "bn_std" || row.lang === "conventional_bn") {
+          a.conventional_bn = textTrim;
+        } else if (row.lang === "en_std" || row.lang === "conventional_en") {
+          a.conventional_en = textTrim;
+        }
+      }
+    }
+  } catch (err) {
+    console.warn(`[SEO Cloud Overrides Error Surah ${sId}]:`, err);
+  }
+}
 
 async function getSurahSeoData(sId: number, env: unknown): Promise<any | null> {
   if (SURAH_SEO_CACHE.has(sId)) {
@@ -38,6 +124,7 @@ async function getSurahSeoData(sId: number, env: unknown): Promise<any | null> {
     if (res && res.ok) {
       const json = await res.json();
       if (json && Array.isArray(json.ayahs)) {
+        await applyCloudSeoOverrides(sId, json);
         if (SURAH_SEO_CACHE.size > 40) {
           const firstKey = SURAH_SEO_CACHE.keys().next().value;
           if (firstKey) SURAH_SEO_CACHE.delete(firstKey);
@@ -719,18 +806,36 @@ export default {
                     .filter(Boolean)
                     .join(" ");
                 const translit = cleanTextForSeo(ayahObj?.transliteration);
+                const metaBn = cleanTextForSeo(ayahObj?.meta_bn);
+                const metaEn = cleanTextForSeo(ayahObj?.meta_en);
                 const bnText = cleanTextForSeo(ayahObj?.conventional_bn || ayahObj?.translation_bn);
                 const modernBn = cleanTextForSeo(ayahObj?.modern_translation_bn);
-                const enText = cleanTextForSeo(
+                const scientificBn = cleanTextForSeo(ayahObj?.scientific_translation_bn);
+                const conventionalEn = cleanTextForSeo(
                   ayahObj?.conventional_en ||
                     ayahObj?.translation_en ||
                     ayahObj?.english_translations?.sahih_international
                 );
+                const modernEn = cleanTextForSeo(ayahObj?.modern_translation_en);
+                const scientificEn = cleanTextForSeo(ayahObj?.scientific_translation_en);
                 const notes =
                   typeof ayahObj?.lexicon_modern_notes === "string"
                     ? cleanTextForSeo(ayahObj.lexicon_modern_notes)
                     : "";
-                return { arabicText, translit, bnText, modernBn, enText, notes, words };
+                return {
+                  arabicText,
+                  translit,
+                  metaBn,
+                  metaEn,
+                  bnText,
+                  modernBn,
+                  scientificBn,
+                  conventionalEn,
+                  modernEn,
+                  scientificEn,
+                  notes,
+                  words,
+                };
               };
 
               if (isValidAyah) {
@@ -739,21 +844,39 @@ export default {
                 canonicalUrl = ayahUrl;
 
                 const targetAyahObj = surahData?.ayahs?.find((a: any) => Number(a.ayah) === rawAyah);
-                const { arabicText, translit, bnText, modernBn, enText, notes, words } =
-                  extractAyahFields(targetAyahObj);
+                const {
+                  arabicText,
+                  translit,
+                  metaBn,
+                  metaEn,
+                  bnText,
+                  modernBn,
+                  scientificBn,
+                  conventionalEn,
+                  modernEn,
+                  scientificEn,
+                  notes,
+                  words,
+                } = extractAyahFields(targetAyahObj);
 
-                const shortBn = bnText
-                  ? bnText.length > 65
-                    ? bnText.slice(0, 65) + "..."
-                    : bnText
+                const primaryBn = modernBn || scientificBn || bnText;
+                const shortBn = metaBn
+                  ? metaBn
+                  : primaryBn
+                  ? primaryBn.length > 65
+                    ? primaryBn.slice(0, 65) + "..."
+                    : primaryBn
                   : "বাংলা অনুবাদ, উচ্চারণ ও শব্দে শব্দে অর্থ";
                 const pageTitle = `সূরা ${surahMeta.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}) — ${shortBn} | Surah ${surahMeta.name_en} ${sId}:${rawAyah} | কুরআন অন্বেষা`;
                 const pageDesc = [
                   `সূরা ${surahMeta.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn})`,
+                  metaBn ? `বিষয়: ${metaBn}` : "",
                   arabicText,
                   translit ? `উচ্চারণ: ${translit}` : "",
-                  bnText ? `অনুবাদ: ${bnText}` : "",
-                  enText,
+                  modernBn ? `কুরআন অন্বেষা: ${modernBn}` : (bnText ? `অনুবাদ: ${bnText}` : ""),
+                  scientificBn ? `বৈজ্ঞানিক অনুবাদ: ${scientificBn}` : "",
+                  modernEn ? `Qur'an Explorer: ${modernEn}` : (conventionalEn ? `English: ${conventionalEn}` : ""),
+                  scientificEn ? `Scientific: ${scientificEn}` : "",
                 ]
                   .filter(Boolean)
                   .join(" — ")
@@ -782,15 +905,28 @@ export default {
                     "@type": "WebPage",
                     "@id": ayahUrl,
                   },
-                  headline: `সূরা ${surahMeta.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}) — Surah ${surahMeta.name_en} ${sId}:${rawAyah}`,
+                  headline: `সূরা ${surahMeta.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn})${metaBn ? ` — ${metaBn}` : ""} — Surah ${surahMeta.name_en} ${sId}:${rawAyah}`,
                   description: pageDesc,
                   inLanguage: ["bn-BD", "ar", "en"],
+                  ...(metaBn || metaEn ? { about: metaBn || metaEn } : {}),
                   isPartOf: {
                     "@type": "Book",
                     name: `সূরা ${surahMeta.name_bn} (${surahMeta.name_arabic}) — Surah ${surahMeta.name_en}`,
                     url: `https://wooniche.com/surah/${sId}`,
                   },
-                  articleBody: [arabicText, translit, bnText, modernBn, notes, enText]
+                  articleBody: [
+                    metaBn ? `বিষয়বস্তু (মেটা ডাটা): ${metaBn}` : "",
+                    metaEn ? `Theme (Metadata): ${metaEn}` : "",
+                    arabicText,
+                    translit ? `উচ্চারণ: ${translit}` : "",
+                    modernBn ? `কুরআন অন্বেষা (আধুনিক বঙ্গানুবাদ): ${modernBn}` : "",
+                    scientificBn ? `বৈজ্ঞানিক অনুবাদ (বাংলা): ${scientificBn}` : "",
+                    bnText ? `প্রচলিত বাংলা অনুবাদ: ${bnText}` : "",
+                    modernEn ? `Qur'an Explorer (Modern Translation): ${modernEn}` : "",
+                    scientificEn ? `Scientific Translation (English): ${scientificEn}` : "",
+                    conventionalEn ? `Conventional English Translation: ${conventionalEn}` : "",
+                    notes ? `শব্দ ও রূট বিশ্লেষণ: ${notes}` : "",
+                  ]
                     .filter(Boolean)
                     .join("\n\n"),
                 });
@@ -822,12 +958,17 @@ export default {
 
                 const ssrAyahBlock = `<article id="ssr-ayah-seo-content" class="sr-only">
   <h1>সূরা ${escapeHtml(surahMeta.name_bn)} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}) — Surah ${escapeHtml(surahMeta.name_en)} Verse ${sId}:${rawAyah}</h1>
+  ${metaBn ? `<section class="seo-meta-bn"><h2>বিষয়ভিত্তিক মেটা ডাটা: ${escapeHtml(metaBn)}</h2></section>` : ""}
+  ${metaEn ? `<section class="seo-meta-en"><h2>Ayah Theme / Metadata: ${escapeHtml(metaEn)}</h2></section>` : ""}
   <p lang="ar" dir="rtl">${escapeHtml(arabicText)}</p>
   ${translit ? `<p>উচ্চারণ: ${escapeHtml(translit)}</p>` : ""}
-  ${bnText ? `<p>বাংলা অনুবাদ: ${escapeHtml(bnText)}</p>` : ""}
-  ${modernBn ? `<p>কুরআন অন্বেষা অনুবাদ: ${escapeHtml(modernBn)}</p>` : ""}
+  ${modernBn ? `<p><strong>কুরআন অন্বেষা (আধুনিক বঙ্গানুবাদ):</strong> ${escapeHtml(modernBn)}</p>` : ""}
+  ${scientificBn ? `<p><strong>বৈজ্ঞানিক অনুবাদ (বাংলা):</strong> ${escapeHtml(scientificBn)}</p>` : ""}
+  ${bnText ? `<p>প্রচলিত বাংলা অনুবাদ: ${escapeHtml(bnText)}</p>` : ""}
+  ${modernEn ? `<p lang="en"><strong>Qur'an Explorer (Modern Translation):</strong> ${escapeHtml(modernEn)}</p>` : ""}
+  ${scientificEn ? `<p lang="en"><strong>Scientific Translation (English):</strong> ${escapeHtml(scientificEn)}</p>` : ""}
+  ${conventionalEn ? `<p lang="en">Conventional English Translation: ${escapeHtml(conventionalEn)}</p>` : ""}
   ${notes ? `<p>শব্দ ও রূট বিশ্লেষণ: ${escapeHtml(notes)}</p>` : ""}
-  ${enText ? `<p lang="en">English Translation: ${escapeHtml(enText)}</p>` : ""}
   ${wordsHtml ? `<h2>শব্দে শব্দে অর্থ (Word by Word Meaning ${sId}:${rawAyah})</h2><ul>${wordsHtml}</ul>` : ""}
   <nav aria-label="সূরা ${escapeHtml(surahMeta.name_bn)}-এর সকল আয়াত">${allAyahLinksHtml}</nav>
 </article>`;
@@ -839,14 +980,30 @@ export default {
                   .map((a: any) => {
                     const aNum = Number(a.ayah) || 1;
                     const aBn = toBnDigits(aNum);
-                    const { arabicText, translit, bnText, modernBn, enText } = extractAyahFields(a);
+                    const {
+                      arabicText,
+                      translit,
+                      metaBn,
+                      metaEn,
+                      bnText,
+                      modernBn,
+                      scientificBn,
+                      conventionalEn,
+                      modernEn,
+                      scientificEn,
+                    } = extractAyahFields(a);
                     return `<article id="seo-ayah-${sId}-${aNum}">
-  <h2><a href="https://wooniche.com/surah/${sId}?ayah=${aNum}">সূরা ${escapeHtml(surahMeta.name_bn)} আয়াত ${aBn} (${sIdBn}:${aBn}) — Surah ${escapeHtml(surahMeta.name_en)} ${sId}:${aNum}</a></h2>
+  <h2><a href="https://wooniche.com/surah/${sId}?ayah=${aNum}">সূরা ${escapeHtml(surahMeta.name_bn)} আয়াত ${aBn} (${sIdBn}:${aBn})${metaBn ? ` — ${escapeHtml(metaBn)}` : ""} — Surah ${escapeHtml(surahMeta.name_en)} ${sId}:${aNum}</a></h2>
+  ${metaBn ? `<p><strong>বিষয়ভিত্তিক মেটা ডাটা:</strong> ${escapeHtml(metaBn)}</p>` : ""}
+  ${metaEn ? `<p lang="en"><strong>Theme / Metadata:</strong> ${escapeHtml(metaEn)}</p>` : ""}
   <p lang="ar" dir="rtl">${escapeHtml(arabicText)}</p>
   ${translit ? `<p>${escapeHtml(translit)}</p>` : ""}
+  ${modernBn ? `<p><strong>কুরআন অন্বেষা:</strong> ${escapeHtml(modernBn)}</p>` : ""}
+  ${scientificBn ? `<p><strong>বৈজ্ঞানিক অনুবাদ:</strong> ${escapeHtml(scientificBn)}</p>` : ""}
   ${bnText ? `<p>${escapeHtml(bnText)}</p>` : ""}
-  ${modernBn ? `<p>${escapeHtml(modernBn)}</p>` : ""}
-  ${enText ? `<p lang="en">${escapeHtml(enText)}</p>` : ""}
+  ${modernEn ? `<p lang="en"><strong>Qur'an Explorer:</strong> ${escapeHtml(modernEn)}</p>` : ""}
+  ${scientificEn ? `<p lang="en"><strong>Scientific Translation:</strong> ${escapeHtml(scientificEn)}</p>` : ""}
+  ${conventionalEn ? `<p lang="en">${escapeHtml(conventionalEn)}</p>` : ""}
 </article>`;
                   })
                   .join("\n");
