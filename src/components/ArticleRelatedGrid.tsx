@@ -60,7 +60,7 @@ export function ArticleRelatedGrid({
       </div>
 
       {/* 3-Column Card Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
         {relatedArticles.map((article) => {
           const title = lang === "en" && article.title_en ? article.title_en : article.title_bn;
           const excerpt = lang === "en" && article.excerpt_en ? article.excerpt_en : article.excerpt_bn;
@@ -82,44 +82,46 @@ export function ArticleRelatedGrid({
               params={{ slug: article.slug }}
               className="group flex flex-col justify-between rounded-2xl border border-border/70 bg-card hover:border-primary/50 hover:bg-card/95 transition-all duration-300 shadow-xs hover:shadow-xl hover:-translate-y-1 overflow-hidden cursor-pointer"
             >
-              <div>
-                {/* Cover with fallback geometric artwork */}
+              <div className="flex flex-col">
+                {/* Clean Cover without duplicate title and redundant badges */}
                 <ArticleCardCover
                   coverUrl={article.cover_image_url}
                   title={title}
                   slug={article.slug}
                   categoryName={categoryName}
-                  aspectClass="aspect-[16/10]"
+                  aspectClass="aspect-[16/7] min-h-[115px] sm:min-h-[130px]"
+                  showTitle={false}
+                  showCategories={false}
                   lang={lang}
                 />
 
-                <div className="p-4 sm:p-5">
+                <div className="p-5 sm:p-6 flex flex-col flex-1">
                   {/* Category & Read Time meta */}
-                  <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground mb-2.5">
+                  <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground mb-3">
                     {categoryName ? (
                       <Badge
                         variant="secondary"
-                        className="text-[10px] px-2 py-0.5 bg-primary/10 text-primary border-primary/20 hover:bg-primary/20 transition-colors"
+                        className="text-[11px] font-medium px-2.5 py-0.5 bg-primary/10 text-primary border-primary/20 hover:bg-primary/20 transition-colors"
                       >
                         {categoryName}
                       </Badge>
                     ) : (
                       <span />
                     )}
-                    <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground font-mono">
+                    <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
                       <Clock className="size-3 text-muted-foreground" />
                       <span>{timeText}</span>
                     </span>
                   </div>
 
-                  {/* Title */}
-                  <h3 className="font-serif font-bold text-sm sm:text-base text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                  {/* Single, crisp, prominent Article Title */}
+                  <h3 className="font-serif font-bold text-base sm:text-lg text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug mb-2.5">
                     {title}
                   </h3>
 
                   {/* Excerpt */}
                   {excerpt && (
-                    <p className="mt-2 text-xs text-muted-foreground line-clamp-2 leading-relaxed font-serif">
+                    <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 leading-relaxed font-serif">
                       {excerpt}
                     </p>
                   )}
@@ -127,8 +129,8 @@ export function ArticleRelatedGrid({
               </div>
 
               {/* Card Footer CTA */}
-              <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0 flex items-center justify-between text-xs font-semibold text-primary group-hover:underline">
-                <span className="inline-flex items-center gap-1 text-muted-foreground group-hover:text-primary text-[11px]">
+              <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-3.5 border-t border-border/40 flex items-center justify-between text-xs font-semibold text-primary group-hover:underline">
+                <span className="inline-flex items-center gap-1.5 text-muted-foreground group-hover:text-primary text-xs">
                   <BookOpen className="size-3.5" />
                   <span>{lang === "en" ? "Full Research" : "পূর্ণাঙ্গ গবেষণা"}</span>
                 </span>

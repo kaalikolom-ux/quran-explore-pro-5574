@@ -16,6 +16,8 @@ interface ArticleCardCoverProps {
   aspectClass?: string;
   className?: string;
   lang?: "bn" | "en";
+  showTitle?: boolean;
+  showCategories?: boolean;
 }
 
 export function ArticleCardCover({
@@ -30,6 +32,8 @@ export function ArticleCardCover({
   aspectClass,
   className,
   lang = "bn",
+  showTitle,
+  showCategories,
 }: ArticleCardCoverProps) {
   const { settings } = useAppDesignSettings();
   const rawId = useId();
@@ -38,7 +42,8 @@ export function ArticleCardCover({
   const displayTitle = title || alt || "";
   const effectiveAspect = aspectClass || settings.articleCardCoverAspect || "aspect-[16/11] min-h-[195px] sm:min-h-[210px]";
   const showHeroBg = settings.articleCoverHeroBg !== false;
-  const showFullTitleInCover = settings.articleCardShowFullTitle !== false;
+  const showFullTitleInCover = showTitle !== undefined ? showTitle : settings.articleCardShowFullTitle !== false;
+  const shouldShowCategories = showCategories !== undefined ? showCategories : true;
 
   const categoriesList: any[] = useMemo(() => {
     if (Array.isArray(categories) && categories.length > 0) return categories;
@@ -63,7 +68,7 @@ export function ArticleCardCover({
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          {displayTitle && (
+          {showFullTitleInCover && displayTitle && (
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent flex items-end p-4">
               <h3 className="text-xs sm:text-sm md:text-base font-bold text-white font-serif leading-snug line-clamp-3 sm:line-clamp-4">
                 {displayTitle}
@@ -141,11 +146,19 @@ export function ArticleCardCover({
           <span aria-hidden="true" className="absolute bottom-3 right-3 text-[9px] leading-none select-none text-[#a16e03]/75 dark:text-[#ecd599]/70">✦</span>
 
           {/* ৬. সেন্ট্রাল কন্টেন্ট: বিসমিল্লাহির রাহমানির রাহিম এবং এর ঠিক নীচে সম্পূর্ণ শিরোনাম */}
-          <div className="relative z-10 flex flex-col items-center justify-center text-center w-full max-w-[92%] mx-auto pt-6 pb-2">
+          <div
+            className={cn(
+              "relative z-10 flex flex-col items-center justify-center text-center w-full max-w-[92%] mx-auto",
+              showFullTitleInCover ? "pt-6 pb-2" : "py-3"
+            )}
+          >
             {/* আরবি ক্যালিগ্রাফি */}
             <span
               aria-hidden="true"
-              className="font-arabic text-lg sm:text-xl font-bold tracking-wider transition-transform duration-500 group-hover:scale-105 text-[#6c440b] dark:text-[#f3e5c0] drop-shadow-[0_1px_1px_rgba(255,255,255,0.7)] dark:drop-shadow-[0_2px_10px_rgba(184,142,88,0.55)] leading-relaxed mb-2"
+              className={cn(
+                "font-arabic font-bold tracking-wider transition-transform duration-500 group-hover:scale-105 text-[#6c440b] dark:text-[#f3e5c0] drop-shadow-[0_1px_1px_rgba(255,255,255,0.7)] dark:drop-shadow-[0_2px_10px_rgba(184,142,88,0.55)] leading-relaxed",
+                showFullTitleInCover ? "text-lg sm:text-xl mb-2" : "text-xl sm:text-2xl"
+              )}
             >
               بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
             </span>
@@ -164,7 +177,7 @@ export function ArticleCardCover({
       )}
 
       {/* ৭. শীর্ষ ডানদিকের ক্যাটাগরি ব্যাজ (হিরো থিমের সাথে মানানসই গ্লাস ও বর্ডার) */}
-      {categoriesList.length > 0 && (
+      {shouldShowCategories && categoriesList.length > 0 && (
         <div className="absolute top-2.5 right-2.5 flex flex-wrap gap-1 justify-end max-w-[85%] z-20">
           {categoriesList.map((c: any) => {
             const cName = lang === "en" && c.name_en ? c.name_en : c.name_bn;
