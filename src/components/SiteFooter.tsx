@@ -10,7 +10,6 @@ import { SocialLinks } from "@/components/SocialLinks";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
-import { QuranAnweshaMastheadLogo } from "@/components/QuranAnweshaMastheadLogo";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { formatNumberBn } from "@/lib/visitorTracker";
@@ -136,15 +135,10 @@ export function SiteFooter() {
                 scrollToHero();
               }
             }}
-            className="group inline-flex items-center transition-transform hover:scale-[1.02] select-none shrink-0 cursor-pointer"
+            className="group inline-flex items-center gap-3 transition-opacity hover:opacity-90 select-none shrink-0 cursor-pointer"
           >
-            <QuranAnweshaMastheadLogo
-              variant="adaptive"
-              size="md"
-              withTagline={true}
-              tornPaper={true}
-              className="h-14 sm:h-16 w-auto"
-            />
+            <QuranLogoBadge className="h-9.5 w-9.5 rounded-[5px]" iconClassName="size-5" />
+            <QuranExplorerLogo size="md" />
           </Link>
 
           <p className="mt-3 text-sm leading-relaxed text-[#4b3c2e]/90 dark:text-muted-foreground font-normal">

@@ -39,7 +39,6 @@ import { useCategories, useMenuItems } from "@/lib/menu";
 import { useFeaturedArticles } from "@/lib/featuredArticles";
 import { formatNumberBn } from "@/lib/visitorTracker";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
-import { QuranAnweshaMastheadLogo } from "@/components/QuranAnweshaMastheadLogo";
 import { ARTICLE_TOPICS } from "@/lib/articleTopics";
 import { scrollToHero } from "@/lib/utils";
 
@@ -190,15 +189,10 @@ export function SiteHeader() {
                 scrollToHero();
               }
             }}
-            className="group flex items-center shrink-0 select-none mr-1 sm:mr-3 cursor-pointer transition-transform duration-200 hover:scale-[1.02]"
+            className="group flex items-center gap-2 sm:gap-2.5 shrink-0 select-none mr-1 sm:mr-4 cursor-pointer"
           >
-            <QuranAnweshaMastheadLogo
-              variant="adaptive"
-              size="sm"
-              withTagline={false}
-              tornPaper={true}
-              className="h-8.5 sm:h-10 w-auto"
-            />
+            <QuranLogoBadge className="h-8.5 w-8.5 sm:h-9.5 sm:w-9.5 rounded-[5px] shrink-0" iconClassName="size-4.5 sm:size-5" />
+            <QuranExplorerLogo size="md" />
           </Link>
 
           {/* প্রধান ন্যাভিগেশন মেনু (ডেস্কটপ - lg স্ক্রিন থেকে দৃশ্যমান) */}
