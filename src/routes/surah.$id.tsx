@@ -499,17 +499,6 @@ export const sanitizeSurahData = (data: SurahData, sId: number): SurahData => {
         a.meta_bn = mapped;
       }
     }
-    // Surah 1 has no manual modern translations yet - keep it 100% clean
-    if (sId === 1) {
-      a.modern_translation_bn = "";
-      a.modern_translation_en = "";
-      if (a.metadata) {
-        a.metadata.modern_translation_bn = "";
-        a.metadata.modern_translation_en = "";
-        a.metadata.core_meaning_bn = "";
-        a.metadata.core_meaning_en = "";
-      }
-    }
     // Fix Ayah 1:1 if generic placeholder
     if (sId === 1 && a.ayah === 1) {
       if (!a.meta_bn || !hasBengaliScript(a.meta_bn)) {
@@ -532,8 +521,6 @@ export const sanitizeSurahData = (data: SurahData, sId: number): SurahData => {
   return data;
 };
 
-const WIPE_MODERN_TIMESTAMP = 1789800000000; // 2026-09-19 00:00:00 UTC
-
 const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
   if (typeof window !== "undefined" && data?.ayahs) {
     data.ayahs.forEach((a) => {
@@ -554,25 +541,13 @@ const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
               a.meta_en = parsed.meta_en.trim();
             }
           }
-          const isRecentlySaved = typeof parsed.saved_at === "number" && parsed.saved_at > WIPE_MODERN_TIMESTAMP;
-          if (isRecentlySaved) {
-            if (parsed.modern_translation_bn && typeof parsed.modern_translation_bn === "string" && parsed.modern_translation_bn.trim().length > 0) {
-              a.modern_translation_bn = parsed.modern_translation_bn.trim();
-              (a as any).saved_at = parsed.saved_at;
-            }
-            if (parsed.modern_translation_en && typeof parsed.modern_translation_en === "string" && parsed.modern_translation_en.trim().length > 0) {
-              a.modern_translation_en = parsed.modern_translation_en.trim();
-              (a as any).saved_at = parsed.saved_at;
-            }
-          } else {
-            // Delete stale pre-wipe modern translations so they never resurface!
-            if (parsed.modern_translation_bn || parsed.modern_translation_en) {
-              delete parsed.modern_translation_bn;
-              delete parsed.modern_translation_en;
-              try {
-                localStorage.setItem(`quran_ayah_meta_${sId}_${a.ayah}`, JSON.stringify(parsed));
-              } catch {}
-            }
+          if (parsed.modern_translation_bn && typeof parsed.modern_translation_bn === "string" && parsed.modern_translation_bn.trim().length > 0 && parsed.modern_translation_bn.trim() !== "—") {
+            a.modern_translation_bn = parsed.modern_translation_bn.trim();
+            if (parsed.saved_at) (a as any).saved_at = parsed.saved_at;
+          }
+          if (parsed.modern_translation_en && typeof parsed.modern_translation_en === "string" && parsed.modern_translation_en.trim().length > 0 && parsed.modern_translation_en.trim() !== "—") {
+            a.modern_translation_en = parsed.modern_translation_en.trim();
+            if (parsed.saved_at) (a as any).saved_at = parsed.saved_at;
           }
           if (parsed.scientific_translation_bn && typeof parsed.scientific_translation_bn === "string" && parsed.scientific_translation_bn.trim().length > 0) {
             a.scientific_translation_bn = parsed.scientific_translation_bn.trim();
@@ -840,10 +815,17 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
           .then(async (fresh) => {
             if (fresh?.ayahs && fresh.ayahs.length > 0) {
               sanitizeSurahData(fresh, sId);
-              applyLocalMetaOverrides(sId, fresh);
               await applyCloudOverrides(sId, fresh);
+              applyLocalMetaOverrides(sId, fresh);
               await saveSurahOffline(sId, fresh);
               inMemorySurahCache.set(sId, fresh);
+              if (typeof window !== "undefined") {
+                window.dispatchEvent(
+                  new CustomEvent("quran:verses-cloud-applied", {
+                    detail: { surahId: sId, data: fresh },
+                  })
+                );
+              }
             }
           })
           .catch(() => {});
@@ -866,14 +848,14 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
         const freshData: SurahData = await res.json();
         sanitizeSurahData(freshData, sId);
         applyLocalMetaOverrides(sId, freshData);
+        try {
+          await applyCloudOverrides(sId, freshData);
+          applyLocalMetaOverrides(sId, freshData);
+        } catch (cloudErr) {
+          console.warn(`Cloud overrides notice for Surah ${sId}:`, cloudErr);
+        }
         inMemorySurahCache.set(sId, freshData);
         saveSurahOffline(sId, freshData).catch(() => {});
-        applyCloudOverrides(sId, freshData)
-          .then((updated) => {
-            saveSurahOffline(sId, updated).catch(() => {});
-            inMemorySurahCache.set(sId, updated);
-          })
-          .catch(() => {});
         return freshData;
       }
     } catch (err) {
@@ -887,11 +869,12 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
         const freshData: SurahData = await fallbackRes.json();
         sanitizeSurahData(freshData, sId);
         applyLocalMetaOverrides(sId, freshData);
+        try {
+          await applyCloudOverrides(sId, freshData);
+          applyLocalMetaOverrides(sId, freshData);
+        } catch {}
         inMemorySurahCache.set(sId, freshData);
         saveSurahOffline(sId, freshData).catch(() => {});
-        applyCloudOverrides(sId, freshData)
-          .then((updated) => saveSurahOffline(sId, updated))
-          .catch(() => {});
         return freshData;
       }
     } catch {}
@@ -942,10 +925,17 @@ const fetchSurahInitData = async (sId: number, targetAyah?: number): Promise<Sur
           .then(async (fresh) => {
             if (fresh?.ayahs && fresh.ayahs.length > 0) {
               sanitizeSurahData(fresh, sId);
-              applyLocalMetaOverrides(sId, fresh);
               await applyCloudOverrides(sId, fresh);
+              applyLocalMetaOverrides(sId, fresh);
               await saveSurahOffline(sId, fresh);
               inMemorySurahCache.set(sId, fresh);
+              if (typeof window !== "undefined") {
+                window.dispatchEvent(
+                  new CustomEvent("quran:verses-cloud-applied", {
+                    detail: { surahId: sId, data: fresh },
+                  })
+                );
+              }
             }
           })
           .catch(() => {});
@@ -965,11 +955,35 @@ const fetchSurahInitData = async (sId: number, targetAyah?: number): Promise<Sur
     const res = await fetch(initUrl);
     if (res.ok) {
       const initData: SurahData = await res.json();
+      sanitizeSurahData(initData, sId);
       applyLocalMetaOverrides(sId, initData);
-      // Run cloud overrides and persist to offline storage when ready
-      applyCloudOverrides(sId, initData).then((updated) => {
-        saveSurahOffline(sId, updated).catch(() => {});
-      }).catch(() => {});
+
+      try {
+        await Promise.race([
+          applyCloudOverrides(sId, initData),
+          new Promise((_, reject) => setTimeout(() => reject("timeout"), 400)),
+        ]);
+        applyLocalMetaOverrides(sId, initData);
+      } catch {}
+
+      inMemorySurahCache.set(sId, initData);
+      saveSurahOffline(sId, initData).catch(() => {});
+
+      applyCloudOverrides(sId, initData)
+        .then((updated) => {
+          applyLocalMetaOverrides(sId, updated);
+          saveSurahOffline(sId, updated).catch(() => {});
+          inMemorySurahCache.set(sId, updated);
+          if (typeof window !== "undefined") {
+            window.dispatchEvent(
+              new CustomEvent("quran:verses-cloud-applied", {
+                detail: { surahId: sId, data: updated },
+              })
+            );
+          }
+        })
+        .catch(() => {});
+
       return initData;
     }
   } catch (err) {
@@ -2392,13 +2406,30 @@ function SurahDetailPage() {
     const handleVersesSynced = (e: any) => {
       const affected = e?.detail?.surahs as number[] | undefined;
       if (!affected || affected.includes(surahId)) {
+        inMemorySurahCache.delete(surahId);
         surahQuery.refetch();
         initQuery.refetch();
       }
     };
+    const handleCloudApplied = (e: any) => {
+      if (e?.detail?.surahId === surahId && e?.detail?.data) {
+        queryClient.setQueriesData<SurahData>(
+          { queryKey: ["local-surah-cache", surahId] },
+          () => e.detail.data
+        );
+        queryClient.setQueriesData<SurahData>(
+          { queryKey: ["local-surah-init", surahId] },
+          () => e.detail.data
+        );
+      }
+    };
     window.addEventListener("quran:verses-synced", handleVersesSynced);
-    return () => window.removeEventListener("quran:verses-synced", handleVersesSynced);
-  }, [surahId, surahQuery, initQuery]);
+    window.addEventListener("quran:verses-cloud-applied", handleCloudApplied);
+    return () => {
+      window.removeEventListener("quran:verses-synced", handleVersesSynced);
+      window.removeEventListener("quran:verses-cloud-applied", handleCloudApplied);
+    };
+  }, [surahId, surahQuery, initQuery, queryClient]);
 
   // একটিভ ডাটা: ফুল ডাটা লোড হলে সেটি, অন্যথায় দ্রুতগতির ইনিশিয়াল ডাটা
   const currentSurahData = surahQuery.data || initQuery.data;
@@ -3433,7 +3464,7 @@ function SurahDetailPage() {
         console.warn("Failed to write to localStorage:", lsErr);
       }
 
-      // 2. React Query Cache update (immutably update both caches so UI re-renders instantly)
+      // 2. React Query Cache & in-memory cache update (immutably update caches so UI re-renders instantly)
       const updateSurahImmutably = (old: SurahData | undefined): SurahData | undefined => {
         if (!old?.ayahs) return old;
         const exists = old.ayahs.some(a => a.ayah === ayahNumber);
@@ -3454,12 +3485,19 @@ function SurahDetailPage() {
         };
       };
 
-      queryClient.setQueryData<SurahData>(["local-surah-cache", surahId], updateSurahImmutably);
-      queryClient.setQueryData<SurahData>(["local-surah-init", surahId], updateSurahImmutably);
+      // Crucial: Update inMemorySurahCache so subsequent reads or navigations retain this translation
+      const memObj = inMemorySurahCache.get(surahId) || currentSurahData;
+      if (memObj) {
+        const updatedMem = updateSurahImmutably(memObj);
+        if (updatedMem) inMemorySurahCache.set(surahId, updatedMem);
+      }
+
+      queryClient.setQueriesData<SurahData>({ queryKey: ["local-surah-cache", surahId] }, updateSurahImmutably);
+      queryClient.setQueriesData<SurahData>({ queryKey: ["local-surah-init", surahId] }, updateSurahImmutably);
 
       // 3. Persist to IndexedDB offline storage
       try {
-        const fullCached = queryClient.getQueryData<SurahData>(["local-surah-cache", surahId]);
+        const fullCached = inMemorySurahCache.get(surahId) || queryClient.getQueryData<SurahData>(["local-surah-cache", surahId]);
         if (fullCached) {
           await saveSurahOffline(surahId, fullCached);
         }
@@ -3502,10 +3540,19 @@ function SurahDetailPage() {
           }, { onConflict: "surah,ayah" })
         );
 
-        // verse_translations table sync helper (safe lookup + update/insert, avoiding 42P10 onConflict crash)
+        // verse_translations table sync helper (safe lookup + update/insert/delete)
         const syncTranslationRow = async (langKey: string, textVal: string | undefined, noteVal?: string) => {
-          if (!textVal || !textVal.trim()) return;
+          const cleanText = textVal?.trim() || "";
           try {
+            if (!cleanText) {
+              await (supabase as any)
+                .from("verse_translations")
+                .delete()
+                .eq("surah", surahId)
+                .eq("ayah", ayahNumber)
+                .eq("lang", langKey);
+              return;
+            }
             const { data: existingTrans } = await (supabase as any)
               .from("verse_translations")
               .select("id")
@@ -3517,7 +3564,7 @@ function SurahDetailPage() {
             if (existingTrans?.id) {
               await (supabase as any).from("verse_translations").update({
                 note: noteVal || null,
-                text: textVal.trim(),
+                text: cleanText,
                 updated_at: new Date().toISOString(),
               }).eq("id", existingTrans.id);
             } else {
@@ -3526,7 +3573,7 @@ function SurahDetailPage() {
                 ayah: ayahNumber,
                 lang: langKey,
                 note: noteVal || null,
-                text: textVal.trim(),
+                text: cleanText,
                 updated_at: new Date().toISOString(),
               });
             }
@@ -3535,24 +3582,12 @@ function SurahDetailPage() {
           }
         };
 
-        if (updatedFields.conventional_bn) {
-          promises.push(syncTranslationRow("bn_std", updatedFields.conventional_bn, updatedFields.meta_bn));
-        }
-        if (updatedFields.conventional_en) {
-          promises.push(syncTranslationRow("en_std", updatedFields.conventional_en, updatedFields.meta_en));
-        }
-        if (updatedFields.modern_translation_bn) {
-          promises.push(syncTranslationRow("bn", updatedFields.modern_translation_bn));
-        }
-        if (updatedFields.modern_translation_en) {
-          promises.push(syncTranslationRow("en", updatedFields.modern_translation_en));
-        }
-        if (updatedFields.scientific_translation_bn) {
-          promises.push(syncTranslationRow("scientific_bn", updatedFields.scientific_translation_bn));
-        }
-        if (updatedFields.scientific_translation_en) {
-          promises.push(syncTranslationRow("scientific_en", updatedFields.scientific_translation_en));
-        }
+        promises.push(syncTranslationRow("bn_std", updatedFields.conventional_bn, updatedFields.meta_bn));
+        promises.push(syncTranslationRow("en_std", updatedFields.conventional_en, updatedFields.meta_en));
+        promises.push(syncTranslationRow("bn", updatedFields.modern_translation_bn));
+        promises.push(syncTranslationRow("en", updatedFields.modern_translation_en));
+        promises.push(syncTranslationRow("scientific_bn", updatedFields.scientific_translation_bn));
+        promises.push(syncTranslationRow("scientific_en", updatedFields.scientific_translation_en));
 
         await Promise.allSettled(promises);
       };

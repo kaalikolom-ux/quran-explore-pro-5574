@@ -810,8 +810,8 @@ export async function syncQuranVersesAndTranslations(queryClient?: any): Promise
 
             // Update in-memory react query cache if client available
             if (queryClient) {
-              queryClient.setQueryData(["local-surah-cache", sId], surahData);
-              queryClient.setQueryData(["local-surah-init", sId], (prev: any) =>
+              queryClient.setQueriesData({ queryKey: ["local-surah-cache", sId] }, () => surahData);
+              queryClient.setQueriesData({ queryKey: ["local-surah-init", sId] }, (prev: any) =>
                 prev && Array.isArray(prev.ayahs)
                   ? { ...prev, ayahs: surahData.ayahs.slice(0, 5) }
                   : surahData

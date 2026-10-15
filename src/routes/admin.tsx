@@ -4050,12 +4050,12 @@ function ArticlesAdmin({
 const TRANSLATION_LABELS: Record<string, string> = {
   bn_std: "১. আক্ষরিক অনুবাদ (বাংলা)",
   en_std: "২. Surface Translation (English)",
-  bn: "৩. আধুনিক অনুবাদ (বাংলা)",
-  en: "৪. Modern Translation (English)",
+  bn: "৩. কুরআন অন্বেষা — আধুনিক অনুবাদ (বাংলা)",
+  en: "৪. Qur'an Explorer — Modern Translation (English)",
   scientific_bn: "৫. বৈজ্ঞানিক অনুবাদ (বাংলা)",
   scientific_en: "৬. Scientific Translation (English)",
-  modern_bn: "৩. আধুনিক অনুবাদ (বাংলা)",
-  modern_en: "৪. Modern Translation (English)",
+  modern_bn: "৩. কুরআন অন্বেষা — আধুনিক অনুবাদ (বাংলা)",
+  modern_en: "৪. Qur'an Explorer — Modern Translation (English)",
   conventional_bn: "১. আক্ষরিক অনুবাদ (বাংলা)",
   conventional_en: "২. Surface Translation (English)",
 };
@@ -4158,9 +4158,63 @@ function TranslationsAdmin() {
   });
 
   const currentAyahData = useMemo(() => {
+    const sNum = Number(surah) || 1;
     const aNum = Number(ayah) || 1;
-    return surahDatasetQuery.data?.ayahs?.find((x: any) => Number(x.ayah) === aNum) || null;
-  }, [surahDatasetQuery.data, ayah]);
+    const baseAyah = surahDatasetQuery.data?.ayahs?.find((x: any) => Number(x.ayah) === aNum) || {
+      surah: sNum,
+      ayah: aNum,
+      words: [],
+    };
+
+    const merged = { ...baseAyah };
+
+    // 1. Cloud verses table overrides
+    const cloudV = cloudVersesQuery.data?.find((v: any) => Number(v.ayah) === aNum);
+    if (cloudV) {
+      if (cloudV.modern_translation_bn) merged.modern_translation_bn = cloudV.modern_translation_bn;
+      if (cloudV.modern_translation_en) merged.modern_translation_en = cloudV.modern_translation_en;
+      if (cloudV.conventional_bn) merged.conventional_bn = cloudV.conventional_bn;
+      if (cloudV.conventional_en) merged.conventional_en = cloudV.conventional_en;
+      if (cloudV.meta_bn) merged.meta_bn = cloudV.meta_bn;
+      if (cloudV.meta_en) merged.meta_en = cloudV.meta_en;
+    }
+
+    // 2. verse_translations overrides
+    const trans = list.data?.filter((t: any) => Number(t.ayah) === aNum) || [];
+    for (const t of trans) {
+      if ((t.lang === "bn" || t.lang === "modern_bn") && t.text) {
+        merged.modern_translation_bn = t.text;
+      } else if ((t.lang === "en" || t.lang === "modern_en") && t.text) {
+        merged.modern_translation_en = t.text;
+      } else if ((t.lang === "bn_std" || t.lang === "conventional_bn") && t.text) {
+        merged.conventional_bn = t.text;
+      } else if ((t.lang === "en_std" || t.lang === "conventional_en") && t.text) {
+        merged.conventional_en = t.text;
+      } else if (t.lang === "scientific_bn" && t.text) {
+        merged.scientific_translation_bn = t.text;
+      } else if (t.lang === "scientific_en" && t.text) {
+        merged.scientific_translation_en = t.text;
+      }
+    }
+
+    // 3. Local storage overrides
+    try {
+      const saved = localStorage.getItem(`quran_ayah_meta_${sNum}_${aNum}`);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.modern_translation_bn) merged.modern_translation_bn = parsed.modern_translation_bn;
+        if (parsed.modern_translation_en) merged.modern_translation_en = parsed.modern_translation_en;
+        if (parsed.conventional_bn) merged.conventional_bn = parsed.conventional_bn;
+        if (parsed.conventional_en) merged.conventional_en = parsed.conventional_en;
+        if (parsed.scientific_translation_bn) merged.scientific_translation_bn = parsed.scientific_translation_bn;
+        if (parsed.scientific_translation_en) merged.scientific_translation_en = parsed.scientific_translation_en;
+        if (parsed.meta_bn) merged.meta_bn = parsed.meta_bn;
+        if (parsed.meta_en) merged.meta_en = parsed.meta_en;
+      }
+    } catch {}
+
+    return merged;
+  }, [surahDatasetQuery.data, cloudVersesQuery.data, list.data, surah, ayah]);
 
   // Load existing metadata and translation text whenever surah, ayah, or translation type changes
   useEffect(() => {
@@ -4177,11 +4231,6 @@ function TranslationsAdmin() {
         const saved = localStorage.getItem(`quran_ayah_meta_${sNum}_${aNum}`);
         if (saved) {
           localObj = JSON.parse(saved);
-          const isSavedAfterWipe = typeof localObj?.saved_at === "number" && localObj.saved_at > 1789704000000;
-          if (!isSavedAfterWipe && localObj) {
-            delete localObj.modern_translation_bn;
-            delete localObj.modern_translation_en;
-          }
         }
       } catch {}
 
@@ -4213,6 +4262,19 @@ function TranslationsAdmin() {
         setText(matchedTrans.text || "");
         setNote(matchedTrans.note || "");
         return;
+      }
+
+      const matchedCloudVerse = cloudVersesQuery.data?.find((v) => Number(v.ayah) === aNum);
+      if (matchedCloudVerse && !cancelled) {
+        let cvText = "";
+        if (lng === "bn") cvText = matchedCloudVerse.modern_translation_bn || "";
+        else if (lng === "en") cvText = matchedCloudVerse.modern_translation_en || "";
+        else if (lng === "bn_std") cvText = matchedCloudVerse.conventional_bn || "";
+        else if (lng === "en_std") cvText = matchedCloudVerse.conventional_en || "";
+        if (cvText) {
+          setText(cvText);
+          return;
+        }
       }
 
       // 3. Check local storage specific translation fields
@@ -4818,14 +4880,14 @@ function TranslationsAdmin() {
             </p>
           </div>
 
-          {/* ৩টি স্তর গ্রিড */}
-          <div className="grid gap-3 sm:grid-cols-3 pt-1">
+          {/* ৪টি স্তর গ্রিড */}
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 pt-1">
             {/* ১. আক্ষরিক অনুবাদ */}
             <div className="rounded-lg border border-border/80 bg-background p-3 space-y-2 flex flex-col justify-between">
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-muted-foreground">১. আক্ষরিক অনুবাদ</span>
-                  <span className="text-[10px] bg-muted text-muted-foreground px-1.5 py-0.5 rounded font-medium">Surface</span>
+                  <span className="text-[10px] bg-muted text-muted-foreground px-1.5 py-0.5 rounded font-medium">বাংলা</span>
                 </div>
                 <p className="text-xs text-foreground leading-relaxed">
                   <FormattedTranslation text={currentAyahData.conventional_bn || currentAyahData.translation_bn || "—"} />
@@ -4847,7 +4909,7 @@ function TranslationsAdmin() {
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-purple-700 dark:text-purple-300">২. কুরআন অন্বেষা</span>
-                  <span className="text-[10px] bg-purple-500/20 text-purple-700 dark:text-purple-300 px-1.5 py-0.5 rounded font-bold">Qur'an Explorer</span>
+                  <span className="text-[10px] bg-purple-500/20 text-purple-700 dark:text-purple-300 px-1.5 py-0.5 rounded font-bold">বাংলা</span>
                 </div>
                 <p className="text-xs text-foreground leading-relaxed italic">
                   <FormattedTranslation text={currentAyahData.modern_translation_bn || "—"} />
@@ -4860,15 +4922,37 @@ function TranslationsAdmin() {
                 className="h-7 text-xs w-full mt-2 border-purple-500/40 text-purple-700 dark:text-purple-300 hover:bg-purple-500/15 cursor-pointer font-medium"
                 onClick={() => handleSelectLayerToEdit("bn")}
               >
-                <Pencil className="size-3 mr-1" /> কুরআন অন্বেষা এডিট করুন
+                <Pencil className="size-3 mr-1" /> কুরআন অন্বেষা এডিট
               </Button>
             </div>
 
-            {/* ৩. বৈজ্ঞানিক অনুবাদ */}
+            {/* ৩. Qur'an Explorer (English) */}
+            <div className="rounded-lg border border-indigo-500/30 bg-indigo-500/5 dark:bg-indigo-500/10 p-3 space-y-2 flex flex-col justify-between">
+              <div className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300">৩. Qur'an Explorer</span>
+                  <span className="text-[10px] bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 px-1.5 py-0.5 rounded font-bold">English</span>
+                </div>
+                <p className="text-xs text-foreground leading-relaxed font-serif italic">
+                  <FormattedTranslation text={currentAyahData.modern_translation_en || "—"} />
+                </p>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-7 text-xs w-full mt-2 border-indigo-500/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/15 cursor-pointer font-medium"
+                onClick={() => handleSelectLayerToEdit("en")}
+              >
+                <Pencil className="size-3 mr-1" /> Explorer Edit
+              </Button>
+            </div>
+
+            {/* ৪. বৈজ্ঞানিক অনুবাদ */}
             <div className="rounded-lg border border-teal-500/30 bg-teal-500/5 dark:bg-teal-500/10 p-3 space-y-2 flex flex-col justify-between">
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-teal-700 dark:text-teal-300">৩. বৈজ্ঞানিক অনুবাদ</span>
+                  <span className="text-xs font-bold text-teal-700 dark:text-teal-300">৪. বৈজ্ঞানিক অনুবাদ</span>
                   <span className="text-[10px] bg-teal-500/20 text-teal-700 dark:text-teal-300 px-1.5 py-0.5 rounded font-bold">Scientific</span>
                 </div>
                 <p className="text-xs text-foreground leading-relaxed italic">
@@ -4882,7 +4966,7 @@ function TranslationsAdmin() {
                 className="h-7 text-xs w-full mt-2 border-teal-500/40 text-teal-700 dark:text-teal-300 hover:bg-teal-500/15 cursor-pointer font-medium"
                 onClick={() => handleSelectLayerToEdit("scientific_bn")}
               >
-                <Pencil className="size-3 mr-1" /> বৈজ্ঞানিক অনুবাদ এডিট করুন
+                <Pencil className="size-3 mr-1" /> বৈজ্ঞানিক এডিট
               </Button>
             </div>
           </div>
@@ -4990,8 +5074,8 @@ function TranslationsAdmin() {
             >
               <option value="bn_std">১. আক্ষরিক অনুবাদ (বাংলা)</option>
               <option value="en_std">২. Surface Translation (English)</option>
-              <option value="bn">৩. আধুনিক অনুবাদ (বাংলা)</option>
-              <option value="en">৪. Modern Translation (English)</option>
+              <option value="bn">৩. কুরআন অন্বেষা — আধুনিক অনুবাদ (বাংলা)</option>
+              <option value="en">৪. Qur'an Explorer — Modern Translation (English)</option>
               <option value="scientific_bn">৫. বৈজ্ঞানিক অনুবাদ (বাংলা)</option>
               <option value="scientific_en">৬. Scientific Translation (English)</option>
             </select>
