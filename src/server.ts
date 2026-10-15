@@ -145,7 +145,8 @@ export default {
       const url = new URL(request.url);
 
       // Canonical Domain Redirect: enforce apex domain wooniche.com
-      if (url.hostname === "www.wooniche.com") {
+      if (url.hostname === "www.wooniche.com" || url.hostname === "quran.wooniche.com") {
+        url.protocol = "https:";
         url.hostname = "wooniche.com";
         return Response.redirect(url.toString(), 301);
       }
