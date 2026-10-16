@@ -3,10 +3,22 @@ import { get, set, del, clear } from "idb-keyval";
 
 /** Cache Storage buckets */
 export const AUDIO_CACHE = "quran-audio-v1";
-export const SURAH_TEXT_CACHE = "quran-text-v8";
-const IDB_NAME = "quran_offline_storage_v5";
+export const SURAH_TEXT_CACHE = "quran-text-v9";
+const IDB_NAME = "quran_offline_storage_v6";
 const AUDIO_STORE = "offline_audio";
 const SURAH_STORE = "offline_surahs";
+
+// Purge obsolete pre-scientific translation cache from client storage
+if (typeof window !== "undefined") {
+  try {
+    if ("indexedDB" in window) {
+      indexedDB.deleteDatabase("quran_offline_storage_v5");
+    }
+    if ("caches" in window) {
+      caches.delete("quran-text-v8").catch(() => {});
+    }
+  } catch {}
+}
 
 /** IndexedDB helper for 100% reliable persistence in Web, PWA, and APK WebViews */
 function openOfflineDB(): Promise<IDBDatabase> {

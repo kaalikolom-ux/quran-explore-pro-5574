@@ -55,7 +55,6 @@ export function normalizeHeadersFile(filePath) {
   const immutablePaths = [
     "/assets/*",
     "/fonts/*",
-    "/data/*",
     "/*.ico",
     "/*.png",
     "/*.jpg",
@@ -83,6 +82,24 @@ export function normalizeHeadersFile(filePath) {
         value: "*",
       });
     }
+  }
+
+  // /data/* contains dynamic Quran & article JSON data — must revalidate so updates are instant
+  if (sections.has("/data/*")) {
+    const m = sections.get("/data/*");
+    m.set("cache-control", {
+      originalName: "Cache-Control",
+      value: "public, max-age=0, must-revalidate",
+    });
+    m.set("cloudflare-cdn-cache-control", {
+      originalName: "Cloudflare-CDN-Cache-Control",
+      value: "no-cache",
+    });
+    m.set("access-control-allow-origin", {
+      originalName: "Access-Control-Allow-Origin",
+      value: "*",
+    });
+    m.delete("expires");
   }
 
   // Remove overlapping redundant rules that cause duplicate or conflicting Cache-Control in Cloudflare

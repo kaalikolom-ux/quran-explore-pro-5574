@@ -770,7 +770,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
   return data;
 };
 
-const APP_DATA_VERSION = "20260920_v12_wipe_browser_cache";
+const APP_DATA_VERSION = "20261016_v14_scientific_translation";
 
 const isCapacitorPlatform = (): boolean => {
   if (typeof window === "undefined") return false;
@@ -794,16 +794,29 @@ const getSurahJsonUrl = (sId: number, isInit = false): string => {
 const inMemorySurahCache = new Map<number, SurahData>();
 const inFlightSurahFetches = new Map<number, Promise<SurahData>>();
 
+const isOfflineDataStale = (sId: number, data: any): boolean => {
+  if (!data?.ayahs || !Array.isArray(data.ayahs)) return true;
+  // If Surah 70 is loaded from cache but lacks scientific_translation_bn, it's obsolete!
+  if (sId === 70 && data.ayahs[0] && !data.ayahs[0].scientific_translation_bn) {
+    return true;
+  }
+  return false;
+};
+
 const fetchSurahData = async (sId: number): Promise<SurahData> => {
   // 1. In-memory RAM Cache (Instant 0ms)
   if (inMemorySurahCache.has(sId)) {
-    return inMemorySurahCache.get(sId)!;
+    const memData = inMemorySurahCache.get(sId)!;
+    if (!isOfflineDataStale(sId, memData)) {
+      return memData;
+    }
+    inMemorySurahCache.delete(sId);
   }
 
   // 2. Offline / Persistent Cache (IndexedDB + Cache Storage - 10-20ms)
   try {
     const offlineData = await getSurahOffline(sId);
-    if (offlineData?.ayahs && offlineData.ayahs.length > 5) {
+    if (offlineData?.ayahs && offlineData.ayahs.length > 5 && !isOfflineDataStale(sId, offlineData)) {
       sanitizeSurahData(offlineData, sId);
       applyLocalMetaOverrides(sId, offlineData);
       inMemorySurahCache.set(sId, offlineData);
@@ -896,7 +909,7 @@ const fetchSurahInitData = async (sId: number, targetAyah?: number): Promise<Sur
     }
     try {
       const offlineData = await getSurahOffline(sId);
-      if (offlineData?.ayahs && offlineData.ayahs.length >= targetAyah) {
+      if (offlineData?.ayahs && offlineData.ayahs.length >= targetAyah && !isOfflineDataStale(sId, offlineData)) {
         sanitizeSurahData(offlineData, sId);
         applyLocalMetaOverrides(sId, offlineData);
         inMemorySurahCache.set(sId, offlineData);
@@ -908,13 +921,17 @@ const fetchSurahInitData = async (sId: number, targetAyah?: number): Promise<Sur
 
   // 1. In-memory check (0ms)
   if (inMemorySurahCache.has(sId)) {
-    return inMemorySurahCache.get(sId)!;
+    const memData = inMemorySurahCache.get(sId)!;
+    if (!isOfflineDataStale(sId, memData)) {
+      return memData;
+    }
+    inMemorySurahCache.delete(sId);
   }
 
   // 2. Offline fallback (IndexedDB) - if user has visited or downloaded before, instant!
   try {
     const offlineData = await getSurahOffline(sId);
-    if (offlineData?.ayahs && offlineData.ayahs.length > 0) {
+    if (offlineData?.ayahs && offlineData.ayahs.length > 0 && !isOfflineDataStale(sId, offlineData)) {
       sanitizeSurahData(offlineData, sId);
       applyLocalMetaOverrides(sId, offlineData);
       inMemorySurahCache.set(sId, offlineData);
