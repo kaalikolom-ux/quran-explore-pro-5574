@@ -13,7 +13,7 @@ function fetchUrl(url) {
     https.get(url, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
         let redirect = res.headers.location;
-        if (redirect.startsWith('/')) redirect = 'https://wooniche.com' + redirect;
+        if (redirect.startsWith('/')) redirect = 'https://quraan.bd' + redirect;
         return fetchUrl(redirect).then(resolve).catch(reject);
       }
       if (res.statusCode !== 200) {
@@ -112,7 +112,9 @@ async function main() {
   html = html.replace(/<script[^>]*challenge-platform[\s\S]*?<\/script>/gi, '');
   html = html.replace(/<script>\(function\(\)\{function c\(\)[\s\S]*?challenge-platform[\s\S]*?<\/script>/gi, '');
 
-  // Update branding in pre-rendered HTML
+  // Update branding & domain in pre-rendered HTML
+  html = html.replace(/https:\/\/wooniche\.com/g, 'https://quraan.bd');
+  html = html.replace(/https:\/\/www\.wooniche\.com/g, 'https://quraan.bd');
   html = html.replace(/আধুনিক অনুবাদ \(আলম এম\)/g, 'কুরআন অন্বেষা');
   html = html.replace(/Modern Translation \(Alam M\)/g, "Qur'an Explorer");
   html = html.replace(/আধুনিক অনুবাদ/g, 'কুরআন অন্বেষা');

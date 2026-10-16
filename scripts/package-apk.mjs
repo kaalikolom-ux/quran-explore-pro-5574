@@ -7,10 +7,16 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 const androidDir = path.join(rootDir, 'android');
-const gradleBat = 'C:\\Users\\Alam M\\.gradle\\wrapper\\dists\\gradle-8.10.2-bin\\a04bxjujx95o3nb99gddekhwo\\gradle-8.10.2\\bin\\gradle.bat';
-const sdkDir = 'C:\\Users\\Alam M\\.tools\\android-sdk';
+const possibleGradlePaths = [
+  'gradle',
+  'gradle.bat',
+  'C:\\Users\\Alam M\\.gradle\\wrapper\\dists\\gradle-8.10.2-bin\\a04bxjujx95o3nb99gddekhwo\\gradle-8.10.2\\bin\\gradle.bat',
+  path.join(process.env.USERPROFILE || '', '.gradle', 'wrapper', 'dists', 'gradle-8.10.2-bin', 'a04bxjujx95o3nb99gddekhwo', 'gradle-8.10.2', 'bin', 'gradle.bat')
+];
+const gradleBat = possibleGradlePaths.find(p => fs.existsSync(p)) || 'gradle';
+const sdkDir = process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT || (fs.existsSync('C:\\Users\\Alam M\\.tools\\android-sdk') ? 'C:\\Users\\Alam M\\.tools\\android-sdk' : path.join(process.env.LOCALAPPDATA || '', 'Android', 'Sdk'));
 const pkgJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 'utf-8'));
-const appVersion = pkgJson.version || '3.3.1';
+const appVersion = pkgJson.version || '3.3.8';
 const builtApk = path.join(androidDir, 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk');
 const outputApkPath = path.join(rootDir, 'public', 'downloads', `Quran-Explorer-Offline-v${appVersion}.apk`);
 
@@ -19,18 +25,25 @@ async function packageApk() {
   console.log(`📱 COMPILING 100% NATIVE OFFLINE ANDROID APK v${appVersion}`);
   console.log('==================================================');
 
-  // Ensure local.properties exists
-  const localProp = path.join(androidDir, 'local.properties');
-  fs.writeFileSync(localProp, 'sdk.dir=C:/Users/Alam M/.tools/android-sdk\n', 'ascii');
+  // Ensure local.properties exists if sdkDir is valid
+  if (fs.existsSync(sdkDir)) {
+    const localProp = path.join(androidDir, 'local.properties');
+    fs.writeFileSync(localProp, `sdk.dir=${sdkDir.replace(/\\/g, '/')}\n`, 'ascii');
+  }
 
   // Run Gradle assembleDebug
   console.log('⚙️ Running Gradle assembleDebug with Android SDK 34 & v2 Signature Scheme...');
   const env = { ...process.env, ANDROID_HOME: sdkDir };
-  execSync(`"${gradleBat}" --no-daemon assembleDebug`, {
-    cwd: androidDir,
-    env,
-    stdio: 'inherit'
-  });
+  try {
+    execSync(`"${gradleBat}" --no-daemon assembleDebug`, {
+      cwd: androidDir,
+      env,
+      stdio: 'inherit'
+    });
+  } catch (err) {
+    console.error('Local Gradle assembly failed. APK can be built via GitHub Actions tag push: v' + appVersion + '-apk');
+    throw err;
+  }
 
   if (!fs.existsSync(builtApk)) {
     throw new Error(`Built APK not found at ${builtApk}`);

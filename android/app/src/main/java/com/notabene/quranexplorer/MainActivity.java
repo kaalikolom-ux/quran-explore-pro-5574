@@ -317,7 +317,7 @@ public class MainActivity extends AppCompatActivity {
                 java.net.HttpURLConnection conn = (java.net.HttpURLConnection) onlineUrl.openConnection();
                 conn.setConnectTimeout(5000);
                 conn.setReadTimeout(10000);
-                conn.setRequestProperty("User-Agent", "QuranExplorerApp/3.0.6");
+                conn.setRequestProperty("User-Agent", "QuranExplorerApp/3.3.8");
                 int respCode = conn.getResponseCode();
                 if (respCode >= 200 && respCode < 300) {
                     is = conn.getInputStream();
@@ -558,7 +558,7 @@ public class MainActivity extends AppCompatActivity {
                             java.net.HttpURLConnection conn = (java.net.HttpURLConnection) url.openConnection();
                             conn.setConnectTimeout(8000);
                             conn.setReadTimeout(25000);
-                            conn.setRequestProperty("User-Agent", "Mozilla/5.0 QuranExplorer/3.1.1");
+                            conn.setRequestProperty("User-Agent", "Mozilla/5.0 QuranExplorer/3.3.8");
                             int code = conn.getResponseCode();
                             if (code >= 200 && code < 300) {
                                 try (InputStream in = conn.getInputStream();

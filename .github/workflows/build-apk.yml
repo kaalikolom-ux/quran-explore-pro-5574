@@ -41,14 +41,16 @@ jobs:
       - name: Collect Output APK
         run: |
           mkdir -p dist-apk
-          find android/app/build/outputs/apk/debug -name "*.apk" -exec cp {} dist-apk/Quran-Explorer-Offline-v3.2.7.apk \;
-          cp dist-apk/Quran-Explorer-Offline-v3.2.7.apk dist-apk/Quran-Explorer-Offline.apk
+          APK_FILE=$(find android/app/build/outputs/apk/debug -name "*.apk" | head -n 1)
+          cp "$APK_FILE" dist-apk/Quran-Explorer-Offline-v3.3.8.apk
+          cp "$APK_FILE" dist-apk/Quran-Explorer-Offline-Latest.apk
+          cp "$APK_FILE" dist-apk/Quran-Explorer-Offline.apk
           ls -la dist-apk/
 
       - name: Upload APK as GitHub Action Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Quran-Explorer-Offline-v3.2.7-APK
+          name: Quran-Explorer-Offline-v3.3.8-APK
           path: dist-apk/*.apk
           retention-days: 30
 
@@ -57,31 +59,33 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         with:
           tag_name: ${{ github.ref_name }}
-          name: "Quran Explorer Offline APK v3.2.7 (notabene inc. Official Release - Package com.notabene.quranexplorer)"
+          name: "Quran Explorer Offline APK v3.3.8 (notabene inc. Official Release - Package com.notabene.quranexplorer)"
           body: |
-            ## 📱 কুরআন অন্বেষা — 100% অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.2.7)
+            ## 📱 কুরআন অন্বেষা — 100% অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.3.8)
             
             **নোটাবিনে ইনকর্পোরেটেড (notabene inc.)** কর্তৃক প্রকাশিত ও পরিচালিত অফিসিয়াল মোবাইল অ্যাপ্লিকেশন।
             
             ### 🏷️ অ্যাপ মেটাডাটা ও স্পেসিফিকেশন:
             - **প্যাকেজ নেম (Application ID):** `com.notabene.quranexplorer`
-            - **ভার্সন:** 3.2.7 (Build 327)
+            - **ভার্সন:** 3.3.8 (Build 338)
             - **ডেভেলপার ও পাবলিশার:** notabene inc.
             - **গবেষণা ও পরিকল্পনা:** Alam M
-            - **সাপোর্ট ইমেইল:** `support@notabene.com` (বিকল্প: `contact@wooniche.com`)
-            - **অফিসিয়াল ওয়েবসাইট:** `https://wooniche.com`
-            - **প্রাইভেসি পলিসি:** `https://wooniche.com/privacy`
+            - **সাপোর্ট ইমেইল:** `support@notabene.com` (বিকল্প: `contact@quraan.bd`)
+            - **অফিসিয়াল ওয়েবসাইট:** `https://quraan.bd`
+            - **প্রাইভেসি পলিসি:** `https://quraan.bd/privacy`
             - **কপিরাইট:** © 2026 notabene inc. All rights reserved. Developed by notabene inc.
             
-            ### ✨ নতুন কী রয়েছে (v3.2.7 রিলিজ):
+            ### ✨ নতুন কী রয়েছে (v3.3.8 রিলিজ):
+            - **🌐 নতুন অফিসিয়াল ডোমেন quraan.bd:** সম্পূর্ণ সিস্টেম নতুন ডোমেন quraan.bd এর সাথে অপ্টিমাইজড ও অটো-সিঙ্কড।
             - **📑 প্রতি পেইজে সর্বোচ্চ ৬টি পোস্ট কার্ড ও পূর্ণাঙ্গ পেজিনেশন:** মোবাইল এপে সকল পেইজে (হোম, আর্টিকেল আর্কাইভ, লেখক ডিরেক্টরি, লেখকের রচনাবলী, বুকমার্কস) ৬টি পোস্ট কার্ড ও দ্রুত পেজিনেশন নেভিগেশন।
-            - **🧹 স্বয়ংক্রিয় ওয়েবভিউ ক্যাশ ক্লিয়ার:** নতুন Build 327 ইনস্টল হওয়ার সাথে সাথে মোবাইল অ্যাপটি স্বয়ংক্রিয়ভাবে পূর্বের ক্যাশ ক্লিন করে নতুন ইন্টারফেস লোড করবে।
+            - **🧹 স্বয়ংক্রিয় ওয়েবভিউ ক্যাশ ক্লিয়ার:** নতুন Build 338 ইনস্টল হওয়ার সাথে সাথে মোবাইল অ্যাপটি স্বয়ংক্রিয়ভাবে পূর্বের ক্যাশ ক্লিন করে নতুন ইন্টারফেস লোড করবে।
             - **⚡ ৭টি পূর্ণাঙ্গ ইংরেজি অনুবাদ ১০০% অফলাইন এম্বেড:** পিকথল, ইউসুফ আলী, শাকির, মুহাম্মদ সারওয়ার, মহসিন খান, আর্বেরি এবং সহীহ ইন্টারন্যাশনাল।
             - **১১৪টি সুরা ১০০% অফলাইন:** শব্দে শব্দে বাংলা অর্থ, ইংরেজি অনুবাদ, ব্যাকরণ ও তাফসির ডাটা সরাসরি অ্যাপের ভেতর অন্তর্ভুক্ত।
             
-            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v3.2.7.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
+            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v3.3.8.apk** বা **Quran-Explorer-Offline-Latest.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
           files: |
-            dist-apk/Quran-Explorer-Offline-v3.2.7.apk
+            dist-apk/Quran-Explorer-Offline-v3.3.8.apk
+            dist-apk/Quran-Explorer-Offline-Latest.apk
             dist-apk/Quran-Explorer-Offline.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
