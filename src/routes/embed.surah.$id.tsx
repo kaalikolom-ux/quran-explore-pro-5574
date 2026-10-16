@@ -163,20 +163,41 @@ function EmbedSurahPage() {
       {/* আরবী টেক্সট (শব্দে শব্দে অর্থসহ) */}
       <div className="my-3">
         {showWbw && Array.isArray(ayah.words) && ayah.words.length > 0 ? (
-          <div className="flex flex-row-reverse flex-wrap gap-1.5 sm:gap-2 justify-end my-2">
-            {ayah.words.map((w: any, idx: number) => (
-              <div
-                key={idx}
-                className="flex flex-col items-center bg-card/40 hover:bg-card border border-border/40 rounded-lg px-2 py-1.5 min-w-[46px] transition-colors"
-              >
-                <span className="arabic text-lg sm:text-xl leading-relaxed text-foreground select-text font-serif">
-                  {w.text_uthmani}
-                </span>
-                <span className="text-[10px] text-primary/90 mt-0.5 text-center leading-tight">
-                  {w.translation_bn}
-                </span>
-              </div>
-            ))}
+          <div dir="rtl" className="w-full flex flex-wrap gap-1.5 sm:gap-2 justify-start my-2">
+            {ayah.words.map((w: any, idx: number) => {
+              const isMarker =
+                w.grammar_bn === "মার্কার" ||
+                w.char_type_name === "end" ||
+                /^[\u0660-\u0669\d]+$/.test((w.text_uthmani || "").trim());
+
+              if (isMarker) {
+                return (
+                  <div
+                    key={idx}
+                    className="flex flex-col items-center justify-center p-1 self-center select-none"
+                    title={`আয়াত ${ayah.ayah} সমাপ্তি`}
+                  >
+                    <span className="inline-flex items-center justify-center min-w-7 h-7 px-1 rounded-full border border-primary/50 bg-primary/10 text-primary font-bold text-xs font-arabic">
+                      ۝{w.text_uthmani}
+                    </span>
+                  </div>
+                );
+              }
+
+              return (
+                <div
+                  key={idx}
+                  className="flex flex-col items-center bg-card/40 hover:bg-card border border-border/40 rounded-lg px-2 py-1.5 min-w-[46px] transition-colors"
+                >
+                  <span className="arabic text-lg sm:text-xl leading-relaxed text-foreground select-text font-serif">
+                    {w.text_uthmani}
+                  </span>
+                  <span className="text-[10px] text-primary/90 mt-0.5 text-center leading-tight">
+                    {w.translation_bn}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         ) : (
           <p

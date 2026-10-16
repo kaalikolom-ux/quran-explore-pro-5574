@@ -1551,9 +1551,37 @@ const AyahCard = React.memo(function AyahCard({
       <div
         dir="rtl"
         style={{ display: showArabic ? "flex" : "none" }}
-        className="flex-wrap items-center justify-start gap-x-4 gap-y-4 py-2 border-b border-border/40"
+        className="w-full flex-wrap items-center justify-start gap-x-3.5 sm:gap-x-4 gap-y-4 py-2 border-b border-border/40 select-text"
       >
         {ayah.words.map((word) => {
+          const isMarker =
+            word.grammar_bn === "মার্কার" ||
+            word.char_type_name === "end" ||
+            /^[\u0660-\u0669\d]+$/.test((word.text_uthmani || "").trim());
+
+          if (isMarker) {
+            return (
+              <div
+                key={word.position}
+                className="flex flex-col items-center justify-center p-1 self-center select-none"
+                title={lang === "bn" ? `আয়াত ${formatNumber(ayah.ayah, "bn")} সমাপ্তি` : `Ayah ${ayah.ayah} End Marker`}
+              >
+                <span
+                  className="inline-flex items-center justify-center min-w-8 h-8 px-1.5 rounded-full border border-primary/50 bg-primary/10 text-primary font-bold shadow-2xs font-arabic"
+                  style={{ fontSize: `${Math.max(13, arabicFontSize - 8)}px` }}
+                >
+                  ۝{word.text_uthmani}
+                </span>
+                <span
+                  style={{ display: showWordByWord ? "block" : "none" }}
+                  className="text-[10px] text-muted-foreground/80 mt-0.5 font-medium tracking-tight"
+                >
+                  {lang === "bn" ? `আয়াত ${formatNumber(ayah.ayah, "bn")}` : `Ayah ${ayah.ayah}`}
+                </span>
+              </div>
+            );
+          }
+
           const isActiveWord = isPlaying && activeWordPos === word.position;
           return (
             <div
