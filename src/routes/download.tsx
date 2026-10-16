@@ -83,7 +83,7 @@ function DownloadPage() {
             {/* মেটাডাটা ব্যাজ গ্রিড */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs">
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
-                🏷️ Version: <strong className="text-[#a16e03] dark:text-[#ecd599] font-bold">3.3.8</strong>
+                🏷️ Version: <strong className="text-[#a16e03] dark:text-[#ecd599] font-bold">3.3.9</strong>
               </span>
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
                 🏢 Publisher: <strong className="text-foreground font-bold">notabene inc.</strong>
@@ -102,9 +102,9 @@ function DownloadPage() {
             {/* ডাউনলোড অ্যাকশন বাটন */}
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <Button asChild size="lg" className="w-full sm:w-auto h-12 px-8 text-sm font-bold rounded-2xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] shadow-lg shadow-[rgba(184,142,88,0.35)] cursor-pointer">
-                <a href="/downloads/Quran-Explorer-Offline-v3.3.8.apk" download="Quran-Explorer-Offline-v3.3.8.apk">
+                <a href="/downloads/Quran-Explorer-Offline-v3.3.9.apk" download="Quran-Explorer-Offline-v3.3.9.apk">
                   <Download className="size-4.5 mr-2 text-[#0b0f13]" />
-                  <span>{lang === "bn" ? "অ্যান্ড্রয়েড APK ডাউনলোড (v3.3.8)" : "Download Android APK (v3.3.8)"}</span>
+                  <span>{lang === "bn" ? "অ্যান্ড্রয়েড APK ডাউনলোড (v3.3.9)" : "Download Android APK (v3.3.9)"}</span>
                 </a>
               </Button>
               <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-12 px-6 text-sm font-bold rounded-2xl border-[#c4aa82]/60 dark:border-border bg-card/80 hover:bg-secondary/80 text-foreground cursor-pointer shadow-sm">

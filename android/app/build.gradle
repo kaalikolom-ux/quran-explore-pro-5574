@@ -10,8 +10,8 @@ android {
         applicationId "com.notabene.quranexplorer"
         minSdk 24
         targetSdk 34
-        versionCode 338
-        versionName "3.3.8"
+        versionCode 339
+        versionName "3.3.9"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

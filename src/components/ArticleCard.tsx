@@ -1,6 +1,7 @@
 // src/components/ArticleCard.tsx
 import React from "react";
 import { Link } from "@tanstack/react-router";
+import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 export interface ArticleCardProps {
   article: {
@@ -85,14 +86,31 @@ export function ArticleCard({
     <Link
       to="/articles/$slug"
       params={{ slug }}
-      className={`card-soft progressive-article-card group relative flex flex-col justify-between p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-border/80 dark:border-border/60 bg-[#0c141f]/95 dark:bg-[#0b131e]/90 hover:border-[#b88e58]/70 dark:hover:border-[#b88e58]/60 hover:shadow-[0_4px_22px_rgba(184,142,88,0.18)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer min-h-[110px] sm:min-h-[118px] h-full w-full overflow-hidden text-left ${className}`}
+      className={`group relative flex flex-col justify-between p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer min-h-[110px] sm:min-h-[118px] h-full w-full overflow-hidden contain-paint text-left ${className}`}
     >
+      {/* হোম পেইজের হিরো সেকশনের মতো ব্র্যান্ড ব্যাকগ্রাউন্ড আবহ ও সূক্ষ্ম আর্টওয়ার্ক */}
+      <PageHeroBackground
+        alt={title}
+        intensity="subtle"
+        loading="lazy"
+      />
+
+      {/* গোল্ডেন অ্যাম্বিয়েন্ট আভা (Golden Ambient Glow) */}
+      <div
+        aria-hidden="true"
+        className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none"
+      />
+
       {/* ওপরের ডানদিকের কোনায় সোনালী ছোট অক্ষরে বাটনের মতো হোভার ইফেক্ট ক্যাটাগরী */}
-      <div className="flex items-center justify-end w-full mb-1.5 shrink-0">
+      <div className="relative z-10 flex items-center justify-end w-full mb-1.5 shrink-0">
         {categoryName && (
           <span
             onClick={handleCategoryClick}
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-[#b88e58] dark:text-[#ecd599] border border-[#c4aa82]/40 dark:border-[#b88e58]/35 bg-[#b88e58]/10 hover:bg-[#b88e58]/25 hover:border-[#b88e58]/75 hover:text-[#d4af6a] dark:hover:text-[#f3e5ab] transition-all cursor-pointer shadow-2xs shrink-0 select-none ml-auto"
+            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599] border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[#fbf7ee]/90 dark:bg-[#12171f]/90 hover:bg-white dark:hover:bg-[#181f2a] hover:border-[#b88e58] hover:text-[#b07818] dark:hover:text-[#f3e5ab] transition-all cursor-pointer shadow-2xs shrink-0 select-none ml-auto"
             title={categoryName}
           >
             {categoryName}
@@ -101,15 +119,15 @@ export function ArticleCard({
       </div>
 
       {/* মাঝে: শুধু পোষ্টের সম্পূর্ণ শিরোনাম — বোল্ড ছাড়া মার্জিত মিডিয়াম ফন্টে পুরো শিরোনাম দৃশ্যমান */}
-      <div className="flex-1 flex items-center my-1 pr-0.5">
-        <h3 className="font-serif font-medium sm:font-semibold text-xs sm:text-[13.5px] leading-[1.48] text-white group-hover:text-[#d4af6a] dark:group-hover:text-[#ecd599] transition-colors break-words w-full">
+      <div className="relative z-10 flex-1 flex items-center my-1 pr-0.5">
+        <h3 className="font-serif font-medium sm:font-semibold text-xs sm:text-[13.5px] leading-[1.48] text-stone-900 dark:text-white group-hover:text-[#8e5a07] dark:group-hover:text-[#ecd599] transition-colors break-words w-full">
           {title}
         </h3>
       </div>
 
       {/* নীচের ডানদিকের কোনায় লেখকের নাম */}
-      <div className="mt-2 pt-1.5 flex items-center justify-end w-full text-[11px] sm:text-xs border-t border-white/10 shrink-0">
-        <span className="text-[11px] sm:text-xs text-stone-300 dark:text-stone-300 font-medium group-hover:text-stone-100 transition-colors shrink-0 ml-auto flex items-center gap-1">
+      <div className="relative z-10 mt-2 pt-1.5 flex items-center justify-end w-full text-[11px] sm:text-xs border-t border-[#c4aa82]/35 dark:border-white/10 shrink-0">
+        <span className="text-[11px] sm:text-xs text-[#5c4936] dark:text-stone-300 font-medium group-hover:text-stone-900 dark:group-hover:text-white transition-colors shrink-0 ml-auto flex items-center gap-1">
           <span className="opacity-75">✍️</span>
           <span>{authorName}</span>
         </span>

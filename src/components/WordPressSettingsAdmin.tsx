@@ -3399,14 +3399,14 @@ export function WordPressSettingsAdmin({
                 <div className="p-3 rounded-lg border border-border/80 bg-card flex flex-col justify-between space-y-2">
                   <div>
                     <span className="text-xs font-bold text-foreground block">
-                      ১০০% অফলাইন APK (v3.3.8)
+                      ১০০% অফলাইন APK (v3.3.9)
                     </span>
                     <span className="text-[11px] text-muted-foreground">
                       ১১৪ সূরা প্রি-ইনস্টল করা • সাইজ ~২৩.৫ MB
                     </span>
                   </div>
                   <Button asChild size="sm" variant="outline" className="h-7 text-xs border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10">
-                    <a href="/downloads/Quran-Explorer-Offline-v3.3.8.apk" download="Quran-Explorer-Offline-v3.3.8.apk">
+                    <a href="/downloads/Quran-Explorer-Offline-v3.3.9.apk" download="Quran-Explorer-Offline-v3.3.9.apk">
                       <Download className="size-3 mr-1.5" />
                       APK ডাউনলোড
                     </a>
