@@ -467,7 +467,7 @@ function ArticlesTopicsPage() {
               </div>
             ) : (
               <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 items-stretch">
                   {paginatedTopicArticles.map((art: any) => (
                     <ArticleCard
                       key={art.id || art.slug}

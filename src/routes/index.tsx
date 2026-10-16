@@ -931,7 +931,7 @@ function HomePage() {
           </div>
           {homeArticlesList.length > 0 ? (
             <>
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 w-full min-w-0">
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 w-full min-w-0 items-stretch">
                 {displayedHomeArticles.map((a: any) => (
                   <ArticleCard key={a.id || a.slug} article={a} lang={lang} />
                 ))}

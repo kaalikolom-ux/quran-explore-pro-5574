@@ -85,10 +85,10 @@ export function ArticleCard({
     <Link
       to="/articles/$slug"
       params={{ slug }}
-      className={`card-soft progressive-article-card group relative flex flex-col justify-between p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-border/80 dark:border-border/60 bg-[#0c141f]/95 dark:bg-[#0b131e]/90 hover:border-[#b88e58]/70 dark:hover:border-[#b88e58]/60 hover:shadow-[0_4px_22px_rgba(184,142,88,0.18)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer min-h-[96px] sm:min-h-[104px] w-full overflow-hidden text-left ${className}`}
+      className={`card-soft progressive-article-card group relative flex flex-col justify-between p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-border/80 dark:border-border/60 bg-[#0c141f]/95 dark:bg-[#0b131e]/90 hover:border-[#b88e58]/70 dark:hover:border-[#b88e58]/60 hover:shadow-[0_4px_22px_rgba(184,142,88,0.18)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer min-h-[110px] sm:min-h-[118px] h-full w-full overflow-hidden text-left ${className}`}
     >
       {/* ওপরের ডানদিকের কোনায় সোনালী ছোট অক্ষরে বাটনের মতো হোভার ইফেক্ট ক্যাটাগরী */}
-      <div className="flex items-center justify-end w-full mb-1">
+      <div className="flex items-center justify-end w-full mb-1.5 shrink-0">
         {categoryName && (
           <span
             onClick={handleCategoryClick}
@@ -100,13 +100,15 @@ export function ArticleCard({
         )}
       </div>
 
-      {/* মাঝে: শুধু পোষ্টের শিরোনাম — পুরোটাই সাদা কালার, হোভার করলে সোনালী কালার */}
-      <h3 className="font-serif font-bold text-sm sm:text-[15px] leading-snug line-clamp-2 text-white group-hover:text-[#d4af6a] dark:group-hover:text-[#ecd599] transition-colors my-auto pr-1">
-        {title}
-      </h3>
+      {/* মাঝে: শুধু পোষ্টের সম্পূর্ণ শিরোনাম — বোল্ড ছাড়া মার্জিত মিডিয়াম ফন্টে পুরো শিরোনাম দৃশ্যমান */}
+      <div className="flex-1 flex items-center my-1 pr-0.5">
+        <h3 className="font-serif font-medium sm:font-semibold text-xs sm:text-[13.5px] leading-[1.48] text-white group-hover:text-[#d4af6a] dark:group-hover:text-[#ecd599] transition-colors break-words w-full">
+          {title}
+        </h3>
+      </div>
 
       {/* নীচের ডানদিকের কোনায় লেখকের নাম */}
-      <div className="mt-2 pt-1.5 flex items-center justify-end w-full text-[11px] sm:text-xs border-t border-white/10">
+      <div className="mt-2 pt-1.5 flex items-center justify-end w-full text-[11px] sm:text-xs border-t border-white/10 shrink-0">
         <span className="text-[11px] sm:text-xs text-stone-300 dark:text-stone-300 font-medium group-hover:text-stone-100 transition-colors shrink-0 ml-auto flex items-center gap-1">
           <span className="opacity-75">✍️</span>
           <span>{authorName}</span>

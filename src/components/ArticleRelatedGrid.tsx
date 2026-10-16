@@ -21,7 +21,7 @@ export function ArticleRelatedGrid({
   limit = 48,
 }: ArticleRelatedGridProps) {
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = useResponsivePageSize(12, 10);
+  const itemsPerPage = useResponsivePageSize(8, 6);
 
   // Reset page when switching articles
   useEffect(() => {
@@ -83,8 +83,8 @@ export function ArticleRelatedGrid({
         </Link>
       </div>
 
-      {/* সাইডবারযুক্ত পেইজের জন্য ২-কলামের কমপ্যাক্ট আর্টিকেল গ্রিড (১২টি ডেস্কটপ, ১০টি মোবাইল/অ্যাপ) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+      {/* সাইডবারযুক্ত পেইজের জন্য ২-কলামের কমপ্যাক্ট আর্টিকেল গ্রিড (৮টি ডেস্কটপ, ৬টি মোবাইল/অ্যাপ) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 items-stretch">
         {paginatedArticles.map((article) => (
           <ArticleCard
             key={article.id || article.slug}
