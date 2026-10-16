@@ -11,7 +11,7 @@ import { useResponsivePageSize } from "@/hooks/use-mobile";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { STATIC_AUTHORS, STATIC_CATEGORIES } from "@/lib/staticCategories";
 import { isUuid } from "@/lib/utils";
-import { ArticleCardCover } from "@/components/ArticleCardCover";
+import { ArticleCard } from "@/components/ArticleCard";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 export const Route = createFileRoute("/authors/$id")({
@@ -199,7 +199,7 @@ function AuthorDetailPage() {
 
   const searchParams = useSearch({ from: "/authors/$id" });
   const navigate = useNavigate();
-  const postsPerPage = useResponsivePageSize(12, 9);
+  const postsPerPage = useResponsivePageSize(18, 10);
   const rawPage = searchParams.page ? Math.max(1, Number(searchParams.page)) : 1;
   const totalPages = Math.max(1, Math.ceil(authorArticles.length / postsPerPage));
   const currentPage = Math.min(rawPage, totalPages);
@@ -291,64 +291,14 @@ function AuthorDetailPage() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-              {paginatedArticles.map((art: any) => {
-                const title = lang === "en" && art.title_en ? art.title_en : art.title_bn;
-                const excerpt = getCleanExcerpt(
-                  lang === "en" ? art.content_en : art.content_bn,
-                  lang === "en" ? art.excerpt_en : art.excerpt_bn
-                );
-
-                const artCategory = art.category || STATIC_CATEGORIES.find((c) => c.id === art.category_id);
-                const artCategoriesList: any[] = Array.isArray(art.categories) && art.categories.length > 0
-                  ? art.categories
-                  : (artCategory ? [artCategory] : []);
-
-                return (
-                  <div
-                    key={art.id}
-                    className="card-soft group relative flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl border border-border/80 hover:border-primary/40 rounded-2xl"
-                  >
-                    <Link
-                      to="/articles/$slug"
-                      params={{ slug: art.slug }}
-                      aria-label={title}
-                      className="cursor-pointer block relative overflow-hidden"
-                    >
-                      <ArticleCardCover
-                        coverUrl={art.cover_image_url}
-                        title={title}
-                        slugOrId={art.slug || art.id}
-                        categories={artCategoriesList}
-                        lang={lang}
-                      />
-                    </Link>
-
-                    <div className="flex flex-1 flex-col justify-between p-4">
-                      <div>
-                        <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground">
-                          {excerpt}
-                        </p>
-                      </div>
-
-                      <div className="mt-4 pt-3 border-t border-border/50 text-[11px] text-muted-foreground flex items-center justify-between">
-                        <span>
-                          {art.published_at
-                            ? new Date(art.published_at).toLocaleDateString(lang === "en" ? "en-US" : "bn-BD")
-                            : ""}
-                        </span>
-                        <Link
-                          to="/articles/$slug"
-                          params={{ slug: art.slug }}
-                          className="font-medium text-primary hover:underline"
-                        >
-                          পড়ুন →
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+              {paginatedArticles.map((art: any) => (
+                <ArticleCard
+                  key={art.id || art.slug}
+                  article={art}
+                  lang={lang}
+                />
+              ))}
             </div>
 
             <Pagination

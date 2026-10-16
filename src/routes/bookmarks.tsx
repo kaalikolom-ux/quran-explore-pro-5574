@@ -26,7 +26,7 @@ function BookmarksPage() {
   const { t } = usePrefs();
   const { bookmarks, removeBookmark, clearBookmarks } = useBookmarks();
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = useResponsivePageSize(12, 9);
+  const itemsPerPage = useResponsivePageSize(18, 10);
   const totalPages = Math.max(1, Math.ceil(bookmarks.length / itemsPerPage));
 
   useEffect(() => {

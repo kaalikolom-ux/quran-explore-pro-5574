@@ -17,7 +17,7 @@ import { isArticleInTopic, getTopicBySlug } from "@/lib/articleTopics";
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
 import { getCachedDynamicArticles, getSyncCachedArticles, getSyncCachedCategories } from "@/lib/dualSupportSync";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";
-import { ArticleCardCover } from "@/components/ArticleCardCover";
+import { ArticleCard } from "@/components/ArticleCard";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { useAppDesignSettings } from "@/lib/designSync";
 
@@ -537,7 +537,7 @@ function ArticlesIndexPage() {
     return true;
   });
 
-  const postsPerPage = useResponsivePageSize(12, 9);
+  const postsPerPage = useResponsivePageSize(18, 10);
   const rawPage = searchParams.page ? Math.max(1, Number(searchParams.page)) : 1;
   const totalPages = Math.max(1, Math.ceil(filteredArticles.length / postsPerPage));
   const currentPage = Math.min(rawPage, totalPages);
@@ -815,109 +815,21 @@ function ArticlesIndexPage() {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {paginatedArticles.map((art: any) => {
-              const staticMatch = STATIC_ARTICLES_META.find(
-                (s) => s.slug === art.slug || s.id === art.id
-              );
-              const title = lang === "en"
-                ? (art.title_en && !hasBengaliCharacters(art.title_en)
-                    ? art.title_en
-                    : (staticMatch?.title_en || art.title_en || art.title_bn))
-                : (art.title_bn || art.title_en);
-              const excerpt = getCleanExcerpt(
-                lang === "en"
-                  ? (art.excerpt_en && !hasBengaliCharacters(art.excerpt_en) ? art.excerpt_en : (staticMatch?.excerpt_en || art.excerpt_en))
-                  : art.excerpt_bn,
-                lang === "en" ? art.content_en : art.content_bn
-              );
-              const author = authors.find((a) => a.id === art.author_id) || art.author;
-              const authorName = author
-                ? lang === "en" && author.name_en ? author.name_en : author.name_bn
-                : null;
-              const category = categories.find((c) => c.id === art.category_id) || art.category;
-              const artCategoriesList: any[] = Array.isArray(art.categories) && art.categories.length > 0
-                ? art.categories
-                : (category ? [category] : []);
-
-              return (
-                <div
-                  key={art.id}
-                  className="card-soft article-card-progressive group relative flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl border border-border/80 hover:border-primary/40 rounded-2xl"
-                >
-                  <Link
-                    to="/articles/$slug"
-                    params={{ slug: art.slug }}
-                    aria-label={title}
-                    className="cursor-pointer block relative overflow-hidden"
-                  >
-                    <ArticleCardCover
-                      coverUrl={art.cover_image_url}
-                      title={title}
-                      slugOrId={art.slug || art.id}
-                      categories={artCategoriesList}
-                      lang={lang}
-                    />
-                  </Link>
-
-                  <div className="flex flex-1 flex-col justify-between p-4">
-                    <div>
-                      {designSettings.articleCardShowBottomTitle && (
-                        <h3 className="font-serif font-bold text-sm text-foreground mb-2 leading-snug line-clamp-2">
-                          {title}
-                        </h3>
-                      )}
-                      <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground">
-                        {excerpt}
-                      </p>
-                      {Array.isArray(art.tags) && art.tags.length > 0 && (
-                        <div className="mt-2.5 flex flex-wrap gap-1 items-center">
-                          {art.tags.slice(0, 3).map((t: string, tidx: number) => {
-                            const cleanT = String(t).trim().replace(/^#/, "");
-                            return (
-                              <button
-                                key={tidx}
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setSelectedTag(cleanT);
-                                  navigate({ to: "/articles", search: (prev) => ({ ...prev, tag: cleanT, page: undefined }) });
-                                }}
-                                className="inline-flex items-center text-[10px] text-muted-foreground hover:text-primary bg-secondary/60 hover:bg-primary/10 px-1.5 py-0.5 rounded transition-colors cursor-pointer"
-                              >
-                                #{cleanT}
-                              </button>
-                            );
-                          })}
-                          {art.tags.length > 3 && (
-                            <span className="text-[10px] text-muted-foreground font-medium px-1">
-                              +{art.tags.length - 3}
-                            </span>
-                          )}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="mt-4 pt-3 border-t border-border/50 text-[11px] text-muted-foreground flex items-center justify-between">
-                      <span>
-                        {authorName ? (
-                          <span className="font-semibold text-foreground/80">{authorName}</span>
-                        ) : (
-                          art.published_at ? new Date(art.published_at).toLocaleDateString(lang === "en" ? "en-US" : "bn-BD") : ""
-                        )}
-                      </span>
-                      <Link
-                        to="/articles/$slug"
-                        params={{ slug: art.slug }}
-                        className="font-medium text-primary hover:underline"
-                      >
-                        পড়ুন →
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+            {paginatedArticles.map((art: any) => (
+              <ArticleCard
+                key={art.id || art.slug}
+                article={art}
+                lang={lang}
+                onCategoryClick={(catSlug) => {
+                  setSelectedCategory(catSlug);
+                  navigate({
+                    to: "/articles",
+                    search: (prev) => ({ ...prev, category: catSlug, page: undefined }),
+                  });
+                }}
+              />
+            ))}
           </div>
 
           <Pagination

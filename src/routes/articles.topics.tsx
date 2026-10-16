@@ -39,7 +39,9 @@ import {
 import { getSyncCachedArticles } from "@/lib/dualSupportSync";
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";
-import { ArticleCardCover } from "@/components/ArticleCardCover";
+import { ArticleCard } from "@/components/ArticleCard";
+import { Pagination } from "@/components/ui/pagination";
+import { useResponsivePageSize } from "@/hooks/use-mobile";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { formatNumberBn } from "@/lib/visitorTracker";
 
@@ -47,6 +49,7 @@ export const Route = createFileRoute("/articles/topics")({
   validateSearch: (search: Record<string, unknown>) => ({
     t: typeof search.t === "string" ? search.t : undefined,
     q: typeof search.q === "string" ? search.q : undefined,
+    page: search.page ? Math.max(1, Math.floor(Number(search.page) || 1)) : undefined,
   }),
   head: () => ({
     meta: [
@@ -187,6 +190,29 @@ function ArticlesTopicsPage() {
     });
   }, [topicsWithCounts, topicFilterQuery]);
 
+  const postsPerPage = useResponsivePageSize(18, 10);
+  const rawPage = searchParams.page ? Math.max(1, Number(searchParams.page)) : 1;
+  const totalPages = Math.max(1, Math.ceil(topicArticles.length / postsPerPage));
+  const currentPage = Math.min(rawPage, totalPages);
+  const paginatedTopicArticles = topicArticles.slice(
+    (currentPage - 1) * postsPerPage,
+    currentPage * postsPerPage
+  );
+
+  const handlePageChange = (newPage: number) => {
+    navigate({
+      to: "/articles/topics",
+      search: (prev) => ({
+        ...prev,
+        page: newPage === 1 ? undefined : newPage,
+      }),
+    });
+    const el = document.getElementById("topic-posts-section");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   const handleSelectTopic = (slug: string | null) => {
     setActiveTopicSlug(slug);
     navigate({
@@ -194,6 +220,7 @@ function ArticlesTopicsPage() {
       search: (prev) => ({
         ...prev,
         t: slug || undefined,
+        page: undefined,
       }),
     });
     if (slug) {
@@ -439,81 +466,28 @@ function ArticlesTopicsPage() {
                 {lang === "bn" ? "এই বিষয়ে কোনো নিবন্ধ পাওয়া যায়নি।" : "No articles found under this topic."}
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {topicArticles.map((art: any) => {
-                  const staticMatch = STATIC_ARTICLES_META.find(
-                    (s) => s.slug === art.slug || s.id === art.id
-                  );
-                  const title = lang === "en"
-                    ? (art.title_en && !hasBengaliCharacters(art.title_en)
-                        ? art.title_en
-                        : (staticMatch?.title_en || art.title_en || art.title_bn))
-                    : (art.title_bn || staticMatch?.title_bn || art.title);
-
-                  const excerpt = lang === "en" && art.excerpt_en
-                    ? art.excerpt_en
-                    : getCleanExcerpt(art.excerpt_bn || staticMatch?.excerpt_bn, art.body_bn);
-
-                  const authorName = art.author
-                    ? (lang === "en" && art.author.name_en ? art.author.name_en : art.author.name_bn)
-                    : (staticMatch?.author
-                        ? (lang === "en" && staticMatch.author.name_en ? staticMatch.author.name_en : staticMatch.author.name_bn)
-                        : "আলম এম.");
-
-                  return (
-                    <article
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+                  {paginatedTopicArticles.map((art: any) => (
+                    <ArticleCard
                       key={art.id || art.slug}
-                      className="group flex flex-col justify-between rounded-xl border border-border/80 bg-card overflow-hidden transition-all duration-200 hover:border-primary/50 hover:shadow-md"
-                    >
-                      <Link
-                        to="/articles/$slug"
-                        params={{ slug: art.slug }}
-                        className="block w-full overflow-hidden relative cursor-pointer"
-                      >
-                        <ArticleCardCover
-                          src={art.cover_image_url || staticMatch?.cover_image_url}
-                          title={title}
-                          alt={title}
-                          slug={art.slug}
-                          lang={lang}
-                        />
-                      </Link>
+                      article={art}
+                      lang={lang}
+                    />
+                  ))}
+                </div>
 
-                      <div className="flex flex-1 flex-col p-4">
-                        <div className="mb-2 flex items-center justify-between text-[11px] text-muted-foreground">
-                          <span className="font-medium text-foreground">{authorName}</span>
-                          <span>
-                            {new Date(art.published_at || art.created_at || Date.now()).toLocaleDateString(
-                              lang === "bn" ? "bn-BD" : "en-US",
-                              { year: "numeric", month: "short", day: "numeric" }
-                            )}
-                          </span>
-                        </div>
-
-                        <p className="line-clamp-3 text-xs text-muted-foreground leading-relaxed">
-                          {excerpt}
-                        </p>
-
-                        <div className="mt-4 pt-3 border-t border-border/40 flex items-center justify-between text-xs">
-                          <Link
-                            to="/articles/$slug"
-                            params={{ slug: art.slug }}
-                            className="font-medium text-primary hover:underline inline-flex items-center gap-1"
-                          >
-                            <span>{lang === "bn" ? "সম্পূর্ণ পড়ুন" : "Read More"}</span>
-                            <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
-                          </Link>
-                          {art.reading_time_minutes && (
-                            <span className="text-[10px] text-muted-foreground font-mono">
-                              {lang === "bn" ? formatNumberBn(art.reading_time_minutes) : art.reading_time_minutes} মিনিট
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
+                {totalPages > 1 && (
+                  <Pagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    totalItems={topicArticles.length}
+                    itemsPerPage={postsPerPage}
+                    onPageChange={handlePageChange}
+                    scrollToId="topic-posts-section"
+                  />
+                )}
+              </>
             )}
           </div>
         ) : (

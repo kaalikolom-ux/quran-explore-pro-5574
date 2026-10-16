@@ -24,7 +24,7 @@ import { useResponsivePageSize } from "@/hooks/use-mobile";
 import { getCachedDynamicArticles, cacheDynamicArticles, getSyncCachedArticles } from "@/lib/dualSupportSync";
 import { SocialShareBar } from "@/components/SocialShareBar";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";
-import { ArticleCardCover } from "@/components/ArticleCardCover";
+import { ArticleCard } from "@/components/ArticleCard";
 
 const HOME_FEATURED_TOPICS = [
   {
@@ -412,7 +412,7 @@ function HomePage() {
     handleOpenSearchWith(rawTerm);
   };
 
-  const homePostsPerPage = useResponsivePageSize(12, 9);
+  const homePostsPerPage = useResponsivePageSize(18, 10);
   const categoriesList = categoriesQuery.data || STATIC_CATEGORIES;
   const homeArticlesList = useMemo(() => {
     const list = articles.data || [];
@@ -931,59 +931,10 @@ function HomePage() {
           </div>
           {homeArticlesList.length > 0 ? (
             <>
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full min-w-0">
-                {displayedHomeArticles.map((a: any) => {
-                  const staticMatch = STATIC_HOME_ARTICLES.find((s) => s.slug === a.slug || s.id === a.id);
-                  const title = lang === "en"
-                    ? (a.title_en && !hasBengaliCharacters(a.title_en)
-                        ? a.title_en
-                        : (staticMatch?.title_en || a.title_en || a.title_bn))
-                    : (a.title_bn || a.title_en);
-                  const rawBody = a.content_bn || a.body_bn || a.content_en || a.body_en || a.body || "";
-                  const excerpt =
-                    lang === "en"
-                      ? (a.excerpt_en && !hasBengaliCharacters(a.excerpt_en)
-                          ? a.excerpt_en
-                          : (staticMatch?.excerpt_en || a.excerpt_en || getCleanExcerpt(null, rawBody)))
-                      : getCleanExcerpt(a.excerpt_bn, rawBody);
-
-                  const aCategoriesList: any[] = Array.isArray(a.categories) && a.categories.length > 0
-                    ? a.categories
-                    : (a.category ? [a.category] : []);
-
-                  return (
-                    <div
-                      key={a.id}
-                      className="card-soft relative flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl group border border-border/80 hover:border-primary/40 rounded-2xl"
-                    >
-                      <Link
-                        to="/articles/$slug"
-                        params={{ slug: a.slug }}
-                        aria-label={title}
-                        className="cursor-pointer block relative overflow-hidden"
-                      >
-                        <ArticleCardCover
-                          coverUrl={a.cover_image_url}
-                          title={title}
-                          slugOrId={a.slug || a.id}
-                          categories={aCategoriesList}
-                          lang={lang}
-                        />
-                      </Link>
-                      <div className="p-5 flex flex-col flex-1 justify-between">
-                        <div>
-                          <p className="line-clamp-3 text-xs text-muted-foreground leading-relaxed">
-                            {excerpt}
-                          </p>
-                        </div>
-                        <div className="mt-4 pt-3 border-t border-border/40 flex items-center justify-between text-xs font-medium text-primary pointer-events-none">
-                          <span>{lang === "bn" ? "বিস্তারিত পড়ুন" : "Read More"}</span>
-                          <ArrowRight className="size-3.5 group-hover:translate-x-1 transition-transform" />
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 w-full min-w-0">
+                {displayedHomeArticles.map((a: any) => (
+                  <ArticleCard key={a.id || a.slug} article={a} lang={lang} />
+                ))}
               </div>
 
               {homeTotalPages > 1 && (

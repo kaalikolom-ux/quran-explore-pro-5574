@@ -2445,7 +2445,7 @@ function SingleArticlePage() {
         currentArticle={article}
         currentSlug={slug}
         lang={lang}
-        limit={5}
+        limit={48}
       />
 
       {/* মন্তব্য সেকশন */}
