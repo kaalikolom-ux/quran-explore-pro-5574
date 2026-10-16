@@ -1614,10 +1614,10 @@ const AyahCard = React.memo(function AyahCard({
                   display: showWordByWord && word.transliteration ? "block" : "none",
                   fontSize: `${Math.max(10, translationFontSize - 4)}px`,
                 }}
-                className={`font-mono italic mt-0.5 tracking-wide ${
+                className={`font-mono italic mt-0.5 tracking-wide transition-colors ${
                   isActiveWord
-                    ? "text-emerald-600 dark:text-emerald-300 font-bold"
-                    : "text-foreground/80 dark:text-teal-100/90 group-hover:text-foreground"
+                    ? "text-[#b47a00] dark:text-[#fde68a] font-bold"
+                    : "text-[#946300] dark:text-[#ecd599] group-hover:text-[#b47a00] dark:group-hover:text-[#fde68a]"
                 }`}
               >
                 {word.transliteration}
@@ -1644,14 +1644,14 @@ const AyahCard = React.memo(function AyahCard({
       {ayah.transliteration && (
         <div
           style={{ display: showTransliteration ? "block" : "none" }}
-          className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1 transition-colors hover:border-border/80"
+          className="rounded-xl border border-[#c4aa82]/40 dark:border-[#b88e58]/30 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-[#b88e58]/60"
         >
-          <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-            <Volume2 className="size-3.5 text-muted-foreground/80" />
-            <span>উচ্চারণ (Transliteration)</span>
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#946300] dark:text-[#ecd599]">
+            <Volume2 className="size-3.5 text-[#946300] dark:text-[#ecd599]" />
+            <span>{lang === "bn" ? "উচ্চারণ (Transliteration)" : "Pronunciation (Transliteration)"}</span>
           </div>
           <p
-            className="text-xs italic text-foreground/90 font-serif leading-relaxed pl-5.5"
+            className="text-xs sm:text-sm italic font-serif leading-relaxed pl-5.5 text-[#946300] dark:text-[#ecd599] font-medium tracking-wide"
             style={{ fontSize: `${Math.max(12, translationFontSize - 2)}px` }}
           >
             {ayah.transliteration}
@@ -4994,7 +4994,7 @@ function WordAndRootSearchDialog({
           </DialogTitle>
 
           {word.transliteration && (
-            <p className="text-xs italic text-foreground/80 dark:text-teal-100/90 font-mono tracking-wide">
+            <p className="text-xs italic text-[#946300] dark:text-[#ecd599] font-mono tracking-wide font-medium">
               [{word.transliteration}]
             </p>
           )}
@@ -5144,7 +5144,7 @@ function WordAndRootSearchDialog({
                             {mw.text_uthmani}
                           </span>
                           {mw.transliteration && (
-                            <span className="italic text-muted-foreground font-mono text-[11px]">
+                            <span className="italic text-[#946300] dark:text-[#ecd599] font-mono text-[11px] font-medium">
                               [{mw.transliteration}]
                             </span>
                           )}

@@ -397,10 +397,10 @@ export function generateHtmlBook(options: ExportOptions, surahs: SurahExportData
       text-align: center;
     }
     .wbyw-ar { font-family: var(--arabic-font); font-size: 1.3rem; font-weight: 700; }
-    .wbyw-tr { font-size: 0.75rem; color: #64748b; font-style: italic; }
+    .wbyw-tr { font-size: 0.75rem; color: #946300; font-style: italic; font-weight: 500; }
     .wbyw-bn { font-size: 0.8rem; color: var(--primary); font-weight: 600; }
     .wbyw-root { font-size: 0.7rem; color: #10b981; font-family: var(--arabic-font); }
-    .transliteration { font-style: italic; color: #64748b; font-size: 0.95rem; margin-bottom: 12px; }
+    .transliteration { font-style: italic; color: #946300; font-size: 0.95rem; margin-bottom: 12px; font-weight: 500; }
     .layer-row {
       margin-bottom: 12px;
       padding: 10px 14px;
@@ -821,7 +821,7 @@ body {
   direction: rtl;
   margin-bottom: 1em;
 }
-.transliteration { font-style: italic; color: #64748b; margin-bottom: 0.8em; }
+.transliteration { font-style: italic; color: #946300; margin-bottom: 0.8em; font-weight: 500; }
 .layer-row {
   margin-bottom: 0.8em;
   padding: 0.8em;
