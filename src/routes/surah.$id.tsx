@@ -770,7 +770,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
   return data;
 };
 
-const APP_DATA_VERSION = "20261016_v18_scientific_translation";
+const APP_DATA_VERSION = "20261017_v19_scientific_translation";
 
 const isCapacitorPlatform = (): boolean => {
   if (typeof window === "undefined") return false;
@@ -796,11 +796,10 @@ const inFlightSurahFetches = new Map<number, Promise<SurahData>>();
 
 const isOfflineDataStale = (sId: number, data: any): boolean => {
   if (!data?.ayahs || !Array.isArray(data.ayahs)) return true;
-  // If Surah 70, 73, 110, or 114 is loaded from cache but lacks scientific_translation_bn on first or last ayah, it's obsolete!
-  if (sId === 70 || sId === 73 || sId === 110 || sId === 114) {
+  // If Surah 70, 73, 89, 110, or 114 is loaded from cache but lacks scientific_translation_bn on first ayah, it's obsolete!
+  if (sId === 70 || sId === 73 || sId === 89 || sId === 110 || sId === 114) {
     const first = data.ayahs[0];
-    const last = data.ayahs[data.ayahs.length - 1];
-    if (!first?.scientific_translation_bn || !last?.scientific_translation_bn) {
+    if (!first?.scientific_translation_bn) {
       return true;
     }
   }
