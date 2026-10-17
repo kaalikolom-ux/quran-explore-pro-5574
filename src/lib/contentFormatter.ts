@@ -107,12 +107,123 @@ export function stripArticleImages(html: string): string {
   return cleaned;
 }
 
+/**
+ * ব্লগার (Blogger), ফেসবুক বা ওয়ার্ডপ্রেস থেকে ইম্পোর্ট করা আন-ফরম্যাটেড বা স্টাইলযুক্ত পোস্টগুলোকে
+ * একটি প্রমিত, পরিষ্কার রিচ-টেক্সট (Semantic Rich Text) ফরম্যাটে রূপান্তর করা।
+ * এতে কোনো ছবি, কন্টেইনার স্টাইল, ক্ষতিকর ফেসবুক ক্লাস বা ইনলাইন কালার থাকবে না।
+ */
+export function cleanBloggerImportToRichText(rawHtml: string): string {
+  if (!rawHtml || typeof rawHtml !== "string") return "";
+
+  let html = rawHtml;
+
+  // ১. ডকটাইপ, html, head, meta ইত্যাদি ট্যাগ সরানো
+  html = html.replace(/<!DOCTYPE[^>]*>/gi, "");
+  html = html.replace(/<\/?(?:html|head|body|meta|title)[^>]*>/gi, "");
+
+  // ২. ইনলাইন <style> এবং <script> ব্লক সম্পূর্ণ মুছে ফেলা
+  html = html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
+  html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+
+  // ৩. এইচটিএমএল কমেন্ট মুছে ফেলা
+  html = html.replace(/<!--[\s\S]*?-->/g, "");
+
+  // ৪. সব ধরনের ইমেজ ও ইমেজ কন্টেইনার সম্পূর্ণ অপসারণ
+  html = stripArticleImages(html);
+
+  // ৫. ফেসবুক / ব্লগার থেকে কপি হওয়া টক্সিক ক্লাস ও ইনলাইন স্টাইল ক্লিন করা
+  html = html.replace(/<([a-zA-Z0-9]+)([^>]*)>/gi, (match, tagName, attrs) => {
+    const tag = tagName.toLowerCase();
+
+    if (tag === "font" || tag === "center") return "";
+
+    let keepAttrs = "";
+
+    // আরবি বা ডান-থেকে-বাম পাঠের জন্য dir="rtl" সংরক্ষণ
+    if (/dir=["']?rtl["']?/i.test(attrs) || /arabic|quran/i.test(attrs)) {
+      keepAttrs += ' dir="rtl"';
+    }
+
+    // হাইপারলিঙ্ক হ্যান্ডলিং: কেবল বৈধ ওয়েব লিঙ্ক রাখা, ইমেজের লিঙ্ক নয়
+    if (tag === "a") {
+      const hrefMatch = attrs.match(/href=["']([^"']*)["']/i);
+      if (hrefMatch) {
+        const href = hrefMatch[1];
+        if (
+          !/\.(?:jpe?g|png|webp|gif|svg|bmp)(?:\?[^"']*)?$/i.test(href) &&
+          !href.includes("blogger.googleusercontent.com") &&
+          !href.includes("bp.blogspot.com")
+        ) {
+          keepAttrs += ` href="${href}" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-medium"`;
+        }
+      }
+    }
+
+    // টেবিল সেল হ্যান্ডলিং: colspan / rowspan রাখা
+    if (tag === "th" || tag === "td") {
+      const colspan = attrs.match(/colspan=["']([0-9]+)["']/i);
+      const rowspan = attrs.match(/rowspan=["']([0-9]+)["']/i);
+      if (colspan) keepAttrs += ` colspan="${colspan[1]}"`;
+      if (rowspan) keepAttrs += ` rowspan="${rowspan[1]}"`;
+    }
+
+    // ব্লককোট ট্যাগের ক্ষেত্রে প্রমিত স্টাইলিং ক্লাস রাখা
+    if (tag === "blockquote") {
+      keepAttrs += ' class="border-l-4 border-primary/60 pl-4 py-1 italic my-4 text-foreground/90 font-serif"';
+    }
+
+    return `<${tag}${keepAttrs}>`;
+  });
+
+  html = html.replace(/<\/(?:font|center)>/gi, "");
+
+  // ৬. অর্থহীন <span> ট্যাগ আনর‍্যাপ করা
+  for (let i = 0; i < 3; i++) {
+    html = html.replace(/<span\s*>([\s\S]*?)<\/span>/gi, "$1");
+    html = html.replace(/<span>([\s\S]*?)<\/span>/gi, "$1");
+  }
+
+  // ৭. খালি <div> গুলোকে প্যারাগ্রাফে রূপান্তর বা আনর‍্যাপ করা
+  html = html.replace(/<div>([\s\S]*?)<\/div>/gi, (match, inner) => {
+    const trimmed = inner.trim();
+    if (!trimmed) return "";
+    if (/^<(?:p|h[1-6]|ul|ol|blockquote|table|hr)\b/i.test(trimmed)) {
+      return inner;
+    }
+    return `<p>${inner}</p>`;
+  });
+
+  // ৮. অতিরিক্ত ও খালি প্যারাগ্রাফ/ট্যাগ ক্লিন করা
+  html = html.replace(/<p\b[^>]*>\s*(?:&nbsp;|<br\s*\/?>)*\s*<\/p>/gi, "");
+  html = html.replace(/<a\b[^>]*>\s*<\/a>/gi, "");
+
+  // ৯. অতিরিক্ত ফাঁকা <br> কে প্যারাগ্রাফে রূপান্তর
+  html = html.replace(/(?:<br\s*\/?>\s*){2,}/gi, "</p><p>");
+
+  // ১০. শুরুর বা শেষের খালি <br> বা খালি <p> বাদ দেওয়া
+  html = html.replace(/^(?:\s*<br\s*\/?>|\s*<p>\s*<\/p>)+/gi, "");
+  html = html.replace(/(?:\s*<br\s*\/?>|\s*<p>\s*<\/p>)+$/gi, "");
+
+  return html.trim();
+}
+
 export function formatArticleContent(rawHtml: string): string {
   if (!rawHtml || typeof rawHtml !== "string") return "";
 
   // ০. আর্টিকেলের বডি থেকে রিডান্ডেন্ট লেখক পরিচিতি ও ছবি সম্পূর্ণ ফিল্টার করা
   let text = stripRedundantAuthorCards(rawHtml);
   text = stripArticleImages(text);
+
+  // ০.১. ব্লগার/ফেসবুক ইম্পোর্ট বা ইনলাইন স্টাইলযুক্ত পোস্টকে স্বয়ংক্রিয়ভাবে ক্লিন রিচ-টেক্সটে রূপান্তর
+  if (
+    text.includes("<style") ||
+    text.includes("<!DOCTYPE") ||
+    text.includes('class="separator"') ||
+    /class="[^"]*(?:xdj266r|html-h[1-6]|separator)/i.test(text) ||
+    /background-color:\s*white|font-family:/i.test(text)
+  ) {
+    text = cleanBloggerImportToRichText(text);
+  }
 
   // ১. জিরো-উইডথ ও অদৃশ্য ক্ষতিকর চিহ্ন দূর করা
   text = text
