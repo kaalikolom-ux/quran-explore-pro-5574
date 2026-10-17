@@ -992,40 +992,23 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
   transform: translateY(0) scale(0.98);
 }
 
-/* Header & nav active golden items must always have black text & icons */
-header nav a[class*="bg-[#b88e58]"],
-header nav a[class*="bg-\\[\\#b88e58\\]"],
-nav a[class*="bg-[#b88e58]"],
-nav a[class*="bg-\\[\\#b88e58\\]"],
-nav button[class*="bg-[#b88e58]"],
-header button[class*="bg-[#b88e58]"] {
-  color: #000000 !important;
-}
-
-header nav a[class*="bg-[#b88e58]"] *,
-nav a[class*="bg-[#b88e58]"] *,
-nav button[class*="bg-[#b88e58]"] *,
-header button[class*="bg-[#b88e58]"] * {
-  color: #000000 !important;
-}
-
-header nav a[class*="bg-[#b88e58]"] svg,
-nav a[class*="bg-[#b88e58]"] svg,
-nav button[class*="bg-[#b88e58]"] svg,
-header button[class*="bg-[#b88e58]"] svg {
+/* Golden Active State: When an item is explicitly active */
+.golden-active,
+.golden-active *,
+.golden-active svg {
+  background-color: #b88e58 !important;
   color: #000000 !important;
   stroke: #000000 !important;
 }
 
-/* Header nav hover states to golden: text & icon MUST BE BLACK */
-header nav a:hover,
-header nav a:hover *,
-header nav a:hover svg,
-header nav button:hover,
-header nav button:hover *,
-header nav button:hover svg {
+/* Golden Hover State: When hovered on elements with .golden-hover */
+.golden-hover:hover,
+.golden-hover:hover *,
+.golden-hover:hover svg {
+  background-color: #b88e58 !important;
   color: #000000 !important;
   stroke: #000000 !important;
 }
+
 
 
