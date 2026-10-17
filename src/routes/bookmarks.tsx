@@ -97,59 +97,65 @@ function BookmarksPage() {
               return (
                 <div
                   key={index}
-                  className="card-soft group relative flex items-center justify-between p-5 transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]"
+                  className="group relative flex items-center justify-between p-5 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint"
                 >
-                  {isArticle ? (
-                    <Link
-                      to="/articles/$slug"
-                      params={{ slug: articleSlug }}
-                      className="flex-1 min-w-0 pr-3"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-foreground">
-                          আর্টিকেল
-                        </span>
-                      </div>
-                      <h3 className="mt-2 text-base font-medium truncate group-hover:text-primary transition-colors flex items-center gap-1.5">
-                        {b.label}
-                        <ExternalLink className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-primary shrink-0" />
-                      </h3>
-                    </Link>
-                  ) : (
-                    <Link
-                      to="/surah/$id"
-                      params={{ id: surahId }}
-                      search={ayahNum ? { ayah: ayahNum } : undefined}
-                      hash={ayahNum ? `ayah-${ayahNum}` : undefined}
-                      className="flex-1 min-w-0 pr-3"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-foreground">
-                          {isAyah ? "আয়াত" : "সুরা"}
-                        </span>
-                        <span className="text-xs text-muted-foreground font-semibold">
-                          {surahId}{ayahNum ? `:${ayahNum}` : ""}
-                        </span>
-                      </div>
-                      <h3 className="mt-2 text-base font-medium truncate group-hover:text-primary transition-colors flex items-center gap-1.5">
-                        {b.label}
-                        <ExternalLink className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-primary shrink-0" />
-                      </h3>
-                    </Link>
-                  )}
+                  <PageHeroBackground alt={b.label} intensity="subtle" loading="lazy" />
+                  <div aria-hidden="true" className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none" />
+                  <div aria-hidden="true" className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none" />
 
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="shrink-0 text-muted-foreground hover:text-destructive"
-                    title="রিমুভ করুন"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      removeBookmark(b);
-                    }}
-                  >
-                    <Trash2 className="size-4" />
-                  </Button>
+                  <div className="relative z-10 flex items-center justify-between w-full">
+                    {isArticle ? (
+                      <Link
+                        to="/articles/$slug"
+                        params={{ slug: articleSlug }}
+                        className="flex-1 min-w-0 pr-3"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599] border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[#fbf7ee]/90 dark:bg-[#12171f]/90 shadow-2xs">
+                            আর্টিকেল
+                          </span>
+                        </div>
+                        <h3 className="mt-2 text-base font-bold text-stone-900 dark:text-white truncate group-hover:text-primary transition-colors flex items-center gap-1.5">
+                          {b.label}
+                          <ExternalLink className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-primary shrink-0" />
+                        </h3>
+                      </Link>
+                    ) : (
+                      <Link
+                        to="/surah/$id"
+                        params={{ id: surahId }}
+                        search={ayahNum ? { ayah: ayahNum } : undefined}
+                        hash={ayahNum ? `ayah-${ayahNum}` : undefined}
+                        className="flex-1 min-w-0 pr-3"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599] border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[#fbf7ee]/90 dark:bg-[#12171f]/90 shadow-2xs">
+                            {isAyah ? "আয়াত" : "সুরা"}
+                          </span>
+                          <span className="text-xs text-[#5c4936] dark:text-stone-300 font-semibold">
+                            {surahId}{ayahNum ? `:${ayahNum}` : ""}
+                          </span>
+                        </div>
+                        <h3 className="mt-2 text-base font-bold text-stone-900 dark:text-white truncate group-hover:text-primary transition-colors flex items-center gap-1.5">
+                          {b.label}
+                          <ExternalLink className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-primary shrink-0" />
+                        </h3>
+                      </Link>
+                    )}
+
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="shrink-0 text-[#5c4936] dark:text-stone-300 hover:text-destructive hover:bg-destructive/10"
+                      title="রিমুভ করুন"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        removeBookmark(b);
+                      }}
+                    >
+                      <Trash2 className="size-4" />
+                    </Button>
+                  </div>
                 </div>
               );
             })}

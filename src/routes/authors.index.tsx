@@ -240,42 +240,48 @@ function AuthorsDirectoryPage() {
                   key={author.id}
                   to="/authors/$id"
                   params={{ id: author.id }}
-                  className="card-soft group flex flex-col justify-between p-6 transition-all hover:-translate-y-1 hover:shadow-md cursor-pointer"
+                  className="group relative flex flex-col justify-between p-6 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer overflow-hidden contain-paint"
                 >
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-4">
-                      {author.image_url ? (
-                        <img
-                          src={author.image_url}
-                          alt={name}
-                          className="size-14 rounded-full object-cover border-2 border-primary/30"
-                        />
-                      ) : (
-                        <div className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary border border-primary/20">
-                          <User className="size-7" />
+                  <PageHeroBackground alt={name} intensity="subtle" loading="lazy" />
+                  <div aria-hidden="true" className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none" />
+                  <div aria-hidden="true" className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none" />
+
+                  <div className="relative z-10 flex flex-col justify-between h-full">
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-4">
+                        {author.image_url ? (
+                          <img
+                            src={author.image_url}
+                            alt={name}
+                            className="size-14 rounded-full object-cover border-2 border-[#b88e58]/60 shadow-xs"
+                          />
+                        ) : (
+                          <div className="flex size-14 items-center justify-center rounded-full bg-primary/15 text-primary border border-[#c4aa82]/60 dark:border-[#b88e58]/40 shadow-xs">
+                            <User className="size-7" />
+                          </div>
+                        )}
+                        <div>
+                          <h2 className="text-base font-bold font-serif text-stone-900 dark:text-white group-hover:text-primary transition-colors">
+                            {name}
+                          </h2>
+                          <span className="inline-flex items-center gap-1 text-[11px] text-[#5c4936] dark:text-stone-300 mt-0.5 font-medium">
+                            <FileText className="size-3" />
+                            {toBnDigits(publishedCount, lang !== "en")} {lang === "en" ? "Published Articles" : "টি প্রকাশিত আর্টিকেল"}
+                          </span>
                         </div>
-                      )}
-                      <div>
-                        <h2 className="text-base font-bold font-serif text-foreground group-hover:text-primary transition-colors">
-                          {name}
-                        </h2>
-                        <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground mt-0.5">
-                          <FileText className="size-3" />
-                          {toBnDigits(publishedCount, lang !== "en")} {lang === "en" ? "Published Articles" : "টি প্রকাশিত আর্টিকেল"}
-                        </span>
                       </div>
+
+                      {bio && (
+                        <p className="text-xs text-[#5c4936] dark:text-stone-300 line-clamp-3 leading-relaxed font-serif">
+                          {bio}
+                        </p>
+                      )}
                     </div>
 
-                    {bio && (
-                      <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed font-serif">
-                        {bio}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-end border-t border-border/40 pt-3 text-xs font-semibold text-primary">
-                    <span>সব লেখা দেখুন</span>
-                    <ChevronRight className="size-4 ml-0.5 transition-transform group-hover:translate-x-1" />
+                    <div className="mt-5 flex items-center justify-between border-t border-[#c4aa82]/40 dark:border-[#b88e58]/30 pt-3 text-xs font-semibold text-primary">
+                      <span>{lang === "en" ? "View all articles" : "সব লেখা দেখুন"}</span>
+                      <ChevronRight className="size-4 ml-0.5 transition-transform group-hover:translate-x-1" />
+                    </div>
                   </div>
                 </Link>
               );

@@ -1,6 +1,7 @@
 // src/components/ArticleCard.tsx
 import React from "react";
 import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 export interface ArticleCardProps {
@@ -19,6 +20,7 @@ export interface ArticleCardProps {
     created_at?: string | null;
     excerpt_bn?: string | null;
     excerpt_en?: string | null;
+    excerpt?: string | null;
     content_bn?: string | null;
     content_en?: string | null;
   };
@@ -72,6 +74,37 @@ export function ArticleCard({
     categorySlug = article.category.slug || article.category.name_bn;
   }
 
+  // Excerpt extraction with robust fallbacks
+  let excerpt = "";
+  if (lang === "en") {
+    excerpt = article.excerpt_en || article.excerpt_bn || article.excerpt || "";
+  } else {
+    excerpt = article.excerpt_bn || article.excerpt_en || article.excerpt || "";
+  }
+
+  if (!excerpt) {
+    const rawContent =
+      (lang === "en"
+        ? article.content_en || article.content_bn
+        : article.content_bn || article.content_en) || "";
+    if (rawContent) {
+      excerpt = rawContent
+        .replace(/<[^>]*>/g, " ")
+        .replace(/[#*`_\[\]()>-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 140);
+      if (rawContent.length > 140) excerpt += "...";
+    }
+  }
+
+  if (!excerpt) {
+    excerpt =
+      lang === "en"
+        ? "Explore deep reflections, linguistic morphology, and insights from this article."
+        : "কুরআনের তাফসির, মূল শব্দার্থ ও চিন্তাশীল বিশ্লেষণের গভীর পর্যবেক্ষণ।";
+  }
+
   const handleCategoryClick = (e: React.MouseEvent) => {
     if (categorySlug || categoryName) {
       e.preventDefault();
@@ -86,14 +119,10 @@ export function ArticleCard({
     <Link
       to="/articles/$slug"
       params={{ slug }}
-      className={`group relative flex flex-col justify-between p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer min-h-[110px] sm:min-h-[118px] h-full w-full overflow-hidden contain-paint text-left ${className}`}
+      className={`group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer overflow-hidden contain-paint text-left ${className}`}
     >
       {/* হোম পেইজের হিরো সেকশনের মতো ব্র্যান্ড ব্যাকগ্রাউন্ড আবহ ও সূক্ষ্ম আর্টওয়ার্ক */}
-      <PageHeroBackground
-        alt={title}
-        intensity="subtle"
-        loading="lazy"
-      />
+      <PageHeroBackground alt={title} intensity="subtle" loading="lazy" />
 
       {/* গোল্ডেন অ্যাম্বিয়েন্ট আভা (Golden Ambient Glow) */}
       <div
@@ -105,32 +134,45 @@ export function ArticleCard({
         className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none"
       />
 
-      {/* ওপরের ডানদিকের কোনায় সোনালী ছোট অক্ষরে বাটনের মতো হোভার ইফেক্ট ক্যাটাগরী */}
-      <div className="relative z-10 flex items-center justify-end w-full mb-1.5 shrink-0">
-        {categoryName && (
-          <span
-            onClick={handleCategoryClick}
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599] border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[#fbf7ee]/90 dark:bg-[#12171f]/90 hover:bg-white dark:hover:bg-[#181f2a] hover:border-[#b88e58] hover:text-[#b07818] dark:hover:text-[#f3e5ab] transition-all cursor-pointer shadow-2xs shrink-0 select-none ml-auto"
-            title={categoryName}
-          >
-            {categoryName}
-          </span>
-        )}
-      </div>
+      <div className="relative z-10 flex flex-col justify-between h-full w-full">
+        <div>
+          {/* ওপরের সারি: বামে ক্যাটাগরি পিল, ডানে লেখকের নাম */}
+          <div className="flex items-center justify-between gap-2 mb-2.5">
+            {categoryName ? (
+              <span
+                onClick={handleCategoryClick}
+                className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599] border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[#fbf7ee]/90 dark:bg-[#12171f]/90 hover:bg-white dark:hover:bg-[#181f2a] transition-all shadow-2xs shrink-0 select-none cursor-pointer"
+                title={categoryName}
+              >
+                {categoryName}
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599] border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[#fbf7ee]/90 dark:bg-[#12171f]/90 shadow-2xs shrink-0">
+                {lang === "en" ? "Quranic Insights" : "কুরআনিক গবেষণা"}
+              </span>
+            )}
 
-      {/* মাঝে: শুধু পোষ্টের সম্পূর্ণ শিরোনাম — বোল্ড ছাড়া মার্জিত মিডিয়াম ফন্টে পুরো শিরোনাম দৃশ্যমান */}
-      <div className="relative z-10 flex-1 flex items-center my-1 pr-0.5">
-        <h3 className="font-serif font-medium sm:font-semibold text-xs sm:text-[13.5px] leading-[1.48] text-stone-900 dark:text-white group-hover:text-[#8e5a07] dark:group-hover:text-[#ecd599] transition-colors break-words w-full">
-          {title}
-        </h3>
-      </div>
+            <span className="text-[11px] text-[#5c4936] dark:text-stone-300 font-medium truncate max-w-[140px] text-right">
+              ✍️ {authorName}
+            </span>
+          </div>
 
-      {/* নীচের ডানদিকের কোনায় লেখকের নাম */}
-      <div className="relative z-10 mt-2 pt-1.5 flex items-center justify-end w-full text-[11px] sm:text-xs border-t border-[#c4aa82]/35 dark:border-white/10 shrink-0">
-        <span className="text-[11px] sm:text-xs text-[#5c4936] dark:text-stone-300 font-medium group-hover:text-stone-900 dark:group-hover:text-white transition-colors shrink-0 ml-auto flex items-center gap-1">
-          <span className="opacity-75">✍️</span>
-          <span>{authorName}</span>
-        </span>
+          {/* শিরোনাম: বোল্ড ও প্রিমিয়াম কনট্রাস্ট */}
+          <h3 className="text-base font-bold text-stone-900 dark:text-white group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+            {title}
+          </h3>
+
+          {/* সংক্ষিপ্ত বিবরণ (Excerpt): ২ লাইন ক্ল্যাম্প */}
+          <p className="mt-1.5 text-xs text-[#5c4936] dark:text-stone-300 leading-relaxed line-clamp-2">
+            {excerpt}
+          </p>
+        </div>
+
+        {/* নিচের অ্যাকশন ফুটার: ডিভাইডার ও অ্যারো */}
+        <div className="mt-4 pt-3 border-t border-[#c4aa82]/40 dark:border-[#b88e58]/30 flex items-center justify-between text-xs font-semibold text-primary">
+          <span>{lang === "bn" ? "সম্পূর্ণ প্রবন্ধ পড়ুন" : "Read Full Article"}</span>
+          <ArrowRight className="size-3.5 group-hover:translate-x-1 transition-transform" />
+        </div>
       </div>
     </Link>
   );
