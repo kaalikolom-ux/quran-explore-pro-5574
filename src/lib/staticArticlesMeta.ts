@@ -3,6 +3,68 @@ import type { StaticArticleMeta } from "./staticCategories.ts";
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+  "id": "9a0ab51f-3518-4701-8885-06b6945c0625",
+  "slug": "quran-verses-not-oaths-attention-new-translation",
+  "title_bn": "কুরআনের কিছু আয়াতে “শপথ” নয়: দৃষ্টি আকর্ষণের নতুন অনুবাদ",
+  "title_en": "Not Oaths in the Quran: A New Translation Drawing Attention to Cosmic Signs",
+  "excerpt_bn": "পবিত্র কুরআনের কিছু আয়াতে প্রচলিত “শপথ” বা “কসম” অনুবাদের পরিবর্তে মহাজাগতিক নিদর্শন ও মানবীয় চিন্তাশক্তির প্রতি ঐশ্বরিক দৃষ্টি আকর্ষণের এক যুক্তিগ্রাহ্য ও আধুনিক বিশ্লেষণ। লেখক: আলম এম.।",
+  "excerpt_en": "A rational and linguistic exploration presenting a fresh translation of Quranic verses traditionally translated as oaths, refocusing on divine invitations to contemplate cosmic signs by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-17T18:35:14.032Z",
+  "created_at": "2026-10-17T18:35:14.032Z",
+  "updated_at": "2026-10-17T18:35:14.032Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "আলম এম.",
+    "শপথ",
+    "কুরআন গবেষণা",
+    "ভাষাতত্ত্ব",
+    "তাফসির",
+    "মহাজাগতিক নিদর্শন"
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research"
+    }
+  ]
+},
+  {
     "id": "0d7e48b1-5fa9-441d-9e6b-e8d1c925d481",
     "slug": "unified-sovereign-matrix",
     "title_bn": "একীভূত সার্বভৌম ম্যাট্রিক্স",
