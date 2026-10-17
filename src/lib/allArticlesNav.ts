@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "9a0ab51f-3518-4701-8885-06b6945c0625",
+  "slug": "quran-verses-not-oaths-attention-new-translation",
+  "title_bn": "কুরআনের কিছু আয়াতে “শপথ” নয়: দৃষ্টি আকর্ষণের নতুন অনুবাদ",
+  "title_en": "Not Oaths in the Quran: A New Translation Drawing Attention to Cosmic Signs",
+  "published_at": "2026-10-18T00:35:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "0d7e48b1-5fa9-441d-9e6b-e8d1c925d481",
   "slug": "unified-sovereign-matrix",
   "title_bn": "একীভূত সার্বভৌম ম্যাট্রিক্স",
