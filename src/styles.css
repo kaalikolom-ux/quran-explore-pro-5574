@@ -1010,5 +1010,31 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
   stroke: #000000 !important;
 }
 
+/* Article Card: Full Title & Golden Hover */
+.article-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.article-card:hover {
+  border-color: #b88e58 !important;
+  box-shadow: 0 8px 30px rgba(184, 142, 88, 0.35) !important;
+  transform: translateY(-3px) !important;
+}
+
+.article-card .article-card-title {
+  transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1), text-shadow 0.25s ease !important;
+}
+
+.article-card:hover .article-card-title {
+  color: #b88e58 !important;
+  text-shadow: 0 2px 14px rgba(184, 142, 88, 0.35) !important;
+}
+
+.dark .article-card:hover .article-card-title {
+  color: #ecd599 !important;
+  text-shadow: 0 2px 16px rgba(236, 213, 153, 0.5) !important;
+}
+
+
 
 
