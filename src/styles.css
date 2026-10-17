@@ -940,13 +940,13 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
 }
 
 /* ========================================================================== */
-/* UNIVERSAL GOLDEN CTA BUTTON & MENU HOVER RULES                             */
+/* UNIVERSAL GOLDEN CTA BUTTON & MENU HOVER RULES (BLACK TEXT & ICONS)        */
 /* ========================================================================== */
 
 .btn-cta,
 .cta-button {
   background-color: #b88e58 !important;
-  color: #0b0f13 !important;
+  color: #000000 !important;
   border: 1px solid #b88e58 !important;
   font-weight: 700 !important;
   box-shadow: 0 4px 14px rgba(184, 142, 88, 0.35) !important;
@@ -956,18 +956,76 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
   justify-content: center !important;
 }
 
+.btn-cta *,
+.cta-button * {
+  color: #000000 !important;
+}
+
+.btn-cta svg,
+.cta-button svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
 .btn-cta:hover,
 .cta-button:hover {
   background-color: #c99f66 !important;
   border-color: #c99f66 !important;
-  color: #0b0f13 !important;
+  color: #000000 !important;
   box-shadow: 0 6px 20px rgba(184, 142, 88, 0.5) !important;
   transform: translateY(-1px);
+}
+
+.btn-cta:hover *,
+.cta-button:hover * {
+  color: #000000 !important;
+}
+
+.btn-cta:hover svg,
+.cta-button:hover svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
 }
 
 .btn-cta:active,
 .cta-button:active {
   transform: translateY(0) scale(0.98);
+}
+
+/* Header & nav active golden items must always have black text & icons */
+header nav a[class*="bg-[#b88e58]"],
+header nav a[class*="bg-\\[\\#b88e58\\]"],
+nav a[class*="bg-[#b88e58]"],
+nav a[class*="bg-\\[\\#b88e58\\]"],
+nav button[class*="bg-[#b88e58]"],
+header button[class*="bg-[#b88e58]"] {
+  color: #000000 !important;
+}
+
+header nav a[class*="bg-[#b88e58]"] *,
+nav a[class*="bg-[#b88e58]"] *,
+nav button[class*="bg-[#b88e58]"] *,
+header button[class*="bg-[#b88e58]"] * {
+  color: #000000 !important;
+}
+
+header nav a[class*="bg-[#b88e58]"] svg,
+nav a[class*="bg-[#b88e58]"] svg,
+nav button[class*="bg-[#b88e58]"] svg,
+header button[class*="bg-[#b88e58]"] svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+/* Header nav hover states to golden: text & icon MUST BE BLACK */
+header nav a:hover,
+header nav a:hover *,
+header nav a:hover svg,
+header nav button:hover,
+header nav button:hover *,
+header nav button:hover svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
 }
 
 

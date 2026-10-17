@@ -10,16 +10,16 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[#b88e58] text-[#0b0f13] font-bold shadow-[0_2px_10px_rgba(184,142,88,0.3)] hover:bg-[#c99f66] hover:shadow-[0_4px_16px_rgba(184,142,88,0.45)] border border-[#b88e58] hover:border-[#c99f66] active:scale-95 transition-all",
+          "bg-[#b88e58] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.3)] hover:bg-[#c99f66] hover:text-black hover:shadow-[0_4px_16px_rgba(184,142,88,0.45)] border border-[#b88e58] hover:border-[#c99f66] active:scale-95 transition-all [&_svg]:text-black [&_svg]:stroke-black",
         cta:
-          "bg-[#b88e58] text-[#0b0f13] font-bold shadow-[0_4px_14px_rgba(184,142,88,0.35)] hover:bg-[#c99f66] hover:shadow-[0_6px_20px_rgba(184,142,88,0.5)] border border-[#b88e58] hover:border-[#c99f66] active:scale-95 transition-all",
+          "bg-[#b88e58] text-black font-bold shadow-[0_4px_14px_rgba(184,142,88,0.35)] hover:bg-[#c99f66] hover:text-black hover:shadow-[0_6px_20px_rgba(184,142,88,0.5)] border border-[#b88e58] hover:border-[#c99f66] active:scale-95 transition-all [&_svg]:text-black [&_svg]:stroke-black",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
-          "border border-input bg-background shadow-xs hover:bg-[#b88e58] hover:text-[#0b0f13] hover:border-[#b88e58] [&:hover_svg]:text-[#0b0f13] transition-all",
+          "border border-input bg-background shadow-xs hover:bg-[#b88e58] hover:text-black hover:border-[#b88e58] [&:hover_svg]:text-black [&:hover_svg]:stroke-black transition-all",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-xs hover:bg-[#b88e58] hover:text-[#0b0f13] [&:hover_svg]:text-[#0b0f13] transition-all",
+          "bg-secondary text-secondary-foreground shadow-xs hover:bg-[#b88e58] hover:text-black [&:hover_svg]:text-black [&:hover_svg]:stroke-black transition-all",
         ghost:
-          "hover:bg-[#b88e58] hover:text-[#0b0f13] [&:hover_svg]:text-[#0b0f13] transition-all",
+          "hover:bg-[#b88e58] hover:text-black [&:hover_svg]:text-black [&:hover_svg]:stroke-black transition-all",
         link: "text-[#b88e58] underline-offset-4 hover:underline font-semibold",
       },
       size: {

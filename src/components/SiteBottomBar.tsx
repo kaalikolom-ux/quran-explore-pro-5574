@@ -145,11 +145,11 @@ export function SiteBottomBar() {
               aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
               className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
                 currentPath === "/auth"
-                  ? "text-[#0b0f13] bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)] [&>svg]:text-[#0b0f13]"
-                  : "text-[#b88e58] hover:text-[#0b0f13] hover:bg-[#b88e58] [&:hover_svg]:text-[#0b0f13]"
+                  ? "text-black bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)] [&>svg]:text-black"
+                  : "text-[#b88e58] hover:text-black hover:bg-[#b88e58] [&:hover_svg]:text-black"
               }`}
             >
-              <LogIn className="size-5 text-[#b88e58] dark:text-[#ecd599] group-hover:text-[#0b0f13]" />
+              <LogIn className="size-5 text-[#b88e58] dark:text-[#ecd599] group-hover:text-black" />
               <span className="sr-only">{lang === "bn" ? "লগইন করুন" : "Sign In"}</span>
             </Link>
           )}
@@ -169,13 +169,13 @@ export function SiteBottomBar() {
                   ? "পঠন ও প্রদর্শন লেয়ার কন্ট্রোল (Reading & Display Layers)"
                   : "Reading & Display Layers Control"
               }
-              className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+              className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
                 currentPath.startsWith("/admin")
-                  ? "text-[#0b0f13] bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)]"
-                  : "text-muted-foreground hover:text-[#0b0f13] hover:bg-[#b88e58]"
+                  ? "text-black bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)] [&>svg]:text-black"
+                  : "text-muted-foreground hover:text-black hover:bg-[#b88e58] [&:hover_svg]:text-black"
               }`}
             >
-              <Layers className="size-5" />
+              <Layers className="size-5 group-hover:text-black" />
               <span className="sr-only">{lang === "bn" ? "লেয়ার কন্ট্রোল" : "Display Layers"}</span>
             </Link>
           ) : (
@@ -183,13 +183,13 @@ export function SiteBottomBar() {
               to="/settings"
               title={lang === "bn" ? "সেটিংস" : "Settings"}
               aria-label={lang === "bn" ? "সেটিংস" : "Settings"}
-              className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+              className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
                 currentPath === "/settings"
-                  ? "text-[#0b0f13] bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)]"
-                  : "text-muted-foreground hover:text-[#0b0f13] hover:bg-[#b88e58]"
+                  ? "text-black bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)] [&>svg]:text-black"
+                  : "text-muted-foreground hover:text-black hover:bg-[#b88e58] [&:hover_svg]:text-black"
               }`}
             >
-              <Settings className="size-5" />
+              <Settings className="size-5 group-hover:text-black" />
               <span className="sr-only">{lang === "bn" ? "সেটিংস" : "Settings"}</span>
             </Link>
           )}
@@ -206,13 +206,13 @@ export function SiteBottomBar() {
                 scrollToHero();
               }
             }}
-            className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+            className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
               currentPath === "/"
-                ? "text-[#0b0f13] bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)]"
-                : "text-muted-foreground hover:text-[#0b0f13] hover:bg-[#b88e58]"
+                ? "text-black bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)] [&>svg]:text-black"
+                : "text-muted-foreground hover:text-black hover:bg-[#b88e58] [&:hover_svg]:text-black"
             }`}
           >
-            <Home className="size-5" />
+            <Home className="size-5 group-hover:text-black" />
             <span className="sr-only">{lang === "bn" ? "হোম" : "Home"}</span>
           </Link>
 
@@ -221,13 +221,13 @@ export function SiteBottomBar() {
             to="/authors"
             title={lang === "bn" ? "লেখকবৃন্দ" : "Authors"}
             aria-label={lang === "bn" ? "লেখকবৃন্দ" : "Authors"}
-            className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+            className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
               currentPath.startsWith("/authors")
-                ? "text-[#0b0f13] bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)]"
-                : "text-muted-foreground hover:text-[#0b0f13] hover:bg-[#b88e58]"
+                ? "text-black bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)] [&>svg]:text-black"
+                : "text-muted-foreground hover:text-black hover:bg-[#b88e58] [&:hover_svg]:text-black"
             }`}
           >
-            <PenTool className="size-5" />
+            <PenTool className="size-5 group-hover:text-black" />
             <span className="sr-only">{lang === "bn" ? "লেখকবৃন্দ" : "Authors"}</span>
           </Link>
 
@@ -237,13 +237,13 @@ export function SiteBottomBar() {
             onClick={() => setMobileOpen(!mobileOpen)}
             title={lang === "bn" ? "মেনু (☰)" : "Menu (☰)"}
             aria-label={lang === "bn" ? "মেনু (☰)" : "Menu (☰)"}
-            className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+            className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
               mobileOpen
-                ? "text-[#0b0f13] bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)]"
-                : "text-muted-foreground hover:text-[#0b0f13] hover:bg-[#b88e58]"
+                ? "text-black bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)] [&>svg]:text-black"
+                : "text-muted-foreground hover:text-black hover:bg-[#b88e58] [&:hover_svg]:text-black"
             }`}
           >
-            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5 group-hover:text-black" />}
           </button>
         </div>
       </nav>
@@ -301,14 +301,14 @@ export function SiteBottomBar() {
                           }, 50);
                         }
                       }}
-                      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                      className={`group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
                         isActive
-                          ? "bg-[#b88e58] text-[#0b0f13] font-bold shadow-xs [&>svg]:text-[#0b0f13]"
-                          : "text-foreground/90 hover:bg-[#b88e58] hover:text-[#0b0f13] hover:font-bold [&:hover>svg]:text-[#0b0f13]"
+                          ? "bg-[#b88e58] text-black font-bold shadow-xs [&>svg]:text-black"
+                          : "text-foreground/90 hover:bg-[#b88e58] hover:text-black hover:font-bold [&:hover>svg]:text-black"
                       }`}
                     >
-                      <Icon className={`size-4 shrink-0 ${isActive ? "text-[#0b0f13]" : "text-muted-foreground"}`} />
-                      <span>{item.label}</span>
+                      <Icon className={`size-4 shrink-0 transition-colors ${isActive ? "text-black" : "text-muted-foreground group-hover:text-black"}`} />
+                      <span className={isActive ? "text-black font-bold" : "group-hover:text-black group-hover:font-bold"}>{item.label}</span>
                     </Link>
 
                     {/* ফিচার্ড পোস্ট (সর্বাধিক পঠিত ১৫টি) ও ক্যাটাগরিসমূহ */}
@@ -319,17 +319,17 @@ export function SiteBottomBar() {
                           <button
                             type="button"
                             onClick={() => setTopicsAccordionOpen(!topicsAccordionOpen)}
-                            className="w-full flex items-center justify-between px-2 py-1.5 text-xs font-semibold text-foreground hover:bg-[#b88e58] hover:text-[#0b0f13] rounded-lg transition-colors cursor-pointer"
+                            className="group w-full flex items-center justify-between px-2 py-1.5 text-xs font-semibold text-foreground hover:bg-[#b88e58] hover:text-black rounded-lg transition-colors cursor-pointer"
                           >
                             <div className="flex items-center gap-1.5">
-                              <Layers className="size-3.5 text-primary" />
-                              <span>{lang === "bn" ? "বিষয়ভিত্তিক গবেষণা" : "By Topics"}</span>
-                              <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-primary/20 text-primary font-bold leading-none">
+                              <Layers className="size-3.5 text-primary group-hover:text-black" />
+                              <span className="group-hover:text-black font-semibold">{lang === "bn" ? "বিষয়ভিত্তিক গবেষণা" : "By Topics"}</span>
+                              <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-primary/20 text-primary group-hover:bg-black/20 group-hover:text-black font-bold leading-none">
                                 ৯
                               </span>
                             </div>
                             <ChevronDown
-                              className={`size-3.5 text-muted-foreground transition-transform duration-200 ${
+                              className={`size-3.5 text-muted-foreground group-hover:text-black transition-transform duration-200 ${
                                 topicsAccordionOpen ? "rotate-180" : ""
                               }`}
                             />
@@ -340,10 +340,10 @@ export function SiteBottomBar() {
                               <Link
                                 to="/articles/topics"
                                 onClick={() => setMobileOpen(false)}
-                                className="flex items-center justify-between p-1.5 rounded-lg bg-[#b88e58]/20 text-[11px] font-bold text-foreground hover:bg-[#b88e58] hover:text-[#0b0f13] transition-colors mb-1"
+                                className="group flex items-center justify-between p-1.5 rounded-lg bg-[#b88e58]/20 text-[11px] font-bold text-foreground hover:bg-[#b88e58] hover:text-black transition-colors mb-1"
                               >
-                                <span>{lang === "bn" ? "সকল বিষয় বিস্তারিত দেখুন →" : "View All Topics →"}</span>
-                                <ChevronRight className="size-3" />
+                                <span className="group-hover:text-black font-bold">{lang === "bn" ? "সকল বিষয় বিস্তারিত দেখুন →" : "View All Topics →"}</span>
+                                <ChevronRight className="size-3 group-hover:text-black" />
                               </Link>
                               {ARTICLE_TOPICS.map((topic) => (
                                 <Link
@@ -351,12 +351,12 @@ export function SiteBottomBar() {
                                   to="/articles"
                                   search={{ topic: topic.slug }}
                                   onClick={() => setMobileOpen(false)}
-                                  className="flex items-center justify-between p-1.5 rounded-lg hover:bg-[#b88e58] hover:text-[#0b0f13] text-[11px] transition-colors [&:hover>span]:text-[#0b0f13] [&:hover>svg]:text-[#0b0f13]"
+                                  className="group flex items-center justify-between p-1.5 rounded-lg hover:bg-[#b88e58] hover:text-black text-[11px] transition-colors"
                                 >
-                                  <span className="truncate flex-1 font-medium text-foreground">
+                                  <span className="truncate flex-1 font-medium text-foreground group-hover:text-black group-hover:font-semibold">
                                     {lang === "en" && topic.name_en ? topic.name_en : topic.name_bn}
                                   </span>
-                                  <ChevronRight className="size-3 text-muted-foreground/60 shrink-0" />
+                                  <ChevronRight className="size-3 text-muted-foreground/60 shrink-0 group-hover:text-black" />
                                 </Link>
                               ))}
                             </div>
@@ -368,17 +368,17 @@ export function SiteBottomBar() {
                           <button
                             type="button"
                             onClick={() => setFeaturedAccordionOpen(!featuredAccordionOpen)}
-                            className="w-full flex items-center justify-between px-2 py-1.5 text-xs font-semibold text-foreground hover:bg-[#b88e58] hover:text-[#0b0f13] rounded-lg transition-colors cursor-pointer"
+                            className="group w-full flex items-center justify-between px-2 py-1.5 text-xs font-semibold text-foreground hover:bg-[#b88e58] hover:text-black rounded-lg transition-colors cursor-pointer"
                           >
                             <div className="flex items-center gap-1.5">
-                              <Flame className="size-3.5 text-amber-500 fill-amber-500/20" />
-                              <span>{lang === "bn" ? "ফিচার্ড পোস্ট (সর্বাধিক পঠিত)" : "Featured Posts (Top 15)"}</span>
-                              <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold leading-none">
+                              <Flame className="size-3.5 text-amber-500 fill-amber-500/20 group-hover:text-black" />
+                              <span className="group-hover:text-black font-semibold">{lang === "bn" ? "ফিচার্ড পোস্ট (সর্বাধিক পঠিত)" : "Featured Posts (Top 15)"}</span>
+                              <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 group-hover:bg-black/20 group-hover:text-black font-bold leading-none">
                                 ১৫
                               </span>
                             </div>
                             <ChevronDown
-                              className={`size-3.5 text-muted-foreground transition-transform duration-200 ${
+                              className={`size-3.5 text-muted-foreground group-hover:text-black transition-transform duration-200 ${
                                 featuredAccordionOpen ? "rotate-180" : ""
                               }`}
                             />
@@ -394,27 +394,27 @@ export function SiteBottomBar() {
                                     to="/articles/$slug"
                                     params={{ slug: art.slug }}
                                     onClick={() => setMobileOpen(false)}
-                                    className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-[#b88e58] hover:text-[#0b0f13] text-[11px] transition-colors [&:hover_span]:text-[#0b0f13] [&:hover_svg]:text-[#0b0f13]"
+                                    className="group flex items-center gap-2 p-1.5 rounded-lg hover:bg-[#b88e58] hover:text-black text-[11px] transition-colors"
                                   >
                                     <span
                                       className={`size-4.5 rounded text-[10px] font-bold flex items-center justify-center shrink-0 ${
                                         rank === 1
-                                          ? "bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold"
+                                          ? "bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold group-hover:bg-black/20 group-hover:text-black"
                                           : rank === 2
-                                          ? "bg-slate-400/20 text-slate-700 dark:text-slate-300 font-bold"
+                                          ? "bg-slate-400/20 text-slate-700 dark:text-slate-300 font-bold group-hover:bg-black/20 group-hover:text-black"
                                           : rank === 3
-                                          ? "bg-amber-700/20 text-amber-800 dark:text-amber-500 font-bold"
-                                          : "bg-muted text-muted-foreground"
+                                          ? "bg-amber-700/20 text-amber-800 dark:text-amber-500 font-bold group-hover:bg-black/20 group-hover:text-black"
+                                          : "bg-muted text-muted-foreground group-hover:bg-black/20 group-hover:text-black"
                                       }`}
                                     >
                                       {lang === "bn" ? formatNumberBn(rank) : rank}
                                     </span>
-                                    <span className="truncate flex-1 font-medium text-foreground">
+                                    <span className="truncate flex-1 font-medium text-foreground group-hover:text-black group-hover:font-semibold">
                                       {lang === "en" && art.title_en ? art.title_en : art.title_bn}
                                     </span>
                                     {art.views > 0 && (
-                                      <span className="text-[9px] text-muted-foreground font-mono shrink-0 flex items-center gap-0.5">
-                                        <Eye className="size-2.5 opacity-70" />
+                                      <span className="text-[9px] text-muted-foreground font-mono shrink-0 flex items-center gap-0.5 group-hover:text-black">
+                                        <Eye className="size-2.5 opacity-70 group-hover:text-black" />
                                         <span>{lang === "bn" ? formatNumberBn(art.views) : art.views}</span>
                                       </span>
                                     )}
@@ -433,10 +433,10 @@ export function SiteBottomBar() {
                             search={{ category: c.slug }}
                             rel="nofollow"
                             onClick={() => setMobileOpen(false)}
-                            className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs text-muted-foreground hover:bg-[#b88e58] hover:text-[#0b0f13] hover:font-bold transition-colors"
+                            className="group flex items-center justify-between px-3 py-1.5 rounded-lg text-xs text-muted-foreground hover:bg-[#b88e58] hover:text-black hover:font-bold transition-colors"
                           >
-                            <span>{lang === "en" && c.name_en ? c.name_en : c.name_bn}</span>
-                            <ChevronRight className="size-3 opacity-40" />
+                            <span className="group-hover:text-black">{lang === "en" && c.name_en ? c.name_en : c.name_bn}</span>
+                            <ChevronRight className="size-3 opacity-40 group-hover:text-black group-hover:opacity-100" />
                           </Link>
                         ))}
                       </div>
@@ -451,10 +451,10 @@ export function SiteBottomBar() {
                   key={m.id}
                   href={m.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-foreground/90 hover:bg-[#b88e58] hover:text-[#0b0f13] hover:font-bold transition-all [&:hover>svg]:text-[#0b0f13]"
+                  className="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-foreground/90 hover:bg-[#b88e58] hover:text-black hover:font-bold transition-all [&:hover>svg]:text-black"
                 >
-                  <Layers className="size-4 shrink-0 text-muted-foreground" />
-                  <span>{lang === "en" && m.label_en ? m.label_en : m.label_bn}</span>
+                  <Layers className="size-4 shrink-0 text-muted-foreground group-hover:text-black" />
+                  <span className="group-hover:text-black">{lang === "en" && m.label_en ? m.label_en : m.label_bn}</span>
                 </a>
               ))}
             </div>

@@ -548,8 +548,7 @@ function HomePage() {
             <Button
               asChild
               size="lg"
-              variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#b88e58] bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] hover:text-[#0b0f13] hover:border-[#c99f66] shadow-[0_4px_16px_rgba(184,142,88,0.35)] hover:shadow-[0_6px_20px_rgba(184,142,88,0.45)] font-bold backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base cursor-pointer"
+              className="h-11 sm:h-12 w-full rounded-xl border border-[#b88e58] bg-[#b88e58] hover:bg-[#c99f66] text-black hover:text-black hover:border-[#c99f66] shadow-[0_4px_16px_rgba(184,142,88,0.35)] hover:shadow-[0_6px_20px_rgba(184,142,88,0.45)] font-bold backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base cursor-pointer group"
             >
               <a
                 href="#surah-list-section"
@@ -560,9 +559,10 @@ function HomePage() {
                     el.scrollIntoView({ behavior: "smooth", block: "start" });
                   }
                 }}
+                className="flex items-center justify-center gap-2 text-black hover:text-black"
               >
-                <BookOpen className="size-4 shrink-0 text-[#0b0f13]" />
-                <span>{lang === "bn" ? "কুরআন পাঠ" : "Read Quran"}</span>
+                <BookOpen className="size-4 shrink-0 text-black group-hover:text-black" />
+                <span className="text-black group-hover:text-black font-bold">{lang === "bn" ? "কুরআন পাঠ" : "Read Quran"}</span>
               </a>
             </Button>
 
@@ -570,11 +570,11 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#b88e58] text-[#2c231b] hover:text-[#0b0f13] shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-[#0b0f13] dark:hover:border-[#b88e58] [&:hover_svg]:text-[#0b0f13] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
+              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#b88e58] text-[#2c231b] hover:text-black shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-black dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
             >
-              <Link to="/lexicon">
-                <BookA className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58]" />
-                <span>{lang === "bn" ? "অভিধান" : "Lexicon"}</span>
+              <Link to="/lexicon" className="flex items-center justify-center gap-2 group-hover:text-black">
+                <BookA className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58] group-hover:text-black transition-colors" />
+                <span className="group-hover:text-black font-semibold transition-colors">{lang === "bn" ? "অভিধান" : "Lexicon"}</span>
               </Link>
             </Button>
 
@@ -582,7 +582,7 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#b88e58] text-[#2c231b] hover:text-[#0b0f13] shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-[#0b0f13] dark:hover:border-[#b88e58] [&:hover_svg]:text-[#0b0f13] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
+              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#b88e58] text-[#2c231b] hover:text-black shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-black dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
             >
               <a
                 href="#latest-articles-section"
@@ -600,9 +600,10 @@ function HomePage() {
                     }, 450);
                   }
                 }}
+                className="flex items-center justify-center gap-2 group-hover:text-black"
               >
-                <FileText className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58]" />
-                <span>{lang === "bn" ? "আর্টিকেল" : "Articles"}</span>
+                <FileText className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58] group-hover:text-black transition-colors" />
+                <span className="group-hover:text-black font-semibold transition-colors">{lang === "bn" ? "আর্টিকেল" : "Articles"}</span>
               </a>
             </Button>
 
@@ -610,18 +611,18 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#b88e58] text-[#2c231b] hover:text-[#0b0f13] shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-[#0b0f13] dark:hover:border-[#b88e58] [&:hover_svg]:text-[#0b0f13] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
+              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#b88e58] text-[#2c231b] hover:text-black shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-black dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
             >
-              <Link to={isAdmin ? "/admin" : "/settings"}>
+              <Link to={isAdmin ? "/admin" : "/settings"} className="flex items-center justify-center gap-2 group-hover:text-black">
                 {isAdmin ? (
                   <>
-                    <LayoutGrid className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58]" />
-                    <span>{lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard"}</span>
+                    <LayoutGrid className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58] group-hover:text-black transition-colors" />
+                    <span className="group-hover:text-black font-semibold transition-colors">{lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard"}</span>
                   </>
                 ) : (
                   <>
-                    <Settings className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58]" />
-                    <span>{lang === "bn" ? "সেটিংস" : "Settings"}</span>
+                    <Settings className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58] group-hover:text-black transition-colors" />
+                    <span className="group-hover:text-black font-semibold transition-colors">{lang === "bn" ? "সেটিংস" : "Settings"}</span>
                   </>
                 )}
               </Link>
