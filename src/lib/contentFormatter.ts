@@ -112,6 +112,38 @@ export function stripArticleImages(html: string): string {
  * একটি প্রমিত, পরিষ্কার রিচ-টেক্সট (Semantic Rich Text) ফরম্যাটে রূপান্তর করা।
  * এতে কোনো ছবি, কন্টেইনার স্টাইল, ক্ষতিকর ফেসবুক ক্লাস বা ইনলাইন কালার থাকবে না।
  */
+// Regex for detecting Arabic script
+const ARABIC_REGEX = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+
+function isArabicLine(str: string): boolean {
+  const clean = str.replace(/[^\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g, "");
+  return clean.length >= 8 && clean.length > str.length * 0.35;
+}
+
+function isSurahCitation(str: string): boolean {
+  return (
+    /(?:সূরা|সুরা|সুরাহ)\s+([^\n\r,:(]+)(?:\s*\(?\s*(\d+)\s*\)?)?\s*[,:।]?\s*(?:আয়াত|আয়াত|আয়াতসমূহ|ভার্স|verse)?\s*(\d+(?:[-–—:]\d+)?)/i.test(str) ||
+    /^(?:সূরা|সুরা)\s+[\u0980-\u09FF\w\s‘’-]+(?:\s*\d+[:：]\d+)?/i.test(str) ||
+    /^\s*আয়াত\s*[\d০-৯]+[:：][\d০-৯]+/i.test(str)
+  );
+}
+
+function cleanLineText(text: string): string {
+  return text
+    .replace(/&nbsp;/g, " ")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/[\u200B-\u200D\uFEFF\u200E\u200F\u202A-\u202E]/g, "")
+    .trim();
+}
+
+/**
+ * ব্লগার (Blogger), ফেসবুক বা ওয়ার্ডপ্রেস থেকে ইম্পোর্ট করা আন-ফরম্যাটেড বা স্টাইলযুক্ত পোস্টগুলোকে
+ * একটি প্রমিত, আকর্ষণীয় কুরআনিক রিচ-টেক্সট (Semantic Quranic Rich Text) ফরম্যাটে রূপান্তর করা।
+ * এতে কোনো ছবি, কন্টেইনার স্টাইল, ক্ষতিকর ফেসবুক ক্লাস বা ইনলাইন কালার থাকবে না।
+ */
 export function cleanBloggerImportToRichText(rawHtml: string): string {
   if (!rawHtml || typeof rawHtml !== "string") return "";
 
@@ -131,80 +163,193 @@ export function cleanBloggerImportToRichText(rawHtml: string): string {
   // ৪. সব ধরনের ইমেজ ও ইমেজ কন্টেইনার সম্পূর্ণ অপসারণ
   html = stripArticleImages(html);
 
-  // ৫. ফেসবুক / ব্লগার থেকে কপি হওয়া টক্সিক ক্লাস ও ইনলাইন স্টাইল ক্লিন করা
-  html = html.replace(/<([a-zA-Z0-9]+)([^>]*)>/gi, (match, tagName, attrs) => {
-    const tag = tagName.toLowerCase();
+  // ৫. যদি ইতোমধ্যে কাস্টম রিচ কুরআনিক স্ট্রাকচার থাকে, শুধু ছবি ও স্টাইল ক্লিন করে রিটার্ন
+  if (html.includes("<!-- আয়াত কার্ড") || (html.includes("bg-secondary/50") && html.includes("font-arabic") && html.includes("<h2"))) {
+    html = html.replace(/style="[^"]*background-color:\s*white[^"]*"/gi, "");
+    return html.trim();
+  }
 
-    if (tag === "font" || tag === "center") return "";
+  // ৬. ফেসবুক / ব্লগার ট্যাগসমূহকে লাইনে রূপান্তর
+  html = html
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/p>/gi, "\n\n")
+    .replace(/<\/div>/gi, "\n\n")
+    .replace(/<\/li>/gi, "\n")
+    .replace(/<\/?(?:b|strong)\b[^>]*>/gi, "**")
+    .replace(/<\/?(?:i|em)\b[^>]*>/gi, "*");
 
-    let keepAttrs = "";
+  // বাকি ক্ষতিকর এইচটিএমএল ট্যাগ বাদ দিয়ে লাইন আলাদা করা
+  html = html.replace(/<[^>]+>/g, " ");
 
-    // আরবি বা ডান-থেকে-বাম পাঠের জন্য dir="rtl" সংরক্ষণ
-    if (/dir=["']?rtl["']?/i.test(attrs) || /arabic|quran/i.test(attrs)) {
-      keepAttrs += ' dir="rtl"';
+  const rawLines = html
+    .split(/\r?\n/)
+    .map((l) => cleanLineText(l))
+    .filter(Boolean);
+
+  const outputBlocks: string[] = [];
+  let currentList: string[] = [];
+
+  const flushList = () => {
+    if (currentList.length > 0) {
+      const itemsHtml = currentList
+        .map((item) => `<li class="leading-relaxed">${formatInlineText(item)}</li>`)
+        .join("\n    ");
+      outputBlocks.push(`
+<ul class="list-disc pl-6 space-y-2 my-4 text-base sm:text-lg font-serif text-foreground/90">
+    ${itemsHtml}
+</ul>`.trim());
+      currentList = [];
+    }
+  };
+
+  for (let i = 0; i < rawLines.length; i++) {
+    const line = rawLines[i];
+
+    // লিস্ট আইটেম চেক (- item, • item, * item, ১) item)
+    if (/^[-•*]\s+/.test(line) || /^[০-৯\d]+\)\s+/.test(line)) {
+      const cleanItem = line.replace(/^[-•*]\s+/, "").replace(/^[০-৯\d]+\)\s+/, "");
+      currentList.push(cleanItem);
+      continue;
+    } else {
+      flushList();
     }
 
-    // হাইপারলিঙ্ক হ্যান্ডলিং: কেবল বৈধ ওয়েব লিঙ্ক রাখা, ইমেজের লিঙ্ক নয়
-    if (tag === "a") {
-      const hrefMatch = attrs.match(/href=["']([^"']*)["']/i);
-      if (hrefMatch) {
-        const href = hrefMatch[1];
-        if (
-          !/\.(?:jpe?g|png|webp|gif|svg|bmp)(?:\?[^"']*)?$/i.test(href) &&
-          !href.includes("blogger.googleusercontent.com") &&
-          !href.includes("bp.blogspot.com")
-        ) {
-          keepAttrs += ` href="${href}" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-medium"`;
+    // সুরার উদ্ধৃতি + আরবি আয়াত (কুরআনিক আয়াত কার্ড)
+    if (isSurahCitation(line) && i + 1 < rawLines.length) {
+      const nextLine = rawLines[i + 1];
+      const afterNext = i + 2 < rawLines.length ? rawLines[i + 2] : "";
+
+      let arabicText = "";
+      let transliteration = "";
+      let translationText = "";
+      let advance = 0;
+
+      if (isArabicLine(nextLine)) {
+        arabicText = nextLine;
+        advance = 1;
+        if (afterNext && !isSurahCitation(afterNext) && !/^[১-৯\d]+\./.test(afterNext)) {
+          translationText = afterNext;
+          advance = 2;
         }
+      } else if (afterNext && isArabicLine(afterNext)) {
+        transliteration = nextLine;
+        arabicText = afterNext;
+        advance = 2;
+        if (i + 3 < rawLines.length && !isSurahCitation(rawLines[i + 3])) {
+          translationText = rawLines[i + 3];
+          advance = 3;
+        }
+      }
+
+      if (arabicText) {
+        i += advance;
+        outputBlocks.push(`
+<div class="my-6 p-6 sm:p-8 rounded-2xl bg-secondary/50 border border-primary/20 space-y-4 shadow-sm">
+  <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-primary">
+    <span class="inline-block size-2 rounded-full bg-primary animate-pulse"></span>
+    ${line.replace(/^[✓❌\-•\s]+/, "")}
+  </div>
+
+  <p class="text-2xl sm:text-3xl font-arabic text-right leading-loose text-foreground font-medium py-2 select-all" dir="rtl">
+    ${arabicText.replace(/^[>&;]+\s*/, "")}
+  </p>
+  ${transliteration ? `<p class="text-xs sm:text-sm text-muted-foreground italic font-mono border-t border-border/40 pt-2">${formatInlineText(transliteration)}</p>` : ""}
+  ${translationText ? `
+  <div class="border-t border-border/80 pt-4 space-y-2">
+    <p class="text-base sm:text-lg font-serif text-foreground leading-relaxed">
+      <strong>অনুবাদ:</strong> ${formatInlineText(translationText.replace(/^অনুবাদ\s*[:：]?\s*/i, ""))}
+    </p>
+  </div>` : ""}
+</div>`.trim());
+        continue;
       }
     }
 
-    // টেবিল সেল হ্যান্ডলিং: colspan / rowspan রাখা
-    if (tag === "th" || tag === "td") {
-      const colspan = attrs.match(/colspan=["']([0-9]+)["']/i);
-      const rowspan = attrs.match(/rowspan=["']([0-9]+)["']/i);
-      if (colspan) keepAttrs += ` colspan="${colspan[1]}"`;
-      if (rowspan) keepAttrs += ` rowspan="${rowspan[1]}"`;
+    // একক আরবি আয়াত (কুরআনিক আয়াত কার্ড)
+    if (isArabicLine(line)) {
+      outputBlocks.push(`
+<div class="my-6 p-6 sm:p-8 rounded-2xl bg-secondary/50 border border-primary/20 space-y-4 shadow-sm">
+  <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+    <span class="inline-block size-2 rounded-full bg-primary animate-pulse"></span>
+    পবিত্র কুরআন — বাণী
+  </div>
+  <p class="text-2xl sm:text-3xl font-arabic text-right leading-loose text-foreground font-medium py-2 select-all" dir="rtl">
+    ${line.replace(/^[>&;]+\s*/, "")}
+  </p>
+</div>`.trim());
+      continue;
     }
 
-    // ব্লককোট ট্যাগের ক্ষেত্রে প্রমিত স্টাইলিং ক্লাস রাখা
-    if (tag === "blockquote") {
-      keepAttrs += ' class="border-l-4 border-primary/60 pl-4 py-1 italic my-4 text-foreground/90 font-serif"';
+    // প্রধান অধ্যায় হেডিং (১., ২., ৩. ইত্যাদি অথবা জাহেরি অর্থ/বাতিনী অর্থ/সারমর্ম)
+    const sectionMatch = line.match(/^([১-৯\d]{1,2}[\.\/\-]\s*|\[[১-৯\d]{1,2}\]\s*|\([১-৯\d]{1,2}\)\s*)(.+)$/);
+    const keywordHeaderMatch = line.match(/^(জাহেরি অর্থ|বাতিনী অর্থ|সারমর্ম|মূল বিষয়বস্তু|ঐতিহাসিক পটভূমি|কুরআনিক দর্শন|শব্দার্থ ও বিশ্লেষণ|পটভূমি ও শানে নুজুল)\s*[:：]?\s*(.*)$/i);
+
+    if (sectionMatch && sectionMatch[2].length < 120 && !sectionMatch[2].includes("</")) {
+      outputBlocks.push(`
+<section class="my-8 space-y-4">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-primary flex items-center gap-2.5">
+      <span class="inline-block size-2.5 rounded-full bg-primary"></span>
+      <span>${formatInlineText(sectionMatch[1] + sectionMatch[2])}</span>
+    </h2>
+  </div>
+</section>`.trim());
+      continue;
     }
 
-    return `<${tag}${keepAttrs}>`;
-  });
+    if (keywordHeaderMatch) {
+      outputBlocks.push(`
+<section class="my-8 space-y-4">
+  <div class="border-b border-border/80 pb-3">
+    <h2 class="text-xl sm:text-2xl font-bold font-serif text-primary flex items-center gap-2.5">
+      <span class="inline-block size-2.5 rounded-full bg-primary"></span>
+      <span>${formatInlineText(keywordHeaderMatch[1] + (keywordHeaderMatch[2] ? ": " + keywordHeaderMatch[2] : ""))}</span>
+    </h2>
+  </div>
+</section>`.trim());
+      continue;
+    }
 
-  html = html.replace(/<\/(?:font|center)>/gi, "");
+    // উপ-শিরোনাম (ক., খ., গ., ঘ. ইত্যাদি)
+    const subMatch = line.match(/^([ক-হa-d][\.\/\-]\s*|\([ক-হa-d]\)\s*)(.+)$/);
+    if (subMatch && subMatch[2].length < 120 && !subMatch[2].includes("</")) {
+      outputBlocks.push(`
+<div class="p-5 sm:p-6 rounded-xl border border-border/60 bg-muted/20 space-y-2 my-4">
+  <h3 class="text-lg sm:text-xl font-bold font-serif text-foreground/95 flex items-center gap-2">
+    <span class="inline-block size-2 rounded-full bg-primary/70"></span>
+    <span>${formatInlineText(subMatch[1] + subMatch[2])}</span>
+  </h3>
+</div>`.trim());
+      continue;
+    }
 
-  // ৬. অর্থহীন <span> ট্যাগ আনর‍্যাপ করা
-  for (let i = 0; i < 3; i++) {
-    html = html.replace(/<span\s*>([\s\S]*?)<\/span>/gi, "$1");
-    html = html.replace(/<span>([\s\S]*?)<\/span>/gi, "$1");
+    // সারসংক্ষেপ ও সতর্কবার্তা কলআউট (💡, সংক্ষেপে, সারসংক্ষেপ, নোট, ❌, ইত্যাদি)
+    const calloutMatch = line.match(/^(?:💡\s*|সংক্ষেপে\s*[-:：]|সারসংক্ষেপ\s*[-:：]|নোট\s*[-:：]|মূল শিক্ষা\s*[-:：]|উপসংহার\s*[-:：]|সতর্কতা\s*[-:：]|❌\s*)(.+)$/i);
+    if (calloutMatch) {
+      const isWarn = /^(?:সতর্কতা|❌)/i.test(line);
+      outputBlocks.push(`
+<div class="my-6 p-5 sm:p-6 rounded-xl ${isWarn ? "bg-amber-500/10 border-l-4 border-amber-500" : "bg-primary/10 border-l-4 border-primary"} space-y-2">
+  <div class="flex items-center gap-2 ${isWarn ? "text-amber-600 dark:text-amber-400" : "text-primary"} font-bold text-base font-serif">
+    <span>${isWarn ? "⚠️" : "💡"}</span>
+    <span>${isWarn ? "সতর্কতা ও দিকনির্দেশনা" : "সারসংক্ষেপ ও মূল বার্তা"}</span>
+  </div>
+  <p class="text-base sm:text-lg font-serif leading-relaxed text-foreground/90">
+    ${formatInlineText(calloutMatch[1])}
+  </p>
+</div>`.trim());
+      continue;
+    }
+
+    // সাধারণ প্যারাগ্রাফ
+    outputBlocks.push(`
+<p class="text-base sm:text-lg font-serif leading-relaxed text-foreground/90 my-3.5">
+  ${formatInlineText(line)}
+</p>`.trim());
   }
 
-  // ৭. খালি <div> গুলোকে প্যারাগ্রাফে রূপান্তর বা আনর‍্যাপ করা
-  html = html.replace(/<div>([\s\S]*?)<\/div>/gi, (match, inner) => {
-    const trimmed = inner.trim();
-    if (!trimmed) return "";
-    if (/^<(?:p|h[1-6]|ul|ol|blockquote|table|hr)\b/i.test(trimmed)) {
-      return inner;
-    }
-    return `<p>${inner}</p>`;
-  });
+  flushList();
 
-  // ৮. অতিরিক্ত ও খালি প্যারাগ্রাফ/ট্যাগ ক্লিন করা
-  html = html.replace(/<p\b[^>]*>\s*(?:&nbsp;|<br\s*\/?>)*\s*<\/p>/gi, "");
-  html = html.replace(/<a\b[^>]*>\s*<\/a>/gi, "");
-
-  // ৯. অতিরিক্ত ফাঁকা <br> কে প্যারাগ্রাফে রূপান্তর
-  html = html.replace(/(?:<br\s*\/?>\s*){2,}/gi, "</p><p>");
-
-  // ১০. শুরুর বা শেষের খালি <br> বা খালি <p> বাদ দেওয়া
-  html = html.replace(/^(?:\s*<br\s*\/?>|\s*<p>\s*<\/p>)+/gi, "");
-  html = html.replace(/(?:\s*<br\s*\/?>|\s*<p>\s*<\/p>)+$/gi, "");
-
-  return html.trim();
+  return outputBlocks.join("\n\n").trim();
 }
 
 export function formatArticleContent(rawHtml: string): string {
@@ -214,8 +359,10 @@ export function formatArticleContent(rawHtml: string): string {
   let text = stripRedundantAuthorCards(rawHtml);
   text = stripArticleImages(text);
 
-  // ০.১. ব্লগার/ফেসবুক ইম্পোর্ট বা ইনলাইন স্টাইলযুক্ত পোস্টকে স্বয়ংক্রিয়ভাবে ক্লিন রিচ-টেক্সটে রূপান্তর
+  // ০.১. যদি পোস্টটিতে কুরআনিক রিচ স্ট্রাকচার না থাকে অথবা ব্লগার/ফেসবুক ইম্পোর্ট হয়
   if (
+    !text.includes("bg-secondary/50") ||
+    !text.includes("font-arabic") ||
     text.includes("<style") ||
     text.includes("<!DOCTYPE") ||
     text.includes('class="separator"') ||
