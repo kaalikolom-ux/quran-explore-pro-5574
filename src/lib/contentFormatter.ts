@@ -20,6 +20,22 @@ function formatInlineText(str: string): string {
 }
 
 /**
+ * HTML ট্যাগের বাইরের টেক্সট নোডে নিরাপদে ইনলাইন মার্কডাউন (bold, italic) প্রয়োগ করা,
+ * যাতে <img>, <a> এর src/href লিঙ্ক ও অ্যাট্রিবিউট সুরক্ষিত থাকে।
+ */
+function safeFormatInlineTextInHtml(html: string): string {
+  return html
+    .split(/(<[^>]+>)/g)
+    .map((part) => {
+      if (part.startsWith("<") && part.endsWith(">")) {
+        return part;
+      }
+      return formatInlineText(part);
+    })
+    .join("");
+}
+
+/**
  * পোস্টের ভেতরে থাকা ডুপ্লিকেট/রিডান্ডেন্ট লেখক পরিচিতি কার্ড, সিগনেচার ও অথর ব্যাজ ফিল্টার করা।
  * পোস্টের শেষে অলরেডি অফিশিয়াল ডায়নামিক অথর প্রোফাইল কম্পোনেন্ট প্রদর্শিত হয়।
  */
@@ -142,8 +158,8 @@ export function formatArticleContent(rawHtml: string): string {
     // ধারাবাহিক <ul> ট্যাগ মার্জ করা
     .replace(/<\/ul>\s*<ul>/gi, "");
 
-  // **bold** ও *italic* রূপান্তর
-  html = formatInlineText(html);
+  // **bold** ও *italic* রূপান্তর (ট্যাগের ভেতরের URL অক্ষত রেখে শুধু টেক্সট নোডে কার্যকর)
+  html = safeFormatInlineTextInHtml(html);
 
   return sanitizeHtmlContent(html);
 }
