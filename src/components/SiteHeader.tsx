@@ -218,15 +218,15 @@ export function SiteHeader() {
                       to={item.to}
                       title={item.label}
                       onClick={closeArticlesMenu}
-                      className={`flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2.5 py-1.5 text-xs font-medium transition-all whitespace-nowrap ${
+                      className={`flex items-center gap-1 xl:gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap ${
                         isActive
-                          ? "bg-secondary text-foreground font-semibold"
-                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                          ? "bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)]"
+                          : "text-muted-foreground hover:bg-[#b88e58] hover:text-[#0b0f13] hover:font-bold hover:shadow-xs"
                       }`}
                     >
                       <Icon className="size-3.5 shrink-0 hidden xl:block" />
                       <span>{item.label}</span>
-                      <ChevronRight className={`size-3 transition-transform opacity-60 ml-0.5 ${articlesDropdownOpen ? "rotate-90" : ""}`} />
+                      <ChevronRight className={`size-3 transition-transform opacity-70 ml-0.5 ${articlesDropdownOpen ? "rotate-90" : ""}`} />
                     </Link>
 
                     {/* ড্রপডাউন মেনু: ফিচার্ড পোস্ট ও ক্যাটাগরিসমূহ */}
@@ -236,9 +236,9 @@ export function SiteHeader() {
                           <Link
                             to="/articles"
                             onClick={closeArticlesMenu}
-                            className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-medium text-foreground hover:bg-secondary transition-colors"
+                            className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-medium text-foreground hover:bg-[#b88e58] hover:text-[#0b0f13] transition-colors"
                           >
-                            <FileText className="size-3.5 text-primary" />
+                            <FileText className="size-3.5 text-primary group-hover:text-[#0b0f13]" />
                             <span>{lang === "bn" ? "সকল আর্টিকেল" : "All Articles"}</span>
                           </Link>
 
@@ -255,11 +255,11 @@ export function SiteHeader() {
                               to="/articles/topics"
                               onClick={closeArticlesMenu}
                               className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
-                                topicSubmenuOpen ? "bg-secondary text-primary" : "text-foreground hover:bg-secondary"
+                                topicSubmenuOpen ? "bg-[#b88e58] text-[#0b0f13] font-bold" : "text-foreground hover:bg-[#b88e58] hover:text-[#0b0f13]"
                               }`}
                             >
                               <div className="flex items-center gap-2">
-                                <Layers className="size-3.5 text-primary" />
+                                <Layers className="size-3.5" />
                                 <span>{lang === "bn" ? "বিষয়ভিত্তিক" : "By Topics"}</span>
                                 <span className="text-[10px] font-mono px-1 py-0.5 rounded bg-primary/15 text-primary font-bold leading-none">
                                   ৯
@@ -328,7 +328,7 @@ export function SiteHeader() {
                               type="button"
                               onClick={() => setFeaturedSubmenuOpen((prev) => !prev)}
                               className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
-                                featuredSubmenuOpen ? "bg-secondary text-primary" : "text-foreground hover:bg-secondary"
+                                featuredSubmenuOpen ? "bg-[#b88e58] text-[#0b0f13] font-bold" : "text-foreground hover:bg-[#b88e58] hover:text-[#0b0f13]"
                               }`}
                             >
                               <div className="flex items-center gap-2">
@@ -441,10 +441,10 @@ export function SiteHeader() {
                         }
                       : undefined
                   }
-                  className={`flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2.5 py-1.5 text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
+                  className={`flex items-center gap-1 xl:gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? "bg-secondary text-foreground font-semibold"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                      ? "bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)]"
+                      : "text-muted-foreground hover:bg-[#b88e58] hover:text-[#0b0f13] hover:font-bold hover:shadow-xs"
                   }`}
                 >
                   <Icon className="size-3.5 shrink-0 hidden xl:block" />
@@ -458,7 +458,7 @@ export function SiteHeader() {
               <a
                 key={m.id}
                 href={m.href}
-                className="flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-all whitespace-nowrap"
+                className="flex items-center gap-1 xl:gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-[#b88e58] hover:text-[#0b0f13] hover:font-bold hover:shadow-xs transition-all whitespace-nowrap"
               >
                 <span>{lang === "en" && m.label_en ? m.label_en : m.label_bn}</span>
               </a>
@@ -474,12 +474,12 @@ export function SiteHeader() {
               onClick={cycleTheme}
               title={getThemeDetails().title}
               aria-label={lang === "bn" ? `থিম ${getThemeDetails().num} পরিবর্তন করুন` : `Toggle Theme ${getThemeDetails().num}`}
-              className="relative flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-secondary transition-all cursor-pointer group shrink-0 shadow-2xs active:scale-95"
+              className="relative flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-[#b88e58] hover:text-[#0b0f13] hover:border-[#b88e58] transition-all cursor-pointer group shrink-0 shadow-2xs active:scale-95"
             >
               <span className="transition-transform duration-200 group-hover:scale-115">
                 {getThemeDetails().icon}
               </span>
-              <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-primary text-primary-foreground text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
+              <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-[#b88e58] text-[#0b0f13] text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
                 {getThemeDetails().num}
               </span>
             </button>
@@ -491,9 +491,9 @@ export function SiteHeader() {
                 onClick={toggleLang}
                 title={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
                 aria-label={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
-                className="flex h-8.5 items-center gap-1 rounded-xl border border-border/80 bg-card/90 px-2 text-xs font-semibold text-foreground hover:bg-secondary transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                className="flex h-8.5 items-center gap-1 rounded-xl border border-border/80 bg-card/90 px-2 text-xs font-semibold text-foreground hover:bg-[#b88e58] hover:text-[#0b0f13] hover:border-[#b88e58] transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
               >
-                <Languages className="size-3.5 text-primary" />
+                <Languages className="size-3.5 text-primary group-hover:text-[#0b0f13]" />
                 <span className="uppercase font-mono text-[11px]">{lang}</span>
               </button>
             )}
@@ -505,9 +505,9 @@ export function SiteHeader() {
                 onClick={() => setSearchOpen(true)}
                 title={lang === "bn" ? "কুরআন, বিষয় ও আর্টিকেল খুঁজুন (Ctrl + K)" : "Search Quran, Topics & Articles (Ctrl + K)"}
                 aria-label="Search"
-                className="flex size-8.5 2xl:w-auto 2xl:px-2.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-muted-foreground hover:text-foreground hover:bg-secondary transition-all cursor-pointer text-xs group shrink-0 shadow-2xs active:scale-95"
+                className="flex size-8.5 2xl:w-auto 2xl:px-2.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-muted-foreground hover:text-[#0b0f13] hover:bg-[#b88e58] hover:border-[#b88e58] transition-all cursor-pointer text-xs group shrink-0 shadow-2xs active:scale-95"
               >
-                <Search className="size-3.5 sm:size-4 text-primary group-hover:scale-110 transition-transform" />
+                <Search className="size-3.5 sm:size-4 text-primary group-hover:text-[#0b0f13] group-hover:scale-110 transition-transform" />
                 <span className="hidden 2xl:inline font-medium text-[11px] ml-1.5">
                   {lang === "bn" ? "অনুসন্ধান..." : "Search..."}
                 </span>
@@ -526,11 +526,13 @@ export function SiteHeader() {
                 to="/admin"
                 title={lang === "bn" ? "ড্যাশবোর্ড (Dashboard)" : "Admin Dashboard"}
                 aria-label="Dashboard"
-                className={`flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
-                  currentPath.startsWith("/admin") ? "border-[#b88e58] text-[#b88e58] font-bold bg-[#b88e58]/10" : "text-[#b88e58] hover:text-[#ecd599] hover:bg-secondary"
+                className={`flex size-8.5 items-center justify-center rounded-xl border transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
+                  currentPath.startsWith("/admin")
+                    ? "border-[#b88e58] bg-[#b88e58] text-[#0b0f13] font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)]"
+                    : "border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58] hover:text-[#0b0f13] hover:border-[#b88e58]"
                 }`}
               >
-                <LayoutGrid className="size-4 hover:scale-110 transition-transform text-[#b88e58] dark:text-[#ecd599]" />
+                <LayoutGrid className="size-4 hover:scale-110 transition-transform" />
                 <span className="sr-only">{lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard"}</span>
               </Link>
             ) : (
@@ -538,11 +540,13 @@ export function SiteHeader() {
                 to="/settings"
                 title={lang === "bn" ? "সেটিংস ও পছন্দসমূহ" : "Settings & Preferences"}
                 aria-label="Settings"
-                className={`flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
-                  currentPath === "/settings" ? "border-[#b88e58] text-[#b88e58] font-bold bg-[#b88e58]/10" : "text-[#b88e58] hover:text-[#ecd599] hover:bg-secondary"
+                className={`flex size-8.5 items-center justify-center rounded-xl border transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
+                  currentPath === "/settings"
+                    ? "border-[#b88e58] bg-[#b88e58] text-[#0b0f13] font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)]"
+                    : "border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58] hover:text-[#0b0f13] hover:border-[#b88e58]"
                 }`}
               >
-                <Settings className="size-4 hover:rotate-45 transition-transform text-[#b88e58] dark:text-[#ecd599]" />
+                <Settings className="size-4 hover:rotate-45 transition-transform" />
                 <span className="sr-only">{lang === "bn" ? "সেটিংস ও পছন্দসমূহ" : "Settings"}</span>
               </Link>
             )}
@@ -554,18 +558,22 @@ export function SiteHeader() {
                 onClick={handleLogout}
                 title={lang === "bn" ? "লগআউট" : "Log out"}
                 aria-label={lang === "bn" ? "লগআউট" : "Log out"}
-                className="flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58]/15 hover:text-[#ecd599] hover:border-[#b88e58]/40 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                className="flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58] hover:text-[#0b0f13] hover:border-[#b88e58] transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
               >
-                <LogOut className="size-3.5 sm:size-4 text-[#b88e58] dark:text-[#ecd599]" />
+                <LogOut className="size-3.5 sm:size-4" />
               </button>
             ) : (
               <Link
                 to="/auth"
                 title={lang === "bn" ? "লগইন করুন" : "Sign In"}
                 aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
-                className="flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58]/15 hover:text-[#ecd599] hover:border-[#b88e58]/40 transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                className={`flex size-8.5 items-center justify-center rounded-xl border transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
+                  currentPath === "/auth"
+                    ? "border-[#b88e58] bg-[#b88e58] text-[#0b0f13] font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)]"
+                    : "border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58] hover:text-[#0b0f13] hover:border-[#b88e58]"
+                }`}
               >
-                <LogIn className="size-3.5 sm:size-4 text-[#b88e58] dark:text-[#ecd599]" />
+                <LogIn className="size-3.5 sm:size-4" />
                 <span className="sr-only">{lang === "bn" ? "লগইন করুন" : "Sign In"}</span>
               </Link>
             )}
@@ -587,12 +595,12 @@ export function SiteHeader() {
             onClick={cycleTheme}
             title={getThemeDetails().title}
             aria-label={lang === "bn" ? `থিম ${getThemeDetails().num} পরিবর্তন করুন` : `Toggle Theme ${getThemeDetails().num}`}
-            className="relative flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/70 transition-all cursor-pointer group active:scale-95"
+            className="relative flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:text-[#0b0f13] hover:bg-[#b88e58] transition-all cursor-pointer group active:scale-95"
           >
             <span className="transition-transform duration-200 group-hover:scale-115 [&>svg]:size-5">
               {getThemeDetails().icon}
             </span>
-            <span className="absolute top-0.5 right-0.5 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-primary text-primary-foreground text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
+            <span className="absolute top-0.5 right-0.5 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-[#b88e58] text-[#0b0f13] text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
               {getThemeDetails().num}
             </span>
           </button>
@@ -604,10 +612,10 @@ export function SiteHeader() {
               onClick={toggleLang}
               title={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
               aria-label={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
-              className="flex h-10 px-2.5 items-center justify-center gap-1.5 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/70 transition-colors cursor-pointer active:scale-95"
+              className="flex h-10 px-2.5 items-center justify-center gap-1.5 rounded-xl text-muted-foreground hover:text-[#0b0f13] hover:bg-[#b88e58] transition-colors cursor-pointer active:scale-95 group"
             >
-              <Languages className="size-4.5 text-primary" />
-              <span className="uppercase font-mono text-xs font-bold text-foreground">{lang}</span>
+              <Languages className="size-4.5 text-primary group-hover:text-[#0b0f13]" />
+              <span className="uppercase font-mono text-xs font-bold text-foreground group-hover:text-[#0b0f13]">{lang}</span>
             </button>
           )}
 
@@ -618,9 +626,9 @@ export function SiteHeader() {
               onClick={() => setSearchOpen(true)}
               title={lang === "bn" ? "অনুসন্ধান (কুরআন, বিষয় ও আর্টিকেল)" : "Search (Quran, Topics & Articles)"}
               aria-label={lang === "bn" ? "অনুসন্ধান" : "Search"}
-              className="flex size-10 items-center justify-center rounded-xl text-primary hover:bg-secondary/70 transition-colors cursor-pointer active:scale-95"
+              className="flex size-10 items-center justify-center rounded-xl text-primary hover:text-[#0b0f13] hover:bg-[#b88e58] transition-colors cursor-pointer active:scale-95 group"
             >
-              <Search className="size-5 hover:scale-110 transition-transform" />
+              <Search className="size-5 hover:scale-110 transition-transform group-hover:text-[#0b0f13]" />
             </button>
           )}
 
@@ -629,13 +637,13 @@ export function SiteHeader() {
             to="/download"
             title={lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}
             aria-label={lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}
-            className={`flex size-10 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+            className={`flex size-10 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
               currentPath === "/download"
-                ? "text-primary bg-primary/10 font-bold"
-                : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+                ? "bg-[#b88e58] text-[#0b0f13] font-bold shadow-xs [&>svg]:text-[#0b0f13]"
+                : "text-muted-foreground hover:text-[#0b0f13] hover:bg-[#b88e58] [&:hover_svg]:text-[#0b0f13]"
             }`}
           >
-            <Download className="size-5 text-[#b88e58] dark:text-[#ecd599]" />
+            <Download className="size-5 text-[#b88e58] dark:text-[#ecd599] group-hover:text-[#0b0f13]" />
             <span className="sr-only">{lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}</span>
           </Link>
 

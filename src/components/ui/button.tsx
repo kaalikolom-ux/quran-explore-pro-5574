@@ -9,13 +9,18 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
+        default:
+          "bg-[#b88e58] text-[#0b0f13] font-bold shadow-[0_2px_10px_rgba(184,142,88,0.3)] hover:bg-[#c99f66] hover:shadow-[0_4px_16px_rgba(184,142,88,0.45)] border border-[#b88e58] hover:border-[#c99f66] active:scale-95 transition-all",
+        cta:
+          "bg-[#b88e58] text-[#0b0f13] font-bold shadow-[0_4px_14px_rgba(184,142,88,0.35)] hover:bg-[#c99f66] hover:shadow-[0_6px_20px_rgba(184,142,88,0.5)] border border-[#b88e58] hover:border-[#c99f66] active:scale-95 transition-all",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
-          "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+          "border border-input bg-background shadow-xs hover:bg-[#b88e58] hover:text-[#0b0f13] hover:border-[#b88e58] [&:hover_svg]:text-[#0b0f13] transition-all",
+        secondary:
+          "bg-secondary text-secondary-foreground shadow-xs hover:bg-[#b88e58] hover:text-[#0b0f13] [&:hover_svg]:text-[#0b0f13] transition-all",
+        ghost:
+          "hover:bg-[#b88e58] hover:text-[#0b0f13] [&:hover_svg]:text-[#0b0f13] transition-all",
+        link: "text-[#b88e58] underline-offset-4 hover:underline font-semibold",
       },
       size: {
         default: "h-9 px-4 py-2",

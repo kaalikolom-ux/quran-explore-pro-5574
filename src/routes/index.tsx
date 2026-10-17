@@ -549,7 +549,7 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#ffffff] text-[#2c231b] hover:text-[#a16e03] shadow-xs hover:shadow-md dark:border-[#b88e58] dark:bg-[#b88e58] dark:hover:bg-[#c99f66] dark:text-[#0b0f13] dark:hover:text-[#0b0f13] dark:hover:border-[#c99f66] dark:shadow-[0_4px_16px_rgba(184,142,88,0.35)] dark:font-bold backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
+              className="h-11 sm:h-12 w-full rounded-xl border border-[#b88e58] bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] hover:text-[#0b0f13] hover:border-[#c99f66] shadow-[0_4px_16px_rgba(184,142,88,0.35)] hover:shadow-[0_6px_20px_rgba(184,142,88,0.45)] font-bold backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base cursor-pointer"
             >
               <a
                 href="#surah-list-section"
@@ -561,7 +561,7 @@ function HomePage() {
                   }
                 }}
               >
-                <BookOpen className="size-4 shrink-0 text-[#a16e03] dark:text-[#0b0f13]" />
+                <BookOpen className="size-4 shrink-0 text-[#0b0f13]" />
                 <span>{lang === "bn" ? "কুরআন পাঠ" : "Read Quran"}</span>
               </a>
             </Button>
@@ -570,7 +570,7 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#ffffff] text-[#2c231b] hover:text-[#a16e03] shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#1a222e] dark:hover:text-[#ecd599] dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
+              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#b88e58] text-[#2c231b] hover:text-[#0b0f13] shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-[#0b0f13] dark:hover:border-[#b88e58] [&:hover_svg]:text-[#0b0f13] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
             >
               <Link to="/lexicon">
                 <BookA className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58]" />
@@ -582,7 +582,7 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#ffffff] text-[#2c231b] hover:text-[#a16e03] shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#1a222e] dark:hover:text-[#ecd599] dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
+              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#b88e58] text-[#2c231b] hover:text-[#0b0f13] shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-[#0b0f13] dark:hover:border-[#b88e58] [&:hover_svg]:text-[#0b0f13] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
             >
               <a
                 href="#latest-articles-section"
@@ -610,7 +610,7 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#ffffff] text-[#2c231b] hover:text-[#a16e03] shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#1a222e] dark:hover:text-[#ecd599] dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
+              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#b88e58] text-[#2c231b] hover:text-[#0b0f13] shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-[#0b0f13] dark:hover:border-[#b88e58] [&:hover_svg]:text-[#0b0f13] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer"
             >
               <Link to={isAdmin ? "/admin" : "/settings"}>
                 {isAdmin ? (

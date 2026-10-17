@@ -143,13 +143,13 @@ export function SiteBottomBar() {
               to="/auth"
               title={lang === "bn" ? "লগইন করুন" : "Sign In"}
               aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
-              className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+              className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
                 currentPath === "/auth"
-                  ? "text-[#b88e58] bg-[#b88e58]/10 font-bold"
-                  : "text-[#b88e58] hover:text-[#ecd599] hover:bg-secondary/70"
+                  ? "text-[#0b0f13] bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)] [&>svg]:text-[#0b0f13]"
+                  : "text-[#b88e58] hover:text-[#0b0f13] hover:bg-[#b88e58] [&:hover_svg]:text-[#0b0f13]"
               }`}
             >
-              <LogIn className="size-5 text-[#b88e58] dark:text-[#ecd599]" />
+              <LogIn className="size-5 text-[#b88e58] dark:text-[#ecd599] group-hover:text-[#0b0f13]" />
               <span className="sr-only">{lang === "bn" ? "লগইন করুন" : "Sign In"}</span>
             </Link>
           )}
@@ -171,8 +171,8 @@ export function SiteBottomBar() {
               }
               className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
                 currentPath.startsWith("/admin")
-                  ? "text-[#b88e58] dark:text-[#ecd599] bg-[#b88e58]/10 font-bold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+                  ? "text-[#0b0f13] bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)]"
+                  : "text-muted-foreground hover:text-[#0b0f13] hover:bg-[#b88e58]"
               }`}
             >
               <Layers className="size-5" />
@@ -185,8 +185,8 @@ export function SiteBottomBar() {
               aria-label={lang === "bn" ? "সেটিংস" : "Settings"}
               className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
                 currentPath === "/settings"
-                  ? "text-primary bg-primary/10 font-bold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+                  ? "text-[#0b0f13] bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)]"
+                  : "text-muted-foreground hover:text-[#0b0f13] hover:bg-[#b88e58]"
               }`}
             >
               <Settings className="size-5" />
@@ -208,8 +208,8 @@ export function SiteBottomBar() {
             }}
             className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
               currentPath === "/"
-                ? "text-primary bg-primary/10 font-bold"
-                : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+                ? "text-[#0b0f13] bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)]"
+                : "text-muted-foreground hover:text-[#0b0f13] hover:bg-[#b88e58]"
             }`}
           >
             <Home className="size-5" />
@@ -223,8 +223,8 @@ export function SiteBottomBar() {
             aria-label={lang === "bn" ? "লেখকবৃন্দ" : "Authors"}
             className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
               currentPath.startsWith("/authors")
-                ? "text-primary bg-primary/10 font-bold"
-                : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+                ? "text-[#0b0f13] bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)]"
+                : "text-muted-foreground hover:text-[#0b0f13] hover:bg-[#b88e58]"
             }`}
           >
             <PenTool className="size-5" />
@@ -239,8 +239,8 @@ export function SiteBottomBar() {
             aria-label={lang === "bn" ? "মেনু (☰)" : "Menu (☰)"}
             className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
               mobileOpen
-                ? "text-primary bg-primary/10 font-bold"
-                : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
+                ? "text-[#0b0f13] bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)]"
+                : "text-muted-foreground hover:text-[#0b0f13] hover:bg-[#b88e58]"
             }`}
           >
             {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -303,23 +303,23 @@ export function SiteBottomBar() {
                       }}
                       className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
                         isActive
-                          ? "bg-primary/15 text-primary font-bold"
-                          : "text-foreground/90 hover:bg-secondary hover:text-foreground"
+                          ? "bg-[#b88e58] text-[#0b0f13] font-bold shadow-xs [&>svg]:text-[#0b0f13]"
+                          : "text-foreground/90 hover:bg-[#b88e58] hover:text-[#0b0f13] hover:font-bold [&:hover>svg]:text-[#0b0f13]"
                       }`}
                     >
-                      <Icon className="size-4 shrink-0 text-muted-foreground" />
+                      <Icon className={`size-4 shrink-0 ${isActive ? "text-[#0b0f13]" : "text-muted-foreground"}`} />
                       <span>{item.label}</span>
                     </Link>
 
                     {/* ফিচার্ড পোস্ট (সর্বাধিক পঠিত ১৫টি) ও ক্যাটাগরিসমূহ */}
                     {item.to === "/articles" && (
-                      <div className="pl-4 space-y-1.5 my-1.5 border-l-2 border-primary/20 ml-5">
+                      <div className="pl-4 space-y-1.5 my-1.5 border-l-2 border-[#b88e58]/30 ml-5">
                         {/* বিষয়ভিত্তিক গবেষণা (৯টি বিষয়) অ্যাকর্ডিয়ন */}
                         <div className="rounded-xl border border-primary/25 bg-primary/5 p-1">
                           <button
                             type="button"
                             onClick={() => setTopicsAccordionOpen(!topicsAccordionOpen)}
-                            className="w-full flex items-center justify-between px-2 py-1.5 text-xs font-semibold text-foreground hover:text-primary transition-colors cursor-pointer"
+                            className="w-full flex items-center justify-between px-2 py-1.5 text-xs font-semibold text-foreground hover:bg-[#b88e58] hover:text-[#0b0f13] rounded-lg transition-colors cursor-pointer"
                           >
                             <div className="flex items-center gap-1.5">
                               <Layers className="size-3.5 text-primary" />
@@ -340,7 +340,7 @@ export function SiteBottomBar() {
                               <Link
                                 to="/articles/topics"
                                 onClick={() => setMobileOpen(false)}
-                                className="flex items-center justify-between p-1.5 rounded-lg bg-primary/10 text-[11px] font-bold text-primary hover:bg-primary/20 transition-colors mb-1"
+                                className="flex items-center justify-between p-1.5 rounded-lg bg-[#b88e58]/20 text-[11px] font-bold text-foreground hover:bg-[#b88e58] hover:text-[#0b0f13] transition-colors mb-1"
                               >
                                 <span>{lang === "bn" ? "সকল বিষয় বিস্তারিত দেখুন →" : "View All Topics →"}</span>
                                 <ChevronRight className="size-3" />
@@ -351,7 +351,7 @@ export function SiteBottomBar() {
                                   to="/articles"
                                   search={{ topic: topic.slug }}
                                   onClick={() => setMobileOpen(false)}
-                                  className="flex items-center justify-between p-1.5 rounded-lg hover:bg-secondary/80 text-[11px] transition-colors"
+                                  className="flex items-center justify-between p-1.5 rounded-lg hover:bg-[#b88e58] hover:text-[#0b0f13] text-[11px] transition-colors [&:hover>span]:text-[#0b0f13] [&:hover>svg]:text-[#0b0f13]"
                                 >
                                   <span className="truncate flex-1 font-medium text-foreground">
                                     {lang === "en" && topic.name_en ? topic.name_en : topic.name_bn}
@@ -368,7 +368,7 @@ export function SiteBottomBar() {
                           <button
                             type="button"
                             onClick={() => setFeaturedAccordionOpen(!featuredAccordionOpen)}
-                            className="w-full flex items-center justify-between px-2 py-1.5 text-xs font-semibold text-foreground hover:text-primary transition-colors cursor-pointer"
+                            className="w-full flex items-center justify-between px-2 py-1.5 text-xs font-semibold text-foreground hover:bg-[#b88e58] hover:text-[#0b0f13] rounded-lg transition-colors cursor-pointer"
                           >
                             <div className="flex items-center gap-1.5">
                               <Flame className="size-3.5 text-amber-500 fill-amber-500/20" />
@@ -394,7 +394,7 @@ export function SiteBottomBar() {
                                     to="/articles/$slug"
                                     params={{ slug: art.slug }}
                                     onClick={() => setMobileOpen(false)}
-                                    className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-secondary/80 text-[11px] transition-colors"
+                                    className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-[#b88e58] hover:text-[#0b0f13] text-[11px] transition-colors [&:hover_span]:text-[#0b0f13] [&:hover_svg]:text-[#0b0f13]"
                                   >
                                     <span
                                       className={`size-4.5 rounded text-[10px] font-bold flex items-center justify-center shrink-0 ${
@@ -433,7 +433,7 @@ export function SiteBottomBar() {
                             search={{ category: c.slug }}
                             rel="nofollow"
                             onClick={() => setMobileOpen(false)}
-                            className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
+                            className="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs text-muted-foreground hover:bg-[#b88e58] hover:text-[#0b0f13] hover:font-bold transition-colors"
                           >
                             <span>{lang === "en" && c.name_en ? c.name_en : c.name_bn}</span>
                             <ChevronRight className="size-3 opacity-40" />
@@ -451,7 +451,7 @@ export function SiteBottomBar() {
                   key={m.id}
                   href={m.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-foreground/90 hover:bg-secondary hover:text-foreground transition-all"
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-foreground/90 hover:bg-[#b88e58] hover:text-[#0b0f13] hover:font-bold transition-all [&:hover>svg]:text-[#0b0f13]"
                 >
                   <Layers className="size-4 shrink-0 text-muted-foreground" />
                   <span>{lang === "en" && m.label_en ? m.label_en : m.label_bn}</span>
