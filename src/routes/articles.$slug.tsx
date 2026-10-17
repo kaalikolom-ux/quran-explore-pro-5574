@@ -1834,13 +1834,13 @@ function SingleArticlePage() {
   const title = lang === "en"
     ? (article.title_en && !hasBengaliCharacters(article.title_en)
         ? article.title_en
-        : (staticMatch?.title_en || article.title_en || article.title_bn))
+        : (article.title_en || article.title_bn))
     : (article.title_bn || article.title_en);
 
   const excerpt = lang === "en"
     ? (article.excerpt_en && !hasBengaliCharacters(article.excerpt_en)
         ? article.excerpt_en
-        : (staticMatch?.excerpt_en || article.excerpt_en || article.excerpt_bn))
+        : (article.excerpt_en || article.excerpt_bn))
     : (article.excerpt_bn || article.excerpt_en);
   
   let content = article.content_bn;
@@ -2162,16 +2162,6 @@ function SingleArticlePage() {
         </div>
       </header>
 
-      {/* কভার ছবি */}
-      {article.cover_image_url && (
-        <div className="mb-8 overflow-hidden rounded-2xl border border-border/70 shadow-sm">
-          <img
-            src={article.cover_image_url}
-            alt={title}
-            className="w-full h-auto max-h-[440px] object-cover"
-          />
-        </div>
-      )}
 
       {/* মূল লেখার বিষয়বস্তু */}
       {(!cleanContent || cleanContent.trim().length === 0) ? (

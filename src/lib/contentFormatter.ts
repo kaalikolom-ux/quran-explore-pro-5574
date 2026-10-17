@@ -75,11 +75,44 @@ export function stripRedundantAuthorCards(html: string): string {
   return cleaned;
 }
 
+/**
+ * আর্টিকেলের ভেতর থেকে অপ্রয়োজনীয় ছবি (Blogger images, img tags, linked image wrappers) সম্পূর্ণ দূর করা
+ */
+export function stripArticleImages(html: string): string {
+  if (!html || typeof html !== "string") return "";
+
+  let cleaned = html;
+
+  // ১. ব্লগারে যুক্ত করা ছবির সেপারেটর কন্টেইনার (<div class="separator">...<img ...>...</div>)
+  cleaned = cleaned.replace(/<div[^>]*class="[^"]*separator[^"]*"[^>]*>[\s\S]*?<\/div>/gi, (match) => {
+    return /<img\b/i.test(match) ? "" : match;
+  });
+
+  // ২. লিঙ্কে মোড়ানো ছবি (<a ...><img ...></a>)
+  cleaned = cleaned.replace(/<a[^>]*>[\s\S]*?<img[^>]*>[\s\S]*?<\/a>/gi, "");
+
+  // ৩. সাধারণ যেকোনো <img> ট্যাগ
+  cleaned = cleaned.replace(/<img\b[^>]*\/?>/gi, "");
+
+  // ৪. মার্কডাউন ছবি: ![alt](url)
+  cleaned = cleaned.replace(/!\[[^\]]*\]\([^)]+\)/gi, "");
+
+  // ৫. ইমেজ লিঙ্কের অবশিষ্টাংশ বা টেক্সটবিহীন খালি <a> ট্যাগ
+  cleaned = cleaned.replace(/<a\b[^>]*href="[^"]*(?:\.(?:jpe?g|png|webp|gif|svg)|googleusercontent\.com|blogspot\.com)[^"]*"[^>]*>\s*(?:https?:\/\/[^\s<]+)?\s*<\/a>/gi, "");
+  cleaned = cleaned.replace(/<a\b[^>]*>\s*<\/a>/gi, "");
+
+  // ৬. ছবি সরানোর পর খালি হয়ে যাওয়া <p></p> বা অতিরিক্ত <br>
+  cleaned = cleaned.replace(/<p>\s*(?:<br\s*\/?>)?\s*<\/p>/gi, "");
+
+  return cleaned;
+}
+
 export function formatArticleContent(rawHtml: string): string {
   if (!rawHtml || typeof rawHtml !== "string") return "";
 
-  // ০. আর্টিকেলের বডি থেকে রিডান্ডেন্ট লেখক পরিচিতি ও সিগনেচার কার্ড দূর করা
+  // ০. আর্টিকেলের বডি থেকে রিডান্ডেন্ট লেখক পরিচিতি ও ছবি সম্পূর্ণ ফিল্টার করা
   let text = stripRedundantAuthorCards(rawHtml);
+  text = stripArticleImages(text);
 
   // ১. জিরো-উইডথ ও অদৃশ্য ক্ষতিকর চিহ্ন দূর করা
   text = text
