@@ -1033,9 +1033,4 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
 .article-card:hover h3 {
   color: #ecd599 !important;
   text-shadow: 0 2px 14px rgba(236, 213, 153, 0.6) !important;
-}
-
-
-
-
-
+}

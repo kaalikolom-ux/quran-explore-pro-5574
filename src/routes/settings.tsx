@@ -699,8 +699,8 @@ function SettingsPage() {
                 </h3>
                 <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                   {lang === "bn"
-                    ? "অনুবাদ, সকল নতুন প্রকাশিত আর্টিক্যাল ও লেটেস্ট ডিজাইন সেটিংস (কভার লুক, টাইটেল ও মোবাইল পপআপ) ১-ক্লিকে সিঙ্ক করে মোবাইলে স্থায়ীভাবে সেভ করুন। বারবার APK আপডেট বা রি-ইনস্টল করা লাগবে না।"
-                    : "Sync latest translations, newly published articles, and UI design tweaks (cover, titles, mobile popup) in 1-click. Zero APK reinstallations required."}
+                    ? "অনুবাদ, সকল নতুন প্রকাশিত আর্টিক্যাল ও মোবাইল সেটিংস ১-ক্লিকে সিঙ্ক করে মোবাইলে স্থায়ীভাবে সেভ করুন। বারবার APK আপডেট বা রি-ইনস্টল করা লাগবে না।"
+                    : "Sync latest translations, newly published articles, and mobile settings in 1-click. Zero APK reinstallations required."}
                 </p>
               </div>
 
@@ -717,13 +717,13 @@ function SettingsPage() {
               </div>
             </div>
 
-            {/* ডিজাইন সেটিংস প্রিভিউ ও কুইক টগল কার্ড */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-border/40 text-xs">
-              <div className="flex items-center justify-between p-2 rounded-lg bg-background/60 border border-border/60">
+            {/* ডিজাইন সেটিংস কুইক টগল কার্ড */}
+            <div className="pt-2 border-t border-border/40 text-xs">
+              <div className="flex items-center justify-between p-2.5 rounded-lg bg-background/60 border border-border/60 max-w-sm">
                 <div className="space-y-0.5 pr-2">
                   <div className="flex items-center gap-1.5 font-semibold text-[11px] text-foreground">
-                    <Smartphone className="size-3 text-primary" />
-                    <span>মোবাইল পপআপ</span>
+                    <Smartphone className="size-3.5 text-primary" />
+                    <span>মোবাইল ভাসমান পপআপ</span>
                   </div>
                   <span className="text-[10px] text-muted-foreground block">
                     {designSettings.mobileFloatingPopupEnabled ? "চালু (ON)" : "বন্ধ (পড়ার সুবিধা)"}
@@ -736,46 +736,6 @@ function SettingsPage() {
                     toast.success(checked ? "মোবাইল পপআপ চালু করা হয়েছে" : "মোবাইল পপআপ বন্ধ করা হয়েছে");
                   }}
                   aria-label="মোবাইল পপআপ অন বা অফ করুন"
-                />
-              </div>
-
-              <div className="flex items-center justify-between p-2 rounded-lg bg-background/60 border border-border/60">
-                <div className="space-y-0.5 pr-2">
-                  <div className="flex items-center gap-1.5 font-semibold text-[11px] text-foreground">
-                    <Sparkles className="size-3 text-amber-500" />
-                    <span>কভার হিরো লুক</span>
-                  </div>
-                  <span className="text-[10px] text-muted-foreground block">
-                    {designSettings.articleCoverHeroBg ? "সক্রিয় (লাক্সারি)" : "সাধারণ"}
-                  </span>
-                </div>
-                <Switch
-                  checked={designSettings.articleCoverHeroBg}
-                  onCheckedChange={(checked) => {
-                    updateDesignSettings({ articleCoverHeroBg: checked });
-                    toast.success(checked ? "কভার হিরো লুক সক্রিয়" : "কভার হিরো লুক নিষ্ক্রিয়");
-                  }}
-                  aria-label="কভার হিরো লুক অন বা অফ করুন"
-                />
-              </div>
-
-              <div className="flex items-center justify-between p-2 rounded-lg bg-background/60 border border-border/60">
-                <div className="space-y-0.5 pr-2">
-                  <div className="flex items-center gap-1.5 font-semibold text-[11px] text-foreground">
-                    <Palette className="size-3 text-emerald-500" />
-                    <span>বিসমিল্লাহর নিচে শিরোনাম</span>
-                  </div>
-                  <span className="text-[10px] text-muted-foreground block">
-                    {designSettings.articleCardShowFullTitle ? "সম্পূর্ণ দৃশ্যমান" : "লুকানো"}
-                  </span>
-                </div>
-                <Switch
-                  checked={designSettings.articleCardShowFullTitle}
-                  onCheckedChange={(checked) => {
-                    updateDesignSettings({ articleCardShowFullTitle: checked });
-                    toast.success(checked ? "শিরোনাম দৃশ্যমান করা হয়েছে" : "শিরোনাম লুকানো হয়েছে");
-                  }}
-                  aria-label="বিসমিল্লাহর নিচে শিরোনাম অন বা অফ করুন"
                 />
               </div>
             </div>

@@ -19,25 +19,18 @@ export interface AppDesignSettings {
   mobileFloatingPopupEnabled: boolean;
   /** ভাসমান উইজেট স্ক্রল থ্রেশহোল্ড (পিক্সেল, ডিফল্ট: 620px) */
   mobilePopupScrollThreshold: number;
-  /** আর্টিক্যাল কার্ড কভারের শীর্ষে হোম হিরো সেকশনের আদলে লাক্সারি ব্যাকগ্রাউন্ড আবহ */
-  articleCoverHeroBg: boolean;
-  /** কভারের ভেতরে বিসমিল্লাহর নিচে পোস্টের সম্পূর্ণ শিরোনাম প্রদর্শন */
-  articleCardShowFullTitle: boolean;
-  /** পোস্ট কার্ডের নিচের অংশে শিরোনাম প্রদর্শন (ডিফল্ট: false) */
-  articleCardShowBottomTitle: boolean;
-  /** কভার কার্ড অ্যাসপেক্ট রেশিও */
-  articleCardCoverAspect: string;
   /** সর্বশেষ আপডেটের সময় */
   updatedAt: string;
+  // Deprecated legacy properties (kept as optional for backward compatibility)
+  articleCoverHeroBg?: boolean;
+  articleCardShowFullTitle?: boolean;
+  articleCardShowBottomTitle?: boolean;
+  articleCardCoverAspect?: string;
 }
 
 export const DEFAULT_DESIGN_SETTINGS: AppDesignSettings = {
   mobileFloatingPopupEnabled: false,
   mobilePopupScrollThreshold: 620,
-  articleCoverHeroBg: true,
-  articleCardShowFullTitle: true,
-  articleCardShowBottomTitle: false,
-  articleCardCoverAspect: "aspect-[16/11] min-h-[195px] sm:min-h-[210px]",
   updatedAt: new Date().toISOString(),
 };
 
