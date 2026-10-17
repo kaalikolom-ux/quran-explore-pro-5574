@@ -66,9 +66,9 @@ export function ArticleCard({
         className="absolute inset-0 bg-[#b88e58]/0 group-hover:bg-[#b88e58]/[0.06] transition-colors duration-300 pointer-events-none"
       />
 
-      {/* আর্টিক্যাল কার্ডে শুধু পোষ্টের সম্পূর্ণ শিরোনাম (কোনো লাইন-ক্ল্যাম্প ছাড়া) */}
+      {/* আর্টিক্যাল কার্ডে শুধু পোষ্টের সম্পূর্ণ শিরোনাম (স্বাভাবিক অবস্থায় সর্বদা সাদা, হোভার করলে গোল্ডেন) */}
       <div className="relative z-10 flex flex-col justify-center w-full my-auto">
-        <h3 className="article-card-title text-base sm:text-lg font-bold text-stone-900 dark:text-white group-hover:text-[#b88e58] dark:group-hover:text-[#ecd599] leading-snug transition-colors duration-250">
+        <h3 className="article-card-title text-base sm:text-lg font-bold text-white group-hover:text-[#ecd599] leading-snug transition-colors duration-250">
           {title}
         </h3>
       </div>

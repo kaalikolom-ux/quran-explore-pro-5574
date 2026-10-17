@@ -1021,19 +1021,20 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
   transform: translateY(-3px) !important;
 }
 
-.article-card .article-card-title {
+/* কার্ডে পোষ্টের শিরোনাম সর্বদা সাদা থাকবে */
+.article-card .article-card-title,
+.article-card h3 {
+  color: #ffffff !important;
   transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1), text-shadow 0.25s ease !important;
 }
 
-.article-card:hover .article-card-title {
-  color: #b88e58 !important;
-  text-shadow: 0 2px 14px rgba(184, 142, 88, 0.35) !important;
+/* মাউস হোভার করলে শিরোনামটি গোল্ডেন রঙ ধারণ করবে */
+.article-card:hover .article-card-title,
+.article-card:hover h3 {
+  color: #ecd599 !important;
+  text-shadow: 0 2px 14px rgba(236, 213, 153, 0.6) !important;
 }
 
-.dark .article-card:hover .article-card-title {
-  color: #ecd599 !important;
-  text-shadow: 0 2px 16px rgba(236, 213, 153, 0.5) !important;
-}
 
 
 
