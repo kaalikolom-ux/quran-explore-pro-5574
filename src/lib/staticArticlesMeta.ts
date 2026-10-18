@@ -3,6 +3,71 @@ import type { StaticArticleMeta } from "./staticCategories.ts";
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+  "id": "db5cc39f-d3b7-4a14-b5ec-6de23adcf79c",
+  "slug": "after-death-resurrection-judgment-yawmul-fasl-quran",
+  "title_bn": "মৃত্যুর পর কি সবকিছু শেষ? কুরআনের আলোকে পুনরুত্থান, বিচার ও ইয়াওমুল ফাসল",
+  "title_en": "Is Everything Over After Death? Resurrection, Judgment, and Yawmul-Fasl in Light of the Quran",
+  "excerpt_bn": "মৃত্যুর পর কি মানুষের অস্তিত্ব চিরতরে শেষ হয়ে যায়, নাকি কুরআন অন্য এক মহাজাগতিক ফয়সালার দিনের ঘোষণা দেয়? সূরা আয-যুমার ৩৯:৬৯, আন-নাবা, আল-কিয়ামাহ ও আল-মুমিনুন ২৩:১৫-১৬ আয়াতের শব্দমূল, ব্যাকরণ ও তুলনামূলক আলোচনার আলোকে পুনরুত্থান, সমাবেশ ও ইয়াওমুল ফাসলের গভীর গবেষণা। লেখক: এম. লিয়াকত।",
+  "excerpt_en": "Is everything over after death, or does the Quran declare a cosmic Day of Decision (Yawmul-Fasl)? A deep linguistic and theological exploration of resurrection, assembly, and judgment in light of Surah Az-Zumar 39:69, Al-Mu'minun 23:15-16, and An-Naba by Md Liakat.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-18T07:10:00.000Z",
+  "created_at": "2026-10-18T07:10:00.000Z",
+  "updated_at": "2026-10-18T07:10:00.000Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "এম. লিয়াকত",
+    "মৃত্যুর পর",
+    "পুনরুত্থান",
+    "বিচার",
+    "ইয়াওমুল ফাসল",
+    "কিয়ামত",
+    "আখিরাত",
+    "সূরা আয-যুমার",
+    "সূরা আন-নাবা"
+  ],
+  "author_id": "36db4dd6-c85d-472c-9685-66488486c8b8",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "36db4dd6-c85d-472c-9685-66488486c8b8",
+    "name_bn": "এম. লিয়াকত",
+    "name_en": "Md Liakat",
+    "bio_bn": "পার্থিব জীবনে কর্মব্যস্ত আর আত্মিক জীবনে 'মুফলিহুন' বা সফলতার সন্ধানী। পেশাগত দায়িত্ব পালনের পাশাপাশি রাতের নীরবতায় মহান স্রষ্টার সান্নিধ্য ও প্রার্থনায় প্রশান্তি খোঁজার এক সাধারণ পথিক।",
+    "bio_en": "Busy with worldly duties by day, and a seeker of ultimate success as a 'Muflihun' by night. A simple traveler who balances professional responsibilities with finding peace through prayer and closeness to the Almighty in the silence of the night.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790221446/liakat.jpg"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research"
+    }
+  ]
+},
+  {
   "id": "9a0ab51f-3518-4701-8885-06b6945c0625",
   "slug": "quran-verses-not-oaths-attention-new-translation",
   "title_bn": "কুরআনের কিছু আয়াতে “শপথ” নয়: দৃষ্টি আকর্ষণের নতুন অনুবাদ",

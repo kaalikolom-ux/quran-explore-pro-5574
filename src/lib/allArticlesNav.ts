@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "db5cc39f-d3b7-4a14-b5ec-6de23adcf79c",
+  "slug": "after-death-resurrection-judgment-yawmul-fasl-quran",
+  "title_bn": "মৃত্যুর পর কি সবকিছু শেষ? কুরআনের আলোকে পুনরুত্থান, বিচার ও ইয়াওমুল ফাসল",
+  "title_en": "Is Everything Over After Death? Resurrection, Judgment, and Yawmul-Fasl in Light of the Quran",
+  "published_at": "2026-10-18T07:10:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "9a0ab51f-3518-4701-8885-06b6945c0625",
   "slug": "quran-verses-not-oaths-attention-new-translation",
   "title_bn": "কুরআনের কিছু আয়াতে “শপথ” নয়: দৃষ্টি আকর্ষণের নতুন অনুবাদ",
