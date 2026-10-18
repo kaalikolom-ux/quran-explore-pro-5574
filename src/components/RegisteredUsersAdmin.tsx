@@ -216,6 +216,7 @@ export function RegisteredUsersAdmin({
   const [providerFilter, setProviderFilter] = useState<string>("all");
   const [sortBy, setSortBy] = useState<"recent_signup" | "recent_login" | "name">("recent_signup");
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [updatingRoleId, setUpdatingRoleId] = useState<string | null>(null);
   const [page, setPage] = useState(1);
   const pageSize = 15;
 
@@ -482,6 +483,49 @@ export function RegisteredUsersAdmin({
     setCopiedId(id);
     toast.success("ইউজার আইডি (UID) কপি করা হয়েছে!");
     setTimeout(() => setCopiedId(null), 2000);
+  };
+
+  // 5.1 Update User Role (Cloudflare D1 + Supabase sync)
+  const handleRoleChange = async (targetUser: RegisteredUser, newRole: string) => {
+    if (targetUser.email?.toLowerCase() === "notabene.inc@gmail.com") {
+      toast.error("সুপার অ্যাডমিনের রোল পরিবর্তন করা সম্ভব নয়।");
+      return;
+    }
+    setUpdatingRoleId(targetUser.id);
+    try {
+      const res = await fetch("/api/public/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "admin-update-user-role",
+          userId: targetUser.id,
+          email: targetUser.email,
+          role: newRole,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.message || "রোল আপডেট ব্যর্থ হয়েছে");
+      }
+
+      // Also sync to Supabase if available as backup
+      try {
+        await supabase.from("user_roles").upsert(
+          { user_id: targetUser.id, role: newRole },
+          { onConflict: "user_id" }
+        );
+      } catch {}
+
+      toast.success(
+        `ব্যবহারকারী ${targetUser.email}-এর রোল সফলভাবে "${newRole === "admin" ? "অ্যাডমিন (Admin)" : "ব্যবহারকারী (User)"}" করা হয়েছে!`
+      );
+      queryClient.invalidateQueries({ queryKey: ["admin-registered-users-list"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-user-roles"] });
+    } catch (err: any) {
+      toast.error("রোল আপডেট ত্রুটি: " + (err?.message || "ব্যর্থ হয়েছে"));
+    } finally {
+      setUpdatingRoleId(null);
+    }
   };
 
   // 6. Export to CSV
@@ -1090,14 +1134,35 @@ export function RegisteredUsersAdmin({
 
                       {/* রোল */}
                       <td className="p-3.5 text-center">
-                        <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                          isAdmin 
-                            ? "bg-[#2271b1]/10 text-[#2271b1] border border-[#2271b1]/20" 
-                            : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
-                        }`}>
-                          {isAdmin && <ShieldCheck className="size-3 text-[#2271b1]" />}
-                          {isAdmin ? "Admin" : "User"}
-                        </span>
+                        {user.email?.toLowerCase() === "notabene.inc@gmail.com" ? (
+                          <span
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#2271b1]/15 text-[#2271b1] border border-[#2271b1]/30 shadow-2xs"
+                            title="মূল সিস্টেম সুপার অ্যাডমিন (অপরিবর্তনীয়)"
+                          >
+                            <ShieldCheck className="size-3 text-[#2271b1]" />
+                            <span>Super Admin</span>
+                          </span>
+                        ) : (
+                          <div className="inline-flex items-center gap-1.5 justify-center">
+                            <select
+                              value={user.role || "user"}
+                              disabled={updatingRoleId === user.id}
+                              onChange={(e) => handleRoleChange(user, e.target.value)}
+                              aria-label={`Change role for ${user.email}`}
+                              className={`h-7 px-2 text-xs font-semibold rounded border cursor-pointer transition-all shadow-2xs focus:outline-none focus:ring-1 focus:ring-[#2271b1] ${
+                                isAdmin
+                                  ? "bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border-blue-300 dark:border-blue-700 font-bold"
+                                  : "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100"
+                              }`}
+                            >
+                              <option value="user">User (ব্যবহারকারী)</option>
+                              <option value="admin">Admin (অ্যাডমিন)</option>
+                            </select>
+                            {updatingRoleId === user.id && (
+                              <RefreshCw className="size-3 animate-spin text-[#2271b1] shrink-0" />
+                            )}
+                          </div>
+                        )}
                       </td>
 
                       {/* অ্যাকাউন্ট তৈরির তারিখ */}

@@ -788,11 +788,16 @@ export const Route = createFileRoute("/api/public/auth")({
           }
 
           if (action === "admin-update-user-role") {
-            const { userId, role } = body;
-            if (userId && role) {
-              await d1Execute("UPDATE users SET role = ?, updated_at = datetime('now') WHERE id = ?", [role, userId]);
+            const target = String(body.userId || body.email || "").trim();
+            const newRole = String(body.role || "user").trim();
+            if (!target) {
+              return Response.json({ ok: false, error: "missing_target", message: "ইউজার আইডি বা ইমেইল প্রদান করুন।" }, { status: 400, headers: CORS_HEADERS });
             }
-            return Response.json({ ok: true }, { headers: CORS_HEADERS });
+            await d1Execute(
+              "UPDATE users SET role = ?, updated_at = datetime('now') WHERE id = ? OR email = ?",
+              [newRole, target, target]
+            );
+            return Response.json({ ok: true, success: true }, { headers: CORS_HEADERS });
           }
 
           // -------------------------------------------------------------

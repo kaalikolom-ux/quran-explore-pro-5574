@@ -5742,12 +5742,34 @@ function RolesAdmin() {
   const rolesList = useQuery({
     queryKey: ["admin-user-roles"],
     queryFn: async () => {
+      // 1. Fetch directly from Cloudflare D1
+      try {
+        const res = await fetch("/api/public/auth", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "admin-users-list" }),
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json?.ok && Array.isArray(json.users)) {
+            return json.users.map((u: any) => ({
+              id: u.id,
+              user_id: u.id,
+              email: u.email,
+              display_name: u.display_name,
+              role: u.role,
+            }));
+          }
+        }
+      } catch {}
+
+      // Fallback: Supabase user_roles
       const { data, error } = await supabase
         .from("user_roles")
         .select("*")
         .order("created_at", { ascending: false });
-      if (error) throw error;
-      return data;
+      if (error) return [];
+      return data || [];
     },
   });
 
@@ -5764,14 +5786,30 @@ function RolesAdmin() {
 
   const addRole = useMutation({
     mutationFn: async () => {
-      if (!userId.trim()) throw new Error("User ID প্রদান করুন");
-      const { error } = await supabase
-        .from("user_roles")
-        .upsert({ user_id: userId.trim(), role }, { onConflict: "user_id,role" });
-      if (error) throw error;
+      const target = userId.trim();
+      if (!target) throw new Error("ব্যবহারকারী আইডি (UID) বা ইমেইল প্রদান করুন");
+
+      // 1. Cloudflare D1 update
+      const res = await fetch("/api/public/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "admin-update-user-role", userId: target, role }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) {
+        throw new Error(json.message || "রোল আপডেট ব্যর্থ হয়েছে");
+      }
+
+      // 2. Supabase fallback sync
+      try {
+        await supabase
+          .from("user_roles")
+          .upsert({ user_id: target, role }, { onConflict: "user_id" });
+      } catch {}
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-user-roles"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-registered-users-list"] });
       setUserId("");
       toast.success("ইউজার রোল সফলভাবে আপডেট হয়েছে!");
     },
@@ -5780,12 +5818,21 @@ function RolesAdmin() {
 
   const removeRole = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("user_roles").delete().eq("id", id);
-      if (error) throw error;
+      // 1. Demote to user in D1
+      await fetch("/api/public/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "admin-update-user-role", userId: id, role: "user" }),
+      });
+      // 2. Try Supabase
+      try {
+        await supabase.from("user_roles").delete().or(`id.eq.${id},user_id.eq.${id}`);
+      } catch {}
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-user-roles"] });
-      toast.success("রোল মুছে ফেলা হয়েছে");
+      queryClient.invalidateQueries({ queryKey: ["admin-registered-users-list"] });
+      toast.success("রোল সাধারণ ব্যবহারকারীতে নামিয়ে আনা হয়েছে");
     },
     onError: (err: Error) => toast.error(err.message),
   });
@@ -5813,17 +5860,17 @@ function RolesAdmin() {
         </h2>
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="space-y-1.5 sm:col-span-2">
-            <Label htmlFor="userId" className="text-xs font-semibold">ব্যবহারকারী আইডি (Supabase Auth UID)</Label>
+            <Label htmlFor="userId" className="text-xs font-semibold">ব্যবহারকারী আইডি (UID) বা ইমেইল অ্যাড্রেস</Label>
             <Input
               id="userId"
-              placeholder="যেমন: e2a8b... (User UUID)"
+              placeholder="যেমন: md.khorshed.alam@gmail.com অথবা e2a8b... (User UID)"
               value={userId}
               onChange={(e) => setUserId(e.target.value)}
               required
               className="h-9 text-xs"
             />
             <p className="text-[11px] text-muted-foreground">
-              💡 সাবস্ক্রাইবার তালিকা থেকে সরাসরি UUID কপি করে এখানে ব্যবহার করতে পারেন।
+              💡 আপনি সরাসরি ব্যবহারকারীর ইমেইল অ্যাড্রেস বা সাবস্ক্রাইবার তালিকা থেকে UID কপি করে এখানে ব্যবহার করতে পারেন।
             </p>
           </div>
           <div className="space-y-1.5">
@@ -5849,13 +5896,21 @@ function RolesAdmin() {
         <div className="divide-y divide-border rounded border border-border bg-card shadow-sm">
           {rolesList.data?.map((r) => {
             const hasCustomPerms = customPermsList.some((p: any) => p.user_id === r.user_id);
+            const isSuperAdmin = r.email?.toLowerCase() === "notabene.inc@gmail.com";
+            const isAdminRole = r.role === "admin";
             return (
-              <div key={r.id} className="flex items-center justify-between p-3.5 flex-wrap gap-2">
+              <div key={r.id || r.user_id} className="flex items-center justify-between p-3.5 flex-wrap gap-2">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <p className="text-xs font-mono font-medium text-foreground">{r.user_id}</p>
-                    <span className="inline-block rounded bg-[#2271b1]/10 px-2 py-0.5 text-[10px] font-bold text-[#2271b1]">
-                      {r.role}
+                    <p className="text-xs font-medium text-foreground">
+                      {r.display_name ? `${r.display_name} • ` : ""}{r.email || r.user_id}
+                    </p>
+                    <span className={`inline-block rounded px-2 py-0.5 text-[10px] font-bold ${
+                      isAdminRole
+                        ? "bg-[#2271b1]/15 text-[#2271b1] border border-[#2271b1]/30"
+                        : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                    }`}>
+                      {isSuperAdmin ? "Super Admin" : isAdminRole ? "Admin" : "User"}
                     </span>
                     {hasCustomPerms && (
                       <span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600">
@@ -5863,6 +5918,9 @@ function RolesAdmin() {
                       </span>
                     )}
                   </div>
+                  {r.email && r.user_id !== r.email && (
+                    <p className="text-[10px] font-mono text-muted-foreground">{r.user_id}</p>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -5870,19 +5928,22 @@ function RolesAdmin() {
                     variant="outline"
                     size="sm"
                     className="h-7 text-xs px-2.5 cursor-pointer"
-                    onClick={() => setSelectedUserForPerms({ id: r.user_id })}
+                    onClick={() => setSelectedUserForPerms({ id: r.user_id, email: r.email })}
                   >
                     <SlidersHorizontal className="size-3 mr-1" /> পারমিশন সেটিংস
                   </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Delete Role"
-                    className="h-8 w-8 text-destructive hover:bg-destructive/10 cursor-pointer"
-                    onClick={() => removeRole.mutate(r.id)}
-                  >
-                    <UserX className="size-4" />
-                  </Button>
+                  {!isSuperAdmin && isAdminRole && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label="Remove Admin Role"
+                      title="অ্যাডমিন রোল প্রত্যাহার করুন"
+                      className="h-8 w-8 text-destructive hover:bg-destructive/10 cursor-pointer"
+                      onClick={() => removeRole.mutate(r.user_id || r.id)}
+                    >
+                      <UserX className="size-4" />
+                    </Button>
+                  )}
                 </div>
               </div>
             );
