@@ -33,19 +33,39 @@ jobs:
         with:
           gradle-version: '8.5'
 
+      - name: Generate or Ensure Permanent Keystore
+        run: |
+          if [ ! -f android/app/release.keystore ]; then
+            keytool -genkey -v -keystore android/app/release.keystore -alias quraan_key -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=quraan bd, OU=Mobile, O=quraan bd, L=Dhaka, ST=Dhaka, C=BD" \
+              -storepass quraanbd123 -keypass quraanbd123
+          fi
+
       - name: Build Android APK with Gradle
         run: |
           cd android
           gradle assembleDebug --stacktrace
 
-      - name: Collect Output APK
+      - name: Collect and Sync Output APK
         run: |
           mkdir -p dist-apk
-          APK_FILE=$(find android/app/build/outputs/apk/debug -name "*.apk" | head -n 1)
+          mkdir -p public/downloads
+          APK_FILE=$(find android/app/build/outputs/apk -name "*.apk" | head -n 1)
           cp "$APK_FILE" dist-apk/Quran-Explorer-Offline-v4.0.0.apk
           cp "$APK_FILE" dist-apk/Quran-Explorer-Offline-Latest.apk
           cp "$APK_FILE" dist-apk/Quran-Explorer-Offline.apk
+          cp "$APK_FILE" public/downloads/Quran-Explorer-Offline-v4.0.0.apk
+          cp "$APK_FILE" public/downloads/Quran-Explorer-Offline-Latest.apk
           ls -la dist-apk/
+          ls -la public/downloads/
+
+      - name: Commit Keystore and APK Binaries to Repository
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add android/app/release.keystore public/downloads/Quran-Explorer-Offline-v4.0.0.apk public/downloads/Quran-Explorer-Offline-Latest.apk
+          git commit -m "chore(apk): update public download binaries with compiled v4.0.0 APK [skip ci]" || echo "No changes to commit"
+          git push origin HEAD:main
 
       - name: Upload APK as GitHub Action Artifact
         uses: actions/upload-artifact@v4
