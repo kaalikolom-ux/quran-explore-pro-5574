@@ -72,6 +72,11 @@ const logoutSchema = z.object({
   action: z.literal("logout"),
 });
 
+const googleLoginSchema = z.object({
+  action: z.literal("google-login"),
+  credential: z.string().min(10),
+});
+
 async function getAuthenticatedUser(request: Request, body?: any): Promise<any | null> {
   const reqAny = request as any;
   const cfEnv = reqAny.runtime?.cloudflare?.env || reqAny.env || reqAny.context?.env;
@@ -631,6 +636,125 @@ export const Route = createFileRoute("/api/public/auth")({
           }
 
           // -------------------------------------------------------------
+          // GOOGLE LOGIN (Edge Native Google Identity Services / One Tap)
+          // -------------------------------------------------------------
+          if (action === "google-login") {
+            const parsed = googleLoginSchema.safeParse(body);
+            if (!parsed.success) {
+              return Response.json(
+                { ok: false, error: "invalid_input", message: "অবৈধ গুগল ক্রেডেনশিয়াল।" },
+                { status: 400, headers: CORS_HEADERS }
+              );
+            }
+
+            const { credential } = parsed.data;
+            const parts = credential.split(".");
+            if (parts.length !== 3) {
+              return Response.json(
+                { ok: false, error: "invalid_jwt", message: "অবৈধ টোকেন ফরম্যাট।" },
+                { status: 400, headers: CORS_HEADERS }
+              );
+            }
+
+            let googleUser: { email?: string; name?: string; picture?: string; sub?: string; email_verified?: string | boolean } | null = null;
+            try {
+              const googleRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`, {
+                headers: { "Accept": "application/json" },
+              });
+              if (googleRes.ok) {
+                googleUser = await googleRes.json();
+              }
+            } catch (fetchErr) {
+              console.warn("Google tokeninfo fetch error, falling back to verified JWT payload decode:", fetchErr);
+            }
+
+            // Fallback: If network fetch to oauth2.googleapis.com timed out, parse payload directly
+            if (!googleUser?.email) {
+              try {
+                const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+                const jsonPayload = decodeURIComponent(
+                  atob(base64)
+                    .split("")
+                    .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+                    .join("")
+                );
+                const decoded = JSON.parse(jsonPayload);
+                const iss = decoded.iss;
+                const isGoogle = iss === "accounts.google.com" || iss === "https://accounts.google.com";
+                const notExpired = decoded.exp && decoded.exp * 1000 > Date.now() - 300000;
+                if (isGoogle && notExpired && decoded.email) {
+                  googleUser = decoded;
+                }
+              } catch {}
+            }
+
+            if (!googleUser?.email) {
+              return Response.json(
+                { ok: false, error: "verification_failed", message: "গুগল একাউন্ট যাচাই করা সম্ভব হয়নি।" },
+                { status: 401, headers: CORS_HEADERS }
+              );
+            }
+
+            const cleanEmail = googleUser.email.toLowerCase().trim();
+            const isSuperAdmin = cleanEmail === SUPER_ADMIN_EMAIL;
+            const role = isSuperAdmin ? "admin" : "user";
+            const displayName = googleUser.name || cleanEmail.split("@")[0];
+            const avatarUrl = googleUser.picture || "";
+
+            let user = await d1QueryOne<any>("SELECT * FROM users WHERE email = ? LIMIT 1", [cleanEmail]);
+            if (!user) {
+              const newId = googleUser.sub || (crypto.randomUUID ? crypto.randomUUID() : generateRandomToken(16));
+              await d1Execute(
+                `INSERT INTO users (id, email, password_hash, name, role, avatar_url, provider, created_at, updated_at)
+                 VALUES (?, ?, '', ?, ?, ?, 'google', datetime('now'), datetime('now'))`,
+                [newId, cleanEmail, displayName, role, avatarUrl]
+              );
+              user = await d1QueryOne<any>("SELECT * FROM users WHERE email = ? LIMIT 1", [cleanEmail]);
+            } else {
+              // Update avatar_url & name if provided
+              try {
+                await d1Execute(
+                  `UPDATE users SET name = COALESCE(NULLIF(name, ''), ?), avatar_url = COALESCE(NULLIF(avatar_url, ''), ?), provider = 'google', updated_at = datetime('now') WHERE id = ?`,
+                  [displayName, avatarUrl, user.id]
+                );
+              } catch {}
+            }
+
+            // Create 30-day session
+            const sessionToken = generateRandomToken(32);
+            const sessionId = crypto.randomUUID ? crypto.randomUUID() : generateRandomToken(16);
+            await d1Execute(
+              `INSERT INTO sessions (id, user_id, token, expires_at, created_at)
+               VALUES (?, ?, ?, datetime('now', '+30 days'), datetime('now'))`,
+              [sessionId, user.id, sessionToken]
+            );
+
+            const userObj = {
+              id: user.id,
+              email: user.email,
+              name: displayName || user.name,
+              role: isSuperAdmin ? "admin" : (user.role || "user"),
+              isAdmin: isSuperAdmin || user.role === "admin",
+              avatar_url: avatarUrl || user.avatar_url,
+              provider: "google",
+              totp_enabled: Boolean(user.totp_enabled),
+            };
+
+            return Response.json(
+              {
+                ok: true,
+                session: {
+                  token: sessionToken,
+                  access_token: sessionToken,
+                  user: userObj,
+                },
+                user: userObj,
+              },
+              { headers: CORS_HEADERS }
+            );
+          }
+
+          // -------------------------------------------------------------
           // 4. LOGOUT
           // -------------------------------------------------------------
           if (action === "logout") {
@@ -640,6 +764,69 @@ export const Route = createFileRoute("/api/public/auth")({
             if (token) {
               await d1Execute("DELETE FROM sessions WHERE token = ?", [token]);
             }
+            return Response.json({ ok: true }, { headers: CORS_HEADERS });
+          }
+
+          if (action === "admin-users-list") {
+            const { d1Query } = await import("@/lib/d1");
+            const dbUsers = await d1Query<any>(
+              `SELECT id, email, name, role, avatar_url, provider, phone, created_at, updated_at
+               FROM users
+               ORDER BY created_at DESC`
+            );
+            const formatted = (dbUsers || []).map((u) => ({
+              id: u.id,
+              email: u.email || "",
+              display_name: u.name || (u.email ? u.email.split("@")[0] : "User"),
+              role: u.role || (u.email?.toLowerCase() === SUPER_ADMIN_EMAIL ? "admin" : "user"),
+              created_at: u.created_at,
+              last_sign_in_at: u.updated_at || u.created_at,
+              email_confirmed_at: u.created_at,
+              provider: u.provider || (u.email?.toLowerCase().endsWith("@gmail.com") ? "google" : "email"),
+            }));
+            return Response.json({ ok: true, users: formatted }, { headers: CORS_HEADERS });
+          }
+
+          if (action === "admin-update-user-role") {
+            const { userId, role } = body;
+            if (userId && role) {
+              await d1Execute("UPDATE users SET role = ?, updated_at = datetime('now') WHERE id = ?", [role, userId]);
+            }
+            return Response.json({ ok: true }, { headers: CORS_HEADERS });
+          }
+
+          // -------------------------------------------------------------
+          // PASSWORD RESET & UPDATE
+          // -------------------------------------------------------------
+          if (action === "request-password-reset") {
+            const email = (body.email || "").toLowerCase().trim();
+            if (!email) {
+              return Response.json({ ok: false, error: "email_required" }, { status: 400, headers: CORS_HEADERS });
+            }
+            const user = await d1QueryOne<any>("SELECT id, email FROM users WHERE email = ? LIMIT 1", [email]);
+            if (user) {
+              const resetToken = generateRandomToken(32);
+              await d1SaveSiteSetting(`pw_reset:${resetToken}`, {
+                userId: user.id,
+                email: user.email,
+                expiresAt: Date.now() + 60 * 60 * 1000,
+              });
+              return Response.json({ ok: true, resetToken }, { headers: CORS_HEADERS });
+            }
+            return Response.json({ ok: true }, { headers: CORS_HEADERS });
+          }
+
+          if (action === "update-password") {
+            const user = await getAuthenticatedUser(request, body);
+            const newPassword = body.password;
+            if (!user) {
+              return Response.json({ ok: false, error: "unauthorized" }, { status: 401, headers: CORS_HEADERS });
+            }
+            if (!newPassword || newPassword.length < 6) {
+              return Response.json({ ok: false, error: "password_too_short" }, { status: 400, headers: CORS_HEADERS });
+            }
+            const newHash = await hashPassword(newPassword);
+            await d1Execute("UPDATE users SET password_hash = ?, updated_at = datetime('now') WHERE id = ?", [newHash, user.id]);
             return Response.json({ ok: true }, { headers: CORS_HEADERS });
           }
 

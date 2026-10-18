@@ -4,7 +4,6 @@ import { MessageSquare, Send, User, Calendar, ShieldCheck, Reply, CornerDownRigh
 import { toast } from "sonner";
 import { z } from "zod";
 
-import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -150,29 +149,26 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
     setReplyCaptchaInput("");
   }, []);
 
-  // কমেন্ট লিস্ট ফেচিং
+  // কমেন্ট লিস্ট ফেচিং (Edge Native D1 SQLite)
   const { data: comments = [], isLoading } = useQuery({
     queryKey: ["comments", articleId],
     queryFn: async () => {
-      if (!articleId || !isUuid(articleId)) {
+      if (!articleId) {
         return [];
       }
       try {
-        const { data, error } = await supabase
-          .from("comments")
-          .select("*")
-          .eq("article_id", articleId)
-          .order("created_at", { ascending: true });
-        if (error) return [];
-        return data || [];
+        const res = await fetch(`/api/public/comments?article_id=${encodeURIComponent(articleId)}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return Array.isArray(data) ? data : [];
       } catch {
         return [];
       }
     },
-    enabled: Boolean(articleId) && isUuid(articleId),
+    enabled: Boolean(articleId),
   });
 
-  // কমেন্ট / রিপ্লাই সাবমিশন
+  // কমেন্ট / রিপ্লাই সাবমিশন (Edge Native D1 SQLite)
   const submitComment = useMutation({
     mutationFn: async ({
       author_name,
@@ -185,7 +181,7 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
       commentText: string;
       parent_id?: string | null;
     }) => {
-      if (!isUuid(articleId)) {
+      if (!articleId) {
         throw new Error("মন্তব্য সংরক্ষণ করার জন্য একটি বৈধ আর্টিকেল আইডি প্রয়োজন");
       }
 
@@ -199,15 +195,22 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
         throw new Error(parsed.error.issues[0]?.message);
       }
 
-      const { error } = await supabase.from("comments").insert({
-        article_id: articleId,
-        author_name: parsed.data.name,
-        author_email: parsed.data.email,
-        content: parsed.data.content,
-        parent_id: isUuid(parent_id) ? parent_id : null,
+      const res = await fetch("/api/public/comments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          article_id: articleId,
+          author_name: parsed.data.name,
+          author_email: parsed.data.email,
+          content: parsed.data.content,
+          parent_id: parent_id || null,
+        }),
       });
 
-      if (error) throw error;
+      const resData = await res.json();
+      if (!res.ok || !resData.ok) {
+        throw new Error(resData?.error || "মন্তব্য প্রকাশ করতে ব্যর্থ হয়েছে");
+      }
     },
     onSuccess: (_, vars) => {
       queryClient.invalidateQueries({ queryKey: ["comments", articleId] });

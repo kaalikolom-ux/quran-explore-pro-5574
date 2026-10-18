@@ -21,8 +21,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { supabase } from "@/integrations/supabase/client";
+import { fetchPublicSettings } from "@/lib/site";
 import {
   renderArticleNewsletterHtml,
   type ArticleForNewsletter
@@ -53,19 +52,13 @@ export function NewsletterBroadcastModal({
     queryKey: ["admin-newsletter-count"],
     queryFn: async () => {
       try {
-        const { count, error } = await supabase
-          .from("newsletter_subscribers")
-          .select("*", { count: "exact", head: true });
-        if (error) {
-          const res = await fetch("/api/public/newsletter", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "count" }),
-          });
-          const json = await res.json().catch(() => ({}));
-          return json?.count ?? 0;
-        }
-        return count ?? 0;
+        const res = await fetch("/api/public/newsletter", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "count" }),
+        });
+        const json = await res.json().catch(() => ({}));
+        return json?.count ?? 0;
       } catch {
         return 0;
       }
@@ -78,12 +71,8 @@ export function NewsletterBroadcastModal({
     queryKey: ["admin-newsletter-site-settings"],
     queryFn: async () => {
       try {
-        const { data } = await supabase
-          .from("site_settings")
-          .select("key, value")
-          .eq("key", "newsletter_settings")
-          .maybeSingle();
-        return (data?.value ?? {}) as Record<string, any>;
+        const settings = await fetchPublicSettings();
+        return (settings?.newsletter_settings ?? {}) as Record<string, any>;
       } catch {
         return {};
       }

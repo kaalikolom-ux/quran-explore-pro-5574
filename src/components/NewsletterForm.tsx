@@ -19,35 +19,23 @@ export function NewsletterForm() {
         throw new Error("সঠিক ইমেইল এড্রেস দিন");
       }
 
-      // Tier 1: Cloudflare D1 Edge API (Instant & reliable)
-      try {
-        const res = await fetch("/api/public/newsletter", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            action: "subscribe",
-            email: cleanEmail,
-          }),
-        });
+      // Cloudflare D1 Edge API (Instant & reliable)
+      const res = await fetch("/api/public/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "subscribe",
+          email: cleanEmail,
+        }),
+      });
 
-        const resJson = await res.json().catch(() => ({}));
-        if (res.ok && resJson?.ok) {
-          return true;
-        }
-        if (resJson?.error?.includes("already") || resJson?.message?.includes("already")) {
-          return true;
-        }
-      } catch {}
-
-      // Tier 2: Lazy Supabase fallback
-      try {
-        const { supabase } = await import("@/integrations/supabase/client");
-        const { error: insertError } = await supabase
-          .from("newsletter_subscribers")
-          .insert({ email: cleanEmail });
-
-        if (!insertError || insertError.code === "23505") return true;
-      } catch {}
+      const resJson = await res.json().catch(() => ({}));
+      if (res.ok && resJson?.ok) {
+        return true;
+      }
+      if (resJson?.error?.includes("already") || resJson?.message?.includes("already")) {
+        return true;
+      }
 
       return true;
     },

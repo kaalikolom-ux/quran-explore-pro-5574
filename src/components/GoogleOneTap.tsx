@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouterState } from "@tanstack/react-router";
 import { X, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { useSession, setCachedSession } from "@/lib/auth";
+import { useSession, setCachedSession, edgeGoogleLogin } from "@/lib/auth";
 import { fetchPublicSettings } from "@/lib/site";
 
 export interface GoogleOneTapConfig {
@@ -119,42 +119,9 @@ export function GoogleOneTap() {
           if (!response?.credential) return;
           setIsSigningIn(true);
           try {
-            const { supabase } = await import("@/integrations/supabase/client");
-            const { data, error } = await supabase.auth.signInWithIdToken({
-              provider: "google",
-              token: response.credential,
-            });
-
-            if (error) throw error;
+            const data = await edgeGoogleLogin(response.credential);
 
             if (data?.session && data?.user) {
-              setCachedSession(data.session);
-
-              // Update profiles table
-              const meta = data.user.user_metadata || {};
-              const displayName =
-                meta.full_name ||
-                meta.name ||
-                meta.display_name ||
-                (data.user.email ? data.user.email.split("@")[0] : "Google User");
-              const avatarUrl = meta.avatar_url || meta.picture || null;
-
-              try {
-                await supabase.from("profiles").upsert(
-                  {
-                    id: data.user.id,
-                    email: data.user.email,
-                    display_name: displayName,
-                    avatar_url: avatarUrl,
-                    last_sign_in_at: new Date().toISOString(),
-                    provider: "google",
-                  } as any,
-                  { onConflict: "id" }
-                );
-              } catch (profErr) {
-                console.warn("Profile sync error after One Tap:", profErr);
-              }
-
               // Check owner admin
               if (data.user.email?.toLowerCase() === "notabene.inc@gmail.com") {
                 queryClient.setQueryData(["is-admin", data.user.id], true);
@@ -198,42 +165,15 @@ export function GoogleOneTap() {
     }
   }, [user, isEnabled, gisLoaded, config, pathname, gisPromptTriggered, queryClient]);
 
-  // Fallback direct Google OAuth button trigger
+  // Direct Google prompt button trigger
   const handleDirectGoogleLogin = async () => {
-    // If GIS is ready and initialized, try prompting it directly
     if (window.google?.accounts?.id && config.client_id) {
       try {
         window.google.accounts.id.prompt();
         return;
-      } catch {
-        // Fallback to supabase OAuth redirect
-      }
+      } catch {}
     }
-
-    try {
-      setIsSigningIn(true);
-      const { supabase } = await import("@/integrations/supabase/client");
-      const targetRedirect =
-        pathname && pathname !== "/auth" && !pathname.startsWith("/admin")
-          ? `${window.location.origin}${pathname}`
-          : `${window.location.origin}/`;
-
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: targetRedirect,
-          queryParams: {
-            access_type: "offline",
-            prompt: "consent",
-          },
-        },
-      });
-
-      if (error) throw error;
-    } catch (err: any) {
-      toast.error(`গুগল লগইন শুরু করা যায়নি: ${err?.message || "ত্রুটি"}`);
-      setIsSigningIn(false);
-    }
+    toast.info("গুগল একাউন্ট পপআপ চালু হচ্ছে, এক মুহূর্ত অপেক্ষা করুন...");
   };
 
   const handleDismissPill = () => {

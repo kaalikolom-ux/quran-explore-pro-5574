@@ -31,6 +31,7 @@ import { Route as AuthorsIdRouteImport } from './routes/authors.$id'
 import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as SurahIdRouteImport } from './routes/surah.$id'
 import { Route as ApiAdminCacheRouteImport } from './routes/api/admin/cache'
+import { Route as ApiAdminContactMessagesRouteImport } from './routes/api/admin/contact-messages'
 import { Route as ApiPublicAiSearchRouteImport } from './routes/api/public/ai-search'
 import { Route as ApiPublicAnalyticsRouteImport } from './routes/api/public/analytics'
 import { Route as ApiPublicArticlesRouteImport } from './routes/api/public/articles'
@@ -39,6 +40,7 @@ import { Route as ApiPublicAuthOtpRouteImport } from './routes/api/public/auth-o
 import { Route as ApiPublicAuthorsRouteImport } from './routes/api/public/authors'
 import { Route as ApiPublicBookmarksRouteImport } from './routes/api/public/bookmarks'
 import { Route as ApiPublicCategoriesRouteImport } from './routes/api/public/categories'
+import { Route as ApiPublicCommentsRouteImport } from './routes/api/public/comments'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicD1StatusRouteImport } from './routes/api/public/d1-status'
 import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/indexnow'
@@ -160,6 +162,11 @@ const ApiAdminCacheRoute = ApiAdminCacheRouteImport.update({
   path: '/api/admin/cache',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminContactMessagesRoute = ApiAdminContactMessagesRouteImport.update({
+  id: '/api/admin/contact-messages',
+  path: '/api/admin/contact-messages',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAiSearchRoute = ApiPublicAiSearchRouteImport.update({
   id: '/api/public/ai-search',
   path: '/api/public/ai-search',
@@ -198,6 +205,11 @@ const ApiPublicBookmarksRoute = ApiPublicBookmarksRouteImport.update({
 const ApiPublicCategoriesRoute = ApiPublicCategoriesRouteImport.update({
   id: '/api/public/categories',
   path: '/api/public/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCommentsRoute = ApiPublicCommentsRouteImport.update({
+  id: '/api/public/comments',
+  path: '/api/public/comments',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
@@ -276,6 +288,7 @@ export interface FileRoutesByFullPath {
   '/articles/': typeof ArticlesIndexRoute
   '/authors/': typeof AuthorsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
+  '/api/admin/contact-messages': typeof ApiAdminContactMessagesRoute
   '/api/public/ai-search': typeof ApiPublicAiSearchRoute
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/articles': typeof ApiPublicArticlesRoute
@@ -284,6 +297,7 @@ export interface FileRoutesByFullPath {
   '/api/public/authors': typeof ApiPublicAuthorsRoute
   '/api/public/bookmarks': typeof ApiPublicBookmarksRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
+  '/api/public/comments': typeof ApiPublicCommentsRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/d1-status': typeof ApiPublicD1StatusRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
@@ -318,6 +332,7 @@ export interface FileRoutesByTo {
   '/articles': typeof ArticlesIndexRoute
   '/authors': typeof AuthorsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
+  '/api/admin/contact-messages': typeof ApiAdminContactMessagesRoute
   '/api/public/ai-search': typeof ApiPublicAiSearchRoute
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/articles': typeof ApiPublicArticlesRoute
@@ -326,6 +341,7 @@ export interface FileRoutesByTo {
   '/api/public/authors': typeof ApiPublicAuthorsRoute
   '/api/public/bookmarks': typeof ApiPublicBookmarksRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
+  '/api/public/comments': typeof ApiPublicCommentsRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/d1-status': typeof ApiPublicD1StatusRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
@@ -361,6 +377,7 @@ export interface FileRoutesById {
   '/articles/': typeof ArticlesIndexRoute
   '/authors/': typeof AuthorsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
+  '/api/admin/contact-messages': typeof ApiAdminContactMessagesRoute
   '/api/public/ai-search': typeof ApiPublicAiSearchRoute
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/articles': typeof ApiPublicArticlesRoute
@@ -369,6 +386,7 @@ export interface FileRoutesById {
   '/api/public/authors': typeof ApiPublicAuthorsRoute
   '/api/public/bookmarks': typeof ApiPublicBookmarksRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
+  '/api/public/comments': typeof ApiPublicCommentsRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/d1-status': typeof ApiPublicD1StatusRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
@@ -405,6 +423,7 @@ export interface FileRouteTypes {
     | '/articles/'
     | '/authors/'
     | '/api/admin/cache'
+    | '/api/admin/contact-messages'
     | '/api/public/ai-search'
     | '/api/public/analytics'
     | '/api/public/articles'
@@ -413,6 +432,7 @@ export interface FileRouteTypes {
     | '/api/public/authors'
     | '/api/public/bookmarks'
     | '/api/public/categories'
+    | '/api/public/comments'
     | '/api/public/contact'
     | '/api/public/d1-status'
     | '/api/public/indexnow'
@@ -447,6 +467,7 @@ export interface FileRouteTypes {
     | '/articles'
     | '/authors'
     | '/api/admin/cache'
+    | '/api/admin/contact-messages'
     | '/api/public/ai-search'
     | '/api/public/analytics'
     | '/api/public/articles'
@@ -455,6 +476,7 @@ export interface FileRouteTypes {
     | '/api/public/authors'
     | '/api/public/bookmarks'
     | '/api/public/categories'
+    | '/api/public/comments'
     | '/api/public/contact'
     | '/api/public/d1-status'
     | '/api/public/indexnow'
@@ -489,6 +511,7 @@ export interface FileRouteTypes {
     | '/articles/'
     | '/authors/'
     | '/api/admin/cache'
+    | '/api/admin/contact-messages'
     | '/api/public/ai-search'
     | '/api/public/analytics'
     | '/api/public/articles'
@@ -497,6 +520,7 @@ export interface FileRouteTypes {
     | '/api/public/authors'
     | '/api/public/bookmarks'
     | '/api/public/categories'
+    | '/api/public/comments'
     | '/api/public/contact'
     | '/api/public/d1-status'
     | '/api/public/indexnow'
@@ -532,6 +556,7 @@ export interface RootRouteChildren {
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   AuthorsIndexRoute: typeof AuthorsIndexRoute
   ApiAdminCacheRoute: typeof ApiAdminCacheRoute
+  ApiAdminContactMessagesRoute: typeof ApiAdminContactMessagesRoute
   ApiPublicAiSearchRoute: typeof ApiPublicAiSearchRoute
   ApiPublicAnalyticsRoute: typeof ApiPublicAnalyticsRoute
   ApiPublicArticlesRoute: typeof ApiPublicArticlesRoute
@@ -540,6 +565,7 @@ export interface RootRouteChildren {
   ApiPublicAuthorsRoute: typeof ApiPublicAuthorsRoute
   ApiPublicBookmarksRoute: typeof ApiPublicBookmarksRoute
   ApiPublicCategoriesRoute: typeof ApiPublicCategoriesRoute
+  ApiPublicCommentsRoute: typeof ApiPublicCommentsRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicD1StatusRoute: typeof ApiPublicD1StatusRoute
   ApiPublicIndexnowRoute: typeof ApiPublicIndexnowRoute
@@ -708,6 +734,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminCacheRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/contact-messages': {
+      id: '/api/admin/contact-messages'
+      path: '/api/admin/contact-messages'
+      fullPath: '/api/admin/contact-messages'
+      preLoaderRoute: typeof ApiAdminContactMessagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/ai-search': {
       id: '/api/public/ai-search'
       path: '/api/public/ai-search'
@@ -762,6 +795,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/categories'
       fullPath: '/api/public/categories'
       preLoaderRoute: typeof ApiPublicCategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/comments': {
+      id: '/api/public/comments'
+      path: '/api/public/comments'
+      fullPath: '/api/public/comments'
+      preLoaderRoute: typeof ApiPublicCommentsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/contact': {
@@ -860,6 +900,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesIndexRoute: ArticlesIndexRoute,
   AuthorsIndexRoute: AuthorsIndexRoute,
   ApiAdminCacheRoute: ApiAdminCacheRoute,
+  ApiAdminContactMessagesRoute: ApiAdminContactMessagesRoute,
   ApiPublicAiSearchRoute: ApiPublicAiSearchRoute,
   ApiPublicAnalyticsRoute: ApiPublicAnalyticsRoute,
   ApiPublicArticlesRoute: ApiPublicArticlesRoute,
@@ -868,6 +909,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAuthorsRoute: ApiPublicAuthorsRoute,
   ApiPublicBookmarksRoute: ApiPublicBookmarksRoute,
   ApiPublicCategoriesRoute: ApiPublicCategoriesRoute,
+  ApiPublicCommentsRoute: ApiPublicCommentsRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicD1StatusRoute: ApiPublicD1StatusRoute,
   ApiPublicIndexnowRoute: ApiPublicIndexnowRoute,

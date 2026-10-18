@@ -288,6 +288,21 @@ export function RegisteredUsersAdmin({
   const usersQuery = useQuery({
     queryKey: ["admin-registered-users-list"],
     queryFn: async (): Promise<{ users: RegisteredUser[]; source: "rpc" | "profiles" }> => {
+      // 0. Fetch directly from Cloudflare D1 (Edge-first, sub-1ms, zero-dependency)
+      try {
+        const res = await fetch("/api/public/auth", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "admin-users-list" }),
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json?.ok && Array.isArray(json.users) && json.users.length > 0) {
+            return { users: json.users, source: "rpc" };
+          }
+        }
+      } catch {}
+
       // A. Try RPC function
       try {
         const { data: rpcData, error: rpcError } = await supabase.rpc("get_admin_users_list" as any);

@@ -46,10 +46,12 @@ for (const file of fs.readdirSync(backupsRootDir)) {
 }
 
 for (const file of fs.readdirSync(backupsDir)) {
-  const filePath = path.join(backupsDir, file);
-  try {
-    fs.rmSync(filePath, { recursive: true, force: true });
-  } catch {}
+  if (file.endsWith(".lock")) {
+    const filePath = path.join(backupsDir, file);
+    try {
+      fs.rmSync(filePath, { force: true });
+    } catch {}
+  }
 }
 
 // 2. Commit ID
@@ -110,13 +112,17 @@ try {
 // 5. Create Git Bundle (.bundle) in backups/<DD-MMM-YYYY>/
 const bundleFilename = `${backupName}.bundle`;
 const bundlePath = path.join(backupsDir, bundleFilename);
-console.log(`📦 2. Creating Git Bundle: ${bundlePath}...`);
-execSync(`git bundle create "${bundlePath}" HEAD main "${backupName}"`, {
-  stdio: "inherit",
-  cwd: rootDir,
-});
+if (fs.existsSync(bundlePath) && fs.statSync(bundlePath).size > 1000000) {
+  console.log(`📦 Git Bundle already exists: ${bundlePath} (${(fs.statSync(bundlePath).size / (1024 * 1024)).toFixed(2)} MB)`);
+} else {
+  console.log(`📦 2. Creating Git Bundle: ${bundlePath}...`);
+  execSync(`git bundle create "${bundlePath}" HEAD main "${backupName}"`, {
+    stdio: "inherit",
+    cwd: rootDir,
+  });
+}
 const bundleSizeMb = (fs.statSync(bundlePath).size / (1024 * 1024)).toFixed(2);
-console.log(`✅ Git bundle created successfully! (${bundleSizeMb} MB)`);
+console.log(`✅ Git bundle ready! (${bundleSizeMb} MB)`);
 
 if (fs.existsSync(siteBackupsDir)) {
   try {

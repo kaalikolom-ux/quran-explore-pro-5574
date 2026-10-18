@@ -3,8 +3,6 @@ import { useEffect, useState } from "react";
 import { ShieldCheck, Mail, Send, Key, Sparkles, Users } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
-
-import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -46,9 +44,14 @@ export function TurnstileAdmin() {
   const settings = useQuery({
     queryKey: ["admin-site-settings"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("site_settings").select("key, value");
-      if (error) throw error;
-      return data;
+      try {
+        const res = await fetch("/api/public/settings?all=1");
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) return data;
+        }
+      } catch {}
+      return [];
     },
   });
 
@@ -57,20 +60,13 @@ export function TurnstileAdmin() {
     queryKey: ["admin-newsletter-count"],
     queryFn: async () => {
       try {
-        const { count, error } = await supabase
-          .from("newsletter_subscribers")
-          .select("*", { count: "exact", head: true });
-        if (error) {
-          // Fallback to server route
-          const res = await fetch("/api/public/newsletter", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "count" }),
-          });
-          const json = await res.json().catch(() => ({}));
-          return json?.count ?? 0;
-        }
-        return count ?? 0;
+        const res = await fetch("/api/public/newsletter", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "count" }),
+        });
+        const json = await res.json().catch(() => ({}));
+        return json?.count ?? 0;
       } catch {
         return 0;
       }
@@ -139,8 +135,12 @@ export function TurnstileAdmin() {
           is_public: false,
         },
       ];
-      const { error } = await supabase.from("site_settings").upsert(rows, { onConflict: "key" });
-      if (error) throw error;
+      const res = await fetch("/api/public/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ rows }),
+      });
+      if (!res.ok) throw new Error("সেটিংস সংরক্ষণ ব্যর্থ হয়েছে");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-site-settings"] });

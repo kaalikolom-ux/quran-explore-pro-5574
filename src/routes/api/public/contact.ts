@@ -21,7 +21,7 @@ export const Route = createFileRoute("/api/public/contact")({
           return Response.json({ error: "invalid_input" }, { status: 400 });
         }
 
-        // 1. Get turnstile settings from D1 first, fallback to Supabase
+        // 1. Get turnstile settings from D1
         let turnstile: Record<string, any> = {};
         let secret = "";
         try {
@@ -30,21 +30,6 @@ export const Route = createFileRoute("/api/public/contact")({
           turnstile = d1Settings["turnstile"] || {};
           secret = String(d1Settings["turnstile_secret"]?.secret_key ?? "");
         } catch {}
-
-        if (!secret) {
-          try {
-            const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-            const { data: settings } = await supabaseAdmin
-              .from("site_settings")
-              .select("key, value")
-              .in("key", ["turnstile", "turnstile_secret"]);
-
-            const get = (key: string) =>
-              (settings?.find((s) => s.key === key)?.value ?? {}) as Record<string, unknown>;
-            if (!turnstile["enabled"]) turnstile = get("turnstile") as any;
-            if (!secret) secret = String(get("turnstile_secret")["secret_key"] ?? "");
-          } catch {}
-        }
 
         if (turnstile["enabled"] && secret) {
           if (!parsed.token) {
@@ -63,7 +48,7 @@ export const Route = createFileRoute("/api/public/contact")({
           }
         }
 
-        // 2. Save to Cloudflare D1 first (0-2ms latency)
+        // 2. Save directly to Cloudflare D1 (0-2ms latency)
         let d1Ok = false;
         try {
           const res = await d1SaveContactMessage({
@@ -77,21 +62,7 @@ export const Route = createFileRoute("/api/public/contact")({
           console.warn("Failed to save contact message to D1:", d1Err);
         }
 
-        // 3. Backup to Supabase (non-blocking mirror)
-        try {
-          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-          await supabaseAdmin
-            .from("contact_messages")
-            .insert({
-              name: parsed.name,
-              email: parsed.email,
-              subject: parsed.subject || null,
-              message: parsed.message,
-            });
-        } catch {}
-
         if (!d1Ok) {
-          // If D1 also failed, return error
           return Response.json({ error: "store_failed" }, { status: 500 });
         }
 

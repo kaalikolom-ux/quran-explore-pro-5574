@@ -10,24 +10,8 @@ import {
   d1UnsubscribeNewsletter,
   d1GetNewsletterCount,
   d1GetNewsletterSubscribers,
+  d1GetSiteSettings,
 } from "@/lib/d1";
-
-
-/**
- * Safely get a Supabase client without throwing if SUPABASE_SERVICE_ROLE_KEY is absent
- */
-async function getSafeSupabaseClient() {
-  if (process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.SUPABASE_URL) {
-    try {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      return supabaseAdmin;
-    } catch (e) {
-      console.warn("[Newsletter] Admin client not available, using standard client:", e);
-    }
-  }
-  const { supabase } = await import("@/integrations/supabase/client");
-  return supabase;
-}
 
 const subscribeSchema = z.object({
   action: z.literal("subscribe").optional().default("subscribe"),
@@ -71,10 +55,6 @@ const testSchema = z.object({
   }),
 });
 
-const countSchema = z.object({
-  action: z.literal("count"),
-});
-
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -95,18 +75,7 @@ export const Route = createFileRoute("/api/public/newsletter")({
         if (unsubscribeEmail) {
           try {
             const cleanEmail = decodeURIComponent(unsubscribeEmail).trim().toLowerCase();
-
-            // 1. Delete from Cloudflare D1 first
             await d1UnsubscribeNewsletter(cleanEmail);
-
-            // 2. Also delete from Supabase
-            try {
-              const client = await getSafeSupabaseClient();
-              await client
-                .from("newsletter_subscribers")
-                .delete()
-                .eq("email", cleanEmail);
-            } catch {}
 
             const html = `<!DOCTYPE html>
 <html lang="bn">
@@ -152,24 +121,13 @@ export const Route = createFileRoute("/api/public/newsletter")({
           const body = await request.json().catch(() => ({}));
           const action = body?.action || "subscribe";
 
-          // Sub-case 1: Subscriber count (D1-First)
+          // Sub-case 1: Subscriber count (D1)
           if (action === "count") {
             const d1Count = await d1GetNewsletterCount();
-            if (typeof d1Count === "number") {
-              return Response.json({ ok: true, count: d1Count }, { headers: CORS_HEADERS });
-            }
-
-            const client = await getSafeSupabaseClient();
-            const { count, error } = await client
-              .from("newsletter_subscribers")
-              .select("*", { count: "exact", head: true });
-            if (error) {
-              return Response.json({ ok: true, count: 0 }, { headers: CORS_HEADERS });
-            }
-            return Response.json({ ok: true, count: count ?? 0 }, { headers: CORS_HEADERS });
+            return Response.json({ ok: true, count: d1Count ?? 0 }, { headers: CORS_HEADERS });
           }
 
-          // Sub-case 2: Subscribe (D1-First)
+          // Sub-case 2: Subscribe (D1)
           if (action === "subscribe") {
             const parsed = subscribeSchema.safeParse(body);
             if (!parsed.success) {
@@ -177,28 +135,7 @@ export const Route = createFileRoute("/api/public/newsletter")({
             }
 
             const cleanEmail = parsed.data.email.trim().toLowerCase();
-
-            // 1. Cloudflare D1 First (Instant Edge insert, 0-2ms)
             await d1SubscribeNewsletter(cleanEmail);
-
-            // 2. Sync to Supabase in parallel/fallback
-            try {
-              const client = await getSafeSupabaseClient();
-              try {
-                const { data: rpcRes, error: rpcErr } = await (client.rpc as any)("subscribe_newsletter", {
-                  p_email: cleanEmail,
-                });
-                if (!rpcErr && rpcRes?.success) {
-                  return Response.json({ ok: true, subscribed: true, email: cleanEmail }, { headers: CORS_HEADERS });
-                }
-              } catch {}
-
-              await client
-                .from("newsletter_subscribers")
-                .upsert({ email: cleanEmail }, { onConflict: "email" });
-            } catch (sbErr) {
-              console.warn("[Newsletter] Supabase sync fallback notice:", sbErr);
-            }
 
             return Response.json({ ok: true, subscribed: true, email: cleanEmail }, { headers: CORS_HEADERS });
           }
@@ -218,12 +155,8 @@ export const Route = createFileRoute("/api/public/newsletter")({
             let fromEmail = (from_email || "").trim();
             let adminNotifyEmail = "";
 
-            const client = await getSafeSupabaseClient();
-
-            // If apiKey not provided in body, load from site_settings (D1 First)
             if (!apiKey) {
               try {
-                const { d1GetSiteSettings } = await import("@/lib/d1");
                 const d1Settings = await d1GetSiteSettings(["newsletter_settings"]);
                 const settingsVal = (d1Settings["newsletter_settings"] ?? {}) as Record<string, any>;
                 apiKey = (settingsVal.resend_api_key ? String(settingsVal.resend_api_key).trim() : "") || (process.env.RESEND_API_KEY || "").trim();
@@ -232,23 +165,6 @@ export const Route = createFileRoute("/api/public/newsletter")({
                 }
                 adminNotifyEmail = String(settingsVal.to_email || "newslater+notabene.inc@gmail.com").trim().toLowerCase();
               } catch {}
-
-              if (!apiKey) {
-                try {
-                  const { data: settingsData } = await client
-                    .from("site_settings")
-                    .select("key, value")
-                    .eq("key", "newsletter_settings")
-                    .maybeSingle();
-
-                  const settingsVal = (settingsData?.value ?? {}) as Record<string, any>;
-                  apiKey = (settingsVal.resend_api_key ? String(settingsVal.resend_api_key).trim() : "") || (process.env.RESEND_API_KEY || "").trim();
-                  if (!fromEmail) {
-                    fromEmail = settingsVal.from_email || "Quran Explore <onboarding@resend.dev>";
-                  }
-                  adminNotifyEmail = String(settingsVal.to_email || "newslater+notabene.inc@gmail.com").trim().toLowerCase();
-                } catch {}
-              }
             }
 
             if (!apiKey) {
@@ -266,7 +182,6 @@ export const Route = createFileRoute("/api/public/newsletter")({
               fromEmail = "Quran Explore <onboarding@resend.dev>";
             }
 
-            // Gather recipient email list
             const emailSet = new Set<string>();
 
             if (Array.isArray(subscribers) && subscribers.length > 0) {
@@ -274,24 +189,10 @@ export const Route = createFileRoute("/api/public/newsletter")({
                 if (em && em.includes("@")) emailSet.add(em.trim().toLowerCase());
               });
             } else {
-              // 1. D1 First (0-2ms latency)
               const d1Subscribers = await d1GetNewsletterSubscribers();
-              if (d1Subscribers.length > 0) {
-                d1Subscribers.forEach((em) => {
-                  if (em && em.includes("@")) emailSet.add(em.trim().toLowerCase());
-                });
-              } else {
-                // 2. Supabase Fallback
-                const { data: dbSubscribers } = await client
-                  .from("newsletter_subscribers")
-                  .select("email");
-
-                (dbSubscribers || []).forEach((s: any) => {
-                  if (s.email && s.email.includes("@")) {
-                    emailSet.add(s.email.trim().toLowerCase());
-                  }
-                });
-              }
+              d1Subscribers.forEach((em) => {
+                if (em && em.includes("@")) emailSet.add(em.trim().toLowerCase());
+              });
             }
 
             if (adminNotifyEmail && adminNotifyEmail.includes("@")) {
@@ -363,18 +264,14 @@ export const Route = createFileRoute("/api/public/newsletter")({
             let fromEmail = (from_email || "").trim();
 
             if (!apiKey) {
-              const client = await getSafeSupabaseClient();
-              const { data: settingsData } = await client
-                .from("site_settings")
-                .select("key, value")
-                .eq("key", "newsletter_settings")
-                .maybeSingle();
-
-              const settingsVal = (settingsData?.value ?? {}) as Record<string, any>;
-              apiKey = (settingsVal.resend_api_key ? String(settingsVal.resend_api_key).trim() : "") || (process.env.RESEND_API_KEY || "").trim();
-              if (!fromEmail) {
-                fromEmail = settingsVal.from_email || "Quran Explore <onboarding@resend.dev>";
-              }
+              try {
+                const d1Settings = await d1GetSiteSettings(["newsletter_settings"]);
+                const settingsVal = (d1Settings["newsletter_settings"] ?? {}) as Record<string, any>;
+                apiKey = (settingsVal.resend_api_key ? String(settingsVal.resend_api_key).trim() : "") || (process.env.RESEND_API_KEY || "").trim();
+                if (!fromEmail) {
+                  fromEmail = settingsVal.from_email || "Quran Explore <onboarding@resend.dev>";
+                }
+              } catch {}
             }
 
             if (!apiKey) {

@@ -1,7 +1,25 @@
 // src/lib/auth.ts
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import type { Session, User } from "@supabase/supabase-js";
+
+export interface User {
+  id: string;
+  email?: string;
+  user_metadata?: Record<string, any>;
+  app_metadata?: Record<string, any>;
+  role?: string;
+  isAdmin?: boolean;
+  totp_enabled?: boolean;
+}
+
+export interface Session {
+  access_token: string;
+  token?: string;
+  token_type?: string;
+  expires_in?: number;
+  expires_at?: number;
+  user: User;
+}
 
 export interface EdgeUser {
   id: string;
@@ -109,33 +127,6 @@ if (typeof window !== "undefined") {
         }
       })
       .catch(() => {});
-  } else {
-    // Supabase fallback background sync — only load vendor-supabase if a Supabase session or OAuth callback exists
-    if (typeof window !== "undefined") {
-      try {
-        const hasOAuthCallback =
-          window.location.hash.includes("access_token=") ||
-          window.location.search.includes("code=") ||
-          window.location.hash.includes("type=recovery");
-        let hasSbStorage = false;
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k && k.startsWith("sb-") && k.endsWith("-auth-token")) {
-            hasSbStorage = true;
-            break;
-          }
-        }
-        if (hasOAuthCallback || hasSbStorage) {
-          import("@/integrations/supabase/client").then(({ supabase }) => {
-            supabase.auth.getSession().then(({ data }) => {
-              if (data?.session && !_currentSession) {
-                setCachedSession(toCompatibleSession(data.session));
-              }
-            }).catch(() => {});
-          }).catch(() => {});
-        }
-      } catch {}
-    }
   }
 }
 
@@ -202,24 +193,7 @@ export function isJwtExpired(token: string): boolean {
 }
 
 export async function ensureValidAuthToken(): Promise<string> {
-  let token = getStoredAuthToken();
-  if ((!token || isJwtExpired(token)) && typeof window !== "undefined") {
-    try {
-      const { supabase } = await import("@/integrations/supabase/client");
-      const { data: refreshData } = await supabase.auth.refreshSession();
-      if (refreshData?.session?.access_token) {
-        token = refreshData.session.access_token;
-        setCachedSession(refreshData.session);
-        return token;
-      }
-      const { data: sessionData } = await supabase.auth.getSession();
-      if (sessionData?.session?.access_token) {
-        token = sessionData.session.access_token;
-        setCachedSession(sessionData.session);
-        return token;
-      }
-    } catch {}
-  }
+  const token = getStoredAuthToken();
   return token || "";
 }
 
@@ -371,6 +345,22 @@ export async function edgeSignUp(params: { email: string; password: string; name
   const data = await res.json();
   if (!res.ok || !data.ok) {
     throw new Error(data.message || data.error || "রেজিস্ট্রেশন ব্যর্থ হয়েছে।");
+  }
+  return data;
+}
+
+export async function edgeGoogleLogin(credential: string) {
+  const res = await fetch("/api/public/auth", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "google-login", credential }),
+  });
+  const data = await res.json();
+  if (!res.ok || !data.ok) {
+    throw new Error(data.message || data.error || "গুগল লগইন ব্যর্থ হয়েছে।");
+  }
+  if (data.session) {
+    setCachedSession(data.session);
   }
   return data;
 }
@@ -559,14 +549,6 @@ export async function signOutFast(queryClient?: any) {
       });
     } catch {}
   }
-
-  try {
-    const { supabase } = await import("@/integrations/supabase/client");
-    await Promise.race([
-      supabase.auth.signOut({ scope: "local" }).catch(() => {}),
-      new Promise((resolve) => setTimeout(resolve, 300)),
-    ]);
-  } catch {}
 
   setCachedSession(null);
 

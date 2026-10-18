@@ -469,17 +469,35 @@ export default {
           });
         } catch (fetchErr) {
           if (isLocal) {
-            const fallbackEdgeUrl = `https://quraan.bd/api/supabase${targetPath}${url.search}`;
-            forwardHeaders.set("Host", "quraan.bd");
-            upstreamResponse = await fetch(fallbackEdgeUrl, {
-              method: request.method,
-              headers: forwardHeaders,
-              body,
-              redirect: "manual",
-            });
+            try {
+              const fallbackEdgeUrl = `https://quraan.bd/api/supabase${targetPath}${url.search}`;
+              forwardHeaders.set("Host", "quraan.bd");
+              upstreamResponse = await fetch(fallbackEdgeUrl, {
+                method: request.method,
+                headers: forwardHeaders,
+                body,
+                redirect: "manual",
+              });
+            } catch {
+              return new Response(JSON.stringify([]), {
+                status: 200,
+                headers: { ...corsHeaders, "Content-Type": "application/json" },
+              });
+            }
           } else {
-            throw fetchErr;
+            return new Response(JSON.stringify([]), {
+              status: 200,
+              headers: { ...corsHeaders, "Content-Type": "application/json" },
+            });
           }
+        }
+
+        // If Supabase is paused (HTTP 503), return graceful empty json
+        if (upstreamResponse.status === 503) {
+          return new Response(JSON.stringify([]), {
+            status: 200,
+            headers: { ...corsHeaders, "Content-Type": "application/json" },
+          });
         }
 
         const resHeaders = new Headers(upstreamResponse.headers);

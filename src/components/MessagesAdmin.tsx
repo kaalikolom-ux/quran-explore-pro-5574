@@ -2,7 +2,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Mail, Trash2, Reply, CheckCheck } from "lucide-react";
 import { toast } from "sonner";
 
-import { supabase } from "@/integrations/supabase/client";
 import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 
@@ -13,12 +12,9 @@ export function MessagesAdmin() {
   const list = useQuery({
     queryKey: ["admin-contact-messages"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("contact_messages")
-        .select("*")
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return data;
+      const res = await fetch("/api/admin/contact-messages");
+      if (!res.ok) throw new Error("বার্তা লোড করা সম্ভব হয়নি");
+      return (await res.json()) || [];
     },
   });
 
@@ -27,11 +23,12 @@ export function MessagesAdmin() {
 
   const markRead = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from("contact_messages")
-        .update({ is_read: true })
-        .eq("id", id);
-      if (error) throw error;
+      const res = await fetch("/api/admin/contact-messages", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+      });
+      if (!res.ok) throw new Error("চিহ্নিত করা সম্ভব হয়নি");
     },
     onSuccess: () => {
       invalidate();
@@ -42,8 +39,10 @@ export function MessagesAdmin() {
 
   const remove = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("contact_messages").delete().eq("id", id);
-      if (error) throw error;
+      const res = await fetch(`/api/admin/contact-messages?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) throw new Error("মুছে ফেলা সম্ভব হয়নি");
     },
     onSuccess: () => {
       invalidate();

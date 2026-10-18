@@ -5,8 +5,19 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { Loader2, ShieldCheck, RefreshCw, Mail, Smartphone, KeyRound, RotateCcw, MessageSquare } from "lucide-react";
 
-import { supabase } from "@/integrations/supabase/client";
-import { setCachedSession, edgeSignIn, edgeVerify2Fa, edgeSignUp, edgeSendSmsOtp, edgeVerifySmsOtp } from "@/lib/auth";
+import {
+  setCachedSession,
+  edgeSignIn,
+  edgeVerify2Fa,
+  edgeSignUp,
+  edgeSendSmsOtp,
+  edgeVerifySmsOtp,
+  edgeGoogleLogin,
+  getStoredAuthToken,
+  signOutFast,
+} from "@/lib/auth";
+import { fetchPublicSettings } from "@/lib/site";
+import { DEFAULT_GOOGLE_ONE_TAP_CONFIG } from "@/components/GoogleOneTap";
 import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -216,15 +227,29 @@ function AuthPage() {
 
   // যদি ইউজার আগেই লগইন অবস্থায় থাকে, তবে তাকে হোমপেজে রিডাইরেক্ট করা
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session?.user) {
-        navigate({ to: "/" });
-      }
-    });
+    if (typeof window === "undefined") return;
+    const token = getStoredAuthToken();
+    if (token) {
+      navigate({ to: "/" });
+    }
   }, [navigate]);
 
+  // Load Google Identity Services script if not already loaded
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.google?.accounts?.id) return;
+    const existingScript = document.getElementById("google-gsi-client");
+    if (!existingScript) {
+      const script = document.createElement("script");
+      script.id = "google-gsi-client";
+      script.src = "https://accounts.google.com/gsi/client";
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+  }, []);
+
   function handlePostLoginRedirect(_loggedInUser?: any) {
-    // যদি নির্দিষ্ট কোনো পেজের রিডাইরেক্ট থাকে (এবং তা /admin বা /auth না হয়)
     if (
       search.redirect &&
       search.redirect !== "/auth" &&
@@ -238,40 +263,72 @@ function AuthPage() {
       return;
     }
 
-    // অ্যাডমিন বা সাধারণ ইউজার সকলের ক্ষেত্রেই লগইনের পর হোমপেজে অবস্থান করবে
     navigate({ to: "/" });
   }
 
   async function handleOAuthLogin(provider: "google" | "apple") {
-    try {
-      setOauthBusy(provider);
-      const targetRedirect =
-        search.redirect &&
-        search.redirect !== "/auth" &&
-        search.redirect !== "/admin" &&
-        search.redirect !== "/bookmarks"
-          ? `${window.location.origin}${search.redirect.startsWith("/") ? search.redirect : `/${search.redirect}`}`
-          : `${window.location.origin}/`;
+    if (provider === "google") {
+      try {
+        setOauthBusy("google");
+        const settings = await fetchPublicSettings().catch(() => ({}));
+        const clientId =
+          settings?.google_one_tap_settings?.client_id ||
+          DEFAULT_GOOGLE_ONE_TAP_CONFIG.client_id ||
+          "";
 
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider,
-        options: {
-          redirectTo: targetRedirect,
-          queryParams:
-            provider === "google"
-              ? {
-                  access_type: "offline",
-                  prompt: "consent",
+        if (!clientId) {
+          toast.error("Google Client ID কনফিগার করা নেই।");
+          setOauthBusy(null);
+          return;
+        }
+
+        if (window.google?.accounts?.id) {
+          window.google.accounts.id.initialize({
+            client_id: clientId.trim(),
+            callback: async (response: { credential: string }) => {
+              if (!response?.credential) {
+                setOauthBusy(null);
+                return;
+              }
+              try {
+                const res = await edgeGoogleLogin(response.credential);
+                if (res?.ok && res?.user) {
+                  if (res.user.email?.toLowerCase() === "notabene.inc@gmail.com") {
+                    queryClient.setQueryData(["is-admin", res.user.id], true);
+                    if (typeof window !== "undefined") {
+                      localStorage.setItem(`is_admin_${res.user.id}`, "true");
+                    }
+                  }
+                  toast.success(lang === "bn" ? "🎉 গুগল দিয়ে সফলভাবে সাইন-ইন সম্পন্ন হয়েছে!" : "Google Sign-In successful!");
+                  handlePostLoginRedirect(res.user);
                 }
-              : undefined,
-        },
-      });
+              } catch (err: any) {
+                toast.error(err.message || "গুগল লগইন সম্পন্ন করা যায়নি");
+              } finally {
+                setOauthBusy(null);
+              }
+            },
+            auto_select: false,
+            cancel_on_tap_outside: true,
+          });
 
-      if (error) throw error;
-    } catch (error) {
-      toast.error((error as Error).message);
-      setOauthBusy(null);
+          window.google.accounts.id.prompt((notification: any) => {
+            if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+              setOauthBusy(null);
+            }
+          });
+          return;
+        } else {
+          toast.info("গুগল সার্ভিস লোড হচ্ছে, অনুগ্রহ করে একটু অপেক্ষা করে আবার ক্লিক করুন।");
+          setOauthBusy(null);
+        }
+      } catch (error: any) {
+        toast.error(error.message || "গুগল লগইন শুরু করা যায়নি");
+        setOauthBusy(null);
+      }
+      return;
     }
+    toast.error("অ্যাপল লগইন এই মুহূর্তে সমর্থিত নয়।");
   }
 
   async function submit(e: React.FormEvent) {
@@ -294,10 +351,15 @@ function AuthPage() {
       if (mode === "forgot") {
         const parsedEmail = z.string().trim().email().max(255).safeParse(email);
         if (!parsedEmail.success) throw new Error(parsedEmail.error.issues[0]?.message ?? t("error"));
-        const { error } = await supabase.auth.resetPasswordForEmail(parsedEmail.data, {
-          redirectTo: `${window.location.origin}/reset-password`,
+        const res = await fetch("/api/public/auth", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "request-password-reset", email: parsedEmail.data }),
         });
-        if (error) throw error;
+        const resData = await res.json();
+        if (!res.ok || !resData.ok) {
+          throw new Error(resData?.error || "পাসওয়ার্ড রিসেট লিংক পাঠানো যায়নি");
+        }
         setResetSent(true);
         return;
       }
@@ -306,18 +368,7 @@ function AuthPage() {
       if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? t("error"));
 
       if (mode === "in") {
-        let authRes: any;
-        try {
-          authRes = await edgeSignIn(parsed.data);
-        } catch (edgeErr: any) {
-          try {
-            const sbRes = await supabase.auth.signInWithPassword(parsed.data);
-            if (sbRes.error) throw edgeErr;
-            authRes = { ok: true, session: sbRes.data.session, user: sbRes.data.user };
-          } catch {
-            throw edgeErr;
-          }
-        }
+        const authRes = await edgeSignIn(parsed.data);
 
         if (authRes?.mfaRequired) {
           setShowMfa(true);
@@ -360,21 +411,7 @@ function AuthPage() {
         toast.success(lang === "bn" ? "লগইন সফল হয়েছে" : "Signed in successfully");
         handlePostLoginRedirect(user);
       } else {
-        let regRes: any;
-        try {
-          regRes = await edgeSignUp(parsed.data);
-        } catch (edgeErr: any) {
-          try {
-            const sbRes = await supabase.auth.signUp({
-              ...parsed.data,
-              options: { emailRedirectTo: window.location.origin },
-            });
-            if (sbRes.error) throw edgeErr;
-            regRes = { ok: true, session: sbRes.data.session, user: sbRes.data.user };
-          } catch {
-            throw edgeErr;
-          }
-        }
+        const regRes = await edgeSignUp(parsed.data);
 
         if (regRes?.session && regRes?.user) {
           setCachedSession(regRes.session);
@@ -400,28 +437,11 @@ function AuthPage() {
     }
     setMfaBusy(true);
     try {
-      let verifyRes: any;
-      try {
-        verifyRes = await edgeVerify2Fa({
-          email: mfaPendingUser?.email || email,
-          code: mfaCode.trim(),
-          tempToken: mfaPendingUser?.tempToken,
-        });
-      } catch (edgeErr: any) {
-        // Fallback to Supabase MFA if available
-        const factors = await supabase.auth.mfa.listFactors();
-        const totpFactor = factors.data?.totp?.[0];
-        if (!totpFactor) throw edgeErr;
-        const challenge = await supabase.auth.mfa.challenge({ factorId: totpFactor.id });
-        if (challenge.error) throw challenge.error;
-        const sbRes = await supabase.auth.mfa.verify({
-          factorId: totpFactor.id,
-          challengeId: challenge.data.id,
-          code: mfaCode.trim(),
-        });
-        if (sbRes.error) throw edgeErr;
-        verifyRes = { ok: true, session: sbRes.data.session, user: sbRes.data.user };
-      }
+      const verifyRes = await edgeVerify2Fa({
+        email: mfaPendingUser?.email || email,
+        code: mfaCode.trim(),
+        tempToken: mfaPendingUser?.tempToken,
+      });
 
       if (verifyRes?.session) {
         setCachedSession(verifyRes.session);
@@ -507,25 +527,8 @@ function AuthPage() {
         throw new Error(data.message || data.error || "Verification failed");
       }
 
-      // If user requested to reset 2FA because phone was lost, attempt unenroll on Supabase
-      if (resetMfaOnEmailVerify) {
-        try {
-          const factors = await supabase.auth.mfa.listFactors();
-          if (factors.data?.totp) {
-            for (const f of factors.data.totp) {
-              await supabase.auth.mfa.unenroll({ factorId: f.id });
-            }
-          }
-        } catch {}
-      }
-
       if (data.session) {
         setCachedSession(data.session);
-      } else {
-        const { data: sessionData } = await supabase.auth.getSession();
-        if (sessionData?.session) {
-          setCachedSession(sessionData.session);
-        }
       }
       const user = data.session?.user || mfaPendingUser;
       if (user) {
@@ -538,18 +541,6 @@ function AuthPage() {
         } else {
           queryClient.invalidateQueries({ queryKey: ["is-admin"] });
         }
-
-        try {
-          supabase
-            .from("profiles")
-            .upsert({
-              id: user.id,
-              email: user.email,
-              display_name: user.user_metadata?.display_name || (user.email ? user.email.split("@")[0] : null),
-              last_sign_in_at: new Date().toISOString(),
-            } as any, { onConflict: "id" })
-            .then(() => {});
-        } catch {}
       }
 
       toast.success(
@@ -1091,7 +1082,7 @@ function AuthPage() {
                 setShowMfa(false);
                 setMfaCode("");
                 setEmailOtpCode("");
-                void supabase.auth.signOut({ scope: "local" });
+                void signOutFast();
               }}
               className="w-full text-center text-xs text-muted-foreground hover:text-foreground pt-2 cursor-pointer"
             >
