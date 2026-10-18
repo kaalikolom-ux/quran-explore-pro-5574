@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "7116ffed-6074-4403-aafd-691c10d2fa1c",
+  "slug": "inner-peace-and-true-success-quranic-illumination",
+  "title_bn": "অন্তরের প্রশান্তি ও প্রকৃত সফলতার সন্ধানে: কুরআনের আলোকচ্ছটা",
+  "title_en": "In Search of Inner Peace and True Success: The Illumination of the Quran",
+  "published_at": "2026-10-18T19:05:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "657594d7-935e-4351-a9af-8f8fa29c7adc",
   "slug": "bani-israil-apes-literal-punishment-or-character-degeneration",
   "title_bn": "বনি ইসরাইলের 'বানর' হওয়ার ঘটনা: আক্ষরিক আজাব নাকি স্বভাবগত বিকৃতি?",

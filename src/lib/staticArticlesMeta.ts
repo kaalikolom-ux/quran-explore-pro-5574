@@ -3,6 +3,82 @@ import type { StaticArticleMeta } from "./staticCategories.ts";
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+  "id": "7116ffed-6074-4403-aafd-691c10d2fa1c",
+  "slug": "inner-peace-and-true-success-quranic-illumination",
+  "title_bn": "অন্তরের প্রশান্তি ও প্রকৃত সফলতার সন্ধানে: কুরআনের আলোকচ্ছটা",
+  "title_en": "In Search of Inner Peace and True Success: The Illumination of the Quran",
+  "excerpt_bn": "পার্থিব ধন-সম্পদ, ক্ষমতা ও ভোগ-বিলাসের মাঝে মানুষ যে শান্তি খোঁজে, তা ক্ষণস্থায়ী। আল্লাহর জিকির, আখিরাত-সচেতনতা, পিতা-মাতার সেবা, দৃষ্টি ও অন্তরের সংযম, তাকওয়া এবং বিনয়ের মাঝে কীভাবে প্রকৃত আত্মিক প্রশান্তি ও চিরস্থায়ী সফলতা নিহিত—কুরআনের ৬টি মৌলিক দিকনির্দেশনার আলোকে আলম এম.-এর আলোকপাত।",
+  "excerpt_en": "Worldly pursuits and material luxuries offer fleeting gratification, but enduring tranquility and authentic success reside in Allah's remembrance, filial devotion, chastity, Taqwa, and humility. A profound Quranic exploration of 6 spiritual pillars by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-18T19:05:00.000Z",
+  "created_at": "2026-10-18T19:05:00.000Z",
+  "updated_at": "2026-10-18T19:05:00.000Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "অন্তরের প্রশান্তি",
+    "প্রকৃত সফলতা",
+    "জিকিরুল্লাহ",
+    "তাকওয়া",
+    "পিতা-মাতার খেদমত",
+    "দৃষ্টির হেফাজত",
+    "বিনয়",
+    "সূরা আর-রাদ",
+    "সূরা আল-ইসরা",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+  {
   "id": "657594d7-935e-4351-a9af-8f8fa29c7adc",
   "slug": "bani-israil-apes-literal-punishment-or-character-degeneration",
   "title_bn": "বনি ইসরাইলের 'বানর' হওয়ার ঘটনা: আক্ষরিক আজাব নাকি স্বভাবগত বিকৃতি?",
