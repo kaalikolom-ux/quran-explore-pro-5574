@@ -259,14 +259,38 @@ export default {
         });
       }
 
-      // APK Downloads Redirect: Redirect all generic or legacy APK URLs to current official v3.3.8 release
+      // APK Downloads Redirect: Redirect all generic or legacy APK URLs to current official v4.0.0 release
       if (
         (url.pathname.startsWith("/downloads/") || url.pathname.startsWith("/")) &&
         url.pathname.endsWith(".apk") &&
-        url.pathname !== "/downloads/Quran-Explorer-Offline-v3.3.8.apk"
+        url.pathname !== "/downloads/Quran-Explorer-Offline-v4.0.0.apk"
       ) {
-        url.pathname = "/downloads/Quran-Explorer-Offline-v3.3.8.apk";
+        url.pathname = "/downloads/Quran-Explorer-Offline-v4.0.0.apk";
         return Response.redirect(url.toString(), 302);
+      }
+
+      // Serve official APK with compliant Android MIME type and Content-Disposition to trigger Package Installer & Play Protect scan
+      if (url.pathname.endsWith(".apk")) {
+        try {
+          const effectiveEnv = (env || (globalThis as any).__env__ || (globalThis as any).env) as any;
+          const assetsBinding = effectiveEnv?.ASSETS;
+          if (assetsBinding && typeof assetsBinding.fetch === "function") {
+            const assetRes = await assetsBinding.fetch(request);
+            if (assetRes && assetRes.ok) {
+              const h = new Headers(assetRes.headers);
+              h.set("Content-Type", "application/vnd.android.package-archive");
+              const apkFilename = url.pathname.split("/").pop() || "Quran-Explorer-Offline-v4.0.0.apk";
+              h.set("Content-Disposition", `attachment; filename="${apkFilename}"`);
+              h.set("Cache-Control", "public, max-age=86400, must-revalidate");
+              h.set("X-Content-Type-Options", "nosniff");
+              return new Response(assetRes.body, {
+                status: assetRes.status,
+                statusText: assetRes.statusText,
+                headers: h,
+              });
+            }
+          }
+        } catch {}
       }
 
       if (url.pathname === "/sitemap_index.xml" || url.pathname === "/wp-sitemap.xml") {

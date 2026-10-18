@@ -427,7 +427,7 @@ function AboutPage() {
           <Button asChild variant="secondary" size="default" className="text-xs h-9 px-5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20">
             <Link to="/download">
               <Download className="size-3.5 mr-1.5" />
-              {lang === "bn" ? "অফলাইন অ্যাপ (APK v3.3.8)" : "Offline App (APK v3.3.8)"}
+              {lang === "bn" ? "অফলাইন অ্যাপ (APK v4.0.0)" : "Offline App (APK v4.0.0)"}
             </Link>
           </Button>
         </div>
@@ -443,7 +443,7 @@ function AboutPage() {
             <span>•</span>
             <span>Package: <code className="bg-muted px-1.5 py-0.5 rounded text-[11px] font-mono text-primary">com.notabene.quranexplorer</code></span>
             <span>•</span>
-            <span>Version: <strong className="text-foreground">3.3.8 (ডুয়েল সাপোর্ট)</strong></span>
+            <span>Version: <strong className="text-foreground">4.0.0 (ডুয়েল সাপোর্ট)</strong></span>
           </div>
           <div className="text-[11px] text-muted-foreground pt-1">
             © {new Date().getFullYear()} <strong>quraan bd</strong>. All rights reserved. Developed by quraan bd • Support: <a href="mailto:contact@quraan.bd" className="text-primary hover:underline">contact@quraan.bd</a>

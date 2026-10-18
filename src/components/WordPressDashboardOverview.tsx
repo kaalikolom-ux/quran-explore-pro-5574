@@ -818,7 +818,7 @@ export function WordPressDashboardOverview({
                   <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-[#c4aa82]/40 dark:border-[#b88e58]/25 shadow-2xs">
                     <span className="text-[#646970] dark:text-[#a7aaad]">অ্যান্ড্রয়েড APK ও AAB রিলিজ:</span>
                     <span className="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400">
-                      v3.3.8 (লাইভ ও ডাউনলোডযোগ্য)
+                      v4.0.0 (লাইভ ও ডাউনলোডযোগ্য)
                     </span>
                   </div>
                   <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md border border-[#c4aa82]/40 dark:border-[#b88e58]/25 shadow-2xs">

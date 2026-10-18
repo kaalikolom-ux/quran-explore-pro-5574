@@ -16,7 +16,7 @@ const possibleGradlePaths = [
 const gradleBat = possibleGradlePaths.find(p => fs.existsSync(p)) || 'gradle';
 const sdkDir = process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT || (fs.existsSync('C:\\Users\\Alam M\\.tools\\android-sdk') ? 'C:\\Users\\Alam M\\.tools\\android-sdk' : path.join(process.env.LOCALAPPDATA || '', 'Android', 'Sdk'));
 const pkgJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 'utf-8'));
-const appVersion = pkgJson.version || '3.3.8';
+const appVersion = pkgJson.version || '4.0.0';
 const builtApk = path.join(androidDir, 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk');
 const outputApkPath = path.join(rootDir, 'public', 'downloads', `Quran-Explorer-Offline-v${appVersion}.apk`);
 

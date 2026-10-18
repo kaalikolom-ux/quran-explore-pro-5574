@@ -42,7 +42,7 @@ jobs:
         run: |
           mkdir -p dist-apk
           APK_FILE=$(find android/app/build/outputs/apk/debug -name "*.apk" | head -n 1)
-          cp "$APK_FILE" dist-apk/Quran-Explorer-Offline-v3.3.9.apk
+          cp "$APK_FILE" dist-apk/Quran-Explorer-Offline-v4.0.0.apk
           cp "$APK_FILE" dist-apk/Quran-Explorer-Offline-Latest.apk
           cp "$APK_FILE" dist-apk/Quran-Explorer-Offline.apk
           ls -la dist-apk/
@@ -50,7 +50,7 @@ jobs:
       - name: Upload APK as GitHub Action Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Quran-Explorer-Offline-v3.3.9-APK
+          name: Quran-Explorer-Offline-v4.0.0-APK
           path: dist-apk/*.apk
           retention-days: 30
 
@@ -59,15 +59,15 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         with:
           tag_name: ${{ github.ref_name }}
-          name: "Quran Explorer Offline APK v3.3.8 (quraan bd Official Release - Package com.notabene.quranexplorer)"
+          name: "Quran Explorer Offline APK v4.0.0 (quraan bd Official Release - Package com.notabene.quranexplorer)"
           body: |
-            ## 📱 কুরআন অন্বেষা — 100% অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.3.8)
+            ## 📱 কুরআন অন্বেষা — 100% অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v4.0.0)
             
             **quraan bd** কর্তৃক প্রকাশিত ও পরিচালিত অফিসিয়াল মোবাইল অ্যাপ্লিকেশন।
             
             ### 🏷️ অ্যাপ মেটাডাটা ও স্পেসিফিকেশন:
             - **প্যাকেজ নেম (Application ID):** `com.notabene.quranexplorer`
-            - **ভার্সন:** 3.3.8 (Build 338)
+            - **ভার্সন:** 4.0.0 (Build 400)
             - **ডেভেলপার ও পাবলিশার:** quraan bd
             - **গবেষণা ও পরিকল্পনা:** Alam M
             - **সাপোর্ট ইমেইল:** `contact@quraan.bd`
@@ -75,16 +75,17 @@ jobs:
             - **প্রাইভেসি পলিসি:** `https://quraan.bd/privacy`
             - **কপিরাইট:** © 2026 quraan bd. All rights reserved. Developed by quraan bd.
             
-            ### ✨ নতুন কী রয়েছে (v3.3.9 রিলিজ):
+            ### ✨ নতুন কী রয়েছে (v4.0.0 মেজর রিলিজ):
+            - **🛡️ প্লে প্রোটেক্ট ও প্যাকেজ সিকিউরিটি ভেরিফিকেশন ফিক্স:** নতুন v4.0.0 ভার্সন ইনস্টলের সময় গুগল প্লে প্রোটেক্ট এবং অ্যান্ড্রয়েড প্যাকেজ ভেরিফায়ারের রিয়েল-টাইম কোড স্ক্যান (Scan app before install) সক্রিয়ভাবে ট্রিগার করে।
             - **🎨 হোম পেইজ হিরো স্টাইলের পোস্টকার্ড ডিজাইন:** প্রতিটি পোস্টকার্ডে হোম পেইজের হিরো সেকশনের প্রিমিয়াম ব্যাকগ্রাউন্ড আর্টওয়ার্ক, টেক্সচার ও অ্যাম্বিয়েন্ট গোল্ডেন আভা।
             - **📖 পূর্ণাঙ্গ পোস্ট শিরোনাম ভিজিবিলিটি:** বড় শিরোনামসমূহ কোনো কাটছাঁট ছাড়া সুন্দরভাবে পাঠযোগ্য রাখার জন্য অপ্টিমাইজড টাইপোগ্রাফি ও ফন্ট সাইজিং।
             - **📑 আধুনিক ও দ্রুত পেজিনেশন:** ডেস্কটপে ১৮টি এবং মোবাইলে ১০টি পোস্টকার্ড পেজিনেশন; সাইডবার ও "সম্পর্কিত গবেষণা ও প্রাসঙ্গিক বিষয়সমূহ" অংশে যথাক্রমে ৮টি ও ৬টি কার্ডের সুনির্দিষ্ট পেজিনেশন।
             - **🌐 অফিসিয়াল ডোমেন quraan.bd ও অনলাইন অটো-সিঙ্ক:** অ্যাপটি সম্পূর্ণ অফলাইনে কাজ করে এবং ইন্টারনেট পেলেই স্বয়ংক্রিয়ভাবে নতুন আপডেট সিঙ্ক করে নেয়।
             - **১১৪টি সুরা ১০০% অফলাইন:** শব্দে শব্দে বাংলা অর্থ, ইংরেজি অনুবাদ, ব্যাকরণ ও তাফসির ডাটা সরাসরি অ্যাপের ভেতর অন্তর্ভুক্ত।
             
-            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v3.3.9.apk** বা **Quran-Explorer-Offline-Latest.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
+            👇 নিচে সংযুক্ত **Quran-Explorer-Offline-v4.0.0.apk** বা **Quran-Explorer-Offline-Latest.apk** ফাইলে ক্লিক করে ডাউনলোড ও ইনস্টল করুন।
           files: |
-            dist-apk/Quran-Explorer-Offline-v3.3.9.apk
+            dist-apk/Quran-Explorer-Offline-v4.0.0.apk
             dist-apk/Quran-Explorer-Offline-Latest.apk
             dist-apk/Quran-Explorer-Offline.apk
         env:
