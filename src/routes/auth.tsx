@@ -234,6 +234,38 @@ function AuthPage() {
     }
   }, [navigate]);
 
+  // Catch id_token from Google OAuth 2.0 redirect URL hash or query params
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const hash = window.location.hash;
+    const searchParams = new URLSearchParams(window.location.search);
+    let idToken = searchParams.get("id_token") || searchParams.get("credential");
+    if (!idToken && hash && hash.includes("id_token=")) {
+      const hashParams = new URLSearchParams(hash.replace(/^#/, ""));
+      idToken = hashParams.get("id_token");
+    }
+
+    if (idToken) {
+      window.history.replaceState(null, "", window.location.pathname);
+      setOauthBusy("google");
+      edgeGoogleLogin(idToken)
+        .then((res) => {
+          if (res?.ok && res?.user) {
+            if (res.user.email?.toLowerCase() === "notabene.inc@gmail.com") {
+              queryClient.setQueryData(["is-admin", res.user.id], true);
+              localStorage.setItem(`is_admin_${res.user.id}`, "true");
+            }
+            toast.success(lang === "bn" ? "🎉 গুগল দিয়ে সফলভাবে সাইন-ইন সম্পন্ন হয়েছে!" : "Google Sign-In successful!");
+            handlePostLoginRedirect(res.user);
+          }
+        })
+        .catch((err: any) => {
+          toast.error(err.message || "গুগল লগইন সম্পন্ন করা যায়নি");
+        })
+        .finally(() => setOauthBusy(null));
+    }
+  }, [lang]);
+
   // Load Google Identity Services script if not already loaded
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -282,46 +314,15 @@ function AuthPage() {
           return;
         }
 
-        if (window.google?.accounts?.id) {
-          window.google.accounts.id.initialize({
-            client_id: clientId.trim(),
-            callback: async (response: { credential: string }) => {
-              if (!response?.credential) {
-                setOauthBusy(null);
-                return;
-              }
-              try {
-                const res = await edgeGoogleLogin(response.credential);
-                if (res?.ok && res?.user) {
-                  if (res.user.email?.toLowerCase() === "notabene.inc@gmail.com") {
-                    queryClient.setQueryData(["is-admin", res.user.id], true);
-                    if (typeof window !== "undefined") {
-                      localStorage.setItem(`is_admin_${res.user.id}`, "true");
-                    }
-                  }
-                  toast.success(lang === "bn" ? "🎉 গুগল দিয়ে সফলভাবে সাইন-ইন সম্পন্ন হয়েছে!" : "Google Sign-In successful!");
-                  handlePostLoginRedirect(res.user);
-                }
-              } catch (err: any) {
-                toast.error(err.message || "গুগল লগইন সম্পন্ন করা যায়নি");
-              } finally {
-                setOauthBusy(null);
-              }
-            },
-            auto_select: false,
-            cancel_on_tap_outside: true,
-          });
+        // Direct Google OAuth 2.0 Web Authorization URL (works seamlessly in Android WebView, PWA, mobile & desktop)
+        const redirectUri = window.location.origin.includes("appassets.androidplatform.net") || window.location.origin.includes("localhost")
+          ? "https://quraan.bd/auth"
+          : `${window.location.origin}/auth`;
 
-          window.google.accounts.id.prompt((notification: any) => {
-            if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
-              setOauthBusy(null);
-            }
-          });
-          return;
-        } else {
-          toast.info("গুগল সার্ভিস লোড হচ্ছে, অনুগ্রহ করে একটু অপেক্ষা করে আবার ক্লিক করুন।");
-          setOauthBusy(null);
-        }
+        const nonce = Math.random().toString(36).substring(2);
+        const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(clientId.trim())}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token%20id_token&scope=openid%20email%20profile&nonce=${nonce}`;
+
+        window.location.href = googleAuthUrl;
       } catch (error: any) {
         toast.error(error.message || "গুগল লগইন শুরু করা যায়নি");
         setOauthBusy(null);

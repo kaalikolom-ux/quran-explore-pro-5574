@@ -133,6 +133,13 @@ public class MainActivity extends AppCompatActivity {
         ws.setCacheMode(WebSettings.LOAD_DEFAULT);
         ws.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         ws.setJavaScriptCanOpenWindowsAutomatically(true);
+        ws.setSupportMultipleWindows(true);
+
+        // Remove '; wv' from default user agent string so Google OAuth does not block with 403 disallowed_useragent
+        String defaultUa = ws.getUserAgentString();
+        if (defaultUa != null && defaultUa.contains("; wv")) {
+            ws.setUserAgentString(defaultUa.replace("; wv", ""));
+        }
 
         // Performance & smoothness
         webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
@@ -180,6 +187,52 @@ public class MainActivity extends AppCompatActivity {
                 if (consoleMessage != null) {
                     Log.d(TAG + "JS", consoleMessage.message() + " [" + consoleMessage.sourceId() + ":" + consoleMessage.lineNumber() + "]");
                 }
+                return true;
+            }
+
+            @Override
+            public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, android.os.Message resultMsg) {
+                WebView newWebView = new WebView(MainActivity.this);
+                WebSettings newWs = newWebView.getSettings();
+                newWs.setJavaScriptEnabled(true);
+                newWs.setDomStorageEnabled(true);
+                newWs.setSupportMultipleWindows(true);
+                String ua = view.getSettings().getUserAgentString();
+                if (ua != null) newWs.setUserAgentString(ua);
+
+                android.app.Dialog dialog = new android.app.Dialog(MainActivity.this, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
+                dialog.setContentView(newWebView);
+                dialog.show();
+
+                newWebView.setWebChromeClient(new WebChromeClient() {
+                    @Override
+                    public void onCloseWindow(WebView window) {
+                        try {
+                            dialog.dismiss();
+                        } catch (Exception ignored) {}
+                    }
+                });
+
+                newWebView.setWebViewClient(new WebViewClientCompat() {
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req) {
+                        if (req != null && req.getUrl() != null) {
+                            String h = req.getUrl().getHost();
+                            if (h != null && (h.contains("quraan.bd") || h.contains("appassets.androidplatform.net"))) {
+                                webView.loadUrl(req.getUrl().toString());
+                                try {
+                                    dialog.dismiss();
+                                } catch (Exception ignored) {}
+                                return true;
+                            }
+                        }
+                        return false;
+                    }
+                });
+
+                WebView.WebViewTransport transport = (WebView.WebViewTransport) resultMsg.obj;
+                transport.setWebView(newWebView);
+                resultMsg.sendToTarget();
                 return true;
             }
         });
@@ -255,8 +308,8 @@ public class MainActivity extends AppCompatActivity {
                     } catch (Exception ignored) {}
                 }
 
-                // Keep local app navigation inside the WebView
-                if (host == null || APP_HOST.equalsIgnoreCase(host) || "localhost".equalsIgnoreCase(host) || "quraan.bd".equalsIgnoreCase(host) || "www.quraan.bd".equalsIgnoreCase(host) || "wooniche.com".equalsIgnoreCase(host) || "www.wooniche.com".equalsIgnoreCase(host)) {
+                // Keep local app navigation and Google authentication inside the WebView
+                if (host == null || APP_HOST.equalsIgnoreCase(host) || "localhost".equalsIgnoreCase(host) || "quraan.bd".equalsIgnoreCase(host) || "www.quraan.bd".equalsIgnoreCase(host) || "wooniche.com".equalsIgnoreCase(host) || "www.wooniche.com".equalsIgnoreCase(host) || host.contains("accounts.google.com") || host.contains("google.com")) {
                     return false;
                 }
 
