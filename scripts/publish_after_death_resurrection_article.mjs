@@ -130,7 +130,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         <span class="text-xs text-muted-foreground font-sans">আল-কুরআন</span>
       </div>
 
-      <p class="text-xl sm:text-2xl font-serif text-right text-primary font-bold leading-loose tracking-wide pt-1" dir="rtl">
+      <p class="text-2xl sm:text-3xl font-arabic text-right leading-loose text-primary dark:text-[#ecd599] font-medium py-2 select-all" dir="rtl">
         وَأَشْرَقَتِ الْأَرْضُ بِنُورِ رَبِّهَا وَوُضِعَ الْكِتَابُ وَجِيءَ بِالنَّبِيِّينَ وَالشُّهَدَاءِ وَقُضِيَ بَيْنَهُم بِالْحَقِّ وَهُمْ لَا يُظْلَمُونَ
       </p>
 
@@ -171,7 +171,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         <!-- Card 1 -->
         <div class="p-4 rounded-xl border border-border/70 bg-card/60 space-y-1.5">
           <div class="flex items-center justify-between border-b border-border/40 pb-1.5">
-            <span class="font-bold text-primary text-base">أَشْرَقَتْ</span>
+            <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-xl sm:text-2xl" dir="rtl">أَشْرَقَتْ</span>
             <span class="text-xs text-muted-foreground font-sans">ashraqat</span>
           </div>
           <p class="text-xs sm:text-sm"><strong>রুট:</strong> ش ر ق (sh-r-q)</p>
@@ -183,7 +183,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         <!-- Card 2 -->
         <div class="p-4 rounded-xl border border-border/70 bg-card/60 space-y-1.5">
           <div class="flex items-center justify-between border-b border-border/40 pb-1.5">
-            <span class="font-bold text-primary text-base">الْأَرْضُ</span>
+            <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-xl sm:text-2xl" dir="rtl">الْأَرْضُ</span>
             <span class="text-xs text-muted-foreground font-sans">al-ardu</span>
           </div>
           <p class="text-xs sm:text-sm"><strong>রুট:</strong> أ ر ض (a-r-d)</p>
@@ -194,7 +194,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         <!-- Card 3 -->
         <div class="p-4 rounded-xl border border-border/70 bg-card/60 space-y-1.5">
           <div class="flex items-center justify-between border-b border-border/40 pb-1.5">
-            <span class="font-bold text-primary text-base">نُورِ</span>
+            <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-xl sm:text-2xl" dir="rtl">نُورِ</span>
             <span class="text-xs text-muted-foreground font-sans">noori</span>
           </div>
           <p class="text-xs sm:text-sm"><strong>রুট:</strong> ن و ر (n-w-r)</p>
@@ -205,7 +205,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         <!-- Card 4 -->
         <div class="p-4 rounded-xl border border-border/70 bg-card/60 space-y-1.5">
           <div class="flex items-center justify-between border-b border-border/40 pb-1.5">
-            <span class="font-bold text-primary text-base">رَبِّهَا</span>
+            <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-xl sm:text-2xl" dir="rtl">رَبِّهَا</span>
             <span class="text-xs text-muted-foreground font-sans">rabbihaa</span>
           </div>
           <p class="text-xs sm:text-sm"><strong>রুট:</strong> ر ب ب (r-b-b)</p>
@@ -216,7 +216,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         <!-- Card 5 -->
         <div class="p-4 rounded-xl border border-border/70 bg-card/60 space-y-1.5">
           <div class="flex items-center justify-between border-b border-border/40 pb-1.5">
-            <span class="font-bold text-primary text-base">الْكِتَابُ</span>
+            <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-xl sm:text-2xl" dir="rtl">الْكِتَابُ</span>
             <span class="text-xs text-muted-foreground font-sans">al-kitaabu</span>
           </div>
           <p class="text-xs sm:text-sm"><strong>রুট:</strong> ك ت ب (k-t-b)</p>
@@ -227,7 +227,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         <!-- Card 6 -->
         <div class="p-4 rounded-xl border border-border/70 bg-card/60 space-y-1.5">
           <div class="flex items-center justify-between border-b border-border/40 pb-1.5">
-            <span class="font-bold text-primary text-base">الشُّهَدَاءُ</span>
+            <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-xl sm:text-2xl" dir="rtl">الشُّهَدَاءُ</span>
             <span class="text-xs text-muted-foreground font-sans">ash-shuhadaa’u</span>
           </div>
           <p class="text-xs sm:text-sm"><strong>রুট:</strong> ش ه د (sh-h-d)</p>
@@ -238,7 +238,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         <!-- Card 7 -->
         <div class="p-4 rounded-xl border border-border/70 bg-card/60 space-y-1.5">
           <div class="flex items-center justify-between border-b border-border/40 pb-1.5">
-            <span class="font-bold text-primary text-base">قُضِيَ</span>
+            <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-xl sm:text-2xl" dir="rtl">قُضِيَ</span>
             <span class="text-xs text-muted-foreground font-sans">qudiya</span>
           </div>
           <p class="text-xs sm:text-sm"><strong>রুট:</strong> ق ض ي (q-ḍ-y)</p>
@@ -249,7 +249,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         <!-- Card 8 -->
         <div class="p-4 rounded-xl border border-border/70 bg-card/60 space-y-1.5">
           <div class="flex items-center justify-between border-b border-border/40 pb-1.5">
-            <span class="font-bold text-primary text-base">بِالْحَقِّ</span>
+            <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-xl sm:text-2xl" dir="rtl">بِالْحَقِّ</span>
             <span class="text-xs text-muted-foreground font-sans">bil-haqqi</span>
           </div>
           <p class="text-xs sm:text-sm"><strong>রুট:</strong> ح ق ق (ḥ-q-q)</p>
@@ -260,7 +260,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         <!-- Card 9 -->
         <div class="p-4 rounded-xl border border-border/70 bg-card/60 space-y-1.5">
           <div class="flex items-center justify-between border-b border-border/40 pb-1.5">
-            <span class="font-bold text-primary text-base">لَا يُظْلَمُونَ</span>
+            <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-xl sm:text-2xl" dir="rtl">لَا يُظْلَمُونَ</span>
             <span class="text-xs text-muted-foreground font-sans">laa yuzlamoon</span>
           </div>
           <p class="text-xs sm:text-sm"><strong>রুট:</strong> ظ ل م (ẓ-l-m)</p>
@@ -289,7 +289,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         </span>
       </div>
 
-      <p class="text-xl sm:text-2xl font-serif text-right text-primary font-bold leading-loose" dir="rtl">
+      <p class="text-2xl sm:text-3xl font-arabic text-right leading-loose text-primary dark:text-[#ecd599] font-medium py-2 select-all" dir="rtl">
         إِنَّ يَوْمَ الْفَصْلِ كَانَ مِيقَاتًا
       </p>
 
@@ -305,9 +305,9 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
     <div class="p-4 rounded-xl border border-border/70 bg-card/40 space-y-2 text-sm sm:text-base">
       <p class="font-bold text-primary">শব্দ বিশ্লেষণ (সূরা আন-নাবা ৭৮:১৭):</p>
       <ul class="list-disc list-inside space-y-1.5 pl-2">
-        <li><strong>يَوْم (yawm):</strong> দিন বা সময়কাল।</li>
-        <li><strong>الْفَصْل (al-fasl):</strong> রুট ف ص ل (f-ṣ-l)। পৃথক করা, পার্থক্য নির্ধারণ করা, মীমাংসা করা ও চূড়ান্ত সিদ্ধান্ত দেওয়া। অর্থ: ফয়সালা বা পৃথকীকরণ।</li>
-        <li><strong>مِيقَات (meeqaat):</strong> রুট و ق ت (w-q-t)। নির্ধারিত সময় বা সময়সীমা।</li>
+        <li><strong class="font-arabic font-bold text-primary dark:text-[#ecd599] text-lg sm:text-xl" dir="rtl">يَوْم</strong> (yawm): দিন বা সময়কাল।</li>
+        <li><strong class="font-arabic font-bold text-primary dark:text-[#ecd599] text-lg sm:text-xl" dir="rtl">الْفَصْل</strong> (al-fasl): রুট <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-base" dir="rtl">ف ص ل</span> (f-ṣ-l)। পৃথক করা, পার্থক্য নির্ধারণ করা, মীমাংসা করা ও চূড়ান্ত সিদ্ধান্ত দেওয়া। অর্থ: ফয়সালা বা পৃথকীকরণ।</li>
+        <li><strong class="font-arabic font-bold text-primary dark:text-[#ecd599] text-lg sm:text-xl" dir="rtl">مِيقَات</strong> (meeqaat): রুট <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-base" dir="rtl">و ق ت</span> (w-q-t)। নির্ধারিত সময় বা সময়সীমা।</li>
       </ul>
     </div>
 
@@ -323,7 +323,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         </span>
       </div>
 
-      <p class="text-xl sm:text-2xl font-serif text-right text-primary font-bold leading-loose" dir="rtl">
+      <p class="text-2xl sm:text-3xl font-arabic text-right leading-loose text-primary dark:text-[#ecd599] font-medium py-2 select-all" dir="rtl">
         لِأَيِّ يَوْمٍ أُجِّلَتْ ۝ لِيَوْمِ الْفَصْلِ ۝ وَمَا أَدْرَاكَ مَا يَوْمُ الْفَصْلِ
       </p>
 
@@ -358,7 +358,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         </span>
       </div>
 
-      <p class="text-xl sm:text-2xl font-serif text-right text-primary font-bold leading-loose" dir="rtl">
+      <p class="text-2xl sm:text-3xl font-arabic text-right leading-loose text-primary dark:text-[#ecd599] font-medium py-2 select-all" dir="rtl">
         لَا أُقْسِمُ بِيَوْمِ الْقِيَامَةِ ۝ وَلَا أُقْسِمُ بِالنَّفْسِ اللَّوَّامَةِ ۝ أَيَحْسَبُ الْإِنْسَانُ أَلَّنْ نَجْمَعَ عِظَامَهُ ۝ بَلَىٰ قَادِرِينَ عَلَىٰ أَنْ نُسَوِّيَ بَنَانَهُ
       </p>
 
@@ -374,10 +374,10 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
     <div class="p-4 rounded-xl border border-border/70 bg-card/40 space-y-2 text-sm sm:text-base">
       <p class="font-bold text-primary">শব্দমূল ও ব্যাকরণ বিশ্লেষণ (সূরা আল-কিয়ামাহ ৭৫:১-৪):</p>
       <ul class="list-disc list-inside space-y-1.5 pl-2">
-        <li><strong>الْقِيَامَة (al-qiyaamah):</strong> রুট ق و م (q-w-m)। মূল অর্থ: দাঁড়ানো, উঠে দাঁড়ানো, প্রতিষ্ঠিত হওয়া। কিয়ামত, পুনরুত্থান ও জবাবদিহির দিন।</li>
-        <li><strong>نَجْمَعَ (najma‘a):</strong> রুট ج م ع (j-m-‘)। অর্থ: একত্র করা বা সমবেত করা। ১ম রূপের অসমাপিকা ক্রিয়া।</li>
-        <li><strong>عِظَامَهُ (‘izaamahu):</strong> একবচন عَظْم (‘aẓm)। অর্থ: অস্থি বা হাড়। গঠন: عِظَام (অস্থিসমূহ) + هُ (তার)।</li>
-        <li><strong>نُسَوِّيَ (nusawwiya):</strong> রুট س و ي (s-w-y)। সমান করা, সুষম করা, যথাযথভাবে গঠন করা। ২য় রূপ। আঙুলের অগ্রভাগ পর্যন্ত যথাযথ পুনর্গঠন।</li>
+        <li><strong class="font-arabic font-bold text-primary dark:text-[#ecd599] text-lg sm:text-xl" dir="rtl">الْقِيَامَة</strong> (al-qiyaamah): রুট <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-base" dir="rtl">ق و م</span> (q-w-m)। মূল অর্থ: দাঁড়ানো, উঠে দাঁড়ানো, প্রতিষ্ঠিত হওয়া। কিয়ামত, পুনরুত্থান ও জবাবদিহির দিন।</li>
+        <li><strong class="font-arabic font-bold text-primary dark:text-[#ecd599] text-lg sm:text-xl" dir="rtl">نَجْمَعَ</strong> (najma‘a): রুট <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-base" dir="rtl">ج م ع</span> (j-m-‘)। অর্থ: একত্র করা বা সমবেত করা। ১ম রূপের অসমাপিকা ক্রিয়া।</li>
+        <li><strong class="font-arabic font-bold text-primary dark:text-[#ecd599] text-lg sm:text-xl" dir="rtl">عِظَامَهُ</strong> (‘izaamahu): একবচন <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-base" dir="rtl">عَظْم</span> (‘aẓm)। অর্থ: অস্থি বা হাড়। গঠন: <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-base" dir="rtl">عِظَام</span> (অস্থিসমূহ) + <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-base" dir="rtl">هُ</span> (তার)।</li>
+        <li><strong class="font-arabic font-bold text-primary dark:text-[#ecd599] text-lg sm:text-xl" dir="rtl">نُسَوِّيَ</strong> (nusawwiya): রুট <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-base" dir="rtl">س و ي</span> (s-w-y)। সমান করা, সুষম করা, যথাযথভাবে গঠন করা। ২য় রূপ। আঙুলের অগ্রভাগ পর্যন্ত যথাযথ পুনর্গঠন।</li>
       </ul>
     </div>
 
@@ -403,7 +403,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         </span>
       </div>
 
-      <p class="text-xl sm:text-2xl font-serif text-right text-primary font-bold leading-loose" dir="rtl">
+      <p class="text-2xl sm:text-3xl font-arabic text-right leading-loose text-primary dark:text-[#ecd599] font-medium py-2 select-all" dir="rtl">
         يَوْمَ يَجْمَعُكُمْ لِيَوْمِ الْجَمْعِ ذَٰلِكَ يَوْمُ التَّغَابُنِ
       </p>
 
@@ -419,9 +419,9 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
     <div class="p-4 rounded-xl border border-border/70 bg-card/40 space-y-2 text-sm sm:text-base">
       <p class="font-bold text-primary">শব্দ বিশ্লেষণ (সূরা আত-তাগাবুন ৬৪:৯):</p>
       <ul class="list-disc list-inside space-y-1.5 pl-2">
-        <li><strong>يَجْمَعُكُمْ (yajma‘ukum):</strong> রুট ج م ع (j-m-‘)। অর্থ: তোমাদের একত্র করবেন।</li>
-        <li><strong>الْجَمْع (al-jam‘):</strong> রুট ج م ع (j-m-‘)। অর্থ: একত্রকরণ বা সমাবেশ।</li>
-        <li><strong>التَّغَابُن (at-taghaabun):</strong> রুট غ ب ن (gh-b-n)। লাভ-ক্ষতি, মূল্যায়ন এবং পারস্পরিক বঞ্চনা প্রকাশিত হওয়া।</li>
+        <li><strong class="font-arabic font-bold text-primary dark:text-[#ecd599] text-lg sm:text-xl" dir="rtl">يَجْمَعُكُمْ</strong> (yajma‘ukum): রুট <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-base" dir="rtl">ج م ع</span> (j-m-‘)। অর্থ: তোমাদের একত্র করবেন।</li>
+        <li><strong class="font-arabic font-bold text-primary dark:text-[#ecd599] text-lg sm:text-xl" dir="rtl">الْجَمْع</strong> (al-jam‘): রুট <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-base" dir="rtl">ج م ع</span> (j-m-‘)। অর্থ: একত্রকরণ বা সমাবেশ।</li>
+        <li><strong class="font-arabic font-bold text-primary dark:text-[#ecd599] text-lg sm:text-xl" dir="rtl">التَّغَابُن</strong> (at-taghaabun): রুট <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-base" dir="rtl">غ ب ن</span> (gh-b-n)। লাভ-ক্ষতি, মূল্যায়ন এবং পারস্পরিক বঞ্চনা প্রকাশিত হওয়া।</li>
       </ul>
     </div>
 
@@ -447,7 +447,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         </span>
       </div>
 
-      <p class="text-xl sm:text-2xl font-serif text-right text-primary font-bold leading-loose" dir="rtl">
+      <p class="text-2xl sm:text-3xl font-arabic text-right leading-loose text-primary dark:text-[#ecd599] font-medium py-2 select-all" dir="rtl">
         مَالِكِ يَوْمِ الدِّينِ
       </p>
 
@@ -463,7 +463,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
     <div class="p-4 rounded-xl border border-border/70 bg-card/40 space-y-2 text-sm sm:text-base">
       <p class="font-bold text-primary">শব্দ বিশ্লেষণ (সূরা আল-ফাতিহা ১:৪):</p>
       <ul class="list-disc list-inside space-y-1.5 pl-2">
-        <li><strong>الدِّين (ad-deen):</strong> রুট د ي ن (d-y-n)। দায়বদ্ধতা, প্রতিদান, বিচার, আনুগত্য এবং পাওনা বা ঋণ-সংক্রান্ত বাধ্যবাধকতা। প্রসঙ্গগত অর্থ: প্রতিদান ও জবাবদিহি।</li>
+        <li><strong class="font-arabic font-bold text-primary dark:text-[#ecd599] text-lg sm:text-xl" dir="rtl">الدِّين</strong> (ad-deen): রুট <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-base" dir="rtl">د ي ن</span> (d-y-n)। দায়বদ্ধতা, প্রতিদান, বিচার, আনুগত্য এবং পাওনা বা ঋণ-সংক্রান্ত বাধ্যবাধকতা। প্রসঙ্গগত অর্থ: প্রতিদান ও জবাবদিহি।</li>
       </ul>
       <p class="text-xs sm:text-sm text-muted-foreground pt-1">
         দীন শব্দের অর্থ সব প্রসঙ্গে একই নয়। তবে ইয়াওমুদ দীন প্রসঙ্গে প্রতিদান, বিচার ও জবাবদিহির অর্থ বিশেষভাবে প্রাসঙ্গিক।
@@ -478,7 +478,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         </span>
       </div>
 
-      <p class="text-xl sm:text-2xl font-serif text-right text-primary font-bold leading-loose" dir="rtl">
+      <p class="text-2xl sm:text-3xl font-arabic text-right leading-loose text-primary dark:text-[#ecd599] font-medium py-2 select-all" dir="rtl">
         وَمَا أَدْرَاكَ مَا يَوْمُ الدِّينِ ۝ ثُمَّ مَا أَدْرَاكَ مَا يَوْمُ الدِّينِ ۝ يَوْمَ لَا تَمْلِكُ نَفْسٌ لِنَفْسٍ شَيْئًا وَالْأَمْرُ يَوْمَئِذٍ لِلَّهِ
       </p>
 
@@ -517,7 +517,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         </span>
       </div>
 
-      <p class="text-xl sm:text-2xl font-serif text-right text-primary font-bold leading-loose" dir="rtl">
+      <p class="text-2xl sm:text-3xl font-arabic text-right leading-loose text-primary dark:text-[#ecd599] font-medium py-2 select-all" dir="rtl">
         ثُمَّ إِنَّكُمْ بَعْدَ ذَٰلِكَ لَمَيِّتُونَ ۝ ثُمَّ إِنَّكُمْ يَوْمَ الْقِيَامَةِ تُبْعَثُونَ
       </p>
 
@@ -535,35 +535,35 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
     </p>
 
     <p class="my-3.5">
-      প্রথম আয়াতে বলা হয়েছে, <strong class="text-primary">لَمَيِّتُونَ</strong> (la-mayyitoon), অর্থাৎ তোমরা অবশ্যই মৃত্যুবরণ করবে।
+      প্রথম আয়াতে বলা হয়েছে, <strong class="font-arabic font-bold text-primary dark:text-[#ecd599] text-xl" dir="rtl">لَمَيِّتُونَ</strong> (la-mayyitoon), অর্থাৎ তোমরা অবশ্যই মৃত্যুবরণ করবে।
     </p>
 
     <p class="my-3.5">
-      পরের আয়াতে বলা হয়েছে, <strong class="text-primary">تُبْعَثُونَ</strong> (tub‘athoon), অর্থাৎ তোমাদের পুনরুত্থিত করা হবে।
+      পরের আয়াতে বলা হয়েছে, <strong class="font-arabic font-bold text-primary dark:text-[#ecd599] text-xl" dir="rtl">تُبْعَثُونَ</strong> (tub‘athoon), অর্থাৎ তোমাদের পুনরুত্থিত করা হবে।
     </p>
 
     <p class="my-3.5">
-      দুটি বক্তব্যের মধ্যে <strong class="text-primary">ثُمَّ</strong> (thumma) ব্যবহৃত হয়েছে। এই অব্যয় সাধারণত পরবর্তী ধাপ বা ক্রম নির্দেশ করে এবং প্রসঙ্গ অনুযায়ী সময়গত ব্যবধানও বোঝাতে পারে।
+      দুটি বক্তব্যের মধ্যে <strong class="font-arabic font-bold text-primary dark:text-[#ecd599] text-xl" dir="rtl">ثُمَّ</strong> (thumma) ব্যবহৃত হয়েছে। এই অব্যয় সাধারণত পরবর্তী ধাপ বা ক্রম নির্দেশ করে এবং প্রসঙ্গ অনুযায়ী সময়গত ব্যবধানও বোঝাতে পারে।
     </p>
 
     <!-- বিশেষ শব্দের রুট বিশ্লেষণ -->
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-4">
       <div class="p-4 rounded-xl border border-border/70 bg-card/60 space-y-1.5">
         <div class="flex items-center justify-between border-b border-border/40 pb-1.5">
-          <span class="font-bold text-primary text-base">ثُمَّ</span>
+          <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-xl sm:text-2xl" dir="rtl">ثُمَّ</span>
           <span class="text-xs text-muted-foreground font-sans">thumma</span>
         </div>
-        <p class="text-xs sm:text-sm"><strong>পদ:</strong> অব্যয় (حرف عطف)</p>
+        <p class="text-xs sm:text-sm"><strong>পদ:</strong> অব্যয় (<span class="font-arabic text-primary dark:text-[#ecd599]" dir="rtl">حرف عطف</span>)</p>
         <p class="text-xs sm:text-sm"><strong>অর্থ:</strong> তারপর, অতঃপর</p>
         <p class="text-xs sm:text-sm"><strong>ভূমিকা:</strong> বক্তব্যের দুটি পর্যায়ের মধ্যে ক্রম ও সময়গত ব্যবধান নির্দেশ করছে</p>
       </div>
 
       <div class="p-4 rounded-xl border border-border/70 bg-card/60 space-y-1.5">
         <div class="flex items-center justify-between border-b border-border/40 pb-1.5">
-          <span class="font-bold text-primary text-base">تُبْعَثُونَ</span>
+          <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-xl sm:text-2xl" dir="rtl">تُبْعَثُونَ</span>
           <span class="text-xs text-muted-foreground font-sans">tub‘athoon</span>
         </div>
-        <p class="text-xs sm:text-sm"><strong>রুট:</strong> ب ع ث (b-‘-th)</p>
+        <p class="text-xs sm:text-sm"><strong>রুট:</strong> <span class="font-arabic text-primary dark:text-[#ecd599]" dir="rtl">ب ع ث</span> (b-‘-th)</p>
         <p class="text-xs sm:text-sm"><strong>মূল ক্ষেত্র:</strong> পাঠানো, জাগিয়ে তোলা, উত্থিত বা পুনরুত্থিত করা</p>
         <p class="text-xs sm:text-sm"><strong>সরফ:</strong> কর্মবাচ্য অসমাপিকা ক্রিয়া; ২য় পুরুষ বহুবচন</p>
         <p class="text-xs sm:text-sm text-primary font-medium"><strong>অর্থ:</strong> তোমাদের পুনরুত্থিত করা হবে</p>
@@ -644,7 +644,7 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
         </span>
       </div>
 
-      <p class="text-xl sm:text-2xl font-serif text-right text-primary font-bold leading-loose" dir="rtl">
+      <p class="text-2xl sm:text-3xl font-arabic text-right leading-loose text-primary dark:text-[#ecd599] font-medium py-2 select-all" dir="rtl">
         أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ وَلَوْ كَانَ مِنْ عِنْدِ غَيْرِ اللَّهِ لَوَجَدُوا فِيهِ اخْتِلَافًا كَثِيرًا
       </p>
 
@@ -661,10 +661,10 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-4">
       <div class="p-4 rounded-xl border border-border/70 bg-card/60 space-y-1.5">
         <div class="flex items-center justify-between border-b border-border/40 pb-1.5">
-          <span class="font-bold text-primary text-base">يَتَدَبَّرُونَ</span>
+          <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-xl sm:text-2xl" dir="rtl">يَتَدَبَّرُونَ</span>
           <span class="text-xs text-muted-foreground font-sans">yatadabbaroon</span>
         </div>
-        <p class="text-xs sm:text-sm"><strong>রুট:</strong> د ب ر (d-b-r)</p>
+        <p class="text-xs sm:text-sm"><strong>রুট:</strong> <span class="font-arabic text-primary dark:text-[#ecd599]" dir="rtl">د ب ر</span> (d-b-r)</p>
         <p class="text-xs sm:text-sm"><strong>অর্থের ক্ষেত্র:</strong> কোনো বিষয়ের পরিণতি, অন্তর্নিহিত দিক ও ধারাবাহিকতা নিয়ে গভীরভাবে চিন্তা করা</p>
         <p class="text-xs sm:text-sm"><strong>সরফ:</strong> ৫ম রূপের বহুবচন ক্রিয়া</p>
         <p class="text-xs sm:text-sm text-primary font-medium"><strong>অর্থ:</strong> তারা গভীরভাবে চিন্তা করে বা পর্যালোচনা করে</p>
@@ -672,10 +672,10 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
 
       <div class="p-4 rounded-xl border border-border/70 bg-card/60 space-y-1.5">
         <div class="flex items-center justify-between border-b border-border/40 pb-1.5">
-          <span class="font-bold text-primary text-base">اخْتِلَافًا</span>
+          <span class="font-arabic font-bold text-primary dark:text-[#ecd599] text-xl sm:text-2xl" dir="rtl">اخْتِلَافًا</span>
           <span class="text-xs text-muted-foreground font-sans">ikhtilaafan</span>
         </div>
-        <p class="text-xs sm:text-sm"><strong>রুট:</strong> خ ل ف (kh-l-f)</p>
+        <p class="text-xs sm:text-sm"><strong>রুট:</strong> <span class="font-arabic text-primary dark:text-[#ecd599]" dir="rtl">خ ل ف</span> (kh-l-f)</p>
         <p class="text-xs sm:text-sm"><strong>অর্থের ক্ষেত্র:</strong> ভিন্নতা, পার্থক্য বা পরস্পরবিরোধী অবস্থান</p>
         <p class="text-xs sm:text-sm"><strong>সরফ:</strong> ৮ম রূপের মাসদার</p>
         <p class="text-xs sm:text-sm text-primary font-medium"><strong>প্রসঙ্গগত অর্থ:</strong> অসংগতি বা বিরোধ</p>
@@ -717,22 +717,22 @@ const content_bn = `<div class="space-y-10 font-serif text-foreground/90 leading
           </thead>
           <tbody class="divide-y divide-border/60">
             <tr class="hover:bg-muted/40 transition-colors">
-              <td class="py-3 px-4 sm:px-6 font-bold text-base text-primary">يَوْمُ الْفَصْلِ</td>
+              <td class="py-3 px-4 sm:px-6 font-arabic font-bold text-lg sm:text-xl text-primary dark:text-[#ecd599] text-right" dir="rtl">يَوْمُ الْفَصْلِ</td>
               <td class="py-3 px-4 sm:px-6 font-sans text-xs sm:text-sm">Yawmul-Fasl</td>
               <td class="py-3 px-4 sm:px-6 font-serif">ফয়সালা ও পৃথকীকরণের দিন।</td>
             </tr>
             <tr class="hover:bg-muted/40 transition-colors">
-              <td class="py-3 px-4 sm:px-6 font-bold text-base text-primary">يَوْمُ الْقِيَامَةِ</td>
+              <td class="py-3 px-4 sm:px-6 font-arabic font-bold text-lg sm:text-xl text-primary dark:text-[#ecd599] text-right" dir="rtl">يَوْمُ الْقِيَامَةِ</td>
               <td class="py-3 px-4 sm:px-6 font-sans text-xs sm:text-sm">Yawmul-Qiyaamah</td>
               <td class="py-3 px-4 sm:px-6 font-serif">কিয়ামত ও পুনরুত্থানের সঙ্গে সম্পর্কিত দিন (দাঁড়ানোর দিন)।</td>
             </tr>
             <tr class="hover:bg-muted/40 transition-colors">
-              <td class="py-3 px-4 sm:px-6 font-bold text-base text-primary">يَوْمُ الْجَمْعِ</td>
+              <td class="py-3 px-4 sm:px-6 font-arabic font-bold text-lg sm:text-xl text-primary dark:text-[#ecd599] text-right" dir="rtl">يَوْمُ الْجَمْعِ</td>
               <td class="py-3 px-4 sm:px-6 font-sans text-xs sm:text-sm">Yawmul-Jam‘</td>
               <td class="py-3 px-4 sm:px-6 font-serif">সমবেত হওয়ার দিন (সার্বজনীন সমাবেশ)।</td>
             </tr>
             <tr class="hover:bg-muted/40 transition-colors">
-              <td class="py-3 px-4 sm:px-6 font-bold text-base text-primary">يَوْمُ الدِّينِ</td>
+              <td class="py-3 px-4 sm:px-6 font-arabic font-bold text-lg sm:text-xl text-primary dark:text-[#ecd599] text-right" dir="rtl">يَوْمُ الدِّينِ</td>
               <td class="py-3 px-4 sm:px-6 font-sans text-xs sm:text-sm">Yawmud-Deen</td>
               <td class="py-3 px-4 sm:px-6 font-serif">প্রতিদান ও জবাবদিহির দিন।</td>
             </tr>

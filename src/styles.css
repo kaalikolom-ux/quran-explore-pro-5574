@@ -497,23 +497,48 @@ hr,
 /* ========================================================================== */
 
 /* 1. Arabic Quranic Verses in Articles & Cards:
-   Light mode: Deep rich golden espresso (#2c1c04) — needle-sharp legibility for harakat & diacritics.
+   Light mode: Deep rich golden (#855600 / #a16e03) — needle-sharp legibility for harakat & diacritics.
    Dark mode: Royal luminous gold (#ecd599) — radiant against obsidian background.
 */
 .font-arabic,
+.arabic,
+[dir="rtl"],
 .prose .font-arabic,
+.prose .arabic,
 .prose [class*="font-arabic"],
+.prose [dir="rtl"],
 article .font-arabic,
-article [class*="font-arabic"] {
+article .arabic,
+article [class*="font-arabic"],
+article [dir="rtl"] {
   font-family: var(--font-arabic);
-  color: #2c1c04 !important;
+}
+
+:root:not(.dark) .font-arabic,
+:root:not(.dark) .arabic,
+:root:not(.dark) [dir="rtl"],
+:root:not(.dark) .prose .font-arabic,
+:root:not(.dark) .prose .arabic,
+:root:not(.dark) .prose [class*="font-arabic"],
+:root:not(.dark) .prose [dir="rtl"],
+:root:not(.dark) article .font-arabic,
+:root:not(.dark) article .arabic,
+:root:not(.dark) article [class*="font-arabic"],
+:root:not(.dark) article [dir="rtl"] {
+  color: #855600 !important;
 }
 
 .dark .font-arabic,
+.dark .arabic,
+.dark [dir="rtl"],
 .dark .prose .font-arabic,
+.dark .prose .arabic,
 .dark .prose [class*="font-arabic"],
+.dark .prose [dir="rtl"],
 .dark article .font-arabic,
-.dark article [class*="font-arabic"] {
+.dark article .arabic,
+.dark article [class*="font-arabic"],
+.dark article [dir="rtl"] {
   color: #ecd599 !important;
 }
 
