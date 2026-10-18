@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "657594d7-935e-4351-a9af-8f8fa29c7adc",
+  "slug": "bani-israil-apes-literal-punishment-or-character-degeneration",
+  "title_bn": "বনি ইসরাইলের 'বানর' হওয়ার ঘটনা: আক্ষরিক আজাব নাকি স্বভাবগত বিকৃতি?",
+  "title_en": "The Transformation of Bani Israil into Apes: Literal Chastisement or Psychological Degeneration?",
+  "published_at": "2026-10-18T08:35:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "db5cc39f-d3b7-4a14-b5ec-6de23adcf79c",
   "slug": "after-death-resurrection-judgment-yawmul-fasl-quran",
   "title_bn": "মৃত্যুর পর কি সবকিছু শেষ? কুরআনের আলোকে পুনরুত্থান, বিচার ও ইয়াওমুল ফাসল",

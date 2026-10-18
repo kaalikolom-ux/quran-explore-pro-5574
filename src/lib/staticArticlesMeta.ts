@@ -3,6 +3,77 @@ import type { StaticArticleMeta } from "./staticCategories.ts";
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+  "id": "657594d7-935e-4351-a9af-8f8fa29c7adc",
+  "slug": "bani-israil-apes-literal-punishment-or-character-degeneration",
+  "title_bn": "বনি ইসরাইলের 'বানর' হওয়ার ঘটনা: আক্ষরিক আজাব নাকি স্বভাবগত বিকৃতি?",
+  "title_en": "The Transformation of Bani Israil into Apes: Literal Chastisement or Psychological Degeneration?",
+  "excerpt_bn": "কুরআনের সূরা আল-বাকারা (২:৬৫) ও সূরা আল-আ'রাফ (৭:১৬৬)-এ অবাধ্য বনি ইসরাইল সম্প্রদায়ের প্রতি 'কূণূ ক্বিরাদাতান খাসিঈন' নির্দেশের গভীর ভাষাতাত্ত্বিক ও গবেষণামূলক পর্যালোচনা। এটি কি শারীরিক রূপান্তর ছিল, নাকি নৈতিক মর্যাদা হরণ ও চারিত্রিক বিকৃতি? আরবি অলঙ্কারশাস্ত্র ও রূপক প্রকাশের আলোকে আলম এম.-এর বিশ্লেষণ।",
+  "excerpt_en": "A rigorous linguistic and metaphorical investigation of Surah Al-Baqarah 2:65 and Al-A'raf 7:166 ('Koonoo Qiradatan Khaasi'een'). Was the punishment of the Sabbath-breakers a literal biological transmutation or a severe psychological and moral degradation? Analysis by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-18T08:35:00.000Z",
+  "created_at": "2026-10-18T08:35:00.000Z",
+  "updated_at": "2026-10-18T08:35:00.000Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "বনি ইসরাইল",
+    "সূরা আল-বাকারা",
+    "সূরা আল-আ'রাফ",
+    "ভাষাতত্ত্ব ও রূপক",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+  {
   "id": "db5cc39f-d3b7-4a14-b5ec-6de23adcf79c",
   "slug": "after-death-resurrection-judgment-yawmul-fasl-quran",
   "title_bn": "মৃত্যুর পর কি সবকিছু শেষ? কুরআনের আলোকে পুনরুত্থান, বিচার ও ইয়াওমুল ফাসল",
