@@ -17,7 +17,7 @@ export const DEFAULT_GOOGLE_ONE_TAP_CONFIG: GoogleOneTapConfig = {
   client_id:
     (typeof process !== "undefined" && (process.env?.VITE_GOOGLE_CLIENT_ID || process.env?.GOOGLE_CLIENT_ID)) ||
     (typeof import.meta !== "undefined" && (import.meta as any).env?.VITE_GOOGLE_CLIENT_ID) ||
-    "",
+    "4921987770-2gui6jbbqngdmeuno3j34m6447h3puav.apps.googleusercontent.com",
   auto_select: false,
 };
 
