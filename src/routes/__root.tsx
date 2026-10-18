@@ -15,15 +15,19 @@ import { PrefsProvider } from "../lib/prefs";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteBottomBar } from "../components/SiteBottomBar";
-import { BackToTop } from "../components/BackToTop";
-import { Toaster } from "../components/ui/sonner";
 import { onAuthChange } from "../lib/auth";
-import { useQueryPersistence } from "../lib/query-persist";
-import { useDualSupportSync } from "../lib/dualSupportSync";
-import { registerOfflineWorker } from "../lib/pwa";
-import { runOneTimeStoragePurge } from "../lib/offline";
 import { DEFAULT_FB_APP_ID } from "../lib/site";
 import { VisitorTrackerMount } from "../lib/visitorTracker";
+
+const BackToTop = lazy(() =>
+  import("../components/BackToTop").then((m) => ({ default: m.BackToTop }))
+);
+const Toaster = lazy(() =>
+  import("../components/ui/sonner").then((m) => ({ default: m.Toaster }))
+);
+const OfflineBoot = lazy(() =>
+  import("../components/OfflineBoot").then((m) => ({ default: m.OfflineBoot }))
+);
 const GoogleOneTap = lazy(() =>
   import("../components/GoogleOneTap").then((m) => ({ default: m.GoogleOneTap }))
 );
@@ -274,24 +278,6 @@ function AuthSync() {
   return null;
 }
 
-function OfflineBoot() {
-  useQueryPersistence();
-  useDualSupportSync();
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      if ("requestIdleCallback" in window) {
-        (window as any).requestIdleCallback(() => {
-          runOneTimeStoragePurge();
-        });
-      } else {
-        setTimeout(runOneTimeStoragePurge, 2000);
-      }
-      void registerOfflineWorker();
-    }
-  }, []);
-  return null;
-}
-
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -315,7 +301,9 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <PrefsProvider>
         <AuthSync />
-        <OfflineBoot />
+        <Suspense fallback={null}>
+          <OfflineBoot />
+        </Suspense>
         <VisitorTrackerMount />
         <div className="flex min-h-screen flex-col bg-background w-full min-w-0">
           {!isBareLayout && <SiteHeader />}
@@ -325,13 +313,19 @@ function RootComponent() {
           {!isBareLayout && <SiteFooter />}
         </div>
         <SiteBottomBar />
-        {!isBareLayout && <BackToTop />}
+        {!isBareLayout && (
+          <Suspense fallback={null}>
+            <BackToTop />
+          </Suspense>
+        )}
         {!isBareLayout && (
           <Suspense fallback={null}>
             <GoogleOneTap />
           </Suspense>
         )}
-        <Toaster />
+        <Suspense fallback={null}>
+          <Toaster />
+        </Suspense>
       </PrefsProvider>
     </QueryClientProvider>
   );

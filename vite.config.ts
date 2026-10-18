@@ -96,6 +96,18 @@ export default defineConfig(({ command }) => ({
             if (normId.includes("@tanstack")) {
               return "vendor-tanstack";
             }
+            if (normId.includes("tailwind-merge")) {
+              return "vendor-tailwind";
+            }
+            if (normId.includes("node_modules/sonner") || normId.includes("/sonner/")) {
+              return "vendor-sonner";
+            }
+            if (normId.includes("seroval")) {
+              return "vendor-seroval";
+            }
+            if (normId.includes("idb-keyval")) {
+              return "vendor-idb";
+            }
             if (normId.includes("@radix-ui") || normId.includes("radix-ui")) {
               return "vendor-radix";
             }
@@ -111,6 +123,12 @@ export default defineConfig(({ command }) => ({
             if (normId.includes("node_modules/zod") || normId.includes("/zod/")) {
               return "vendor-zod";
             }
+          }
+          if (normId.includes("articletopics")) {
+            return "data-article-topics";
+          }
+          if (normId.includes("surahmeta")) {
+            return "data-surah-meta";
           }
           if (normId.includes("staticarticlesdata")) {
             return "data-static-articles";
