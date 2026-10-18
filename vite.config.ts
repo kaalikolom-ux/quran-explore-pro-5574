@@ -93,6 +93,12 @@ export default defineConfig(({ command }) => ({
             ) {
               return "vendor-react";
             }
+            if (
+              normId.includes("@tanstack/react-query") ||
+              normId.includes("@tanstack/query-core")
+            ) {
+              return "vendor-query";
+            }
             if (normId.includes("@tanstack")) {
               return "vendor-tanstack";
             }
@@ -123,6 +129,18 @@ export default defineConfig(({ command }) => ({
             if (normId.includes("node_modules/zod") || normId.includes("/zod/")) {
               return "vendor-zod";
             }
+          }
+          if (normId.includes("dualsupportsync")) {
+            return "data-dual-sync";
+          }
+          if (normId.includes("lib/offline") || normId.includes("lib\\offline")) {
+            return "data-offline";
+          }
+          if (normId.includes("slugaliases")) {
+            return "data-slug-aliases";
+          }
+          if (normId.includes("visitortracker")) {
+            return "data-visitor-tracker";
           }
           if (normId.includes("articletopics")) {
             return "data-article-topics";

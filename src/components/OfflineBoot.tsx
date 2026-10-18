@@ -3,6 +3,7 @@ import { useQueryPersistence } from "../lib/query-persist";
 import { useDualSupportSync } from "../lib/dualSupportSync";
 import { registerOfflineWorker } from "../lib/pwa";
 import { runOneTimeStoragePurge } from "../lib/offline";
+import { VisitorTrackerMount } from "../lib/visitorTracker";
 
 export function OfflineBoot() {
   useQueryPersistence();
@@ -21,7 +22,7 @@ export function OfflineBoot() {
     }
   }, []);
 
-  return null;
+  return <VisitorTrackerMount />;
 }
 
 export default OfflineBoot;
