@@ -59,21 +59,21 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         with:
           tag_name: ${{ github.ref_name }}
-          name: "Quran Explorer Offline APK v3.3.9 (notabene inc. Official Release - Package com.notabene.quranexplorer)"
+          name: "Quran Explorer Offline APK v3.3.8 (quraan bd Official Release - Package com.notabene.quranexplorer)"
           body: |
-            ## 📱 কুরআন অন্বেষা — 100% অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.3.9)
+            ## 📱 কুরআন অন্বেষা — 100% অফলাইন ও অটো-সিঙ্ক অ্যান্ড্রয়েড APK (v3.3.8)
             
-            **নোটাবিনে ইনকর্পোরেটেড (notabene inc.)** কর্তৃক প্রকাশিত ও পরিচালিত অফিসিয়াল মোবাইল অ্যাপ্লিকেশন।
+            **quraan bd** কর্তৃক প্রকাশিত ও পরিচালিত অফিসিয়াল মোবাইল অ্যাপ্লিকেশন।
             
             ### 🏷️ অ্যাপ মেটাডাটা ও স্পেসিফিকেশন:
             - **প্যাকেজ নেম (Application ID):** `com.notabene.quranexplorer`
-            - **ভার্সন:** 3.3.9 (Build 339)
-            - **ডেভেলপার ও পাবলিশার:** notabene inc.
+            - **ভার্সন:** 3.3.8 (Build 338)
+            - **ডেভেলপার ও পাবলিশার:** quraan bd
             - **গবেষণা ও পরিকল্পনা:** Alam M
-            - **সাপোর্ট ইমেইল:** `support@notabene.com` (বিকল্প: `contact@quraan.bd`)
+            - **সাপোর্ট ইমেইল:** `contact@quraan.bd`
             - **অফিসিয়াল ওয়েবসাইট:** `https://quraan.bd`
             - **প্রাইভেসি পলিসি:** `https://quraan.bd/privacy`
-            - **কপিরাইট:** © 2026 notabene inc. All rights reserved. Developed by notabene inc.
+            - **কপিরাইট:** © 2026 quraan bd. All rights reserved. Developed by quraan bd.
             
             ### ✨ নতুন কী রয়েছে (v3.3.9 রিলিজ):
             - **🎨 হোম পেইজ হিরো স্টাইলের পোস্টকার্ড ডিজাইন:** প্রতিটি পোস্টকার্ডে হোম পেইজের হিরো সেকশনের প্রিমিয়াম ব্যাকগ্রাউন্ড আর্টওয়ার্ক, টেক্সচার ও অ্যাম্বিয়েন্ট গোল্ডেন আভা।

@@ -565,19 +565,19 @@ function ReadmePage() {
             <p className="text-xs sm:text-sm text-muted-foreground">
               {lang === "bn"
                 ? "কোন ইন্টারনেট ছাড়াই সম্পূর্ণ ১১৪ সূরা পাঠের সুবিধাসম্পন্ন নেটিভ অফলাইন অ্যান্ড্রয়েড APK এবং যেকোনো ব্রাউজারে ইনস্টলযোগ্য PWA।"
-                : "Install directly from browser as a PWA, or download the 100% Offline Android Native APK (v3.3.9 by Alam M)."}
+                : "Install directly from browser as a PWA, or download the 100% Offline Android Native APK (v3.3.8 by Alam M)."}
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
           <a
-            href="/downloads/Quran-Explorer-Offline-v3.3.9.apk"
-            download="Quran-Explorer-Offline-v3.3.9.apk"
+            href="/downloads/Quran-Explorer-Offline-v3.3.8.apk"
+            download="Quran-Explorer-Offline-v3.3.8.apk"
             className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm transition-all"
           >
             <Download className="size-4" />
-            <span>{lang === "bn" ? "অফলাইন APK (v3.3.9)" : "Download Offline APK (v3.3.9)"}</span>
+            <span>{lang === "bn" ? "অফলাইন APK (v3.3.8)" : "Download Offline APK (v3.3.8)"}</span>
           </a>
           <Link
             to="/download"
@@ -776,8 +776,8 @@ function ReadmePage() {
         </h3>
         <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
           {lang === "bn"
-            ? `ডেভেলপমেন্ট ও প্রকাশনা: notabene inc. • গবেষণা ও পরিকল্পনা: Alam M • প্যাকেজ: com.notabene.quranexplorer • ওয়েবসাইট: quraan.bd • সর্বস্বত্ব সংরক্ষিত © ${formatNumberBn(new Date().getFullYear())}।`
-            : `Development & Publishing by notabene inc. • Research & Concept: Alam M • Package: com.notabene.quranexplorer • Website: quraan.bd • All Rights Reserved © ${new Date().getFullYear()}.`}
+            ? `ডেভেলপমেন্ট ও প্রকাশনা: quraan bd • গবেষণা ও পরিকল্পনা: Alam M • প্যাকেজ: com.notabene.quranexplorer • ওয়েবসাইট: quraan.bd • সর্বস্বত্ব সংরক্ষিত © ${formatNumberBn(new Date().getFullYear())}।`
+            : `Development & Publishing by quraan bd • Research & Concept: Alam M • Package: com.notabene.quranexplorer • Website: quraan.bd • All Rights Reserved © ${new Date().getFullYear()}.`}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link

@@ -981,7 +981,7 @@ function SettingsPage() {
             })}
         </div>
 
-        {/* অ্যাপ, ডেভেলপার ও কপিরাইট পরিচিতি (notabene inc.) */}
+        {/* অ্যাপ, ডেভেলপার ও কপিরাইট পরিচিতি (quraan bd) */}
         <div className="rounded-2xl border border-border/70 bg-card/60 p-5 space-y-3 mt-6">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
@@ -996,7 +996,7 @@ function SettingsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-muted-foreground pt-1">
             <div>
               <span className="block font-medium text-foreground">ডেভেলপার ও প্রকাশনা:</span>
-              <span className="text-primary font-bold">notabene inc.</span> (Created by Alam M)
+              <span className="text-primary font-bold">quraan bd</span> (Created by Alam M)
             </div>
             <div>
               <span className="block font-medium text-foreground">অ্যান্ড্রয়েড প্যাকেজ নেম:</span>
@@ -1004,7 +1004,7 @@ function SettingsPage() {
             </div>
             <div>
               <span className="block font-medium text-foreground">সাপোর্ট ও যোগাযোগ:</span>
-              <a href="mailto:support@notabene.com" className="text-primary hover:underline">support@notabene.com</a> / <a href="mailto:contact@quraan.bd" className="text-primary hover:underline">contact@quraan.bd</a>
+              <a href="mailto:contact@quraan.bd" className="text-primary hover:underline">contact@quraan.bd</a>
             </div>
             <div>
               <span className="block font-medium text-foreground">অফিসিয়াল ওয়েবসাইট:</span>
@@ -1013,7 +1013,7 @@ function SettingsPage() {
           </div>
 
           <div className="border-t border-border/50 pt-2.5 text-[11px] text-muted-foreground flex items-center justify-between flex-wrap gap-2">
-            <span>© {new Date().getFullYear()} notabene inc. All rights reserved. Developed by notabene inc.</span>
+            <span>© {new Date().getFullYear()} quraan bd. All rights reserved. Developed by quraan bd.</span>
             <span>১০০% অফলাইন + ক্লাউড অটো-সিঙ্ক</span>
           </div>
         </div>

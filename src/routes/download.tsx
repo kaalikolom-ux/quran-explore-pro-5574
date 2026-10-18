@@ -21,13 +21,13 @@ import { PageHeroBackground } from "@/components/PageHeroBackground";
 export const Route = createFileRoute("/download")({
   head: () => ({
     meta: [
-      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.3.8) — notabene inc." },
+      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.3.8) — quraan bd" },
       {
         name: "description",
-        content: "Download official কুরআন Dual Support Android App APK installer (Version 3.3.8). Published by notabene inc., Created by Alam M. Package: com.notabene.quranexplorer. 100% Offline + Automatic Online Cloud Sync.",
+        content: "Download official কুরআন Dual Support Android App APK installer (Version 3.3.8). Published by quraan bd, Created by Alam M. Package: com.notabene.quranexplorer. 100% Offline + Automatic Online Cloud Sync.",
       },
-      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.3.8) — notabene inc." },
-      { property: "og:description", content: "Download official কুরআন Dual Support Android App APK installer (Version 3.3.8). Published by notabene inc., Created by Alam M. Package: com.notabene.quranexplorer." },
+      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.3.8) — quraan bd" },
+      { property: "og:description", content: "Download official কুরআন Dual Support Android App APK installer (Version 3.3.8). Published by quraan bd, Created by Alam M. Package: com.notabene.quranexplorer." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -54,7 +54,7 @@ function DownloadPage() {
             {/* ব্যাজ */}
             <div className="inline-flex items-center gap-2 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold shadow-xs backdrop-blur-md mb-6 transition-colors">
               <Sparkles className="size-3.5 animate-pulse text-[#a16e03] dark:text-[#b88e58]" />
-              <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + অটো-সিঙ্ক + notabene inc. (v3.3.8)" : "Dual Support: Offline + Auto-Sync + notabene inc. (v3.3.8)"}</span>
+              <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + অটো-সিঙ্ক + quraan bd (v3.3.8)" : "Dual Support: Offline + Auto-Sync + quraan bd (v3.3.8)"}</span>
             </div>
 
             {/* অ্যাপ আইকন */}
@@ -71,7 +71,7 @@ function DownloadPage() {
             </h1>
 
             <p className="mt-2 text-xs sm:text-sm font-semibold text-[#a16e03] dark:text-[#ecd599]">
-              Published by notabene inc. • Created by Alam M
+              Published by quraan bd • Created by Alam M
             </p>
 
             <p className="mt-3 text-xs sm:text-sm text-[#4b3c2e]/90 dark:text-[#f4f4f6]/85 max-w-md mx-auto leading-relaxed font-medium">
@@ -83,10 +83,10 @@ function DownloadPage() {
             {/* মেটাডাটা ব্যাজ গ্রিড */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs">
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
-                🏷️ Version: <strong className="text-[#a16e03] dark:text-[#ecd599] font-bold">3.3.9</strong>
+                🏷️ Version: <strong className="text-[#a16e03] dark:text-[#ecd599] font-bold">3.3.8</strong>
               </span>
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
-                🏢 Publisher: <strong className="text-foreground font-bold">notabene inc.</strong>
+                🏢 Publisher: <strong className="text-foreground font-bold">quraan bd</strong>
               </span>
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
                 📦 Package: <code className="text-[#a16e03] dark:text-[#ecd599] font-mono font-bold">com.notabene.quranexplorer</code>
@@ -102,9 +102,9 @@ function DownloadPage() {
             {/* ডাউনলোড অ্যাকশন বাটন */}
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <Button asChild size="lg" className="w-full sm:w-auto h-12 px-8 text-sm font-bold rounded-2xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] shadow-lg shadow-[rgba(184,142,88,0.35)] cursor-pointer">
-                <a href="/downloads/Quran-Explorer-Offline-v3.3.9.apk" download="Quran-Explorer-Offline-v3.3.9.apk">
+                <a href="/downloads/Quran-Explorer-Offline-v3.3.8.apk" download="Quran-Explorer-Offline-v3.3.8.apk">
                   <Download className="size-4.5 mr-2 text-[#0b0f13]" />
-                  <span>{lang === "bn" ? "অ্যান্ড্রয়েড APK ডাউনলোড (v3.3.9)" : "Download Android APK (v3.3.9)"}</span>
+                  <span>{lang === "bn" ? "অ্যান্ড্রয়েড APK ডাউনলোড (v3.3.8)" : "Download Android APK (v3.3.8)"}</span>
                 </a>
               </Button>
               <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-12 px-6 text-sm font-bold rounded-2xl border-[#c4aa82]/60 dark:border-border bg-card/80 hover:bg-secondary/80 text-foreground cursor-pointer shadow-sm">
@@ -121,7 +121,7 @@ function DownloadPage() {
               </span>
               <span>•</span>
               <span className="text-foreground font-medium">
-                © {new Date().getFullYear()} notabene inc. All rights reserved.
+                © {new Date().getFullYear()} quraan bd. All rights reserved.
               </span>
             </div>
 
@@ -420,7 +420,7 @@ function DownloadPage() {
                 <li className="flex items-start gap-2">
                   <span className="font-bold text-foreground shrink-0">৩.</span>
                   <span>
-                    <strong>"Main store listing"</strong>-এ গিয়ে টাইটেল, শর্ট ও ফুল ডেসক্রিপশন পেস্ট করুন এবং ডেসক্রিপশনের নিচে কপিরাইট নোটিশ দিন: <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground text-[11px]">© {new Date().getFullYear()} notabene inc. All rights reserved. Developed by notabene inc.</code>
+                    <strong>"Main store listing"</strong>-এ গিয়ে টাইটেল, শর্ট ও ফুল ডেসক্রিপশন পেস্ট করুন এবং ডেসক্রিপশনের নিচে কপিরাইট নোটিশ দিন: <code className="px-1.5 py-0.5 rounded bg-secondary text-foreground text-[11px]">© {new Date().getFullYear()} quraan bd. All rights reserved. Developed by quraan bd.</code>
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
