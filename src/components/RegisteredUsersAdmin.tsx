@@ -225,21 +225,22 @@ export function RegisteredUsersAdmin({
   const [savingGoogleSettings, setSavingGoogleSettings] = useState<boolean>(false);
   const [showGoogleGuide, setShowGoogleGuide] = useState<boolean>(false);
 
-  // Fetch Google One Tap settings from site_settings
+  // Fetch Google One Tap settings from site_settings via Edge API
   const googleSettingsQuery = useQuery({
     queryKey: ["admin-site-settings-google-one-tap"],
     queryFn: async () => {
       try {
-        const { data, error } = await supabase
-          .from("site_settings")
-          .select("value")
-          .eq("key", "google_one_tap_settings")
-          .maybeSingle();
-        if (error && (error as any).code !== "PGRST116") throw error;
-        return (data?.value as any) || null;
-      } catch {
-        return null;
-      }
+        const res = await fetch("/api/public/settings");
+        if (res.ok) {
+          const json = await res.json();
+          if (json?.google_one_tap_settings) {
+            return typeof json.google_one_tap_settings === "string"
+              ? JSON.parse(json.google_one_tap_settings)
+              : json.google_one_tap_settings;
+          }
+        }
+      } catch {}
+      return null;
     },
   });
 
@@ -254,19 +255,19 @@ export function RegisteredUsersAdmin({
   const handleSaveGoogleSettings = async () => {
     setSavingGoogleSettings(true);
     try {
-      const { error } = await supabase.from("site_settings").upsert(
-        {
+      const res = await fetch("/api/public/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           key: "google_one_tap_settings",
           value: {
             enabled: googleOneTapEnabled,
             client_id: googleClientId.trim(),
             auto_select: false,
           },
-          is_public: true,
-        },
-        { onConflict: "key" }
-      );
-      if (error) throw error;
+        }),
+      });
+      if (!res.ok) throw new Error("সংরক্ষণ ব্যর্থ হয়েছে");
       queryClient.invalidateQueries({ queryKey: ["admin-site-settings-google-one-tap"] });
       queryClient.invalidateQueries({ queryKey: ["site-settings-google-one-tap"] });
       toast.success("🎉 গুগল ওয়ান ট্যাপ সেটিংস সফলভাবে সংরক্ষিত হয়েছে!");
