@@ -259,13 +259,20 @@ export default {
         });
       }
 
-      // APK Downloads Redirect: Redirect all generic or legacy APK URLs to current official v4.0.0 release
+      // APK Downloads Redirect: Allow direct downloads of v3.3.7, v3.0.7, Latest, etc.
+      const allowedApkPaths = [
+        "/downloads/Quran-Explorer-Offline-v3.3.7.apk",
+        "/downloads/Quran-Explorer-Offline-v3.0.7.apk",
+        "/downloads/Quran-Explorer-Offline-Latest.apk",
+        "/downloads/Quran-Explorer-Offline.apk",
+        "/downloads/Quran-Explorer-Offline-v4.0.0.apk",
+      ];
       if (
         (url.pathname.startsWith("/downloads/") || url.pathname.startsWith("/")) &&
         url.pathname.endsWith(".apk") &&
-        url.pathname !== "/downloads/Quran-Explorer-Offline-v4.0.0.apk"
+        !allowedApkPaths.includes(url.pathname)
       ) {
-        url.pathname = "/downloads/Quran-Explorer-Offline-v4.0.0.apk";
+        url.pathname = "/downloads/Quran-Explorer-Offline-v3.3.7.apk";
         return Response.redirect(url.toString(), 302);
       }
 

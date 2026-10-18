@@ -21,13 +21,13 @@ import { PageHeroBackground } from "@/components/PageHeroBackground";
 export const Route = createFileRoute("/download")({
   head: () => ({
     meta: [
-      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v4.0.0) — quraan bd" },
+      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.3.7) — quraan bd" },
       {
         name: "description",
-        content: "Download official কুরআন Dual Support Android App APK installer (Version 4.0.0). Published by quraan bd, Created by Alam M. Package: com.notabene.quranexplorer. 100% Offline + Automatic Online Cloud Sync.",
+        content: "Download official কুরআন Dual Support Android App APK installer (Version 3.3.7). Published by quraan bd, Created by Alam M. Package: com.notabene.quranexplorer. 100% Offline + Automatic Online Cloud Sync.",
       },
-      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v4.0.0) — quraan bd" },
-      { property: "og:description", content: "Download official কুরআন Dual Support Android App APK installer (Version 4.0.0). Published by quraan bd, Created by Alam M. Package: com.notabene.quranexplorer." },
+      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.3.7) — quraan bd" },
+      { property: "og:description", content: "Download official কুরআন Dual Support Android App APK installer (Version 3.3.7). Published by quraan bd, Created by Alam M. Package: com.notabene.quranexplorer." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -54,7 +54,7 @@ function DownloadPage() {
             {/* ব্যাজ */}
             <div className="inline-flex items-center gap-2 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold shadow-xs backdrop-blur-md mb-6 transition-colors">
               <Sparkles className="size-3.5 animate-pulse text-[#a16e03] dark:text-[#b88e58]" />
-              <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + অটো-সিঙ্ক + quraan bd (v4.0.0)" : "Dual Support: Offline + Auto-Sync + quraan bd (v4.0.0)"}</span>
+              <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + অটো-সিঙ্ক + quraan bd (v3.3.7)" : "Dual Support: Offline + Auto-Sync + quraan bd (v3.3.7)"}</span>
             </div>
 
             {/* অ্যাপ আইকন */}
@@ -83,7 +83,7 @@ function DownloadPage() {
             {/* মেটাডাটা ব্যাজ গ্রিড */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs">
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
-                🏷️ Version: <strong className="text-[#a16e03] dark:text-[#ecd599] font-bold">4.0.0</strong>
+                🏷️ Version: <strong className="text-[#a16e03] dark:text-[#ecd599] font-bold">3.3.7</strong>
               </span>
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
                 🏢 Publisher: <strong className="text-foreground font-bold">quraan bd</strong>
@@ -102,9 +102,9 @@ function DownloadPage() {
             {/* ডাউনলোড অ্যাকশন বাটন */}
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <Button asChild size="lg" className="w-full sm:w-auto h-12 px-8 text-sm font-bold rounded-2xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] shadow-lg shadow-[rgba(184,142,88,0.35)] cursor-pointer">
-                <a href="/downloads/Quran-Explorer-Offline-v4.0.0.apk" download="Quran-Explorer-Offline-v4.0.0.apk">
+                <a href="/downloads/Quran-Explorer-Offline-v3.3.7.apk" download="Quran-Explorer-Offline-v3.3.7.apk">
                   <Download className="size-4.5 mr-2 text-[#0b0f13]" />
-                  <span>{lang === "bn" ? "অ্যান্ড্রয়েড APK ডাউনলোড (v4.0.0)" : "Download Android APK (v4.0.0)"}</span>
+                  <span>{lang === "bn" ? "অ্যান্ড্রয়েড APK ডাউনলোড (v3.3.7)" : "Download Android APK (v3.3.7)"}</span>
                 </a>
               </Button>
               <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-12 px-6 text-sm font-bold rounded-2xl border-[#c4aa82]/60 dark:border-border bg-card/80 hover:bg-secondary/80 text-foreground cursor-pointer shadow-sm">
@@ -233,8 +233,8 @@ function DownloadPage() {
             </p>
             <p>
               {lang === "bn"
-                ? "অ্যান্ড্রয়েডে গুগল প্লে প্রোটেক্ট (Play Protect) অথবা শাওমি/স্যামসাং সিকিউরিটি স্ক্যানার নতুন ভার্সন (v4.0.0) ইনস্টলের সময় স্বয়ংক্রিয়ভাবে 'Scan app' বা 'অ্যাপ স্ক্যান করুন' প্রম্পট দেখায়। যদি পূর্বে কোনো ভার্সন ইনস্টল থাকে তবে ফোন সরাসরি 'Update' দেখায়; নতুন ভার্সনটিতে অফিসিয়াল সিগনেচার ভেরিফিকেশন ও ফুল স্ক্যানিং সম্পূর্ণ কার্যকর রয়েছে।"
-                : "Google Play Protect and OEM security scanners automatically run 'Scan app before install' on major updates (v4.0.0). If an older version is already on your device, Android prompts 'Update'; this release complies fully with Android 14 security verification."}
+                ? "অ্যান্ড্রয়েডে গুগল প্লে প্রোটেক্ট (Play Protect) অথবা শাওমি/স্যামসাং সিকিউরিটি স্ক্যানার এই ভার্সন (v3.3.7) ইনস্টলের সময় স্বয়ংক্রিয়ভাবে 'Scan app' বা 'অ্যাপ স্ক্যান করুন' প্রম্পট দেখায়। এতে কোনো ঝুঁকি নেই, নিরাপদে স্ক্যান সম্পন্ন করে অ্যাপটি ইনস্টল করুন।"
+                : "Google Play Protect and OEM security scanners automatically run 'Scan app before install' on this release (v3.3.7). This release is fully verified, virus-free, and safe to install."}
             </p>
           </div>
         </div>
