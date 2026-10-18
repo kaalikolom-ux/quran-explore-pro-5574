@@ -116,8 +116,18 @@ export function stripArticleImages(html: string): string {
 const ARABIC_REGEX = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
 
 function isArabicLine(str: string): boolean {
-  const clean = str.replace(/[^\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g, "");
-  return clean.length >= 8 && clean.length > str.length * 0.35;
+  const trimmed = str.trim();
+  // যদি কোনো লিস্ট মার্কার, বুলেট পয়েন্ট বা শব্দার্থের ক্রমিক নম্বর দিয়ে শুরু হয়
+  if (/^[০-৯\d]+[\.\)\-]|^[-•*]\s+/.test(trimmed)) return false;
+  // যদি ইংরেজি বর্ণ বা ট্রান্সলিটারেশন থাকে এবং দৈর্ঘ্য অপেক্ষাকৃত কম হয়
+  if (/[a-zA-Z]/.test(trimmed) && trimmed.length < 80) return false;
+  // যদি ড্যাশ দিয়ে শব্দার্থ বা অনুবাদ নির্দেশ করে (যেমন: أَشْرَقَتْ (ashraqat) — আলোকিত হবে)
+  if (/[—–-]/.test(trimmed) && trimmed.length < 60) return false;
+
+  const clean = trimmed.replace(/[^\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/g, "");
+  const words = trimmed.split(/\s+/).filter(Boolean);
+  // অন্তত ১৫টি আরবি হরফ এবং অন্তত ২টি শব্দ থাকতে হবে, যা একটি পূর্ণ কুরআনিক আয়াতের সাধারণ বৈশিষ্ট্য
+  return clean.length >= 15 && words.length >= 2 && clean.length > trimmed.length * 0.35;
 }
 
 function isSurahCitation(str: string): boolean {
@@ -163,8 +173,14 @@ export function cleanBloggerImportToRichText(rawHtml: string): string {
   // ৪. সব ধরনের ইমেজ ও ইমেজ কন্টেইনার সম্পূর্ণ অপসারণ
   html = stripArticleImages(html);
 
-  // ৫. যদি ইতোমধ্যে কাস্টম রিচ কুরআনিক স্ট্রাকচার থাকে, শুধু ছবি ও স্টাইল ক্লিন করে রিটার্ন
-  if (html.includes("<!-- আয়াত কার্ড") || (html.includes("bg-secondary/50") && html.includes("font-arabic") && html.includes("<h2"))) {
+  // ৫. যদি ইতোমধ্যে কাস্টম রিচ কুরআনিক স্ট্রাকচার থাকে, শুধু ছবি ও স্টাইল ক্লিন করে সরাসরি রিটার্ন
+  if (
+    html.includes("<!-- আয়াত কার্ড") ||
+    (html.includes("<section") && html.includes("<h2")) ||
+    (html.includes("space-y-") && html.includes("<h2")) ||
+    (html.includes("grid-cols-") && html.includes("<h2")) ||
+    (html.includes("font-arabic") && (html.includes("bg-secondary") || html.includes("bg-card")) && html.includes("<h2"))
+  ) {
     html = html.replace(/style="[^"]*background-color:\s*white[^"]*"/gi, "");
     return html.trim();
   }
@@ -216,33 +232,85 @@ export function cleanBloggerImportToRichText(rawHtml: string): string {
 
     // সুরার উদ্ধৃতি + আরবি আয়াত (কুরআনিক আয়াত কার্ড)
     if (isSurahCitation(line) && i + 1 < rawLines.length) {
-      const nextLine = rawLines[i + 1];
-      const afterNext = i + 2 < rawLines.length ? rawLines[i + 2] : "";
-
       let arabicText = "";
       let transliteration = "";
       let translationText = "";
       let advance = 0;
 
-      if (isArabicLine(nextLine)) {
-        arabicText = nextLine;
+      const line1 = rawLines[i + 1] || "";
+      const line2 = rawLines[i + 2] || "";
+      const line3 = rawLines[i + 3] || "";
+      const line4 = rawLines[i + 4] || "";
+
+      if (isArabicLine(line1)) {
+        arabicText = line1;
         advance = 1;
-        if (afterNext && !isSurahCitation(afterNext) && !/^[১-৯\d]+\./.test(afterNext)) {
-          translationText = afterNext;
+
+        // Check line2 for transliteration or translation
+        const isTranslitHeader = /^(?:Transliteration|উচ্চারণ)\s*[:：]?\s*$/i.test(line2);
+        const hasTranslitPrefix = /^(?:Transliteration|উচ্চারণ)\s*[:：]\s*.+/i.test(line2);
+
+        if (isTranslitHeader && line3 && !isSurahCitation(line3) && !/^[১-৯\d]+\./.test(line3)) {
+          transliteration = line3;
+          advance = 3;
+          if (line4 && !isSurahCitation(line4) && !/^[১-৯\d]+\./.test(line4)) {
+            const isTransHeader = /^(?:অর্থ|অনুবাদ|বঙ্গানুবাদ)\s*[:：]?\s*$/i.test(line4);
+            if (isTransHeader && rawLines[i + 5]) {
+              translationText = rawLines[i + 5];
+              advance = 5;
+            } else {
+              translationText = line4;
+              advance = 4;
+            }
+          }
+        } else if (hasTranslitPrefix) {
+          transliteration = line2.replace(/^(?:Transliteration|উচ্চারণ)\s*[:：]\s*/i, "");
+          advance = 2;
+          if (line3 && !isSurahCitation(line3) && !/^[১-৯\d]+\./.test(line3)) {
+            const isTransHeader = /^(?:অর্থ|অনুবাদ|বঙ্গানুবাদ)\s*[:：]?\s*$/i.test(line3);
+            if (isTransHeader && line4) {
+              translationText = line4;
+              advance = 4;
+            } else {
+              translationText = line3;
+              advance = 3;
+            }
+          }
+        } else if (/^(?:অর্থ|অনুবাদ|বঙ্গানুবাদ)\s*[:：]?\s*$/i.test(line2) && line3) {
+          translationText = line3;
+          advance = 3;
+        } else if (line2 && !isSurahCitation(line2) && !/^[১-৯\d]+\./.test(line2)) {
+          translationText = line2;
           advance = 2;
         }
-      } else if (afterNext && isArabicLine(afterNext)) {
-        transliteration = nextLine;
-        arabicText = afterNext;
+      } else if (line2 && isArabicLine(line2)) {
+        transliteration = line1.replace(/^(?:Transliteration|উচ্চারণ)\s*[:：]\s*/i, "");
+        arabicText = line2;
         advance = 2;
-        if (i + 3 < rawLines.length && !isSurahCitation(rawLines[i + 3])) {
-          translationText = rawLines[i + 3];
-          advance = 3;
+
+        if (line3 && !isSurahCitation(line3) && !/^[১-৯\d]+\./.test(line3)) {
+          const isTransHeader = /^(?:অর্থ|অনুবাদ|বঙ্গানুবাদ)\s*[:：]?\s*$/i.test(line3);
+          if (isTransHeader && line4) {
+            translationText = line4;
+            advance = 4;
+          } else {
+            translationText = line3;
+            advance = 3;
+          }
         }
       }
 
       if (arabicText) {
         i += advance;
+        const cleanTranslit = transliteration
+          .replace(/^(?:Transliteration|উচ্চারণ)\s*[:：]?\s*/i, "")
+          .trim();
+        const isArtho = /^(?:অর্থ|বঙ্গানুবাদ)\s*[:：]?\s*/i.test(translationText);
+        const cleanTrans = translationText
+          .replace(/^(?:অর্থ|অনুবাদ|বঙ্গানুবাদ)\s*[:：]?\s*/i, "")
+          .trim();
+        const transLabel = isArtho ? "অর্থ" : "অনুবাদ";
+
         outputBlocks.push(`
 <div class="my-6 p-6 sm:p-8 rounded-2xl bg-secondary/50 border border-primary/20 space-y-4 shadow-sm">
   <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-wider text-primary">
@@ -253,11 +321,16 @@ export function cleanBloggerImportToRichText(rawHtml: string): string {
   <p class="text-2xl sm:text-3xl font-arabic text-right leading-loose text-foreground font-medium py-2 select-all" dir="rtl">
     ${arabicText.replace(/^[>&;]+\s*/, "")}
   </p>
-  ${transliteration ? `<p class="text-xs sm:text-sm text-muted-foreground italic font-mono border-t border-border/40 pt-2">${formatInlineText(transliteration)}</p>` : ""}
-  ${translationText ? `
+  ${cleanTranslit ? `
+  <div class="border-t border-border/40 pt-2">
+    <p class="text-xs sm:text-sm text-muted-foreground italic font-sans">
+      <strong class="not-italic text-foreground/80">Transliteration:</strong> ${formatInlineText(cleanTranslit)}
+    </p>
+  </div>` : ""}
+  ${cleanTrans ? `
   <div class="border-t border-border/80 pt-4 space-y-2">
     <p class="text-base sm:text-lg font-serif text-foreground leading-relaxed">
-      <strong>অনুবাদ:</strong> ${formatInlineText(translationText.replace(/^অনুবাদ\s*[:：]?\s*/i, ""))}
+      <strong>${transLabel}:</strong> ${formatInlineText(cleanTrans)}
     </p>
   </div>` : ""}
 </div>`.trim());
@@ -269,10 +342,6 @@ export function cleanBloggerImportToRichText(rawHtml: string): string {
     if (isArabicLine(line)) {
       outputBlocks.push(`
 <div class="my-6 p-6 sm:p-8 rounded-2xl bg-secondary/50 border border-primary/20 space-y-4 shadow-sm">
-  <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
-    <span class="inline-block size-2 rounded-full bg-primary animate-pulse"></span>
-    পবিত্র কুরআন — বাণী
-  </div>
   <p class="text-2xl sm:text-3xl font-arabic text-right leading-loose text-foreground font-medium py-2 select-all" dir="rtl">
     ${line.replace(/^[>&;]+\s*/, "")}
   </p>
@@ -359,16 +428,23 @@ export function formatArticleContent(rawHtml: string): string {
   let text = stripRedundantAuthorCards(rawHtml);
   text = stripArticleImages(text);
 
-  // ০.১. যদি পোস্টটিতে কুরআনিক রিচ স্ট্রাকচার না থাকে অথবা ব্লগার/ফেসবুক ইম্পোর্ট হয়
-  if (
-    !text.includes("bg-secondary/50") ||
-    !text.includes("font-arabic") ||
+  // ০.১. সনাক্তকরণ: পোস্টটি কি ইতোমধ্যে প্রমিত রিচ-টেক্সট (Semantic Rich Text) নাকি আন-ফরম্যাটেড ব্লগার/ফেসবুক ইম্পোর্ট?
+  const isAlreadyRich =
+    (text.includes("<section") && text.includes("<h2")) ||
+    text.includes("space-y-") ||
+    text.includes("<!-- আয়াত কার্ড") ||
+    text.includes("grid-cols-") ||
+    (text.includes("font-arabic") && (text.includes("bg-secondary") || text.includes("bg-card"))) ||
+    (text.includes("<div") && text.includes("<h2") && (text.includes("rounded-") || text.includes("border")));
+
+  const hasBloggerJunk =
     text.includes("<style") ||
     text.includes("<!DOCTYPE") ||
     text.includes('class="separator"') ||
     /class="[^"]*(?:xdj266r|html-h[1-6]|separator)/i.test(text) ||
-    /background-color:\s*white|font-family:/i.test(text)
-  ) {
+    /background-color:\s*white|font-family:/i.test(text);
+
+  if (!isAlreadyRich || hasBloggerJunk) {
     text = cleanBloggerImportToRichText(text);
   }
 
