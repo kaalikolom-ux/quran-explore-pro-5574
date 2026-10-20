@@ -218,6 +218,8 @@ export const Route = createFileRoute("/surah/$id")({
     const sId = Number(params.id) || 1;
     const rawAyah = Number((match as any)?.search?.ayah || 0);
     const metaObj = SURAH_META_MAP[sId] || { name_bn: `সুরা ${sId}`, name_ar: "", type: "কুরআন", total: 0 };
+    const surahDb = ALL_SURAHS_DATABASE.find((s) => s.id === sId);
+    const nameEn = surahDb?.name_en || "";
     const isValidAyah = rawAyah >= 1 && (metaObj.total === 0 || rawAyah <= metaObj.total);
     const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
     const toBn = (n: number) => String(n).replace(/\d/g, (d) => bnDigits[Number(d)]);
@@ -229,12 +231,16 @@ export const Route = createFileRoute("/surah/$id")({
       : `https://quraan.bd/surah/${sId}`;
 
     const pageTitle = isValidAyah
-      ? `সূরা ${metaObj.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}) — বাংলা অনুবাদ, উচ্চারণ ও শব্দে শব্দে অর্থ | কুরআন অন্বেষা`
-      : `সুরা ${metaObj.name_bn} (${metaObj.name_ar}) — শব্দে শব্দে বাংলা উচ্চারণ, অর্থ ও অনুবাদ | কুরআন অন্বেষা`;
+      ? `সূরা ${metaObj.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}, ${sIdBn}/${ayahBn}, ${sId}:${rawAyah}) — শব্দে শব্দে অর্থ ও বৈজ্ঞানিক অনুবাদ | কুরআন অন্বেষা`
+      : `সুরা ${metaObj.name_bn} — সুরা ${sIdBn} (Surah ${sId}: ${nameEn}) — শব্দে শব্দে অর্থ, বৈজ্ঞানিক ও সহজ বাংলা অনুবাদ | কুরআন অন্বেষা`;
 
     const pageDesc = isValidAyah
-      ? `পবিত্র কুরআনের সূরা ${metaObj.name_bn} এর ${ayahBn} নং আয়াত (${sIdBn}:${ayahBn}) — আরবি টেক্সট, বাংলা উচ্চারণ, শব্দে শব্দে অর্থ, প্রামাণ্য বাংলা ও ইংরেজি অনুবাদ এবং রূট বিশ্লেষণ পড়ুন।`
-      : `পবিত্র কুরআনের সুরা ${metaObj.name_bn} (${metaObj.type}, মোট আয়াত ${metaObj.total}) এর প্রতিটি আয়াত ও শব্দের বাংলা অর্থ, উচ্চারণ, প্রামাণ্য অনুবাদ ও অডিও শুনুন — কুরআন অন্বেষা।`;
+      ? `পবিত্র কুরআনের সূরা ${metaObj.name_bn} এর ${ayahBn} নং আয়াত (${sIdBn}:${ayahBn}, ${sIdBn}/${ayahBn}, ${sIdBn}ঃ${ayahBn}, ${sId}:${rawAyah}, ${sId}/${rawAyah}, Surah ${nameEn} ${sId}:${rawAyah}) — আরবি পাঠ, বাংলা উচ্চারণ, শব্দে শব্দে অর্থ, আধুনিক বৈজ্ঞানিক অনুবাদ (Scientific Translation) ও প্রামাণ্য তাফসীর পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।`
+      : `পবিত্র কুরআনের সুরা ${metaObj.name_bn} (সুরা নং ${sIdBn} / Surah ${sId} ${nameEn}, ${metaObj.name_ar}, ${metaObj.type}, মোট আয়াত ${metaObj.total}) এর প্রতিটি আয়াত ও শব্দের বাংলা অর্থ, উচ্চারণ, আধুনিক বৈজ্ঞানিক অনুবাদ (Scientific Translation) ও অডিও শুনুন — কুরআন অন্বেষা (Quran Explorer)।`;
+
+    const pageKeywords = isValidAyah
+      ? `${sIdBn}:${ayahBn}, ${sIdBn}/${ayahBn}, ${sIdBn}ঃ${ayahBn}, ${sId}:${rawAyah}, ${sId}/${rawAyah}, সুরা ${sIdBn} আয়াত ${ayahBn}, সূরা ${metaObj.name_bn} আয়াত ${ayahBn}, ${metaObj.name_bn} ${ayahBn}, Surah ${nameEn} ${sId}:${rawAyah}, Surah ${sId} Ayah ${rawAyah}, বৈজ্ঞানিক অনুবাদ, Scientific Translation, কুরআন অন্বেষা, Quran Explorer, word by word Quran`
+      : `সুরা ${sIdBn}, সূরা ${sIdBn}, সুরা ${metaObj.name_bn}, সূরা ${metaObj.name_bn}, Surah ${sId}, Surah ${nameEn}, ${nameEn}, ${metaObj.name_ar}, বৈজ্ঞানিক অনুবাদ, Scientific Translation, শব্দে শব্দে কুরআন, কুরআন অন্বেষা, Quran Explorer, Quran Bangla, Al Quran`;
 
     const breadcrumbItems: Array<Record<string, unknown>> = [
       {
@@ -252,7 +258,7 @@ export const Route = createFileRoute("/surah/$id")({
       {
         "@type": "ListItem",
         position: 3,
-        name: `সুরা ${metaObj.name_bn}`,
+        name: `সুরা ${metaObj.name_bn} (সুরা ${sIdBn} / Surah ${sId})`,
         item: `https://quraan.bd/surah/${sId}`,
       },
     ];
@@ -261,15 +267,62 @@ export const Route = createFileRoute("/surah/$id")({
       breadcrumbItems.push({
         "@type": "ListItem",
         position: 4,
-        name: `আয়াত ${ayahBn} (${sIdBn}:${ayahBn})`,
+        name: `আয়াত ${ayahBn} (${sIdBn}:${ayahBn} / ${sId}:${rawAyah})`,
         item: canonicalHref,
       });
     }
+
+    const jsonLdItems: Array<Record<string, unknown>> = [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbItems,
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": `${canonicalHref}#webpage`,
+        url: canonicalHref,
+        name: pageTitle,
+        description: pageDesc,
+        alternateName: isValidAyah
+          ? [
+              `${sIdBn}:${ayahBn}`,
+              `${sIdBn}/${ayahBn}`,
+              `${sIdBn}ঃ${ayahBn}`,
+              `${sId}:${rawAyah}`,
+              `${sId}/${rawAyah}`,
+              `সুরা ${sIdBn} আয়াত ${ayahBn}`,
+              `সূরা ${metaObj.name_bn} আয়াত ${ayahBn}`,
+              `Surah ${nameEn} ${sId}:${rawAyah}`,
+              `Surah ${sId}:${rawAyah}`,
+              "বৈজ্ঞানিক অনুবাদ",
+              "Scientific Translation"
+            ]
+          : [
+              `সুরা ${sIdBn}`,
+              `সূরা ${sIdBn}`,
+              `Surah ${sId}`,
+              `Surah ${nameEn}`,
+              metaObj.name_bn,
+              `সূরা ${metaObj.name_bn}`,
+              "বৈজ্ঞানিক অনুবাদ",
+              "Scientific Translation"
+            ],
+        isPartOf: {
+          "@type": "WebSite",
+          "@id": "https://quraan.bd/#website",
+          name: "কুরআন অন্বেষা — Quran Explorer",
+        },
+        inLanguage: ["bn", "ar", "en"],
+      },
+    ];
 
     return {
       meta: [
         { title: pageTitle },
         { name: "description", content: pageDesc },
+        { name: "keywords", content: pageKeywords },
         { property: "og:type", content: "article" },
         { property: "og:url", content: canonicalHref },
         { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
@@ -292,11 +345,7 @@ export const Route = createFileRoute("/surah/$id")({
       scripts: [
         {
           type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: breadcrumbItems,
-          }),
+          children: JSON.stringify(jsonLdItems),
         },
       ],
     };
@@ -1371,6 +1420,7 @@ const AyahCard = React.memo(function AyahCard({
               title={`সূরা ${SURAH_META_MAP[surahId]?.name_bn || surahId} আয়াত ${ayah.ayah} (${surahId}:${ayah.ayah})`}
             >
               {formatNumber(surahId, lang)}:{formatNumber(ayah.ayah, lang)}
+              <span className="sr-only"> ({surahId}:{ayah.ayah}, {surahId}/{ayah.ayah}, {formatNumber(surahId, "bn")}/{formatNumber(ayah.ayah, "bn")})</span>
             </a>
           </div>
 
@@ -3719,6 +3769,7 @@ function SurahDetailPage() {
           <div className="space-y-1">
             <h1 className="arabic text-3xl sm:text-5xl md:text-6xl font-bold tracking-normal text-foreground font-serif leading-tight drop-shadow-xs">
               سُورَةُ {meta.name_ar}
+              <span className="sr-only"> — সুরা {formatNumber(surahId, lang)} ({surahNameEn}) | বৈজ্ঞানিক ও সহজ বাংলা অনুবাদ (Scientific Translation) | কুরআন অন্বেষা (Quran Explorer)</span>
             </h1>
             <p className="text-xl sm:text-2xl md:text-3xl font-bold font-serif text-[#a16e03] dark:text-[#ecd599] tracking-tight">
               {meta.name_bn}

@@ -93,13 +93,12 @@ const HOME_FEATURED_TOPICS = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ | Quran Explorer" },
+      { title: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ, আধুনিক বৈজ্ঞানিক অনুবাদ ও তাদাব্বুর | Quran Explorer" },
       {
         name: "description",
-        content:
-          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
+        content: "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও আধুনিক বৈজ্ঞানিক অনুবাদ (Scientific Translation)। ১১৪টি সুরা, শব্দকোষ ও গবেষণাধর্মী প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
       },
-      { name: "keywords", content: "কুরআন, শব্দে শব্দে কুরআন, কুরআন অনুবাদ, বাংলা কুরআন, আল কুরআন, Quran Bangla, Word by word Quran, Quran Explorer, কুরআন অন্বেষা" },
+      { name: "keywords", content: "কুরআন অন্বেষা, Quran Explorer, Qur'an Explorer, বৈজ্ঞানিক অনুবাদ, Scientific Translation, বিজ্ঞানভিত্তিক অনুবাদ, শব্দে শব্দে কুরআন, কুরআন অনুবাদ, বাংলা কুরআন, আল কুরআন, Quran Bangla, Word by word Quran, Quran Scientific Translation, তাদাব্বুর, তাফসীর" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
       { name: "author", content: "আলম এম., কুরআন অন্বেষা" },
       { name: "publisher", content: "কুরআন অন্বেষা — Quran Explorer" },
@@ -109,11 +108,10 @@ export const Route = createFileRoute("/")({
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
       { property: "og:locale", content: "bn_BD" },
       { property: "og:locale:alternate", content: "en_US" },
-      { property: "og:title", content: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ | Quran Explorer" },
+      { property: "og:title", content: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ, আধুনিক বৈজ্ঞানিক অনুবাদ ও তাদাব্বুর | Quran Explorer" },
       {
         property: "og:description",
-        content:
-          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
+        content: "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও আধুনিক বৈজ্ঞানিক অনুবাদ (Scientific Translation)। ১১৪টি সুরা, শব্দকোষ ও গবেষণাধর্মী প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
       },
       { property: "og:image", content: "https://quraan.bd/og-image.jpg" },
       { property: "og:image:secure_url", content: "https://quraan.bd/og-image.jpg" },
@@ -122,11 +120,10 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "পবিত্র কুরআন অন্বেষা — শব্দার্থ ও সহজ বাংলা অনুবাদ | Quran Explorer" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ | Quran Explorer" },
+      { name: "twitter:title", content: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ, আধুনিক বৈজ্ঞানিক অনুবাদ ও তাদাব্বুর | Quran Explorer" },
       {
         name: "twitter:description",
-        content:
-          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
+        content: "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও আধুনিক বৈজ্ঞানিক অনুবাদ (Scientific Translation)। ১১৪টি সুরা, শব্দকোষ ও গবেষণাধর্মী প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
       },
       { name: "twitter:image", content: "https://quraan.bd/og-image.jpg" },
     ],
@@ -499,7 +496,7 @@ function HomePage() {
               {lang === "bn" ? (
                 <>
                   কুরআন বুঝে পড়ুন — কুরআন অন্বেষা
-                  <span className="sr-only"> (বাংলা অনুবাদ | Quran Explorer)</span>
+                  <span className="sr-only"> (শব্দে শব্দে অর্থ ও বৈজ্ঞানিক অনুবাদ | Quran Explorer — Scientific Translation)</span>
                 </>
               ) : (
                 <span>

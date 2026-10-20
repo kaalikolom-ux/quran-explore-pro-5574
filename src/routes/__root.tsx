@@ -135,13 +135,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { httpEquiv: "content-type", content: "text/html; charset=utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ | Quran Explorer" },
+      { title: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ, আধুনিক বৈজ্ঞানিক অনুবাদ ও তাদাব্বুর | Quran Explorer" },
       {
         name: "description",
-        content:
-          "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও বিজ্ঞানভিত্তিক গবেষণা। ১১৪টি সুরা, শব্দকোষ ও প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
+        content: "পবিত্র কুরআনের প্রতিটি শব্দের বাংলা অর্থ, সহজ অনুবাদ ও আধুনিক বৈজ্ঞানিক অনুবাদ (Scientific Translation)। ১১৪টি সুরা, শব্দকোষ ও গবেষণাধর্মী প্রবন্ধ পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।",
       },
-      { name: "keywords", content: "কুরআন, শব্দে শব্দে কুরআন, কুরআন অনুবাদ, বাংলা কুরআন, আল কুরআন, Quran Bangla, Word by word Quran, Quran Explorer, কুরআন অন্বেষা" },
+      { name: "keywords", content: "কুরআন অন্বেষা, Quran Explorer, Qur'an Explorer, বৈজ্ঞানিক অনুবাদ, Scientific Translation, বিজ্ঞানভিত্তিক অনুবাদ, শব্দে শব্দে কুরআন, কুরআন অনুবাদ, বাংলা কুরআন, আল কুরআন, Quran Bangla, Word by word Quran, Quran Scientific Translation, তাদাব্বুর, তাফসীর" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
       { name: "author", content: "আলম এম., কুরআন অন্বেষা" },
       { name: "publisher", content: "কুরআন অন্বেষা — Quran Explorer" },
@@ -196,7 +195,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@id": "https://quraan.bd/#website",
               "url": "https://quraan.bd/",
               "name": "কুরআন অন্বেষা — Quran Explorer",
-              "description": "পবিত্র কুরআনের শব্দে শব্দে বাংলা অর্থ, উচ্চারণ, প্রামাণ্য অনুবাদ ও আধুনিক বিজ্ঞানভিত্তিক গবেষণা।",
+              "alternateName": [
+                "কুরআন অন্বেষা",
+                "Quran Explorer",
+                "Qur'an Explorer",
+                "কুরআনের বৈজ্ঞানিক অনুবাদ",
+                "Quran Scientific Translation",
+                "Scientific Translation"
+              ],
+              "description": "পবিত্র কুরআনের শব্দে শব্দে বাংলা অর্থ, উচ্চারণ, প্রামাণ্য অনুবাদ ও আধুনিক বৈজ্ঞানিক অনুবাদ (Scientific Translation)।",
               "inLanguage": "bn",
               "potentialAction": {
                 "@type": "SearchAction",
@@ -211,6 +218,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@type": "Organization",
               "@id": "https://quraan.bd/#organization",
               "name": "কুরআন অন্বেষা — Quran Explorer",
+              "alternateName": [
+                "কুরআন অন্বেষা",
+                "Quran Explorer",
+                "Qur'an Explorer",
+                "কুরআনের বৈজ্ঞানিক অনুবাদ",
+                "Quran Scientific Translation"
+              ],
               "url": "https://quraan.bd/",
               "logo": {
                 "@type": "ImageObject",
