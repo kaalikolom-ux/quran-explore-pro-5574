@@ -200,6 +200,64 @@ export const Route = createFileRoute("/api/admin/cache")({
             });
           }
 
+          if (action === "cloudflare_analytics") {
+            if (!zoneId || !apiToken) {
+              const { cfCfg } = await resolveSavedCacheSettings();
+              zoneId = zoneId || cfCfg?.zoneId || process.env?.CLOUDFLARE_ZONE_ID;
+              apiToken = apiToken || cfCfg?.apiToken || process.env?.CLOUDFLARE_API_TOKEN;
+            }
+
+            if (!zoneId || !apiToken) {
+              return Response.json({ ok: false, error: "Zone ID এবং API Token প্রয়োজন" }, { status: 400 });
+            }
+
+            const sinceDate = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+            const query = `
+              query {
+                viewer {
+                  zones(filter: {zoneTag: "${zoneId.trim()}"}) {
+                    httpRequests1dGroups(limit: 30, filter: {date_geq: "${sinceDate}"}) {
+                      dimensions {
+                        date
+                      }
+                      sum {
+                        requests
+                        bytes
+                        pageViews
+                        threats
+                        cachedRequests
+                        cachedBytes
+                      }
+                      uniq {
+                        uniques
+                      }
+                    }
+                  }
+                }
+              }
+            `;
+
+            try {
+              const cfRes = await fetch("https://api.cloudflare.com/client/v4/graphql", {
+                method: "POST",
+                headers: {
+                  Authorization: `Bearer ${apiToken.trim()}`,
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ query }),
+              });
+
+              const cfData: any = await cfRes.json();
+              if (cfData?.errors && cfData.errors.length > 0) {
+                return Response.json({ ok: false, error: cfData.errors[0]?.message || "Cloudflare GraphQL API Error" }, { status: 400 });
+              }
+              const series = cfData?.data?.viewer?.zones?.[0]?.httpRequests1dGroups || [];
+              return Response.json({ ok: true, series });
+            } catch (cfErr: any) {
+              return Response.json({ ok: false, error: cfErr?.message || "Failed to reach Cloudflare API" }, { status: 502 });
+            }
+          }
+
           return Response.json({ ok: false, error: `Unknown action: ${action}` }, { status: 400 });
         } catch (err: any) {
           return Response.json({ ok: false, error: err?.message || String(err) }, { status: 500 });
