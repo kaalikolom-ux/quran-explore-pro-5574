@@ -2445,6 +2445,1735 @@ function ArticlesAdmin({
   });
 
   const list = useQuery({
+    queryKey: ["admin-articles"],
+    queryFn: async () => {
+      let rawDbArticles: any[] = [];
+      const token = getStoredAuthToken();
+      try {
+        const res = await fetch("/api/public/articles?admin=1", {
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+        });
+        if (res.ok) {
+          rawDbArticles = await res.json();
+        }
+      } catch {}
+
+      if (!Array.isArray(rawDbArticles) || rawDbArticles.length === 0) {
+        try {
+          const { data, error } = await supabase
+            .from("articles")
+            .select("*")
+            .order("created_at", { ascending: false });
+          if (error) {
+            console.error("Error fetching admin articles from Supabase:", error);
+          }
+          if (data) rawDbArticles = data;
+        } catch {}
+      }
+
+      if (rawDbArticles.length === 0) {
+        const cached = await getCachedDynamicArticles();
+        if (Array.isArray(cached) && cached.length > 0) {
+          rawDbArticles = cached;
+        }
+      }
+      const permanentlyDeleted = getPermanentlyDeletedKeys();
+      const trashedKeys = getTrashedArticleKeys();
+
+      const staticRemaining = STATIC_ARTICLES_META.filter((sa) => {
+        if (permanentlyDeleted.has(sa.id.toLowerCase()) || permanentlyDeleted.has(sa.slug.toLowerCase())) return false;
+        return !rawDbArticles.some((da: any) => da.slug === sa.slug || da.id === sa.id);
+      }).map((sa) => {
+        if (trashedKeys.has(sa.id.toLowerCase()) || trashedKeys.has(sa.slug.toLowerCase())) {
+          return { ...sa, deleted_at: sa.deleted_at || new Date().toISOString(), published: false };
+        }
+        return sa;
+      });
+      const merged = [...rawDbArticles, ...staticRemaining].sort((a: any, b: any) => {
+        const timeA = new Date(a.created_at || a.published_at || 0).getTime();
+        const timeB = new Date(b.created_at || b.published_at || 0).getTime();
+        return timeB - timeA;
+      });
+      return merged;
+    },
+  });
+
+  const togglePublish = useMutation({
+    mutationFn: async ({ id, nextStatus }: { id: string; nextStatus: boolean }) => {
+      const token = getStoredAuthToken();
+      let toggledOk = false;
+      try {
+        const res = await fetch("/api/public/articles", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            action: "toggle_publish",
+            id,
+            published: nextStatus,
+            published_at: nextStatus ? new Date().toISOString() : null,
+          }),
+        });
+        if (res.ok) {
+          const resJson = await res.json();
+          if (resJson.ok) toggledOk = true;
+        }
+      } catch {}
+
+      if (!toggledOk) {
+        const artObj = (list.data || []).find((a) => a.id === id);
+        const { data: updated, error } = await supabase
+          .from("articles")
+          .update({
+            published: nextStatus,
+            published_at: nextStatus ? new Date().toISOString() : null,
+          })
+          .eq("id", id)
+          .select();
+
+        if ((!updated || updated.length === 0) && artObj) {
+          const { error: upErr } = await supabase.from("articles").upsert({
+            ...artObj,
+            published: nextStatus,
+            published_at: nextStatus ? new Date().toISOString() : null,
+          }, { onConflict: "slug" });
+          if (upErr) throw upErr;
+        } else if (error) {
+          throw error;
+        }
+      } else {
+        try {
+          void supabase.from("articles").update({
+            published: nextStatus,
+            published_at: nextStatus ? new Date().toISOString() : null,
+          }).eq("id", id);
+        } catch {}
+      }
+    },
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+      queryClient.invalidateQueries({ queryKey: ["articles"] });
+      toast.success(variables.nextStatus ? "আর্টিকেল প্রকাশিত হয়েছে" : "আর্টিকেলটি খসড়া/ড্রাফট করা হয়েছে");
+    },
+    onError: (err: Error) => toast.error(err.message),
+  });
+
+  const moveToTrash = useMutation({
+    mutationFn: async (id: string) => {
+      const artObj = (list.data || []).find((a) => a.id === id);
+      await moveArticleToTrash(artObj || { id });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+      queryClient.invalidateQueries({ queryKey: ["articles"] });
+      toast.success("আর্টিকেল ট্র্যাশ বক্সে পাঠানো হয়েছে");
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
+  const restoreFromTrash = useMutation({
+    mutationFn: async (id: string) => {
+      const artObj = (list.data || []).find((a) => a.id === id);
+      await restoreArticleFromTrash(artObj || { id });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+      queryClient.invalidateQueries({ queryKey: ["articles"] });
+      toast.success("আর্টিকেল সফলভাবে পুনরুদ্ধার (Restore) করা হয়েছে");
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
+  const permanentDelete = useMutation({
+    mutationFn: async (id: string) => {
+      const artObj = (list.data || []).find((a) => a.id === id);
+      await permanentlyDeleteArticle(artObj || { id });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+      queryClient.invalidateQueries({ queryKey: ["articles"] });
+      toast.success("আর্টিকেল চিরতরে মুছে ফেলা হয়েছে");
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
+  const executeBulkAction = useMutation({
+    mutationFn: async () => {
+      if (selectedIds.length === 0) throw new Error("অনুগ্রহ করে অন্তত একটি পোস্ট নির্বাচন করুন");
+      if (!bulkAction) throw new Error("বাল্ক অ্যাকশন নির্বাচন করুন");
+
+      if (bulkAction === "trash") {
+        for (const id of selectedIds) {
+          const art = (list.data || []).find((a) => a.id === id);
+          await moveArticleToTrash(art || { id });
+        }
+      } else if (bulkAction === "restore") {
+        for (const id of selectedIds) {
+          const art = (list.data || []).find((a) => a.id === id);
+          await restoreArticleFromTrash(art || { id });
+        }
+      } else if (bulkAction === "permanent-delete") {
+        for (const id of selectedIds) {
+          const art = (list.data || []).find((a) => a.id === id);
+          await permanentlyDeleteArticle(art || { id });
+        }
+      } else if (bulkAction === "publish") {
+        const { error } = await supabase
+          .from("articles")
+          .update({ published: true, published_at: new Date().toISOString() })
+          .in("id", selectedIds);
+        if (error) throw error;
+      } else if (bulkAction === "draft") {
+        const { error } = await supabase
+          .from("articles")
+          .update({ published: false, published_at: null })
+          .in("id", selectedIds);
+        if (error) throw error;
+      } else if (bulkAction === "change-author") {
+        const { error } = await supabase
+          .from("articles")
+          .update({ author_id: bulkAuthorId || null })
+          .in("id", selectedIds);
+        if (error) throw error;
+      } else if (bulkAction === "change-category") {
+        const { error } = await supabase
+          .from("articles")
+          .update({ category_id: bulkCategoryId || null })
+          .in("id", selectedIds);
+        if (error) throw error;
+      } else if (bulkAction === "auto-slug") {
+        const targetArticles = (list.data || []).filter((a) => selectedIds.includes(a.id));
+        for (const art of targetArticles) {
+          if (!art.title_bn && !art.title_en) continue;
+          const properSlug =
+            PRECOMPILED_DB_SLUG_MAP[art.id] ||
+            (await generateEnglishSlug(art.title_bn, art.title_en, String(art.id).slice(0, 6))) ||
+            bnToEnSlug(art.title_bn, String(art.id).slice(0, 6));
+          const { error } = await supabase
+            .from("articles")
+            .update({ slug: properSlug })
+            .eq("id", art.id);
+          if (error) console.error("Auto slug update error:", art.id, error);
+        }
+      } else if (bulkAction === "auto-translate-en") {
+        const targetArticles = (list.data || []).filter((a) => selectedIds.includes(a.id));
+        await handleBatchAutoTranslate(targetArticles);
+        return;
+      } else if (
+        bulkAction === "export-json" ||
+        bulkAction === "export-xml" ||
+        bulkAction === "export-csv" ||
+        bulkAction === "export-zip"
+      ) {
+        const targetArticles = (list.data || []).filter((a) => selectedIds.includes(a.id));
+        if (targetArticles.length === 0) throw new Error("কোনো পোস্ট নির্বাচন করা হয়নি");
+
+        const articlesWithFullContent = await Promise.all(
+          targetArticles.map(async (art) => {
+            if (art.content_bn) return art;
+            try {
+              const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
+              const full = STATIC_ARTICLES.find((sa) => sa.id === art.id || sa.slug === art.slug);
+              if (full) {
+                return {
+                  ...art,
+                  content_bn: full.content_bn,
+                  content_en: full.content_en,
+                };
+              }
+            } catch (e) {
+              console.warn("Could not load full static content for export:", art.slug);
+            }
+            return art;
+          })
+        );
+
+        const dateStr = new Date().toISOString().slice(0, 10);
+        if (bulkAction === "export-json") {
+          const json = exportToJson(articlesWithFullContent as any);
+          downloadFile(json, `selected-articles-${dateStr}.json`, "application/json;charset=utf-8");
+          toast.success(`${articlesWithFullContent.length}টি পোস্টের JSON ফাইল ডাউনলোড হয়েছে`);
+        } else if (bulkAction === "export-xml") {
+          const xml = exportToWordPressXml(articlesWithFullContent as any);
+          downloadFile(xml, `selected-articles-${dateStr}.xml`, "application/xml;charset=utf-8");
+          toast.success(`${articlesWithFullContent.length}টি পোস্টের WordPress XML ডাউনলোড হয়েছে`);
+        } else if (bulkAction === "export-csv") {
+          const csv = exportToCsv(articlesWithFullContent as any);
+          downloadFile(csv, `selected-articles-${dateStr}.csv`, "text/csv;charset=utf-8");
+          toast.success(`${articlesWithFullContent.length}টি পোস্টের CSV স্প্রেডশিট ডাউনলোড হয়েছে`);
+        } else if (bulkAction === "export-zip") {
+          const zipBlob = await exportToMarkdownZip(articlesWithFullContent as any);
+          downloadBlob(zipBlob, `selected-articles-markdown-${dateStr}.zip`);
+          toast.success(`${articlesWithFullContent.length}টি পোস্টের Markdown ZIP প্যাকেজ ডাউনলোড হয়েছে`);
+        }
+        return;
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+      queryClient.invalidateQueries({ queryKey: ["articles"] });
+      setSelectedIds([]);
+      setBulkAction("");
+      setBulkAuthorId("");
+      setBulkCategoryId("");
+      toast.success("বাল্ক অ্যাকশন সফলভাবে সম্পন্ন হয়েছে!");
+    },
+    onError: (err: Error) => toast.error(err.message),
+  });
+
+  const handleBatchAutoTranslate = async (targetArticlesList?: any[]) => {
+    const rawList = targetArticlesList || list.data || [];
+    // Candidates: Articles with content_bn, where content_en is null/empty or predominantly Bengali
+    const candidates = rawList.filter((a: any) => {
+      if (!a.content_bn || !a.content_bn.trim()) return false;
+      if (!a.content_en || !a.content_en.trim()) return true;
+      const bnMatches = a.content_en.match(/[\u0980-\u09FF]/g) || [];
+      const enMatches = a.content_en.match(/[a-zA-Z]/g) || [];
+      return bnMatches.length > 50 && bnMatches.length > enMatches.length * 0.3;
+    });
+
+    if (candidates.length === 0) {
+      toast.info("সকল নির্বাচিত পোস্টের জন্য ইংরেজি সংস্করণ ইতোমধ্যে প্রস্তুত রয়েছে!");
+      return;
+    }
+
+    if (
+      !confirm(
+        `মোট ${candidates.length}টি পোস্টের জন্য রিচ টেক্সট ইংরেজি সংস্করণ তৈরি ও সেভ করা হবে।\n(গুগল ট্রান্সলেট ও রিচ টেক্সট ফরম্যাটিং স্বয়ংক্রিয়ভাবে প্রয়োগ হবে)\n\nআপনি কি শুরু করতে চান?`
+      )
+    ) {
+      return;
+    }
+
+    setIsBatchTranslating(true);
+    setBatchTranslateProgress({
+      current: 0,
+      total: candidates.length,
+      currentTitle: "",
+      isPaused: false,
+    });
+
+    let updatedCount = 0;
+    let errorCount = 0;
+
+    for (let i = 0; i < candidates.length; i++) {
+      const art = candidates[i];
+      setBatchTranslateProgress({
+        current: i + 1,
+        total: candidates.length,
+        currentTitle: art.title_bn,
+        isPaused: false,
+      });
+
+      try {
+        const formattedBn = formatArticleContent(art.content_bn);
+        const translated = await translateFullArticle({
+          title_bn: art.title_bn,
+          excerpt_bn: art.excerpt_bn,
+          content_bn: formattedBn,
+        });
+
+        const autoExcerptEn =
+          translated.excerpt_en ||
+          translated.content_en
+            .replace(/<[^>]*>?/gm, "")
+            .replace(/\s+/g, " ")
+            .slice(0, 160)
+            .trim();
+
+        const updatePayload: any = {
+          title_en:
+            art.title_en && !/[\u0980-\u09FF]/.test(art.title_en)
+              ? art.title_en
+              : translated.title_en,
+          excerpt_en: autoExcerptEn || null,
+          content_en: formatArticleContent(translated.content_en),
+          updated_at: new Date().toISOString(),
+        };
+
+        const { error: updateErr } = await supabase
+          .from("articles")
+          .update(updatePayload)
+          .eq("id", art.id);
+
+        if (updateErr) {
+          console.error("Batch translate save error:", art.slug, updateErr);
+          errorCount++;
+        } else {
+          updatedCount++;
+        }
+      } catch (err) {
+        console.error("Batch translation failed for:", art.slug, err);
+        errorCount++;
+      }
+
+      // Small pacing delay between articles
+      await new Promise((r) => setTimeout(r, 600));
+    }
+
+    setIsBatchTranslating(false);
+    setBatchTranslateProgress(null);
+    queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+    queryClient.invalidateQueries({ queryKey: ["articles"] });
+    toast.success(`ব্যাচ ইংরেজি অনুবাদ সম্পন্ন! সফল: ${updatedCount}টি, ত্রুটি: ${errorCount}টি`);
+  };
+
+  const handleBulkAutoSlugGenerate = async () => {
+    if (!list.data || list.data.length === 0) {
+      toast.error("কোনো পোস্ট পাওয়া যায়নি");
+      return;
+    }
+    if (
+      !confirm(
+        "আপনি কি সমস্ত পোস্টের পার্মালিঙ্ক (Slug) স্বয়ংক্রিয়ভাবে সংক্ষিপ্ত ইংরেজি শব্দে (যেমন: 'twice-death-and-twice-life') রূপান্তর করতে চান?"
+      )
+    ) {
+      return;
+    }
+
+    setIsAutoSlugging(true);
+    let updated = 0;
+    try {
+      // ১. যদি RPC ফাংশন এভেইলেবল থাকে, এক ক্লিকেই পুরো ডাটাবেজ আপডেট হবে
+      try {
+        const { data: rpcRes, error: rpcErr } = await (supabase as any).rpc("update_all_articles_to_english_slugs");
+        if (!rpcErr && typeof rpcRes === "number" && rpcRes > 0) {
+          queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+          queryClient.invalidateQueries({ queryKey: ["articles"] });
+          toast.success(`সফলভাবে ${rpcRes}টি পোস্টের পার্মালিঙ্ক সংক্ষিপ্ত ইংরেজি শব্দে আপডেট করা হয়েছে!`);
+          setIsAutoSlugging(false);
+          return;
+        }
+      } catch (e) {
+        // Fallback to row-by-row precompiled batch update
+      }
+
+      // ২. প্রি-কম্পাইলড ম্যাপিং দিয়ে অতি দ্রুত ব্যাচ আপডেট
+      for (const art of list.data) {
+        if (!art.title_bn && !art.title_en) continue;
+        const properSlug =
+          PRECOMPILED_DB_SLUG_MAP[art.id] ||
+          (await generateEnglishSlug(art.title_bn, art.title_en, String(art.id).slice(0, 6))) ||
+          bnToEnSlug(art.title_bn, String(art.id).slice(0, 6));
+        if (art.slug !== properSlug) {
+          const { error } = await supabase
+            .from("articles")
+            .update({ slug: properSlug })
+            .eq("id", art.id);
+          if (!error) updated++;
+        }
+      }
+      queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+      queryClient.invalidateQueries({ queryKey: ["articles"] });
+      toast.success(`সফলভাবে ${updated}টি পোস্টের পার্মালিঙ্ক সংক্ষিপ্ত ইংরেজি শব্দে আপডেট করা হয়েছে!`);
+    } catch (err: any) {
+      toast.error(`ইরোর: ${err?.message || "স্লাগ আপডেট ব্যর্থ হয়েছে"}`);
+    } finally {
+      setIsAutoSlugging(false);
+    }
+  };
+
+  const handleAutoTranslateEnglish = async () => {
+    if (!form.title_bn.trim() && !form.content_bn.trim()) {
+      toast.error("অনুগ্রহ করে আগে বাংলা শিরোনাম অথবা বিষয়বস্তু লিখুন");
+      return;
+    }
+
+    setIsAutoTranslating(true);
+    toast.loading("বাংলা থেকে স্বয়ংক্রিয় ইংরেজি অনুবাদ প্রস্তুত হচ্ছে...", { id: "admin-auto-translate" });
+
+    try {
+      const formattedBn = formatArticleContent(form.content_bn);
+      const translated = await translateFullArticle({
+        title_bn: form.title_bn,
+        excerpt_bn: form.excerpt_bn,
+        content_bn: formattedBn,
+      });
+
+      setForm((prev) => ({
+        ...prev,
+        content_bn: formattedBn,
+        title_en: prev.title_en || translated.title_en || prev.title_en,
+        excerpt_en: prev.excerpt_en || translated.excerpt_en || prev.excerpt_en,
+        content_en: translated.content_en || prev.content_en,
+        slug: isAutoSlug && (!prev.slug || prev.slug.startsWith("post-")) && translated.title_en 
+          ? cleanEnglishSlug(translated.title_en) 
+          : prev.slug,
+      }));
+
+      toast.success("ইংরেজি অনুবাদ সফলভাবে তৈরি হয়েছে!", { id: "admin-auto-translate" });
+    } catch (err: any) {
+      console.error("Auto translate error:", err);
+      toast.error(`অনুবাদ ব্যর্থ হয়েছে: ${err?.message || "নেটওয়ার্ক ত্রুটি"}`, { id: "admin-auto-translate" });
+    } finally {
+      setIsAutoTranslating(false);
+    }
+  };
+
+  const save = useMutation({
+    mutationFn: async () => {
+      // Ensure clean, short English slug even if empty or unpopulated
+      let finalSlug = form.slug?.trim();
+      if (!finalSlug || finalSlug.startsWith("post-") || /[\u0980-\u09FF]/.test(finalSlug)) {
+        finalSlug = await generateEnglishSlug(form.title_bn, form.title_en);
+      }
+      const dataToParse = { ...form, slug: finalSlug };
+      const parsed = articleSchema.safeParse(dataToParse);
+      if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "সঠিক তথ্য প্রদান করুন");
+
+      const autoExcerptBn = parsed.data.excerpt_bn
+        ? parsed.data.excerpt_bn
+        : parsed.data.content_bn.replace(/<[^>]*>?/gm, "").replace(/\s+/g, " ").slice(0, 160).trim();
+
+      const autoExcerptEn = parsed.data.excerpt_en
+        ? parsed.data.excerpt_en
+        : parsed.data.content_en ? parsed.data.content_en.replace(/<[^>]*>?/gm, "").replace(/\s+/g, " ").slice(0, 160).trim() : null;
+
+      // কমা দিয়ে আলাদা করা ও সিলেক্ট করা ট্যাগ কম্বাইন
+      const commaTags = tagsInput
+        .split(",")
+        .map((t) => t.trim().replace(/^#/, ""))
+        .filter((t) => t.length > 0);
+
+      const combinedParsedTags = Array.from(
+        new Set([...selectedTags.map((t) => t.trim().replace(/^#/, "")), ...commaTags])
+      ).filter(Boolean);
+
+      const baseBn = parsed.data.content_bn ? formatArticleContent(parsed.data.content_bn) : "";
+      const finalBn = injectArticleDisclaimer(baseBn, {
+        enabled: form.disclaimer_enabled ?? true,
+        bn: form.disclaimer_bn || BANGLA_DISCLAIMER,
+        en: form.disclaimer_en || ENGLISH_DISCLAIMER,
+      });
+
+      const payload: any = {
+        ...parsed.data,
+        title_en: parsed.data.title_en || null,
+        excerpt_bn: autoExcerptBn || null,
+        excerpt_en: autoExcerptEn || null,
+        content_bn: finalBn || null,
+        content_en: parsed.data.content_en ? formatArticleContent(parsed.data.content_en) : null,
+        cover_image_url: parsed.data.cover_image_url || null,
+        published,
+        author_id: authorId || null,
+        category_id: categoryId || null,
+        tags: combinedParsedTags,
+        published_at: published
+          ? (customPublishedAt ? new Date(customPublishedAt).toISOString() : new Date().toISOString())
+          : null,
+        created_by: user!.id,
+        deleted_at: null,
+      };
+      delete payload.disclaimer_enabled;
+      delete payload.disclaimer_bn;
+      delete payload.disclaimer_en;
+
+      if (typeof navigator !== "undefined" && !navigator.onLine) {
+        // অফলাইন মোড: ব্যাকগ্রাউন্ড কিউতে রাখুন এবং স্থানীয় ক্যাশে যোগ করুন
+        const offlineArticle = {
+          ...payload,
+          id: editingId || `offline-${Date.now()}`,
+          created_at: new Date().toISOString(),
+        };
+        const currentCached = await getCachedDynamicArticles();
+        await cacheDynamicArticles([offlineArticle, ...currentCached]);
+        await queuePendingSync({
+          type: editingId ? "update_article" : "create_article",
+          payload: editingId ? { id: editingId, data: payload } : payload,
+        });
+        toast.info("অফলাইন মোড: পোস্টটি ডিভাইসে সংরক্ষিত হয়েছে। ইন্টারনেট সংযোগ পেলে স্বয়ংক্রিয়ভাবে সার্ভারে সিঙ্ক হবে।");
+        return;
+      }
+
+      const token = getStoredAuthToken();
+      let d1Saved = false;
+      try {
+        const res = await fetch("/api/public/articles", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            action: "save",
+            ...payload,
+            id: editingId,
+          }),
+        });
+        if (res.ok) {
+          const resJson = await res.json();
+          if (resJson.ok) d1Saved = true;
+        }
+      } catch {}
+
+      if (!d1Saved) {
+        if (editingId) {
+          const { data: updated, error } = await supabase.from("articles").update(payload).eq("id", editingId).select();
+          if ((!updated || updated.length === 0) || error) {
+            const { error: upsertErr } = await supabase.from("articles").upsert({ ...payload, slug: payload.slug }, { onConflict: "slug" });
+            if (upsertErr) throw upsertErr;
+          }
+        } else {
+          const { error } = await supabase.from("articles").insert(payload);
+          if (error) throw error;
+        }
+      } else {
+        // Fire-and-forget mirror to Supabase
+        try {
+          if (editingId) {
+            void supabase.from("articles").update(payload).eq("id", editingId);
+          } else {
+            void supabase.from("articles").insert(payload);
+          }
+        } catch {}
+      }
+
+      // স্বয়ংক্রিয়ভাবে নিউজলেটার গ্রাহকদের ইমেইল নোটিফিকেশন প্রেরণ (Auto broadcast to newsletter subscribers)
+      if (published && notifySubscribers && typeof navigator !== "undefined" && navigator.onLine) {
+        try {
+          const authorObj = authors.data?.find((a) => a.id === authorId);
+          const { data: nSettings } = await supabase
+            .from("site_settings")
+            .select("value")
+            .eq("key", "newsletter_settings")
+            .maybeSingle();
+          const nVal = (nSettings?.value ?? {}) as Record<string, any>;
+
+          fetch("/api/public/newsletter", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "broadcast",
+              api_key: nVal.resend_api_key || "",
+              from_email: nVal.from_email || "",
+              article: {
+                title_bn: payload.title_bn,
+                title_en: payload.title_en,
+                slug: payload.slug,
+                excerpt_bn: payload.excerpt_bn,
+                excerpt_en: payload.excerpt_en,
+                cover_image_url: payload.cover_image_url,
+                authorName: authorObj?.name_bn || "আলম এম",
+                tags: payload.tags,
+              },
+            }),
+          })
+            .then(async (res) => {
+              const bData = await res.json().catch(() => ({}));
+              if (res.ok && bData?.ok) {
+                toast.success(
+                  `নিউজলেটার গ্রাহকদের ইমেইল নোটিফিকেশন পাঠানো হয়েছে (${bData.sentCount || 0} জন)!`,
+                  { duration: 6000 }
+                );
+              } else if (bData?.error === "missing_api_key") {
+                toast.info(
+                  "Resend API Key কনফিগার করা নেই। গ্রাহকদের ইমেইল পাঠাতে সেটিংস থেকে API Key যুক্ত করুন।",
+                  { duration: 7000 }
+                );
+              }
+            })
+            .catch((e) => console.warn("Background newsletter broadcast error:", e));
+        } catch (e) {
+          console.warn("Newsletter broadcast trigger error:", e);
+        }
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
+      queryClient.invalidateQueries({ queryKey: ["articles"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-tags-selector-list"] });
+      setForm({ ...EMPTY });
+      setEditingId(null);
+      setAuthorId("");
+      setCategoryId("");
+      setTagsInput("");
+      setSelectedTags([]);
+      setNewTagInput("");
+      setTagSearchQuery("");
+      setCustomPublishedAt("");
+      setPublished(true);
+      toast.success(published ? "আর্টিকেল সফলভাবে প্রকাশিত হয়েছে" : "আর্টিকেল সফলভাবে খসড়া (Draft) হিসেবে সংরক্ষিত হয়েছে");
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
+  const allList = list.data || [];
+  const activeArticles = allList.filter((a) => !a.deleted_at);
+  const trashArticles = allList.filter((a) => a.deleted_at);
+
+  const filteredArticles = (statusFilter === "trash"
+    ? trashArticles
+    : activeArticles.filter((a) => {
+        if (statusFilter === "published") return a.published;
+        if (statusFilter === "draft") return !a.published;
+        return true;
+      })) || [];
+
+  const publishedCount = activeArticles.filter((a) => a.published).length;
+  const draftCount = activeArticles.filter((a) => !a.published).length;
+  const trashCount = trashArticles.length;
+
+  const isAllSelected = filteredArticles.length > 0 && selectedIds.length === filteredArticles.length;
+  const toggleSelectAll = () => {
+    if (isAllSelected) {
+      setSelectedIds([]);
+    } else {
+      setSelectedIds(filteredArticles.map((a) => a.id));
+    }
+  };
+
+  const toggleSelectOne = (id: string) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
+    );
+  };
+
+  const field = (key: keyof typeof EMPTY, label: string, long = false) => (
+    <div className="space-y-1.5">
+      <Label htmlFor={key} className="text-xs font-semibold">{label}</Label>
+      {long ? (
+        key.startsWith("content") ? (
+          <React.Suspense fallback={<div className="p-4 text-center text-xs text-muted-foreground animate-pulse border rounded-md">এডিটর লোড হচ্ছে...</div>}>
+            <RichTextEditor
+              value={form[key]}
+              onChange={(val) => setForm((prev) => ({ ...prev, [key]: val }))}
+            />
+          </React.Suspense>
+        ) : (
+          <Textarea
+            id={key}
+            rows={3}
+            value={form[key]}
+            onChange={(e) => setForm({ ...form, [key]: e.target.value })}
+            className="text-xs"
+          />
+        )
+      ) : (
+        <Input
+          id={key}
+          value={form[key]}
+          onChange={(e) => setForm({ ...form, [key]: e.target.value })}
+          className="h-9 text-xs"
+        />
+      )}
+    </div>
+  );
+
+  return (
+    <div className="space-y-6">
+      <form
+        className="rounded border border-border bg-card p-5 shadow-sm space-y-4"
+        onSubmit={(e) => {
+          e.preventDefault();
+          save.mutate();
+        }}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3">
+          <div>
+            <h2 className="font-semibold text-base">
+              {editingId ? "আর্টিকেল সম্পাদনা করুন" : "নতুন আর্টিকেল লিখুন"}
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs font-medium text-muted-foreground flex items-center gap-1">
+                <Upload className="size-3.5 text-[#2271b1]" /> কুইক ইমপোর্ট:
+              </span>
+              <select
+                value=""
+                onChange={(e) => {
+                  if (e.target.value === "wordpress" || e.target.value === "blogger") {
+                    onOpenImport(e.target.value);
+                  }
+                }}
+                className="h-8 rounded-md border border-border bg-background px-2.5 text-xs font-medium text-foreground focus:outline-none cursor-pointer"
+              >
+                <option value="">নির্বাচন করুন...</option>
+                <option value="wordpress">ওয়ার্ডপ্রেস / WordPress (.xml)</option>
+                <option value="blogger">ব্লগার / Blogger (.xml)</option>
+              </select>
+            </div>
+
+            {onGoToExport && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={onGoToExport}
+                className="h-8 gap-1.5 px-2.5 text-xs font-medium text-foreground hover:bg-muted cursor-pointer shadow-2xs"
+                title="পোস্ট এক্সপোর্ট প্যানেলে যান"
+              >
+                <Download className="size-3.5 text-primary" />
+                <span>এক্সপোর্ট হাব (Export)</span>
+              </Button>
+            )}
+
+            <div className="h-4 w-px bg-border mx-1" />
+
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-medium text-muted-foreground">স্ট্যাটাস:</span>
+              <select
+                value={published ? "published" : "draft"}
+                onChange={(e) => setPublished(e.target.value === "published")}
+                className={`h-8 rounded-md border px-2.5 text-xs font-semibold transition-colors focus:outline-none cursor-pointer ${
+                  published 
+                    ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" 
+                    : "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                }`}
+              >
+                <option value="published" className="bg-card text-foreground">🟢 প্রকাশিত (Published)</option>
+                <option value="draft" className="bg-card text-foreground">🟡 খসড়া (Draft)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-1.5 rounded-lg border border-border/80 bg-muted/20 p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Label htmlFor="article-slug" className="text-xs font-semibold">
+                স্লাগ (URL Permalink Slug) <span className="text-destructive">*</span>
+              </Label>
+              {isGeneratingSlug && (
+                <span className="inline-flex items-center gap-1 text-[11px] text-primary animate-pulse font-medium">
+                  <Sparkles className="size-3 animate-spin" /> ইংরেজি পার্মালিঙ্ক তৈরি হচ্ছে...
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-3">
+              <label className="flex items-center gap-1.5 cursor-pointer select-none text-[11px] text-muted-foreground hover:text-foreground">
+                <input
+                  type="checkbox"
+                  checked={isAutoSlug}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    setIsAutoSlug(checked);
+                    if (checked && (form.title_bn || form.title_en)) {
+                      generateEnglishSlug(form.title_bn, form.title_en).then((s) => {
+                        if (s) setForm((prev) => ({ ...prev, slug: s }));
+                      });
+                    }
+                  }}
+                  className="size-3.5 rounded border-input text-primary accent-primary cursor-pointer"
+                />
+                <span className="font-medium text-xs">
+                  {isAutoSlug ? "⚡ স্বয়ংক্রিয় ইংরেজি পার্মালিঙ্ক (সক্রিয়)" : "ম্যানুয়াল পার্মালিঙ্ক"}
+                </span>
+              </label>
+
+              <button
+                type="button"
+                onClick={async () => {
+                  if (form.title_bn || form.title_en) {
+                    toast.loading("সংক্ষিপ্ত ইংরেজি স্লাগ তৈরি হচ্ছে...", { id: "admin-slug-gen" });
+                    const autoSlug = await generateEnglishSlug(form.title_bn, form.title_en);
+                    setForm((prev) => ({ ...prev, slug: autoSlug }));
+                    toast.success(`ইংরেজি স্লাগ তৈরি হয়েছে: ${autoSlug}`, { id: "admin-slug-gen" });
+                  } else {
+                    toast.error("অনুগ্রহ করে আগে বাংলা অথবা ইংরেজি শিরোনাম লিখুন");
+                  }
+                }}
+                className="text-[11px] font-medium text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                title="শিরোনাম থেকে পুনরায় স্লাগ রিফ্রেশ করুন"
+              >
+                <Sparkles className="size-3 text-primary" /> রিফ্রেশ
+              </button>
+            </div>
+          </div>
+
+          <div className="relative">
+            <Input
+              id="article-slug"
+              value={form.slug}
+              onChange={(e) => {
+                setIsAutoSlug(false);
+                setForm({ ...form, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") });
+              }}
+              placeholder="যেমন: twice-death-and-twice-life"
+              className="h-9 text-xs font-mono"
+            />
+          </div>
+          <p className="text-[11px] text-muted-foreground">
+            পার্মালিঙ্ক: <span className="font-mono text-foreground font-semibold">https://quraan.bd/articles/{form.slug || "your-slug"}</span>
+          </p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <Label htmlFor="title_bn" className="text-xs font-semibold">
+              শিরোনাম (বাংলা) <span className="text-destructive">*</span>
+            </Label>
+            <Input
+              id="title_bn"
+              value={form.title_bn}
+              onChange={(e) => {
+                const val = e.target.value;
+                setForm((prev) => ({
+                  ...prev,
+                  title_bn: val,
+                  slug: isAutoSlug && (!prev.slug || prev.slug.startsWith("post-")) && val ? bnToEnSlug(val) : prev.slug,
+                }));
+              }}
+              placeholder="পোস্টের মূল বাংলা শিরোনাম লিখুন..."
+              className="h-9 text-xs"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="title_en" className="text-xs font-semibold text-muted-foreground">
+              শিরোনাম (English - ঐচ্ছিক)
+            </Label>
+            <Input
+              id="title_en"
+              value={form.title_en}
+              onChange={(e) => {
+                const val = e.target.value;
+                setForm((prev) => ({
+                  ...prev,
+                  title_en: val,
+                  slug: isAutoSlug && val ? cleanEnglishSlug(val) : prev.slug,
+                }));
+              }}
+              placeholder="English title (optional, auto-generates slug)..."
+              className="h-9 text-xs"
+            />
+          </div>
+        </div>
+
+        {/* এক-ক্লিকে বাংলা থেকে স্বয়ংক্রিয় ইংরেজি সংস্করণ তৈরি */}
+        <div className="flex flex-wrap items-center justify-between gap-2 p-3 bg-primary/5 rounded-lg border border-primary/20">
+          <div className="text-xs">
+            <span className="font-semibold text-foreground flex items-center gap-1.5">
+              <Sparkles className="size-3.5 text-primary" />
+              স্বয়ংক্রিয় ইংরেজি সংস্করণ (AI / Auto English Translation)
+            </span>
+            <p className="text-[11px] text-muted-foreground mt-0.5">
+              বাংলা শিরোনাম ও বিষয়বস্তু থেকে স্বয়ংক্রিয়ভাবে ইংরেজি শিরোনাম, সারাংশ ও আর্টিকেলের বডি অনুবাদ করুন।
+            </p>
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={isAutoTranslating || (!form.title_bn.trim() && !form.content_bn.trim())}
+            onClick={handleAutoTranslateEnglish}
+            className="text-xs h-8 gap-1.5 border-primary/30 hover:bg-primary hover:text-primary-foreground font-medium cursor-pointer"
+          >
+            {isAutoTranslating ? (
+              <>
+                <Loader2 className="size-3.5 animate-spin" />
+                অনুবাদ হচ্ছে...
+              </>
+            ) : (
+              <>
+                <Sparkles className="size-3.5 text-primary" />
+                ⚡ স্বয়ংক্রিয় ইংরেজি সংস্করণ তৈরি করুন
+              </>
+            )}
+          </Button>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          {field("excerpt_bn", "সংক্ষিপ্ত বিবরণ (বাংলা)", true)}
+          {field("excerpt_en", "সংক্ষিপ্ত বিবরণ (English)", true)}
+        </div>
+        {field("content_bn", "মূল বিষয়বস্তু (বাংলা)", true)}
+        {field("content_en", "মূল বিষয়বস্তু (English)", true)}
+        {field("cover_image_url", "কভার ইমেজ লিংক (Cover Image URL)")}
+
+        {/* 🔴 ৪:৮২ কুরআনিক সত্য ঘোষণা ও পাঠকদের প্রতি নিবেদন (স্বয়ংক্রিয় ২ সারি) */}
+        <div className="space-y-3 rounded-xl border border-red-500/30 bg-red-500/[0.03] dark:bg-red-950/20 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-red-500/20 pb-2.5">
+            <div className="flex items-center gap-2">
+              <div className="size-6 rounded-lg bg-red-500/15 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+                <Quote className="size-3.5 rotate-180" />
+              </div>
+              <span className="text-xs font-bold text-foreground">
+                পোস্টের শেষভাগের ৪:৮২ কোটেশন বক্স (কুরআনিক ঘোষণা ও বিনীত অনুরোধ)
+              </span>
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-600 dark:text-red-400">
+                স্বয়ংক্রিয় ২ সারি
+              </span>
+            </div>
+
+            {/* Toggle */}
+            <div className="flex items-center gap-2">
+              <Switch
+                id="article-disclaimer-toggle"
+                checked={form.disclaimer_enabled}
+                onCheckedChange={(val) => setForm((prev) => ({ ...prev, disclaimer_enabled: val }))}
+                className="data-[state=checked]:bg-red-600 cursor-pointer"
+              />
+              <Label
+                htmlFor="article-disclaimer-toggle"
+                className={`text-xs font-semibold cursor-pointer ${
+                  form.disclaimer_enabled ? "text-red-600 dark:text-red-400" : "text-muted-foreground"
+                }`}
+              >
+                {form.disclaimer_enabled ? "কোটেশন বক্স সংযুক্ত (ON)" : "কোটেশন বক্স বন্ধ (OFF)"}
+              </Label>
+            </div>
+          </div>
+
+          <p className="text-[11px] text-muted-foreground leading-relaxed">
+            আগামী সকল পোস্টের সাথে সূরা আন-নিসা ৪:৮২ আয়াতের সত্য ঘোষণা ও সতর্কতামূলক কোটেশন বক্স স্বয়ংক্রিয়ভাবে জুড়ে দেওয়া হবে। নিচের সারি দুটি পূর্বনির্ধারিত মানক টেক্সট দিয়ে স্বয়ংক্রিয়ভাবে পূরণ করা থাকে; আপনি চাইলে যেকোনো নির্দিষ্ট পোস্টের জন্য তা পরিবর্তন করতে পারেন।
+          </p>
+
+          {form.disclaimer_enabled && (
+            <div className="space-y-3 pt-1">
+              {/* সারি ১: বাংলা কোটেশন */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <Label htmlFor="disclaimer_bn" className="font-semibold text-foreground flex items-center gap-1.5">
+                    <span className="size-2 rounded-full bg-red-500" />
+                    <span>সারি ১: বাংলা কোটেশন / বক্তব্য</span>
+                  </Label>
+                  <button
+                    type="button"
+                    onClick={() => setForm((prev) => ({ ...prev, disclaimer_bn: BANGLA_DISCLAIMER }))}
+                    className="text-[10px] text-primary hover:underline cursor-pointer"
+                  >
+                    ডিফল্ট বাংলা টেক্সট লোড করুন
+                  </button>
+                </div>
+                <Textarea
+                  id="disclaimer_bn"
+                  rows={3}
+                  value={form.disclaimer_bn}
+                  onChange={(e) => setForm((prev) => ({ ...prev, disclaimer_bn: e.target.value }))}
+                  className="text-xs font-serif leading-relaxed bg-background border-red-500/25 focus:border-red-500"
+                  placeholder="কুরআনে কোনো বৈসদৃশ্য নেই..."
+                />
+              </div>
+
+              {/* সারি ২: ইংরেজি কোটেশন */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <Label htmlFor="disclaimer_en" className="font-semibold text-foreground flex items-center gap-1.5">
+                    <span className="size-2 rounded-full bg-red-500" />
+                    <span>সারি ২: English Citation / Statement</span>
+                  </Label>
+                  <button
+                    type="button"
+                    onClick={() => setForm((prev) => ({ ...prev, disclaimer_en: ENGLISH_DISCLAIMER }))}
+                    className="text-[10px] text-primary hover:underline cursor-pointer"
+                  >
+                    Load Default English Text
+                  </button>
+                </div>
+                <Textarea
+                  id="disclaimer_en"
+                  rows={3}
+                  value={form.disclaimer_en}
+                  onChange={(e) => setForm((prev) => ({ ...prev, disclaimer_en: e.target.value }))}
+                  className="text-xs font-serif leading-relaxed bg-background border-red-500/25 focus:border-red-500"
+                  placeholder="Every article on this website has been curated..."
+                />
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* ট্যাগ নির্বাচন ও ব্যবস্থাপনা প্যানেল (ক্যাটাগরির মতো সহজ নির্বাচন) */}
+        <div className="space-y-3 rounded-xl border border-border/80 bg-muted/20 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-2">
+            <Label className="text-xs font-semibold flex items-center gap-1.5 text-foreground">
+              <TagIcon className="size-3.5 text-primary" />
+              <span>ট্যাগসমূহ (Tags) নির্বাচন করুন</span>
+            </Label>
+            <span className="text-[11px] text-muted-foreground">
+              {selectedTags.length > 0 ? `${selectedTags.length}টি ট্যাগ নির্বাচিত` : "কোনো ট্যাগ নির্বাচিত হয়নি"}
+            </span>
+          </div>
+
+          {/* নির্বাচিত ট্যাগসমূহ (Chips/Badges) */}
+          <div className="flex flex-wrap gap-1.5 min-h-[36px] items-center p-2 rounded-lg bg-background border border-border/70 shadow-2xs">
+            {selectedTags.length === 0 ? (
+              <span className="text-[11px] text-muted-foreground italic px-1">
+                নিচের তালিকা থেকে ক্লিক করে ট্যাগ সিলেক্ট করুন অথবা নতুন ট্যাগ লিখে যোগ করুন...
+              </span>
+            ) : (
+              selectedTags.map((t, idx) => (
+                <Badge
+                  key={idx}
+                  variant="secondary"
+                  className="text-xs py-1 px-2.5 gap-1.5 font-normal bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-colors"
+                >
+                  <span>#{t}</span>
+                  <button
+                    type="button"
+                    onClick={() => toggleTagSelection(t)}
+                    className="hover:text-destructive transition-colors cursor-pointer"
+                    title="মুছে ফেলুন"
+                  >
+                    <X className="size-3" />
+                  </button>
+                </Badge>
+              ))
+            )}
+          </div>
+
+          {/* নতুন ট্যাগ লেখার ইনপুট ও বাটন */}
+          <div className="flex gap-2">
+            <div className="relative flex-1">
+              <Input
+                type="text"
+                placeholder="নতুন কোনো ট্যাগ লিখতে এখানে টাইপ করুন (যেমন: সৃষ্টিতত্ত্ব)..."
+                value={newTagInput}
+                onChange={(e) => setNewTagInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    handleAddNewTag();
+                  }
+                }}
+                className="h-8 text-xs bg-background"
+              />
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => handleAddNewTag()}
+              disabled={!newTagInput.trim()}
+              className="h-8 text-xs gap-1 cursor-pointer bg-background"
+            >
+              <Plus className="size-3.5" /> যোগ করুন
+            </Button>
+          </div>
+
+          {/* বিদ্যমান ট্যাগসমূহ থেকে সিলেক্ট করার তালিকা */}
+          <div className="space-y-1.5 pt-1">
+            <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+              <span>বিদ্যমান ট্যাগ তালিকা থেকে ক্লিক করে সিলেক্ট বা আন-সিলেক্ট করুন:</span>
+              {availableTags.length > 8 && (
+                <input
+                  type="text"
+                  placeholder="ট্যাগ ফিল্টার..."
+                  value={tagSearchQuery}
+                  onChange={(e) => setTagSearchQuery(e.target.value)}
+                  className="h-6 w-28 rounded border border-border bg-background px-2 text-[10px]"
+                />
+              )}
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 rounded-lg border border-border/60 bg-card/60">
+              {allTagsQuery.isLoading ? (
+                <span className="text-[11px] text-muted-foreground">ট্যাগ লোড হচ্ছে...</span>
+              ) : filteredAvailableTags.length === 0 ? (
+                <span className="text-[11px] text-muted-foreground">কোনো ট্যাগ নেই। উপরে নতুন ট্যাগ লিখুন।</span>
+              ) : (
+                filteredAvailableTags.map((tagObj: any) => {
+                  const isSelected = selectedTags.some(
+                    (t) => t.toLowerCase() === tagObj.name_bn.toLowerCase()
+                  );
+                  return (
+                    <button
+                      key={tagObj.id}
+                      type="button"
+                      onClick={() => toggleTagSelection(tagObj.name_bn)}
+                      className={`text-xs px-2.5 py-1 rounded-md border transition-all cursor-pointer inline-flex items-center gap-1 ${
+                        isSelected
+                          ? "bg-primary text-primary-foreground border-primary font-medium shadow-2xs"
+                          : "bg-background text-foreground/80 border-border hover:bg-muted/70 hover:border-border/80"
+                      }`}
+                    >
+                      {isSelected ? <Check className="size-3 text-primary-foreground" /> : <TagIcon className="size-2.5 text-muted-foreground" />}
+                      <span>{tagObj.name_bn}</span>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="author" className="text-xs font-semibold">লেখক নির্বাচন</Label>
+            <select
+              id="author"
+              value={authorId}
+              onChange={(e) => setAuthorId(e.target.value)}
+              className="h-9 w-full rounded border border-input bg-background px-3 text-xs"
+            >
+              <option value="">কোনো নির্দিষ্ট লেখক নেই</option>
+              {authors.data?.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.name_bn}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="article-category" className="text-xs font-semibold">ক্যাটাগরি নির্বাচন</Label>
+            <select
+              id="article-category"
+              value={categoryId}
+              onChange={(e) => setCategoryId(e.target.value)}
+              className="h-9 w-full rounded border border-input bg-background px-3 text-xs"
+            >
+              <option value="">কোনো ক্যাটাগরি নেই</option>
+              {categories.data?.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name_bn}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="post-status" className="text-xs font-semibold">পোস্ট স্ট্যাটাস</Label>
+            <select
+              id="post-status"
+              value={published ? "published" : "draft"}
+              onChange={(e) => setPublished(e.target.value === "published")}
+              className="h-9 w-full rounded border border-input bg-background px-3 text-xs"
+            >
+              <option value="published">🟢 প্রকাশিত (Published)</option>
+              <option value="draft">🟡 খসড়া (Draft)</option>
+            </select>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="post-published-at" className="text-xs font-semibold flex items-center justify-between">
+              <span>প্রকাশের তারিখ ও সময়</span>
+              {customPublishedAt && (
+                <button
+                  type="button"
+                  onClick={() => setCustomPublishedAt("")}
+                  className="text-[10px] text-muted-foreground hover:text-primary cursor-pointer"
+                  title="বর্তমান সময়ে রিসেট করুন"
+                >
+                  রিসেট
+                </button>
+              )}
+            </Label>
+            <Input
+              id="post-published-at"
+              type="datetime-local"
+              value={customPublishedAt}
+              onChange={(e) => setCustomPublishedAt(e.target.value)}
+              className="h-9 text-xs"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div className="flex items-center gap-2">
+            <Button 
+              type="submit" 
+              disabled={save.isPending} 
+              size="sm" 
+              className={`text-white transition-all cursor-pointer ${
+                published
+                  ? "bg-[#2271b1] hover:bg-[#135e96]"
+                  : "bg-amber-600 hover:bg-amber-700"
+              }`}
+            >
+              {published ? (
+                <>
+                  <Plus className="size-3.5 mr-1" />
+                  {editingId ? "আপডেট ও প্রকাশ করুন" : "প্রকাশ করুন (Publish)"}
+                </>
+              ) : (
+                <>
+                  <Save className="size-3.5 mr-1" />
+                  {editingId ? "খসড়া আপডেট করুন" : "খসড়া সংরক্ষণ করুন (Save Draft)"}
+                </>
+              )}
+            </Button>
+
+            {editingId && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="cursor-pointer"
+                onClick={() => {
+                  setEditingId(null);
+                  setForm({ ...EMPTY });
+                  setPublished(true);
+                  setAuthorId("");
+                  setCategoryId("");
+                  setTagsInput("");
+                  setSelectedTags([]);
+                  setNewTagInput("");
+                  setTagSearchQuery("");
+                  setCustomPublishedAt("");
+                }}
+              >
+                বাতিল
+              </Button>
+            )}
+          </div>
+
+          {published && (
+            <label className="flex items-center gap-2 text-xs font-medium cursor-pointer select-none bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 px-3 py-1.5 rounded-lg shadow-2xs">
+              <input
+                type="checkbox"
+                checked={notifySubscribers}
+                onChange={(e) => setNotifySubscribers(e.target.checked)}
+                className="size-3.5 rounded border-emerald-500 text-emerald-600 accent-emerald-600 cursor-pointer"
+              />
+              <Mail className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span>প্রকাশের সাথে সাথে নিউজলেটার গ্রাহকদের ইমেইল পাঠান</span>
+            </label>
+          )}
+        </div>
+      </form>
+
+      {/* আর্টিকেল তালিকা ও ট্র্যাশ ফিল্টার বার */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-2">
+          <div className="flex items-center gap-3">
+            <h3 className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">আর্টিকেল তালিকা</h3>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleBulkAutoSlugGenerate}
+              disabled={isAutoSlugging}
+              className="h-7 gap-1.5 px-2.5 text-xs font-medium text-primary border-primary/30 hover:bg-primary/10 cursor-pointer shadow-xs"
+              title="সব পোস্টের স্লাগ বাংলা শিরোনাম অনুযায়ী স্বয়ংক্রিয়ভাবে ফোনেটিক ইংরেজিতে রূপান্তর করুন"
+            >
+              <Sparkles className="size-3.5 text-primary" />
+              {isAutoSlugging ? "স্লাগ আপডেট হচ্ছে..." : "শিরোনাম অনুযায়ী সব স্লাগ অটো ফিক্স করুন"}
+            </Button>
+          </div>
+
+          <div className="flex items-center gap-1.5 text-xs">
+            <button
+              type="button"
+              onClick={() => {
+                setStatusFilter("all");
+                setSelectedIds([]);
+              }}
+              className={`rounded px-2.5 py-1 transition-colors cursor-pointer ${
+                statusFilter === "all"
+                  ? "bg-foreground text-background font-semibold"
+                  : "text-muted-foreground hover:bg-muted"
+              }`}
+            >
+              সব ({activeArticles.length})
+            </button>
+            <span className="text-border">|</span>
+            <button
+              type="button"
+              onClick={() => {
+                setStatusFilter("published");
+                setSelectedIds([]);
+              }}
+              className={`rounded px-2.5 py-1 transition-colors cursor-pointer ${
+                statusFilter === "published"
+                  ? "bg-emerald-600 text-white font-semibold"
+                  : "text-muted-foreground hover:bg-muted"
+              }`}
+            >
+              প্রকাশিত ({publishedCount})
+            </button>
+            <span className="text-border">|</span>
+            <button
+              type="button"
+              onClick={() => {
+                setStatusFilter("draft");
+                setSelectedIds([]);
+              }}
+              className={`rounded px-2.5 py-1 transition-colors cursor-pointer ${
+                statusFilter === "draft"
+                  ? "bg-amber-600 text-white font-semibold"
+                  : "text-muted-foreground hover:bg-muted"
+              }`}
+            >
+              খসড়া / Drafts ({draftCount})
+            </button>
+            <span className="text-border">|</span>
+            <button
+              type="button"
+              onClick={() => {
+                setStatusFilter("trash");
+                setSelectedIds([]);
+              }}
+              className={`rounded px-2.5 py-1 transition-colors cursor-pointer flex items-center gap-1 ${
+                statusFilter === "trash"
+                  ? "bg-destructive text-white font-semibold"
+                  : "text-muted-foreground hover:bg-muted hover:text-destructive"
+              }`}
+            >
+              <Trash2 className="size-3" />
+              <span>মুছে ফেলা / Trash ({trashCount})</span>
+            </button>
+          </div>
+        </div>
+
+        {/* বাল্ক অ্যাকশন কন্ট্রোল বার */}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card p-2.5 shadow-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleSelectAll}
+              className="flex items-center gap-1.5 rounded px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
+            >
+              {isAllSelected ? (
+                <CheckSquare className="size-4 text-[#2271b1]" />
+              ) : (
+                <Square className="size-4 text-muted-foreground" />
+              )}
+              <span>সব সিলেক্ট করুন ({selectedIds.length}/{filteredArticles.length})</span>
+            </button>
+
+            <div className="h-4 w-px bg-border mx-1" />
+
+            {statusFilter === "trash" ? (
+              <select
+                value={bulkAction}
+                onChange={(e) => setBulkAction(e.target.value)}
+                className="h-8 rounded border border-border bg-background px-2.5 text-xs text-foreground focus:outline-none cursor-pointer"
+              >
+                <option value="">বাল্ক অ্যাকশন নির্বাচন করুন...</option>
+                <option value="restore">🔄 একসাথে ফিরিয়ে আনুন (Restore)</option>
+                <option value="permanent-delete">🗑️ চিরতরে মুছে ফেলুন (Delete Permanently)</option>
+              </select>
+            ) : (
+              <select
+                value={bulkAction}
+                onChange={(e) => setBulkAction(e.target.value)}
+                className="h-8 rounded border border-border bg-background px-2.5 text-xs text-foreground focus:outline-none cursor-pointer"
+              >
+                <option value="">বাল্ক অ্যাকশন নির্বাচন করুন...</option>
+                <option value="auto-translate-en">⚡ নির্বাচিত পোস্টগুলোর ইংরেজি সংস্করণ তৈরি করুন</option>
+                <option value="auto-slug">✨ একসাথে স্লাগ/পার্মালিঙ্ক অটো জেনারেট করুন</option>
+                <option value="publish">🟢 একসাথে প্রকাশিত করুন</option>
+                <option value="draft">🟡 একসাথে খসড়া (Draft) করুন</option>
+                <option value="change-author">👤 একসাথে লেখক পরিবর্তন করুন</option>
+                <option value="change-category">📁 একসাথে ক্যাটাগরি পরিবর্তন করুন</option>
+                <optgroup label="পোস্ট এক্সপোর্ট (Export)">
+                  <option value="export-json">📥 নির্বাচিতগুলো JSON হিসেবে এক্সপোর্ট</option>
+                  <option value="export-xml">📥 নির্বাচিতগুলো WordPress XML হিসেবে এক্সপোর্ট</option>
+                  <option value="export-csv">📥 নির্বাচিতগুলো CSV স্প্রেডশিট হিসেবে এক্সপোর্ট</option>
+                  <option value="export-zip">📥 নির্বাচিতগুলো Markdown ZIP হিসেবে এক্সপোর্ট</option>
+                </optgroup>
+                <option value="trash">🗑️ ট্র্যাশে পাঠান (Move to Trash)</option>
+              </select>
+            )}
+
+            {bulkAction === "change-author" && (
+              <select
+                value={bulkAuthorId}
+                onChange={(e) => setBulkAuthorId(e.target.value)}
+                className="h-8 rounded border border-border bg-background px-2 text-xs"
+              >
+                <option value="">লেখক বাছাই করুন</option>
+                {authors.data?.map((a) => (
+                  <option key={a.id} value={a.id}>{a.name_bn}</option>
+                ))}
+              </select>
+            )}
+
+            {bulkAction === "change-category" && (
+              <select
+                value={bulkCategoryId}
+                onChange={(e) => setBulkCategoryId(e.target.value)}
+                className="h-8 rounded border border-border bg-background px-2 text-xs"
+              >
+                <option value="">ক্যাটাগরি বাছাই করুন</option>
+                {categories.data?.map((c) => (
+                  <option key={c.id} value={c.id}>{c.name_bn}</option>
+                ))}
+              </select>
+            )}
+
+            <Button
+              type="button"
+              size="sm"
+              disabled={selectedIds.length === 0 || !bulkAction || executeBulkAction.isPending}
+              onClick={() => executeBulkAction.mutate()}
+              className="h-8 bg-[#2271b1] hover:bg-[#135e96] text-white text-xs px-3 cursor-pointer"
+            >
+              {executeBulkAction.isPending ? "প্রয়োগ হচ্ছে..." : "প্রয়োগ করুন (Apply)"}
+            </Button>
+
+            <div className="h-4 w-px bg-border mx-1" />
+
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => handleBatchAutoTranslate()}
+              disabled={isBatchTranslating}
+              className="h-8 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs px-3.5 font-medium gap-1.5 shadow-xs cursor-pointer"
+              title="যেসব পোস্টের ইংরেজি সংস্করণ নেই বা বাংলায় রয়েছে, সেগুলোর রিচ টেক্সট ইংরেজি সংস্করণ তৈরি করুন"
+            >
+              <Sparkles className={`size-3.5 ${isBatchTranslating ? "animate-spin" : ""}`} />
+              <span>{isBatchTranslating ? "অনুবাদ হচ্ছে..." : "⚡ সকল পোস্টের জন্য ইংরেজি সংস্করণ তৈরি করুন"}</span>
+            </Button>
+          </div>
+        </div>
+
+        {/* ব্যাচ অনুবাদ লাইভ অগ্রগতি কার্ড */}
+        {batchTranslateProgress && (
+          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 space-y-2.5 shadow-sm">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+                <Sparkles className="size-4 text-emerald-600 animate-spin" />
+                স্বয়ংক্রিয় রিচ টেক্সট ইংরেজি সংস্করণ তৈরি হচ্ছে...
+              </span>
+              <span className="font-mono font-bold text-emerald-700 dark:text-emerald-300">
+                {batchTranslateProgress.current} / {batchTranslateProgress.total} ({Math.round((batchTranslateProgress.current / batchTranslateProgress.total) * 100)}%)
+              </span>
+            </div>
+            <div className="w-full bg-emerald-950/20 rounded-full h-2.5 overflow-hidden">
+              <div
+                className="bg-emerald-600 h-2.5 rounded-full transition-all duration-300"
+                style={{ width: `${(batchTranslateProgress.current / batchTranslateProgress.total) * 100}%` }}
+              />
+            </div>
+            <p className="text-[11px] text-muted-foreground truncate">
+              বর্তমান পোস্ট: <span className="font-medium text-foreground">{batchTranslateProgress.currentTitle}</span>
+            </p>
+          </div>
+        )}
+
+        <div className="divide-y divide-border rounded border border-border bg-card shadow-sm">
+          {filteredArticles.length === 0 ? (
+            <p className="p-4 text-xs text-muted-foreground text-center">
+              {statusFilter === "trash" ? "ট্র্যাশ বক্সে কোনো আর্টিকেল নেই।" : "কোনো আর্টিকেল পাওয়া যায়নি।"}
+            </p>
+          ) : (
+            filteredArticles.map((a) => {
+              const isChecked = selectedIds.includes(a.id);
+
+              return (
+                <div key={a.id} className="flex items-center gap-3 p-3.5 hover:bg-muted/30 transition-colors">
+                  <input
+                    type="checkbox"
+                    checked={isChecked}
+                    onChange={() => toggleSelectOne(a.id)}
+                    className="size-4 rounded border-border accent-[#2271b1] cursor-pointer"
+                  />
+
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-xs font-semibold text-foreground">{a.title_bn}</p>
+                    <p className="text-[11px] text-muted-foreground">
+                      /{a.slug} ·{" "}
+                      {a.deleted_at ? (
+                        <span className="text-destructive font-medium">মুছে ফেলা হয়েছে (In Trash)</span>
+                      ) : (
+                        <span className={a.published ? "text-emerald-600 font-medium" : "text-amber-600 font-semibold"}>
+                          {a.published ? "প্রকাশিত" : "খসড়া (Draft)"}
+                        </span>
+                      )}
+                    </p>
+                  </div>
+
+                  {statusFilter !== "trash" && (
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[10px] text-muted-foreground hidden sm:inline">
+                        {a.published ? "Live" : "Draft"}
+                      </span>
+                      <Switch
+                        checked={a.published}
+                        onCheckedChange={(checked) =>
+                          togglePublish.mutate({ id: a.id, nextStatus: checked })
+                        }
+                        title={a.published ? "ক্লিক করে খসড়া/ড্রাফট করুন" : "ক্লিক করে প্রকাশ করুন"}
+                      />
+                    </div>
+                  )}
+
+                  <div className="flex items-center gap-1 ml-2 border-l border-border/60 pl-2">
+                    {statusFilter === "trash" ? (
+                      <>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-7 w-7 text-emerald-600 hover:bg-emerald-500/10 cursor-pointer"
+                          aria-label="পুনরুদ্ধার করুন"
+                          title="পুনরুদ্ধার করুন (Restore)"
+                          onClick={() => restoreFromTrash.mutate(a.id)}
+                        >
+                          <RotateCcw className="size-3.5" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-7 w-7 text-destructive hover:bg-destructive/10 cursor-pointer"
+                          aria-label="চিরতরে মুছে ফেলুন"
+                          title="চিরতরে মুছে ফেলুন"
+                          onClick={() => permanentDelete.mutate(a.id)}
+                        >
+                          <Trash2 className="size-3.5" />
+                        </Button>
+                      </>
+                    ) : (
+                      <>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-7 w-7 cursor-pointer"
+                          aria-label="সম্পাদনা"
+                          onClick={async () => {
+                            setEditingId(a.id);
+                            setPublished(a.published);
+                            setAuthorId(a.author_id ?? "");
+                            const rawTags = Array.isArray(a.tags) ? a.tags : [];
+                            setTagsInput(rawTags.join(", "));
+                            setSelectedTags(rawTags.map((t: string) => String(t).trim().replace(/^#/, "")).filter(Boolean));
+                            const pubDate = a.published_at || a.created_at;
+                            setCustomPublishedAt(pubDate ? new Date(pubDate).toISOString().slice(0, 16) : "");
+                            let contentBn = a.content_bn ?? "";
+                            let contentEn = a.content_en ?? "";
+                            if (!contentBn) {
+                              try {
+                                const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
+                                const full = STATIC_ARTICLES.find((sa) => sa.id === a.id || sa.slug === a.slug);
+                                if (full) {
+                                  contentBn = full.content_bn ?? "";
+                                  contentEn = full.content_en ?? "";
+                                }
+                              } catch (e) {
+                                console.warn("Failed to dynamically load static article content for editing:", e);
+                              }
+                            }
+                            const disc = parseArticleDisclaimer(contentBn);
+                            setForm({
+                              slug: a.slug,
+                              title_bn: a.title_bn,
+                              title_en: a.title_en ?? "",
+                              excerpt_bn: a.excerpt_bn ?? "",
+                              excerpt_en: a.excerpt_en ?? "",
+                              content_bn: stripArticleDisclaimerComment(contentBn),
+                              content_en: contentEn,
+                              cover_image_url: a.cover_image_url ?? "",
+                              disclaimer_enabled: disc.enabled,
+                              disclaimer_bn: disc.bn,
+                              disclaimer_en: disc.en,
+                            });
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          }}
+                        >
+                          <Pencil className="size-3.5" />
+                        </Button>
+                        {a.published && (
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-7 w-7 text-emerald-600 hover:bg-emerald-500/10 cursor-pointer"
+                            aria-label="গ্রাহকদের ইমেইল পাঠান"
+                            title="নিউজলেটার গ্রাহকদের ইমেইল নোটিফিকেশন পাঠান"
+                            onClick={() => setNewsletterModalArticle(a)}
+                          >
+                            <Mail className="size-3.5" />
+                          </Button>
+                        )}
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-7 w-7 text-destructive hover:bg-destructive/10 cursor-pointer"
+                          aria-label="ট্র্যাশে পাঠান"
+                          title="ট্র্যাশে পাঠান"
+                          onClick={() => moveToTrash.mutate(a.id)}
+                        >
+                          <Trash2 className="size-3.5" />
+                        </Button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+      </div>
+
+      {newsletterModalArticle && (
+        <NewsletterBroadcastModal
+          article={newsletterModalArticle}
+          onClose={() => setNewsletterModalArticle(null)}
+          authorsList={authors.data || []}
+        />
+      )}
+    </div>
+  );
+}
+
+const TRANSLATION_LABELS: Record<string, string> = {
+  bn_std: "১. আক্ষরিক অনুবাদ (বাংলা)",
+  en_std: "২. Surface Translation (English)",
+  bn: "৩. কুরআন অন্বেষা — আধুনিক অনুবাদ (বাংলা)",
+  en: "৪. Qur'an Explorer — Modern Translation (English)",
+  scientific_bn: "৫. বৈজ্ঞানিক অনুবাদ (বাংলা)",
+  scientific_en: "৬. Scientific Translation (English)",
+  modern_bn: "৩. কুরআন অন্বেষা — আধুনিক অনুবাদ (বাংলা)",
+  modern_en: "৪. Qur'an Explorer — Modern Translation (English)",
+  conventional_bn: "১. আক্ষরিক অনুবাদ (বাংলা)",
+  conventional_en: "২. Surface Translation (English)",
+};
+
+type TranslationType = "bn_std" | "en_std" | "bn" | "en" | "scientific_bn" | "scientific_en";
+
+function TranslationsAdmin() {
+  const { user } = useSession();
+  const queryClient = useQueryClient();
+  const [surah, setSurah] = useState("1");
+  const [ayah, setAyah] = useState("1");
+  const [lng, setLng] = useState<TranslationType>("bn_std");
+  const [metaBn, setMetaBn] = useState("");
+  const [metaEn, setMetaEn] = useState("");
+  const [text, setText] = useState("");
+  const [note, setNote] = useState("");
+  const [refUrl, setRefUrl] = useState("");
+  const [refMarker, setRefMarker] = useState("১");
+  const [editingTranslationId, setEditingTranslationId] = useState<string | null>(null);
+
+  const [activeListTab, setActiveListTab] = useState<"overrides" | "dataset">("dataset");
+  const [isSyncingSurah, setIsSyncingSurah] = useState(false);
+
+  // Load published articles to allow quick reference selection
+  const articlesQuery = useQuery({
+    queryKey: ["admin-articles-for-reference"],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("articles")
+        .select("id, title_bn, title_en, slug")
+        .order("created_at", { ascending: false })
+        .limit(50);
+      return data || [];
+    },
+  });
+
+  const handleInsertReference = () => {
+    const cleanMarker = refMarker.trim() || "১";
+    const cleanUrl = refUrl.trim();
+    const snippet = cleanUrl ? ` [${cleanMarker}](${cleanUrl})` : ` [${cleanMarker}]`;
+
+    setText((prev) => (prev ? prev.trimEnd() + snippet : snippet.trim()));
+    if (cleanUrl && !note.trim()) {
+      setNote(`রেফারেন্স: [${cleanMarker}] ${cleanUrl}`);
+    }
+
+    toast.success(
+      cleanUrl
+        ? `রেফারেন্স লিঙ্ক [${cleanMarker}] অনুবাদ টেক্সটে যুক্ত হয়েছে!`
+        : `রেফারেন্স মার্কার [${cleanMarker}] অনুবাদ টেক্সটে যুক্ত হয়েছে!`
+    );
+
+    // Auto increment marker for next reference
+    const banglaNums = ["১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯", "১০"];
+    const bIdx = banglaNums.indexOf(cleanMarker);
+    if (bIdx >= 0 && bIdx < banglaNums.length - 1) {
+      setRefMarker(banglaNums[bIdx + 1]);
+    } else if (/^[A-Y]$/.test(cleanMarker)) {
+      setRefMarker(String.fromCharCode(cleanMarker.charCodeAt(0) + 1));
+    } else if (/^\d+$/.test(cleanMarker)) {
+      setRefMarker(String(Number(cleanMarker) + 1));
+    }
+  };
+
+  const list = useQuery({
     queryKey: ["admin-verse-translations", surah],
     queryFn: async () => {
       const sNum = Number(surah) || 1;
@@ -2852,7 +4581,7 @@ function ArticlesAdmin({
           }
         }
 
-        // ৪. Primary Sync to Cloudflare Edge D1 via /api/public/verse-translations
+                // ৪. Primary Sync to Cloudflare Edge D1 via /api/public/verse-translations
         try {
           const token = getStoredAuthToken();
           await fetch("/api/public/verse-translations", {
@@ -2926,7 +4655,6 @@ function ArticlesAdmin({
         } catch (sbErr) {
           console.warn("Supabase verse_translations save notice:", sbErr);
         }
-
         // ৫. Local storage sync with full translation fields
         try {
           const existingSaved = localStorage.getItem(`quran_ayah_meta_${sNum}_${aNum}`);
