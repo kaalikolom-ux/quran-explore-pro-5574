@@ -1,0 +1,257 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { d1Query, d1Execute } from "@/lib/d1";
+import { verifyAdmin } from "@/lib/edgeAuthServer";
+
+const CORS_HEADERS: Record<string, string> = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Requested-With",
+};
+
+export const Route = createFileRoute("/api/public/verse-translations")({
+  server: {
+    handlers: {
+      OPTIONS: async () => {
+        return new Response(null, {
+          status: 204,
+          headers: CORS_HEADERS,
+        });
+      },
+
+      GET: async ({ request }) => {
+        try {
+          const url = new URL(request.url);
+          const surahParam = url.searchParams.get("surah");
+          const ayahParam = url.searchParams.get("ayah");
+
+          if (!surahParam) {
+            return Response.json(
+              { error: "surah parameter is required" },
+              { status: 400, headers: CORS_HEADERS }
+            );
+          }
+
+          const surahId = parseInt(surahParam, 10);
+          if (isNaN(surahId) || surahId < 1 || surahId > 114) {
+            return Response.json(
+              { error: "Invalid surah number" },
+              { status: 400, headers: CORS_HEADERS }
+            );
+          }
+
+          let transSql = "SELECT id, surah, ayah, lang, text, note, updated_at FROM verse_translations WHERE surah = ?";
+          let metaSql = "SELECT surah, ayah, meta_bn, meta_en, updated_at FROM ayah_metadata WHERE surah = ?";
+          const params: any[] = [surahId];
+
+          if (ayahParam) {
+            const ayahNum = parseInt(ayahParam, 10);
+            if (!isNaN(ayahNum)) {
+              transSql += " AND ayah = ?";
+              metaSql += " AND ayah = ?";
+              params.push(ayahNum);
+            }
+          }
+
+          transSql += " ORDER BY ayah ASC, lang ASC";
+          metaSql += " ORDER BY ayah ASC";
+
+          const [translations, metadata] = await Promise.all([
+            d1Query<any>(transSql, params),
+            d1Query<any>(metaSql, params),
+          ]);
+
+          // Build quick lookup map by ayah number
+          const byAyah: Record<number, any> = {};
+
+          for (const m of metadata || []) {
+            const a = Number(m.ayah);
+            if (!byAyah[a]) byAyah[a] = { ayah: a };
+            if (m.meta_bn) byAyah[a].meta_bn = m.meta_bn;
+            if (m.meta_en) byAyah[a].meta_en = m.meta_en;
+          }
+
+          for (const t of translations || []) {
+            const a = Number(t.ayah);
+            if (!byAyah[a]) byAyah[a] = { ayah: a };
+            const cleanText = typeof t.text === "string" ? t.text.trim() : "";
+            if (!cleanText || cleanText === "—") continue;
+
+            if (t.lang === "bn" || t.lang === "modern_bn" || t.lang === "modern_translation_bn") {
+              byAyah[a].modern_translation_bn = cleanText;
+            } else if (t.lang === "en" || t.lang === "modern_en" || t.lang === "modern_translation_en") {
+              byAyah[a].modern_translation_en = cleanText;
+            } else if (t.lang === "scientific_bn" || t.lang === "scientific_translation_bn") {
+              byAyah[a].scientific_translation_bn = cleanText;
+            } else if (t.lang === "scientific_en" || t.lang === "scientific_translation_en") {
+              byAyah[a].scientific_translation_en = cleanText;
+            } else if (t.lang === "bn_std" || t.lang === "conventional_bn") {
+              byAyah[a].conventional_bn = cleanText;
+            } else if (t.lang === "en_std" || t.lang === "conventional_en") {
+              byAyah[a].conventional_en = cleanText;
+            }
+            if (t.note) {
+              byAyah[a].lexicon_modern_notes = t.note;
+            }
+          }
+
+          return Response.json(
+            {
+              surah: surahId,
+              translations: translations || [],
+              metadata: metadata || [],
+              byAyah,
+              total_translations: (translations || []).length,
+              total_metadata: (metadata || []).length,
+            },
+            {
+              headers: {
+                ...CORS_HEADERS,
+                "Content-Type": "application/json; charset=utf-8",
+                "Cache-Control": "public, max-age=15, s-maxage=60, stale-while-revalidate=86400",
+                "Cloudflare-CDN-Cache-Control": "max-age=60, stale-while-revalidate=86400",
+                "CDN-Cache-Control": "max-age=60, stale-while-revalidate=86400",
+              },
+            }
+          );
+        } catch (err: any) {
+          return Response.json(
+            { error: err?.message || "Failed to fetch verse translations" },
+            { status: 500, headers: CORS_HEADERS }
+          );
+        }
+      },
+
+      POST: async ({ request }) => {
+        try {
+          const isAdmin = await verifyAdmin(request);
+          if (!isAdmin) {
+            return Response.json(
+              { ok: false, error: "unauthorized" },
+              { status: 401, headers: CORS_HEADERS }
+            );
+          }
+
+          const body = await request.json().catch(() => ({}));
+          const surahId = parseInt(body.surah, 10);
+          const ayahNumber = parseInt(body.ayah, 10);
+
+          if (isNaN(surahId) || isNaN(ayahNumber) || surahId < 1 || ayahNumber < 1) {
+            return Response.json(
+              { ok: false, error: "Invalid surah or ayah number" },
+              { status: 400, headers: CORS_HEADERS }
+            );
+          }
+
+          // Single row update (e.g., from admin panel single-field edit)
+          if (body.lang && body.text !== undefined) {
+            const lang = String(body.lang).trim();
+            const text = String(body.text || "").trim();
+            const note = body.note ? String(body.note).trim() : null;
+            const targetId = body.id || `vt_${surahId}_${ayahNumber}_${lang}`;
+
+            if (text.length > 0 && text !== "—") {
+              await d1Execute(
+                `INSERT INTO verse_translations (id, surah, ayah, lang, text, note, updated_at)
+                 VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
+                 ON CONFLICT(surah, ayah, lang) DO UPDATE SET
+                   text = excluded.text,
+                   note = coalesce(excluded.note, verse_translations.note),
+                   updated_at = datetime('now')`,
+                [targetId, surahId, ayahNumber, lang, text, note]
+              );
+            } else {
+              await d1Execute(
+                "DELETE FROM verse_translations WHERE surah = ? AND ayah = ? AND lang = ?",
+                [surahId, ayahNumber, lang]
+              );
+            }
+          }
+
+          // Comprehensive multi-field update (from surah page inline editor or bulk admin)
+          const translationMappings: Array<{ lang: string; val: any; note?: string }> = [];
+
+          if (body.modern_translation_bn !== undefined) {
+            translationMappings.push({ lang: "bn", val: body.modern_translation_bn });
+          }
+          if (body.modern_translation_en !== undefined) {
+            translationMappings.push({ lang: "en", val: body.modern_translation_en });
+          }
+          if (body.scientific_translation_bn !== undefined) {
+            translationMappings.push({ lang: "scientific_bn", val: body.scientific_translation_bn });
+          }
+          if (body.scientific_translation_en !== undefined) {
+            translationMappings.push({ lang: "scientific_en", val: body.scientific_translation_en });
+          }
+          if (body.conventional_bn !== undefined) {
+            translationMappings.push({ lang: "bn_std", val: body.conventional_bn, note: body.meta_bn });
+          }
+          if (body.conventional_en !== undefined) {
+            translationMappings.push({ lang: "en_std", val: body.conventional_en, note: body.meta_en });
+          }
+
+          for (const item of translationMappings) {
+            const tText = typeof item.val === "string" ? item.val.trim() : "";
+            const tNote = item.note ? String(item.note).trim() : (body.lexicon_modern_notes ? String(body.lexicon_modern_notes).trim() : null);
+            const targetId = `vt_${surahId}_${ayahNumber}_${item.lang}`;
+
+            if (tText.length > 0 && tText !== "—") {
+              await d1Execute(
+                `INSERT INTO verse_translations (id, surah, ayah, lang, text, note, updated_at)
+                 VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
+                 ON CONFLICT(surah, ayah, lang) DO UPDATE SET
+                   text = excluded.text,
+                   note = coalesce(excluded.note, verse_translations.note),
+                   updated_at = datetime('now')`,
+                [targetId, surahId, ayahNumber, item.lang, tText, tNote]
+              );
+            } else if (body.allow_delete) {
+              await d1Execute(
+                "DELETE FROM verse_translations WHERE surah = ? AND ayah = ? AND lang = ?",
+                [surahId, ayahNumber, item.lang]
+              );
+            }
+          }
+
+          // Ayah metadata upsert
+          const metaBn = typeof body.meta_bn === "string" ? body.meta_bn.trim() : null;
+          const metaEn = typeof body.meta_en === "string" ? body.meta_en.trim() : null;
+
+          if (metaBn !== null || metaEn !== null) {
+            await d1Execute(
+              `INSERT INTO ayah_metadata (surah, ayah, meta_bn, meta_en, updated_at)
+               VALUES (?, ?, ?, ?, datetime('now'))
+               ON CONFLICT(surah, ayah) DO UPDATE SET
+                 meta_bn = coalesce(excluded.meta_bn, ayah_metadata.meta_bn),
+                 meta_en = coalesce(excluded.meta_en, ayah_metadata.meta_en),
+                 updated_at = datetime('now')`,
+              [surahId, ayahNumber, metaBn, metaEn]
+            );
+          }
+
+          return Response.json(
+            {
+              ok: true,
+              surah: surahId,
+              ayah: ayahNumber,
+              updated_at: new Date().toISOString(),
+              message: "Verse translations and metadata saved successfully in Edge D1",
+            },
+            {
+              status: 200,
+              headers: {
+                ...CORS_HEADERS,
+                "Content-Type": "application/json; charset=utf-8",
+              },
+            }
+          );
+        } catch (err: any) {
+          console.error("[Verse Translations Edge API Error]:", err);
+          return Response.json(
+            { ok: false, error: err?.message || "Failed to save verse translations" },
+            { status: 500, headers: CORS_HEADERS }
+          );
+        }
+      },
+    },
+  },
+});

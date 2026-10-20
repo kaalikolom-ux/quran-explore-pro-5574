@@ -46,7 +46,7 @@ import {
 } from "lucide-react";
 import { usePrefs, type AudioPlaybackMode, type TranslationAudioTrack } from "@/lib/prefs";
 import { useBookmarks, type BookmarkTarget } from "@/lib/bookmarks";
-import { useIsAdmin } from "@/lib/auth";
+import { useIsAdmin, getStoredAuthToken } from "@/lib/auth";
 import { getSurahMeaning, saveCustomSurahMeaning, type SurahMeaningItem } from "@/lib/surahMeaningsData";
 import { getSurahConsistency, saveCustomSurahConsistency, type SurahConsistencyItem } from "@/lib/surahConsistencyData";
 import { 
@@ -626,8 +626,11 @@ const applyLocalMetaOverrides = (sId: number, data: SurahData) => {
 
 const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahData> => {
   try {
-    // Parallel fetch all 4 Supabase override queries to avoid sequential round-trips
-    const [metaResult, verseResult, transResult, englishResult] = await Promise.all([
+    // Parallel fetch Edge D1 and Supabase overrides
+    const [d1Result, metaResult, verseResult, transResult, englishResult] = await Promise.all([
+      fetch(`/api/public/verse-translations?surah=${sId}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
       (supabase as any).from("ayah_metadata").select("ayah, meta_bn, meta_en").eq("surah", sId),
       (supabase as any)
         .from("quran_verses")
@@ -637,10 +640,52 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
       (supabase as any).from("quran_english_translations").select("*").eq("surah", sId),
     ]);
 
-    const metaRows = metaResult.data;
-    const verseRows = verseResult.data;
-    const transRows = transResult.data;
-    const englishRows = englishResult.data;
+    const metaRows = metaResult?.data;
+    const verseRows = verseResult?.data;
+    const transRows = transResult?.data;
+    const englishRows = englishResult?.data;
+
+    // 0. Primary Edge D1 Overrides (sub-5ms Cloudflare D1 query)
+    if (d1Result?.byAyah && data?.ayahs) {
+      for (const a of data.ayahs) {
+        const row = d1Result.byAyah[a.ayah];
+        if (row) {
+          if (row.modern_translation_bn && row.modern_translation_bn !== "—") {
+            a.modern_translation_bn = row.modern_translation_bn;
+            (a as any).saved_at = Date.now();
+          }
+          if (row.modern_translation_en && row.modern_translation_en !== "—") {
+            a.modern_translation_en = row.modern_translation_en;
+            (a as any).saved_at = Date.now();
+          }
+          if (row.scientific_translation_bn && row.scientific_translation_bn !== "—") {
+            a.scientific_translation_bn = row.scientific_translation_bn;
+          }
+          if (row.scientific_translation_en && row.scientific_translation_en !== "—") {
+            a.scientific_translation_en = row.scientific_translation_en;
+          }
+          if (row.conventional_bn) {
+            a.conventional_bn = row.conventional_bn;
+            (a as any).translation_bn = row.conventional_bn;
+            (a as any).bn_text = row.conventional_bn;
+          }
+          if (row.conventional_en) {
+            a.conventional_en = row.conventional_en;
+            (a as any).translation_en = row.conventional_en;
+            (a as any).en_text = row.conventional_en;
+          }
+          if (row.meta_bn && !/Surah\s+\d+\s+Ayah\s+\d+\s+Theme/i.test(row.meta_bn)) {
+            a.meta_bn = row.meta_bn;
+          }
+          if (row.meta_en && !/Surah\s+\d+\s+Ayah\s+\d+\s+Theme/i.test(row.meta_en)) {
+            a.meta_en = row.meta_en;
+          }
+          if (row.lexicon_modern_notes) {
+            a.lexicon_modern_notes = row.lexicon_modern_notes;
+          }
+        }
+      }
+    }
 
     // 1. Metadata overrides
     if (metaRows && metaRows.length > 0 && data?.ayahs) {
@@ -2511,13 +2556,24 @@ function SurahDetailPage() {
     };
     const handleCloudApplied = (e: any) => {
       if (e?.detail?.surahId === surahId && e?.detail?.data) {
+        const incoming = e.detail.data;
         queryClient.setQueriesData<SurahData>(
           { queryKey: ["local-surah-cache", surahId] },
-          () => e.detail.data
+          (old) => {
+            if (incoming?.is_partial && old?.ayahs && old.ayahs.length > incoming.ayahs.length) {
+              const merged = [...old.ayahs];
+              for (const na of incoming.ayahs) {
+                const idx = merged.findIndex((a) => a.ayah === na.ayah);
+                if (idx !== -1) merged[idx] = { ...merged[idx], ...na };
+              }
+              return { ...old, ayahs: merged };
+            }
+            return incoming;
+          }
         );
         queryClient.setQueriesData<SurahData>(
           { queryKey: ["local-surah-init", surahId] },
-          () => e.detail.data
+          () => incoming
         );
       }
     };
@@ -2773,6 +2829,7 @@ function SurahDetailPage() {
 
       // 2. Fetch and apply all Supabase cloud overrides
       const updated = await applyCloudOverrides(surahId, baseData);
+      applyLocalMetaOverrides(surahId, updated);
 
       // 3. Save to offline storage (IndexedDB + Cache Storage)
       await saveSurahOffline(surahId, updated);
@@ -3603,100 +3660,82 @@ function SurahDetailPage() {
         console.warn("Offline IndexedDB save error:", idbErr);
       }
 
-      // 4. Cloud sync to Supabase (non-blocking with timeout)
+      // 4. Cloud sync to Edge D1 and Supabase
       const cloudSyncTask = async () => {
-        const promises: Promise<any>[] = [];
-
-        // Master verses table
-        promises.push(
-          (supabase as any).from("quran_verses").upsert({
-            surah: surahId,
-            ayah: ayahNumber,
-            text_uthmani: target?.text_uthmani || target?.words?.map(w => w.text_uthmani).join(" ") || "",
-            words: target?.words || [],
-            transliteration: target?.transliteration || "",
-            conventional_bn: updatedFields.conventional_bn,
-            conventional_en: updatedFields.conventional_en,
-            bn_text: updatedFields.conventional_bn,
-            en_text: updatedFields.conventional_en,
-            modern_translation_bn: updatedFields.modern_translation_bn || null,
-            modern_translation_en: updatedFields.modern_translation_en || null,
-            meta_bn: updatedFields.meta_bn || null,
-            meta_en: updatedFields.meta_en || null,
-            lexicon_modern_notes: updatedFields.lexicon_modern_notes || null,
-            updated_at: new Date().toISOString(),
-          }, { onConflict: "surah,ayah" })
-        );
-
-        // Ayah metadata table (persisting metadata even if master verses table schema differs)
-        promises.push(
-          (supabase as any).from("ayah_metadata").upsert({
-            surah: surahId,
-            ayah: ayahNumber,
-            meta_bn: updatedFields.meta_bn || null,
-            meta_en: updatedFields.meta_en || null,
-          }, { onConflict: "surah,ayah" })
-        );
-
-        // verse_translations table sync helper (safe lookup + update/insert/delete)
-        const syncTranslationRow = async (langKey: string, textVal: string | undefined, noteVal?: string) => {
-          const cleanText = textVal?.trim() || "";
-          try {
-            if (!cleanText) {
-              await (supabase as any)
-                .from("verse_translations")
-                .delete()
-                .eq("surah", surahId)
-                .eq("ayah", ayahNumber)
-                .eq("lang", langKey);
-              return;
-            }
-            const { data: existingTrans } = await (supabase as any)
-              .from("verse_translations")
-              .select("id")
-              .eq("surah", surahId)
-              .eq("ayah", ayahNumber)
-              .eq("lang", langKey)
-              .maybeSingle();
-
-            if (existingTrans?.id) {
-              await (supabase as any).from("verse_translations").update({
-                note: noteVal || null,
-                text: cleanText,
-                updated_at: new Date().toISOString(),
-              }).eq("id", existingTrans.id);
-            } else {
-              await (supabase as any).from("verse_translations").insert({
-                surah: surahId,
-                ayah: ayahNumber,
-                lang: langKey,
-                note: noteVal || null,
-                text: cleanText,
-                updated_at: new Date().toISOString(),
-              });
-            }
-          } catch (err) {
-            console.warn(`verse_translations sync notice (${langKey}):`, err);
+        let edgeOk = false;
+        try {
+          const token = getStoredAuthToken();
+          const res = await fetch("/api/public/verse-translations", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            },
+            body: JSON.stringify({
+              surah: surahId,
+              ayah: ayahNumber,
+              conventional_bn: updatedFields.conventional_bn,
+              conventional_en: updatedFields.conventional_en,
+              modern_translation_bn: updatedFields.modern_translation_bn,
+              modern_translation_en: updatedFields.modern_translation_en,
+              scientific_translation_bn: updatedFields.scientific_translation_bn,
+              scientific_translation_en: updatedFields.scientific_translation_en,
+              lexicon_modern_notes: updatedFields.lexicon_modern_notes,
+              meta_bn: updatedFields.meta_bn,
+              meta_en: updatedFields.meta_en,
+            }),
+          });
+          if (res.ok) {
+            const data = await res.json();
+            edgeOk = Boolean(data?.ok);
           }
-        };
+        } catch (edgeErr) {
+          console.warn("Edge verse translations error:", edgeErr);
+        }
 
-        promises.push(syncTranslationRow("bn_std", updatedFields.conventional_bn, updatedFields.meta_bn));
-        promises.push(syncTranslationRow("en_std", updatedFields.conventional_en, updatedFields.meta_en));
-        promises.push(syncTranslationRow("bn", updatedFields.modern_translation_bn));
-        promises.push(syncTranslationRow("en", updatedFields.modern_translation_en));
-        promises.push(syncTranslationRow("scientific_bn", updatedFields.scientific_translation_bn));
-        promises.push(syncTranslationRow("scientific_en", updatedFields.scientific_translation_en));
+        // Supabase background sync (safe try/catch)
+        try {
+          await Promise.allSettled([
+            (supabase as any).from("quran_verses").upsert({
+              surah: surahId,
+              ayah: ayahNumber,
+              text_uthmani: target?.text_uthmani || target?.words?.map(w => w.text_uthmani).join(" ") || "",
+              words: target?.words || [],
+              transliteration: target?.transliteration || "",
+              conventional_bn: updatedFields.conventional_bn,
+              conventional_en: updatedFields.conventional_en,
+              bn_text: updatedFields.conventional_bn,
+              en_text: updatedFields.conventional_en,
+              modern_translation_bn: updatedFields.modern_translation_bn || null,
+              modern_translation_en: updatedFields.modern_translation_en || null,
+              meta_bn: updatedFields.meta_bn || null,
+              meta_en: updatedFields.meta_en || null,
+              lexicon_modern_notes: updatedFields.lexicon_modern_notes || null,
+              updated_at: new Date().toISOString(),
+            }, { onConflict: "surah,ayah" }),
+            (supabase as any).from("ayah_metadata").upsert({
+              surah: surahId,
+              ayah: ayahNumber,
+              meta_bn: updatedFields.meta_bn || null,
+              meta_en: updatedFields.meta_en || null,
+            }, { onConflict: "surah,ayah" }),
+          ]);
+        } catch {}
 
-        await Promise.allSettled(promises);
+        return edgeOk;
       };
 
-      // Allow up to 3.5 seconds for cloud sync to settle; if network is slow, complete anyway so UI never freezes
-      await Promise.race([
+      const syncSuccess = await Promise.race([
         cloudSyncTask(),
-        new Promise(res => setTimeout(res, 3500))
+        new Promise<boolean>(res => setTimeout(() => res(false), 4000))
       ]);
 
-      toast.success(lang === "bn" ? "আয়াতের মেটা ডাটা ও অনুবাদ ডাটাবেজ এবং লোকাল ক্যাশে সংরক্ষিত হয়েছে" : "Ayah metadata and translations saved successfully");
+      if (syncSuccess) {
+        toast.success(lang === "bn" ? "আয়াতের মেটা ডাটা ও অনুবাদ ক্লাউড ডাটাবেজ এবং লোকাল ক্যাশে সফলভাবে সংরক্ষিত হয়েছে" : "Ayah metadata and translations saved successfully to cloud and local cache");
+      } else {
+        toast.info(lang === "bn" ? "অনুবাদ লোকাল ডিভাইসে সংরক্ষিত হয়েছে। ক্লাউডে যুক্ত করতে এডমিন লগইন নিশ্চিত করুন।" : "Saved locally. Please ensure you are logged in as admin for cloud sync.");
+      }
+
       if (typeof window !== "undefined") {
         window.dispatchEvent(
           new CustomEvent("quran:verses-synced", {

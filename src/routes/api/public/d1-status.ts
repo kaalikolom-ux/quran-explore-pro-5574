@@ -96,6 +96,20 @@ export const Route = createFileRoute("/api/public/d1-status")({
             count: 0,
             category: "user",
           },
+          {
+            name: "verse_translations",
+            labelBn: "আয়াত অনুবাদ ও ওভাররাইড (Verse Translations)",
+            descriptionBn: "কুরআন অন্বেষা ও বিজ্ঞানভিত্তিক লাইভ আয়াত অনুবাদ",
+            count: 0,
+            category: "core",
+          },
+          {
+            name: "ayah_metadata",
+            labelBn: "আয়াত মেটা ডাটা (Ayah Metadata)",
+            descriptionBn: "আয়াতভিত্তিক বিষয়বস্তু, থিম ও গবেষণা ট্যাগ",
+            count: 0,
+            category: "core",
+          },
         ];
 
         let isLiveD1 = false;

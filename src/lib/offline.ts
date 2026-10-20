@@ -247,13 +247,34 @@ export async function removeSurahAudio(urls: string[]): Promise<void> {
   await Promise.all(urls.map((u) => deleteAudioOffline(u)));
 }
 
-/** Save a full surah JSON to offline storage */
+/** Save a full surah JSON to offline storage (safely merges partial init data without destroying full surah cache) */
 export async function saveSurahOffline(surahId: number, data: any): Promise<void> {
+  if (!data?.ayahs || !Array.isArray(data.ayahs)) return;
+
+  // Protect full surah cache: if incoming data is partial, merge into existing cached surah
+  let dataToSave = data;
+  const isPartial = Boolean(data.is_partial || data.ayahs.length <= 5);
+  if (isPartial) {
+    try {
+      const existing = await getSurahOffline(surahId);
+      if (existing?.ayahs && existing.ayahs.length > data.ayahs.length) {
+        const mergedAyahs = [...existing.ayahs];
+        for (const newAyah of data.ayahs) {
+          const idx = mergedAyahs.findIndex((ea: any) => ea.ayah === newAyah.ayah);
+          if (idx !== -1) {
+            mergedAyahs[idx] = { ...mergedAyahs[idx], ...newAyah };
+          }
+        }
+        dataToSave = { ...existing, ayahs: mergedAyahs };
+      }
+    } catch {}
+  }
+
   const url = `/data/quran/surahs/${surahId}.json`;
   if (cachesAvailable()) {
     try {
       const cache = await caches.open(SURAH_TEXT_CACHE);
-      await cache.put(url, new Response(JSON.stringify(data), {
+      await cache.put(url, new Response(JSON.stringify(dataToSave), {
         headers: { "Content-Type": "application/json" }
       }));
     } catch {}
@@ -261,7 +282,7 @@ export async function saveSurahOffline(surahId: number, data: any): Promise<void
   try {
     const db = await openOfflineDB();
     const tx = db.transaction(SURAH_STORE, "readwrite");
-    tx.objectStore(SURAH_STORE).put({ id: surahId, data, timestamp: Date.now() });
+    tx.objectStore(SURAH_STORE).put({ id: surahId, data: dataToSave, timestamp: Date.now() });
   } catch {}
 }
 
