@@ -207,6 +207,10 @@ export const Route = createFileRoute("/api/admin/cache")({
               apiToken = apiToken || cfCfg?.apiToken || process.env?.CLOUDFLARE_API_TOKEN;
             }
 
+            if (zoneId === "e973f275f733432b8e6185ad15dbd013" || !zoneId) {
+              zoneId = "b83e10b55987711f63a6e2c5e1f35a68";
+            }
+
             if (!zoneId || !apiToken) {
               return Response.json({ ok: false, error: "Zone ID এবং API Token প্রয়োজন" }, { status: 400 });
             }

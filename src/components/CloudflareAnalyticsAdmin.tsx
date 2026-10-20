@@ -53,18 +53,28 @@ export function CloudflareAnalyticsAdmin({
   const [timeRange, setTimeRange] = useState<"24h" | "7d" | "30d">("24h");
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [apiConfigOpen, setApiConfigOpen] = useState(false);
-  const [zoneId, setZoneId] = useState(() => localStorage.getItem("cf_zone_id") || "b83e10b55987711f63a6e2c5e1f35a68");
+  const [zoneId, setZoneId] = useState(() => {
+    const saved = localStorage.getItem("cf_zone_id");
+    if (!saved || saved === "e973f275f733432b8e6185ad15dbd013") {
+      return "b83e10b55987711f63a6e2c5e1f35a68";
+    }
+    return saved;
+  });
   const [apiToken, setApiToken] = useState(() => localStorage.getItem("cf_api_token") || "");
   const [liveData, setLiveData] = useState<any[] | null>(null);
   const [isLiveConnected, setIsLiveConnected] = useState(false);
 
   const fetchLiveAnalytics = async (zId: string, tok: string) => {
-    if (!zId || !tok) return;
+    let targetZone = zId?.trim();
+    if (!targetZone || targetZone === "e973f275f733432b8e6185ad15dbd013") {
+      targetZone = "b83e10b55987711f63a6e2c5e1f35a68";
+    }
+    if (!tok?.trim()) return;
     try {
       const res = await fetch("/api/admin/cache", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "cloudflare_analytics", zoneId: zId, apiToken: tok }),
+        body: JSON.stringify({ action: "cloudflare_analytics", zoneId: targetZone, apiToken: tok.trim() }),
       });
       const json = await res.json();
       if (json?.ok && Array.isArray(json?.series) && json.series.length > 0) {
@@ -77,7 +87,12 @@ export function CloudflareAnalyticsAdmin({
   };
 
   useEffect(() => {
-    const savedZone = localStorage.getItem("cf_zone_id") || "b83e10b55987711f63a6e2c5e1f35a68";
+    let savedZone = localStorage.getItem("cf_zone_id");
+    if (!savedZone || savedZone === "e973f275f733432b8e6185ad15dbd013") {
+      savedZone = "b83e10b55987711f63a6e2c5e1f35a68";
+      localStorage.setItem("cf_zone_id", savedZone);
+      setZoneId(savedZone);
+    }
     const savedTok = localStorage.getItem("cf_api_token") || "";
     if (savedTok) {
       fetchLiveAnalytics(savedZone, savedTok);
@@ -96,12 +111,17 @@ export function CloudflareAnalyticsAdmin({
   };
 
   const handleSaveApiConfig = async () => {
-    localStorage.setItem("cf_zone_id", zoneId);
-    localStorage.setItem("cf_api_token", apiToken);
+    let targetZone = zoneId.trim();
+    if (!targetZone || targetZone === "e973f275f733432b8e6185ad15dbd013") {
+      targetZone = "b83e10b55987711f63a6e2c5e1f35a68";
+      setZoneId(targetZone);
+    }
+    localStorage.setItem("cf_zone_id", targetZone);
+    localStorage.setItem("cf_api_token", apiToken.trim());
     setApiConfigOpen(false);
     toast.success("ক্লাউডফ্লেয়ার এপিআই কনফিগারেশন সংরক্ষিত হয়েছে!");
-    if (zoneId && apiToken) {
-      await fetchLiveAnalytics(zoneId, apiToken);
+    if (targetZone && apiToken) {
+      await fetchLiveAnalytics(targetZone, apiToken.trim());
     }
   };
 
