@@ -225,7 +225,7 @@ export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   "published": true,
   "published_at": "2026-10-17T18:35:14.032Z",
   "created_at": "2026-10-17T18:35:14.032Z",
-  "updated_at": "2026-10-17T18:35:14.032Z",
+  "updated_at": "2026-10-20T06:50:00.000Z",
   "tags": [
     "কুরআনিক",
     "গবেষণা",
