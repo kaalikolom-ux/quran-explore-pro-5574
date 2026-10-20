@@ -889,15 +889,25 @@ export function WordPressDashboardOverview({
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-[#c4aa82]/30 dark:border-[#b88e58]/20 flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("d1-status")}
-                    className="text-xs text-orange-600 dark:text-orange-400 hover:underline font-bold flex items-center gap-1 cursor-pointer"
-                  >
-                    <span>পূর্ণাঙ্গ D1 স্ট্যাটাস ও টেবিল তথ্য দেখুন</span>
-                    <span>→</span>
-                  </button>
+                <div className="pt-2 border-t border-[#c4aa82]/30 dark:border-[#b88e58]/20 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("d1-status")}
+                      className="text-xs text-orange-600 dark:text-orange-400 hover:underline font-bold flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>পূর্ণাঙ্গ D1 স্ট্যাটাস ও টেবিল তথ্য দেখুন</span>
+                      <span>→</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("cf-origin")}
+                      className="text-xs text-blue-600 dark:text-blue-400 hover:underline font-bold flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>ক্লাউডফ্লেয়ার ট্র্যাফিক ও কোটা</span>
+                      <span>→</span>
+                    </button>
+                  </div>
                   <a
                     href="https://dash.cloudflare.com/2115a963bbde8014732bf7fd2e7ee93d/workers-and-pages/d1/databases/e973f275-f733-432b-8e61-85ad15dbd013"
                     target="_blank"

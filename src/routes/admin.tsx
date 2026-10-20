@@ -112,6 +112,7 @@ import { WordPressSettingsAdmin } from "@/components/WordPressSettingsAdmin";
 import { VisitorAnalyticsAdmin } from "@/components/VisitorAnalyticsAdmin";
 import { SeoCenterAdmin } from "@/components/SeoCenterAdmin";
 import { CloudflareD1StatusAdmin } from "@/components/CloudflareD1StatusAdmin";
+import { CloudflareAnalyticsAdmin } from "@/components/CloudflareAnalyticsAdmin";
 import { RegisteredUsersAdmin } from "@/components/RegisteredUsersAdmin";
 import { PostsExportImportAdmin } from "@/components/PostsExportImportAdmin";
 import { TwoFactorAdmin } from "@/components/TwoFactorAdmin";
@@ -875,6 +876,22 @@ function AdminPage() {
       ],
     },
     {
+      id: "cloudflare-traffic",
+      title: "ক্লাউডফ্লেয়ার ট্র্যাফিক",
+      icon: Cloud,
+      defaultTab: "cf-requests",
+      badge: "Edge",
+      subItems: [
+        { tab: "cf-requests", label: "অনুরোধ ও ট্রাফিক (Requests)" },
+        { tab: "cf-visitors", label: "ভিজিটর ও দেশ (Visitors)" },
+        { tab: "cf-performance", label: "পারফরম্যান্স ও স্পিড (Performance)" },
+        { tab: "cf-security", label: "নিরাপত্তা ও থ্রেট (Security)" },
+        { tab: "cf-cache", label: "ক্যাশ ও ব্যান্ডউইথ (Cache)" },
+        { tab: "cf-origin", label: "অরিজিন ও D1 (Origin & Workers)" },
+        { tab: "cf-dns", label: "ডিএনএস নেটওয়ার্ক (DNS)" },
+      ],
+    },
+    {
       id: "seo",
       title: "এসইও ও সার্চ ইঞ্জিন",
       icon: Globe,
@@ -998,6 +1015,14 @@ function AdminPage() {
     "d1-status": "Cloudflare D1 SQLite ডেটাবেজ ও এজ স্ট্যাটাস (Cloudflare D1 Overview)",
     "supabase-status": "Cloudflare D1 SQLite ডেটাবেজ ও এজ স্ট্যাটাস (Cloudflare D1 Overview)",
     "visitor-analytics": "ভিজিটর ট্র্যাকিং ও অ্যানালিটিক্স (Visitor Analytics)",
+    "cloudflare-analytics": "ক্লাউডফ্লেয়ার এজ ও ট্র্যাফিক অ্যানালিটিক্স (Cloudflare Edge Analytics)",
+    "cf-requests": "ক্লাউডফ্লেয়ার: অনুরোধ ও ট্রাফিক (Requests & Traffic)",
+    "cf-visitors": "ক্লাউডফ্লেয়ার: ভিজিটর ও ভৌগোলিক অবস্থান (Visitors & Locations)",
+    "cf-performance": "ক্লাউডফ্লেয়ার: পারফরম্যান্স ও স্পিড (Performance & Speed)",
+    "cf-security": "ক্লাউডফ্লেয়ার: নিরাপত্তা ও থ্রেট প্রতিরোধ (Security & Threats)",
+    "cf-cache": "ক্লাউডফ্লেয়ার: ক্যাশ রেশিও ও ব্যান্ডউইথ (Cache & Bandwidth)",
+    "cf-origin": "ক্লাউডফ্লেয়ার: অরিজিন রেসপন্স ও D1 সীমা (Origin & Edge Workers)",
+    "cf-dns": "ক্লাউডফ্লেয়ার: এনিকাস্ট ডিএনএস নেটওয়ার্ক (Anycast DNS)",
     "seo-center": "এসইও ও সার্চ ইঞ্জিন ম্যানেজমেন্ট (SEO Center)",
     articles: "সকল পোস্ট ও প্রবন্ধ (Posts)",
     import: "টুলস: পোস্ট ইমপোর্ট ও এক্সপোর্ট (Posts Import & Export)",
@@ -1394,7 +1419,8 @@ function AdminPage() {
               const Icon = item.icon;
               const isCurrent =
                 item.subItems.some((s) => s.tab === activeTab) ||
-                (item.id === "dashboard" && activeTab === "dashboard");
+                (item.id === "dashboard" && activeTab === "dashboard") ||
+                (item.id === "cloudflare-traffic" && (activeTab === "cloudflare-analytics" || (typeof activeTab === "string" && activeTab.startsWith("cf-"))));
 
               return (
                 <li key={item.id} className="relative group">
@@ -1537,7 +1563,8 @@ function AdminPage() {
                     const Icon = item.icon;
                     const isCurrent =
                       item.subItems.some((s) => s.tab === activeTab) ||
-                      (item.id === "dashboard" && activeTab === "dashboard");
+                      (item.id === "dashboard" && activeTab === "dashboard") ||
+                      (item.id === "cloudflare-traffic" && (activeTab === "cloudflare-analytics" || (typeof activeTab === "string" && activeTab.startsWith("cf-"))));
                     return (
                       <li key={item.id}>
                         <button
@@ -2000,6 +2027,32 @@ function AdminPage() {
               {/* 1.1 VISITOR ANALYTICS */}
               <TabsContent value="visitor-analytics" className="mt-0 focus-visible:outline-none">
                 <VisitorAnalyticsAdmin />
+              </TabsContent>
+
+{/* 1.1.B CLOUDFLARE EDGE ANALYTICS (7 TABS) */}
+              <TabsContent value="cloudflare-analytics" className="mt-0 focus-visible:outline-none">
+                <CloudflareAnalyticsAdmin initialTab="requests" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
+              </TabsContent>
+              <TabsContent value="cf-requests" className="mt-0 focus-visible:outline-none">
+                <CloudflareAnalyticsAdmin initialTab="requests" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
+              </TabsContent>
+              <TabsContent value="cf-visitors" className="mt-0 focus-visible:outline-none">
+                <CloudflareAnalyticsAdmin initialTab="visitors" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
+              </TabsContent>
+              <TabsContent value="cf-performance" className="mt-0 focus-visible:outline-none">
+                <CloudflareAnalyticsAdmin initialTab="performance" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
+              </TabsContent>
+              <TabsContent value="cf-security" className="mt-0 focus-visible:outline-none">
+                <CloudflareAnalyticsAdmin initialTab="security" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
+              </TabsContent>
+              <TabsContent value="cf-cache" className="mt-0 focus-visible:outline-none">
+                <CloudflareAnalyticsAdmin initialTab="cache" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
+              </TabsContent>
+              <TabsContent value="cf-origin" className="mt-0 focus-visible:outline-none">
+                <CloudflareAnalyticsAdmin initialTab="origin" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
+              </TabsContent>
+              <TabsContent value="cf-dns" className="mt-0 focus-visible:outline-none">
+                <CloudflareAnalyticsAdmin initialTab="dns" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
               </TabsContent>
 
               {/* 1.2 SEO & SEARCH ENGINE CENTER */}
