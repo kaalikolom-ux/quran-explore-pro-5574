@@ -53,7 +53,7 @@ export function CloudflareAnalyticsAdmin({
   const [timeRange, setTimeRange] = useState<"24h" | "7d" | "30d">("24h");
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [apiConfigOpen, setApiConfigOpen] = useState(false);
-  const [zoneId, setZoneId] = useState(() => localStorage.getItem("cf_zone_id") || "e973f275f733432b8e6185ad15dbd013");
+  const [zoneId, setZoneId] = useState(() => localStorage.getItem("cf_zone_id") || "");
   const [apiToken, setApiToken] = useState(() => localStorage.getItem("cf_api_token") || "");
 
   const handleRefresh = () => {
@@ -703,31 +703,88 @@ export function CloudflareAnalyticsAdmin({
       {/* API Config Box */}
       {apiConfigOpen && (
         <div className="p-5 rounded-2xl bg-card border border-border shadow-md space-y-4 animate-in fade-in duration-200">
-          <h4 className="text-sm font-bold text-foreground">Cloudflare API কানেকশন সেটিংস</h4>
+          <div className="flex items-center justify-between">
+            <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+              <KeyRound className="size-4 text-orange-500" />
+              <span>Cloudflare API কানেকশন সেটিংস</span>
+            </h4>
+            <span className="text-[11px] text-muted-foreground bg-muted px-2 py-0.5 rounded font-medium">
+              ঐচ্ছিক (Optional)
+            </span>
+          </div>
+
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            লাইভ রিয়েল-টাইম মেট্রিক্স সরাসরি ক্লাউডফ্লেয়ার থেকে সিঙ্ক করার জন্য নিচের তথ্য দুটি দিন। এই টোকেনটি শুধুমাত্র আপনার ব্রাউজারের লোকাল স্টোরেজে নিরাপদে সংরক্ষিত থাকে।
+          </p>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-muted-foreground">Zone ID (quraan.bd)</label>
+              <div className="flex items-center justify-between text-xs">
+                <label className="font-semibold text-muted-foreground">Zone ID (quraan.bd)</label>
+                <a
+                  href="https://dash.cloudflare.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[11px] text-orange-600 dark:text-orange-400 hover:underline inline-flex items-center gap-0.5 font-medium"
+                >
+                  <span>কোথায় পাবেন?</span>
+                  <ExternalLink className="size-2.5" />
+                </a>
+              </div>
               <Input
                 value={zoneId}
                 onChange={(e) => setZoneId(e.target.value)}
-                placeholder="Cloudflare Zone ID"
+                placeholder="उदा. ৩২ অক্ষরের Zone ID (যেমন: 4a2b9c8d...)"
                 className="font-mono text-xs"
               />
+              <p className="text-[11px] text-muted-foreground">
+                Cloudflare-এ quraan.bd সিলেক্ট করে <b>Overview</b> পেজের ডান কলামের <b>API</b> অংশ থেকে কপি করুন।
+              </p>
             </div>
+
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-muted-foreground">API Token (Analytics:Read)</label>
+              <div className="flex items-center justify-between text-xs">
+                <label className="font-semibold text-muted-foreground">API Token (Analytics:Read)</label>
+                <a
+                  href="https://dash.cloudflare.com/profile/api-tokens"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[11px] text-orange-600 dark:text-orange-400 hover:underline inline-flex items-center gap-0.5 font-bold"
+                >
+                  <span>টোকেন তৈরি করুন</span>
+                  <ExternalLink className="size-2.5" />
+                </a>
+              </div>
               <Input
                 type="password"
                 value={apiToken}
                 onChange={(e) => setApiToken(e.target.value)}
-                placeholder="Bearer Token"
+                placeholder="Bearer Token (যেমন: abc123xyz...)"
                 className="font-mono text-xs"
               />
+              <p className="text-[11px] text-muted-foreground">
+                টেমপ্লেট নির্বাচন: <b>Read analytics and logs</b> ➔ Specific Zone: <b>quraan.bd</b>।
+              </p>
             </div>
           </div>
-          <div className="flex justify-end gap-2">
+
+          <div className="rounded-xl bg-orange-500/5 dark:bg-orange-500/10 p-3.5 text-[11px] text-muted-foreground space-y-1.5 border border-orange-500/20">
+            <div className="font-semibold text-foreground flex items-center gap-1.5">
+              <Info className="size-3.5 text-orange-500" />
+              <span>সহজ ৩-ধাপের কনফিগারেশন নির্দেশিকা:</span>
+            </div>
+            <div className="pl-5 space-y-1 list-decimal">
+              <p>১. <a href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noreferrer" className="text-orange-600 dark:text-orange-400 font-bold underline">এখানে ক্লিক করে Cloudflare API Tokens-এ যান</a> এবং নীল রঙের <b>"Create Token"</b> চাপুন।</p>
+              <p>২. <b>"Read analytics and logs"</b> টেমপ্লেটের পাশে <b>"Use template"</b> দিয়ে Zone Resources-এ <b>quraan.bd</b> নির্বাচন করুন।</p>
+              <p>৩. <b>"Continue to summary"</b> ➔ <b>"Create Token"</b> চেপে প্রাপ্ত টোকেনটি কপি করে ডানপাশের বক্সে পেস্ট করে নিচে <b>"সেভ করুন"</b> চাপুন।</p>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-2 pt-1">
             <Button size="sm" variant="ghost" onClick={() => setApiConfigOpen(false)}>বাতিল</Button>
-            <Button size="sm" onClick={handleSaveApiConfig} className="bg-orange-500 hover:bg-orange-600 text-white">সেভ করুন</Button>
+            <Button size="sm" onClick={handleSaveApiConfig} className="bg-orange-500 hover:bg-orange-600 text-white cursor-pointer font-medium">
+              সেভ করুন
+            </Button>
           </div>
         </div>
       )}
