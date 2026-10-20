@@ -52,7 +52,7 @@ export function QuranExportAdmin() {
   const [showBismillah, setShowBismillah] = useState(true);
 
   // Exact 15 Data Layers from Settings
-  const [showSurahScientificMeaning, setShowSurahScientificMeaning] = useState(true); // ১. সুরার নামের প্রচলিত ও আধুনিক অর্থ
+  const [showSurahScientificMeaning, setShowSurahScientificMeaning] = useState(true); // ১. সুরার নামের প্রচলিত ও আধুনিক বিজ্ঞানভিত্তিক অর্থ
   const [showMetaData, setShowMetaData] = useState(true);                             // ২. মেটাডাটা (Meta Data)
   const [showWordByWord, setShowWordByWord] = useState(false);                        // ৩. শব্দে শব্দে অর্থ
   const [showTransliteration, setShowTransliteration] = useState(true);               // ৪. উচ্চারণ (Transliteration)
@@ -690,8 +690,8 @@ export function QuranExportAdmin() {
               {/* Layer 1 */}
               <label className="flex items-center justify-between p-2.5 rounded-lg border border-border/70 bg-card hover:bg-muted/30 cursor-pointer transition-colors">
                 <div>
-                  <span className="font-bold text-foreground">১. সুরার নামের প্রচলিত ও আধুনিক অর্থ</span>
-                  <p className="text-[11px] text-muted-foreground">প্রতিটি সুরার শীর্ষে বৈজ্ঞানিক ও প্রচলিত অর্থ</p>
+                  <span className="font-bold text-foreground">১. সুরার নামের প্রচলিত ও আধুনিক বিজ্ঞানভিত্তিক অর্থ</span>
+                  <p className="text-[11px] text-muted-foreground">প্রতিটি সুরার শীর্ষে প্রচলিত অর্থ ও আধুনিক বিজ্ঞানভিত্তিক তাৎপর্য</p>
                 </div>
                 <Switch checked={showSurahScientificMeaning} onCheckedChange={setShowSurahScientificMeaning} />
               </label>

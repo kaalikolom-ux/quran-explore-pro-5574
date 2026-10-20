@@ -862,44 +862,44 @@ export function WordPressSettingsAdmin({
     desc: string;
   }[] = [
     {
-      key: "showArabic",
-      title: "১. মূল আরবি পাঠ (Original Arabic Text)",
-      desc: "প্রতিটি আয়াতের মূল নূরানী/উসমানি আরবি হরফ ও পাঠ প্রদর্শন",
+      key: "showSurahScientificMeaning",
+      title: "১. সুরার নামের প্রচলিত ও আধুনিক বিজ্ঞানভিত্তিক অর্থ (Surah Meaning)",
+      desc: "প্রতিটি সুরার শীর্ষে প্রচলিত অর্থ ও সমসাময়িক বিজ্ঞানভিত্তিক গবেষণামূলক অর্থ ও তাৎপর্য প্রদর্শন",
     },
     {
-      key: "showSurahScientificMeaning",
-      title: "২. সুরার নামের প্রচলিত ও আধুনিক অর্থ",
-      desc: "প্রতিটি সুরার শীর্ষে প্রচলিত অর্থ ও সমসাময়িক বিজ্ঞানভিত্তিক গবেষণামূলক অর্থ প্রদর্শন",
+      key: "showArabic",
+      title: "২. মূল আরবি পাঠ (Original Arabic Text)",
+      desc: "প্রতিটি আয়াতের মূল নূরানী/উসমানি আরবি হরফ ও বিশুদ্ধ পাঠ প্রদর্শন",
     },
     {
       key: "showMetaData",
-      title: "৩. আয়াত মেটাডাটা ও টপিক ট্যাগ (Meta Data)",
-      desc: "প্রতিটি আয়াতের নম্বরের পাশে বিষয়ভিত্তিক মেটা ডাটা ও টপিক ট্যাগ প্রদর্শন",
+      title: "৩. আয়াত মেটাডাটা ও বিষয়ভিত্তিক ট্যাগ (Meta Data)",
+      desc: "প্রতিটি আয়াতের নম্বরের পাশে প্রাসঙ্গিক বিষয়ভিত্তিক মেটা ডাটা ও টপিক ট্যাগ প্রদর্শন",
     },
     {
       key: "showWordByWord",
       title: "৪. শব্দে শব্দে অর্থ (Word by Word)",
-      desc: "প্রতিটি আরবি শব্দের নিচে স্বতন্ত্র বাংলা/ইংরেজি অর্থ ও উচ্চারণ",
+      desc: "প্রতিটি আরবি শব্দের নিচে স্বতন্ত্র বাংলা/ইংরেজি অর্থ ও ব্যাকরণিক উচ্চারণ",
     },
     {
       key: "showTransliteration",
       title: "৫. আয়াত উচ্চারণ নির্দেশিকা (Transliteration)",
-      desc: "সহজে পড়ার জন্য সম্পূর্ণ আয়াতের বাংলা ফোনেটিক উচ্চারণ",
+      desc: "সহজে বিশুদ্ধ উচ্চারণে পড়ার জন্য সম্পূর্ণ আয়াতের বাংলা ফোনেটিক উচ্চারণ",
     },
     {
       key: "showModernBn",
-      title: "৬. কুরআন অন্বেষা (বাংলা)",
-      desc: "আমাদের সমসাময়িক কুরআন অন্বেষা বাংলা অনুবাদ",
+      title: "৬. কুরআন অন্বেষা (আধুনিক বাংলা অনুবাদ)",
+      desc: "আমাদের সমসাময়িক গবেষণালব্ধ আধুনিক কুরআন অন্বেষা বাংলা অনুবাদ",
     },
     {
       key: "showModernEn",
-      title: "৭. Qur'an Explorer (English)",
-      desc: "Contemporary Qur'an Explorer English translation",
+      title: "৭. Qur'an Explorer (Modern English Translation)",
+      desc: "Contemporary research-based Qur'an Explorer English translation",
     },
     {
       key: "showScientificBn",
       title: "৮. বৈজ্ঞানিক অনুবাদ (বাংলা)",
-      desc: "বিজ্ঞান, জ্যোতির্বিজ্ঞান, মহাবিশ্ব ও প্রকৃতির আয়াতের গবেষণালব্ধ বৈজ্ঞানিক অনুবাদ",
+      desc: "মহাবিশ্ব, প্রকৃতি ও জ্যোতির্বিজ্ঞানের আয়াতের গবেষণালব্ধ আধুনিক বৈজ্ঞানিক অনুবাদ",
     },
     {
       key: "showScientificEn",
@@ -909,26 +909,26 @@ export function WordPressSettingsAdmin({
     {
       key: "showConventionalBn",
       title: "১০. আক্ষরিক বাংলা অনুবাদ (Literal Bengali)",
-      desc: "মুহিউদ্দীন খান / তাইসিরুল কুরআন স্ট্যান্ডার্ড অনুবাদ (Greentech)",
+      desc: "মুহিউদ্দীন খান / তাইসিরুল কুরআন স্ট্যান্ডার্ড ধ্রুপদী বাংলা অনুবাদ",
     },
     {
       key: "showSahih",
-      title: "১১.১ Sahih International (সহীহ ইন্টারন্যাশনাল)",
+      title: "১১.১ Sahih International (সহীহ ইন্টারন্যাশনাল ইংরেজি)",
       desc: "Corpus Quran স্ট্যান্ডার্ড সহীহ ইন্টারন্যাশনাল আধুনিক স্পষ্ট ইংরেজি অনুবাদ",
     },
     {
       key: "showPickthall",
-      title: "১১.২ Pickthall (মোহাম্মদ মারমাডিউক পিকথল)",
+      title: "১১.২ Marmaduke Pickthall (মোহাম্মদ মারমাডিউক পিকথল)",
       desc: "ব্রিটিশ মুসলিম পণ্ডিত মারমাডিউক পিকথলের ধ্রুপদী প্রামাণ্য ইংরেজি অনুবাদ",
     },
     {
       key: "showYusufAli",
-      title: "১১.৩ Yusuf Ali (আব্দুল্লাহ ইউসুফ আলী)",
+      title: "১১.৩ Abdullah Yusuf Ali (আব্দুল্লাহ ইউসুফ আলী)",
       desc: "বিশ্বখ্যাত আল্লামা আব্দুল্লাহ ইউসুফ আলীর ঐতিহ্যবাহী সাহিত্যমানসম্পন্ন ইংরেজি অনুবাদ",
     },
     {
       key: "showShakir",
-      title: "১১.৪ Shakir (মোহাম্মদ হাবিব শাকির)",
+      title: "১১.৪ M. H. Shakir (মোহাম্মদ হাবিব শাকির)",
       desc: "প্রখ্যাত পণ্ডিত এম. এইচ. শাকিরের প্রাঞ্জল ও সুপরিচিত ইংরেজি অনুবাদ",
     },
     {
@@ -938,17 +938,17 @@ export function WordPressSettingsAdmin({
     },
     {
       key: "showMohsinKhan",
-      title: "১১.৬ Mohsin Khan (মুহসিন খান ও আল-হিলালী)",
+      title: "১১.৬ Al-Hilali & Mohsin Khan (মুহসিন খান ও আল-হিলালী)",
       desc: "মদিনা ইসলামিক বিশ্ববিদ্যালয় কর্তৃক স্বীকৃত ড. মুহসিন খান ও ড. হিলালীর ইংরেজি অনুবাদ",
     },
     {
       key: "showArberry",
-      title: "১১.৭ Arberry (আর্থার জন আর্বেরি - The Koran Interpreted)",
+      title: "১১.৭ Arthur John Arberry (আর্থার জন আর্বেরি - The Koran Interpreted)",
       desc: "কেমব্রিজ বিশ্ববিদ্যালয়ের খ্যাতিমান প্রাচ্যবিদ এ. জে. আর্বেরির ছন্দময় উচ্চাঙ্গ ইংরেজি অনুবাদ",
     },
     {
       key: "showLexicon",
-      title: "১২. অভিধান / Lexicon Vocabulary",
+      title: "১২. অভিধান ও শব্দকোষ (Lexicon Vocabulary)",
       desc: "শব্দকোষ, আরবি মূল ধাতু (Root Words) ও ব্যাকরণগত উপাদান",
     },
     {
@@ -963,7 +963,7 @@ export function WordPressSettingsAdmin({
     },
     {
       key: "showAudioPlayback",
-      title: "১৫. সুরার অডিও প্লেব্যাক ও কন্ট্রোল",
+      title: "১৫. সুরার অডিও প্লেব্যাক ও কন্ট্রোল (Audio Recitation & Player)",
       desc: "আরবি তেলাওয়াত ও বহুভাষিক AI অনুবাদ পাঠের সার্বজনীন প্লেয়ার",
     },
   ];
