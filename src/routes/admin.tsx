@@ -1,3 +1,4 @@
+import { GoogleSearchConsolePerformance } from "@/components/GoogleSearchConsolePerformance";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import React, { useState, useEffect, useMemo, lazy, Suspense } from "react";
@@ -897,6 +898,7 @@ function AdminPage() {
       icon: Globe,
       defaultTab: "seo-center",
       subItems: [
+        { tab: "seo-gsc", label: "গুগল সার্চ কনসোল পারফরম্যান্স" },
         { tab: "seo-center", label: "সার্চ কনসোল ও সাইটম্যাপ" },
         { tab: "seo-center", label: "আর্টিকেল এসইও অডিট" },
         { tab: "seo-center", label: "সার্চ ট্র্যাফিক ও রেফারেল" },
@@ -2056,7 +2058,14 @@ function AdminPage() {
               </TabsContent>
 
               {/* 1.2 SEO & SEARCH ENGINE CENTER */}
-              <TabsContent value="seo-center" className="mt-0 focus-visible:outline-none">
+                            {/* 1.1 GOOGLE SEARCH CONSOLE PERFORMANCE */}
+              <TabsContent value="seo-gsc" className="mt-0 focus-visible:outline-none">
+                <div className="space-y-4">
+                  <GoogleSearchConsolePerformance />
+                </div>
+              </TabsContent>
+
+<TabsContent value="seo-center" className="mt-0 focus-visible:outline-none">
                 <SeoCenterAdmin />
               </TabsContent>
 
