@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { MessageSquare, Send, User, Calendar, ShieldCheck, Reply, CornerDownRight, X, RefreshCw } from "lucide-react";
+import { MessageSquare, Send, User, Calendar, ShieldCheck, Reply, CornerDownRight, X, RefreshCw, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -16,6 +16,54 @@ const commentSchema = z.object({
   email: z.string().trim().email("সঠিক ইমেইল এড্রেস প্রদান করুন").max(120),
   content: z.string().trim().min(2, "মন্তব্য লিখুন").max(2000),
 });
+
+/**
+ * Auto-linkifies URLs inside user comments while preventing XSS.
+ * Converts http/https/www URLs into clean, safe, clickable links with nofollow and noopener.
+ */
+function renderLinkifiedText(text: string) {
+  if (!text) return null;
+
+  // Match URLs starting with http://, https://, or www.
+  const urlRegex = /(https?:\/\/[^\s<>"'()]+|www\.[^\s<>"'()]+)/gi;
+  const parts = text.split(urlRegex);
+
+  return parts.map((part, index) => {
+    if (!part) return null;
+
+    if (part.match(/^(https?:\/\/|www\.)/i)) {
+      let cleanUrl = part;
+      let trailingPunct = "";
+      const punctMatch = cleanUrl.match(/[.,!?:;)"'\]]+$/);
+      if (punctMatch) {
+        trailingPunct = punctMatch[0];
+        cleanUrl = cleanUrl.slice(0, -trailingPunct.length);
+      }
+
+      if (!cleanUrl) return <span key={index}>{part}</span>;
+
+      const href = cleanUrl.startsWith("www.") ? `https://${cleanUrl}` : cleanUrl;
+      const isInternal = cleanUrl.includes("quraan.bd") || cleanUrl.includes("wooniche.com");
+
+      return (
+        <span key={index}>
+          <a
+            href={href}
+            target={isInternal ? undefined : "_blank"}
+            rel={isInternal ? undefined : "noopener noreferrer nofollow"}
+            className="text-[#b88e58] dark:text-[#ecd599] hover:underline underline-offset-2 break-all font-medium transition-colors inline-flex items-center gap-0.5"
+          >
+            <span>{cleanUrl}</span>
+            {!isInternal && <ExternalLink className="size-3 inline-block shrink-0 opacity-70 ml-0.5" />}
+          </a>
+          {trailingPunct}
+        </span>
+      );
+    }
+
+    return <span key={index}>{part}</span>;
+  });
+}
 
 // ── Math Challenge helpers ──────────────────────────────────────────────────
 interface MathChallenge {
@@ -388,7 +436,7 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
                 </div>
 
                 <p className="text-foreground/90 leading-relaxed whitespace-pre-wrap font-serif">
-                  {c.content}
+                  {renderLinkifiedText(c.content)}
                 </p>
 
                 {/* উত্তর দেওয়ার টগল বাটন */}
@@ -501,8 +549,8 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
                             )}
                           </span>
                         </div>
-                        <p className="text-foreground/90 font-serif leading-relaxed pt-0.5">
-                          {reply.content}
+                        <p className="text-foreground/90 font-serif leading-relaxed pt-0.5 whitespace-pre-wrap">
+                          {renderLinkifiedText(reply.content)}
                         </p>
                       </div>
                     ))}
