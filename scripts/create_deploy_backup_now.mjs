@@ -79,7 +79,7 @@ function getLatestWorkerVersion(workerName, fallbackId) {
   return fallbackId;
 }
 
-const apexVersionFull = getLatestWorkerVersion("quran-explore-pro-5574", "294bbc09-da5e-4947-9fa4-6373f09af295");
+const apexVersionFull = getLatestWorkerVersion("quran-explore-pro-5574", "1f0c4d5a-3468-466b-8cdd-213f073ade92");
 const cfBuildNumber = apexVersionFull.substring(0, 8);
 
 // Filename format: cf-ID_Git-ID_Day_Date_Time
@@ -219,7 +219,7 @@ const metadata = {
     deployment_id: cfBuildNumber,
     worker_apex: {
       name: "quran-explore-pro-5574",
-      domain: "https://wooniche.com",
+      domain: "https://quraan.bd",
       version_id: apexVersionFull
     }
   },
