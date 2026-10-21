@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "33e172b4-f9f9-4364-8399-02930b5b1781",
+  "slug": "yajuj-majuj-unified-sovereign-matrix-4-82-scientific-reassessment",
+  "title_bn": "একীভূত সার্বভৌম ম্যাট্রিক্স: ৪:৮২ আয়াতের আলোতে ইয়াজুজ-মাজুজের গাঠনিক ও বৈজ্ঞানিক পুনর্মূল্যায়ন",
+  "title_en": "Unified Sovereign Matrix: Structural and Scientific Reassessment of Ya'juj and Ma'juj in Light of Verse 4:82",
+  "published_at": "2026-10-21T05:00:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "205613e3-32d4-4d5e-81b1-2becdc126759",
   "slug": "silicon-revolution-surah-naml-82-it-era-cosmic-signs",
   "title_bn": "সিলিকন রেভোলিউশন: সূরা আন-নামলের ৮২ নম্বর আয়াত এবং ইনফরমেশন টেকনোলজি যুগের মহাজাগতিক ইশারা",
