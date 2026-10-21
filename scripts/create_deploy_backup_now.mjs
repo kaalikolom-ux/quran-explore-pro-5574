@@ -79,11 +79,13 @@ function getLatestWorkerVersion(workerName, fallbackId) {
   return fallbackId;
 }
 
-const apexVersionFull = getLatestWorkerVersion("quran-explore-pro-5574", "1f0c4d5a-3468-466b-8cdd-213f073ade92");
+const apexVersionFull = getLatestWorkerVersion("quran-explore-pro-5574", "bbbac0ed-4841-4e15-8cb7-2469dd226e4c");
 const cfBuildNumber = apexVersionFull.substring(0, 8);
+const githubId = "kaalikolom-ux";
 
-// Filename format: cf-ID_Git-ID_Day_Date_Time
-const backupName = `${cfBuildNumber}_${commitHashShort}_${day}_${date}_${time}`;
+// Filename format: cf_build_ID + GidHub_ID + Commit + Day + Date + Time
+const backupName = `${cfBuildNumber}+${githubId}+${commitHashShort}+${day}+${date}+${time}`;
+const branchName = `${cfBuildNumber}_${commitHashShort}_${day}_${date}_${time}`;
 
 console.log(`=============================================================`);
 console.log(`📦 Creating Backup & GitHub Branch`);
@@ -99,12 +101,13 @@ console.log(`=============================================================\n`);
 console.log(`🌿 Creating and pushing Git branch: ${backupName}...`);
 try {
   execSync(`git branch -f "${backupName}" HEAD`, { stdio: "inherit", cwd: rootDir });
-  execSync(`git push -u origin main "${backupName}"`, {
+  execSync(`git branch -f "${branchName}" HEAD`, { stdio: "inherit", cwd: rootDir });
+  execSync(`git push -u origin main "${backupName}" "${branchName}"`, {
     stdio: "inherit",
     cwd: rootDir,
     env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
   });
-  console.log(`✅ Git branch '${backupName}' pushed to GitHub successfully!\n`);
+  console.log(`✅ Git branches '${backupName}' and '${branchName}' pushed to GitHub successfully!\n`);
 } catch (err) {
   console.error(`⚠️ Git branch push error for ${backupName}:`, err.message);
 }
