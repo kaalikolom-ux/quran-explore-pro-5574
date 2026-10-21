@@ -1,5 +1,5 @@
 import { useMemo, useEffect } from "react";
-import { createFileRoute, Link, useSearch, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useSearch, useNavigate, redirect } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { User, ArrowLeft, FileText } from "lucide-react";
 
@@ -15,11 +15,23 @@ import { ArticleCard } from "@/components/ArticleCard";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 export const Route = createFileRoute("/authors/$id")({
+  beforeLoad: ({ params }) => {
+    if (params.id === "13fa3770-af74-4052-8c49-60570fa6edb0") {
+      throw redirect({
+        to: "/authors/$id",
+        params: { id: "5b11dcbc-f2c6-4be7-ad4e-e4da21823f93" },
+        replace: true,
+      });
+    }
+  },
   validateSearch: (search: Record<string, unknown>) => ({
     page: search.page ? Math.max(1, Math.floor(Number(search.page) || 1)) : undefined,
   }),
   head: ({ params }) => {
-    const authorObj = STATIC_AUTHORS[params.id];
+    const authorId = params.id === "13fa3770-af74-4052-8c49-60570fa6edb0"
+      ? "5b11dcbc-f2c6-4be7-ad4e-e4da21823f93"
+      : params.id;
+    const authorObj = STATIC_AUTHORS[authorId];
     const authorName = authorObj?.name_bn || authorObj?.name_en || "লেখক";
     const pageTitle = `${authorName} — লেখক প্রোফাইল ও প্রবন্ধসমূহ | কুরআন অন্বেষা`;
     const pageDesc = authorObj?.bio_bn
@@ -30,12 +42,12 @@ export const Route = createFileRoute("/authors/$id")({
         { title: pageTitle },
         { name: "description", content: pageDesc },
         { property: "og:type", content: "profile" },
-        { property: "og:url", content: `https://quraan.bd/authors/${params.id}` },
+        { property: "og:url", content: `https://quraan.bd/authors/${authorId}` },
         { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
         { property: "og:title", content: pageTitle },
         { property: "og:description", content: pageDesc },
-        { property: "og:image", content: "https://quraan.bd/og-image.jpg" },
-        { property: "og:image:secure_url", content: "https://quraan.bd/og-image.jpg" },
+        { property: "og:image", content: authorObj?.image_url || "https://quraan.bd/og-image.jpg" },
+        { property: "og:image:secure_url", content: authorObj?.image_url || "https://quraan.bd/og-image.jpg" },
         { property: "og:image:type", content: "image/jpeg" },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
@@ -43,10 +55,10 @@ export const Route = createFileRoute("/authors/$id")({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: pageTitle },
         { name: "twitter:description", content: pageDesc },
-        { name: "twitter:image", content: "https://quraan.bd/og-image.jpg" },
+        { name: "twitter:image", content: authorObj?.image_url || "https://quraan.bd/og-image.jpg" },
       ],
       links: [
-        { rel: "canonical", href: `https://quraan.bd/authors/${params.id}` },
+        { rel: "canonical", href: `https://quraan.bd/authors/${authorId}` },
       ],
     };
   },
@@ -67,8 +79,12 @@ function getCleanExcerpt(content?: string | null, excerpt?: string | null, maxLe
 }
 
 function AuthorDetailPage() {
-  const { id } = Route.useParams();
+  const { id: rawId } = Route.useParams();
+  const id = rawId === "13fa3770-af74-4052-8c49-60570fa6edb0" ? "5b11dcbc-f2c6-4be7-ad4e-e4da21823f93" : rawId;
   const { lang } = usePrefs();
+  const searchParams = useSearch({ from: "/authors/$id" });
+  const navigate = useNavigate();
+  const postsPerPage = useResponsivePageSize(18, 10);
 
   const initialAuthorData = useMemo(() => {
     const staticAuthor = STATIC_AUTHORS[id];
@@ -172,7 +188,45 @@ function AuthorDetailPage() {
     },
   });
 
-  if (isLoading) {
+  const authorArticles = author?.articles || [];
+  const rawPage = searchParams.page ? Math.max(1, Number(searchParams.page)) : 1;
+  const totalPages = Math.max(1, Math.ceil(authorArticles.length / postsPerPage));
+  const currentPage = Math.min(rawPage, totalPages);
+  const paginatedArticles = authorArticles.slice(
+    (currentPage - 1) * postsPerPage,
+    currentPage * postsPerPage
+  );
+
+  useEffect(() => {
+    if (rawPage > totalPages && totalPages > 0 && author) {
+      navigate({
+        to: "/authors/$id",
+        params: { id },
+        search: (prev: any) => ({
+          ...prev,
+          page: totalPages === 1 ? undefined : totalPages,
+        }),
+        replace: true,
+      });
+    }
+  }, [rawPage, totalPages, id, navigate, Boolean(author)]);
+
+  const handlePageChange = (newPage: number) => {
+    navigate({
+      to: "/authors/$id",
+      params: { id },
+      search: (prev: any) => ({
+        ...prev,
+        page: newPage === 1 ? undefined : newPage,
+      }),
+    });
+    const el = document.getElementById("author-articles-section");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  if (isLoading && !author) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-20 text-center text-xs text-muted-foreground">
         লেখক প্রোফাইল ও পোস্ট লোড হচ্ছে...
@@ -195,47 +249,6 @@ function AuthorDetailPage() {
 
   const name = lang === "en" && author.name_en ? author.name_en : author.name_bn;
   const bio = lang === "en" && author.bio_en ? author.bio_en : author.bio_bn;
-  const authorArticles = author.articles || [];
-
-  const searchParams = useSearch({ from: "/authors/$id" });
-  const navigate = useNavigate();
-  const postsPerPage = useResponsivePageSize(18, 10);
-  const rawPage = searchParams.page ? Math.max(1, Number(searchParams.page)) : 1;
-  const totalPages = Math.max(1, Math.ceil(authorArticles.length / postsPerPage));
-  const currentPage = Math.min(rawPage, totalPages);
-  const paginatedArticles = authorArticles.slice(
-    (currentPage - 1) * postsPerPage,
-    currentPage * postsPerPage
-  );
-
-  useEffect(() => {
-    if (rawPage > totalPages && totalPages > 0) {
-      navigate({
-        to: "/authors/$id",
-        params: { id },
-        search: (prev: any) => ({
-          ...prev,
-          page: totalPages === 1 ? undefined : totalPages,
-        }),
-        replace: true,
-      });
-    }
-  }, [rawPage, totalPages, id, navigate]);
-
-  const handlePageChange = (newPage: number) => {
-    navigate({
-      to: "/authors/$id",
-      params: { id },
-      search: (prev: any) => ({
-        ...prev,
-        page: newPage === 1 ? undefined : newPage,
-      }),
-    });
-    const el = document.getElementById("author-articles-section");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14 space-y-10">

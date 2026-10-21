@@ -17,14 +17,19 @@ function toBnDigits(num: number | string, isBn: boolean): string {
   return String(num).replace(/\d/g, (d) => bn[Number(d)]);
 }
 
+function normalizeAuthorName(name?: string | null): string {
+  if (!name) return "";
+  return name.trim().toLowerCase().replace(/উসমানি/g, "ওসমানি");
+}
+
 function getAuthorPublishedArticles(author: any) {
   const dbArticles = Array.isArray(author.articles)
     ? author.articles.filter((a: any) => a.published && !a.deleted_at)
     : [];
 
   const authorId = author.id;
-  const authorNameBn = (author.name_bn || "").trim().toLowerCase();
-  const authorNameEn = (author.name_en || "").trim().toLowerCase();
+  const authorNameBnNorm = normalizeAuthorName(author.name_bn);
+  const authorNameEnNorm = (author.name_en || "").trim().toLowerCase();
   const isAlamM = authorId === "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1";
 
   const staticArticles = STATIC_ARTICLES_META.filter((sa) => {
@@ -33,16 +38,16 @@ function getAuthorPublishedArticles(author: any) {
     if (sa.author?.id && sa.author.id === authorId) return true;
     if (isAlamM && !sa.author_id && !sa.author?.id) return true;
     if (
-      authorNameBn &&
+      authorNameBnNorm &&
       sa.author?.name_bn &&
-      sa.author.name_bn.trim().toLowerCase() === authorNameBn
+      normalizeAuthorName(sa.author.name_bn) === authorNameBnNorm
     ) {
       return true;
     }
     if (
-      authorNameEn &&
+      authorNameEnNorm &&
       sa.author?.name_en &&
-      sa.author.name_en.trim().toLowerCase() === authorNameEn
+      sa.author.name_en.trim().toLowerCase() === authorNameEnNorm
     ) {
       return true;
     }
@@ -135,16 +140,33 @@ function AuthorsDirectoryPage() {
         });
       });
 
-      // ২. ডাটাবেজ লেখক ও আর্টিকেল মার্জ
+      // ২. ডাটাবেজ লেখক ও আর্টিকেল মার্জ (আইডি বা নাম সাদৃশ্য অনুযায়ী মার্জ করে ডুপ্লিকেট রোধ)
       dbAuthors.forEach((dbA: any) => {
-        const existing = authorMap.get(dbA.id);
+        let existingKey = dbA.id;
+        if (!authorMap.has(existingKey)) {
+          for (const [key, val] of authorMap.entries()) {
+            if (
+              (val.name_bn && normalizeAuthorName(val.name_bn) === normalizeAuthorName(dbA.name_bn)) ||
+              (val.name_en && val.name_en.trim().toLowerCase() === (dbA.name_en || "").trim().toLowerCase())
+            ) {
+              existingKey = key;
+              break;
+            }
+          }
+        }
+        const existing = authorMap.get(existingKey);
         const mergedArticles = getAuthorPublishedArticles({
           ...existing,
           ...dbA,
         });
-        authorMap.set(dbA.id, {
+        const finalId = dbA.id || existing?.id || existingKey;
+        if (existingKey !== finalId) {
+          authorMap.delete(existingKey);
+        }
+        authorMap.set(finalId, {
           ...(existing || {}),
           ...dbA,
+          id: finalId,
           articles: mergedArticles,
           publishedCount: mergedArticles.length,
         });
