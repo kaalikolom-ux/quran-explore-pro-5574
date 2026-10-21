@@ -149,7 +149,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:locale", content: "bn_BD" },
       { property: "og:locale:alternate", content: "en_US" },
       ...(DEFAULT_FB_APP_ID ? [{ property: "fb:app_id", content: DEFAULT_FB_APP_ID }] : []),
-      { name: "theme-color", content: "#fbf7ee" },
+      { name: "theme-color", content: "#f1e2cb" },
       ...((typeof process !== "undefined" && (process.env?.GOOGLE_SITE_VERIFICATION || process.env?.VITE_GOOGLE_SITE_VERIFICATION)) ||
       (typeof import.meta !== "undefined" && ((import.meta as any).env?.GOOGLE_SITE_VERIFICATION || (import.meta as any).env?.VITE_GOOGLE_SITE_VERIFICATION))
         ? [{
@@ -265,7 +265,7 @@ function RootShell({ children }: { children: ReactNode }) {
             __html: `
               :root{--background:#0b0f13;--foreground:#f4f4f6;--primary:#b88e58;--card:#12171f;--border:rgba(184,142,88,0.22);--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(184,142,88,0.20) 0%,transparent 75%),linear-gradient(180deg,#18140e 0%,#111419 45%,#0b0f13 100%)}
               html.dark{--background:#0b0f13;--foreground:#f4f4f6;--primary:#b88e58;--card:#12171f;--border:rgba(184,142,88,0.22);--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(184,142,88,0.20) 0%,transparent 75%),linear-gradient(180deg,#18140e 0%,#111419 45%,#0b0f13 100%)}
-              html.theme-sepia{--background:#fbf7ee;--foreground:#2c231b;--primary:#a16e03;--card:#f4ecdc;--border:#e2d3bb;--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(225,175,95,0.32) 0%,transparent 75%),linear-gradient(180deg,#d3b88e 0%,#e1cbb0 35%,#eedfc8 70%,#fbf7ee 100%)}
+              html.theme-sepia{--background:#f1e2cb;--foreground:#2c231b;--primary:#9b6803;--card:#fff9ef;--border:#dbcebb;--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(225,175,95,0.32) 0%,transparent 75%),linear-gradient(180deg,#d3b88e 0%,#e1cbb0 35%,#ebd8be 70%,#f1e2cb 100%)}
               html,body{margin:0;padding:0;background-color:var(--background,#0b0f13);color:var(--foreground,#f4f4f6);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
               a{color:inherit;text-decoration:none}
               svg{max-width:100%}

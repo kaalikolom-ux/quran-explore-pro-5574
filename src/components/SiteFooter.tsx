@@ -233,7 +233,7 @@ export function SiteFooter() {
               </div>
 
               {subscribed ? (
-                <div className="flex items-center gap-2 rounded-xl bg-[#fbf7ee]/90 dark:bg-[#12171f]/90 backdrop-blur-xs p-3 text-xs text-foreground border border-[#c4aa82]/40 dark:border-border/80">
+                <div className="flex items-center gap-2 rounded-xl bg-[#fff9ef]/95 dark:bg-[#12171f]/90 backdrop-blur-xs p-3 text-xs text-foreground border border-[#c4aa82]/40 dark:border-border/80">
                   <CheckCircle2 className="size-4 text-[#b88e58] dark:text-[#ecd599]" />
                   <span>{lang === "en" ? "Subscribed successfully!" : "সফলভাবে সাবস্ক্রাইব করা হয়েছে!"}</span>
                 </div>
@@ -245,7 +245,7 @@ export function SiteFooter() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="h-10 rounded-xl border-[#c4aa82]/50 dark:border-border/80 bg-[#fbf7ee]/90 dark:bg-[#12171f]/90 text-foreground placeholder:text-muted-foreground text-xs backdrop-blur-xs focus-visible:border-primary"
+                    className="h-10 rounded-xl border-[#c4aa82]/50 dark:border-border/80 bg-[#fff9ef]/95 dark:bg-[#12171f]/90 text-foreground placeholder:text-muted-foreground text-xs backdrop-blur-xs focus-visible:border-primary"
                   />
                   <Button
                     type="submit"

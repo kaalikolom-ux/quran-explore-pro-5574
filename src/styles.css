@@ -130,39 +130,39 @@
 }
 
 :root {
-  --chrome: #f5ece0;
+  --chrome: #ebe0cf;
   --chrome-foreground: #2c231b;
   --radius: 0.75rem;
 
-  --background: #fbf7ee;
+  --background: #f1e2cb;
   --foreground: #2c231b;
-  --card: #f4ecdc;
+  --card: #fff9ef;
   --card-foreground: #2c231b;
-  --popover: #f6eedf;
+  --popover: #fff9ef;
   --popover-foreground: #2c231b;
-  --primary: #a16e03;
+  --primary: #9b6803;
   --primary-foreground: #ffffff;
-  --secondary: #ede2cf;
+  --secondary: #e6d5bd;
   --secondary-foreground: #2c231b;
-  --muted: #eee4d1;
-  --muted-foreground: #675b4c;
-  --accent: #e5d8be;
-  --accent-foreground: #a16e03;
+  --muted: #e7d8c1;
+  --muted-foreground: #6c5d4b;
+  --accent: #ebdcc6;
+  --accent-foreground: #5c4118;
   --destructive: #b02a37;
   --destructive-foreground: #ffffff;
-  --border: #e2d3bb;
-  --input: #e2d3bb;
+  --border: #dbcebb;
+  --input: #dbcebb;
   --ring: #b8860b;
-  --sidebar: #f5ece0;
+  --sidebar: #ebe0cf;
   --sidebar-foreground: #2c231b;
-  --sidebar-primary: #a16e03;
+  --sidebar-primary: #9b6803;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e8dbca;
-  --sidebar-accent-foreground: #a16e03;
-  --sidebar-border: #e2d3bb;
-  --sidebar-ring: #a16e03;
+  --sidebar-accent: #e2d2bb;
+  --sidebar-accent-foreground: #9b6803;
+  --sidebar-border: #dbcebb;
+  --sidebar-ring: #9b6803;
 
-  --gradient-hero: radial-gradient(ellipse 80% 65% at 50% -5%, rgba(225, 175, 95, 0.32) 0%, transparent 75%), linear-gradient(180deg, #d3b88e 0%, #e1cbb0 35%, #eedfc8 70%, #fbf7ee 100%);
+  --gradient-hero: radial-gradient(ellipse 80% 65% at 50% -5%, rgba(225, 175, 95, 0.32) 0%, transparent 75%), linear-gradient(180deg, #d3b88e 0%, #e1cbb0 35%, #ebd8be 70%, #f1e2cb 100%);
 
   /* Notice badge & card colors — Light Golden style */
   --sparkle-glow: rgba(184, 134, 11, 0.12);
@@ -174,35 +174,38 @@
 
 /* ১. মুসহাফ ওয়ার্ম পেপার / সেপিয়া (চোখের জন্য সেরা প্রশান্তিদায়ক থিম) */
 .theme-sepia {
-  --background: #fbf7ee;
+  --chrome: #ebe0cf;
+  --chrome-foreground: #2c231b;
+
+  --background: #f1e2cb;
   --foreground: #2c231b;
-  --card: #f4ecdc;
+  --card: #fff9ef;
   --card-foreground: #2c231b;
-  --popover: #f6eedf;
+  --popover: #fff9ef;
   --popover-foreground: #2c231b;
-  --primary: #a16e03;
+  --primary: #9b6803;
   --primary-foreground: #ffffff;
-  --secondary: #ede2cf;
+  --secondary: #e6d5bd;
   --secondary-foreground: #2c231b;
-  --muted: #eee4d1;
-  --muted-foreground: #675b4c;
-  --accent: #e5d8be;
-  --accent-foreground: #a16e03;
+  --muted: #e7d8c1;
+  --muted-foreground: #6c5d4b;
+  --accent: #ebdcc6;
+  --accent-foreground: #5c4118;
   --destructive: #b02a37;
   --destructive-foreground: #ffffff;
-  --border: #e2d3bb;
-  --input: #e2d3bb;
+  --border: #dbcebb;
+  --input: #dbcebb;
   --ring: #b8860b;
-  --sidebar: #f5ece0;
+  --sidebar: #ebe0cf;
   --sidebar-foreground: #2c231b;
-  --sidebar-primary: #a16e03;
+  --sidebar-primary: #9b6803;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e8dbca;
-  --sidebar-accent-foreground: #a16e03;
-  --sidebar-border: #e2d3bb;
-  --sidebar-ring: #a16e03;
+  --sidebar-accent: #e2d2bb;
+  --sidebar-accent-foreground: #9b6803;
+  --sidebar-border: #dbcebb;
+  --sidebar-ring: #9b6803;
 
-  --gradient-hero: radial-gradient(ellipse 80% 65% at 50% -5%, rgba(225, 175, 95, 0.32) 0%, transparent 75%), linear-gradient(180deg, #d3b88e 0%, #e1cbb0 35%, #eedfc8 70%, #fbf7ee 100%);
+  --gradient-hero: radial-gradient(ellipse 80% 65% at 50% -5%, rgba(225, 175, 95, 0.32) 0%, transparent 75%), linear-gradient(180deg, #d3b88e 0%, #e1cbb0 35%, #ebd8be 70%, #f1e2cb 100%);
 
   --sparkle-glow: rgba(184, 134, 11, 0.12);
   --sparkle-border: rgba(184, 134, 11, 0.45);
@@ -900,10 +903,10 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
 
 /* Theme 1: Mushaf Sepia overrides for 3D Hero Manifesto */
 .theme-sepia .hero-3d-compact-card {
-  background: rgba(251, 247, 238, 0.92);
+  background: rgba(255, 249, 239, 0.95);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid #c4aa82;
+  border: 1px solid #dbcebb;
   border-top: 1.5px solid #dfc7a5;
   border-bottom: 2px solid #b3946a;
   box-shadow: 
@@ -1059,3 +1062,8 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
   color: #ecd599 !important;
   text-shadow: 0 2px 14px rgba(236, 213, 153, 0.6) !important;
 }
+/* Light / Sepia Mode Surah Card Hover Crisp Definition */
+.theme-sepia .progressive-surah-card:hover {
+  background-color: #ffffff;
+  border-color: #c9b9a2;
+}

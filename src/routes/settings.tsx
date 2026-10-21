@@ -464,16 +464,16 @@ function SettingsPage() {
           <button
             type="button"
             onClick={() => setThemeMode("sepia")}
-            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3.5 sm:p-4 text-left transition-all cursor-pointer bg-[#fbf7ee] ${
+            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3.5 sm:p-4 text-left transition-all cursor-pointer bg-[#f1e2cb] ${
               themeMode === "sepia"
                 ? "border-[#a16e03] ring-2 ring-[#a16e03]/40 shadow-md scale-[1.01]"
-                : "border-[#e2d3bb] hover:border-[#a16e03]/60 shadow-xs"
+                : "border-[#dbcebb] hover:border-[#a16e03]/60 shadow-xs"
             }`}
           >
             <div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2c231b]">
-                  <span className="size-3.5 rounded-full bg-[#f4ecdc] border border-[#e2d3bb] inline-block shadow-xs shrink-0" />
+                  <span className="size-3.5 rounded-full bg-[#fff9ef] border border-[#dbcebb] inline-block shadow-xs shrink-0" />
                   {lang === "bn" ? "মুসহাফ সেপিয়া" : "Mushaf Sepia"}
                 </span>
                 <Sun className="size-4 text-[#b07818]" />
@@ -484,7 +484,7 @@ function SettingsPage() {
                   : "Warm parchment cream tone with zero harsh glare."}
               </p>
             </div>
-            <div className="mt-3 flex items-center justify-between border-t border-[#e2d3bb] pt-2 text-[11px]">
+            <div className="mt-3 flex items-center justify-between border-t border-[#dbcebb] pt-2 text-[11px]">
               <span className="font-mono text-[#a16e03] font-bold">
                 {themeMode === "sepia" ? "✓ " + (lang === "bn" ? "সক্রিয়" : "Active") : (lang === "bn" ? "নির্বাচন করুন" : "Select")}
               </span>

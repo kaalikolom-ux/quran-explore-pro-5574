@@ -53,7 +53,7 @@ export function PageHeroBackground({
       </picture>
 
       {/* Sepia warm radiant ambient tint overlay for Light theme */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#d3b88e]/35 via-transparent to-[#fbf7ee]/70 dark:hidden pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#d3b88e]/35 via-transparent to-[#f1e2cb]/80 dark:hidden pointer-events-none" />
 
       {/* Optional smooth top fade into body background */}
       {fadeTop && (

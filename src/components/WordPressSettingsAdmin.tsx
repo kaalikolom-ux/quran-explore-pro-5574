@@ -2067,7 +2067,7 @@ export function WordPressSettingsAdmin({
                 <button
                   type="button"
                   onClick={() => setThemeMode("sepia")}
-                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#fbf7ee] ${
+                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#f1e2cb] ${
                     themeMode === "sepia"
                       ? "border-[#a16e03] ring-2 ring-[#a16e03]/40 shadow-sm"
                       : "border-[#e2d3bb] hover:border-[#a16e03]/60 shadow-2xs"
@@ -2075,7 +2075,7 @@ export function WordPressSettingsAdmin({
                 >
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5 text-xs font-bold text-[#2c231b]">
-                      <span className="size-3 rounded-full bg-[#f4ecdc] border border-[#e2d3bb] inline-block shadow-2xs shrink-0" />
+                      <span className="size-3 rounded-full bg-[#fff9ef] border border-[#dbcebb] inline-block shadow-2xs shrink-0" />
                       মুসহাফ সেপিয়া
                     </span>
                     <Sun className="size-3 text-[#b07818]" />

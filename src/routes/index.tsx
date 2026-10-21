@@ -446,7 +446,7 @@ function HomePage() {
             />
           </picture>
           {/* Sepia warm radiant ambient tint overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#d3b88e]/35 via-transparent to-[#fbf7ee]/70 dark:hidden pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#d3b88e]/35 via-transparent to-[#f1e2cb]/80 dark:hidden pointer-events-none" />
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-6 sm:pt-10 md:pt-12 flex flex-col items-center text-center sm:items-start sm:text-left">
@@ -567,7 +567,7 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#b88e58] text-[#2c231b] hover:text-black shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-black dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
+              className="h-11 sm:h-12 w-full rounded-xl border border-[#dbcebb] hover:border-[#b88e58] bg-[#fff9ef]/95 hover:bg-[#b88e58] text-[#2c231b] hover:text-black shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-black dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
             >
               <Link to="/lexicon" className="flex items-center justify-center gap-2 group-hover:text-black">
                 <BookA className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58] group-hover:text-black transition-colors" />
@@ -579,7 +579,7 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#b88e58] text-[#2c231b] hover:text-black shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-black dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
+              className="h-11 sm:h-12 w-full rounded-xl border border-[#dbcebb] hover:border-[#b88e58] bg-[#fff9ef]/95 hover:bg-[#b88e58] text-[#2c231b] hover:text-black shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-black dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
             >
               <a
                 href="#latest-articles-section"
@@ -608,7 +608,7 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#c4aa82] hover:border-[#b88e58] bg-[#fbf7ee]/92 hover:bg-[#b88e58] text-[#2c231b] hover:text-black shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-black dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
+              className="h-11 sm:h-12 w-full rounded-xl border border-[#dbcebb] hover:border-[#b88e58] bg-[#fff9ef]/95 hover:bg-[#b88e58] text-[#2c231b] hover:text-black shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-black dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
             >
               <Link to={isAdmin ? "/admin" : "/settings"} className="flex items-center justify-center gap-2 group-hover:text-black">
                 {isAdmin ? (
@@ -1106,7 +1106,7 @@ function HomePage() {
               </div>
 
               <div className="space-y-4">
-                <div className="rounded-xl border border-[#c4aa82]/40 dark:border-[#b88e58]/30 bg-[#fbf7ee]/85 dark:bg-[#12171f]/85 p-4 backdrop-blur-xs">
+                <div className="rounded-xl border border-[#dbcebb]/80 dark:border-[#b88e58]/30 bg-[#fff9ef]/90 dark:bg-[#12171f]/85 p-4 backdrop-blur-xs">
                   <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
                     {lang === "bn" ? "১. শব্দে শব্দে অর্থ পড়ার সুবিধা কী?" : "1. What is the benefit of word-by-word reading?"}
                   </h4>
@@ -1121,7 +1121,7 @@ function HomePage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#c4aa82]/40 dark:border-[#b88e58]/30 bg-[#fbf7ee]/85 dark:bg-[#12171f]/85 p-4 backdrop-blur-xs">
+                <div className="rounded-xl border border-[#dbcebb]/80 dark:border-[#b88e58]/30 bg-[#fff9ef]/90 dark:bg-[#12171f]/85 p-4 backdrop-blur-xs">
                   <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
                     {lang === "bn" ? "২. কুরআন অন্বেষা কি অফলাইনে কাজ করে?" : "2. Does Quran Explorer work offline?"}
                   </h4>
@@ -1132,7 +1132,7 @@ function HomePage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#c4aa82]/40 dark:border-[#b88e58]/30 bg-[#fbf7ee]/85 dark:bg-[#12171f]/85 p-4 backdrop-blur-xs">
+                <div className="rounded-xl border border-[#dbcebb]/80 dark:border-[#b88e58]/30 bg-[#fff9ef]/90 dark:bg-[#12171f]/85 p-4 backdrop-blur-xs">
                   <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
                     {lang === "bn" ? "৩. আমি কীভাবে নির্দিষ্ট বিষয় বা আয়াত অনুসন্ধান করব?" : "3. How do I search for specific topics or verses?"}
                   </h4>
