@@ -19,7 +19,7 @@ export function SocialShareBar({
 }: SocialShareBarProps) {
   const [copied, setCopied] = useState(false);
   const [activeUrl, setActiveUrl] = useState<string>(() => {
-    if (url && url !== "https://quraan.bd/" && url !== "https://quraan.bd" && url !== "https://wooniche.com/" && url !== "https://wooniche.com") {
+    if (url && url !== "https://quraan.bd/" && url !== "https://quraan.bd") {
       return url;
     }
     if (typeof window !== "undefined" && window.location.href) {
@@ -30,7 +30,7 @@ export function SocialShareBar({
 
   React.useEffect(() => {
     if (typeof window !== "undefined") {
-      if (url && url !== "https://quraan.bd/" && url !== "https://quraan.bd" && url !== "https://wooniche.com/" && url !== "https://wooniche.com") {
+      if (url && url !== "https://quraan.bd/" && url !== "https://quraan.bd") {
         setActiveUrl(url);
       } else {
         setActiveUrl(window.location.href);

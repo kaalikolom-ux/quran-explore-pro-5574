@@ -43,7 +43,7 @@ function renderLinkifiedText(text: string) {
       if (!cleanUrl) return <span key={index}>{part}</span>;
 
       const href = cleanUrl.startsWith("www.") ? `https://${cleanUrl}` : cleanUrl;
-      const isInternal = cleanUrl.includes("quraan.bd") || cleanUrl.includes("wooniche.com");
+      const isInternal = cleanUrl.includes("quraan.bd");
 
       return (
         <span key={index}>

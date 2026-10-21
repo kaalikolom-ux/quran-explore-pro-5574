@@ -9,7 +9,7 @@ normalizeHeadersFile(path.resolve("public/_headers"));
 
 const wranglerConfigPath = path.resolve(".output/server/wrangler.json");
 const targetWorkers = [
-  "quran-explore-pro-5574", // Powers quraan.bd (Primary) & wooniche.com (301 Permanent Redirect)
+  "quran-explore-pro-5574", // Powers quraan.bd (Primary)
 ];
 
 for (const workerName of targetWorkers) {
@@ -43,4 +43,4 @@ for (const workerName of targetWorkers) {
   console.log(`✅ Successfully deployed to Worker: ${workerName}!`);
 }
 
-console.log(`\n🎉 Full deployment completed for quraan.bd (Primary) & wooniche.com (301 Permanent Redirect)!`);
+console.log(`\n🎉 Full deployment completed for quraan.bd!`);
