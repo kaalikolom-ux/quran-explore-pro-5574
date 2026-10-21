@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "205613e3-32d4-4d5e-81b1-2becdc126759",
+  "slug": "silicon-revolution-surah-naml-82-it-era-cosmic-signs",
+  "title_bn": "সিলিকন রেভোলিউশন: সূরা আন-নামলের ৮২ নম্বর আয়াত এবং ইনফরমেশন টেকনোলজি যুগের মহাজাগতিক ইশারা",
+  "title_en": "Silicon Revolution: Surah An-Naml Verse 82 and Cosmic Signs of the Information Technology Era",
+  "published_at": "2026-10-21T03:10:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "7116ffed-6074-4403-aafd-691c10d2fa1c",
   "slug": "inner-peace-and-true-success-quranic-illumination",
   "title_bn": "অন্তরের প্রশান্তি ও প্রকৃত সফলতার সন্ধানে: কুরআনের আলোকচ্ছটা",

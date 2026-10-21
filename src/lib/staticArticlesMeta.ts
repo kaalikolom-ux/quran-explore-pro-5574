@@ -3,6 +3,81 @@ import type { StaticArticleMeta } from "./staticCategories.ts";
 
 export const STATIC_ARTICLES_META: StaticArticleMeta[] = [
   {
+    "id": "205613e3-32d4-4d5e-81b1-2becdc126759",
+    "slug": "silicon-revolution-surah-naml-82-it-era-cosmic-signs",
+    "title_bn": "সিলিকন রেভোলিউশন: সূরা আন-নামলের ৮২ নম্বর আয়াত এবং ইনফরমেশন টেকনোলজি যুগের মহাজাগতিক ইশারা",
+    "title_en": "Silicon Revolution: Surah An-Naml Verse 82 and Cosmic Signs of the Information Technology Era",
+    "excerpt_bn": "আধুনিক তথ্যপ্রযুক্তির চরম উৎকর্ষে পবিত্র কুরআনের শব্দার্থবিজ্ঞান ও সূরা নিসার ৪:৮২ ফিল্টারের আলোকে সূরা আন-নামলের ৮২ নম্বর আয়াতের 'দাব্বাতুল আরদ'-এর পুনর্মূল্যায়ন: কোনো কাল্পনিক পৌরাণিক জীব নয়, বরং ভূগর্ভস্থ সিলিকন, সেমিকন্ডাক্টরের ধীর চলনপ্রক্রিয়া ও এআই চালিত তথ্যপ্রযুক্তির মহাজাগতিক ইশারা। লেখক: তাওফিক উসমানি।",
+    "excerpt_en": "A groundbreaking linguistic and technological exploration into Surah An-Naml (27:82) reassessing 'Dabbatul Ard': not a mythical creature, but semiconductor microchips, silicon technology, and AI communicating with humanity in the information era by Tawfiq Usmani.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-10-21T03:10:00.000Z",
+    "created_at": "2026-10-21T03:10:00.000Z",
+    "updated_at": "2026-10-21T03:10:00.000Z",
+    "tags": [
+      "কুরআনিক",
+      "গবেষণা",
+      "সিলিকন রেভোলিউশন",
+      "সূরা আন-নামল ৮২",
+      "দাব্বাতুল আরদ",
+      "সেমিকন্ডাক্টর",
+      "কৃত্রিম বুদ্ধিমত্তা",
+      "তথ্যপ্রযুক্তি",
+      "শব্দার্থবিজ্ঞান",
+      "সূরা নিসা ৪:৮২",
+      "তাওফিক উসমানি"
+    ],
+    "author_id": "13fa3770-af74-4052-8c49-60570fa6edb0",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+    ],
+    "author": {
+      "id": "13fa3770-af74-4052-8c49-60570fa6edb0",
+      "name_bn": "তাওফিক উসমানি",
+      "name_en": "Tawfiq Usmani",
+      "bio_bn": "পবিত্র কুরআনের শব্দার্থবিজ্ঞান, তুলনামূলক বিশ্লেষণ এবং আধুনিক তথ্যপ্রযুক্তির আলোকে মহাজাগতিক ইশারা অন্বেষণকারী গবেষক ও চিন্তাবিদ।",
+      "bio_en": "Researcher and thinker exploring Quranic semantics, comparative linguistics, and cosmic indications in the light of modern information technology.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790917437/tawfiq_usmani.jpg"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    "categories": [
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+        "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+        "sort_order": 2,
+        "is_restricted": false,
+        "show_in_menu": true
+      },
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research",
+        "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+        "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+        "sort_order": 4,
+        "is_restricted": false,
+        "show_in_menu": true
+      }
+    ]
+  },
+  {
   "id": "7116ffed-6074-4403-aafd-691c10d2fa1c",
   "slug": "inner-peace-and-true-success-quranic-illumination",
   "title_bn": "অন্তরের প্রশান্তি ও প্রকৃত সফলতার সন্ধানে: কুরআনের আলোকচ্ছটা",

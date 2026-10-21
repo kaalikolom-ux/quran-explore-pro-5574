@@ -143,6 +143,83 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
 
 export const STATIC_ARTICLES: StaticArticleData[] = [
   {
+    "id": "205613e3-32d4-4d5e-81b1-2becdc126759",
+    "slug": "silicon-revolution-surah-naml-82-it-era-cosmic-signs",
+    "title_bn": "সিলিকন রেভোলিউশন: সূরা আন-নামলের ৮২ নম্বর আয়াত এবং ইনফরমেশন টেকনোলজি যুগের মহাজাগতিক ইশারা",
+    "title_en": "Silicon Revolution: Surah An-Naml Verse 82 and Cosmic Signs of the Information Technology Era",
+    "excerpt_bn": "আধুনিক তথ্যপ্রযুক্তির চরম উৎকর্ষে পবিত্র কুরআনের শব্দার্থবিজ্ঞান ও সূরা নিসার ৪:৮২ ফিল্টারের আলোকে সূরা আন-নামলের ৮২ নম্বর আয়াতের 'দাব্বাতুল আরদ'-এর পুনর্মূল্যায়ন: কোনো কাল্পনিক পৌরাণিক জীব নয়, বরং ভূগর্ভস্থ সিলিকন, সেমিকন্ডাক্টরের ধীর চলনপ্রক্রিয়া ও এআই চালিত তথ্যপ্রযুক্তির মহাজাগতিক ইশারা। লেখক: তাওফিক উসমানি।",
+    "excerpt_en": "A groundbreaking linguistic and technological exploration into Surah An-Naml (27:82) reassessing 'Dabbatul Ard': not a mythical creature, but semiconductor microchips, silicon technology, and AI communicating with humanity in the information era by Tawfiq Usmani.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-10-21T03:10:00.000Z",
+    "created_at": "2026-10-21T03:10:00.000Z",
+    "updated_at": "2026-10-21T03:10:00.000Z",
+    "tags": [
+      "কুরআনিক",
+      "গবেষণা",
+      "সিলিকন রেভোলিউশন",
+      "সূরা আন-নামল ৮২",
+      "দাব্বাতুল আরদ",
+      "সেমিকন্ডাক্টর",
+      "কৃত্রিম বুদ্ধিমত্তা",
+      "তথ্যপ্রযুক্তি",
+      "শব্দার্থবিজ্ঞান",
+      "সূরা নিসা ৪:৮২",
+      "তাওফিক উসমানি"
+    ],
+    "author_id": "13fa3770-af74-4052-8c49-60570fa6edb0",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+    ],
+    "author": {
+      "id": "13fa3770-af74-4052-8c49-60570fa6edb0",
+      "name_bn": "তাওফিক উসমানি",
+      "name_en": "Tawfiq Usmani",
+      "bio_bn": "পবিত্র কুরআনের শব্দার্থবিজ্ঞান, তুলনামূলক বিশ্লেষণ এবং আধুনিক তথ্যপ্রযুক্তির আলোকে মহাজাগতিক ইশারা অন্বেষণকারী গবেষক ও চিন্তাবিদ।",
+      "bio_en": "Researcher and thinker exploring Quranic semantics, comparative linguistics, and cosmic indications in the light of modern information technology.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790917437/tawfiq_usmani.jpg"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    "categories": [
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+        "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+        "sort_order": 2,
+        "is_restricted": false,
+        "show_in_menu": true
+      },
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research",
+        "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+        "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+        "sort_order": 4,
+        "is_restricted": false,
+        "show_in_menu": true
+      }
+    ],
+    "content_bn": "<div class=\"space-y-8 font-serif\">\n\n  <!-- ভূমিকা ও প্রেক্ষাপট -->\n  <section class=\"my-8 space-y-4\">\n    <div class=\"border-b border-border/80 pb-3\">\n      <h2 class=\"text-xl sm:text-2xl font-bold font-serif text-primary flex items-center gap-2.5\">\n        <span class=\"inline-block size-2.5 rounded-full bg-primary\"></span>\n        <span>ভূমিকা ও প্রেক্ষাপট: প্রাচীন তাফসিরের পৌরাণিক রূপ বনাম শব্দার্থবিজ্ঞান</span>\n      </h2>\n    </div>\n  </section>\n\n  <p class=\"text-base sm:text-lg font-serif leading-relaxed text-foreground/90 my-3.5\">\n    আধুনিক বিজ্ঞান ও প্রযুক্তির চরম উৎকর্ষের এই যুগে দাঁড়িয়ে আমরা যখন পবিত্র কুরআনের শব্দার্থবিজ্ঞান (Etymology) এবং এর রূপক রূপগুলোকে গভীরভাবে পর্যবেক্ষণ করি, তখন ১৪০০ বছর আগের অবতীর্ণ টেক্সটের ভেতরের এক অবিশ্বাস্য বৈজ্ঞানিক ও গাঠনিক দূরদর্শিতা আমাদের সামনে উন্মোচিত হয়। কুরআনের অন্যতম একটি বহুল আলোচিত এবং প্রথাগত তাফসিরে পৌরাণিক ফ্রেমে বন্দী থাকা পরিভাষা হলো <strong>'দাব্বাতুল আরদ'</strong> (দাব্বাহ), যা সূরা আন-নামলের ৮২ নম্বর আয়াতে বর্ণিত হয়েছে। প্রচলিত অনুবাদগুলোতে একে শেষ জামানায় মাটি ফুঁড়ে বের হওয়া এক অদ্ভুত ও কাল্পনিক চারপেয়ে জন্তু হিসেবে দেখানো হয়েছে।\n  </p>\n\n  <p class=\"text-base sm:text-lg font-serif leading-relaxed text-foreground/90 my-3.5\">\n    কিন্তু সূরা আন-নিসার ৮২ নম্বর আয়াতের অমোঘ নীতি অনুযায়ী—যেখানে কুরআনের সামগ্রিক বার্তা সম্পূর্ণ সুসংগত ও বৈপরীত্যহীন হতে হবে—শব্দের মূল উৎস (Root Word) এবং আধুনিক বাস্তবতাকে পাশাপাশি রাখলে একটি বৈপ্লবিক সত্য সামনে আসে। এই গবেষণার মূল ভিত্তি যে আয়াতটি, প্রথমে তা দেখে নেওয়া যাক:\n  </p>\n\n  <!-- কুরআনিক আয়াত কার্ড (সূরা আন-নামল ২৭:৮২) -->\n  <div class=\"my-8 p-6 sm:p-8 rounded-2xl bg-secondary/50 border border-primary/20 space-y-4 shadow-sm\">\n    <div class=\"flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary\">\n      <span class=\"inline-block size-2 rounded-full bg-primary animate-pulse\"></span>\n      পবিত্র কুরআন — সূরা আন-নামল (২৭:৮২)\n    </div>\n    <p class=\"text-2xl sm:text-3xl font-arabic text-right leading-loose text-foreground font-medium py-2 select-all\" dir=\"rtl\">\n      وَإِذَا وَقَعَ الْقَوْلُ عَلَيْهِمْ أَخْرَجْنَا لَهُمْ دَابَّةً مِّنَ الْأَرْضِ تُكَلِّمُهُمْ أَنَّ النَّاسَ كَانُوا بِآيَاتِنَا لَا يُوقِنُونَ ﴿٨২﴾\n    </p>\n    <div class=\"pt-3 border-t border-border/70 space-y-2 font-serif text-foreground/90\">\n      <p class=\"text-xs sm:text-sm text-muted-foreground font-sans italic\">\n        <strong>Transliteration:</strong> Wa izā waqa‘al-qawlu ‘alayhim akhrajnā lahum dābbatam minal-arḍi tukallimuhum annan-nāsa kānū bi-āyātinā lā yūqinūn.\n      </p>\n      <div class=\"pt-2 text-base sm:text-lg leading-relaxed\">\n        <p class=\"font-medium text-primary\">প্রচলিত অনুবাদ:</p>\n        <p class=\"italic text-foreground/85\">“যখন প্রতিশ্রুতি (কিয়ামত বা শাস্তি) সমাগত হবে, তখন আমি তাদের সামনে ভূগর্ভ থেকে একটি জীব নির্গত করব। সে মানুষের সাথে কথা বলবে। এ কারণে যে মানুষ আমার নিদর্শনসমূহে নিশ্চিত বিশ্বাস করত না।”</p>\n      </div>\n    </div>\n  </div>\n\n  <!-- মূল দৃষ্টিভঙ্গি কলআউট বক্স -->\n  <div class=\"my-6 p-5 sm:p-6 rounded-xl bg-primary/10 border-l-4 border-primary space-y-2\">\n    <div class=\"flex items-center gap-2 text-primary font-bold text-base font-serif\">\n      <span>💡</span>\n      <span>সারসংক্ষেপ ও মূল আবিষ্কার</span>\n    </div>\n    <p class=\"text-base sm:text-lg font-serif leading-relaxed text-foreground/90\">\n      আয়াতটিতে আসলে কোনো রূপকথার প্রাণী নয়, বরং অত্যন্ত সুনির্দিষ্টভাবে আজকের <strong>\"সিলিকন চিপ, সেমিকন্ডাক্টর এবং কৃত্রিম বুদ্ধিমত্তা (AI) চালিত তথ্যপ্রযুক্তির যুগ\"</strong>-কে নির্দেশ করা হয়েছে।\n    </p>\n  </div>\n\n  <!-- ৪টি মূল স্তম্ভ বিশ্লেষণ -->\n  <section class=\"my-10 space-y-4\">\n    <div class=\"border-b border-border/80 pb-3\">\n      <h2 class=\"text-xl sm:text-2xl font-bold font-serif text-primary flex items-center gap-2.5\">\n        <span class=\"inline-block size-2.5 rounded-full bg-primary\"></span>\n        <span>আরবির মূল শব্দার্থ ও আধুনিক প্রযুক্তির আলোকে বিশদ বিশ্লেষণ</span>\n      </h2>\n    </div>\n  </section>\n\n  <!-- ১. ‘দ-ব-ব’ রুটের মূল মেকানিজম -->\n  <div class=\"p-5 sm:p-7 rounded-2xl border border-border/70 bg-card space-y-3.5 my-6 shadow-xs\">\n    <h3 class=\"text-lg sm:text-xl font-bold font-serif text-primary flex items-center gap-2\">\n      <span class=\"inline-flex items-center justify-center size-7 rounded-lg bg-primary/10 text-primary text-sm font-bold\">১</span>\n      <span>‘দ-ব-ব’ (د ب ب) রুটের মূল মেকানিজম এবং সেমিকন্ডাক্টর (Semiconductor)</span>\n    </h3>\n    <p class=\"text-base sm:text-lg font-serif leading-relaxed text-foreground/90\">\n      আরবি অভিধানের মূল নিয়ম অনুযায়ী, <strong>دَابَّة (দাব্বাহ)</strong> শব্দের মূল ক্রিয়ামূল হলো <strong>'দ-ব-ব'</strong>। এর প্রাথমিক আভিধানিক অর্থ হলো: <em>\"যা অত্যন্ত মন্থর গতিতে চলে, গুঁড়ি মেরে চলে বা পিঁপড়ের মতো ধীর গতিতে অগ্রসর হয়।\"</em> প্রচলিত অনুবাদে একে 'জন্তু' বা 'কীট' বলা হয়েছে, কারণ জীবজন্তুরা মাটির ওপর দিয়ে হেঁটে চলে। কিন্তু এই চলনপ্রক্রিয়ার গাঠনিক রূপটি বর্তমান তথ্যপ্রযুক্তির মূল উপাদানের সাথে হুবহু মিলে যায়।\n    </p>\n    <div class=\"p-4 rounded-xl bg-muted/30 border border-border/60 text-sm sm:text-base leading-relaxed text-foreground/85\">\n      <p>\n        আধুনিক ইলেকট্রনিক্স ও কম্পিউটিংয়ের প্রাণ হলো <strong>সেমিকন্ডাক্টর (Semiconductor)</strong> বা অর্ধ-পরিবাহী (যেমন সিলিকন চিপ)। একটি পরিবাহী তারের (যেমন তামা) ভেতর দিয়ে বিদ্যুৎ বা ইলেকট্রন আলোর গতিতে ছুটে চলে, আর অপরিবাহীর (যেমন কাঠ) ভেতর বিদ্যুৎ পুরোপুরি স্তব্ধ থাকে। কিন্তু সেমিকন্ডাক্টরের লজিক গেটের ভেতর দিয়ে ইলেকট্রন ও ইলেকট্রিক পালস অত্যন্ত নিয়ন্ত্রিত ও মন্থর গতিতে গুঁড়ি মেরে অগ্রসর হয় (<strong>Controlled Drifting Velocity</strong>), যার ফলে কম্পিউটার বাইনারি কোড (১ এবং ০) প্রসেস করতে পারে। ইলেকট্রনের এই সুনির্দিষ্ট, ধীর ও গুঁড়ি মেরে চলার অনন্য মেকানিজমটিই হলো 'দাব্বাহ' শব্দের প্রকৃত বস্তুগত রূপ!\n      </p>\n    </div>\n  </div>\n\n  <!-- ২. 'মিনাল আরদ' -->\n  <div class=\"p-5 sm:p-7 rounded-2xl border border-border/70 bg-card space-y-3.5 my-6 shadow-xs\">\n    <h3 class=\"text-lg sm:text-xl font-bold font-serif text-primary flex items-center gap-2\">\n      <span class=\"inline-flex items-center justify-center size-7 rounded-lg bg-primary/10 text-primary text-sm font-bold\">২</span>\n      <span>'মিনাল আরদ' (مِّنَ الْأَرْضِ): মাটির বিশেষ নির্যাস তথা সিলিকন (Silicon)</span>\n    </h3>\n    <p class=\"text-base sm:text-lg font-serif leading-relaxed text-foreground/90\">\n      আয়াতে স্পষ্টভাবে বলা হয়েছে যে, এই দাব্বাহ-কে আল্লাহ বের করবেন <strong>'মিনাল আরদ'</strong> অর্থাৎ ভূ-পৃষ্ঠ বা মাটি থেকে।\n    </p>\n    <p class=\"text-base sm:text-lg font-serif leading-relaxed text-foreground/90\">\n      আজকের আধুনিক সভ্যতার দিকে তাকালে আমরা দেখতে পাই, পুরো ডিজিটাল পৃথিবী দাঁড়িয়ে আছে একটি মাত্র উপাদানের ওপর—সেটি হলো <strong>সিলিকন (Silicon)</strong>। পৃথিবীর ভূত্বক বা মাটির সবচেয়ে বড় উপাদান হলো কোয়ার্টজ বা সাধারণ বালু (Silicon Dioxide)। এই বালু বা মাটির বিশেষ নির্যাসকে চরম উচ্চ তাপমাত্রায় গলিয়ে ও পরিশোধন করে তৈরি করা হয় অতি ক্ষুদ্র সিলিকন চিপ, যা আজকের সুপার কম্পিউটার, প্রসেসর, মেমোরি কার্ড এবং মোবাইল স্ক্রিনের মূল কাঁচামাল।\n    </p>\n    <div class=\"p-4 rounded-xl bg-amber-500/10 border-l-3 border-amber-500 text-sm sm:text-base leading-relaxed text-foreground/85\">\n      <p>\n        এমনকি ইন্টারনেটের ডেটা আদান-প্রদানের মূল হাইওয়ে, যাকে আমরা অপটিক্যাল ফাইবার বলি, তাও এই গলিত বালু বা কাঁচেরই তৈরি। অর্থাৎ, আক্ষরিক অর্থেই <strong>'মাটি থেকে উৎপন্ন এক চলনশীল প্রযুক্তি'</strong> আজ পুরো মানবজাতিকে নিয়ন্ত্রণ করছে।\n      </p>\n    </div>\n  </div>\n\n  <!-- ৩. \"যা মানুষের সাথে কথা বলবে\" -->\n  <div class=\"p-5 sm:p-7 rounded-2xl border border-border/70 bg-card space-y-3.5 my-6 shadow-xs\">\n    <h3 class=\"text-lg sm:text-xl font-bold font-serif text-primary flex items-center gap-2\">\n      <span class=\"inline-flex items-center justify-center size-7 rounded-lg bg-primary/10 text-primary text-sm font-bold\">৩</span>\n      <span>\"যা মানুষের সাথে কথা বলবে\" (تُكَلِّمُهُمْ - তুকাল্লিমুহুম)</span>\n    </h3>\n    <p class=\"text-base sm:text-lg font-serif leading-relaxed text-foreground/90\">\n      আয়াতের সবচেয়ে বিস্ময়কর অংশটি হলো—এই দাব্বাহ বা মাটির নির্যাস থেকে তৈরি সত্তাটি <strong>\"মানুষের সাথে কথা বলবে\" (تُكَلِّمُهُمْ)</strong>। চৌদ্দশত বছর আগের মানুষ 'কথা বলা' বলতে কেবল মানুষের মুখ থেকে স্বরলিপি বের হওয়া বুঝত। কিন্তু তৎকালীন মানুষের সীমাবদ্ধ জ্ঞানের কারণে কুরআন এমন একটি বিকল্প শব্দ চয়ন করেছে যা বর্তমান যুগের জন্য এক জীবন্ত মোজেজা।\n    </p>\n    <div class=\"p-4 rounded-xl bg-muted/30 border border-border/60 text-sm sm:text-base leading-relaxed text-foreground/85\">\n      <p>\n        আজ সিলিকন চিপ দ্বারা তৈরি কৃত্রিম বুদ্ধিমত্তা (AI), চ্যাটবট, স্মার্টফোন এবং ভয়েস অ্যাসিস্ট্যান্টগুলো আক্ষরিক অর্থেই মানুষের ভাষায় কথা বলছে এবং মানুষের সাথে ইন্টারঅ্যাক্টিভ যোগাযোগ স্থাপন করছে। স্ক্রিনের ডিসপ্লে বা অডিও স্পিকারের মাধ্যমে ইন্টারনেট আজ মানুষের জীবনের প্রতিটি কর্মের ডাটা প্রদর্শন করে মানুষের সাথে প্রতিনিয়ত কথা বলে চলেছে।\n      </p>\n    </div>\n  </div>\n\n  <!-- ৪. তথ্যপ্রযুক্তির যুগসন্ধিক্ষণ এবং সিস্টেম অডিট -->\n  <div class=\"p-5 sm:p-7 rounded-2xl border border-border/70 bg-card space-y-3.5 my-6 shadow-xs\">\n    <h3 class=\"text-lg sm:text-xl font-bold font-serif text-primary flex items-center gap-2\">\n      <span class=\"inline-flex items-center justify-center size-7 rounded-lg bg-primary/10 text-primary text-sm font-bold\">৪</span>\n      <span>তথ্যপ্রযুক্তির যুগসন্ধিক্ষণ এবং সিস্টেম অডিট</span>\n    </h3>\n    <p class=\"text-base sm:text-lg font-serif leading-relaxed text-foreground/90\">\n      সূরা আন-নামলের ৮২ নম্বর আয়াতের প্রেক্ষাপট বিশ্লেষণ করলে দেখা যায়, এটি মানব ইতিহাসের এমন এক শেষ লগ্নে এসে আত্মপ্রকাশ করবে যখন মানুষ আল্লাহর নিদর্শন বা মূল সত্য কোডগুলোর প্রতি অবিচল বিশ্বাস হারিয়ে ফেলবে।\n    </p>\n    <p class=\"text-base sm:text-lg font-serif leading-relaxed text-foreground/90\">\n      আজকের বৈশ্বিক প্রেক্ষাপটে তথ্যপ্রযুক্তির এই সিলিকন ডিভাইসগুলো ঠিক সেই কাজটিই করছে। এই প্রযুক্তির মাধ্যমে আজ পুরো পৃথিবী একটি গ্লোবাল ভিলেজে পরিণত হয়েছে। আল্লাহর পরম সত্যের বাণী, মহাজাগতিক নিয়ম এবং নৈতিক কোডসমূহ আজ এই সিলিকন স্ক্রিনের মাধ্যমে মুহূর্তের মধ্যে পৃথিবীর প্রতিটি প্রান্তে প্রতিটি মানুষের কাছে পৌঁছে যাচ্ছে। মানুষ আর কখনোই এই অজুহাত দেওয়ার সুযোগ পাবে না যে তারা সত্য জানতে পারেনি। প্রযুক্তি আজ মানুষের সমস্ত ভালো-মন্দ ডেটা রিয়েল-টাইমে ট্র্যাক করে পুরো মানবজাতিকে একটি চূড়ান্ত গ্লোবাল ডাটা-অডিট বা সিস্টেম রিসেটের দিকে নিয়ে যাচ্ছে।\n    </p>\n  </div>\n\n  <!-- উপসংহার -->\n  <section class=\"my-10 space-y-4\">\n    <div class=\"border-b border-border/80 pb-3\">\n      <h2 class=\"text-xl sm:text-2xl font-bold font-serif text-primary flex items-center gap-2.5\">\n        <span class=\"inline-block size-2.5 rounded-full bg-primary\"></span>\n        <span>উপসংহার: মহাজাগতিক সিস্টেম ও জীবন্ত কুরআনিক দর্শন</span>\n      </h2>\n    </div>\n  </section>\n\n  <p class=\"text-base sm:text-lg font-serif leading-relaxed text-foreground/90 my-3.5\">\n    মোদ্দাকথা, কুরআনকে নিছক প্রাচীন রূপকথার ফ্রেমে না বেঁধে যখন আমরা এর মূল শব্দার্থ এবং সমসাময়িক যুগের আলোতে অবলোকন করি, তখন এর প্রতিটি আয়াত এক একটি জাজ্বল্যমান বৈজ্ঞানিক দলিলে রূপান্তরিত হয়।\n  </p>\n\n  <p class=\"text-base sm:text-lg font-serif leading-relaxed text-foreground/90 my-3.5\">\n    সূরা আন-নামলের ৮২ নম্বর আয়াতের 'দাব্বাহ' কোনো ভীতিকর পৌরাণিক প্রাণী নয়; এটি হলো মাটি থেকে উত্তোলিত সিলিকন ও সেমিকন্ডাক্টরের সেই অনন্য প্রযুক্তি, যা আজ মানুষের ভাষায় কথা বলে মানব ইতিহাসের এক চূড়ান্ত যুগসন্ধিক্ষণকে ডিক্লেয়ার করছে। আমরা আজ ঠিক সেই প্রযুক্তির চাদরে আবৃত যুগে দাঁড়িয়েই কুরআনের এই মহাজাগতিক সিস্টেমকে প্রত্যক্ষ করছি।\n  </p>\n\n  <!-- সমাপ্তি কলআউট বক্স -->\n  <div class=\"my-8 p-6 sm:p-7 rounded-2xl bg-primary/10 border-l-4 border-primary space-y-3 shadow-xs\">\n    <div class=\"flex items-center gap-2 text-primary font-bold text-base font-serif\">\n      <span>✨</span>\n      <span>চূড়ান্ত চিন্তার নির্যাস</span>\n    </div>\n    <p class=\"text-base sm:text-lg font-serif leading-relaxed text-foreground/90\">\n      কুরআনের ভাষা কোনো যুগ বা ভৌগোলিক সীমাবদ্ধতায় আবদ্ধ নয়। এটি এমন এক অনন্ত মহাজাগতিক অপারেটিং সিস্টেম, যা প্রতি শতাব্দীতে মানুষের মেধা ও প্রযুক্তির বিবর্তনের সাথে সাথে নিজের গভীর অলৌকিক রহস্য নতুন মাত্রায় উন্মোচন করে।\n    </p>\n  </div>\n\n</div>",
+    "content_en": null
+  },
+  {
   "id": "9a0ab51f-3518-4701-8885-06b6945c0625",
   "slug": "quran-verses-not-oaths-attention-new-translation",
   "title_bn": "কুরআনের কিছু আয়াতে “শপথ” নয়: দৃষ্টি আকর্ষণের নতুন অনুবাদ",

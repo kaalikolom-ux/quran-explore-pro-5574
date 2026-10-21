@@ -122,6 +122,14 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
 ];
 
 export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
+  "13fa3770-af74-4052-8c49-60570fa6edb0": {
+    "id": "13fa3770-af74-4052-8c49-60570fa6edb0",
+    "name_bn": "তাওফিক উসমানি",
+    "name_en": "Tawfiq Usmani",
+    "bio_bn": "পবিত্র কুরআনের শব্দার্থবিজ্ঞান, তুলনামূলক বিশ্লেষণ এবং আধুনিক তথ্যপ্রযুক্তির আলোকে মহাজাগতিক ইশারা অন্বেষণকারী গবেষক ও চিন্তাবিদ।",
+    "bio_en": "Researcher and thinker exploring Quranic semantics, comparative linguistics, and cosmic indications in the light of modern information technology.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1790917437/tawfiq_usmani.jpg"
+  },
   "947970c2-44be-4b74-bdb5-220f0a98f223": {
     "id": "947970c2-44be-4b74-bdb5-220f0a98f223",
     "name_bn": "শফিকুল ইসলাম",
