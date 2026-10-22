@@ -24,6 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { localNumber } from "@/lib/quran";
 import { ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
+import { AyahPhotoCardDialog } from "@/components/AyahPhotoCardDialog";
 import type { QuranAyah } from "@/routes/surah.$id";
 
 interface ShareAyahDialogProps {
@@ -79,6 +80,7 @@ export function ShareAyahDialog({
 
   const [copiedText, setCopiedText] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [showPhotoCardModal, setShowPhotoCardModal] = useState(false);
 
   // Reset or initialize range whenever dialog opens with initialAyah
   useEffect(() => {
@@ -490,15 +492,14 @@ export function ShareAyahDialog({
               <Sparkles className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
               <span>এই আয়াতের দৃষ্টিনন্দন ফটোকার্ড (ইমেজ) তৈরি করতে চান?</span>
             </div>
-            <a
-              href={`/photocard?surah=${surahId}&from=${fromAyah}&to=${toAyah}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-xs transition-colors shrink-0"
+            <button
+              type="button"
+              onClick={() => setShowPhotoCardModal(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-xs transition-colors shrink-0 cursor-pointer"
             >
-              <span>ফটোকার্ড মেকার</span>
-              <ExternalLink className="size-3" />
-            </a>
+              <Sparkles className="size-3.5" />
+              <span>ফটোকার্ড পপ-আপ খুলুন</span>
+            </button>
           </div>
           {/* 1. Range Selection Card */}
           <div className="p-3.5 sm:p-4 rounded-xl bg-muted/40 border border-border space-y-3">
@@ -1014,6 +1015,17 @@ export function ShareAyahDialog({
             </div>
           </div>
         </div>
+      
+        {showPhotoCardModal && (
+          <AyahPhotoCardDialog
+            open={showPhotoCardModal}
+            onOpenChange={setShowPhotoCardModal}
+            surahId={surahId}
+            initialAyah={fromAyah}
+            initialToAyah={toAyah}
+            ayahsData={fullAyahs}
+          />
+        )}
       </DialogContent>
     </Dialog>
   );

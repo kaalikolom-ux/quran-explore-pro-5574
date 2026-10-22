@@ -1002,15 +1002,29 @@ export function AyahPhotoCardGenerator({
 
           {/* Quick Action Buttons Under Card Preview */}
           <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-            <a
-              href={`/surah/${selectedSurahId}?ayah=${fromAyah}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline font-medium"
-            >
-              <ExternalLink className="size-3.5" />
-              <span>সুরা রিডারে এই আয়াতটি বিস্তারিত পড়ুন</span>
-            </a>
+            {isDialogMode ? (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose?.();
+                  if (typeof window !== "undefined") {
+                    window.location.href = `/surah/${selectedSurahId}?ayah=${fromAyah}`;
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline font-medium cursor-pointer"
+              >
+                <ExternalLink className="size-3.5" />
+                <span>সুরা রিডারে এই আয়াতটি পড়ুন</span>
+              </button>
+            ) : (
+              <a
+                href={`/surah/${selectedSurahId}?ayah=${fromAyah}`}
+                className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline font-medium"
+              >
+                <ExternalLink className="size-3.5" />
+                <span>সুরা রিডারে এই আয়াতটি পড়ুন</span>
+              </a>
+            )}
 
             <div className="flex items-center gap-2">
               <Button
