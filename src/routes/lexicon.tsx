@@ -260,16 +260,34 @@ function QuranLexiconPage() {
     queryKey: ["lexicon-scientific-map-v2"],
     queryFn: async () => {
       try {
+        const d1Map: ScientificMap = {};
+        try {
+          const d1Res = await fetch("/api/public/lexicon-entries?mode=scientific");
+          if (d1Res.ok) {
+            const json = await d1Res.json();
+            if (Array.isArray(json?.entries)) {
+              for (const e of json.entries) {
+                if (e.root) {
+                  d1Map[e.root] = {
+                    summary: e.title_bn || e.meaning_bn,
+                    details: e.details_bn || e.meaning_bn,
+                    references: e.references_text || (e.surah ? `সূরা ${e.surah}:${e.ayah || ""}` : undefined),
+                    updated_at: e.updated_at,
+                  };
+                }
+              }
+            }
+          }
+        } catch {}
+
         const { data, error } = await supabase
           .from("site_settings")
           .select("value")
           .eq("key", "lexicon_scientific_map")
           .maybeSingle();
 
-        if (error || !data || !data.value) {
-          return INITIAL_SCIENTIFIC_SEED;
-        }
-        return { ...INITIAL_SCIENTIFIC_SEED, ...(data.value as ScientificMap) };
+        const sbMap = (!error && data && data.value) ? (data.value as ScientificMap) : {};
+        return { ...INITIAL_SCIENTIFIC_SEED, ...d1Map, ...sbMap };
       } catch (err) {
         return INITIAL_SCIENTIFIC_SEED;
       }

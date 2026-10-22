@@ -45,6 +45,7 @@ import { Route as ApiPublicCommentsRouteImport } from './routes/api/public/comme
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicD1StatusRouteImport } from './routes/api/public/d1-status'
 import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/indexnow'
+import { Route as ApiPublicLexiconEntriesRouteImport } from './routes/api/public/lexicon-entries'
 import { Route as ApiPublicNewsletterRouteImport } from './routes/api/public/newsletter'
 import { Route as ApiPublicReactionsRouteImport } from './routes/api/public/reactions'
 import { Route as ApiPublicSettingsRouteImport } from './routes/api/public/settings'
@@ -234,6 +235,11 @@ const ApiPublicIndexnowRoute = ApiPublicIndexnowRouteImport.update({
   path: '/api/public/indexnow',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicLexiconEntriesRoute = ApiPublicLexiconEntriesRouteImport.update({
+  id: '/api/public/lexicon-entries',
+  path: '/api/public/lexicon-entries',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicNewsletterRoute = ApiPublicNewsletterRouteImport.update({
   id: '/api/public/newsletter',
   path: '/api/public/newsletter',
@@ -315,6 +321,7 @@ export interface FileRoutesByFullPath {
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/d1-status': typeof ApiPublicD1StatusRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
+  '/api/public/lexicon-entries': typeof ApiPublicLexiconEntriesRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
   '/api/public/reactions': typeof ApiPublicReactionsRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
@@ -361,6 +368,7 @@ export interface FileRoutesByTo {
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/d1-status': typeof ApiPublicD1StatusRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
+  '/api/public/lexicon-entries': typeof ApiPublicLexiconEntriesRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
   '/api/public/reactions': typeof ApiPublicReactionsRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
@@ -408,6 +416,7 @@ export interface FileRoutesById {
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/d1-status': typeof ApiPublicD1StatusRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
+  '/api/public/lexicon-entries': typeof ApiPublicLexiconEntriesRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
   '/api/public/reactions': typeof ApiPublicReactionsRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
@@ -456,6 +465,7 @@ export interface FileRouteTypes {
     | '/api/public/contact'
     | '/api/public/d1-status'
     | '/api/public/indexnow'
+    | '/api/public/lexicon-entries'
     | '/api/public/newsletter'
     | '/api/public/reactions'
     | '/api/public/settings'
@@ -502,6 +512,7 @@ export interface FileRouteTypes {
     | '/api/public/contact'
     | '/api/public/d1-status'
     | '/api/public/indexnow'
+    | '/api/public/lexicon-entries'
     | '/api/public/newsletter'
     | '/api/public/reactions'
     | '/api/public/settings'
@@ -548,6 +559,7 @@ export interface FileRouteTypes {
     | '/api/public/contact'
     | '/api/public/d1-status'
     | '/api/public/indexnow'
+    | '/api/public/lexicon-entries'
     | '/api/public/newsletter'
     | '/api/public/reactions'
     | '/api/public/settings'
@@ -595,6 +607,7 @@ export interface RootRouteChildren {
   ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicD1StatusRoute: typeof ApiPublicD1StatusRoute
   ApiPublicIndexnowRoute: typeof ApiPublicIndexnowRoute
+  ApiPublicLexiconEntriesRoute: typeof ApiPublicLexiconEntriesRoute
   ApiPublicNewsletterRoute: typeof ApiPublicNewsletterRoute
   ApiPublicReactionsRoute: typeof ApiPublicReactionsRoute
   ApiPublicSettingsRoute: typeof ApiPublicSettingsRoute
@@ -859,6 +872,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicIndexnowRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/lexicon-entries': {
+      id: '/api/public/lexicon-entries'
+      path: '/api/public/lexicon-entries'
+      fullPath: '/api/public/lexicon-entries'
+      preLoaderRoute: typeof ApiPublicLexiconEntriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/newsletter': {
       id: '/api/public/newsletter'
       path: '/api/public/newsletter'
@@ -955,6 +975,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicD1StatusRoute: ApiPublicD1StatusRoute,
   ApiPublicIndexnowRoute: ApiPublicIndexnowRoute,
+  ApiPublicLexiconEntriesRoute: ApiPublicLexiconEntriesRoute,
   ApiPublicNewsletterRoute: ApiPublicNewsletterRoute,
   ApiPublicReactionsRoute: ApiPublicReactionsRoute,
   ApiPublicSettingsRoute: ApiPublicSettingsRoute,

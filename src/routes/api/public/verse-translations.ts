@@ -55,9 +55,19 @@ export const Route = createFileRoute("/api/public/verse-translations")({
           transSql += " ORDER BY ayah ASC, lang ASC";
           metaSql += " ORDER BY ayah ASC";
 
-          const [translations, metadata] = await Promise.all([
+          let wordSql = "SELECT surah, ayah, word_position, word_arabic, transliteration, root, mode, meaning, notes FROM word_translations WHERE surah = ?";
+          if (ayahParam) {
+            const ayahNum = parseInt(ayahParam, 10);
+            if (!isNaN(ayahNum)) {
+              wordSql += " AND ayah = ?";
+            }
+          }
+          wordSql += " ORDER BY ayah ASC, word_position ASC";
+
+          const [translations, metadata, wordTranslations] = await Promise.all([
             d1Query<any>(transSql, params),
             d1Query<any>(metaSql, params),
+            d1Query<any>(wordSql, params),
           ]);
 
           // Build quick lookup map by ayah number
@@ -94,6 +104,26 @@ export const Route = createFileRoute("/api/public/verse-translations")({
             }
           }
 
+          for (const w of wordTranslations || []) {
+            const a = Number(w.ayah);
+            const wPos = Number(w.word_position);
+            if (!byAyah[a]) byAyah[a] = { ayah: a };
+            if (!byAyah[a].words) byAyah[a].words = {};
+            if (!byAyah[a].words[wPos]) byAyah[a].words[wPos] = {};
+
+            const m = String(w.mode || "scientific").toLowerCase();
+            if (m === "scientific") {
+              byAyah[a].words[wPos].scientific_bn = w.meaning;
+            } else if (m === "explorer" || m === "modern") {
+              byAyah[a].words[wPos].modern_bn = w.meaning;
+            } else if (m === "conventional") {
+              byAyah[a].words[wPos].conventional_bn = w.meaning;
+            }
+            if (w.notes) {
+              byAyah[a].words[wPos][`${m}_notes`] = w.notes;
+            }
+          }
+
           return Response.json(
             {
               surah: surahId,
@@ -102,6 +132,8 @@ export const Route = createFileRoute("/api/public/verse-translations")({
               byAyah,
               total_translations: (translations || []).length,
               total_metadata: (metadata || []).length,
+              word_translations: wordTranslations || [],
+              total_word_translations: (wordTranslations || []).length,
             },
             {
               headers: {
@@ -209,6 +241,36 @@ export const Route = createFileRoute("/api/public/verse-translations")({
                 "DELETE FROM verse_translations WHERE surah = ? AND ayah = ? AND lang = ?",
                 [surahId, ayahNumber, item.lang]
               );
+            }
+          }
+
+          // Word translations upsert into D1 SQLite
+          if (Array.isArray(body.word_translations)) {
+            for (const wt of body.word_translations) {
+              const wPos = parseInt(wt.word_position || wt.word, 10);
+              const wAr = String(wt.word_arabic || wt.text || "").trim();
+              const wMode = String(wt.mode || "scientific").toLowerCase();
+              const wMeaning = String(wt.meaning || wt.meaning_bn || "").trim();
+              const wTranslit = wt.transliteration ? String(wt.transliteration).trim() : null;
+              const wRoot = wt.root ? String(wt.root).trim() : null;
+              const wNotes = wt.notes ? String(wt.notes).trim() : null;
+              const wtId = wt.id || `${surahId}:${ayahNumber}:${wPos}:${wMode}`;
+
+              if (!isNaN(wPos) && wPos > 0 && wAr && wMeaning) {
+                await d1Execute(
+                  `INSERT INTO word_translations (
+                     id, surah, ayah, word_position, word_arabic, transliteration, root, mode, meaning, notes, updated_at
+                   ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+                   ON CONFLICT(surah, ayah, word_position, mode) DO UPDATE SET
+                     word_arabic = excluded.word_arabic,
+                     transliteration = coalesce(excluded.transliteration, word_translations.transliteration),
+                     root = coalesce(excluded.root, word_translations.root),
+                     meaning = excluded.meaning,
+                     notes = excluded.notes,
+                     updated_at = datetime('now')`,
+                  [wtId, surahId, ayahNumber, wPos, wAr, wTranslit, wRoot, wMode, wMeaning, wNotes]
+                );
+              }
             }
           }
 
