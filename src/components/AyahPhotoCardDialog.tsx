@@ -30,7 +30,7 @@ export function AyahPhotoCardDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-6xl w-[96vw] max-h-[94vh] overflow-y-auto p-3 sm:p-6 bg-card border-border shadow-2xl rounded-2xl">
+      <DialogContent className="max-w-[1400px] w-[98vw] max-h-[96vh] overflow-y-auto p-2 sm:p-5 md:p-6 bg-card border-border shadow-2xl rounded-2xl">
         <DialogHeader className="sr-only">
           <DialogTitle>কুরআন আয়াত ফটোকার্ড পপ-আপ</DialogTitle>
           <DialogDescription>

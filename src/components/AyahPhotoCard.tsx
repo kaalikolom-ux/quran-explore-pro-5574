@@ -4,9 +4,11 @@ import type { QuranAyah } from "@/routes/surah.$id";
 import { localNumber } from "@/lib/quran";
 
 export type PhotocardTheme = "emerald" | "midnight" | "parchment" | "obsidian";
+export type PhotocardLayout = "wide" | "portrait" | "square";
 
 export interface PhotocardOptions {
   theme: PhotocardTheme;
+  layout?: PhotocardLayout;
   fontSize: "sm" | "md" | "lg";
   // Checkbox (টিক মার্ক) toggles
   showBismillah: boolean;
@@ -225,6 +227,11 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
     const s = THEME_STYLES[options.theme] || THEME_STYLES.emerald;
     const fonts = FONT_SCALES[options.fontSize] || FONT_SCALES.md;
 
+    const layout = options.layout || "wide";
+    const isWide = layout === "wide";
+    const isSquare = layout === "square";
+    const isPortrait = layout === "portrait";
+
     const fromAyah = ayahs.length > 0 ? ayahs[0].ayah : 1;
     const toAyah = ayahs.length > 0 ? ayahs[ayahs.length - 1].ayah : 1;
     const isMultiAyah = ayahs.length > 1;
@@ -256,7 +263,13 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
           transform: scale !== 1 ? `scale(${scale})` : undefined,
           transformOrigin: "top center",
         }}
-        className="relative w-full max-w-[820px] mx-auto rounded-[28px] border-[3.5px] p-5 sm:p-8 md:p-10 shadow-2xl overflow-hidden select-none"
+        className={`relative w-full mx-auto shadow-2xl overflow-hidden select-none ${
+          isWide
+            ? "max-w-[1080px] rounded-[24px] sm:rounded-[28px] border-[3px] sm:border-[3.5px] px-4 sm:px-7 md:px-9 py-4 sm:py-5 md:py-6"
+            : isSquare
+            ? "max-w-[820px] rounded-[28px] border-[3.5px] p-5 sm:p-7 md:p-8"
+            : "max-w-[760px] rounded-[28px] border-[3.5px] p-5 sm:p-8 md:p-10"
+        }`}
       >
         {/* Subtle Islamic 8-Point Star Geometry Watermark Background */}
         <div
@@ -274,13 +287,19 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
         {/* Inner Decorative Gold Border with Offset */}
         <div
           style={{ borderColor: s.innerBorder }}
-          className="pointer-events-none absolute inset-3 sm:inset-4 md:inset-5 rounded-[20px] border-[1.2px]"
+          className={`pointer-events-none absolute rounded-[18px] sm:rounded-[22px] border-[1.2px] ${
+            isWide ? "inset-2.5 sm:inset-3 md:inset-4" : "inset-3 sm:inset-4 md:inset-5"
+          }`}
         />
 
         {/* Corner 1: Top-Left */}
         <svg
           style={{ color: s.cornerColor }}
-          className="pointer-events-none absolute top-4 sm:top-5 md:top-6 left-4 sm:left-5 md:left-6 size-7 sm:size-9"
+          className={`pointer-events-none absolute ${
+            isWide
+              ? "top-3 sm:top-3.5 md:top-4 left-3 sm:left-3.5 md:left-4 size-6 sm:size-7 md:size-8"
+              : "top-4 sm:top-5 md:top-6 left-4 sm:left-5 md:left-6 size-7 sm:size-9"
+          }`}
           viewBox="0 0 40 40"
           fill="none"
           stroke="currentColor"
@@ -293,7 +312,11 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
         {/* Corner 2: Top-Right */}
         <svg
           style={{ color: s.cornerColor }}
-          className="pointer-events-none absolute top-4 sm:top-5 md:top-6 right-4 sm:right-5 md:right-6 size-7 sm:size-9"
+          className={`pointer-events-none absolute ${
+            isWide
+              ? "top-3 sm:top-3.5 md:top-4 right-3 sm:right-3.5 md:right-4 size-6 sm:size-7 md:size-8"
+              : "top-4 sm:top-5 md:top-6 right-4 sm:right-5 md:right-6 size-7 sm:size-9"
+          }`}
           viewBox="0 0 40 40"
           fill="none"
           stroke="currentColor"
@@ -306,7 +329,11 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
         {/* Corner 3: Bottom-Left */}
         <svg
           style={{ color: s.cornerColor }}
-          className="pointer-events-none absolute bottom-4 sm:bottom-5 md:bottom-6 left-4 sm:left-5 md:left-6 size-7 sm:size-9"
+          className={`pointer-events-none absolute ${
+            isWide
+              ? "bottom-3 sm:bottom-3.5 md:bottom-4 left-3 sm:left-3.5 md:left-4 size-6 sm:size-7 md:size-8"
+              : "bottom-4 sm:bottom-5 md:bottom-6 left-4 sm:left-5 md:left-6 size-7 sm:size-9"
+          }`}
           viewBox="0 0 40 40"
           fill="none"
           stroke="currentColor"
@@ -319,7 +346,11 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
         {/* Corner 4: Bottom-Right */}
         <svg
           style={{ color: s.cornerColor }}
-          className="pointer-events-none absolute bottom-4 sm:bottom-5 md:bottom-6 right-4 sm:right-5 md:right-6 size-7 sm:size-9"
+          className={`pointer-events-none absolute ${
+            isWide
+              ? "bottom-3 sm:bottom-3.5 md:bottom-4 right-3 sm:right-3.5 md:right-4 size-6 sm:size-7 md:size-8"
+              : "bottom-4 sm:bottom-5 md:bottom-6 right-4 sm:right-5 md:right-6 size-7 sm:size-9"
+          }`}
           viewBox="0 0 40 40"
           fill="none"
           stroke="currentColor"
@@ -330,7 +361,15 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
         </svg>
 
         {/* CARD CONTENT BODY */}
-        <div className="relative z-10 flex flex-col items-center text-center space-y-6 sm:space-y-7 px-1 sm:px-3 pt-2 pb-1">
+        <div
+          className={`relative z-10 flex flex-col items-center text-center ${
+            isWide
+              ? "space-y-3 sm:space-y-3.5 px-1 sm:px-2 pt-0.5 pb-0.5"
+              : isSquare
+              ? "space-y-4 sm:space-y-5 px-1 sm:px-3 pt-1 pb-1"
+              : "space-y-6 sm:space-y-7 px-1 sm:px-3 pt-2 pb-1"
+          }`}
+        >
           {/* [1] TOP BANNER: ARABIC SURAH PILL */}
           {options.showArabicSurahBadge && (
             <div
@@ -339,7 +378,11 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                 borderColor: s.badgeBorder,
                 color: s.badgeText,
               }}
-              className="inline-flex items-center gap-3 px-6 sm:px-8 py-1.5 sm:py-2 rounded-full border shadow-md font-arabic text-xl sm:text-2xl tracking-wide select-none"
+              className={
+                isWide
+                  ? "inline-flex items-center gap-2 px-5 sm:px-6 py-1 rounded-full border shadow-xs font-arabic text-base sm:text-lg tracking-wide select-none"
+                  : "inline-flex items-center gap-3 px-6 sm:px-8 py-1.5 sm:py-2 rounded-full border shadow-md font-arabic text-xl sm:text-2xl tracking-wide select-none"
+              }
             >
               <span className="text-xs opacity-75">❖</span>
               <span>
@@ -353,10 +396,14 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
 
           {/* [2] BISMILLAH SHARIF */}
           {options.showBismillah && (
-            <div className="pt-1">
+            <div className={isWide ? "pt-0" : "pt-1"}>
               <p
                 style={{ color: s.bismillahColor }}
-                className={`font-arabic font-normal tracking-wide leading-relaxed drop-shadow-sm ${fonts.bismillah}`}
+                className={`font-arabic font-normal tracking-wide drop-shadow-sm ${
+                  isWide
+                    ? "leading-snug text-xl sm:text-2xl md:text-3xl"
+                    : `leading-relaxed ${fonts.bismillah}`
+                }`}
                 dir="rtl"
               >
                 بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
@@ -366,16 +413,24 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
 
           {/* [3] SURAH & AYAH REFERENCE TITLE */}
           {options.showSurahTitle && (
-            <div className="space-y-1">
+            <div className={isWide ? "space-y-0.5" : "space-y-1"}>
               <h2
                 style={{ color: s.titlePrimary }}
-                className="text-base sm:text-xl font-bold tracking-tight drop-shadow-xs"
+                className={
+                  isWide
+                    ? "text-sm sm:text-base md:text-lg font-bold tracking-tight drop-shadow-xs"
+                    : "text-base sm:text-xl font-bold tracking-tight drop-shadow-xs"
+                }
               >
                 {surahMeta.name_bn} • আয়াত {ayahRangeBn}
               </h2>
               <p
                 style={{ color: s.titleSecondary }}
-                className="text-[11px] sm:text-xs font-semibold tracking-wider uppercase font-mono"
+                className={
+                  isWide
+                    ? "text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase font-mono"
+                    : "text-[11px] sm:text-xs font-semibold tracking-wider uppercase font-mono"
+                }
               >
                 {surahMeta.name_en} {surahMeta.id}:{ayahRangeEn} • {surahMeta.type === "Meccan" ? "MECCAN" : "MEDINAN"}
               </p>
@@ -383,14 +438,26 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
           )}
 
           {/* TOP DECORATIVE DIVIDER */}
-          <div className="flex items-center justify-center gap-3 w-4/5 max-w-md py-1">
+          <div
+            className={`flex items-center justify-center gap-3 ${
+              isWide ? "w-2/5 max-w-xs py-0.5" : "w-4/5 max-w-md py-1"
+            }`}
+          >
             <div style={{ backgroundColor: s.dividerColor }} className="h-[1px] flex-1" />
             <span style={{ color: s.cornerColor }} className="text-xs">✦ ❖ ✦</span>
             <div style={{ backgroundColor: s.dividerColor }} className="h-[1px] flex-1" />
           </div>
 
           {/* [4] AYAHS CONTENT */}
-          <div className="w-full space-y-7 sm:space-y-8">
+          <div
+            className={`w-full ${
+              isWide
+                ? "space-y-3 sm:space-y-3.5"
+                : isSquare
+                ? "space-y-4 sm:space-y-5"
+                : "space-y-7 sm:space-y-8"
+            }`}
+          >
             {ayahs.map((ayah, aIdx) => {
               const words = (ayah.words || []).filter((w: any) => {
                 const isMarker =
@@ -406,7 +473,7 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                 "";
 
               return (
-                <div key={ayah.ayah} className="space-y-5">
+                <div key={ayah.ayah} className={isWide ? "space-y-2.5 sm:space-y-3" : "space-y-5"}>
                   {/* Multi-ayah divider badge if more than 1 ayah */}
                   {isMultiAyah && (
                     <div className="flex items-center justify-center gap-2">
@@ -416,7 +483,7 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                           borderColor: s.badgeBorder,
                           color: s.titleSecondary,
                         }}
-                        className="text-[11px] font-semibold px-3 py-0.5 rounded-full border"
+                        className="text-[10px] sm:text-[11px] font-semibold px-2.5 py-0.5 rounded-full border"
                       >
                         আয়াত {localNumber(ayah.ayah, "bn")}
                       </span>
@@ -425,16 +492,20 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
 
                   {/* 4.A Full Arabic Verse (পুরো আরবি আয়াত) */}
                   {options.showFullArabic && arabicFullText && (
-                    <div className="w-full px-2 sm:px-6">
+                    <div className={`w-full ${isWide ? "px-2 sm:px-6 max-w-4xl mx-auto" : "px-2 sm:px-6"}`}>
                       <p
                         dir="rtl"
                         style={{ color: s.fullArabicColor }}
-                        className={`font-arabic text-center font-normal leading-loose tracking-wide ${fonts.fullArabic}`}
+                        className={`font-arabic text-center font-normal tracking-wide ${
+                          isWide
+                            ? "leading-relaxed text-2xl sm:text-3xl"
+                            : `leading-loose ${fonts.fullArabic}`
+                        }`}
                       >
                         {arabicFullText}
                         <span
                           style={{ color: s.cornerColor }}
-                          className="inline-flex items-center justify-center mx-2 size-7 text-xs sm:text-sm rounded-full border border-current font-arabic align-middle"
+                          className="inline-flex items-center justify-center mx-2 size-6 sm:size-7 text-xs sm:text-sm rounded-full border border-current font-arabic align-middle"
                         >
                           {localNumber(ayah.ayah, "ar") || ayah.ayah}
                         </span>
@@ -446,7 +517,11 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                   {options.showWbw && words.length > 0 && (
                     <div
                       dir="rtl"
-                      className="flex flex-wrap items-stretch justify-center gap-2 sm:gap-2.5 md:gap-3 py-1"
+                      className={`flex flex-wrap items-stretch justify-center ${
+                        isWide
+                          ? "gap-1.5 sm:gap-2 md:gap-2.5 py-0.5 max-w-5xl mx-auto"
+                          : "gap-2 sm:gap-2.5 md:gap-3 py-1"
+                      }`}
                     >
                       {words.map((w: any, wIdx: number) => {
                         const ar = (w.text_uthmani || w.arabic || w.text || "").trim();
@@ -460,13 +535,21 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                               backgroundColor: s.wordCardBg,
                               borderColor: s.wordCardBorder,
                             }}
-                            className="relative flex flex-col items-center justify-between text-center rounded-xl border px-3 sm:px-3.5 py-2 sm:py-2.5 shadow-sm min-w-[70px] sm:min-w-[85px] max-w-[150px] transition-all"
+                            className={
+                              isWide
+                                ? "relative flex flex-col items-center justify-between text-center rounded-lg border px-2 sm:px-2.5 py-1.5 sm:py-2 shadow-2xs min-w-[62px] sm:min-w-[74px] max-w-[125px] transition-all"
+                                : "relative flex flex-col items-center justify-between text-center rounded-xl border px-3 sm:px-3.5 py-2 sm:py-2.5 shadow-sm min-w-[70px] sm:min-w-[85px] max-w-[150px] transition-all"
+                            }
                           >
                             {/* Word Index Indicator */}
                             {options.showWbwIndex && (
                               <span
                                 style={{ color: s.wordIndexColor }}
-                                className="absolute top-1 left-1.5 text-[9px] font-mono font-semibold opacity-75"
+                                className={`absolute font-mono font-semibold opacity-70 ${
+                                  isWide
+                                    ? "top-0.5 left-1 text-[8px] sm:text-[9px]"
+                                    : "top-1 left-1.5 text-[9px]"
+                                }`}
                                 dir="ltr"
                               >
                                 {w.position || wIdx + 1}
@@ -476,7 +559,11 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                             {/* Arabic Word Script */}
                             <span
                               style={{ color: s.wordArabic }}
-                              className={`font-arabic font-bold leading-normal pb-1 ${fonts.arabic}`}
+                              className={`font-arabic font-bold ${
+                                isWide
+                                  ? "leading-tight pb-0.5 text-xl sm:text-2xl"
+                                  : `leading-normal pb-1 ${fonts.arabic}`
+                              }`}
                             >
                               {ar}
                             </span>
@@ -486,7 +573,9 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                               <span
                                 dir="ltr"
                                 style={{ color: s.wordEnglish }}
-                                className={`font-sans font-medium line-clamp-2 leading-tight tracking-tight pt-0.5 ${fonts.wbwEn}`}
+                                className={`font-sans font-medium line-clamp-2 leading-tight tracking-tight pt-0.5 ${
+                                  isWide ? "text-[9px] sm:text-[10px]" : fonts.wbwEn
+                                }`}
                               >
                                 {en}
                               </span>
@@ -497,7 +586,9 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                               <span
                                 dir="ltr"
                                 style={{ color: s.wordBengali }}
-                                className={`font-medium line-clamp-2 leading-tight pt-1 ${fonts.wbwBn}`}
+                                className={`font-medium line-clamp-2 leading-tight ${
+                                  isWide ? "pt-0.5 text-[10px] sm:text-[11px]" : `pt-1 ${fonts.wbwBn}`
+                                }`}
                               >
                                 {bn}
                               </span>
@@ -510,10 +601,12 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
 
                   {/* 4.C Transliteration (উচ্চারণ) */}
                   {options.showTransliteration && ayah.transliteration && (
-                    <div className="px-4 py-1">
+                    <div className={`px-4 ${isWide ? "py-0.5 max-w-4xl mx-auto" : "py-1"}`}>
                       <p
                         style={{ color: s.transliterationColor }}
-                        className="text-xs sm:text-sm font-serif italic text-center tracking-wide leading-relaxed"
+                        className={`font-serif italic text-center tracking-wide leading-relaxed ${
+                          isWide ? "text-[11px] sm:text-xs" : "text-xs sm:text-sm"
+                        }`}
                       >
                         "{sanitize(ayah.transliteration)}"
                       </p>
@@ -522,18 +615,20 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
 
                   {/* 4.D Conventional Translation (প্রচলিত বা আক্ষরিক অনুবাদ) */}
                   {options.showConventionalBn && (ayah.conventional_bn || (ayah as any).translation_bn) && (
-                    <div className="space-y-1.5 px-3 sm:px-6">
+                    <div className={`space-y-1 ${isWide ? "px-3 sm:px-10 max-w-4xl mx-auto" : "space-y-1.5 px-3 sm:px-6"}`}>
                       <div className="flex items-center justify-center gap-2">
                         <span
                           style={{ color: s.translationLabel }}
-                          className="text-[11px] sm:text-xs font-semibold tracking-wide uppercase"
+                          className="text-[10px] sm:text-[11px] font-semibold tracking-wide uppercase"
                         >
                           অনুবাদ • তাফসীর ইবনে কাসীর ও প্রচলিত
                         </span>
                       </div>
                       <p
                         style={{ color: s.translationBody }}
-                        className={`font-serif text-center font-normal leading-relaxed drop-shadow-2xs ${fonts.translation}`}
+                        className={`font-serif text-center font-normal drop-shadow-2xs ${
+                          isWide ? "text-xs sm:text-sm leading-relaxed" : `leading-relaxed ${fonts.translation}`
+                        }`}
                       >
                         "{sanitize(ayah.conventional_bn || (ayah as any).translation_bn)}"
                       </p>
@@ -542,18 +637,20 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
 
                   {/* 4.E Modern Translation (কুরআন অন্বেষা আধুনিক অনুবাদ) */}
                   {options.showModernBn && ayah.modern_translation_bn && (
-                    <div className="space-y-1.5 px-3 sm:px-6">
+                    <div className={`space-y-1 ${isWide ? "px-3 sm:px-10 max-w-4xl mx-auto" : "space-y-1.5 px-3 sm:px-6"}`}>
                       <div className="flex items-center justify-center gap-2">
                         <span
                           style={{ color: s.translationLabel }}
-                          className="text-[11px] sm:text-xs font-semibold tracking-wide uppercase"
+                          className="text-[10px] sm:text-[11px] font-semibold tracking-wide uppercase"
                         >
                           অনুবাদ • কুরআন অন্বেষা
                         </span>
                       </div>
                       <p
                         style={{ color: s.translationBody }}
-                        className={`text-center font-normal leading-relaxed drop-shadow-2xs ${fonts.translation}`}
+                        className={`text-center font-normal drop-shadow-2xs ${
+                          isWide ? "text-xs sm:text-sm leading-relaxed" : `leading-relaxed ${fonts.translation}`
+                        }`}
                       >
                         "{sanitize(ayah.modern_translation_bn)}"
                       </p>
@@ -567,20 +664,26 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                         backgroundColor: s.scientificCardBg,
                         borderColor: s.scientificCardBorder,
                       }}
-                      className="rounded-2xl border p-3.5 sm:p-4 text-center space-y-1.5 mx-2 sm:mx-6 shadow-md"
+                      className={
+                        isWide
+                          ? "rounded-xl border p-2 sm:p-2.5 text-center space-y-1 mx-2 sm:mx-8 shadow-xs max-w-4xl w-full"
+                          : "rounded-2xl border p-3.5 sm:p-4 text-center space-y-1.5 mx-2 sm:mx-6 shadow-md"
+                      }
                     >
                       <div className="flex items-center justify-center gap-1.5">
                         <span className="text-xs">⚛️</span>
                         <span
                           style={{ color: s.scientificLabel }}
-                          className="text-[11px] sm:text-xs font-bold tracking-wide"
+                          className="text-[10px] sm:text-[11px] font-bold tracking-wide"
                         >
                           বিজ্ঞানভিত্তিক অনুবাদ (Cosmic & Scientific Context)
                         </span>
                       </div>
                       <p
                         style={{ color: s.scientificBody }}
-                        className={`text-center italic leading-relaxed ${fonts.translation}`}
+                        className={`text-center italic ${
+                          isWide ? "text-xs sm:text-sm leading-relaxed" : `leading-relaxed ${fonts.translation}`
+                        }`}
                       >
                         "{sanitize((ayah as any).scientific_translation_bn)}"
                       </p>
@@ -594,20 +697,26 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                         backgroundColor: s.scientificCardBg,
                         borderColor: s.scientificCardBorder,
                       }}
-                      className="rounded-2xl border p-3.5 sm:p-4 text-center space-y-1.5 mx-2 sm:mx-6 shadow-md font-sans"
+                      className={
+                        isWide
+                          ? "rounded-xl border p-2 sm:p-2.5 text-center space-y-1 mx-2 sm:mx-8 shadow-xs max-w-4xl w-full font-sans"
+                          : "rounded-2xl border p-3.5 sm:p-4 text-center space-y-1.5 mx-2 sm:mx-6 shadow-md font-sans"
+                      }
                     >
                       <div className="flex items-center justify-center gap-1.5">
                         <span className="text-xs">🔬</span>
                         <span
                           style={{ color: s.scientificLabel }}
-                          className="text-[11px] sm:text-xs font-bold tracking-wide uppercase"
+                          className="text-[10px] sm:text-[11px] font-bold tracking-wide uppercase"
                         >
                           Scientific Translation (English)
                         </span>
                       </div>
                       <p
                         style={{ color: s.scientificBody }}
-                        className={`text-center italic leading-relaxed ${fonts.translation}`}
+                        className={`text-center italic ${
+                          isWide ? "text-xs sm:text-sm leading-relaxed" : `leading-relaxed ${fonts.translation}`
+                        }`}
                       >
                         "{sanitize((ayah as any).scientific_translation_en)}"
                       </p>
@@ -616,18 +725,20 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
 
                   {/* 4.H English: Sahih International */}
                   {options.showEnglishSahih && (ayah.english_translations?.sahih_international || (ayah as any).translation_en) && (
-                    <div className="space-y-1 px-3 sm:px-6 font-sans">
+                    <div className={`space-y-1 ${isWide ? "px-3 sm:px-10 max-w-4xl mx-auto font-sans" : "px-3 sm:px-6 font-sans"}`}>
                       <div className="flex items-center justify-center gap-2">
                         <span
                           style={{ color: s.translationLabel }}
-                          className="text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase font-mono"
+                          className="text-[10px] font-semibold tracking-wider uppercase font-mono"
                         >
                           Sahih International
                         </span>
                       </div>
                       <p
                         style={{ color: s.translationBody }}
-                        className={`text-center font-normal leading-relaxed ${fonts.translation}`}
+                        className={`text-center font-normal ${
+                          isWide ? "text-xs sm:text-sm leading-relaxed" : `leading-relaxed ${fonts.translation}`
+                        }`}
                       >
                         "{sanitize(ayah.english_translations?.sahih_international || (ayah as any).translation_en)}"
                       </p>
@@ -639,7 +750,7 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                     <div className="flex items-center justify-center gap-2 text-center">
                       <span
                         style={{ color: s.cornerColor }}
-                        className="text-[11px] font-medium opacity-90"
+                        className="text-[10px] sm:text-[11px] font-medium opacity-90"
                       >
                         ✦ বিষয়বস্তু: {sanitize(ayah.meta_bn || (ayah as any).metadata?.theme)}
                       </span>
@@ -651,19 +762,27 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
           </div>
 
           {/* BOTTOM DECORATIVE DIVIDER */}
-          <div className="flex items-center justify-center gap-3 w-4/5 max-w-md pt-2">
+          <div
+            className={`flex items-center justify-center gap-3 ${
+              isWide ? "w-2/5 max-w-xs pt-0.5" : "w-4/5 max-w-md pt-2"
+            }`}
+          >
             <div style={{ backgroundColor: s.dividerColor }} className="h-[1px] flex-1" />
             <span style={{ color: s.cornerColor }} className="text-xs">❖ ─── ✦ ─── ❖</span>
             <div style={{ backgroundColor: s.dividerColor }} className="h-[1px] flex-1" />
           </div>
 
           {/* [5] FOOTER: WEBSITE WATERMARK & SIGNATURE */}
-          <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3 pt-1 px-4 sm:px-6">
+          <div
+            className={`w-full flex flex-col sm:flex-row items-center justify-between gap-2 ${
+              isWide ? "pt-0.5 px-3 sm:px-6" : "pt-1 px-4 sm:px-6"
+            }`}
+          >
             {/* Left Watermark / Website source */}
             {options.showWatermark ? (
               <div
                 style={{ color: s.footerText }}
-                className="flex items-center gap-2 text-[11px] sm:text-xs font-medium tracking-wide"
+                className="flex items-center gap-2 text-[10px] sm:text-[11px] font-medium tracking-wide"
               >
                 <span>শব্দার্থ ও অনুবাদ: quraan.bd</span>
               </div>
@@ -678,7 +797,11 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                   color: s.signatureColor,
                   fontFamily: "'Playfair Display', 'Brush Script MT', Georgia, cursive",
                 }}
-                className="text-base sm:text-lg font-bold italic tracking-wide select-none"
+                className={
+                  isWide
+                    ? "text-sm sm:text-base font-bold italic tracking-wide select-none"
+                    : "text-base sm:text-lg font-bold italic tracking-wide select-none"
+                }
               >
                 {options.signatureText}
               </div>

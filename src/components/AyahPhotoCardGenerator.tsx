@@ -17,7 +17,9 @@ import {
   Image as ImageIcon,
   Loader2,
   CheckSquare,
-  Square
+  Square,
+  RectangleHorizontal,
+  RectangleVertical,
 } from "lucide-react";
 import { toast } from "sonner";
 import { toPng, toBlob } from "html-to-image";
@@ -85,6 +87,7 @@ export function AyahPhotoCardGenerator({
   // 4. Customization Options with Checkmarks (টিক মার্ক)
   const [options, setOptions] = useState<PhotocardOptions>({
     theme: "emerald",
+    layout: "wide", // Default is wide / পাশাপাশি চওড়া
     fontSize: "md",
     showBismillah: true,
     showArabicSurahBadge: true,
@@ -461,11 +464,11 @@ export function AyahPhotoCardGenerator({
       </div>
 
       {/* Main Grid: Controls on Left, Live Preview on Right */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         {/* ============================================================== */}
-        {/* LEFT COLUMN: CONTROLS & CHECKBOXES (LG: 5 COLUMNS)             */}
+        {/* LEFT COLUMN: CONTROLS & CHECKBOXES (LG: 5, XL: 4 COLUMNS)      */}
         {/* ============================================================== */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 xl:col-span-4 space-y-5">
           {/* [SELECTION BOX] আয়াত খুঁজুন ও রেফারেন্স নির্বাচন */}
           <div className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-border/60">
@@ -867,15 +870,75 @@ export function AyahPhotoCardGenerator({
             </div>
           </div>
 
-          {/* [APPEARANCE CONTROLS] থিম ও ফন্ট সাইজ */}
+          {/* [APPEARANCE CONTROLS] লেআউট, থিম ও ফন্ট সাইজ */}
           <div className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-xs space-y-4">
             <div className="flex items-center gap-2 pb-2 border-b border-border/60">
               <Palette className="size-4 text-primary" />
-              <h3 className="text-sm font-bold text-foreground">কার্ডের ভিজ্যুয়াল থিম ও ফন্ট</h3>
+              <h3 className="text-sm font-bold text-foreground">কার্ডের ভিজ্যুয়াল লেআউট, থিম ও ফন্ট</h3>
+            </div>
+
+            {/* Layout / Orientation Selector (মাপ ও ওরিয়েন্টেশন) */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <Label className="text-xs font-semibold text-foreground">কার্ডের লেআউট ও সাইজ</Label>
+                <span className="text-[10px] text-muted-foreground font-medium">
+                  {options.layout === "wide"
+                    ? "↔️ পাশাপাশি চওড়া (ডিফল্ট)"
+                    : options.layout === "portrait"
+                    ? "📱 লম্বা (স্টোরি)"
+                    : "⏹️ বর্গাকার (পোস্ট)"}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                {/* 1. Wide / Landscape */}
+                <button
+                  type="button"
+                  onClick={() => setOptions({ ...options, layout: "wide" })}
+                  className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                    options.layout === "wide" || !options.layout
+                      ? "border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold ring-2 ring-emerald-500/25"
+                      : "border-border/60 hover:border-emerald-500/40 text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <RectangleHorizontal className="size-5 mb-1 text-current" />
+                  <span className="text-xs font-bold">চওড়া</span>
+                  <span className="text-[9px] opacity-75">ল্যান্ডস্কেপ (কম লম্বা)</span>
+                </button>
+
+                {/* 2. Portrait */}
+                <button
+                  type="button"
+                  onClick={() => setOptions({ ...options, layout: "portrait" })}
+                  className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                    options.layout === "portrait"
+                      ? "border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold ring-2 ring-emerald-500/25"
+                      : "border-border/60 hover:border-emerald-500/40 text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <RectangleVertical className="size-5 mb-1 text-current" />
+                  <span className="text-xs font-bold">লম্বা</span>
+                  <span className="text-[9px] opacity-75">পোর্ট্রেট (স্টোরি)</span>
+                </button>
+
+                {/* 3. Square */}
+                <button
+                  type="button"
+                  onClick={() => setOptions({ ...options, layout: "square" })}
+                  className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                    options.layout === "square"
+                      ? "border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold ring-2 ring-emerald-500/25"
+                      : "border-border/60 hover:border-emerald-500/40 text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <Square className="size-5 mb-1 text-current" />
+                  <span className="text-xs font-bold">বর্গাকার</span>
+                  <span className="text-[9px] opacity-75">১:১ সোশ্যাল পোস্ট</span>
+                </button>
+              </div>
             </div>
 
             {/* Theme Picker */}
-            <div className="space-y-2">
+            <div className="space-y-2 pt-1 border-t border-border/40">
               <Label className="text-xs font-medium text-muted-foreground">কালার থিম</Label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {/* 1. Emerald */}
@@ -964,21 +1027,28 @@ export function AyahPhotoCardGenerator({
         </div>
 
         {/* ============================================================== */}
-        {/* RIGHT COLUMN: LIVE PHOTO CARD PREVIEW (LG: 7 COLUMNS)           */}
+        {/* RIGHT COLUMN: LIVE PHOTO CARD PREVIEW (LG: 7, XL: 8 COLUMNS)    */}
         {/* ============================================================== */}
-        <div className="lg:col-span-7 flex flex-col items-center space-y-4 lg:sticky lg:top-24">
+        <div className="lg:col-span-7 xl:col-span-8 flex flex-col items-center space-y-4 lg:sticky lg:top-20">
           <div className="w-full flex items-center justify-between px-2">
             <div className="flex items-center gap-2">
               <Eye className="size-4 text-emerald-600 dark:text-emerald-400" />
               <span className="text-xs font-bold text-foreground">লাইভ ফটোকার্ড প্রিভিউ</span>
+              <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-500/25">
+                {options.layout === "wide" || !options.layout
+                  ? "↔️ চওড়া (ল্যান্ডস্কেপ)"
+                  : options.layout === "portrait"
+                  ? "📱 লম্বা (স্টোরি)"
+                  : "⏹️ বর্গাকার (পোস্ট)"}
+              </span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] text-muted-foreground">HD 2X রেজোলিউশন</span>
+              <span className="text-[11px] text-muted-foreground">HD 2X ক্রিস্প এক্সপোর্ট</span>
             </div>
           </div>
 
           {/* Card Viewport Container */}
-          <div className="w-full overflow-x-auto p-2 sm:p-4 rounded-3xl bg-muted/20 border border-border/70 flex items-center justify-center min-h-[550px]">
+          <div className="w-full overflow-x-auto p-2 sm:p-5 md:p-6 rounded-3xl bg-muted/20 border border-border/70 flex items-center justify-center min-h-[500px]">
             {isLoadingAyahs ? (
               <div className="flex flex-col items-center justify-center p-12 text-center space-y-3">
                 <Loader2 className="size-8 text-primary animate-spin" />
