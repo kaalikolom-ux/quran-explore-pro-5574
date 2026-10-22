@@ -687,12 +687,15 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
           }
           if (row.words && Array.isArray(a.words)) {
             for (const w of a.words) {
-              const wPos = w.word ?? w.id;
+              const wPos = w.position ?? w.word ?? w.id;
               const d1Word = row.words[wPos];
               if (d1Word) {
                 if (d1Word.scientific_bn) (w as any).scientific_bn = d1Word.scientific_bn;
                 if (d1Word.modern_bn) (w as any).modern_bn = d1Word.modern_bn;
-                if (d1Word.conventional_bn) (w as any).translation = d1Word.conventional_bn;
+                if (d1Word.conventional_bn) {
+                  (w as any).conventional_bn = d1Word.conventional_bn;
+                  (w as any).translation_bn = d1Word.conventional_bn;
+                }
               }
             }
           }

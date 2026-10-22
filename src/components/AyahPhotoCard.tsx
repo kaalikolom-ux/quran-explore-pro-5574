@@ -588,7 +588,14 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                             {options.showWbwBn && bn && (
                               <span
                                 dir="ltr"
-                                style={{ color: s.wordBengali }}
+                                style={{
+                                  color:
+                                    (options.wordByWordMode === "scientific" || resolvedMeaning.mode === "scientific")
+                                      ? (s.isDark ? "#38bdf8" : "#0284c7")
+                                      : (options.wordByWordMode === "modern" || resolvedMeaning.mode === "modern")
+                                      ? (s.isDark ? "#fbbf24" : "#d97706")
+                                      : s.wordBengali,
+                                }}
                                 className={`font-medium line-clamp-2 leading-tight ${
                                   isWide ? "pt-0.5 text-[10px] sm:text-[11px]" : `pt-1 ${fonts.wbwBn}`
                                 }`}

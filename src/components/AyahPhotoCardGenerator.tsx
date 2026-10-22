@@ -125,35 +125,69 @@ export function AyahPhotoCardGenerator({
     let isCancelled = false;
 
     async function loadSurah() {
-      // If we already have full ayahs for this surah in initialAyahsData
-      if (
-        initialAyahsData &&
-        initialAyahsData.length > 0 &&
-        initialAyahsData[0].surah === selectedSurahId &&
-        initialAyahsData.length >= currentSurahMeta.total_ayahs
-      ) {
-        setSurahAyahs(initialAyahsData);
-        return;
-      }
-
       setIsLoadingAyahs(true);
       try {
-        // 1. Try local offline cache first (0ms)
-        const cached = await getSurahOffline(selectedSurahId);
-        if (cached?.ayahs && Array.isArray(cached.ayahs) && cached.ayahs.length > 0) {
-          if (!isCancelled) {
-            setSurahAyahs(cached.ayahs);
-            setIsLoadingAyahs(false);
-            return;
+        let ayahsList: any[] = [];
+        if (
+          initialAyahsData &&
+          initialAyahsData.length > 0 &&
+          initialAyahsData[0].surah === selectedSurahId &&
+          initialAyahsData.length >= currentSurahMeta.total_ayahs
+        ) {
+          ayahsList = JSON.parse(JSON.stringify(initialAyahsData));
+        } else {
+          // 1. Try local offline cache first (0ms)
+          const cached = await getSurahOffline(selectedSurahId);
+          if (cached?.ayahs && Array.isArray(cached.ayahs) && cached.ayahs.length > 0) {
+            ayahsList = cached.ayahs;
+          } else {
+            // 2. Fetch full static JSON
+            const res = await fetch(`/data/quran/surahs/${selectedSurahId}.json`);
+            if (res.ok) {
+              const data = await res.json();
+              if (data?.ayahs) ayahsList = data.ayahs;
+            }
           }
         }
 
-        // 2. Fetch full static JSON
-        const res = await fetch(`/data/quran/surahs/${selectedSurahId}.json`);
-        if (!res.ok) throw new Error("Could not load surah JSON");
-        const data = await res.json();
-        if (!isCancelled && data?.ayahs) {
-          setSurahAyahs(data.ayahs);
+        // 3. Fetch Cloudflare D1 Edge translations & word-by-word overrides
+        try {
+          const d1Res = await fetch(`/api/public/verse-translations?surah=${selectedSurahId}`);
+          if (d1Res.ok) {
+            const d1Data = await d1Res.json();
+            if (d1Data?.byAyah && Array.isArray(ayahsList)) {
+              for (const a of ayahsList) {
+                const row = d1Data.byAyah[a.ayah];
+                if (row) {
+                  if (row.modern_translation_bn) a.modern_translation_bn = row.modern_translation_bn;
+                  if (row.modern_translation_en) a.modern_translation_en = row.modern_translation_en;
+                  if (row.scientific_translation_bn) a.scientific_translation_bn = row.scientific_translation_bn;
+                  if (row.scientific_translation_en) a.scientific_translation_en = row.scientific_translation_en;
+                  if (row.conventional_bn) a.conventional_bn = row.conventional_bn;
+                  if (row.words && Array.isArray(a.words)) {
+                    for (const w of a.words) {
+                      const wPos = w.position ?? w.word ?? w.id;
+                      const d1Word = row.words[wPos];
+                      if (d1Word) {
+                        if (d1Word.scientific_bn) (w as any).scientific_bn = d1Word.scientific_bn;
+                        if (d1Word.modern_bn) (w as any).modern_bn = d1Word.modern_bn;
+                        if (d1Word.conventional_bn) {
+                          (w as any).conventional_bn = d1Word.conventional_bn;
+                          (w as any).translation_bn = d1Word.conventional_bn;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        } catch (d1Err) {
+          console.warn("Photocard D1 sync notice:", d1Err);
+        }
+
+        if (!isCancelled && ayahsList.length > 0) {
+          setSurahAyahs(ayahsList);
         }
       } catch (err) {
         console.warn("Photocard ayah load warning:", err);
