@@ -141,6 +141,7 @@ export function SiteHeader() {
 
   const navItems = [
     { to: "/", label: lang === "bn" ? "হোম" : "Home", icon: Home },
+    { to: "/photocard", label: lang === "bn" ? "ফটোকার্ড" : "Photo Card", icon: Sparkles },
     { to: "/lexicon", label: lang === "bn" ? "অভিধান" : "Lexicon", icon: BookA },
     { to: "/articles", label: lang === "bn" ? "আর্টিকেল" : "Articles", icon: FileText },
     { to: "/authors", label: lang === "bn" ? "লেখকবৃন্দ" : "Authors", icon: PenTool },

@@ -84,6 +84,7 @@ import {
 } from "@/components/ui/dialog";
 import { EmbedAyahDialog } from "@/components/EmbedAyahDialog";
 import { ShareAyahDialog } from "@/components/ShareAyahDialog";
+import { AyahPhotoCardDialog } from "@/components/AyahPhotoCardDialog";
 import { ALL_SURAHS_DATABASE, normalizeQuranQuery } from "@/lib/quranSearchEngine";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 
@@ -1339,6 +1340,7 @@ interface AyahCardProps {
   onToggleAyahAudioDownload: (ayahNum: number) => void;
   onCopyAyah: (ayah: QuranAyah) => void;
   onShareAyah: (ayahNum: number) => void;
+  onOpenPhotocard?: (ayahNum: number) => void;
   onEmbedAyah?: (ayahNum: number) => void;
   onOpenNote: (ayahNum: number) => void;
   onDeleteNote: (ayahNum: number) => void;
@@ -1398,6 +1400,7 @@ const AyahCard = React.memo(function AyahCard({
   onToggleAyahAudioDownload,
   onCopyAyah,
   onShareAyah,
+  onOpenPhotocard,
   onEmbedAyah,
   onOpenNote,
   onDeleteNote,
@@ -1580,6 +1583,15 @@ const AyahCard = React.memo(function AyahCard({
               className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <Copy className="size-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenPhotocard ? onOpenPhotocard(ayah.ayah) : window.open(`/photocard?surah=${surahId}&ayah=${ayah.ayah}`, '_blank')}
+              title="ফটোকার্ড তৈরি করুন (Photo Card)"
+              className="p-1.5 rounded-lg text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 hover:bg-emerald-500/10 transition-colors cursor-pointer"
+            >
+              <Sparkles className="size-4" />
             </button>
 
             <button
@@ -3521,6 +3533,7 @@ function SurahDetailPage() {
   }, [meta.name_bn, surahId]);
 
   const [shareAyah, setShareAyah] = useState<number | null>(null);
+  const [photoCardAyah, setPhotoCardAyah] = useState<number | null>(null);
 
   const handleShareAyah = useCallback((ayahNum: number) => {
     setShareAyah(ayahNum);
@@ -4368,6 +4381,7 @@ function SurahDetailPage() {
               onToggleAyahAudioDownload={handleToggleAyahAudioDownload}
               onCopyAyah={handleCopyAyah}
               onShareAyah={handleShareAyah}
+              onOpenPhotocard={setPhotoCardAyah}
               onEmbedAyah={handleOpenEmbed}
               onOpenNote={handleOpenNote}
               onDeleteNote={handleDeleteNote}
@@ -4535,6 +4549,16 @@ function SurahDetailPage() {
           totalAyahs={meta.total || currentSurahData?.ayahs?.length || 1}
           initialAyah={shareAyah}
           ayahs={currentSurahData?.ayahs || []}
+        />
+      )}
+
+      {photoCardAyah !== null && (
+        <AyahPhotoCardDialog
+          open={photoCardAyah !== null}
+          onOpenChange={(open) => !open && setPhotoCardAyah(null)}
+          surahId={surahId}
+          initialAyah={photoCardAyah}
+          ayahsData={currentSurahData?.ayahs || []}
         />
       )}
 

@@ -1,0 +1,1044 @@
+import React, { useState, useEffect, useRef, useMemo } from "react";
+import {
+  Sparkles,
+  Download,
+  Copy,
+  Share2,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Shuffle,
+  Eye,
+  Sliders,
+  Type,
+  Palette,
+  ExternalLink,
+  Layers,
+  Image as ImageIcon,
+  Loader2,
+  CheckSquare,
+  Square
+} from "lucide-react";
+import { toast } from "sonner";
+import { toPng, toBlob } from "html-to-image";
+import { ALL_SURAHS_DATABASE, type SurahMeta } from "@/lib/quranSearchEngine";
+import { localNumber } from "@/lib/quran";
+import { getSurahOffline } from "@/lib/offline";
+import type { QuranAyah } from "@/routes/surah.$id";
+import {
+  AyahPhotoCard,
+  type PhotocardOptions,
+  type PhotocardTheme,
+} from "./AyahPhotoCard";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+interface AyahPhotoCardGeneratorProps {
+  initialSurah?: number;
+  initialAyah?: number;
+  initialToAyah?: number;
+  initialAyahsData?: QuranAyah[];
+  onClose?: () => void;
+  isDialogMode?: boolean;
+}
+
+// Popular Quick Reference Presets matching shobdequran screenshot
+const POPULAR_PRESETS = [
+  { label: "সূরা ফাতিহা ১:২", surah: 1, from: 2, to: 2 },
+  { label: "রব্বানা আতিনা ২:২০১", surah: 2, from: 201, to: 201 },
+  { label: "আয়াতুল কুরসি ২:২৫৫", surah: 2, from: 255, to: 255 },
+  { label: "বাকারার শেষ আয়াত ২:২৮৬", surah: 2, from: 286, to: 286 },
+  { label: "সূরা নিসা ৪:১৪২", surah: 4, from: 142, to: 142 },
+  { label: "কষ্টের সাথে স্বস্তি ৯৪:৬", surah: 94, from: 6, to: 6 },
+  { label: "সূরা বালাদ ৯০:১-৪", surah: 90, from: 1, to: 4 },
+  { label: "সূরা নাসর ১১০:১-৩", surah: 110, from: 1, to: 3 },
+  { label: "সূরা ইখলাস ১১২:১-৪", surah: 112, from: 1, to: 4 },
+  { label: "পূর্ণ সূরা আসর ১০৩:১-৩", surah: 103, from: 1, to: 3 },
+];
+
+export function AyahPhotoCardGenerator({
+  initialSurah = 4,
+  initialAyah = 142,
+  initialToAyah,
+  initialAyahsData,
+  onClose,
+  isDialogMode = false,
+}: AyahPhotoCardGeneratorProps) {
+  // 1. Surah and Ayah Selection State
+  const [selectedSurahId, setSelectedSurahId] = useState<number>(initialSurah);
+  const [fromAyah, setFromAyah] = useState<number>(initialAyah);
+  const [toAyah, setToAyah] = useState<number>(initialToAyah || initialAyah);
+  const [referenceInput, setReferenceInput] = useState<string>(
+    `${initialSurah}:${initialAyah}${initialToAyah && initialToAyah !== initialAyah ? `-${initialToAyah}` : ""}`
+  );
+
+  // 2. Surah Data State
+  const [surahAyahs, setSurahAyahs] = useState<QuranAyah[]>(initialAyahsData || []);
+  const [isLoadingAyahs, setIsLoadingAyahs] = useState<boolean>(false);
+
+  // 3. Export Status State
+  const [isExporting, setIsExporting] = useState<boolean>(false);
+  const [copiedImage, setCopiedImage] = useState<boolean>(false);
+  const [copiedLink, setCopiedLink] = useState<boolean>(false);
+
+  // 4. Customization Options with Checkmarks (টিক মার্ক)
+  const [options, setOptions] = useState<PhotocardOptions>({
+    theme: "emerald",
+    fontSize: "md",
+    showBismillah: true,
+    showArabicSurahBadge: true,
+    showSurahTitle: true,
+    showFullArabic: false,
+    showWbw: true,
+    showWbwBn: true,
+    showWbwEn: true,
+    showWbwIndex: true,
+    showTransliteration: false,
+    showConventionalBn: true,
+    showModernBn: false,
+    showScientificBn: false,
+    showScientificEn: false,
+    showEnglishSahih: false,
+    showThemeMeta: false,
+    showWatermark: true,
+    showSignature: true,
+    signatureText: "কুরআন অন্বেষা — quraan.bd",
+  });
+
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  // Resolved active Surah metadata
+  const currentSurahMeta: SurahMeta = useMemo(() => {
+    return (
+      ALL_SURAHS_DATABASE.find((s) => s.id === selectedSurahId) ||
+      ALL_SURAHS_DATABASE[0]
+    );
+  }, [selectedSurahId]);
+
+  // Load Ayahs when selectedSurahId changes
+  useEffect(() => {
+    let isCancelled = false;
+
+    async function loadSurah() {
+      // If we already have full ayahs for this surah in initialAyahsData
+      if (
+        initialAyahsData &&
+        initialAyahsData.length > 0 &&
+        initialAyahsData[0].surah === selectedSurahId &&
+        initialAyahsData.length >= currentSurahMeta.total_ayahs
+      ) {
+        setSurahAyahs(initialAyahsData);
+        return;
+      }
+
+      setIsLoadingAyahs(true);
+      try {
+        // 1. Try local offline cache first (0ms)
+        const cached = await getSurahOffline(selectedSurahId);
+        if (cached?.ayahs && Array.isArray(cached.ayahs) && cached.ayahs.length > 0) {
+          if (!isCancelled) {
+            setSurahAyahs(cached.ayahs);
+            setIsLoadingAyahs(false);
+            return;
+          }
+        }
+
+        // 2. Fetch full static JSON
+        const res = await fetch(`/data/quran/surahs/${selectedSurahId}.json`);
+        if (!res.ok) throw new Error("Could not load surah JSON");
+        const data = await res.json();
+        if (!isCancelled && data?.ayahs) {
+          setSurahAyahs(data.ayahs);
+        }
+      } catch (err) {
+        console.warn("Photocard ayah load warning:", err);
+      } finally {
+        if (!isCancelled) setIsLoadingAyahs(false);
+      }
+    }
+
+    loadSurah();
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [selectedSurahId, currentSurahMeta.total_ayahs, initialAyahsData]);
+
+  // Clamp Ayah range safely
+  useEffect(() => {
+    const max = currentSurahMeta.total_ayahs;
+    if (fromAyah > max) setFromAyah(1);
+    if (toAyah > max) setToAyah(1);
+    if (toAyah < fromAyah) setToAyah(fromAyah);
+  }, [selectedSurahId, currentSurahMeta.total_ayahs, fromAyah, toAyah]);
+
+  // Filter selected ayahs
+  const selectedAyahs = useMemo(() => {
+    if (!surahAyahs || surahAyahs.length === 0) return [];
+    return surahAyahs.filter((a) => a.ayah >= fromAyah && a.ayah <= toAyah);
+  }, [surahAyahs, fromAyah, toAyah]);
+
+  // Parse Reference input (e.g. "4:142" or "4:142-144" or "৪:১৪২")
+  const handleParseReference = (text: string) => {
+    setReferenceInput(text);
+    // Convert Bengali numerals to English numerals
+    const normalized = text
+      .replace(/[০-৯]/g, (d) => String("০১২৩৪৫৬৭৮৯".indexOf(d)))
+      .trim();
+
+    // Match formats: "4:142", "4:142-144", "4 142", "4,142"
+    const match = normalized.match(/^(\d+)[-:\s,]+(\d+)(?:[-:\s]+(\d+))?$/);
+    if (match) {
+      const sId = parseInt(match[1], 10);
+      const aFrom = parseInt(match[2], 10);
+      const aTo = match[3] ? parseInt(match[3], 10) : aFrom;
+
+      if (sId >= 1 && sId <= 114) {
+        const meta = ALL_SURAHS_DATABASE.find((s) => s.id === sId);
+        const max = meta?.total_ayahs || 286;
+        setSelectedSurahId(sId);
+        const validFrom = Math.max(1, Math.min(aFrom, max));
+        const validTo = Math.max(validFrom, Math.min(aTo, max));
+        setFromAyah(validFrom);
+        setToAyah(validTo);
+        toast.success(`সুরা ${meta?.name_bn} আয়াত ${validFrom}${validTo !== validFrom ? `–${validTo}` : ""} লোড হয়েছে`);
+      }
+    }
+  };
+
+  // Preset Selection
+  const applyPreset = (preset: typeof POPULAR_PRESETS[0]) => {
+    setSelectedSurahId(preset.surah);
+    setFromAyah(preset.from);
+    setToAyah(preset.to);
+    setReferenceInput(
+      `${preset.surah}:${preset.from}${preset.to !== preset.from ? `-${preset.to}` : ""}`
+    );
+  };
+
+  // Previous / Next / Random navigation
+  const handlePrev = () => {
+    if (fromAyah > 1) {
+      const next = fromAyah - 1;
+      setFromAyah(next);
+      setToAyah(next);
+      setReferenceInput(`${selectedSurahId}:${next}`);
+    } else if (selectedSurahId > 1) {
+      const prevSurah = selectedSurahId - 1;
+      const meta = ALL_SURAHS_DATABASE.find((s) => s.id === prevSurah);
+      setSelectedSurahId(prevSurah);
+      setFromAyah(meta?.total_ayahs || 1);
+      setToAyah(meta?.total_ayahs || 1);
+      setReferenceInput(`${prevSurah}:${meta?.total_ayahs || 1}`);
+    }
+  };
+
+  const handleNext = () => {
+    if (toAyah < currentSurahMeta.total_ayahs) {
+      const next = toAyah + 1;
+      setFromAyah(next);
+      setToAyah(next);
+      setReferenceInput(`${selectedSurahId}:${next}`);
+    } else if (selectedSurahId < 114) {
+      const nextSurah = selectedSurahId + 1;
+      setSelectedSurahId(nextSurah);
+      setFromAyah(1);
+      setToAyah(1);
+      setReferenceInput(`${nextSurah}:1`);
+    }
+  };
+
+  const handleRandom = () => {
+    const randomSurah = Math.floor(Math.random() * 114) + 1;
+    const meta = ALL_SURAHS_DATABASE.find((s) => s.id === randomSurah);
+    const maxAyah = meta?.total_ayahs || 1;
+    const randomAyah = Math.floor(Math.random() * maxAyah) + 1;
+
+    setSelectedSurahId(randomSurah);
+    setFromAyah(randomAyah);
+    setToAyah(randomAyah);
+    setReferenceInput(`${randomSurah}:${randomAyah}`);
+    toast.info(`যেকোনো আয়াত: সুরা ${meta?.name_bn} (${randomSurah}:${randomAyah})`);
+  };
+
+  // Toggle option helper
+  const toggleOption = (key: keyof PhotocardOptions) => {
+    setOptions((prev) => ({
+      ...prev,
+      [key]: !prev[key],
+    }));
+  };
+
+  // --- IMAGE EXPORT HANDLERS ---
+
+  // 1. Download High-Res PNG
+  const handleDownloadImage = async () => {
+    if (!cardRef.current) return;
+    setIsExporting(true);
+    const toastId = toast.loading("হাই-রেজোলিউশন ফটোকার্ড তৈরি হচ্ছে...");
+
+    try {
+      // 2x Retina pixel ratio for ultra-sharp poster printing
+      const dataUrl = await toPng(cardRef.current, {
+        pixelRatio: 2,
+        cacheBust: true,
+        backgroundColor: "transparent",
+      });
+
+      const link = document.createElement("a");
+      const filename = `quran-photocard-${currentSurahMeta.name_en.toLowerCase().replace(/\s+/g, "-")}-${selectedSurahId}-${fromAyah}${toAyah !== fromAyah ? `-${toAyah}` : ""}.png`;
+      link.download = filename;
+      link.href = dataUrl;
+      link.click();
+
+      toast.success("ফটোকার্ড সফলভাবে ডাউনলোড হয়েছে!", { id: toastId });
+    } catch (err: any) {
+      console.error("Export error:", err);
+      toast.error("ফটোকার্ড রেন্ডার করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।", { id: toastId });
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  // 2. Direct Clipboard Copy (Copy Image)
+  const handleCopyImage = async () => {
+    if (!cardRef.current) return;
+    setIsExporting(true);
+    const toastId = toast.loading("ছবি ক্লিপবোর্ডে কপি হচ্ছে...");
+
+    try {
+      const blob = await toBlob(cardRef.current, {
+        pixelRatio: 2,
+        cacheBust: true,
+      });
+
+      if (!blob) throw new Error("Could not generate image blob");
+
+      if (navigator.clipboard && (window as any).ClipboardItem) {
+        await navigator.clipboard.write([
+          new (window as any).ClipboardItem({
+            "image/png": blob,
+          }),
+        ]);
+        setCopiedImage(true);
+        toast.success("ছবি ক্লিপবোর্ডে কপি হয়েছে! সরাসরি পেস্ট করুন।", { id: toastId });
+        setTimeout(() => setCopiedImage(false), 2500);
+      } else {
+        // Fallback: download
+        handleDownloadImage();
+      }
+    } catch (err: any) {
+      console.warn("Clipboard error, falling back to download:", err);
+      handleDownloadImage();
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  // 3. Web Share API
+  const handleShareCard = async () => {
+    if (!cardRef.current) return;
+    setIsExporting(true);
+    const toastId = toast.loading("শেয়ার উইন্ডো প্রস্তুত হচ্ছে...");
+
+    try {
+      const blob = await toBlob(cardRef.current, { pixelRatio: 2 });
+      if (!blob) throw new Error("Could not generate image blob");
+
+      const file = new File(
+        [blob],
+        `quran-${selectedSurahId}-${fromAyah}.png`,
+        { type: "image/png" }
+      );
+
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: `সুরা ${currentSurahMeta.name_bn} (আয়াত ${fromAyah}${toAyah !== fromAyah ? `–${toAyah}` : ""}) ফটোকার্ড`,
+          text: `পবিত্র কুরআনের আয়াত ফটোকার্ড — কুরআন অন্বেষা (quraan.bd)`,
+          files: [file],
+        });
+        toast.success("সফলভাবে শেয়ার হয়েছে!", { id: toastId });
+      } else {
+        // Fallback: copy image
+        handleCopyImage();
+      }
+    } catch (err: any) {
+      if (err.name !== "AbortError") {
+        toast.error("শেয়ার করা সম্ভব হয়নি। ছবি ডাউনলোড করুন।", { id: toastId });
+      } else {
+        toast.dismiss(toastId);
+      }
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  return (
+    <div className="w-full min-h-screen bg-background text-foreground py-6 px-3 sm:px-6 lg:px-8">
+      {/* Top Header & Page Title */}
+      <div className="max-w-7xl mx-auto mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border/70 pb-5">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+            <Sparkles className="size-3.5" />
+            <span>শব্দে শব্দে ও সম্পূর্ণ আয়াত ফটোকার্ড মেকার</span>
+          </div>
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span>কুরআন আয়াত ফটোকার্ড জেনারেটর</span>
+          </h1>
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            যেকোনো আয়াত নির্বাচন করুন এবং টিক মার্ক দিয়ে পছন্দমতো তথ্য যোগ করে দৃষ্টিনন্দন ফটোকার্ড তৈরি ও ডাউনলোড করুন।
+          </p>
+        </div>
+
+        {/* Global Action Bar */}
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleCopyImage}
+            disabled={isExporting || isLoadingAyahs || selectedAyahs.length === 0}
+            className="h-9 px-3.5 text-xs font-medium cursor-pointer"
+          >
+            {copiedImage ? (
+              <>
+                <Check className="size-4 mr-1.5 text-emerald-500" />
+                <span>কপি হয়েছে</span>
+              </>
+            ) : (
+              <>
+                <Copy className="size-4 mr-1.5" />
+                <span>ছবি কপি</span>
+              </>
+            )}
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleShareCard}
+            disabled={isExporting || isLoadingAyahs || selectedAyahs.length === 0}
+            className="h-9 px-3.5 text-xs font-medium cursor-pointer"
+          >
+            <Share2 className="size-4 mr-1.5" />
+            <span>শেয়ার</span>
+          </Button>
+
+          <Button
+            type="button"
+            size="sm"
+            onClick={handleDownloadImage}
+            disabled={isExporting || isLoadingAyahs || selectedAyahs.length === 0}
+            className="h-9 px-4 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md cursor-pointer"
+          >
+            {isExporting ? (
+              <>
+                <Loader2 className="size-4 mr-1.5 animate-spin" />
+                <span>তৈরি হচ্ছে...</span>
+              </>
+            ) : (
+              <>
+                <Download className="size-4 mr-1.5" />
+                <span>ছবি ডাউনলোড (HD)</span>
+              </>
+            )}
+          </Button>
+
+          {onClose && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={onClose}
+              className="h-9 px-3 text-xs"
+            >
+              বন্ধ করুন
+            </Button>
+          )}
+        </div>
+      </div>
+
+      {/* Main Grid: Controls on Left, Live Preview on Right */}
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* ============================================================== */}
+        {/* LEFT COLUMN: CONTROLS & CHECKBOXES (LG: 5 COLUMNS)             */}
+        {/* ============================================================== */}
+        <div className="lg:col-span-5 space-y-6">
+          {/* [SELECTION BOX] আয়াত খুঁজুন ও রেফারেন্স নির্বাচন */}
+          <div className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-xs space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-border/60">
+              <div className="flex items-center gap-2">
+                <Sliders className="size-4 text-primary" />
+                <h3 className="text-sm font-bold text-foreground">আয়াত রেফারেন্স ও নির্বাচন</h3>
+              </div>
+              <span className="text-xs font-mono text-muted-foreground">
+                {currentSurahMeta.name_bn} ({selectedSurahId}:{fromAyah}{toAyah !== fromAyah ? `-${toAyah}` : ""})
+              </span>
+            </div>
+
+            {/* Quick reference text input */}
+            <div className="space-y-1.5">
+              <Label className="text-xs font-medium text-muted-foreground">
+                আয়াত রেফারেন্স (যেমন: 4:142 বা ৪:১৪২)
+              </Label>
+              <div className="flex items-center gap-2">
+                <Input
+                  value={referenceInput}
+                  onChange={(e) => setReferenceInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") handleParseReference(referenceInput);
+                  }}
+                  placeholder="যেমন: 4:142"
+                  className="h-10 text-sm font-medium bg-background"
+                />
+                <Button
+                  type="button"
+                  onClick={() => handleParseReference(referenceInput)}
+                  className="h-10 px-4 text-xs font-semibold shrink-0 cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white"
+                >
+                  তৈরি করুন
+                </Button>
+              </div>
+            </div>
+
+            {/* Surah, Ayah, To Ayah Dropdowns */}
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1">
+              {/* Surah dropdown */}
+              <div className="sm:col-span-6 space-y-1">
+                <Label className="text-[11px] font-medium text-muted-foreground">সূরা</Label>
+                <select
+                  value={selectedSurahId}
+                  onChange={(e) => {
+                    const id = Number(e.target.value);
+                    setSelectedSurahId(id);
+                    setFromAyah(1);
+                    setToAyah(1);
+                    setReferenceInput(`${id}:1`);
+                  }}
+                  className="h-9 w-full rounded-lg border border-input bg-background px-2.5 text-xs font-medium text-foreground focus:outline-hidden focus:ring-1 focus:ring-primary"
+                >
+                  {ALL_SURAHS_DATABASE.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.id}. {s.name_bn} ({s.name_en})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* From Ayah */}
+              <div className="sm:col-span-3 space-y-1">
+                <Label className="text-[11px] font-medium text-muted-foreground">আয়াত</Label>
+                <select
+                  value={fromAyah}
+                  onChange={(e) => {
+                    const val = Number(e.target.value);
+                    setFromAyah(val);
+                    if (val > toAyah) setToAyah(val);
+                    setReferenceInput(`${selectedSurahId}:${val}`);
+                  }}
+                  className="h-9 w-full rounded-lg border border-input bg-background px-2 text-xs font-bold text-foreground focus:outline-hidden focus:ring-1 focus:ring-primary"
+                >
+                  {Array.from({ length: currentSurahMeta.total_ayahs }, (_, i) => i + 1).map((a) => (
+                    <option key={a} value={a}>
+                      {localNumber(a, "bn")} ({a})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* To Ayah (Optional range up to 5 ayahs) */}
+              <div className="sm:col-span-3 space-y-1">
+                <Label className="text-[11px] font-medium text-muted-foreground">পর্যন্ত</Label>
+                <select
+                  value={toAyah}
+                  onChange={(e) => {
+                    const val = Number(e.target.value);
+                    setToAyah(val);
+                    setReferenceInput(`${selectedSurahId}:${fromAyah}-${val}`);
+                  }}
+                  className="h-9 w-full rounded-lg border border-input bg-background px-2 text-xs font-bold text-foreground focus:outline-hidden focus:ring-1 focus:ring-primary"
+                >
+                  {Array.from(
+                    { length: Math.min(5, currentSurahMeta.total_ayahs - fromAyah + 1) },
+                    (_, i) => fromAyah + i
+                  ).map((a) => (
+                    <option key={a} value={a}>
+                      {a === fromAyah ? "— (১টি)" : `${localNumber(a, "bn")} (${a})`}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Quick Navigation: Prev, Random, Next */}
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handlePrev}
+                className="h-8 px-3 text-xs cursor-pointer flex-1"
+              >
+                <ChevronLeft className="size-3.5 mr-1" />
+                <span>আগের</span>
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleRandom}
+                className="h-8 px-3 text-xs cursor-pointer flex-1"
+              >
+                <Shuffle className="size-3.5 mr-1 text-amber-500" />
+                <span>যেকোনো আয়াত</span>
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleNext}
+                className="h-8 px-3 text-xs cursor-pointer flex-1"
+              >
+                <span>পরের</span>
+                <ChevronRight className="size-3.5 ml-1" />
+              </Button>
+            </div>
+
+            {/* Popular Presets Chips */}
+            <div className="space-y-1.5 pt-2">
+              <Label className="text-[11px] font-medium text-muted-foreground">জনপ্রিয় রেফারেন্সসমূহ:</Label>
+              <div className="flex flex-wrap gap-1.5">
+                {POPULAR_PRESETS.map((p) => {
+                  const isActive =
+                    selectedSurahId === p.surah && fromAyah === p.from && toAyah === p.to;
+                  return (
+                    <button
+                      key={p.label}
+                      type="button"
+                      onClick={() => applyPreset(p)}
+                      className={`text-[11px] px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
+                        isActive
+                          ? "bg-emerald-600 text-white border-emerald-600 font-semibold shadow-2xs"
+                          : "bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground border-border/60"
+                      }`}
+                    >
+                      {p.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* [CUSTOMIZATION OPTIONS] ফটোকার্ডে কি কি থাকবে (টিক মার্ক) */}
+          <div className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-xs space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-border/60">
+              <div className="flex items-center gap-2">
+                <CheckSquare className="size-4 text-emerald-600 dark:text-emerald-400" />
+                <h3 className="text-sm font-bold text-foreground">ফটোকার্ডে কি কি থাকবে (টিক মার্ক)</h3>
+              </div>
+              <span className="text-[10px] text-muted-foreground">ক্লিক করে সক্রিয়/নিষ্ক্রিয় করুন</span>
+            </div>
+
+            {/* SECTION 1: HEADER & BISMILLAH */}
+            <div className="space-y-2">
+              <span className="text-[11px] font-bold text-primary uppercase tracking-wider">
+                ১. হেডার ও শিরোনাম
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <label className="flex items-center gap-2.5 p-2 rounded-xl border border-border/50 hover:bg-muted/40 cursor-pointer select-none text-xs font-medium">
+                  <input
+                    type="checkbox"
+                    checked={options.showBismillah}
+                    onChange={() => toggleOption("showBismillah")}
+                    className="size-4 rounded accent-emerald-600 cursor-pointer"
+                  />
+                  <span>বিসমিল্লাহ শরীফ</span>
+                </label>
+
+                <label className="flex items-center gap-2.5 p-2 rounded-xl border border-border/50 hover:bg-muted/40 cursor-pointer select-none text-xs font-medium">
+                  <input
+                    type="checkbox"
+                    checked={options.showArabicSurahBadge}
+                    onChange={() => toggleOption("showArabicSurahBadge")}
+                    className="size-4 rounded accent-emerald-600 cursor-pointer"
+                  />
+                  <span>সুরার আরবি ক্যালিগ্রাফি ব্যাজ</span>
+                </label>
+
+                <label className="flex items-center gap-2.5 p-2 rounded-xl border border-border/50 hover:bg-muted/40 cursor-pointer select-none text-xs font-medium sm:col-span-2">
+                  <input
+                    type="checkbox"
+                    checked={options.showSurahTitle}
+                    onChange={() => toggleOption("showSurahTitle")}
+                    className="size-4 rounded accent-emerald-600 cursor-pointer"
+                  />
+                  <span>সুরা ও আয়াত রেফারেন্স শিরোনাম (বাংলা ও ইংরেজি)</span>
+                </label>
+              </div>
+            </div>
+
+            {/* SECTION 2: ARABIC & WORD BY WORD */}
+            <div className="space-y-2 pt-2 border-t border-border/50">
+              <span className="text-[11px] font-bold text-primary uppercase tracking-wider">
+                ২. আরবি ও শব্দে শব্দে গ্রিড
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <label className="flex items-center gap-2.5 p-2 rounded-xl border border-border/50 hover:bg-muted/40 cursor-pointer select-none text-xs font-medium">
+                  <input
+                    type="checkbox"
+                    checked={options.showWbw}
+                    onChange={() => toggleOption("showWbw")}
+                    className="size-4 rounded accent-emerald-600 cursor-pointer"
+                  />
+                  <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                    শব্দে শব্দে বক্স (Word by Word)
+                  </span>
+                </label>
+
+                <label className="flex items-center gap-2.5 p-2 rounded-xl border border-border/50 hover:bg-muted/40 cursor-pointer select-none text-xs font-medium">
+                  <input
+                    type="checkbox"
+                    checked={options.showFullArabic}
+                    onChange={() => toggleOption("showFullArabic")}
+                    className="size-4 rounded accent-emerald-600 cursor-pointer"
+                  />
+                  <span>পুরো আরবি আয়াত টেক্সট</span>
+                </label>
+
+                {options.showWbw && (
+                  <>
+                    <label className="flex items-center gap-2.5 p-2 rounded-xl border border-border/50 hover:bg-muted/40 cursor-pointer select-none text-xs font-medium pl-6">
+                      <input
+                        type="checkbox"
+                        checked={options.showWbwBn}
+                        onChange={() => toggleOption("showWbwBn")}
+                        className="size-4 rounded accent-emerald-600 cursor-pointer"
+                      />
+                      <span>শব্দে শব্দে বাংলা অর্থ</span>
+                    </label>
+
+                    <label className="flex items-center gap-2.5 p-2 rounded-xl border border-border/50 hover:bg-muted/40 cursor-pointer select-none text-xs font-medium pl-6">
+                      <input
+                        type="checkbox"
+                        checked={options.showWbwEn}
+                        onChange={() => toggleOption("showWbwEn")}
+                        className="size-4 rounded accent-emerald-600 cursor-pointer"
+                      />
+                      <span>শব্দে শব্দে ইংরেজি অর্থ</span>
+                    </label>
+
+                    <label className="flex items-center gap-2.5 p-2 rounded-xl border border-border/50 hover:bg-muted/40 cursor-pointer select-none text-xs font-medium pl-6 sm:col-span-2">
+                      <input
+                        type="checkbox"
+                        checked={options.showWbwIndex}
+                        onChange={() => toggleOption("showWbwIndex")}
+                        className="size-4 rounded accent-emerald-600 cursor-pointer"
+                      />
+                      <span>শব্দের ক্রমিক নম্বর (Word Sequence Index)</span>
+                    </label>
+                  </>
+                )}
+              </div>
+            </div>
+
+            {/* SECTION 3: TRANSLATIONS (অনুবাদসমূহ) */}
+            <div className="space-y-2 pt-2 border-t border-border/50">
+              <span className="text-[11px] font-bold text-primary uppercase tracking-wider">
+                ৩. অনুবাদসমূহ
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <label className="flex items-center gap-2.5 p-2 rounded-xl border border-border/50 hover:bg-muted/40 cursor-pointer select-none text-xs font-medium">
+                  <input
+                    type="checkbox"
+                    checked={options.showConventionalBn}
+                    onChange={() => toggleOption("showConventionalBn")}
+                    className="size-4 rounded accent-emerald-600 cursor-pointer"
+                  />
+                  <span>প্রচলিত ও তাফসীর ইবনে কাসীর অনুবাদ</span>
+                </label>
+
+                <label className="flex items-center gap-2.5 p-2 rounded-xl border border-border/50 hover:bg-muted/40 cursor-pointer select-none text-xs font-medium">
+                  <input
+                    type="checkbox"
+                    checked={options.showModernBn}
+                    onChange={() => toggleOption("showModernBn")}
+                    className="size-4 rounded accent-emerald-600 cursor-pointer"
+                  />
+                  <span>কুরআন অন্বেষা আধুনিক অনুবাদ</span>
+                </label>
+
+                <label className="flex items-center gap-2.5 p-2 rounded-xl border border-teal-500/40 bg-teal-500/5 hover:bg-teal-500/10 cursor-pointer select-none text-xs font-medium">
+                  <input
+                    type="checkbox"
+                    checked={options.showScientificBn}
+                    onChange={() => toggleOption("showScientificBn")}
+                    className="size-4 rounded accent-teal-600 cursor-pointer"
+                  />
+                  <span className="font-semibold text-teal-700 dark:text-teal-300">
+                    ⚛️ বিজ্ঞানভিত্তিক অনুবাদ (বাংলা)
+                  </span>
+                </label>
+
+                <label className="flex items-center gap-2.5 p-2 rounded-xl border border-teal-500/40 bg-teal-500/5 hover:bg-teal-500/10 cursor-pointer select-none text-xs font-medium">
+                  <input
+                    type="checkbox"
+                    checked={options.showScientificEn}
+                    onChange={() => toggleOption("showScientificEn")}
+                    className="size-4 rounded accent-teal-600 cursor-pointer"
+                  />
+                  <span className="font-semibold text-teal-700 dark:text-teal-300">
+                    🔬 Scientific Translation (English)
+                  </span>
+                </label>
+
+                <label className="flex items-center gap-2.5 p-2 rounded-xl border border-border/50 hover:bg-muted/40 cursor-pointer select-none text-xs font-medium">
+                  <input
+                    type="checkbox"
+                    checked={options.showTransliteration}
+                    onChange={() => toggleOption("showTransliteration")}
+                    className="size-4 rounded accent-emerald-600 cursor-pointer"
+                  />
+                  <span>উচ্চারণ (Transliteration)</span>
+                </label>
+
+                <label className="flex items-center gap-2.5 p-2 rounded-xl border border-border/50 hover:bg-muted/40 cursor-pointer select-none text-xs font-medium">
+                  <input
+                    type="checkbox"
+                    checked={options.showEnglishSahih}
+                    onChange={() => toggleOption("showEnglishSahih")}
+                    className="size-4 rounded accent-emerald-600 cursor-pointer"
+                  />
+                  <span>English (Sahih International)</span>
+                </label>
+
+                <label className="flex items-center gap-2.5 p-2 rounded-xl border border-border/50 hover:bg-muted/40 cursor-pointer select-none text-xs font-medium sm:col-span-2">
+                  <input
+                    type="checkbox"
+                    checked={options.showThemeMeta}
+                    onChange={() => toggleOption("showThemeMeta")}
+                    className="size-4 rounded accent-emerald-600 cursor-pointer"
+                  />
+                  <span>আয়াতের বিষয়বস্তু / তাদাব্বুর থিম</span>
+                </label>
+              </div>
+            </div>
+
+            {/* SECTION 4: FOOTER, WATERMARK & CUSTOM SIGNATURE */}
+            <div className="space-y-3 pt-2 border-t border-border/50">
+              <span className="text-[11px] font-bold text-primary uppercase tracking-wider">
+                ৪. ফুটার ও কাস্টম সিগনেচার
+              </span>
+              <div className="space-y-2.5">
+                <label className="flex items-center gap-2.5 p-2 rounded-xl border border-border/50 hover:bg-muted/40 cursor-pointer select-none text-xs font-medium">
+                  <input
+                    type="checkbox"
+                    checked={options.showWatermark}
+                    onChange={() => toggleOption("showWatermark")}
+                    className="size-4 rounded accent-emerald-600 cursor-pointer"
+                  />
+                  <span>রেফারেন্স ও উৎস ক্রেডিট (quraan.bd)</span>
+                </label>
+
+                <div className="rounded-xl border border-border/60 p-2.5 space-y-2">
+                  <label className="flex items-center gap-2.5 cursor-pointer select-none text-xs font-medium">
+                    <input
+                      type="checkbox"
+                      checked={options.showSignature}
+                      onChange={() => toggleOption("showSignature")}
+                      className="size-4 rounded accent-emerald-600 cursor-pointer"
+                    />
+                    <span>কাস্টম সিগনেচার / লেখকের নাম যুক্ত করুন</span>
+                  </label>
+                  {options.showSignature && (
+                    <Input
+                      value={options.signatureText}
+                      onChange={(e) =>
+                        setOptions({ ...options, signatureText: e.target.value })
+                      }
+                      placeholder="যেমন: Mohammad Ahshan Habib"
+                      className="h-8 text-xs bg-background"
+                    />
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* [APPEARANCE CONTROLS] থিম ও ফন্ট সাইজ */}
+          <div className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-xs space-y-4">
+            <div className="flex items-center gap-2 pb-2 border-b border-border/60">
+              <Palette className="size-4 text-primary" />
+              <h3 className="text-sm font-bold text-foreground">কার্ডের ভিজ্যুয়াল থিম ও ফন্ট</h3>
+            </div>
+
+            {/* Theme Picker */}
+            <div className="space-y-2">
+              <Label className="text-xs font-medium text-muted-foreground">কালার থিম</Label>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {/* 1. Emerald */}
+                <button
+                  type="button"
+                  onClick={() => setOptions({ ...options, theme: "emerald" })}
+                  className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                    options.theme === "emerald"
+                      ? "border-emerald-500 bg-emerald-950/20 ring-2 ring-emerald-500/30"
+                      : "border-border/60 hover:border-emerald-500/40"
+                  }`}
+                >
+                  <div className="size-6 rounded-full bg-gradient-to-br from-[#0d382c] to-[#031b14] border border-[#d4af37] shadow-xs mb-1" />
+                  <span className="text-[11px] font-semibold text-foreground">রয়াল এমারেল্ড</span>
+                  <span className="text-[9px] text-muted-foreground">গোল্ডেন বর্ডার</span>
+                </button>
+
+                {/* 2. Midnight */}
+                <button
+                  type="button"
+                  onClick={() => setOptions({ ...options, theme: "midnight" })}
+                  className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                    options.theme === "midnight"
+                      ? "border-blue-500 bg-blue-950/20 ring-2 ring-blue-500/30"
+                      : "border-border/60 hover:border-blue-500/40"
+                  }`}
+                >
+                  <div className="size-6 rounded-full bg-gradient-to-br from-[#0f223d] to-[#040c17] border border-[#93c5fd] shadow-xs mb-1" />
+                  <span className="text-[11px] font-semibold text-foreground">মিডনাইট ব্লু</span>
+                  <span className="text-[9px] text-muted-foreground">সিলভার বর্ডার</span>
+                </button>
+
+                {/* 3. Parchment */}
+                <button
+                  type="button"
+                  onClick={() => setOptions({ ...options, theme: "parchment" })}
+                  className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                    options.theme === "parchment"
+                      ? "border-amber-600 bg-amber-500/10 ring-2 ring-amber-600/30"
+                      : "border-border/60 hover:border-amber-600/40"
+                  }`}
+                >
+                  <div className="size-6 rounded-full bg-gradient-to-br from-[#fbf8f0] to-[#ebe0cd] border border-[#966f33] shadow-xs mb-1" />
+                  <span className="text-[11px] font-semibold text-foreground">পার্চমেন্ট</span>
+                  <span className="text-[9px] text-muted-foreground">ব্রোঞ্জ বর্ডার</span>
+                </button>
+
+                {/* 4. Obsidian */}
+                <button
+                  type="button"
+                  onClick={() => setOptions({ ...options, theme: "obsidian" })}
+                  className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                    options.theme === "obsidian"
+                      ? "border-amber-500 bg-zinc-900/40 ring-2 ring-amber-500/30"
+                      : "border-border/60 hover:border-amber-500/40"
+                  }`}
+                >
+                  <div className="size-6 rounded-full bg-gradient-to-br from-[#18181b] to-[#050507] border border-[#f59e0b] shadow-xs mb-1" />
+                  <span className="text-[11px] font-semibold text-foreground">অবসিডিয়ান</span>
+                  <span className="text-[9px] text-muted-foreground">ডার্ক অ্যাম্বার</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Font size control */}
+            <div className="space-y-1.5 pt-1">
+              <Label className="text-xs font-medium text-muted-foreground">ফন্ট সাইজ স্কেল</Label>
+              <div className="grid grid-cols-3 gap-2">
+                {(["sm", "md", "lg"] as const).map((sz) => (
+                  <button
+                    key={sz}
+                    type="button"
+                    onClick={() => setOptions({ ...options, fontSize: sz })}
+                    className={`h-8 rounded-lg border text-xs font-semibold cursor-pointer transition-all ${
+                      options.fontSize === sz
+                        ? "bg-primary text-primary-foreground border-primary"
+                        : "bg-muted/40 hover:bg-muted text-foreground border-border/60"
+                    }`}
+                  >
+                    {sz === "sm" ? "ছোট (Compact)" : sz === "md" ? "সাধারণ (Default)" : "বড় (Large)"}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ============================================================== */}
+        {/* RIGHT COLUMN: LIVE PHOTO CARD PREVIEW (LG: 7 COLUMNS)           */}
+        {/* ============================================================== */}
+        <div className="lg:col-span-7 flex flex-col items-center space-y-4 lg:sticky lg:top-24">
+          <div className="w-full flex items-center justify-between px-2">
+            <div className="flex items-center gap-2">
+              <Eye className="size-4 text-emerald-600 dark:text-emerald-400" />
+              <span className="text-xs font-bold text-foreground">লাইভ ফটোকার্ড প্রিভিউ</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] text-muted-foreground">HD 2X রেজোলিউশন</span>
+            </div>
+          </div>
+
+          {/* Card Viewport Container */}
+          <div className="w-full overflow-x-auto p-2 sm:p-4 rounded-3xl bg-muted/20 border border-border/70 flex items-center justify-center min-h-[550px]">
+            {isLoadingAyahs ? (
+              <div className="flex flex-col items-center justify-center p-12 text-center space-y-3">
+                <Loader2 className="size-8 text-primary animate-spin" />
+                <p className="text-xs text-muted-foreground">আয়াতের তথ্য ও শব্দকোষ লোড হচ্ছে...</p>
+              </div>
+            ) : selectedAyahs.length === 0 ? (
+              <div className="flex flex-col items-center justify-center p-12 text-center space-y-2">
+                <ImageIcon className="size-10 text-muted-foreground/50" />
+                <p className="text-sm font-semibold text-foreground">কোনো আয়াত নির্বাচন করা হয়নি</p>
+                <p className="text-xs text-muted-foreground">বামপাশের প্যানেল থেকে সূরা ও আয়াত নির্বাচন করুন।</p>
+              </div>
+            ) : (
+              <AyahPhotoCard
+                ref={cardRef}
+                surahMeta={currentSurahMeta}
+                ayahs={selectedAyahs}
+                options={options}
+              />
+            )}
+          </div>
+
+          {/* Quick Action Buttons Under Card Preview */}
+          <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+            <a
+              href={`/surah/${selectedSurahId}?ayah=${fromAyah}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline font-medium"
+            >
+              <ExternalLink className="size-3.5" />
+              <span>সুরা রিডারে এই আয়াতটি বিস্তারিত পড়ুন</span>
+            </a>
+
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleCopyImage}
+                disabled={isExporting || isLoadingAyahs || selectedAyahs.length === 0}
+                className="h-8 px-3 text-xs cursor-pointer"
+              >
+                {copiedImage ? <Check className="size-3.5 mr-1 text-emerald-500" /> : <Copy className="size-3.5 mr-1" />}
+                <span>ছবি কপি</span>
+              </Button>
+
+              <Button
+                type="button"
+                size="sm"
+                onClick={handleDownloadImage}
+                disabled={isExporting || isLoadingAyahs || selectedAyahs.length === 0}
+                className="h-8 px-3.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer shadow-xs"
+              >
+                <Download className="size-3.5 mr-1" />
+                <span>ডাউনলোড (PNG)</span>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

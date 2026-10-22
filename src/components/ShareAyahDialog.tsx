@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import {
   Share2,
+  Sparkles,
   Copy,
   Check,
   ExternalLink,
@@ -483,6 +484,22 @@ export function ShareAyahDialog({
 
         {/* Scrollable Body */}
         <div className="flex-1 overflow-y-auto space-y-4 py-3 pr-1 text-sm">
+          {/* Quick Photo Card Banner */}
+          <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-gradient-to-r from-emerald-500/15 to-teal-500/10 border border-emerald-500/30 text-xs shadow-2xs">
+            <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-semibold">
+              <Sparkles className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <span>এই আয়াতের দৃষ্টিনন্দন ফটোকার্ড (ইমেজ) তৈরি করতে চান?</span>
+            </div>
+            <a
+              href={`/photocard?surah=${surahId}&from=${fromAyah}&to=${toAyah}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-xs transition-colors shrink-0"
+            >
+              <span>ফটোকার্ড মেকার</span>
+              <ExternalLink className="size-3" />
+            </a>
+          </div>
           {/* 1. Range Selection Card */}
           <div className="p-3.5 sm:p-4 rounded-xl bg-muted/40 border border-border space-y-3">
             <div className="flex items-center justify-between">

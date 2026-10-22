@@ -1,0 +1,49 @@
+import React from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { AyahPhotoCardGenerator } from "./AyahPhotoCardGenerator";
+import type { QuranAyah } from "@/routes/surah.$id";
+
+interface AyahPhotoCardDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  surahId: number;
+  initialAyah?: number;
+  ayahsData?: QuranAyah[];
+}
+
+export function AyahPhotoCardDialog({
+  open,
+  onOpenChange,
+  surahId,
+  initialAyah = 1,
+  ayahsData,
+}: AyahPhotoCardDialogProps) {
+  if (!open) return null;
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-6xl w-[96vw] max-h-[94vh] overflow-y-auto p-4 sm:p-6 bg-card border-border shadow-2xl rounded-2xl">
+        <DialogHeader className="sr-only">
+          <DialogTitle>কুরআন আয়াত ফটোকার্ড মেকার</DialogTitle>
+          <DialogDescription>
+            আয়াত নির্বাচন করুন এবং কাস্টমাইজেশন টিক মার্ক দিয়ে চমৎকার ফটোকার্ড তৈরি ও ডাউনলোড করুন।
+          </DialogDescription>
+        </DialogHeader>
+
+        <AyahPhotoCardGenerator
+          initialSurah={surahId}
+          initialAyah={initialAyah}
+          initialAyahsData={ayahsData}
+          onClose={() => onOpenChange(false)}
+          isDialogMode={true}
+        />
+      </DialogContent>
+    </Dialog>
+  );
+}
