@@ -39,6 +39,7 @@ import { Route as ApiPublicArticlesRouteImport } from './routes/api/public/artic
 import { Route as ApiPublicAuthRouteImport } from './routes/api/public/auth'
 import { Route as ApiPublicAuthOtpRouteImport } from './routes/api/public/auth-otp'
 import { Route as ApiPublicAuthorsRouteImport } from './routes/api/public/authors'
+import { Route as ApiPublicAyahLexiconRouteImport } from './routes/api/public/ayah-lexicon'
 import { Route as ApiPublicBookmarksRouteImport } from './routes/api/public/bookmarks'
 import { Route as ApiPublicCategoriesRouteImport } from './routes/api/public/categories'
 import { Route as ApiPublicCommentsRouteImport } from './routes/api/public/comments'
@@ -205,6 +206,11 @@ const ApiPublicAuthorsRoute = ApiPublicAuthorsRouteImport.update({
   path: '/api/public/authors',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAyahLexiconRoute = ApiPublicAyahLexiconRouteImport.update({
+  id: '/api/public/ayah-lexicon',
+  path: '/api/public/ayah-lexicon',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicBookmarksRoute = ApiPublicBookmarksRouteImport.update({
   id: '/api/public/bookmarks',
   path: '/api/public/bookmarks',
@@ -315,6 +321,7 @@ export interface FileRoutesByFullPath {
   '/api/public/auth': typeof ApiPublicAuthRoute
   '/api/public/auth-otp': typeof ApiPublicAuthOtpRoute
   '/api/public/authors': typeof ApiPublicAuthorsRoute
+  '/api/public/ayah-lexicon': typeof ApiPublicAyahLexiconRoute
   '/api/public/bookmarks': typeof ApiPublicBookmarksRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
   '/api/public/comments': typeof ApiPublicCommentsRoute
@@ -362,6 +369,7 @@ export interface FileRoutesByTo {
   '/api/public/auth': typeof ApiPublicAuthRoute
   '/api/public/auth-otp': typeof ApiPublicAuthOtpRoute
   '/api/public/authors': typeof ApiPublicAuthorsRoute
+  '/api/public/ayah-lexicon': typeof ApiPublicAyahLexiconRoute
   '/api/public/bookmarks': typeof ApiPublicBookmarksRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
   '/api/public/comments': typeof ApiPublicCommentsRoute
@@ -410,6 +418,7 @@ export interface FileRoutesById {
   '/api/public/auth': typeof ApiPublicAuthRoute
   '/api/public/auth-otp': typeof ApiPublicAuthOtpRoute
   '/api/public/authors': typeof ApiPublicAuthorsRoute
+  '/api/public/ayah-lexicon': typeof ApiPublicAyahLexiconRoute
   '/api/public/bookmarks': typeof ApiPublicBookmarksRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
   '/api/public/comments': typeof ApiPublicCommentsRoute
@@ -459,6 +468,7 @@ export interface FileRouteTypes {
     | '/api/public/auth'
     | '/api/public/auth-otp'
     | '/api/public/authors'
+    | '/api/public/ayah-lexicon'
     | '/api/public/bookmarks'
     | '/api/public/categories'
     | '/api/public/comments'
@@ -506,6 +516,7 @@ export interface FileRouteTypes {
     | '/api/public/auth'
     | '/api/public/auth-otp'
     | '/api/public/authors'
+    | '/api/public/ayah-lexicon'
     | '/api/public/bookmarks'
     | '/api/public/categories'
     | '/api/public/comments'
@@ -553,6 +564,7 @@ export interface FileRouteTypes {
     | '/api/public/auth'
     | '/api/public/auth-otp'
     | '/api/public/authors'
+    | '/api/public/ayah-lexicon'
     | '/api/public/bookmarks'
     | '/api/public/categories'
     | '/api/public/comments'
@@ -601,6 +613,7 @@ export interface RootRouteChildren {
   ApiPublicAuthRoute: typeof ApiPublicAuthRoute
   ApiPublicAuthOtpRoute: typeof ApiPublicAuthOtpRoute
   ApiPublicAuthorsRoute: typeof ApiPublicAuthorsRoute
+  ApiPublicAyahLexiconRoute: typeof ApiPublicAyahLexiconRoute
   ApiPublicBookmarksRoute: typeof ApiPublicBookmarksRoute
   ApiPublicCategoriesRoute: typeof ApiPublicCategoriesRoute
   ApiPublicCommentsRoute: typeof ApiPublicCommentsRoute
@@ -830,6 +843,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAuthorsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/ayah-lexicon': {
+      id: '/api/public/ayah-lexicon'
+      path: '/api/public/ayah-lexicon'
+      fullPath: '/api/public/ayah-lexicon'
+      preLoaderRoute: typeof ApiPublicAyahLexiconRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/bookmarks': {
       id: '/api/public/bookmarks'
       path: '/api/public/bookmarks'
@@ -969,6 +989,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAuthRoute: ApiPublicAuthRoute,
   ApiPublicAuthOtpRoute: ApiPublicAuthOtpRoute,
   ApiPublicAuthorsRoute: ApiPublicAuthorsRoute,
+  ApiPublicAyahLexiconRoute: ApiPublicAyahLexiconRoute,
   ApiPublicBookmarksRoute: ApiPublicBookmarksRoute,
   ApiPublicCategoriesRoute: ApiPublicCategoriesRoute,
   ApiPublicCommentsRoute: ApiPublicCommentsRoute,

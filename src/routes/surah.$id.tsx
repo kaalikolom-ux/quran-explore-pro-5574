@@ -1323,6 +1323,7 @@ interface AyahCardProps {
   showScientificBn: boolean;
   showScientificEn: boolean;
   showLexicon: boolean;
+  showLexiconModern?: boolean;
   showLexiconScientific: boolean;
   showMetaData: boolean;
   arabicFontSize: number;
@@ -1406,6 +1407,7 @@ const AyahCard = React.memo(function AyahCard({
   showScientificBn,
   showScientificEn,
   showLexicon,
+  showLexiconModern = true,
   showLexiconScientific,
   showMetaData,
   arabicFontSize,
@@ -1463,6 +1465,19 @@ const AyahCard = React.memo(function AyahCard({
         ? ayah.lexicon_modern_notes.trim().length > 0 && ayah.lexicon_modern_notes.trim() !== "—"
         : true)
   );
+
+  const [lexiconTab, setLexiconTab] = useState<"all" | WordByWordMode>(wordByWordMode || "conventional");
+
+  useEffect(() => {
+    if (wordByWordMode) {
+      setLexiconTab(wordByWordMode);
+    }
+  }, [wordByWordMode]);
+
+  const isConvEnabled = showLexicon || isEditing || isAdmin;
+  const isModEnabled = showLexiconModern || isEditing || isAdmin;
+  const isSciEnabled = showLexiconScientific || isEditing || isAdmin;
+  const isAnyLexiconVisible = isConvEnabled || isModEnabled || isSciEnabled;
 
   return (
     <div
@@ -2247,36 +2262,177 @@ const AyahCard = React.memo(function AyahCard({
         )}
       </div>
 
-      {/* [৪] অভিধান / Lexicon */}
+      {/* [৪] অভিধান ও পরিভাষা বিভক্তি / Ayah Lexicon Division */}
       <div
-        style={{ display: showLexicon ? "block" : "none" }}
-        className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-2.5 transition-colors hover:border-border/80"
+        style={{ display: isAnyLexiconVisible ? "block" : "none" }}
+        className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-3 transition-colors hover:border-border/80"
       >
-        <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-          <Layers className="size-3.5 text-muted-foreground/80" />
-          <span>অভিধান / Lexicon</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-border/50">
+          <div className="flex items-center gap-2 text-xs font-bold text-foreground">
+            <Layers className="size-4 text-primary" />
+            <span>{lang === "bn" ? "আয়াতের শব্দার্থ ও লেক্সিকন বিভক্তি" : "Ayah Lexicon Division"}</span>
+          </div>
+
+          <div className="flex items-center gap-1 bg-background/80 p-0.5 rounded-lg border border-border/60 text-[11px] overflow-x-auto max-w-full">
+            {isConvEnabled && (
+              <button
+                type="button"
+                onClick={() => setLexiconTab("conventional")}
+                className={`px-2 py-0.5 rounded-md font-semibold transition-colors cursor-pointer shrink-0 ${
+                  lexiconTab === "conventional"
+                    ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                📜 {lang === "bn" ? "প্রচলিত" : "Conventional"}
+              </button>
+            )}
+            {isModEnabled && (
+              <button
+                type="button"
+                onClick={() => setLexiconTab("modern")}
+                className={`px-2 py-0.5 rounded-md font-semibold transition-colors cursor-pointer shrink-0 ${
+                  lexiconTab === "modern"
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                🔍 {lang === "bn" ? "কুরআন অন্বেষা" : "Explorer"}
+              </button>
+            )}
+            {isSciEnabled && (
+              <button
+                type="button"
+                onClick={() => setLexiconTab("scientific")}
+                className={`px-2 py-0.5 rounded-md font-semibold transition-colors cursor-pointer shrink-0 ${
+                  lexiconTab === "scientific"
+                    ? "bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                ⚛️ {lang === "bn" ? "বিজ্ঞানভিত্তিক" : "Scientific"}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setLexiconTab("all")}
+              className={`px-2 py-0.5 rounded-md font-semibold transition-colors cursor-pointer shrink-0 ${
+                lexiconTab === "all"
+                  ? "bg-primary/15 text-primary border border-primary/30"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              📑 {lang === "bn" ? "সকল বিভক্তি" : "All Views"}
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 pl-5.5">
-          {ayah.words
-            .filter((w) => w.text_uthmani)
-            .map((w, idx) => {
-              const wordRoot = extractIntelligentRoot(w);
-              return (
-                <span
-                  key={idx}
-                  className="inline-flex items-center gap-1 rounded-lg border border-border/50 bg-background/50 px-2.5 py-1 font-mono text-[11px]"
-                >
-                  <span className="arabic font-bold text-foreground text-sm">{w.text_uthmani}</span>
-                  {wordRoot && (
-                    <span className="text-muted-foreground font-semibold">({wordRoot})</span>
-                  )}
-                  {(w.translation_bn || w.translation_en) && (
-                    <span className="text-muted-foreground/80 text-[10px]">· {lang === "en" && w.translation_en ? w.translation_en : w.translation_bn}</span>
-                  )}
-                </span>
-              );
-            })}
+        {/* Render Divided Modes */}
+        <div className="space-y-3">
+          {/* Mode 1: Conventional */}
+          {(lexiconTab === "all" || lexiconTab === "conventional") && isConvEnabled && (
+            <div className="space-y-1.5 p-2.5 rounded-lg bg-amber-500/[0.03] border border-amber-500/20">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-800 dark:text-amber-300">
+                <BookOpen className="size-3 text-amber-600 dark:text-amber-400" />
+                <span>{lang === "bn" ? "১. প্রচলিত আক্ষরিক শব্দার্থ (Conventional Lexicon)" : "1. Conventional Literal Lexicon"}</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {ayah.words
+                  .filter((w) => w.text_uthmani)
+                  .map((w, idx) => {
+                    const wordRoot = extractIntelligentRoot(w);
+                    const res = resolveWordMeaning(w, ayah, "conventional", lang);
+                    return (
+                      <button
+                        type="button"
+                        key={`conv-${idx}`}
+                        onClick={() => onSelectWord({ surah: surahId, ayah: ayah.ayah, word: w })}
+                        title={lang === "bn" ? `শব্দকোষে "${wordRoot || w.text_uthmani}" এর বিশ্লেষণ দেখুন` : `Click to view root "${wordRoot || w.text_uthmani}" in dictionary`}
+                        className="inline-flex items-center gap-1 rounded-lg border border-border/60 bg-background/70 hover:border-amber-500/40 hover:bg-background px-2.5 py-1 font-mono text-[11px] cursor-pointer transition-all hover:scale-[1.01] shadow-2xs"
+                      >
+                        <span className="arabic font-bold text-foreground text-sm">{w.text_uthmani}</span>
+                        {wordRoot && (
+                          <span className="text-muted-foreground font-semibold text-[10px]">({wordRoot})</span>
+                        )}
+                        <span className="text-muted-foreground/90 font-sans text-[11px]">· {res.text}</span>
+                      </button>
+                    );
+                  })}
+              </div>
+            </div>
+          )}
+
+          {/* Mode 2: Modern (কুরআন অন্বেষা) */}
+          {(lexiconTab === "all" || lexiconTab === "modern") && isModEnabled && (
+            <div className="space-y-1.5 p-2.5 rounded-lg bg-emerald-500/[0.04] border border-emerald-500/20">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
+                <Sparkles className="size-3 text-emerald-600 dark:text-emerald-400" />
+                <span>{lang === "bn" ? "২. কুরআন অন্বেষা আধুনিক পারিভাষিক শব্দার্থ (Explorer Modern Lexicon)" : "2. Qur'an Explorer Modern Lexicon"}</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {ayah.words
+                  .filter((w) => w.text_uthmani)
+                  .map((w, idx) => {
+                    const wordRoot = extractIntelligentRoot(w);
+                    const res = resolveWordMeaning(w, ayah, "modern", lang);
+                    return (
+                      <button
+                        type="button"
+                        key={`mod-${idx}`}
+                        onClick={() => onSelectWord({ surah: surahId, ayah: ayah.ayah, word: w })}
+                        title={lang === "bn" ? `শব্দকোষে "${wordRoot || w.text_uthmani}" এর বিশ্লেষণ দেখুন` : `Click to view root "${wordRoot || w.text_uthmani}" in dictionary`}
+                        className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/[0.06] hover:border-emerald-500/50 hover:bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] cursor-pointer transition-all hover:scale-[1.01] shadow-2xs"
+                      >
+                        <span className="arabic font-bold text-emerald-950 dark:text-emerald-200 text-sm">{w.text_uthmani}</span>
+                        {wordRoot && (
+                          <span className="text-emerald-700/80 dark:text-emerald-400/80 font-semibold text-[10px]">({wordRoot})</span>
+                        )}
+                        <span className="text-emerald-950 dark:text-emerald-100 font-sans font-medium text-[11px]">· {res.text}</span>
+                        {res.isCustom && (
+                          <span className="size-1.5 rounded-full bg-emerald-500 shrink-0" title="কুরআন অন্বেষা পরিভাষা" />
+                        )}
+                      </button>
+                    );
+                  })}
+              </div>
+            </div>
+          )}
+
+          {/* Mode 3: Scientific (বিজ্ঞানভিত্তিক) */}
+          {(lexiconTab === "all" || lexiconTab === "scientific") && isSciEnabled && (
+            <div className="space-y-1.5 p-2.5 rounded-lg bg-purple-500/[0.04] border border-purple-500/20">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold text-purple-800 dark:text-purple-300">
+                <Microscope className="size-3 text-purple-600 dark:text-purple-400" />
+                <span>{lang === "bn" ? "৩. বিজ্ঞানভিত্তিক কসমোলজিক্যাল শব্দার্থ (Scientific Lexicon)" : "3. Scientific & Cosmic Context Lexicon"}</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {ayah.words
+                  .filter((w) => w.text_uthmani)
+                  .map((w, idx) => {
+                    const wordRoot = extractIntelligentRoot(w);
+                    const res = resolveWordMeaning(w, ayah, "scientific", lang);
+                    return (
+                      <button
+                        type="button"
+                        key={`sci-${idx}`}
+                        onClick={() => onSelectWord({ surah: surahId, ayah: ayah.ayah, word: w })}
+                        title={lang === "bn" ? `শব্দকোষে "${wordRoot || w.text_uthmani}" এর বিশ্লেষণ দেখুন` : `Click to view root "${wordRoot || w.text_uthmani}" in dictionary`}
+                        className="inline-flex items-center gap-1 rounded-lg border border-purple-500/30 bg-purple-500/[0.06] hover:border-purple-500/50 hover:bg-purple-500/10 px-2.5 py-1 font-mono text-[11px] cursor-pointer transition-all hover:scale-[1.01] shadow-2xs"
+                      >
+                        <span className="arabic font-bold text-purple-950 dark:text-purple-200 text-sm">{w.text_uthmani}</span>
+                        {wordRoot && (
+                          <span className="text-purple-700/80 dark:text-purple-400/80 font-semibold text-[10px]">({wordRoot})</span>
+                        )}
+                        <span className="text-purple-950 dark:text-purple-100 font-sans font-medium text-[11px]">· {res.text}</span>
+                        {res.isCustom && (
+                          <span className="size-1.5 rounded-full bg-purple-500 shrink-0" title="বিজ্ঞানভিত্তিক পরিভাষা" />
+                        )}
+                      </button>
+                    );
+                  })}
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
@@ -3808,6 +3964,7 @@ function SurahDetailPage() {
   const showScientificBn = isLayerAllowed("showScientificBn", effectiveIsAdmin) && prefs.showScientificBn;
   const showScientificEn = isLayerAllowed("showScientificEn", effectiveIsAdmin) && prefs.showScientificEn;
   const showLexicon = isLayerAllowed("showLexicon", effectiveIsAdmin) && prefs.showLexicon;
+  const showLexiconModern = isLayerAllowed("showLexiconModern", effectiveIsAdmin) && prefs.showLexiconModern;
   const showLexiconScientific = isLayerAllowed("showLexiconScientific", effectiveIsAdmin) && prefs.showLexiconScientific;
   const showMetaData = isLayerAllowed("showMetaData", effectiveIsAdmin) && prefs.showMetaData;
   const showLogicalConsistency = isLayerAllowed("showLogicalConsistency", effectiveIsAdmin) && prefs.showLogicalConsistency;
@@ -4413,6 +4570,7 @@ function SurahDetailPage() {
               showScientificBn={showScientificBn}
               showScientificEn={showScientificEn}
               showLexicon={showLexicon}
+              showLexiconModern={showLexiconModern}
               showLexiconScientific={showLexiconScientific}
               showMetaData={showMetaData}
               arabicFontSize={arabicFontSize}

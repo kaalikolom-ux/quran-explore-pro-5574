@@ -200,6 +200,22 @@ CREATE TABLE IF NOT EXISTS lexicon_entries (
   updated_at TEXT DEFAULT (datetime('now'))
 );
 
+CREATE TABLE IF NOT EXISTS ayah_lexicon_rows (
+  id TEXT PRIMARY KEY,
+  surah INTEGER NOT NULL,
+  ayah INTEGER NOT NULL,
+  word_position INTEGER NOT NULL,
+  arabic TEXT NOT NULL,
+  root TEXT,
+  mode TEXT NOT NULL, -- 'conventional', 'modern', 'scientific'
+  meaning_bn TEXT NOT NULL,
+  meaning_en TEXT,
+  grammar_note TEXT,
+  scientific_note TEXT,
+  created_at TEXT DEFAULT (datetime('now')),
+  updated_at TEXT DEFAULT (datetime('now'))
+);
+
 -- Fast query indices
 CREATE INDEX IF NOT EXISTS idx_articles_slug ON articles(slug);
 CREATE INDEX IF NOT EXISTS idx_articles_published ON articles(published, deleted_at);
@@ -220,3 +236,7 @@ CREATE INDEX IF NOT EXISTS idx_word_trans_mode ON word_translations(mode);
 CREATE INDEX IF NOT EXISTS idx_lexicon_root ON lexicon_entries(root);
 CREATE INDEX IF NOT EXISTS idx_lexicon_mode ON lexicon_entries(mode);
 CREATE INDEX IF NOT EXISTS idx_lexicon_surah_ayah ON lexicon_entries(surah, ayah);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_ayah_lexicon_lookup ON ayah_lexicon_rows(surah, ayah, word_position, mode);
+CREATE INDEX IF NOT EXISTS idx_ayah_lexicon_surah_ayah ON ayah_lexicon_rows(surah, ayah);
+CREATE INDEX IF NOT EXISTS idx_ayah_lexicon_mode ON ayah_lexicon_rows(mode);
+CREATE INDEX IF NOT EXISTS idx_ayah_lexicon_root ON ayah_lexicon_rows(root);

@@ -337,12 +337,17 @@ function SettingsPage() {
     },
     {
       key: "showLexicon",
-      title: lang === "bn" ? "১২. অভিধান ও শব্দকোষ" : "12. Lexicon & Vocabulary",
+      title: lang === "bn" ? "১২.১ প্রচলিত আক্ষরিক অভিধান ও শব্দকোষ" : "12.1 Conventional Lexicon & Vocabulary",
       desc: lang === "bn" ? "শব্দকোষ, মূল ধাতু (Root) ও ব্যাকরণগত বিশ্লেষণ" : "Vocabulary, Arabic roots and grammatical notes",
     },
     {
+      key: "showLexiconModern",
+      title: lang === "bn" ? "১২.২ কুরআন অন্বেষা আধুনিক অভিধান" : "12.2 Qur'an Explorer Modern Lexicon",
+      desc: lang === "bn" ? "গবেষণাধর্মী সমসাময়িক পারিভাষিক অর্থ ও আধুনিক ভাবার্থ" : "Contemporary contextual lexicon and thematic meanings",
+    },
+    {
       key: "showLexiconScientific",
-      title: lang === "bn" ? "১৩. লেক্সিকন নোট ও গভীর গবেষণা" : "13. Lexicon Notes & Research",
+      title: lang === "bn" ? "১২.৩ বিজ্ঞানভিত্তিক অভিধান ও লেক্সিকন নোট" : "12.3 Scientific Lexicon & Research Notes",
       desc: lang === "bn" ? "অভিধানে আধুনিক বিজ্ঞানভিত্তিক ব্যাখ্যা, প্রেক্ষাপট ও বিস্তারিত নোট প্রদর্শন" : "Show scientific insights, contextual notes, and deep research in lexicon",
     },
     {

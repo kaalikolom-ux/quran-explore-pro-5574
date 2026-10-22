@@ -56,18 +56,22 @@ export const Route = createFileRoute("/api/public/verse-translations")({
           metaSql += " ORDER BY ayah ASC";
 
           let wordSql = "SELECT surah, ayah, word_position, word_arabic, transliteration, root, mode, meaning, notes FROM word_translations WHERE surah = ?";
+          let lexiconSql = "SELECT surah, ayah, word_position, arabic, root, mode, meaning_bn, meaning_en, grammar_note, scientific_note FROM ayah_lexicon_rows WHERE surah = ?";
           if (ayahParam) {
             const ayahNum = parseInt(ayahParam, 10);
             if (!isNaN(ayahNum)) {
               wordSql += " AND ayah = ?";
+              lexiconSql += " AND ayah = ?";
             }
           }
           wordSql += " ORDER BY ayah ASC, word_position ASC";
+          lexiconSql += " ORDER BY ayah ASC, word_position ASC, mode ASC";
 
-          const [translations, metadata, wordTranslations] = await Promise.all([
+          const [translations, metadata, wordTranslations, lexiconRows] = await Promise.all([
             d1Query<any>(transSql, params),
             d1Query<any>(metaSql, params),
             d1Query<any>(wordSql, params),
+            d1Query<any>(lexiconSql, params).catch(() => []),
           ]);
 
           // Build quick lookup map by ayah number
@@ -122,6 +126,32 @@ export const Route = createFileRoute("/api/public/verse-translations")({
             if (w.notes) {
               byAyah[a].words[wPos][`${m}_notes`] = w.notes;
             }
+          }
+
+          for (const lx of lexiconRows || []) {
+            const a = Number(lx.ayah);
+            const wPos = Number(lx.word_position);
+            if (!byAyah[a]) byAyah[a] = { ayah: a };
+            if (!byAyah[a].words) byAyah[a].words = {};
+            if (!byAyah[a].words[wPos]) byAyah[a].words[wPos] = {};
+            if (!byAyah[a].lexicon_rows) byAyah[a].lexicon_rows = [];
+
+            const m = String(lx.mode || "conventional").toLowerCase();
+            if (m === "scientific") {
+              byAyah[a].words[wPos].scientific_bn = lx.meaning_bn;
+              if (lx.meaning_en) byAyah[a].words[wPos].scientific_en = lx.meaning_en;
+            } else if (m === "explorer" || m === "modern") {
+              byAyah[a].words[wPos].modern_bn = lx.meaning_bn;
+              if (lx.meaning_en) byAyah[a].words[wPos].modern_en = lx.meaning_en;
+            } else if (m === "conventional") {
+              byAyah[a].words[wPos].conventional_bn = lx.meaning_bn;
+              if (lx.meaning_en) byAyah[a].words[wPos].conventional_en = lx.meaning_en;
+            }
+            if (lx.root) byAyah[a].words[wPos].root = lx.root;
+            if (lx.grammar_note) byAyah[a].words[wPos].grammar_note = lx.grammar_note;
+            if (lx.scientific_note) byAyah[a].words[wPos].scientific_note = lx.scientific_note;
+
+            byAyah[a].lexicon_rows.push(lx);
           }
 
           return Response.json(

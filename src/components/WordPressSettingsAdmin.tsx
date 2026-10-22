@@ -948,13 +948,18 @@ export function WordPressSettingsAdmin({
     },
     {
       key: "showLexicon",
-      title: "১২. অভিধান ও শব্দকোষ (Lexicon Vocabulary)",
-      desc: "শব্দকোষ, আরবি মূল ধাতু (Root Words) ও ব্যাকরণগত উপাদান",
+      title: "১২.১ প্রচলিত আক্ষরিক অভিধান ও শব্দকোষ (Conventional Lexicon)",
+      desc: "প্রতিটি আয়াতের শব্দের প্রচলিত আক্ষরিক অর্থ, ব্যাকরণ ও আরবি মূল ধাতু (Root)",
+    },
+    {
+      key: "showLexiconModern",
+      title: "১২.২ কুরআন অন্বেষা আধুনিক অভিধান (Explorer Modern Lexicon)",
+      desc: "গবেষণাধর্মী সমসাময়িক পারিভাষিক অর্থ, আধুনিক ভাবার্থ ও শব্দকোষ বিশ্লেষণ",
     },
     {
       key: "showLexiconScientific",
-      title: "১৩. লেক্সিকন নোট ও গভীর গবেষণা (Lexicon Notes)",
-      desc: "অভিধানে বিজ্ঞানভিত্তিক গভীর ব্যাখ্যা, প্রেক্ষাপট ও গবেষণা নোট",
+      title: "১২.৩ বিজ্ঞানভিত্তিক অভিধান ও লেক্সিকন নোট (Scientific Lexicon & Notes)",
+      desc: "মহাবিশ্ব, পদার্থ, জীববিজ্ঞান ও কসমোলজিক্যাল গবেষণালব্ধ আধুনিক বিজ্ঞানভিত্তিক পরিভাষা",
     },
     {
       key: "showLogicalConsistency",

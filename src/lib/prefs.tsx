@@ -19,6 +19,7 @@ export type DisplayLayers = {
   showScientificBn: boolean;
   showScientificEn: boolean;
   showLexicon: boolean;
+  showLexiconModern: boolean;
   showLexiconScientific: boolean;
   showMetaData: boolean;
   showSurahScientificMeaning: boolean;
@@ -76,6 +77,7 @@ export const DEFAULT_PREFS: Prefs = {
   showScientificBn: true,
   showScientificEn: true,
   showLexicon: true,
+  showLexiconModern: true,
   showLexiconScientific: true,
   showMetaData: true,
   showSurahScientificMeaning: true,
@@ -102,6 +104,7 @@ export type PublicDisplayPermissions = {
   showScientificBn: boolean;
   showScientificEn: boolean;
   showLexicon: boolean;
+  showLexiconModern: boolean;
   showLexiconScientific: boolean;
   showMetaData: boolean;
   showSurahScientificMeaning: boolean;
@@ -128,6 +131,7 @@ export const DEFAULT_PUBLIC_PERMISSIONS: PublicDisplayPermissions = {
   showScientificBn: true,
   showScientificEn: true,
   showLexicon: true,
+  showLexiconModern: true,
   showLexiconScientific: true,
   showMetaData: true,
   showSurahScientificMeaning: true,
@@ -226,6 +230,7 @@ export function getStoredPrefs(): Prefs {
       if (parsed.showScientificBn === undefined) parsed.showScientificBn = true;
       if (parsed.showScientificEn === undefined) parsed.showScientificEn = true;
       if (parsed.showLexicon === undefined) parsed.showLexicon = true;
+      if (parsed.showLexiconModern === undefined) parsed.showLexiconModern = true;
       if (parsed.showLexiconScientific === undefined || parsed.showLexiconScientific === false) parsed.showLexiconScientific = true;
       if (parsed.showMetaData === undefined || parsed.showMetaData === false) parsed.showMetaData = true;
       if (parsed.showSurahScientificMeaning === undefined || parsed.showSurahScientificMeaning === false) parsed.showSurahScientificMeaning = true;
@@ -555,6 +560,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       showScientificBn: allowed,
       showScientificEn: allowed,
       showLexicon: allowed,
+      showLexiconModern: allowed,
       showLexiconScientific: allowed,
       showMetaData: allowed,
       showSurahScientificMeaning: allowed,
