@@ -28,6 +28,8 @@ export type DisplayLayers = {
 
 export type ThemeMode = "dark" | "sepia";
 
+export type WordByWordMode = "conventional" | "modern" | "scientific";
+
 export type AudioPlaybackMode = "arabic_only" | "arabic_and_translation" | "translation_only";
 
 export type TranslationAudioTrack =
@@ -44,6 +46,7 @@ export type Prefs = DisplayLayers & {
   translationFontSize: number;
   audioPlaybackMode: AudioPlaybackMode;
   translationAudioTrack: TranslationAudioTrack;
+  wordByWordMode: WordByWordMode;
 };
 
 export const DEFAULT_PREFS: Prefs = {
@@ -54,6 +57,7 @@ export const DEFAULT_PREFS: Prefs = {
   translationFontSize: 12,
   audioPlaybackMode: "arabic_only",
   translationAudioTrack: "conventional_bn",
+  wordByWordMode: "conventional",
   showArabic: true,
   showWordByWord: true,
   showTransliteration: true,

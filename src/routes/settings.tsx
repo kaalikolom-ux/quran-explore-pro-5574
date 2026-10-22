@@ -898,6 +898,25 @@ function SettingsPage() {
                       </p>
                     </div>
 
+                    
+                    {/* Word-by-Word Mode Selector */}
+                    {layer.key === "showWordByWord" && myPref && (
+                      <div className="mt-2.5 pt-2 border-t border-border/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-foreground flex items-center gap-1.5">
+                          <span>শব্দার্থের ধরণ (Word-by-Word Mode):</span>
+                        </span>
+                        <select
+                          value={prefs.wordByWordMode || "conventional"}
+                          onChange={(e) => updatePref("wordByWordMode", e.target.value as any)}
+                          className="h-7 text-xs rounded-lg border border-border bg-background px-2.5 font-medium text-foreground cursor-pointer shadow-2xs"
+                        >
+                          <option value="conventional">📜 প্রচলিত আক্ষরিক (Conventional)</option>
+                          <option value="modern">🔍 কুরআন অন্বেষা (Modern Explorer)</option>
+                          <option value="scientific">⚛️ বিজ্ঞানভিত্তিক (Scientific / Cosmic)</option>
+                        </select>
+                      </div>
+                    )}
+
                     {/* Dual Controls for Admin */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-border/50">
                       {/* Control 1: Admin's Personal View */}
@@ -981,6 +1000,22 @@ function SettingsPage() {
                       />
                     </div>
                   </div>
+                  {layer.key === "showWordByWord" && myPref && (
+                    <div className="mt-2.5 pt-2 border-t border-border/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <span className="text-[11px] font-semibold text-foreground flex items-center gap-1.5">
+                        <span>শব্দার্থের ধরণ (Word-by-Word Mode):</span>
+                      </span>
+                      <select
+                        value={prefs.wordByWordMode || "conventional"}
+                        onChange={(e) => updatePref("wordByWordMode", e.target.value as any)}
+                        className="h-7 text-xs rounded-lg border border-border bg-background px-2.5 font-medium text-foreground cursor-pointer shadow-2xs"
+                      >
+                        <option value="conventional">📜 প্রচলিত আক্ষরিক (Conventional)</option>
+                        <option value="modern">🔍 কুরআন অন্বেষা (Modern Explorer)</option>
+                        <option value="scientific">⚛️ বিজ্ঞানভিত্তিক (Scientific / Cosmic)</option>
+                      </select>
+                    </div>
+                  )}
                 </div>
               );
             })}

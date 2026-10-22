@@ -45,6 +45,7 @@ import {
   EyeOff,
 } from "lucide-react";
 import { usePrefs, type AudioPlaybackMode, type TranslationAudioTrack } from "@/lib/prefs";
+import { resolveWordMeaning, type WordByWordMode } from "@/lib/wordMeaningHelper";
 import { useBookmarks, type BookmarkTarget } from "@/lib/bookmarks";
 import { useIsAdmin, getStoredAuthToken } from "@/lib/auth";
 import { getSurahMeaning, saveCustomSurahMeaning, type SurahMeaningItem } from "@/lib/surahMeaningsData";
@@ -1292,6 +1293,7 @@ interface AyahCardProps {
   lang: "bn" | "en";
   showArabic: boolean;
   showWordByWord: boolean;
+  wordByWordMode?: WordByWordMode;
   showTransliteration: boolean;
   showConventionalBn: boolean;
   showConventionalEn: boolean;
@@ -1374,6 +1376,7 @@ const AyahCard = React.memo(function AyahCard({
   lang,
   showArabic,
   showWordByWord,
+  wordByWordMode = "conventional",
   showTransliteration,
   showConventionalBn,
   showConventionalEn,
@@ -1749,19 +1752,28 @@ const AyahCard = React.memo(function AyahCard({
               >
                 {word.transliteration}
               </span>
-              <span
-                style={{
-                  display: showWordByWord && (lang === "en" ? !!(word.translation_en || word.translation_bn) : !!word.translation_bn) ? "block" : "none",
-                  fontSize: `${Math.max(11, translationFontSize - 3)}px`,
-                }}
-                className={`font-medium transition-colors mt-0.5 text-center ${
-                  isActiveWord
-                    ? "text-foreground font-semibold"
-                    : "text-foreground/85 dark:text-foreground/90 group-hover:text-foreground"
-                }`}
-              >
-                {lang === "en" ? (word.translation_en || word.translation_bn) : word.translation_bn}
-              </span>
+              {(() => {
+                const resolvedMeaning = resolveWordMeaning(word, ayah, wordByWordMode || "conventional", lang);
+                return (
+                  <span
+                    style={{
+                      display: showWordByWord && !!resolvedMeaning.text ? "block" : "none",
+                      fontSize: `${Math.max(11, translationFontSize - 3)}px`,
+                    }}
+                    className={`font-medium transition-colors mt-0.5 text-center ${
+                      resolvedMeaning.isCustom
+                        ? resolvedMeaning.mode === "scientific"
+                          ? "text-teal-600 dark:text-teal-300 font-semibold"
+                          : "text-amber-600 dark:text-amber-400 font-semibold"
+                        : isActiveWord
+                        ? "text-foreground font-semibold"
+                        : "text-foreground/85 dark:text-foreground/90 group-hover:text-foreground"
+                    }`}
+                  >
+                    {resolvedMeaning.text}
+                  </span>
+                );
+              })()}
             </div>
           );
         })}
@@ -4061,6 +4073,22 @@ function SurahDetailPage() {
               </div>
             ) : (
               <>
+                {/* শব্দার্থ মোড সিলেক্টর (Word-by-Word Mode Dropdown) */}
+                {showWordByWord && (
+                  <div className="relative inline-flex items-center shrink-0">
+                    <select
+                      value={prefs.wordByWordMode || "conventional"}
+                      onChange={(e) => updatePref("wordByWordMode", e.target.value as any)}
+                      className="h-7 px-2 rounded-lg border border-border/70 bg-background text-[11px] font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer shadow-2xs"
+                      title={lang === "bn" ? "শব্দে শব্দে অর্থ প্রদর্শনের মোড (প্রচলিত / কুরআন অন্বেষা / বিজ্ঞানভিত্তিক)" : "Word-by-Word Mode (Conventional / Qur'an Explorer / Scientific)"}
+                    >
+                      <option value="conventional">📜 শব্দার্থ: প্রচলিত</option>
+                      <option value="modern">🔍 শব্দার্থ: কুরআন অন্বেষা</option>
+                      <option value="scientific">⚛️ শব্দার্থ: বিজ্ঞানভিত্তিক</option>
+                    </select>
+                  </div>
+                )}
+
                 {/* অডিও সেটিংস ও মোড সিলেক্টর বাটন */}
                 <Button
                   size="sm"
@@ -4355,6 +4383,7 @@ function SurahDetailPage() {
               lang={lang}
               showArabic={showArabic}
               showWordByWord={showWordByWord}
+              wordByWordMode={prefs.wordByWordMode}
               showTransliteration={showTransliteration}
               showConventionalBn={showConventionalBn}
               showConventionalEn={showConventionalEn}

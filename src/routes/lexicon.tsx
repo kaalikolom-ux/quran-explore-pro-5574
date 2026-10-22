@@ -204,6 +204,7 @@ function QuranLexiconPage() {
   const queryClient = useQueryClient();
 
   const [searchTerm, setSearchTerm] = useState("");
+  const [lexiconViewMode, setLexiconViewMode] = useState<"all" | "scientific" | "modern">("all");
   const [selectedLetter, setSelectedLetter] = useState("সব");
   const [page, setPage] = useState(1);
   const itemsPerPage = 18;
@@ -356,6 +357,23 @@ function QuranLexiconPage() {
   const filteredEntries = useMemo(() => {
     let list = lexicon;
 
+    // Filter by lexicon view mode
+    if (lexiconViewMode === "scientific") {
+      list = list.filter((item) => {
+        const sci = scientificMap[item.root];
+        return Boolean(sci && (sci.summary?.trim() || sci.details?.trim()));
+      });
+    } else if (lexiconViewMode === "modern") {
+      list = list.filter((item) => {
+        const sci = scientificMap[item.root];
+        const m = (item.primary_meanings_bn || "").toLowerCase();
+        return Boolean(
+          (sci && (sci.details?.includes("কুরআন অন্বেষা") || sci.summary?.includes("আধুনিক"))) ||
+          item.derived_words.some((w) => (w.meaning_bn || "").length > 0)
+        );
+      });
+    }
+
     if (selectedLetter !== "সব") {
       list = list.filter((item) => item.first_letter === selectedLetter);
     }
@@ -379,7 +397,7 @@ function QuranLexiconPage() {
       );
       return matchRoot || matchMeaning || matchWords || matchSci;
     });
-  }, [lexicon, selectedLetter, cleanQuery, scientificMap]);
+  }, [lexicon, selectedLetter, cleanQuery, scientificMap, lexiconViewMode]);
 
   const totalPages = Math.ceil(filteredEntries.length / itemsPerPage) || 1;
   const paginatedEntries = useMemo(() => {
@@ -780,6 +798,45 @@ function QuranLexiconPage() {
 
       {/* ২. বর্ণানুক্রমিক ফিল্টার বার ও রুট সার্চ */}
       <div className="sticky top-[102px] lg:top-16 z-30 border-b border-border/80 bg-background/95 backdrop-blur-md py-2.5 shadow-xs">
+        <div className="mx-auto max-w-6xl px-4 flex flex-col gap-2.5 pb-2">
+          {/* অভিধানের ধরণ (Lexicon View Modes) */}
+          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-muted/40 rounded-xl border border-border/60 self-start">
+            <button
+              type="button"
+              onClick={() => { setLexiconViewMode("all"); setPage(1); }}
+              className={`px-3 py-1 text-xs rounded-lg font-semibold transition-all cursor-pointer ${
+                lexiconViewMode === "all"
+                  ? "bg-primary text-primary-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              📜 সকল মূল ধাতু ({lexicon.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => { setLexiconViewMode("scientific"); setPage(1); }}
+              className={`px-3 py-1 text-xs rounded-lg font-semibold transition-all cursor-pointer ${
+                lexiconViewMode === "scientific"
+                  ? "bg-teal-600 text-white shadow-2xs"
+                  : "text-teal-700 dark:text-teal-300 hover:text-teal-800 hover:bg-teal-500/10"
+              }`}
+            >
+              ⚛️ বিজ্ঞানভিত্তিক অভিধান ({Object.keys(scientificMap).length}+)
+            </button>
+            <button
+              type="button"
+              onClick={() => { setLexiconViewMode("modern"); setPage(1); }}
+              className={`px-3 py-1 text-xs rounded-lg font-semibold transition-all cursor-pointer ${
+                lexiconViewMode === "modern"
+                  ? "bg-amber-600 text-white shadow-2xs"
+                  : "text-amber-700 dark:text-amber-300 hover:text-amber-800 hover:bg-amber-500/10"
+              }`}
+            >
+              🔍 কুরআন অন্বেষা পরিভাষা
+            </button>
+          </div>
+        </div>
+
         <div className="mx-auto max-w-6xl px-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           {/* বর্ণ বাটনসমূহ */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 flex-1">

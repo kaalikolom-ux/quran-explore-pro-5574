@@ -2,6 +2,7 @@ import React, { forwardRef } from "react";
 import type { SurahMeta } from "@/lib/quranSearchEngine";
 import type { QuranAyah } from "@/routes/surah.$id";
 import { localNumber } from "@/lib/quran";
+import { resolveWordMeaning, type WordByWordMode } from "@/lib/wordMeaningHelper";
 
 export type PhotocardTheme = "emerald" | "midnight" | "parchment" | "obsidian";
 export type PhotocardLayout = "wide" | "portrait" | "square";
@@ -10,6 +11,7 @@ export interface PhotocardOptions {
   theme: PhotocardTheme;
   layout?: PhotocardLayout;
   fontSize: "sm" | "md" | "lg";
+  wordByWordMode?: WordByWordMode;
   // Checkbox (টিক মার্ক) toggles
   showBismillah: boolean;
   showArabicSurahBadge: boolean;
@@ -525,8 +527,9 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                     >
                       {words.map((w: any, wIdx: number) => {
                         const ar = (w.text_uthmani || w.arabic || w.text || "").trim();
+                        const resolvedMeaning = resolveWordMeaning(w, ayah, options.wordByWordMode || "conventional", "bn");
                         const en = sanitize(w.translation_en || "");
-                        const bn = sanitize(w.translation_bn || "");
+                        const bn = sanitize(resolvedMeaning.text || w.translation_bn || "");
 
                         return (
                           <div

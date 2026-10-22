@@ -88,6 +88,7 @@ export function AyahPhotoCardGenerator({
   const [options, setOptions] = useState<PhotocardOptions>({
     theme: "emerald",
     layout: "wide", // Default is wide / পাশাপাশি চওড়া
+    wordByWordMode: "conventional",
     fontSize: "md",
     showBismillah: true,
     showArabicSurahBadge: true,
@@ -710,6 +711,30 @@ export function AyahPhotoCardGenerator({
                   />
                   <span>পুরো আরবি আয়াত টেক্সট</span>
                 </label>
+
+                {options.showWbw && (
+                  <div className="space-y-1 sm:col-span-2 pt-1 pb-1">
+                    <div className="flex items-center justify-between">
+                      <Label className="text-[11px] font-semibold text-foreground">শব্দার্থের ধরণ (Word-by-Word Mode)</Label>
+                      <span className="text-[10px] text-muted-foreground font-medium">
+                        {options.wordByWordMode === "scientific"
+                          ? "⚛️ বিজ্ঞানভিত্তিক"
+                          : options.wordByWordMode === "modern"
+                          ? "🔍 কুরআন অন্বেষা"
+                          : "📜 প্রচলিত"}
+                      </span>
+                    </div>
+                    <select
+                      value={options.wordByWordMode || "conventional"}
+                      onChange={(e) => setOptions({ ...options, wordByWordMode: e.target.value as any })}
+                      className="h-8.5 w-full rounded-xl border border-input bg-background px-3 text-xs font-semibold text-foreground cursor-pointer shadow-2xs focus:outline-none focus:ring-1 focus:ring-primary"
+                    >
+                      <option value="conventional">📜 প্রচলিত আক্ষরিক শব্দার্থ (Conventional / Classical)</option>
+                      <option value="modern">🔍 কুরআন অন্বেষা আধুনিক অর্থ (Qur'an Explorer Modern)</option>
+                      <option value="scientific">⚛️ বিজ্ঞানভিত্তিক শব্দার্থ (Scientific / Cosmic Context)</option>
+                    </select>
+                  </div>
+                )}
 
                 {options.showWbw && (
                   <>
