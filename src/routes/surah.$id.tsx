@@ -1619,17 +1619,8 @@ const AyahCard = React.memo(function AyahCard({
 
             <button
               type="button"
-              onClick={() => onOpenPhotocard ? onOpenPhotocard(ayah.ayah) : window.open(`/photocard?surah=${surahId}&ayah=${ayah.ayah}`, '_blank')}
-              title="ফটোকার্ড তৈরি করুন (Photo Card)"
-              className="p-1.5 rounded-lg text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 hover:bg-emerald-500/10 transition-colors cursor-pointer"
-            >
-              <Sparkles className="size-4" />
-            </button>
-
-            <button
-              type="button"
               onClick={() => onShareAyah(ayah.ayah)}
-              title="আয়াত শেয়ার করুন"
+              title="শেয়ার ও ফটোকার্ড তৈরি করুন"
               className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
             >
               <Share2 className="size-4" />

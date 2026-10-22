@@ -958,6 +958,18 @@ export function ShareAyahDialog({
               {copiedLink ? <Check className="size-3.5 text-emerald-600" /> : <ExternalLink className="size-3.5" />}
               <span className="ml-1 hidden sm:inline">{copiedLink ? "কপি হয়েছে" : "লিংক কপি"}</span>
             </Button>
+
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setShowPhotoCardModal(true)}
+              className="h-9 px-3 gap-1.5 border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-medium text-xs cursor-pointer transition-all shrink-0 shadow-2xs"
+              title="এই আয়াতের দৃষ্টিনন্দন ফটোকার্ড (ইমেজ) তৈরি করুন"
+            >
+              <Sparkles className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span>ফটোকার্ড</span>
+            </Button>
           </div>
 
           {/* Social Media 1-Click Sharing Row */}
