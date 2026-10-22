@@ -906,8 +906,8 @@ const inFlightSurahFetches = new Map<number, Promise<SurahData>>();
 
 const isOfflineDataStale = (sId: number, data: any): boolean => {
   if (!data?.ayahs || !Array.isArray(data.ayahs)) return true;
-  // If Surah 70, 73, 89, 90, 110, or 114 is loaded from cache but lacks scientific_translation_bn on first ayah, it's obsolete!
-  if (sId === 70 || sId === 73 || sId === 89 || sId === 90 || sId === 110 || sId === 114) {
+  // If Surah 2, 70, 73, 89, 90, 110, or 114 is loaded from cache but lacks scientific_translation_bn on first ayah, it's obsolete!
+  if (sId === 2 || sId === 70 || sId === 73 || sId === 89 || sId === 90 || sId === 110 || sId === 114) {
     const first = data.ayahs[0];
     if (!first?.scientific_translation_bn) {
       return true;
