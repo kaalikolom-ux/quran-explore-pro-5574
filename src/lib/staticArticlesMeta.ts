@@ -2,6 +2,82 @@
 // Auto-generated static metadata for articles (Duplicates cleaned)
 
 export const STATIC_ARTICLES_META = [
+{
+  "id": "23f55f5e-ba1a-492b-a49b-19f27ee16cee",
+  "slug": "jihad-synonym-for-war-or-broader-effort-quranic-linguistics",
+  "title_bn": "জিহাদ: যুদ্ধের প্রতিশব্দ, নাকি বৃহত্তর প্রচেষ্টা? কুরআনের ভাষা, শব্দমূল ও প্রসঙ্গের আলোকে একটি পর্যালোচনা",
+  "title_en": "Jihad: Synonym for War, or a Broader Struggle? A Review in Light of Quranic Linguistics, Root Etymology, and Context",
+  "excerpt_bn": "জিহাদ কি কেবলই সশস্ত্র যুদ্ধ, নাকি মানুষের সার্বিক নৈতিক ও বাস্তবমুখী প্রচেষ্টা? সূরা লুকমান, আল-আনকাবুত, আন-নিসা ও আলে ইমরানের আরবি শব্দমূল (ج-ه-د), ব্যাকরণিক রূপ ও কুরআনিক প্রেক্ষাপটের নিরপেক্ষ ভাষাতাত্ত্বিক পর্যালোচনা। রুট বিশ্লেষণ ও তুলনামূলক আলোচনা। লেখক: আলম এম।",
+  "excerpt_en": "Is Jihad merely synonymous with war, or does it embody a broader human struggle? An objective linguistic analysis exploring the Arabic root J-H-D, grammatical variants, and contextual matrices across the Quran by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-10-22T14:33:37.880Z",
+  "created_at": "2026-10-22T14:33:37.880Z",
+  "updated_at": "2026-10-22T14:33:37.880Z",
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "জিহাদ",
+    "কিতাল",
+    "শব্দমূল ج-ه-د",
+    "কুরআনিক ভাষাতত্ত্ব",
+    "সূরা লুকমান ৩১:১৫",
+    "সূরা আল-আনকাবুত ২৯:৬৯",
+    "সূরা আন-নিসা ৪:৯৫",
+    "সূরা আলে ইমরান ৩:১৪২",
+    "রুট বিশ্লেষণ",
+    "আলম এম."
+  ],
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
   {
     "id": "33e172b4-f9f9-4364-8399-02930b5b1781",
     "slug": "yajuj-majuj-unified-sovereign-matrix-4-82-scientific-reassessment",
