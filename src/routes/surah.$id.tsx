@@ -880,7 +880,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
   return data;
 };
 
-const APP_DATA_VERSION = "20261023_v32_surah2_281";
+const APP_DATA_VERSION = "20261023_v33_surah2_complete";
 
 const isCapacitorPlatform = (): boolean => {
   if (typeof window === "undefined") return false;
@@ -910,8 +910,8 @@ const isOfflineDataStale = (sId: number, data: any): boolean => {
   if ((data as any).__v !== APP_DATA_VERSION) return true;
 
   if (sId === 2) {
-    const a281 = data.ayahs.find((a: any) => a.ayah === 281);
-    if (!a281?.scientific_translation_bn || !a281?.scientific_translation_en) {
+    const a286 = data.ayahs.find((a: any) => a.ayah === 286);
+    if (!a286?.scientific_translation_bn || !a286?.scientific_translation_en) {
       return true;
     }
   }
