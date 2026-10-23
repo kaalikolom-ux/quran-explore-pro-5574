@@ -880,7 +880,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
   return data;
 };
 
-const APP_DATA_VERSION = "20261023_v44_fix_modern_dup";
+const APP_DATA_VERSION = "20261023_v45_clean_all_duplicates";
 
 const isCapacitorPlatform = (): boolean => {
   if (typeof window === "undefined") return false;
@@ -1579,13 +1579,15 @@ const AyahCard = React.memo(function AyahCard({
     ayah.modern_translation_bn &&
       typeof ayah.modern_translation_bn === "string" &&
       ayah.modern_translation_bn.trim().length > 0 &&
-      ayah.modern_translation_bn.trim() !== "—"
+      ayah.modern_translation_bn.trim() !== "—" &&
+      ayah.modern_translation_bn.trim() !== ayah.scientific_translation_bn?.trim()
   );
   const hasModernEnData = Boolean(
     ayah.modern_translation_en &&
       typeof ayah.modern_translation_en === "string" &&
       ayah.modern_translation_en.trim().length > 0 &&
-      ayah.modern_translation_en.trim() !== "—"
+      ayah.modern_translation_en.trim() !== "—" &&
+      ayah.modern_translation_en.trim() !== ayah.scientific_translation_en?.trim()
   );
   const hasScientificBnData = Boolean(
     ayah.scientific_translation_bn &&
