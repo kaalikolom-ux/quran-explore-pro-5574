@@ -1274,18 +1274,18 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
 
   if (variant === "hero") {
     return (
-      <div className="w-full max-w-sm sm:max-w-md mx-auto space-y-2">
+      <div className="w-full max-w-sm sm:max-w-md mx-auto space-y-1 sm:space-y-1.5">
         <form
           onSubmit={handleSubmit}
-          className={`flex items-center gap-2 bg-[#fbf7ee]/95 dark:bg-[#12171f]/90 border border-[#c4aa82] dark:border-primary/40 rounded-full px-3.5 py-1.5 sm:py-2 shadow-sm focus-within:ring-2 focus-within:ring-[#a16e03]/30 dark:focus-within:ring-primary/40 focus-within:border-[#a16e03] dark:focus-within:border-primary transition-all backdrop-blur-md ${className}`}
+          className={`flex items-center gap-2 bg-[#fbf7ee]/95 dark:bg-[#12171f]/90 border border-[#c4aa82] dark:border-primary/40 rounded-full px-3 py-1 sm:py-1.5 shadow-2xs focus-within:ring-2 focus-within:ring-[#a16e03]/30 dark:focus-within:ring-primary/40 focus-within:border-[#a16e03] dark:focus-within:border-primary transition-all backdrop-blur-md ${className}`}
         >
-          <Search className="size-4 text-[#a16e03] dark:text-primary shrink-0" />
+          <Search className="size-3.5 text-[#a16e03] dark:text-primary shrink-0" />
           <input
             type="text"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="সুরার নাম বা আয়াত (যেমন: বাকারা, ফাতেহা, ২/২৫৫, ২:255)..."
-            className="bg-transparent border-none outline-none text-xs sm:text-sm w-full text-foreground placeholder:text-muted-foreground font-medium"
+            placeholder="সুরার নাম বা আয়াত (যেমন: বাকারা, ফাতেহা, ২/২৫৫)..."
+            className="bg-transparent border-none outline-none text-xs sm:text-[13px] w-full text-foreground placeholder:text-muted-foreground font-medium"
           />
           {text && (
             <button
@@ -1299,13 +1299,13 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
           )}
           <button
             type="submit"
-            className="rounded-full bg-[#a16e03] hover:bg-[#855b02] text-white dark:bg-primary dark:hover:bg-primary/90 dark:text-primary-foreground px-3.5 py-1 text-xs font-semibold shadow-xs transition-colors shrink-0 cursor-pointer flex items-center gap-1"
+            className="rounded-full bg-[#a16e03] hover:bg-[#855b02] text-white dark:bg-primary dark:hover:bg-primary/90 dark:text-primary-foreground px-3 py-0.5 sm:py-1 text-xs font-semibold shadow-xs transition-colors shrink-0 cursor-pointer flex items-center gap-1"
           >
             <span>যান</span>
           </button>
         </form>
 
-        <div className="flex flex-wrap items-center justify-center gap-1.5 text-[11px] text-[#4b3c2e]/80 dark:text-muted-foreground pt-0.5">
+        <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 text-[10px] sm:text-[11px] text-[#4b3c2e]/80 dark:text-muted-foreground">
           <span className="font-medium text-[#4b3c2e] dark:text-foreground/90">ফরম্যাট:</span>
           {[
             { label: "২/২৫৫", title: "স্ল্যাশ দিয়ে ২ নম্বর সুরার ২৫৫ আয়াত" },
@@ -1320,13 +1320,13 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
                 setText(item.label);
                 executeJump(item.label);
               }}
-              className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#c4aa82]/25 hover:bg-[#a16e03] hover:text-white dark:bg-muted/70 dark:hover:bg-primary dark:hover:text-primary-foreground text-foreground/90 font-mono text-[11px] font-bold transition-all cursor-pointer border border-[#c4aa82]/40 dark:border-border/60 shadow-2xs active:scale-95"
+              className="inline-flex items-center px-1.5 py-0.2 rounded bg-[#c4aa82]/25 hover:bg-[#a16e03] hover:text-white dark:bg-muted/70 dark:hover:bg-primary dark:hover:text-primary-foreground text-foreground/90 font-mono text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer border border-[#c4aa82]/40 dark:border-border/60 shadow-2xs active:scale-95"
               title={item.title}
             >
               {item.label}
             </button>
           ))}
-          <span className="hidden sm:inline text-[10px] text-muted-foreground">বা চলতি সুরার আয়াত (যেমন: ২৫৫)</span>
+          <span className="hidden sm:inline text-[10px] text-muted-foreground">বা শুধু আয়াত (যেমন: ২৫৫)</span>
         </div>
       </div>
     );
@@ -4105,41 +4105,41 @@ function SurahDetailPage() {
   const isSurahPlaying = playingAyah !== null || isPlayingFullSurah;
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-3 sm:px-4 py-3 space-y-6">
+    <div className="mx-auto w-full max-w-4xl px-3 sm:px-4 py-2 sm:py-3 space-y-3.5 sm:space-y-4">
       
-      {/* ১. সুরার মূল হিরো সেকশন — হোম পেইজের আদলে লাইট ও ডার্ক মোডের পূর্ণাঙ্গ লাক্সারি থিম */}
-      <header className="relative overflow-hidden text-foreground rounded-2xl sm:rounded-3xl border border-[#c4aa82]/40 dark:border-primary/20 bg-[var(--gradient-hero)] p-5 sm:p-8 text-center shadow-lg contain-paint transition-colors duration-300">
+      {/* ১. সুরার মূল হিরো সেকশন — কম্প্যাক্ট ও স্লিম লাক্সারি থিম (যাতে পুরো হিরো একসাথে স্ক্রিনে দেখা যায়) */}
+      <header className="relative overflow-hidden text-foreground rounded-2xl sm:rounded-3xl border border-[#c4aa82]/40 dark:border-primary/20 bg-[var(--gradient-hero)] px-4 py-3.5 sm:px-6 sm:py-5 text-center shadow-md contain-paint transition-colors duration-300">
         <PageHeroBackground alt={`সুরা ${meta.name_bn} (${meta.name_ar})`} fadeBottom />
 
-        <div className="relative z-10 space-y-4 max-w-3xl mx-auto">
+        <div className="relative z-10 space-y-2 sm:space-y-2.5 max-w-3xl mx-auto">
           {/* ব্যাজসমূহ (সুরা নং, মাক্কী/মাদানী, আয়াত সংখ্যা) */}
-          <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 font-semibold tracking-wide shadow-xs backdrop-blur-md transition-colors">
-              <BookOpen className="size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
+          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-2.5 sm:px-3 py-0.5 font-semibold tracking-wide shadow-2xs backdrop-blur-md transition-colors">
+              <BookOpen className="size-3 sm:size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
               <span>{lang === "bn" ? `সুরা নং ${formatNumber(surahId, lang)}` : `Surah ${formatNumber(surahId, lang)}`}</span>
             </span>
 
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82]/50 dark:border-border/80 bg-card/85 text-foreground px-3 py-1 font-medium shadow-xs backdrop-blur-md">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#c4aa82]/50 dark:border-border/80 bg-card/85 text-foreground px-2.5 sm:px-3 py-0.5 font-medium shadow-2xs backdrop-blur-md">
               <Compass className="size-3 text-primary" />
               <span>{meta.type}</span>
             </span>
 
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82]/50 dark:border-border/80 bg-card/85 text-foreground px-3 py-1 font-medium shadow-xs backdrop-blur-md">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#c4aa82]/50 dark:border-border/80 bg-card/85 text-foreground px-2.5 sm:px-3 py-0.5 font-medium shadow-2xs backdrop-blur-md">
               <Sparkles className="size-3 text-[#a16e03] dark:text-[#ecd599]" />
               <span>{lang === "bn" ? `মোট আয়াত: ${formatNumber(meta.total, lang)}` : `Ayahs: ${formatNumber(meta.total, lang)}`}</span>
             </span>
           </div>
 
           {/* সুরার নাম (আরবি ক্যালিগ্রাফি ও বাংলা) */}
-          <div className="space-y-1">
-            <h1 className="arabic text-3xl sm:text-5xl md:text-6xl font-bold tracking-normal text-foreground font-serif leading-tight drop-shadow-xs">
+          <div className="space-y-0.5">
+            <h1 className="arabic text-2xl sm:text-3.5xl md:text-4xl font-bold tracking-normal text-foreground font-serif leading-snug drop-shadow-xs">
               سُورَةُ {meta.name_ar}
               <span className="sr-only"> — সুরা {formatNumber(surahId, lang)} ({surahNameEn}) | বৈজ্ঞানিক ও সহজ বাংলা অনুবাদ (Scientific Translation) | কুরআন অন্বেষা (Quran Explorer)</span>
             </h1>
-            <p className="text-xl sm:text-2xl md:text-3xl font-bold font-serif text-[#a16e03] dark:text-[#ecd599] tracking-tight">
+            <p className="text-lg sm:text-xl md:text-2xl font-bold font-serif text-[#a16e03] dark:text-[#ecd599] tracking-tight">
               {meta.name_bn}
               {surahNameEn ? (
-                <span className="ml-2 text-xs sm:text-sm font-normal text-muted-foreground font-sans">
+                <span className="ml-1.5 text-xs sm:text-sm font-normal text-muted-foreground font-sans">
                   ({surahNameEn})
                 </span>
               ) : null}
@@ -4148,10 +4148,10 @@ function SurahDetailPage() {
 
           {/* সুরার নামের প্রচলিত ও বিজ্ঞানভিত্তিক অর্থ ব্যানার (Responsive & Glassmorphism) */}
           {isLayerAllowed("showSurahScientificMeaning", effectiveIsAdmin) && prefs.showSurahScientificMeaning && surahMeaning && (
-            <div className="mt-4 pt-4 border-t border-[#c4aa82]/30 dark:border-border/60 text-left space-y-3">
+            <div className="mt-2 pt-2 border-t border-[#c4aa82]/30 dark:border-border/60 text-left space-y-1.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-foreground">
-                  <Sparkles className="size-3.5 text-[#a16e03] dark:text-primary" />
+                <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-foreground">
+                  <Sparkles className="size-3 text-[#a16e03] dark:text-primary" />
                   {lang === "bn" ? `সুরা ${meta.name_bn}-এর নামের অর্থ ও বিজ্ঞানভিত্তিক তাৎপর্য` : `Meanings of Surah ${surahNameEn || meta.name_bn}`}
                 </span>
                 {isAdmin && (
@@ -4165,37 +4165,37 @@ function SurahDetailPage() {
                       setEditMeaningScientificEn(surahMeaning.scientific_en || "");
                       setMeaningEditDialogOpen(true);
                     }}
-                    className="h-6 px-2 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-md cursor-pointer shrink-0"
+                    className="h-5 px-1.5 text-[9px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded cursor-pointer shrink-0"
                   >
-                    <Edit3 className="size-3 mr-1" />
+                    <Edit3 className="size-2.5 mr-1" />
                     <span>{lang === "bn" ? "অর্থ এডিট" : "Edit Meanings"}</span>
                   </Button>
                 )}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
-                <div className="md:col-span-4 flex flex-col justify-between rounded-xl border border-[#c4aa82]/40 bg-card/85 dark:bg-card/70 p-3 sm:p-3.5 space-y-1.5 backdrop-blur-xs">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-2.5 items-stretch">
+                <div className="md:col-span-4 flex flex-col justify-between rounded-xl border border-[#c4aa82]/40 bg-card/85 dark:bg-card/70 p-2 sm:p-2.5 space-y-1 backdrop-blur-xs">
                   <div className="flex items-center gap-1.5 text-[#a16e03] dark:text-amber-400">
-                    <BookOpen className="size-3.5 shrink-0" />
-                    <span className="text-[11px] font-semibold uppercase tracking-wider">
+                    <BookOpen className="size-3 shrink-0" />
+                    <span className="text-[10px] font-semibold uppercase tracking-wider">
                       {lang === "bn" ? "প্রচলিত অর্থ" : "Popular Meaning"}
                     </span>
                   </div>
-                  <p className="text-sm font-normal text-foreground/90 leading-relaxed">
+                  <p className="text-xs sm:text-[13px] font-normal text-foreground/90 leading-snug">
                     {lang === "bn"
                       ? (surahMeaning.conventional_bn || surahMeaning.conventional_en)
                       : (surahMeaning.conventional_en || surahMeaning.conventional_bn)}
                   </p>
                 </div>
 
-                <div className="md:col-span-8 flex flex-col justify-between rounded-xl border border-[#c4aa82]/40 dark:border-primary/30 bg-primary/5 dark:bg-card/70 p-3 sm:p-3.5 space-y-1.5 backdrop-blur-xs">
+                <div className="md:col-span-8 flex flex-col justify-between rounded-xl border border-[#c4aa82]/40 dark:border-primary/30 bg-primary/5 dark:bg-card/70 p-2 sm:p-2.5 space-y-1 backdrop-blur-xs">
                   <div className="flex items-center gap-1.5 text-primary">
-                    <Cpu className="size-3.5 shrink-0" />
-                    <span className="text-[11px] font-semibold uppercase tracking-wider">
+                    <Cpu className="size-3 shrink-0" />
+                    <span className="text-[10px] font-semibold uppercase tracking-wider">
                       {lang === "bn" ? "বিজ্ঞানভিত্তিক গবেষণা ও গভীর অর্থ" : "Science-Based Deep Meaning"}
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm font-normal text-foreground/90 leading-relaxed">
+                  <p className="text-xs sm:text-[13px] font-normal text-foreground/90 leading-snug">
                     {lang === "bn"
                       ? (surahMeaning.scientific_bn || surahMeaning.scientific_en)
                       : (surahMeaning.scientific_en || surahMeaning.scientific_bn)}
@@ -4207,18 +4207,18 @@ function SurahDetailPage() {
 
           {/* বিসমিল্লাহ (সুরার মূল হিরোতে ক্যালিগ্রাফিক প্রদর্শন) */}
           {surahId !== 9 && surahId !== 1 && (
-            <div className="mt-4 pt-4 border-t border-[#c4aa82]/30 dark:border-border/60 text-center" style={{ display: showArabic ? "block" : "none" }}>
-              <p className="arabic text-foreground/95 font-medium tracking-wide drop-shadow-xs" style={{ fontSize: `${Math.max(arabicFontSize + 4, 26)}px` }}>
+            <div className="mt-2 pt-2 border-t border-[#c4aa82]/25 dark:border-border/50 text-center" style={{ display: showArabic ? "block" : "none" }}>
+              <p className="arabic text-foreground/95 font-medium tracking-wide drop-shadow-xs" style={{ fontSize: `${Math.max(arabicFontSize - 2, 21)}px` }}>
                 بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
               </p>
-              <p className="mt-1 text-xs text-[#4b3c2e]/80 dark:text-muted-foreground font-serif">
+              <p className="mt-0.5 text-[11px] sm:text-xs text-[#4b3c2e]/75 dark:text-muted-foreground font-serif">
                 {lang === "bn" ? "পরম করুণাময়, অসীম দয়ালু আল্লাহর নামে" : "In the name of Allah, the Entirely Merciful, the Especially Merciful"}
               </p>
             </div>
           )}
 
           {/* হিরো সেকশনে আয়াত সার্চ ও জাম্প অপশন (বিসমিল্লাহির রাহমানির রাহিম-এর ঠিক নীচে) */}
-          <div className="mt-4 pt-3 border-t border-[#c4aa82]/25 dark:border-border/40 flex justify-center">
+          <div className="mt-2 pt-1.5 border-t border-[#c4aa82]/20 dark:border-border/30 flex justify-center">
             <AyahJumpSearchForm
               surahId={surahId}
               totalAyahs={meta.total}
