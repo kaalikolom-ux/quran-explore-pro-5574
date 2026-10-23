@@ -880,7 +880,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
   return data;
 };
 
-const APP_DATA_VERSION = "20261023_v41_surah3_scientific";
+const APP_DATA_VERSION = "20261023_v42_muqattaat_all";
 
 const isCapacitorPlatform = (): boolean => {
   if (typeof window === "undefined") return false;
