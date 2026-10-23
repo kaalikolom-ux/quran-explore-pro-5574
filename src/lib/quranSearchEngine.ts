@@ -1326,7 +1326,7 @@ export function normalizeQuranQuery(rawQuery: string): {
 
   // 2. Direct delimiter match: "2:183", "2/183", "2-183", "2 183", "2.183", "2ঃ183", "2,183"
   const strippedPrefixQ = q.replace(/^(সুরাহ্|সুরাহ|সূরাহ|সূরা|সুরা|সুরত|surah|surat|sura)\s+/i, "").trim();
-  const directAyahMatch = strippedPrefixQ.match(/^(\d{1,3})\s*[:ঃ\/\.\-,\s]\s*(\d{1,3})$/);
+  const directAyahMatch = strippedPrefixQ.match(/^(\d{1,3})\s*[:ঃ：\/\.\-–—−_\\|,\s]+\s*(\d{1,3})$/);
   if (directAyahMatch) {
     const s = Number(directAyahMatch[1]);
     const a = Number(directAyahMatch[2]);
@@ -1343,7 +1343,7 @@ export function normalizeQuranQuery(rawQuery: string): {
 
   // 3. Named Surah + Ayah with "আয়াত / আয়াত / verse / ayah" in between:
   // e.g. "সুরা বাকারা আয়াত ২৫৫", "সূরা বাকারা আয়াত ২৫৫", "বাকারা আয়াত ২৫৫", "বাকারা ২৫৫ নং আয়াত"
-  const surahNameThenAyahRegex = /^(?:সুরাহ্|সুরাহ|সূরাহ|সূরা|সুরা|সুরত|surah|surat|sura)?\s*(.+?)\s*(?:এর)?\s*(?:নং)?\s*(?:আয়াত|আয়াত|verse|ayah|[:ঃ\/\.\-,\s])\s*(?:নং)?\s*(\d{1,3})$/i;
+  const surahNameThenAyahRegex = /^(?:সুরাহ্|সুরাহ|সূরাহ|সূরা|সুরা|সুরত|surah|surat|sura)?\s*(.+?)\s*(?:এর)?\s*(?:নং)?\s*(?:আয়াত|আয়াত|verse|ayah|[:ঃ：\/\.\-–—−_\\|,\s]+)\s*(?:নং)?\s*(\d{1,3})$/i;
   const matchNameAyah1 = q.match(surahNameThenAyahRegex);
   if (matchNameAyah1) {
     const rawName = matchNameAyah1[1].trim();
@@ -1416,7 +1416,7 @@ export function normalizeQuranQuery(rawQuery: string): {
   }
 
   // 5. Partial verse typing: "2/", "2:", "2ঃ", "2-", "2."
-  const partialAyahMatch = strippedPrefixQ.match(/^(\d{1,3})\s*[:ঃ\/\.\-]$/);
+  const partialAyahMatch = strippedPrefixQ.match(/^(\d{1,3})\s*[:ঃ：\/\.\-–—−_\\|]$/);
   if (partialAyahMatch) {
     const s = Number(partialAyahMatch[1]);
     if (s >= 1 && s <= 114) {

@@ -1164,38 +1164,68 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
 }) {
   const [text, setText] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const raw = text.trim();
+  const executeJump = (inputVal: string) => {
+    const raw = inputVal.trim();
     if (!raw) return;
 
-    // স্মার্ট নরম্যালাইজেশন (২/২৫৫, ২ঃ২৫৫, বাকারা ২৫৫, ২ ২৫৫, আয়াত ২৫৫, ৫০ ইত্যাদি সকল ফরম্যাট সাপোর্ট)
+    // ১. সরাসরি ডেলিমিটার ম্যাচ: "২/২৫৫", "২ঃ২৫৫", "২:255", "2-255", "২-২৫৫", "২.২৫৫" ইত্যাদি
+    const directDelimMatch = raw.match(/^(\d+|[০-৯]+)\s*[:ঃ：\/\.\-–—−_\\|,\s]+\s*(\d+|[০-৯]+)$/);
+    if (directDelimMatch) {
+      const s = Number(toEnglishNumber(directDelimMatch[1]));
+      const a = Number(toEnglishNumber(directDelimMatch[2]));
+      if (s >= 1 && s <= 114) {
+        const targetMeta = SURAH_META_MAP[s];
+        if (targetMeta && targetMeta.total > 0 && a > targetMeta.total) {
+          toast.error(`সূরা ${targetMeta.name_bn}-এ মোট ${targetMeta.total}টি আয়াত রয়েছে।`);
+          return;
+        }
+        if (s === surahId) {
+          onScrollToAyah(a);
+          onNavigate(s, a);
+          toast.success(`আয়াত ${a}-এ নিয়ে যাওয়া হচ্ছে...`);
+        } else {
+          onNavigate(s, a);
+          toast.success(`সূরা ${targetMeta?.name_bn || s}, আয়াত ${a}-এ নিয়ে যাওয়া হচ্ছে...`);
+        }
+        setText("");
+        return;
+      }
+    }
+
+    // ২. স্মার্ট কুয়েরি নরম্যালাইজেশন (যেমন: বাকারা ২৫৫, সুরা ২ আয়াত ২৫৫ ইত্যাদি)
     const { targetSurah, targetAyah } = normalizeQuranQuery(raw);
 
-    // ১. সুরা ও আয়াত উভয়ই স্পেসিফাইড (যেমন: ২:২৫৫, বাকারা ২৫৫, ২/২৫৫)
     if (targetSurah && targetAyah) {
+      const targetMeta = SURAH_META_MAP[targetSurah];
+      if (targetMeta && targetMeta.total > 0 && targetAyah > targetMeta.total) {
+        toast.error(`সূরা ${targetMeta.name_bn}-এ মোট ${targetMeta.total}টি আয়াত রয়েছে।`);
+        return;
+      }
       if (targetSurah === surahId) {
         onScrollToAyah(targetAyah);
         onNavigate(targetSurah, targetAyah);
+        toast.success(`আয়াত ${targetAyah}-এ নিয়ে যাওয়া হচ্ছে...`);
       } else {
         onNavigate(targetSurah, targetAyah);
+        toast.success(`সূরা ${targetMeta?.name_bn || targetSurah}, আয়াত ${targetAyah}-এ নিয়ে যাওয়া হচ্ছে...`);
       }
       setText("");
       return;
     }
 
-    // ২. শুধুমাত্র সুরার নম্বর বা নাম (যেমন: সুরা ১৮, আল কাহফ)
     if (targetSurah && !targetAyah) {
       onNavigate(targetSurah);
+      const targetMeta = SURAH_META_MAP[targetSurah];
+      toast.success(`সূরা ${targetMeta?.name_bn || targetSurah}-এ নিয়ে যাওয়া হচ্ছে...`);
       setText("");
       return;
     }
 
-    // ৩. শুধুমাত্র আয়াত নম্বর স্পেসিফাইড (যেমন: আয়াত ২৫৫, ২৫৫ নং আয়াত)
     if (!targetSurah && targetAyah) {
       if (targetAyah <= totalAyahs) {
         onScrollToAyah(targetAyah);
         onNavigate(surahId, targetAyah);
+        toast.success(`আয়াত ${targetAyah}-এ নিয়ে যাওয়া হচ্ছে...`);
       } else {
         toast.error(`এই সুরার মোট আয়াত সংখ্যা ${totalAyahs}`);
       }
@@ -1203,14 +1233,14 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
       return;
     }
 
-    // ৪. সরাসরি সংখ্যা ইনপুট (যেমন: ৫০, ১৮৩, ২৫৫)
+    // ৩. সরাসরি সংখ্যা ইনপুট (যেমন: ৫০, ১৮৩, ২৫৫ - চলতি সুরার আয়াত)
     const normalized = toEnglishNumber(raw);
     const singleNum = Number(normalized);
     if (!isNaN(singleNum) && singleNum > 0) {
       if (singleNum <= totalAyahs) {
-        // চলতি সুরার মধ্যে আয়াত সংখ্যা হলে সরাসরি সেই আয়াতে জাম্প ও স্ক্রল হবে
         onScrollToAyah(singleNum);
         onNavigate(surahId, singleNum);
+        toast.success(`আয়াত ${singleNum}-এ নিয়ে যাওয়া হচ্ছে...`);
         setText("");
         return;
       }
@@ -1218,11 +1248,18 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
       setText("");
       return;
     }
+
+    toast.error("সঠিক সুরা বা আয়াত নম্বর লিখুন (যেমন: ২/২৫৫ বা ২৫৫)");
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    executeJump(text);
   };
 
   if (variant === "hero") {
     return (
-      <div className="w-full max-w-sm sm:max-w-md mx-auto space-y-1.5">
+      <div className="w-full max-w-sm sm:max-w-md mx-auto space-y-2">
         <form
           onSubmit={handleSubmit}
           className={`flex items-center gap-2 bg-[#fbf7ee]/95 dark:bg-[#12171f]/90 border border-[#c4aa82] dark:border-primary/40 rounded-full px-3.5 py-1.5 sm:py-2 shadow-sm focus-within:ring-2 focus-within:ring-[#a16e03]/30 dark:focus-within:ring-primary/40 focus-within:border-[#a16e03] dark:focus-within:border-primary transition-all backdrop-blur-md ${className}`}
@@ -1232,7 +1269,7 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
             type="text"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="আয়াত বা সুরার নম্বরে যান (যেমন: ২৫৫ বা ২:২৫৫)..."
+            placeholder="২/২৫৫, ২ঃ২৫৫, ২:255, 2-255 বা ২৫৫..."
             className="bg-transparent border-none outline-none text-xs sm:text-sm w-full text-foreground placeholder:text-muted-foreground font-medium"
           />
           {text && (
@@ -1252,9 +1289,30 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
             <span>যান</span>
           </button>
         </form>
-        <p className="text-[11px] text-[#4b3c2e]/70 dark:text-muted-foreground text-center">
-          যেমন: <span className="font-semibold text-foreground/80">২৫৫</span> (চলতি সুরার আয়াত) বা <span className="font-semibold text-foreground/80">২:২৫৫</span> (যেকোনো সুরা ও আয়াত)
-        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-1.5 text-[11px] text-[#4b3c2e]/80 dark:text-muted-foreground pt-0.5">
+          <span className="font-medium text-[#4b3c2e] dark:text-foreground/90">ফরম্যাট:</span>
+          {[
+            { label: "২/২৫৫", title: "স্ল্যাশ দিয়ে ২ নম্বর সুরার ২৫৫ আয়াত" },
+            { label: "২ঃ২৫৫", title: "বিসর্গ দিয়ে ২ নম্বর সুরার ২৫৫ আয়াত" },
+            { label: "২:255", title: "কোলন ও মিশ্র সংখ্যা দিয়ে ২ নম্বর সুরার ২৫৫ আয়াত" },
+            { label: "2-255", title: "হাইফেন দিয়ে ২ নম্বর সুরার ২৫৫ আয়াত" },
+          ].map((item) => (
+            <button
+              key={item.label}
+              type="button"
+              onClick={() => {
+                setText(item.label);
+                executeJump(item.label);
+              }}
+              className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#c4aa82]/25 hover:bg-[#a16e03] hover:text-white dark:bg-muted/70 dark:hover:bg-primary dark:hover:text-primary-foreground text-foreground/90 font-mono text-[11px] font-bold transition-all cursor-pointer border border-[#c4aa82]/40 dark:border-border/60 shadow-2xs active:scale-95"
+              title={item.title}
+            >
+              {item.label}
+            </button>
+          ))}
+          <span className="hidden sm:inline text-[10px] text-muted-foreground">বা চলতি সুরার আয়াত (যেমন: ২৫৫)</span>
+        </div>
       </div>
     );
   }
@@ -1269,8 +1327,8 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
         type="text"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="৩৩/৪০ বা ১-১১৪..."
-        className="bg-transparent border-none outline-none text-xs w-16 sm:w-24 text-foreground placeholder:text-muted-foreground"
+        placeholder="২/২৫৫, ২:255 বা ২৫৫..."
+        className="bg-transparent border-none outline-none text-xs w-24 sm:w-32 text-foreground placeholder:text-muted-foreground font-medium"
       />
       <button
         type="submit"

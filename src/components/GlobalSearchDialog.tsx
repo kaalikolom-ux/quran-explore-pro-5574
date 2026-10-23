@@ -812,7 +812,7 @@ export function GlobalSearchDialog({
         {/* ফুটার টিপস */}
         <div className="px-4 py-2.5 border-t border-border/50 bg-muted/30 flex items-center justify-between text-[11px] text-muted-foreground">
           <div className="flex items-center gap-3">
-            <span>💡 <strong>টিপ:</strong> সুরা বা নির্দিষ্ট আয়াতে যেতে <code className="bg-muted px-1 rounded">2:183</code> লিখুন</span>
+            <span>💡 <strong>টিপ:</strong> সুরা বা নির্দিষ্ট আয়াতে যেতে <code className="bg-muted px-1 rounded">২/২৫৫</code>, <code className="bg-muted px-1 rounded">২ঃ২৫৫</code>, <code className="bg-muted px-1 rounded">২:255</code> বা <code className="bg-muted px-1 rounded">2-255</code> লিখুন</span>
           </div>
           <span className="hidden sm:inline">Quran Explorer Global AI Search</span>
         </div>
