@@ -78,8 +78,8 @@ for (const targetPath of targetPaths) {
   for (const item of data.ayahs) {
     const u = updates[item.ayah];
     if (u) {
-      item.modern_translation_bn = u.bn;
-      item.modern_translation_en = u.en;
+      item.modern_translation_bn = "";
+      item.modern_translation_en = "";
       item.scientific_translation_bn = u.bn;
       item.scientific_translation_en = u.en;
       if (u.meta_bn) item.meta_bn = u.meta_bn;
@@ -87,8 +87,8 @@ for (const targetPath of targetPaths) {
       if (!item.conventional_bn) item.conventional_bn = item.translation_bn;
       if (!item.conventional_en) item.conventional_en = item.translation_en;
       if (item.metadata) {
-        item.metadata.modern_translation_bn = u.bn;
-        item.metadata.modern_translation_en = u.en;
+        item.metadata.modern_translation_bn = "";
+        item.metadata.modern_translation_en = "";
         item.metadata.theme = u.meta_en;
       }
       count++;
