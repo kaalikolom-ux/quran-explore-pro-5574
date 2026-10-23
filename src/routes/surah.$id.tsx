@@ -880,7 +880,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
   return data;
 };
 
-const APP_DATA_VERSION = "20261021_v21_scientific_translation";
+const APP_DATA_VERSION = "20261023_v30_surah2_267";
 
 const isCapacitorPlatform = (): boolean => {
   if (typeof window === "undefined") return false;
@@ -906,8 +906,16 @@ const inFlightSurahFetches = new Map<number, Promise<SurahData>>();
 
 const isOfflineDataStale = (sId: number, data: any): boolean => {
   if (!data?.ayahs || !Array.isArray(data.ayahs)) return true;
-  // If Surah 2, 70, 73, 89, 90, 110, or 114 is loaded from cache but lacks scientific_translation_bn on first ayah, it's obsolete!
-  if (sId === 2 || sId === 70 || sId === 73 || sId === 89 || sId === 90 || sId === 110 || sId === 114) {
+  // If data does not have the current APP_DATA_VERSION, consider it stale!
+  if ((data as any).__v !== APP_DATA_VERSION) return true;
+
+  if (sId === 2) {
+    const a267 = data.ayahs.find((a: any) => a.ayah === 267);
+    if (!a267?.scientific_translation_bn || !a267?.scientific_translation_en) {
+      return true;
+    }
+  }
+  if (sId === 70 || sId === 73 || sId === 89 || sId === 90 || sId === 110 || sId === 114) {
     const first = data.ayahs[0];
     if (!first?.scientific_translation_bn) {
       return true;
@@ -929,34 +937,42 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
   // 2. Offline / Persistent Cache (IndexedDB + Cache Storage - 10-20ms)
   try {
     const offlineData = await getSurahOffline(sId);
-    if (offlineData?.ayahs && offlineData.ayahs.length > 5 && !isOfflineDataStale(sId, offlineData)) {
-      sanitizeSurahData(offlineData, sId);
-      applyLocalMetaOverrides(sId, offlineData);
-      inMemorySurahCache.set(sId, offlineData);
+    if (offlineData?.ayahs && offlineData.ayahs.length > 5) {
+      if (isOfflineDataStale(sId, offlineData)) {
+        // Clear stale offline cache entry so it doesn't linger
+        if (typeof window !== "undefined" && "caches" in window) {
+          caches.open("quran_surah_text_cache_v2").then((c) => c.delete(`/data/quran/surahs/${sId}.json`)).catch(() => {});
+        }
+      } else {
+        sanitizeSurahData(offlineData, sId);
+        applyLocalMetaOverrides(sId, offlineData);
+        inMemorySurahCache.set(sId, offlineData);
 
-      // Non-blocking background sync if online
-      if (typeof navigator === "undefined" || navigator.onLine) {
-        fetch(getSurahJsonUrl(sId, false))
-          .then((r) => (r.ok ? r.json() : null))
-          .then(async (fresh) => {
-            if (fresh?.ayahs && fresh.ayahs.length > 0) {
-              sanitizeSurahData(fresh, sId);
-              await applyCloudOverrides(sId, fresh);
-              applyLocalMetaOverrides(sId, fresh);
-              await saveSurahOffline(sId, fresh);
-              inMemorySurahCache.set(sId, fresh);
-              if (typeof window !== "undefined") {
-                window.dispatchEvent(
-                  new CustomEvent("quran:verses-cloud-applied", {
-                    detail: { surahId: sId, data: fresh },
-                  })
-                );
+        // Non-blocking background sync if online
+        if (typeof navigator === "undefined" || navigator.onLine) {
+          fetch(getSurahJsonUrl(sId, false))
+            .then((r) => (r.ok ? r.json() : null))
+            .then(async (fresh) => {
+              if (fresh?.ayahs && fresh.ayahs.length > 0) {
+                (fresh as any).__v = APP_DATA_VERSION;
+                sanitizeSurahData(fresh, sId);
+                await applyCloudOverrides(sId, fresh);
+                applyLocalMetaOverrides(sId, fresh);
+                await saveSurahOffline(sId, fresh);
+                inMemorySurahCache.set(sId, fresh);
+                if (typeof window !== "undefined") {
+                  window.dispatchEvent(
+                    new CustomEvent("quran:verses-cloud-applied", {
+                      detail: { surahId: sId, data: fresh },
+                    })
+                  );
+                }
               }
-            }
-          })
-          .catch(() => {});
+            })
+            .catch(() => {});
+        }
+        return offlineData;
       }
-      return offlineData;
     }
   } catch {}
 
@@ -972,6 +988,7 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
       const res = await fetch(url);
       if (res.ok) {
         const freshData: SurahData = await res.json();
+        (freshData as any).__v = APP_DATA_VERSION;
         sanitizeSurahData(freshData, sId);
         applyLocalMetaOverrides(sId, freshData);
         try {
@@ -993,6 +1010,7 @@ const fetchSurahData = async (sId: number): Promise<SurahData> => {
       const fallbackRes = await fetch(`/data/quran/surahs/${sId}.json`);
       if (fallbackRes.ok) {
         const freshData: SurahData = await fallbackRes.json();
+        (freshData as any).__v = APP_DATA_VERSION;
         sanitizeSurahData(freshData, sId);
         applyLocalMetaOverrides(sId, freshData);
         try {
@@ -1018,7 +1036,11 @@ const fetchSurahInitData = async (sId: number, targetAyah?: number): Promise<Sur
   // যদি টার্গেট আয়াত প্রথম ৫টি আয়াতের বাইরে হয়, মেমরি ও অফলাইন ক্যাশ দিয়ে অবিলম্বে রিটার্ন করা হবে
   if (targetAyah && targetAyah > 5) {
     if (inMemorySurahCache.has(sId)) {
-      return inMemorySurahCache.get(sId)!;
+      const memData = inMemorySurahCache.get(sId)!;
+      if (!isOfflineDataStale(sId, memData)) {
+        return memData;
+      }
+      inMemorySurahCache.delete(sId);
     }
     try {
       const offlineData = await getSurahOffline(sId);
@@ -1054,6 +1076,7 @@ const fetchSurahInitData = async (sId: number, targetAyah?: number): Promise<Sur
           .then((r) => (r.ok ? r.json() : null))
           .then(async (fresh) => {
             if (fresh?.ayahs && fresh.ayahs.length > 0) {
+              (fresh as any).__v = APP_DATA_VERSION;
               sanitizeSurahData(fresh, sId);
               await applyCloudOverrides(sId, fresh);
               applyLocalMetaOverrides(sId, fresh);

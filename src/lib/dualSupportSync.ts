@@ -660,7 +660,8 @@ export async function syncQuranVersesAndTranslations(queryClient?: any): Promise
       list.map(async (sId) => {
         try {
           let surahData: any = await getSurahOffline(sId);
-          if (!surahData || !Array.isArray(surahData.ayahs) || surahData.ayahs.length === 0) {
+          const isSurah2Outdated = sId === 2 && surahData?.ayahs && !surahData.ayahs.find((a: any) => a.ayah === 267)?.scientific_translation_bn;
+          if (!surahData || !Array.isArray(surahData.ayahs) || surahData.ayahs.length === 0 || isSurah2Outdated) {
             try {
               const res = await fetch(`${baseUrl}/data/quran/surahs/${sId}.json?v=${Date.now()}`);
               if (res.ok) {
