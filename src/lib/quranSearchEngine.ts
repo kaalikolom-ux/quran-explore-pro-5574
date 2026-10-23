@@ -1337,6 +1337,25 @@ export function phoneticNormalizeEn(s: string): string {
   return r.replace(/(.)\1+/g, "$1");
 }
 
+export function consonantSkeletonBn(s: string): string {
+  if (!s) return "";
+  return s.toLowerCase()
+    .replace(/^(?:সুরাহ্|সুরাহ|সূরাহ|সূরা|সুরা|সুরত|surah|surat|sura)\s+/gi, "")
+    .replace(/^(?:আল-|আল\s+|আল|আন-|আন\s+|আন|আত-|আত\s+|আত|আশ-|আশ\s+|আশ|আস-|আস\s+|আস|আদ-|আদ\s+|আদ|আয-|আয\s+|আয|আর-|আর\s+|আর|আলে-|আলে\s+|আলে|আলি-|আলি\s+|আল্)/gi, "")
+    .replace(/[-—–_\s'’‘`"\.\,:;!#\/\\|()\[\]]/g, "")
+    .replace(/[ািীুূৃেৈোৌ্ঁ]/g, "")
+    .replace(/[শষছ]/g, "স")
+    .replace(/[ঝয]/g, "জ")
+    .replace(/(?:ক্ব|খ)/g, "ক")
+    .replace(/(?:ত্ব|ট|থ)/g, "ত")
+    .replace(/[ধডঢ]/g, "দ")
+    .replace(/[ণংঙ]/g, "ন")
+    .replace(/ভ/g, "ব")
+    .replace(/[য়য়]/g, "ই")
+    .replace(/হ্?$|ঃ$/g, "")
+    .replace(/(.)\1+/g, "$1");
+}
+
 export function scoreSurahAgainstQuery(surah: SurahMeta, query: string): number {
   const qRaw = query.trim().toLowerCase();
   if (!qRaw) return 0;
@@ -1344,16 +1363,19 @@ export function scoreSurahAgainstQuery(surah: SurahMeta, query: string): number 
   const qCleanEn = cleanSurahPrefixEn(qRaw);
   const qPhonBn = phoneticNormalizeBn(qRaw);
   const qPhonEn = phoneticNormalizeEn(qRaw);
+  const qSkelBn = consonantSkeletonBn(qRaw);
 
   const nameBnClean = cleanSurahPrefixBn(surah.name_bn);
   const nameEnClean = cleanSurahPrefixEn(surah.name_en);
   const nameBnPhon = phoneticNormalizeBn(surah.name_bn);
   const nameEnPhon = phoneticNormalizeEn(surah.name_en);
+  const nameBnSkel = consonantSkeletonBn(surah.name_bn);
 
   const candidatesBn = [surah.name_bn.toLowerCase(), nameBnClean, ...surah.aliases.map(a => a.toLowerCase())];
   const candidatesEn = [surah.name_en.toLowerCase(), nameEnClean, ...surah.aliases.map(a => a.toLowerCase())];
   const candidatesPhonBn = [nameBnPhon, ...surah.aliases.map(a => phoneticNormalizeBn(a)).filter(Boolean)];
   const candidatesPhonEn = [nameEnPhon, ...surah.aliases.map(a => phoneticNormalizeEn(a)).filter(Boolean)];
+  const candidatesSkelBn = [nameBnSkel, ...surah.aliases.map(a => consonantSkeletonBn(a)).filter(Boolean)];
 
   // Tier 1: Exact Raw Match
   if (candidatesBn.includes(qRaw) || candidatesEn.includes(qRaw)) {
@@ -1368,56 +1390,79 @@ export function scoreSurahAgainstQuery(surah: SurahMeta, query: string): number 
   }
   // Tier 3: Exact Phonetic Match
   if (qPhonBn && candidatesPhonBn.includes(qPhonBn)) {
-    return 92;
+    return 94;
   }
   if (qPhonEn && candidatesPhonEn.includes(qPhonEn)) {
-    return 92;
+    return 94;
   }
-  // Tier 4: Meaning or Substring Match
+
+  // Calculate minimum Levenshtein distance on clean strings
+  let minRawDist = 999;
+  if (qCleanBn.length >= 2) {
+    for (const c of candidatesBn) {
+      const d = levenshteinDistance(qCleanBn, cleanSurahPrefixBn(c));
+      if (d < minRawDist) minRawDist = d;
+    }
+  }
+  if (qCleanEn.length >= 2) {
+    for (const c of candidatesEn) {
+      const d = levenshteinDistance(qCleanEn, cleanSurahPrefixEn(c));
+      if (d < minRawDist) minRawDist = d;
+    }
+  }
+
+  // Tier 3b: Consonant Skeleton Match + edit distance
+  // (e.g. "নস" matches "নাস" with minDist 1 -> score 89, while "নিসা" has minDist 2 -> score 85)
+  if (qSkelBn && qSkelBn.length >= 2 && candidatesSkelBn.includes(qSkelBn)) {
+    return 93 - minRawDist * 4;
+  }
+
+  // Tier 4: Exact Substring match on Names / Aliases (min 3 chars)
   if (
-    surah.meaning_bn.toLowerCase().includes(qRaw) ||
-    surah.meaning_en.toLowerCase().includes(qRaw) ||
-    (surah.name_arabic && surah.name_arabic.includes(qRaw))
+    qCleanBn.length >= 3 &&
+    candidatesBn.some(c => c.length >= 3 && (c === qCleanBn || c.startsWith(qCleanBn) || qCleanBn.startsWith(c)))
   ) {
     return 80;
   }
   if (
-    candidatesBn.some(c => c.length >= 3 && (c.includes(qCleanBn) || (qCleanBn.length >= 4 && qCleanBn.includes(c)))) ||
-    candidatesEn.some(c => c.length >= 3 && (c.includes(qCleanEn) || (qCleanEn.length >= 4 && qCleanEn.includes(c))))
+    qCleanEn.length >= 3 &&
+    candidatesEn.some(c => c.length >= 3 && (c === qCleanEn || c.startsWith(qCleanEn) || qCleanEn.startsWith(c)))
   ) {
-    return 75;
+    return 80;
   }
+
   // Tier 5: Fuzzy / Typo Distance Match (Levenshtein)
-  let minDist = 999;
-  if (qCleanBn.length >= 3) {
-    for (const c of candidatesBn) {
-      const d = levenshteinDistance(qCleanBn, cleanSurahPrefixBn(c));
-      if (d < minDist) minDist = d;
-    }
-  }
-  if (qCleanEn.length >= 3) {
-    for (const c of candidatesEn) {
-      const d = levenshteinDistance(qCleanEn, cleanSurahPrefixEn(c));
-      if (d < minDist) minDist = d;
-    }
-  }
-  if (qPhonBn.length >= 3) {
+  let minPhonDist = 999;
+  if (qPhonBn.length >= 2) {
     for (const c of candidatesPhonBn) {
       const d = levenshteinDistance(qPhonBn, c);
-      if (d < minDist) minDist = d;
+      if (d < minPhonDist) minPhonDist = d;
     }
   }
-  if (qPhonEn.length >= 3) {
+  if (qPhonEn.length >= 2) {
     for (const c of candidatesPhonEn) {
       const d = levenshteinDistance(qPhonEn, c);
-      if (d < minDist) minDist = d;
+      if (d < minPhonDist) minPhonDist = d;
     }
   }
 
+  const bestDist = Math.min(minRawDist, minPhonDist);
   const qLen = Math.max(qCleanBn.length, qCleanEn.length);
-  const maxAllowedDist = qLen <= 4 ? 1 : qLen <= 7 ? 2 : 3;
-  if (minDist <= maxAllowedDist) {
-    return 65 - minDist * 10;
+  const maxAllowedDist = qLen <= 3 ? 1 : qLen <= 6 ? 2 : 3;
+  if (bestDist <= maxAllowedDist) {
+    return 75 - bestDist * 10;
+  }
+
+  // Tier 6: Meaning match (ONLY for queries of length >= 4, and as distinct words!)
+  if (qRaw.length >= 4) {
+    const meaningBnWords = surah.meaning_bn.toLowerCase().split(/[\s,/\-–—]+/).map(w => w.trim());
+    const meaningEnWords = surah.meaning_en.toLowerCase().split(/[\s,/\-–—]+/).map(w => w.trim());
+    if (
+      meaningBnWords.some(w => w === qRaw || (w.length >= 4 && w.startsWith(qRaw))) ||
+      meaningEnWords.some(w => w === qRaw || (w.length >= 4 && w.startsWith(qRaw)))
+    ) {
+      return 45;
+    }
   }
 
   return 0;
