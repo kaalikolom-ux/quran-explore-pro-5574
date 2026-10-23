@@ -1152,11 +1152,15 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
   totalAyahs,
   onNavigate,
   onScrollToAyah,
+  variant = "compact",
+  className = "",
 }: {
   surahId: number;
   totalAyahs: number;
   onNavigate: (targetSurah: number, targetAyah?: number) => void;
   onScrollToAyah: (ayah: number) => void;
+  variant?: "compact" | "hero";
+  className?: string;
 }) {
   const [text, setText] = useState("");
 
@@ -1216,10 +1220,49 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
     }
   };
 
+  if (variant === "hero") {
+    return (
+      <div className="w-full max-w-sm sm:max-w-md mx-auto space-y-1.5">
+        <form
+          onSubmit={handleSubmit}
+          className={`flex items-center gap-2 bg-[#fbf7ee]/95 dark:bg-[#12171f]/90 border border-[#c4aa82] dark:border-primary/40 rounded-full px-3.5 py-1.5 sm:py-2 shadow-sm focus-within:ring-2 focus-within:ring-[#a16e03]/30 dark:focus-within:ring-primary/40 focus-within:border-[#a16e03] dark:focus-within:border-primary transition-all backdrop-blur-md ${className}`}
+        >
+          <Search className="size-4 text-[#a16e03] dark:text-primary shrink-0" />
+          <input
+            type="text"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="আয়াত বা সুরার নম্বরে যান (যেমন: ২৫৫ বা ২:২৫৫)..."
+            className="bg-transparent border-none outline-none text-xs sm:text-sm w-full text-foreground placeholder:text-muted-foreground font-medium"
+          />
+          {text && (
+            <button
+              type="button"
+              onClick={() => setText("")}
+              className="text-muted-foreground hover:text-foreground p-0.5 text-xs rounded-full shrink-0 cursor-pointer"
+              title="মুছে ফেলুন"
+            >
+              ✕
+            </button>
+          )}
+          <button
+            type="submit"
+            className="rounded-full bg-[#a16e03] hover:bg-[#855b02] text-white dark:bg-primary dark:hover:bg-primary/90 dark:text-primary-foreground px-3.5 py-1 text-xs font-semibold shadow-xs transition-colors shrink-0 cursor-pointer flex items-center gap-1"
+          >
+            <span>যান</span>
+          </button>
+        </form>
+        <p className="text-[11px] text-[#4b3c2e]/70 dark:text-muted-foreground text-center">
+          যেমন: <span className="font-semibold text-foreground/80">২৫৫</span> (চলতি সুরার আয়াত) বা <span className="font-semibold text-foreground/80">২:২৫৫</span> (যেকোনো সুরা ও আয়াত)
+        </p>
+      </div>
+    );
+  }
+
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex items-center gap-1 bg-muted/50 border border-border/70 rounded-lg px-2 py-1 focus-within:border-foreground/30 transition-all shrink-0"
+      className={`flex items-center gap-1 bg-muted/50 border border-border/70 rounded-lg px-2 py-1 focus-within:border-foreground/30 transition-all shrink-0 ${className}`}
     >
       <Search className="size-3 text-muted-foreground shrink-0" />
       <input
@@ -4100,6 +4143,17 @@ function SurahDetailPage() {
               </p>
             </div>
           )}
+
+          {/* হিরো সেকশনে আয়াত সার্চ ও জাম্প অপশন (বিসমিল্লাহির রাহমানির রাহিম-এর ঠিক নীচে) */}
+          <div className="mt-4 pt-3 border-t border-[#c4aa82]/25 dark:border-border/40 flex justify-center">
+            <AyahJumpSearchForm
+              surahId={surahId}
+              totalAyahs={meta.total}
+              onNavigate={handleNavigate}
+              onScrollToAyah={scrollToAyah}
+              variant="hero"
+            />
+          </div>
         </div>
       </header>
 
