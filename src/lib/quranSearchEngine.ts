@@ -1277,6 +1277,169 @@ export function bnToEnDigits(str: string): string {
 
 // Clean & Normalize User Input Query
 // Clean & Normalize User Input Query
+// --- Robust Phonetic & Fuzzy Surah Name Search Engine ---
+export function cleanSurahPrefixBn(s: string): string {
+  return s.toLowerCase()
+    .replace(/^(?:সুরাহ্|সুরাহ|সূরাহ|সূরা|সুরা|সুরত|surah|surat|sura)\s+/gi, "")
+    .replace(/^(?:আল-|আল\s+|আল|আন-|আন\s+|আন|আত-|আত\s+|আত|আশ-|আশ\s+|আশ|আস-|আস\s+|আস|আদ-|আদ\s+|আদ|আয-|আয\s+|আয|আর-|আর\s+|আর|আলে-|আলে\s+|আলি-|আলি\s+|আল্)/gi, "")
+    .trim();
+}
+
+export function cleanSurahPrefixEn(s: string): string {
+  return s.toLowerCase()
+    .replace(/^(?:surah|surat|sura|chapter)\s+/gi, "")
+    .replace(/^(?:al-|al\s+|al|an-|an\s+|an|at-|at\s+|at|ash-|ash\s+|ash|as-|as\s+|as|ad-|ad\s+|ad|az-|az\s+|az|ar-|ar\s+|ar|adh-|adh\s+|adh|ali-|ali\s+|aal-|aal\s+)/gi, "")
+    .replace(/[-—–_\s'’‘`"\.\,:;!#\/\\|()\[\]]/g, "")
+    .trim();
+}
+
+export function phoneticNormalizeBn(s: string): string {
+  if (!s) return "";
+  const r = s.toLowerCase()
+    .replace(/^(?:সুরাহ্|সুরাহ|সূরাহ|সূরা|সুরা|সুরত|surah|surat|sura|অধ্যায়|অধ্যায়)\s+/gi, "")
+    .replace(/^(?:আল-|আল\s+|আল|আন-|আন\s+|আন|আত-|আত\s+|আত|আশ-|আশ\s+|আশ|আস-|আস\s+|আস|আদ-|আদ\s+|আদ|আয-|আয\s+|আয|আর-|আর\s+|আর|আলে-|আলে\s+|আলি-|আলি\s+|আল্)/gi, "")
+    .replace(/[-—–_\s'’‘`"\.\,:;!#\/\\|()\[\]]/g, "")
+    .replace(/ঈ/g, "ই").replace(/ী/g, "ি")
+    .replace(/ঊ/g, "উ").replace(/ূ/g, "ু")
+    .replace(/ঐ/g, "ই").replace(/ৈ/g, "ি")
+    .replace(/ৌ/g, "উ")
+    .replace(/এ/g, "ই").replace(/ে/g, "ি")
+    .replace(/ও/g, "উ").replace(/ো/g, "ু")
+    .replace(/[শষছ]/g, "স")
+    .replace(/[ঝয]/g, "জ")
+    .replace(/(?:ক্ব|খ)/g, "ক")
+    .replace(/(?:ত্ব|ট|থ)/g, "ত")
+    .replace(/[ধডঢ]/g, "দ")
+    .replace(/[ণংঙ]/g, "ন")
+    .replace(/ভ/g, "ব")
+    .replace(/[য়য়]/g, "ই")
+    .replace(/[্ঁ]/g, "")
+    .replace(/াহ্?$|হ্?$|ঃ$/g, "");
+  return r.replace(/(.)\1+/g, "$1");
+}
+
+export function phoneticNormalizeEn(s: string): string {
+  if (!s) return "";
+  const r = s.toLowerCase()
+    .replace(/^(?:surah|surat|sura|chapter)\s+/gi, "")
+    .replace(/^(?:al-|al\s+|al|an-|an\s+|an|at-|at\s+|at|ash-|ash\s+|ash|as-|as\s+|as|ad-|ad\s+|ad|az-|az\s+|az|ar-|ar\s+|ar|adh-|adh\s+|adh|ali-|ali\s+|aal-|aal\s+)/gi, "")
+    .replace(/[-—–_\s'’‘`"\.\,:;!#\/\\|()\[\]]/g, "")
+    .replace(/ph/g, "f").replace(/v/g, "f")
+    .replace(/(?:ck|kh|q)/g, "k")
+    .replace(/(?:sh|th|c)/g, "s")
+    .replace(/(?:zh|dh|j)/g, "z")
+    .replace(/gh/g, "g")
+    .replace(/w/g, "u")
+    .replace(/(?:ee|ea|y|e)/g, "i")
+    .replace(/(?:oo|ou|o)/g, "u")
+    .replace(/aa/g, "a")
+    .replace(/h$/g, "");
+  return r.replace(/(.)\1+/g, "$1");
+}
+
+export function scoreSurahAgainstQuery(surah: SurahMeta, query: string): number {
+  const qRaw = query.trim().toLowerCase();
+  if (!qRaw) return 0;
+  const qCleanBn = cleanSurahPrefixBn(qRaw);
+  const qCleanEn = cleanSurahPrefixEn(qRaw);
+  const qPhonBn = phoneticNormalizeBn(qRaw);
+  const qPhonEn = phoneticNormalizeEn(qRaw);
+
+  const nameBnClean = cleanSurahPrefixBn(surah.name_bn);
+  const nameEnClean = cleanSurahPrefixEn(surah.name_en);
+  const nameBnPhon = phoneticNormalizeBn(surah.name_bn);
+  const nameEnPhon = phoneticNormalizeEn(surah.name_en);
+
+  const candidatesBn = [surah.name_bn.toLowerCase(), nameBnClean, ...surah.aliases.map(a => a.toLowerCase())];
+  const candidatesEn = [surah.name_en.toLowerCase(), nameEnClean, ...surah.aliases.map(a => a.toLowerCase())];
+  const candidatesPhonBn = [nameBnPhon, ...surah.aliases.map(a => phoneticNormalizeBn(a)).filter(Boolean)];
+  const candidatesPhonEn = [nameEnPhon, ...surah.aliases.map(a => phoneticNormalizeEn(a)).filter(Boolean)];
+
+  // Tier 1: Exact Raw Match
+  if (candidatesBn.includes(qRaw) || candidatesEn.includes(qRaw)) {
+    return 100;
+  }
+  // Tier 2: Exact Prefix-Cleaned Match
+  if (qCleanBn && (candidatesBn.includes(qCleanBn) || nameBnClean === qCleanBn)) {
+    return 98;
+  }
+  if (qCleanEn && (candidatesEn.includes(qCleanEn) || nameEnClean === qCleanEn)) {
+    return 98;
+  }
+  // Tier 3: Exact Phonetic Match
+  if (qPhonBn && candidatesPhonBn.includes(qPhonBn)) {
+    return 92;
+  }
+  if (qPhonEn && candidatesPhonEn.includes(qPhonEn)) {
+    return 92;
+  }
+  // Tier 4: Meaning or Substring Match
+  if (
+    surah.meaning_bn.toLowerCase().includes(qRaw) ||
+    surah.meaning_en.toLowerCase().includes(qRaw) ||
+    (surah.name_arabic && surah.name_arabic.includes(qRaw))
+  ) {
+    return 80;
+  }
+  if (
+    candidatesBn.some(c => c.length >= 3 && (c.includes(qCleanBn) || (qCleanBn.length >= 4 && qCleanBn.includes(c)))) ||
+    candidatesEn.some(c => c.length >= 3 && (c.includes(qCleanEn) || (qCleanEn.length >= 4 && qCleanEn.includes(c))))
+  ) {
+    return 75;
+  }
+  // Tier 5: Fuzzy / Typo Distance Match (Levenshtein)
+  let minDist = 999;
+  if (qCleanBn.length >= 3) {
+    for (const c of candidatesBn) {
+      const d = levenshteinDistance(qCleanBn, cleanSurahPrefixBn(c));
+      if (d < minDist) minDist = d;
+    }
+  }
+  if (qCleanEn.length >= 3) {
+    for (const c of candidatesEn) {
+      const d = levenshteinDistance(qCleanEn, cleanSurahPrefixEn(c));
+      if (d < minDist) minDist = d;
+    }
+  }
+  if (qPhonBn.length >= 3) {
+    for (const c of candidatesPhonBn) {
+      const d = levenshteinDistance(qPhonBn, c);
+      if (d < minDist) minDist = d;
+    }
+  }
+  if (qPhonEn.length >= 3) {
+    for (const c of candidatesPhonEn) {
+      const d = levenshteinDistance(qPhonEn, c);
+      if (d < minDist) minDist = d;
+    }
+  }
+
+  const qLen = Math.max(qCleanBn.length, qCleanEn.length);
+  const maxAllowedDist = qLen <= 4 ? 1 : qLen <= 7 ? 2 : 3;
+  if (minDist <= maxAllowedDist) {
+    return 65 - minDist * 10;
+  }
+
+  return 0;
+}
+
+export function findBestSurahMatch(query: string): SearchMatchedSurah | null {
+  const q = query.trim();
+  if (!q) return null;
+  let best: SearchMatchedSurah | null = null;
+  let maxScore = 0;
+
+  for (const s of ALL_SURAHS_DATABASE) {
+    const score = scoreSurahAgainstQuery(s, q);
+    if (score > maxScore) {
+      maxScore = score;
+      best = { ...s, score };
+    }
+  }
+
+  return maxScore >= 50 ? best : null;
+}
+
 export function normalizeQuranQuery(rawQuery: string): {
   clean: string;
   strippedPrefix: string;
@@ -1324,7 +1487,7 @@ export function normalizeQuranQuery(rawQuery: string): {
     }
   }
 
-  // 2. Direct delimiter match: "2:183", "2/183", "2-183", "2 183", "2.183", "2ঃ183", "2,183"
+  // 2. Direct delimiter match: "2:183", "2/183", "2-183", "2 183", "2.183", "2ঃ183", "2,183", "2–183", "2—183", "2：183", "2\183", "2|183"
   const strippedPrefixQ = q.replace(/^(সুরাহ্|সুরাহ|সূরাহ|সূরা|সুরা|সুরত|surah|surat|sura)\s+/i, "").trim();
   const directAyahMatch = strippedPrefixQ.match(/^(\d{1,3})\s*[:ঃ：\/\.\-–—−_\\|,\s]+\s*(\d{1,3})$/);
   if (directAyahMatch) {
@@ -1341,25 +1504,14 @@ export function normalizeQuranQuery(rawQuery: string): {
     }
   }
 
-  // 3. Named Surah + Ayah with "আয়াত / আয়াত / verse / ayah" in between:
-  // e.g. "সুরা বাকারা আয়াত ২৫৫", "সূরা বাকারা আয়াত ২৫৫", "বাকারা আয়াত ২৫৫", "বাকারা ২৫৫ নং আয়াত"
+  // 3. Named Surah + Ayah with "আয়াত / আয়াত / verse / ayah / delimiter" in between:
+  // e.g. "সুরা বাকারা আয়াত ২৫৫", "বাকরা ২৫৫", "বাকারা:২৫৫", "fatiha 5", "কাহাফ ১০"
   const surahNameThenAyahRegex = /^(?:সুরাহ্|সুরাহ|সূরাহ|সূরা|সুরা|সুরত|surah|surat|sura)?\s*(.+?)\s*(?:এর)?\s*(?:নং)?\s*(?:আয়াত|আয়াত|verse|ayah|[:ঃ：\/\.\-–—−_\\|,\s]+)\s*(?:নং)?\s*(\d{1,3})$/i;
   const matchNameAyah1 = q.match(surahNameThenAyahRegex);
   if (matchNameAyah1) {
     const rawName = matchNameAyah1[1].trim();
     const potentialAyah = Number(matchNameAyah1[2]);
-
-    const foundSurah = ALL_SURAHS_DATABASE.find((s) => {
-      const nameBnClean = s.name_bn.replace(/^আল-|^আন-|^আত-|^আশ-|^আস-|^আদ-|^আয-/, "").toLowerCase();
-      const nameEnClean = s.name_en.replace(/^Al-|^An-|^At-|^Ash-|^As-|^Ad-|^Az-|^Ar-/, "").toLowerCase();
-      return (
-        s.name_bn.toLowerCase() === rawName ||
-        nameBnClean === rawName ||
-        s.name_en.toLowerCase() === rawName ||
-        nameEnClean === rawName ||
-        s.aliases.some((a) => a.toLowerCase() === rawName)
-      );
-    });
+    const foundSurah = findBestSurahMatch(rawName);
 
     if (foundSurah) {
       return {
@@ -1378,18 +1530,7 @@ export function normalizeQuranQuery(rawQuery: string): {
   if (matchNameAyah2) {
     const rawName = matchNameAyah2[1].trim();
     const potentialAyah = Number(matchNameAyah2[2]);
-
-    const foundSurah = ALL_SURAHS_DATABASE.find((s) => {
-      const nameBnClean = s.name_bn.replace(/^আল-|^আন-|^আত-|^আশ-|^আস-|^আদ-|^আয-/, "").toLowerCase();
-      const nameEnClean = s.name_en.replace(/^Al-|^An-|^At-|^Ash-|^As-|^Ad-|^Az-|^Ar-/, "").toLowerCase();
-      return (
-        s.name_bn.toLowerCase() === rawName ||
-        nameBnClean === rawName ||
-        s.name_en.toLowerCase() === rawName ||
-        nameEnClean === rawName ||
-        s.aliases.some((a) => a.toLowerCase() === rawName)
-      );
-    });
+    const foundSurah = findBestSurahMatch(rawName);
 
     if (foundSurah) {
       return {
@@ -1445,9 +1586,19 @@ export function normalizeQuranQuery(rawQuery: string): {
     }
   }
 
-  // 7. General cleaned query with conversational prefix stripped
+  // 7. Named Surah only query with full typo & phonetic tolerance
+  // (e.g. "বাকারা", "বাখারা", "বাকরা", "ফাতিহা", "ফাতেহা", "fatiha", "fateha", "এমরান", "কাফ", "কাহাফ", "yasin", "যাসিন")
   const prefixRegex = /^(সুরাহ্|সুরাহ|সূরাহ|সূরা|সুরা|সুরত|surah|surat|sura|অধ্যায়|অধ্যায়|পারা)\s+/i;
-  let stripped = q.replace(prefixRegex, "").trim();
+  const stripped = q.replace(prefixRegex, "").trim();
+  const surahOnlyMatch = findBestSurahMatch(stripped || q);
+  if (surahOnlyMatch) {
+    return {
+      clean: String(surahOnlyMatch.id),
+      strippedPrefix: surahOnlyMatch.name_bn,
+      isAyahQuery: false,
+      targetSurah: surahOnlyMatch.id,
+    };
+  }
 
   return {
     clean: q,
@@ -1482,7 +1633,7 @@ export interface SearchMatchedSurah extends SurahMeta {
   score: number;
 }
 
-// Master Quran Search Engine
+// Master Quran Search Engine with AI & Phonetic Typo Tolerance
 export function searchQuranSurahs(query: string): {
   matches: SearchMatchedSurah[];
   didYouMean?: string;
@@ -1491,13 +1642,7 @@ export function searchQuranSurahs(query: string): {
   const { clean, strippedPrefix, targetSurah, targetAyah } = normalizeQuranQuery(query);
   if (!clean) return { matches: [] };
 
-  // If directly resolved to surah number
-  if (targetSurah && !targetAyah) {
-    const s = ALL_SURAHS_DATABASE.find(item => item.id === targetSurah);
-    return { matches: s ? [{ ...s, score: 100 }] : [] };
-  }
-
-  // If directly resolved to surah + ayah
+  // 1. If directly resolved to surah + ayah
   if (targetSurah && targetAyah) {
     const s = ALL_SURAHS_DATABASE.find(item => item.id === targetSurah);
     return {
@@ -1506,7 +1651,7 @@ export function searchQuranSurahs(query: string): {
     };
   }
 
-  // If standalone ayah query (e.g. "আয়াত ২৫৫" or "২৫৫ নং আয়াত")
+  // 2. If standalone ayah query (e.g. "আয়াত ২৫৫" or "২৫৫ নং আয়াত")
   if (!targetSurah && targetAyah) {
     const candidates = ALL_SURAHS_DATABASE
       .filter((item) => item.total_verses >= targetAyah)
@@ -1518,62 +1663,32 @@ export function searchQuranSurahs(query: string): {
     };
   }
 
+  // 3. If directly resolved to surah number via number or surah name
+  if (targetSurah && !targetAyah) {
+    const s = ALL_SURAHS_DATABASE.find(item => item.id === targetSurah);
+    if (s) {
+      const queryToScore = strippedPrefix || clean;
+      const otherMatches = ALL_SURAHS_DATABASE
+        .filter(item => item.id !== targetSurah)
+        .map(item => ({ ...item, score: scoreSurahAgainstQuery(item, queryToScore) }))
+        .filter(item => item.score >= 50)
+        .sort((a, b) => b.score - a.score);
+      return { matches: [{ ...s, score: 100 }, ...otherMatches] };
+    }
+  }
+
+  // 4. General search across all surahs using multi-tier scoring
+  const queryToScore = strippedPrefix || clean;
   const results: SearchMatchedSurah[] = [];
   let bestFuzzyMatch: { name: string; dist: number } | null = null;
 
   for (const surah of ALL_SURAHS_DATABASE) {
-    let score = 0;
-    const nameBnClean = surah.name_bn.replace(/^আল-|^আন-|^আত-|^আশ-|^আস-|^আদ-|^আয-/, "").toLowerCase();
-    const nameEnClean = surah.name_en.replace(/^Al-|^An-|^At-|^Ash-|^As-|^Ad-|^Az-|^Ar-/, "").toLowerCase();
-
-    // 1. Exact Match on stripped query
-    if (
-      surah.name_bn.toLowerCase() === strippedPrefix ||
-      nameBnClean === strippedPrefix ||
-      surah.name_en.toLowerCase() === strippedPrefix ||
-      nameEnClean === strippedPrefix
-    ) {
-      score += 100;
-    } 
-    // 2. Contains Match
-    else if (
-      surah.name_bn.toLowerCase().includes(strippedPrefix) ||
-      surah.name_en.toLowerCase().includes(strippedPrefix) ||
-      surah.meaning_bn.toLowerCase().includes(strippedPrefix) ||
-      surah.name_arabic.includes(strippedPrefix)
-    ) {
-      score += 70;
-    } 
-    // 3. Alias / Keyword Match
-    else if (
-      surah.aliases.some(alias =>
-        alias.toLowerCase() === strippedPrefix ||
-        alias.toLowerCase().includes(strippedPrefix) ||
-        strippedPrefix.includes(alias.toLowerCase())
-      )
-    ) {
-      score += 85;
-    }
-
-    // 4. Fuzzy / Typo Match (Levenshtein)
-    if (score === 0 && strippedPrefix.length >= 3) {
-      const distBn = levenshteinDistance(strippedPrefix, nameBnClean);
-      const distEn = levenshteinDistance(strippedPrefix, nameEnClean);
-      const minDist = Math.min(distBn, distEn);
-
-      if (minDist <= 2) {
-        score += 50 - minDist * 10;
-        if (!bestFuzzyMatch || minDist < bestFuzzyMatch.dist) {
-          bestFuzzyMatch = { name: surah.name_bn, dist: minDist };
-        }
-      }
-    }
-
+    const score = scoreSurahAgainstQuery(surah, queryToScore);
     if (score > 0) {
       results.push({
         ...surah,
         targetAyah,
-        score
+        score,
       });
     }
   }
@@ -1583,6 +1698,6 @@ export function searchQuranSurahs(query: string): {
 
   return {
     matches: results,
-    didYouMean: results.length === 0 && bestFuzzyMatch ? bestFuzzyMatch.name : undefined
+    didYouMean: results.length === 0 && bestFuzzyMatch ? bestFuzzyMatch.name : undefined,
   };
 }

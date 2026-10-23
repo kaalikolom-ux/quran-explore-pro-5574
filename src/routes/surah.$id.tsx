@@ -86,7 +86,7 @@ import {
 import { EmbedAyahDialog } from "@/components/EmbedAyahDialog";
 import { ShareAyahDialog } from "@/components/ShareAyahDialog";
 import { AyahPhotoCardDialog } from "@/components/AyahPhotoCardDialog";
-import { ALL_SURAHS_DATABASE, normalizeQuranQuery } from "@/lib/quranSearchEngine";
+import { ALL_SURAHS_DATABASE, normalizeQuranQuery, searchQuranSurahs } from "@/lib/quranSearchEngine";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 type SurahSearchParams = {
@@ -1221,6 +1221,21 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
       return;
     }
 
+    // অতিরিক্ত ফলব্যাক: বানান ভুল বা ফোনেটিক নামের জন্য সরাসরি searchQuranSurahs চেক
+    const surahSearchResult = searchQuranSurahs(raw);
+    if (surahSearchResult.matches.length > 0 && surahSearchResult.matches[0].score >= 45) {
+      const topSurah = surahSearchResult.matches[0];
+      if (topSurah.targetAyah) {
+        onNavigate(topSurah.id, topSurah.targetAyah);
+        toast.success(`সূরা ${topSurah.name_bn}, আয়াত ${topSurah.targetAyah}-এ নিয়ে যাওয়া হচ্ছে...`);
+      } else {
+        onNavigate(topSurah.id);
+        toast.success(`সূরা ${topSurah.name_bn}-এ নিয়ে যাওয়া হচ্ছে...`);
+      }
+      setText("");
+      return;
+    }
+
     if (!targetSurah && targetAyah) {
       if (targetAyah <= totalAyahs) {
         onScrollToAyah(targetAyah);
@@ -1269,7 +1284,7 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
             type="text"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="২/২৫৫, ২ঃ২৫৫, ২:255, 2-255 বা ২৫৫..."
+            placeholder="সুরার নাম বা আয়াত (যেমন: বাকারা, ফাতেহা, ২/২৫৫, ২:255)..."
             className="bg-transparent border-none outline-none text-xs sm:text-sm w-full text-foreground placeholder:text-muted-foreground font-medium"
           />
           {text && (
