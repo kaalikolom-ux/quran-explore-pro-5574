@@ -219,6 +219,11 @@ export function useSocialLinks() {
 
 export type TurnstileConfig = { site_key: string; enabled: boolean };
 
+export const DEFAULT_TURNSTILE_CONFIG: TurnstileConfig = {
+  site_key: "0x4AAAAAAFjoKRa4qnckqqZF",
+  enabled: true,
+};
+
 export function useTurnstileConfig() {
   return useQuery({
     queryKey: ["turnstile-config"],
@@ -228,7 +233,7 @@ export function useTurnstileConfig() {
         const settings = await fetchPublicSettings();
         const v = (settings.turnstile ?? {}) as Partial<TurnstileConfig>;
         if (v && typeof v === "object" && typeof v.enabled !== "undefined") {
-          return { site_key: v.site_key ?? "", enabled: Boolean(v.enabled) };
+          return { site_key: v.site_key || DEFAULT_TURNSTILE_CONFIG.site_key, enabled: Boolean(v.enabled) };
         }
       } catch {}
       try {
@@ -240,10 +245,10 @@ export function useTurnstileConfig() {
           .maybeSingle();
         if (!error && data?.value) {
           const v = data.value as Partial<TurnstileConfig>;
-          return { site_key: v.site_key ?? "", enabled: Boolean(v.enabled) };
+          return { site_key: v.site_key || DEFAULT_TURNSTILE_CONFIG.site_key, enabled: Boolean(v.enabled) };
         }
       } catch {}
-      return { site_key: "", enabled: false };
+      return DEFAULT_TURNSTILE_CONFIG;
     },
   });
 }

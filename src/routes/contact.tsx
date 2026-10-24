@@ -58,6 +58,7 @@ declare global {
     turnstile?: {
       render: (el: HTMLElement, opts: Record<string, unknown>) => string;
       reset: (id?: string) => void;
+      remove?: (id: string) => void;
     };
   }
 }
@@ -70,9 +71,12 @@ function TurnstileWidget({
   onToken: (token: string) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const rendered = useRef(false);
+  const widgetIdRef = useRef<string | null>(null);
 
   useEffect(() => {
+    let timer: number | undefined;
+    let isMounted = true;
+
     const id = "cf-turnstile-script";
     if (!document.getElementById(id)) {
       const s = document.createElement("script");
@@ -81,21 +85,56 @@ function TurnstileWidget({
       s.async = true;
       document.head.appendChild(s);
     }
-    const timer = window.setInterval(() => {
-      if (rendered.current || !window.turnstile || !ref.current) return;
-      rendered.current = true;
-      window.turnstile.render(ref.current, {
-        sitekey: siteKey,
-        callback: (token: string) => onToken(token),
-        "expired-callback": () => onToken(""),
-        "error-callback": () => onToken(""),
-      });
-      window.clearInterval(timer);
-    }, 200);
-    return () => window.clearInterval(timer);
+
+    const tryRender = () => {
+      if (!isMounted || !ref.current || !window.turnstile) return;
+      if (widgetIdRef.current) return;
+
+      try {
+        ref.current.innerHTML = "";
+        const wId = window.turnstile.render(ref.current, {
+          sitekey: siteKey,
+          theme: "auto",
+          callback: (token: string) => {
+            if (isMounted) onToken(token);
+          },
+          "expired-callback": () => {
+            if (isMounted) onToken("");
+          },
+          "error-callback": () => {
+            if (isMounted) onToken("");
+          },
+        });
+        widgetIdRef.current = wId;
+        if (timer) window.clearInterval(timer);
+      } catch (err) {
+        console.warn("Turnstile render error:", err);
+      }
+    };
+
+    if (window.turnstile) {
+      tryRender();
+    } else {
+      timer = window.setInterval(tryRender, 150);
+    }
+
+    return () => {
+      isMounted = false;
+      if (timer) window.clearInterval(timer);
+      if (widgetIdRef.current && window.turnstile?.remove) {
+        try {
+          window.turnstile.remove(widgetIdRef.current);
+        } catch {}
+        widgetIdRef.current = null;
+      }
+    };
   }, [siteKey, onToken]);
 
-  return <div ref={ref} className="min-h-[70px]" />;
+  return (
+    <div className="min-h-[70px] my-2 flex items-center justify-start overflow-hidden">
+      <div ref={ref} />
+    </div>
+  );
 }
 
 function ContactPage() {

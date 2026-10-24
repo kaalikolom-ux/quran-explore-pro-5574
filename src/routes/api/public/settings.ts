@@ -5,7 +5,7 @@ import { d1GetSiteSettings, d1SaveSiteSetting } from "@/lib/d1";
 export const Route = createFileRoute("/api/public/settings")({
   server: {
     handlers: {
-      GET: async () => {
+      GET: async ({ request }: { request: Request }) => {
         try {
           // 1. Check if Redis credentials are stored in D1 site_settings
           let redisConfig: { url?: string; token?: string; enabled?: boolean; prefix?: string } | undefined;
@@ -71,7 +71,6 @@ export const Route = createFileRoute("/api/public/settings")({
             "google_one_tap_settings",
             "newsletter_settings",
             "contact",
-            "turnstile_secret",
           ];
           const d1Settings = await d1GetSiteSettings(targetKeys);
           if (Object.keys(d1Settings).length > 0) {
