@@ -880,7 +880,7 @@ const applyCloudOverrides = async (sId: number, data: SurahData): Promise<SurahD
   return data;
 };
 
-const APP_DATA_VERSION = "20261025_v79_surah60_complete";
+const APP_DATA_VERSION = "20261025_v80_surah_consistency_concluding_all";
 
 const isCapacitorPlatform = (): boolean => {
   if (typeof window === "undefined") return false;
@@ -2788,6 +2788,11 @@ function SurahDetailPage() {
   const [editConsistencyEn, setEditConsistencyEn] = useState("");
   const [editConsistencyTitleBn, setEditConsistencyTitleBn] = useState("");
 
+  const [concludingEditDialogOpen, setConcludingEditDialogOpen] = useState(false);
+  const [editConcludingBn, setEditConcludingBn] = useState("");
+  const [editConcludingEn, setEditConcludingEn] = useState("");
+  const [editConcludingTitleBn, setEditConcludingTitleBn] = useState("");
+
   useEffect(() => {
     setSurahConsistency(getSurahConsistency(surahId));
     const handleConsistencyUpdate = () => setSurahConsistency(getSurahConsistency(surahId));
@@ -2796,10 +2801,37 @@ function SurahDetailPage() {
   }, [surahId]);
 
   const handleSaveSurahConsistency = () => {
-    saveCustomSurahConsistency(surahId, editConsistencyBn, editConsistencyEn, editConsistencyTitleBn);
+    saveCustomSurahConsistency(
+      surahId,
+      editConsistencyBn,
+      editConsistencyEn,
+      editConsistencyTitleBn,
+      undefined,
+      surahConsistency?.concluding_statement_bn,
+      surahConsistency?.concluding_statement_en,
+      surahConsistency?.concluding_title_bn,
+      surahConsistency?.concluding_title_en
+    );
     setSurahConsistency(getSurahConsistency(surahId));
     setConsistencyEditDialogOpen(false);
     toast.success(lang === "bn" ? "লজিক্যাল কনসিস্টেন্সি ডাটা সংরক্ষিত হয়েছে" : "Logical consistency updated successfully");
+  };
+
+  const handleSaveSurahConcluding = () => {
+    saveCustomSurahConsistency(
+      surahId,
+      surahConsistency?.content_bn || "",
+      surahConsistency?.content_en || "",
+      surahConsistency?.title_bn || "",
+      surahConsistency?.title_en || "",
+      editConcludingBn,
+      editConcludingEn,
+      editConcludingTitleBn,
+      surahConsistency?.concluding_title_en
+    );
+    setSurahConsistency(getSurahConsistency(surahId));
+    setConcludingEditDialogOpen(false);
+    toast.success(lang === "bn" ? "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য সংরক্ষিত হয়েছে" : "Scientific concluding statement updated successfully");
   };
 
   useEffect(() => {
@@ -4764,7 +4796,7 @@ function SurahDetailPage() {
         </div>
       )}
 
-      {/* ⚖️ ৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য) সেকশন */}
+      {/* ⚖️ ৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি) সেকশন */}
       {(() => {
         const hasConsistencyData = Boolean(surahConsistency?.content_bn?.trim() || surahConsistency?.content_en?.trim());
         return (
@@ -4778,8 +4810,8 @@ function SurahDetailPage() {
                 <div className="min-w-0 flex flex-wrap items-baseline gap-x-2">
                   <span className="text-xs sm:text-sm font-semibold text-foreground">
                     {lang === "bn"
-                      ? (surahConsistency?.title_bn || "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)")
-                      : (surahConsistency?.title_en || "Verse 4:82 Logical Consistency Framework")}
+                      ? (surahConsistency?.title_bn || "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)")
+                      : (surahConsistency?.title_en || "Verse 4:82 Filter Test (Logical & Terminological Consistency)")}
                   </span>
                   <span className="text-[11px] text-muted-foreground hidden sm:inline">
                     {lang === "bn"
@@ -4794,7 +4826,7 @@ function SurahDetailPage() {
                   size="sm"
                   variant="ghost"
                   onClick={() => {
-                    setEditConsistencyTitleBn(surahConsistency?.title_bn || "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)");
+                    setEditConsistencyTitleBn(surahConsistency?.title_bn || "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)");
                     setEditConsistencyBn(surahConsistency?.content_bn || "");
                     setEditConsistencyEn(surahConsistency?.content_en || "");
                     setConsistencyEditDialogOpen(true);
@@ -4802,7 +4834,7 @@ function SurahDetailPage() {
                   className="h-6 px-2 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-md cursor-pointer shrink-0"
                 >
                   <Edit3 className="size-3 mr-1" />
-                  <span>{lang === "bn" ? "কনসিস্টেন্সি এডিট" : "Edit Consistency"}</span>
+                  <span>{lang === "bn" ? "ফিল্টার টেস্ট এডিট" : "Edit Filter Test"}</span>
                 </Button>
               )}
             </div>
@@ -4816,8 +4848,68 @@ function SurahDetailPage() {
             ) : isAdmin ? (
               <div className="p-3 text-center text-xs text-muted-foreground/70">
                 {lang === "bn"
-                  ? "এই সুরার ৪:৮২ লজিক্যাল কনসিস্টেন্সি গবেষণা কাজ চলমান রয়েছে..."
-                  : "Verse 4:82 Logical Consistency research is currently under development for this Surah..."}
+                  ? "এই সুরার ৪:৮২ ফিল্টার টেস্ট গবেষণা কাজ চলমান রয়েছে..."
+                  : "Verse 4:82 Filter Test research is currently under development for this Surah..."}
+              </div>
+            ) : null}
+          </div>
+        );
+      })()}
+
+      {/* 🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement) সেকশন */}
+      {(() => {
+        const hasConcludingData = Boolean(surahConsistency?.concluding_statement_bn?.trim() || surahConsistency?.concluding_statement_en?.trim());
+        return (
+          <div
+            style={{ display: (showLogicalConsistency && (hasConcludingData || isAdmin)) ? "block" : "none" }}
+            className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-4 sm:p-5 space-y-2.5 transition-colors hover:border-emerald-500/50"
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-border/30 pb-2.5">
+              <div className="flex items-center gap-2 min-w-0">
+                <Microscope className="size-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <div className="min-w-0 flex flex-wrap items-baseline gap-x-2">
+                  <span className="text-xs sm:text-sm font-semibold text-foreground">
+                    {lang === "bn"
+                      ? (surahConsistency?.concluding_title_bn || "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)")
+                      : (surahConsistency?.concluding_title_en || "Scientific Concluding Statement")}
+                  </span>
+                  <span className="text-[11px] text-muted-foreground hidden sm:inline">
+                    {lang === "bn"
+                      ? "— সূরার বৈজ্ঞানিক ও সিস্টেমিক বিশ্লেষণের চূড়ান্ত সিদ্ধান্ত"
+                      : "— Final scientific & systemic synthesis"}
+                  </span>
+                </div>
+              </div>
+
+              {isAdmin && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => {
+                    setEditConcludingTitleBn(surahConsistency?.concluding_title_bn || "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)");
+                    setEditConcludingBn(surahConsistency?.concluding_statement_bn || "");
+                    setEditConcludingEn(surahConsistency?.concluding_statement_en || "");
+                    setConcludingEditDialogOpen(true);
+                  }}
+                  className="h-6 px-2 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 rounded-md cursor-pointer shrink-0"
+                >
+                  <Edit3 className="size-3 mr-1" />
+                  <span>{lang === "bn" ? "সমাপনী বক্তব্য এডিট" : "Edit Concluding"}</span>
+                </Button>
+              )}
+            </div>
+
+            {hasConcludingData ? (
+              <div className="pt-1">
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-normal whitespace-pre-line">
+                  {lang === "bn" ? (surahConsistency?.concluding_statement_bn || surahConsistency?.concluding_statement_en) : (surahConsistency?.concluding_statement_en || surahConsistency?.concluding_statement_bn)}
+                </p>
+              </div>
+            ) : isAdmin ? (
+              <div className="p-3 text-center text-xs text-muted-foreground/70">
+                {lang === "bn"
+                  ? "এই সুরার বিজ্ঞানভিত্তিক সমাপনী বক্তব্য গবেষণা কাজ চলমান রয়েছে..."
+                  : "Scientific Concluding Statement research is currently under development for this Surah..."}
               </div>
             ) : null}
           </div>
@@ -5277,13 +5369,13 @@ function SurahDetailPage() {
         </DialogContent>
       </Dialog>
 
-      {/* ৪:৮২ লজিক্যাল কনসিস্টেন্সি এডিট ডায়ালগ (এডমিন অনলি) */}
+      {/* ৪:৮২ ফিল্টার টেস্ট এডিট ডায়ালগ (এডমিন অনলি) */}
       <Dialog open={consistencyEditDialogOpen} onOpenChange={setConsistencyEditDialogOpen}>
         <DialogContent className="max-w-xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-base font-bold flex items-center gap-2">
               <Scale className="size-4 text-primary" />
-              <span>{lang === "bn" ? `সুরা ${meta.name_bn} — ৪:৮২ লজিক্যাল কনসিস্টেন্সি এডিট` : `Edit Surah ${meta.name_en} Consistency`}</span>
+              <span>{lang === "bn" ? `সুরা ${meta.name_bn} — ৪:৮২ ফিল্টার টেস্ট এডিট` : `Edit Surah ${meta.name_en} Filter Test`}</span>
             </DialogTitle>
           </DialogHeader>
 
@@ -5293,7 +5385,7 @@ function SurahDetailPage() {
               <Input
                 value={editConsistencyTitleBn}
                 onChange={(e) => setEditConsistencyTitleBn(e.target.value)}
-                placeholder="৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)"
+                placeholder="৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)"
                 className="text-sm font-medium"
               />
             </div>
@@ -5326,7 +5418,63 @@ function SurahDetailPage() {
               </Button>
               <Button size="sm" onClick={handleSaveSurahConsistency} className="bg-primary text-primary-foreground cursor-pointer">
                 <Check className="size-3.5 mr-1" />
-                {lang === "bn" ? "সংরক্ষণ করুন" : "Save Consistency"}
+                {lang === "bn" ? "সংরক্ষণ করুন" : "Save Filter Test"}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* 🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য এডিট ডায়ালগ (এডমিন অনলি) */}
+      <Dialog open={concludingEditDialogOpen} onOpenChange={setConcludingEditDialogOpen}>
+        <DialogContent className="max-w-xl max-h-[85vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-base font-bold flex items-center gap-2">
+              <Microscope className="size-4 text-emerald-600 dark:text-emerald-400" />
+              <span>{lang === "bn" ? `সুরা ${meta.name_bn} — বিজ্ঞানভিত্তিক সমাপনী বক্তব্য এডিট` : `Edit Surah ${meta.name_en} Scientific Concluding Statement`}</span>
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-4 pt-2">
+            <div className="space-y-1.5">
+              <Label className="text-xs font-bold text-foreground">শিরোনাম (Title)</Label>
+              <Input
+                value={editConcludingTitleBn}
+                onChange={(e) => setEditConcludingTitleBn(e.target.value)}
+                placeholder="বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)"
+                className="text-sm font-medium"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-xs font-bold text-foreground">বাংলা সমাপনী বক্তব্য (Bangla Concluding Statement)</Label>
+              <Textarea
+                rows={8}
+                value={editConcludingBn}
+                onChange={(e) => setEditConcludingBn(e.target.value)}
+                placeholder="এই সুরার বিজ্ঞানভিত্তিক সমাপনী বক্তব্য লিখুন..."
+                className="text-xs sm:text-sm font-normal leading-relaxed resize-none"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <Label className="text-xs font-bold text-foreground">English Concluding Statement (Optional)</Label>
+              <Textarea
+                rows={5}
+                value={editConcludingEn}
+                onChange={(e) => setEditConcludingEn(e.target.value)}
+                placeholder="English scientific concluding statement..."
+                className="text-xs sm:text-sm font-normal leading-relaxed resize-none"
+              />
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-border/50">
+              <Button variant="outline" size="sm" onClick={() => setConcludingEditDialogOpen(false)}>
+                {lang === "bn" ? "বাতিল" : "Cancel"}
+              </Button>
+              <Button size="sm" onClick={handleSaveSurahConcluding} className="bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">
+                <Check className="size-3.5 mr-1" />
+                {lang === "bn" ? "সংরক্ষণ করুন" : "Save Concluding"}
               </Button>
             </div>
           </div>

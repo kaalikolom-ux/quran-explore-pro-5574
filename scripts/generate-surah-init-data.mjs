@@ -32,6 +32,13 @@ for (let sId = 1; sId <= 114; sId++) {
       ayahs: fullData.ayahs.slice(0, initialAyahsCount),
     };
 
+    if (fullData.consistency_4_82) {
+      initData.consistency_4_82 = fullData.consistency_4_82;
+    }
+    if (fullData.scientific_concluding_statement) {
+      initData.scientific_concluding_statement = fullData.scientific_concluding_statement;
+    }
+
     const targetFile = path.join(initDir, `${sId}.json`);
     const jsonOutput = JSON.stringify(initData);
     fs.writeFileSync(targetFile, jsonOutput, "utf-8");
