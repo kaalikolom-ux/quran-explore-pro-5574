@@ -43,6 +43,10 @@ import {
   RefreshCw,
   Eye,
   EyeOff,
+  Minus,
+  Plus,
+  FoldVertical,
+  UnfoldVertical,
 } from "lucide-react";
 import { usePrefs, type AudioPlaybackMode, type TranslationAudioTrack } from "@/lib/prefs";
 import { resolveWordMeaning, type WordByWordMode } from "@/lib/wordMeaningHelper";
@@ -1379,9 +1383,11 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
 interface LexiconNotesCardProps {
   notes: string | any[] | any;
   lang: "bn" | "en";
+  isCollapsed?: boolean;
+  onToggleCollapse?: () => void;
 }
 
-const LexiconNotesCard = React.memo(({ notes, lang }: LexiconNotesCardProps) => {
+const LexiconNotesCard = React.memo(({ notes, lang, isCollapsed, onToggleCollapse }: LexiconNotesCardProps) => {
   if (!notes) return null;
 
   let rawText = "";
@@ -1402,6 +1408,29 @@ const LexiconNotesCard = React.memo(({ notes, lang }: LexiconNotesCardProps) => 
   if (!rawText || rawText.length === 0) return null;
   if (rawText.includes("Precision root-based semantic alignment") && rawText.length < 90) return null;
 
+  if (isCollapsed && onToggleCollapse) {
+    return (
+      <div
+        onClick={onToggleCollapse}
+        className="mt-3 rounded-xl border border-teal-500/20 bg-teal-500/[0.03] dark:bg-teal-500/[0.06] px-3.5 py-1.5 flex items-center justify-between cursor-pointer hover:bg-teal-500/[0.08] transition-all group shadow-2xs"
+        title={lang === "bn" ? "পুরো সুরার জন্য লেক্সিকন নোট প্রসারিত করুন (+)" : "Expand Lexicon Notes for entire surah (+)"}
+      >
+        <div className="flex items-center gap-2 text-xs font-semibold text-teal-700 dark:text-teal-300">
+          <Microscope className="size-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
+          <span>{lang === "bn" ? "শব্দমূল ও বিজ্ঞানভিত্তিক লেক্সিকন নোট" : "Root Analysis & Scientific Lexicon"}</span>
+          <span className="text-[10px] text-muted-foreground/60 hidden sm:inline">({lang === "bn" ? "গুটিয়ে রাখা হয়েছে" : "Collapsed"})</span>
+        </div>
+        <button
+          type="button"
+          className="inline-flex items-center gap-1 text-[10px] font-bold text-teal-700 dark:text-teal-300 bg-teal-500/10 group-hover:bg-teal-500/20 px-2 py-0.5 rounded-md border border-teal-500/30 shadow-2xs transition-all"
+        >
+          <Plus className="size-2.5" />
+          <span>{lang === "bn" ? "দেখান" : "Expand"}</span>
+        </button>
+      </div>
+    );
+  }
+
   const segments = rawText
     .split(/;\s*(?=[A-Za-z\u0600-\u06FF\u0980-\u09FF])|\n\n+/)
     .map((s) => s.trim())
@@ -1414,12 +1443,28 @@ const LexiconNotesCard = React.memo(({ notes, lang }: LexiconNotesCardProps) => 
           <Microscope className="size-4 text-teal-600 dark:text-teal-400 shrink-0" />
           <span>{lang === "bn" ? "শব্দমূল ও বিজ্ঞানভিত্তিক লেক্সিকন নোট" : "Root Analysis & Scientific Lexicon"}</span>
         </div>
-        <Badge
-          variant="outline"
-          className="text-[10px] px-2 py-0.5 h-4.5 bg-teal-500/10 text-teal-700 dark:text-teal-300 border-teal-500/30 font-semibold tracking-wide"
-        >
-          {lang === "bn" ? "লেক্সিকন বিশ্লেষণ" : "Lexicon Note"}
-        </Badge>
+        <div className="flex items-center gap-1.5">
+          <Badge
+            variant="outline"
+            className="text-[10px] px-2 py-0.5 h-4.5 bg-teal-500/10 text-teal-700 dark:text-teal-300 border-teal-500/30 font-semibold tracking-wide"
+          >
+            {lang === "bn" ? "লেক্সিকন বিশ্লেষণ" : "Lexicon Note"}
+          </Badge>
+          {onToggleCollapse && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleCollapse();
+              }}
+              className="inline-flex items-center gap-1 text-[10px] font-medium text-teal-700 dark:text-teal-300 hover:bg-teal-500/15 px-1.5 py-0.5 rounded-md border border-teal-500/30 transition-all cursor-pointer shadow-2xs"
+              title={lang === "bn" ? "পুরো সুরার জন্য লেক্সিকন নোট গুটিয়ে নিন (−)" : "Collapse Lexicon Notes for entire surah (−)"}
+            >
+              <Minus className="size-2.5" />
+              <span className="hidden sm:inline">{lang === "bn" ? "গুটিয়ে নিন" : "Collapse"}</span>
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="space-y-2 text-xs leading-relaxed text-foreground/95">
@@ -1530,6 +1575,8 @@ interface AyahCardProps {
   isMetaDataPublic?: boolean;
   isSahihPublic?: boolean;
   activeWordPos?: number | null;
+  collapsedRows?: Record<string, boolean>;
+  onToggleCollapseRow?: (rowKey: string) => void;
 }
 
 const AyahCard = React.memo(function AyahCard({
@@ -1588,6 +1635,8 @@ const AyahCard = React.memo(function AyahCard({
   onCancelEdit,
   onSelectWord,
   activeWordPos,
+  collapsedRows = {},
+  onToggleCollapseRow = () => {},
 }: AyahCardProps) {
   const hasConventionalBnData = Boolean(
     ((ayah.conventional_bn || (ayah as any).translation_bn) ?? "").trim().length > 0
@@ -1963,20 +2012,58 @@ const AyahCard = React.memo(function AyahCard({
 
       {/* [২] পুরো আয়াতের উচ্চারণ */}
       {ayah.transliteration && (
-        <div
-          style={{ display: showTransliteration ? "block" : "none" }}
-          className="rounded-xl border border-[#c4aa82]/40 dark:border-[#b88e58]/30 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-[#b88e58]/60"
-        >
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#946300] dark:text-[#ecd599]">
-            <Volume2 className="size-3.5 text-[#946300] dark:text-[#ecd599]" />
-            <span>{lang === "bn" ? "উচ্চারণ (Transliteration)" : "Pronunciation (Transliteration)"}</span>
-          </div>
-          <p
-            className="text-xs sm:text-sm italic font-serif leading-relaxed pl-5.5 text-[#946300] dark:text-[#ecd599] font-medium tracking-wide"
-            style={{ fontSize: `${Math.max(12, translationFontSize - 2)}px` }}
-          >
-            {ayah.transliteration}
-          </p>
+        <div style={{ display: showTransliteration ? "block" : "none" }}>
+          {!isEditing && collapsedRows.transliteration ? (
+            <div
+              onClick={() => onToggleCollapseRow("transliteration")}
+              className="rounded-xl border border-[#c4aa82]/40 dark:border-[#b88e58]/30 bg-muted/20 px-3.5 py-1.5 flex items-center justify-between cursor-pointer hover:bg-muted/40 transition-all group shadow-2xs"
+              title={lang === "bn" ? "পুরো সুরার জন্য উচ্চারণ প্রসারিত করুন (+)" : "Expand pronunciation for entire surah (+)"}
+            >
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#946300] dark:text-[#ecd599]">
+                <Volume2 className="size-3.5 text-[#946300] dark:text-[#ecd599] shrink-0" />
+                <span>{lang === "bn" ? "উচ্চারণ (Transliteration)" : "Pronunciation (Transliteration)"}</span>
+                <span className="text-[10px] text-muted-foreground/60 hidden sm:inline">({lang === "bn" ? "গুটিয়ে রাখা হয়েছে" : "Collapsed"})</span>
+              </div>
+              <button
+                type="button"
+                className="inline-flex items-center gap-1 text-[10px] font-bold text-[#946300] dark:text-[#ecd599] bg-background/80 group-hover:bg-background px-2 py-0.5 rounded-md border border-[#c4aa82]/40 dark:border-[#b88e58]/40 shadow-2xs transition-all"
+              >
+                <Plus className="size-2.5" />
+                <span>{lang === "bn" ? "দেখান" : "Expand"}</span>
+              </button>
+            </div>
+          ) : (
+            <div
+              className="rounded-xl border border-[#c4aa82]/40 dark:border-[#b88e58]/30 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-[#b88e58]/60"
+            >
+              <div className="flex items-center justify-between text-xs font-semibold text-[#946300] dark:text-[#ecd599]">
+                <div className="flex items-center gap-2">
+                  <Volume2 className="size-3.5 text-[#946300] dark:text-[#ecd599]" />
+                  <span>{lang === "bn" ? "উচ্চারণ (Transliteration)" : "Pronunciation (Transliteration)"}</span>
+                </div>
+                {!isEditing && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleCollapseRow("transliteration");
+                    }}
+                    className="inline-flex items-center gap-1 text-[10px] font-medium text-[#946300] dark:text-[#ecd599] hover:bg-muted/60 px-1.5 py-0.5 rounded-md border border-[#c4aa82]/40 dark:border-[#b88e58]/40 transition-all cursor-pointer shadow-2xs"
+                    title={lang === "bn" ? "পুরো সুরার জন্য উচ্চারণ গুটিয়ে নিন (−)" : "Collapse pronunciation for entire surah (−)"}
+                  >
+                    <Minus className="size-2.5" />
+                    <span>{lang === "bn" ? "সংক্ষেপ" : "Collapse"}</span>
+                  </button>
+                )}
+              </div>
+              <p
+                className="text-xs sm:text-sm italic font-serif leading-relaxed pl-5.5 text-[#946300] dark:text-[#ecd599] font-medium tracking-wide"
+                style={{ fontSize: `${Math.max(12, translationFontSize - 2)}px` }}
+              >
+                {ayah.transliteration}
+              </p>
+            </div>
+          )}
         </div>
       )}
 
@@ -2015,219 +2102,464 @@ const AyahCard = React.memo(function AyahCard({
         {/* কুরআন অন্বেষা */}
         <div
           style={{ display: isEditing || isAdmin || (showModernBn && hasModernBnData) ? "block" : "none" }}
-          className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
+          className={
+            !isEditing && collapsedRows.modern_bn
+              ? "rounded-xl border border-border/50 bg-muted/20 px-3.5 py-1.5 flex items-center justify-between cursor-pointer hover:bg-muted/40 transition-all group shadow-2xs"
+              : "rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
+          }
+          onClick={
+            !isEditing && collapsedRows.modern_bn
+              ? () => onToggleCollapseRow("modern_bn")
+              : undefined
+          }
+          title={
+            !isEditing && collapsedRows.modern_bn
+              ? (lang === "bn" ? "পুরো সুরার জন্য কুরআন অন্বেষা প্রসারিত করুন (+)" : "Expand Qur'an Explorer for entire surah (+)")
+              : undefined
+          }
         >
-          <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <BookMarked className="size-3.5 text-primary" />
-              <span>{lang === "bn" ? "কুরআন অন্বেষা" : "Qur'an Explorer"}</span>
-            </div>
-            {!isEditing && isAdmin && !hasModernBnData && (
+          {!isEditing && collapsedRows.modern_bn ? (
+            <>
+              <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground group-hover:text-foreground">
+                <BookMarked className="size-3.5 text-primary shrink-0" />
+                <span>{lang === "bn" ? "কুরআন অন্বেষা" : "Qur'an Explorer"}</span>
+                <span className="text-[10px] text-muted-foreground/60 hidden sm:inline">({lang === "bn" ? "গুটিয়ে রাখা হয়েছে" : "Collapsed"})</span>
+              </div>
               <button
                 type="button"
-                onClick={() => onStartEdit(ayah)}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
-                title="এই আয়াতের কুরআন অন্বেষা অনুবাদ লিখুন"
+                className="inline-flex items-center gap-1 text-[10px] font-bold text-foreground/80 bg-background/80 group-hover:bg-background px-2 py-0.5 rounded-md border border-border/60 shadow-2xs transition-all"
               >
-                <Edit3 className="size-2.5" />
-                <span>লিখুন</span>
+                <Plus className="size-2.5" />
+                <span>{lang === "bn" ? "দেখান" : "Expand"}</span>
               </button>
-            )}
-          </div>
-          {isEditing ? (
-            <Textarea
-              value={editForm.modern_translation_bn}
-              onChange={(e) =>
-                setEditForm({ ...editForm, modern_translation_bn: e.target.value })
-              }
-              className="mt-1 bg-background font-normal text-muted-foreground italic"
-              style={{ fontSize: `${translationFontSize}px` }}
-              placeholder="আমাদের কুরআন অন্বেষা বাংলা অনুবাদ ইনপুট দিন..."
-            />
-          ) : hasModernBnData ? (
-            <p
-              className="text-xs sm:text-sm font-normal italic text-muted-foreground leading-relaxed pl-5.5"
-              style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
-            >
-              <FormattedTranslation text={ayah.modern_translation_bn} />
-            </p>
+            </>
           ) : (
-            <p className="text-xs text-muted-foreground/70 italic leading-relaxed pl-5.5">
-              {lang === "bn"
-                ? "এই আয়াতের কুরআন অন্বেষা অনুবাদ প্রস্তুত হচ্ছে..."
-                : "Qur'an Explorer translation in progress..."}
-            </p>
+            <>
+              <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                <div className="flex items-center gap-2">
+                  <BookMarked className="size-3.5 text-primary" />
+                  <span>{lang === "bn" ? "কুরআন অন্বেষা" : "Qur'an Explorer"}</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  {!isEditing && isAdmin && !hasModernBnData && (
+                    <button
+                      type="button"
+                      onClick={() => onStartEdit(ayah)}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
+                      title="এই আয়াতের কুরআন অন্বেষা অনুবাদ লিখুন"
+                    >
+                      <Edit3 className="size-2.5" />
+                      <span>লিখুন</span>
+                    </button>
+                  )}
+                  {!isEditing && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleCollapseRow("modern_bn");
+                      }}
+                      className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 px-1.5 py-0.5 rounded-md border border-border/50 transition-all cursor-pointer shadow-2xs"
+                      title={lang === "bn" ? "পুরো সুরার জন্য কুরআন অন্বেষা গুটিয়ে নিন (−)" : "Collapse Qur'an Explorer for entire surah (−)"}
+                    >
+                      <Minus className="size-2.5" />
+                      <span>{lang === "bn" ? "সংক্ষেপ" : "Collapse"}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+              {isEditing ? (
+                <Textarea
+                  value={editForm.modern_translation_bn}
+                  onChange={(e) =>
+                    setEditForm({ ...editForm, modern_translation_bn: e.target.value })
+                  }
+                  className="mt-1 bg-background font-normal text-muted-foreground italic"
+                  style={{ fontSize: `${translationFontSize}px` }}
+                  placeholder="আমাদের কুরআন অন্বেষা বাংলা অনুবাদ ইনপুট দিন..."
+                />
+              ) : hasModernBnData ? (
+                <p
+                  className="text-xs sm:text-sm font-normal italic text-muted-foreground leading-relaxed pl-5.5"
+                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                >
+                  <FormattedTranslation text={ayah.modern_translation_bn} />
+                </p>
+              ) : (
+                <p className="text-xs text-muted-foreground/70 italic leading-relaxed pl-5.5">
+                  {lang === "bn"
+                    ? "এই আয়াতের কুরআন অন্বেষা অনুবাদ প্রস্তুত হচ্ছে..."
+                    : "Qur'an Explorer translation in progress..."}
+                </p>
+              )}
+            </>
           )}
         </div>
 
         {/* Qur'an Explorer */}
         <div
           style={{ display: isEditing || isAdmin || (showModernEn && hasModernEnData) ? "block" : "none" }}
-          className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
+          className={
+            !isEditing && collapsedRows.modern_en
+              ? "rounded-xl border border-border/50 bg-muted/20 px-3.5 py-1.5 flex items-center justify-between cursor-pointer hover:bg-muted/40 transition-all group shadow-2xs"
+              : "rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1.5 transition-colors hover:border-border/80"
+          }
+          onClick={
+            !isEditing && collapsedRows.modern_en
+              ? () => onToggleCollapseRow("modern_en")
+              : undefined
+          }
+          title={
+            !isEditing && collapsedRows.modern_en
+              ? (lang === "bn" ? "পুরো সুরার জন্য প্রসারিত করুন (+)" : "Expand Qur'an Explorer English (+)")
+              : undefined
+          }
         >
-          <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <BookmarkCheck className="size-3.5 text-primary" />
-              <span>Qur'an Explorer</span>
-            </div>
-            {!isEditing && isAdmin && !hasModernEnData && (
+          {!isEditing && collapsedRows.modern_en ? (
+            <>
+              <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground group-hover:text-foreground">
+                <BookmarkCheck className="size-3.5 text-primary shrink-0" />
+                <span>Qur'an Explorer (English)</span>
+                <span className="text-[10px] text-muted-foreground/60 hidden sm:inline">({lang === "bn" ? "গুটিয়ে রাখা হয়েছে" : "Collapsed"})</span>
+              </div>
               <button
                 type="button"
-                onClick={() => onStartEdit(ayah)}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
-                title="Edit Qur'an Explorer English translation"
+                className="inline-flex items-center gap-1 text-[10px] font-bold text-foreground/80 bg-background/80 group-hover:bg-background px-2 py-0.5 rounded-md border border-border/60 shadow-2xs transition-all"
               >
-                <Edit3 className="size-2.5" />
-                <span>{lang === "bn" ? "লিখুন" : "Write"}</span>
+                <Plus className="size-2.5" />
+                <span>{lang === "bn" ? "দেখান" : "Expand"}</span>
               </button>
-            )}
-          </div>
-          {isEditing ? (
-            <Textarea
-              value={editForm.modern_translation_en}
-              onChange={(e) =>
-                setEditForm({ ...editForm, modern_translation_en: e.target.value })
-              }
-              className="font-serif italic mt-1 bg-background font-normal text-muted-foreground"
-              style={{ fontSize: `${translationFontSize}px` }}
-              placeholder="Qur'an Explorer English translation..."
-            />
-          ) : hasModernEnData ? (
-            <p
-              className="text-xs sm:text-sm font-normal text-muted-foreground font-serif italic leading-relaxed pl-5.5"
-              style={{ fontSize: `${Math.max(12, translationFontSize - 1)}px`, fontWeight: 400 }}
-            >
-              <FormattedTranslation text={ayah.modern_translation_en} />
-            </p>
+            </>
           ) : (
-            <p className="text-xs text-muted-foreground/70 font-serif italic leading-relaxed pl-5.5">
-              Qur'an Explorer translation in progress...
-            </p>
+            <>
+              <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                <div className="flex items-center gap-2">
+                  <BookmarkCheck className="size-3.5 text-primary" />
+                  <span>Qur'an Explorer</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  {!isEditing && isAdmin && !hasModernEnData && (
+                    <button
+                      type="button"
+                      onClick={() => onStartEdit(ayah)}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:text-primary/80 bg-primary/10 hover:bg-primary/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
+                      title="Edit Qur'an Explorer English translation"
+                    >
+                      <Edit3 className="size-2.5" />
+                      <span>{lang === "bn" ? "লিখুন" : "Write"}</span>
+                    </button>
+                  )}
+                  {!isEditing && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleCollapseRow("modern_en");
+                      }}
+                      className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 px-1.5 py-0.5 rounded-md border border-border/50 transition-all cursor-pointer shadow-2xs"
+                      title={lang === "bn" ? "পুরো সুরার জন্য গুটিয়ে নিন (−)" : "Collapse for entire surah (−)"}
+                    >
+                      <Minus className="size-2.5" />
+                      <span>{lang === "bn" ? "সংক্ষেপ" : "Collapse"}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+              {isEditing ? (
+                <Textarea
+                  value={editForm.modern_translation_en}
+                  onChange={(e) =>
+                    setEditForm({ ...editForm, modern_translation_en: e.target.value })
+                  }
+                  className="font-serif italic mt-1 bg-background font-normal text-muted-foreground"
+                  style={{ fontSize: `${translationFontSize}px` }}
+                  placeholder="Qur'an Explorer English translation..."
+                />
+              ) : hasModernEnData ? (
+                <p
+                  className="text-xs sm:text-sm font-normal text-muted-foreground font-serif italic leading-relaxed pl-5.5"
+                  style={{ fontSize: `${Math.max(12, translationFontSize - 1)}px`, fontWeight: 400 }}
+                >
+                  <FormattedTranslation text={ayah.modern_translation_en} />
+                </p>
+              ) : (
+                <p className="text-xs text-muted-foreground/70 font-serif italic leading-relaxed pl-5.5">
+                  Qur'an Explorer translation in progress...
+                </p>
+              )}
+            </>
           )}
         </div>
 
         {/* বৈজ্ঞানিক অনুবাদ (বাংলা) */}
         <div
           style={{ display: isEditing || isAdmin || (showScientificBn && hasScientificBnData) ? "block" : "none" }}
-          className="rounded-xl border border-teal-500/20 bg-teal-500/[0.03] dark:bg-teal-500/[0.05] p-4 space-y-1.5 transition-colors hover:border-teal-500/40"
+          className={
+            !isEditing && collapsedRows.scientific_bn
+              ? "rounded-xl border border-teal-500/20 bg-teal-500/[0.03] dark:bg-teal-500/[0.06] px-3.5 py-1.5 flex items-center justify-between cursor-pointer hover:bg-teal-500/[0.08] transition-all group shadow-2xs"
+              : "rounded-xl border border-teal-500/20 bg-teal-500/[0.03] dark:bg-teal-500/[0.05] p-4 space-y-1.5 transition-colors hover:border-teal-500/40"
+          }
+          onClick={
+            !isEditing && collapsedRows.scientific_bn
+              ? () => onToggleCollapseRow("scientific_bn")
+              : undefined
+          }
+          title={
+            !isEditing && collapsedRows.scientific_bn
+              ? (lang === "bn" ? "পুরো সুরার জন্য বৈজ্ঞানিক অনুবাদ প্রসারিত করুন (+)" : "Expand Scientific Translation (BN) (+)")
+              : undefined
+          }
         >
-          <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <Microscope className="size-3.5 text-teal-600 dark:text-teal-400" />
-              <span className="text-teal-700 dark:text-teal-300 font-bold">{lang === "bn" ? "বৈজ্ঞানিক অনুবাদ" : "Scientific Translation (Bengali)"}</span>
-              <span className="text-[10px] text-muted-foreground/70 font-normal">({lang === "bn" ? "বিজ্ঞান ও মহাবিশ্ব বিষয়ক তাৎপর্য" : "Cosmic & Scientific Context"})</span>
-            </div>
-            {!isEditing && isAdmin && !hasScientificBnData && (
+          {!isEditing && collapsedRows.scientific_bn ? (
+            <>
+              <div className="flex items-center gap-2 text-xs font-semibold text-teal-700 dark:text-teal-300 group-hover:text-teal-800 dark:group-hover:text-teal-200">
+                <Microscope className="size-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
+                <span className="font-bold">{lang === "bn" ? "বৈজ্ঞানিক অনুবাদ" : "Scientific Translation (Bengali)"}</span>
+                <span className="text-[10px] text-muted-foreground/60 hidden sm:inline">({lang === "bn" ? "গুটিয়ে রাখা হয়েছে" : "Collapsed"})</span>
+              </div>
               <button
                 type="button"
-                onClick={() => onStartEdit(ayah)}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-600 dark:text-teal-400 hover:text-teal-700 bg-teal-500/10 hover:bg-teal-500/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
-                title="বৈজ্ঞানিক বাংলা অনুবাদ যোগ করুন"
+                className="inline-flex items-center gap-1 text-[10px] font-bold text-teal-700 dark:text-teal-300 bg-teal-500/10 group-hover:bg-teal-500/20 px-2 py-0.5 rounded-md border border-teal-500/30 shadow-2xs transition-all"
               >
-                <Edit3 className="size-2.5" />
-                <span>{lang === "bn" ? "লিখুন" : "Write"}</span>
+                <Plus className="size-2.5" />
+                <span>{lang === "bn" ? "দেখান" : "Expand"}</span>
               </button>
-            )}
-          </div>
-          {isEditing ? (
-            <Textarea
-              value={editForm.scientific_translation_bn}
-              onChange={(e) =>
-                setEditForm({ ...editForm, scientific_translation_bn: e.target.value })
-              }
-              className="mt-1 bg-background font-normal text-muted-foreground italic border-teal-500/30 focus-visible:ring-teal-500"
-              style={{ fontSize: `${translationFontSize}px` }}
-              placeholder="বৈজ্ঞানিক বাংলা অনুবাদ ইনপুট দিন..."
-            />
-          ) : hasScientificBnData ? (
-            <p
-              className="text-xs sm:text-sm font-normal italic text-foreground/90 leading-relaxed pl-5.5"
-              style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
-            >
-              <FormattedTranslation text={ayah.scientific_translation_bn} />
-            </p>
+            </>
           ) : (
-            <p className="text-xs text-muted-foreground/70 italic leading-relaxed pl-5.5">
-              {lang === "bn"
-                ? "এই আয়াতের বৈজ্ঞানিক অনুবাদ প্রস্তুত হচ্ছে..."
-                : "Scientific translation in progress..."}
-            </p>
+            <>
+              <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                <div className="flex items-center gap-2">
+                  <Microscope className="size-3.5 text-teal-600 dark:text-teal-400" />
+                  <span className="text-teal-700 dark:text-teal-300 font-bold">{lang === "bn" ? "বৈজ্ঞানিক অনুবাদ" : "Scientific Translation (Bengali)"}</span>
+                  <span className="text-[10px] text-muted-foreground/70 font-normal">({lang === "bn" ? "বিজ্ঞান ও মহাবিশ্ব বিষয়ক তাৎপর্য" : "Cosmic & Scientific Context"})</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  {!isEditing && isAdmin && !hasScientificBnData && (
+                    <button
+                      type="button"
+                      onClick={() => onStartEdit(ayah)}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-600 dark:text-teal-400 hover:text-teal-700 bg-teal-500/10 hover:bg-teal-500/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
+                      title="বৈজ্ঞানিক বাংলা অনুবাদ যোগ করুন"
+                    >
+                      <Edit3 className="size-2.5" />
+                      <span>{lang === "bn" ? "লিখুন" : "Write"}</span>
+                    </button>
+                  )}
+                  {!isEditing && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleCollapseRow("scientific_bn");
+                      }}
+                      className="inline-flex items-center gap-1 text-[10px] font-medium text-teal-700 dark:text-teal-300 hover:bg-teal-500/15 px-1.5 py-0.5 rounded-md border border-teal-500/30 transition-all cursor-pointer shadow-2xs"
+                      title={lang === "bn" ? "পুরো সুরার জন্য বৈজ্ঞানিক অনুবাদ গুটিয়ে নিন (−)" : "Collapse Scientific Translation (BN) (−)"}
+                    >
+                      <Minus className="size-2.5" />
+                      <span>{lang === "bn" ? "সংক্ষেপ" : "Collapse"}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+              {isEditing ? (
+                <Textarea
+                  value={editForm.scientific_translation_bn}
+                  onChange={(e) =>
+                    setEditForm({ ...editForm, scientific_translation_bn: e.target.value })
+                  }
+                  className="mt-1 bg-background font-normal text-muted-foreground italic border-teal-500/30 focus-visible:ring-teal-500"
+                  style={{ fontSize: `${translationFontSize}px` }}
+                  placeholder="বৈজ্ঞানিক বাংলা অনুবাদ ইনপুট দিন..."
+                />
+              ) : hasScientificBnData ? (
+                <p
+                  className="text-xs sm:text-sm font-normal italic text-foreground/90 leading-relaxed pl-5.5"
+                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                >
+                  <FormattedTranslation text={ayah.scientific_translation_bn} />
+                </p>
+              ) : (
+                <p className="text-xs text-muted-foreground/70 italic leading-relaxed pl-5.5">
+                  {lang === "bn"
+                    ? "এই আয়াতের বৈজ্ঞানিক অনুবাদ প্রস্তুত হচ্ছে..."
+                    : "Scientific translation in progress..."}
+                </p>
+              )}
+            </>
           )}
         </div>
 
         {/* Scientific Translation (English) */}
         <div
           style={{ display: isEditing || isAdmin || (showScientificEn && hasScientificEnData) ? "block" : "none" }}
-          className="rounded-xl border border-teal-500/20 bg-teal-500/[0.03] dark:bg-teal-500/[0.05] p-4 space-y-1.5 transition-colors hover:border-teal-500/40"
+          className={
+            !isEditing && collapsedRows.scientific_en
+              ? "rounded-xl border border-teal-500/20 bg-teal-500/[0.03] dark:bg-teal-500/[0.06] px-3.5 py-1.5 flex items-center justify-between cursor-pointer hover:bg-teal-500/[0.08] transition-all group shadow-2xs"
+              : "rounded-xl border border-teal-500/20 bg-teal-500/[0.03] dark:bg-teal-500/[0.05] p-4 space-y-1.5 transition-colors hover:border-teal-500/40"
+          }
+          onClick={
+            !isEditing && collapsedRows.scientific_en
+              ? () => onToggleCollapseRow("scientific_en")
+              : undefined
+          }
+          title={
+            !isEditing && collapsedRows.scientific_en
+              ? (lang === "bn" ? "পুরো সুরার জন্য Scientific Translation প্রসারিত করুন (+)" : "Expand Scientific Translation (EN) (+)")
+              : undefined
+          }
         >
-          <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <Microscope className="size-3.5 text-teal-600 dark:text-teal-400" />
-              <span className="text-teal-700 dark:text-teal-300 font-bold">Scientific Translation</span>
-              <span className="text-[10px] text-muted-foreground/70 font-normal hidden sm:inline">(English)</span>
-            </div>
-            {!isEditing && isAdmin && !hasScientificEnData && (
+          {!isEditing && collapsedRows.scientific_en ? (
+            <>
+              <div className="flex items-center gap-2 text-xs font-semibold text-teal-700 dark:text-teal-300 group-hover:text-teal-800 dark:group-hover:text-teal-200">
+                <Microscope className="size-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
+                <span className="font-bold">Scientific Translation (English)</span>
+                <span className="text-[10px] text-muted-foreground/60 hidden sm:inline">({lang === "bn" ? "গুটিয়ে রাখা হয়েছে" : "Collapsed"})</span>
+              </div>
               <button
                 type="button"
-                onClick={() => onStartEdit(ayah)}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-600 dark:text-teal-400 hover:text-teal-700 bg-teal-500/10 hover:bg-teal-500/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
-                title="Edit Scientific English translation"
+                className="inline-flex items-center gap-1 text-[10px] font-bold text-teal-700 dark:text-teal-300 bg-teal-500/10 group-hover:bg-teal-500/20 px-2 py-0.5 rounded-md border border-teal-500/30 shadow-2xs transition-all"
               >
-                <Edit3 className="size-2.5" />
-                <span>{lang === "bn" ? "লিখুন" : "Write"}</span>
+                <Plus className="size-2.5" />
+                <span>{lang === "bn" ? "দেখান" : "Expand"}</span>
               </button>
-            )}
-          </div>
-          {isEditing ? (
-            <Textarea
-              value={editForm.scientific_translation_en}
-              onChange={(e) =>
-                setEditForm({ ...editForm, scientific_translation_en: e.target.value })
-              }
-              className="font-serif italic mt-1 bg-background font-normal text-muted-foreground border-teal-500/30 focus-visible:ring-teal-500"
-              style={{ fontSize: `${translationFontSize}px` }}
-              placeholder="Scientific English translation..."
-            />
-          ) : hasScientificEnData ? (
-            <p
-              className="text-xs sm:text-sm font-normal text-muted-foreground font-serif italic leading-relaxed pl-5.5"
-              style={{ fontSize: `${Math.max(12, translationFontSize - 1)}px`, fontWeight: 400 }}
-            >
-              <FormattedTranslation text={ayah.scientific_translation_en} />
-            </p>
+            </>
           ) : (
-            <p className="text-xs text-muted-foreground/70 font-serif italic leading-relaxed pl-5.5">
-              Scientific translation in progress...
-            </p>
+            <>
+              <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                <div className="flex items-center gap-2">
+                  <Microscope className="size-3.5 text-teal-600 dark:text-teal-400" />
+                  <span className="text-teal-700 dark:text-teal-300 font-bold">Scientific Translation</span>
+                  <span className="text-[10px] text-muted-foreground/70 font-normal hidden sm:inline">(English)</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  {!isEditing && isAdmin && !hasScientificEnData && (
+                    <button
+                      type="button"
+                      onClick={() => onStartEdit(ayah)}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-600 dark:text-teal-400 hover:text-teal-700 bg-teal-500/10 hover:bg-teal-500/15 px-2 py-0.5 rounded cursor-pointer transition-colors shadow-2xs"
+                      title="Edit Scientific English translation"
+                    >
+                      <Edit3 className="size-2.5" />
+                      <span>{lang === "bn" ? "লিখুন" : "Write"}</span>
+                    </button>
+                  )}
+                  {!isEditing && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleCollapseRow("scientific_en");
+                      }}
+                      className="inline-flex items-center gap-1 text-[10px] font-medium text-teal-700 dark:text-teal-300 hover:bg-teal-500/15 px-1.5 py-0.5 rounded-md border border-teal-500/30 transition-all cursor-pointer shadow-2xs"
+                      title={lang === "bn" ? "পুরো সুরার জন্য Scientific Translation গুটিয়ে নিন (−)" : "Collapse Scientific Translation (EN) (−)"}
+                    >
+                      <Minus className="size-2.5" />
+                      <span>{lang === "bn" ? "সংক্ষেপ" : "Collapse"}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+              {isEditing ? (
+                <Textarea
+                  value={editForm.scientific_translation_en}
+                  onChange={(e) =>
+                    setEditForm({ ...editForm, scientific_translation_en: e.target.value })
+                  }
+                  className="font-serif italic mt-1 bg-background font-normal text-muted-foreground border-teal-500/30 focus-visible:ring-teal-500"
+                  style={{ fontSize: `${translationFontSize}px` }}
+                  placeholder="Scientific English translation..."
+                />
+              ) : hasScientificEnData ? (
+                <p
+                  className="text-xs sm:text-sm font-normal text-muted-foreground font-serif italic leading-relaxed pl-5.5"
+                  style={{ fontSize: `${Math.max(12, translationFontSize - 1)}px`, fontWeight: 400 }}
+                >
+                  <FormattedTranslation text={ayah.scientific_translation_en} />
+                </p>
+              ) : (
+                <p className="text-xs text-muted-foreground/70 font-serif italic leading-relaxed pl-5.5">
+                  Scientific translation in progress...
+                </p>
+              )}
+            </>
           )}
         </div>
 
         {/* আক্ষরিক অনুবাদ */}
         <div
           style={{ display: isEditing || (showConventionalBn && (hasConventionalBnData || isAdmin)) ? "block" : "none" }}
-          className="rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1 transition-colors hover:border-border/80"
+          className={
+            !isEditing && collapsedRows.conventional_bn
+              ? "rounded-xl border border-border/50 bg-muted/20 px-3.5 py-1.5 flex items-center justify-between cursor-pointer hover:bg-muted/40 transition-all group shadow-2xs"
+              : "rounded-xl border border-border/60 bg-muted/20 p-4 space-y-1 transition-colors hover:border-border/80"
+          }
+          onClick={
+            !isEditing && collapsedRows.conventional_bn
+              ? () => onToggleCollapseRow("conventional_bn")
+              : undefined
+          }
+          title={
+            !isEditing && collapsedRows.conventional_bn
+              ? (lang === "bn" ? "পুরো সুরার জন্য আক্ষরিক অনুবাদ প্রসারিত করুন (+)" : "Expand Conventional Translation (+)")
+              : undefined
+          }
         >
-          <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-            <FileText className="size-3.5 text-muted-foreground/80" />
-            <span>{lang === "bn" ? "আক্ষরিক অনুবাদ" : "Literal Translation"}</span>
-          </div>
-          {isEditing ? (
-            <Textarea
-              value={editForm.conventional_bn}
-              onChange={(e) =>
-                setEditForm({ ...editForm, conventional_bn: e.target.value })
-              }
-              className="mt-1 bg-background font-normal"
-              style={{ fontSize: `${translationFontSize}px` }}
-              placeholder="আক্ষরিক বাংলা অনুবাদ লিখুন বা সম্পাদনা করুন..."
-            />
+          {!isEditing && collapsedRows.conventional_bn ? (
+            <>
+              <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground group-hover:text-foreground">
+                <FileText className="size-3.5 text-muted-foreground/80 shrink-0" />
+                <span>{lang === "bn" ? "আক্ষরিক অনুবাদ" : "Literal Translation"}</span>
+                <span className="text-[10px] text-muted-foreground/60 hidden sm:inline">({lang === "bn" ? "গুটিয়ে রাখা হয়েছে" : "Collapsed"})</span>
+              </div>
+              <button
+                type="button"
+                className="inline-flex items-center gap-1 text-[10px] font-bold text-foreground/80 bg-background/80 group-hover:bg-background px-2 py-0.5 rounded-md border border-border/60 shadow-2xs transition-all"
+              >
+                <Plus className="size-2.5" />
+                <span>{lang === "bn" ? "দেখান" : "Expand"}</span>
+              </button>
+            </>
           ) : (
-            <p
-              className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
-              style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
-            >
-              <FormattedTranslation text={ayah.conventional_bn || (ayah as any).translation_bn || "আক্ষরিক বাংলা অনুবাদ লোড হচ্ছে..."} />
-            </p>
+            <>
+              <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
+                <div className="flex items-center gap-2">
+                  <FileText className="size-3.5 text-muted-foreground/80" />
+                  <span>{lang === "bn" ? "আক্ষরিক অনুবাদ" : "Literal Translation"}</span>
+                </div>
+                {!isEditing && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleCollapseRow("conventional_bn");
+                    }}
+                    className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 px-1.5 py-0.5 rounded-md border border-border/50 transition-all cursor-pointer shadow-2xs"
+                    title={lang === "bn" ? "পুরো সুরার জন্য আক্ষরিক অনুবাদ গুটিয়ে নিন (−)" : "Collapse Literal Translation (−)"}
+                  >
+                    <Minus className="size-2.5" />
+                    <span>{lang === "bn" ? "সংক্ষেপ" : "Collapse"}</span>
+                  </button>
+                )}
+              </div>
+              {isEditing ? (
+                <Textarea
+                  value={editForm.conventional_bn}
+                  onChange={(e) =>
+                    setEditForm({ ...editForm, conventional_bn: e.target.value })
+                  }
+                  className="mt-1 bg-background font-normal"
+                  style={{ fontSize: `${translationFontSize}px` }}
+                  placeholder="আক্ষরিক বাংলা অনুবাদ লিখুন বা সম্পাদনা করুন..."
+                />
+              ) : (
+                <p
+                  className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
+                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                >
+                  <FormattedTranslation text={ayah.conventional_bn || (ayah as any).translation_bn || "আক্ষরিক বাংলা অনুবাদ লোড হচ্ছে..."} />
+                </p>
+              )}
+            </>
           )}
         </div>
 
@@ -2254,162 +2586,407 @@ const AyahCard = React.memo(function AyahCard({
           <>
             {/* ৭.১ Sahih International */}
             {showSahih && (
-              <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
-                <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <Languages className="size-3.5 text-emerald-500" />
-                    <span className="text-foreground/90 font-bold">Sahih International</span>
-                    <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "সহীহ ইন্টারন্যাশনাল" : "Saheeh International"})</span>
-                    {isAdmin && !isSahihPublic && (
-                      <span className="text-[8px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/15 border border-amber-500/30 px-1 py-0.2 rounded inline-flex items-center gap-0.5 shrink-0" title="এই অনুবাদটি সাধারণ ভিজিটরদের জন্য বন্ধ">
-                        <Lock className="size-2 text-amber-500" />
-                        <span>{lang === "bn" ? "ভিজিটর বন্ধ" : "Locked"}</span>
-                      </span>
-                    )}
-                  </div>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20">
-                    {lang === "bn" ? "জনপ্রিয়" : "Most Popular"}
-                  </span>
-                </div>
-                <p
-                  className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
-                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+              collapsedRows.en_sahih ? (
+                <div
+                  onClick={() => onToggleCollapseRow("en_sahih")}
+                  className="rounded-xl border border-border/50 bg-muted/20 px-3.5 py-1.5 flex items-center justify-between cursor-pointer hover:bg-muted/40 transition-all group shadow-2xs"
+                  title={lang === "bn" ? "পুরো সুরার জন্য সহীহ ইন্টারন্যাশনাল প্রসারিত করুন (+)" : "Expand Sahih International (+)"}
                 >
-                  <FormattedTranslation text={ayah.english_translations?.sahih_international || ayah.conventional_en || (ayah as any).translation_en || (lang === "bn" ? "সহীহ ইন্টারন্যাশনাল অনুবাদ লোড হচ্ছে..." : "Loading Sahih International translation...")} />
-                </p>
-              </div>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground group-hover:text-foreground">
+                    <Languages className="size-3.5 text-emerald-500 shrink-0" />
+                    <span className="font-bold text-foreground/90">Sahih International</span>
+                    <span className="text-[10px] text-muted-foreground/60 hidden sm:inline">({lang === "bn" ? "গুটিয়ে রাখা হয়েছে" : "Collapsed"})</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1 text-[10px] font-bold text-foreground/80 bg-background/80 group-hover:bg-background px-2 py-0.5 rounded-md border border-border/60 shadow-2xs transition-all"
+                  >
+                    <Plus className="size-2.5" />
+                    <span>{lang === "bn" ? "দেখান" : "Expand"}</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
+                  <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <Languages className="size-3.5 text-emerald-500" />
+                      <span className="text-foreground/90 font-bold">Sahih International</span>
+                      <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "সহীহ ইন্টারন্যাশনাল" : "Saheeh International"})</span>
+                      {isAdmin && !isSahihPublic && (
+                        <span className="text-[8px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/15 border border-amber-500/30 px-1 py-0.2 rounded inline-flex items-center gap-0.5 shrink-0" title="এই অনুবাদটি সাধারণ ভিজিটরদের জন্য বন্ধ">
+                          <Lock className="size-2 text-amber-500" />
+                          <span>{lang === "bn" ? "ভিজিটর বন্ধ" : "Locked"}</span>
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20">
+                        {lang === "bn" ? "জনপ্রিয়" : "Most Popular"}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleCollapseRow("en_sahih");
+                        }}
+                        className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 px-1.5 py-0.5 rounded-md border border-border/50 transition-all cursor-pointer shadow-2xs"
+                        title={lang === "bn" ? "পুরো সুরার জন্য গুটিয়ে নিন (−)" : "Collapse Sahih International (−)"}
+                      >
+                        <Minus className="size-2.5" />
+                        <span>{lang === "bn" ? "সংক্ষেপ" : "Collapse"}</span>
+                      </button>
+                    </div>
+                  </div>
+                  <p
+                    className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
+                    style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                  >
+                    <FormattedTranslation text={ayah.english_translations?.sahih_international || ayah.conventional_en || (ayah as any).translation_en || (lang === "bn" ? "সহীহ ইন্টারন্যাশনাল অনুবাদ লোড হচ্ছে..." : "Loading Sahih International translation...")} />
+                  </p>
+                </div>
+              )
             )}
 
             {/* ৭.২ Pickthall */}
             {showPickthall && (
-              <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
-                <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <Languages className="size-3.5 text-sky-500" />
-                    <span className="text-foreground/90 font-bold">Pickthall</span>
-                    <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "মারমাডিউক পিকথল" : "Marmaduke Pickthall"})</span>
-                  </div>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20">
-                    {lang === "bn" ? "ধ্রুপদী ব্রিটিশ" : "Classic British"}
-                  </span>
-                </div>
-                <p
-                  className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
-                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+              collapsedRows.en_pickthall ? (
+                <div
+                  onClick={() => onToggleCollapseRow("en_pickthall")}
+                  className="rounded-xl border border-border/50 bg-muted/20 px-3.5 py-1.5 flex items-center justify-between cursor-pointer hover:bg-muted/40 transition-all group shadow-2xs"
+                  title={lang === "bn" ? "পুরো সুরার জন্য পিকথল অনুবাদ প্রসারিত করুন (+)" : "Expand Pickthall translation (+)"}
                 >
-                  <FormattedTranslation text={ayah.english_translations?.pickthall || (lang === "bn" ? "পিকথল অনুবাদ লোড হচ্ছে..." : "Loading Pickthall translation...")} />
-                </p>
-              </div>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground group-hover:text-foreground">
+                    <Languages className="size-3.5 text-sky-500 shrink-0" />
+                    <span className="font-bold text-foreground/90">Pickthall</span>
+                    <span className="text-[10px] text-muted-foreground/60 hidden sm:inline">({lang === "bn" ? "গুটিয়ে রাখা হয়েছে" : "Collapsed"})</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1 text-[10px] font-bold text-foreground/80 bg-background/80 group-hover:bg-background px-2 py-0.5 rounded-md border border-border/60 shadow-2xs transition-all"
+                  >
+                    <Plus className="size-2.5" />
+                    <span>{lang === "bn" ? "দেখান" : "Expand"}</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
+                  <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                    <div className="flex items-center gap-2">
+                      <Languages className="size-3.5 text-sky-500" />
+                      <span className="text-foreground/90 font-bold">Pickthall</span>
+                      <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "মারমাডিউক পিকথল" : "Marmaduke Pickthall"})</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20">
+                        {lang === "bn" ? "ধ্রুপদী ব্রিটিশ" : "Classic British"}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleCollapseRow("en_pickthall");
+                        }}
+                        className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 px-1.5 py-0.5 rounded-md border border-border/50 transition-all cursor-pointer shadow-2xs"
+                        title={lang === "bn" ? "পুরো সুরার জন্য গুটিয়ে নিন (−)" : "Collapse Pickthall (−)"}
+                      >
+                        <Minus className="size-2.5" />
+                        <span>{lang === "bn" ? "সংক্ষেপ" : "Collapse"}</span>
+                      </button>
+                    </div>
+                  </div>
+                  <p
+                    className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
+                    style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                  >
+                    <FormattedTranslation text={ayah.english_translations?.pickthall || (lang === "bn" ? "পিকথল অনুবাদ লোড হচ্ছে..." : "Loading Pickthall translation...")} />
+                  </p>
+                </div>
+              )
             )}
 
             {/* ৭.৩ Yusuf Ali */}
             {showYusufAli && (
-              <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
-                <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <Languages className="size-3.5 text-amber-500" />
-                    <span className="text-foreground/90 font-bold">Yusuf Ali</span>
-                    <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "আব্দুল্লাহ ইউসুফ আলী" : "Abdullah Yusuf Ali"})</span>
-                  </div>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20">
-                    {lang === "bn" ? "কাব্যিক সাহিত্যমান" : "Classic Poetic"}
-                  </span>
-                </div>
-                <p
-                  className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
-                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+              collapsedRows.en_yusuf_ali ? (
+                <div
+                  onClick={() => onToggleCollapseRow("en_yusuf_ali")}
+                  className="rounded-xl border border-border/50 bg-muted/20 px-3.5 py-1.5 flex items-center justify-between cursor-pointer hover:bg-muted/40 transition-all group shadow-2xs"
+                  title={lang === "bn" ? "পুরো সুরার জন্য ইউসুফ আলী অনুবাদ প্রসারিত করুন (+)" : "Expand Yusuf Ali translation (+)"}
                 >
-                  <FormattedTranslation text={ayah.english_translations?.yusuf_ali || (lang === "bn" ? "ইউসুফ আলী অনুবাদ লোড হচ্ছে..." : "Loading Yusuf Ali translation...")} />
-                </p>
-              </div>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground group-hover:text-foreground">
+                    <Languages className="size-3.5 text-amber-500 shrink-0" />
+                    <span className="font-bold text-foreground/90">Yusuf Ali</span>
+                    <span className="text-[10px] text-muted-foreground/60 hidden sm:inline">({lang === "bn" ? "গুটিয়ে রাখা হয়েছে" : "Collapsed"})</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1 text-[10px] font-bold text-foreground/80 bg-background/80 group-hover:bg-background px-2 py-0.5 rounded-md border border-border/60 shadow-2xs transition-all"
+                  >
+                    <Plus className="size-2.5" />
+                    <span>{lang === "bn" ? "দেখান" : "Expand"}</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
+                  <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                    <div className="flex items-center gap-2">
+                      <Languages className="size-3.5 text-amber-500" />
+                      <span className="text-foreground/90 font-bold">Yusuf Ali</span>
+                      <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "আব্দুল্লাহ ইউসুফ আলী" : "Abdullah Yusuf Ali"})</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20">
+                        {lang === "bn" ? "কাব্যিক সাহিত্যমান" : "Classic Poetic"}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleCollapseRow("en_yusuf_ali");
+                        }}
+                        className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 px-1.5 py-0.5 rounded-md border border-border/50 transition-all cursor-pointer shadow-2xs"
+                        title={lang === "bn" ? "পুরো সুরার জন্য গুটিয়ে নিন (−)" : "Collapse Yusuf Ali (−)"}
+                      >
+                        <Minus className="size-2.5" />
+                        <span>{lang === "bn" ? "সংক্ষেপ" : "Collapse"}</span>
+                      </button>
+                    </div>
+                  </div>
+                  <p
+                    className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
+                    style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                  >
+                    <FormattedTranslation text={ayah.english_translations?.yusuf_ali || (lang === "bn" ? "ইউসুফ আলী অনুবাদ লোড হচ্ছে..." : "Loading Yusuf Ali translation...")} />
+                  </p>
+                </div>
+              )
             )}
 
             {/* ৭.৪ Shakir */}
             {showShakir && (
-              <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
-                <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <Languages className="size-3.5 text-purple-500" />
-                    <span className="text-foreground/90 font-bold">Shakir</span>
-                    <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "এম. এইচ. শাকির" : "M. H. Shakir"})</span>
-                  </div>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20">
-                    {lang === "bn" ? "প্রাঞ্জল ও স্পষ্ট" : "Lucid"}
-                  </span>
-                </div>
-                <p
-                  className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
-                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+              collapsedRows.en_shakir ? (
+                <div
+                  onClick={() => onToggleCollapseRow("en_shakir")}
+                  className="rounded-xl border border-border/50 bg-muted/20 px-3.5 py-1.5 flex items-center justify-between cursor-pointer hover:bg-muted/40 transition-all group shadow-2xs"
+                  title={lang === "bn" ? "পুরো সুরার জন্য শাকির অনুবাদ প্রসারিত করুন (+)" : "Expand Shakir translation (+)"}
                 >
-                  <FormattedTranslation text={ayah.english_translations?.shakir || (lang === "bn" ? "শাকির অনুবাদ লোড হচ্ছে..." : "Loading Shakir translation...")} />
-                </p>
-              </div>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground group-hover:text-foreground">
+                    <Languages className="size-3.5 text-purple-500 shrink-0" />
+                    <span className="font-bold text-foreground/90">Shakir</span>
+                    <span className="text-[10px] text-muted-foreground/60 hidden sm:inline">({lang === "bn" ? "গুটিয়ে রাখা হয়েছে" : "Collapsed"})</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1 text-[10px] font-bold text-foreground/80 bg-background/80 group-hover:bg-background px-2 py-0.5 rounded-md border border-border/60 shadow-2xs transition-all"
+                  >
+                    <Plus className="size-2.5" />
+                    <span>{lang === "bn" ? "দেখান" : "Expand"}</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
+                  <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                    <div className="flex items-center gap-2">
+                      <Languages className="size-3.5 text-purple-500" />
+                      <span className="text-foreground/90 font-bold">Shakir</span>
+                      <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "এম. এইচ. শাকির" : "M. H. Shakir"})</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20">
+                        {lang === "bn" ? "প্রাঞ্জল ও স্পষ্ট" : "Lucid"}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleCollapseRow("en_shakir");
+                        }}
+                        className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 px-1.5 py-0.5 rounded-md border border-border/50 transition-all cursor-pointer shadow-2xs"
+                        title={lang === "bn" ? "পুরো সুরার জন্য গুটিয়ে নিন (−)" : "Collapse Shakir (−)"}
+                      >
+                        <Minus className="size-2.5" />
+                        <span>{lang === "bn" ? "সংক্ষেপ" : "Collapse"}</span>
+                      </button>
+                    </div>
+                  </div>
+                  <p
+                    className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
+                    style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                  >
+                    <FormattedTranslation text={ayah.english_translations?.shakir || (lang === "bn" ? "শাকির অনুবাদ লোড হচ্ছে..." : "Loading Shakir translation...")} />
+                  </p>
+                </div>
+              )
             )}
 
             {/* ৭.৫ Muhammad Sarwar */}
             {showSarwar && (
-              <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
-                <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <Languages className="size-3.5 text-teal-500" />
-                    <span className="text-foreground/90 font-bold">Muhammad Sarwar</span>
-                    <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "মুহাম্মদ সারওয়ার" : "Sheikh Muhammad Sarwar"})</span>
-                  </div>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20">
-                    {lang === "bn" ? "ব্যাখ্যামূলক" : "Explanatory"}
-                  </span>
-                </div>
-                <p
-                  className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
-                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+              collapsedRows.en_sarwar ? (
+                <div
+                  onClick={() => onToggleCollapseRow("en_sarwar")}
+                  className="rounded-xl border border-border/50 bg-muted/20 px-3.5 py-1.5 flex items-center justify-between cursor-pointer hover:bg-muted/40 transition-all group shadow-2xs"
+                  title={lang === "bn" ? "পুরো সুরার জন্য মুহাম্মদ সারওয়ার অনুবাদ প্রসারিত করুন (+)" : "Expand Sarwar translation (+)"}
                 >
-                  <FormattedTranslation text={ayah.english_translations?.muhammad_sarwar || (lang === "bn" ? "সারওয়ার অনুবাদ লোড হচ্ছে..." : "Loading Sarwar translation...")} />
-                </p>
-              </div>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground group-hover:text-foreground">
+                    <Languages className="size-3.5 text-teal-500 shrink-0" />
+                    <span className="font-bold text-foreground/90">Muhammad Sarwar</span>
+                    <span className="text-[10px] text-muted-foreground/60 hidden sm:inline">({lang === "bn" ? "গুটিয়ে রাখা হয়েছে" : "Collapsed"})</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1 text-[10px] font-bold text-foreground/80 bg-background/80 group-hover:bg-background px-2 py-0.5 rounded-md border border-border/60 shadow-2xs transition-all"
+                  >
+                    <Plus className="size-2.5" />
+                    <span>{lang === "bn" ? "দেখান" : "Expand"}</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
+                  <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                    <div className="flex items-center gap-2">
+                      <Languages className="size-3.5 text-teal-500" />
+                      <span className="text-foreground/90 font-bold">Muhammad Sarwar</span>
+                      <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "মুহাম্মদ সারওয়ার" : "Sheikh Muhammad Sarwar"})</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20">
+                        {lang === "bn" ? "ব্যাখ্যামূলক" : "Explanatory"}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleCollapseRow("en_sarwar");
+                        }}
+                        className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 px-1.5 py-0.5 rounded-md border border-border/50 transition-all cursor-pointer shadow-2xs"
+                        title={lang === "bn" ? "পুরো সুরার জন্য গুটিয়ে নিন (−)" : "Collapse Sarwar (−)"}
+                      >
+                        <Minus className="size-2.5" />
+                        <span>{lang === "bn" ? "সংক্ষেপ" : "Collapse"}</span>
+                      </button>
+                    </div>
+                  </div>
+                  <p
+                    className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
+                    style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                  >
+                    <FormattedTranslation text={ayah.english_translations?.muhammad_sarwar || (lang === "bn" ? "সারওয়ার অনুবাদ লোড হচ্ছে..." : "Loading Sarwar translation...")} />
+                  </p>
+                </div>
+              )
             )}
 
             {/* ৭.৬ Mohsin Khan */}
             {showMohsinKhan && (
-              <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
-                <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <Languages className="size-3.5 text-indigo-500" />
-                    <span className="text-foreground/90 font-bold">Mohsin Khan</span>
-                    <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "হিলালী ও মুহসিন খান" : "Al-Hilali & Muhsin Khan"})</span>
-                  </div>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20">
-                    {lang === "bn" ? "মদিনা স্ট্যান্ডার্ড" : "Madinah Standard"}
-                  </span>
-                </div>
-                <p
-                  className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
-                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+              collapsedRows.en_mohsin_khan ? (
+                <div
+                  onClick={() => onToggleCollapseRow("en_mohsin_khan")}
+                  className="rounded-xl border border-border/50 bg-muted/20 px-3.5 py-1.5 flex items-center justify-between cursor-pointer hover:bg-muted/40 transition-all group shadow-2xs"
+                  title={lang === "bn" ? "পুরো সুরার জন্য মোহসিন খান অনুবাদ প্রসারিত করুন (+)" : "Expand Mohsin Khan translation (+)"}
                 >
-                  <FormattedTranslation text={ayah.english_translations?.mohsin_khan || (lang === "bn" ? "মোহসিন খান অনুবাদ লোড হচ্ছে..." : "Loading Mohsin Khan translation...")} />
-                </p>
-              </div>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground group-hover:text-foreground">
+                    <Languages className="size-3.5 text-indigo-500 shrink-0" />
+                    <span className="font-bold text-foreground/90">Mohsin Khan</span>
+                    <span className="text-[10px] text-muted-foreground/60 hidden sm:inline">({lang === "bn" ? "গুটিয়ে রাখা হয়েছে" : "Collapsed"})</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1 text-[10px] font-bold text-foreground/80 bg-background/80 group-hover:bg-background px-2 py-0.5 rounded-md border border-border/60 shadow-2xs transition-all"
+                  >
+                    <Plus className="size-2.5" />
+                    <span>{lang === "bn" ? "দেখান" : "Expand"}</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
+                  <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                    <div className="flex items-center gap-2">
+                      <Languages className="size-3.5 text-indigo-500" />
+                      <span className="text-foreground/90 font-bold">Mohsin Khan</span>
+                      <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "হিলালী ও মুহসিন খান" : "Al-Hilali & Muhsin Khan"})</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20">
+                        {lang === "bn" ? "মদিনা স্ট্যান্ডার্ড" : "Madinah Standard"}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleCollapseRow("en_mohsin_khan");
+                        }}
+                        className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 px-1.5 py-0.5 rounded-md border border-border/50 transition-all cursor-pointer shadow-2xs"
+                        title={lang === "bn" ? "পুরো সুরার জন্য গুটিয়ে নিন (−)" : "Collapse Mohsin Khan (−)"}
+                      >
+                        <Minus className="size-2.5" />
+                        <span>{lang === "bn" ? "সংক্ষেপ" : "Collapse"}</span>
+                      </button>
+                    </div>
+                  </div>
+                  <p
+                    className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
+                    style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                  >
+                    <FormattedTranslation text={ayah.english_translations?.mohsin_khan || (lang === "bn" ? "মোহসিন খান অনুবাদ লোড হচ্ছে..." : "Loading Mohsin Khan translation...")} />
+                  </p>
+                </div>
+              )
             )}
 
             {/* ৭.৭ Arberry */}
             {showArberry && (
-              <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
-                <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <Languages className="size-3.5 text-rose-500" />
-                    <span className="text-foreground/90 font-bold">Arberry</span>
-                    <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "আর্থার জন আর্বেরি" : "A. J. Arberry"})</span>
-                  </div>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20">
-                    {lang === "bn" ? "একাডেমিক ছন্দময়" : "Literary Academic"}
-                  </span>
-                </div>
-                <p
-                  className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
-                  style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+              collapsedRows.en_arberry ? (
+                <div
+                  onClick={() => onToggleCollapseRow("en_arberry")}
+                  className="rounded-xl border border-border/50 bg-muted/20 px-3.5 py-1.5 flex items-center justify-between cursor-pointer hover:bg-muted/40 transition-all group shadow-2xs"
+                  title={lang === "bn" ? "পুরো সুরার জন্য আর্বেরি অনুবাদ প্রসারিত করুন (+)" : "Expand Arberry translation (+)"}
                 >
-                  <FormattedTranslation text={ayah.english_translations?.arberry || (lang === "bn" ? "আর্বেরি অনুবাদ লোড হচ্ছে..." : "Loading Arberry translation...")} />
-                </p>
-              </div>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground group-hover:text-foreground">
+                    <Languages className="size-3.5 text-rose-500 shrink-0" />
+                    <span className="font-bold text-foreground/90">Arberry</span>
+                    <span className="text-[10px] text-muted-foreground/60 hidden sm:inline">({lang === "bn" ? "গুটিয়ে রাখা হয়েছে" : "Collapsed"})</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1 text-[10px] font-bold text-foreground/80 bg-background/80 group-hover:bg-background px-2 py-0.5 rounded-md border border-border/60 shadow-2xs transition-all"
+                  >
+                    <Plus className="size-2.5" />
+                    <span>{lang === "bn" ? "দেখান" : "Expand"}</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-1.5 transition-colors hover:border-border/80">
+                  <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                    <div className="flex items-center gap-2">
+                      <Languages className="size-3.5 text-rose-500" />
+                      <span className="text-foreground/90 font-bold">Arberry</span>
+                      <span className="text-[11px] text-muted-foreground hidden sm:inline">({lang === "bn" ? "আর্থার জন আর্বেরি" : "A. J. Arberry"})</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20">
+                        {lang === "bn" ? "একাডেমিক ছন্দময়" : "Literary Academic"}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleCollapseRow("en_arberry");
+                        }}
+                        className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 px-1.5 py-0.5 rounded-md border border-border/50 transition-all cursor-pointer shadow-2xs"
+                        title={lang === "bn" ? "পুরো সুরার জন্য গুটিয়ে নিন (−)" : "Collapse Arberry (−)"}
+                      >
+                        <Minus className="size-2.5" />
+                        <span>{lang === "bn" ? "সংক্ষেপ" : "Collapse"}</span>
+                      </button>
+                    </div>
+                  </div>
+                  <p
+                    className="text-sm font-normal text-foreground/90 leading-relaxed pl-5.5"
+                    style={{ fontSize: `${translationFontSize}px`, fontWeight: 400 }}
+                  >
+                    <FormattedTranslation text={ayah.english_translations?.arberry || (lang === "bn" ? "আর্বেরি অনুবাদ লোড হচ্ছে..." : "Loading Arberry translation...")} />
+                  </p>
+                </div>
+              )
             )}
           </>
         )}
@@ -2418,15 +2995,47 @@ const AyahCard = React.memo(function AyahCard({
       {/* [৪] অভিধান ও পরিভাষা বিভক্তি / Ayah Lexicon Division */}
       <div
         style={{ display: isAnyLexiconVisible ? "block" : "none" }}
-        className="rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-3 transition-colors hover:border-border/80"
+        className={
+          collapsedRows.lexicon_division
+            ? "rounded-xl border border-border/50 bg-muted/20 px-3.5 py-1.5 flex items-center justify-between cursor-pointer hover:bg-muted/40 transition-all group shadow-2xs"
+            : "rounded-xl border border-border/60 bg-muted/20 p-3.5 sm:p-4 space-y-3 transition-colors hover:border-border/80"
+        }
+        onClick={
+          collapsedRows.lexicon_division
+            ? () => onToggleCollapseRow("lexicon_division")
+            : undefined
+        }
+        title={
+          collapsedRows.lexicon_division
+            ? (lang === "bn" ? "পুরো সুরার জন্য শব্দার্থ ও বিভক্তি প্রসারিত করুন (+)" : "Expand Lexicon Division (+)")
+            : undefined
+        }
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-border/50">
-          <div className="flex items-center gap-2 text-xs font-bold text-foreground">
-            <Layers className="size-4 text-primary" />
-            <span>{lang === "bn" ? "আয়াতের শব্দার্থ ও লেক্সিকন বিভক্তি" : "Ayah Lexicon Division"}</span>
-          </div>
+        {collapsedRows.lexicon_division ? (
+          <>
+            <div className="flex items-center gap-2 text-xs font-bold text-foreground group-hover:text-primary">
+              <Layers className="size-4 text-primary shrink-0" />
+              <span>{lang === "bn" ? "আয়াতের শব্দার্থ ও লেক্সিকন বিভক্তি" : "Ayah Lexicon Division"}</span>
+              <span className="text-[10px] text-muted-foreground/60 hidden sm:inline font-normal">({lang === "bn" ? "গুটিয়ে রাখা হয়েছে" : "Collapsed"})</span>
+            </div>
+            <button
+              type="button"
+              className="inline-flex items-center gap-1 text-[10px] font-bold text-foreground/80 bg-background/80 group-hover:bg-background px-2 py-0.5 rounded-md border border-border/60 shadow-2xs transition-all"
+            >
+              <Plus className="size-2.5" />
+              <span>{lang === "bn" ? "দেখান" : "Expand"}</span>
+            </button>
+          </>
+        ) : (
+          <>
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-border/50">
+              <div className="flex items-center gap-2 text-xs font-bold text-foreground">
+                <Layers className="size-4 text-primary" />
+                <span>{lang === "bn" ? "আয়াতের শব্দার্থ ও লেক্সিকন বিভক্তি" : "Ayah Lexicon Division"}</span>
+              </div>
 
-          <div className="flex items-center gap-1 bg-background/80 p-0.5 rounded-lg border border-border/60 text-[11px] overflow-x-auto max-w-full">
+              <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1 bg-background/80 p-0.5 rounded-lg border border-border/60 text-[11px] overflow-x-auto max-w-full">
             {isConvEnabled && (
               <button
                 type="button"
@@ -2478,7 +3087,20 @@ const AyahCard = React.memo(function AyahCard({
               📑 {lang === "bn" ? "সকল বিভক্তি" : "All Views"}
             </button>
           </div>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleCollapseRow("lexicon_division");
+            }}
+            className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 px-1.5 py-0.5 rounded-md border border-border/50 transition-all cursor-pointer shadow-2xs shrink-0"
+            title={lang === "bn" ? "পুরো সুরার জন্য লেক্সিকন বিভক্তি গুটিয়ে নিন (−)" : "Collapse Lexicon Division for entire surah (−)"}
+          >
+            <Minus className="size-2.5" />
+            <span>{lang === "bn" ? "সংক্ষেপ" : "Collapse"}</span>
+          </button>
         </div>
+      </div>
 
         {/* Render Divided Modes */}
         <div className="space-y-3">
@@ -2587,6 +3209,8 @@ const AyahCard = React.memo(function AyahCard({
             </div>
           )}
         </div>
+          </>
+        )}
       </div>
 
       {/* [৪.১] লেক্সিকন নোট ও গভীর গবেষণা (Lexicon Notes) */}
@@ -2614,7 +3238,12 @@ const AyahCard = React.memo(function AyahCard({
           </div>
         ) : (
           hasLexiconNotesData && (
-            <LexiconNotesCard notes={ayah.lexicon_modern_notes} lang={lang} />
+            <LexiconNotesCard
+              notes={ayah.lexicon_modern_notes}
+              lang={lang}
+              isCollapsed={Boolean(collapsedRows.lexicon_notes)}
+              onToggleCollapse={() => onToggleCollapseRow("lexicon_notes")}
+            />
           )
         )}
       </div>
@@ -2787,6 +3416,65 @@ function SurahDetailPage() {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
   }, [surahId, search.ayah]);
+
+  // লাইভ সারি কলাপ্স স্টেট (LocalStorage পারসিস্টেন্স সহ পুরো সুরার জন্য প্রযোজ্য)
+  const [collapsedRows, setCollapsedRows] = useState<Record<string, boolean>>(() => {
+    if (typeof window === "undefined") return {};
+    try {
+      const saved = localStorage.getItem("quran_explorer_collapsed_rows_v1");
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  const handleToggleCollapseRow = useCallback((rowKey: string) => {
+    setCollapsedRows((prev) => {
+      const next = { ...prev, [rowKey]: !prev[rowKey] };
+      try {
+        localStorage.setItem("quran_explorer_collapsed_rows_v1", JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  }, []);
+
+  const handleCollapseAllRows = useCallback(() => {
+    const allCollapsed: Record<string, boolean> = {
+      transliteration: true,
+      modern_bn: true,
+      modern_en: true,
+      scientific_bn: true,
+      scientific_en: true,
+      conventional_bn: true,
+      en_sahih: true,
+      en_pickthall: true,
+      en_yusuf_ali: true,
+      en_shakir: true,
+      en_sarwar: true,
+      en_mohsin_khan: true,
+      en_arberry: true,
+      lexicon_division: true,
+      lexicon_notes: true,
+    };
+    setCollapsedRows(allCollapsed);
+    try {
+      localStorage.setItem("quran_explorer_collapsed_rows_v1", JSON.stringify(allCollapsed));
+    } catch {}
+    toast.info(lang === "bn" ? "সুরার সকল সারি গুটিয়ে রাখা হয়েছে" : "All rows collapsed for this surah");
+  }, [lang]);
+
+  const handleExpandAllRows = useCallback(() => {
+    const allExpanded: Record<string, boolean> = {};
+    setCollapsedRows(allExpanded);
+    try {
+      localStorage.setItem("quran_explorer_collapsed_rows_v1", JSON.stringify(allExpanded));
+    } catch {}
+    toast.success(lang === "bn" ? "সুরার সকল সারি প্রসারিত করা হয়েছে" : "All rows expanded for this surah");
+  }, [lang]);
+
+  const isAnyRowCollapsed = useMemo(() => {
+    return Object.values(collapsedRows).some(Boolean);
+  }, [collapsedRows]);
 
   const [cachedAyahs, setCachedAyahs] = useState<Set<number>>(new Set());
   const [downloadingAyahsMap, setDownloadingAyahsMap] = useState<Record<number, boolean>>({});
@@ -4571,6 +5259,35 @@ function SurahDetailPage() {
               <span className="ml-1 text-[11px] font-medium">{lang === "bn" ? "সিঙ্ক" : "Sync"}</span>
             </Button>
 
+            {/* লাইভ সারি কলাপ্স / এক্সপ্যান্ড বাটন */}
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={isAnyRowCollapsed ? handleExpandAllRows : handleCollapseAllRows}
+              className={`h-7 px-2 text-[11px] font-medium transition-all shrink-0 cursor-pointer flex items-center gap-1 ${
+                isAnyRowCollapsed
+                  ? "bg-primary/10 text-primary border-primary/40 font-semibold"
+                  : "text-muted-foreground hover:text-foreground hover:border-primary/40"
+              }`}
+              title={
+                isAnyRowCollapsed
+                  ? (lang === "bn" ? "সুরার সকল গুটিয়ে রাখা সারি এক ক্লিকে খুলুন" : "Expand all collapsed rows")
+                  : (lang === "bn" ? "স্ক্রল কমাতে সুরার সকল সারি এক ক্লিকে গুটিয়ে নিন" : "Collapse all rows to minimize scrolling")
+              }
+            >
+              {isAnyRowCollapsed ? (
+                <>
+                  <UnfoldVertical className="size-3.5 text-primary" />
+                  <span className="hidden sm:inline">{lang === "bn" ? "সব খুলুন" : "Expand All"}</span>
+                </>
+              ) : (
+                <>
+                  <FoldVertical className="size-3.5" />
+                  <span className="hidden sm:inline">{lang === "bn" ? "সব গুটিয়ে নিন" : "Collapse All"}</span>
+                </>
+              )}
+            </Button>
+
             {/* সুরা / আয়াত শেয়ার বাটন */}
             <Button
               size="sm"
@@ -4787,6 +5504,8 @@ function SurahDetailPage() {
               onCancelEdit={handleCancelEdit}
               onSelectWord={setSelectedWordInfo}
               activeWordPos={isPlaying ? activeWordPos : null}
+              collapsedRows={collapsedRows}
+              onToggleCollapseRow={handleToggleCollapseRow}
             />
           );
         })}
