@@ -860,7 +860,7 @@ export default {
             const socialTitle = "কুরআন আয়াত ফটোকার্ড জেনারেটর — কুরআন অন্বেষা (Quran Explorer)";
             const pageDesc = "পবিত্র কুরআনের যেকোনো সুরার নির্দিষ্ট আয়াতের শব্দে শব্দে অর্থ ও বিজ্ঞানভিত্তিক অনুবাদের দৃষ্টিনন্দন ফটোকার্ড তৈরি করুন এবং হাই-রেজোলিউশন ইমেজ ডাউনলোড ও শেয়ার করুন।";
             const photocardUrl = "https://quraan.bd/photocard";
-            const ogImage = "https://quraan.bd/og/photocard.png?v=gold1";
+            const ogImage = "https://quraan.bd/og/photocard-preview.jpg?v=mockup-ui-20261025";
 
             if (html.includes("<title>")) {
               html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(pageTitle)}<\/title>`);
@@ -880,7 +880,7 @@ export default {
     <meta property="og:description" content="${escapeHtml(pageDesc)}" />
     <meta property="og:image" content="${ogImage}" />
     <meta property="og:image:secure_url" content="${ogImage}" />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${escapeHtml(socialTitle)}" />

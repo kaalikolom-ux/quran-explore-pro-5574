@@ -547,13 +547,13 @@ export async function generatePhotocardMockupOg(outPngPath, outJpgPath) {
       { input: roundedWindow, top: topOffset, left: leftOffset },
       { input: outerBorderSvg, top: topOffset - 1, left: leftOffset - 1 }
     ])
-    .png({ quality: 95, compressionLevel: 8 })
+    .png({ quality: 95, compressionLevel: 7, palette: false })
     .toBuffer();
 
   fs.writeFileSync(outPngPath, finalPng);
 
   await sharp(finalPng)
-    .jpeg({ quality: 92, mozjpeg: true })
+    .jpeg({ quality: 94, mozjpeg: true })
     .toFile(outJpgPath);
 }
 
@@ -588,8 +588,13 @@ export async function generateSiteOgImages() {
   // 2. Dedicated Photocard OG Image (Ultra Mockup)
   const photocardPngPath = path.join(ogDir, 'photocard.png');
   const photocardJpgPath = path.join(ogDir, 'photocard.jpg');
+  const photocardPreviewPngPath = path.join(ogDir, 'photocard-preview.png');
+  const photocardPreviewJpgPath = path.join(ogDir, 'photocard-preview.jpg');
+
   await generatePhotocardMockupOg(photocardPngPath, photocardJpgPath);
-  console.log('✅ Generated public/og/photocard.png & photocard.jpg (1200x630)');
+  fs.copyFileSync(photocardPngPath, photocardPreviewPngPath);
+  fs.copyFileSync(photocardJpgPath, photocardPreviewJpgPath);
+  console.log('✅ Generated public/og/photocard.png & photocard.jpg & photocard-preview.jpg (1200x630)');
 
   // 3. Sync to .output/public if it exists
   const outputPublic = path.join(rootDir, '.output', 'public');
@@ -605,6 +610,8 @@ export async function generateSiteOgImages() {
     }
     fs.copyFileSync(photocardPngPath, path.join(outputOgDir, 'photocard.png'));
     fs.copyFileSync(photocardJpgPath, path.join(outputOgDir, 'photocard.jpg'));
+    fs.copyFileSync(photocardPreviewPngPath, path.join(outputOgDir, 'photocard-preview.png'));
+    fs.copyFileSync(photocardPreviewJpgPath, path.join(outputOgDir, 'photocard-preview.jpg'));
     console.log('✅ Synced to .output/public/og/*');
   }
 
