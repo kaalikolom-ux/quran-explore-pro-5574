@@ -1,3 +1,23 @@
+/og-preview.png
+  Cache-Control: public, max-age=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-cache
+  Access-Control-Allow-Origin: *
+
+/og-preview.jpg
+  Cache-Control: public, max-age=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-cache
+  Access-Control-Allow-Origin: *
+
+/og-image.png
+  Cache-Control: public, max-age=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-cache
+  Access-Control-Allow-Origin: *
+
+/og-image.jpg
+  Cache-Control: public, max-age=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-cache
+  Access-Control-Allow-Origin: *
+
 /embed/*
   Content-Security-Policy: default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; connect-src 'self' https:; frame-ancestors *;
   Access-Control-Allow-Origin: *

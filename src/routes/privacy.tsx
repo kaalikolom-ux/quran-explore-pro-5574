@@ -17,14 +17,14 @@ export const Route = createFileRoute("/privacy")({
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
       { property: "og:title", content: "গোপনীয়তা নীতি (Privacy Policy) — কুরআন অন্বেষা | Quran Explorer" },
       { property: "og:description", content: "কুরআন অন্বেষা প্ল্যাটফর্মের গোপনীয়তা নীতি এবং ব্যবহারকারীর তথ্যের সুরক্ষা সংক্রান্ত বিস্তারিত বিবরণ।" },
-      { property: "og:image", content: "https://quraan.bd/og-image.jpg" },
-      { property: "og:image:secure_url", content: "https://quraan.bd/og-image.jpg" },
+      { property: "og:image", content: "https://quraan.bd/og-preview.jpg" },
+      { property: "og:image:secure_url", content: "https://quraan.bd/og-preview.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "পবিত্র কুরআন — বুঝে পড়ুন | কুরআন অন্বেষা" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://quraan.bd/og-image.jpg" },
+      { name: "twitter:image", content: "https://quraan.bd/og-preview.jpg" },
     ],
     links: [
       { rel: "canonical", href: "https://quraan.bd/privacy" }

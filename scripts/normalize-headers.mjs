@@ -128,6 +128,34 @@ export function normalizeHeadersFile(filePath) {
     }
   }
 
+  // Ensure root OG social share images are revalidated so social preview updates propagate immediately
+  const ogImageRoutes = [
+    "/og-image.jpg",
+    "/og-image.png",
+    "/og-preview.jpg",
+    "/og-preview.png",
+  ];
+  for (const ogRoute of ogImageRoutes) {
+    if (!sections.has(ogRoute)) {
+      sections.set(ogRoute, new Map());
+      pathOrder.unshift(ogRoute);
+    }
+    const m = sections.get(ogRoute);
+    m.set("cache-control", {
+      originalName: "Cache-Control",
+      value: "public, max-age=0, must-revalidate",
+    });
+    m.set("cloudflare-cdn-cache-control", {
+      originalName: "Cloudflare-CDN-Cache-Control",
+      value: "no-cache",
+    });
+    m.set("access-control-allow-origin", {
+      originalName: "Access-Control-Allow-Origin",
+      value: "*",
+    });
+    m.delete("expires");
+  }
+
   // Rebuild output
   const outputLines = [];
   for (const p of pathOrder) {

@@ -235,32 +235,38 @@ export function generateSiteOgSvg() {
 }
 
 export async function generateSiteOgImages() {
-  console.log('🎨 Generating Brand New Golden Site Open Graph Images (og-image.jpg / og-image.png)...');
+  console.log('🎨 Generating Brand New Golden Site Open Graph Images (og-image.jpg / og-preview.jpg)...');
 
   const svg = generateSiteOgSvg();
   const svgBuffer = Buffer.from(svg);
 
   const pngPath = path.join(publicDir, 'og-image.png');
   const jpgPath = path.join(publicDir, 'og-image.jpg');
+  const previewPngPath = path.join(publicDir, 'og-preview.png');
+  const previewJpgPath = path.join(publicDir, 'og-preview.jpg');
 
   // Generate PNG (Lossless 1200x630)
   await sharp(svgBuffer)
     .png({ quality: 95, compressionLevel: 8 })
     .toFile(pngPath);
-  console.log('✅ Generated public/og-image.png (1200x630)');
+  fs.copyFileSync(pngPath, previewPngPath);
+  console.log('✅ Generated public/og-image.png & public/og-preview.png (1200x630)');
 
   // Generate JPG (Optimized 1200x630, Quality 92)
   await sharp(svgBuffer)
     .jpeg({ quality: 92, mozjpeg: true })
     .toFile(jpgPath);
-  console.log('✅ Generated public/og-image.jpg (1200x630)');
+  fs.copyFileSync(jpgPath, previewJpgPath);
+  console.log('✅ Generated public/og-image.jpg & public/og-preview.jpg (1200x630)');
 
   // Also sync to .output/public if it exists
   const outputPublic = path.join(rootDir, '.output', 'public');
   if (fs.existsSync(outputPublic)) {
     fs.copyFileSync(pngPath, path.join(outputPublic, 'og-image.png'));
     fs.copyFileSync(jpgPath, path.join(outputPublic, 'og-image.jpg'));
-    console.log('✅ Synced to .output/public/og-image.*');
+    fs.copyFileSync(previewPngPath, path.join(outputPublic, 'og-preview.png'));
+    fs.copyFileSync(previewJpgPath, path.join(outputPublic, 'og-preview.jpg'));
+    console.log('✅ Synced to .output/public/og-*');
   }
 
   console.log('✨ Site Open Graph Image generation complete!');
