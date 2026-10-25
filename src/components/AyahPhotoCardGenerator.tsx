@@ -7,6 +7,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Shuffle,
   Eye,
   Sliders,
@@ -232,6 +233,32 @@ export function AyahPhotoCardGenerator({
       return num >= fromAyah && num <= toAyah;
     });
   }, [surahAyahs, fromAyah, toAyah]);
+
+  // Pre-computed options for Ayah comboboxes
+  const fromAyahOptions = useMemo(() => {
+    const total = currentSurahMeta.total_verses || 7;
+    return Array.from({ length: total }, (_, i) => {
+      const a = i + 1;
+      return {
+        value: a,
+        label: `${localNumber(a, "bn")} (${a})`,
+      };
+    });
+  }, [currentSurahMeta.total_verses]);
+
+  const toAyahOptions = useMemo(() => {
+    const total = currentSurahMeta.total_verses || 7;
+    const count = Math.min(7, total - fromAyah + 1);
+    return Array.from({ length: Math.max(1, count) }, (_, i) => {
+      const a = fromAyah + i;
+      const span = a - fromAyah + 1;
+      return {
+        value: a,
+        label: `${localNumber(a, "bn")} (${a})`,
+        secondary: span === 1 ? "১টি আয়াত" : `${localNumber(span, "bn")}টি আয়াত`,
+      };
+    });
+  }, [currentSurahMeta.total_verses, fromAyah]);
 
   // Parse Reference input (e.g. "4:142" or "4:142-144" or "৪:১৪২")
   const handleParseReference = (text: string) => {
@@ -581,49 +608,57 @@ export function AyahPhotoCardGenerator({
                 </select>
               </div>
 
-              {/* From Ayah */}
-              <div className="sm:col-span-3 space-y-1">
-                <Label className="text-[11px] font-medium text-muted-foreground">আয়াত</Label>
-                <select
+              {/* From Ayah (Typeable & Selectable Combobox) */}
+              <div className="sm:col-span-3">
+                <AyahCombobox
+                  label="আয়াত (শুরু)"
                   value={fromAyah}
-                  onChange={(e) => {
-                    const val = Number(e.target.value);
-                    setFromAyah(val);
-                    const newTo = val > toAyah ? val : toAyah;
-                    if (val > toAyah) setToAyah(val);
-                    setReferenceInput(newTo !== val ? `${selectedSurahId}:${val}-${newTo}` : `${selectedSurahId}:${val}`);
+                  min={1}
+                  max={currentSurahMeta.total_verses || 7}
+                  placeholder="যেমন: ৩৪"
+                  onChange={(newFrom) => {
+                    const wasSingleAyah = toAyah === fromAyah;
+                    setFromAyah(newFrom);
+                    let newTo = toAyah;
+                    if (wasSingleAyah || newFrom > toAyah) {
+                      newTo = newFrom;
+                      setToAyah(newFrom);
+                    } else if (toAyah > newFrom + 6) {
+                      newTo = newFrom + 6;
+                      setToAyah(newTo);
+                    }
+                    setReferenceInput(
+                      newTo !== newFrom
+                        ? `${selectedSurahId}:${newFrom}-${newTo}`
+                        : `${selectedSurahId}:${newFrom}`
+                    );
                   }}
-                  className="h-9 w-full rounded-lg border border-input bg-background px-2 text-xs font-bold text-foreground focus:outline-hidden focus:ring-1 focus:ring-primary"
-                >
-                  {Array.from({ length: currentSurahMeta.total_verses || 7 }, (_, i) => i + 1).map((a) => (
-                    <option key={a} value={a}>
-                      {localNumber(a, "bn")} ({a})
-                    </option>
-                  ))}
-                </select>
+                  options={fromAyahOptions}
+                />
               </div>
 
-              {/* To Ayah (Optional range up to 5 ayahs) */}
-              <div className="sm:col-span-3 space-y-1">
-                <Label className="text-[11px] font-medium text-muted-foreground">পর্যন্ত</Label>
-                <select
+              {/* To Ayah (Typeable & Selectable Combobox) */}
+              <div className="sm:col-span-3">
+                <AyahCombobox
+                  label="পর্যন্ত (শেষ)"
                   value={toAyah}
-                  onChange={(e) => {
-                    const val = Number(e.target.value);
-                    setToAyah(val);
-                    setReferenceInput(val !== fromAyah ? `${selectedSurahId}:${fromAyah}-${val}` : `${selectedSurahId}:${fromAyah}`);
+                  min={fromAyah}
+                  max={Math.min(currentSurahMeta.total_verses || 7, fromAyah + 6)}
+                  placeholder="যেমন: ৩৪"
+                  onChange={(newTo) => {
+                    const clampedTo = Math.max(
+                      fromAyah,
+                      Math.min(newTo, currentSurahMeta.total_verses || 7)
+                    );
+                    setToAyah(clampedTo);
+                    setReferenceInput(
+                      clampedTo !== fromAyah
+                        ? `${selectedSurahId}:${fromAyah}-${clampedTo}`
+                        : `${selectedSurahId}:${fromAyah}`
+                    );
                   }}
-                  className="h-9 w-full rounded-lg border border-input bg-background px-2 text-xs font-bold text-foreground focus:outline-hidden focus:ring-1 focus:ring-primary"
-                >
-                  {Array.from(
-                    { length: Math.min(5, Math.max(1, (currentSurahMeta.total_verses || 7) - fromAyah + 1)) },
-                    (_, i) => fromAyah + i
-                  ).map((a) => (
-                    <option key={a} value={a}>
-                      {a === fromAyah ? "— (১টি)" : `${localNumber(a, "bn")} (${a})`}
-                    </option>
-                  ))}
-                </select>
+                  options={toAyahOptions}
+                />
               </div>
             </div>
 
@@ -1199,6 +1234,194 @@ export function AyahPhotoCardGenerator({
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// AyahCombobox: Allows both direct numeric typing (34 or ৩৪) and dropdown selection
+// ---------------------------------------------------------------------------
+interface AyahComboboxProps {
+  label: string;
+  value: number;
+  min?: number;
+  max: number;
+  onChange: (val: number) => void;
+  options: { value: number; label: string; secondary?: string }[];
+  placeholder?: string;
+}
+
+function AyahCombobox({
+  label,
+  value,
+  min = 1,
+  max,
+  onChange,
+  options,
+  placeholder,
+}: AyahComboboxProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [inputValue, setInputValue] = useState<string>(String(value));
+  const containerRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // Sync internal input value when external value changes
+  useEffect(() => {
+    setInputValue(String(value));
+  }, [value]);
+
+  // Handle clicking outside to close dropdown
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+        setInputValue(String(value));
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [value]);
+
+  // Auto-scroll to selected item when opened
+  useEffect(() => {
+    if (isOpen && listRef.current) {
+      const activeEl = listRef.current.querySelector("[data-active='true']");
+      if (activeEl) {
+        activeEl.scrollIntoView({ block: "nearest" });
+      }
+    }
+  }, [isOpen]);
+
+  const handleInputChange = (rawText: string) => {
+    // Convert Bengali digits to English
+    const normalized = rawText.replace(/[০-৯]/g, (d) => String("০১২৩৪৫৬৭৮৯".indexOf(d)));
+    const cleanDigits = normalized.replace(/\D/g, "");
+    setInputValue(cleanDigits);
+
+    if (cleanDigits) {
+      const parsed = parseInt(cleanDigits, 10);
+      if (!isNaN(parsed) && parsed >= min) {
+        const clamped = Math.min(parsed, max);
+        onChange(clamped);
+      }
+    }
+  };
+
+  const handleInputBlur = () => {
+    if (!inputValue) {
+      setInputValue(String(value));
+      return;
+    }
+    const normalized = inputValue.replace(/[০-৯]/g, (d) => String("০১২৩৪৫৬৭৮৯".indexOf(d)));
+    const parsed = parseInt(normalized, 10);
+    if (isNaN(parsed) || parsed < min) {
+      onChange(min);
+      setInputValue(String(min));
+    } else if (parsed > max) {
+      onChange(max);
+      setInputValue(String(max));
+    } else {
+      onChange(parsed);
+      setInputValue(String(parsed));
+    }
+  };
+
+  const handleSelect = (val: number) => {
+    onChange(val);
+    setInputValue(String(val));
+    setIsOpen(false);
+  };
+
+  const filteredOptions = useMemo(() => {
+    if (!inputValue.trim()) return options;
+    const clean = inputValue.replace(/[০-৯]/g, (d) => String("০১২৩৪৫৬৭৮৯".indexOf(d))).trim();
+    const filtered = options.filter(
+      (opt) =>
+        String(opt.value).startsWith(clean) ||
+        String(opt.value) === clean ||
+        opt.label.includes(inputValue) ||
+        opt.label.includes(clean)
+    );
+    return filtered.length > 0 ? filtered : options;
+  }, [options, inputValue]);
+
+  return (
+    <div className="space-y-1 relative" ref={containerRef}>
+      <div className="flex items-center justify-between">
+        <Label className="text-[11px] font-medium text-muted-foreground">{label}</Label>
+        <span className="text-[10px] text-amber-500/90 dark:text-amber-400/90 font-mono font-bold">
+          {localNumber(value, "bn")}
+        </span>
+      </div>
+      <div className="relative flex items-center">
+        <input
+          ref={inputRef}
+          type="text"
+          inputMode="numeric"
+          value={inputValue}
+          onChange={(e) => handleInputChange(e.target.value)}
+          onFocus={(e) => {
+            setIsOpen(true);
+            e.target.select();
+          }}
+          onBlur={handleInputBlur}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              handleInputBlur();
+              setIsOpen(false);
+            } else if (e.key === "ArrowDown") {
+              setIsOpen(true);
+            } else if (e.key === "Escape") {
+              setIsOpen(false);
+            }
+          }}
+          placeholder={placeholder || "১"}
+          className="h-9 w-full rounded-lg border border-input bg-background pl-2.5 pr-8 text-xs font-bold text-foreground focus:outline-hidden focus:ring-1 focus:ring-primary focus:border-primary transition-all shadow-xs"
+        />
+        <button
+          type="button"
+          tabIndex={-1}
+          onClick={() => setIsOpen((prev) => !prev)}
+          className="absolute right-0 top-0 bottom-0 px-2 flex items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+          title="ড্রপডাউন তালিকা খুলুন বা বন্ধ করুন"
+        >
+          <ChevronDown
+            className={`size-3.5 transition-transform duration-150 ${
+              isOpen ? "rotate-180 text-primary" : ""
+            }`}
+          />
+        </button>
+      </div>
+
+      {isOpen && (
+        <div
+          ref={listRef}
+          className="absolute left-0 right-0 top-full mt-1 max-h-56 overflow-y-auto rounded-lg border border-border bg-popover text-popover-foreground shadow-2xl z-50 py-1 text-xs"
+        >
+          {filteredOptions.map((opt) => {
+            const isSelected = opt.value === value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                data-active={isSelected ? "true" : "false"}
+                onClick={() => handleSelect(opt.value)}
+                className={`w-full text-left px-2.5 py-1.5 flex items-center justify-between transition-colors cursor-pointer ${
+                  isSelected
+                    ? "bg-primary/15 text-primary font-bold"
+                    : "hover:bg-muted text-foreground"
+                }`}
+              >
+                <span>{opt.label}</span>
+                {opt.secondary && (
+                  <span className="text-[10px] text-muted-foreground ml-1.5">{opt.secondary}</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
