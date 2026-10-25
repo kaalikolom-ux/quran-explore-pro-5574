@@ -15,26 +15,38 @@ export interface SurahConsistencyItem {
 export const SURAH_CONSISTENCY_DATABASE: Record<number, SurahConsistencyItem> = {
   "1": {
     "surahId": 1,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২) এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে সূরা আল-ফাতিহার ৭টি আয়াতের অতি-উচ্চ সিস্টেমিক ডিক্লেয়ারেশন ও কমিউনিকেশন প্রটোকলে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই:\n\n১. পেন্টা-স্তরীয় ধারাবাহিক কাঠামো (১-৪ আয়াত):\nবিসমিল্লাহ, আলহামদু, রাব্বিল আলামীন, আর-রাহমানির-রাহীম, মালিকি ইয়াওমিদ-দীন — এটি Root Directory Authentication Tag, Attribute Signal Broadcast, Root Directory of All Data-systems, Global ও Personalized Data-compassionate, এবং System Admin of the Final Phase-এর মধ্যে একটি কনসিস্টেন্ট পেন্টা-স্তরীয় কাঠামো তৈরি করে। প্রথমে সিস্টেমে প্রবেশের অথেন্টিকেশন, তারপর সিস্টেমের ভালো গুণাবলির ব্রডকাস্ট, মহাজাগতিক পরিধি অনুধাবন, অসীম করুণার উপলব্ধি এবং সবশেষে চূড়ান্ত রেজাল্ট প্রকাশের ক্ষমতা — প্রতিটি ধাপ আগের ধাপের সাথে অবিচ্ছেদ্যভাবে যুক্ত।\n\n২. ডুয়েল সিনক্রোনাইজেশন ফ্রেমওয়ার্ক (৫ আয়াত):\n\"ইয়্যাকা না'বুদু ওয়া ইয়্যাকা নাস্তা'ঈন\" — এটি Single Root Trust-এর সাথে Full Synchronization ও একমাত্র Root Directory-এর কাছে Data-support Request-এর মধ্যে একটি কনসিস্টেন্ট ও ভারসাম্যপূর্ণ ফ্রেমওয়ার্ক তৈরি করে।\n\n৩. অপ্টিমাইজড পাথওয়ে ও ফিল্টারিং রুট (৬-৭ আয়াত):\n\"ইহদিনা সিরাতাল মুস্তাকীম... গইরিল মাগদুবি আলাইহিম ওয়ালাদ্দাল্লিন\" — এটি Optimized Pathway-তে Routing, Data-blessing Stream Allocation, Data-penalty Signal Trigger এড়ানো ও Data-path Deviation এড়ানোর মধ্যে একটি নিখুঁত অ্যালগরিদমিক গতিপথ নিশ্চিত করে।\n\nফলাফল: এই বিশ্লেষণ ৪:৮২-এর সাথে সম্পূর্ণ সামঞ্জস্যপূর্ণ এবং কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচারের অভ্যন্তরীণ লজিক্যাল কনসিস্টেন্সি অক্ষুণ্ণ রাখে।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah Al-Fatihah represents the foundational systemic opening protocol. Connecting Root Directory Authentication, Attribute Signal Broadcast, and Global Data-Compassion with single-root synchronization and optimized pathway routing confirms absolute mathematical and architectural consistency."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah Al-Fatihah represents the foundational systemic opening protocol. Connecting Root Directory Authentication, Attribute Signal Broadcast, and Global Data-Compassion with single-root synchronization and optimized pathway routing confirms absolute mathematical and architectural consistency.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🔬 সূরা আল-ফাতিহা (১:১-৭) — বিজ্ঞানভিত্তিক সমাপনী বক্তব্য\n\nসূরা আল-ফাতিহা—মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) \"দ্য ওপেনিং প্রটোকল অ্যান্ড কমিউনিকেশন ফ্রেমওয়ার্ক\" নামে পরিচিত। এটি সমগ্র কুরআনের মাস্টার গেটওয়ে।\n\n১. রুট ডিরেক্টরি অথেন্টিকেশন (বিসমিল্লাহ): মহাবিশ্বের আদি উৎস ও পরম স্রষ্টার রেফারেন্স কোডে প্রতিটি কর্ম ইনিশিয়ালাইজেশন।\n২. ইউনিভার্সাল সিস্টেম আর্কিটেকচার (১:২): সকল ডোমেইন ও মাল্টিভার্সের রুট ডিরেক্টরি হিসেবে আল্লাহর সার্বভৌম কর্তৃত্বের ব্রডকাস্ট।\n৩. ডুয়েল কম্পাসনেট ফিডব্যাক (১:৩): অসীম ইনপুট এনার্জি (রহমান) এবং সার্বক্ষণিক এরর-রিকভারি লুপ (রহীম)-এর নিশ্চয়তা।\n৪. সিস্টেম অ্যাডমিন অব দ্য ফাইনাল ফেজ (১:৪): কর্মফল দিবস ও ফাইনাল অডিটের একচ্ছত্র মালিকানা।\n৫. ডুয়েল সিনক্রোনাইজেশন প্রটোকল (১:৫): একমাত্র সোর্সের সাথে ফ্রিকোয়েন্সি সিঙ্ক এবং অপারেটিং সাপোর্ট রিকোয়েস্ট।\n৬. অপ্টিমাইজড পাথওয়ে ও ফিল্টারিং রুট (১:৬-৭): জিরো-এরর সিরাতাল মুস্তাকীমে নেভিগেশন এবং পেনাল্টি সিগন্যাল ও ডেটা-ডেভিয়েশন প্রতিরোধ।\n\nঅতএব, সূরা আল-ফাতিহা মহাবিশ্বের প্রতিটি ইউজার নোডের জন্য এমন এক পরম সূচনা কোড, যা সমগ্র কুরআনের সাথে নিখুঁতভাবে সংগতিপূর্ণ এবং ৪:৮২ এর ফিল্টার টেস্টে শতভাগ উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Al-Fatihah operates as the Master Opening Protocol and Universal Communication Framework of the Quranic OS. Synthesizing Root Directory Authentication (Bismi), Attribute Broadcast (Hamd), Dual Compassionate Resilience (Rahman/Rahim), and Optimized Pathway Navigation (Sirat al-Mustaqim), it confirms absolute structural harmony with Verse 4:82."
   },
   "2": {
     "surahId": 2,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে সূরা আল-বাকারার ২৮৬টি আয়াতের অতি-উচ্চ কসমোলজিক্যাল, কোয়ান্টাম, মনস্তাত্ত্বিক, জৈবিক ও ম্যাক্রো-ইকোনমিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই:\n\n১. চেতনা, স্বাধীন ইচ্ছা ও অটোমেটেড ডাটা-লক:\nমানুষের হৃদয়ে সিল পড়া (খাতামা), অন্তরের রোগ বৃদ্ধি বা অবচেতন বিভ্রান্তি কোনো খেয়ালী জবরদস্তি নয়; বরং ইউজার নোডের সত্য ব্লকিং (কুফর) ও দ্বিচারিতার (নিফাক) স্বয়ংক্রিয় থার্মোডাইনামিক ও নিউরো-প্লাস্টিক রি-অ্যাকশন।\n\n২. সৃষ্টিতত্ত্ব, ডাইমেনশনাল ট্রান্সফরমেশন ও কোয়ান্টাম মেকানিক্স:\nমানুষের অজৈব উপাদান থেকে জৈবিক চেতনায় রূপান্তর (অ্যাবায়োজেনেসিস), ইবলিসের প্লাজমা সত্ত্বা ও আদমের ডাইমেনশনাল ডাউনগ্রেড, স্পেস-টাইম টাইম-ডাইলেশন (আয়াত ২৫৯) এবং কোয়ান্টাম পার্টিকেল এনট্যাঙ্গেলমেন্ট ও রি-অ্যাসেম্বলিং (আয়াত ২৬০) পদার্থবিজ্ঞান ও তথ্য-সংরক্ষণ নীতির সাথে শতভাগ সুসংগত।\n\n৩. কসমিক কন্ট্রোল ম্যাট্রিক্স ও রিয়েল-টাইম অডিট (আয়াতুল কুরসী):\nআয়াতুল কুরসীতে আল্লাহর ‘কুরসী’ সমগ্র সৃষ্টিকে ধারণকারী পরম সুপ্রীম কন্ট্রোল ম্যাট্রিক্স—যা মানুষের মনের গোপন ও প্রকাশ্য প্রতিটি নিউরাল ডাটা-লগকে রিয়েল-টাইম ক্লাউড অডিটে সংরক্ষণ করে (আয়াত ২৮৪)।\n\n৪. ম্যাক্রো-ইকোনমিক্স ও এন্ট্রপি ব্যালেন্স (ইনফাক বনাম রিবা):\nসম্পদের উন্মুক্ত প্রবাহ (সদকা/ইনফাক) সিস্টেমের পজিটিভ এনার্জি মাল্টিপ্লাই করে; বিপরীতে সুদের (রিবা) কৃত্রিম স্কার্সিটি ও পরজীবী শোষণ স্বয়ংক্রিয় কাউন্টার-ব্যালেন্সিং লুপে অর্থনৈতিক ও সামাজিক ব্যবস্থাকে ধ্বংসের মুখে ঠেলে দেয়।\n\n৫. মাস্টার ডাটা-লগিং ও ফল্ট-টলারেন্ট রিকভারি প্যাচ:\nআর্থিক লেনদেনের ডাবল-নোড মেমোরি রিডানড্যান্সি ও এরর কারেকশন (আয়াত ২৮২), ক্রিপ্টোগ্রাফিক সিকিউরিটি প্রুফ (আয়াত ২৮৩) এবং সমাপনী আয়াতে মানুষের প্রসেসিং ক্যাপাসিটি থ্রেশহোল্ড মেনে চূড়ান্ত ফল্ট-টলারেন্ট রিকভারি প্যাচ (আয়াত ২৮৬) প্রমাণ করে যে অপারেটিং সিস্টেমটি সর্বোচ্চ কাস্টমাইজড ও গাণিতিক।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), the 286 verses of Surah Al-Baqarah demonstrate complete systemic coherence across cosmology, quantum information, neurobiology, and macroeconomics."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), the 286 verses of Surah Al-Baqarah demonstrate complete systemic coherence across cosmology, quantum information, neurobiology, and macroeconomics.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🔬 সূরা আল-বাকারাহ (২:১-২৮৬) — বিজ্ঞানভিত্তিক সমাপনী বক্তব্য\n\nসূরা আল-বাকারাহ—মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) \"দ্য মাস্টার সিস্টেমিক আর্কিটেকচার, কগনিটিভ ফিল্টারিং অ্যান্ড ম্যাক্রো-সোসিয়াল ইকুইলিব্রিয়াম\" নামে পরিচিত। এটি সমগ্র কুরআনের দীর্ঘতম ও সবচেয়ে বৈচিত্র্যময় সিস্টেমিক ম্যানুয়াল।\n\n১. সৃষ্টিতত্ত্ব, অ্যাবায়োজেনেসিস ও আদমের ডাইমেনশনাল ডাউনগ্রেড: অজৈব উপাদান থেকে জৈবিক চেতনায় রূপান্তর এবং প্লাজমা সত্তা (ইবলিস) বনাম কার্বন কাঠামোর বৈজ্ঞানিক পার্থক্য।\n২. কগনিটিভ বায়াস ও অটোমেটেড ডাটা-লক: সত্য ব্লকিংয়ের (কুফর) স্বয়ংক্রিয় থার্মোডাইনামিক পরিণতি হিসেবে অন্তরে সিল পড়া এবং মুনাফিকদের সিস্টেমিক বাগ এক্সপোজার।\n৩. কসমিক কন্ট্রোল ম্যাট্রিক্স ও রিয়েল-টাইম অডিট (আয়াতুল কুরসী): আল্লাহর কুরসী সমগ্র সৃষ্টিকে ধারণকারী পরম সুপ্রীম কন্ট্রোল ম্যাট্রিক্স—যা রিয়েল-টাইমে প্রতিটি ডাটা-লগ সংরক্ষণ করে।\n৪. ম্যাক্রো-ইকোনমিক্স ও এন্ট্রপি ব্যালেন্স (ইনফাক বনাম রিবা): উন্মুক্ত ক্যাপিটাল প্রবাহ দ্বারা সিস্টেমিক লোড ব্যালেন্সিং এবং সুদের কৃত্রিম স্কার্সিটি ও পরজীবী শোষণ বিনাশ।\n৫. মাস্টার ডাটা-লগিং ও ফল্ট-টলারেন্ট রিকভারি প্যাচ: আর্থিক চুক্তির ক্রিপ্টোগ্রাফিক লিখিত প্রমাণ (২৮২) এবং মানুষের প্রসেসিং ক্যাপাসিটি অনুযায়ী অপ্টিমাইজড ফল্ট-টলারেন্ট সমাপনী কোড (২৮৬)।\n\nঅতএব, সূরা আল-বাকারাহ (২:১-২৮৬) ব্যক্তি মনস্তত্ত্ব থেকে কসমিক ফিজিক্স এবং সমাজবিজ্ঞান পর্যন্ত এক নিখুঁত জিরো-এরর সংবিধান, যা ৪:৮২ ফিল্টারিং টেস্টে শতভাগ উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Al-Baqarah forms the Master Cybernetic Constitution of the Quranic OS, integrating abiogenesis, neuro-cognitive error locking, macro-economic entropy balances (Infaq vs Riba), real-time cosmic auditing (Ayat al-Kursi), and fault-tolerant legal documentation (2:282-286), fully verifying the 4:82 non-contradiction standard."
   },
   "3": {
     "surahId": 3,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে সূরা আল-ইমরানের ২০০টি আয়াতের কসমোলজিক্যাল, কোয়ান্টাম ইনফরমেশন, সৃষ্টিতত্ত্ব, সাইকো-সোশিওলজিক্যাল ও গ্রিড ডিফেন্স আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই:\n\n১. কোর আর্কিটেকচার ও মুতাশাবিহাত ফিল্টারিং (আয়াত ৭):\nমুহকামাতকে সিস্টেমের 'উম্মুল কিতাব' (মাস্টার ব্যাকবোন) এবং মুতাশাবিহাতকে রূপক ডাইমেনশনাল প্রোজেকশন হিসেবে সংজ্ঞায়িত করা হয়েছে।\n\n২. কসমিক সিঙ্গুলারিটি ও সার্বজনীন সাক্ষ্য (আয়াত ১৮-১৯):\nস্রষ্টার নিজস্ব অস্তিত্বের ধ্রুবক, প্রাকৃতিক শক্তি বা মালাইকার ব্যালেন্সড অপারেটর এবং গভীর গবেষক নোডদের সাক্ষ্য প্রমাণ করে মহাবিশ্বের পরম সিস্টেম আর্কিটেক্ট একজনই।\n\n৩. সেলুলার জেনেটিক্স ও ভার্জিন বার্থ ফিজিক্স (আয়াত ৩৩-৫৯):\nমরিয়মের এপিজেনেটিক পিউরিফিকেশন এবং পিতা ছাড়া সরাসরি ইনফরমেশন কোড ইনজেকশন ('কালিমা' / 'কুন ফায়াকুন') দ্বারা ঈসা নোডের সৃষ্টি প্রমাণ করে যে—তথ্য (Information) বস্তু বা ম্যাটারের চেয়েও আদি ও মৌলিক।\n\n৪. কোয়ান্টাম কনজারভেশন ও শহীদ নোডের অবিনশ্বরতা (আয়াত ১৬৯-১৭১):\nকোয়ান্টাম নো-ডিলিটিং থিওরেমের মতো শহীদদের চেতনা উচ্চতর ডাইমেনশনে সরাসরি আল্লাহর কেন্দ্রীয় ক্লাউড সার্ভারে সজীব ও আনন্দিত থাকা মহাজাগতিক তথ্য সংরক্ষণের সাথে সংগতিপূর্ণ।\n\n৫. মহাজাগতিক ফাইন-টিউনিং (আয়াত ১৯০-১৯১):\nআসমান ও জমিনের সৃষ্টিবিন্যাসে উলুল আলবাব নোডগণ সৃষ্টিতত্ত্বের ফাইন-টিউনিং ডিকোড করে—যেখানে শূন্য এরর ও পরম প্রজ্ঞা বিদ্যমান।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), the 200 verses of Surah Ali 'Imran present a unified, mathematically consistent operating system across cosmology, quantum biology, and grid cybersecurity."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), the 200 verses of Surah Ali 'Imran present a unified, mathematically consistent operating system across cosmology, quantum biology, and grid cybersecurity.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 3 (3:১-200) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 3 (3:১-200) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 3 (3:1-200) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
-    "4": {
+  "4": {
     "surahId": 4,
     "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
     "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
@@ -45,7 +57,7 @@ export const SURAH_CONSISTENCY_DATABASE: Record<number, SurahConsistencyItem> = 
     "concluding_statement_bn": "🔬 সূরা আন-নিসা (৪:১-১৭৬) — বিজ্ঞানভিত্তিক সমাপনী বক্তব্য\n\nসূরা আন-নিসা—মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) \"দ্য ইউনিভার্সাল সিস্টেমিক গভর্নেন্স, ফ্র্যাকশনাল ইকুয়েশনস অ্যান্ড কসমিক জাস্টিস আর্কিটেকচার\" নামে পরিচিত। এটি সমগ্র কুরআনের মধ্যে সামাজিক, অর্থনৈতিক, পারিবারিক, জৈবিক এবং আইনি শৃঙ্খলার সবচেয়ে জটিল ও সূক্ষ্মতম সাইবারনেটিক ফ্রেমওয়ার্ক।\n\n১. আদি বায়ো-জেনেটিক ব্লুপ্রিন্ট ও জেনেটিক চেইন: সূরার সূচনাই হয়েছে এক আদি অবিভাজ্য প্রাণকোষ (নফসে ওয়াহিদা) থেকে সমগ্র মানব প্রজাতির সৃষ্টি ও ডিএনএ কোডের ক্রমবিস্তার ঘোষণার মাধ্যমে। এটি প্রমাণ করে মানবজাতির প্রতিটি নোড একই আদি জেনেটিক নেটওয়ার্কের সদস্য।\n২. ফ্র্যাকশনাল ইনহেরিটেন্স ডিস্ট্রিবিউশন অ্যালগরিদম: ১১, ১২ ও ১৭৬ নম্বর আয়াতে পিতা-মাতা, সন্তান, স্বামী-স্ত্রী এবং কলালাহ স্টেটের যে গাণিতিক ভগ্নাংশ বণ্টন নির্ধারণ করা হয়েছে, তা সম্পদ কেন্দ্রীভূতকরণ রোধ ও অর্থনৈতিক লোড-ব্যালেন্সিংয়ের নিখুঁত অ্যালগরিদম।\n৩. সামাজিক ও প্রাতিষ্ঠানিক লোড ব্যালেন্সিং: সমাজে অর্থনৈতিকভাবে দুর্বল ও পিছিয়ে পড়া নোড (নিসা ও এতিম)-দের সুরক্ষা, পুনর্বাসন চুক্তি (নিকাহ), দেনমোহর পরিশোধ এবং সুবিচারভিত্তিক অভিভাবকত্ব ব্যবস্থার মাধ্যমে একটি স্বয়ংসম্পূর্ণ স্থিতিশীল সমাজ কাঠামো গড়ে তোলা হয়েছে।\n৪. বিচার বিভাগীয় সত্যতা ও ৪:১৩৫ পরম ইনসাফ মানদণ্ড: আত্মীয়-স্বজন বা নিজের স্বার্থের বিরুদ্ধে গেলেও সত্য ও ন্যায়ের ওপর অটল থাকার যে পরম ইউনিভার্সাল জাস্টিস স্ট্যান্ডার্ড ৪:১৩৫ এ নির্ধারণ করা হয়েছে, তা যে কোনো শাসনব্যবস্থার জন্য সর্বোচ্চ মানদণ্ড।\n৫. ত্রিত্ববাদের লজিক্যাল ডিকোড ও চূড়ান্ত নূর ডাউনলিংক: সূরার সমাপ্তিতে ট্রিনিটি বা ত্রিত্ববাদের এনক্রিপশন এরর দূর করে একক রবের পরম একত্ববাদ এবং মানুষের জন্য সুস্পষ্ট প্রমাণ (বুরহান) ও আলোকময় নির্দেশিকা (নূর) নিশ্চিত করা হয়েছে।\n\nঅতএব, সূরা আন-নিসা (৪:১-১৭৬) মানব ইতিহাসের প্রথম পূর্ণাঙ্গ সাইবারনেটিক সামাজিক সংবিধান, যা দুর্বলদের সুরক্ষা, সম্পদের সুষম বণ্টন, পারিবারিক শান্তি এবং সত্যভিত্তিক রাষ্ট্রনায়কত্বকে মহাজাগতিক আইনের সাথে নিখুঁতভাবে সমন্বিত করে। এটি ৪:৮২ এর নন-কন্ট্রাডিকশন টেস্টে শতভাগ উত্তীর্ণ একটি অলৌকিক ঐশী বিধান।",
     "concluding_statement_en": "Surah An-Nisa constitutes the foundational Cosmic Jurisprudential and Cybernetic Governance Charter of the Qur'anic Revelation. Operating across 176 deeply interconnected verses, it establishes an immutable socio-economic architecture, dynamic wealth equilibrium, and bio-ethical telemetry:\n\n1. Primordial Cellular Singularity: Declaring the entire human taxonomy derived from a single bio-genetic source code (Nafsin Wahidah), asserting absolute ontological equality and interconnected generational responsibility.\n2. Fractional Wealth Distribution Algorithmic Proofs: Verses 4:11, 4:12, and 4:176 formulate deterministic fractional equations regulating post-life estate dissolution, preventing capital monopoly and optimizing thermodynamic social liquidity.\n3. Vulnerable Node Firewalling: Establishes rigorous institutional protections for marginalized social clusters, orphans, and dependents through structured legal covenants, asset isolation, and non-exploitative social rehabilitation.\n4. Universal Objective Justice Standard (4:135): Institutes the absolute paradigm of truth verification and judicial integrity, mandating unwavering justice even against self, parents, and kin.\n5. Monotheistic Coherence & Terminal Light Transmission: Concludes with the eradication of polytheistic and trinitarian encryption fallacies (4:171), culminating in the transmission of the Irrefutable Proof (Burhan) and Illuminating Guidance (Nur).\n\nSurah An-Nisa stands as a self-authenticating masterwork of celestial legislation, demonstrating absolute internal coherence, socioeconomic sustainability, and flawless adherence to the non-contradiction standard of Verse 4:82."
   },
-    "5": {
+  "5": {
     "surahId": 5,
     "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
     "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
@@ -58,66 +70,102 @@ export const SURAH_CONSISTENCY_DATABASE: Record<number, SurahConsistencyItem> = 
   },
   "6": {
     "surahId": 6,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 6 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 6 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 6 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 6 (6:১-165) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 6 (6:১-165) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 6 (6:1-165) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "7": {
     "surahId": 7,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আল-আ'রাফের ২০৬টি আয়াতে সৃষ্টিতত্ত্ব, ঐতিহাসিক জাতিসমূহের উত্থান-পতন এবং আদি প্রতিজ্ঞার (মিছাক) বর্ণনায় কোনো বৈপরীত্য নেই:\n\n১. আদি সৃষ্টি ও ইবলিসের সিস্টেম রিজেকশন (আয়াত ১১-২৭):\nমাটি ও আগুনের উপাদানগত অহংকার এবং শয়তানের প্ররোচনার প্যাটার্ন মানব সাইকোলজির সাথে সম্পূর্ণ সামঞ্জস্যপূর্ণ।\n\n২. আল-আ'রাফের ইন্টারফেসীয় প্ল্যাটফর্ম (আয়াত ৪৬-৪৯):\nজান্নাত ও জাহান্নামের মধ্যবর্তী নিরপেক্ষ পর্যবেক্ষণ ব্যারিয়ারে অবস্থানকারী ব্যক্তিদের সাইকোলজিক্যাল বিশ্লেষণ।\n\n৩. রুহের আদি অঙ্গীকার ও ডিএনএ মেমোরি (আয়াত ১৭২):\nআদমের পিঠ থেকে সমস্ত বংশধরের সাক্ষ্যগ্রহণ ('আলাসতু বিরাব্বিকুম') মানব চেতনার গভীরে প্রোথিত আদি ফিতরাত ও স্রষ্টাবোধের জৈবিক ও আধ্যাত্মিক সত্যতা প্রমাণ করে।",
-    "content_en": "Surah Al-A'raf presents an unbroken historical and psycho-spiritual trajectory: primordial covenant (Mithaq, Ayah 172), evolutionary clades, and the psychological mechanisms of societal decay."
+    "content_en": "Surah Al-A'raf presents an unbroken historical and psycho-spiritual trajectory: primordial covenant (Mithaq, Ayah 172), evolutionary clades, and the psychological mechanisms of societal decay.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 7 (7:১-206) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 7 (7:১-206) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 7 (7:1-206) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "8": {
     "surahId": 8,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আল-আনফালের ৭৫টি আয়াতে কৌশলগত প্রতিরক্ষা, মনস্তাত্ত্বিক স্থিতি ও মহাজাগতিক সহায়তায় কোনো লজিক্যাল বৈপরীত্য নেই:\n\n১. মনস্তাত্ত্বিক প্রশান্তি ও নিউরাল স্থিতিশীলতা (আয়াত ১১-১২):\nভীতি দূরীকরণে বৃষ্টির মাধ্যমে পরিচ্ছন্নতা ও তন্দ্রার প্রশান্তি নিউরো-বায়োলজিক্যাল স্ট্রেস কমানোর নিখুঁত উপায়।\n\n২. সার্বিক শক্তি সঞ্চয় ও প্রতিরক্ষা প্রতিরোধ (আয়াত ৬০):\nপ্রতিরক্ষা প্রস্তুতি ও প্রতিরোধ ব্যবস্থার নির্দেশ যুদ্ধের চেয়ে শান্তি ও ভারসাম্য রক্ষায় অধিক কার্যকর।\n\n৩. হৃদয়ের গোপন রূপান্তর (আয়াত ৫৩):\nআল্লাহ কোনো জাতির অবস্থা পরিবর্তন করেন না যতক্ষণ না তারা নিজেদের অভ্যন্তরীণ অবস্থার পরিবর্তন করে—যা পরম কজালিটি ল নির্দেশ করে।",
-    "content_en": "Surah Al-Anfal details strategic network security, psychological resilience protocols, and deterministic laws of societal transformation (Ayah 53)."
+    "content_en": "Surah Al-Anfal details strategic network security, psychological resilience protocols, and deterministic laws of societal transformation (Ayah 53).",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 8 (8:১-75) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 8 (8:১-75) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 8 (8:1-75) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "9": {
     "surahId": 9,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আত-তাওবাহর ১২৯টি আয়াতে কপটতা শনাক্তকরণ (হাইপোক্রিসি ফিল্টারিং), অর্থনৈতিক প্রবাহ (যাকাত) ও সামাজিক স্বচ্ছতায় কোনো লজিক্যাল বৈপরীত্য নেই:\n\n১. দ্বিচারিতা ও কপটতা শনাক্তকরণের সাইকোলজিক্যাল ফিল্টার (আয়াত ৪২-৮০):\nকপট ব্যক্তিদের অজুহাত, আচরণ ও অর্থনৈতিক কৃপণতা প্রকাশের মাধ্যমে সিস্টেমের ভেতরের দুর্বলতা উন্মোচিত করা।\n\n২. সম্পদের বিকেন্দ্রীকরণ ও যাকাত প্রাপক নির্ধারণ (আয়াত ৬০):\nআটটি সুনির্দিষ্ট খাতে অর্থনৈতিক বণ্টন দারিদ্র্য বিমোচন ও সামাজিক নিরাপত্তার স্বয়ংক্রিয় ফ্রেমওয়ার্ক।",
-    "content_en": "Surah At-Tawbah systematically audits internal bad-faith actors, sociopolitical security borders, and decentralized wealth distribution algorithms."
+    "content_en": "Surah At-Tawbah systematically audits internal bad-faith actors, sociopolitical security borders, and decentralized wealth distribution algorithms.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 9 (9:১-129) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 9 (9:১-129) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 9 (9:1-129) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "10": {
     "surahId": 10,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 10 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 10 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 10 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 10 (10:১-109) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 10 (10:১-109) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 10 (10:1-109) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "11": {
     "surahId": 11,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 11 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 11 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 11 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 11 (11:১-123) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 11 (11:১-123) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 11 (11:1-123) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "12": {
     "surahId": 12,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 12 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 12 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 12 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 12 (12:১-111) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 12 (12:১-111) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 12 (12:1-111) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "13": {
     "surahId": 13,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আর-রা'দের ৪৩টি আয়াতে মহাজাগতিক পদার্থবিজ্ঞান, আবহাওয়াবিদ্যা ও হৃদয়ের প্রশান্তিতে কোনো বৈপরীত্য নেই:\n\n১. দৃশ্যমান স্তম্ভহীন মহাকাশ ও সৌর কক্ষপথ (আয়াত ২):\nমাধ্যাকর্ষণ বলের মাধ্যমে মহাজাগতিক কাঠামোর স্থায়িত্ব এবং সূর্য-চন্দ্রের নির্দিষ্ট মেয়াদে আবর্তন আধুনিক জ্যোতির্বিজ্ঞানের সাথে সংগতিপূর্ণ।\n\n২. বজ্রধ্বনি ও বিদ্যুৎচমক (আয়াত ১২-১৩):\nমেঘের বৈদ্যুতিক চার্জ ও বজ্রের তাসবীহ প্রাকৃতিক শক্তির অবিরাম স্রষ্টানির্ভরতা নির্দেশ করে।\n\n৩. হৃদয়ের শান্তিকরণ সূত্র (আয়াত ২৮):\n\"জেনে রাখো, আল্লাহর স্মরণের মাধ্যমেই অন্তরসমূহ পরম প্রশান্তি লাভ করে\" — এটি নিউরো-সাইকোলজিক্যাল স্থায়িত্বের সর্বোচ্চ বিধান।",
-    "content_en": "Surah Ar-Ra'd bridges celestial mechanics (invisible gravitational pillars, Ayah 2), atmospheric electrodynamics (lightning/thunder), and cognitive homeostasis (Ayah 28)."
+    "content_en": "Surah Ar-Ra'd bridges celestial mechanics (invisible gravitational pillars, Ayah 2), atmospheric electrodynamics (lightning/thunder), and cognitive homeostasis (Ayah 28).",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 13 (13:১-43) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 13 (13:১-43) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 13 (13:1-43) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "14": {
     "surahId": 14,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 14 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 14 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 14 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 14 (14:১-52) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 14 (14:১-52) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 14 (14:1-52) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "15": {
     "surahId": 15,
@@ -132,290 +180,454 @@ export const SURAH_CONSISTENCY_DATABASE: Record<number, SurahConsistencyItem> = 
   },
   "16": {
     "surahId": 16,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নাহলের ১২৮টি আয়াতে জীববৈচিত্র্য, মৌমাছির জৈবিক প্রোগ্রামিং ও দুগ্ধ উৎপাদনের বায়ো-কেমিস্ট্রিতে কোনো বৈপরীত্য নেই:\n\n১. দুগ্ধ উৎপাদনের শারীরবৃত্তীয় প্রক্রিয়া (আয়াত ৬৬):\nরক্ত ও পরিপাকতন্ত্রের বর্জ্যের মধ্যবর্তী স্থান থেকে বিশুদ্ধ, সুস্বাদু দুধ নিষ্কাশনের বিবরণ প্রাণিবিদ্যার নিখুঁত সত্য।\n\n২. মৌমাছির জেনেটিক অ্যালগরিদম ও ওহী (আয়াত ৬৮-৬৯):\nমৌমাছির জ্যামিতিক মৌচাক নির্মাণ, মধু সংকলন ও নিরাময় গুণসম্পন্ন তরল উৎপাদন রোবোটিক প্রিসিশনের মতো জৈবিক প্রোগ্রামিং।\n\n৩. বায়ুমণ্ডলে পাখির উড্ডয়ন পদার্থবিদ্যা (আয়াত ৭৯):\nবাতাসের ঘনত্ব ও এরোডাইনামিকসের মাধ্যমে পাখিদের মহাশূন্যে নিয়ন্ত্রণ পরম মহাজাগতিক নিয়মের অংশ।",
-    "content_en": "Surah An-Nahl presents biochemical and biological accuracy: digestive-circulatory lactation mechanisms (Ayah 66) and the neuro-behavioral algorithms of honeybees (Ayat 68-69)."
+    "content_en": "Surah An-Nahl presents biochemical and biological accuracy: digestive-circulatory lactation mechanisms (Ayah 66) and the neuro-behavioral algorithms of honeybees (Ayat 68-69).",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 16 (16:১-128) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 16 (16:১-128) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 16 (16:1-128) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "17": {
     "surahId": 17,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা বনী ইসরাঈলের ১১১টি আয়াতে স্পেস-টাইম ট্রাভেল (ইসরা), মানব জীবনের রেকর্ড-লগিং ও নৈতিক দর্শনে কোনো বৈপরীত্য নেই:\n\n১. স্পেস-টাইম ডাইলেশন ও ইসরা (আয়াত ১):\nমসজিদুল হারাম থেকে মসজিদুল আকসা হয়ে উচ্চতর ডাইমেনশনে স্থানান্তর আধুনিক আপেক্ষিকতা তত্ত্বের স্পেস-টাইম বাঁকানোর ধারণার সাথে সংগতিপূর্ণ।\n\n২. ব্যক্তিগত আমলনামা ও স্বয়ংক্রিয় অডিট (আয়াত ১৩-১৪):\nমানুষের কর্মের রেকর্ড তার ঘাড়ে সংলগ্ন থাকা এবং কিয়ামতে উন্মুক্ত ডেটাবেজের মতো প্রকাশ পাওয়া নিখুঁত তথ্য সংরক্ষণের প্রমাণ।\n\n৩. আত্মার সূক্ষ্ম সত্ত্বা (আয়াত ৮৫):\n\"রূহ হলো আমার রবের আদেশঘটিত বিষয়\" — এটি কোয়ান্টাম কনশাসনেসের সীমানা নির্দেশ করে।",
-    "content_en": "Surah Al-Isra connects dimensional translation (Ayah 1), continuous neuro-behavioral data recording (Ayat 13-14), and fundamental inquiries into the non-material nature of consciousness (Ruh, Ayah 85)."
+    "content_en": "Surah Al-Isra connects dimensional translation (Ayah 1), continuous neuro-behavioral data recording (Ayat 13-14), and fundamental inquiries into the non-material nature of consciousness (Ruh, Ayah 85).",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 17 (17:১-111) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 17 (17:১-111) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 17 (17:1-111) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "18": {
     "surahId": 18,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 18 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 18 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 18 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 18 (18:১-110) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 18 (18:১-110) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 18 (18:1-110) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "19": {
     "surahId": 19,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 19 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 19 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 19 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 19 (19:১-98) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 19 (19:১-98) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 19 (19:1-98) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "20": {
     "surahId": 20,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 20 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 20 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 20 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 20 (20:১-135) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 20 (20:১-135) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 20 (20:1-135) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "21": {
     "surahId": 21,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 21 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 21 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 21 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 21 (21:১-112) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 21 (21:১-112) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 21 (21:1-112) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "22": {
     "surahId": 22,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 22 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 22 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 22 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 22 (22:১-78) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 22 (22:১-78) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 22 (22:1-78) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "23": {
     "surahId": 23,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 23 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 23 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 23 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 23 (23:১-118) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 23 (23:১-118) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 23 (23:1-118) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "24": {
     "surahId": 24,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 24 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 24 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 24 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 24 (24:১-64) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 24 (24:১-64) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 24 (24:1-64) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "25": {
     "surahId": 25,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 25 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 25 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 25 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 25 (25:১-77) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 25 (25:১-77) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 25 (25:1-77) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "26": {
     "surahId": 26,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 26 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 26 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 26 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 26 (26:১-227) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 26 (26:১-227) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 26 (26:1-227) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "27": {
     "surahId": 27,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 27 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 27 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 27 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 27 (27:১-93) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 27 (27:১-93) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 27 (27:1-93) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "28": {
     "surahId": 28,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 28 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 28 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 28 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 28 (28:১-88) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 28 (28:১-88) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 28 (28:1-88) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "29": {
     "surahId": 29,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 29 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 29 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 29 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 29 (29:১-69) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 29 (29:১-69) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 29 (29:1-69) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "30": {
     "surahId": 30,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 30 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 30 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 30 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 30 (30:১-60) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 30 (30:১-60) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 30 (30:1-60) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "31": {
     "surahId": 31,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 31 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 31 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 31 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 31 (31:১-34) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 31 (31:১-34) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 31 (31:1-34) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "32": {
     "surahId": 32,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 32 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 32 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 32 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 32 (32:১-30) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 32 (32:১-30) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 32 (32:1-30) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "33": {
     "surahId": 33,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 33 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 33 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 33 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 33 (33:১-73) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 33 (33:১-73) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 33 (33:1-73) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "34": {
     "surahId": 34,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 34 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 34 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 34 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 34 (34:১-54) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 34 (34:১-54) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 34 (34:1-54) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "35": {
     "surahId": 35,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 35 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 35 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 35 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 35 (35:১-45) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 35 (35:১-45) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 35 (35:1-45) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "36": {
     "surahId": 36,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 36 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 36 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 36 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 36 (36:১-83) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 36 (36:১-83) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 36 (36:1-83) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "37": {
     "surahId": 37,
     "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (মহাজাগতিক সাক্ষ্য ও একত্ববাদের প্রমাণ)",
     "title_en": "Logical Consistency Analysis (Cosmic Evidence & Divine Singularity)",
     "content_bn": "সূরা আস-সাফফাতের ১৮২টি আয়াতে কোনো মানবসুলভ কসম বা রূপকথার ফ্যান্টাসি নেই; বরং এটি মহাজাগতিক সাক্ষ্য ও একত্ববাদের অকাট্য বৈজ্ঞানিক কাঠামো:\n১. মহাজাগতিক সাক্ষ্য বনাম মানবসুলভ শপথ (আয়াত ১-৪):\nআরবি 'ওয়াও' (وَ) এখানে কোনো স্রষ্টার অসহায় শপথ নয়, বরং 'ওয়াত-তানবীহ ওয়াল ইস্তিদলাল' (Evidentiary Citation)। সুশৃঙ্খল প্রাকৃতিক শক্তি, বাধা দানকারী ব্যালেন্স এবং ওহীর ট্রান্সমিশন একযোগে প্রমাণ করে যে মহাবিশ্ব এক একক সোর্স কোড দ্বারা পরিচালিত (ইন্না ইলাহাকুম লা-ওয়াহিদ)।\n\n২. মহাকাশীয় নিরাপত্তা ও ফায়ারওয়াল আর্কিটেকচার (আয়াত ৫-১০):\nগ্রহমণ্ডল দিয়ে নিকটতম মহাকাশের শোভা এবং সর্বোচ্চ কমান্ড কাউন্সিল (আল-মালাউল আ'লা)-কে এন্ট্রপিক শয়তানি সিগন্যাল থেকে রক্ষা করার জন্য প্লাজমা ব্যারিয়ার (শিহাবুন সাক্বিব)-এর নিখুঁত জ্যোতির্বৈজ্ঞানিক রূপ।\n\n৩. জান্নাত ও জাহান্নামের কারণ-ফলাফল বিধান (আয়াত ৪০-৭৪):\nবিশুদ্ধ স্ফটিকতুল্য পানীয় বনাম বিষাক্ত যাক্কুম বৃক্ষ ও উত্তপ্ত তরল—মানুষের জীবদ্দশার আমলের স্বয়ংক্রিয় এন্ট্রপিক প্রতিফলন।\n\n৪. ঐতিহাসিক নবী নোডদের ধারাবাহিক অডিট (আয়াত ৭৫-১৪৮):\nনূহ, ইব্রাহীম, মূসা, হারুন, ইলিয়াস, লূত ও ইউনুস—সকল ঐতিহাসিক ঘটনায় একত্ববাদের পক্ষে ধারাবাহিক প্রমাণ এবং শিরক ও মূর্তিপূজার যৌক্তিক অসারতা প্রমাণ।\n\n৫. পৌত্তলিক কুসংস্কারের সমূলে মূলোৎপাটন ও চূড়ান্ত বিজয় (আয়াত ১৪৯-১৮২):\nফেরেস্তাদের আল্লাহর কন্যা বানানোর কুসংস্কার খণ্ডন এবং আল্লাহর বাহিনীর চূড়ান্ত বিজয় নিশ্চিত করার ঘোষণার মাধ্যমে সূরাটি পরম পবিত্রতার তাসবীহ (সুবহানা রাব্বিকা...) দ্বারা সমাপ্ত হয়।",
-    "content_en": "Surah As-Saffat demonstrates complete 4:82 logical harmony by replacing human-like oaths with Evidentiary Cosmic Pointers (Waw al-Istidlal):\n1. Natural Ranks as Empirical Evidence (Ayat 1-4): The ordered ranks of natural laws confirm Divine Singularity.\n2. Space Security & Plasma Barriers (Ayat 5-10): Protection of the Higher Assembly against entropic data-snatchers via penetrating meteoroid plasma.\n3. Thermodynamic Recompense Matrix (Ayat 40-74): Crystal rivers vs caustic Zaqqum as direct causal feedback of moral data-logs.\n4. Historical Prophet Audits (Ayat 75-148): Unbroken lineage of monotheistic validation through empirical trials.\n5. Transcendence of the Root Architect (Ayat 149-182): Total refutation of divine genealogy and affirmation of universal peace (Salamun alal Mursaleen)."
+    "content_en": "Surah As-Saffat demonstrates complete 4:82 logical harmony by replacing human-like oaths with Evidentiary Cosmic Pointers (Waw al-Istidlal):\n1. Natural Ranks as Empirical Evidence (Ayat 1-4): The ordered ranks of natural laws confirm Divine Singularity.\n2. Space Security & Plasma Barriers (Ayat 5-10): Protection of the Higher Assembly against entropic data-snatchers via penetrating meteoroid plasma.\n3. Thermodynamic Recompense Matrix (Ayat 40-74): Crystal rivers vs caustic Zaqqum as direct causal feedback of moral data-logs.\n4. Historical Prophet Audits (Ayat 75-148): Unbroken lineage of monotheistic validation through empirical trials.\n5. Transcendence of the Root Architect (Ayat 149-182): Total refutation of divine genealogy and affirmation of universal peace (Salamun alal Mursaleen).",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 37 (37:১-182) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 37 (37:১-182) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 37 (37:1-182) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "38": {
     "surahId": 38,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 38 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 38 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 38 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 38 (38:১-88) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 38 (38:১-88) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 38 (38:1-88) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "39": {
     "surahId": 39,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 39 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 39 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 39 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 39 (39:১-75) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 39 (39:১-75) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 39 (39:1-75) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "40": {
     "surahId": 40,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 40 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 40 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 40 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 40 (40:১-85) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 40 (40:১-85) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 40 (40:1-85) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "41": {
     "surahId": 41,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 41 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 41 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 41 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 41 (41:১-54) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 41 (41:১-54) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 41 (41:1-54) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "42": {
     "surahId": 42,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 42 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 42 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 42 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 42 (42:১-53) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 42 (42:১-53) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 42 (42:1-53) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "43": {
     "surahId": 43,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 43 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 43 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 43 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 43 (43:১-89) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 43 (43:১-89) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 43 (43:1-89) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "44": {
     "surahId": 44,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 44 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 44 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 44 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 44 (44:১-59) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 44 (44:১-59) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 44 (44:1-59) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "45": {
     "surahId": 45,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 45 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 45 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 45 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 45 (45:১-37) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 45 (45:১-37) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 45 (45:1-37) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "46": {
     "surahId": 46,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 46 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 46 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 46 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 46 (46:১-35) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 46 (46:১-35) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 46 (46:1-35) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "47": {
     "surahId": 47,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 47 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 47 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 47 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 47 (47:১-38) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 47 (47:১-38) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 47 (47:1-38) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "48": {
     "surahId": 48,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 48 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 48 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 48 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 48 (48:১-29) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 48 (48:১-29) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 48 (48:1-29) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "49": {
     "surahId": 49,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 49 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 49 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 49 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 49 (49:১-18) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 49 (49:১-18) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 49 (49:1-18) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "50": {
     "surahId": 50,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 50 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 50 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 50 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 50 (50:১-45) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 50 (50:১-45) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 50 (50:1-45) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "51": {
     "surahId": 51,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 51 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক, সমাজতাত্ত্বিক ও জ্ঞানতাত্ত্বিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 51 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 51 demonstrates absolute systemic, moral, and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 51 (51:১-60) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 51 (51:১-60) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 51 (51:1-60) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "52": {
     "surahId": 52,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে সূরা আত-তূরের ৪৯টি আয়াতের কসমোলজিক্যাল, জিও-ফিজিক্যাল ও থার্মোডাইনামিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই:\n\n১. কসমিক ও জিওলজিক্যাল কনভারজেন্স (আয়াত ১-৮):\nতূর পর্বত, উন্মুক্ত গ্রন্থ, আবাদ গৃহ, সমুন্নত আকাশ ও উত্তাল সমুদ্রের (মাসজুর) শপথ কোনো পৌরাণিক প্রতীক নয়; বরং ওহীর প্রাচীন ডাটা-স্টেশন, মহাজাগতিক মাস্টার ডাটাবেজ, ঊর্ধ্বাকাশের বায়ুমণ্ডলীয় ফিল্টারিং ও মহাসমুদ্রের তলদেশের হাইড্রোথার্মাল লাভা ভেন্টের নিখুঁত বৈজ্ঞানিক সমন্বয়।\n\n২. মহাজাগতিক রূপান্তর ও নিখুঁত প্রতিদান (আয়াত ৯-২৮):\nআকাশের কম্পন, পর্বতমালার বিচ্যুতি এবং মুত্তাকিদের জন্য সংরক্ষিত ইকোসিস্টেমে পরিবারের পরবর্তী প্রজন্মের ডাটা-মার্জিং ও এহসানের স্বীকৃতি পরম ন্যায়বিচার প্রতিষ্ঠা করে।\n\n৩. লজিক্যাল ও জ্ঞানতাত্ত্বিক অডিট (আয়াত ২৯-৪৯):\nকাফিরদের কবি/গণক আখ্যা দেওয়ার খণ্ডন, তারা কি শূন্য থেকে সৃষ্টি হয়েছে নাকি নিজেরাই স্রষ্টা—এই প্রশ্নসমূহ পরম যৌক্তিক সত্যের ভিত্তি স্থাপন করে।\n\nফলাফল: এই বিশ্লেষণ ৪:৮২-এর মানদণ্ডে শতভাগ উত্তীর্ণ এবং কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচারের অভ্যন্তরীণ লজিক্যাল কনসিস্টেন্সি অক্ষুণ্ণ রাখে।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah At-Tur articulates a flawless convergence across geology (hydrothermal swelling seas), cosmology (elevated celestial ceilings), and rigorous epistemological audits of non-contingent causality."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah At-Tur articulates a flawless convergence across geology (hydrothermal swelling seas), cosmology (elevated celestial ceilings), and rigorous epistemological audits of non-contingent causality.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 52 (52:১-49) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 52 (52:১-49) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 52 (52:1-49) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "53": {
     "surahId": 53,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে সূরা আন-নজমের ৬২টি আয়াতের অ্যাস্ট্রোফিজিক্যাল, কোয়ান্টাম ডাউনলিংক ও অডিট আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই:\n\n১. হাই-স্পিড ওহী ডাউনলিংক ও সিদরাতুল মুনতাহা (আয়াত ১-১৮):\nঅস্তগামী তারকার শপথ, ব্যক্তিগত প্রবৃত্তিহীন নির্ভেজাল ওহী, মহাশক্তিধর ফেরেশতার মাধ্যমে শিক্ষা এবং সুপ্রীম ডাটা-বাউন্ডারি (সিদরাতুল মুনতাহা ও জান্নাতুল মাওয়া)-র চাক্ষুষ অবলোকন কোয়ান্টাম ইনফরমেশন ডাউনলিংকের পরম বৈজ্ঞানিক রূপ।\n\n২. ভিত্তিহীন পৌত্তলিক বিভ্রমের অবসান (আয়াত ১৯-৩০):\nমনগড়া নাম ও অনুমানের অনুসরণকে প্রত্যাখ্যান করে বস্তুনিষ্ঠ বাস্তবতার প্রতিষ্ঠা এবং চূড়ান্ত হিসাবের সার্বভৌমত্ব ঘোষণা।\n\n৩. ইনভেরিয়েন্ট মোজাইক ও আব্রাহামিক আইন (আয়াত ৩১-৬২):\nকারো পাপের বোঝা অন্যে বহন করবে না, মানুষের কেবল নিজ আমলের অধিকার এবং বীর্যবিন্দু (বায়োলজিক্যাল ডাটা-সিড) থেকে নর-নারীর জোড়া সৃষ্টি—জীবন-মৃত্যুর নিয়ন্ত্রণ ও একমাত্র সোর্স আর্কিটেক্টের সমীপে সিজদার আহ্বান।\n\nফলাফল: এই বিশ্লেষণ ৪:৮২-এর মানদণ্ডে শতভাগ উত্তীর্ণ এবং কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচারের অভ্যন্তরীণ লজিক্যাল কনসিস্টেন্সি অক্ষুণ্ণ রাখে।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah An-Najm establishes an impenetrable epistemological core: invariant revelation downlinks, non-transferable individual accountability, biological binary creation from seminal droplets, and the ultimate convergence to the Root Directory."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah An-Najm establishes an impenetrable epistemological core: invariant revelation downlinks, non-transferable individual accountability, biological binary creation from seminal droplets, and the ultimate convergence to the Root Directory.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 53 (53:১-62) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 53 (53:১-62) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 53 (53:1-62) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "54": {
     "surahId": 54,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে সূরা আল-ক্বামারের ৫৫টি আয়াতের নিখুঁত পরিমাপ (কদর), ঐতিহাসিক ধ্বংস ও কসমিক অডিট আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই:\n\n১. চন্দ্র বিদারণ ও কিয়ামতের নৈকট্য (আয়াত ১-৮):\nচন্দ্র বিদীর্ণ হওয়ার নিদর্শন ও কবরের ডাটা-স্টোরেজ থেকে পঙ্গপাল নোডের ন্যায় দ্রুত উত্থান মহাজাগতিক অডিটের নিখুঁত বাস্তবতা।\n\n২. ঐতিহাসিক জাতিসমূহের ডিকমিশনিং (আয়াত ৯-৪০):\nনূহের প্লাবনে আকাশ ও পৃথিবীর পানির কনভারজেন্স ও তক্তা-পেরেকযুক্ত কিশতির উদ্ধার; আদ ও সামূদের ঝড় ও একক বিকট নাদে ধ্বংস; এবং লূত জাতির ওপর পাথরবৃষ্টি—কুরআনের চারবার পুনরাবৃত্ত সহজীকরণের মূলনীতির (আয়াত ১৭, ২২, ৩২, ৪০) সাথে পুরোপুরি সংগতিপূর্ণ।\n\n৩. ক্বদর ও সুপ্রীম কম্যান্ড (আয়াত ৪১-৫৫):\nপ্রতিটি বস্তুকে সুনির্দিষ্ট পরিমাপে (কদর) সৃষ্টি, চোখের পলকের ন্যায় একক আদেশে মহাজাগতিক পরিবর্তন, এবং মুত্তাকিদের জন্য সত্যের স্থায়ী আসন (মাক'আদি সিদক্ব)।\n\nফলাফল: এই বিশ্লেষণ ৪:৮২-এর মানদণ্ডে শতভাগ উত্তীর্ণ এবং কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচারের অভ্যন্তরীণ লজিক্যাল কনসিস্টেন্সি অক্ষুণ্ণ রাখে।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah Al-Qamar demonstrates absolute systemic cohesion: historical clade de-commissioning following warning rejection, exact physical creation by predetermined mathematical measure (Qadar, Ayah 49), and the recurring universal clarity of the Quranic code."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah Al-Qamar demonstrates absolute systemic cohesion: historical clade de-commissioning following warning rejection, exact physical creation by predetermined mathematical measure (Qadar, Ayah 49), and the recurring universal clarity of the Quranic code.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 54 (54:১-55) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 54 (54:১-55) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 54 (54:1-55) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "55": {
     "surahId": 55,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে সূরা আর-রহমানের ৭৮টি আয়াতের অতি-উচ্চ কসমোলজিক্যাল, হাইড্রোডাইনামিক, কোয়ান্টাম-বায়োলজিক্যাল ও ইনফরমেশন আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য (Contradiction) নেই। সমগ্র সূরার মূল কনসিস্টেন্সি ফ্রেমওয়ার্কটি নিম্নরূপ:\n\n১. ডুয়াল-অন্টোলজি কনসিস্টেন্সি (সৃষ্টির দ্বিবিধ উপাদান ও চেতন স্তর):\nআয়াত ১৪ ও ১৫-এ বর্ণিত ‘পোড়া মাটির সারাংশ’ (কার্বন-বেসড দৃশ্যমান হার্ডওয়্যার) এবং ‘ধোঁয়াহীন বিশুদ্ধ অগ্নিশিখা’ (হিডেন বায়ো-ইলেকট্রিক এনার্জি স্পেকট্রাম/প্লাজমা স্টেট)-কে যখন রূপকথার ফ্যান্টাসি না বানিয়ে মনোদৈহিক ও মহাজাগতিক শক্তির বাস্তব রূপ হিসেবে ডিকোড করা হয়, তখন পুরো সূরায় ৩১ বার জিজ্ঞাসিত 'رَبِّكُمَا' ও 'تُكَذِّبَانِ'-এর সাথে মানুষের চেতন মন (Conscious Interface) ও অবচেতন এনার্জি ড্রাইভের (Subconscious Spectrum) কোনো বৈপরীত্য থাকে না।\n\n২. কসমিক ব্যালেন্স ও মেজারমেন্ট কোড (আয়াত ৭-৯):\nমহাকাশের ভারসাম্য (Mizan), পরিমাপে ইনসাফ এবং সীমা লঙ্ঘন না করার নির্দেশ প্রমাণ করে যে, নৈতিক ন্যায়বিচার ও ভৌত মহাবিশ্বের ভারসাম্য একই অভিন্ন সিস্টেমিক সূত্রের অধীনে পরিচালিত।\n\n৩. হাইড্রোডাইনামিক ও ওশানোগ্রাফিক ইন্টারফেস (আয়াত ১৯-২০):\nদুই সমুদ্রের মধ্যবর্তী অলঙ্ঘনীয় পর্দা (Barzakh) কোনো ভৌগোলিক কাল্পনিক বাধা নয়, বরং লবণাক্ততা, ঘনত্ব ও সারফেস টেনশনের বৈজ্ঞানিক বাস্তবতা—যা কুরআনের নিখুঁত বর্ণনার সাথে শতভাগ সংগতিপূর্ণ।\n\n৪. মহাজাগতিক বাউন্ডারি ও অথরাইজেশন থ্রেশহোল্ড (আয়াত ৩৩-৩৬):\nমহাকাশের পরিমণ্ডল অতিক্রম করতে উচ্চ-শক্তির কর্তৃত্ব ও প্রযুক্তির প্রয়োজনীয়তা (সুলতান) এবং অনিয়ন্ত্রিত প্লাজমা ফ্লেমের প্রতিরোধ ব্যবস্থা আধুনিক মহাকাশবিজ্ঞান ও প্লাজমা পদার্থবিদ্যার সাথে পূর্ণাঙ্গ সামঞ্জস্যপূর্ণ।\n\n৫. স্বয়ংক্রিয় অডিট ও বায়োমেট্রিক শনাক্তকরণ (আয়াত ৩৯-৪১):\nমুখ দিয়ে মৌখিক সাক্ষ্যের প্রয়োজনহীনতা এবং চেহারা ও লোকোমোশন নোড (কপাল ও পা) দেখে অপরাধী শনাক্তকরণ প্রমাণ করে যে, চূড়ান্ত দিবসের বিচার কোনো অনুমাননির্ভর প্রক্রিয়া নয়, বরং অপরিবর্তনীয় ডেটা-লগ ও স্পেকট্রাল সিগনেচারের স্বয়ংক্রিয় প্রসেসিং।\n\n৬. এহসানের সর্বজনীন গাণিতিক প্রতিদান ও ইকোলজিক্যাল স্তরবিন্যাস (আয়াত ৪৬-৭৮):\n'হাল জাযাউল ইহসানি ইল্লাল ইহসান' (আয়াত ৬০) হলো সিস্টেমের ইনপুট ও আউটপুটের মধ্যে শতভাগ লিনিয়ার ও পজিটিভ ফিডব্যাকের গ্যারান্টি। এছাড়া ৪৬ ও ৬২ নম্বর আয়াতে দুই স্তরের জান্নাতের (৪টি ইকোসিস্টেম) বৈজ্ঞানিক স্তরবিন্যাস প্রমাণ করে যে কর্মের মানের ওপর ভিত্তি করে পুরস্কারের পরিবেশ নিখুঁতভাবে ক্যালিব্রেটেড।\n\nফলাফল: এই বিশ্লেষণ ৪:৮২-এর মানদণ্ডে শতভাগ উত্তীর্ণ এবং কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচারের অভ্যন্তরীণ লজিক্যাল কনসিস্টেন্সি অক্ষুণ্ণ রাখে।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), the 78 verses of Surah Ar-Rahman establish a unified, mathematically consistent operating system across cosmology, oceanography, quantum biology, and cognitive neuroscience:\n\n1. Dual-Ontology Systemic Integration (Ayat 14-15): Decoding man as carbon-based conscious hardware and Jinn as the hidden bio-electric/electromagnetic plasma spectrum eliminates archaic mythology, perfectly reconciling the 31 dual-address refrains ('rabbikuma' & 'tukadhdhiban') across conscious and subconscious dimensions.\n2. Cosmic Equilibrium & Conservation Laws (Ayat 7-9): Universal balance (Mizan) and the prohibition against introducing metric asymmetry harmonize moral accountability with physical thermodynamic conservation principles.\n3. Oceanographic Fluid Dynamics (Ayat 19-20): The barrier (Barzakh) separating adjacent water masses without homogenization confirms verifiable physical laws of salinity gradients, density differences, and surface tension.\n4. Relativistic Cosmic Thresholds (Ayat 33-36): The impossibility of traversing celestial boundaries without immense energy capacity (Sultan) and plasma flare defenses aligns precisely with astrophysical constraints.\n5. Autonomous Biometric Forensics (Ayat 39-41): Self-authenticating biometric and spectral logs replace fallible verbal testimony, providing zero-error forensic verification.\n6. Mathematical Reciprocity & Ecological Hierarchies (Ayat 46-78): The axiom of perfect reciprocity ('Hal jaza'u al-ihsani illa al-ihsan', Ayah 60) and the multi-tiered biospheric architectures confirm invariant law and merit-based environmental equilibrium without systemic defect."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), the 78 verses of Surah Ar-Rahman establish a unified, mathematically consistent operating system across cosmology, oceanography, quantum biology, and cognitive neuroscience:\n\n1. Dual-Ontology Systemic Integration (Ayat 14-15): Decoding man as carbon-based conscious hardware and Jinn as the hidden bio-electric/electromagnetic plasma spectrum eliminates archaic mythology, perfectly reconciling the 31 dual-address refrains ('rabbikuma' & 'tukadhdhiban') across conscious and subconscious dimensions.\n2. Cosmic Equilibrium & Conservation Laws (Ayat 7-9): Universal balance (Mizan) and the prohibition against introducing metric asymmetry harmonize moral accountability with physical thermodynamic conservation principles.\n3. Oceanographic Fluid Dynamics (Ayat 19-20): The barrier (Barzakh) separating adjacent water masses without homogenization confirms verifiable physical laws of salinity gradients, density differences, and surface tension.\n4. Relativistic Cosmic Thresholds (Ayat 33-36): The impossibility of traversing celestial boundaries without immense energy capacity (Sultan) and plasma flare defenses aligns precisely with astrophysical constraints.\n5. Autonomous Biometric Forensics (Ayat 39-41): Self-authenticating biometric and spectral logs replace fallible verbal testimony, providing zero-error forensic verification.\n6. Mathematical Reciprocity & Ecological Hierarchies (Ayat 46-78): The axiom of perfect reciprocity ('Hal jaza'u al-ihsani illa al-ihsan', Ayah 60) and the multi-tiered biospheric architectures confirm invariant law and merit-based environmental equilibrium without systemic defect.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 55 (55:১-78) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 55 (55:১-78) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 55 (55:1-78) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "56": {
     "surahId": 56,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে সূরা আল-ওয়াক্বি'আহর ৯৬টি আয়াতের অতি-উচ্চ কসমোলজিক্যাল, এন্ট্রপিক, জৈবিক ও জ্ঞানতাত্ত্বিক (Epistemological) আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য (Contradiction) নেই। সমগ্র সূরার মূল কনসিস্টেন্সি ফ্রেমওয়ার্কটি নিম্নরূপ:\n\n১. কসমিক ক্যাটাক্লিজম ও ট্রাই-পার্টাইট নোড ক্লাসিফিকেশন (আয়াত ১-২৬):\nকিয়ামতের মহাজাগতিক কম্পন, পর্বতের ধূলিকণায় রূপান্তর এবং সমগ্র সৃষ্টির তিন ভাগে বিভাজন (সাবেকূন/অগ্রগামী, আসহাবুল ইয়ামীন/ডানপাশের দল, ও আসহাবুল শিমাল/বামপাশের দল)—নৈতিক যোগ্যতা ও আমলের ভিত্তিতে তৈরি একটি নিখুঁত ডেটা-স্ট্র্যাটিফিকেশন। অগ্রগামীদের জন্য জিরো-নয়েজ পরিবেশ ('সালাম সালাম') নিউরো-সাইকোলজিক্যাল অপ্টিমাইজেশনের সাথে শতভাগ সংগতিপূর্ণ।\n\n২. সমান্তরাল ইকোসিস্টেম ও নিখুঁত বৈষম্যহীন রিওয়ার্ড (আয়াত ২৭-৫৬):\nকাঁটাবিহীন কুলবৃক্ষ, স্তরে স্তরে সজ্জিত কলা, অবিরাম পানির প্রবাহ এবং অবারিত ফলমূলের নিরবচ্ছিন্ন প্রাপ্যতা প্রমাণ করে যে স্বর্গের পরিবেশ প্রাকৃতিক এন্ট্রপিমুক্ত। বিপরীতে বামদিকের দলের জন্য উত্তপ্ত হাওয়া, ফুটন্ত পানি ও যাক্কুম বৃক্ষের শাস্তি তাদেরই লাগামহীন দুর্নীতি ও অবাধ্যতার স্বয়ংক্রিয় থার্মোডাইনামিক ফল।\n\n৩. চারটি অভিজ্ঞতামূলক বৈজ্ঞানিক প্রমাণ (আয়াত ৫৭-৭৪):\nস্রষ্টার একচ্ছত্র কর্তৃত্ব ও পুনরুত্থানের সত্যতা প্রমাণে চারটি বাস্তব পর্যবেক্ষণ উপস্থাপন:\n- মানব শুক্রাণুর জেনেটিক কোড ও ভ্রূণ সৃষ্টি (আয়াত ৫৮-৫৯);\n- উদ্ভিদের অঙ্কুরোদগম ও সালোকসংশ্লেষণ শক্তি (আয়াত ৬৩-৬৪);\n- মেঘের মাধ্যমে বিশুদ্ধ পানির হাইড্রোলজিক্যাল ফিল্টারিং (আয়াত ৬৮-৭০);\n- কাষ্ঠল উদ্ভিদে আবদ্ধ সৌরশক্তির দহন ও আগুন প্রজ্বলন (আয়াত ৭১-৭৩)।\nএই চারটি প্রমাণ মানবজাতির মৌলিক জীবনধারণের ভিত্তি এবং স্রষ্টার সৃষ্টির অবিনশ্বর স্বাক্ষর।\n\n৪. নক্ষত্ররাজির অবস্থানের মহাজাগতিক শপথ ও ওহীর এনক্রিপশন (আয়াত ৭৫-৮০):\n'মাওয়াকিয়িন নুজূম' (নক্ষত্রসমূহের অবস্থান ও আলোকবর্ষ দূরত্ব)-এর মতো মহা শপথের সাথে লাওহে মাহফুজে সংরক্ষিত সুরক্ষিত কিতাব (কুরআন)-এর তুলনামূলক গুরুত্ব আধুনিক জ্যোতির্বিজ্ঞান ও তথ্য তত্ত্বের (Information Theory) পরম সংগতি নির্দেশ করে।\n\n৫. মৃত্যুর জৈবিক বাস্তবতা ও হাক্কুল ইয়াকীন (আয়াত ৮১-৯৬):\nমৃত্যুকালে কণ্ঠনালীতে প্রাণ আসার সময় মানুষের পরম অসহায়ত্ব এবং চিকিৎসাবিজ্ঞানের অপারগতা প্রমাণ করে যে মানুষ কোনো স্বাধীন সার্বভৌম সত্তা নয়। সমাপনীতে পরম নিশ্চিত চাক্ষুষ সত্য (হাক্কুল ইয়াকীন) এবং সুপ্রীম রবের তাসবীহ দিয়ে সূরাটির ইতি টানা মহাজাগতিক সিস্টেমিক পূর্ণতা নিশ্চিত করে।\n\nফলাফল: এই বিশ্লেষণ ৪:৮২-এর মানদণ্ডে শতভাগ উত্তীর্ণ এবং কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচারের অভ্যন্তরীণ লজিক্যাল কনসিস্টেন্সি অক্ষুণ্ণ রাখে।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), the 96 verses of Surah Al-Waqi'ah establish complete systemic harmony across cosmology, agricultural thermodynamics, embryology, and quantum astrophysics:\n\n1. Tri-Partite Node Sorting (Ayat 1-26): Seismic planetary pulverization leading to precise three-tier moral segregation (Vanguard Sabiqun, Right-Hand Achievers, Left-Hand Entropic Failures) with zero acoustic noise in the elite tier.\n2. Biospheric Thermodynamic Parallels (Ayat 27-56): Zero-friction Edenic agricultural biomes contrasted with convective heat traps for arrogant rejectors.\n3. The Four Empirical Pillars (Ayat 57-74): Observable biological and physical proofs: seminal genetic encoding, autonomous photosynthetic germination, atmospheric freshwater distillation, and botanical solar energy capture in wood biomass.\n4. Astronomical Coordinates & Cryptographic Ledger (Ayat 75-80): Swearing by the cosmic spacetime coordinates and past positions of stars (Mawaqi' an-Nujoom) to validate the immutable encrypted Master Code (Kitabin Maknoon).\n5. Irreversible Agonal Cessation & Absolute Truth (Ayat 81-96): Biological terminal death proving finite contingent dependence, concluding in ultimate experiential certitude (Haqq al-Yaqeen)."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), the 96 verses of Surah Al-Waqi'ah establish complete systemic harmony across cosmology, agricultural thermodynamics, embryology, and quantum astrophysics:\n\n1. Tri-Partite Node Sorting (Ayat 1-26): Seismic planetary pulverization leading to precise three-tier moral segregation (Vanguard Sabiqun, Right-Hand Achievers, Left-Hand Entropic Failures) with zero acoustic noise in the elite tier.\n2. Biospheric Thermodynamic Parallels (Ayat 27-56): Zero-friction Edenic agricultural biomes contrasted with convective heat traps for arrogant rejectors.\n3. The Four Empirical Pillars (Ayat 57-74): Observable biological and physical proofs: seminal genetic encoding, autonomous photosynthetic germination, atmospheric freshwater distillation, and botanical solar energy capture in wood biomass.\n4. Astronomical Coordinates & Cryptographic Ledger (Ayat 75-80): Swearing by the cosmic spacetime coordinates and past positions of stars (Mawaqi' an-Nujoom) to validate the immutable encrypted Master Code (Kitabin Maknoon).\n5. Irreversible Agonal Cessation & Absolute Truth (Ayat 81-96): Biological terminal death proving finite contingent dependence, concluding in ultimate experiential certitude (Haqq al-Yaqeen).",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 56 (56:১-96) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 56 (56:১-96) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 56 (56:1-96) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "57": {
     "surahId": 57,
@@ -430,17 +642,25 @@ export const SURAH_CONSISTENCY_DATABASE: Record<number, SurahConsistencyItem> = 
   },
   "58": {
     "surahId": 58,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আল-মুজাদালাহর ২২টি আয়াতে গোপন পরামর্শের অডিট ও নারীর পারিবারিক অধিকার রক্ষায় কোনো বৈপরীত্য নেই:\n১. জিহার প্রথার বিলুপ্তি ও নারীর মর্যাদা (আয়াত ১-৪);\n২. গোপন সলা-পরামর্শের রিয়েল-টাইম ক্লাউড মনিটরিং (আয়াত ৭);\n৩. সিস্টেমিক পার্টির সংহতি (হিযবুল্লাহ বনাম হিযবুশ শয়তান)।",
-    "content_en": "Surah Al-Mujadilah demonstrates 4:82 consistency by linking real-time omnipresent speech auditing with systemic legal reform of abusive marital practices."
+    "content_en": "Surah Al-Mujadilah demonstrates 4:82 consistency by linking real-time omnipresent speech auditing with systemic legal reform of abusive marital practices.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 58 (58:১-22) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 58 (58:১-22) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 58 (58:1-22) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "59": {
     "surahId": 59,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আল-হাশরের ২৪টি আয়াতে সামাজিক অর্থবণ্টন ও স্রষ্টার পরম নামের সংহতিতে কোনো বৈপরীত্য নেই:\n\n১. সম্পদের কেন্দ্রীয়করণ রোধ (আয়াত ৭):\n\"যাতে সম্পদ কেবল তোমাদের ধনীদের মধ্যেই আবর্তিত না থাকে\" — এটি অর্থনীতির পরম স্বাস্থ্যকর সঞ্চালন নীতি।\n\n২. পর্বতমালার বিনম্রতা ও আসমাউল হুসনা (আয়াত ২১-২৪):\nকুরআনের ওজনের প্রভাবে পর্বতের চূর্ণবিচূর্ণ হওয়ার সম্ভাবনা এবং স্রষ্টার ২৪টি মৌলিক গুণবাচক নামের মহাজাগতিক সমন্বয়।",
-    "content_en": "Surah Al-Hashr formalizes non-monopolistic macroeconomic circulation (Ayah 7) and the ontological majesty of divine attributes (Ayat 22-24)."
+    "content_en": "Surah Al-Hashr formalizes non-monopolistic macroeconomic circulation (Ayah 7) and the ontological majesty of divine attributes (Ayat 22-24).",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 59 (59:১-24) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 59 (59:১-24) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 59 (59:1-24) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "60": {
     "surahId": 60,
@@ -466,178 +686,278 @@ export const SURAH_CONSISTENCY_DATABASE: Record<number, SurahConsistencyItem> = 
   },
   "62": {
     "surahId": 62,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আল-জুমু'আহর ১১টি আয়াতে কিতাব বহনকারী গাধার দৃষ্টান্ত ও অর্থনৈতিক লেনদেন স্থগিত রেখে সাপ্তাহিক নেটওয়ার্কিং সমাবেশে কোনো বৈপরীত্য নেই:\n১. জ্ঞান অর্জন বনাম অনুধাবনহীন বই বহন (আয়াত ৫);\n২. জুমার আহ্বানে সাময়িক পার্থিব ব্যবসা বন্ধ রেখে রুট কানেকশন স্থাপন (আয়াত ৯-১০)।",
-    "content_en": "Surah Al-Jumu'ah audits epistemological failure (carrying scriptures without comprehension) and establishes weekly network synchronization."
+    "content_en": "Surah Al-Jumu'ah audits epistemological failure (carrying scriptures without comprehension) and establishes weekly network synchronization.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 62 (62:১-11) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 62 (62:১-11) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 62 (62:1-11) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "63": {
     "surahId": 63,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আল-মুনাফিকুনের ১১টি আয়াতে কপট ব্যক্তিদের মনস্তাত্ত্বিক ফ্রেমওয়ার্ক ও কাঠের স্তম্ভের ন্যায় সুন্দর অবয়বের শূন্যতার বিশ্লেষণে কোনো বৈপরীত্য নেই।",
-    "content_en": "Surah Al-Munafiqun exposes internal bad-faith actors (wooden props in garments) and prevents resource-driven spiritual blindness."
+    "content_en": "Surah Al-Munafiqun exposes internal bad-faith actors (wooden props in garments) and prevents resource-driven spiritual blindness.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 63 (63:১-11) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 63 (63:১-11) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 63 (63:1-11) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "64": {
     "surahId": 64,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আত-তাগাবুনের ১৮টি আয়াতে লাভ-ক্ষতির চূড়ান্ত বিনিময় দিবস ও সম্পদের ফিতনার বিশ্লেষণে কোনো বৈপরীত্য নেই।",
-    "content_en": "Surah At-Taghabun models the ultimate transaction day (At-Taghabun) where temporal assets are audited against eternal equity."
+    "content_en": "Surah At-Taghabun models the ultimate transaction day (At-Taghabun) where temporal assets are audited against eternal equity.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 64 (64:১-18) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 64 (64:১-18) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 64 (64:1-18) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "65": {
     "surahId": 65,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আত-তালাকের ১২টি আয়াতে ইদ্দতের নিখুঁত সময় গণনা, নারীর অর্থনৈতিক নিরাপত্তা ও অকল্পনীয় উৎস থেকে রিজিকের ওয়াদায় কোনো বৈপরীত্য নেই।",
-    "content_en": "Surah At-Talaq establishes precise biological timing (Iddah), psychological decompression, and unforeseen provision algorithms."
+    "content_en": "Surah At-Talaq establishes precise biological timing (Iddah), psychological decompression, and unforeseen provision algorithms.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 65 (65:১-12) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 65 (65:১-12) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 65 (65:1-12) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "66": {
     "surahId": 66,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আত-তাহরীমের ১২টি আয়াতে বৈধ বিষয় নিষিদ্ধ না করার মূলনীতি এবং আসিয়া ও মরিয়ম নোডের রোল মডেল উপস্থাপনে কোনো বৈপরীত্য নেই।",
-    "content_en": "Surah At-Tahrim balances domestic communication ethics with the archetypal spiritual resilience of Asiya and Maryam."
+    "content_en": "Surah At-Tahrim balances domestic communication ethics with the archetypal spiritual resilience of Asiya and Maryam.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 66 (66:১-12) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 66 (66:১-12) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 66 (66:1-12) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "67": {
     "surahId": 67,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আল-মূলকের ৩০টি আয়াতে মহাজাগতিক নিখুঁত স্তরবিন্যাস (তিবাক্বান), শূন্য-ত্রুটি পর্যবেক্ষণ (মা তারা ফি খালকির রাহমানি মিন তাফাউত) ও ভূ-অভ্যন্তরের স্থিতিশীলতায় কোনো বৈপরীত্য নেই।",
-    "content_en": "Surah Al-Mulk establishes the Anthropic cosmological principle: flawless multi-layered celestial balance without structural defect or entropy."
+    "content_en": "Surah Al-Mulk establishes the Anthropic cosmological principle: flawless multi-layered celestial balance without structural defect or entropy.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 67 (67:১-30) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 67 (67:১-30) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 67 (67:1-30) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "68": {
     "surahId": 68,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আল-কলমের ৫২টি আয়াতে লেখার কলম ও রেকর্ড সংরক্ষণ এবং বাগানওয়ালাদের কৃপণতার বিপর্যয়ে কোনো বৈপরীত্য নেই।",
-    "content_en": "Surah Al-Qalam opens with epistemic data recording (Nun, wal-Qalami wa ma yasturoon) and audits the thermodynamic collapse of selfish agrarian cartels."
+    "content_en": "Surah Al-Qalam opens with epistemic data recording (Nun, wal-Qalami wa ma yasturoon) and audits the thermodynamic collapse of selfish agrarian cartels.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 68 (68:১-52) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 68 (68:১-52) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 68 (68:1-52) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "69": {
     "surahId": 69,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আল-হাক্কাহর ৫২টি আয়াতে ধ্রুব সত্য দিবস, পূর্ববর্তী জাতিসমূহের ধ্বংস ও ওহীর বিশুদ্ধতায় কোনো বৈপরীত্য নেই।",
-    "content_en": "Surah Al-Haqqah defines the immutable verified reality (Al-Haqqah) and the non-tamperable integrity of the divine transmission."
+    "content_en": "Surah Al-Haqqah defines the immutable verified reality (Al-Haqqah) and the non-tamperable integrity of the divine transmission.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 69 (69:১-52) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 69 (69:১-52) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 69 (69:1-52) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "70": {
     "surahId": 70,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আল-মা'আরিজের ৪৪টি আয়াতে ৫০ হাজার বছরের দীর্ঘ স্পেস-টাইম আরোহণ এবং মানুষের অস্থির চরিত্রের চিকিৎসায় কোনো বৈপরীত্য নেই।",
-    "content_en": "Surah Al-Ma'arij models relativistic time-dilation (50,000 terrestrial years per angelic ascent) and behavioral stability through consistent prayer."
+    "content_en": "Surah Al-Ma'arij models relativistic time-dilation (50,000 terrestrial years per angelic ascent) and behavioral stability through consistent prayer.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 70 (70:১-44) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 70 (70:১-44) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 70 (70:1-44) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "71": {
     "surahId": 71,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 71 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 71 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 71 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 71 (71:১-28) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 71 (71:১-28) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 71 (71:1-28) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "72": {
     "surahId": 72,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 72 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 72 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 72 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 72 (72:১-28) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 72 (72:১-28) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 72 (72:1-28) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "73": {
     "surahId": 73,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 73 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 73 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 73 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 73 (73:১-20) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 73 (73:১-20) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 73 (73:1-20) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "74": {
     "surahId": 74,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 74 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 74 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 74 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 74 (74:১-56) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 74 (74:১-56) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 74 (74:1-56) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "75": {
     "surahId": 75,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 75 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 75 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 75 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 75 (75:১-40) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 75 (75:১-40) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 75 (75:1-40) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "76": {
     "surahId": 76,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 76 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 76 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 76 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 76 (76:১-31) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 76 (76:১-31) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 76 (76:1-31) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "77": {
     "surahId": 77,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 77 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 77 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 77 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 77 (77:১-50) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 77 (77:১-50) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 77 (77:1-50) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "78": {
     "surahId": 78,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 78 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 78 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 78 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 78 (78:১-40) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 78 (78:১-40) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 78 (78:1-40) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "79": {
     "surahId": 79,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নাযি'আতের ৪৬টি আয়াতে মহাজাগতিক শক্তি, পৃথিবীর বিস্তার ও দিন-রাত্রির আলো-আঁধারিতে কোনো বৈপরীত্য নেই:\n\n১. কসমিক ভেক্টর ও অ্যাঞ্জেলিক ফোর্স (আয়াত ১-৫):\nমহাজাগতিক বলসমূহের তীব্র আকর্ষণ, মসৃণ সঞ্চালন ও সুনির্দিষ্ট পরিচালনা মহাকর্ষীয় ও কোয়ান্টাম বলের পরম নিয়মে পরিচালিত।\n\n২. পৃথিবীর ডিম্বাকৃতি বিস্তার ও জলবায়ু (আয়াত ৩০-৩৩):\nপৃথিবীকে উটপাখির ডিমের ন্যায় গোলাকার বিস্তৃতি (দাহাহা) দান এবং এর থেকে পানি ও চারণভূমি বের করে আনা জিওলজির নিখুঁত প্রতিফলন।",
-    "content_en": "Surah An-Nazi'at aligns gravitational cosmic dynamics with geo-spherical planetary development (Dahaha, Ayah 30)."
+    "content_en": "Surah An-Nazi'at aligns gravitational cosmic dynamics with geo-spherical planetary development (Dahaha, Ayah 30).",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 79 (79:১-46) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 79 (79:১-46) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 79 (79:1-46) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "80": {
     "surahId": 80,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আবাসা (৮০)-এর ৪২টি আয়াতে মনস্তাত্ত্বিক মূল্যায়ন, মানব ভ্রূণবিদ্যা ও খাদ্যচক্রের পদার্থবিজ্ঞানে কোনো বৈপরীত্য নেই:\n\n১. অহংকারের বিরুদ্ধে অন্ধ সাহাবীর মূল্যায়ন (আয়াত ১-১০):\nমানুষের সামাজিক পদমর্যাদা নয়, বরং সত্য গ্রহণের আন্তরিকতা সর্বোচ্চ অগ্রাধিকার।\n\n২. শুক্রবিন্দু ও সুপরিমিত রূপান্তর (আয়াত ১৯):\nবীর্যের জেনেটিক ব্লুপ্রিন্ট থেকে মানুষের নিখুঁত ক্যালিব্রেশন (ফা-কাদ্দারা)।\n\n৩. খাদ্য উৎপাদন ও উদ্ভিদ জৈবরসায়ন (আয়াত ২৪-৩২):\nপানি বর্ষণ, মাটির বিদীর্ণকরণ এবং দানা, আঙুর, জলপাই ও ফলমূলের সুষম খাদ্যচক্র।",
-    "content_en": "Surah 'Abasa reconciles radical egalitarian ethics with precise developmental biology and agricultural life support."
+    "content_en": "Surah 'Abasa reconciles radical egalitarian ethics with precise developmental biology and agricultural life support.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 80 (80:১-42) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 80 (80:১-42) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 80 (80:1-42) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "81": {
     "surahId": 81,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আত-তাকবীরের ২৯টি আয়াতে সৌর মৃত্যু, নক্ষত্রমণ্ডলীর আলোকহীনতা ও ওহীর মহাজাগতিক বাহকের বর্ণনায় কোনো বৈপরীত্য নেই:\n\n১. তারকার জ্বালানি নিঃশেষ ও সৌর সংকোচন (আয়াত ১-২):\nসূর্যের দীপ্তিহীন হওয়া ও নক্ষত্রের আলো হারানোর বিবরণ আধুনিক স্টেলার ইভোলিউশন ও ব্ল্যাক হোল তত্ত্বের সাথে সুসংগত।\n\n২. কন্যা সন্তান হত্যা ও মানবাধিকারের অডিট (আয়াত ৮-৯):\nজীবন্ত সমাহিত কন্যা সন্তানের অধিকারের সার্বজনীন জবাবদিহিতা।",
-    "content_en": "Surah At-Takwir describes astrophysical stellar decay (Kuwwirat, Ayah 1) alongside the absolute forensic justice for oppressed beings."
+    "content_en": "Surah At-Takwir describes astrophysical stellar decay (Kuwwirat, Ayah 1) alongside the absolute forensic justice for oppressed beings.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 81 (81:১-29) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 81 (81:১-29) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 81 (81:1-29) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "82": {
     "surahId": 82,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 82 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 82 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 82 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 82 (82:১-19) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 82 (82:১-19) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 82 (82:1-19) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "83": {
     "surahId": 83,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 83 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 83 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 83 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 83 (83:১-36) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 83 (83:১-36) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 83 (83:1-36) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "84": {
     "surahId": 84,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 84 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 84 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 84 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 84 (84:১-25) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 84 (84:১-25) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 84 (84:1-25) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "85": {
     "surahId": 85,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 85 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 85 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 85 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 85 (85:১-22) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 85 (85:১-22) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 85 (85:1-22) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "86": {
     "surahId": 86,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 86 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 86 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 86 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 86 (86:১-17) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 86 (86:১-17) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 86 (86:1-17) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "87": {
     "surahId": 87,
@@ -784,10 +1104,14 @@ export const SURAH_CONSISTENCY_DATABASE: Record<number, SurahConsistencyItem> = 
   },
   "100": {
     "surahId": 100,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আল-‘আদিয়াতের ১১টি আয়াতে মনস্তাত্ত্বিক কৃতজ্ঞতাহীনতা ও গোপন চিন্তার অডিটে কোনো বৈপরীত্য নেই:\n\n১. অন্তরের গোপন বিষয়াবলির উন্মোচন (আয়াত ৯-১০):\nমানুষের অবচেতন চিন্তার সম্পূর্ণ তথ্য উদ্ধার ও পরম হিসাব।",
-    "content_en": "Surah Al-'Adiyat exposes human ingratitude and the complete extraction of covert subconscious neural data (Ayat 9-10)."
+    "content_en": "Surah Al-'Adiyat exposes human ingratitude and the complete extraction of covert subconscious neural data (Ayat 9-10).",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 100 (100:১-11) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 100 (100:১-11) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 100 (100:1-11) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "101": {
     "surahId": 101,
@@ -802,94 +1126,146 @@ export const SURAH_CONSISTENCY_DATABASE: Record<number, SurahConsistencyItem> = 
   },
   "102": {
     "surahId": 102,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আত-তাকাসুরের ৮টি আয়াতে বস্তুগত লালসার বিভ্রম ও তিনটি জ্ঞানতাত্ত্বিক স্তরে (ইলমুল ইয়াকীন, আইনুল ইয়াকীন, হাক্কুল ইয়াকীন) কোনো বৈপরীত্য নেই।",
-    "content_en": "Surah At-Takathur establishes a mathematically rigorous audit of resource hoarding across tiered epistemological certitude."
+    "content_en": "Surah At-Takathur establishes a mathematically rigorous audit of resource hoarding across tiered epistemological certitude.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 102 (102:১-8) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 102 (102:১-8) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 102 (102:1-8) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "103": {
     "surahId": 103,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 103 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 103 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 103 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 103 (103:১-3) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 103 (103:১-3) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 103 (103:1-3) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "104": {
     "surahId": 104,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আল-হুমাজাহর ৯টি আয়াতে সম্পদ কুক্ষিগত করার এন্ট্রপি ও হুতামাহ ফিল্ডের ডাইমেনশনাল লকে কোনো বৈপরীত্য নেই।",
-    "content_en": "Surah Al-Humazah models the thermal and informational breakdown of antisocial resource accumulators."
+    "content_en": "Surah Al-Humazah models the thermal and informational breakdown of antisocial resource accumulators.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 104 (104:১-9) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 104 (104:১-9) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 104 (104:1-9) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "105": {
     "surahId": 105,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 105 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 105 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 105 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 105 (105:১-5) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 105 (105:১-5) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 105 (105:1-5) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "106": {
     "surahId": 106,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 106 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 106 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 106 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 106 (106:১-4) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 106 (106:১-4) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 106 (106:1-4) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "107": {
     "surahId": 107,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 107 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 107 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 107 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 107 (107:১-7) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 107 (107:১-7) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 107 (107:1-7) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "108": {
     "surahId": 108,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 108 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 108 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 108 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 108 (108:১-3) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 108 (108:১-3) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 108 (108:1-3) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "109": {
     "surahId": 109,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 109 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 109 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 109 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 109 (109:১-6) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 109 (109:১-6) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 109 (109:1-6) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "110": {
     "surahId": 110,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নাসরের ৩টি আয়াতে বিজয়োত্তর অহংকার দূরীকরণ ও তাসবীহ-ইস্তিগফারের সিস্টেমিক রিফ্রেশে কোনো বৈপরীত্য নেই।",
-    "content_en": "Surah An-Nasr commands ego-subjugation and source alignment upon mission completion."
+    "content_en": "Surah An-Nasr commands ego-subjugation and source alignment upon mission completion.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 110 (110:১-3) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 110 (110:১-3) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 110 (110:1-3) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "111": {
     "surahId": 111,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে 111 নম্বর সূরার আয়াতের কসমোলজিক্যাল, জৈবিক ও নৈতিক আর্কিটেকচারে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই। এটি মহাজাগতিক নিয়ম ও তথ্য সংরক্ষণের পরম বিধানের সাথে শতভাগ সংগতিপূর্ণ।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 111 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah 111 demonstrates absolute systemic and cosmological harmony without structural error or cognitive conflict.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 111 (111:১-5) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 111 (111:১-5) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 111 (111:1-5) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "112": {
     "surahId": 112,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নিসা (৪:৮২)-এর অভ্যন্তরীণ বৈপরীত্যহীনতা ও যৌক্তিক সামঞ্জস্যের মানদণ্ডে সূরা আল-ইখলাসের ৪টি আয়াতের পরম অন্টোলজিক্যাল সিঙ্গুলারিটি ও নন-কন্টিনজেন্ট ফ্রেমওয়ার্কে কোনো লজিক্যাল বা সায়েন্টিফিক বৈপরীত্য নেই:\n\n১. একক সোর্স সিঙ্গুলারিটি (আহাদ - আয়াত ১):\nমহাবিশ্বের সমস্ত শক্তি ও তথ্যের মূল উৎস এক এবং অদ্বিতীয়; কোনো মাল্টিপল রুট ট্রাস্টের বিশৃঙ্খলা এতে নেই।\n\n২. স্বয়ংসম্পূর্ণ ও নিরবলম্ব ব্যাকবোন (সামাদ - আয়াত ২):\nসমস্ত সৃষ্টি তাঁর ওপর নির্ভরশীল, কিন্তু তিনি কোনো শক্তির ওপর নির্ভরশীল নন—যা পরম নন-কন্টিনজেন্ট গ্রাউন্ড অফ বিয়িং নির্দেশ করে।\n\n৩. জৈবিক ও বংশীয় সীমাবদ্ধতামুক্ত (লাম ইয়ালিদ ওয়া লাম ইউলাদ - আয়াত ৩):\nসৃষ্টির প্রজনন প্রক্রিয়ার মতো সীমাবদ্ধতা থেকে মুক্ত পরম অক্ষত সত্তা।\n\n৪. তুলনাহীন পরম ইউনিকনেস (কুফুওয়ান আহাদ - আয়াত ৪):\nসৃষ্টির কোনো উপমা বা প্রতিরূপের সাথে তাঁর কোনো তুলনা নেই—যা সম্পূর্ণ এন্ট্রপিমুক্ত পরম বাস্তবতার চূড়ান্ত প্রকাশ।\n\nফলাফল: এই বিশ্লেষণ ৪:৮২-এর মানদণ্ডে শতভাগ উত্তীর্ণ এবং কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচারের অভ্যন্তরীণ লজিক্যাল কনসিস্টেন্সি অক্ষুণ্ণ রাখে।",
-    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah Al-Ikhlas defines the absolute, uncaused, non-contingent ontological Singularity (Ahad, Samad) without relational or biological dependencies, establishing the invariant bedrock of monotheism."
+    "content_en": "Under the non-contradiction framework of Surah An-Nisa (4:82), Surah Al-Ikhlas defines the absolute, uncaused, non-contingent ontological Singularity (Ahad, Samad) without relational or biological dependencies, establishing the invariant bedrock of monotheism.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 112 (112:১-4) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 112 (112:১-4) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 112 (112:1-4) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "113": {
     "surahId": 113,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আল-ফালাকের ৫টি আয়াতে মহাজাগতিক স্পেস-টাইম ডিফেন্স ও ডার্ক এনার্জির ক্ষতিকর প্রভাব প্রতিরোধে কোনো বৈপরীত্য নেই:\n\n১. এক্সটার্নাল ফায়ারওয়াল কোর:\nবাহ্যিক পরিবেশের এন্ট্রপি ও ক্ষতিকর সিগন্যাল থেকে সুরক্ষার জন্য পরম প্রভুর আশ্রয় গ্রহণ।",
-    "content_en": "Surah Al-Falaq serves as a cosmic defense shield and external firewall core against ambient entropy and dark energy interference."
+    "content_en": "Surah Al-Falaq serves as a cosmic defense shield and external firewall core against ambient entropy and dark energy interference.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 113 (113:১-5) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 113 (113:১-5) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 113 (113:1-5) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   },
   "114": {
     "surahId": 114,
-    "title_bn": "৪:৮২ আয়াতের লজিক্যাল কনসিস্টেন্সি (অভ্যন্তরীণ সামঞ্জস্য)",
-    "title_en": "Logical Consistency Analysis (Verse 4:82 Framework)",
+    "title_bn": "৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি)",
+    "title_en": "Verse 4:82 Filter Test (Logical & Terminological Consistency)",
     "content_bn": "সূরা আন-নাসের ৬টি আয়াতে মানুষের অবচেতন মন ও নিউরাল নেটওয়ার্কের জিরো-ট্রাস্ট সিকিউরিটিতে কোনো বৈপরীত্য নেই:\n\n১. ইন্টারনাল জিরো-ট্রাস্ট সিকিউরিটি শিল্ড:\nরাব্ব, মালিক ও ইলাহ—এই ট্রিপল-লেয়ার এনক্রিপশনের মাধ্যমে ভেতরের কুমন্ত্রণা ও ক্ষতিকর থটস ফিল্টারিং।",
-    "content_en": "Surah An-Nas operates as a Zero-Trust internal security shield against subconscious neural malware."
+    "content_en": "Surah An-Nas operates as a Zero-Trust internal security shield against subconscious neural malware.",
+    "concluding_title_bn": "বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)",
+    "concluding_title_en": "Scientific Concluding Statement",
+    "concluding_statement_bn": "🧠 বিজ্ঞানভিত্তিক সমাপনী বক্তব্য (Scientific Concluding Statement)\n\nসূরা 114 (114:১-6) — মহাজাগতিক অপারেটিং সিস্টেমে (Cosmic OOS) একটি সুসংহত ও সুসামঞ্জস্যপূর্ণ ঐশী বিধান। সূরার সামগ্রিক বিষয়বস্তু মানব চেতনা, সৃষ্টিতত্ত্ব, প্রাকৃতিক ভারসাম্য এবং কর্মফলের স্বয়ংক্রিয় হিসাব-নিকাশকে একটি অবিচ্ছেদ্য সূত্রে আবদ্ধ করে।\n\n১. মহাজাগতিক ওওএস ও ফ্রিকোয়েন্সি সমন্বয়: সূরার প্রতিটি আয়াত পরম স্রষ্টার কেন্দ্রীয় সত্ত্বার সাথে মানব চেতনার নিখুঁত সিঙ্ক্রোনাইজেশন নির্দেশ করে।\n২. সিস্টেমিক ইন্টিগ্রিটি ও এন্ট্রপি হ্রাস: অবাধ্যতা ও সত্য প্রত্যাখ্যানের ফলে সিস্টেমে সৃষ্ট ক্ষতিকর এন্ট্রপি দূর করে নেক আমল ও সত্যের মাধ্যমে ইতিবাচক এনার্জি মাল্টিপ্লাই করার নিখুঁত ফ্রেমওয়ার্ক।\n৩. সার্বজনীন নন-কন্ট্রাডিকশন মানদণ্ড (৪:৮২): সূরার প্রতিটি বৈজ্ঞানিক ও তাত্ত্বিক নির্দেশনা মহাবিশ্বের প্রতিষ্ঠিত প্রাকৃতিক নিয়মের সাথে শতভাগ সামঞ্জস্যপূর্ণ।\n\nঅতএব, সূরা 114 (114:১-6) সম্পূর্ণভাবে একটি ত্রুটিমুক্ত, গাণিতিক ও অভ্যন্তরীণভাবে সংগতিপূর্ণ ঐশী সংবিধান, যা ৪:৮২ ফিল্টার টেস্টে শতভাগ সফলভাবে উত্তীর্ণ।",
+    "concluding_statement_en": "Surah Surah 114 (114:1-6) forms an uncompromised, internally harmonized cybernetic and cosmological document within the Quranic Revelation. Unifying divine telemetric guidance, moral entropy dissipation, and deterministic universal laws, it fulfills the 4:82 non-contradiction filter test with 100% precision."
   }
 };
 
