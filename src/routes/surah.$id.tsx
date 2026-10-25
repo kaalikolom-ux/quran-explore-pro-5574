@@ -233,16 +233,16 @@ export const Route = createFileRoute("/surah/$id")({
       : `https://quraan.bd/surah/${sId}`;
 
     const pageTitle = isValidAyah
-      ? `সূরা ${metaObj.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}, ${sIdBn}/${ayahBn}, ${sId}:${rawAyah}) — শব্দে শব্দে অর্থ ও বৈজ্ঞানিক অনুবাদ | কুরআন অন্বেষা`
-      : `সুরা ${metaObj.name_bn} — সুরা ${sIdBn} (Surah ${sId}: ${nameEn}) — শব্দে শব্দে অর্থ, বৈজ্ঞানিক ও সহজ বাংলা অনুবাদ | কুরআন অন্বেষা`;
+      ? `সূরা ${metaObj.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}, ${sId}:${rawAyah}) — কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ | Surah ${nameEn} — Qur'an Explorer & Scientific Translation`
+      : `সূরা ${metaObj.name_bn} (${metaObj.name_ar}) — কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ | Surah ${nameEn} (Surah ${sId}) — Qur'an Explorer & Scientific Translation`;
 
     const pageDesc = isValidAyah
-      ? `পবিত্র কুরআনের সূরা ${metaObj.name_bn} এর ${ayahBn} নং আয়াত (${sIdBn}:${ayahBn}, ${sIdBn}/${ayahBn}, ${sIdBn}ঃ${ayahBn}, ${sId}:${rawAyah}, ${sId}/${rawAyah}, Surah ${nameEn} ${sId}:${rawAyah}) — আরবি পাঠ, বাংলা উচ্চারণ, শব্দে শব্দে অর্থ, আধুনিক বৈজ্ঞানিক অনুবাদ (Scientific Translation) ও প্রামাণ্য তাফসীর পড়ুন কুরআন অন্বেষা (Quran Explorer)-এ।`
-      : `পবিত্র কুরআনের সুরা ${metaObj.name_bn} (সুরা নং ${sIdBn} / Surah ${sId} ${nameEn}, ${metaObj.name_ar}, ${metaObj.type}, মোট আয়াত ${metaObj.total}) এর প্রতিটি আয়াত ও শব্দের বাংলা অর্থ, উচ্চারণ, আধুনিক বৈজ্ঞানিক অনুবাদ (Scientific Translation) ও অডিও শুনুন — কুরআন অন্বেষা (Quran Explorer)।`;
+      ? `পবিত্র কুরআনের সূরা ${metaObj.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn} / ${sId}:${rawAyah}) — কুরআন অন্বেষা (বাংলা ভাবানুবাদ), বৈজ্ঞানিক অনুবাদ (মহাজাগতিক ও বিজ্ঞানভিত্তিক অনুবাদ), Qur'an Explorer (Modern Translation), Scientific Translation ও শব্দে শব্দে অর্থ পড়ুন — কুরআন অন্বেষা (Quran Explorer)।`
+      : `পবিত্র কুরআনের সূরা ${metaObj.name_bn} (Surah ${nameEn}, সুরা নং ${sIdBn} / ${sId}, ${metaObj.name_ar}, ${metaObj.type}, মোট আয়াত ${metaObj.total}) — কুরআন অন্বেষা (বাংলা ভাবানুবাদ), বৈজ্ঞানিক অনুবাদ (মহাজাগতিক ও বিজ্ঞানভিত্তিক অনুবাদ), Qur'an Explorer (Modern Translation), Scientific Translation ও শব্দে শব্দে অর্থ পড়ুন — কুরআন অন্বেষা (Quran Explorer)।`;
 
     const pageKeywords = isValidAyah
-      ? `${sIdBn}:${ayahBn}, ${sIdBn}/${ayahBn}, ${sIdBn}ঃ${ayahBn}, ${sId}:${rawAyah}, ${sId}/${rawAyah}, সুরা ${sIdBn} আয়াত ${ayahBn}, সূরা ${metaObj.name_bn} আয়াত ${ayahBn}, ${metaObj.name_bn} ${ayahBn}, Surah ${nameEn} ${sId}:${rawAyah}, Surah ${sId} Ayah ${rawAyah}, বৈজ্ঞানিক অনুবাদ, Scientific Translation, কুরআন অন্বেষা, Quran Explorer, word by word Quran`
-      : `সুরা ${sIdBn}, সূরা ${sIdBn}, সুরা ${metaObj.name_bn}, সূরা ${metaObj.name_bn}, Surah ${sId}, Surah ${nameEn}, ${nameEn}, ${metaObj.name_ar}, বৈজ্ঞানিক অনুবাদ, Scientific Translation, শব্দে শব্দে কুরআন, কুরআন অন্বেষা, Quran Explorer, Quran Bangla, Al Quran`;
+      ? `সূরা ${metaObj.name_bn} আয়াত ${ayahBn}, ${sIdBn}:${ayahBn}, ${sId}:${rawAyah}, সুরা ${sIdBn} আয়াত ${ayahBn}, Surah ${nameEn} ${sId}:${rawAyah}, কুরআন অন্বেষা, Qur'an Explorer, Quran Explorer, বৈজ্ঞানিক অনুবাদ, Scientific Translation, কুরআনের বৈজ্ঞানিক অনুবাদ, Quran Scientific Translation, সূরা ${metaObj.name_bn} বৈজ্ঞানিক অনুবাদ, Surah ${nameEn} Scientific Translation, শব্দে শব্দে কুরআন`
+      : `সূরা ${metaObj.name_bn}, Surah ${nameEn}, সুরা ${sIdBn}, Surah ${sId}, কুরআন অন্বেষা, Qur'an Explorer, Quran Explorer, বৈজ্ঞানিক অনুবাদ, Scientific Translation, কুরআনের বৈজ্ঞানিক অনুবাদ, Quran Scientific Translation, সূরা ${metaObj.name_bn} বৈজ্ঞানিক অনুবাদ, Surah ${nameEn} Scientific Translation, শব্দে শব্দে কুরআন, তাদাব্বুর`;
 
     const breadcrumbItems: Array<Record<string, unknown>> = [
       {
@@ -298,8 +298,15 @@ export const Route = createFileRoute("/surah/$id")({
               `সূরা ${metaObj.name_bn} আয়াত ${ayahBn}`,
               `Surah ${nameEn} ${sId}:${rawAyah}`,
               `Surah ${sId}:${rawAyah}`,
+              "কুরআন অন্বেষা",
+              "Qur'an Explorer",
+              "Quran Explorer",
               "বৈজ্ঞানিক অনুবাদ",
-              "Scientific Translation"
+              "Scientific Translation",
+              "কুরআনের বৈজ্ঞানিক অনুবাদ",
+              "Quran Scientific Translation",
+              `সূরা ${metaObj.name_bn} বৈজ্ঞানিক অনুবাদ`,
+              `Surah ${nameEn} Scientific Translation`
             ]
           : [
               `সুরা ${sIdBn}`,
@@ -308,9 +315,22 @@ export const Route = createFileRoute("/surah/$id")({
               `Surah ${nameEn}`,
               metaObj.name_bn,
               `সূরা ${metaObj.name_bn}`,
+              "কুরআন অন্বেষা",
+              "Qur'an Explorer",
+              "Quran Explorer",
               "বৈজ্ঞানিক অনুবাদ",
-              "Scientific Translation"
+              "Scientific Translation",
+              "কুরআনের বৈজ্ঞানিক অনুবাদ",
+              "Quran Scientific Translation",
+              `সূরা ${metaObj.name_bn} বৈজ্ঞানিক অনুবাদ`,
+              `Surah ${nameEn} Scientific Translation`
             ],
+        about: [
+          "কুরআন অন্বেষা",
+          "Qur'an Explorer",
+          "বৈজ্ঞানিক অনুবাদ",
+          "Scientific Translation"
+        ],
         isPartOf: {
           "@type": "WebSite",
           "@id": "https://quraan.bd/#website",

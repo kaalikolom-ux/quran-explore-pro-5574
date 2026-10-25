@@ -793,6 +793,74 @@ export default {
             canonicalUrl = existingCanonicalMatch[1].replace(/https?:\/\/(?:www\.)?wooniche\.com/gi, "https://quraan.bd");
           }
 
+          // Edge HTML meta injection for Homepage (/)
+          if (normalizedPath === "/") {
+            const pageTitle = "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ | Qur'an Explorer: Quran Scientific Translation";
+            const pageDesc = "কুরআন অন্বেষা (Qur'an Explorer): পবিত্র কুরআনের প্রতিটি আয়াতের শব্দে শব্দে অর্থ, সহজ বাংলা অনুবাদ, আধুনিক ভাবানুবাদ ও বিজ্ঞানভিত্তিক মহাজাগতিক অনুবাদ (Scientific Translation)। ১১৪টি সূরা, শব্দকোষ ও গবেষণামূলক প্রবন্ধ।";
+            const homeUrl = "https://quraan.bd/";
+            const ogImage = "https://quraan.bd/og-preview.jpg";
+            const pageKeywords = "কুরআন অন্বেষা, Quran Explorer, Qur'an Explorer, বৈজ্ঞানিক অনুবাদ, Scientific Translation, কুরআনের বৈজ্ঞানিক অনুবাদ, Quran Scientific Translation, আধুনিক ভাবানুবাদ, শব্দে শব্দে কুরআন, তাদাব্বুর, তাফসীর";
+
+            if (html.includes("<title>")) {
+              html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(pageTitle)}</title>`);
+            } else {
+              html = html.replace("<head>", `<head><title>${escapeHtml(pageTitle)}</title>`);
+            }
+
+            html = html.replace(/<meta\s+property=["']og:(url|title|description|image|image:secure_url|image:type|image:width|image:height|image:alt|type)["'][^>]*>/gi, "");
+            html = html.replace(/<meta\s+name=["']twitter:(card|title|description|image)["'][^>]*>/gi, "");
+            html = html.replace(/<meta\s+name=["']description["'][^>]*>/gi, "");
+            html = html.replace(/<meta\s+name=["']keywords["'][^>]*>/gi, "");
+
+            const websiteJsonLd = JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": "https://quraan.bd/#website",
+              "url": homeUrl,
+              "name": "কুরআন অন্বেষা — Quran Explorer",
+              "alternateName": [
+                "কুরআন অন্বেষা",
+                "Qur'an Explorer",
+                "Quran Explorer",
+                "বৈজ্ঞানিক অনুবাদ",
+                "Scientific Translation",
+                "কুরআনের বৈজ্ঞানিক অনুবাদ",
+                "Quran Scientific Translation"
+              ],
+              "description": pageDesc,
+              "inLanguage": ["bn-BD", "ar", "en"],
+              "potentialAction": {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://quraan.bd/?search={search_term_string}"
+                },
+                "query-input": "required name=search_term_string"
+              }
+            });
+
+            const metaTags = `
+    <meta name="description" content="${escapeHtml(pageDesc)}" />
+    <meta name="keywords" content="${escapeHtml(pageKeywords)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${homeUrl}" />
+    <meta property="og:title" content="${escapeHtml(pageTitle)}" />
+    <meta property="og:description" content="${escapeHtml(pageDesc)}" />
+    <meta property="og:image" content="${ogImage}" />
+    <meta property="og:image:secure_url" content="${ogImage}" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${escapeHtml(pageTitle)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
+    <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
+    <meta name="twitter:image" content="${ogImage}" />
+    <script type="application/ld+json">${websiteJsonLd}</script>`;
+
+            html = html.replace("</head>", `${metaTags}\n  </head>`);
+          }
+
           // Edge HTML meta injection for /articles/:slug routes
           // Ensures search crawlers and social media debuggers (Facebook, Twitter, WhatsApp, etc.)
           // always receive the exact per-article OG image banner and canonical URL.
@@ -974,7 +1042,9 @@ export default {
                     ? primaryBn.slice(0, 65) + "..."
                     : primaryBn
                   : "বাংলা অনুবাদ, উচ্চারণ ও শব্দে শব্দে অর্থ";
-                const pageTitle = `সূরা ${surahMeta.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}) — ${shortBn} | Surah ${surahMeta.name_en} ${sId}:${rawAyah} | কুরআন অন্বেষা`;
+                const pageTitle = metaBn
+                  ? `সূরা ${surahMeta.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}) — ${metaBn} | কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ | Surah ${surahMeta.name_en} ${sId}:${rawAyah} — Qur'an Explorer & Scientific Translation`
+                  : `সূরা ${surahMeta.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}) — কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ | Surah ${surahMeta.name_en} ${sId}:${rawAyah} — Qur'an Explorer & Scientific Translation`;
                 const pageDesc = [
                   `সূরা ${surahMeta.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn})`,
                   metaBn ? `বিষয়: ${metaBn}` : "",
@@ -983,11 +1053,30 @@ export default {
                   modernBn ? `কুরআন অন্বেষা: ${modernBn}` : (bnText ? `অনুবাদ: ${bnText}` : ""),
                   scientificBn ? `বৈজ্ঞানিক অনুবাদ: ${scientificBn}` : "",
                   modernEn ? `Qur'an Explorer: ${modernEn}` : (conventionalEn ? `English: ${conventionalEn}` : ""),
-                  scientificEn ? `Scientific: ${scientificEn}` : "",
+                  scientificEn ? `Scientific Translation: ${scientificEn}` : "",
                 ]
                   .filter(Boolean)
                   .join(" — ")
                   .slice(0, 320);
+
+                const pageKeywords = [
+                  `সূরা ${surahMeta.name_bn} আয়াত ${ayahBn}`,
+                  `${sIdBn}:${ayahBn}`,
+                  `${sId}:${rawAyah}`,
+                  `সুরা ${sIdBn} আয়াত ${ayahBn}`,
+                  `Surah ${surahMeta.name_en} ${sId}:${rawAyah}`,
+                  "কুরআন অন্বেষা",
+                  "Qur'an Explorer",
+                  "Quran Explorer",
+                  "বৈজ্ঞানিক অনুবাদ",
+                  "Scientific Translation",
+                  "কুরআনের বৈজ্ঞানিক অনুবাদ",
+                  "Quran Scientific Translation",
+                  `সূরা ${surahMeta.name_bn} বৈজ্ঞানিক অনুবাদ`,
+                  `Surah ${surahMeta.name_en} Scientific Translation`,
+                  metaBn || "",
+                  metaEn || "",
+                ].filter(Boolean).join(", ");
 
                 if (html.includes("<title>")) {
                   html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(pageTitle)}</title>`);
@@ -996,14 +1085,15 @@ export default {
                 }
 
                 html = html.replace(
-                  /<meta\s+property=["']og:(url|title|description|alt|type)["'][^>]*>/gi,
+                  /<meta\s+property=["']og:(url|title|description|image|image:secure_url|image:type|image:width|image:height|image:alt|type)["'][^>]*>/gi,
                   ""
                 );
                 html = html.replace(
-                  /<meta\s+name=["']twitter:(title|description)["'][^>]*>/gi,
+                  /<meta\s+name=["']twitter:(card|title|description|image)["'][^>]*>/gi,
                   ""
                 );
                 html = html.replace(/<meta\s+name=["']description["'][^>]*>/gi, "");
+                html = html.replace(/<meta\s+name=["']keywords["'][^>]*>/gi, "");
 
                 const ayahJsonLd = JSON.stringify({
                   "@context": "https://schema.org",
@@ -1012,12 +1102,29 @@ export default {
                     "@type": "WebPage",
                     "@id": ayahUrl,
                   },
-                  headline: `সূরা ${surahMeta.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn})${metaBn ? ` — ${metaBn}` : ""} — Surah ${surahMeta.name_en} ${sId}:${rawAyah}`,
+                  headline: `সূরা ${surahMeta.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}) — কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ`,
+                  alternativeHeadline: `Surah ${surahMeta.name_en} Verse ${sId}:${rawAyah} — Qur'an Explorer & Scientific Translation`,
                   description: pageDesc,
                   inLanguage: ["bn-BD", "ar", "en"],
-                  ...(metaBn || metaEn ? { about: metaBn || metaEn } : {}),
+                  keywords: [
+                    "কুরআন অন্বেষা",
+                    "Qur'an Explorer",
+                    "Quran Explorer",
+                    "বৈজ্ঞানিক অনুবাদ",
+                    "Scientific Translation",
+                    "কুরআনের বৈজ্ঞানিক অনুবাদ",
+                    "Quran Scientific Translation",
+                    `সূরা ${surahMeta.name_bn}`,
+                    `Surah ${surahMeta.name_en}`,
+                  ],
+                  about: [
+                    "কুরআন অন্বেষা",
+                    "Qur'an Explorer",
+                    "বৈজ্ঞানিক অনুবাদ",
+                    "Scientific Translation",
+                  ],
                   isPartOf: {
-                    "@type": "Book",
+                    "@type": "Chapter",
                     name: `সূরা ${surahMeta.name_bn} (${surahMeta.name_arabic}) — Surah ${surahMeta.name_en}`,
                     url: `https://quraan.bd/surah/${sId}`,
                   },
@@ -1026,11 +1133,11 @@ export default {
                     metaEn ? `Theme (Metadata): ${metaEn}` : "",
                     arabicText,
                     translit ? `উচ্চারণ: ${translit}` : "",
-                    modernBn ? `কুরআন অন্বেষা (আধুনিক বঙ্গানুবাদ): ${modernBn}` : "",
-                    scientificBn ? `বৈজ্ঞানিক অনুবাদ (বাংলা): ${scientificBn}` : "",
+                    modernBn ? `কুরআন অন্বেষা (বাংলা ভাবানুবাদ): ${modernBn}` : "",
+                    scientificBn ? `বৈজ্ঞানিক অনুবাদ (মহাজাগতিক ও বিজ্ঞানভিত্তিক অনুবাদ): ${scientificBn}` : "",
                     bnText ? `প্রচলিত বাংলা অনুবাদ: ${bnText}` : "",
                     modernEn ? `Qur'an Explorer (Modern Translation): ${modernEn}` : "",
-                    scientificEn ? `Scientific Translation (English): ${scientificEn}` : "",
+                    scientificEn ? `Scientific Translation (Quranic Scientific Meaning): ${scientificEn}` : "",
                     conventionalEn ? `Conventional English Translation: ${conventionalEn}` : "",
                     notes ? `শব্দ ও রূট বিশ্লেষণ: ${notes}` : "",
                   ]
@@ -1040,12 +1147,21 @@ export default {
 
                 const ayahMetaTags = `
     <meta name="description" content="${escapeHtml(pageDesc)}" />
+    <meta name="keywords" content="${escapeHtml(pageKeywords)}" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="${ayahUrl}" />
     <meta property="og:title" content="${escapeHtml(pageTitle)}" />
     <meta property="og:description" content="${escapeHtml(pageDesc)}" />
+    <meta property="og:image" content="https://quraan.bd/og-preview.jpg" />
+    <meta property="og:image:secure_url" content="https://quraan.bd/og-preview.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${escapeHtml(pageTitle)}" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
     <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
+    <meta name="twitter:image" content="https://quraan.bd/og-preview.jpg" />
     <script type="application/ld+json">${ayahJsonLd}</script>`;
 
                 html = html.replace("</head>", `${ayahMetaTags}\n  </head>`);
@@ -1064,18 +1180,18 @@ export default {
                 }).join(" | ");
 
                 const ssrAyahBlock = `<article id="ssr-ayah-seo-content" class="sr-only">
-  <h1>সূরা ${escapeHtml(surahMeta.name_bn)} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}) — Surah ${escapeHtml(surahMeta.name_en)} Verse ${sId}:${rawAyah}</h1>
+  <h1>সূরা ${escapeHtml(surahMeta.name_bn)} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}) — কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ | Surah ${escapeHtml(surahMeta.name_en)} Verse ${sId}:${rawAyah} — Qur'an Explorer & Scientific Translation</h1>
   ${metaBn ? `<section class="seo-meta-bn"><h2>বিষয়ভিত্তিক মেটা ডাটা: ${escapeHtml(metaBn)}</h2></section>` : ""}
   ${metaEn ? `<section class="seo-meta-en"><h2>Ayah Theme / Metadata: ${escapeHtml(metaEn)}</h2></section>` : ""}
   <p lang="ar" dir="rtl">${escapeHtml(arabicText)}</p>
-  ${translit ? `<p>উচ্চারণ: ${escapeHtml(translit)}</p>` : ""}
-  ${modernBn ? `<p><strong>কুরআন অন্বেষা (আধুনিক বঙ্গানুবাদ):</strong> ${escapeHtml(modernBn)}</p>` : ""}
-  ${scientificBn ? `<p><strong>বৈজ্ঞানিক অনুবাদ (বাংলা):</strong> ${escapeHtml(scientificBn)}</p>` : ""}
-  ${bnText ? `<p>প্রচলিত বাংলা অনুবাদ: ${escapeHtml(bnText)}</p>` : ""}
-  ${modernEn ? `<p lang="en"><strong>Qur'an Explorer (Modern Translation):</strong> ${escapeHtml(modernEn)}</p>` : ""}
-  ${scientificEn ? `<p lang="en"><strong>Scientific Translation (English):</strong> ${escapeHtml(scientificEn)}</p>` : ""}
-  ${conventionalEn ? `<p lang="en">Conventional English Translation: ${escapeHtml(conventionalEn)}</p>` : ""}
-  ${notes ? `<p>শব্দ ও রূট বিশ্লেষণ: ${escapeHtml(notes)}</p>` : ""}
+  ${translit ? `<p><strong>উচ্চারণ:</strong> ${escapeHtml(translit)}</p>` : ""}
+  ${modernBn ? `<section class="translation-layer modern-bn"><h3>কুরআন অন্বেষা (বাংলা ভাবানুবাদ)</h3><p>${escapeHtml(modernBn)}</p></section>` : ""}
+  ${scientificBn ? `<section class="translation-layer scientific-bn"><h3>বৈজ্ঞানিক অনুবাদ (মহাজাগতিক ও বিজ্ঞানভিত্তিক অনুবাদ)</h3><p>${escapeHtml(scientificBn)}</p></section>` : ""}
+  ${bnText ? `<section class="translation-layer conventional-bn"><h3>প্রচলিত বাংলা অনুবাদ</h3><p>${escapeHtml(bnText)}</p></section>` : ""}
+  ${modernEn ? `<section class="translation-layer modern-en"><h3 lang="en">Qur'an Explorer (Modern Translation)</h3><p lang="en">${escapeHtml(modernEn)}</p></section>` : ""}
+  ${scientificEn ? `<section class="translation-layer scientific-en"><h3 lang="en">Scientific Translation (Quranic Scientific Meaning)</h3><p lang="en">${escapeHtml(scientificEn)}</p></section>` : ""}
+  ${conventionalEn ? `<section class="translation-layer conventional-en"><h3 lang="en">Conventional English Translation</h3><p lang="en">${escapeHtml(conventionalEn)}</p></section>` : ""}
+  ${notes ? `<section class="lexicon-notes"><h3>শব্দ ও রূট বিশ্লেষণ:</h3><p>${escapeHtml(notes)}</p></section>` : ""}
   ${wordsHtml ? `<h2>শব্দে শব্দে অর্থ (Word by Word Meaning ${sId}:${rawAyah})</h2><ul>${wordsHtml}</ul>` : ""}
   <nav aria-label="সূরা ${escapeHtml(surahMeta.name_bn)}-এর সকল আয়াত">${allAyahLinksHtml}</nav>
 </article>`;
@@ -1083,6 +1199,94 @@ export default {
                 html = html.replace("</body>", `${ssrAyahBlock}\n</body>`);
               } else if (surahData?.ayahs && Array.isArray(surahData.ayahs)) {
                 canonicalUrl = `https://quraan.bd/surah/${sId}`;
+                const surahTitle = `সূরা ${surahMeta.name_bn} (${surahMeta.name_arabic}) — কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ | Surah ${surahMeta.name_en} — Qur'an Explorer & Scientific Translation`;
+                const surahDesc = `পবিত্র কুরআনের সূরা ${surahMeta.name_bn} (Surah ${surahMeta.name_en}, মোট আয়াত ${toBnDigits(surahMeta.total_verses)}) — কুরআন অন্বেষা (বাংলা ভাবানুবাদ), বৈজ্ঞানিক অনুবাদ (মহাজাগতিক ও বিজ্ঞানভিত্তিক অনুবাদ), Qur'an Explorer (Modern Translation), Scientific Translation ও শব্দে শব্দে অর্থ পড়ুন।`;
+                const surahKeywords = `সূরা ${surahMeta.name_bn}, Surah ${surahMeta.name_en}, সুরা ${sIdBn}, Surah ${sId}, কুরআন অন্বেষা, Qur'an Explorer, Quran Explorer, বৈজ্ঞানিক অনুবাদ, Scientific Translation, কুরআনের বৈজ্ঞানিক অনুবাদ, Quran Scientific Translation, সূরা ${surahMeta.name_bn} বৈজ্ঞানিক অনুবাদ, Surah ${surahMeta.name_en} Scientific Translation, শব্দে শব্দে কুরআন, তাদাব্বুর`;
+
+                if (html.includes("<title>")) {
+                  html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(surahTitle)}</title>`);
+                } else {
+                  html = html.replace("<head>", `<head><title>${escapeHtml(surahTitle)}</title>`);
+                }
+
+                html = html.replace(
+                  /<meta\s+property=["']og:(url|title|description|image|image:secure_url|image:type|image:width|image:height|image:alt|type)["'][^>]*>/gi,
+                  ""
+                );
+                html = html.replace(
+                  /<meta\s+name=["']twitter:(card|title|description|image)["'][^>]*>/gi,
+                  ""
+                );
+                html = html.replace(/<meta\s+name=["']description["'][^>]*>/gi, "");
+                html = html.replace(/<meta\s+name=["']keywords["'][^>]*>/gi, "");
+
+                const surahJsonLd = JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@graph": [
+                    {
+                      "@type": "BreadcrumbList",
+                      "itemListElement": [
+                        { "@type": "ListItem", "position": 1, "name": "হোম", "item": "https://quraan.bd" },
+                        { "@type": "ListItem", "position": 2, "name": "কুরআন", "item": "https://quraan.bd/#surahs" },
+                        { "@type": "ListItem", "position": 3, "name": `সূরা ${surahMeta.name_bn} (Surah ${surahMeta.name_en})`, "item": canonicalUrl }
+                      ]
+                    },
+                    {
+                      "@type": "Chapter",
+                      "@id": `${canonicalUrl}#chapter`,
+                      "url": canonicalUrl,
+                      "name": `সূরা ${surahMeta.name_bn} (${surahMeta.name_arabic}) — Surah ${surahMeta.name_en}`,
+                      "headline": surahTitle,
+                      "description": surahDesc,
+                      "inLanguage": ["bn-BD", "ar", "en"],
+                      "keywords": [
+                        "কুরআন অন্বেষা",
+                        "Qur'an Explorer",
+                        "Quran Explorer",
+                        "বৈজ্ঞানিক অনুবাদ",
+                        "Scientific Translation",
+                        "কুরআনের বৈজ্ঞানিক অনুবাদ",
+                        "Quran Scientific Translation",
+                        `সূরা ${surahMeta.name_bn}`,
+                        `Surah ${surahMeta.name_en}`
+                      ],
+                      "about": [
+                        "কুরআন অন্বেষা",
+                        "Qur'an Explorer",
+                        "বৈজ্ঞানিক অনুবাদ",
+                        "Scientific Translation"
+                      ],
+                      "isPartOf": {
+                        "@type": "Book",
+                        "@id": "https://quraan.bd/#quran",
+                        "name": "পবিত্র আল-কুরআন — কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ (Qur'an Explorer & Scientific Translation)",
+                        "url": "https://quraan.bd/"
+                      }
+                    }
+                  ]
+                });
+
+                const surahMetaTags = `
+    <meta name="description" content="${escapeHtml(surahDesc)}" />
+    <meta name="keywords" content="${escapeHtml(surahKeywords)}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="${canonicalUrl}" />
+    <meta property="og:title" content="${escapeHtml(surahTitle)}" />
+    <meta property="og:description" content="${escapeHtml(surahDesc)}" />
+    <meta property="og:image" content="https://quraan.bd/og-preview.jpg" />
+    <meta property="og:image:secure_url" content="https://quraan.bd/og-preview.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${escapeHtml(surahTitle)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtml(surahTitle)}" />
+    <meta name="twitter:description" content="${escapeHtml(surahDesc)}" />
+    <meta name="twitter:image" content="https://quraan.bd/og-preview.jpg" />
+    <script type="application/ld+json">${surahJsonLd}</script>`;
+
+                html = html.replace("</head>", `${surahMetaTags}\n  </head>`);
+
                 const allAyahArticlesHtml = surahData.ayahs
                   .map((a: any) => {
                     const aNum = Number(a.ayah) || 1;
@@ -1101,16 +1305,16 @@ export default {
                     } = extractAyahFields(a);
                     return `<article id="seo-ayah-${sId}-${aNum}">
   <h2><a href="https://quraan.bd/surah/${sId}?ayah=${aNum}">সূরা ${escapeHtml(surahMeta.name_bn)} আয়াত ${aBn} (${sIdBn}:${aBn})${metaBn ? ` — ${escapeHtml(metaBn)}` : ""} — Surah ${escapeHtml(surahMeta.name_en)} ${sId}:${aNum}</a></h2>
-  ${metaBn ? `<p><strong>বিষয়ভিত্তিক মেটা ডাটা:</strong> ${escapeHtml(metaBn)}</p>` : ""}
-  ${metaEn ? `<p lang="en"><strong>Theme / Metadata:</strong> ${escapeHtml(metaEn)}</p>` : ""}
+  ${metaBn ? `<p><strong>বিষয়বস্তু:</strong> ${escapeHtml(metaBn)}</p>` : ""}
+  ${metaEn ? `<p lang="en"><strong>Theme:</strong> ${escapeHtml(metaEn)}</p>` : ""}
   <p lang="ar" dir="rtl">${escapeHtml(arabicText)}</p>
-  ${translit ? `<p>${escapeHtml(translit)}</p>` : ""}
-  ${modernBn ? `<p><strong>কুরআন অন্বেষা:</strong> ${escapeHtml(modernBn)}</p>` : ""}
-  ${scientificBn ? `<p><strong>বৈজ্ঞানিক অনুবাদ:</strong> ${escapeHtml(scientificBn)}</p>` : ""}
-  ${bnText ? `<p>${escapeHtml(bnText)}</p>` : ""}
-  ${modernEn ? `<p lang="en"><strong>Qur'an Explorer:</strong> ${escapeHtml(modernEn)}</p>` : ""}
-  ${scientificEn ? `<p lang="en"><strong>Scientific Translation:</strong> ${escapeHtml(scientificEn)}</p>` : ""}
-  ${conventionalEn ? `<p lang="en">${escapeHtml(conventionalEn)}</p>` : ""}
+  ${translit ? `<p><strong>উচ্চারণ:</strong> ${escapeHtml(translit)}</p>` : ""}
+  ${modernBn ? `<section class="translation-layer modern-bn"><h3>কুরআন অন্বেষা (বাংলা ভাবানুবাদ)</h3><p>${escapeHtml(modernBn)}</p></section>` : ""}
+  ${scientificBn ? `<section class="translation-layer scientific-bn"><h3>বৈজ্ঞানিক অনুবাদ (মহাজাগতিক ও বিজ্ঞানভিত্তিক অনুবাদ)</h3><p>${escapeHtml(scientificBn)}</p></section>` : ""}
+  ${bnText ? `<section class="translation-layer conventional-bn"><h3>প্রচলিত বাংলা অনুবাদ</h3><p>${escapeHtml(bnText)}</p></section>` : ""}
+  ${modernEn ? `<section class="translation-layer modern-en"><h3 lang="en">Qur'an Explorer (Modern Translation)</h3><p lang="en">${escapeHtml(modernEn)}</p></section>` : ""}
+  ${scientificEn ? `<section class="translation-layer scientific-en"><h3 lang="en">Scientific Translation (Quranic Scientific Meaning)</h3><p lang="en">${escapeHtml(scientificEn)}</p></section>` : ""}
+  ${conventionalEn ? `<section class="translation-layer conventional-en"><h3 lang="en">Conventional English Translation</h3><p lang="en">${escapeHtml(conventionalEn)}</p></section>` : ""}
 </article>`;
                   })
                   .join("\n");
