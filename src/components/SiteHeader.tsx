@@ -211,21 +211,6 @@ export function SiteHeader() {
               const isActive = currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
               if (item.to === "/settings" || item.to === "/admin") return null;
 
-              if (item.to === "/photocard") {
-                return (
-                  <button
-                    key={item.to}
-                    type="button"
-                    onClick={() => setPhotocardOpen(true)}
-                    title={item.label}
-                    className="group golden-hover flex items-center gap-1 xl:gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 text-xs text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black hover:font-bold hover:shadow-xs transition-all whitespace-nowrap cursor-pointer"
-                  >
-                    <Icon className="size-3.5 shrink-0 hidden xl:block text-emerald-600 dark:text-emerald-400 group-hover:text-black transition-colors" />
-                    <span className="text-foreground/90 dark:text-zinc-200 group-hover:text-black group-hover:font-bold transition-colors">{item.label}</span>
-                  </button>
-                );
-              }
-
               if (item.to === "/articles") {
                 return (
                   <div 
