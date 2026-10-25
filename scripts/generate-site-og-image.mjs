@@ -422,6 +422,141 @@ export function generatePhotocardOgSvg() {
 </svg>`;
 }
 
+export async function generatePhotocardMockupOg(outPngPath, outJpgPath) {
+  const userImgPath = path.join(publicDir, 'images', 'photocard-ui-source.png');
+  if (!fs.existsSync(userImgPath)) {
+    const photocardSvg = generatePhotocardOgSvg();
+    const photocardSvgBuffer = Buffer.from(photocardSvg);
+    await sharp(photocardSvgBuffer)
+      .png({ quality: 95, compressionLevel: 8 })
+      .toFile(outPngPath);
+    await sharp(photocardSvgBuffer)
+      .jpeg({ quality: 92, mozjpeg: true })
+      .toFile(outJpgPath);
+    return;
+  }
+
+  const meta = await sharp(userImgPath).metadata();
+  const cropped = await sharp(userImgPath)
+    .extract({
+      left: 0,
+      top: 0,
+      width: meta.width,
+      height: meta.height - 8
+    })
+    .toBuffer();
+
+  const targetWidth = 1140;
+  const resizedShot = await sharp(cropped)
+    .resize({ width: targetWidth })
+    .toBuffer();
+
+  const shotMeta = await sharp(resizedShot).metadata();
+  const shotHeight = shotMeta.height;
+  const titlebarHeight = 36;
+  const totalWindowHeight = shotHeight + titlebarHeight;
+
+  const titlebarSvg = Buffer.from(
+    `<svg width="${targetWidth}" height="${titlebarHeight}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="tbGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#141c26" />
+          <stop offset="100%" stop-color="#0d131c" />
+        </linearGradient>
+      </defs>
+      <rect width="${targetWidth}" height="${titlebarHeight}" rx="14" fill="url(#tbGrad)" />
+      <rect y="18" width="${targetWidth}" height="18" fill="url(#tbGrad)" />
+      <circle cx="24" cy="18" r="5" fill="#ef4444" opacity="0.85" />
+      <circle cx="40" cy="18" r="5" fill="#eab308" opacity="0.85" />
+      <circle cx="56" cy="18" r="5" fill="#10b981" opacity="0.85" />
+      <rect x="${Math.floor((targetWidth - 300) / 2)}" y="6" width="300" height="24" rx="12" fill="#06090e" stroke="#b88e58" stroke-opacity="0.35" stroke-width="1" />
+      <circle cx="${Math.floor((targetWidth - 300) / 2) + 16}" cy="18" r="3.5" fill="#10b981" />
+      <text x="${Math.floor(targetWidth / 2)}" y="22" font-family="Montserrat, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#dfb76c" text-anchor="middle" letter-spacing="0.5">
+        🔒 quraan.bd/photocard
+      </text>
+      <line x1="0" y1="${titlebarHeight}" x2="${targetWidth}" y2="${titlebarHeight}" stroke="#b88e58" stroke-opacity="0.3" stroke-width="1" />
+    </svg>`
+  );
+
+  const windowComposite = await sharp({
+    create: {
+      width: targetWidth,
+      height: totalWindowHeight,
+      channels: 4,
+      background: { r: 0, g: 0, b: 0, alpha: 0 }
+    }
+  })
+    .composite([
+      { input: titlebarSvg, top: 0, left: 0 },
+      { input: resizedShot, top: titlebarHeight, left: 0 }
+    ])
+    .png()
+    .toBuffer();
+
+  const maskSvg = Buffer.from(
+    `<svg width="${targetWidth}" height="${totalWindowHeight}">
+      <rect width="${targetWidth}" height="${totalWindowHeight}" rx="14" fill="#fff" />
+    </svg>`
+  );
+
+  const roundedWindow = await sharp(windowComposite)
+    .composite([{ input: maskSvg, blend: 'dest-in' }])
+    .png()
+    .toBuffer();
+
+  const outerBorderSvg = Buffer.from(
+    `<svg width="${targetWidth + 2}" height="${totalWindowHeight + 2}">
+      <rect x="1" y="1" width="${targetWidth}" height="${totalWindowHeight}" rx="14" fill="none" stroke="#b88e58" stroke-width="1.8" stroke-opacity="0.55" />
+    </svg>`
+  );
+
+  const topOffset = Math.floor((630 - totalWindowHeight) / 2);
+  const leftOffset = Math.floor((1200 - targetWidth) / 2);
+
+  const bgSvg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#040609" />
+        <stop offset="40%" stop-color="#090f18" />
+        <stop offset="70%" stop-color="#0e1622" />
+        <stop offset="100%" stop-color="#05070b" />
+      </linearGradient>
+      <radialGradient id="centerGlow" cx="50%" cy="48%" r="60%">
+        <stop offset="0%" stop-color="#b88e58" stop-opacity="0.32" />
+        <stop offset="50%" stop-color="#8a5c20" stop-opacity="0.10" />
+        <stop offset="85%" stop-color="#b88e58" stop-opacity="0.02" />
+        <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <rect width="1200" height="630" fill="url(#bgGrad)" />
+    <rect width="1200" height="630" fill="url(#centerGlow)" />
+    <rect x="10" y="10" width="1180" height="610" rx="16" fill="none" stroke="#b88e58" stroke-opacity="0.22" stroke-width="1.2" />
+    <rect x="14" y="14" width="1172" height="602" rx="13" fill="none" stroke="#dfb76c" stroke-opacity="0.08" stroke-width="1" />
+    <g stroke="#dfb76c" stroke-width="2" fill="none" opacity="0.75">
+      <path d="M 22 36 L 22 22 L 36 22" />
+      <path d="M 1178 36 L 1178 22 L 1164 22" />
+      <path d="M 22 594 L 22 608 L 36 608" />
+      <path d="M 1178 594 L 1178 608 L 1164 608" />
+    </g>
+  </svg>`;
+
+  const bgBuffer = await sharp(Buffer.from(bgSvg)).png().toBuffer();
+
+  const finalPng = await sharp(bgBuffer)
+    .composite([
+      { input: roundedWindow, top: topOffset, left: leftOffset },
+      { input: outerBorderSvg, top: topOffset - 1, left: leftOffset - 1 }
+    ])
+    .png({ quality: 95, compressionLevel: 8 })
+    .toBuffer();
+
+  fs.writeFileSync(outPngPath, finalPng);
+
+  await sharp(finalPng)
+    .jpeg({ quality: 92, mozjpeg: true })
+    .toFile(outJpgPath);
+}
+
 export async function generateSiteOgImages() {
   console.log('🎨 Generating Brand New Golden Site Open Graph Images (og-image.jpg / og-preview.jpg / photocard.png)...');
 
@@ -450,22 +585,11 @@ export async function generateSiteOgImages() {
   fs.copyFileSync(jpgPath, previewJpgPath);
   console.log('✅ Generated public/og-image.jpg & public/og-preview.jpg (1200x630)');
 
-  // 2. Dedicated Photocard OG Image
-  const photocardSvg = generatePhotocardOgSvg();
-  const photocardSvgBuffer = Buffer.from(photocardSvg);
-
+  // 2. Dedicated Photocard OG Image (Ultra Mockup)
   const photocardPngPath = path.join(ogDir, 'photocard.png');
   const photocardJpgPath = path.join(ogDir, 'photocard.jpg');
-
-  await sharp(photocardSvgBuffer)
-    .png({ quality: 95, compressionLevel: 8 })
-    .toFile(photocardPngPath);
-  console.log('✅ Generated public/og/photocard.png (1200x630)');
-
-  await sharp(photocardSvgBuffer)
-    .jpeg({ quality: 92, mozjpeg: true })
-    .toFile(photocardJpgPath);
-  console.log('✅ Generated public/og/photocard.jpg (1200x630)');
+  await generatePhotocardMockupOg(photocardPngPath, photocardJpgPath);
+  console.log('✅ Generated public/og/photocard.png & photocard.jpg (1200x630)');
 
   // 3. Sync to .output/public if it exists
   const outputPublic = path.join(rootDir, '.output', 'public');
