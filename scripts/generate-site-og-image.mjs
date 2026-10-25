@@ -10,9 +10,35 @@ const rootDir = path.resolve(__dirname, '..');
 const publicDir = path.join(rootDir, 'public');
 const ogDir = path.join(publicDir, 'og');
 
+// Load and base64 encode self-hosted NotoSansBengali-Bold to ensure 100% portable, flawless rendering on any Linux/Cloudflare CI or Windows server
+const fontPath = path.join(publicDir, 'fonts', 'NotoSansBengali-Bold.ttf');
+let bengaliFontBase64 = '';
+if (fs.existsSync(fontPath)) {
+  bengaliFontBase64 = fs.readFileSync(fontPath).toString('base64');
+}
+
+const fontStyleDef = bengaliFontBase64 ? `
+    <style>
+      @font-face {
+        font-family: 'Noto Sans Bengali';
+        src: url('data:font/truetype;charset=utf-8;base64,${bengaliFontBase64}') format('truetype');
+        font-weight: 700;
+        font-style: normal;
+      }
+      .bn-font {
+        font-family: 'Noto Sans Bengali', sans-serif;
+      }
+    </style>` : `
+    <style>
+      .bn-font {
+        font-family: 'Noto Sans Bengali', 'Nirmala UI', sans-serif;
+      }
+    </style>`;
+
 export function generateSiteOgSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <defs>
+    ${fontStyleDef}
     <!-- Background Cosmic Obsidian Gradient -->
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#05070a" />
@@ -120,7 +146,7 @@ export function generateSiteOgSvg() {
     </g>
 
     <!-- Brand Typography -->
-    <text x="70" y="26" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="24" font-weight="800" fill="#ffffff" letter-spacing="0.5">কুরআন অন্বেষা</text>
+    <text x="70" y="26" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="24" font-weight="800" fill="#ffffff" letter-spacing="0.5">কুরআন অন্বেষা</text>
     <text x="71" y="45" font-family="Montserrat, Cinzel, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="url(#goldTextGrad)" letter-spacing="3">QUR&apos;AN EXPLORER PRO</text>
   </g>
 
@@ -128,7 +154,7 @@ export function generateSiteOgSvg() {
   <g transform="translate(1132, 74)">
     <rect x="-330" y="0" width="330" height="36" rx="18" fill="url(#glassGrad)" stroke="#b88e58" stroke-width="1.2" />
     <circle cx="-308" cy="18" r="4" fill="#dfb76c" />
-    <text x="-292" y="23" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="13" font-weight="700" fill="#f5e1a4">
+    <text x="-292" y="23" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="13" font-weight="700" fill="#f5e1a4">
       ৪:৮২ ফিল্টার টেস্ট ও বিজ্ঞানভিত্তিক গবেষণা
     </text>
   </g>
@@ -137,17 +163,17 @@ export function generateSiteOgSvg() {
   <g transform="translate(600, 205)" text-anchor="middle">
     <!-- Tagline Sub-Pill -->
     <rect x="-230" y="-18" width="460" height="34" rx="17" fill="#b88e58" fill-opacity="0.14" stroke="#dfb76c" stroke-opacity="0.45" stroke-width="1" />
-    <text x="0" y="4" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="13.5" font-weight="600" fill="#dfb76c" letter-spacing="0.5">
+    <text x="0" y="4" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="13.5" font-weight="600" fill="#dfb76c" letter-spacing="0.5">
       কুরআনকে কুরআনের ভাষায় • শব্দমূল • ব্যাকরণ • ভাবানুবাদ
     </text>
 
     <!-- Main Majestic Title -->
-    <text x="0" y="70" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="48" font-weight="800" fill="#ffffff" letter-spacing="-0.5" filter="url(#textGlow)">
+    <text x="0" y="70" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="48" font-weight="800" fill="#ffffff" letter-spacing="-0.5" filter="url(#textGlow)">
       কুরআন বুঝে পড়ুন — কুরআন অন্বেষা
     </text>
 
     <!-- Sub-Headline in Radiant Gold -->
-    <text x="0" y="118" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="24" font-weight="700" fill="url(#goldTextGrad)" letter-spacing="0.2">
+    <text x="0" y="118" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="24" font-weight="700" fill="url(#goldTextGrad)" letter-spacing="0.2">
       সহজ বাংলা, শব্দে শব্দে অর্থ ও বিজ্ঞানভিত্তিক অনুবাদ
     </text>
 
@@ -158,10 +184,10 @@ export function generateSiteOgSvg() {
     </g>
 
     <!-- Core Description Lines -->
-    <text x="0" y="176" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="16.5" font-weight="400" fill="#cbd5e1" letter-spacing="0.2">
+    <text x="0" y="176" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="16.5" font-weight="400" fill="#cbd5e1" letter-spacing="0.2">
       পবিত্র কুরআনের প্রতিটি শব্দের ব্যাকরণগত ব্যুৎপত্তি, শাব্দিক ও সহজ ভাবানুবাদ, নির্ভরযোগ্য তাফসীর
     </text>
-    <text x="0" y="206" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="16" font-weight="400" fill="#94a3b8" letter-spacing="0.2">
+    <text x="0" y="206" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="16" font-weight="400" fill="#94a3b8" letter-spacing="0.2">
       এবং কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচার ও ৪:৮২ ফিল্টার টেস্ট সমন্বিত পূর্ণাঙ্গ গবেষণা প্ল্যাটফর্ম।
     </text>
   </g>
@@ -172,38 +198,38 @@ export function generateSiteOgSvg() {
     <g transform="translate(0, 0)">
       <rect width="250" height="50" rx="14" fill="url(#glassGrad)" stroke="#b88e58" stroke-opacity="0.38" stroke-width="1.2" />
       <circle cx="24" cy="25" r="5" fill="#dfb76c" />
-      <text x="40" y="24" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">কুরআন পাঠ ও অডিও</text>
-      <text x="40" y="40" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="10.5" font-weight="400" fill="#dfb76c">সহজ ভাবানুবাদ ও তাফসীর</text>
+      <text x="40" y="24" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">কুরআন পাঠ ও অডিও</text>
+      <text x="40" y="40" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="10.5" font-weight="400" fill="#dfb76c">সহজ ভাবানুবাদ ও তাফসীর</text>
     </g>
 
     <!-- 2. শব্দে শব্দে অভিধান -->
     <g transform="translate(272, 0)">
       <rect width="250" height="50" rx="14" fill="url(#glassGrad)" stroke="#b88e58" stroke-opacity="0.38" stroke-width="1.2" />
       <circle cx="24" cy="25" r="5" fill="#dfb76c" />
-      <text x="40" y="24" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">শব্দে শব্দে অভিধান</text>
-      <text x="40" y="40" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="10.5" font-weight="400" fill="#dfb76c">শব্দমূল ও ব্যাকরণিক রূপ</text>
+      <text x="40" y="24" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">শব্দে শব্দে অভিধান</text>
+      <text x="40" y="40" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="10.5" font-weight="400" fill="#dfb76c">শব্দমূল ও ব্যাকরণিক রূপ</text>
     </g>
 
     <!-- 3. বিজ্ঞানভিত্তিক গবেষণা -->
     <g transform="translate(544, 0)">
       <rect width="250" height="50" rx="14" fill="url(#glassGrad)" stroke="#b88e58" stroke-opacity="0.38" stroke-width="1.2" />
       <circle cx="24" cy="25" r="5" fill="#dfb76c" />
-      <text x="40" y="24" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">বিজ্ঞানভিত্তিক অনুবাদ</text>
-      <text x="40" y="40" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="10.5" font-weight="400" fill="#dfb76c">মহাজাগতিক ও সাইবারনেটিক্স</text>
+      <text x="40" y="24" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">বিজ্ঞানভিত্তিক অনুবাদ</text>
+      <text x="40" y="40" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="10.5" font-weight="400" fill="#dfb76c">মহাজাগতিক ও সাইবারনেটিক্স</text>
     </g>
 
     <!-- 4. ৪:৮২ ফিল্টার টেস্ট -->
     <g transform="translate(816, 0)">
       <rect width="248" height="50" rx="14" fill="url(#glassGrad)" stroke="#b88e58" stroke-opacity="0.38" stroke-width="1.2" />
       <circle cx="24" cy="25" r="5" fill="#dfb76c" />
-      <text x="40" y="24" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">৪:৮২ ফিল্টার টেস্ট</text>
-      <text x="40" y="40" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="10.5" font-weight="400" fill="#dfb76c">লজিক্যাল নন-কন্ট্রাডিকশন</text>
+      <text x="40" y="24" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">৪:৮২ ফিল্টার টেস্ট</text>
+      <text x="40" y="40" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="10.5" font-weight="400" fill="#dfb76c">লজিক্যাল নন-কন্ট্রাডিকশন</text>
     </g>
   </g>
 
   <!-- ==================== FOOTER ==================== -->
   <g transform="translate(68, 560)">
-    <text x="0" y="8" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="13" font-weight="500" fill="#94a3b8">
+    <text x="0" y="8" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="13" font-weight="500" fill="#94a3b8">
       “অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড” — সূরা আন-নিসা (৪:৮২)
     </text>
 
@@ -222,6 +248,7 @@ export function generateSiteOgSvg() {
 export function generatePhotocardOgSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <defs>
+    ${fontStyleDef}
     <!-- Background Cosmic Obsidian Gradient -->
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#05070a" />
@@ -328,7 +355,7 @@ export function generatePhotocardOgSvg() {
     </g>
 
     <!-- Brand Typography -->
-    <text x="70" y="26" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="24" font-weight="800" fill="#ffffff" letter-spacing="0.5">কুরআন অন্বেষা</text>
+    <text x="70" y="26" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="24" font-weight="800" fill="#ffffff" letter-spacing="0.5">কুরআন অন্বেষা</text>
     <text x="71" y="45" font-family="Montserrat, Cinzel, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="url(#goldTextGrad)" letter-spacing="3">QUR&apos;AN EXPLORER PRO</text>
   </g>
 
@@ -336,7 +363,7 @@ export function generatePhotocardOgSvg() {
   <g transform="translate(1132, 74)">
     <rect x="-240" y="0" width="240" height="36" rx="18" fill="url(#glassGrad)" stroke="#b88e58" stroke-width="1.2" />
     <circle cx="-218" cy="18" r="4" fill="#dfb76c" />
-    <text x="-202" y="23" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="13" font-weight="700" fill="#f5e1a4">
+    <text x="-202" y="23" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="13" font-weight="700" fill="#f5e1a4">
       ফটোকার্ড জেনারেটর
     </text>
   </g>
@@ -345,17 +372,17 @@ export function generatePhotocardOgSvg() {
   <g transform="translate(600, 210)" text-anchor="middle">
     <!-- Feature Tagline Pill -->
     <rect x="-190" y="-18" width="380" height="34" rx="17" fill="#b88e58" fill-opacity="0.14" stroke="#dfb76c" stroke-opacity="0.45" stroke-width="1" />
-    <text x="0" y="4" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="13.5" font-weight="600" fill="#dfb76c" letter-spacing="0.5">
+    <text x="0" y="4" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="13.5" font-weight="600" fill="#dfb76c" letter-spacing="0.5">
       শব্দে শব্দে ও পূর্ণাঙ্গ আয়াতের সোশ্যাল কার্ড
     </text>
 
     <!-- Main Majestic Title -->
-    <text x="0" y="72" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="48" font-weight="800" fill="#ffffff" filter="url(#textGlow)">
+    <text x="0" y="72" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="48" font-weight="800" fill="#ffffff" filter="url(#textGlow)">
       কুরআন আয়াত ফটোকার্ড জেনারেটর
     </text>
 
     <!-- Sub-Headline -->
-    <text x="0" y="122" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="24" font-weight="700" fill="url(#goldTextGrad)">
+    <text x="0" y="122" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="24" font-weight="700" fill="url(#goldTextGrad)">
       দৃষ্টিনন্দন সোশ্যাল ইমেজ তৈরি ও হাই-রেজোলিউশন ডাউনলোড
     </text>
 
@@ -366,10 +393,10 @@ export function generatePhotocardOgSvg() {
     </g>
 
     <!-- Description -->
-    <text x="0" y="180" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="17" font-weight="400" fill="#cbd5e1">
+    <text x="0" y="180" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="17" font-weight="400" fill="#cbd5e1">
       পবিত্র কুরআনের যেকোনো সুরার নির্দিষ্ট আয়াত নির্বাচন করুন, শব্দে শব্দে অর্থ ও বিজ্ঞানভিত্তিক অনুবাদ যুক্ত করুন
     </text>
-    <text x="0" y="210" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="16" font-weight="400" fill="#94a3b8">
+    <text x="0" y="210" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="16" font-weight="400" fill="#94a3b8">
       এবং ফেসবুক, হোয়াটসঅ্যাপ ও ইনস্টাগ্রামের জন্য ইনস্ট্যান্ট প্রিমিয়াম ফটোকার্ড বানিয়ে শেয়ার করুন।
     </text>
   </g>
@@ -380,7 +407,7 @@ export function generatePhotocardOgSvg() {
     <g transform="translate(0, 0)">
       <rect width="270" height="42" rx="21" fill="url(#glassGrad)" stroke="#b88e58" stroke-opacity="0.38" stroke-width="1.2" />
       <circle cx="22" cy="21" r="5" fill="#dfb76c" />
-      <text x="36" y="26" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">
+      <text x="36" y="26" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">
         শব্দে শব্দে বাংলা অর্থ
       </text>
     </g>
@@ -389,7 +416,7 @@ export function generatePhotocardOgSvg() {
     <g transform="translate(315, 0)">
       <rect width="270" height="42" rx="21" fill="url(#glassGrad)" stroke="#b88e58" stroke-opacity="0.38" stroke-width="1.2" />
       <circle cx="22" cy="21" r="5" fill="#dfb76c" />
-      <text x="36" y="26" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">
+      <text x="36" y="26" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">
         আধুনিক ও বিজ্ঞানভিত্তিক অনুবাদ
       </text>
     </g>
@@ -398,7 +425,7 @@ export function generatePhotocardOgSvg() {
     <g transform="translate(630, 0)">
       <rect width="270" height="42" rx="21" fill="url(#glassGrad)" stroke="#b88e58" stroke-opacity="0.38" stroke-width="1.2" />
       <circle cx="22" cy="21" r="5" fill="#dfb76c" />
-      <text x="36" y="26" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">
+      <text x="36" y="26" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">
         এইচডি ইমেজ সেভ ও শেয়ার
       </text>
     </g>
@@ -406,7 +433,7 @@ export function generatePhotocardOgSvg() {
 
   <!-- ==================== FOOTER ==================== -->
   <g transform="translate(68, 564)">
-    <text x="0" y="8" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="13" font-weight="500" fill="#94a3b8">
+    <text x="0" y="8" font-family="Noto Sans Bengali, Nirmala UI, sans-serif" font-size="13" font-weight="500" fill="#94a3b8">
       কুরআন অন্বেষা — Quran Explorer | পবিত্র কুরআনের আয়াত ফটোকার্ড মেকার
     </text>
 
