@@ -17647,7 +17647,7 @@ export const STATIC_ARTICLES_META = [
     "slug": "scientific-translation",
     "title_bn": "বিজ্ঞানভিত্তিক অনুবাদ — কুরআনেরই আহ্বান",
     "title_en": "বিজ্ঞানভিত্তিক অনুবাদ — কুরআনেরই আহ্বান",
-    "excerpt_bn": "Scientific Qur'an Translation - Methodology * { margin: 0; padding: 0; box-sizing: border-box;",
+    "excerpt_bn": "আমরা কঠোরভাবে এই নিয়মটি মেনে চলি যে, কুরআন হলো দিকনির্দেশনা ও নিদর্শনের একটি গ্রন্থ, বিজ্ঞানের একটি পাঠ্যপুস্তক নয়। বিজ্ঞানভিত্তিক অনুবাদের মূল মূলনীতি, বিজ্ঞান ও বিশ্বাসের সমন্বয় এবং শব্দতাত্ত্বিক মেথডলজি।",
     "excerpt_en": "Scientific Qur'an Translation - Methodology\n    \n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;",
     "cover_image_url": null,
     "published": true,
