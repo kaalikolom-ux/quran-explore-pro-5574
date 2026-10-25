@@ -817,7 +817,7 @@ export default {
                 const pageTitle = postTitle ? `${postTitle} | কুরআন অন্বেষা` : "কুরআন অন্বেষা — আর্টিকেল | Quran Explorer";
                 const socialTitle = postTitle || pageTitle;
                 const pageDesc = art.excerpt_bn || art.excerpt_en || "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
-                const ogImage = `https://quraan.bd/og/articles/${canonicalSlug}.png`;
+                const ogImage = `https://quraan.bd/og/articles/${canonicalSlug}.png?v=gold`;
 
                 // Replace title tag
                 if (html.includes("<title>")) {

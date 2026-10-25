@@ -450,7 +450,7 @@ export const Route = createFileRoute("/articles/$slug")({
     const authorName = meta?.author?.name_bn || meta?.author?.name_en || "আলম এম.";
     const articleImage =
       meta?.cover_image_url ||
-      `https://quraan.bd/og/articles/${canonicalSlug}.png`;
+      `https://quraan.bd/og/articles/${canonicalSlug}.png?v=gold`;
     const publishDate = meta?.published_at || meta?.created_at || new Date().toISOString();
     const modifiedDate = meta?.updated_at || meta?.published_at || meta?.created_at || new Date().toISOString();
 
