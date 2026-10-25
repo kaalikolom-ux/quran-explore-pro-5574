@@ -75,6 +75,19 @@ export function AyahPhotoCardGenerator({
     `${initialSurah}:${initialAyah}${initialToAyah && initialToAyah !== initialAyah ? `-${initialToAyah}` : ""}`
   );
 
+  // Sync state if props change (e.g. navigation via URL query params)
+  useEffect(() => {
+    if (initialSurah) setSelectedSurahId(initialSurah);
+    if (initialAyah) setFromAyah(initialAyah);
+    if (initialToAyah) setToAyah(initialToAyah);
+    else if (initialAyah) setToAyah(initialAyah);
+    if (initialSurah && initialAyah) {
+      setReferenceInput(
+        `${initialSurah}:${initialAyah}${initialToAyah && initialToAyah !== initialAyah ? `-${initialToAyah}` : ""}`
+      );
+    }
+  }, [initialSurah, initialAyah, initialToAyah]);
+
   // 2. Surah Data State
   const [surahAyahs, setSurahAyahs] = useState<QuranAyah[]>(initialAyahsData || []);
   const [isLoadingAyahs, setIsLoadingAyahs] = useState<boolean>(false);
@@ -132,7 +145,7 @@ export function AyahPhotoCardGenerator({
           initialAyahsData &&
           initialAyahsData.length > 0 &&
           initialAyahsData[0].surah === selectedSurahId &&
-          initialAyahsData.length >= currentSurahMeta.total_ayahs
+          initialAyahsData.length >= currentSurahMeta.total_verses
         ) {
           ayahsList = JSON.parse(JSON.stringify(initialAyahsData));
         } else {
@@ -201,20 +214,23 @@ export function AyahPhotoCardGenerator({
     return () => {
       isCancelled = true;
     };
-  }, [selectedSurahId, currentSurahMeta.total_ayahs, initialAyahsData]);
+  }, [selectedSurahId, currentSurahMeta.total_verses, initialAyahsData]);
 
   // Clamp Ayah range safely
   useEffect(() => {
-    const max = currentSurahMeta.total_ayahs;
+    const max = currentSurahMeta.total_verses || 7;
     if (fromAyah > max) setFromAyah(1);
     if (toAyah > max) setToAyah(1);
     if (toAyah < fromAyah) setToAyah(fromAyah);
-  }, [selectedSurahId, currentSurahMeta.total_ayahs, fromAyah, toAyah]);
+  }, [selectedSurahId, currentSurahMeta.total_verses, fromAyah, toAyah]);
 
   // Filter selected ayahs
   const selectedAyahs = useMemo(() => {
     if (!surahAyahs || surahAyahs.length === 0) return [];
-    return surahAyahs.filter((a) => a.ayah >= fromAyah && a.ayah <= toAyah);
+    return surahAyahs.filter((a) => {
+      const num = Number(a.ayah ?? (a as any).verse_number ?? (a as any).id);
+      return num >= fromAyah && num <= toAyah;
+    });
   }, [surahAyahs, fromAyah, toAyah]);
 
   // Parse Reference input (e.g. "4:142" or "4:142-144" or "৪:১৪২")
@@ -234,7 +250,7 @@ export function AyahPhotoCardGenerator({
 
       if (sId >= 1 && sId <= 114) {
         const meta = ALL_SURAHS_DATABASE.find((s) => s.id === sId);
-        const max = meta?.total_ayahs || 286;
+        const max = meta?.total_verses || 286;
         setSelectedSurahId(sId);
         const validFrom = Math.max(1, Math.min(aFrom, max));
         const validTo = Math.max(validFrom, Math.min(aTo, max));
@@ -266,14 +282,14 @@ export function AyahPhotoCardGenerator({
       const prevSurah = selectedSurahId - 1;
       const meta = ALL_SURAHS_DATABASE.find((s) => s.id === prevSurah);
       setSelectedSurahId(prevSurah);
-      setFromAyah(meta?.total_ayahs || 1);
-      setToAyah(meta?.total_ayahs || 1);
-      setReferenceInput(`${prevSurah}:${meta?.total_ayahs || 1}`);
+      setFromAyah(meta?.total_verses || 1);
+      setToAyah(meta?.total_verses || 1);
+      setReferenceInput(`${prevSurah}:${meta?.total_verses || 1}`);
     }
   };
 
   const handleNext = () => {
-    if (toAyah < currentSurahMeta.total_ayahs) {
+    if (toAyah < (currentSurahMeta.total_verses || 7)) {
       const next = toAyah + 1;
       setFromAyah(next);
       setToAyah(next);
@@ -290,7 +306,7 @@ export function AyahPhotoCardGenerator({
   const handleRandom = () => {
     const randomSurah = Math.floor(Math.random() * 114) + 1;
     const meta = ALL_SURAHS_DATABASE.find((s) => s.id === randomSurah);
-    const maxAyah = meta?.total_ayahs || 1;
+    const maxAyah = meta?.total_verses || 1;
     const randomAyah = Math.floor(Math.random() * maxAyah) + 1;
 
     setSelectedSurahId(randomSurah);
@@ -573,12 +589,13 @@ export function AyahPhotoCardGenerator({
                   onChange={(e) => {
                     const val = Number(e.target.value);
                     setFromAyah(val);
+                    const newTo = val > toAyah ? val : toAyah;
                     if (val > toAyah) setToAyah(val);
-                    setReferenceInput(`${selectedSurahId}:${val}`);
+                    setReferenceInput(newTo !== val ? `${selectedSurahId}:${val}-${newTo}` : `${selectedSurahId}:${val}`);
                   }}
                   className="h-9 w-full rounded-lg border border-input bg-background px-2 text-xs font-bold text-foreground focus:outline-hidden focus:ring-1 focus:ring-primary"
                 >
-                  {Array.from({ length: currentSurahMeta.total_ayahs }, (_, i) => i + 1).map((a) => (
+                  {Array.from({ length: currentSurahMeta.total_verses || 7 }, (_, i) => i + 1).map((a) => (
                     <option key={a} value={a}>
                       {localNumber(a, "bn")} ({a})
                     </option>
@@ -594,12 +611,12 @@ export function AyahPhotoCardGenerator({
                   onChange={(e) => {
                     const val = Number(e.target.value);
                     setToAyah(val);
-                    setReferenceInput(`${selectedSurahId}:${fromAyah}-${val}`);
+                    setReferenceInput(val !== fromAyah ? `${selectedSurahId}:${fromAyah}-${val}` : `${selectedSurahId}:${fromAyah}`);
                   }}
                   className="h-9 w-full rounded-lg border border-input bg-background px-2 text-xs font-bold text-foreground focus:outline-hidden focus:ring-1 focus:ring-primary"
                 >
                   {Array.from(
-                    { length: Math.min(5, currentSurahMeta.total_ayahs - fromAyah + 1) },
+                    { length: Math.min(5, Math.max(1, (currentSurahMeta.total_verses || 7) - fromAyah + 1)) },
                     (_, i) => fromAyah + i
                   ).map((a) => (
                     <option key={a} value={a}>
