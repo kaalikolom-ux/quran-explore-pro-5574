@@ -231,23 +231,20 @@ export default {
       const effectiveBuildVersion = `${(env as any)?.BUILD_TIMESTAMP || BUILD_VERSION}-${cacheEpoch}`;
       const url = new URL(request.url);
 
-      // Check if incoming request is from the native Android APK WebView
-      // Native Android app continues to work smoothly without disruption
-      const userAgent = request.headers.get("user-agent") || "";
-      const isNativeApp =
-        userAgent.includes("QuranExplorer") ||
-        (userAgent.includes("Android") && userAgent.includes("; wv"));
+      // Canonical Primary Domain & Protocol Redirect:
+      // Permanent (301 Moved Permanently) redirect from www.quraan.bd, wooniche.com, www.wooniche.com, quran.wooniche.com to https://quraan.bd
+      // Unconditionally applies to all browsers, crawlers, and in-app WebViews (Facebook, Messenger, Android, iOS, etc.)
+      // Preserves full pathname, query parameters and fragments so 100% SEO equity transfers to https://quraan.bd
+      const host = url.hostname.toLowerCase();
+      const isRedirectHost =
+        host === "www.quraan.bd" ||
+        host.endsWith(".www.quraan.bd") ||
+        host === "wooniche.com" ||
+        host === "www.wooniche.com" ||
+        host === "quran.wooniche.com" ||
+        host.endsWith(".wooniche.com");
 
-      // Canonical Primary Domain Redirect:
-      // Permanent (301) redirect from wooniche.com, www.wooniche.com, www.quraan.bd, quran.wooniche.com to quraan.bd
-      // Full pathname and query parameters are preserved so 100% of SEO equity is transferred to quraan.bd.
-      if (
-        !isNativeApp &&
-        (url.hostname === "wooniche.com" ||
-          url.hostname === "www.wooniche.com" ||
-          url.hostname === "www.quraan.bd" ||
-          url.hostname === "quran.wooniche.com")
-      ) {
+      if (isRedirectHost || (host === "quraan.bd" && url.protocol === "http:")) {
         url.protocol = "https:";
         url.hostname = "quraan.bd";
         return new Response(null, {
@@ -255,6 +252,8 @@ export default {
           headers: {
             Location: url.toString(),
             "Cache-Control": "public, max-age=31536000, immutable",
+            "CDN-Cache-Control": "public, max-age=31536000, immutable",
+            "Cloudflare-CDN-Cache-Control": "public, max-age=31536000, immutable",
           },
         });
       }
