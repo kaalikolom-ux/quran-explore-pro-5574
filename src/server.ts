@@ -854,6 +854,44 @@ export default {
             }
           }
 
+          // Edge HTML meta injection for /photocard
+          if (normalizedPath === "/photocard") {
+            const pageTitle = "কুরআন আয়াত ফটোকার্ড জেনারেটর — শব্দে শব্দে ও সম্পূর্ণ অনুবাদ | কুরআন অন্বেষা";
+            const socialTitle = "কুরআন আয়াত ফটোকার্ড জেনারেটর — কুরআন অন্বেষা (Quran Explorer)";
+            const pageDesc = "পবিত্র কুরআনের যেকোনো সুরার নির্দিষ্ট আয়াতের শব্দে শব্দে অর্থ ও বিজ্ঞানভিত্তিক অনুবাদের দৃষ্টিনন্দন ফটোকার্ড তৈরি করুন এবং হাই-রেজোলিউশন ইমেজ ডাউনলোড ও শেয়ার করুন।";
+            const photocardUrl = "https://quraan.bd/photocard";
+            const ogImage = "https://quraan.bd/og/photocard.png?v=gold1";
+
+            if (html.includes("<title>")) {
+              html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(pageTitle)}<\/title>`);
+            } else {
+              html = html.replace("<head>", `<head><title>${escapeHtml(pageTitle)}<\/title>`);
+            }
+
+            html = html.replace(/<meta\s+property=["']og:(url|title|description|image|image:secure_url|image:type|image:width|image:height|image:alt|type)["'][^>]*>/gi, "");
+            html = html.replace(/<meta\s+name=["']twitter:(card|title|description|image)["'][^>]*>/gi, "");
+            html = html.replace(/<meta\s+name=["']description["'][^>]*>/gi, "");
+
+            const metaTags = `
+    <meta name="description" content="${escapeHtml(pageDesc)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${photocardUrl}" />
+    <meta property="og:title" content="${escapeHtml(socialTitle)}" />
+    <meta property="og:description" content="${escapeHtml(pageDesc)}" />
+    <meta property="og:image" content="${ogImage}" />
+    <meta property="og:image:secure_url" content="${ogImage}" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${escapeHtml(socialTitle)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtml(socialTitle)}" />
+    <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
+    <meta name="twitter:image" content="${ogImage}" />`;
+
+            html = html.replace("</head>", `${metaTags}\n  </head>`);
+          }
+
           // Edge HTML meta & full SSR content injection for /surah/:id and /surah/:id?ayah=:ayah
           // Ensures Googlebot indexes every surah AND every individual ayah (all 6,236 verses) with
           // full Arabic text, transliteration, Bengali/English translations, word-by-word roots, and canonical links.
