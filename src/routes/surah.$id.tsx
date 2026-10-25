@@ -1909,105 +1909,181 @@ const AyahCard = React.memo(function AyahCard({
       </div>
 
       {/* [১] শব্দে শব্দে আরবি টেক্সট */}
-      <div
-        dir="rtl"
-        style={{ display: showArabic ? "flex" : "none" }}
-        className="w-full flex-wrap items-center justify-start gap-x-3.5 sm:gap-x-4 gap-y-4 py-2 border-b border-border/40 select-text"
-      >
-        {ayah.words.map((word) => {
-          const isMarker =
-            word.grammar_bn === "মার্কার" ||
-            word.char_type_name === "end" ||
-            /^[\u0660-\u0669\d]+$/.test((word.text_uthmani || "").trim());
-
-          if (isMarker) {
-            return (
-              <div
-                key={word.position}
-                className="flex flex-col items-center justify-center p-1 self-center select-none"
-                title={lang === "bn" ? `আয়াত ${formatNumber(ayah.ayah, "bn")} সমাপ্তি` : `Ayah ${ayah.ayah} End Marker`}
-              >
-                <span
-                  className="inline-flex items-center justify-center min-w-8 h-8 px-1.5 rounded-full border border-primary/50 bg-primary/10 text-primary font-bold shadow-2xs font-arabic"
-                  style={{ fontSize: `${Math.max(13, arabicFontSize - 8)}px` }}
-                >
-                  ۝{word.text_uthmani}
-                </span>
-                <span
-                  style={{ display: showWordByWord ? "block" : "none" }}
-                  className="text-[10px] text-muted-foreground/80 mt-0.5 font-medium tracking-tight"
-                >
-                  {lang === "bn" ? `আয়াত ${formatNumber(ayah.ayah, "bn")}` : `Ayah ${ayah.ayah}`}
-                </span>
-              </div>
-            );
-          }
-
-          const isActiveWord = isPlaying && activeWordPos === word.position;
-          return (
-            <div
-              key={word.position}
-              onClick={() =>
-                onSelectWord({
-                  surah: surahId,
-                  ayah: ayah.ayah,
-                  word,
-                })
-              }
-              className={`group flex flex-col items-center cursor-pointer rounded-xl p-1.5 transition-all ${
-                isActiveWord
-                  ? "quran-word-3d-active"
-                  : "hover:bg-muted/60 active:scale-95"
-              }`}
+      <div style={{ display: showArabic ? "block" : "none" }}>
+        {!isEditing && collapsedRows.arabic ? (
+          <div
+            onClick={() => onToggleCollapseRow("arabic")}
+            className="rounded-xl border border-primary/20 bg-primary/[0.03] dark:bg-primary/[0.05] px-3.5 py-1.5 flex items-center justify-between cursor-pointer hover:bg-primary/[0.08] transition-all group shadow-2xs"
+            title={lang === "bn" ? "পুরো সুরার জন্য আরবি পাঠ ও শব্দে শব্দে বিশ্লেষণ প্রসারিত করুন (+)" : "Expand Arabic text & word-by-word for entire surah (+)"}
+          >
+            <div className="flex items-center gap-2 text-xs font-semibold text-primary">
+              <BookOpen className="size-3.5 text-primary shrink-0" />
+              <span>{lang === "bn" ? "আরবি মূল পাঠ ও শব্দে শব্দে অনুবাদ" : "Arabic Text & Word-by-Word"}</span>
+              <span className="text-[10px] text-muted-foreground/60 hidden sm:inline">({lang === "bn" ? "গুটিয়ে রাখা হয়েছে" : "Collapsed"})</span>
+            </div>
+            <button
+              type="button"
+              className="inline-flex items-center gap-1 text-[10px] font-bold text-primary bg-primary/10 group-hover:bg-primary/20 px-2 py-0.5 rounded-md border border-primary/30 shadow-2xs transition-all"
             >
-              <span
-                className={`arabic transition-colors leading-loose ${
-                  isActiveWord
-                    ? "text-primary font-bold"
-                    : "text-foreground group-hover:text-primary"
-                }`}
-                style={{ fontSize: `${arabicFontSize}px` }}
-              >
-                {word.text_uthmani}
-              </span>
-              <span
-                style={{
-                  display: showWordByWord && word.transliteration ? "block" : "none",
-                  fontSize: `${Math.max(10, translationFontSize - 4)}px`,
-                }}
-                className={`font-mono italic mt-0.5 tracking-wide transition-colors ${
-                  isActiveWord
-                    ? "text-[#b47a00] dark:text-[#fde68a] font-bold"
-                    : "text-[#946300] dark:text-[#ecd599] group-hover:text-[#b47a00] dark:group-hover:text-[#fde68a]"
-                }`}
-              >
-                {word.transliteration}
-              </span>
-              {(() => {
-                const resolvedMeaning = resolveWordMeaning(word, ayah, wordByWordMode || "conventional", lang);
-                return (
-                  <span
-                    style={{
-                      display: showWordByWord && !!resolvedMeaning.text ? "block" : "none",
-                      fontSize: `${Math.max(11, translationFontSize - 3)}px`,
+              <Plus className="size-2.5" />
+              <span>{lang === "bn" ? "দেখান" : "Expand"}</span>
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground pt-0.5 pb-1 border-b border-border/20">
+              <div className="flex items-center gap-2">
+                <BookOpen className="size-3.5 text-primary" />
+                <span className="text-foreground/90 font-bold">{lang === "bn" ? "আরবি পাঠ ও শব্দে শব্দে অনুবাদ" : "Arabic & Word-by-Word"}</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onToggleCollapseRow("word_by_word");
+                  }}
+                  className={`inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-md border transition-all cursor-pointer shadow-2xs ${
+                    collapsedRows.word_by_word
+                      ? "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60 border-border/50"
+                  }`}
+                  title={
+                    collapsedRows.word_by_word
+                      ? (lang === "bn" ? "পুরো সুরার জন্য শব্দে শব্দে অর্থ ও উচ্চারণ দেখান (+)" : "Show word-by-word meanings (+)")
+                      : (lang === "bn" ? "পুরো সুরার জন্য শুধু আরবি রেখে শব্দে শব্দে অর্থ ও উচ্চারণ গুটিয়ে নিন (−)" : "Hide word-by-word meanings (−)")
+                  }
+                >
+                  {collapsedRows.word_by_word ? (
+                    <>
+                      <Plus className="size-2.5" />
+                      <span>{lang === "bn" ? "শব্দার্থ দেখান" : "Show Meanings"}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Minus className="size-2.5" />
+                      <span>{lang === "bn" ? "শুধু আরবি" : "Arabic Only"}</span>
+                    </>
+                  )}
+                </button>
+                {!isEditing && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleCollapseRow("arabic");
                     }}
-                    className={`font-medium transition-colors mt-0.5 text-center ${
-                      resolvedMeaning.isCustom
-                        ? resolvedMeaning.mode === "scientific"
-                          ? "text-teal-600 dark:text-teal-300 font-semibold"
-                          : "text-amber-600 dark:text-amber-400 font-semibold"
-                        : isActiveWord
-                        ? "text-foreground font-semibold"
-                        : "text-foreground/85 dark:text-foreground/90 group-hover:text-foreground"
+                    className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 px-1.5 py-0.5 rounded-md border border-border/50 transition-all cursor-pointer shadow-2xs"
+                    title={lang === "bn" ? "পুরো সুরার জন্য পুরো আরবি সারিটি গুটিয়ে নিন (−)" : "Collapse Arabic section for entire surah (−)"}
+                  >
+                    <Minus className="size-2.5" />
+                    <span>{lang === "bn" ? "সংক্ষেপ" : "Collapse"}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div
+              dir="rtl"
+              className="w-full flex-wrap items-center justify-start gap-x-3.5 sm:gap-x-4 gap-y-4 py-2 border-b border-border/40 select-text flex"
+            >
+              {ayah.words.map((word) => {
+                const isMarker =
+                  word.grammar_bn === "মার্কার" ||
+                  word.char_type_name === "end" ||
+                  /^[\u0660-\u0669\d]+$/.test((word.text_uthmani || "").trim());
+
+                if (isMarker) {
+                  return (
+                    <div
+                      key={word.position}
+                      className="flex flex-col items-center justify-center p-1 self-center select-none"
+                      title={lang === "bn" ? `আয়াত ${formatNumber(ayah.ayah, "bn")} সমাপ্তি` : `Ayah ${ayah.ayah} End Marker`}
+                    >
+                      <span
+                        className="inline-flex items-center justify-center min-w-8 h-8 px-1.5 rounded-full border border-primary/50 bg-primary/10 text-primary font-bold shadow-2xs font-arabic"
+                        style={{ fontSize: `${Math.max(13, arabicFontSize - 8)}px` }}
+                      >
+                        ۝{word.text_uthmani}
+                      </span>
+                      <span
+                        style={{ display: showWordByWord && !collapsedRows.word_by_word ? "block" : "none" }}
+                        className="text-[10px] text-muted-foreground/80 mt-0.5 font-medium tracking-tight"
+                      >
+                        {lang === "bn" ? `আয়াত ${formatNumber(ayah.ayah, "bn")}` : `Ayah ${ayah.ayah}`}
+                      </span>
+                    </div>
+                  );
+                }
+
+                const isActiveWord = isPlaying && activeWordPos === word.position;
+                return (
+                  <div
+                    key={word.position}
+                    onClick={() =>
+                      onSelectWord({
+                        surah: surahId,
+                        ayah: ayah.ayah,
+                        word,
+                      })
+                    }
+                    className={`group flex flex-col items-center cursor-pointer rounded-xl p-1.5 transition-all ${
+                      isActiveWord
+                        ? "quran-word-3d-active"
+                        : "hover:bg-muted/60 active:scale-95"
                     }`}
                   >
-                    {resolvedMeaning.text}
-                  </span>
+                    <span
+                      className={`arabic transition-colors leading-loose ${
+                        isActiveWord
+                          ? "text-primary font-bold"
+                          : "text-foreground group-hover:text-primary"
+                      }`}
+                      style={{ fontSize: `${arabicFontSize}px` }}
+                    >
+                      {word.text_uthmani}
+                    </span>
+                    <span
+                      style={{
+                        display: showWordByWord && !collapsedRows.word_by_word && word.transliteration ? "block" : "none",
+                        fontSize: `${Math.max(10, translationFontSize - 4)}px`,
+                      }}
+                      className={`font-mono italic mt-0.5 tracking-wide transition-colors ${
+                        isActiveWord
+                          ? "text-[#b47a00] dark:text-[#fde68a] font-bold"
+                          : "text-[#946300] dark:text-[#ecd599] group-hover:text-[#b47a00] dark:group-hover:text-[#fde68a]"
+                      }`}
+                    >
+                      {word.transliteration}
+                    </span>
+                    {(() => {
+                      const resolvedMeaning = resolveWordMeaning(word, ayah, wordByWordMode || "conventional", lang);
+                      return (
+                        <span
+                          style={{
+                            display: showWordByWord && !collapsedRows.word_by_word && !!resolvedMeaning.text ? "block" : "none",
+                            fontSize: `${Math.max(11, translationFontSize - 3)}px`,
+                          }}
+                          className={`font-medium transition-colors mt-0.5 text-center ${
+                            resolvedMeaning.isCustom
+                              ? resolvedMeaning.mode === "scientific"
+                                ? "text-teal-600 dark:text-teal-300 font-semibold"
+                                : "text-amber-600 dark:text-amber-400 font-semibold"
+                              : isActiveWord
+                              ? "text-foreground font-semibold"
+                              : "text-foreground/85 dark:text-foreground/90 group-hover:text-foreground"
+                          }`}
+                        >
+                          {resolvedMeaning.text}
+                        </span>
+                      );
+                    })()}
+                  </div>
                 );
-              })()}
+              })}
             </div>
-          );
-        })}
+          </div>
+        )}
       </div>
 
       {/* [২] পুরো আয়াতের উচ্চারণ */}
