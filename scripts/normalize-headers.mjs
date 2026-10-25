@@ -103,7 +103,7 @@ export function normalizeHeadersFile(filePath) {
   }
 
   // Remove overlapping redundant rules that cause duplicate or conflicting Cache-Control in Cloudflare
-  const redundantRules = ["/og/*", "/*.woff2", "/*.woff", "/*.ttf"];
+  const redundantRules = ["/*.woff2", "/*.woff", "/*.ttf"];
   for (const rule of redundantRules) {
     if (sections.has(rule)) {
       sections.delete(rule);
@@ -128,12 +128,14 @@ export function normalizeHeadersFile(filePath) {
     }
   }
 
-  // Ensure root OG social share images are revalidated so social preview updates propagate immediately
+  // Ensure root OG social share images and article OG images are revalidated so social preview updates propagate immediately
   const ogImageRoutes = [
     "/og-image.jpg",
     "/og-image.png",
     "/og-preview.jpg",
     "/og-preview.png",
+    "/og/*",
+    "/og/articles/*",
   ];
   for (const ogRoute of ogImageRoutes) {
     if (!sections.has(ogRoute)) {

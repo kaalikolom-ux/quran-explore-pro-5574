@@ -1,3 +1,13 @@
+/og/articles/*
+  Cache-Control: public, max-age=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-cache
+  Access-Control-Allow-Origin: *
+
+/og/*
+  Cache-Control: public, max-age=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-cache
+  Access-Control-Allow-Origin: *
+
 /og-preview.png
   Cache-Control: public, max-age=0, must-revalidate
   Cloudflare-CDN-Cache-Control: no-cache
