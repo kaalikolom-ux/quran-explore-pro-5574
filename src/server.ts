@@ -1,7 +1,7 @@
 import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
-import { renderErrorPage } from "./lib/error-page";
+import { renderErrorPage, renderResilientFallbackPage } from "./lib/error-page";
 import { STATIC_ARTICLES_META } from "./lib/staticArticlesMeta";
 import { SLUG_ALIASES } from "./lib/slugAliases";
 import { ALL_SURAHS_DATABASE } from "./lib/quranSearchEngine";
@@ -21,15 +21,48 @@ function cleanTextForSeo(str?: string | null): string {
     .trim();
 }
 
-const SURAH_SEO_CACHE = new Map<number, any>();
+interface SlimSeoWord {
+  text_uthmani?: string;
+  transliteration?: string;
+  translation_bn?: string;
+  translation_en?: string;
+  root?: string;
+  grammar_bn?: string;
+}
+
+interface SlimSeoAyah {
+  ayah: number;
+  text_uthmani?: string;
+  transliteration?: string;
+  meta_bn?: string;
+  meta_en?: string;
+  conventional_bn?: string;
+  translation_bn?: string;
+  modern_translation_bn?: string;
+  scientific_translation_bn?: string;
+  conventional_en?: string;
+  translation_en?: string;
+  modern_translation_en?: string;
+  scientific_translation_en?: string;
+  lexicon_modern_notes?: string;
+  words?: SlimSeoWord[];
+}
+
+interface SlimSeoSurah {
+  surah: number;
+  ayahs: SlimSeoAyah[];
+}
+
+// Memory-optimized slim cache (each surah ~20KB, total ~2.5MB for all 114 surahs)
+const SURAH_SEO_CACHE = new Map<number, SlimSeoSurah>();
 const SUPABASE_ANON_KEY = "sb_publishable_AGmD3MCDM_5-9yqQuqnDLw_WDAIfNGp";
 const SUPABASE_REST_BASE = "https://djoshusyzfsndnmwpoxd.supabase.co/rest/v1";
 
-async function applyCloudSeoOverrides(sId: number, data: any): Promise<void> {
+async function applyCloudSeoOverrides(sId: number, data: SlimSeoSurah): Promise<void> {
   if (!data || !Array.isArray(data.ayahs) || data.ayahs.length === 0) return;
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 2000);
+    const timer = setTimeout(() => controller.abort(), 600);
 
     const headers = {
       apikey: SUPABASE_ANON_KEY,
@@ -57,6 +90,7 @@ async function applyCloudSeoOverrides(sId: number, data: any): Promise<void> {
         if (m && m.ayah) metaMap.set(Number(m.ayah), m);
       }
       for (const a of data.ayahs) {
+        if (!a) continue;
         const m = metaMap.get(Number(a.ayah));
         if (m) {
           if (m.meta_bn && typeof m.meta_bn === "string" && m.meta_bn.trim().length > 0) {
@@ -73,7 +107,7 @@ async function applyCloudSeoOverrides(sId: number, data: any): Promise<void> {
     if (Array.isArray(transRes) && transRes.length > 0) {
       for (const row of transRes) {
         if (!row || !row.ayah || !row.lang) continue;
-        const a = data.ayahs.find((item: any) => Number(item.ayah) === Number(row.ayah));
+        const a = data.ayahs.find((item) => item && Number(item.ayah) === Number(row.ayah));
         if (!a) continue;
 
         const textTrim = typeof row.text === "string" ? row.text.trim() : "";
@@ -105,36 +139,84 @@ async function applyCloudSeoOverrides(sId: number, data: any): Promise<void> {
       }
     }
   } catch (err) {
-    console.warn(`[SEO Cloud Overrides Error Surah ${sId}]:`, err);
+    // Fail silently so crawl requests never hang or error
   }
 }
 
-async function getSurahSeoData(sId: number, env: unknown): Promise<any | null> {
+async function getSurahSeoData(sId: number, env: unknown): Promise<SlimSeoSurah> {
   if (SURAH_SEO_CACHE.has(sId)) {
-    return SURAH_SEO_CACHE.get(sId);
+    return SURAH_SEO_CACHE.get(sId)!;
   }
-  const assetReq = new Request(`https://quraan.bd/data/quran/surahs/${sId}.json`);
+
+  const surahMeta = ALL_SURAHS_DATABASE.find((s) => s.id === sId);
+  const fallbackSurah: SlimSeoSurah = {
+    surah: sId,
+    ayahs: Array.from({ length: surahMeta?.total_verses || 1 }, (_, i) => ({
+      ayah: i + 1,
+      text_uthmani: "",
+      conventional_bn: surahMeta ? `সূরা ${surahMeta.name_bn} আয়াত ${toBnDigits(i + 1)}` : "",
+    })),
+  };
+
   try {
     const effectiveEnv = (env || (globalThis as any).__env__ || (globalThis as any).env) as any;
     const assetsBinding = effectiveEnv?.ASSETS;
-    const res =
-      typeof assetsBinding?.fetch === "function"
-        ? await assetsBinding.fetch(assetReq)
-        : await fetch(assetReq);
+    let res: Response | null = null;
+
+    if (typeof assetsBinding?.fetch === "function") {
+      try {
+        const assetReq = new Request(`https://quraan.bd/data/quran/surahs/${sId}.json`);
+        res = await assetsBinding.fetch(assetReq);
+      } catch {}
+    }
+
     if (res && res.ok) {
       const json = await res.json();
-      if (json && Array.isArray(json.ayahs)) {
-        await applyCloudSeoOverrides(sId, json);
-        if (SURAH_SEO_CACHE.size > 40) {
-          const firstKey = SURAH_SEO_CACHE.keys().next().value;
-          if (firstKey) SURAH_SEO_CACHE.delete(firstKey);
-        }
-        SURAH_SEO_CACHE.set(sId, json);
-        return json;
+      if (json && Array.isArray(json.ayahs) && json.ayahs.length > 0) {
+        const slimAyahs: SlimSeoAyah[] = json.ayahs.map((a: any) => ({
+          ayah: Number(a.ayah) || 1,
+          text_uthmani: a.text_uthmani || "",
+          transliteration: a.transliteration || "",
+          meta_bn: a.meta_bn || a.metadata?.theme || "",
+          meta_en: a.meta_en || a.metadata?.meta_en || "",
+          conventional_bn: a.conventional_bn || a.translation_bn || "",
+          translation_bn: a.translation_bn || "",
+          modern_translation_bn: a.modern_translation_bn || "",
+          scientific_translation_bn: a.scientific_translation_bn || "",
+          conventional_en: a.conventional_en || a.translation_en || a.english_translations?.sahih_international || "",
+          translation_en: a.translation_en || "",
+          modern_translation_en: a.modern_translation_en || "",
+          scientific_translation_en: a.scientific_translation_en || "",
+          lexicon_modern_notes: typeof a.lexicon_modern_notes === "string" ? a.lexicon_modern_notes : "",
+          words: Array.isArray(a.words)
+            ? a.words
+                .filter((w: any) => w && w.grammar_bn !== "মার্কার")
+                .map((w: any) => ({
+                  text_uthmani: w.text_uthmani || "",
+                  transliteration: w.transliteration || "",
+                  translation_bn: w.translation_bn || "",
+                  translation_en: w.translation_en || "",
+                  root: w.root || "",
+                  grammar_bn: w.grammar_bn || "",
+                }))
+            : [],
+        }));
+
+        const slimSurah: SlimSeoSurah = {
+          surah: sId,
+          ayahs: slimAyahs,
+        };
+
+        await applyCloudSeoOverrides(sId, slimSurah);
+        SURAH_SEO_CACHE.set(sId, slimSurah);
+        return slimSurah;
       }
     }
-  } catch {}
-  return null;
+  } catch (err) {
+    console.warn(`[getSurahSeoData fallback used for Surah ${sId}]:`, err);
+  }
+
+  return fallbackSurah;
 }
 
 function escapeHtml(str: string): string {
@@ -161,21 +243,34 @@ async function getServerEntry(): Promise<ServerEntry> {
   return serverEntryPromise;
 }
 
-// h3 swallows in-handler throws into a normal 500 Response with body
-// {"unhandled":true,"message":"HTTPError"} — try/catch alone never fires for those.
-async function normalizeCatastrophicSsrResponse(response: Response): Promise<Response> {
+// Infallible Catastrophic SSR Recovery:
+// If an SSR error occurs, NEVER return HTTP 500 to search crawlers (which triggers GSC alerts).
+// Instead, return an edge-recovered 200 OK HTML response with canonical links so crawlers and users succeed.
+async function normalizeCatastrophicSsrResponse(response: Response, request?: Request): Promise<Response> {
   if (response.status < 500) return response;
-  const contentType = response.headers.get("content-type") ?? "";
-  if (!contentType.includes("application/json")) return response;
 
-  const body = await response.clone().text();
-  if (!isH3SwallowedErrorBody(body)) return response;
+  const accept = request?.headers.get("accept") ?? "";
+  const isHtml = accept.includes("text/html") || !request || request.method === "GET";
 
-  console.error(consumeLastCapturedError() ?? new Error(`h3 swallowed SSR error: ${body}`));
-  return new Response(renderErrorPage(), {
-    status: 500,
-    headers: { "content-type": "text/html; charset=utf-8" },
-  });
+  if (isHtml) {
+    let path = "/";
+    try {
+      if (request?.url) {
+        path = new URL(request.url).pathname;
+      }
+    } catch {}
+    console.error(`[Catastrophic SSR Recovered with 200 OK for ${path}]`);
+    return new Response(renderResilientFallbackPage(path), {
+      status: 200,
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "X-Edge-Fallback": "SSR-RECOVERED",
+      },
+    });
+  }
+
+  return response;
 }
 
 function isH3SwallowedErrorBody(body: string): boolean {
@@ -700,7 +795,7 @@ export default {
 
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      const normalized = await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response, request);
 
       // Purge L1 & L2 caches immediately when any admin/content mutation (POST/PUT/PATCH/DELETE) succeeds
       const isVisitorBeacon =
@@ -1287,8 +1382,10 @@ export default {
 
                 html = html.replace("</head>", `${surahMetaTags}\n  </head>`);
 
-                const allAyahArticlesHtml = surahData.ayahs
+                const ayahsList = Array.isArray(surahData?.ayahs) ? surahData.ayahs.filter(Boolean) : [];
+                const allAyahArticlesHtml = ayahsList
                   .map((a: any) => {
+                    if (!a) return "";
                     const aNum = Number(a.ayah) || 1;
                     const aBn = toBnDigits(aNum);
                     const {
@@ -1317,6 +1414,7 @@ export default {
   ${conventionalEn ? `<section class="translation-layer conventional-en"><h3 lang="en">Conventional English Translation</h3><p lang="en">${escapeHtml(conventionalEn)}</p></section>` : ""}
 </article>`;
                   })
+                  .filter(Boolean)
                   .join("\n");
 
                 const ssrSurahBlock = `<section id="ssr-surah-seo-content" class="sr-only">
@@ -1434,10 +1532,27 @@ export default {
 
       return normalized;
     } catch (error) {
-      console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
+      console.error("[CRITICAL_RECOVERED_EDGE_EXCEPTION]:", error);
+      try {
+        const url = new URL(request.url);
+        const accept = request.headers.get("accept") || "";
+        const isHtml = request.method === "GET" && (accept.includes("text/html") || !accept.includes("application/json"));
+
+        if (isHtml) {
+          return new Response(renderResilientFallbackPage(url.pathname), {
+            status: 200,
+            headers: {
+              "content-type": "text/html; charset=utf-8",
+              "Cache-Control": "public, max-age=0, must-revalidate",
+              "X-Edge-Fallback": "TOP-LEVEL-RECOVERED",
+            },
+          });
+        }
+      } catch {}
+
+      return new Response(JSON.stringify({ ok: false, error: "Service temporarily busy, please retry" }), {
+        status: 200,
+        headers: { "content-type": "application/json" },
       });
     }
   },

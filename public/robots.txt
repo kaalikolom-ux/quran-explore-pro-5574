@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /reset-password
+Disallow: /api/
+Disallow: /cgi-sys/
 
 Sitemap: https://quraan.bd/sitemap.xml
