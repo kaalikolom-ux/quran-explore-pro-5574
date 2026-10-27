@@ -447,6 +447,7 @@ export function resolveWordMeaning(
 
       if (translationText && typeof translationText === "string") {
         const termMap = extractMappedTerms(translationText);
+        // Exact single-word match only (prevents multi-word phrases from overwriting individual words)
         if (normAr && termMap.has(normAr)) {
           return {
             text: termMap.get(normAr)!,
@@ -454,17 +455,6 @@ export function resolveWordMeaning(
             mode: "scientific",
             source: "extracted_ayah",
           };
-        }
-        for (const [arPhrase, term] of termMap.entries()) {
-          const phraseWords = arPhrase.split(" ");
-          if (phraseWords.includes(normAr) || arPhrase.includes(normAr)) {
-            return {
-              text: term,
-              isCustom: true,
-              mode: "scientific",
-              source: "extracted_ayah",
-            };
-          }
         }
       }
     }
