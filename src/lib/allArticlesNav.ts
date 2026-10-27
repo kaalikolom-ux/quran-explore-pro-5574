@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "8e3d643a-7a52-474c-83b5-316f722a0106",
+  "slug": "surah-baqarah-106-abrogation-vs-continuity-divine-signs",
+  "title_bn": "সূরা বাকারার ১০৬ নম্বর আয়াত: আয়াত রহিতকরণ বনাম ঐশ্বরিক নিদর্শনের ধারাবাহিকতা",
+  "title_en": "Surah Al-Baqarah Verse 106: Abrogation of Verses vs. Continuity of Divine Signs",
+  "published_at": "2026-10-27T02:15:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "33e172b4-f9f9-4364-8399-02930b5b1781",
   "slug": "yajuj-majuj-unified-sovereign-matrix-4-82-scientific-reassessment",
   "title_bn": "একীভূত সার্বভৌম ম্যাট্রিক্স: ৪:৮২ আয়াতের আলোতে ইয়াজুজ-মাজুজের গাঠনিক ও বৈজ্ঞানিক পুনর্মূল্যায়ন",
