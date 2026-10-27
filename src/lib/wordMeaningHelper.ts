@@ -53,28 +53,25 @@ function cleanExtractedTerm(raw: string): string {
   if (!raw) return "";
   let t = raw.trim();
 
-  const clauseSplit = t.split(/[,।;!?\n\r]/);
+  // Split on clause punctuation or em-dash separators (preserve internal hyphens in compound words like ডেটা-ম্যাট্রিক্স)
+  const clauseSplit = t.split(/[,।;!?\n\r]|\s+[–—-]\s+/);
   if (clauseSplit.length > 1) {
     t = clauseSplit[clauseSplit.length - 1].trim();
   }
 
-  const postpositionSplit = t.split(
-    /(?:-এর|এর\s+|দিয়ে\s+|দিয়ে\s+|দ্বারা\s+|হতে\s+|থেকে\s+|হিসেবে\s+|হিসাবে\s+|জন্য\s+|করে\s+|হয়ে\s+|হয়ে\s+|বলতে\s+|অর্থাৎ\s+|বা\s+|র\s+|–|-)/
-  );
-  if (postpositionSplit.length > 1) {
-    t = postpositionSplit[postpositionSplit.length - 1].trim();
+  // Strip leading particles/pronouns (repeating until none remain)
+  const leadingStopwords = /^(?:এবং|ও|আর|যে|তা|বা|যখন|যদি|আমি|তুমি|সে|তারা|এই|সেই|তার|তাদের|এর|ওপর|মধ্যে|উপর|প্রতি|আমরা|তোমরা|যাতে|কে)\s+/i;
+  while (leadingStopwords.test(t)) {
+    t = t.replace(leadingStopwords, "").trim();
   }
 
-  t = t.replace(
-    /^(এবং|ও|আর|যে|তা|বা|যখন|যদি|আমি|তুমি|সে|তারা|এই|সেই|তার|তাদের|এর|ওপর|মধ্যে|উপর|প্রতি)\s+/i,
-    ""
-  );
-
+  // Strip enclosing quotes or brackets
   t = t.replace(/^[‘"'\s\[({<]+|[’"'\s\])}>]+$/g, "").trim();
 
+  // Keep up to 3 meaningful words if it was a longer phrase
   const words = t.split(/\s+/).filter(Boolean);
-  if (words.length > 4) {
-    t = words.slice(-4).join(" ");
+  if (words.length > 3) {
+    t = words.slice(-3).join(" ");
   }
 
   return t;
@@ -283,32 +280,11 @@ const WORD_MODERN_MAP: Record<string, string> = {
 };
 
 const WORD_SCIENTIFIC_MAP: Record<string, string> = {
-  للمليكه: "প্রাকৃতিক বল ও কার্যকরী শক্তিকে (Forces)",
-  للملئكه: "প্রাকৃতিক বল ও কার্যকরী শক্তিকে (Forces)",
-  للملايكه: "প্রাকৃতিক বল ও কার্যকরী শক্তিকে (Forces)",
-  المليكه: "প্রাকৃতিক শক্তি ও বলসমূহ",
-  اسجدوا: "কগনিটিভ ক্ষমতার অনুকূলে অ্যালাইন হও",
-  فسجدوا: "সমস্ত সিস্টেম শক্তি বাধ্য ও কনফিগার হলো",
-  سجدوا: "সিস্টেমে অ্যালাইন হলো",
-  ابليس: "এন্ট্রপিক শক্তি ও বিচ্ছিন্ন ইগো নোড",
-  ابي: "সিঙ্ক হতে অস্বীকার করল",
-  واستكبر: "এবং সিস্টেম সুপ্রিমেসি প্রদর্শন করল",
-  الكافرিন: "সিস্টেম রুল ব্রেকার ক্লাস্টারে",
-  نصر: "সিস্টেম সাপোর্ট / বুস্টিং ডেটা",
-  والفتح: "নেটওয়ার্ক আনলকিং ও ডিক্রিপশন",
-  الفتح: "ফায়ারওয়াল ডিক্রিপশন",
-  يدخلون: "ডাটা-প্যাকেট ইনজেকশন ও নোড রেজিস্ট্রি",
-  دين: "লাইফ-অপারেটিং সিস্টেম",
-  افواجا: "মাস-ইন্টিগ্রেশন / ডাটা ক্লাস্টার",
-  فسبح: "সিগন্যাল ফ্রিকোয়েন্সি রিফাইন",
-  بحمد: "মেইন সার্ভারের রুট প্রশংসায়",
-  واستغفره: "এরর ক্লিনিং রিকোয়েস্ট",
-  توابا: "সিস্টেম রিসেট ও রিস্টোরেশন প্রটোকল",
-  والفجر: "dawn transition cycle / ফোটন বিচ্ছুরণ",
-  الفجر: "ফোটন বিচ্ছুরণ চক্র",
   رتقا: "Cosmic Singularity (আদি একক অবস্থা)",
   علق: "Embryonic Implantation (ভ্রূণ সংলগ্নতা)",
   الحديد: "সুপারনোভা জাত হেভি মেটাল (Iron)",
+  والفجر: "dawn transition cycle / ফোটন বিচ্ছুরণ",
+  الفجر: "ফোটন বিচ্ছুরণ চক্র",
 };
 
 // Cache for extracted translation maps to ensure sub-millisecond lookups
@@ -336,7 +312,8 @@ export function extractMappedTerms(translationText?: string): Map<string, string
     const cleaned = cleanExtractedTerm(rawTerm);
     const normalizedAr = normalizeArabic(rawAr);
 
-    if (cleaned && normalizedAr) {
+    // Only map if normalizedAr is a SINGLE word (no spaces), preventing multi-word phrases from contaminating WBW lexicon
+    if (cleaned && normalizedAr && !normalizedAr.includes(" ")) {
       map.set(normalizedAr, cleaned);
     }
   }
@@ -393,8 +370,8 @@ export function resolveWordMeaning(
       };
     }
 
-    // 1.C Root-level classical lookup
-    if (lang === "bn" && root && ROOT_CLASSICAL_MAP[root]) {
+    // 1.C Root-level classical lookup (fallback only if word translation is missing)
+    if (!word.translation_bn && lang === "bn" && root && ROOT_CLASSICAL_MAP[root]) {
       return {
         text: ROOT_CLASSICAL_MAP[root],
         isCustom: false,
@@ -469,8 +446,8 @@ export function resolveWordMeaning(
       };
     }
 
-    // 2.D Root-level scientific map
-    if (lang === "bn" && root && ROOT_SCIENTIFIC_MAP[root]) {
+    // 2.D Root-level scientific map (fallback only if word translation is missing)
+    if (!word.translation_bn && lang === "bn" && root && ROOT_SCIENTIFIC_MAP[root]) {
       return {
         text: ROOT_SCIENTIFIC_MAP[root],
         isCustom: true,
@@ -543,8 +520,8 @@ export function resolveWordMeaning(
       };
     }
 
-    // 3.D Root-level modern map
-    if (lang === "bn" && root && ROOT_MODERN_MAP[root]) {
+    // 3.D Root-level modern map (fallback only if word translation is missing)
+    if (!word.translation_bn && lang === "bn" && root && ROOT_MODERN_MAP[root]) {
       return {
         text: ROOT_MODERN_MAP[root],
         isCustom: true,
