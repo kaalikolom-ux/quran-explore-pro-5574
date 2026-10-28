@@ -19,6 +19,7 @@ import {
   CheckSquare,
   Square as SquareIcon,
   Globe,
+  Type,
 } from "lucide-react";
 import { toast } from "sonner";
 import { toPng, toBlob } from "html-to-image";
@@ -95,6 +96,9 @@ export function AyahPhotoCardLiteGenerator({
     theme: "obsidian",
     ratio: "square", // Default is square 1:1 for social feed
     fontSize: "md",
+    arabicFontSize: 28,
+    banglaFontSize: 16,
+    englishFontSize: 14,
     showArabic: true, // Arabic Ayah toggle (default ON)
     showTranslation: true, // Guaranteed ON by default
     translationMode: "conventional", // Default is conventional/Ibn Kathir (100% available on all ayahs)
@@ -748,17 +752,34 @@ export function AyahPhotoCardLiteGenerator({
               </div>
             </div>
 
-            {/* Font Size & Simple Toggles */}
-            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border/50">
-              <div>
-                <Label className="text-[11px] text-muted-foreground mb-1 block">ফন্ট সাইজ</Label>
+            {/* Font Size & Fine-tuning */}
+            <div className="space-y-3 pt-2 border-t border-border/50">
+              <div className="flex items-center justify-between">
+                <Label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                  <Type className="size-3.5 text-[#b88e58]" />
+                  <span>ফন্ট সাইজ স্কেলিং:</span>
+                </Label>
                 <div className="flex border border-border rounded-lg overflow-hidden bg-background">
                   {(["sm", "md", "lg"] as const).map((s) => (
                     <button
                       key={s}
                       type="button"
-                      onClick={() => setOptions((prev) => ({ ...prev, fontSize: s }))}
-                      className={`flex-1 py-1 text-xs font-semibold cursor-pointer transition-colors ${
+                      onClick={() => {
+                        const sizes = {
+                          sm: { arabic: 22, bangla: 14, english: 12 },
+                          md: { arabic: 28, bangla: 16, english: 14 },
+                          lg: { arabic: 36, bangla: 19, english: 16 },
+                        }[s];
+                        setOptions((prev) => ({
+                          ...prev,
+                          fontSize: s,
+                          arabicFontSize: sizes.arabic,
+                          banglaFontSize: sizes.bangla,
+                          englishFontSize: sizes.english,
+                        }));
+                        toast.success(`ফন্ট সাইজ ${s === "sm" ? "ছোট" : s === "md" ? "মাঝারি" : "বড়"} সেট করা হয়েছে`);
+                      }}
+                      className={`px-2.5 py-1 text-xs font-semibold cursor-pointer transition-colors ${
                         options.fontSize === s
                           ? "bg-[#b88e58] text-black"
                           : "hover:bg-muted text-muted-foreground"
@@ -770,6 +791,175 @@ export function AyahPhotoCardLiteGenerator({
                 </div>
               </div>
 
+              {/* Individual Font Sliders for Arabic, Bengali & English */}
+              <div className="space-y-2.5 p-3 rounded-xl bg-muted/30 border border-border/70">
+                {/* 1. Arabic Font Slider */}
+                {options.showArabic && (
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-foreground flex items-center gap-1.5">
+                        <span className="size-2 rounded-full bg-[#d4af37]" />
+                        <span>আরবি ফন্ট</span>
+                        <span className="text-[11px] font-mono text-muted-foreground">({options.arabicFontSize || 28}px)</span>
+                      </span>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOptions((prev) => ({
+                              ...prev,
+                              arabicFontSize: Math.max(18, (prev.arabicFontSize || 28) - 2),
+                            }))
+                          }
+                          className="size-5 rounded border border-border flex items-center justify-center text-xs font-bold hover:bg-muted cursor-pointer"
+                          title="আরবি ফন্ট ছোট করুন"
+                        >
+                          -
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOptions((prev) => ({
+                              ...prev,
+                              arabicFontSize: Math.min(48, (prev.arabicFontSize || 28) + 2),
+                            }))
+                          }
+                          className="size-5 rounded border border-border flex items-center justify-center text-xs font-bold hover:bg-muted cursor-pointer"
+                          title="আরবি ফন্ট বড় করুন"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+                    <input
+                      type="range"
+                      min={18}
+                      max={48}
+                      step={1}
+                      value={options.arabicFontSize || 28}
+                      onChange={(e) =>
+                        setOptions((prev) => ({
+                          ...prev,
+                          arabicFontSize: Number(e.target.value),
+                        }))
+                      }
+                      className="w-full h-1.5 bg-muted-foreground/20 rounded-lg appearance-none cursor-pointer accent-[#b88e58]"
+                    />
+                  </div>
+                )}
+
+                {/* 2. Bengali Font Slider */}
+                {options.showTranslation && (
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-foreground flex items-center gap-1.5">
+                        <span className="size-2 rounded-full bg-emerald-500" />
+                        <span>বাংলা অনুবাদ ফন্ট</span>
+                        <span className="text-[11px] font-mono text-muted-foreground">({options.banglaFontSize || 16}px)</span>
+                      </span>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOptions((prev) => ({
+                              ...prev,
+                              banglaFontSize: Math.max(12, (prev.banglaFontSize || 16) - 1),
+                            }))
+                          }
+                          className="size-5 rounded border border-border flex items-center justify-center text-xs font-bold hover:bg-muted cursor-pointer"
+                          title="বাংলা ফন্ট ছোট করুন"
+                        >
+                          -
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOptions((prev) => ({
+                              ...prev,
+                              banglaFontSize: Math.min(28, (prev.banglaFontSize || 16) + 1),
+                            }))
+                          }
+                          className="size-5 rounded border border-border flex items-center justify-center text-xs font-bold hover:bg-muted cursor-pointer"
+                          title="বাংলা ফন্ট বড় করুন"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+                    <input
+                      type="range"
+                      min={12}
+                      max={28}
+                      step={1}
+                      value={options.banglaFontSize || 16}
+                      onChange={(e) =>
+                        setOptions((prev) => ({
+                          ...prev,
+                          banglaFontSize: Number(e.target.value),
+                        }))
+                      }
+                      className="w-full h-1.5 bg-muted-foreground/20 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+                    />
+                  </div>
+                )}
+
+                {/* 3. English Font Slider */}
+                {(options.showEnglishAlso || options.translationMode === "english") && (
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-foreground flex items-center gap-1.5">
+                        <span className="size-2 rounded-full bg-sky-500" />
+                        <span>ইংরেজি অনুবাদ ফন্ট</span>
+                        <span className="text-[11px] font-mono text-muted-foreground">({options.englishFontSize || 14}px)</span>
+                      </span>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOptions((prev) => ({
+                              ...prev,
+                              englishFontSize: Math.max(10, (prev.englishFontSize || 14) - 1),
+                            }))
+                          }
+                          className="size-5 rounded border border-border flex items-center justify-center text-xs font-bold hover:bg-muted cursor-pointer"
+                          title="ইংরেজি ফন্ট ছোট করুন"
+                        >
+                          -
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOptions((prev) => ({
+                              ...prev,
+                              englishFontSize: Math.min(24, (prev.englishFontSize || 14) + 1),
+                            }))
+                          }
+                          className="size-5 rounded border border-border flex items-center justify-center text-xs font-bold hover:bg-muted cursor-pointer"
+                          title="ইংরেজি ফন্ট বড় করুন"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+                    <input
+                      type="range"
+                      min={10}
+                      max={24}
+                      step={1}
+                      value={options.englishFontSize || 14}
+                      onChange={(e) =>
+                        setOptions((prev) => ({
+                          ...prev,
+                          englishFontSize: Number(e.target.value),
+                        }))
+                      }
+                      className="w-full h-1.5 bg-muted-foreground/20 rounded-lg appearance-none cursor-pointer accent-sky-500"
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* Elements On/Off toggles */}
               <div>
                 <Label className="text-[11px] text-muted-foreground mb-1 block">উপাদানসমূহ (অন / অফ)</Label>
                 <div className="grid grid-cols-2 gap-1.5">

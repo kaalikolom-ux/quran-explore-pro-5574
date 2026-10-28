@@ -11,6 +11,9 @@ export interface LitePhotocardOptions {
   theme: LitePhotocardTheme;
   ratio: LitePhotocardRatio;
   fontSize: "sm" | "md" | "lg";
+  arabicFontSize?: number;
+  banglaFontSize?: number;
+  englishFontSize?: number;
   showArabic: boolean;
   showTranslation: boolean;
   translationMode: LiteTranslationMode;
@@ -224,6 +227,17 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
     const t = LITE_THEMES[options.theme] || LITE_THEMES.obsidian;
     const fonts = FONT_SIZES[options.fontSize] || FONT_SIZES.md;
 
+    // Resolved specific pixel font sizes for Arabic, Bengali, English
+    const arabicPx =
+      options.arabicFontSize ||
+      (options.fontSize === "sm" ? 22 : options.fontSize === "lg" ? 34 : 28);
+    const banglaPx =
+      options.banglaFontSize ||
+      (options.fontSize === "sm" ? 14 : options.fontSize === "lg" ? 18 : 16);
+    const englishPx =
+      options.englishFontSize ||
+      (options.fontSize === "sm" ? 12 : options.fontSize === "lg" ? 15 : 13);
+
     // Full Arabic Text
     const arabicText =
       cleanText(ayah.text_uthmani) ||
@@ -428,11 +442,14 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
           {options.showBismillah && (options.showArabic !== false) && (
             <div className="mt-2.5 sm:mt-3 text-center">
               <p
-                style={{ color: t.bismillahColor }}
-                className={`font-arabic font-normal tracking-wide drop-shadow-xs ${fonts.bismillah}`}
+                style={{
+                  color: t.bismillahColor,
+                  fontSize: `${Math.round(arabicPx * 0.82)}px`,
+                }}
+                className="font-arabic font-normal tracking-wide drop-shadow-xs"
                 dir="rtl"
               >
-                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                بِسْمِ اللَّهِ الرَّحْمَٰনِ الرَّحِيمِ
               </p>
             </div>
           )}
@@ -448,13 +465,18 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
                 style={{
                   color: t.arabicTextColor,
                   filter: t.arabicGlow,
+                  fontSize: `${arabicPx}px`,
+                  lineHeight: `${Math.round(arabicPx * 1.82)}px`,
                 }}
-                className={`font-arabic text-center font-normal leading-[1.8] sm:leading-[1.9] tracking-wide ${fonts.arabic}`}
+                className="font-arabic text-center font-normal tracking-wide"
               >
                 {arabicText}
                 <span
-                  style={{ color: t.ayahNumberColor }}
-                  className="inline-block mx-2 font-arabic text-2xl sm:text-3xl align-middle select-none"
+                  style={{
+                    color: t.ayahNumberColor,
+                    fontSize: `${Math.round(arabicPx * 0.9)}px`,
+                  }}
+                  className="inline-block mx-2 font-arabic align-middle select-none"
                 >
                   ۝{localNumber(ayah.ayah, "ar")}
                 </span>
@@ -466,8 +488,11 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
           {options.showTransliteration && cleanText(ayah.transliteration) && (
             <div className="w-full max-w-xl px-2">
               <p
-                style={{ color: t.transliterationColor }}
-                className={`font-serif italic text-center font-medium tracking-wide leading-relaxed ${fonts.transliteration}`}
+                style={{
+                  color: t.transliterationColor,
+                  fontSize: `${Math.max(12, Math.round(banglaPx * 0.88))}px`,
+                }}
+                className="font-serif italic text-center font-medium tracking-wide leading-relaxed"
               >
                 "{cleanText(ayah.transliteration)}"
               </p>
@@ -498,16 +523,22 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
                 </span>
               </div>
               <p
-                style={{ color: t.translationTextColor }}
-                className={`font-serif text-center font-normal leading-relaxed drop-shadow-2xs ${
-                  options.showArabic === false
-                    ? options.fontSize === "sm"
-                      ? "text-sm sm:text-base leading-relaxed"
-                      : options.fontSize === "lg"
-                      ? "text-lg sm:text-xl md:text-2xl leading-relaxed"
-                      : "text-base sm:text-lg md:text-xl leading-relaxed"
-                    : fonts.translation
-                }`}
+                style={{
+                  color: t.translationTextColor,
+                  fontSize:
+                    options.translationMode === "english"
+                      ? `${englishPx}px`
+                      : options.showArabic === false
+                      ? `${Math.round(banglaPx * 1.15)}px`
+                      : `${banglaPx}px`,
+                  lineHeight:
+                    options.translationMode === "english"
+                      ? `${Math.round(englishPx * 1.55)}px`
+                      : options.showArabic === false
+                      ? `${Math.round(banglaPx * 1.8)}px`
+                      : `${Math.round(banglaPx * 1.62)}px`,
+                }}
+                className="font-serif text-center font-normal leading-relaxed drop-shadow-2xs"
               >
                 "{translationBody}"
               </p>
@@ -525,8 +556,12 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
                     English (Sahih International)
                   </span>
                   <p
-                    style={{ color: t.englishTextColor }}
-                    className="font-sans text-xs sm:text-sm italic leading-relaxed"
+                    style={{
+                      color: t.englishTextColor,
+                      fontSize: `${englishPx}px`,
+                      lineHeight: `${Math.round(englishPx * 1.5)}px`,
+                    }}
+                    className="font-sans italic leading-relaxed text-center"
                   >
                     "{englishText}"
                   </p>

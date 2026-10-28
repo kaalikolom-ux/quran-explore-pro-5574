@@ -11,6 +11,9 @@ export interface PhotocardOptions {
   theme: PhotocardTheme;
   layout?: PhotocardLayout;
   fontSize: "sm" | "md" | "lg";
+  arabicFontSize?: number;
+  banglaFontSize?: number;
+  englishFontSize?: number;
   wordByWordMode?: WordByWordMode;
   // Checkbox (টিক মার্ক) toggles
   showBismillah: boolean;
@@ -229,6 +232,17 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
     const s = THEME_STYLES[options.theme] || THEME_STYLES.emerald;
     const fonts = FONT_SCALES[options.fontSize] || FONT_SCALES.md;
 
+    // Resolved specific pixel font sizes for Arabic, Bengali, English
+    const arabicPx =
+      options.arabicFontSize ||
+      (options.fontSize === "sm" ? 22 : options.fontSize === "lg" ? 34 : 28);
+    const banglaPx =
+      options.banglaFontSize ||
+      (options.fontSize === "sm" ? 14 : options.fontSize === "lg" ? 18 : 16);
+    const englishPx =
+      options.englishFontSize ||
+      (options.fontSize === "sm" ? 12 : options.fontSize === "lg" ? 15 : 13);
+
     const layout = options.layout || "wide";
     const isWide = layout === "wide";
     const isSquare = layout === "square";
@@ -400,11 +414,16 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
           {options.showBismillah && (
             <div className={isWide ? "pt-0" : "pt-1"}>
               <p
-                style={{ color: s.bismillahColor }}
+                style={{
+                  color: s.bismillahColor,
+                  fontSize: options.arabicFontSize ? `${Math.round(arabicPx * 0.9)}px` : undefined,
+                }}
                 className={`font-arabic font-normal tracking-wide drop-shadow-sm ${
-                  isWide
-                    ? "leading-snug text-xl sm:text-2xl md:text-3xl"
-                    : `leading-relaxed ${fonts.bismillah}`
+                  !options.arabicFontSize
+                    ? isWide
+                      ? "leading-snug text-xl sm:text-2xl md:text-3xl"
+                      : `leading-relaxed ${fonts.bismillah}`
+                    : ""
                 }`}
                 dir="rtl"
               >
@@ -497,16 +516,25 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                     <div className={`w-full ${isWide ? "px-2 sm:px-6 max-w-4xl mx-auto" : "px-2 sm:px-6"}`}>
                       <p
                         dir="rtl"
-                        style={{ color: s.fullArabicColor }}
+                        style={{
+                          color: s.fullArabicColor,
+                          fontSize: options.arabicFontSize ? `${arabicPx}px` : undefined,
+                          lineHeight: options.arabicFontSize ? `${Math.round(arabicPx * 1.82)}px` : undefined,
+                        }}
                         className={`font-arabic text-center font-normal tracking-wide ${
-                          isWide
-                            ? "leading-relaxed text-2xl sm:text-3xl"
-                            : `leading-loose ${fonts.fullArabic}`
+                          !options.arabicFontSize
+                            ? isWide
+                              ? "leading-relaxed text-2xl sm:text-3xl"
+                              : `leading-loose ${fonts.fullArabic}`
+                            : ""
                         }`}
                       >
                         {arabicFullText}
                         <span
-                          style={{ color: s.cornerColor }}
+                          style={{
+                            color: s.cornerColor,
+                            fontSize: options.arabicFontSize ? `${Math.round(arabicPx * 0.75)}px` : undefined,
+                          }}
                           className="inline-flex items-center justify-center mx-2 size-6 sm:size-7 text-xs sm:text-sm rounded-full border border-current font-arabic align-middle"
                         >
                           {localNumber(ayah.ayah, "ar") || ayah.ayah}
@@ -561,11 +589,16 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
 
                             {/* Arabic Word Script */}
                             <span
-                              style={{ color: s.wordArabic }}
+                              style={{
+                                color: s.wordArabic,
+                                fontSize: options.arabicFontSize ? `${Math.max(16, Math.round(arabicPx * 0.78))}px` : undefined,
+                              }}
                               className={`font-arabic font-bold ${
-                                isWide
-                                  ? "leading-tight pb-0.5 text-xl sm:text-2xl"
-                                  : `leading-normal pb-1 ${fonts.arabic}`
+                                !options.arabicFontSize
+                                  ? isWide
+                                    ? "leading-tight pb-0.5 text-xl sm:text-2xl"
+                                    : `leading-normal pb-1 ${fonts.arabic}`
+                                  : "pb-1"
                               }`}
                             >
                               {ar}
@@ -575,9 +608,14 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                             {options.showWbwEn && en && (
                               <span
                                 dir="ltr"
-                                style={{ color: s.wordEnglish }}
+                                style={{
+                                  color: s.wordEnglish,
+                                  fontSize: options.englishFontSize ? `${Math.max(10, Math.round(englishPx * 0.85))}px` : undefined,
+                                }}
                                 className={`font-sans font-medium line-clamp-2 leading-tight tracking-tight pt-0.5 ${
-                                  isWide ? "text-[9px] sm:text-[10px]" : fonts.wbwEn
+                                  !options.englishFontSize
+                                    ? isWide ? "text-[9px] sm:text-[10px]" : fonts.wbwEn
+                                    : ""
                                 }`}
                               >
                                 {en}
@@ -595,9 +633,12 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                                       : (options.wordByWordMode === "modern" || resolvedMeaning.mode === "modern")
                                       ? (s.isDark ? "#fbbf24" : "#d97706")
                                       : s.wordBengali,
+                                  fontSize: options.banglaFontSize ? `${Math.max(11, Math.round(banglaPx * 0.85))}px` : undefined,
                                 }}
                                 className={`font-medium line-clamp-2 leading-tight ${
-                                  isWide ? "pt-0.5 text-[10px] sm:text-[11px]" : `pt-1 ${fonts.wbwBn}`
+                                  !options.banglaFontSize
+                                    ? isWide ? "pt-0.5 text-[10px] sm:text-[11px]" : `pt-1 ${fonts.wbwBn}`
+                                    : "pt-0.5"
                                 }`}
                               >
                                 {bn}
@@ -635,9 +676,15 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                         </span>
                       </div>
                       <p
-                        style={{ color: s.translationBody }}
+                        style={{
+                          color: s.translationBody,
+                          fontSize: options.banglaFontSize ? `${banglaPx}px` : undefined,
+                          lineHeight: options.banglaFontSize ? `${Math.round(banglaPx * 1.62)}px` : undefined,
+                        }}
                         className={`font-serif text-center font-normal drop-shadow-2xs ${
-                          isWide ? "text-xs sm:text-sm leading-relaxed" : `leading-relaxed ${fonts.translation}`
+                          !options.banglaFontSize
+                            ? isWide ? "text-xs sm:text-sm leading-relaxed" : `leading-relaxed ${fonts.translation}`
+                            : ""
                         }`}
                       >
                         "{sanitize(ayah.conventional_bn || (ayah as any).translation_bn)}"
@@ -657,9 +704,15 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                         </span>
                       </div>
                       <p
-                        style={{ color: s.translationBody }}
+                        style={{
+                          color: s.translationBody,
+                          fontSize: options.banglaFontSize ? `${banglaPx}px` : undefined,
+                          lineHeight: options.banglaFontSize ? `${Math.round(banglaPx * 1.62)}px` : undefined,
+                        }}
                         className={`text-center font-normal drop-shadow-2xs ${
-                          isWide ? "text-xs sm:text-sm leading-relaxed" : `leading-relaxed ${fonts.translation}`
+                          !options.banglaFontSize
+                            ? isWide ? "text-xs sm:text-sm leading-relaxed" : `leading-relaxed ${fonts.translation}`
+                            : ""
                         }`}
                       >
                         "{sanitize(ayah.modern_translation_bn)}"
@@ -690,9 +743,15 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                         </span>
                       </div>
                       <p
-                        style={{ color: s.scientificBody }}
+                        style={{
+                          color: s.scientificBody,
+                          fontSize: options.banglaFontSize ? `${banglaPx}px` : undefined,
+                          lineHeight: options.banglaFontSize ? `${Math.round(banglaPx * 1.62)}px` : undefined,
+                        }}
                         className={`text-center italic ${
-                          isWide ? "text-xs sm:text-sm leading-relaxed" : `leading-relaxed ${fonts.translation}`
+                          !options.banglaFontSize
+                            ? isWide ? "text-xs sm:text-sm leading-relaxed" : `leading-relaxed ${fonts.translation}`
+                            : ""
                         }`}
                       >
                         "{sanitize((ayah as any).scientific_translation_bn)}"
@@ -723,9 +782,15 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                         </span>
                       </div>
                       <p
-                        style={{ color: s.scientificBody }}
+                        style={{
+                          color: s.scientificBody,
+                          fontSize: options.englishFontSize ? `${englishPx}px` : undefined,
+                          lineHeight: options.englishFontSize ? `${Math.round(englishPx * 1.55)}px` : undefined,
+                        }}
                         className={`text-center italic ${
-                          isWide ? "text-xs sm:text-sm leading-relaxed" : `leading-relaxed ${fonts.translation}`
+                          !options.englishFontSize
+                            ? isWide ? "text-xs sm:text-sm leading-relaxed" : `leading-relaxed ${fonts.translation}`
+                            : ""
                         }`}
                       >
                         "{sanitize((ayah as any).scientific_translation_en)}"
@@ -745,9 +810,15 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
                         </span>
                       </div>
                       <p
-                        style={{ color: s.translationBody }}
+                        style={{
+                          color: s.translationBody,
+                          fontSize: options.englishFontSize ? `${englishPx}px` : undefined,
+                          lineHeight: options.englishFontSize ? `${Math.round(englishPx * 1.55)}px` : undefined,
+                        }}
                         className={`text-center font-normal ${
-                          isWide ? "text-xs sm:text-sm leading-relaxed" : `leading-relaxed ${fonts.translation}`
+                          !options.englishFontSize
+                            ? isWide ? "text-xs sm:text-sm leading-relaxed" : `leading-relaxed ${fonts.translation}`
+                            : ""
                         }`}
                       >
                         "{sanitize(ayah.english_translations?.sahih_international || (ayah as any).translation_en)}"
