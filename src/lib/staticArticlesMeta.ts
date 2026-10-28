@@ -3,6 +3,73 @@
 
 export const STATIC_ARTICLES_META = [
 {
+  "id": "c7e2b109-8432-4d51-91a0-5574salat001",
+  "slug": "salat-is-not-namaz-why-quran-did-not-say-read-salat",
+  "title_bn": "সালাত মানে ‘নামাজ’ নয়: কুরআন কেন আমাদের সালাত ‘পড়তে’ বলেনি?",
+  "title_en": "Salat Does Not Simply Mean 'Namaz': Why the Quran Never Commanded Us to 'Read' Salat",
+  "excerpt_bn": "পুরো কুরআনে ৮০ বারেরও বেশি সালাত শব্দ এলেও একবারও কেন 'সালাত পড়ো' বলা হয়নি? সালাতের মূল আরবী রুট (ص-ل-و ও ص-ل-ة), ভাষাতাত্ত্বিক বিশ্লেষণ এবং কুরআনের সামগ্রিক আয়াতের আলোকে ফারসি 'নামাজ' বনাম কুরআনিক 'সালাত'-এর বিশাল ও সামগ্রিক জীবনদর্শনের ওপর আলম এম.-এর মৌলিক গবেষণা নিবন্ধ।",
+  "excerpt_en": "An in-depth linguistic and Quranic investigation by Alam M. exploring why the Quran never commands reading or reciting Salat, contrasting traditional ritualistic Namaz with the comprehensive Quranic framework of continuous connection, adherence, and social establishment.",
+  "cover_image_url": "/og/articles/salat-is-not-namaz-why-quran-did-not-say-read-salat.png",
+  "reading_time_minutes": 8,
+  "published_at": "2026-10-28T02:34:23.097Z",
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সালাত",
+    "নামাজ",
+    "ইক্বামাহ",
+    "সালাত প্রতিষ্ঠা",
+    "রুট বিশ্লেষণ",
+    "কুরআন অন্বেষা",
+    "আলম এম."
+  ],
+  "views_count": 0,
+  "featured": false
+},
+{
   "id": "8e3d643a-7a52-474c-83b5-316f722a0106",
   "slug": "surah-baqarah-106-abrogation-vs-continuity-divine-signs",
   "title_bn": "সূরা বাকারার ১০৬ নম্বর আয়াত: আয়াত রহিতকরণ বনাম ঐশ্বরিক নিদর্শনের ধারাবাহিকতা",

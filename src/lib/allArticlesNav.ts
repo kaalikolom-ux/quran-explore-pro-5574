@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "c7e2b109-8432-4d51-91a0-5574salat001",
+  "slug": "salat-is-not-namaz-why-quran-did-not-say-read-salat",
+  "title_bn": "সালাত মানে ‘নামাজ’ নয়: কুরআন কেন আমাদের সালাত ‘পড়তে’ বলেনি?",
+  "title_en": "Salat Does Not Simply Mean 'Namaz': Why the Quran Never Commanded Us to 'Read' Salat",
+  "published_at": "2026-10-28T02:34:23.097Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "8e3d643a-7a52-474c-83b5-316f722a0106",
   "slug": "surah-baqarah-106-abrogation-vs-continuity-divine-signs",
   "title_bn": "সূরা বাকারার ১০৬ নম্বর আয়াত: আয়াত রহিতকরণ বনাম ঐশ্বরিক নিদর্শনের ধারাবাহিকতা",
