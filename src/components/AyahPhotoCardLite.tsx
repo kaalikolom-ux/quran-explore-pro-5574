@@ -11,7 +11,9 @@ export interface LitePhotocardOptions {
   theme: LitePhotocardTheme;
   ratio: LitePhotocardRatio;
   fontSize: "sm" | "md" | "lg";
+  showTranslation: boolean;
   translationMode: LiteTranslationMode;
+  showEnglishAlso: boolean;
   showBismillah: boolean;
   showTransliteration: boolean;
   showWatermark: boolean;
@@ -42,9 +44,12 @@ const LITE_THEMES: Record<
     arabicTextColor: string;
     arabicGlow?: string;
     transliterationColor: string;
+    translationCardBg: string;
+    translationCardBorder: string;
     translationTextColor: string;
     translationTagColor: string;
     translationTagBg: string;
+    englishTextColor: string;
     footerTextColor: string;
     footerBorderColor: string;
     watermarkOpacity: number;
@@ -53,11 +58,11 @@ const LITE_THEMES: Record<
 > = {
   obsidian: {
     name: "লাক্সারি গোল্ড",
-    bgGradient: "radial-gradient(circle at 50% 25%, #181c24 0%, #0d1017 55%, #050608 100%)",
+    bgGradient: "radial-gradient(ellipse at 50% 20%, #171b22 0%, #0d1017 55%, #050608 100%)",
     outerBorder: "#d4af37",
     innerBorder: "rgba(212, 175, 55, 0.4)",
     cornerColor: "#e6c86e",
-    badgeBg: "rgba(24, 28, 36, 0.9)",
+    badgeBg: "rgba(24, 28, 36, 0.95)",
     badgeBorder: "rgba(212, 175, 55, 0.6)",
     badgeText: "#fef3c7",
     bismillahColor: "#ecd599",
@@ -66,21 +71,24 @@ const LITE_THEMES: Record<
     arabicTextColor: "#ffffff",
     arabicGlow: "drop-shadow(0 2px 8px rgba(212,175,55,0.25))",
     transliterationColor: "#e0c78a",
+    translationCardBg: "rgba(23, 27, 34, 0.65)",
+    translationCardBorder: "rgba(212, 175, 55, 0.3)",
     translationTextColor: "#f4f4f5",
     translationTagColor: "#d4af37",
-    translationTagBg: "rgba(212, 175, 55, 0.12)",
-    footerTextColor: "rgba(212, 175, 55, 0.85)",
-    footerBorderColor: "rgba(212, 175, 55, 0.25)",
+    translationTagBg: "rgba(212, 175, 55, 0.15)",
+    englishTextColor: "#d1d5db",
+    footerTextColor: "rgba(212, 175, 55, 0.9)",
+    footerBorderColor: "rgba(212, 175, 55, 0.3)",
     watermarkOpacity: 0.05,
     isDark: true,
   },
   emerald: {
     name: "এমেরাল্ড গ্রিন",
-    bgGradient: "radial-gradient(circle at 50% 25%, #0d382c 0%, #06281e 55%, #021711 100%)",
+    bgGradient: "radial-gradient(ellipse at 50% 20%, #0d382c 0%, #06281e 55%, #021711 100%)",
     outerBorder: "#cba358",
     innerBorder: "rgba(203, 163, 88, 0.45)",
     cornerColor: "#d8b467",
-    badgeBg: "rgba(7, 48, 36, 0.9)",
+    badgeBg: "rgba(7, 48, 36, 0.95)",
     badgeBorder: "rgba(216, 180, 103, 0.65)",
     badgeText: "#fef3c7",
     bismillahColor: "#fef9e7",
@@ -89,21 +97,24 @@ const LITE_THEMES: Record<
     arabicTextColor: "#ffffff",
     arabicGlow: "drop-shadow(0 2px 8px rgba(203,163,88,0.2))",
     transliterationColor: "#e6d5a8",
+    translationCardBg: "rgba(6, 40, 30, 0.65)",
+    translationCardBorder: "rgba(216, 180, 103, 0.3)",
     translationTextColor: "#f5fdf9",
     translationTagColor: "#d8b467",
-    translationTagBg: "rgba(203, 163, 88, 0.15)",
-    footerTextColor: "rgba(203, 163, 88, 0.85)",
-    footerBorderColor: "rgba(203, 163, 88, 0.25)",
+    translationTagBg: "rgba(203, 163, 88, 0.18)",
+    englishTextColor: "#cbd5e1",
+    footerTextColor: "rgba(203, 163, 88, 0.9)",
+    footerBorderColor: "rgba(203, 163, 88, 0.3)",
     watermarkOpacity: 0.05,
     isDark: true,
   },
   parchment: {
     name: "মুসহাফ সেপিয়া",
-    bgGradient: "radial-gradient(circle at 50% 25%, #fdf9f0 0%, #f6efe0 55%, #eae0ca 100%)",
+    bgGradient: "radial-gradient(ellipse at 50% 20%, #fdf9f0 0%, #f6efe0 55%, #eae0ca 100%)",
     outerBorder: "#9a7336",
     innerBorder: "rgba(154, 115, 54, 0.4)",
     cornerColor: "#9a7336",
-    badgeBg: "rgba(253, 249, 240, 0.95)",
+    badgeBg: "rgba(253, 249, 240, 0.98)",
     badgeBorder: "rgba(154, 115, 54, 0.55)",
     badgeText: "#422e11",
     bismillahColor: "#674818",
@@ -111,21 +122,24 @@ const LITE_THEMES: Record<
     ayahNumberColor: "#785623",
     arabicTextColor: "#1c1409",
     transliterationColor: "#6c4d1d",
+    translationCardBg: "rgba(245, 237, 220, 0.7)",
+    translationCardBorder: "rgba(154, 115, 54, 0.3)",
     translationTextColor: "#1c150c",
     translationTagColor: "#785623",
-    translationTagBg: "rgba(120, 86, 35, 0.1)",
-    footerTextColor: "rgba(103, 72, 24, 0.8)",
-    footerBorderColor: "rgba(154, 115, 54, 0.25)",
+    translationTagBg: "rgba(120, 86, 35, 0.12)",
+    englishTextColor: "#4b3619",
+    footerTextColor: "rgba(103, 72, 24, 0.85)",
+    footerBorderColor: "rgba(154, 115, 54, 0.3)",
     watermarkOpacity: 0.04,
     isDark: false,
   },
   midnight: {
     name: "রয়্যাল মিডনাইট",
-    bgGradient: "radial-gradient(circle at 50% 25%, #0f1f38 0%, #091322 55%, #030810 100%)",
+    bgGradient: "radial-gradient(ellipse at 50% 20%, #0f1f38 0%, #091322 55%, #030810 100%)",
     outerBorder: "#e0b868",
     innerBorder: "rgba(224, 184, 104, 0.4)",
     cornerColor: "#ebd08f",
-    badgeBg: "rgba(15, 31, 56, 0.9)",
+    badgeBg: "rgba(15, 31, 56, 0.95)",
     badgeBorder: "rgba(224, 184, 104, 0.6)",
     badgeText: "#fef8ea",
     bismillahColor: "#faedd0",
@@ -134,17 +148,20 @@ const LITE_THEMES: Record<
     arabicTextColor: "#ffffff",
     arabicGlow: "drop-shadow(0 2px 8px rgba(224,184,104,0.25))",
     transliterationColor: "#e6cf9c",
+    translationCardBg: "rgba(12, 25, 45, 0.65)",
+    translationCardBorder: "rgba(224, 184, 104, 0.3)",
     translationTextColor: "#f1f5f9",
     translationTagColor: "#e0b868",
-    translationTagBg: "rgba(224, 184, 104, 0.15)",
-    footerTextColor: "rgba(224, 184, 104, 0.85)",
-    footerBorderColor: "rgba(224, 184, 104, 0.25)",
+    translationTagBg: "rgba(224, 184, 104, 0.18)",
+    englishTextColor: "#cbd5e1",
+    footerTextColor: "rgba(224, 184, 104, 0.9)",
+    footerBorderColor: "rgba(224, 184, 104, 0.3)",
     watermarkOpacity: 0.05,
     isDark: true,
   },
   minimal: {
     name: "মিনিমাল হোয়াইট",
-    bgGradient: "radial-gradient(circle at 50% 20%, #ffffff 0%, #fcfbf9 60%, #f4f2ee 100%)",
+    bgGradient: "radial-gradient(ellipse at 50% 20%, #ffffff 0%, #fcfbf9 60%, #f4f2ee 100%)",
     outerBorder: "#b89047",
     innerBorder: "rgba(184, 144, 71, 0.35)",
     cornerColor: "#b89047",
@@ -156,11 +173,14 @@ const LITE_THEMES: Record<
     ayahNumberColor: "#856024",
     arabicTextColor: "#09090b",
     transliterationColor: "#52525b",
+    translationCardBg: "rgba(244, 242, 238, 0.7)",
+    translationCardBorder: "rgba(184, 144, 71, 0.25)",
     translationTextColor: "#27272a",
     translationTagColor: "#856024",
-    translationTagBg: "rgba(133, 96, 36, 0.08)",
+    translationTagBg: "rgba(133, 96, 36, 0.1)",
+    englishTextColor: "#4b5563",
     footerTextColor: "rgba(113, 113, 122, 0.9)",
-    footerBorderColor: "rgba(184, 144, 71, 0.2)",
+    footerBorderColor: "rgba(184, 144, 71, 0.25)",
     watermarkOpacity: 0.03,
     isDark: false,
   },
@@ -169,28 +189,28 @@ const LITE_THEMES: Record<
 // Font size scales for Lite card
 const FONT_SIZES = {
   sm: {
+    bismillah: "text-lg sm:text-xl",
+    arabic: "text-xl sm:text-2xl",
+    transliteration: "text-xs sm:text-sm",
+    translation: "text-xs sm:text-sm",
+  },
+  md: {
     bismillah: "text-xl sm:text-2xl",
     arabic: "text-2xl sm:text-3xl",
     transliteration: "text-xs sm:text-sm",
     translation: "text-sm sm:text-base",
   },
-  md: {
+  lg: {
     bismillah: "text-2xl sm:text-3xl",
     arabic: "text-3xl sm:text-4xl",
     transliteration: "text-sm sm:text-base",
     translation: "text-base sm:text-lg",
   },
-  lg: {
-    bismillah: "text-3xl sm:text-4xl",
-    arabic: "text-4xl sm:text-5xl",
-    transliteration: "text-base sm:text-lg",
-    translation: "text-lg sm:text-xl",
-  },
 };
 
 // Clean helper to sanitize html and footnote brackets
-function cleanText(text?: string): string {
-  if (!text) return "";
+function cleanText(text?: any): string {
+  if (!text || typeof text !== "string") return "";
   return text
     .replace(/<[^>]*>/g, "")
     .replace(/\[\d+\]/g, "")
@@ -205,53 +225,76 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
 
     // Full Arabic Text
     const arabicText =
-      ayah.text_uthmani ||
-      ayah.words?.map((w) => w.text_uthmani).join(" ") ||
+      cleanText(ayah.text_uthmani) ||
+      ayah.words?.map((w) => w.text_uthmani).filter(Boolean).join(" ") ||
       "";
 
-    // Determine Translation Content & Label
+    // 1. Resolve All Translations with 100% Guaranteed Fallbacks
+    const conventionalText =
+      cleanText(ayah.conventional_bn) || cleanText((ayah as any).translation_bn);
+
+    const modernText = cleanText(ayah.modern_translation_bn);
+    const scientificText = cleanText((ayah as any).scientific_translation_bn);
+
+    const englishText =
+      cleanText((ayah as any).english_translations?.sahih_international) ||
+      cleanText((ayah as any).translation_en) ||
+      cleanText(ayah.conventional_en);
+
+    // 2. Select primary translation body & label
     let translationBody = "";
     let translationLabel = "অনুবাদ • কুরআন অন্বেষা";
 
     switch (options.translationMode) {
       case "conventional":
-        translationBody = cleanText(ayah.conventional_bn || (ayah as any).translation_bn);
+        translationBody = conventionalText;
         translationLabel = "অনুবাদ • তাফসীর ইবনে কাসীর ও প্রচলিত";
         break;
       case "scientific":
-        translationBody = cleanText(
-          (ayah as any).scientific_translation_bn ||
-            ayah.modern_translation_bn ||
-            ayah.conventional_bn
-        );
-        translationLabel = "বিজ্ঞানভিত্তিক অনুবাদ ও তাদাব্বুর";
+        if (scientificText) {
+          translationBody = scientificText;
+          translationLabel = "বিজ্ঞানভিত্তিক অনুবাদ ও তাদাব্বুর";
+        } else if (modernText) {
+          translationBody = modernText;
+          translationLabel = "অনুবাদ • কুরআন অন্বেষা (বিজ্ঞানভিত্তিক সংস্করণ অপ্রতুল)";
+        } else {
+          translationBody = conventionalText;
+          translationLabel = "অনুবাদ • প্রচলিত (বিজ্ঞানভিত্তিক সংস্করণ অপ্রতুল)";
+        }
         break;
       case "english":
-        translationBody = cleanText(
-          (ayah as any).english_translations?.sahih_international ||
-            (ayah as any).translation_en ||
-            ayah.conventional_en
-        );
+        translationBody = englishText;
         translationLabel = "English Translation • Sahih International";
         break;
       case "modern":
       default:
-        translationBody = cleanText(
-          ayah.modern_translation_bn || ayah.conventional_bn || (ayah as any).translation_bn
-        );
-        translationLabel = "অনুবাদ • কুরআন অন্বেষা";
+        if (modernText) {
+          translationBody = modernText;
+          translationLabel = "অনুবাদ • কুরআন অন্বেষা";
+        } else {
+          translationBody = conventionalText;
+          translationLabel = "অনুবাদ • তাফসীর ইবনে কাসীর ও প্রচলিত";
+        }
         break;
     }
 
-    // Ratio container dimensions
-    let containerRatioClasses = "max-w-[720px] aspect-square";
-    let paddingClasses = "p-7 sm:p-10 md:p-12";
+    // Secondary English translation if requested
+    const showSecondaryEnglish =
+      options.showEnglishAlso &&
+      options.translationMode !== "english" &&
+      Boolean(englishText);
+
+    // Dynamic Sizing Constraints: NEVER rigidly clip with overflow-hidden
+    // We use min-h with auto height so all text is 100% visible and unclipped
+    let containerClasses = "max-w-[700px] min-h-[520px]";
+    let paddingClasses = "p-5 sm:p-7 md:p-8";
+
     if (options.ratio === "story") {
-      containerRatioClasses = "max-w-[540px] aspect-[9/16]";
-      paddingClasses = "p-6 sm:p-9 md:p-10";
+      containerClasses = "max-w-[500px] min-h-[720px]";
+      paddingClasses = "p-6 sm:p-8 md:p-9";
     } else if (options.ratio === "landscape") {
-      containerRatioClasses = "max-w-[960px] aspect-[16/9]";
-      paddingClasses = "p-6 sm:p-8 md:p-10";
+      containerClasses = "max-w-[880px] min-h-[440px]";
+      paddingClasses = "p-5 sm:p-7 md:p-8";
     }
 
     const ayahNumBn = localNumber(ayah.ayah, "bn");
@@ -268,14 +311,14 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
           transform: scale !== 1 ? `scale(${scale})` : undefined,
           transformOrigin: "top center",
         }}
-        className={`relative w-full mx-auto shadow-2xl overflow-hidden select-none rounded-[28px] sm:rounded-[32px] border-[3.5px] sm:border-[4px] flex flex-col justify-between ${containerRatioClasses} ${paddingClasses}`}
+        className={`relative w-full mx-auto shadow-2xl select-none rounded-[28px] sm:rounded-[32px] border-[3.5px] sm:border-[4px] flex flex-col justify-between h-auto gap-4 sm:gap-6 ${containerClasses} ${paddingClasses}`}
       >
         {/* Subtle Islamic 8-Point Star Geometry Watermark Background */}
         <div
           className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
           style={{ opacity: t.watermarkOpacity }}
         >
-          <svg className="w-[1000px] h-[1000px]" viewBox="0 0 100 100" fill="currentColor">
+          <svg className="w-[900px] h-[900px]" viewBox="0 0 100 100" fill="currentColor">
             <polygon points="50,0 63,35 100,50 63,65 50,100 37,65 0,50 37,35" />
             <polygon points="50,5 61,37 95,50 61,63 50,95 39,63 5,50 39,37" />
             <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" strokeWidth="0.5" />
@@ -286,13 +329,13 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
         {/* Inner Decorative Gold Frame */}
         <div
           style={{ borderColor: t.innerBorder }}
-          className="pointer-events-none absolute inset-3 sm:inset-4 md:inset-5 rounded-[20px] sm:rounded-[24px] border-[1.2px]"
+          className="pointer-events-none absolute inset-2.5 sm:inset-3.5 md:inset-4 rounded-[20px] sm:rounded-[24px] border-[1.2px]"
         />
 
         {/* Corner 1: Top-Left */}
         <svg
           style={{ color: t.cornerColor }}
-          className="pointer-events-none absolute top-4 sm:top-5 left-4 sm:left-5 size-7 sm:size-9"
+          className="pointer-events-none absolute top-3 sm:top-4 left-3 sm:left-4 size-6 sm:size-7"
           viewBox="0 0 40 40"
           fill="none"
           stroke="currentColor"
@@ -305,7 +348,7 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
         {/* Corner 2: Top-Right */}
         <svg
           style={{ color: t.cornerColor }}
-          className="pointer-events-none absolute top-4 sm:top-5 right-4 sm:right-5 size-7 sm:size-9"
+          className="pointer-events-none absolute top-3 sm:top-4 right-3 sm:right-4 size-6 sm:size-7"
           viewBox="0 0 40 40"
           fill="none"
           stroke="currentColor"
@@ -318,7 +361,7 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
         {/* Corner 3: Bottom-Left */}
         <svg
           style={{ color: t.cornerColor }}
-          className="pointer-events-none absolute bottom-4 sm:bottom-5 left-4 sm:left-5 size-7 sm:size-9"
+          className="pointer-events-none absolute bottom-3 sm:bottom-4 left-3 sm:left-4 size-6 sm:size-7"
           viewBox="0 0 40 40"
           fill="none"
           stroke="currentColor"
@@ -331,7 +374,7 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
         {/* Corner 4: Bottom-Right */}
         <svg
           style={{ color: t.cornerColor }}
-          className="pointer-events-none absolute bottom-4 sm:bottom-5 right-4 sm:right-5 size-7 sm:size-9"
+          className="pointer-events-none absolute bottom-3 sm:bottom-4 right-3 sm:right-4 size-6 sm:size-7"
           viewBox="0 0 40 40"
           fill="none"
           stroke="currentColor"
@@ -342,14 +385,14 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
         </svg>
 
         {/* 1. TOP HEADER: Surah Metadata & Badge */}
-        <div className="relative z-10 w-full flex flex-col items-center justify-center text-center pt-1 sm:pt-2">
+        <div className="relative z-10 w-full flex flex-col items-center justify-center text-center pt-1">
           {/* Surah Name in Arabic & Bengali */}
           <div
             style={{
               backgroundColor: t.badgeBg,
               borderColor: t.badgeBorder,
             }}
-            className="inline-flex items-center gap-2 sm:gap-3 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full border shadow-sm backdrop-blur-sm"
+            className="inline-flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full border shadow-sm backdrop-blur-sm"
           >
             <span
               style={{ color: t.surahTitleColor }}
@@ -380,7 +423,7 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
 
           {/* Optional Bismillah */}
           {options.showBismillah && (
-            <div className="mt-3 sm:mt-4 text-center">
+            <div className="mt-2.5 sm:mt-3 text-center">
               <p
                 style={{ color: t.bismillahColor }}
                 className={`font-arabic font-normal tracking-wide drop-shadow-xs ${fonts.bismillah}`}
@@ -393,9 +436,9 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
         </div>
 
         {/* 2. CENTER BODY: Arabic Verse & Translation */}
-        <div className="relative z-10 my-auto py-4 sm:py-6 flex flex-col items-center justify-center text-center space-y-4 sm:space-y-6">
+        <div className="relative z-10 w-full flex flex-col items-center justify-center text-center space-y-3.5 sm:space-y-4 my-auto">
           {/* Full Arabic Ayah */}
-          <div className="w-full px-2 sm:px-6">
+          <div className="w-full px-2 sm:px-4">
             <p
               dir="rtl"
               style={{
@@ -407,7 +450,7 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
               {arabicText}
               <span
                 style={{ color: t.ayahNumberColor }}
-                className="inline-block mx-2 font-arabic text-2xl sm:text-3xl align-middle"
+                className="inline-block mx-2 font-arabic text-2xl sm:text-3xl align-middle select-none"
               >
                 ۝{localNumber(ayah.ayah, "ar")}
               </span>
@@ -415,8 +458,8 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
           </div>
 
           {/* Optional Transliteration */}
-          {options.showTransliteration && ayah.transliteration && (
-            <div className="w-full max-w-xl px-4">
+          {options.showTransliteration && cleanText(ayah.transliteration) && (
+            <div className="w-full max-w-xl px-2">
               <p
                 style={{ color: t.transliterationColor }}
                 className={`font-serif italic text-center font-medium tracking-wide leading-relaxed ${fonts.transliteration}`}
@@ -426,9 +469,15 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
             </div>
           )}
 
-          {/* Translation Tag & Body */}
-          {translationBody && (
-            <div className="w-full max-w-2xl px-2 sm:px-6 space-y-2">
+          {/* Translation Box (If Enabled) */}
+          {options.showTranslation && translationBody && (
+            <div
+              style={{
+                backgroundColor: t.translationCardBg,
+                borderColor: t.translationCardBorder,
+              }}
+              className="w-full max-w-2xl px-3 sm:px-5 py-3 rounded-2xl border backdrop-blur-xs space-y-2 shadow-xs"
+            >
               <div className="flex items-center justify-center">
                 <span
                   style={{
@@ -447,6 +496,27 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
               >
                 "{translationBody}"
               </p>
+
+              {/* Secondary English Translation if enabled */}
+              {showSecondaryEnglish && (
+                <div
+                  style={{ borderColor: t.innerBorder }}
+                  className="pt-2 border-t mt-2 text-center"
+                >
+                  <span
+                    style={{ color: t.translationTagColor }}
+                    className="text-[9px] uppercase tracking-wider block opacity-75 mb-0.5 font-sans"
+                  >
+                    English (Sahih International)
+                  </span>
+                  <p
+                    style={{ color: t.englishTextColor }}
+                    className="font-sans text-xs sm:text-sm italic leading-relaxed"
+                  >
+                    "{englishText}"
+                  </p>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -454,7 +524,7 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
         {/* 3. BOTTOM FOOTER: Clean Minimal Watermark */}
         <div
           style={{ borderColor: t.footerBorderColor }}
-          className="relative z-10 w-full pt-2.5 sm:pt-3 border-t flex items-center justify-between text-xs font-sans px-1"
+          className="relative z-10 w-full pt-2 sm:pt-2.5 border-t flex items-center justify-between text-xs font-sans px-1"
         >
           <div className="flex items-center gap-1.5">
             <span

@@ -9,15 +9,16 @@ import {
   ChevronRight,
   Shuffle,
   Sliders,
-  Type,
   Palette,
   Loader2,
   Smartphone,
   Square,
   RectangleHorizontal,
   ArrowRight,
-  Sparkles,
   BookOpen,
+  CheckSquare,
+  Square as SquareIcon,
+  Globe,
 } from "lucide-react";
 import { toast } from "sonner";
 import { toPng, toBlob } from "html-to-image";
@@ -88,14 +89,15 @@ export function AyahPhotoCardLiteGenerator({
   // 3. Export Status State
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [copiedImage, setCopiedImage] = useState<boolean>(false);
-  const [copiedLink, setCopiedLink] = useState<boolean>(false);
 
   // 4. Lite Customization Options
   const [options, setOptions] = useState<LitePhotocardOptions>({
     theme: "obsidian",
     ratio: "square", // Default is square 1:1 for social feed
     fontSize: "md",
-    translationMode: "modern", // Default is modern Quran Explore translation
+    showTranslation: true, // Guaranteed ON by default
+    translationMode: "conventional", // Default is conventional/Ibn Kathir (100% available on all ayahs)
+    showEnglishAlso: false,
     showBismillah: true,
     showTransliteration: false,
     showWatermark: true,
@@ -380,9 +382,9 @@ export function AyahPhotoCardLiteGenerator({
         )}
       </div>
 
-      {/* 2. MAIN 2-COLUMN LAYOUT: CONTROLS (LEFT/TOP) & PREVIEW (RIGHT/BOTTOM) */}
+      {/* 2. MAIN 2-COLUMN LAYOUT */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* === LEFT COLUMN: SIMPLE CONTROLS (5 cols on lg) === */}
+        {/* === LEFT COLUMN: CONTROLS (5 cols on lg) === */}
         <div className="lg:col-span-5 space-y-5">
           {/* A. Reference & Ayah Navigator Card */}
           <div className="p-4 sm:p-5 rounded-2xl bg-card border border-border/80 shadow-xs space-y-4">
@@ -513,42 +515,111 @@ export function AyahPhotoCardLiteGenerator({
 
           {/* B. Visual Customization Panel */}
           <div className="p-4 sm:p-5 rounded-2xl bg-card border border-border/80 shadow-xs space-y-4">
-            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
-              ২. ডিজাইন ও অনুবাদ নির্বাচন
-            </span>
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+                ২. অনুবাদ ও ডিজাইন নির্বাচন
+              </span>
+              {/* Show/Hide Translation Switch */}
+              <button
+                type="button"
+                onClick={() =>
+                  setOptions((prev) => ({ ...prev, showTranslation: !prev.showTranslation }))
+                }
+                className={`text-xs px-2.5 py-1 rounded-lg border font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  options.showTranslation
+                    ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-400"
+                    : "bg-muted border-border text-muted-foreground"
+                }`}
+              >
+                {options.showTranslation ? <CheckSquare className="size-3.5" /> : <SquareIcon className="size-3.5" />}
+                <span>অনুবাদ: {options.showTranslation ? "চালু" : "বন্ধ"}</span>
+              </button>
+            </div>
 
-            {/* Translation Selection */}
+            {/* Translation Selection Pills */}
             <div>
               <Label className="text-xs font-semibold text-foreground mb-1.5 flex items-center gap-1.5">
                 <BookOpen className="size-3.5 text-[#b88e58]" />
-                <span>অনুবাদ নির্বাচন:</span>
+                <span>অনুবাদ ধরন (ক্লিক করলেই কার্ডে প্রদর্শিত হবে):</span>
               </Label>
-              <div className="grid grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-2 gap-2">
                 {[
-                  { id: "modern", label: "আধুনিক বাংলা", sub: "কুরআন অন্বেষা" },
-                  { id: "conventional", label: "প্রচলিত বাংলা", sub: "তাফসীর ইবনে কাসীর" },
-                  { id: "scientific", label: "বিজ্ঞানভিত্তিক", sub: "Cosmic & Scientific" },
-                  { id: "english", label: "English", sub: "Sahih International" },
-                ].map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() =>
-                      setOptions((prev) => ({
-                        ...prev,
-                        translationMode: item.id as LiteTranslationMode,
-                      }))
-                    }
-                    className={`p-2 rounded-xl text-left border transition-all cursor-pointer ${
-                      options.translationMode === item.id
-                        ? "border-[#d4af37] bg-[#d4af37]/15 text-foreground shadow-xs font-bold"
-                        : "border-border hover:bg-muted/40 text-muted-foreground"
-                    }`}
-                  >
-                    <div className="text-xs leading-none">{item.label}</div>
-                    <div className="text-[10px] opacity-70 mt-0.5 truncate">{item.sub}</div>
-                  </button>
-                ))}
+                  {
+                    id: "conventional",
+                    label: "প্রচলিত বাংলা",
+                    sub: "তাফসীর ইবনে কাসীর (১০০% উপস্থিত)",
+                    badge: "ডিফল্ট",
+                  },
+                  {
+                    id: "modern",
+                    label: "আধুনিক বাংলা",
+                    sub: "কুরআন অন্বেষা বিশ্লেষণ",
+                    badge: "সহজ",
+                  },
+                  {
+                    id: "scientific",
+                    label: "বিজ্ঞানভিত্তিক",
+                    sub: "Cosmic & Scientific Context",
+                    badge: "গবেষণা",
+                  },
+                  {
+                    id: "english",
+                    label: "English (Sahih)",
+                    sub: "Sahih International",
+                    badge: "English",
+                  },
+                ].map((item) => {
+                  const isActive = options.showTranslation && options.translationMode === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setOptions((prev) => ({
+                          ...prev,
+                          showTranslation: true,
+                          translationMode: item.id as LiteTranslationMode,
+                        }));
+                        toast.success(`${item.label} সিলেক্ট করা হয়েছে`);
+                      }}
+                      className={`p-2.5 rounded-xl text-left border transition-all cursor-pointer relative ${
+                        isActive
+                          ? "border-[#d4af37] bg-[#d4af37]/20 text-foreground shadow-xs ring-1 ring-[#d4af37]"
+                          : "border-border hover:bg-muted/40 text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold leading-tight">{item.label}</span>
+                        {isActive && <Check className="size-3.5 text-[#d4af37]" />}
+                      </div>
+                      <div className="text-[10px] opacity-75 mt-0.5 truncate">{item.sub}</div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Secondary English toggle */}
+              <div className="mt-2.5 pt-2 border-t border-border/50 flex items-center justify-between">
+                <span className="text-xs text-muted-foreground flex items-center gap-1.5">
+                  <Globe className="size-3.5 text-[#b88e58]" />
+                  <span>সাথে ইংরেজি অনুবাদও যোগ করুন</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setOptions((prev) => ({
+                      ...prev,
+                      showEnglishAlso: !prev.showEnglishAlso,
+                    }))
+                  }
+                  className={`text-xs px-2.5 py-1 rounded-md border font-semibold transition-colors cursor-pointer ${
+                    options.showEnglishAlso
+                      ? "bg-primary/20 border-primary text-foreground"
+                      : "bg-muted border-border text-muted-foreground"
+                  }`}
+                >
+                  {options.showEnglishAlso ? "যুক্ত আছে ✓" : "যুক্ত করুন +"}
+                </button>
               </div>
             </div>
 
@@ -750,14 +821,14 @@ export function AyahPhotoCardLiteGenerator({
             </Button>
           </div>
 
-          {/* Friendly Pro Studio Upsell Card */}
+          {/* Friendly Pro Studio Callout */}
           {onSwitchToPro && (
             <div className="p-4 rounded-xl bg-muted/40 border border-border/80 text-xs text-muted-foreground flex items-center justify-between gap-3">
               <div>
                 <span className="font-bold text-foreground block">
-                  শব্দে-শব্দে ব্যাকরণ ও মাল্টি-অনুবাদ চান?
+                  শব্দে-শব্দে ব্যাকরণ ও বিস্তারিত সেটিংস চান?
                 </span>
-                <span>প্রো ফটোকার্ডে শব্দের রুট, তিনটি অনুবাদ একসাথে ও বিস্তারিত স্লাইডার রয়েছে।</span>
+                <span>প্রো ফটোকার্ডে শব্দের রুট, তিনটি অনুবাদ একসাথে ও বিস্তারিত টিক-মার্ক রয়েছে।</span>
               </div>
               <Button
                 size="xs"
@@ -772,9 +843,9 @@ export function AyahPhotoCardLiteGenerator({
         </div>
 
         {/* === RIGHT COLUMN: LIVE PHOTO CARD PREVIEW (7 cols on lg) === */}
-        <div className="lg:col-span-7 flex flex-col items-center justify-center p-2 sm:p-4 bg-muted/20 border border-border/60 rounded-3xl min-h-[500px]">
+        <div className="lg:col-span-7 flex flex-col items-center justify-start p-3 sm:p-6 bg-muted/20 border border-border/60 rounded-3xl min-h-[560px]">
           {isLoadingAyahs ? (
-            <div className="py-20 flex flex-col items-center justify-center gap-3 text-muted-foreground">
+            <div className="py-24 flex flex-col items-center justify-center gap-3 text-muted-foreground">
               <Loader2 className="size-8 animate-spin text-[#d4af37]" />
               <p className="text-sm font-medium">আয়াত লোড হচ্ছে...</p>
             </div>
@@ -788,7 +859,7 @@ export function AyahPhotoCardLiteGenerator({
               />
             </div>
           ) : (
-            <div className="py-20 text-center text-muted-foreground">
+            <div className="py-24 text-center text-muted-foreground">
               <p className="text-sm">কোনো আয়াত পাওয়া যায়নি।</p>
             </div>
           )}
