@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "b5a41c28-9123-4e89-a213-5574khuluq001",
+  "slug": "silent-demonstration-perfection-of-character-prophetic-ideal-in-quran",
+  "title_bn": "নীরব প্রদর্শন ও চরিত্রের পূর্ণতা: কুরআনের আলোকে রাসূলুল্লাহ ﷺ-এর আদর্শ",
+  "title_en": "Silent Demonstration and Perfection of Character: The Prophetic Ideal in Light of the Quran",
+  "published_at": "2026-10-28T07:50:50.797Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "c7e2b109-8432-4d51-91a0-5574salat001",
   "slug": "salat-is-not-namaz-why-quran-did-not-say-read-salat",
   "title_bn": "সালাত মানে ‘নামাজ’ নয়: কুরআন কেন আমাদের সালাত ‘পড়তে’ বলেনি?",

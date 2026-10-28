@@ -3,6 +3,74 @@
 
 export const STATIC_ARTICLES_META = [
 {
+  "id": "b5a41c28-9123-4e89-a213-5574khuluq001",
+  "slug": "silent-demonstration-perfection-of-character-prophetic-ideal-in-quran",
+  "title_bn": "নীরব প্রদর্শন ও চরিত্রের পূর্ণতা: কুরআনের আলোকে রাসূলুল্লাহ ﷺ-এর আদর্শ",
+  "title_en": "Silent Demonstration and Perfection of Character: The Prophetic Ideal in Light of the Quran",
+  "excerpt_bn": "তত্ত্ব ও প্রয়োগের ব্যবধান দূর করে রাসূলুল্লাহ ﷺ কীভাবে পবিত্র কুরআনের নৈতিক বিধানাবলিকে কেবল মৌখিক বক্তৃতায় নয়, বরং নীরব প্রদর্শনের মাধ্যমে মানব ইতিহাসে চরিত্রের সর্বোচ্চ শিখরে নিয়ে গিয়েছিলেন—সূরা আল-ক্বালাম, আল-বাকারাহ, আল-আহযাব ও আল-গাশিয়াহর মূল আরবী রুট ও ভাষাতাত্ত্বিক বিশ্লেষণের আলোকে আলম এম.-এর মৌলিক গবেষণা নিবন্ধ।",
+  "excerpt_en": "An in-depth linguistic and philosophical Quranic study by Alam M. exploring how the Prophet ﷺ embodied Quranic ethics through silent demonstration rather than theoretical lectures, analyzing root semantics of Khuluq, Hikmah, Uswah, and Mudhakkir across key verses.",
+  "cover_image_url": "/og/articles/silent-demonstration-perfection-of-character-prophetic-ideal-in-quran.png",
+  "reading_time_minutes": 8,
+  "published_at": "2026-10-28T07:50:50.797Z",
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "চরিত্র",
+    "হিকমাহ",
+    "উসওয়াহ",
+    "খুলুক্ব",
+    "রাসূলুল্লাহ ﷺ",
+    "রুট বিশ্লেষণ",
+    "কুরআন অন্বেষা",
+    "আলম এম."
+  ],
+  "views_count": 0,
+  "featured": false
+},
+{
   "id": "c7e2b109-8432-4d51-91a0-5574salat001",
   "slug": "salat-is-not-namaz-why-quran-did-not-say-read-salat",
   "title_bn": "সালাত মানে ‘নামাজ’ নয়: কুরআন কেন আমাদের সালাত ‘পড়তে’ বলেনি?",
