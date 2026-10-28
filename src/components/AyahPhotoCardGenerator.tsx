@@ -44,6 +44,7 @@ interface AyahPhotoCardGeneratorProps {
   initialAyahsData?: QuranAyah[];
   onClose?: () => void;
   isDialogMode?: boolean;
+  onSwitchToLite?: () => void;
 }
 
 // Popular Quick Reference Presets matching shobdequran screenshot
@@ -67,6 +68,7 @@ export function AyahPhotoCardGenerator({
   initialAyahsData,
   onClose,
   isDialogMode = false,
+  onSwitchToLite,
 }: AyahPhotoCardGeneratorProps) {
   // 1. Surah and Ayah Selection State
   const [selectedSurahId, setSelectedSurahId] = useState<number>(initialSurah);
@@ -460,15 +462,28 @@ export function AyahPhotoCardGenerator({
       {/* Top Header & Page Title */}
       <div className="max-w-7xl mx-auto mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border/70 pb-5">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-            <Sparkles className="size-3.5" />
-            <span>শব্দে শব্দে ও সম্পূর্ণ আয়াত ফটোকার্ড মেকার</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <Sparkles className="size-3.5" />
+              <span>প্রো স্টুডিও • শব্দে শব্দে ও বিস্তারিত বিশ্লেষণ</span>
+            </div>
+            {onSwitchToLite && (
+              <Button
+                variant="ghost"
+                size="xs"
+                onClick={onSwitchToLite}
+                className="text-xs text-[#b88e58] hover:text-[#c99f66] flex items-center gap-1 font-bold cursor-pointer"
+              >
+                <span>⚡ সহজ ফটোকার্ডে যান (Lite)</span>
+                <ChevronRight className="size-3" />
+              </Button>
+            )}
           </div>
           <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
-            <span>কুরআন আয়াত ফটোকার্ড জেনারেটর</span>
+            <span>প্রো ফটোকার্ড জেনারেটর (Pro Studio)</span>
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground">
-            যেকোনো আয়াত নির্বাচন করুন এবং টিক মার্ক দিয়ে পছন্দমতো তথ্য যোগ করে দৃষ্টিনন্দন ফটোকার্ড তৈরি ও ডাউনলোড করুন।
+            যেকোনো আয়াত নির্বাচন করুন এবং শব্দে-শব্দে অর্থ, আধুনিক ও বিজ্ঞানভিত্তিক অনুবাদসহ পূর্ণ কাস্টমাইজেশন করুন।
           </p>
         </div>
 

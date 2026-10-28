@@ -22,6 +22,8 @@ import {
   Eye,
   ChevronDown,
   Sparkles,
+  Zap,
+  Sliders,
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePrefs } from "@/lib/prefs";
@@ -87,7 +89,8 @@ export function SiteBottomBar() {
 
   const navItems = [
     { to: "/", label: lang === "bn" ? "হোম" : "Home", icon: Home },
-    { to: "/photocard", label: lang === "bn" ? "ফটোকার্ড" : "Photo Card", icon: Sparkles },
+    { to: "/photocard", search: { mode: "lite" }, label: lang === "bn" ? "সহজ ফটোকার্ড (Lite)" : "Lite Photo Card", icon: Zap },
+    { to: "/photocard", search: { mode: "pro" }, label: lang === "bn" ? "প্রো ফটোকার্ড (Studio)" : "Pro Photo Card", icon: Sliders },
     { to: "/lexicon", label: lang === "bn" ? "অভিধান" : "Lexicon", icon: BookA },
     { to: "/articles", label: lang === "bn" ? "আর্টিকেল" : "Articles", icon: FileText },
     { to: "/authors", label: lang === "bn" ? "লেখকবৃন্দ" : "Authors", icon: PenTool },

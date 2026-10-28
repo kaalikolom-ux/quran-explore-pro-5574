@@ -23,6 +23,8 @@ import {
   Eye,
   Layers,
   Sparkles,
+  Zap,
+  Sliders,
   BookOpen,
   Atom,
   Users,
@@ -44,6 +46,8 @@ import { scrollToHero } from "@/lib/utils";
 
 const TOPIC_ICONS: Record<string, any> = {
   Sparkles,
+  Zap,
+  Sliders,
   BookOpen,
   Atom,
   Flame,
@@ -78,6 +82,7 @@ export function SiteHeader() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [photocardOpen, setPhotocardOpen] = useState(false);
   const [articlesDropdownOpen, setArticlesDropdownOpen] = useState(false);
+  const [photocardDropdownOpen, setPhotocardDropdownOpen] = useState(false);
   const [topicSubmenuOpen, setTopicSubmenuOpen] = useState(false);
   const [featuredSubmenuOpen, setFeaturedSubmenuOpen] = useState(false);
   const { user } = useSession();
@@ -90,6 +95,7 @@ export function SiteHeader() {
 
   const closeArticlesMenu = () => {
     setArticlesDropdownOpen(false);
+    setPhotocardDropdownOpen(false);
     setTopicSubmenuOpen(false);
     setFeaturedSubmenuOpen(false);
     if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
@@ -210,6 +216,70 @@ export function SiteHeader() {
               const Icon = item.icon;
               const isActive = currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
               if (item.to === "/settings" || item.to === "/admin") return null;
+
+              if (item.to === "/photocard") {
+                return (
+                  <div
+                    key={item.to}
+                    className="relative"
+                    onMouseEnter={() => setPhotocardDropdownOpen(true)}
+                    onMouseLeave={() => setPhotocardDropdownOpen(false)}
+                  >
+                    <Link
+                      to="/photocard"
+                      search={{ mode: "lite" }}
+                      title={item.label}
+                      onClick={() => setPhotocardDropdownOpen(false)}
+                      className={`group flex items-center gap-1 xl:gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap ${
+                        isActive
+                          ? "golden-active bg-[#b88e58] hover:bg-[#c99f66] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)]"
+                          : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black hover:font-bold hover:shadow-xs"
+                      }`}
+                    >
+                      <Sparkles className={`size-3.5 shrink-0 hidden xl:block transition-colors ${isActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
+                      <span className={`transition-colors ${isActive ? "text-black font-bold" : "text-foreground/90 dark:text-zinc-200 group-hover:text-black group-hover:font-bold"}`}>{item.label}</span>
+                      <ChevronRight className={`size-3 transition-transform ml-0.5 ${isActive ? "text-black opacity-90" : "opacity-70 text-muted-foreground dark:text-zinc-400 group-hover:text-black"} ${photocardDropdownOpen ? "rotate-90" : ""}`} />
+                    </Link>
+
+                    {/* ফটোকার্ড সাব-মেনু: সহজ ফটোকার্ড ও প্রো ফটোকার্ড */}
+                    {photocardDropdownOpen && (
+                      <div className="absolute top-full left-0 pt-1 z-50 min-w-[220px] animate-in fade-in-50 zoom-in-95 duration-100">
+                        <div className="rounded-xl border border-border/80 bg-popover/98 backdrop-blur-md p-1.5 shadow-xl text-xs space-y-1">
+                          <Link
+                            to="/photocard"
+                            search={{ mode: "lite" }}
+                            onClick={() => setPhotocardDropdownOpen(false)}
+                            className="group golden-hover flex items-center gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black transition-colors"
+                          >
+                            <span className="p-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 group-hover:bg-black/20 group-hover:text-black shrink-0">
+                              <Zap className="size-3.5" />
+                            </span>
+                            <div className="flex flex-col">
+                              <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-black">{lang === "bn" ? "সহজ ফটোকার্ড (Lite)" : "Quick Photocard (Lite)"}</span>
+                              <span className="text-[10px] text-muted-foreground group-hover:text-black/80">{lang === "bn" ? "৫ সেকেন্ডে সোশ্যাল শেয়ার" : "Fast & simple"}</span>
+                            </div>
+                          </Link>
+
+                          <Link
+                            to="/photocard"
+                            search={{ mode: "pro" }}
+                            onClick={() => setPhotocardDropdownOpen(false)}
+                            className="group golden-hover flex items-center gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black transition-colors"
+                          >
+                            <span className="p-1 rounded-md bg-primary/15 text-primary group-hover:bg-black/20 group-hover:text-black shrink-0">
+                              <Sliders className="size-3.5" />
+                            </span>
+                            <div className="flex flex-col">
+                              <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-black">{lang === "bn" ? "প্রো ফটোকার্ড (Studio)" : "Pro Studio"}</span>
+                              <span className="text-[10px] text-muted-foreground group-hover:text-black/80">{lang === "bn" ? "শব্দে-শব্দে ও বহু অনুবাদ" : "Word-by-word & deep"}</span>
+                            </div>
+                          </Link>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
 
               if (item.to === "/articles") {
                 return (
