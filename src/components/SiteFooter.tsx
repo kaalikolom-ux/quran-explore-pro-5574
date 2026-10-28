@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import React, { useState } from "react";
-import { Send, CheckCircle2, BookOpen, Download } from "lucide-react";
+import { Send, CheckCircle2, BookOpen, Download, Mail } from "lucide-react";
 import { toast } from "sonner";
 
 import { usePrefs } from "@/lib/prefs";
@@ -220,46 +220,68 @@ export function SiteFooter() {
         {/* ৩. নিউজলেটার সাবস্ক্রিপশন ও কপিরাইট ক্রেডিট (ডান পাশের কলাম) */}
         <div className="space-y-4 text-sm text-muted-foreground">
           {footerSettings?.showNewsletter !== false && (
-            <>
-              <div>
-                <p className="font-semibold text-foreground">
-                  {lang === "en" ? "Subscribe to Newsletter" : "নিউজলেটার সাবস্ক্রাইব করুন"}
-                </p>
-                <p className="mt-1 text-xs text-[#5c4a38] dark:text-muted-foreground">
-                  {lang === "en"
-                    ? "Get updates on new articles and scientific Quran translations."
-                    : "নতুন আর্টিকেল এবং বিজ্ঞানভিত্তিক অনুবাদের আপডেট সরাসরি ইমেইলে পান।"}
-                </p>
-              </div>
+            <div className="relative overflow-hidden rounded-2xl p-4 sm:p-5 transition-all duration-300 bg-gradient-to-b from-[#ffffff]/95 via-[#fbf7f0]/90 to-[#f3e9db]/95 dark:from-[#171e28]/95 dark:via-[#111721]/92 dark:to-[#0b1017]/98 border border-[#d4af37]/35 dark:border-[#d4af37]/30 shadow-[0_12px_28px_-6px_rgba(184,142,88,0.22),0_4px_10px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,0.9)] dark:shadow-[0_16px_32px_-6px_rgba(0,0,0,0.7),0_4px_12px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(212,175,55,0.35),inset_0_-1px_1px_rgba(0,0,0,0.8)] backdrop-blur-md">
+              {/* 3D Ambient Top Light Reflection Glow */}
+              <div
+                className="pointer-events-none absolute -top-10 -right-10 size-32 rounded-full bg-gradient-to-br from-[#d4af37]/25 to-transparent blur-2xl"
+                aria-hidden="true"
+              />
 
-              {subscribed ? (
-                <div className="flex items-center gap-2 rounded-xl bg-[#fff9ef]/95 dark:bg-[#12171f]/90 backdrop-blur-xs p-3 text-xs text-foreground border border-[#c4aa82]/40 dark:border-border/80">
-                  <CheckCircle2 className="size-4 text-[#b88e58] dark:text-[#ecd599]" />
-                  <span>{lang === "en" ? "Subscribed successfully!" : "সফলভাবে সাবস্ক্রাইব করা হয়েছে!"}</span>
+              <div className="relative z-10 space-y-3">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="flex size-6 items-center justify-center rounded-lg bg-gradient-to-b from-[#d4af37] to-[#9a7313] shadow-[0_2px_6px_rgba(212,175,55,0.4),inset_0_1px_1px_rgba(255,255,255,0.6)]">
+                      <Mail className="size-3.5 text-[#1a1202] drop-shadow-[0_1px_0_rgba(255,255,255,0.4)]" aria-hidden="true" />
+                    </span>
+                    <p className="font-bold text-foreground text-sm tracking-wide drop-shadow-[0_1px_1px_rgba(0,0,0,0.1)] dark:drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
+                      {lang === "en" ? "Subscribe to Newsletter" : "নিউজলেটার সাবস্ক্রাইব করুন"}
+                    </p>
+                  </div>
+                  <p className="mt-1.5 text-xs text-[#5c4a38] dark:text-muted-foreground leading-relaxed">
+                    {lang === "en"
+                      ? "Get updates on new articles and scientific Quran translations."
+                      : "নতুন আর্টিকেল এবং বিজ্ঞানভিত্তিক অনুবাদের আপডেট সরাসরি ইমেইলে পান।"}
+                  </p>
                 </div>
-              ) : (
-                <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
-                  <Input
-                    type="email"
-                    placeholder={lang === "en" ? "Your email address..." : "আপনার ইমেইল অ্যাড্রেস..."}
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    className="h-10 rounded-xl border-[#c4aa82]/50 dark:border-border/80 bg-[#fff9ef]/95 dark:bg-[#12171f]/90 text-foreground placeholder:text-muted-foreground text-xs backdrop-blur-xs focus-visible:border-primary"
-                  />
-                  <Button
-                    type="submit"
-                    disabled={loading}
-                    aria-label={lang === "en" ? "Subscribe to newsletter" : "নিউজলেটার সাবস্ক্রাইব করুন"}
-                    title={lang === "en" ? "Subscribe to newsletter" : "নিউজলেটার সাবস্ক্রাইব করুন"}
-                    className="h-10 rounded-xl px-4 text-xs shrink-0 bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] font-bold shadow-xs cursor-pointer"
-                  >
-                    {loading ? "..." : <Send className="size-3.5 text-[#0b0f13]" aria-hidden="true" />}
-                    <span className="sr-only">{lang === "en" ? "Subscribe" : "সাবস্ক্রাইব করুন"}</span>
-                  </Button>
-                </form>
-              )}
-            </>
+
+                {subscribed ? (
+                  <div className="flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#d4af37]/15 via-primary/10 to-transparent p-3 text-xs text-foreground border border-[#d4af37]/40 shadow-[0_4px_12px_rgba(212,175,55,0.2),inset_0_1px_1px_rgba(255,255,255,0.5)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(212,175,55,0.25)]">
+                    <CheckCircle2 className="size-4.5 text-[#b88e58] dark:text-[#ecd599] shrink-0 drop-shadow-[0_2px_4px_rgba(212,175,55,0.4)]" />
+                    <span className="font-medium">{lang === "en" ? "Subscribed successfully! Welcome aboard." : "সফলভাবে সাবস্ক্রাইব করা হয়েছে! ধন্যবাদ।"}</span>
+                  </div>
+                ) : (
+                  <form onSubmit={handleNewsletterSubmit} className="flex items-center gap-2 pt-0.5">
+                    {/* 3D Inset / Recessed Input Slot */}
+                    <div className="relative flex-1">
+                      <Input
+                        type="email"
+                        placeholder={lang === "en" ? "Your email address..." : "আপনার ইমেইল অ্যাড্রেস..."}
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                        className="h-11 w-full rounded-xl border border-[#c4aa82]/60 dark:border-black/60 bg-[#efe6d8]/90 dark:bg-[#0a0f16]/95 text-foreground placeholder:text-[#847260] dark:placeholder:text-muted-foreground/70 text-xs px-3.5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.12),inset_0_1px_2px_rgba(0,0,0,0.16),0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[inset_0_3px_6px_rgba(0,0,0,0.8),inset_0_1px_2px_rgba(0,0,0,0.9),0_1px_0_rgba(255,255,255,0.06)] focus-visible:ring-2 focus-visible:ring-[#d4af37]/60 focus-visible:border-[#d4af37] transition-all"
+                      />
+                    </div>
+
+                    {/* 3D Extruded Metallic Golden Button */}
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      aria-label={lang === "en" ? "Subscribe to newsletter" : "নিউজলেটার সাবস্ক্রাইব করুন"}
+                      title={lang === "en" ? "Subscribe to newsletter" : "নিউজলেটার সাবস্ক্রাইব করুন"}
+                      className="group relative h-11 px-4 rounded-xl flex items-center justify-center shrink-0 cursor-pointer font-bold text-xs select-none transition-all duration-150 ease-out bg-gradient-to-b from-[#f5dfa2] via-[#d4af37] to-[#a37915] border-t border-[#fff1cd] border-x border-[#8b650e] border-b-[3px] border-b-[#5c4203] shadow-[0_5px_12px_rgba(0,0,0,0.35),0_2px_4px_rgba(212,175,55,0.3),inset_0_1px_1px_rgba(255,255,255,0.7)] hover:brightness-105 hover:-translate-y-0.5 hover:shadow-[0_7px_16px_rgba(0,0,0,0.4),0_3px_6px_rgba(212,175,55,0.4),inset_0_1px_2px_rgba(255,255,255,0.8)] active:translate-y-0.5 active:border-b-[1px] active:shadow-[0_2px_4px_rgba(0,0,0,0.5),inset_0_2px_4px_rgba(0,0,0,0.35)] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
+                    >
+                      {loading ? (
+                        <span className="size-4 rounded-full border-2 border-[#1f1503] border-t-transparent animate-spin" />
+                      ) : (
+                        <Send className="size-4 text-[#241703] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 drop-shadow-[0_1px_0_rgba(255,255,255,0.4)]" aria-hidden="true" />
+                      )}
+                      <span className="sr-only">{lang === "en" ? "Subscribe" : "সাবস্ক্রাইব করুন"}</span>
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
           )}
 
           {/* কপিরাইট ও ডেভেলপার ব্র্যান্ডিং */}
