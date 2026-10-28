@@ -787,9 +787,32 @@ export function AyahPhotoCardGenerator({
 
             {/* SECTION 2: ARABIC & WORD BY WORD */}
             <div className="space-y-2 pt-2 border-t border-border/50">
-              <span className="text-[11px] font-bold text-primary uppercase tracking-wider">
-                ২. আরবি ও শব্দে শব্দে গ্রিড
-              </span>
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-bold text-primary uppercase tracking-wider">
+                  ২. আরবি ও শব্দে শব্দে গ্রিড
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const allArabicOff = !options.showWbw && !options.showFullArabic;
+                    if (allArabicOff) {
+                      setOptions((prev) => ({ ...prev, showFullArabic: true, showWbw: true }));
+                      toast.success("আরবি আয়াত ও গ্রিড প্রদর্শন চালু করা হয়েছে");
+                    } else {
+                      setOptions((prev) => ({ ...prev, showFullArabic: false, showWbw: false }));
+                      toast.success("আরবি আয়াত ও গ্রিড প্রদর্শন বন্ধ করা হয়েছে");
+                    }
+                  }}
+                  className={`text-[10px] px-2 py-0.5 rounded border font-semibold cursor-pointer transition-colors ${
+                    options.showWbw || options.showFullArabic
+                      ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-600 dark:text-emerald-400"
+                      : "bg-muted border-border text-muted-foreground"
+                  }`}
+                  title="আরবি টেক্সট ও শব্দে-শব্দে বক্স দ্রুত চালু বা বন্ধ করুন"
+                >
+                  আরবি: {options.showWbw || options.showFullArabic ? "চালু" : "বন্ধ"}
+                </button>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <label className="flex items-center gap-2.5 p-2 rounded-xl border border-border/50 hover:bg-muted/40 cursor-pointer select-none text-xs font-medium">
                   <input

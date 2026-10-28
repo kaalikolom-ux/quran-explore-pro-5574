@@ -11,6 +11,7 @@ export interface LitePhotocardOptions {
   theme: LitePhotocardTheme;
   ratio: LitePhotocardRatio;
   fontSize: "sm" | "md" | "lg";
+  showArabic: boolean;
   showTranslation: boolean;
   translationMode: LiteTranslationMode;
   showEnglishAlso: boolean;
@@ -314,17 +315,19 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
         className={`relative w-full mx-auto shadow-2xl select-none rounded-[28px] sm:rounded-[32px] border-[3.5px] sm:border-[4px] flex flex-col justify-between h-auto gap-4 sm:gap-6 ${containerClasses} ${paddingClasses}`}
       >
         {/* Subtle Islamic 8-Point Star Geometry Watermark Background */}
-        <div
-          className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
-          style={{ opacity: t.watermarkOpacity }}
-        >
-          <svg className="w-[900px] h-[900px]" viewBox="0 0 100 100" fill="currentColor">
-            <polygon points="50,0 63,35 100,50 63,65 50,100 37,65 0,50 37,35" />
-            <polygon points="50,5 61,37 95,50 61,63 50,95 39,63 5,50 39,37" />
-            <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" strokeWidth="0.5" />
-            <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" strokeWidth="0.5" />
-          </svg>
-        </div>
+        {options.showWatermark && (
+          <div
+            className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+            style={{ opacity: t.watermarkOpacity }}
+          >
+            <svg className="w-[900px] h-[900px]" viewBox="0 0 100 100" fill="currentColor">
+              <polygon points="50,0 63,35 100,50 63,65 50,100 37,65 0,50 37,35" />
+              <polygon points="50,5 61,37 95,50 61,63 50,95 39,63 5,50 39,37" />
+              <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" strokeWidth="0.5" />
+              <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" strokeWidth="0.5" />
+            </svg>
+          </div>
+        )}
 
         {/* Inner Decorative Gold Frame */}
         <div
@@ -422,7 +425,7 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
           </div>
 
           {/* Optional Bismillah */}
-          {options.showBismillah && (
+          {options.showBismillah && (options.showArabic !== false) && (
             <div className="mt-2.5 sm:mt-3 text-center">
               <p
                 style={{ color: t.bismillahColor }}
@@ -438,24 +441,26 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
         {/* 2. CENTER BODY: Arabic Verse & Translation */}
         <div className="relative z-10 w-full flex flex-col items-center justify-center text-center space-y-3.5 sm:space-y-4 my-auto">
           {/* Full Arabic Ayah */}
-          <div className="w-full px-2 sm:px-4">
-            <p
-              dir="rtl"
-              style={{
-                color: t.arabicTextColor,
-                filter: t.arabicGlow,
-              }}
-              className={`font-arabic text-center font-normal leading-[1.8] sm:leading-[1.9] tracking-wide ${fonts.arabic}`}
-            >
-              {arabicText}
-              <span
-                style={{ color: t.ayahNumberColor }}
-                className="inline-block mx-2 font-arabic text-2xl sm:text-3xl align-middle select-none"
+          {(options.showArabic !== false) && (
+            <div className="w-full px-2 sm:px-4">
+              <p
+                dir="rtl"
+                style={{
+                  color: t.arabicTextColor,
+                  filter: t.arabicGlow,
+                }}
+                className={`font-arabic text-center font-normal leading-[1.8] sm:leading-[1.9] tracking-wide ${fonts.arabic}`}
               >
-                ۝{localNumber(ayah.ayah, "ar")}
-              </span>
-            </p>
-          </div>
+                {arabicText}
+                <span
+                  style={{ color: t.ayahNumberColor }}
+                  className="inline-block mx-2 font-arabic text-2xl sm:text-3xl align-middle select-none"
+                >
+                  ۝{localNumber(ayah.ayah, "ar")}
+                </span>
+              </p>
+            </div>
+          )}
 
           {/* Optional Transliteration */}
           {options.showTransliteration && cleanText(ayah.transliteration) && (
@@ -476,7 +481,9 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
                 backgroundColor: t.translationCardBg,
                 borderColor: t.translationCardBorder,
               }}
-              className="w-full max-w-2xl px-3 sm:px-5 py-3 rounded-2xl border backdrop-blur-xs space-y-2 shadow-xs"
+              className={`w-full max-w-2xl px-3 sm:px-6 py-3.5 rounded-2xl border backdrop-blur-xs space-y-2.5 shadow-xs ${
+                options.showArabic === false ? "my-auto py-5 sm:py-6" : ""
+              }`}
             >
               <div className="flex items-center justify-center">
                 <span
@@ -492,7 +499,15 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
               </div>
               <p
                 style={{ color: t.translationTextColor }}
-                className={`font-serif text-center font-normal leading-relaxed drop-shadow-2xs ${fonts.translation}`}
+                className={`font-serif text-center font-normal leading-relaxed drop-shadow-2xs ${
+                  options.showArabic === false
+                    ? options.fontSize === "sm"
+                      ? "text-sm sm:text-base leading-relaxed"
+                      : options.fontSize === "lg"
+                      ? "text-lg sm:text-xl md:text-2xl leading-relaxed"
+                      : "text-base sm:text-lg md:text-xl leading-relaxed"
+                    : fonts.translation
+                }`}
               >
                 "{translationBody}"
               </p>

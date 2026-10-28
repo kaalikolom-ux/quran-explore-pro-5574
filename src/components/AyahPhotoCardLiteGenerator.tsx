@@ -95,6 +95,7 @@ export function AyahPhotoCardLiteGenerator({
     theme: "obsidian",
     ratio: "square", // Default is square 1:1 for social feed
     fontSize: "md",
+    showArabic: true, // Arabic Ayah toggle (default ON)
     showTranslation: true, // Guaranteed ON by default
     translationMode: "conventional", // Default is conventional/Ibn Kathir (100% available on all ayahs)
     showEnglishAlso: false,
@@ -515,25 +516,58 @@ export function AyahPhotoCardLiteGenerator({
 
           {/* B. Visual Customization Panel */}
           <div className="p-4 sm:p-5 rounded-2xl bg-card border border-border/80 shadow-xs space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-                ২. অনুবাদ ও ডিজাইন নির্বাচন
+                ২. বিষয়বস্তু ও অনুবাদ নির্বাচন
               </span>
-              {/* Show/Hide Translation Switch */}
-              <button
-                type="button"
-                onClick={() =>
-                  setOptions((prev) => ({ ...prev, showTranslation: !prev.showTranslation }))
-                }
-                className={`text-xs px-2.5 py-1 rounded-lg border font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
-                  options.showTranslation
-                    ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-400"
-                    : "bg-muted border-border text-muted-foreground"
-                }`}
-              >
-                {options.showTranslation ? <CheckSquare className="size-3.5" /> : <SquareIcon className="size-3.5" />}
-                <span>অনুবাদ: {options.showTranslation ? "চালু" : "বন্ধ"}</span>
-              </button>
+              {/* Show/Hide Switches for Arabic Ayah & Translation */}
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                {/* Arabic Ayah Switch */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (options.showArabic && !options.showTranslation) {
+                      toast.warning("কমপক্ষে আরবি আয়াত অথবা অনুবাদ যেকোনো একটি চালু রাখতে হবে");
+                      return;
+                    }
+                    const nextVal = !options.showArabic;
+                    setOptions((prev) => ({ ...prev, showArabic: nextVal }));
+                    toast.success(nextVal ? "আরবি আয়াত প্রদর্শন চালু করা হয়েছে" : "আরবি আয়াত প্রদর্শন বন্ধ করা হয়েছে");
+                  }}
+                  className={`text-xs px-2.5 py-1 rounded-lg border font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    options.showArabic
+                      ? "bg-[#d4af37]/20 border-[#d4af37]/60 text-foreground shadow-2xs"
+                      : "bg-muted border-border text-muted-foreground"
+                  }`}
+                  title="ফটোকার্ডে আরবি আয়াত প্রদর্শন চালু বা বন্ধ করুন"
+                >
+                  {options.showArabic ? <CheckSquare className="size-3.5 text-[#d4af37]" /> : <SquareIcon className="size-3.5" />}
+                  <span>আরবি: {options.showArabic ? "চালু" : "বন্ধ"}</span>
+                </button>
+
+                {/* Translation Switch */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (options.showTranslation && !options.showArabic) {
+                      toast.warning("কমপক্ষে আরবি আয়াত অথবা অনুবাদ যেকোনো একটি চালু রাখতে হবে");
+                      return;
+                    }
+                    const nextVal = !options.showTranslation;
+                    setOptions((prev) => ({ ...prev, showTranslation: nextVal }));
+                    toast.success(nextVal ? "অনুবাদ প্রদর্শন চালু করা হয়েছে" : "অনুবাদ প্রদর্শন বন্ধ করা হয়েছে");
+                  }}
+                  className={`text-xs px-2.5 py-1 rounded-lg border font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    options.showTranslation
+                      ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-400 shadow-2xs"
+                      : "bg-muted border-border text-muted-foreground"
+                  }`}
+                  title="ফটোকার্ডে বাংলা অনুবাদ প্রদর্শন চালু বা বন্ধ করুন"
+                >
+                  {options.showTranslation ? <CheckSquare className="size-3.5 text-emerald-500" /> : <SquareIcon className="size-3.5" />}
+                  <span>অনুবাদ: {options.showTranslation ? "চালু" : "বন্ধ"}</span>
+                </button>
+              </div>
             </div>
 
             {/* Translation Selection Pills */}
@@ -737,20 +771,57 @@ export function AyahPhotoCardLiteGenerator({
               </div>
 
               <div>
-                <Label className="text-[11px] text-muted-foreground mb-1 block">বিসমিল্লাহ ও উচ্চারণ</Label>
-                <div className="flex gap-1.5">
+                <Label className="text-[11px] text-muted-foreground mb-1 block">উপাদানসমূহ (অন / অফ)</Label>
+                <div className="grid grid-cols-2 gap-1.5">
                   <button
                     type="button"
+                    onClick={() => {
+                      if (options.showArabic && !options.showTranslation) {
+                        toast.warning("কমপক্ষে আরবি অথবা অনুবাদ চালু রাখতে হবে");
+                        return;
+                      }
+                      setOptions((prev) => ({ ...prev, showArabic: !prev.showArabic }));
+                    }}
+                    className={`py-1 px-1.5 text-[11px] font-medium rounded-lg border transition-all cursor-pointer ${
+                      options.showArabic
+                        ? "bg-[#d4af37]/20 border-[#d4af37]/60 text-foreground font-bold"
+                        : "border-border text-muted-foreground hover:bg-muted/40"
+                    }`}
+                  >
+                    আরবি আয়াত {options.showArabic ? "✓" : "✗"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (options.showTranslation && !options.showArabic) {
+                        toast.warning("কমপক্ষে আরবি অথবা অনুবাদ চালু রাখতে হবে");
+                        return;
+                      }
+                      setOptions((prev) => ({ ...prev, showTranslation: !prev.showTranslation }));
+                    }}
+                    className={`py-1 px-1.5 text-[11px] font-medium rounded-lg border transition-all cursor-pointer ${
+                      options.showTranslation
+                        ? "bg-emerald-500/20 border-emerald-500/50 text-emerald-600 dark:text-emerald-400 font-bold"
+                        : "border-border text-muted-foreground hover:bg-muted/40"
+                    }`}
+                  >
+                    অনুবাদ {options.showTranslation ? "✓" : "✗"}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!options.showArabic}
                     onClick={() =>
                       setOptions((prev) => ({ ...prev, showBismillah: !prev.showBismillah }))
                     }
-                    className={`flex-1 py-1 px-1.5 text-[11px] font-medium rounded-lg border transition-all cursor-pointer ${
-                      options.showBismillah
+                    className={`py-1 px-1.5 text-[11px] font-medium rounded-lg border transition-all cursor-pointer ${
+                      !options.showArabic
+                        ? "opacity-40 cursor-not-allowed border-border text-muted-foreground"
+                        : options.showBismillah
                         ? "bg-primary/20 border-primary/50 text-foreground font-bold"
                         : "border-border text-muted-foreground hover:bg-muted/40"
                     }`}
                   >
-                    বিসমিল্লাহ {options.showBismillah ? "✓" : "✗"}
+                    বিসমিল্লাহ {options.showBismillah && options.showArabic ? "✓" : "✗"}
                   </button>
                   <button
                     type="button"
@@ -760,7 +831,7 @@ export function AyahPhotoCardLiteGenerator({
                         showTransliteration: !prev.showTransliteration,
                       }))
                     }
-                    className={`flex-1 py-1 px-1.5 text-[11px] font-medium rounded-lg border transition-all cursor-pointer ${
+                    className={`py-1 px-1.5 text-[11px] font-medium rounded-lg border transition-all cursor-pointer ${
                       options.showTransliteration
                         ? "bg-primary/20 border-primary/50 text-foreground font-bold"
                         : "border-border text-muted-foreground hover:bg-muted/40"
