@@ -17,6 +17,7 @@ import { isArticleInTopic, getTopicBySlug } from "@/lib/articleTopics";
 import { getPermanentlyDeletedKeys, getTrashedArticleKeys } from "@/lib/articleDeletion";
 import { getCachedDynamicArticles, getSyncCachedArticles, getSyncCachedCategories } from "@/lib/dualSupportSync";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";
+import { matchArticleSearch } from "@/lib/articleSearch";
 import { ArticleCard } from "@/components/ArticleCard";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { useAppDesignSettings } from "@/lib/designSync";
@@ -515,23 +516,10 @@ function ArticlesIndexPage() {
 
     // ৬. সার্চ কোয়েরি ফিল্টার (?q=...)
     if (searchQuery && searchQuery.trim()) {
-      const qLower = decodeURIComponent(searchQuery).trim().toLowerCase();
-      const titleBn = (art.title_bn || "").toLowerCase();
-      const titleEn = (art.title_en || "").toLowerCase();
-      const excerptBn = (art.excerpt_bn || "").toLowerCase();
-      const catNameBn = (art.category?.name_bn || "").toLowerCase();
-      const catSlug = (art.category?.slug || "").toLowerCase();
-      const tagsMatch = Array.isArray(art.tags) && art.tags.some((t: string) => String(t).toLowerCase().includes(qLower));
-      
-      const matches = 
-        titleBn.includes(qLower) || 
-        titleEn.includes(qLower) || 
-        excerptBn.includes(qLower) || 
-        catNameBn.includes(qLower) ||
-        catSlug.includes(qLower) ||
-        tagsMatch;
-
-      if (!matches) return false;
+      const decodedQ = decodeURIComponent(searchQuery);
+      if (!matchArticleSearch(art, decodedQ)) {
+        return false;
+      }
     }
 
     return true;

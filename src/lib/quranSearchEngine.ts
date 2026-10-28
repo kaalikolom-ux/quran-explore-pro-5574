@@ -1299,6 +1299,7 @@ export function phoneticNormalizeBn(s: string): string {
     .replace(/^(?:সুরাহ্|সুরাহ|সূরাহ|সূরা|সুরা|সুরত|surah|surat|sura|অধ্যায়|অধ্যায়)\s+/gi, "")
     .replace(/^(?:আল-|আল\s+|আল|আন-|আন\s+|আন|আত-|আত\s+|আত|আশ-|আশ\s+|আশ|আস-|আস\s+|আস|আদ-|আদ\s+|আদ|আয-|আয\s+|আয|আর-|আর\s+|আর|আলে-|আলে\s+|আলি-|আলি\s+|আল্)/gi, "")
     .replace(/[-—–_\s'’‘`"\.\,:;!#\/\\|()\[\]]/g, "")
+    .replace(/ক্ষ/g, "খ")
     .replace(/ঈ/g, "ই").replace(/ী/g, "ি")
     .replace(/ঊ/g, "উ").replace(/ূ/g, "ু")
     .replace(/ঐ/g, "ই").replace(/ৈ/g, "ি")
@@ -1343,6 +1344,7 @@ export function consonantSkeletonBn(s: string): string {
     .replace(/^(?:সুরাহ্|সুরাহ|সূরাহ|সূরা|সুরা|সুরত|surah|surat|sura)\s+/gi, "")
     .replace(/^(?:আল-|আল\s+|আল|আন-|আন\s+|আন|আত-|আত\s+|আত|আশ-|আশ\s+|আশ|আস-|আস\s+|আস|আদ-|আদ\s+|আদ|আয-|আয\s+|আয|আর-|আর\s+|আর|আলে-|আলে\s+|আলে|আলি-|আলি\s+|আল্)/gi, "")
     .replace(/[-—–_\s'’‘`"\.\,:;!#\/\\|()\[\]]/g, "")
+    .replace(/ক্ষ/g, "খ")
     .replace(/[ািীুূৃেৈোৌ্ঁ]/g, "")
     .replace(/[শষছ]/g, "স")
     .replace(/[ঝয]/g, "জ")
@@ -1398,22 +1400,29 @@ export function scoreSurahAgainstQuery(surah: SurahMeta, query: string): number 
 
   // Calculate minimum Levenshtein distance on clean strings
   let minRawDist = 999;
-  if (qCleanBn.length >= 2) {
+  if (qCleanBn.length >= 4) {
     for (const c of candidatesBn) {
-      const d = levenshteinDistance(qCleanBn, cleanSurahPrefixBn(c));
-      if (d < minRawDist) minRawDist = d;
+      const cleanC = cleanSurahPrefixBn(c);
+      if (cleanC && cleanC[0] === qCleanBn[0]) {
+        const d = levenshteinDistance(qCleanBn, cleanC);
+        if (d < minRawDist) minRawDist = d;
+      }
     }
   }
-  if (qCleanEn.length >= 2) {
+  if (qCleanEn.length >= 4) {
     for (const c of candidatesEn) {
-      const d = levenshteinDistance(qCleanEn, cleanSurahPrefixEn(c));
-      if (d < minRawDist) minRawDist = d;
+      const cleanC = cleanSurahPrefixEn(c);
+      if (cleanC && cleanC[0] === qCleanEn[0]) {
+        const d = levenshteinDistance(qCleanEn, cleanC);
+        if (d < minRawDist) minRawDist = d;
+      }
     }
   }
 
   // Tier 3b: Consonant Skeleton Match + edit distance
-  // (e.g. "নস" matches "নাস" with minDist 1 -> score 89, while "নিসা" has minDist 2 -> score 85)
-  if (qSkelBn && qSkelBn.length >= 2 && candidatesSkelBn.includes(qSkelBn)) {
+  // (Matched against canonical surah name and primary name aliases, not semantic topical keywords)
+  const primarySkelBn = [nameBnSkel, ...surah.aliases.slice(0, 2).map(a => consonantSkeletonBn(a)).filter(Boolean)];
+  if (qSkelBn && qSkelBn.length >= 2 && primarySkelBn.includes(qSkelBn)) {
     return 93 - minRawDist * 4;
   }
 
@@ -1432,24 +1441,30 @@ export function scoreSurahAgainstQuery(surah: SurahMeta, query: string): number 
   }
 
   // Tier 5: Fuzzy / Typo Distance Match (Levenshtein)
+  // For queries of length <= 3, require exact match (no fuzzy distance to prevent false positive collisions).
+  // For length >= 4, candidate must share the first consonant/character.
   let minPhonDist = 999;
-  if (qPhonBn.length >= 2) {
+  if (qPhonBn.length >= 4) {
     for (const c of candidatesPhonBn) {
-      const d = levenshteinDistance(qPhonBn, c);
-      if (d < minPhonDist) minPhonDist = d;
+      if (c && c[0] === qPhonBn[0]) {
+        const d = levenshteinDistance(qPhonBn, c);
+        if (d < minPhonDist) minPhonDist = d;
+      }
     }
   }
-  if (qPhonEn.length >= 2) {
+  if (qPhonEn.length >= 4) {
     for (const c of candidatesPhonEn) {
-      const d = levenshteinDistance(qPhonEn, c);
-      if (d < minPhonDist) minPhonDist = d;
+      if (c && c[0] === qPhonEn[0]) {
+        const d = levenshteinDistance(qPhonEn, c);
+        if (d < minPhonDist) minPhonDist = d;
+      }
     }
   }
 
   const bestDist = Math.min(minRawDist, minPhonDist);
   const qLen = Math.max(qCleanBn.length, qCleanEn.length);
-  const maxAllowedDist = qLen <= 3 ? 1 : qLen <= 6 ? 2 : 3;
-  if (bestDist <= maxAllowedDist) {
+  const maxAllowedDist = qLen <= 3 ? 0 : qLen <= 5 ? 1 : 2;
+  if (maxAllowedDist > 0 && bestDist <= maxAllowedDist) {
     return 75 - bestDist * 10;
   }
 
@@ -1468,7 +1483,7 @@ export function scoreSurahAgainstQuery(surah: SurahMeta, query: string): number 
   return 0;
 }
 
-export function findBestSurahMatch(query: string): SearchMatchedSurah | null {
+export function findBestSurahMatch(query: string, minScore = 50): SearchMatchedSurah | null {
   const q = query.trim();
   if (!q) return null;
   let best: SearchMatchedSurah | null = null;
@@ -1482,7 +1497,7 @@ export function findBestSurahMatch(query: string): SearchMatchedSurah | null {
     }
   }
 
-  return maxScore >= 50 ? best : null;
+  return maxScore >= minScore ? best : null;
 }
 
 export function normalizeQuranQuery(rawQuery: string): {
@@ -1556,7 +1571,7 @@ export function normalizeQuranQuery(rawQuery: string): {
   if (matchNameAyah1) {
     const rawName = matchNameAyah1[1].trim();
     const potentialAyah = Number(matchNameAyah1[2]);
-    const foundSurah = findBestSurahMatch(rawName);
+    const foundSurah = findBestSurahMatch(rawName, 70);
 
     if (foundSurah) {
       return {
@@ -1575,7 +1590,7 @@ export function normalizeQuranQuery(rawQuery: string): {
   if (matchNameAyah2) {
     const rawName = matchNameAyah2[1].trim();
     const potentialAyah = Number(matchNameAyah2[2]);
-    const foundSurah = findBestSurahMatch(rawName);
+    const foundSurah = findBestSurahMatch(rawName, 70);
 
     if (foundSurah) {
       return {
@@ -1635,10 +1650,13 @@ export function normalizeQuranQuery(rawQuery: string): {
   // (e.g. "বাকারা", "বাখারা", "বাকরা", "ফাতিহা", "ফাতেহা", "fatiha", "fateha", "এমরান", "কাফ", "কাহাফ", "yasin", "যাসিন")
   const prefixRegex = /^(সুরাহ্|সুরাহ|সূরাহ|সূরা|সুরা|সুরত|surah|surat|sura|অধ্যায়|অধ্যায়|পারা)\s+/i;
   const stripped = q.replace(prefixRegex, "").trim();
-  const surahOnlyMatch = findBestSurahMatch(stripped || q);
+  const hasSurahPrefix = stripped !== q;
+  // If the user explicitly wrote "সূরা ...", accept score >= 60 with typo tolerance.
+  // Without an explicit prefix, require high confidence score >= 85 to prevent hijacking general search terms.
+  const surahOnlyMatch = findBestSurahMatch(stripped || q, hasSurahPrefix ? 60 : 85);
   if (surahOnlyMatch) {
     return {
-      clean: String(surahOnlyMatch.id),
+      clean: q,
       strippedPrefix: surahOnlyMatch.name_bn,
       isAyahQuery: false,
       targetSurah: surahOnlyMatch.id,

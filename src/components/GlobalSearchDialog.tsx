@@ -17,6 +17,7 @@ import { usePrefs } from "@/lib/prefs";
 import { localNumber } from "@/lib/quran";
 import { supabase } from "@/integrations/supabase/client";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+import { matchArticleSearch } from "@/lib/articleSearch";
 import { QURAN_THEMATIC_DATABASE, searchQuranTopics } from "@/lib/quranThematicData";
 import {
   searchQuranSurahs,
@@ -74,7 +75,7 @@ export function GlobalSearchDialog({
     queryFn: async () => {
       const { data, error } = await supabase
         .from("articles")
-        .select("id, title_bn, title_en, slug, excerpt_bn, excerpt_en, cover_image_url, published_at, created_at, category:categories(name_bn, name_en)")
+        .select("id, title_bn, title_en, slug, excerpt_bn, excerpt_en, cover_image_url, published_at, created_at, tags, category_id, category:categories(name_bn, name_en), author:profiles(id, full_name)")
         .eq("published", true)
         .is("deleted_at", null)
         .order("created_at", { ascending: false });
@@ -100,7 +101,10 @@ export function GlobalSearchDialog({
         cover_image_url: sa.cover_image_url,
         published_at: sa.published_at,
         created_at: sa.created_at,
-        category: null,
+        tags: (sa as any).tags || [],
+        category: (sa as any).category || ((sa as any).categories && (sa as any).categories[0]) || null,
+        categories: (sa as any).categories || ((sa as any).category ? [(sa as any).category] : []),
+        author: (sa as any).author || null,
       }));
       return [...rawDb, ...staticRemaining].sort((a: any, b: any) => {
         const timeA = new Date(a.created_at || a.published_at || 0).getTime();
@@ -129,10 +133,9 @@ export function GlobalSearchDialog({
 
   // 1. Topic search matches
   const matchedTopics = useMemo(() => {
-    if (isVerseOrSurahQuery) return [];
     if (!cleanQ) return QURAN_THEMATIC_DATABASE.slice(0, 4);
     return searchQuranTopics(query);
-  }, [cleanQ, query, isVerseOrSurahQuery]);
+  }, [cleanQ, query]);
 
   // 2. Surah & Ayah reference matches (query থেকে সরাসরি সিনক্রোনাসলি ০ms এ সম্পন্ন)
   const { matchedSurahs, didYouMean, isDirectAyahMatch } = useMemo(() => {
@@ -152,30 +155,12 @@ export function GlobalSearchDialog({
     };
   }, [query]);
 
-  // 3. Articles & Posts matches
+  // 3. Articles & Posts matches (Never suppressed by surah queries; robust multi-token & quote-insensitive matching)
   const matchedArticles = useMemo(() => {
-    if (isVerseOrSurahQuery) return [];
     const list = articlesQuery.data || [];
     if (!cleanQ) return list.slice(0, 3);
-
-    return list.filter((a: any) => {
-      const tBn = (a.title_bn || "").toLowerCase();
-      const tEn = (a.title_en || "").toLowerCase();
-      const eBn = (a.excerpt_bn || "").toLowerCase();
-      const eEn = (a.excerpt_en || "").toLowerCase();
-      const cBn = (a.category?.name_bn || "").toLowerCase();
-      const cEn = (a.category?.name_en || "").toLowerCase();
-
-      return (
-        tBn.includes(cleanQ) ||
-        tEn.includes(cleanQ) ||
-        eBn.includes(cleanQ) ||
-        eEn.includes(cleanQ) ||
-        cBn.includes(cleanQ) ||
-        cEn.includes(cleanQ)
-      );
-    });
-  }, [cleanQ, articlesQuery.data, isVerseOrSurahQuery]);
+    return list.filter((a: any) => matchArticleSearch(a, query));
+  }, [cleanQ, query, articlesQuery.data]);
 
   // 4. AI Tadabbur & Semantic Search query
   const aiSearchQuery = useQuery({
