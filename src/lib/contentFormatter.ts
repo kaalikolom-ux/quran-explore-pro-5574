@@ -175,6 +175,7 @@ export function cleanBloggerImportToRichText(rawHtml: string): string {
 
   // ৫. যদি ইতোমধ্যে কাস্টম রিচ কুরআনিক স্ট্রাকচার থাকে, শুধু ছবি ও স্টাইল ক্লিন করে সরাসরি রিটার্ন
   if (
+    html.includes("<table") ||
     html.includes("<!-- আয়াত কার্ড") ||
     (html.includes("<section") && html.includes("<h2")) ||
     (html.includes("space-y-") && html.includes("<h2")) ||
@@ -430,6 +431,8 @@ export function formatArticleContent(rawHtml: string): string {
 
   // ০.১. সনাক্তকরণ: পোস্টটি কি ইতোমধ্যে প্রমিত রিচ-টেক্সট (Semantic Rich Text) নাকি আন-ফরম্যাটেড ব্লগার/ফেসবুক ইম্পোর্ট?
   const isAlreadyRich =
+    text.includes("<table") ||
+    text.includes("<table ") ||
     (text.includes("<section") && text.includes("<h2")) ||
     text.includes("space-y-") ||
     text.includes("<!-- আয়াত কার্ড") ||
