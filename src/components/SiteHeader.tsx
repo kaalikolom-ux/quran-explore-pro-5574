@@ -203,14 +203,14 @@ export function SiteHeader() {
                 scrollToHero();
               }
             }}
-            className="group flex items-center gap-2 sm:gap-2.5 shrink-0 select-none mr-2 sm:mr-3 lg:mr-4 cursor-pointer"
+            className="group flex items-center gap-2 sm:gap-2.5 shrink-0 select-none mr-3 sm:mr-4 lg:mr-8 xl:mr-10 cursor-pointer"
           >
             <QuranLogoBadge className="h-8.5 w-8.5 sm:h-9.5 sm:w-9.5 rounded-[5px] shrink-0" iconClassName="size-4.5 sm:size-5" />
             <QuranExplorerLogo size="md" />
           </Link>
 
           {/* প্রধান ন্যাভিগেশন মেনু (ডেস্কটপ - lg স্ক্রিন থেকে দৃশ্যমান — সেন্টার্ড ও সুষম মার্জিন) */}
-          <nav className="hidden lg:flex items-center justify-center flex-1 mx-2 lg:mx-4 xl:mx-6 gap-0.5 xl:gap-1 2xl:gap-1.5 min-w-0">
+          <nav className="hidden lg:flex items-center justify-center flex-1 gap-0.5 xl:gap-1.5 2xl:gap-2 min-w-0">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
@@ -543,7 +543,7 @@ export function SiteHeader() {
           </nav>
 
           {/* ডান পাশের ডেস্কটপ অ্যাকশন আইকনসমূহ (শুধুমাত্র lg স্ক্রিন থেকে দৃশ্যমান — সর্বদা দৃশ্যমান ও অন-স্ক্রিন সুরক্ষিত) */}
-          <div className="hidden lg:flex items-center gap-1 sm:gap-1.5 md:gap-2 shrink-0 ml-auto z-10">
+          <div className="hidden lg:flex items-center gap-1 sm:gap-1.5 md:gap-2 shrink-0 ml-3 sm:ml-4 lg:ml-8 xl:ml-10 z-10">
             
             {/* ১. Theme (ডেস্কটপ) */}
             <button
