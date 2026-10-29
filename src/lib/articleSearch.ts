@@ -11,6 +11,9 @@ export function normalizeArticleSearchText(str: string): string {
     .toLowerCase()
     .replace(/[\u2018\u2019\u201A\u201B\u2032\u2035']/g, "")
     .replace(/[\u201C\u201D\u201E\u201F\u2033\u2036"]/g, "")
+    .replace(/\u09AF\u09BC/g, "\u09DF") // য + ় -> য়
+    .replace(/\u09A1\u09BC/g, "\u09DC") // ড + ় -> ড়
+    .replace(/\u09A2\u09BC/g, "\u09DD") // ঢ + ় -> ঢ়
     .replace(/[\s\-_—–:;,\.।!?'"\\/()\[\]{}#*~`^%+=<>]+/g, " ")
     .trim();
 }

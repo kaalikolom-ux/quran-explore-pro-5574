@@ -13,6 +13,14 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "d6b52a19-4823-4f91-8890-5574maidah012",
+  "slug": "spiritual-philosophy-salat-zakat-surah-maidah-5-12-analysis",
+  "title_bn": "সালাত ও যাকাতের আধ্যাত্মিক দর্শনের আলোকে সূরা আল-মায়িদাহ (৫:১২) আয়াতের তাত্ত্বিক বিশ্লেষণ",
+  "title_en": "Theoretical Analysis of Surah Al-Ma'idah (5:12) in Light of the Spiritual Philosophy of Salat and Zakat",
+  "published_at": "2026-10-29T03:45:00.000Z",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+},
+{
   "id": "b5a41c28-9123-4e89-a213-5574khuluq001",
   "slug": "silent-demonstration-perfection-of-character-prophetic-ideal-in-quran",
   "title_bn": "নীরব প্রদর্শন ও চরিত্রের পূর্ণতা: কুরআনের আলোকে রাসূলুল্লাহ ﷺ-এর আদর্শ",

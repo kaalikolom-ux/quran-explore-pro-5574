@@ -3,6 +3,75 @@
 
 export const STATIC_ARTICLES_META = [
 {
+  "id": "d6b52a19-4823-4f91-8890-5574maidah012",
+  "slug": "spiritual-philosophy-salat-zakat-surah-maidah-5-12-analysis",
+  "title_bn": "সালাত ও যাকাতের আধ্যাত্মিক দর্শনের আলোকে সূরা আল-মায়িদাহ (৫:১২) আয়াতের তাত্ত্বিক বিশ্লেষণ",
+  "title_en": "Theoretical Analysis of Surah Al-Ma'idah (5:12) in Light of the Spiritual Philosophy of Salat and Zakat",
+  "excerpt_bn": "সূরা আল-মায়িদাহর ১২ নম্বর আয়াতে বর্ণিত বনী ইসরাঈল তথা সমগ্র মানবজাতির আত্মশুদ্ধির অঙ্গীকারে সালাত ও যাকাতের বাহ্যিক কাঠামোর গভীরে লুকিয়ে থাকা সংযোগ, আত্মশুদ্ধি এবং মূল আরবী রুট বিশ্লেষণের আলোকে আব্দুর রহমানের মৌলিক তাত্ত্বিক গবেষণা প্রবন্ধ।",
+  "excerpt_en": "An in-depth theological and root-semantic Quranic investigation by Abdur Rahman exploring Surah Al-Ma'idah (5:12), analyzing the spiritual philosophy of Salat (continuous divine connection) and Zakat (inner purification and ego detachment) beyond ritualism.",
+  "cover_image_url": "/og/articles/spiritual-philosophy-salat-zakat-surah-maidah-5-12-analysis.png",
+  "reading_time_minutes": 8,
+  "published_at": "2026-10-29T03:45:00.000Z",
+  "author": {
+    "id": "a7f2910c-3b4e-482d-90e1-5574abdur001",
+    "name_bn": "আব্দুর রহমান",
+    "name_en": "Abdur Rahman",
+    "bio_bn": "পবিত্র কুরআনের অন্তর্নিহিত আধ্যাত্মিক দর্শন, আত্মশুদ্ধি এবং মৌলিক শব্দমূল গবেষণায় নিবেদিত চিন্তক ও গবেষক।",
+    "bio_en": "A dedicated researcher and thinker focused on the Quran’s inner spiritual philosophy, self-purification, and root linguistics.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/abdur_rahman.jpg"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সালাত",
+    "যাকাত",
+    "সূরা আল-মায়িদাহ",
+    "৫:১২",
+    "আব্দুর রহমান",
+    "রুট বিশ্লেষণ",
+    "আধ্যাত্মিক দর্শন",
+    "আত্মশুদ্ধি",
+    "কুরআন অন্বেষা"
+  ],
+  "views_count": 0,
+  "featured": false
+},
+{
   "id": "b5a41c28-9123-4e89-a213-5574khuluq001",
   "slug": "silent-demonstration-perfection-of-character-prophetic-ideal-in-quran",
   "title_bn": "নীরব প্রদর্শন ও চরিত্রের পূর্ণতা: কুরআনের আলোকে রাসূলুল্লাহ ﷺ-এর আদর্শ",

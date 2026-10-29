@@ -153,6 +153,14 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
     "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
     "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
     "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "a7f2910c-3b4e-482d-90e1-5574abdur001": {
+    "id": "a7f2910c-3b4e-482d-90e1-5574abdur001",
+    "name_bn": "আব্দুর রহমান",
+    "name_en": "Abdur Rahman",
+    "bio_bn": "পবিত্র কুরআনের অন্তর্নিহিত আধ্যাত্মিক দর্শন, আত্মশুদ্ধি এবং মৌলিক শব্দমূল গবেষণায় নিবেদিত চিন্তক ও গবেষক।",
+    "bio_en": "A dedicated researcher and thinker focused on the Quran’s inner spiritual philosophy, self-purification, and root linguistics.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/abdur_rahman.jpg"
   }
 };
 
