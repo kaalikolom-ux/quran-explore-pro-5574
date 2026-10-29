@@ -83,14 +83,17 @@ const apexVersionFull = getLatestWorkerVersion("quran-explore-pro-5574", "bbbac0
 const cfBuildNumber = apexVersionFull.substring(0, 8);
 const githubId = "kaalikolom-ux";
 
-// Filename format: cf_build_ID + GidHub_ID + Commit + Day + Date + Time
-const backupName = `${cfBuildNumber}+${githubId}+${commitHashShort}+${day}+${date}+${time}`;
-const branchName = `${cfBuildNumber}_${commitHashShort}_${day}_${date}_${time}`;
+// Filename format: cf_build_ID + GidHub_ID & Commit + Day + Date + Time
+const backupNameAmp = `${cfBuildNumber}+${githubId}&${commitHashShort}+${day}+${date}+${time}`;
+const backupNamePlus = `${cfBuildNumber}+${githubId}+${commitHashShort}+${day}+${date}+${time}`;
+const backupName = backupNameAmp;
+const branchName = `${cfBuildNumber}_${githubId}_${commitHashShort}_${day}_${date}_${time}`;
 
 console.log(`=============================================================`);
 console.log(`📦 Creating Backup & GitHub Branch`);
 console.log(`📂 Target Directory    : ${backupsDir}`);
-console.log(`🏷️  Backup Name         : ${backupName}`);
+console.log(`🏷️  Backup Name (Amp)   : ${backupNameAmp}`);
+console.log(`🏷️  Backup Name (Plus)  : ${backupNamePlus}`);
 console.log(`⚡ Cloudflare ID       : ${cfBuildNumber}`);
 console.log(`📌 Git Commit Short    : ${commitHashShort}`);
 console.log(`📅 Day / Date          : ${day.toUpperCase()} (${date})`);
@@ -98,47 +101,60 @@ console.log(`⏰ Time (BST)          : ${time.replace(/-/g, ":")}`);
 console.log(`=============================================================\n`);
 
 // 4. Create Git branch and push to GitHub
-console.log(`🌿 Creating and pushing Git branch: ${backupName}...`);
+console.log(`🌿 Creating and pushing Git branches: ${backupNameAmp}, ${backupNamePlus}, ${branchName}...`);
 try {
-  execSync(`git branch -f "${backupName}" HEAD`, { stdio: "inherit", cwd: rootDir });
+  execSync(`git branch -f "${backupNameAmp}" HEAD`, { stdio: "inherit", cwd: rootDir });
+  execSync(`git branch -f "${backupNamePlus}" HEAD`, { stdio: "inherit", cwd: rootDir });
   execSync(`git branch -f "${branchName}" HEAD`, { stdio: "inherit", cwd: rootDir });
-  execSync(`git push -u origin main "${backupName}" "${branchName}"`, {
+  execSync(`git push -u origin main "${backupNameAmp}" "${backupNamePlus}" "${branchName}"`, {
     stdio: "inherit",
     cwd: rootDir,
     env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
   });
-  console.log(`✅ Git branches '${backupName}' and '${branchName}' pushed to GitHub successfully!\n`);
+  console.log(`✅ Git branches '${backupNameAmp}', '${backupNamePlus}', and '${branchName}' pushed to GitHub successfully!\n`);
 } catch (err) {
-  console.error(`⚠️ Git branch push error for ${backupName}:`, err.message);
+  console.error(`⚠️ Git branch push error:`, err.message);
 }
 
 // 5. Create Git Bundle (.bundle) in backups/<DD-MMM-YYYY>/
-const bundleFilename = `${backupName}.bundle`;
+const bundleFilename = `${backupNameAmp}.bundle`;
 const bundlePath = path.join(backupsDir, bundleFilename);
+const bundlePathPlus = path.join(backupsDir, `${backupNamePlus}.bundle`);
+
 if (fs.existsSync(bundlePath) && fs.statSync(bundlePath).size > 1000000) {
   console.log(`📦 Git Bundle already exists: ${bundlePath} (${(fs.statSync(bundlePath).size / (1024 * 1024)).toFixed(2)} MB)`);
 } else {
   console.log(`📦 2. Creating Git Bundle: ${bundlePath}...`);
-  execSync(`git bundle create "${bundlePath}" HEAD main "${backupName}"`, {
+  execSync(`git bundle create "${bundlePath}" HEAD main "${backupNameAmp}" "${backupNamePlus}"`, {
     stdio: "inherit",
     cwd: rootDir,
   });
 }
+
+try {
+  fs.copyFileSync(bundlePath, bundlePathPlus);
+  console.log(`✅ Mirrored bundle to: ${bundlePathPlus}`);
+} catch (e) {
+  console.warn("Could not copy plus variant of bundle:", e.message);
+}
+
 const bundleSizeMb = (fs.statSync(bundlePath).size / (1024 * 1024)).toFixed(2);
 console.log(`✅ Git bundle ready! (${bundleSizeMb} MB)`);
 
 if (fs.existsSync(siteBackupsDir)) {
   try {
     fs.copyFileSync(bundlePath, path.join(siteBackupsDir, bundleFilename));
-    console.log(`✅ Copied bundle to ${siteBackupsDir}`);
+    fs.copyFileSync(bundlePathPlus, path.join(siteBackupsDir, `${backupNamePlus}.bundle`));
+    console.log(`✅ Copied bundles to ${siteBackupsDir}`);
   } catch (e) {
     console.warn("Could not copy to Site_Backups:", e.message);
   }
 }
 
 // 6. Create Zip Archive (.zip) in backups/<DD-MMM-YYYY>/
-const zipFilename = `${backupName}.zip`;
+const zipFilename = `${backupNameAmp}.zip`;
 const zipPath = path.join(backupsDir, zipFilename);
+const zipPathPlus = path.join(backupsDir, `${backupNamePlus}.zip`);
 console.log(`\n🗜️ 3. Creating Zip Archive: ${zipPath}...`);
 
 const itemsToInclude = [
@@ -189,13 +205,22 @@ execSync(`tar.exe -a -c -f "${zipPath}" ${excludeArgs} ${tarArgs}`, {
   stdio: "inherit",
   cwd: rootDir,
 });
+
+try {
+  fs.copyFileSync(zipPath, zipPathPlus);
+  console.log(`✅ Mirrored zip to: ${zipPathPlus}`);
+} catch (e) {
+  console.warn("Could not copy plus variant of zip:", e.message);
+}
+
 const zipSizeMb = (fs.statSync(zipPath).size / (1024 * 1024)).toFixed(2);
 console.log(`✅ Zip archive created successfully! (${zipSizeMb} MB)`);
 
 if (fs.existsSync(siteBackupsDir)) {
   try {
     fs.copyFileSync(zipPath, path.join(siteBackupsDir, zipFilename));
-    console.log(`✅ Copied zip archive to ${siteBackupsDir}`);
+    fs.copyFileSync(zipPathPlus, path.join(siteBackupsDir, `${backupNamePlus}.zip`));
+    console.log(`✅ Copied zip archives to ${siteBackupsDir}`);
   } catch (e) {
     console.warn("Could not copy to Site_Backups:", e.message);
   }
@@ -203,7 +228,8 @@ if (fs.existsSync(siteBackupsDir)) {
 
 // 7. Write BACKUP_METADATA.json in backups/<DD-MMM-YYYY>/
 const metadata = {
-  backup_name: backupName,
+  backup_name: backupNameAmp,
+  backup_name_alt: backupNamePlus,
   backup_directory: backupsDir,
   created_at_utc: now.toISOString(),
   created_at_local: `${date} ${time.replace(/-/g, ":")} BST (+06:00)`,
@@ -214,9 +240,9 @@ const metadata = {
     commit_hash_full: commitHashFull,
     commit_hash_short: commitHashShort,
     active_branch: "main",
-    backup_branch: backupName,
+    backup_branches: [backupNameAmp, backupNamePlus, branchName],
     repository: "kaalikolom-ux/quran-explore-pro-5574",
-    github_url: `https://github.com/kaalikolom-ux/quran-explore-pro-5574/tree/${backupName}`
+    github_url: `https://github.com/kaalikolom-ux/quran-explore-pro-5574/tree/${encodeURIComponent(backupNameAmp)}`
   },
   cloudflare: {
     deployment_id: cfBuildNumber,
@@ -228,8 +254,10 @@ const metadata = {
   },
   files: {
     git_bundle: bundleFilename,
+    git_bundle_alt: `${backupNamePlus}.bundle`,
     bundle_size_mb: `${bundleSizeMb} MB`,
     zip_archive: zipFilename,
+    zip_archive_alt: `${backupNamePlus}.zip`,
     zip_size_mb: `${zipSizeMb} MB`
   }
 };
