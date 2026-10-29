@@ -12,13 +12,15 @@ export const STATIC_ARTICLES = [
   "cover_image_url": "/og/articles/spiritual-philosophy-salat-zakat-surah-maidah-5-12-analysis.png",
   "reading_time_minutes": 8,
   "published_at": "2026-10-29T03:45:00.000Z",
+  "author_id": "8294f018-d8df-470b-a7ed-312dff34be4e",
+  "published": true,
   "author": {
-    "id": "a7f2910c-3b4e-482d-90e1-5574abdur001",
+    "id": "8294f018-d8df-470b-a7ed-312dff34be4e",
     "name_bn": "আব্দুর রহমান",
     "name_en": "Abdur Rahman",
-    "bio_bn": "পবিত্র কুরআনের অন্তর্নিহিত আধ্যাত্মিক দর্শন, আত্মশুদ্ধি এবং মৌলিক শব্দমূল গবেষণায় নিবেদিত চিন্তক ও গবেষক।",
-    "bio_en": "A dedicated researcher and thinker focused on the Quran’s inner spiritual philosophy, self-purification, and root linguistics.",
-    "image_url": "https://res.cloudinary.com/coindyna/image/upload/abdur_rahman.jpg"
+    "bio_bn": "আমি কুরআনের শব্দমূল, আরবি ভাষাতত্ত্ব, ব্যাকরণ ও প্রায়োগিক দর্শনের আলোকে আয়াতের অন্তর্নিহিত অর্থ অনুসন্ধানকারী একজন তত্ত্বনিষ্ঠ গবেষক। কুরআনের নিজস্ব ভাষা, শব্দের প্রয়োগ ও আয়াতের পারস্পরিক সামঞ্জস্যের ভিত্তিতে অর্থ বিশ্লেষণ ও অনুবাদে নিবেদিত। অনুবাদ আমার প্রয়াস, কুরআনই আমার মানদণ্ড।",
+    "bio_en": "I am a principled researcher seeking to uncover the deeper meanings of Qur’anic verses through root-word analysis, Arabic linguistics, grammar, and applied philosophy. My work is dedicated to analyzing and translating the Qur’an based on its own language, the contextual usage of words, and the coherence among its verses. Translation is my endeavor; the Qur’an is my standard.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1793242932/AbdurRahman.jpg"
   },
   "category": {
     "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
