@@ -3,6 +3,78 @@
 
 export const STATIC_ARTICLES_META = [
 {
+  "id": "e8a3c942-127b-4d92-901e-5574imran096",
+  "slug": "root-words-applied-philosophy-surah-ali-imran-3-96-analysis",
+  "title_bn": "শব্দমূল ও প্রায়োগিক দর্শনের আলোকে সূরা আল-ইমরানের ৯৬ নম্বর আয়াতের তাত্ত্বিক বিশ্লেষণ",
+  "title_en": "Theoretical Analysis of Surah Ali 'Imran (3:96) in Light of Root Words and Applied Philosophy",
+  "excerpt_bn": "সূরা আল-ইমরানের ৯৬ নম্বর আয়াতে বর্ণিত 'বাইত' ও 'বাক্কা'-এর আক্ষরিক অনুবাদের ঊর্ধ্বে উঠে মূল আরবী রুট ও প্রায়োগিক দর্শনের আলোকে এআর প্রধানের তাত্ত্বিক গবেষণা—যেখানে জড় কাঠামোর চেয়ে ঐশী বিধানের শ্রেষ্ঠত্ব, অহংকার চূর্ণকারী জীবনব্যবস্থা এবং বিশ্বজনীন মুক্তির দিকদর্শন তুলে ধরা হয়েছে।",
+  "excerpt_en": "A groundbreaking Quranic investigation by AR Prodhan on Surah Ali 'Imran (3:96) examining root linguistics of Bayt and Bakkah, exploring the supremacy of divine constitution over physical masonry, and unpacking universal guidance beyond regionalism.",
+  "cover_image_url": "/og/articles/root-words-applied-philosophy-surah-ali-imran-3-96-analysis.png",
+  "reading_time_minutes": 7,
+  "published_at": "2026-10-29T05:14:32.923Z",
+  "author_id": "d70139dc-cebc-4e25-a2cc-80c92a18b021",
+  "published": true,
+  "author": {
+    "id": "d70139dc-cebc-4e25-a2cc-80c92a18b021",
+    "name_bn": "এআর প্রধান",
+    "name_en": "AR Prodhan",
+    "bio_bn": "আমি কুরআনের শব্দমূল, আরবি ভাষাতত্ত্ব, ব্যাকরণ ও প্রায়োগিক দর্শনের আলোকে আয়াতের অন্তর্নিহিত অর্থ অনুসন্ধানকারী একজন তত্ত্বনিষ্ঠ গবেষক। কুরআনের নিজস্ব ভাষা, শব্দের প্রয়োগ ও আয়াতের পারস্পরিক সামঞ্জস্যের ভিত্তিতে অর্থ বিশ্লেষণ ও অনুবাদে নিবেদিত। অনুবাদ আমার প্রয়াস, কুরআনই আমার মানদণ্ড।",
+    "bio_en": "I am a principled researcher seeking to uncover the deeper meanings of Qur’anic verses through root-word analysis, Arabic linguistics, grammar, and applied philosophy. My work is dedicated to analyzing and translating the Qur’an based on its own language, the contextual usage of words, and the coherence among its verses. Translation is my endeavor; the Qur’an is my standard.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1793241339/AR%20Prodhan.jpg"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সূরা আল-ইমরান",
+    "৩:৯৬",
+    "এআর প্রধান",
+    "রুট বিশ্লেষণ",
+    "শব্দমূল",
+    "বাইত",
+    "বাক্কা",
+    "মুবারাক",
+    "প্রায়োগিক দর্শন",
+    "কুরআন অন্বেষা"
+  ],
+  "views_count": 0,
+  "featured": false
+},
+{
   "id": "d6b52a19-4823-4f91-8890-5574maidah012",
   "slug": "spiritual-philosophy-salat-zakat-surah-maidah-5-12-analysis",
   "title_bn": "সালাত ও যাকাতের আধ্যাত্মিক দর্শনের আলোকে সূরা আল-মায়িদাহ (৫:১২) আয়াতের তাত্ত্বিক বিশ্লেষণ",

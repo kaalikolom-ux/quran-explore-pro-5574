@@ -13,6 +13,47 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "e8a3c942-127b-4d92-901e-5574imran096",
+  "slug": "root-words-applied-philosophy-surah-ali-imran-3-96-analysis",
+  "title_bn": "শব্দমূল ও প্রায়োগিক দর্শনের আলোকে সূরা আল-ইমরানের ৯৬ নম্বর আয়াতের তাত্ত্বিক বিশ্লেষণ",
+  "title_en": "Theoretical Analysis of Surah Ali 'Imran (3:96) in Light of Root Words and Applied Philosophy",
+  "published_at": "2026-10-29T05:14:32.923Z",
+  "reading_time_minutes": 7,
+  "author_id": "d70139dc-cebc-4e25-a2cc-80c92a18b021",
+  "author_name_bn": "এআর প্রধান",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_name_bn": "কুরআনিক",
+  "category_slug": "quranic",
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research"
+    }
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সূরা আল-ইমরান",
+    "৩:৯৬",
+    "এআর প্রধান",
+    "রুট বিশ্লেষণ",
+    "শব্দমূল",
+    "বাইত",
+    "বাক্কা",
+    "মুবারাক",
+    "প্রায়োগিক দর্শন",
+    "কুরআন অন্বেষা"
+  ]
+},
+{
   "id": "d6b52a19-4823-4f91-8890-5574maidah012",
   "slug": "spiritual-philosophy-salat-zakat-surah-maidah-5-12-analysis",
   "title_bn": "সালাত ও যাকাতের আধ্যাত্মিক দর্শনের আলোকে সূরা আল-মায়িদাহ (৫:১২) আয়াতের তাত্ত্বিক বিশ্লেষণ",
