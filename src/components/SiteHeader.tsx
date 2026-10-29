@@ -17,6 +17,7 @@ import {
   LogOut,
   LayoutGrid,
   Compass,
+  Download,
   ChevronRight,
   Flame,
   Eye,
