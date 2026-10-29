@@ -1,6 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { Sparkles } from "lucide-react";
 import { usePrefs } from "@/lib/prefs";
+import { useSession } from "@/lib/auth";
 
 interface SparkleCtaNoticeProps {
   className?: string;
@@ -9,7 +10,13 @@ interface SparkleCtaNoticeProps {
 
 export function SparkleCtaNotice({ className = "" }: SparkleCtaNoticeProps) {
   const { lang } = usePrefs();
+  const { user } = useSession();
   const navigate = useNavigate();
+
+  // ইউজার ইতিমধ্যে লগইন করা থাকলে বারবার 'লগইন করুন' ব্যানার না দেখিয়ে নীরব থাকবে
+  if (user) {
+    return null;
+  }
 
   const text =
     lang === "bn"

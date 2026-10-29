@@ -19,6 +19,7 @@ import {
   Compass,
   Download,
   ChevronRight,
+  ChevronDown,
   Flame,
   Eye,
   Layers,
@@ -30,7 +31,8 @@ import {
   Users,
   ShieldCheck,
   Clock,
-  HelpCircle
+  HelpCircle,
+  MoreHorizontal
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePrefs, type ThemeMode } from "@/lib/prefs";
@@ -85,6 +87,7 @@ export function SiteHeader() {
   const [photocardDropdownOpen, setPhotocardDropdownOpen] = useState(false);
   const [topicSubmenuOpen, setTopicSubmenuOpen] = useState(false);
   const [featuredSubmenuOpen, setFeaturedSubmenuOpen] = useState(false);
+  const [moreDropdownOpen, setMoreDropdownOpen] = useState(false);
   const { user } = useSession();
   const routerState = useRouterState();
   const navigate = useNavigate();
@@ -93,18 +96,19 @@ export function SiteHeader() {
   const currentSurahMatch = currentPath.match(/\/surah\/(\d+)/);
   const activeSurahId = currentSurahMatch ? Number(currentSurahMatch[1]) : 4;
 
-  const closeArticlesMenu = () => {
+  const closeAllMenus = () => {
     setArticlesDropdownOpen(false);
     setPhotocardDropdownOpen(false);
     setTopicSubmenuOpen(false);
     setFeaturedSubmenuOpen(false);
+    setMoreDropdownOpen(false);
     if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
   };
 
   useEffect(() => {
-    closeArticlesMenu();
+    closeAllMenus();
   }, [routerState.location.pathname, routerState.location.search]);
 
   const currentTheme: ThemeMode = themeMode === "dark" ? "dark" : "sepia";
@@ -153,19 +157,27 @@ export function SiteHeader() {
     navigate({ to: "/" });
   };
 
-  const navItems = [
+  // প্রাইমারি ন্যাভিগেশন আইটেম (ডেস্কটপে সর্বদা দৃশ্যমান)
+  const primaryNavItems = [
     { to: "/", label: lang === "bn" ? "হোম" : "Home", icon: Home },
     { to: "/photocard", label: lang === "bn" ? "ফটোকার্ড" : "Photo Card", icon: Sparkles },
     { to: "/lexicon", label: lang === "bn" ? "অভিধান" : "Lexicon", icon: BookA },
     { to: "/articles", label: lang === "bn" ? "আর্টিকেল" : "Articles", icon: FileText },
     { to: "/authors", label: lang === "bn" ? "লেখকবৃন্দ" : "Authors", icon: PenTool },
     { to: "/bookmarks", label: lang === "bn" ? "বুকমার্ক" : "Bookmarks", icon: Bookmark },
-    ...(user && isAdmin ? [{ to: "/admin", label: lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard", icon: LayoutGrid }] : []),
+  ];
+
+  // সেকেন্ডারি ন্যাভিগেশন আইটেম (2xl স্ক্রিনে সরাসরি দৃশ্যমান, lg/xl স্ক্রিনে 'আরও' ড্রপডাউনে অন্তর্ভুক্ত)
+  const secondaryNavItems = [
     { to: "/download", label: lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App", icon: Download },
     { to: "/about", label: lang === "bn" ? "পরিচিতি" : "About", icon: Info },
     { to: "/readme", label: lang === "bn" ? "অন্বেষা" : "Readme", icon: Compass },
     { to: "/contact", label: lang === "bn" ? "যোগাযোগ" : "Contact", icon: Mail },
   ];
+
+  const isSecondaryActive = secondaryNavItems.some((item) =>
+    item.to === "/" ? currentPath === "/" : currentPath.startsWith(item.to)
+  );
 
   return (
     <>
@@ -190,7 +202,7 @@ export function SiteHeader() {
         )}
 
         {/* টপ ন্যাভবার কন্টেইনার */}
-        <div className="w-full flex h-14 sm:h-16 items-center justify-between px-2 sm:px-5 lg:px-6 xl:px-8">
+        <div className="w-full flex h-14 sm:h-16 items-center justify-between px-2 sm:px-4 lg:px-5 xl:px-6 2xl:px-8">
           
           {/* লোগো ও ব্র্যান্ডিং (Left side - সবসময় সম্পূর্ণ দৃশ্যমান, shrink-0) */}
           <Link 
@@ -204,18 +216,17 @@ export function SiteHeader() {
                 scrollToHero();
               }
             }}
-            className="group flex items-center gap-2 sm:gap-2.5 shrink-0 select-none mr-1 sm:mr-4 cursor-pointer"
+            className="group flex items-center gap-2 sm:gap-2.5 shrink-0 select-none mr-2 sm:mr-3 lg:mr-4 cursor-pointer"
           >
             <QuranLogoBadge className="h-8.5 w-8.5 sm:h-9.5 sm:w-9.5 rounded-[5px] shrink-0" iconClassName="size-4.5 sm:size-5" />
             <QuranExplorerLogo size="md" />
           </Link>
 
           {/* প্রধান ন্যাভিগেশন মেনু (ডেস্কটপ - lg স্ক্রিন থেকে দৃশ্যমান) */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2 shrink-0">
-            {navItems.map((item) => {
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 2xl:gap-1.5 shrink min-w-0">
+            {primaryNavItems.map((item) => {
               const Icon = item.icon;
               const isActive = currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
-              if (item.to === "/settings" || item.to === "/admin") return null;
 
               if (item.to === "/photocard") {
                 return (
@@ -236,7 +247,7 @@ export function SiteHeader() {
                           : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black hover:font-bold hover:shadow-xs"
                       }`}
                     >
-                      <Sparkles className={`size-3.5 shrink-0 hidden xl:block transition-colors ${isActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
+                      <Sparkles className={`size-3.5 shrink-0 hidden 2xl:block transition-colors ${isActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
                       <span className={`transition-colors ${isActive ? "text-black font-bold" : "text-foreground/90 dark:text-zinc-200 group-hover:text-black group-hover:font-bold"}`}>{item.label}</span>
                       <ChevronRight className={`size-3 transition-transform ml-0.5 ${isActive ? "text-black opacity-90" : "opacity-70 text-muted-foreground dark:text-zinc-400 group-hover:text-black"} ${photocardDropdownOpen ? "rotate-90" : ""}`} />
                     </Link>
@@ -296,14 +307,14 @@ export function SiteHeader() {
                     <Link
                       to={item.to}
                       title={item.label}
-                      onClick={closeArticlesMenu}
+                      onClick={closeAllMenus}
                       className={`group flex items-center gap-1 xl:gap-1.5 rounded-lg px-2 xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap ${
                         isActive
                           ? "golden-active bg-[#b88e58] hover:bg-[#c99f66] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)]"
                           : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black hover:font-bold hover:shadow-xs"
                       }`}
                     >
-                      <Icon className={`size-3.5 shrink-0 hidden xl:block transition-colors ${isActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
+                      <Icon className={`size-3.5 shrink-0 hidden 2xl:block transition-colors ${isActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
                       <span className={`transition-colors ${isActive ? "text-black font-bold" : "text-foreground/90 dark:text-zinc-200 group-hover:text-black group-hover:font-bold"}`}>{item.label}</span>
                       <ChevronRight className={`size-3 transition-transform ml-0.5 ${isActive ? "text-black opacity-90" : "opacity-70 text-muted-foreground dark:text-zinc-400 group-hover:text-black"} ${articlesDropdownOpen ? "rotate-90" : ""}`} />
                     </Link>
@@ -314,7 +325,7 @@ export function SiteHeader() {
                         <div className="rounded-xl border border-border/80 bg-popover/95 backdrop-blur-md p-1.5 shadow-xl text-xs space-y-0.5">
                           <Link
                             to="/articles"
-                            onClick={closeArticlesMenu}
+                            onClick={closeAllMenus}
                             className="group golden-hover flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black transition-colors"
                           >
                             <FileText className="size-3.5 text-primary group-hover:text-black" />
@@ -332,7 +343,7 @@ export function SiteHeader() {
                           >
                             <Link
                               to="/articles/topics"
-                              onClick={closeArticlesMenu}
+                              onClick={closeAllMenus}
                               className={`group w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
                                 topicSubmenuOpen ? "golden-active bg-[#b88e58] text-black font-bold" : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black"
                               }`}
@@ -358,7 +369,7 @@ export function SiteHeader() {
                                     </div>
                                     <Link
                                       to="/articles/topics"
-                                      onClick={closeArticlesMenu}
+                                      onClick={closeAllMenus}
                                       className="text-[10px] text-primary hover:underline font-semibold"
                                     >
                                       {lang === "bn" ? "সব বিষয় দেখুন →" : "View All →"}
@@ -373,7 +384,7 @@ export function SiteHeader() {
                                           key={topic.slug}
                                           to="/articles"
                                           search={{ topic: topic.slug }}
-                                          onClick={closeArticlesMenu}
+                                          onClick={closeAllMenus}
                                           className="flex items-center justify-between p-1.5 rounded-lg hover:bg-secondary transition-colors group/item"
                                         >
                                           <div className="flex items-center gap-2 min-w-0">
@@ -442,7 +453,7 @@ export function SiteHeader() {
                                           key={art.slug}
                                           to="/articles/$slug"
                                           params={{ slug: art.slug }}
-                                          onClick={closeArticlesMenu}
+                                          onClick={closeAllMenus}
                                           className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-secondary transition-colors group/item"
                                         >
                                           <span
@@ -488,7 +499,7 @@ export function SiteHeader() {
                                   to="/articles"
                                   search={{ category: c.slug }}
                                   rel="nofollow"
-                                  onClick={closeArticlesMenu}
+                                  onClick={closeAllMenus}
                                   className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
                                 >
                                   <span>{lang === "en" && c.name_en ? c.name_en : c.name_bn}</span>
@@ -526,11 +537,80 @@ export function SiteHeader() {
                       : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black hover:font-bold hover:shadow-xs"
                   }`}
                 >
-                  <Icon className={`size-3.5 shrink-0 hidden xl:block transition-colors ${isActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
+                  <Icon className={`size-3.5 shrink-0 hidden 2xl:block transition-colors ${isActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
                   <span className={`transition-colors ${isActive ? "text-black font-bold" : "text-foreground/90 dark:text-zinc-200 group-hover:text-black group-hover:font-bold"}`}>{item.label}</span>
                 </Link>
               );
             })}
+
+            {/* সেকেন্ডারি মেনু আইটেমসমূহ: 2xl স্ক্রিনে সরাসরি দৃশ্যমান */}
+            {secondaryNavItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  title={item.label}
+                  className={`hidden 2xl:flex items-center gap-1 rounded-lg px-2 2xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap cursor-pointer ${
+                    isActive
+                      ? "golden-active bg-[#b88e58] hover:bg-[#c99f66] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)]"
+                      : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black hover:font-bold hover:shadow-xs"
+                  }`}
+                >
+                  <Icon className={`size-3.5 shrink-0 transition-colors ${isActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
+                  <span className={`transition-colors ${isActive ? "text-black font-bold" : "text-foreground/90 dark:text-zinc-200 group-hover:text-black group-hover:font-bold"}`}>{item.label}</span>
+                </Link>
+              );
+            })}
+
+            {/* 'আরও' (More) ড্রপডাউন মেনু — lg ও xl স্ক্রিনে (1024px - 1535px) যাতে মেনু উপচে না পড়ে */}
+            <div
+              className="relative 2xl:hidden"
+              onMouseEnter={() => setMoreDropdownOpen(true)}
+              onMouseLeave={() => setMoreDropdownOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setMoreDropdownOpen((prev) => !prev)}
+                className={`group flex items-center gap-1 rounded-lg px-2 xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap cursor-pointer ${
+                  isSecondaryActive
+                    ? "golden-active bg-[#b88e58] hover:bg-[#c99f66] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)]"
+                    : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black hover:font-bold hover:shadow-xs"
+                }`}
+                title={lang === "bn" ? "আরও মেনু" : "More Menu"}
+              >
+                <MoreHorizontal className={`size-3.5 shrink-0 ${isSecondaryActive ? "text-black" : "text-muted-foreground group-hover:text-black"}`} />
+                <span className={isSecondaryActive ? "text-black font-bold" : "group-hover:text-black group-hover:font-bold"}>{lang === "bn" ? "আরও" : "More"}</span>
+                <ChevronDown className={`size-3 transition-transform ml-0.5 ${isSecondaryActive ? "text-black" : "text-muted-foreground group-hover:text-black"} ${moreDropdownOpen ? "rotate-180" : ""}`} />
+              </button>
+
+              {moreDropdownOpen && (
+                <div className="absolute top-full right-0 pt-1 z-50 min-w-[200px] animate-in fade-in-50 zoom-in-95 duration-100">
+                  <div className="rounded-xl border border-border/80 bg-popover/98 backdrop-blur-md p-1.5 shadow-xl text-xs space-y-0.5">
+                    {secondaryNavItems.map((item) => {
+                      const Icon = item.icon;
+                      const isActive = currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
+                      return (
+                        <Link
+                          key={item.to}
+                          to={item.to}
+                          onClick={closeAllMenus}
+                          className={`group flex items-center gap-2.5 px-2.5 py-2 rounded-lg font-medium transition-colors ${
+                            isActive
+                              ? "bg-[#b88e58] text-black font-bold"
+                              : "text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black"
+                          }`}
+                        >
+                          <Icon className={`size-3.5 shrink-0 ${isActive ? "text-black" : "text-primary group-hover:text-black"}`} />
+                          <span className={isActive ? "text-black font-bold" : "group-hover:text-black"}>{item.label}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
 
             {/* কাস্টম হেডার মেনু আইটেমসমূহ (যদি MenuAdmin এ হেডার মেনু যোগ করা থাকে) */}
             {customMenuItems.map((m: any) => (
@@ -544,8 +624,8 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          {/* ডান পাশের ডেস্কটপ অ্যাকশন আইকনসমূহ (শুধুমাত্র lg স্ক্রিন থেকে দৃশ্যমান) */}
-          <div className="hidden lg:flex items-center gap-1 sm:gap-1.5 md:gap-2 shrink-0 ml-1 sm:ml-4">
+          {/* ডান পাশের ডেস্কটপ অ্যাকশন আইকনসমূহ (শুধুমাত্র lg স্ক্রিন থেকে দৃশ্যমান — সর্বদা দৃশ্যমান ও অন-স্ক্রিন সুরক্ষিত) */}
+          <div className="hidden lg:flex items-center gap-1 sm:gap-1.5 xl:gap-2 shrink-0 ml-auto z-10">
             
             {/* ১. Theme (ডেস্কটপ) */}
             <button
@@ -630,30 +710,66 @@ export function SiteHeader() {
               </Link>
             )}
 
-            {/* ৬. ডেস্কটপ লগইন / লগআউট বাটন */}
+            {/* ৬. ডেস্কটপ লগইন / লগআউট বাটন (সর্বদা দৃশ্যমান ও স্পষ্ট) */}
             {user ? (
               <button
                 type="button"
                 onClick={handleLogout}
-                title={lang === "bn" ? "লগআউট" : "Log out"}
+                title={lang === "bn" ? `লগআউট (${user.email || ""})` : `Log out (${user.email || ""})`}
                 aria-label={lang === "bn" ? "লগআউট" : "Log out"}
-                className="group golden-hover flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58] hover:text-black hover:border-[#b88e58] [&:hover_svg]:text-black transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                className="group flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-red-500 dark:text-red-400 hover:bg-destructive hover:text-white hover:border-destructive transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95"
               >
-                <LogOut className="size-3.5 sm:size-4" />
+                <LogOut className="size-3.5 sm:size-4 transition-transform group-hover:scale-110" />
+                <span className="sr-only">{lang === "bn" ? "লগআউট" : "Log out"}</span>
               </button>
             ) : (
               <Link
                 to="/auth"
                 title={lang === "bn" ? "লগইন করুন" : "Sign In"}
                 aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
-                className={`group flex size-8.5 items-center justify-center rounded-xl border transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
+                className={`group flex h-8.5 items-center gap-1.5 px-2.5 xl:px-3 rounded-xl border transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
                   currentPath === "/auth"
-                    ? "golden-active border-[#b88e58] bg-[#b88e58] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)] [&>svg]:text-black"
-                    : "golden-hover border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58] hover:text-black hover:border-[#b88e58] [&:hover_svg]:text-black"
+                    ? "golden-active border-[#b88e58] bg-[#b88e58] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)]"
+                    : "border-[#b88e58]/60 bg-[#b88e58]/10 hover:bg-[#b88e58] text-[#b88e58] hover:text-black hover:border-[#b88e58] font-bold"
                 }`}
               >
                 <LogIn className="size-3.5 sm:size-4" />
-                <span className="sr-only">{lang === "bn" ? "লগইন করুন" : "Sign In"}</span>
+                <span className="text-xs font-semibold">{lang === "bn" ? "লগইন" : "Login"}</span>
+              </Link>
+            )}
+          </div>
+
+          {/* ডান পাশের মোবাইল ও ট্যাবলেট অ্যাকশন বাটনসমূহ (শুধুমাত্র < lg স্ক্রিনে দৃশ্যমান) */}
+          <div className="flex lg:hidden items-center gap-1.5 shrink-0 ml-auto">
+            {user && isAdmin && (
+              <Link
+                to="/admin"
+                title={lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard"}
+                aria-label="Dashboard"
+                className="flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58] hover:text-black transition-colors"
+              >
+                <LayoutGrid className="size-4" />
+              </Link>
+            )}
+            {user ? (
+              <button
+                type="button"
+                onClick={handleLogout}
+                title={lang === "bn" ? `লগআউট (${user.email || ""})` : `Log out (${user.email || ""})`}
+                aria-label={lang === "bn" ? "লগআউট" : "Log out"}
+                className="flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-red-500 hover:bg-destructive hover:text-white transition-colors cursor-pointer"
+              >
+                <LogOut className="size-4" />
+              </button>
+            ) : (
+              <Link
+                to="/auth"
+                title={lang === "bn" ? "লগইন করুন" : "Sign In"}
+                aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
+                className="flex h-8.5 items-center gap-1 px-2.5 rounded-xl border border-[#b88e58]/60 bg-[#b88e58]/15 text-[#b88e58] font-bold text-xs hover:bg-[#b88e58] hover:text-black transition-colors"
+              >
+                <LogIn className="size-3.5" />
+                <span>{lang === "bn" ? "লগইন" : "Login"}</span>
               </Link>
             )}
           </div>
