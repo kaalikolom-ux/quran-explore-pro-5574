@@ -51,18 +51,10 @@ export function normalizeHeadersFile(filePath) {
     }
   }
 
-  // Ensure all static assets have explicit 1-year immutable Cache-Control, Expires, and CORS
+  // Ensure hashed static assets have explicit 1-year immutable Cache-Control, Expires, and CORS
   const immutablePaths = [
     "/assets/*",
     "/fonts/*",
-    "/*.ico",
-    "/*.png",
-    "/*.jpg",
-    "/*.jpeg",
-    "/*.webp",
-    "/*.svg",
-    "/*.gif",
-    "/*.avif",
     "/*.webmanifest",
   ];
 
@@ -102,8 +94,11 @@ export function normalizeHeadersFile(filePath) {
     m.delete("expires");
   }
 
-  // Remove overlapping redundant rules that cause duplicate or conflicting Cache-Control in Cloudflare
-  const redundantRules = ["/*.woff2", "/*.woff", "/*.ttf"];
+  // Remove overlapping redundant wildcard rules that cause duplicate or conflicting Cache-Control in Cloudflare
+  const redundantRules = [
+    "/*.woff2", "/*.woff", "/*.ttf",
+    "/*.png", "/*.jpg", "/*.jpeg", "/*.webp", "/*.svg", "/*.gif", "/*.avif", "/*.ico"
+  ];
   for (const rule of redundantRules) {
     if (sections.has(rule)) {
       sections.delete(rule);
@@ -130,6 +125,8 @@ export function normalizeHeadersFile(filePath) {
 
   // Ensure root OG social share images and article OG images are revalidated so social preview updates propagate immediately
   const ogImageRoutes = [
+    "/og-preview-golden.jpg",
+    "/og-preview-golden.png",
     "/og-image.jpg",
     "/og-image.png",
     "/og-preview.jpg",

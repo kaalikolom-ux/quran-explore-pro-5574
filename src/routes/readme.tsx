@@ -56,13 +56,13 @@ export const Route = createFileRoute("/readme")({
         content:
           "বিজ্ঞানভিত্তিক গবেষণা, শব্দে শব্দে অর্থ, ৫-স্তরের ক্যাশিং ও আধুনিক আর্কিটেকচার সম্বলিত কুরআন অন্বেষার সম্পূর্ণ নির্দেশিকা।",
       },
-      { property: "og:image", content: "https://quraan.bd/og-preview.jpg" },
-      { property: "og:image:secure_url", content: "https://quraan.bd/og-preview.jpg" },
+      { property: "og:image", content: "https://quraan.bd/og-preview-golden.jpg" },
+      { property: "og:image:secure_url", content: "https://quraan.bd/og-preview-golden.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://quraan.bd/og-preview.jpg" },
+      { name: "twitter:image", content: "https://quraan.bd/og-preview-golden.jpg" },
     ],
     links: [
       { rel: "canonical", href: "https://quraan.bd/readme" }

@@ -40,15 +40,15 @@ export function renderResilientFallbackPage(pathname = "/"): string {
     <meta property="og:url" content="${canonicalUrl}" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
-    <meta property="og:image" content="https://quraan.bd/og-preview.jpg" />
-    <meta property="og:image:secure_url" content="https://quraan.bd/og-preview.jpg" />
+    <meta property="og:image" content="https://quraan.bd/og-preview-golden.jpg" />
+    <meta property="og:image:secure_url" content="https://quraan.bd/og-preview-golden.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${title}" />
     <meta name="twitter:description" content="${description}" />
-    <meta name="twitter:image" content="https://quraan.bd/og-preview.jpg" />
+    <meta name="twitter:image" content="https://quraan.bd/og-preview-golden.jpg" />
     <style>
       :root { --bg: #090d16; --card-bg: #111827; --text: #f3f4f6; --muted: #9ca3af; --accent: #10b981; --border: #1f2937; }
       body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 1.5rem; line-height: 1.6; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }

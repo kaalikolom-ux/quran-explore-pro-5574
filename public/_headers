@@ -1,3 +1,13 @@
+/og-preview-golden.jpg
+  Cache-Control: public, max-age=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-cache
+  Access-Control-Allow-Origin: *
+
+/og-preview-golden.png
+  Cache-Control: public, max-age=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-cache
+  Access-Control-Allow-Origin: *
+
 /og/articles/*
   Cache-Control: public, max-age=0, must-revalidate
   Cloudflare-CDN-Cache-Control: no-cache
@@ -57,46 +67,6 @@
 /data/*
   Cache-Control: public, max-age=0, must-revalidate
   Cloudflare-CDN-Cache-Control: no-cache
-  Access-Control-Allow-Origin: *
-
-/*.ico
-  Cache-Control: public, max-age=31536000, immutable
-  Expires: Thu, 31 Dec 2037 23:59:59 GMT
-  Access-Control-Allow-Origin: *
-
-/*.png
-  Cache-Control: public, max-age=31536000, immutable
-  Expires: Thu, 31 Dec 2037 23:59:59 GMT
-  Access-Control-Allow-Origin: *
-
-/*.jpg
-  Cache-Control: public, max-age=31536000, immutable
-  Expires: Thu, 31 Dec 2037 23:59:59 GMT
-  Access-Control-Allow-Origin: *
-
-/*.jpeg
-  Cache-Control: public, max-age=31536000, immutable
-  Expires: Thu, 31 Dec 2037 23:59:59 GMT
-  Access-Control-Allow-Origin: *
-
-/*.webp
-  Cache-Control: public, max-age=31536000, immutable
-  Expires: Thu, 31 Dec 2037 23:59:59 GMT
-  Access-Control-Allow-Origin: *
-
-/*.svg
-  Cache-Control: public, max-age=31536000, immutable
-  Expires: Thu, 31 Dec 2037 23:59:59 GMT
-  Access-Control-Allow-Origin: *
-
-/*.gif
-  Cache-Control: public, max-age=31536000, immutable
-  Expires: Thu, 31 Dec 2037 23:59:59 GMT
-  Access-Control-Allow-Origin: *
-
-/*.avif
-  Cache-Control: public, max-age=31536000, immutable
-  Expires: Thu, 31 Dec 2037 23:59:59 GMT
   Access-Control-Allow-Origin: *
 
 /*.webmanifest
