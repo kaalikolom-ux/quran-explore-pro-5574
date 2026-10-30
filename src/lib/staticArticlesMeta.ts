@@ -3,6 +3,85 @@
 
 export const STATIC_ARTICLES_META = [
 {
+  "id": "c839f103-4921-482a-9e12-sajdahruku5574",
+  "slug": "sajdah-and-ruku-two-expressions-of-the-same-stream-of-obedience",
+  "title_bn": "সিজদাকারী ও রুকুকারী: আনুগত্যের একই ধারার দুটি প্রকাশ",
+  "title_en": "Those Who Prostrate and Those Who Bow: Two Expressions of the Same Stream of Obedience",
+  "excerpt_bn": "সূরা আলে ইমরানের ৪৩ নম্বর আয়াতে মারিয়ামকে দেওয়া তিনটি ধারাবাহিক নির্দেশের ভাষাতাত্ত্বিক ও ব্যাকরণিক বিশ্লেষণ। কীভাবে ব্যক্তিগত আনুগত্য থেকে আত্মসমর্পণ এবং সেখান থেকে সমষ্টিগত সংহতি গড়ে ওঠে—আলম এম.-এর গবেষণামূলক পর্যালোচনা।",
+  "excerpt_en": "A linguistic, grammatical, and theological analysis of Surah Ali 'Imran 3:43. Exploring how personal devotion evolves into total surrender and collective solidarity—an in-depth study by Alam M.",
+  "cover_image_url": "/og/articles/sajdah-and-ruku-two-expressions-of-the-same-stream-of-obedience.png",
+  "published": true,
+  "published_at": "2026-10-30T08:31:38.892Z",
+  "created_at": "2026-10-30T08:31:38.892Z",
+  "updated_at": "2026-10-30T08:31:38.892Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ],
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "views_count": 0,
+  "reading_time_minutes": 6,
+  "featured": false,
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সিজদা",
+    "রুকু",
+    "মারিয়াম",
+    "আলম এম.",
+    "শব্দমূল",
+    "ভাষাতত্ত্ব",
+    "আনুগত্য",
+    "আত্মসমর্পণ",
+    "সূরা আলে ইমরান",
+    "কুরআন অন্বেষা"
+  ]
+},
+{
   "id": "f4b7a102-3982-4c28-98e2-sajdah5574alam",
   "slug": "true-significance-of-sajdah-cosmic-obedience-inner-submission-physical-expression",
   "title_bn": "সিজদাহর প্রকৃত তাৎপর্য: সৃষ্টিগত আনুগত্য, অন্তরের আত্মসমর্পণ ও শারীরিক প্রকাশ",

@@ -13,6 +13,47 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "c839f103-4921-482a-9e12-sajdahruku5574",
+  "slug": "sajdah-and-ruku-two-expressions-of-the-same-stream-of-obedience",
+  "title_bn": "সিজদাকারী ও রুকুকারী: আনুগত্যের একই ধারার দুটি প্রকাশ",
+  "title_en": "Those Who Prostrate and Those Who Bow: Two Expressions of the Same Stream of Obedience",
+  "published_at": "2026-10-30T08:31:38.892Z",
+  "reading_time_minutes": 6,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "author_name_bn": "আলম এম.",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_name_bn": "কুরআনিক",
+  "category_slug": "quranic",
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research"
+    }
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সিজদা",
+    "রুকু",
+    "মারিয়াম",
+    "আলম এম.",
+    "শব্দমূল",
+    "ভাষাতত্ত্ব",
+    "আনুগত্য",
+    "আত্মসমর্পণ",
+    "সূরা আলে ইমরান",
+    "কুরআন অন্বেষা"
+  ]
+},
+{
   "id": "f4b7a102-3982-4c28-98e2-sajdah5574alam",
   "slug": "true-significance-of-sajdah-cosmic-obedience-inner-submission-physical-expression",
   "title_bn": "সিজদাহর প্রকৃত তাৎপর্য: সৃষ্টিগত আনুগত্য, অন্তরের আত্মসমর্পণ ও শারীরিক প্রকাশ",
