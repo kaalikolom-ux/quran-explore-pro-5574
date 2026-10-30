@@ -75,7 +75,7 @@ async function main() {
     const metaMod = await import("../src/lib/staticArticlesMeta.ts");
     const staticList = metaMod.STATIC_ARTICLES_META || [];
     for (const a of staticList) {
-      if (a.published && a.slug) {
+      if (a.published !== false && a.slug) {
         const canonicalSlug = normalizeSlug(a.slug);
         if (canonicalSlug && canonicalSlug !== "topics") {
           articlesMap.set(canonicalSlug, {
@@ -89,6 +89,32 @@ async function main() {
     }
   } catch (err) {
     console.warn("⚠️ Warning reading staticArticlesMeta:", err.message);
+  }
+
+  // Fetch from Cloudflare D1 database (Production Source of Truth)
+  try {
+    const { execSync } = await import("node:child_process");
+    const d1Raw = execSync(
+      `bun x wrangler d1 execute quran-explore-db --remote --json --command="SELECT slug, published_at, updated_at, created_at FROM articles WHERE published = 1;"`,
+      { encoding: "utf-8", maxBuffer: 50 * 1024 * 1024 }
+    );
+    const d1Rows = JSON.parse(d1Raw)[0]?.results || [];
+    for (const a of d1Rows) {
+      if (a.slug) {
+        const canonicalSlug = normalizeSlug(a.slug);
+        if (canonicalSlug && canonicalSlug !== "topics" && !articlesMap.has(canonicalSlug)) {
+          articlesMap.set(canonicalSlug, {
+            url: `${BASE_URL}/articles/${canonicalSlug}`,
+            priority: "0.8",
+            changefreq: "weekly",
+            lastmod: (a.updated_at || a.published_at || a.created_at || "").slice(0, 10),
+          });
+        }
+      }
+    }
+    console.log(`✅ Loaded ${d1Rows.length} published articles from Cloudflare D1.`);
+  } catch (err) {
+    console.warn("⚠️ D1 sitemap fetch notice (continuing with static/supabase):", err.message);
   }
 
   // Fetch from Supabase
