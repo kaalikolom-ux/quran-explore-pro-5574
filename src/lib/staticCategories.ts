@@ -122,13 +122,21 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
 ];
 
 export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
-  "5b11dcbc-f2c6-4be7-ad4e-e4da21823f93": {
-    "id": "5b11dcbc-f2c6-4be7-ad4e-e4da21823f93",
+  "113fa30d-a5f5-4ba3-8863-7496f6404257": {
+    "id": "113fa30d-a5f5-4ba3-8863-7496f6404257",
     "name_bn": "তাওফিক উসমানি",
     "name_en": "Tawfiq Usmani",
     "bio_bn": "কুরআনকে বুঝি কুরআনের নিজস্ব ভাষা, শব্দমূল ও ব্যাকরণের আলোকে। প্রচলিত ধারণা নয়, সত্যের সন্ধানে কুরআনের আয়াতই আমার পথনির্দেশক। অনুবাদ আমার প্রয়াস, কুরআনই আমার মানদণ্ড।",
     "bio_en": "I seek to understand the Qur’an through its own language, roots, and grammar. Rather than inherited assumptions, I look to the Qur’an itself in pursuit of truth. Translation is my endeavor; the Qur’an is my ultimate criterion.",
-    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1792551029/Tawfiq%20Usmani.jpg"
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1793319505/TawfiqUsmani.jpg"
+  },
+  "5b11dcbc-f2c6-4be7-ad4e-e4da21823f93": {
+    "id": "113fa30d-a5f5-4ba3-8863-7496f6404257",
+    "name_bn": "তাওফিক উসমানি",
+    "name_en": "Tawfiq Usmani",
+    "bio_bn": "কুরআনকে বুঝি কুরআনের নিজস্ব ভাষা, শব্দমূল ও ব্যাকরণের আলোকে। প্রচলিত ধারণা নয়, সত্যের সন্ধানে কুরআনের আয়াতই আমার পথনির্দেশক। অনুবাদ আমার প্রয়াস, কুরআনই আমার মানদণ্ড।",
+    "bio_en": "I seek to understand the Qur’an through its own language, roots, and grammar. Rather than inherited assumptions, I look to the Qur’an itself in pursuit of truth. Translation is my endeavor; the Qur’an is my ultimate criterion.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1793319505/TawfiqUsmani.jpg"
   },
   "947970c2-44be-4b74-bdb5-220f0a98f223": {
     "id": "947970c2-44be-4b74-bdb5-220f0a98f223",

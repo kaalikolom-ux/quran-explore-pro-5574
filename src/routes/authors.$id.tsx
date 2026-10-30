@@ -16,10 +16,10 @@ import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 export const Route = createFileRoute("/authors/$id")({
   beforeLoad: ({ params }) => {
-    if (params.id === "13fa3770-af74-4052-8c49-60570fa6edb0") {
+    if (params.id === "13fa3770-af74-4052-8c49-60570fa6edb0" || params.id === "5b11dcbc-f2c6-4be7-ad4e-e4da21823f93") {
       throw redirect({
         to: "/authors/$id",
-        params: { id: "5b11dcbc-f2c6-4be7-ad4e-e4da21823f93" },
+        params: { id: "113fa30d-a5f5-4ba3-8863-7496f6404257" },
         replace: true,
       });
     }
@@ -28,8 +28,8 @@ export const Route = createFileRoute("/authors/$id")({
     page: search.page ? Math.max(1, Math.floor(Number(search.page) || 1)) : undefined,
   }),
   head: ({ params }) => {
-    const authorId = params.id === "13fa3770-af74-4052-8c49-60570fa6edb0"
-      ? "5b11dcbc-f2c6-4be7-ad4e-e4da21823f93"
+    const authorId = (params.id === "13fa3770-af74-4052-8c49-60570fa6edb0" || params.id === "5b11dcbc-f2c6-4be7-ad4e-e4da21823f93")
+      ? "113fa30d-a5f5-4ba3-8863-7496f6404257"
       : params.id;
     const authorObj = STATIC_AUTHORS[authorId];
     const authorName = authorObj?.name_bn || authorObj?.name_en || "লেখক";
@@ -80,7 +80,7 @@ function getCleanExcerpt(content?: string | null, excerpt?: string | null, maxLe
 
 function AuthorDetailPage() {
   const { id: rawId } = Route.useParams();
-  const id = rawId === "13fa3770-af74-4052-8c49-60570fa6edb0" ? "5b11dcbc-f2c6-4be7-ad4e-e4da21823f93" : rawId;
+  const id = (rawId === "13fa3770-af74-4052-8c49-60570fa6edb0" || rawId === "5b11dcbc-f2c6-4be7-ad4e-e4da21823f93") ? "113fa30d-a5f5-4ba3-8863-7496f6404257" : rawId;
   const { lang } = usePrefs();
   const searchParams = useSearch({ from: "/authors/$id" });
   const navigate = useNavigate();

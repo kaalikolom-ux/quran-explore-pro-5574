@@ -622,19 +622,19 @@ export const STATIC_ARTICLES = [
       "সূরা নিসা ৪:৮২",
       "তাওফিক উসমানি"
     ],
-    "author_id": "5b11dcbc-f2c6-4be7-ad4e-e4da21823f93",
+    "author_id": "113fa30d-a5f5-4ba3-8863-7496f6404257",
     "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
     "category_ids": [
       "9397b0e6-f196-47a1-80bd-fdfc98f82015",
       "e5a19d08-41fb-489d-905e-88c9f52a71b2"
     ],
     "author": {
-      "id": "5b11dcbc-f2c6-4be7-ad4e-e4da21823f93",
+      "id": "113fa30d-a5f5-4ba3-8863-7496f6404257",
       "name_bn": "তাওফিক উসমানি",
       "name_en": "Tawfiq Usmani",
       "bio_bn": "কুরআনকে বুঝি কুরআনের নিজস্ব ভাষা, শব্দমূল ও ব্যাকরণের আলোকে। প্রচলিত ধারণা নয়, সত্যের সন্ধানে কুরআনের আয়াতই আমার পথনির্দেশক। অনুবাদ আমার প্রয়াস, কুরআনই আমার মানদণ্ড।",
       "bio_en": "I seek to understand the Qur’an through its own language, roots, and grammar. Rather than inherited assumptions, I look to the Qur’an itself in pursuit of truth. Translation is my endeavor; the Qur’an is my ultimate criterion.",
-      "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1792551029/Tawfiq%20Usmani.jpg"
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1793319505/TawfiqUsmani.jpg"
     },
     "category": {
       "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
