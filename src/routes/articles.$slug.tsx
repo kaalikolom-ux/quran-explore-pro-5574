@@ -2190,7 +2190,7 @@ function SingleArticlePage() {
               (window as any).__executeGlossarySearch?.((target as HTMLInputElement).value);
             }
           }}
-          dangerouslySetInnerHTML={{ __html: formatArticleContent(cleanContent || "") }}
+          dangerouslySetInnerHTML={{ __html: formatArticleContent(cleanContent || "", title) }}
         />
       )}
 

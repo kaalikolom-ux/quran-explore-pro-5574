@@ -108,6 +108,106 @@ export function stripArticleImages(html: string): string {
 }
 
 /**
+ * পোস্টের বডি থেকে ডুপ্লিকেট শিরোনাম, অতিরিক্ত <h1> ট্যাগ এবং রিডান্ডেন্ট হিরো/লিড ব্যানার ফিল্টার করা।
+ * পেজের মূল ব্যানারে (Page Hero) ইতিমধ্যে মূল শিরোনাম (<h1>), লেখক, তারিখ ও ক্যাটাগরি স্বয়ংক্রিয়ভাবে থাকে।
+ */
+export function stripDuplicateTitleAndHeroCards(html: string, articleTitle?: string): string {
+  if (!html || typeof html !== "string") return "";
+
+  let cleaned = html;
+  const normalize = (s: string) => (s || "").replace(/['‘’"“”`–—\-:]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+  const cleanTitle = normalize(articleTitle || "");
+
+  // ১. Format 1: <!-- Hero Lead Card --> / <!-- Hero Lead & ভূমিকা --> / <!-- Lead Hero Header Card -->
+  cleaned = cleaned.replace(
+    /(?:<!--\s*(?:Hero Lead|Lead Hero)[^>]*-->\s*)?<div[^>]*class="[^"]*my-6[^"]*"[^>]*>\s*<div[^>]*class="[^"]*(?:bg-gradient-to-r|rounded-2xl)[^"]*"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/gi,
+    (match, inner) => {
+      const hasH = /<h[12][^>]*>([\s\S]*?)<\/h[12]>/i.test(inner);
+      const innerNorm = normalize(inner);
+      const isTitleMatch = hasH || (cleanTitle && innerNorm.includes(cleanTitle.slice(0, Math.min(20, cleanTitle.length))));
+
+      if (!isTitleMatch) return match;
+
+      // Check if there is a "মূল প্রতিপাদ্য" box inside
+      const thesisMatch = inner.match(/<div[^>]*class="[^"]*(?:bg-card|border-[#d4af37]|border-primary)[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
+      if (thesisMatch) {
+        return `\n<div class="my-6">\n  <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#d4af37]/15 via-primary/5 to-transparent border-l-4 border-[#d4af37] shadow-xs">\n    ${thesisMatch[1].trim()}\n  </div>\n</div>\n`;
+      }
+
+      // Check if there is a meaningful lead paragraph inside
+      const pMatches = Array.from(inner.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi));
+      const meaningfulP = pMatches.find((m: any) => {
+        const text = m[1].replace(/<[^>]+>/g, "").trim();
+        return text.length > 30 && !text.includes("কুরআনিক") && !text.includes("লেখক:");
+      });
+
+      if (meaningfulP) {
+        return `\n<div class="my-6">\n  <div class="p-4 sm:p-5 rounded-2xl bg-primary/5 border-l-4 border-primary text-base sm:text-lg text-foreground/90 leading-relaxed shadow-xs font-serif">\n    ${meaningfulP[0].trim()}\n  </div>\n</div>\n`;
+      }
+
+      return "";
+    }
+  );
+
+  // ২. Format 2: <div class="article-lead ...">
+  cleaned = cleaned.replace(
+    /<div class="article-lead space-y-4 mb-8">([\s\S]*?)(?=(?:<div class="border-b|<p|<section|<blockquote|<h2|$))/i,
+    (match, leadPrefix) => {
+      let updated = leadPrefix;
+      updated = updated.replace(/<(?:div|span)[^>]*class="[^"]*(?:inline-flex|flex\s+flex-wrap)[^"]*"[^>]*>[\s\S]*?<\/(?:div|span)>/gi, "");
+      updated = updated.replace(/<h1[^>]*>[\s\S]*?<\/h1>/gi, "");
+      updated = updated.replace(/<h2 class="text-lg sm:text-xl font-medium font-serif text-muted-foreground[^"]*">([\s\S]*?)<\/h2>/gi, (m: any, sub: string) => {
+        return `<p class="text-base sm:text-lg text-muted-foreground font-serif leading-relaxed mb-4">${sub}</p>`;
+      });
+      return `<div class="article-lead space-y-4 mb-8">${updated.trim()}`;
+    }
+  );
+
+  // Also catch direct <h1...> tag inside article-lead if any remains
+  cleaned = cleaned.replace(
+    /(<div class="article-lead[^"]*"[^>]*>[\s\S]*?)<h1[^>]*>[\s\S]*?<\/h1>/i,
+    "$1"
+  );
+
+  cleaned = cleaned.replace(
+    /(<div class="article-lead[^"]*"[^>]*>)\s*<(?:div|span)[^>]*class="[^"]*(?:inline-flex|flex\s+flex-wrap)[^"]*"[^>]*>[\s\S]*?<\/(?:div|span)>/i,
+    "$1"
+  );
+
+  // ৩. Format 3: <!-- ইন্ট্রোডাকশন ব্যানার --> / <!-- ইন্ট্রোডাকশন ও কোর থিসিস কার্ড -->
+  cleaned = cleaned.replace(
+    /(?:<!--\s*ইন্ট্রোডাকশন[^\n>]*-->\s*)?<div class="rounded-3xl border-2 border-primary\/20 bg-linear-to-br[^"]*"[^>]*>([\s\S]*?)<\/div>\s*(?=<(?:div|section|p|h2))/i,
+    (match, inner) => {
+      const thesisMatch = inner.match(/<p class="border-l-4 border-primary pl-4 sm:pl-6 py-1 italic font-medium[^"]*">([\s\S]*?)<\/p>/i);
+      if (thesisMatch) {
+        return `\n<div class="my-6">\n  <div class="p-5 sm:p-6 rounded-2xl bg-primary/5 border-l-4 border-primary text-base sm:text-lg italic font-medium text-foreground/90 shadow-xs leading-relaxed">\n    ${thesisMatch[1].trim()}\n  </div>\n</div>\n`;
+      }
+      return "";
+    }
+  );
+
+  // ৪. Any remaining <h1...> tag in the article body (article body should never have <h1>)
+  cleaned = cleaned.replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, (match, inner) => {
+    const cleanH1 = normalize(inner);
+    if (!cleanTitle || cleanH1.includes(cleanTitle.slice(0, 15)) || cleanTitle.includes(cleanH1.slice(0, 15)) || cleanH1.length > 30) {
+      return ""; // It's a duplicate title header, remove it
+    }
+    return `<h2>${inner}</h2>`;
+  });
+
+  // ৫. If plain text starts with # Title or ## Title matching the title
+  cleaned = cleaned.replace(/^\s*#{1,2}\s+[^\n]+\n+/m, (m) => {
+    const line = m.replace(/^#+\s*/, "").trim();
+    if (!cleanTitle || normalize(line).includes(cleanTitle.slice(0, 15))) {
+      return "";
+    }
+    return m;
+  });
+
+  return cleaned.trim();
+}
+
+/**
  * ব্লগার (Blogger), ফেসবুক বা ওয়ার্ডপ্রেস থেকে ইম্পোর্ট করা আন-ফরম্যাটেড বা স্টাইলযুক্ত পোস্টগুলোকে
  * একটি প্রমিত, পরিষ্কার রিচ-টেক্সট (Semantic Rich Text) ফরম্যাটে রূপান্তর করা।
  * এতে কোনো ছবি, কন্টেইনার স্টাইল, ক্ষতিকর ফেসবুক ক্লাস বা ইনলাইন কালার থাকবে না।
@@ -422,12 +522,13 @@ export function cleanBloggerImportToRichText(rawHtml: string): string {
   return outputBlocks.join("\n\n").trim();
 }
 
-export function formatArticleContent(rawHtml: string): string {
+export function formatArticleContent(rawHtml: string, articleTitle?: string): string {
   if (!rawHtml || typeof rawHtml !== "string") return "";
 
   // ০. আর্টিকেলের বডি থেকে রিডান্ডেন্ট লেখক পরিচিতি ও ছবি সম্পূর্ণ ফিল্টার করা
   let text = stripRedundantAuthorCards(rawHtml);
   text = stripArticleImages(text);
+  text = stripDuplicateTitleAndHeroCards(text, articleTitle);
 
   // ০.১. সনাক্তকরণ: পোস্টটি কি ইতোমধ্যে প্রমিত রিচ-টেক্সট (Semantic Rich Text) নাকি আন-ফরম্যাটেড ব্লগার/ফেসবুক ইম্পোর্ট?
   const isAlreadyRich =
