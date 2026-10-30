@@ -13,6 +13,47 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "f4b7a102-3982-4c28-98e2-sajdah5574alam",
+  "slug": "true-significance-of-sajdah-cosmic-obedience-inner-submission-physical-expression",
+  "title_bn": "সিজদাহর প্রকৃত তাৎপর্য: সৃষ্টিগত আনুগত্য, অন্তরের আত্মসমর্পণ ও শারীরিক প্রকাশ",
+  "title_en": "The True Significance of Sajdah: Cosmic Obedience, Inner Submission, and Physical Expression",
+  "published_at": "2026-10-30T06:52:52.317Z",
+  "reading_time_minutes": 8,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "author_name_bn": "আলম এম.",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_name_bn": "কুরআনিক",
+  "category_slug": "quranic",
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research"
+    }
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সিজদাহ",
+    "সুজূদ",
+    "আলম এম.",
+    "শব্দমূল",
+    "ভাষাতত্ত্ব",
+    "সৃষ্টিগত আনুগত্য",
+    "আত্মসমর্পণ",
+    "শারীরিক সিজদাহ",
+    "আধ্যাত্মিক সিজদাহ",
+    "কুরআন অন্বেষা"
+  ]
+},
+{
   "id": "e8a3c942-127b-4d92-901e-5574imran096",
   "slug": "root-words-applied-philosophy-surah-ali-imran-3-96-analysis",
   "title_bn": "শব্দমূল ও প্রায়োগিক দর্শনের আলোকে সূরা আল-ইমরানের ৯৬ নম্বর আয়াতের তাত্ত্বিক বিশ্লেষণ",

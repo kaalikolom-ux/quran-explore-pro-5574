@@ -3,6 +3,85 @@
 
 export const STATIC_ARTICLES_META = [
 {
+  "id": "f4b7a102-3982-4c28-98e2-sajdah5574alam",
+  "slug": "true-significance-of-sajdah-cosmic-obedience-inner-submission-physical-expression",
+  "title_bn": "সিজদাহর প্রকৃত তাৎপর্য: সৃষ্টিগত আনুগত্য, অন্তরের আত্মসমর্পণ ও শারীরিক প্রকাশ",
+  "title_en": "The True Significance of Sajdah: Cosmic Obedience, Inner Submission, and Physical Expression",
+  "excerpt_bn": "সিজদাহ কি শুধুই কপাল মাটিতে ঠেকানোর শারীরিক ভঙ্গি, নাকি সৃষ্টিজগতের সৃষ্টিগত আনুগত্য ও অন্তরের পূর্ণ আত্মসমর্পণ? সূর্য, চন্দ্র, ছায়ার সিজদাহ এবং আরবি শব্দমূল س-ج-د-এর সমন্বিত বিশ্লেষণের আলোকে আলম এম.-এর মৌলিক তাত্ত্বিক গবেষণা।",
+  "excerpt_en": "Is Sajdah merely the physical act of prostration, or does it encompass cosmic obedience and spiritual surrender? An in-depth Quranic investigation by Alam M. examining root linguistics of S-J-D, cosmic submission of celestial bodies and shadows, and the synthesis of inner surrender with physical expression.",
+  "cover_image_url": "/og/articles/true-significance-of-sajdah-cosmic-obedience-inner-submission-physical-expression.png",
+  "published": true,
+  "published_at": "2026-10-30T06:52:52.317Z",
+  "created_at": "2026-10-30T06:52:52.317Z",
+  "updated_at": "2026-10-30T06:52:52.317Z",
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ],
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সিজদাহ",
+    "সুজূদ",
+    "আলম এম.",
+    "শব্দমূল",
+    "ভাষাতত্ত্ব",
+    "সৃষ্টিগত আনুগত্য",
+    "আত্মসমর্পণ",
+    "শারীরিক সিজদাহ",
+    "আধ্যাত্মিক সিজদাহ",
+    "কুরআন অন্বেষা"
+  ],
+  "views_count": 0,
+  "reading_time_minutes": 8,
+  "featured": false
+},
+{
   "id": "e8a3c942-127b-4d92-901e-5574imran096",
   "slug": "root-words-applied-philosophy-surah-ali-imran-3-96-analysis",
   "title_bn": "শব্দমূল ও প্রায়োগিক দর্শনের আলোকে সূরা আল-ইমরানের ৯৬ নম্বর আয়াতের তাত্ত্বিক বিশ্লেষণ",
