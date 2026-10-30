@@ -472,6 +472,39 @@ export function generateFbGroupCover1200Svg() {
 }
 
 async function run() {
+  const sampleCover = path.join(imagesDir, 'quraan-bd-facebook-cover-1200x630.jpg');
+  const force = process.argv.includes('--force') || process.env.FORCE_GENERATE_OG === 'true';
+
+  function syncToOutputPublic() {
+    const outputImagesDir = path.join(rootDir, '.output', 'public', 'images');
+    if (!fs.existsSync(outputImagesDir)) return;
+    const pngPath1640 = path.join(imagesDir, 'facebook-group-cover-1640x856.png');
+    const jpgPath1640 = path.join(imagesDir, 'facebook-group-cover-1640x856.jpg');
+    const newJpgPath1640 = path.join(imagesDir, 'quraan-bd-facebook-cover-1640x856.jpg');
+    const newPngPath1640 = path.join(imagesDir, 'quraan-bd-facebook-cover-1640x856.png');
+    const pngPath1200 = path.join(imagesDir, 'facebook-group-cover-1200x630.png');
+    const jpgPath1200 = path.join(imagesDir, 'facebook-group-cover-1200x630.jpg');
+    const newJpgPath1200 = path.join(imagesDir, 'quraan-bd-facebook-cover-1200x630.jpg');
+    const newPngPath1200 = path.join(imagesDir, 'quraan-bd-facebook-cover-1200x630.png');
+
+    if (fs.existsSync(pngPath1640)) fs.copyFileSync(pngPath1640, path.join(outputImagesDir, 'facebook-group-cover-1640x856.png'));
+    if (fs.existsSync(jpgPath1640)) fs.copyFileSync(jpgPath1640, path.join(outputImagesDir, 'facebook-group-cover-1640x856.jpg'));
+    if (fs.existsSync(newPngPath1640)) fs.copyFileSync(newPngPath1640, path.join(outputImagesDir, 'quraan-bd-facebook-cover-1640x856.png'));
+    if (fs.existsSync(newJpgPath1640)) fs.copyFileSync(newJpgPath1640, path.join(outputImagesDir, 'quraan-bd-facebook-cover-1640x856.jpg'));
+
+    if (fs.existsSync(pngPath1200)) fs.copyFileSync(pngPath1200, path.join(outputImagesDir, 'facebook-group-cover-1200x630.png'));
+    if (fs.existsSync(jpgPath1200)) fs.copyFileSync(jpgPath1200, path.join(outputImagesDir, 'facebook-group-cover-1200x630.jpg'));
+    if (fs.existsSync(newPngPath1200)) fs.copyFileSync(newPngPath1200, path.join(outputImagesDir, 'quraan-bd-facebook-cover-1200x630.png'));
+    if (fs.existsSync(newJpgPath1200)) fs.copyFileSync(newJpgPath1200, path.join(outputImagesDir, 'quraan-bd-facebook-cover-1200x630.jpg'));
+    console.log('✅ Synced to .output/public/images/*');
+  }
+
+  if (fs.existsSync(sampleCover) && !force) {
+    console.log('⚡ Facebook group covers already exist. Preserving typography and syncing to .output/public...');
+    syncToOutputPublic();
+    return;
+  }
+
   console.log('🎨 Generating Official Facebook Group Cover Photos with Embedded TTF Font...');
 
   // 1. Generate 1640x856 (Facebook Group Standard)

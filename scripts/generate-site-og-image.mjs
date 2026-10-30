@@ -585,15 +585,9 @@ export async function generatePhotocardMockupOg(outPngPath, outJpgPath) {
 }
 
 export async function generateSiteOgImages() {
-  console.log('🎨 Generating Brand New Golden Site Open Graph Images (og-image.jpg / og-preview.jpg / photocard.png)...');
-
   if (!fs.existsSync(ogDir)) {
     fs.mkdirSync(ogDir, { recursive: true });
   }
-
-  // 1. Root Site OG Images
-  const siteSvg = generateSiteOgSvg();
-  const siteSvgBuffer = Buffer.from(siteSvg);
 
   const pngPath = path.join(publicDir, 'og-image.png');
   const jpgPath = path.join(publicDir, 'og-image.jpg');
@@ -603,6 +597,61 @@ export async function generateSiteOgImages() {
   const goldenJpgPath = path.join(publicDir, 'og-preview-golden.jpg');
   const v2PngPath = path.join(publicDir, 'og-preview-v2.png');
   const v2JpgPath = path.join(publicDir, 'og-preview-v2.jpg');
+  const v3PngPath = path.join(publicDir, 'og-preview-v3.png');
+  const v3JpgPath = path.join(publicDir, 'og-preview-v3.jpg');
+
+  const photocardPngPath = path.join(ogDir, 'photocard.png');
+  const photocardJpgPath = path.join(ogDir, 'photocard.jpg');
+  const photocardPreviewPngPath = path.join(ogDir, 'photocard-preview.png');
+  const photocardPreviewJpgPath = path.join(ogDir, 'photocard-preview.jpg');
+
+  function syncToOutputPublic() {
+    const outputPublic = path.join(rootDir, '.output', 'public');
+    if (!fs.existsSync(outputPublic)) return;
+
+    const filesToSync = [
+      [pngPath, 'og-image.png'],
+      [jpgPath, 'og-image.jpg'],
+      [previewPngPath, 'og-preview.png'],
+      [previewJpgPath, 'og-preview.jpg'],
+      [goldenPngPath, 'og-preview-golden.png'],
+      [goldenJpgPath, 'og-preview-golden.jpg'],
+      [v2PngPath, 'og-preview-v2.png'],
+      [v2JpgPath, 'og-preview-v2.jpg'],
+      [v3PngPath, 'og-preview-v3.png'],
+      [v3JpgPath, 'og-preview-v3.jpg'],
+      [photocardPngPath, 'og/photocard.png'],
+      [photocardJpgPath, 'og/photocard.jpg'],
+      [photocardPreviewPngPath, 'og/photocard-preview.png'],
+      [photocardPreviewJpgPath, 'og/photocard-preview.jpg'],
+    ];
+
+    for (const [src, relDest] of filesToSync) {
+      if (fs.existsSync(src)) {
+        const dest = path.join(outputPublic, relDest);
+        const destDir = path.dirname(dest);
+        if (!fs.existsSync(destDir)) fs.mkdirSync(destDir, { recursive: true });
+        fs.copyFileSync(src, dest);
+      }
+    }
+    console.log('✅ Synced pristine golden OG images to .output/public');
+  }
+
+  const force = process.argv.includes('--force') || process.env.FORCE_GENERATE_OG === 'true';
+
+  // Safeguard: Never regenerate and overwrite crisp typography on headless Linux CI
+  // where Bengali font rendering falls back to tofu / hex boxes.
+  if (fs.existsSync(v3JpgPath) && !force) {
+    console.log('⚡ Pristine golden OG images already exist. Preserving typography and syncing...');
+    syncToOutputPublic();
+    return;
+  }
+
+  console.log('🎨 Generating Brand New Golden Site Open Graph Images (og-image.jpg / og-preview.jpg / photocard.png)...');
+
+  // 1. Root Site OG Images
+  const siteSvg = generateSiteOgSvg();
+  const siteSvgBuffer = Buffer.from(siteSvg);
 
   await sharp(siteSvgBuffer)
     .png({ quality: 95, compressionLevel: 8 })
@@ -610,7 +659,8 @@ export async function generateSiteOgImages() {
   fs.copyFileSync(pngPath, previewPngPath);
   fs.copyFileSync(pngPath, goldenPngPath);
   fs.copyFileSync(pngPath, v2PngPath);
-  console.log('✅ Generated public/og-image.png, og-preview.png, og-preview-golden.png & og-preview-v2.png (1200x630)');
+  fs.copyFileSync(pngPath, v3PngPath);
+  console.log('✅ Generated public/og-image.png, og-preview.png, og-preview-golden.png, v2 & v3 (1200x630)');
 
   await sharp(siteSvgBuffer)
     .jpeg({ quality: 92, mozjpeg: true })
@@ -618,41 +668,17 @@ export async function generateSiteOgImages() {
   fs.copyFileSync(jpgPath, previewJpgPath);
   fs.copyFileSync(jpgPath, goldenJpgPath);
   fs.copyFileSync(jpgPath, v2JpgPath);
-  console.log('✅ Generated public/og-image.jpg, og-preview.jpg, og-preview-golden.jpg & og-preview-v2.jpg (1200x630)');
+  fs.copyFileSync(jpgPath, v3JpgPath);
+  console.log('✅ Generated public/og-image.jpg, og-preview.jpg, og-preview-golden.jpg, v2 & v3 (1200x630)');
 
   // 2. Dedicated Photocard OG Image (Ultra Mockup)
-  const photocardPngPath = path.join(ogDir, 'photocard.png');
-  const photocardJpgPath = path.join(ogDir, 'photocard.jpg');
-  const photocardPreviewPngPath = path.join(ogDir, 'photocard-preview.png');
-  const photocardPreviewJpgPath = path.join(ogDir, 'photocard-preview.jpg');
-
   await generatePhotocardMockupOg(photocardPngPath, photocardJpgPath);
   fs.copyFileSync(photocardPngPath, photocardPreviewPngPath);
   fs.copyFileSync(photocardJpgPath, photocardPreviewJpgPath);
   console.log('✅ Generated public/og/photocard.png & photocard.jpg & photocard-preview.jpg (1200x630)');
 
   // 3. Sync to .output/public if it exists
-  const outputPublic = path.join(rootDir, '.output', 'public');
-  if (fs.existsSync(outputPublic)) {
-    fs.copyFileSync(pngPath, path.join(outputPublic, 'og-image.png'));
-    fs.copyFileSync(jpgPath, path.join(outputPublic, 'og-image.jpg'));
-    fs.copyFileSync(previewPngPath, path.join(outputPublic, 'og-preview.png'));
-    fs.copyFileSync(previewJpgPath, path.join(outputPublic, 'og-preview.jpg'));
-    fs.copyFileSync(goldenPngPath, path.join(outputPublic, 'og-preview-golden.png'));
-    fs.copyFileSync(goldenJpgPath, path.join(outputPublic, 'og-preview-golden.jpg'));
-    fs.copyFileSync(v2PngPath, path.join(outputPublic, 'og-preview-v2.png'));
-    fs.copyFileSync(v2JpgPath, path.join(outputPublic, 'og-preview-v2.jpg'));
-
-    const outputOgDir = path.join(outputPublic, 'og');
-    if (!fs.existsSync(outputOgDir)) {
-      fs.mkdirSync(outputOgDir, { recursive: true });
-    }
-    fs.copyFileSync(photocardPngPath, path.join(outputOgDir, 'photocard.png'));
-    fs.copyFileSync(photocardJpgPath, path.join(outputOgDir, 'photocard.jpg'));
-    fs.copyFileSync(photocardPreviewPngPath, path.join(outputOgDir, 'photocard-preview.png'));
-    fs.copyFileSync(photocardPreviewJpgPath, path.join(outputOgDir, 'photocard-preview.jpg'));
-    console.log('✅ Synced to .output/public/og/*');
-  }
+  syncToOutputPublic();
 
   console.log('✨ All Site & Photocard Open Graph Images generated successfully!');
 }

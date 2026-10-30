@@ -125,6 +125,8 @@ export function normalizeHeadersFile(filePath) {
 
   // Ensure root OG social share images and article OG images are revalidated so social preview updates propagate immediately
   const ogImageRoutes = [
+    "/og-preview-v3.jpg",
+    "/og-preview-v3.png",
     "/og-preview-v2.jpg",
     "/og-preview-v2.png",
     "/og-preview-golden.jpg",

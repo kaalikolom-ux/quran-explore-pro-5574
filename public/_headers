@@ -1,3 +1,13 @@
+/og-preview-v3.png
+  Cache-Control: public, max-age=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-cache
+  Access-Control-Allow-Origin: *
+
+/og-preview-v3.jpg
+  Cache-Control: public, max-age=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-cache
+  Access-Control-Allow-Origin: *
+
 /og-preview-v2.png
   Cache-Control: public, max-age=0, must-revalidate
   Cloudflare-CDN-Cache-Control: no-cache

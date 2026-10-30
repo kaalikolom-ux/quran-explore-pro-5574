@@ -372,6 +372,8 @@ export default {
 
       // Explicitly serve fresh OG social share images with anti-stale cache controls
       if (
+        url.pathname === "/og-preview-v3.jpg" ||
+        url.pathname === "/og-preview-v3.png" ||
         url.pathname === "/og-preview-v2.jpg" ||
         url.pathname === "/og-preview-v2.png" ||
         url.pathname === "/og-preview-golden.jpg" ||
@@ -383,11 +385,13 @@ export default {
           const effectiveEnv = (env || (globalThis as any).__env__ || (globalThis as any).env) as any;
           const assetsBinding = effectiveEnv?.ASSETS;
           if (assetsBinding && typeof assetsBinding.fetch === "function") {
-            // Map legacy golden URLs to new v2 asset to bypass any sticky edge cache
-            const targetAssetPath = url.pathname.includes("golden")
-              ? url.pathname.replace("golden", "v2")
+            // Map legacy golden and v2 URLs to clean v3 asset to bypass any sticky edge cache
+            const targetAssetPath = (url.pathname.includes("golden") || url.pathname.includes("v2"))
+              ? url.pathname.replace("golden", "v3").replace("v2", "v3")
               : url.pathname;
-            const assetReq = new Request(new URL(targetAssetPath, url.origin).toString(), request);
+            const assetReq = new Request(new URL(targetAssetPath, url.origin).toString(), {
+              headers: { "Accept": "image/*,*/*" },
+            });
             const assetRes = await assetsBinding.fetch(assetReq);
             if (assetRes && assetRes.ok) {
               const h = new Headers(assetRes.headers);
@@ -926,7 +930,7 @@ export default {
             const pageTitle = "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ | Qur'an Explorer: Quran Scientific Translation";
             const pageDesc = "কুরআন অন্বেষা (Qur'an Explorer): পবিত্র কুরআনের প্রতিটি আয়াতের শব্দে শব্দে অর্থ, সহজ বাংলা অনুবাদ, আধুনিক ভাবানুবাদ ও বিজ্ঞানভিত্তিক মহাজাগতিক অনুবাদ (Scientific Translation)। ১১৪টি সূরা, শব্দকোষ ও গবেষণামূলক প্রবন্ধ।";
             const homeUrl = "https://quraan.bd/";
-            const ogImage = "https://quraan.bd/og-preview-v2.jpg";
+            const ogImage = "https://quraan.bd/og-preview-v3.jpg";
             const pageKeywords = "কুরআন অন্বেষা, Quran Explorer, Qur'an Explorer, বৈজ্ঞানিক অনুবাদ, Scientific Translation, কুরআনের বৈজ্ঞানিক অনুবাদ, Quran Scientific Translation, আধুনিক ভাবানুবাদ, শব্দে শব্দে কুরআন, তাদাব্বুর, তাফসীর";
 
             if (html.includes("<title>")) {
@@ -1280,8 +1284,8 @@ export default {
     <meta property="og:url" content="${ayahUrl}" />
     <meta property="og:title" content="${escapeHtml(pageTitle)}" />
     <meta property="og:description" content="${escapeHtml(pageDesc)}" />
-    <meta property="og:image" content="https://quraan.bd/og-preview-v2.jpg" />
-    <meta property="og:image:secure_url" content="https://quraan.bd/og-preview-v2.jpg" />
+    <meta property="og:image" content="https://quraan.bd/og-preview-v3.jpg" />
+    <meta property="og:image:secure_url" content="https://quraan.bd/og-preview-v3.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -1289,7 +1293,7 @@ export default {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
     <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
-    <meta name="twitter:image" content="https://quraan.bd/og-preview-v2.jpg" />
+    <meta name="twitter:image" content="https://quraan.bd/og-preview-v3.jpg" />
     <script type="application/ld+json">${ayahJsonLd}</script>`;
 
                 html = html.replace("</head>", `${ayahMetaTags}\n  </head>`);
@@ -1401,8 +1405,8 @@ export default {
     <meta property="og:url" content="${canonicalUrl}" />
     <meta property="og:title" content="${escapeHtml(surahTitle)}" />
     <meta property="og:description" content="${escapeHtml(surahDesc)}" />
-    <meta property="og:image" content="https://quraan.bd/og-preview-v2.jpg" />
-    <meta property="og:image:secure_url" content="https://quraan.bd/og-preview-v2.jpg" />
+    <meta property="og:image" content="https://quraan.bd/og-preview-v3.jpg" />
+    <meta property="og:image:secure_url" content="https://quraan.bd/og-preview-v3.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -1410,7 +1414,7 @@ export default {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(surahTitle)}" />
     <meta name="twitter:description" content="${escapeHtml(surahDesc)}" />
-    <meta name="twitter:image" content="https://quraan.bd/og-preview-v2.jpg" />
+    <meta name="twitter:image" content="https://quraan.bd/og-preview-v3.jpg" />
     <script type="application/ld+json">${surahJsonLd}</script>`;
 
                 html = html.replace("</head>", `${surahMetaTags}\n  </head>`);
