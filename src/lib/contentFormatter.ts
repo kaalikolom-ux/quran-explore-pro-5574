@@ -149,30 +149,17 @@ export function stripDuplicateTitleAndHeroCards(html: string, articleTitle?: str
     }
   );
 
-  // ২. Format 2: <div class="article-lead ...">
-  cleaned = cleaned.replace(
-    /<div class="article-lead space-y-4 mb-8">([\s\S]*?)(?=(?:<div class="border-b|<p|<section|<blockquote|<h2|$))/i,
-    (match, leadPrefix) => {
-      let updated = leadPrefix;
-      updated = updated.replace(/<(?:div|span)[^>]*class="[^"]*(?:inline-flex|flex\s+flex-wrap)[^"]*"[^>]*>[\s\S]*?<\/(?:div|span)>/gi, "");
-      updated = updated.replace(/<h1[^>]*>[\s\S]*?<\/h1>/gi, "");
-      updated = updated.replace(/<h2 class="text-lg sm:text-xl font-medium font-serif text-muted-foreground[^"]*">([\s\S]*?)<\/h2>/gi, (m: any, sub: string) => {
-        return `<p class="text-base sm:text-lg text-muted-foreground font-serif leading-relaxed mb-4">${sub}</p>`;
-      });
-      return `<div class="article-lead space-y-4 mb-8">${updated.trim()}`;
-    }
-  );
+  // ২. Format 2: <div class="article-lead ..."> (ব্যাজ ও মেটাডাটা সহ অপ্রয়োজনীয় লিড কন্টেইনার সম্পূর্ণ পরিষ্কার করা)
+  if (cleaned.startsWith('<div class="article-lead') || cleaned.includes('class="article-lead')) {
+    cleaned = cleaned.replace(
+      /<div class="article-lead[\s\S]*?(?=(?:<p class="lead|<p class="text|<blockquote|<section|<h2[^>]*class="[^"]*text-primary|<h2[^>]*class="[^"]*text-foreground|<div class="border-b[^>]*>\s*<h[23]))/i,
+      ""
+    );
+  }
 
-  // Also catch direct <h1...> tag inside article-lead if any remains
-  cleaned = cleaned.replace(
-    /(<div class="article-lead[^"]*"[^>]*>[\s\S]*?)<h1[^>]*>[\s\S]*?<\/h1>/i,
-    "$1"
-  );
-
-  cleaned = cleaned.replace(
-    /(<div class="article-lead[^"]*"[^>]*>)\s*<(?:div|span)[^>]*class="[^"]*(?:inline-flex|flex\s+flex-wrap)[^"]*"[^>]*>[\s\S]*?<\/(?:div|span)>/i,
-    "$1"
-  );
+  // অবশিষ্ট অতিরিক্ত ড্যাংলিং ট্যাগ পরিষ্কার করা
+  cleaned = cleaned.replace(/^(?:\s*<\/div>|\s*<\/span>|\s*<span>[^<]*<\/span>)+/gi, "");
+  cleaned = cleaned.replace(/^\s*<div class="flex items-center gap-3[^"]*"[^>]*>[\s\S]*?<\/div>/gi, "");
 
   // ৩. Format 3: <!-- ইন্ট্রোডাকশন ব্যানার --> / <!-- ইন্ট্রোডাকশন ও কোর থিসিস কার্ড -->
   cleaned = cleaned.replace(
@@ -203,6 +190,92 @@ export function stripDuplicateTitleAndHeroCards(html: string, articleTitle?: str
     }
     return m;
   });
+
+  // ৬. আর্টিকেলের শুরুতে থাকা রিডান্ডেন্ট মেটাডাটা প্যারাগ্রাফ বা ডুপ্লিকেট শিরোনাম দূর করা
+  // (যেমন: <p>কুরআনিক</p>, <p>গবেষণা</p>, <p>লেখক: আলম এম.</p>, <p>শিরোনাম: ...</p>, <p>🟩 বিশেষ আলোচনা!</p> ইত্যাদি)
+  const cleanStrHelper = (s: string) => (s || "").replace(/<[^>]+>/g, "").replace(/['‘’"“”`–—\-:\s#*🟩🌟📌✨🔴✦•]/g, "").trim().toLowerCase();
+  const normTitle = cleanStrHelper(articleTitle || "");
+
+  let maxIterations = 8;
+  while (maxIterations-- > 0) {
+    const trimmed = cleaned.trim();
+    const blockMatch = trimmed.match(/^<(p|h1|h2|h3|blockquote|div)(?:\s+class="[^"]*")?[^>]*>([\s\S]*?)<\/\1>/i);
+    if (!blockMatch) break;
+
+    const fullBlock = blockMatch[0];
+    const tagName = blockMatch[1].toLowerCase();
+    const rawInner = blockMatch[2];
+    const cleanText = rawInner.replace(/<[^>]+>/g, "").trim();
+    const normText = cleanStrHelper(cleanText);
+
+    if (!cleanText) {
+      cleaned = trimmed.slice(fullBlock.length);
+      continue;
+    }
+
+    const isBadgeResidue =
+      cleanText.length < 80 &&
+      !cleanText.includes("।") &&
+      !cleanText.includes("?") &&
+      (cleanText === "কুরআনিক" ||
+        cleanText === "গবেষণা" ||
+        cleanText === "প্রবন্ধ" ||
+        cleanText === "মুক্তমত" ||
+        cleanText === "কুরআনিক ও ভাষাতাত্ত্বিক গবেষণা" ||
+        cleanText === "কুরআনিক গবেষণা" ||
+        cleanText === "ভাষাতাত্ত্বিক গবেষণা" ||
+        cleanText === "কসমোলজি ও জীবজগৎ" ||
+        cleanText === "কুরআনিক তাদাব্বুর" ||
+        cleanText.startsWith("কুরআনিক") ||
+        cleanText.startsWith("কুরআন ও") ||
+        cleanText.startsWith("কুরআনকেন্দ্রিক") ||
+        cleanText.startsWith("বিজ্ঞানভিত্তিক ও কুরআনিক") ||
+        cleanText.startsWith("ঐশী বাণীমালা") ||
+        cleanText.startsWith("ঐশী অনুশাসন") ||
+        cleanText.startsWith("গবেষণা পত্র") ||
+        cleanText.startsWith("মৌলিক গবেষণা") ||
+        cleanText.startsWith("ক্যাটাগরি") ||
+        cleanText.startsWith("বিষয়") ||
+        cleanText.startsWith("বিষয়") ||
+        cleanText.startsWith("Category") ||
+        cleanText.startsWith("Topic") ||
+        /^(?:কুরআনিক|কুরআন ও বিজ্ঞান|ঐশী অনুশাসন|ঐশী বাণীমালা|গবেষণা পত্র|সূরা\s+[^\n]{1,30}\s+\(\d+:\d+\))\s*(?:•|[•\-])?/i.test(cleanText));
+
+    const isAuthorResidue =
+      cleanText.length < 60 &&
+      (/^(?:লেখক|গবেষক|অনুবাদক)\s*[:ঃ]/i.test(cleanText) ||
+        /^(?:—|–)\s*আলম\s*এম/i.test(cleanText) ||
+        cleanText === "আলম এম." ||
+        cleanText === "তাওফিক উসমানি" ||
+        cleanText === "আব্দুর রহমান" ||
+        cleanText === "এম. লিয়াকত" ||
+        cleanText === "এআর প্রধান");
+
+    const isDateResidue =
+      cleanText.length < 50 &&
+      /^\d{1,2}\s+(?:জানুয়ারি|ফেব্রুয়ারি|মার্চ|এপ্রিল|মে|জুন|জুলাই|আগস্ট|সেপ্টেম্বর|অক্টোবর|নভেম্বর|ডিসেম্বর)\s+\d{4}/i.test(cleanText);
+
+    const hasTitlePrefix = /^(?:শিরোনাম|Title)\s*[:：]/i.test(cleanText);
+    const matchesTitle =
+      normTitle &&
+      (normText === normTitle ||
+        normTitle.includes(normText) ||
+        (normText.length >= 12 && normTitle.startsWith(normText.slice(0, 12))) ||
+        (normTitle.length >= 12 && normText.startsWith(normTitle.slice(0, 12))));
+
+    const isRealSentence = cleanText.length > 80 && cleanText.includes("।") && !hasTitlePrefix;
+    const isTitleDuplication = (hasTitlePrefix || tagName === "h1" || matchesTitle) && !isRealSentence;
+
+    if (isBadgeResidue || isAuthorResidue || isDateResidue || isTitleDuplication) {
+      cleaned = trimmed.slice(fullBlock.length);
+      continue;
+    }
+
+    break;
+  }
+
+  // ৭. শুরুতে থাকা খালি div দূর করা
+  cleaned = cleaned.replace(/^(\s*<div[^>]*>\s*<\/div>\s*)+/, "");
 
   return cleaned.trim();
 }
@@ -631,6 +704,9 @@ export function formatArticleContent(rawHtml: string, articleTitle?: string): st
 
   // **bold** ও *italic* রূপান্তর (ট্যাগের ভেতরের URL অক্ষত রেখে শুধু টেক্সট নোডে কার্যকর)
   html = safeFormatInlineTextInHtml(html);
+
+  // যেকোনো অবশিষ্ট ডুপ্লিকেট শিরোনাম বা ব্যাজ রেজ্যিডিও দূর করা
+  html = stripDuplicateTitleAndHeroCards(html, articleTitle);
 
   return sanitizeHtmlContent(html);
 }
