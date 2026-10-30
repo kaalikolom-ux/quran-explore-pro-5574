@@ -55,8 +55,8 @@ export const Route = createFileRoute("/lexicon")({
         property: "og:description",
         content: "পবিত্র কুরআনের প্রতিটি আরবি শব্দের বাংলা উচ্চারণ, ধাতু, বিজ্ঞানভিত্তিক অর্থ ও গবেষণা শিখুন।",
       },
-      { property: "og:image", content: "https://quraan.bd/og-preview-golden.jpg" },
-      { property: "og:image:secure_url", content: "https://quraan.bd/og-preview-golden.jpg" },
+      { property: "og:image", content: "https://quraan.bd/og-preview-v2.jpg" },
+      { property: "og:image:secure_url", content: "https://quraan.bd/og-preview-v2.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -64,7 +64,7 @@ export const Route = createFileRoute("/lexicon")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "কুরআনিক অভিধান ও শব্দকোষ — কুরআন অন্বেষা | Quran Explorer" },
       { name: "twitter:description", content: "পবিত্র কুরআনের প্রতিটি আরবি শব্দের বাংলা উচ্চারণ, ধাতু, বিজ্ঞানভিত্তিক অর্থ ও গবেষণা শিখুন।" },
-      { name: "twitter:image", content: "https://quraan.bd/og-preview-golden.jpg" },
+      { name: "twitter:image", content: "https://quraan.bd/og-preview-v2.jpg" },
     ],
     links: [
       { rel: "canonical", href: "https://quraan.bd/lexicon" }

@@ -30,14 +30,14 @@ export const Route = createFileRoute("/contact")({
         property: "og:description",
         content: "প্রশ্ন, পরামর্শ বা অনুবাদ সংশোধনের প্রস্তাব পাঠাতে যোগাযোগ করুন।",
       },
-      { property: "og:image", content: "https://quraan.bd/og-preview-golden.jpg" },
-      { property: "og:image:secure_url", content: "https://quraan.bd/og-preview-golden.jpg" },
+      { property: "og:image", content: "https://quraan.bd/og-preview-v2.jpg" },
+      { property: "og:image:secure_url", content: "https://quraan.bd/og-preview-v2.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "পবিত্র কুরআন — বুঝে পড়ুন | কুরআন অন্বেষা" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://quraan.bd/og-preview-golden.jpg" },
+      { name: "twitter:image", content: "https://quraan.bd/og-preview-v2.jpg" },
     ],
     links: [
       { rel: "canonical", href: "https://quraan.bd/contact" }

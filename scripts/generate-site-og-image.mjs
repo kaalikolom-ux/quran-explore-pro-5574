@@ -601,20 +601,24 @@ export async function generateSiteOgImages() {
   const previewJpgPath = path.join(publicDir, 'og-preview.jpg');
   const goldenPngPath = path.join(publicDir, 'og-preview-golden.png');
   const goldenJpgPath = path.join(publicDir, 'og-preview-golden.jpg');
+  const v2PngPath = path.join(publicDir, 'og-preview-v2.png');
+  const v2JpgPath = path.join(publicDir, 'og-preview-v2.jpg');
 
   await sharp(siteSvgBuffer)
     .png({ quality: 95, compressionLevel: 8 })
     .toFile(pngPath);
   fs.copyFileSync(pngPath, previewPngPath);
   fs.copyFileSync(pngPath, goldenPngPath);
-  console.log('✅ Generated public/og-image.png, og-preview.png & og-preview-golden.png (1200x630)');
+  fs.copyFileSync(pngPath, v2PngPath);
+  console.log('✅ Generated public/og-image.png, og-preview.png, og-preview-golden.png & og-preview-v2.png (1200x630)');
 
   await sharp(siteSvgBuffer)
     .jpeg({ quality: 92, mozjpeg: true })
     .toFile(jpgPath);
   fs.copyFileSync(jpgPath, previewJpgPath);
   fs.copyFileSync(jpgPath, goldenJpgPath);
-  console.log('✅ Generated public/og-image.jpg, og-preview.jpg & og-preview-golden.jpg (1200x630)');
+  fs.copyFileSync(jpgPath, v2JpgPath);
+  console.log('✅ Generated public/og-image.jpg, og-preview.jpg, og-preview-golden.jpg & og-preview-v2.jpg (1200x630)');
 
   // 2. Dedicated Photocard OG Image (Ultra Mockup)
   const photocardPngPath = path.join(ogDir, 'photocard.png');
@@ -636,6 +640,8 @@ export async function generateSiteOgImages() {
     fs.copyFileSync(previewJpgPath, path.join(outputPublic, 'og-preview.jpg'));
     fs.copyFileSync(goldenPngPath, path.join(outputPublic, 'og-preview-golden.png'));
     fs.copyFileSync(goldenJpgPath, path.join(outputPublic, 'og-preview-golden.jpg'));
+    fs.copyFileSync(v2PngPath, path.join(outputPublic, 'og-preview-v2.png'));
+    fs.copyFileSync(v2JpgPath, path.join(outputPublic, 'og-preview-v2.jpg'));
 
     const outputOgDir = path.join(outputPublic, 'og');
     if (!fs.existsSync(outputOgDir)) {

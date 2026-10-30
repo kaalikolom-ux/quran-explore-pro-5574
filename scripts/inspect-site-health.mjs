@@ -105,7 +105,7 @@ async function main() {
   );
 
   console.log("\n3. Checking Open Graph & Media Assets...");
-  await checkUrl("Site OG Golden Image", "/og-preview-golden.jpg");
+  await checkUrl("Site OG Golden Image", "/og-preview-v2.jpg");
   await checkUrl("Ali Imran 3:96 OG Banner", "/og/articles/root-words-applied-philosophy-surah-ali-imran-3-96-analysis.png");
   await checkUrl("Favicon SVG", "/favicon.svg");
   await checkUrl("Sitemap XML", "/sitemap.xml", { contains: "urlset" });
