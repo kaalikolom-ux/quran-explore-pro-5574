@@ -169,18 +169,18 @@ function MostCommonWordsPage() {
 
           <p className="max-w-2xl mx-auto text-xs sm:text-sm text-muted-foreground leading-relaxed">
             {lang === "bn"
-              ? "পবিত্র কুরআনে প্রায় ৭৭,৪৩০টি শব্দের পুনরাবৃত্তি ঘটেছে। শীর্ষ ৭০-১০০টি সর্বাধিক ব্যবহৃত শব্দ আয়াত বোঝার প্রায় ৫০% পথ সুগম করে দেয়। নিচে শব্দগুলো তাদের ব্যাকরণগত পদ, পুনরাবৃত্তি সংখ্যা ও আয়াতের উদাহরণসহ সাজানো হলো।"
-              : "Explore the most frequently occurring words in the Holy Quran along with their grammatical classification (Noun, Verb, Particle), frequency, and real contextual Ayah references."}
+              ? "পবিত্র কুরআনে প্রায় ৭৭,৪৩০টি শব্দের পুনরাবৃত্তি ঘটেছে। শীর্ষ ১০০টি সর্বাধিক ব্যবহৃত শব্দ আয়াত বোঝার প্রায় ৬৫% পথ সুগম করে দেয়। নিচে শব্দগুলো তাদের ব্যাকরণগত পদ, পুনরাবৃত্তি সংখ্যা ও আয়াতের উদাহরণসহ সাজানো হলো।"
+              : "Explore the 100 most frequently occurring words in the Holy Quran along with their grammatical classification (Noun, Verb, Particle), frequency, and real contextual Ayah references."}
           </p>
 
           {/* স্ট্যাটস ব্যাজ গ্রিড */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 max-w-3xl mx-auto">
             <div className="p-3 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-xs">
-              <span className="text-xl sm:text-2xl font-bold font-mono text-primary">৭০+</span>
+              <span className="text-xl sm:text-2xl font-bold font-mono text-primary">{words.length}টি</span>
               <p className="text-[11px] text-muted-foreground">{lang === "bn" ? "শীর্ষ মৌলিক শব্দ" : "Core Vocabulary"}</p>
             </div>
             <div className="p-3 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-xs">
-              <span className="text-xl sm:text-2xl font-bold font-mono text-amber-500">~৫০%</span>
+              <span className="text-xl sm:text-2xl font-bold font-mono text-amber-500">~৬৫%</span>
               <p className="text-[11px] text-muted-foreground">{lang === "bn" ? "কুরআন কভারেজ" : "Quranic Coverage"}</p>
             </div>
             <div className="p-3 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-xs">
@@ -248,7 +248,9 @@ function MostCommonWordsPage() {
           <span>
             {lang === "bn" ? "প্রদর্শিত শব্দ:" : "Displaying words:"}{" "}
             <strong className="text-foreground">{filteredWords.length}</strong>{" "}
-            {lang === "bn" ? "টি" : "items"}
+            {lang === "bn"
+              ? `টি ${filteredWords.length !== words.length ? `(মোট ${words.length} টির মধ্যে)` : ""}`
+              : `items ${filteredWords.length !== words.length ? `(of ${words.length})` : ""}`}
           </span>
           <span className="text-[11px]">
             {lang === "bn" ? "ক্রম: সর্বাধিক পুনরাবৃত্তি থেকে নিম্নগামী" : "Sorted by highest frequency"}
