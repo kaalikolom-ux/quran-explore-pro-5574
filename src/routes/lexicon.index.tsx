@@ -38,7 +38,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
-export const Route = createFileRoute("/lexicon")({
+export const Route = createFileRoute("/lexicon/")({
   head: () => ({
     meta: [
       { title: "কুরআনিক অভিধান ও শব্দকোষ (বিজ্ঞানভিত্তিক অর্থ ও উচ্চারণসহ) — Quranic Lexicon | কুরআন অন্বেষা" },

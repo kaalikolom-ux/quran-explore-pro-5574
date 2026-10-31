@@ -16,7 +16,6 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BookmarksRouteImport } from './routes/bookmarks'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DownloadRouteImport } from './routes/download'
-import { Route as LexiconRouteImport } from './routes/lexicon'
 import { Route as OnneshaRouteImport } from './routes/onnesha'
 import { Route as PhotocardRouteImport } from './routes/photocard'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -29,6 +28,8 @@ import { Route as ArticlesSlugRouteImport } from './routes/articles.$slug'
 import { Route as ArticlesTopicsRouteImport } from './routes/articles.topics'
 import { Route as AuthorsIndexRouteImport } from './routes/authors.index'
 import { Route as AuthorsIdRouteImport } from './routes/authors.$id'
+import { Route as LexiconIndexRouteImport } from './routes/lexicon.index'
+import { Route as LexiconMostCommonWordsRouteImport } from './routes/lexicon.most-common-words'
 import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as SurahIdRouteImport } from './routes/surah.$id'
 import { Route as ApiAdminCacheRouteImport } from './routes/api/admin/cache'
@@ -43,6 +44,7 @@ import { Route as ApiPublicAyahLexiconRouteImport } from './routes/api/public/ay
 import { Route as ApiPublicBookmarksRouteImport } from './routes/api/public/bookmarks'
 import { Route as ApiPublicCategoriesRouteImport } from './routes/api/public/categories'
 import { Route as ApiPublicCommentsRouteImport } from './routes/api/public/comments'
+import { Route as ApiPublicCommonWordsRouteImport } from './routes/api/public/common-words'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as ApiPublicD1StatusRouteImport } from './routes/api/public/d1-status'
 import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/indexnow'
@@ -89,11 +91,6 @@ const ContactRoute = ContactRouteImport.update({
 const DownloadRoute = DownloadRouteImport.update({
   id: '/download',
   path: '/download',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LexiconRoute = LexiconRouteImport.update({
-  id: '/lexicon',
-  path: '/lexicon',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OnneshaRoute = OnneshaRouteImport.update({
@@ -154,6 +151,16 @@ const AuthorsIndexRoute = AuthorsIndexRouteImport.update({
 const AuthorsIdRoute = AuthorsIdRouteImport.update({
   id: '/authors/$id',
   path: '/authors/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LexiconIndexRoute = LexiconIndexRouteImport.update({
+  id: '/lexicon/',
+  path: '/lexicon/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LexiconMostCommonWordsRoute = LexiconMostCommonWordsRouteImport.update({
+  id: '/lexicon/most-common-words',
+  path: '/lexicon/most-common-words',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PSlugRoute = PSlugRouteImport.update({
@@ -224,6 +231,11 @@ const ApiPublicCategoriesRoute = ApiPublicCategoriesRouteImport.update({
 const ApiPublicCommentsRoute = ApiPublicCommentsRouteImport.update({
   id: '/api/public/comments',
   path: '/api/public/comments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCommonWordsRoute = ApiPublicCommonWordsRouteImport.update({
+  id: '/api/public/common-words',
+  path: '/api/public/common-words',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
@@ -298,7 +310,6 @@ export interface FileRoutesByFullPath {
   '/bookmarks': typeof BookmarksRoute
   '/contact': typeof ContactRoute
   '/download': typeof DownloadRoute
-  '/lexicon': typeof LexiconRoute
   '/onnesha': typeof OnneshaRoute
   '/photocard': typeof PhotocardRoute
   '/privacy': typeof PrivacyRoute
@@ -309,10 +320,12 @@ export interface FileRoutesByFullPath {
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/topics': typeof ArticlesTopicsRoute
   '/authors/$id': typeof AuthorsIdRoute
+  '/lexicon/most-common-words': typeof LexiconMostCommonWordsRoute
   '/p/$slug': typeof PSlugRoute
   '/surah/$id': typeof SurahIdRoute
   '/articles/': typeof ArticlesIndexRoute
   '/authors/': typeof AuthorsIndexRoute
+  '/lexicon/': typeof LexiconIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/admin/contact-messages': typeof ApiAdminContactMessagesRoute
   '/api/public/ai-search': typeof ApiPublicAiSearchRoute
@@ -325,6 +338,7 @@ export interface FileRoutesByFullPath {
   '/api/public/bookmarks': typeof ApiPublicBookmarksRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
   '/api/public/comments': typeof ApiPublicCommentsRoute
+  '/api/public/common-words': typeof ApiPublicCommonWordsRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/d1-status': typeof ApiPublicD1StatusRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
@@ -346,7 +360,6 @@ export interface FileRoutesByTo {
   '/bookmarks': typeof BookmarksRoute
   '/contact': typeof ContactRoute
   '/download': typeof DownloadRoute
-  '/lexicon': typeof LexiconRoute
   '/onnesha': typeof OnneshaRoute
   '/photocard': typeof PhotocardRoute
   '/privacy': typeof PrivacyRoute
@@ -357,10 +370,12 @@ export interface FileRoutesByTo {
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/topics': typeof ArticlesTopicsRoute
   '/authors/$id': typeof AuthorsIdRoute
+  '/lexicon/most-common-words': typeof LexiconMostCommonWordsRoute
   '/p/$slug': typeof PSlugRoute
   '/surah/$id': typeof SurahIdRoute
   '/articles': typeof ArticlesIndexRoute
   '/authors': typeof AuthorsIndexRoute
+  '/lexicon': typeof LexiconIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/admin/contact-messages': typeof ApiAdminContactMessagesRoute
   '/api/public/ai-search': typeof ApiPublicAiSearchRoute
@@ -373,6 +388,7 @@ export interface FileRoutesByTo {
   '/api/public/bookmarks': typeof ApiPublicBookmarksRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
   '/api/public/comments': typeof ApiPublicCommentsRoute
+  '/api/public/common-words': typeof ApiPublicCommonWordsRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/d1-status': typeof ApiPublicD1StatusRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
@@ -395,7 +411,6 @@ export interface FileRoutesById {
   '/bookmarks': typeof BookmarksRoute
   '/contact': typeof ContactRoute
   '/download': typeof DownloadRoute
-  '/lexicon': typeof LexiconRoute
   '/onnesha': typeof OnneshaRoute
   '/photocard': typeof PhotocardRoute
   '/privacy': typeof PrivacyRoute
@@ -406,10 +421,12 @@ export interface FileRoutesById {
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/topics': typeof ArticlesTopicsRoute
   '/authors/$id': typeof AuthorsIdRoute
+  '/lexicon/most-common-words': typeof LexiconMostCommonWordsRoute
   '/p/$slug': typeof PSlugRoute
   '/surah/$id': typeof SurahIdRoute
   '/articles/': typeof ArticlesIndexRoute
   '/authors/': typeof AuthorsIndexRoute
+  '/lexicon/': typeof LexiconIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/admin/contact-messages': typeof ApiAdminContactMessagesRoute
   '/api/public/ai-search': typeof ApiPublicAiSearchRoute
@@ -422,6 +439,7 @@ export interface FileRoutesById {
   '/api/public/bookmarks': typeof ApiPublicBookmarksRoute
   '/api/public/categories': typeof ApiPublicCategoriesRoute
   '/api/public/comments': typeof ApiPublicCommentsRoute
+  '/api/public/common-words': typeof ApiPublicCommonWordsRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/api/public/d1-status': typeof ApiPublicD1StatusRoute
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
@@ -445,7 +463,6 @@ export interface FileRouteTypes {
     | '/bookmarks'
     | '/contact'
     | '/download'
-    | '/lexicon'
     | '/onnesha'
     | '/photocard'
     | '/privacy'
@@ -456,10 +473,12 @@ export interface FileRouteTypes {
     | '/articles/$slug'
     | '/articles/topics'
     | '/authors/$id'
+    | '/lexicon/most-common-words'
     | '/p/$slug'
     | '/surah/$id'
     | '/articles/'
     | '/authors/'
+    | '/lexicon/'
     | '/api/admin/cache'
     | '/api/admin/contact-messages'
     | '/api/public/ai-search'
@@ -472,6 +491,7 @@ export interface FileRouteTypes {
     | '/api/public/bookmarks'
     | '/api/public/categories'
     | '/api/public/comments'
+    | '/api/public/common-words'
     | '/api/public/contact'
     | '/api/public/d1-status'
     | '/api/public/indexnow'
@@ -493,7 +513,6 @@ export interface FileRouteTypes {
     | '/bookmarks'
     | '/contact'
     | '/download'
-    | '/lexicon'
     | '/onnesha'
     | '/photocard'
     | '/privacy'
@@ -504,10 +523,12 @@ export interface FileRouteTypes {
     | '/articles/$slug'
     | '/articles/topics'
     | '/authors/$id'
+    | '/lexicon/most-common-words'
     | '/p/$slug'
     | '/surah/$id'
     | '/articles'
     | '/authors'
+    | '/lexicon'
     | '/api/admin/cache'
     | '/api/admin/contact-messages'
     | '/api/public/ai-search'
@@ -520,6 +541,7 @@ export interface FileRouteTypes {
     | '/api/public/bookmarks'
     | '/api/public/categories'
     | '/api/public/comments'
+    | '/api/public/common-words'
     | '/api/public/contact'
     | '/api/public/d1-status'
     | '/api/public/indexnow'
@@ -541,7 +563,6 @@ export interface FileRouteTypes {
     | '/bookmarks'
     | '/contact'
     | '/download'
-    | '/lexicon'
     | '/onnesha'
     | '/photocard'
     | '/privacy'
@@ -552,10 +573,12 @@ export interface FileRouteTypes {
     | '/articles/$slug'
     | '/articles/topics'
     | '/authors/$id'
+    | '/lexicon/most-common-words'
     | '/p/$slug'
     | '/surah/$id'
     | '/articles/'
     | '/authors/'
+    | '/lexicon/'
     | '/api/admin/cache'
     | '/api/admin/contact-messages'
     | '/api/public/ai-search'
@@ -568,6 +591,7 @@ export interface FileRouteTypes {
     | '/api/public/bookmarks'
     | '/api/public/categories'
     | '/api/public/comments'
+    | '/api/public/common-words'
     | '/api/public/contact'
     | '/api/public/d1-status'
     | '/api/public/indexnow'
@@ -590,7 +614,6 @@ export interface RootRouteChildren {
   BookmarksRoute: typeof BookmarksRoute
   ContactRoute: typeof ContactRoute
   DownloadRoute: typeof DownloadRoute
-  LexiconRoute: typeof LexiconRoute
   OnneshaRoute: typeof OnneshaRoute
   PhotocardRoute: typeof PhotocardRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -601,10 +624,12 @@ export interface RootRouteChildren {
   ArticlesSlugRoute: typeof ArticlesSlugRoute
   ArticlesTopicsRoute: typeof ArticlesTopicsRoute
   AuthorsIdRoute: typeof AuthorsIdRoute
+  LexiconMostCommonWordsRoute: typeof LexiconMostCommonWordsRoute
   PSlugRoute: typeof PSlugRoute
   SurahIdRoute: typeof SurahIdRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   AuthorsIndexRoute: typeof AuthorsIndexRoute
+  LexiconIndexRoute: typeof LexiconIndexRoute
   ApiAdminCacheRoute: typeof ApiAdminCacheRoute
   ApiAdminContactMessagesRoute: typeof ApiAdminContactMessagesRoute
   ApiPublicAiSearchRoute: typeof ApiPublicAiSearchRoute
@@ -617,6 +642,7 @@ export interface RootRouteChildren {
   ApiPublicBookmarksRoute: typeof ApiPublicBookmarksRoute
   ApiPublicCategoriesRoute: typeof ApiPublicCategoriesRoute
   ApiPublicCommentsRoute: typeof ApiPublicCommentsRoute
+  ApiPublicCommonWordsRoute: typeof ApiPublicCommonWordsRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
   ApiPublicD1StatusRoute: typeof ApiPublicD1StatusRoute
   ApiPublicIndexnowRoute: typeof ApiPublicIndexnowRoute
@@ -680,13 +706,6 @@ declare module '@tanstack/react-router' {
       path: '/download'
       fullPath: '/download'
       preLoaderRoute: typeof DownloadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lexicon': {
-      id: '/lexicon'
-      path: '/lexicon'
-      fullPath: '/lexicon'
-      preLoaderRoute: typeof LexiconRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/onnesha': {
@@ -771,6 +790,20 @@ declare module '@tanstack/react-router' {
       path: '/authors/$id'
       fullPath: '/authors/$id'
       preLoaderRoute: typeof AuthorsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lexicon/': {
+      id: '/lexicon/'
+      path: '/lexicon'
+      fullPath: '/lexicon/'
+      preLoaderRoute: typeof LexiconIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lexicon/most-common-words': {
+      id: '/lexicon/most-common-words'
+      path: '/lexicon/most-common-words'
+      fullPath: '/lexicon/most-common-words'
+      preLoaderRoute: typeof LexiconMostCommonWordsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/p/$slug': {
@@ -871,6 +904,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCommentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/common-words': {
+      id: '/api/public/common-words'
+      path: '/api/public/common-words'
+      fullPath: '/api/public/common-words'
+      preLoaderRoute: typeof ApiPublicCommonWordsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/contact': {
       id: '/api/public/contact'
       path: '/api/public/contact'
@@ -966,7 +1006,6 @@ const rootRouteChildren: RootRouteChildren = {
   BookmarksRoute: BookmarksRoute,
   ContactRoute: ContactRoute,
   DownloadRoute: DownloadRoute,
-  LexiconRoute: LexiconRoute,
   OnneshaRoute: OnneshaRoute,
   PhotocardRoute: PhotocardRoute,
   PrivacyRoute: PrivacyRoute,
@@ -977,10 +1016,12 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesSlugRoute: ArticlesSlugRoute,
   ArticlesTopicsRoute: ArticlesTopicsRoute,
   AuthorsIdRoute: AuthorsIdRoute,
+  LexiconMostCommonWordsRoute: LexiconMostCommonWordsRoute,
   PSlugRoute: PSlugRoute,
   SurahIdRoute: SurahIdRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
   AuthorsIndexRoute: AuthorsIndexRoute,
+  LexiconIndexRoute: LexiconIndexRoute,
   ApiAdminCacheRoute: ApiAdminCacheRoute,
   ApiAdminContactMessagesRoute: ApiAdminContactMessagesRoute,
   ApiPublicAiSearchRoute: ApiPublicAiSearchRoute,
@@ -993,6 +1034,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicBookmarksRoute: ApiPublicBookmarksRoute,
   ApiPublicCategoriesRoute: ApiPublicCategoriesRoute,
   ApiPublicCommentsRoute: ApiPublicCommentsRoute,
+  ApiPublicCommonWordsRoute: ApiPublicCommonWordsRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
   ApiPublicD1StatusRoute: ApiPublicD1StatusRoute,
   ApiPublicIndexnowRoute: ApiPublicIndexnowRoute,

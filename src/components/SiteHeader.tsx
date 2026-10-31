@@ -30,7 +30,8 @@ import {
   Users,
   ShieldCheck,
   Clock,
-  HelpCircle
+  HelpCircle,
+  BarChart3
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePrefs, type ThemeMode } from "@/lib/prefs";
@@ -83,6 +84,7 @@ export function SiteHeader() {
   const [photocardOpen, setPhotocardOpen] = useState(false);
   const [articlesDropdownOpen, setArticlesDropdownOpen] = useState(false);
   const [photocardDropdownOpen, setPhotocardDropdownOpen] = useState(false);
+  const [lexiconDropdownOpen, setLexiconDropdownOpen] = useState(false);
   const [topicSubmenuOpen, setTopicSubmenuOpen] = useState(false);
   const [featuredSubmenuOpen, setFeaturedSubmenuOpen] = useState(false);
   const { user } = useSession();
@@ -96,6 +98,7 @@ export function SiteHeader() {
   const closeArticlesMenu = () => {
     setArticlesDropdownOpen(false);
     setPhotocardDropdownOpen(false);
+    setLexiconDropdownOpen(false);
     setTopicSubmenuOpen(false);
     setFeaturedSubmenuOpen(false);
     if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
@@ -270,6 +273,76 @@ export function SiteHeader() {
                             <div className="flex flex-col">
                               <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-black">{lang === "bn" ? "প্রো ফটোকার্ড (Studio)" : "Pro Studio"}</span>
                               <span className="text-[10px] text-muted-foreground group-hover:text-black/80">{lang === "bn" ? "শব্দে-শব্দে ও বহু অনুবাদ" : "Word-by-word & deep"}</span>
+                            </div>
+                          </Link>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              if (item.to === "/lexicon") {
+                const isLexiconActive = currentPath === "/lexicon" || currentPath.startsWith("/lexicon/");
+                return (
+                  <div
+                    key={item.to}
+                    className="relative"
+                    onMouseEnter={() => setLexiconDropdownOpen(true)}
+                    onMouseLeave={() => setLexiconDropdownOpen(false)}
+                  >
+                    <Link
+                      to="/lexicon"
+                      title={item.label}
+                      onClick={() => setLexiconDropdownOpen(false)}
+                      className={`group flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2 2xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap ${
+                        isLexiconActive
+                          ? "golden-active bg-[#b88e58] hover:bg-[#c99f66] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)]"
+                          : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black hover:font-bold hover:shadow-xs"
+                      }`}
+                    >
+                      <BookA className={`size-3.5 shrink-0 transition-colors ${isLexiconActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
+                      <span className={`transition-colors ${isLexiconActive ? "text-black font-bold" : "text-foreground/90 dark:text-zinc-200 group-hover:text-black group-hover:font-bold"}`}>{item.label}</span>
+                      <ChevronRight className={`size-3 transition-transform ml-0.5 ${isLexiconActive ? "text-black opacity-90" : "opacity-70 text-muted-foreground dark:text-zinc-400 group-hover:text-black"} ${lexiconDropdownOpen ? "rotate-90" : ""}`} />
+                    </Link>
+
+                    {/* অভিধান সাব-মেনু: মূল অভিধান ও শব্দকোষ বিশ্লেষণ */}
+                    {lexiconDropdownOpen && (
+                      <div className="absolute top-full left-0 pt-1 z-50 min-w-[250px] animate-in fade-in-50 zoom-in-95 duration-100">
+                        <div className="rounded-xl border border-border/80 bg-popover/98 backdrop-blur-md p-1.5 shadow-xl text-xs space-y-1">
+                          <Link
+                            to="/lexicon"
+                            onClick={() => setLexiconDropdownOpen(false)}
+                            className="group golden-hover flex items-center gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black transition-colors"
+                          >
+                            <span className="p-1 rounded-md bg-primary/15 text-primary group-hover:bg-black/20 group-hover:text-black shrink-0">
+                              <BookA className="size-3.5" />
+                            </span>
+                            <div className="flex flex-col">
+                              <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-black">
+                                {lang === "bn" ? "কুরআনিক অভিধান (Lexicon)" : "Quranic Lexicon"}
+                              </span>
+                              <span className="text-[10px] text-muted-foreground group-hover:text-black/80">
+                                {lang === "bn" ? "১,৬০০+ মূল ধাতু ও পরিভাষা" : "1,600+ Arabic roots & index"}
+                              </span>
+                            </div>
+                          </Link>
+
+                          <Link
+                            to="/lexicon/most-common-words"
+                            onClick={() => setLexiconDropdownOpen(false)}
+                            className="group golden-hover flex items-center gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black transition-colors"
+                          >
+                            <span className="p-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 group-hover:bg-black/20 group-hover:text-black shrink-0">
+                              <BarChart3 className="size-3.5" />
+                            </span>
+                            <div className="flex flex-col">
+                              <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-black">
+                                {lang === "bn" ? "শব্দকোষ ও বিশ্লেষণ" : "Most Common Words"}
+                              </span>
+                              <span className="text-[10px] text-muted-foreground group-hover:text-black/80">
+                                {lang === "bn" ? "কুরআনের সর্বাধিক ব্যবহৃত শব্দসমূহ" : "Top frequent Quranic vocabulary"}
+                              </span>
                             </div>
                           </Link>
                         </div>

@@ -316,6 +316,32 @@ export function SiteBottomBar() {
                       <span className={isActive ? "text-black font-bold" : "group-hover:text-black group-hover:font-bold"}>{item.label}</span>
                     </Link>
 
+                    {/* অভিধান সাব-মেনু: মূল অভিধান ও শব্দকোষ বিশ্লেষণ */}
+                    {item.to === "/lexicon" && (
+                      <div className="pl-4 space-y-1 my-1.5 border-l-2 border-[#b88e58]/30 ml-5">
+                        <Link
+                          to="/lexicon"
+                          onClick={() => setMobileOpen(false)}
+                          className="group flex items-center justify-between px-3 py-1.5 rounded-lg text-xs text-muted-foreground hover:bg-[#b88e58] hover:text-black hover:font-bold transition-colors"
+                        >
+                          <span className="group-hover:text-black font-medium">
+                            {lang === "bn" ? "কুরআনিক অভিধান (Lexicon)" : "Quranic Lexicon"}
+                          </span>
+                          <ChevronRight className="size-3 opacity-40 group-hover:text-black group-hover:opacity-100" />
+                        </Link>
+                        <Link
+                          to="/lexicon/most-common-words"
+                          onClick={() => setMobileOpen(false)}
+                          className="group flex items-center justify-between px-3 py-1.5 rounded-lg text-xs text-muted-foreground hover:bg-[#b88e58] hover:text-black hover:font-bold transition-colors"
+                        >
+                          <span className="group-hover:text-black font-medium">
+                            {lang === "bn" ? "শব্দকোষ ও বিশ্লেষণ (সর্বাধিক ব্যবহৃত শব্দ)" : "Most Common Words"}
+                          </span>
+                          <ChevronRight className="size-3 opacity-40 group-hover:text-black group-hover:opacity-100" />
+                        </Link>
+                      </div>
+                    )}
+
                     {/* ফিচার্ড পোস্ট (সর্বাধিক পঠিত ১৫টি) ও ক্যাটাগরিসমূহ */}
                     {item.to === "/articles" && (
                       <div className="pl-4 space-y-1.5 my-1.5 border-l-2 border-[#b88e58]/30 ml-5">
