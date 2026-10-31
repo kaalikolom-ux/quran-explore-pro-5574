@@ -146,12 +146,9 @@ export function normalizeHeadersFile(filePath) {
     const m = sections.get(ogRoute);
     m.set("cache-control", {
       originalName: "Cache-Control",
-      value: "public, max-age=0, must-revalidate",
+      value: "public, max-age=86400, s-maxage=604800",
     });
-    m.set("cloudflare-cdn-cache-control", {
-      originalName: "Cloudflare-CDN-Cache-Control",
-      value: "no-cache",
-    });
+    m.delete("cloudflare-cdn-cache-control");
     m.set("access-control-allow-origin", {
       originalName: "Access-Control-Allow-Origin",
       value: "*",

@@ -1,61 +1,49 @@
 /og-preview-v3.png
-  Cache-Control: public, max-age=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-cache
+  Cache-Control: public, max-age=86400, s-maxage=604800
   Access-Control-Allow-Origin: *
 
 /og-preview-v3.jpg
-  Cache-Control: public, max-age=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-cache
+  Cache-Control: public, max-age=86400, s-maxage=604800
   Access-Control-Allow-Origin: *
 
 /og-preview-v2.png
-  Cache-Control: public, max-age=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-cache
+  Cache-Control: public, max-age=86400, s-maxage=604800
   Access-Control-Allow-Origin: *
 
 /og-preview-v2.jpg
-  Cache-Control: public, max-age=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-cache
+  Cache-Control: public, max-age=86400, s-maxage=604800
   Access-Control-Allow-Origin: *
 
 /og-preview-golden.jpg
-  Cache-Control: public, max-age=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-cache
+  Cache-Control: public, max-age=86400, s-maxage=604800
   Access-Control-Allow-Origin: *
 
 /og-preview-golden.png
-  Cache-Control: public, max-age=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-cache
+  Cache-Control: public, max-age=86400, s-maxage=604800
   Access-Control-Allow-Origin: *
 
 /og/articles/*
-  Cache-Control: public, max-age=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-cache
+  Cache-Control: public, max-age=86400, s-maxage=604800
   Access-Control-Allow-Origin: *
 
 /og/*
-  Cache-Control: public, max-age=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-cache
+  Cache-Control: public, max-age=86400, s-maxage=604800
   Access-Control-Allow-Origin: *
 
 /og-preview.png
-  Cache-Control: public, max-age=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-cache
+  Cache-Control: public, max-age=86400, s-maxage=604800
   Access-Control-Allow-Origin: *
 
 /og-preview.jpg
-  Cache-Control: public, max-age=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-cache
+  Cache-Control: public, max-age=86400, s-maxage=604800
   Access-Control-Allow-Origin: *
 
 /og-image.png
-  Cache-Control: public, max-age=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-cache
+  Cache-Control: public, max-age=86400, s-maxage=604800
   Access-Control-Allow-Origin: *
 
 /og-image.jpg
-  Cache-Control: public, max-age=0, must-revalidate
-  Cloudflare-CDN-Cache-Control: no-cache
+  Cache-Control: public, max-age=86400, s-maxage=604800
   Access-Control-Allow-Origin: *
 
 /embed/*

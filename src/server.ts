@@ -1016,7 +1016,15 @@ export default {
                 const pageTitle = postTitle ? `${postTitle} | কুরআন অন্বেষা` : "কুরআন অন্বেষা — আর্টিকেল | Quran Explorer";
                 const socialTitle = postTitle || pageTitle;
                 const pageDesc = art.excerpt_bn || art.excerpt_en || "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
-                const ogImage = `https://quraan.bd/og/articles/${canonicalSlug}.png?v=gold`;
+                let rawOg = art.cover_image_url || `https://quraan.bd/og/articles/${canonicalSlug}.png`;
+                if (rawOg.startsWith("//")) {
+                  rawOg = `https:${rawOg}`;
+                } else if (rawOg.startsWith("/")) {
+                  rawOg = `https://quraan.bd${rawOg}`;
+                } else if (!rawOg.startsWith("http://") && !rawOg.startsWith("https://")) {
+                  rawOg = `https://quraan.bd/${rawOg}`;
+                }
+                const ogImage = rawOg.replace(/\?v=[^&]+/, "");
 
                 // Replace title tag
                 if (html.includes("<title>")) {
@@ -1037,16 +1045,22 @@ export default {
     <meta property="og:url" content="${articleUrl}" />
     <meta property="og:title" content="${escapeHtml(socialTitle)}" />
     <meta property="og:description" content="${escapeHtml(pageDesc)}" />
+    <meta property="og:site_name" content="কুরআন অন্বেষা — Quran Explorer" />
     <meta property="og:image" content="${ogImage}" />
+    <meta property="og:image:url" content="${ogImage}" />
     <meta property="og:image:secure_url" content="${ogImage}" />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:type" content="${ogImage.endsWith('.png') ? 'image/png' : 'image/jpeg'}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${escapeHtml(socialTitle)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(socialTitle)}" />
     <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
-    <meta name="twitter:image" content="${ogImage}" />`;
+    <meta name="twitter:image" content="${ogImage}" />
+    <meta name="twitter:image:src" content="${ogImage}" />
+    <meta name="thumbnail" content="${ogImage}" />
+    <meta itemprop="image" content="${ogImage}" />
+    <link rel="image_src" href="${ogImage}" />`;
 
                 html = html.replace("</head>", `${metaTags}\n  </head>`);
               }

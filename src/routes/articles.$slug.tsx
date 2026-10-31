@@ -448,9 +448,15 @@ export const Route = createFileRoute("/articles/$slug")({
     const canonicalSlug = meta?.slug || effectiveSlug || cleanSlug || params.slug;
     const articleUrl = `https://quraan.bd/articles/${canonicalSlug}`;
     const authorName = meta?.author?.name_bn || meta?.author?.name_en || "আলম এম.";
-    const articleImage =
-      meta?.cover_image_url ||
-      `https://quraan.bd/og/articles/${canonicalSlug}.png?v=gold`;
+    let rawImage = meta?.cover_image_url || `https://quraan.bd/og/articles/${canonicalSlug}.png`;
+    if (rawImage.startsWith("//")) {
+      rawImage = `https:${rawImage}`;
+    } else if (rawImage.startsWith("/")) {
+      rawImage = `https://quraan.bd${rawImage}`;
+    } else if (!rawImage.startsWith("http://") && !rawImage.startsWith("https://")) {
+      rawImage = `https://quraan.bd/${rawImage}`;
+    }
+    const articleImage = rawImage.replace(/\?v=[^&]+/, "");
     const publishDate = meta?.published_at || meta?.created_at || new Date().toISOString();
     const modifiedDate = meta?.updated_at || meta?.published_at || meta?.created_at || new Date().toISOString();
 
@@ -518,6 +524,7 @@ export const Route = createFileRoute("/articles/$slug")({
         { property: "og:title", content: socialTitle },
         { property: "og:description", content: pageDesc },
         { property: "og:image", content: articleImage },
+        { property: "og:image:url", content: articleImage },
         { property: "og:image:secure_url", content: articleImage },
         { property: "og:image:type", content: articleImage.endsWith(".png") ? "image/png" : "image/jpeg" },
         { property: "og:image:width", content: "1200" },
@@ -527,9 +534,13 @@ export const Route = createFileRoute("/articles/$slug")({
         { name: "twitter:title", content: socialTitle },
         { name: "twitter:description", content: pageDesc },
         { name: "twitter:image", content: articleImage },
+        { name: "twitter:image:src", content: articleImage },
+        { name: "thumbnail", content: articleImage },
+        { itemProp: "image", content: articleImage },
       ],
       links: [
         { rel: "canonical", href: articleUrl },
+        { rel: "image_src", href: articleImage },
       ],
       scripts: [
         {
