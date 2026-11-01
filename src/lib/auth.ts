@@ -102,7 +102,6 @@ if (typeof window !== "undefined") {
             const parsed = JSON.parse(item);
             if (parsed?.user) {
               _currentSession = toCompatibleSession(parsed);
-              _sessionLoaded = true;
               break;
             }
           }
@@ -112,6 +111,9 @@ if (typeof window !== "undefined") {
   } catch {
     // Ignore JSON parse errors
   }
+
+  // Always mark session as resolved on client bootstrap
+  _sessionLoaded = true;
 
   // Verify session with Edge backend in the background
   const token = getStoredAuthToken();
@@ -206,7 +208,10 @@ export function setCachedSession(session: any) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(_currentSession));
       if (_currentSession.access_token) {
         localStorage.setItem(TOKEN_KEY, _currentSession.access_token);
-        document.cookie = `quran_anwesha_token=${_currentSession.access_token}; path=/; max-age=${3600 * 24 * 30}; SameSite=Lax`;
+        document.cookie = `quran_anwesha_token=${_currentSession.access_token}; path=/; max-age=${3600 * 24 * 30}; SameSite=Lax; Secure`;
+        try {
+          document.cookie = `quran_anwesha_token=${_currentSession.access_token}; path=/; domain=.quraan.bd; max-age=${3600 * 24 * 30}; SameSite=Lax; Secure`;
+        } catch {}
       }
       if (_currentSession.user?.id) {
         localStorage.setItem(`is_admin_${_currentSession.user.id}`, _currentSession.user.isAdmin ? "true" : "false");
@@ -214,7 +219,10 @@ export function setCachedSession(session: any) {
     } else {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(TOKEN_KEY);
-      document.cookie = "quran_anwesha_token=; path=/; max-age=0; SameSite=Lax";
+      document.cookie = "quran_anwesha_token=; path=/; max-age=0; SameSite=Lax; Secure";
+      try {
+        document.cookie = "quran_anwesha_token=; path=/; domain=.quraan.bd; max-age=0; SameSite=Lax; Secure";
+      } catch {}
     }
   }
 
@@ -230,7 +238,7 @@ export function onAuthChange(callback: (session: Session | null) => void) {
 
 export function useSession() {
   const [session, setSession] = useState<Session | null>(() => _currentSession);
-  const [loading, setLoading] = useState<boolean>(() => !_sessionLoaded);
+  const [loading, setLoading] = useState<boolean>(() => (typeof window === "undefined" ? true : !_sessionLoaded));
 
   useEffect(() => {
     const handler = (s: Session | null) => {
@@ -238,10 +246,8 @@ export function useSession() {
       setLoading(false);
     };
 
-    if (_sessionLoaded) {
-      setSession(_currentSession);
-      setLoading(false);
-    }
+    setSession(_currentSession);
+    setLoading(false);
 
     _listeners.add(handler);
     return () => {

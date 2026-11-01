@@ -671,6 +671,15 @@ function AdminPage() {
   const [activeTab, setActiveTab] = useState(search?.tab || "dashboard");
   const [importModalType, setImportModalType] = useState<"wordpress" | "blogger" | null>(null);
 
+  // Safety fallback: prevent admin loading spinner from hanging indefinitely
+  const [authTimedOut, setAuthTimedOut] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setAuthTimedOut(true);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
   const handleLogout = async () => {
     try {
       setUserDropdown(false);
@@ -1054,7 +1063,7 @@ function AdminPage() {
     offline: "অফলাইন ডেটা সিঙ্ক ও ক্যাশ স্ট্যাটাস",
   };
 
-  if (loading || (user && roleLoading)) {
+  if (!authTimedOut && (loading || (user && roleLoading))) {
     return (
       <div className="flex h-screen items-center justify-center bg-[#1d2327]">
         <div className="flex flex-col items-center gap-3">
@@ -1075,7 +1084,7 @@ function AdminPage() {
           <h2 className="text-lg font-semibold text-[#1d2327]">অ্যাডমিন প্রবেশাধিকার সংরক্ষিত</h2>
           <p className="mt-1 text-xs text-[#646970]">শুধুমাত্র অনুমোদিত অ্যাডমিন এই প্যানেলে প্রবেশ করতে পারবেন।</p>
           <Button asChild className="mt-5 w-full bg-[#2271b1] hover:bg-[#135e96] text-white">
-            <Link to="/auth">লগইন করুন (Log In)</Link>
+            <Link to="/auth" search={{ redirect: "/admin" }}>লগইন করুন (Log In)</Link>
           </Button>
         </div>
       </div>
