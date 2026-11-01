@@ -823,7 +823,7 @@ export function RegisteredUsersAdmin({
                 <div className="space-y-1">
                   <p><strong className="text-foreground">Authorized JavaScript origins-এ ডোমেইনগুলো যুক্ত করুন:</strong></p>
                   <div className="flex flex-wrap gap-2 pt-1 font-mono text-[11px]">
-                    <span className="px-2 py-0.5 rounded bg-muted text-foreground border border-border select-all">https://quraan.bd</span>
+                    <span className="px-2 py-0.5 rounded bg-muted text-foreground border border-border select-all">https://www.quraan.bd</span>
                     <span className="px-2 py-0.5 rounded bg-muted text-foreground border border-border select-all">https://www.quraan.bd</span>
                     <span className="px-2 py-0.5 rounded bg-muted text-foreground border border-border select-all">https://wooniche.com</span>
                     <span className="px-2 py-0.5 rounded bg-muted text-foreground border border-border select-all">https://www.wooniche.com</span>

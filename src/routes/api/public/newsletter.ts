@@ -99,7 +99,7 @@ export const Route = createFileRoute("/api/public/newsletter")({
     <h1>সফলভাবে আনসাবস্ক্রাইব করা হয়েছে</h1>
     <div class="badge">${cleanEmail}</div>
     <p>আপনার ইমেইলটি আমাদের নিউজলেটার তালিকা থেকে অপসারণ করা হয়েছে। ভবিষ্যতে আপনি আর স্বয়ংক্রিয় নোটিফিকেশন ইমেইল পাবেন না।</p>
-    <a href="https://quraan.bd" class="btn">কুরআন অন্বেষায় ফিরে যান</a>
+    <a href="https://www.quraan.bd" class="btn">কুরআন অন্বেষায় ফিরে যান</a>
   </div>
 </body>
 </html>`;

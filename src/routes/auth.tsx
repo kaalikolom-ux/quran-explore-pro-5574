@@ -38,7 +38,7 @@ export const Route = createFileRoute("/auth")({
       { property: "og:description", content: "বুকমার্ক ও পূর্ণ কনটেন্ট পড়তে অ্যাকাউন্ট খুলুন।" },
     ],
     links: [
-      { rel: "canonical", href: "https://quraan.bd/auth" },
+      { rel: "canonical", href: "https://www.quraan.bd/auth" },
     ],
   }),
   component: AuthPage,
@@ -318,7 +318,7 @@ function AuthPage() {
         const isLocal = typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
         const redirectUri = isLocal
           ? `${window.location.origin}/auth`
-          : "https://quraan.bd/auth";
+          : "https://www.quraan.bd/auth";
 
         const nonce = Math.random().toString(36).substring(2);
         const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(clientId.trim())}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token%20id_token&scope=openid%20email%20profile&nonce=${nonce}`;

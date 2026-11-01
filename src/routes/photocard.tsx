@@ -50,10 +50,10 @@ export const Route = createFileRoute("/photocard")({
         content:
           "পবিত্র কুরআনের যেকোনো আয়াতের সহজ ও প্রো ফটোকার্ড তৈরি ও শেয়ার করুন।",
       },
-      { property: "og:url", content: "https://quraan.bd/photocard" },
+      { property: "og:url", content: "https://www.quraan.bd/photocard" },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://quraan.bd/og/photocard-preview.jpg?v=mockup-ui-20261025" },
-      { property: "og:image:secure_url", content: "https://quraan.bd/og/photocard-preview.jpg?v=mockup-ui-20261025" },
+      { property: "og:image", content: "https://www.quraan.bd/og/photocard-preview.jpg?v=mockup-ui-20261025" },
+      { property: "og:image:secure_url", content: "https://www.quraan.bd/og/photocard-preview.jpg?v=mockup-ui-20261025" },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -65,9 +65,9 @@ export const Route = createFileRoute("/photocard")({
         content:
           "পবিত্র কুরআনের যেকোনো আয়াতের সহজ ও প্রো ফটোকার্ড তৈরি ও শেয়ার করুন।",
       },
-      { name: "twitter:image", content: "https://quraan.bd/og/photocard-preview.jpg?v=mockup-ui-20261025" },
+      { name: "twitter:image", content: "https://www.quraan.bd/og/photocard-preview.jpg?v=mockup-ui-20261025" },
     ],
-    links: [{ rel: "canonical", href: "https://quraan.bd/photocard" }],
+    links: [{ rel: "canonical", href: "https://www.quraan.bd/photocard" }],
   }),
   component: PhotocardRouteComponent,
 });

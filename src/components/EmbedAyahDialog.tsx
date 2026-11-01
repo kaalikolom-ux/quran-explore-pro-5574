@@ -42,10 +42,10 @@ export function EmbedAyahDialog({
     params.set("theme", theme);
     if (!showWbw) params.set("wbw", "false");
     if (!showAudio) params.set("audio", "false");
-    return `https://quraan.bd/embed/surah/${surahId}?${params.toString()}`;
+    return `https://www.quraan.bd/embed/surah/${surahId}?${params.toString()}`;
   }, [surahId, ayahNum, theme, showWbw, showAudio]);
 
-  const directUrl = `https://quraan.bd/surah/${surahId}?ayah=${ayahNum}`;
+  const directUrl = `https://www.quraan.bd/surah/${surahId}?ayah=${ayahNum}`;
 
   const embedHtmlCode = useMemo(() => {
     const borderColor = theme === "sepia" ? "#c4aa82" : "rgba(255, 255, 255, 0.12)";

@@ -48,15 +48,15 @@ export const Route = createFileRoute("/lexicon/")({
           "পবিত্র কুরআনের ১,৬০০+ মূল ধাতু (Root), প্রতিটি আরবি শব্দের বাংলা উচ্চারণ, ঐতিহ্যগত ও আধুনিক বিজ্ঞানভিত্তিক অর্থ, ব্যাকরণ ও রেফারেন্সসহ সম্পূর্ণ অভিধান।",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://quraan.bd/lexicon" },
+      { property: "og:url", content: "https://www.quraan.bd/lexicon" },
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
       { property: "og:title", content: "কুরআনিক অভিধান ও শব্দকোষ — কুরআন অন্বেষা | Quran Explorer" },
       {
         property: "og:description",
         content: "পবিত্র কুরআনের প্রতিটি আরবি শব্দের বাংলা উচ্চারণ, ধাতু, বিজ্ঞানভিত্তিক অর্থ ও গবেষণা শিখুন।",
       },
-      { property: "og:image", content: "https://quraan.bd/og-preview-v3.jpg" },
-      { property: "og:image:secure_url", content: "https://quraan.bd/og-preview-v3.jpg" },
+      { property: "og:image", content: "https://www.quraan.bd/og-preview-v3.jpg" },
+      { property: "og:image:secure_url", content: "https://www.quraan.bd/og-preview-v3.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -64,10 +64,10 @@ export const Route = createFileRoute("/lexicon/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "কুরআনিক অভিধান ও শব্দকোষ — কুরআন অন্বেষা | Quran Explorer" },
       { name: "twitter:description", content: "পবিত্র কুরআনের প্রতিটি আরবি শব্দের বাংলা উচ্চারণ, ধাতু, বিজ্ঞানভিত্তিক অর্থ ও গবেষণা শিখুন।" },
-      { name: "twitter:image", content: "https://quraan.bd/og-preview-v3.jpg" },
+      { name: "twitter:image", content: "https://www.quraan.bd/og-preview-v3.jpg" },
     ],
     links: [
-      { rel: "canonical", href: "https://quraan.bd/lexicon" }
+      { rel: "canonical", href: "https://www.quraan.bd/lexicon" }
     ]
   }),
   component: QuranLexiconPage,

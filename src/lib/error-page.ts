@@ -3,7 +3,7 @@ import { ALL_SURAHS_DATABASE } from "./quranSearchEngine";
 export function renderResilientFallbackPage(pathname = "/"): string {
   let title = "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ | Quran Explorer";
   let description = "পবিত্র কুরআনের ১১৪টি সূরার প্রতিটি আয়াতের শব্দে শব্দে বাংলা অর্থ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ পড়ুন কুরআন অন্বেষায় (Quran Explorer)।";
-  const canonicalUrl = pathname === "/" ? "https://quraan.bd/" : `https://quraan.bd${pathname.split("?")[0]}`;
+  const canonicalUrl = pathname === "/" ? "https://www.quraan.bd/" : `https://www.quraan.bd${pathname.split("?")[0]}`;
 
   if (pathname.startsWith("/surah/")) {
     const sId = Number(pathname.slice("/surah/".length).split("/")[0].split("?")[0]);
@@ -35,20 +35,20 @@ export function renderResilientFallbackPage(pathname = "/"): string {
     <meta name="description" content="${description}" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="canonical" href="${canonicalUrl}" />
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://quraan.bd/sitemap.xml" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.quraan.bd/sitemap.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${canonicalUrl}" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
-    <meta property="og:image" content="https://quraan.bd/og-preview-v3.jpg" />
-    <meta property="og:image:secure_url" content="https://quraan.bd/og-preview-v3.jpg" />
+    <meta property="og:image" content="https://www.quraan.bd/og-preview-v3.jpg" />
+    <meta property="og:image:secure_url" content="https://www.quraan.bd/og-preview-v3.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${title}" />
     <meta name="twitter:description" content="${description}" />
-    <meta name="twitter:image" content="https://quraan.bd/og-preview-v3.jpg" />
+    <meta name="twitter:image" content="https://www.quraan.bd/og-preview-v3.jpg" />
     <style>
       :root { --bg: #090d16; --card-bg: #111827; --text: #f3f4f6; --muted: #9ca3af; --accent: #10b981; --border: #1f2937; }
       body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 1.5rem; line-height: 1.6; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }

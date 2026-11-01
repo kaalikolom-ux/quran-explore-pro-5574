@@ -74,7 +74,7 @@ export function SeoCenterAdmin() {
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
   const [selectedArticleForPreview, setSelectedArticleForPreview] = useState<ArticleSeoItem | null>(null);
   const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">("desktop");
-  const [richTestUrl, setRichTestUrl] = useState("https://quraan.bd");
+  const [richTestUrl, setRichTestUrl] = useState("https://www.quraan.bd");
   const [isPingingIndexNow, setIsPingingIndexNow] = useState(false);
   const [selectedToolKey, setSelectedToolKey] = useState<
     "indexnow" | "pagespeed" | "google-index" | "gsc" | "bing" | "seobility"
@@ -153,16 +153,16 @@ export function SeoCenterAdmin() {
     setSelectedToolKey("indexnow");
     try {
       const coreUrls = [
-        "https://quraan.bd/",
-        "https://quraan.bd/articles",
-        "https://quraan.bd/lexicon",
-        "https://quraan.bd/download",
-        "https://quraan.bd/about",
-        "https://quraan.bd/sitemap.xml",
+        "https://www.quraan.bd/",
+        "https://www.quraan.bd/articles",
+        "https://www.quraan.bd/lexicon",
+        "https://www.quraan.bd/download",
+        "https://www.quraan.bd/about",
+        "https://www.quraan.bd/sitemap.xml",
       ];
 
       const articleUrls = (articlesData || [])
-        .map((a) => (a.slug ? `https://quraan.bd/articles/${a.slug}` : null))
+        .map((a) => (a.slug ? `https://www.quraan.bd/articles/${a.slug}` : null))
         .filter((u): u is string => Boolean(u));
 
       const allUrls = Array.from(new Set([...coreUrls, ...articleUrls]));
@@ -531,7 +531,7 @@ export function SeoCenterAdmin() {
           </Button>
 
           <a
-            href="https://quraan.bd/sitemap.xml"
+            href="https://www.quraan.bd/sitemap.xml"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-xs h-8 px-3 rounded-md bg-[#2271b1] text-white hover:bg-[#135e96] font-medium shadow-xs transition-colors"
@@ -707,23 +707,23 @@ export function SeoCenterAdmin() {
 
               <div className="p-3 bg-slate-50 dark:bg-slate-900 rounded-md border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
                 <code className="text-xs font-mono text-[#2271b1] dark:text-blue-400 break-all select-all">
-                  https://quraan.bd/sitemap.xml
+                  https://www.quraan.bd/sitemap.xml
                 </code>
                 <div className="flex items-center gap-1 shrink-0">
                   <Button
                     size="sm"
                     variant="ghost"
                     className="h-7 px-2 text-xs"
-                    onClick={() => handleCopy("https://quraan.bd/sitemap.xml", "সাইটম্যাপ ইউআরএল")}
+                    onClick={() => handleCopy("https://www.quraan.bd/sitemap.xml", "সাইটম্যাপ ইউআরএল")}
                   >
-                    {copiedUrl === "https://quraan.bd/sitemap.xml" ? (
+                    {copiedUrl === "https://www.quraan.bd/sitemap.xml" ? (
                       <Check className="size-3.5 text-emerald-600" />
                     ) : (
                       <Copy className="size-3.5 text-slate-500" />
                     )}
                   </Button>
                   <a
-                    href="https://quraan.bd/sitemap.xml"
+                    href="https://www.quraan.bd/sitemap.xml"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center size-7 rounded text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800"
@@ -777,23 +777,23 @@ export function SeoCenterAdmin() {
 
               <div className="p-3 bg-slate-50 dark:bg-slate-900 rounded-md border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
                 <code className="text-xs font-mono text-purple-600 dark:text-purple-400 break-all select-all">
-                  https://quraan.bd/robots.txt
+                  https://www.quraan.bd/robots.txt
                 </code>
                 <div className="flex items-center gap-1 shrink-0">
                   <Button
                     size="sm"
                     variant="ghost"
                     className="h-7 px-2 text-xs"
-                    onClick={() => handleCopy("https://quraan.bd/robots.txt", "robots.txt ইউআরএল")}
+                    onClick={() => handleCopy("https://www.quraan.bd/robots.txt", "robots.txt ইউআরএল")}
                   >
-                    {copiedUrl === "https://quraan.bd/robots.txt" ? (
+                    {copiedUrl === "https://www.quraan.bd/robots.txt" ? (
                       <Check className="size-3.5 text-emerald-600" />
                     ) : (
                       <Copy className="size-3.5 text-slate-500" />
                     )}
                   </Button>
                   <a
-                    href="https://quraan.bd/robots.txt"
+                    href="https://www.quraan.bd/robots.txt"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center size-7 rounded text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800"
@@ -808,7 +808,7 @@ export function SeoCenterAdmin() {
                 <p><span className="text-purple-400">User-agent:</span> Googlebot, Bingbot, Twitterbot, Meta</p>
                 <p><span className="text-emerald-400">Allow:</span> /</p>
                 <p><span className="text-rose-400">Disallow:</span> /admin, /bookmarks, /reset-password</p>
-                <p><span className="text-blue-400">Sitemap:</span> https://quraan.bd/sitemap.xml</p>
+                <p><span className="text-blue-400">Sitemap:</span> https://www.quraan.bd/sitemap.xml</p>
               </div>
             </div>
           </div>
@@ -1432,7 +1432,7 @@ export function SeoCenterAdmin() {
                         type="text"
                         value={customIndexCheckQuery}
                         onChange={(e) => setCustomIndexCheckQuery(e.target.value)}
-                        placeholder="যেকোনো আর্টিকেলের লিংক, স্লাগ বা শিরোনাম লিখুন (যেমন: https://quraan.bd/articles/...)"
+                        placeholder="যেকোনো আর্টিকেলের লিংক, স্লাগ বা শিরোনাম লিখুন (যেমন: https://www.quraan.bd/articles/...)"
                         className="h-8 text-xs bg-slate-50 dark:bg-slate-900"
                       />
                       <a
@@ -1544,7 +1544,7 @@ export function SeoCenterAdmin() {
                         <CheckCircle2 className="size-4 text-emerald-600 shrink-0 mt-0.5" />
                         <div>
                           <span className="font-bold text-slate-900 dark:text-white">ক্যানোনিকাল ট্যাগ (Canonical URL)</span>
-                          <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">https://quraan.bd/ সেলফ-রেফারেন্সিয়াল ক্যানোনিকাল সক্রিয়।</p>
+                          <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">https://www.quraan.bd/ সেলফ-রেফারেন্সিয়াল ক্যানোনিকাল সক্রিয়।</p>
                         </div>
                       </div>
 
@@ -1639,7 +1639,7 @@ export function SeoCenterAdmin() {
                     </a>
 
                     <a
-                      href="https://search.google.com/search-console/inspect?resource_id=sc-domain:quraan.bd&id=https://quraan.bd/"
+                      href="https://search.google.com/search-console/inspect?resource_id=sc-domain:quraan.bd&id=https://www.quraan.bd/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="p-3 bg-white dark:bg-[#1d2327] rounded-lg border border-slate-200 dark:border-slate-800 hover:border-[#2271b1] block group"
@@ -1704,7 +1704,7 @@ export function SeoCenterAdmin() {
                       <span className="font-bold text-slate-900 dark:text-white group-hover:text-[#2271b1] flex items-center justify-between">
                         বিং সাইটম্যাপ স্ট্যাটাস <ArrowUpRight className="size-3.5 text-slate-400 group-hover:text-[#2271b1]" />
                       </span>
-                      <p className="text-[11px] text-[#646970] dark:text-[#8c8f94] mt-1">https://quraan.bd/sitemap.xml প্রসেসিং রিপোর্ট</p>
+                      <p className="text-[11px] text-[#646970] dark:text-[#8c8f94] mt-1">https://www.quraan.bd/sitemap.xml প্রসেসিং রিপোর্ট</p>
                     </a>
                   </div>
                 </div>
@@ -1957,7 +1957,7 @@ export function SeoCenterAdmin() {
                     type="text"
                     value={richTestUrl}
                     onChange={(e) => setRichTestUrl(e.target.value)}
-                    placeholder="https://quraan.bd/articles/..."
+                    placeholder="https://www.quraan.bd/articles/..."
                     className="h-8 text-xs bg-slate-50 dark:bg-slate-900"
                   />
                   <a
@@ -2049,7 +2049,7 @@ export function SeoCenterAdmin() {
                   <div className="leading-tight truncate">
                     <div className="text-xs font-medium text-slate-800 dark:text-slate-200">কুরআন অন্বেষা</div>
                     <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono truncate">
-                      https://quraan.bd &gt; articles &gt; {selectedArticleForPreview.slug}
+                      https://www.quraan.bd &gt; articles &gt; {selectedArticleForPreview.slug}
                     </div>
                   </div>
                 </div>
@@ -2094,7 +2094,7 @@ export function SeoCenterAdmin() {
 
               <div className="flex justify-end gap-2 pt-2">
                 <a
-                  href={`https://quraan.bd/articles/${selectedArticleForPreview.slug}`}
+                  href={`https://www.quraan.bd/articles/${selectedArticleForPreview.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 font-medium"

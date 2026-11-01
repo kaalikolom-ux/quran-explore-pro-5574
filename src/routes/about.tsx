@@ -35,7 +35,7 @@ export const Route = createFileRoute("/about")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "canonical", href: "https://quraan.bd/about" },
+      { rel: "canonical", href: "https://www.quraan.bd/about" },
     ],
   }),
   component: AboutPage,

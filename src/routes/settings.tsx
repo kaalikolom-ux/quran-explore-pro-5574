@@ -44,7 +44,7 @@ export const Route = createFileRoute("/settings")({
       },
     ],
     links: [
-      { rel: "canonical", href: "https://quraan.bd/settings" },
+      { rel: "canonical", href: "https://www.quraan.bd/settings" },
     ],
   }),
   component: SettingsPage,
@@ -181,7 +181,7 @@ function SettingsPage() {
           window.location.origin.startsWith("ionic://") ||
           window.location.origin.startsWith("file:") ||
           (window as any).Capacitor !== undefined);
-      const baseUrl = isCapacitor ? "https://quraan.bd" : "";
+      const baseUrl = isCapacitor ? "https://www.quraan.bd" : "";
 
       for (const sId of list) {
         count++;
@@ -1053,7 +1053,7 @@ function SettingsPage() {
             </div>
             <div>
               <span className="block font-medium text-foreground">অফিসিয়াল ওয়েবসাইট:</span>
-              <a href="https://quraan.bd" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">quraan.bd</a>
+              <a href="https://www.quraan.bd" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">quraan.bd</a>
             </div>
           </div>
 

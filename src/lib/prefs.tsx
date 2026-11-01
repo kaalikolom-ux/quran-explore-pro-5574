@@ -149,7 +149,7 @@ export function getBaseApiUrl(): string {
     origin.startsWith("ionic://") ||
     origin.startsWith("file:") ||
     (typeof window !== "undefined" && (window as any).Capacitor !== undefined);
-  return isMobile ? "https://quraan.bd" : "";
+  return isMobile ? "https://www.quraan.bd" : "";
 }
 
 export const STORAGE_KEY = "quran_explorer_unified_prefs_v1";

@@ -316,7 +316,7 @@ export const Route = createFileRoute("/articles/$slug")({
           (window.location.hostname.includes("androidplatform.net") ||
             window.location.hostname === "localhost" ||
             window.location.protocol === "file:");
-        const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
+        const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 4000);
         const res = await fetch(`${baseUrl}/api/public/articles?slug=${encodeURIComponent(effectiveSlug)}&t=${Date.now()}`, {
@@ -446,17 +446,17 @@ export const Route = createFileRoute("/articles/$slug")({
     const pageDesc = meta?.excerpt_bn || meta?.excerpt_en || "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
 
     const canonicalSlug = meta?.slug || effectiveSlug || cleanSlug || params.slug;
-    const articleUrl = `https://quraan.bd/articles/${canonicalSlug}`;
+    const articleUrl = `https://www.quraan.bd/articles/${canonicalSlug}`;
     const authorName = meta?.author?.name_bn || meta?.author?.name_en || "আলম এম.";
-    let rawImage = meta?.cover_image_url || `https://quraan.bd/og/articles/${canonicalSlug}.png`;
+    let rawImage = meta?.cover_image_url || `https://www.quraan.bd/og/articles/${canonicalSlug}.png`;
     if (rawImage.startsWith("//")) {
       rawImage = `https:${rawImage}`;
     } else if (rawImage.startsWith("/")) {
-      rawImage = `https://quraan.bd${rawImage}`;
+      rawImage = `https://www.quraan.bd${rawImage}`;
     } else if (!rawImage.startsWith("http://") && !rawImage.startsWith("https://")) {
-      rawImage = `https://quraan.bd/${rawImage}`;
+      rawImage = `https://www.quraan.bd/${rawImage}`;
     }
-    const articleImage = rawImage.replace(/\?v=[^&]+/, "");
+    const articleImage = rawImage.replace(/^https?:\/\/(?:www\.)?quraan\.bd/, "https://www.quraan.bd").replace(/\?v=[^&]+/, "");
     const publishDate = meta?.published_at || meta?.created_at || new Date().toISOString();
     const modifiedDate = meta?.updated_at || meta?.published_at || meta?.created_at || new Date().toISOString();
 
@@ -475,14 +475,14 @@ export const Route = createFileRoute("/articles/$slug")({
       "author": {
         "@type": "Person",
         "name": authorName,
-        "url": "https://quraan.bd/authors",
+        "url": "https://www.quraan.bd/authors",
       },
       "publisher": {
         "@type": "Organization",
         "name": "কুরআন অন্বেষা — Quran Explorer",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://quraan.bd/favicon.png",
+          "url": "https://www.quraan.bd/favicon.png",
         },
       },
       "inLanguage": "bn",
@@ -496,13 +496,13 @@ export const Route = createFileRoute("/articles/$slug")({
           "@type": "ListItem",
           "position": 1,
           "name": "হোম",
-          "item": "https://quraan.bd",
+          "item": "https://www.quraan.bd",
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "আর্টিকেল",
-          "item": "https://quraan.bd/articles",
+          "item": "https://www.quraan.bd/articles",
         },
         {
           "@type": "ListItem",
@@ -1234,7 +1234,7 @@ function SingleArticlePage() {
 
   // শেয়ার হ্যান্ডলার
   const handleShare = () => {
-    const postUrl = `https://quraan.bd/articles/${article.slug}`;
+    const postUrl = `https://www.quraan.bd/articles/${article.slug}`;
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(postUrl);
       setCopied(true);
@@ -2253,7 +2253,7 @@ function SingleArticlePage() {
       {/* সোশ্যাল মিডিয়া শেয়ার বার (Social Share Bar) */}
       <div className="mt-8">
         <SocialShareBar
-          url={`https://quraan.bd/articles/${article.slug}`}
+          url={`https://www.quraan.bd/articles/${article.slug}`}
           title={lang === "en" && article.title_en ? `Qur'an Explorer — ${article.title_en}` : `কুরআন অন্বেষা — ${article.title_bn || ""}`}
           summary={lang === "en" && article.excerpt_en ? article.excerpt_en : article.excerpt_bn}
           lang={lang}

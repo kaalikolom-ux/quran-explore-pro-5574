@@ -20,7 +20,7 @@ export function useMenuItems(location: MenuLocation) {
           (window.location.hostname.includes("androidplatform.net") ||
             window.location.hostname === "localhost" ||
             window.location.protocol === "file:");
-        const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
+        const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
         const anonKey =
           (typeof import.meta !== "undefined" && (import.meta as any).env?.VITE_SUPABASE_PUBLISHABLE_KEY) || "";
         const res = await fetch(
@@ -59,7 +59,7 @@ export function useCategories() {
           (window.location.hostname.includes("androidplatform.net") ||
             window.location.hostname === "localhost" ||
             window.location.protocol === "file:");
-        const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
+        const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 4000);
         let res = await fetch(`${baseUrl}/api/public/categories`, {

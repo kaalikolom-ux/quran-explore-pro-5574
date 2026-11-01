@@ -327,7 +327,7 @@ export function AyahPhotoCardLiteGenerator({
   // Share using Web Share API
   const handleShare = async () => {
     if (!cardRef.current) return;
-    const shareText = `পবিত্র কুরআন — ${currentSurahMeta.name_bn} (${selectedSurahId}:${selectedAyahNum})\nকুরআন অন্বেষা: https://quraan.bd/photocard?surah=${selectedSurahId}&ayah=${selectedAyahNum}`;
+    const shareText = `পবিত্র কুরআন — ${currentSurahMeta.name_bn} (${selectedSurahId}:${selectedAyahNum})\nকুরআন অন্বেষা: https://www.quraan.bd/photocard?surah=${selectedSurahId}&ayah=${selectedAyahNum}`;
 
     if (navigator.share) {
       try {
@@ -344,7 +344,7 @@ export function AyahPhotoCardLiteGenerator({
         await navigator.share({
           title: `${currentSurahMeta.name_bn} ${selectedSurahId}:${selectedAyahNum} ফটোকার্ড`,
           text: shareText,
-          url: `https://quraan.bd/photocard?surah=${selectedSurahId}&ayah=${selectedAyahNum}`,
+          url: `https://www.quraan.bd/photocard?surah=${selectedSurahId}&ayah=${selectedAyahNum}`,
         });
       } catch (err: any) {
         if (err.name !== "AbortError") {

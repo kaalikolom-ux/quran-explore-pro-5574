@@ -54,7 +54,7 @@ function getSupabaseEndpoint(): string {
 
     if (isAppOrLocal) {
       // In native Android APK or local dev, route through the live Cloudflare edge proxy
-      return 'https://quraan.bd/api/supabase';
+      return 'https://www.quraan.bd/api/supabase';
     }
 
     // In production web browser (quraan.bd), use same-origin edge proxy to eliminate ISP routing lags and cold-start overhead

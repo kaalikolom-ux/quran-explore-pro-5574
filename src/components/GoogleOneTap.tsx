@@ -169,7 +169,7 @@ export function GoogleOneTap() {
   const handleDirectGoogleLogin = async () => {
     if (config.client_id) {
       const redirectUri = window.location.origin.includes("appassets.androidplatform.net") || window.location.origin.includes("localhost")
-        ? "https://quraan.bd/auth"
+        ? "https://www.quraan.bd/auth"
         : `${window.location.origin}/auth`;
 
       const nonce = Math.random().toString(36).substring(2);

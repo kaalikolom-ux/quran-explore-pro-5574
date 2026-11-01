@@ -40,7 +40,7 @@ export const Route = createFileRoute("/lexicon/most-common-words")({
       },
       {
         property: "og:url",
-        content: "https://quraan.bd/lexicon/most-common-words",
+        content: "https://www.quraan.bd/lexicon/most-common-words",
       },
       {
         name: "twitter:title",

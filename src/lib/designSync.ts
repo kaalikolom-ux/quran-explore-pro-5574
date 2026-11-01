@@ -95,7 +95,7 @@ export async function syncAppDesignSettings(): Promise<AppDesignSettings> {
       (window.location.hostname.includes("androidplatform.net") ||
         window.location.hostname === "localhost" ||
         window.location.protocol === "file:");
-    const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
+    const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
 
     const res = await fetch(`${baseUrl}/api/public/settings?key=${SITE_SETTINGS_KEY}&v=${Date.now()}`, {
       cache: "no-store",
@@ -172,7 +172,7 @@ export async function saveCloudDesignSettings(
       (window.location.hostname.includes("androidplatform.net") ||
         window.location.hostname === "localhost" ||
         window.location.protocol === "file:");
-    const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
+    const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
 
     const res = await fetch(`${baseUrl}/api/public/settings`, {
       method: "POST",

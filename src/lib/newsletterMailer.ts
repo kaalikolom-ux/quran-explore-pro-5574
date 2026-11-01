@@ -21,7 +21,7 @@ export interface ArticleForNewsletter {
 }
 
 const DEFAULT_SENDER = "Quran Explore <onboarding@resend.dev>";
-const SITE_BASE_URL = "https://quraan.bd";
+const SITE_BASE_URL = "https://www.quraan.bd";
 
 /**
  * Clean and truncate plain text excerpt from HTML/markdown

@@ -164,7 +164,7 @@ export function WordPressSettingsAdmin({
   const [generalSettings, setGeneralSettings] = useState({
     siteTitle: "কুরআন অন্বেষা — Quran Explorer",
     tagline: "বিজ্ঞানভিত্তিক গবেষণা, শব্দে শব্দে অর্থ ও কুরআন অন্বেষা",
-    siteUrl: "https://quraan.bd",
+    siteUrl: "https://www.quraan.bd",
     adminEmail: user?.email || "admin@quraan.bd",
     membership: true,
     defaultRole: "subscriber",
@@ -1432,7 +1432,7 @@ export function WordPressSettingsAdmin({
                             },
                           })
                         }
-                        placeholder="https://quraan.bd/articles/... অথবা /surah/1"
+                        placeholder="https://www.quraan.bd/articles/... অথবা /surah/1"
                         className="md:col-span-3 h-8 text-xs bg-background"
                       />
                     </div>
@@ -3129,7 +3129,7 @@ export function WordPressSettingsAdmin({
                   rows={2}
                   value={customPurgeUrls}
                   onChange={(e) => setCustomPurgeUrls(e.target.value)}
-                  placeholder={"https://quraan.bd/\nhttps://quraan.bd/download\nhttps://quraan.bd/api/public/tts"}
+                  placeholder={"https://www.quraan.bd/\nhttps://www.quraan.bd/download\nhttps://www.quraan.bd/api/public/tts"}
                   className="w-full p-2 text-xs font-mono rounded-md border border-input bg-background text-foreground resize-y"
                 />
                 <div className="flex items-center justify-between flex-wrap gap-2">

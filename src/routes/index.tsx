@@ -104,7 +104,7 @@ export const Route = createFileRoute("/")({
       { name: "publisher", content: "কুরআন অন্বেষা — Quran Explorer" },
       { httpEquiv: "content-language", content: "bn" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://quraan.bd/" },
+      { property: "og:url", content: "https://www.quraan.bd/" },
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
       { property: "og:locale", content: "bn_BD" },
       { property: "og:locale:alternate", content: "en_US" },
@@ -113,8 +113,8 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "কুরআন অন্বেষা (Qur'an Explorer): পবিত্র কুরআনের প্রতিটি আয়াতের শব্দে শব্দে অর্থ, সহজ বাংলা অনুবাদ, আধুনিক ভাবানুবাদ ও বিজ্ঞানভিত্তিক মহাজাগতিক অনুবাদ (Scientific Translation)।",
       },
-      { property: "og:image", content: "https://quraan.bd/og-preview-v3.jpg" },
-      { property: "og:image:secure_url", content: "https://quraan.bd/og-preview-v3.jpg" },
+      { property: "og:image", content: "https://www.quraan.bd/og-preview-v3.jpg" },
+      { property: "og:image:secure_url", content: "https://www.quraan.bd/og-preview-v3.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -125,14 +125,14 @@ export const Route = createFileRoute("/")({
         name: "twitter:description",
         content: "কুরআন অন্বেষা (Qur'an Explorer): পবিত্র কুরআনের প্রতিটি আয়াতের শব্দে শব্দে অর্থ, সহজ বাংলা অনুবাদ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ (Scientific Translation)।",
       },
-      { name: "twitter:image", content: "https://quraan.bd/og-preview-v3.jpg" },
+      { name: "twitter:image", content: "https://www.quraan.bd/og-preview-v3.jpg" },
     ],
     links: [
-      { rel: "canonical", href: "https://quraan.bd/" },
-      { rel: "alternate", hrefLang: "bn", href: "https://quraan.bd/" },
-      { rel: "alternate", hrefLang: "bn-BD", href: "https://quraan.bd/" },
-      { rel: "alternate", hrefLang: "en", href: "https://quraan.bd/" },
-      { rel: "alternate", hrefLang: "x-default", href: "https://quraan.bd/" },
+      { rel: "canonical", href: "https://www.quraan.bd/" },
+      { rel: "alternate", hrefLang: "bn", href: "https://www.quraan.bd/" },
+      { rel: "alternate", hrefLang: "bn-BD", href: "https://www.quraan.bd/" },
+      { rel: "alternate", hrefLang: "en", href: "https://www.quraan.bd/" },
+      { rel: "alternate", hrefLang: "x-default", href: "https://www.quraan.bd/" },
     ],
     scripts: [
       {
@@ -240,7 +240,7 @@ function HomePage() {
             (window.location.hostname.includes("androidplatform.net") ||
               window.location.hostname === "localhost" ||
               window.location.protocol === "file:");
-          const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
+          const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
           const controller = new AbortController();
           const timeout = setTimeout(() => controller.abort(), 6000);
           const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {

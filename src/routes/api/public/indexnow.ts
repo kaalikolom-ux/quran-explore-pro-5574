@@ -72,7 +72,7 @@ export const Route = createFileRoute("/api/public/indexnow")({
                   method: "POST",
                   headers: {
                     "Content-Type": "application/json; charset=utf-8",
-                    "User-Agent": "QuranExplorer-IndexNow/1.0 (+https://quraan.bd; contact@quraan.bd)",
+                    "User-Agent": "QuranExplorer-IndexNow/1.0 (+https://www.quraan.bd; contact@quraan.bd)",
                     "Accept": "application/json, text/plain, */*",
                   },
                   body: JSON.stringify(payload),

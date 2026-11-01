@@ -357,7 +357,7 @@ export async function fetchAndCacheArticle(slug: string): Promise<any | null> {
         window.location.hostname === "localhost" ||
         window.location.protocol === "file:");
 
-    const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
+    const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
     const apiUrl = `${baseUrl}/api/public/articles?slug=${encodeURIComponent(cleanSlug)}&t=${Date.now()}`;
 
     const controller = new AbortController();
@@ -414,7 +414,7 @@ export async function flushPendingSyncQueue(): Promise<number> {
       (window.location.hostname.includes("androidplatform.net") ||
         window.location.hostname === "localhost" ||
         window.location.protocol === "file:");
-    const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
+    const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
 
     for (const item of queue) {
       try {
@@ -492,7 +492,7 @@ export async function performDualSync(
           window.location.hostname === "localhost" ||
           window.location.protocol === "file:");
 
-      const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
+      const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
       const apiUrl = `${baseUrl}/api/public/articles?t=${Date.now()}`;
 
       const controller = new AbortController();
@@ -613,7 +613,7 @@ export async function syncQuranVersesAndTranslations(queryClient?: any): Promise
       (window.location.hostname.includes("androidplatform.net") ||
         window.location.hostname === "localhost" ||
         window.location.protocol === "file:");
-    const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
+    const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
 
     // 1. Fetch all cloud overrides across translation & verse tables from Supabase with timeout
     const controller = new AbortController();

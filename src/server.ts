@@ -165,7 +165,7 @@ async function getSurahSeoData(sId: number, env: unknown): Promise<SlimSeoSurah>
 
     if (typeof assetsBinding?.fetch === "function") {
       try {
-        const assetReq = new Request(`https://quraan.bd/data/quran/surahs/${sId}.json`);
+        const assetReq = new Request(`https://www.quraan.bd/data/quran/surahs/${sId}.json`);
         res = await assetsBinding.fetch(assetReq);
       } catch {}
     }
@@ -327,21 +327,21 @@ export default {
       const url = new URL(request.url);
 
       // Canonical Primary Domain & Protocol Redirect:
-      // Permanent (301 Moved Permanently) redirect from www.quraan.bd, wooniche.com, www.wooniche.com, quran.wooniche.com to https://quraan.bd
+      // Permanent (301 Moved Permanently) redirect from www.quraan.bd, wooniche.com, www.wooniche.com, quran.wooniche.com to https://www.quraan.bd
       // Unconditionally applies to all browsers, crawlers, and in-app WebViews (Facebook, Messenger, Android, iOS, etc.)
-      // Preserves full pathname, query parameters and fragments so 100% SEO equity transfers to https://quraan.bd
+      // Preserves full pathname, query parameters and fragments so 100% SEO equity transfers to https://www.quraan.bd
       const host = url.hostname.toLowerCase();
-      const isRedirectHost =
-        host === "www.quraan.bd" ||
-        host.endsWith(".www.quraan.bd") ||
+      const isApexOrAltHost =
+        host === "quraan.bd" ||
+        (host.endsWith(".quraan.bd") && host !== "www.quraan.bd") ||
         host === "wooniche.com" ||
         host === "www.wooniche.com" ||
         host === "quran.wooniche.com" ||
         host.endsWith(".wooniche.com");
 
-      if (isRedirectHost || (host === "quraan.bd" && url.protocol === "http:")) {
+      if (isApexOrAltHost || (host === "www.quraan.bd" && url.protocol === "http:")) {
         url.protocol = "https:";
-        url.hostname = "quraan.bd";
+        url.hostname = "www.quraan.bd";
         return new Response(null, {
           status: 301,
           headers: {
@@ -438,7 +438,7 @@ export default {
 
       // Legacy cPanel suspendedpage.cgi (Soft 404 cleanup from July 2026)
       if (url.pathname.startsWith("/cgi-sys/")) {
-        return Response.redirect("https://quraan.bd/", 301);
+        return Response.redirect("https://www.quraan.bd/", 301);
       }
 
       // Legacy WordPress Surah URLs at root path (e.g. /37-surah-as-saffat-1-30-out-of-182-3)
@@ -446,7 +446,7 @@ export default {
       if (wpSurahMatch) {
         const wpSurahId = Number(wpSurahMatch[1]);
         if (wpSurahId >= 1 && wpSurahId <= 114) {
-          return Response.redirect(`https://quraan.bd/surah/${wpSurahId}`, 301);
+          return Response.redirect(`https://www.quraan.bd/surah/${wpSurahId}`, 301);
         }
       }
 
@@ -479,7 +479,7 @@ export default {
             STATIC_META_MAP.get(cleanRootSlug)?.slug ||
             STATIC_META_MAP.get(rawRootSlug)?.slug;
           if (canonicalSlug) {
-            return Response.redirect(`https://quraan.bd/articles/${canonicalSlug}`, 301);
+            return Response.redirect(`https://www.quraan.bd/articles/${canonicalSlug}`, 301);
           }
         }
       }
@@ -632,7 +632,7 @@ export default {
         } catch (fetchErr) {
           if (isLocal) {
             try {
-              const fallbackEdgeUrl = `https://quraan.bd/api/supabase${targetPath}${url.search}`;
+              const fallbackEdgeUrl = `https://www.quraan.bd/api/supabase${targetPath}${url.search}`;
               forwardHeaders.set("Host", "quraan.bd");
               upstreamResponse = await fetch(fallbackEdgeUrl, {
                 method: request.method,
@@ -911,26 +911,26 @@ export default {
           h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
           h.set(
             "Content-Security-Policy",
-            "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; media-src 'self' https: data: blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self' https://quraan.bd https://wooniche.com;"
+            "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; media-src 'self' https: data: blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self' https://www.quraan.bd https://quraan.bd https://wooniche.com;"
           );
 
           let bodyBuffer = await normalized.arrayBuffer();
           let html = new TextDecoder().decode(bodyBuffer);
-          let canonicalUrl = normalizedPath === "/" ? "https://quraan.bd/" : `https://quraan.bd${normalizedPath}`;
+          let canonicalUrl = normalizedPath === "/" ? "https://www.quraan.bd/" : `https://www.quraan.bd${normalizedPath}`;
 
           // Extract existing canonical URL if present in SSR output
           const existingCanonicalMatch = html.match(/<link\s+[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["'][^>]*>/i) ||
             html.match(/<link\s+[^>]*href=["']([^"']+)["'][^>]*rel=["']canonical["'][^>]*>/i);
           if (existingCanonicalMatch?.[1]) {
-            canonicalUrl = existingCanonicalMatch[1].replace(/https?:\/\/(?:www\.)?wooniche\.com/gi, "https://quraan.bd");
+            canonicalUrl = existingCanonicalMatch[1].replace(/https?:\/\/(?:www\.)?wooniche\.com/gi, "https://www.quraan.bd");
           }
 
           // Edge HTML meta injection for Homepage (/)
           if (normalizedPath === "/") {
             const pageTitle = "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ | Qur'an Explorer: Quran Scientific Translation";
             const pageDesc = "কুরআন অন্বেষা (Qur'an Explorer): পবিত্র কুরআনের প্রতিটি আয়াতের শব্দে শব্দে অর্থ, সহজ বাংলা অনুবাদ, আধুনিক ভাবানুবাদ ও বিজ্ঞানভিত্তিক মহাজাগতিক অনুবাদ (Scientific Translation)। ১১৪টি সূরা, শব্দকোষ ও গবেষণামূলক প্রবন্ধ।";
-            const homeUrl = "https://quraan.bd/";
-            const ogImage = "https://quraan.bd/og-preview-v3.jpg";
+            const homeUrl = "https://www.quraan.bd/";
+            const ogImage = "https://www.quraan.bd/og-preview-v3.jpg";
             const pageKeywords = "কুরআন অন্বেষা, Quran Explorer, Qur'an Explorer, বৈজ্ঞানিক অনুবাদ, Scientific Translation, কুরআনের বৈজ্ঞানিক অনুবাদ, Quran Scientific Translation, আধুনিক ভাবানুবাদ, শব্দে শব্দে কুরআন, তাদাব্বুর, তাফসীর";
 
             if (html.includes("<title>")) {
@@ -947,7 +947,7 @@ export default {
             const websiteJsonLd = JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              "@id": "https://quraan.bd/#website",
+              "@id": "https://www.quraan.bd/#website",
               "url": homeUrl,
               "name": "কুরআন অন্বেষা — Quran Explorer",
               "alternateName": [
@@ -965,7 +965,7 @@ export default {
                 "@type": "SearchAction",
                 "target": {
                   "@type": "EntryPoint",
-                  "urlTemplate": "https://quraan.bd/?search={search_term_string}"
+                  "urlTemplate": "https://www.quraan.bd/?search={search_term_string}"
                 },
                 "query-input": "required name=search_term_string"
               }
@@ -1010,21 +1010,21 @@ export default {
                 STATIC_META_MAP.get(rawSlug);
               if (art) {
                 const canonicalSlug = art.slug || effectiveSlug || cleanSlug;
-                const articleUrl = `https://quraan.bd/articles/${canonicalSlug}`;
+                const articleUrl = `https://www.quraan.bd/articles/${canonicalSlug}`;
                 canonicalUrl = articleUrl;
                 const postTitle = art.title_bn || art.title_en || "";
                 const pageTitle = postTitle ? `${postTitle} | কুরআন অন্বেষা` : "কুরআন অন্বেষা — আর্টিকেল | Quran Explorer";
                 const socialTitle = postTitle || pageTitle;
                 const pageDesc = art.excerpt_bn || art.excerpt_en || "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
-                let rawOg = art.cover_image_url || `https://quraan.bd/og/articles/${canonicalSlug}.png`;
+                let rawOg = art.cover_image_url || `https://www.quraan.bd/og/articles/${canonicalSlug}.png`;
                 if (rawOg.startsWith("//")) {
                   rawOg = `https:${rawOg}`;
                 } else if (rawOg.startsWith("/")) {
-                  rawOg = `https://quraan.bd${rawOg}`;
+                  rawOg = `https://www.quraan.bd${rawOg}`;
                 } else if (!rawOg.startsWith("http://") && !rawOg.startsWith("https://")) {
-                  rawOg = `https://quraan.bd/${rawOg}`;
+                  rawOg = `https://www.quraan.bd/${rawOg}`;
                 }
-                const ogImage = rawOg.replace(/\?v=[^&]+/, "");
+                const ogImage = rawOg.replace(/^https?:\/\/(?:www\.)?quraan\.bd/, "https://www.quraan.bd").replace(/\?v=[^&]+/, "");
 
                 // Replace title tag
                 if (html.includes("<title>")) {
@@ -1034,9 +1034,10 @@ export default {
                 }
 
                 // Remove existing conflicting OG/Twitter/description meta tags
-                html = html.replace(/<meta\s+property=["']og:(url|title|description|image|image:secure_url|image:type|image:width|image:height|image:alt|type)["'][^>]*>/gi, "");
-                html = html.replace(/<meta\s+name=["']twitter:(card|title|description|image)["'][^>]*>/gi, "");
-                html = html.replace(/<meta\s+name=["']description["'][^>]*>/gi, "");
+                html = html.replace(/<meta\s+property=["']og:[^"']+["'][^>]*>/gi, "");
+                html = html.replace(/<meta\s+name=["'](twitter:[^"']+|description|thumbnail)["'][^>]*>/gi, "");
+                html = html.replace(/<meta\s+itemprop=["']image["'][^>]*>/gi, "");
+                html = html.replace(/<link\s+rel=["']image_src["'][^>]*>/gi, "");
 
                 // Build fresh meta injection tags
                 const metaTags = `
@@ -1072,8 +1073,8 @@ export default {
             const pageTitle = "কুরআন আয়াত ফটোকার্ড জেনারেটর — শব্দে শব্দে ও সম্পূর্ণ অনুবাদ | কুরআন অন্বেষা";
             const socialTitle = "কুরআন আয়াত ফটোকার্ড জেনারেটর — কুরআন অন্বেষা (Quran Explorer)";
             const pageDesc = "পবিত্র কুরআনের যেকোনো সুরার নির্দিষ্ট আয়াতের শব্দে শব্দে অর্থ ও বিজ্ঞানভিত্তিক অনুবাদের দৃষ্টিনন্দন ফটোকার্ড তৈরি করুন এবং হাই-রেজোলিউশন ইমেজ ডাউনলোড ও শেয়ার করুন।";
-            const photocardUrl = "https://quraan.bd/photocard";
-            const ogImage = "https://quraan.bd/og/photocard-preview.jpg?v=mockup-ui-20261025";
+            const photocardUrl = "https://www.quraan.bd/photocard";
+            const ogImage = "https://www.quraan.bd/og/photocard-preview.jpg?v=mockup-ui-20261025";
 
             if (html.includes("<title>")) {
               html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(pageTitle)}<\/title>`);
@@ -1161,7 +1162,7 @@ export default {
 
               if (isValidAyah) {
                 const ayahBn = toBnDigits(rawAyah);
-                const ayahUrl = `https://quraan.bd/surah/${sId}?ayah=${rawAyah}`;
+                const ayahUrl = `https://www.quraan.bd/surah/${sId}?ayah=${rawAyah}`;
                 canonicalUrl = ayahUrl;
 
                 const targetAyahObj = surahData?.ayahs?.find((a: any) => Number(a.ayah) === rawAyah);
@@ -1272,7 +1273,7 @@ export default {
                   isPartOf: {
                     "@type": "Chapter",
                     name: `সূরা ${surahMeta.name_bn} (${surahMeta.name_arabic}) — Surah ${surahMeta.name_en}`,
-                    url: `https://quraan.bd/surah/${sId}`,
+                    url: `https://www.quraan.bd/surah/${sId}`,
                   },
                   articleBody: [
                     metaBn ? `বিষয়বস্তু (মেটা ডাটা): ${metaBn}` : "",
@@ -1298,8 +1299,8 @@ export default {
     <meta property="og:url" content="${ayahUrl}" />
     <meta property="og:title" content="${escapeHtml(pageTitle)}" />
     <meta property="og:description" content="${escapeHtml(pageDesc)}" />
-    <meta property="og:image" content="https://quraan.bd/og-preview-v3.jpg" />
-    <meta property="og:image:secure_url" content="https://quraan.bd/og-preview-v3.jpg" />
+    <meta property="og:image" content="https://www.quraan.bd/og-preview-v3.jpg" />
+    <meta property="og:image:secure_url" content="https://www.quraan.bd/og-preview-v3.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -1307,7 +1308,7 @@ export default {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
     <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
-    <meta name="twitter:image" content="https://quraan.bd/og-preview-v3.jpg" />
+    <meta name="twitter:image" content="https://www.quraan.bd/og-preview-v3.jpg" />
     <script type="application/ld+json">${ayahJsonLd}</script>`;
 
                 html = html.replace("</head>", `${ayahMetaTags}\n  </head>`);
@@ -1322,7 +1323,7 @@ export default {
 
                 const allAyahLinksHtml = Array.from({ length: surahMeta.total_verses }, (_, idx) => {
                   const num = idx + 1;
-                  return `<a href="https://quraan.bd/surah/${sId}?ayah=${num}">সূরা ${escapeHtml(surahMeta.name_bn)} ${sIdBn}:${toBnDigits(num)}</a>`;
+                  return `<a href="https://www.quraan.bd/surah/${sId}?ayah=${num}">সূরা ${escapeHtml(surahMeta.name_bn)} ${sIdBn}:${toBnDigits(num)}</a>`;
                 }).join(" | ");
 
                 const ssrAyahBlock = `<article id="ssr-ayah-seo-content" class="sr-only">
@@ -1344,7 +1345,7 @@ export default {
 
                 html = html.replace("</body>", `${ssrAyahBlock}\n</body>`);
               } else if (surahData?.ayahs && Array.isArray(surahData.ayahs)) {
-                canonicalUrl = `https://quraan.bd/surah/${sId}`;
+                canonicalUrl = `https://www.quraan.bd/surah/${sId}`;
                 const surahTitle = `সূরা ${surahMeta.name_bn} (${surahMeta.name_arabic}) — কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ | Surah ${surahMeta.name_en} — Qur'an Explorer & Scientific Translation`;
                 const surahDesc = `পবিত্র কুরআনের সূরা ${surahMeta.name_bn} (Surah ${surahMeta.name_en}, মোট আয়াত ${toBnDigits(surahMeta.total_verses)}) — কুরআন অন্বেষা (বাংলা ভাবানুবাদ), বৈজ্ঞানিক অনুবাদ (মহাজাগতিক ও বিজ্ঞানভিত্তিক অনুবাদ), Qur'an Explorer (Modern Translation), Scientific Translation ও শব্দে শব্দে অর্থ পড়ুন।`;
                 const surahKeywords = `সূরা ${surahMeta.name_bn}, Surah ${surahMeta.name_en}, সুরা ${sIdBn}, Surah ${sId}, কুরআন অন্বেষা, Qur'an Explorer, Quran Explorer, বৈজ্ঞানিক অনুবাদ, Scientific Translation, কুরআনের বৈজ্ঞানিক অনুবাদ, Quran Scientific Translation, সূরা ${surahMeta.name_bn} বৈজ্ঞানিক অনুবাদ, Surah ${surahMeta.name_en} Scientific Translation, শব্দে শব্দে কুরআন, তাদাব্বুর`;
@@ -1372,8 +1373,8 @@ export default {
                     {
                       "@type": "BreadcrumbList",
                       "itemListElement": [
-                        { "@type": "ListItem", "position": 1, "name": "হোম", "item": "https://quraan.bd" },
-                        { "@type": "ListItem", "position": 2, "name": "কুরআন", "item": "https://quraan.bd/#surahs" },
+                        { "@type": "ListItem", "position": 1, "name": "হোম", "item": "https://www.quraan.bd" },
+                        { "@type": "ListItem", "position": 2, "name": "কুরআন", "item": "https://www.quraan.bd/#surahs" },
                         { "@type": "ListItem", "position": 3, "name": `সূরা ${surahMeta.name_bn} (Surah ${surahMeta.name_en})`, "item": canonicalUrl }
                       ]
                     },
@@ -1404,9 +1405,9 @@ export default {
                       ],
                       "isPartOf": {
                         "@type": "Book",
-                        "@id": "https://quraan.bd/#quran",
+                        "@id": "https://www.quraan.bd/#quran",
                         "name": "পবিত্র আল-কুরআন — কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ (Qur'an Explorer & Scientific Translation)",
-                        "url": "https://quraan.bd/"
+                        "url": "https://www.quraan.bd/"
                       }
                     }
                   ]
@@ -1419,8 +1420,8 @@ export default {
     <meta property="og:url" content="${canonicalUrl}" />
     <meta property="og:title" content="${escapeHtml(surahTitle)}" />
     <meta property="og:description" content="${escapeHtml(surahDesc)}" />
-    <meta property="og:image" content="https://quraan.bd/og-preview-v3.jpg" />
-    <meta property="og:image:secure_url" content="https://quraan.bd/og-preview-v3.jpg" />
+    <meta property="og:image" content="https://www.quraan.bd/og-preview-v3.jpg" />
+    <meta property="og:image:secure_url" content="https://www.quraan.bd/og-preview-v3.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -1428,7 +1429,7 @@ export default {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(surahTitle)}" />
     <meta name="twitter:description" content="${escapeHtml(surahDesc)}" />
-    <meta name="twitter:image" content="https://quraan.bd/og-preview-v3.jpg" />
+    <meta name="twitter:image" content="https://www.quraan.bd/og-preview-v3.jpg" />
     <script type="application/ld+json">${surahJsonLd}</script>`;
 
                 html = html.replace("</head>", `${surahMetaTags}\n  </head>`);
@@ -1452,7 +1453,7 @@ export default {
                       scientificEn,
                     } = extractAyahFields(a);
                     return `<article id="seo-ayah-${sId}-${aNum}">
-  <h2><a href="https://quraan.bd/surah/${sId}?ayah=${aNum}">সূরা ${escapeHtml(surahMeta.name_bn)} আয়াত ${aBn} (${sIdBn}:${aBn})${metaBn ? ` — ${escapeHtml(metaBn)}` : ""} — Surah ${escapeHtml(surahMeta.name_en)} ${sId}:${aNum}</a></h2>
+  <h2><a href="https://www.quraan.bd/surah/${sId}?ayah=${aNum}">সূরা ${escapeHtml(surahMeta.name_bn)} আয়াত ${aBn} (${sIdBn}:${aBn})${metaBn ? ` — ${escapeHtml(metaBn)}` : ""} — Surah ${escapeHtml(surahMeta.name_en)} ${sId}:${aNum}</a></h2>
   ${metaBn ? `<p><strong>বিষয়বস্তু:</strong> ${escapeHtml(metaBn)}</p>` : ""}
   ${metaEn ? `<p lang="en"><strong>Theme:</strong> ${escapeHtml(metaEn)}</p>` : ""}
   <p lang="ar" dir="rtl">${escapeHtml(arabicText)}</p>
@@ -1482,7 +1483,7 @@ export default {
           // so every SEO crawler immediately detects canonical and sitemap before any modulepreload tags.
           html = html.replace(/<link\s+[^>]*rel=["']canonical["'][^>]*>/gi, "");
           html = html.replace(/<link\s+[^>]*rel=["']sitemap["'][^>]*>/gi, "");
-          const topSeoLinks = `<link rel="canonical" href="${canonicalUrl}" /><link rel="sitemap" type="application/xml" title="Sitemap" href="https://quraan.bd/sitemap.xml" />`;
+          const topSeoLinks = `<link rel="canonical" href="${canonicalUrl}" /><link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.quraan.bd/sitemap.xml" />`;
           if (/<\/title>/i.test(html)) {
             html = html.replace(/<\/title>/i, `</title>${topSeoLinks}`);
           } else {
@@ -1490,6 +1491,9 @@ export default {
           }
 
           h.set("Link", `<${canonicalUrl}>; rel="canonical"`);
+          html = html.replaceAll("https://quraan.bd", "https://www.quraan.bd");
+          html = html.replaceAll("http://quraan.bd", "https://www.quraan.bd");
+          html = html.replaceAll("http://www.quraan.bd", "https://www.quraan.bd");
           bodyBuffer = new TextEncoder().encode(html).buffer as ArrayBuffer;
 
           const uint8 = new Uint8Array(bodyBuffer);

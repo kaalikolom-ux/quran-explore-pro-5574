@@ -39,15 +39,15 @@ export const Route = createFileRoute("/articles/")({
         content: "পবিত্র কুরআন সম্পর্কিত তথ্যবহুল প্রবন্ধ, গবেষণা ও আধুনিক তাদাব্বুর।",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://quraan.bd/articles" },
+      { property: "og:url", content: "https://www.quraan.bd/articles" },
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
       { property: "og:title", content: "কুরআন অন্বেষা — কুরআনের প্রবন্ধ ও গবেষণা | Quran Explorer" },
       {
         property: "og:description",
         content: "পবিত্র কুরআনের গভীর আলোচনা ও বিষয়ভিত্তিক বিশ্লেষণ।",
       },
-      { property: "og:image", content: "https://quraan.bd/og-preview-v3.jpg" },
-      { property: "og:image:secure_url", content: "https://quraan.bd/og-preview-v3.jpg" },
+      { property: "og:image", content: "https://www.quraan.bd/og-preview-v3.jpg" },
+      { property: "og:image:secure_url", content: "https://www.quraan.bd/og-preview-v3.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -55,10 +55,10 @@ export const Route = createFileRoute("/articles/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "কুরআন অন্বেষা — কুরআনের প্রবন্ধ ও গবেষণা | Quran Explorer" },
       { name: "twitter:description", content: "পবিত্র কুরআনের গভীর আলোচনা ও বিষয়ভিত্তিক বিশ্লেষণ।" },
-      { name: "twitter:image", content: "https://quraan.bd/og-preview-v3.jpg" },
+      { name: "twitter:image", content: "https://www.quraan.bd/og-preview-v3.jpg" },
     ],
     links: [
-      { rel: "canonical", href: "https://quraan.bd/articles" },
+      { rel: "canonical", href: "https://www.quraan.bd/articles" },
     ],
   }),
   component: ArticlesIndexPage,
@@ -116,7 +116,7 @@ function ArticlesIndexPage() {
           (window.location.hostname.includes("androidplatform.net") ||
             window.location.hostname === "localhost" ||
             window.location.protocol === "file:");
-        const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
+        const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 4000);
         const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
@@ -211,7 +211,7 @@ function ArticlesIndexPage() {
           (window.location.hostname.includes("androidplatform.net") ||
             window.location.hostname === "localhost" ||
             window.location.protocol === "file:");
-        const baseUrl = isLocalOrApp ? "https://quraan.bd" : "";
+        const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 6000);
         const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {

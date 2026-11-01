@@ -233,8 +233,8 @@ export const Route = createFileRoute("/surah/$id")({
     const ayahBn = isValidAyah ? toBn(rawAyah) : "";
 
     const canonicalHref = isValidAyah
-      ? `https://quraan.bd/surah/${sId}?ayah=${rawAyah}`
-      : `https://quraan.bd/surah/${sId}`;
+      ? `https://www.quraan.bd/surah/${sId}?ayah=${rawAyah}`
+      : `https://www.quraan.bd/surah/${sId}`;
 
     const pageTitle = isValidAyah
       ? `সূরা ${metaObj.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}, ${sId}:${rawAyah}) — কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ | Surah ${nameEn} — Qur'an Explorer & Scientific Translation`
@@ -253,19 +253,19 @@ export const Route = createFileRoute("/surah/$id")({
         "@type": "ListItem",
         position: 1,
         name: "হোম",
-        item: "https://quraan.bd",
+        item: "https://www.quraan.bd",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "কুরআন",
-        item: "https://quraan.bd/#surahs",
+        item: "https://www.quraan.bd/#surahs",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: `সুরা ${metaObj.name_bn} (সুরা ${sIdBn} / Surah ${sId})`,
-        item: `https://quraan.bd/surah/${sId}`,
+        item: `https://www.quraan.bd/surah/${sId}`,
       },
     ];
 
@@ -337,7 +337,7 @@ export const Route = createFileRoute("/surah/$id")({
         ],
         isPartOf: {
           "@type": "WebSite",
-          "@id": "https://quraan.bd/#website",
+          "@id": "https://www.quraan.bd/#website",
           name: "কুরআন অন্বেষা — Quran Explorer",
         },
         inLanguage: ["bn", "ar", "en"],
@@ -354,8 +354,8 @@ export const Route = createFileRoute("/surah/$id")({
         { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
         { property: "og:title", content: pageTitle },
         { property: "og:description", content: pageDesc },
-        { property: "og:image", content: "https://quraan.bd/og-preview-v3.jpg" },
-        { property: "og:image:secure_url", content: "https://quraan.bd/og-preview-v3.jpg" },
+        { property: "og:image", content: "https://www.quraan.bd/og-preview-v3.jpg" },
+        { property: "og:image:secure_url", content: "https://www.quraan.bd/og-preview-v3.jpg" },
         { property: "og:image:type", content: "image/jpeg" },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
@@ -363,7 +363,7 @@ export const Route = createFileRoute("/surah/$id")({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: pageTitle },
         { name: "twitter:description", content: pageDesc },
-        { name: "twitter:image", content: "https://quraan.bd/og-preview-v3.jpg" },
+        { name: "twitter:image", content: "https://www.quraan.bd/og-preview-v3.jpg" },
       ],
       links: [
         { rel: "canonical", href: canonicalHref },
@@ -3959,7 +3959,7 @@ function SurahDetailPage() {
     try {
       // 1. Fetch fresh JSON from live Cloudflare Edge (supporting Capacitor mobile app)
       const isCap = isCapacitorPlatform();
-      const baseUrl = isCap ? "https://quraan.bd" : "";
+      const baseUrl = isCap ? "https://www.quraan.bd" : "";
       const res = await fetch(`${baseUrl}/data/quran/surahs/${surahId}.json?v=${Date.now()}`, {
         cache: "no-store",
       });

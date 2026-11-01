@@ -33,7 +33,7 @@ export const Route = createFileRoute("/embed/surah/$id")({
         { name: "robots", content: "index, follow" },
       ],
       links: [
-        { rel: "canonical", href: `https://quraan.bd/surah/${sId}?ayah=${ayahNum}` },
+        { rel: "canonical", href: `https://www.quraan.bd/surah/${sId}?ayah=${ayahNum}` },
       ],
     };
   },
@@ -128,7 +128,7 @@ function EmbedSurahPage() {
     );
   }
 
-  const surahUrl = `https://quraan.bd/surah/${surahId}?ayah=${ayah.ayah}`;
+  const surahUrl = `https://www.quraan.bd/surah/${surahId}?ayah=${ayah.ayah}`;
 
   return (
     <div className={`w-full max-w-2xl mx-auto rounded-xl border p-4 sm:p-5 shadow-sm font-sans select-none transition-colors ${themeClass}`}>

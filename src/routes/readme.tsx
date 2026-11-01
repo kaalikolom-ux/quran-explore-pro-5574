@@ -48,7 +48,7 @@ export const Route = createFileRoute("/readme")({
           "কুরআন অন্বেষা প্ল্যাটফর্মের পূর্ণাঙ্গ রূপরেখা, বিজ্ঞানভিত্তিক অনুবাদ পদ্ধতি, ৫-স্তরের ক্যাশিং আর্কিটেকচার ও আধুনিক টেক স্ট্যাক নির্দেশিকা।",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://quraan.bd/readme" },
+      { property: "og:url", content: "https://www.quraan.bd/readme" },
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
       { property: "og:title", content: "অন্বেষা ও প্ল্যাটফর্ম নির্দেশিকা — কুরআন অন্বেষা | Readme" },
       {
@@ -56,16 +56,16 @@ export const Route = createFileRoute("/readme")({
         content:
           "বিজ্ঞানভিত্তিক গবেষণা, শব্দে শব্দে অর্থ, ৫-স্তরের ক্যাশিং ও আধুনিক আর্কিটেকচার সম্বলিত কুরআন অন্বেষার সম্পূর্ণ নির্দেশিকা।",
       },
-      { property: "og:image", content: "https://quraan.bd/og-preview-v3.jpg" },
-      { property: "og:image:secure_url", content: "https://quraan.bd/og-preview-v3.jpg" },
+      { property: "og:image", content: "https://www.quraan.bd/og-preview-v3.jpg" },
+      { property: "og:image:secure_url", content: "https://www.quraan.bd/og-preview-v3.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://quraan.bd/og-preview-v3.jpg" },
+      { name: "twitter:image", content: "https://www.quraan.bd/og-preview-v3.jpg" },
     ],
     links: [
-      { rel: "canonical", href: "https://quraan.bd/readme" }
+      { rel: "canonical", href: "https://www.quraan.bd/readme" }
     ],
   }),
   component: ReadmePage,

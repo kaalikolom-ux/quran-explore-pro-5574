@@ -226,7 +226,7 @@ export function NewsletterBroadcastModal({
                 )}
               </div>
               <a
-                href={`https://quraan.bd/articles/${article.slug}`}
+                href={`https://www.quraan.bd/articles/${article.slug}`}
                 target="_blank"
                 rel="noreferrer"
                 className="text-xs text-primary hover:underline flex items-center gap-1 font-medium shrink-0 pt-1"

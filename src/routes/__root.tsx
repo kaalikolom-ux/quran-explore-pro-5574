@@ -161,7 +161,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         : []),
     ],
     links: [
-      { rel: "sitemap", type: "application/xml", title: "Sitemap", href: "https://quraan.bd/sitemap.xml" },
+      { rel: "sitemap", type: "application/xml", title: "Sitemap", href: "https://www.quraan.bd/sitemap.xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -192,8 +192,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@graph": [
             {
               "@type": "WebSite",
-              "@id": "https://quraan.bd/#website",
-              "url": "https://quraan.bd/",
+              "@id": "https://www.quraan.bd/#website",
+              "url": "https://www.quraan.bd/",
               "name": "কুরআন অন্বেষা — Quran Explorer",
               "alternateName": [
                 "কুরআন অন্বেষা",
@@ -210,14 +210,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 "@type": "SearchAction",
                 "target": {
                   "@type": "EntryPoint",
-                  "urlTemplate": "https://quraan.bd/?search={search_term_string}",
+                  "urlTemplate": "https://www.quraan.bd/?search={search_term_string}",
                 },
                 "query-input": "required name=search_term_string",
               },
             },
             {
               "@type": "Organization",
-              "@id": "https://quraan.bd/#organization",
+              "@id": "https://www.quraan.bd/#organization",
               "name": "কুরআন অন্বেষা — Quran Explorer",
               "alternateName": [
                 "কুরআন অন্বেষা",
@@ -228,15 +228,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 "কুরআনের বৈজ্ঞানিক অনুবাদ",
                 "Quran Scientific Translation"
               ],
-              "url": "https://quraan.bd/",
+              "url": "https://www.quraan.bd/",
               "logo": {
                 "@type": "ImageObject",
-                "@id": "https://quraan.bd/#logo",
-                "url": "https://quraan.bd/favicon.png",
+                "@id": "https://www.quraan.bd/#logo",
+                "url": "https://www.quraan.bd/favicon.png",
                 "caption": "কুরআন অন্বেষা লোগো",
               },
               "image": {
-                "@id": "https://quraan.bd/#logo",
+                "@id": "https://www.quraan.bd/#logo",
               },
               "sameAs": [
                 "https://facebook.com/quranexplore",
@@ -277,7 +277,7 @@ function RootShell({ children }: { children: ReactNode }) {
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){if(typeof window!=="undefined"&&(window.location.hostname==="wooniche.com"||window.location.hostname==="www.wooniche.com"||window.location.hostname==="www.quraan.bd"||window.location.hostname==="quran.wooniche.com")){window.location.replace("https://quraan.bd"+window.location.pathname+window.location.search+window.location.hash);return;}try{var p=JSON.parse(localStorage.getItem("quran_explorer_unified_prefs_v1")||"{}");if(!p._themeLuxuryGoldV1){p._themeLuxuryGoldV1=true;p.themeMode="dark";p.dark=true;try{localStorage.setItem("quran_explorer_unified_prefs_v1",JSON.stringify(p));}catch(err){}}var m=p.themeMode==="sepia"?"sepia":"dark";document.documentElement.classList.remove("dark","theme-sepia");if(m==="sepia"){document.documentElement.classList.add("theme-sepia");}else{document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.remove("theme-sepia");document.documentElement.classList.add("dark");}})();`,
+            __html: `(function(){if(typeof window!=="undefined"&&(window.location.hostname==="wooniche.com"||window.location.hostname==="www.wooniche.com"||window.location.hostname==="quraan.bd"||window.location.hostname==="quran.wooniche.com")){window.location.replace("https://www.quraan.bd"+window.location.pathname+window.location.search+window.location.hash);return;}try{var p=JSON.parse(localStorage.getItem("quran_explorer_unified_prefs_v1")||"{}");if(!p._themeLuxuryGoldV1){p._themeLuxuryGoldV1=true;p.themeMode="dark";p.dark=true;try{localStorage.setItem("quran_explorer_unified_prefs_v1",JSON.stringify(p));}catch(err){}}var m=p.themeMode==="sepia"?"sepia":"dark";document.documentElement.classList.remove("dark","theme-sepia");if(m==="sepia"){document.documentElement.classList.add("theme-sepia");}else{document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.remove("theme-sepia");document.documentElement.classList.add("dark");}})();`,
           }}
         />
       </head>

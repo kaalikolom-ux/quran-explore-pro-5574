@@ -3307,7 +3307,7 @@ function ArticlesAdmin({
             />
           </div>
           <p className="text-[11px] text-muted-foreground">
-            পার্মালিঙ্ক: <span className="font-mono text-foreground font-semibold">https://quraan.bd/articles/{form.slug || "your-slug"}</span>
+            পার্মালিঙ্ক: <span className="font-mono text-foreground font-semibold">https://www.quraan.bd/articles/{form.slug || "your-slug"}</span>
           </p>
         </div>
 

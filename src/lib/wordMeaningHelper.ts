@@ -558,7 +558,7 @@ export function resolveWordMeaning(
 
 /**
  * Dynamically harvests Lexicon Glossary entries from all ayahs of a surah.
- * This feeds https://quraan.bd/lexicon with real-time updates.
+ * This feeds https://www.quraan.bd/lexicon with real-time updates.
  */
 export function extractLexiconEntriesFromSurah(
   surahData: any,

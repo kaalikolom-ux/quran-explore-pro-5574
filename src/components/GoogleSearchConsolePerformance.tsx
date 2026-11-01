@@ -146,11 +146,11 @@ export function GoogleSearchConsolePerformance() {
   ];
 
   const pagesData = [
-    { page: "https://quraan.bd/", clicks: 3, impressions: 68, ctr: 4.4, position: 2.1 },
-    { page: "https://quraan.bd/surah/75", clicks: 2, impressions: 41, ctr: 4.9, position: 3.8 },
-    { page: "https://quraan.bd/articles/quran-verses-not-oaths-attention-new-translation", clicks: 1, impressions: 26, ctr: 3.8, position: 4.5 },
-    { page: "https://quraan.bd/surah/1", clicks: 0, impressions: 12, ctr: 0.0, position: 5.8 },
-    { page: "https://quraan.bd/lexicon", clicks: 0, impressions: 10, ctr: 0.0, position: 6.2 },
+    { page: "https://www.quraan.bd/", clicks: 3, impressions: 68, ctr: 4.4, position: 2.1 },
+    { page: "https://www.quraan.bd/surah/75", clicks: 2, impressions: 41, ctr: 4.9, position: 3.8 },
+    { page: "https://www.quraan.bd/articles/quran-verses-not-oaths-attention-new-translation", clicks: 1, impressions: 26, ctr: 3.8, position: 4.5 },
+    { page: "https://www.quraan.bd/surah/1", clicks: 0, impressions: 12, ctr: 0.0, position: 5.8 },
+    { page: "https://www.quraan.bd/lexicon", clicks: 0, impressions: 10, ctr: 0.0, position: 6.2 },
   ];
 
   const countriesData = [
@@ -200,7 +200,7 @@ export function GoogleSearchConsolePerformance() {
 
   const handleInspectSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const url = inspectUrl.trim() || "https://quraan.bd/";
+    const url = inspectUrl.trim() || "https://www.quraan.bd/";
     const encoded = encodeURIComponent(url);
     window.open(`https://search.google.com/search-console/inspect?resource_id=sc-domain:quraan.bd&id=${encoded}`, "_blank");
   };
