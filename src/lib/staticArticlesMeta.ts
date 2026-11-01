@@ -3,6 +3,85 @@
 
 export const STATIC_ARTICLES_META = [
 {
+  "id": "a7e4d921-6834-4b92-8012-quranshariah5574",
+  "slug": "quran-itself-the-book-of-shariah",
+  "title_bn": "কুরআনিক হিকমাহ: কুরআন নিজেই শরীয়তের কিতাব",
+  "title_en": "Qur'anic Hikmah: The Qur'an Itself is the Book of Shariah",
+  "excerpt_bn": "কুরআনের নিজস্ব বক্তব্য অনুযায়ী, এটি আল্লাহ প্রদত্ত বিধান, ন্যায়নীতি, জীবনব্যবস্থা, নৈতিকতা এবং মানবসমাজ পরিচালনার মৌলিক নির্দেশনার কিতাব। শরীয়ত কোনো পরবর্তীকালের মানবসৃষ্ট ধারণা নয়—এর প্রত্যক্ষ বিধান ও ভাষাতাত্ত্বিক ভিত্তি কুরআনেই বিদ্যমান।",
+  "excerpt_en": "According to the Qur'an itself, it is the divine guidance of law, justice, governance, and morality. Shariah is not a later human construct, but the divine pathway ordained by Allah within the Deen.",
+  "cover_image_url": "/og/articles/quran-itself-the-book-of-shariah.png",
+  "published": true,
+  "published_at": "2026-11-01T00:58:53.753Z",
+  "created_at": "2026-11-01T00:58:53.754Z",
+  "updated_at": "2026-11-01T00:58:53.754Z",
+  "author_id": "1b5d0b4e-530f-4f2a-9bc2-9e4381efef31",
+  "author": {
+    "id": "1b5d0b4e-530f-4f2a-9bc2-9e4381efef31",
+    "name_bn": "খাজা মইন উদ্দিন",
+    "name_en": "Khaza Moyin Uddin",
+    "bio_bn": "কুরআনের শর্তে জীবনযাপনে বিশ্বাসী। কারও ক্ষতি করি না, কারও স্বাধীনতায় হস্তক্ষেপ করি না। অহংকার ও অন্ধ মতাদর্শের ঊর্ধ্বে থেকে সত্য ও মানবিকতার চর্চা করি। কুরআনের ভাষাতত্ত্ব, শব্দমূল ও ব্যাকরণের আলোকে কুরআন গবেষণায় নিবেদিত।",
+    "bio_en": "I believe in living by the principles of the Qur'an. I neither harm others nor interfere with their freedom. I rise above ego and blind ideology, embracing truth and humanity. Dedicated to Qur'anic research through Arabic linguistics, root analysis, and grammar.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1793493091/KhazaMoyinUddin.jpg"
+  },
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 1,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 1,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ],
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "views_count": 0,
+  "reading_time_minutes": 8,
+  "featured": false,
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "শরীয়ত",
+    "দ্বীন",
+    "কুরআনিক হিকমাহ",
+    "খাজা মইন উদ্দিন",
+    "শব্দমূল",
+    "ভাষাতত্ত্ব",
+    "বিধান",
+    "আল্লাহর সুন্নাহ",
+    "ফিকহ",
+    "কুরআন অন্বেষা"
+  ]
+},
+{
   "id": "c839f103-4921-482a-9e12-sajdahruku5574",
   "slug": "sajdah-and-ruku-two-expressions-of-the-same-stream-of-obedience",
   "title_bn": "সিজদাকারী ও রুকুকারী: আনুগত্যের একই ধারার দুটি প্রকাশ",

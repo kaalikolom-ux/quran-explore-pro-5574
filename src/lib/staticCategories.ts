@@ -177,6 +177,14 @@ export const STATIC_AUTHORS: Record<string, StaticAuthor> = {
     "bio_bn": "আমি কুরআনের শব্দমূল, আরবি ভাষাতত্ত্ব, ব্যাকরণ ও প্রায়োগিক দর্শনের আলোকে আয়াতের অন্তর্নিহিত অর্থ অনুসন্ধানকারী একজন তত্ত্বনিষ্ঠ গবেষক। কুরআনের নিজস্ব ভাষা, শব্দের প্রয়োগ ও আয়াতের পারস্পরিক সামঞ্জস্যের ভিত্তিতে অর্থ বিশ্লেষণ ও অনুবাদে নিবেদিত। অনুবাদ আমার প্রয়াস, কুরআনই আমার মানদণ্ড।",
     "bio_en": "I am a principled researcher seeking to uncover the deeper meanings of Qur’anic verses through root-word analysis, Arabic linguistics, grammar, and applied philosophy. My work is dedicated to analyzing and translating the Qur’an based on its own language, the contextual usage of words, and the coherence among its verses. Translation is my endeavor; the Qur’an is my standard.",
     "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1793242932/AbdurRahman.jpg"
+  },
+  "1b5d0b4e-530f-4f2a-9bc2-9e4381efef31": {
+    "id": "1b5d0b4e-530f-4f2a-9bc2-9e4381efef31",
+    "name_bn": "খাজা মইন উদ্দিন",
+    "name_en": "Khaza Moyin Uddin",
+    "bio_bn": "কুরআনের শর্তে জীবনযাপনে বিশ্বাসী। কারও ক্ষতি করি না, কারও স্বাধীনতায় হস্তক্ষেপ করি না। অহংকার ও অন্ধ মতাদর্শের ঊর্ধ্বে থেকে সত্য ও মানবিকতার চর্চা করি। কুরআনের ভাষাতত্ত্ব, শব্দমূল ও ব্যাকরণের আলোকে কুরআন গবেষণায় নিবেদিত।",
+    "bio_en": "I believe in living by the principles of the Qur'an. I neither harm others nor interfere with their freedom. I rise above ego and blind ideology, embracing truth and humanity. Dedicated to Qur'anic research through Arabic linguistics, root analysis, and grammar.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/v1793493091/KhazaMoyinUddin.jpg"
   }
 };
 
