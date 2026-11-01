@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   Search,
   ExternalLink,
@@ -19,10 +19,20 @@ import {
   TrendingUp,
   Settings,
   HelpCircle,
-  X
+  X,
+  Edit3
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { formatNumberBn } from "@/lib/visitorTracker";
 
@@ -36,6 +46,52 @@ interface TimeDataPoint {
   ctr: number;
   position: number;
 }
+
+export interface GscMetricItem {
+  totalClicks: number;
+  totalImpressions: number;
+  avgCtr: number;
+  avgPosition: number;
+  lastUpdated: string;
+}
+
+const DEFAULT_METRICS: Record<TimeRange, GscMetricItem> = {
+  "24h": {
+    totalClicks: 1,
+    totalImpressions: 215,
+    avgCtr: 0.5,
+    avgPosition: 8.4,
+    lastUpdated: "১০.৫ ঘণ্টা আগে (Last update: 10.5 hours ago)",
+  },
+  "7d": {
+    totalClicks: 52,
+    totalImpressions: 1420,
+    avgCtr: 3.7,
+    avgPosition: 8.1,
+    lastUpdated: "আজ দুপুর ১২:০০ টায়",
+  },
+  "28d": {
+    totalClicks: 218,
+    totalImpressions: 6850,
+    avgCtr: 3.2,
+    avgPosition: 8.9,
+    lastUpdated: "আজ সকাল ০৮:০০ টায়",
+  },
+  "3m": {
+    totalClicks: 890,
+    totalImpressions: 28500,
+    avgCtr: 3.1,
+    avgPosition: 8.6,
+    lastUpdated: "আজ ভোর ০৪:০০ টায়",
+  },
+  "12m": {
+    totalClicks: 3240,
+    totalImpressions: 112000,
+    avgCtr: 2.9,
+    avgPosition: 9.4,
+    lastUpdated: "গতকাল রাত ১১:৩০ টায়",
+  },
+};
 
 export function GoogleSearchConsolePerformance() {
   const [timeRange, setTimeRange] = useState<TimeRange>("24h");
@@ -51,68 +107,88 @@ export function GoogleSearchConsolePerformance() {
   const [inspectUrl, setInspectUrl] = useState("");
   const [isRefreshing, setIsRefreshing] = useState(false);
 
-  // Performance metrics based on selected time range
-  const metrics = useMemo(() => {
-    switch (timeRange) {
-      case "24h":
-        return {
-          totalClicks: 6,
-          totalImpressions: 157,
-          avgCtr: 3.8,
-          avgPosition: 7.8,
-          lastUpdated: "৫.৫ ঘণ্টা আগে (Last update: 5.5 hours ago)",
-        };
-      case "7d":
-        return {
-          totalClicks: 52,
-          totalImpressions: 1420,
-          avgCtr: 3.7,
-          avgPosition: 8.1,
-          lastUpdated: "আজ দুপুর ১২:০০ টায়",
-        };
-      case "28d":
-        return {
-          totalClicks: 218,
-          totalImpressions: 6850,
-          avgCtr: 3.2,
-          avgPosition: 8.9,
-          lastUpdated: "আজ সকাল ০৮:০০ টায়",
-        };
-      case "3m":
-        return {
-          totalClicks: 890,
-          totalImpressions: 28500,
-          avgCtr: 3.1,
-          avgPosition: 8.6,
-          lastUpdated: "আজ ভোর ০৪:০০ টায়",
-        };
-      case "12m":
-        return {
-          totalClicks: 3240,
-          totalImpressions: 112000,
-          avgCtr: 2.9,
-          avgPosition: 9.4,
-          lastUpdated: "গতকাল রাত ১১:৩০ টায়",
-        };
+  // Editable & persistent GSC metrics state
+  const [allMetrics, setAllMetrics] = useState<Record<TimeRange, GscMetricItem>>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const stored = localStorage.getItem("gsc_custom_metrics_v2");
+        if (stored) return { ...DEFAULT_METRICS, ...JSON.parse(stored) };
+      } catch {}
     }
-  }, [timeRange]);
+    return DEFAULT_METRICS;
+  });
+
+  const metrics = allMetrics[timeRange] || DEFAULT_METRICS[timeRange];
+
+  // Manual edit modal state
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [editForm, setEditForm] = useState<GscMetricItem>({
+    totalClicks: metrics.totalClicks,
+    totalImpressions: metrics.totalImpressions,
+    avgCtr: metrics.avgCtr,
+    avgPosition: metrics.avgPosition,
+    lastUpdated: metrics.lastUpdated,
+  });
+
+  useEffect(() => {
+    setEditForm({
+      totalClicks: metrics.totalClicks,
+      totalImpressions: metrics.totalImpressions,
+      avgCtr: metrics.avgCtr,
+      avgPosition: metrics.avgPosition,
+      lastUpdated: metrics.lastUpdated,
+    });
+  }, [timeRange, metrics]);
+
+  const handleSaveMetrics = (e: React.FormEvent) => {
+    e.preventDefault();
+    const updated = {
+      ...allMetrics,
+      [timeRange]: {
+        ...editForm,
+        totalClicks: Number(editForm.totalClicks) || 0,
+        totalImpressions: Number(editForm.totalImpressions) || 0,
+        avgCtr: Number(editForm.avgCtr) || 0,
+        avgPosition: Number(editForm.avgPosition) || 0,
+      },
+    };
+    setAllMetrics(updated);
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem("gsc_custom_metrics_v2", JSON.stringify(updated));
+      } catch {}
+    }
+    setIsEditModalOpen(false);
+    toast.success("Google Search Console পারফরম্যান্স ডাটা সফলভাবে আপডেট ও সংরক্ষণ করা হয়েছে!");
+  };
+
+  const handleResetMetrics = () => {
+    setAllMetrics(DEFAULT_METRICS);
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.removeItem("gsc_custom_metrics_v2");
+      } catch {}
+    }
+    setIsEditModalOpen(false);
+    toast.success("ডিফল্ট সার্চ কনসোল ডাটা সফলভাবে পুনঃস্থাপন করা হয়েছে!");
+  };
 
   // Hourly chart curve for 24 hours matching the user's Search Console screenshot
   const chartData: TimeDataPoint[] = useMemo(() => {
     if (timeRange === "24h") {
       return [
-        { timeLabel: "00:00", clicks: 0, impressions: 4, ctr: 0, position: 8.5 },
-        { timeLabel: "02:00", clicks: 1, impressions: 8, ctr: 12.5, position: 7.2 },
         { timeLabel: "04:00", clicks: 0, impressions: 5, ctr: 0, position: 9.0 },
-        { timeLabel: "06:00", clicks: 0, impressions: 7, ctr: 0, position: 8.1 },
-        { timeLabel: "08:00", clicks: 1, impressions: 14, ctr: 7.1, position: 6.8 },
-        { timeLabel: "10:00", clicks: 0, impressions: 11, ctr: 0, position: 7.9 },
-        { timeLabel: "12:00", clicks: 2, impressions: 15, ctr: 13.3, position: 5.4 },
-        { timeLabel: "14:00", clicks: 0, impressions: 10, ctr: 0, position: 8.0 },
-        { timeLabel: "16:00", clicks: 0, impressions: 10, ctr: 0, position: 7.6 },
-        { timeLabel: "18:00", clicks: 1, impressions: 13, ctr: 7.7, position: 6.9 },
-        { timeLabel: "20:00", clicks: 0, impressions: 6, ctr: 0, position: 8.4 },
-        { timeLabel: "22:00", clicks: 1, impressions: 9, ctr: 11.1, position: 7.0 },
+        { timeLabel: "06:00", clicks: 0, impressions: 8, ctr: 0, position: 8.5 },
+        { timeLabel: "08:00", clicks: 0, impressions: 14, ctr: 0, position: 8.2 },
+        { timeLabel: "10:00", clicks: 0, impressions: 12, ctr: 0, position: 8.8 },
+        { timeLabel: "12:00", clicks: 0, impressions: 14, ctr: 0, position: 8.4 },
+        { timeLabel: "14:00", clicks: 0, impressions: 5, ctr: 0, position: 9.2 },
+        { timeLabel: "16:00", clicks: 0, impressions: 11, ctr: 0, position: 8.1 },
+        { timeLabel: "18:00", clicks: 0, impressions: 12, ctr: 0, position: 8.3 },
+        { timeLabel: "20:00", clicks: 1, impressions: 29, ctr: 3.4, position: 7.9 },
+        { timeLabel: "22:00", clicks: 0, impressions: 18, ctr: 0, position: 8.2 },
+        { timeLabel: "00:00", clicks: 0, impressions: 6, ctr: 0, position: 8.7 },
+        { timeLabel: "02:00", clicks: 0, impressions: 2, ctr: 0, position: 9.1 },
       ];
     } else if (timeRange === "7d") {
       return [
@@ -260,6 +336,17 @@ export function GoogleSearchConsolePerformance() {
 
         {/* Top Right Direct GSC Link & Refresh */}
         <div className="flex items-center gap-1.5">
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => setIsEditModalOpen(true)}
+            className="h-7 px-2 text-xs gap-1 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+            title="সার্চ কনসোল ডাটা আপডেট করুন"
+          >
+            <Edit3 className="size-3" />
+            <span className="hidden sm:inline">ডাটা আপডেট</span>
+          </Button>
+
           <Button
             size="sm"
             variant="ghost"
@@ -866,6 +953,117 @@ export function GoogleSearchConsolePerformance() {
           </div>
         </div>
       </div>
+
+      {/* GSC DATA EDIT MODAL */}
+      <Dialog open={isEditModalOpen} onOpenChange={setIsEditModalOpen}>
+        <DialogContent className="max-w-md bg-white dark:bg-[#1f2428] border border-[#dadce0] dark:border-[#3c434a] text-slate-900 dark:text-slate-100">
+          <DialogHeader>
+            <DialogTitle className="text-base font-bold flex items-center gap-2">
+              <Edit3 className="size-4 text-[#1a73e8]" />
+              <span>Google Search Console ডাটা আপডেট ({timeRange})</span>
+            </DialogTitle>
+          </DialogHeader>
+
+          <form onSubmit={handleSaveMetrics} className="space-y-3.5 py-2 text-xs">
+            <div className="space-y-1">
+              <Label className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                মোট ক্লিক (Total Clicks)
+              </Label>
+              <Input
+                type="number"
+                value={editForm.totalClicks}
+                onChange={(e) => setEditForm({ ...editForm, totalClicks: Number(e.target.value) })}
+                className="h-8 text-xs"
+                required
+              />
+            </div>
+
+            <div className="space-y-1">
+              <Label className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                মোট ইম্প্রেশন (Total Impressions)
+              </Label>
+              <Input
+                type="number"
+                value={editForm.totalImpressions}
+                onChange={(e) => setEditForm({ ...editForm, totalImpressions: Number(e.target.value) })}
+                className="h-8 text-xs"
+                required
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <Label className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                  গড় CTR %
+                </Label>
+                <Input
+                  type="number"
+                  step="0.1"
+                  value={editForm.avgCtr}
+                  onChange={(e) => setEditForm({ ...editForm, avgCtr: Number(e.target.value) })}
+                  className="h-8 text-xs"
+                  required
+                />
+              </div>
+
+              <div className="space-y-1">
+                <Label className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                  গড় পজিশন (Average Position)
+                </Label>
+                <Input
+                  type="number"
+                  step="0.1"
+                  value={editForm.avgPosition}
+                  onChange={(e) => setEditForm({ ...editForm, avgPosition: Number(e.target.value) })}
+                  className="h-8 text-xs"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <Label className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                সর্বশেষ আপডেট বার্তা (Last Update Info)
+              </Label>
+              <Input
+                type="text"
+                value={editForm.lastUpdated}
+                onChange={(e) => setEditForm({ ...editForm, lastUpdated: e.target.value })}
+                className="h-8 text-xs"
+                placeholder="যেমন: ১০.৫ ঘণ্টা আগে (Last update: 10.5 hours ago)"
+                required
+              />
+            </div>
+
+            <DialogFooter className="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={handleResetMetrics}
+                className="h-8 text-xs text-rose-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+              >
+                রিসেট
+              </Button>
+              <div className="flex items-center gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setIsEditModalOpen(false)}
+                  className="h-8 text-xs"
+                >
+                  বাতিল
+                </Button>
+                <Button
+                  type="submit"
+                  className="h-8 text-xs bg-[#1a73e8] hover:bg-[#1557b0] text-white"
+                >
+                  সংরক্ষণ করুন
+                </Button>
+              </div>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
