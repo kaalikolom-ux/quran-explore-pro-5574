@@ -38,7 +38,15 @@ export interface EdgeSession {
 
 const STORAGE_KEY = "quran_anwesha_edge_session";
 const TOKEN_KEY = "quran_anwesha_auth_token";
-const SUPER_ADMIN_EMAIL = "notabene.inc@gmail.com";
+export const SUPER_ADMIN_EMAILS = [
+  "notabene.inc@gmail.com",
+  "md.khorshed.alam@gmail.com",
+];
+export const SUPER_ADMIN_EMAIL = "notabene.inc@gmail.com";
+export function isSuperAdminEmail(email?: string | null): boolean {
+  if (!email) return false;
+  return SUPER_ADMIN_EMAILS.includes(email.toLowerCase().trim());
+}
 
 let _currentSession: any = null;
 let _sessionLoaded = false;
@@ -49,7 +57,7 @@ function toCompatibleSession(raw: any): any {
   if (!raw) return null;
   const user = raw.user || raw;
   const email = (user.email || "").toLowerCase();
-  const isSuperAdmin = email === SUPER_ADMIN_EMAIL;
+  const isSuperAdmin = isSuperAdminEmail(email);
   const isAdmin = isSuperAdmin || user.role === "admin" || user.isAdmin === true;
 
   const compatibleUser = {
@@ -267,7 +275,7 @@ export function useIsAdmin() {
     gcTime: 1000 * 60 * 120,
     initialData: () => {
       if (!user) return false;
-      if (user.email?.toLowerCase() === SUPER_ADMIN_EMAIL) return true;
+      if (isSuperAdminEmail(user.email)) return true;
       if ((user as any).isAdmin === true) return true;
       if (typeof window !== "undefined") {
         const cached = localStorage.getItem(`is_admin_${user.id}`);
@@ -277,7 +285,7 @@ export function useIsAdmin() {
       return undefined;
     },
     queryFn: async () => {
-      if (user?.email?.toLowerCase() === SUPER_ADMIN_EMAIL) {
+      if (isSuperAdminEmail(user?.email)) {
         if (typeof window !== "undefined") {
           localStorage.setItem(`is_admin_${user.id}`, "true");
         }
@@ -559,6 +567,12 @@ export async function signOutFast(queryClient?: any) {
   setCachedSession(null);
 
   if (typeof window !== "undefined") {
+    try {
+      sessionStorage.removeItem("google_one_tap_prompt_dismissed");
+      sessionStorage.removeItem("google_one_tap_pill_dismissed");
+      window.google?.accounts?.id?.disableAutoSelect?.();
+    } catch {}
+
     try {
       for (let i = localStorage.length - 1; i >= 0; i--) {
         const k = localStorage.key(i);

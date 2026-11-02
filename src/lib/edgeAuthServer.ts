@@ -1,6 +1,14 @@
 import { d1QueryOne } from "@/lib/d1";
 
+export const SUPER_ADMIN_EMAILS = [
+  "notabene.inc@gmail.com",
+  "md.khorshed.alam@gmail.com",
+];
 export const SUPER_ADMIN_EMAIL = "notabene.inc@gmail.com";
+export function isSuperAdminEmail(email?: string | null): boolean {
+  if (!email) return false;
+  return SUPER_ADMIN_EMAILS.includes(email.toLowerCase().trim());
+}
 
 export async function verifyAdmin(request: Request): Promise<boolean> {
   const user = await getAdminUser(request);
@@ -28,7 +36,7 @@ export async function getAdminUser(request: Request): Promise<any | null> {
       [token]
     );
     if (!session) return null;
-    const isAdmin = session.email?.toLowerCase() === SUPER_ADMIN_EMAIL || session.role === "admin";
+    const isAdmin = isSuperAdminEmail(session.email) || session.role === "admin";
     return isAdmin ? session : null;
   } catch {
     return null;

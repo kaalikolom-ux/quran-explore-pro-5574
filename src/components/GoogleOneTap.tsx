@@ -123,7 +123,7 @@ export function GoogleOneTap() {
 
             if (data?.session && data?.user) {
               // Check owner admin
-              if (data.user.email?.toLowerCase() === "notabene.inc@gmail.com") {
+              if (data.user.isAdmin || data.user.role === "admin" || data.user.email?.toLowerCase() === "notabene.inc@gmail.com" || data.user.email?.toLowerCase() === "md.khorshed.alam@gmail.com") {
                 queryClient.setQueryData(["is-admin", data.user.id], true);
                 localStorage.setItem(`is_admin_${data.user.id}`, "true");
               }

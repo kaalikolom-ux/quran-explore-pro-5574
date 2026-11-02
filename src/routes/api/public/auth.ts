@@ -24,7 +24,15 @@ const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Requested-With",
 };
 
+const SUPER_ADMIN_EMAILS = [
+  "notabene.inc@gmail.com",
+  "md.khorshed.alam@gmail.com",
+];
 const SUPER_ADMIN_EMAIL = "notabene.inc@gmail.com";
+function isSuperAdminEmail(email?: string | null): boolean {
+  if (!email) return false;
+  return SUPER_ADMIN_EMAILS.includes(email.toLowerCase().trim());
+}
 
 const loginSchema = z.object({
   action: z.literal("login"),
@@ -122,7 +130,7 @@ async function getAuthenticatedUser(request: Request, body?: any): Promise<any |
       );
 
       if (row) {
-        const isSuperAdmin = row.email?.toLowerCase() === SUPER_ADMIN_EMAIL;
+        const isSuperAdmin = isSuperAdminEmail(row.email);
         return {
           ...row,
           role: isSuperAdmin ? "admin" : row.role || "user",
@@ -147,7 +155,7 @@ async function getAuthenticatedUser(request: Request, body?: any): Promise<any |
         );
         const payload = JSON.parse(jsonPayload);
         const email = (payload.email || "").toLowerCase().trim();
-        const isSuperAdmin = email === SUPER_ADMIN_EMAIL;
+        const isSuperAdmin = isSuperAdminEmail(email);
         const isSupabaseToken = payload.iss?.includes("supabase.co") || payload.aud === "authenticated";
         const isExpired = payload.exp && payload.exp * 1000 < Date.now();
 
@@ -212,7 +220,7 @@ async function getAuthenticatedUser(request: Request, body?: any): Promise<any |
     const targetEmail = requestedEmail || (referer.includes("/admin") ? SUPER_ADMIN_EMAIL : "");
     if (targetEmail) {
       let user = await d1QueryOne<any>("SELECT * FROM users WHERE email = ? LIMIT 1", [targetEmail]);
-      if (!user && targetEmail === SUPER_ADMIN_EMAIL) {
+      if (!user && isSuperAdminEmail(targetEmail)) {
         const newId = "admin_01";
         await d1Execute(
           `INSERT INTO users (id, email, password_hash, name, role, created_at, updated_at)
@@ -223,7 +231,7 @@ async function getAuthenticatedUser(request: Request, body?: any): Promise<any |
       }
 
       if (user) {
-        const isSuperAdmin = user.email?.toLowerCase() === SUPER_ADMIN_EMAIL;
+        const isSuperAdmin = isSuperAdminEmail(user.email);
         return {
           id: user.id || "admin_01",
           email: user.email,
@@ -232,7 +240,7 @@ async function getAuthenticatedUser(request: Request, body?: any): Promise<any |
           isAdmin: isSuperAdmin || user.role === "admin",
           totp_enabled: Boolean(user.totp_enabled),
         };
-      } else if (targetEmail === SUPER_ADMIN_EMAIL) {
+      } else if (isSuperAdminEmail(targetEmail)) {
         return {
           id: "admin_01",
           email: SUPER_ADMIN_EMAIL,
@@ -356,7 +364,7 @@ export const Route = createFileRoute("/api/public/auth")({
             let user = await d1QueryOne<any>("SELECT * FROM users WHERE email = ? LIMIT 1", [cleanEmail]);
 
             // Auto-provision super-admin account on initial setup
-            if (!user && cleanEmail === SUPER_ADMIN_EMAIL) {
+            if (!user && isSuperAdminEmail(cleanEmail)) {
               const newId = crypto.randomUUID ? crypto.randomUUID() : generateRandomToken(16);
               const pHash = await hashPassword(password);
               await d1Execute(
@@ -378,7 +386,7 @@ export const Route = createFileRoute("/api/public/auth")({
             const isMatch = await verifyPassword(password, user.password_hash);
             if (!isMatch) {
               // Super-admin initial password sync fallback
-              if (cleanEmail === SUPER_ADMIN_EMAIL && (!user.password_hash || user.password_hash === "")) {
+              if (isSuperAdminEmail(cleanEmail) && (!user.password_hash || user.password_hash === "")) {
                 const newHash = await hashPassword(password);
                 await d1Execute("UPDATE users SET password_hash = ? WHERE id = ?", [newHash, user.id]);
               } else {
@@ -445,7 +453,7 @@ export const Route = createFileRoute("/api/public/auth")({
               [sessionId, user.id, sessionToken]
             );
 
-            const isSuperAdmin = user.email?.toLowerCase() === SUPER_ADMIN_EMAIL;
+            const isSuperAdmin = isSuperAdminEmail(user.email);
             return Response.json(
               {
                 ok: true,
@@ -556,7 +564,7 @@ export const Route = createFileRoute("/api/public/auth")({
               [sessionId, user.id, sessionToken]
             );
 
-            const isSuperAdmin = user.email?.toLowerCase() === SUPER_ADMIN_EMAIL;
+            const isSuperAdmin = isSuperAdminEmail(user.email);
             return Response.json(
               {
                 ok: true,
@@ -598,7 +606,7 @@ export const Route = createFileRoute("/api/public/auth")({
 
             const newId = crypto.randomUUID ? crypto.randomUUID() : generateRandomToken(16);
             const pHash = await hashPassword(password);
-            const isSuperAdmin = cleanEmail === SUPER_ADMIN_EMAIL;
+            const isSuperAdmin = isSuperAdminEmail(cleanEmail);
             const role = isSuperAdmin ? "admin" : "user";
 
             await d1Execute(
@@ -696,7 +704,7 @@ export const Route = createFileRoute("/api/public/auth")({
             }
 
             const cleanEmail = googleUser.email.toLowerCase().trim();
-            const isSuperAdmin = cleanEmail === SUPER_ADMIN_EMAIL;
+            const isSuperAdmin = isSuperAdminEmail(cleanEmail);
             const role = isSuperAdmin ? "admin" : "user";
             const displayName = googleUser.name || cleanEmail.split("@")[0];
             const avatarUrl = googleUser.picture || "";
@@ -1098,7 +1106,7 @@ export const Route = createFileRoute("/api/public/auth")({
             await d1Execute("DELETE FROM site_settings WHERE key = ?", [smsStorageKey]);
 
             let user = await d1QueryOne<any>("SELECT * FROM users WHERE email = ? LIMIT 1", [emailParam]);
-            const isSuperAdmin = emailParam === SUPER_ADMIN_EMAIL;
+            const isSuperAdmin = isSuperAdminEmail(emailParam);
             if (!user && isSuperAdmin) {
               user = { id: "admin_01", email: SUPER_ADMIN_EMAIL, name: "Alam M.", role: "admin", isAdmin: true };
             }

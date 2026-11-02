@@ -225,14 +225,15 @@ function AuthPage() {
       ? search.redirect
       : "/";
 
-  // যদি ইউজার আগেই লগইন অবস্থায় থাকে, তবে তাকে হোমপেজে রিডাইরেক্ট করা
+  // যদি ইউজার আগেই লগইন অবস্থায় থাকে এবং কোনো নির্দিষ্ট redirect না থাকে, তবে তাকে হোমপেজে রিডাইরেক্ট করা
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (search.redirect) return;
     const token = getStoredAuthToken();
     if (token) {
       navigate({ to: "/" });
     }
-  }, [navigate]);
+  }, [navigate, search.redirect]);
 
   // Catch id_token from Google OAuth 2.0 redirect URL hash or query params
   useEffect(() => {
@@ -257,7 +258,7 @@ function AuthPage() {
       edgeGoogleLogin(idToken)
         .then((res) => {
           if (res?.ok && res?.user) {
-            if (res.user.email?.toLowerCase() === "notabene.inc@gmail.com") {
+            if (res.user.isAdmin || res.user.role === "admin" || res.user.email?.toLowerCase() === "notabene.inc@gmail.com" || res.user.email?.toLowerCase() === "md.khorshed.alam@gmail.com") {
               queryClient.setQueryData(["is-admin", res.user.id], true);
               localStorage.setItem(`is_admin_${res.user.id}`, "true");
             }
@@ -337,40 +338,9 @@ function AuthPage() {
         const nonce = Math.random().toString(36).substring(2);
         const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(clientId.trim())}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token%20id_token&scope=openid%20email%20profile&nonce=${nonce}${stateParam ? `&state=${stateParam}` : ""}`;
 
-        // Try Google Identity Services (GIS) in-page prompt first for instant 1-tap sign-in
-        if (typeof window !== "undefined" && window.google?.accounts?.id) {
-          try {
-            window.google.accounts.id.initialize({
-              client_id: clientId.trim(),
-              callback: async (response) => {
-                if (response?.credential) {
-                  setOauthBusy("google");
-                  try {
-                    const res = await edgeGoogleLogin(response.credential);
-                    if (res?.ok && res?.user) {
-                      toast.success(lang === "bn" ? "🎉 গুগল দিয়ে সফলভাবে সাইন-ইন সম্পন্ন হয়েছে!" : "Google Sign-In successful!");
-                      handlePostLoginRedirect(res.user);
-                    }
-                  } catch (err) {
-                    toast.error(err.message || "গুগল লগইন সম্পন্ন করা যায়নি");
-                  } finally {
-                    setOauthBusy(null);
-                  }
-                }
-              },
-            });
-            window.google.accounts.id.prompt((notification) => {
-              if (notification.isNotDisplayed?.() || notification.isSkippedMoment?.()) {
-                window.location.href = googleAuthUrl;
-              }
-            });
-            return;
-          } catch {
-            // Fallback directly to full-page OAuth redirect
-          }
-        }
-
+        // Direct OAuth 2.0 navigation on button click (never hangs, never gets suppressed by GSI debounce)
         window.location.href = googleAuthUrl;
+        setTimeout(() => setOauthBusy(null), 6000);
       } catch (error: any) {
         toast.error(error.message || "গুগল লগইন শুরু করা যায়নি");
         setOauthBusy(null);
@@ -447,7 +417,7 @@ function AuthPage() {
         }
         const user = authRes?.session?.user || authRes?.user;
         if (user) {
-          const isOwner = user.email?.toLowerCase() === "notabene.inc@gmail.com";
+          const isOwner = user.isAdmin || user.role === "admin" || user.email?.toLowerCase() === "notabene.inc@gmail.com" || user.email?.toLowerCase() === "md.khorshed.alam@gmail.com";
           if (isOwner) {
             queryClient.setQueryData(["is-admin", user.id], true);
             if (typeof window !== "undefined") {
@@ -497,7 +467,7 @@ function AuthPage() {
       }
       const user = verifyRes?.session?.user || verifyRes?.user || mfaPendingUser;
       if (user) {
-        const isOwner = user.email?.toLowerCase() === "notabene.inc@gmail.com";
+        const isOwner = user.isAdmin || user.role === "admin" || user.email?.toLowerCase() === "notabene.inc@gmail.com" || user.email?.toLowerCase() === "md.khorshed.alam@gmail.com";
         if (isOwner) {
           queryClient.setQueryData(["is-admin", user.id], true);
           if (typeof window !== "undefined") {
@@ -581,7 +551,7 @@ function AuthPage() {
       }
       const user = data.session?.user || mfaPendingUser;
       if (user) {
-        const isOwner = user.email?.toLowerCase() === "notabene.inc@gmail.com";
+        const isOwner = user.isAdmin || user.role === "admin" || user.email?.toLowerCase() === "notabene.inc@gmail.com" || user.email?.toLowerCase() === "md.khorshed.alam@gmail.com";
         if (isOwner) {
           queryClient.setQueryData(["is-admin", user.id], true);
           if (typeof window !== "undefined") {
@@ -657,7 +627,7 @@ function AuthPage() {
 
       const user = data.session?.user || mfaPendingUser;
       if (user) {
-        const isOwner = user.email?.toLowerCase() === "notabene.inc@gmail.com";
+        const isOwner = user.isAdmin || user.role === "admin" || user.email?.toLowerCase() === "notabene.inc@gmail.com" || user.email?.toLowerCase() === "md.khorshed.alam@gmail.com";
         if (isOwner) {
           queryClient.setQueryData(["is-admin", user.id], true);
           if (typeof window !== "undefined") {
@@ -703,7 +673,7 @@ function AuthPage() {
       }
       const user = verifyRes?.session?.user || verifyRes?.user || mfaPendingUser;
       if (user) {
-        const isOwner = user.email?.toLowerCase() === "notabene.inc@gmail.com";
+        const isOwner = user.isAdmin || user.role === "admin" || user.email?.toLowerCase() === "notabene.inc@gmail.com" || user.email?.toLowerCase() === "md.khorshed.alam@gmail.com";
         if (isOwner) {
           queryClient.setQueryData(["is-admin", user.id], true);
           if (typeof window !== "undefined") {
