@@ -122,6 +122,54 @@ export const QURAN_THEMATIC_DATABASE: ThematicTopic[] = [
     ]
   },
   {
+    id: "earth-shape-rotation",
+    title_bn: "পৃথিবীর আকৃতি ও ঘূর্ণন (Shape of the Earth & Rotation)",
+    title_en: "Shape & Axial Rotation of the Earth (Refuting Flat Earth)",
+    category_bn: "বিজ্ঞান ও সৃষ্টিতত্ত্ব",
+    category_en: "Science & Astronomy",
+    description_bn: "পৃথিবীর গোলকত্ব, দিন-রাত্রির মোড়ক (তাকভীর), অক্ষীয় ঘূর্ণন এবং 'সমতল পৃথিবী' বা ফ্ল্যাট আর্থ সম্পর্কিত ভ্রান্তির বিজ্ঞান ও কুরআনভিত্তিক সমাধান।",
+    description_en: "Spherical nature of the Earth, wrapping of night and day (Takwir), axial rotation, and Quranic perspective resolving flat earth contentions.",
+    icon: "Globe",
+    keywords: [
+      "ফ্ল্যাট আর্থ", "ফ্ল্যাটআর্থ", "সমতল পৃথিবী", "পৃথিবী সমতল", "পৃথিবীর আকৃতি", "পৃথিবীর ঘূর্ণন", "পৃথিবীর আকার",
+      "flat earth", "flatearth", "spherical earth", "earth rotation", "earth shape", "ভূগোল", "আর্থ", "দাহাহা", "সীতিহাত", "তাকভীর", "৩৯:৫", "৭৯:৩০"
+    ],
+    references: [
+      {
+        surah: 39,
+        surah_name_bn: "আয-যুমার",
+        surah_name_en: "Az-Zumar",
+        ayahs: [5],
+        ayah_range: "৩৯:৫",
+        highlight_text_bn: "তিনি রাত্রিকে দিবসের ওপর এবং দিবসকে রাত্রির ওপর আবৃত (গোল করে মোড়ানো/তাকভীর) করেন—যা একটি গোলকাকৃতি ঘূর্ণায়মান বস্তুর ক্ষেত্রে প্রযোজ্য।"
+      },
+      {
+        surah: 79,
+        surah_name_bn: "আন-নাযিয়াত",
+        surah_name_en: "An-Nazi'at",
+        ayahs: [30],
+        ayah_range: "৭৯:৩০",
+        highlight_text_bn: "আর পৃথিবীকে এর পর তিনি বিস্তৃত ও ডিম্বাকৃতি/জিওয়েড রূপ দান করেছেন (দাহাহা)।"
+      },
+      {
+        surah: 27,
+        surah_name_bn: "আন-নামল",
+        surah_name_en: "An-Naml",
+        ayahs: [88],
+        ayah_range: "২৭:৮৮",
+        highlight_text_bn: "তুমি পর্বতমালা দেখে অচল মনে করো, অথচ তারা মেঘমালার মতো ভাসমান ও চলমান—আল্লাহর নিখুঁত সৃষ্টির মহিমা।"
+      },
+      {
+        surah: 36,
+        surah_name_bn: "ইয়াসিন",
+        surah_name_en: "Ya-Sin",
+        ayahs: [40],
+        ayah_range: "৩৬:৪০",
+        highlight_text_bn: "প্রত্যেকটি জ্যোতিষ্কই নিজ নিজ কক্ষপথে সাঁতার কাটছে (সন্তরণ করছে)।"
+      }
+    ]
+  },
+  {
     id: "seas-barrier-oceanography",
     title_bn: "সমুদ্রের অদৃশ্য প্রাচীর (Barrier between Oceans)",
     title_en: "Oceanography & Marine Barriers",
