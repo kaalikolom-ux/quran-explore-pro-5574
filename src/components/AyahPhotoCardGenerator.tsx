@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { toPng, toBlob } from "html-to-image";
-import { ALL_SURAHS_DATABASE, type SurahMeta } from "@/lib/quranSearchEngine";
+import { ALL_SURAHS_DATABASE, type SurahMeta, parseQuranReference } from "@/lib/quranSearchEngine";
 import { localNumber } from "@/lib/quran";
 import { getSurahOffline } from "@/lib/offline";
 import type { QuranAyah } from "@/routes/surah.$id";
@@ -265,31 +265,30 @@ export function AyahPhotoCardGenerator({
     });
   }, [currentSurahMeta.total_verses, fromAyah]);
 
-  // Parse Reference input (e.g. "4:142" or "4:142-144" or "৪:১৪২")
+  // Parse Reference input (supports "25/64", "4:142", "4:142-144", "২৫/৬৪", "ফুরকান ৬৪", "বাকারা ২৫৫-২৫৭", etc.)
   const handleParseReference = (text: string) => {
     setReferenceInput(text);
-    // Convert Bengali numerals to English numerals
-    const normalized = text
-      .replace(/[০-৯]/g, (d) => String("০১২৩৪৫৬৭৮৯".indexOf(d)))
-      .trim();
-
-    // Match formats: "4:142", "4:142-144", "4 142", "4,142"
-    const match = normalized.match(/^(\d+)[-:\s,]+(\d+)(?:[-:\s]+(\d+))?$/);
-    if (match) {
-      const sId = parseInt(match[1], 10);
-      const aFrom = parseInt(match[2], 10);
-      const aTo = match[3] ? parseInt(match[3], 10) : aFrom;
-
-      if (sId >= 1 && sId <= 114) {
-        const meta = ALL_SURAHS_DATABASE.find((s) => s.id === sId);
-        const max = meta?.total_verses || 286;
-        setSelectedSurahId(sId);
-        const validFrom = Math.max(1, Math.min(aFrom, max));
-        const validTo = Math.max(validFrom, Math.min(aTo, max));
-        setFromAyah(validFrom);
-        setToAyah(validTo);
-        toast.success(`সুরা ${meta?.name_bn} আয়াত ${validFrom}${validTo !== validFrom ? `–${validTo}` : ""} লোড হয়েছে`);
-      }
+    const res = parseQuranReference(text);
+    if (!res) {
+      toast.error("সঠিক রেফারেন্স লিখুন, যেমন: ২৫/৬৪ বা ৪:১৪২ বা ফুরকান ৬৪");
+      return;
+    }
+    if (res.error) {
+      toast.error(res.error);
+      return;
+    }
+    const { surahId, fromAyah, toAyah, surahMeta } = res;
+    if (surahId && fromAyah && surahMeta) {
+      setSelectedSurahId(surahId);
+      const validTo = toAyah || fromAyah;
+      setFromAyah(fromAyah);
+      setToAyah(validTo);
+      setReferenceInput(
+        `${surahId}:${fromAyah}${validTo !== fromAyah ? `-${validTo}` : ""}`
+      );
+      toast.success(
+        `সুরা ${surahMeta.name_bn} আয়াত ${fromAyah}${validTo !== fromAyah ? `–${validTo}` : ""} লোড হয়েছে`
+      );
     }
   };
 
@@ -580,7 +579,7 @@ export function AyahPhotoCardGenerator({
             {/* Quick reference text input */}
             <div className="space-y-1.5">
               <Label className="text-xs font-medium text-muted-foreground">
-                আয়াত রেফারেন্স (যেমন: 4:142 বা ৪:১৪২)
+                আয়াত রেফারেন্স (যেমন: ২৫/৬৪ বা ৪:১৪২ বা ফুরকান ৬৪)
               </Label>
               <div className="flex items-center gap-2">
                 <Input
@@ -589,7 +588,7 @@ export function AyahPhotoCardGenerator({
                   onKeyDown={(e) => {
                     if (e.key === "Enter") handleParseReference(referenceInput);
                   }}
-                  placeholder="যেমন: 4:142"
+                  placeholder="যেমন: ২৫/৬৪ বা ৪:১৪২ বা ফুরকান ৬৪"
                   className="h-10 text-sm font-medium bg-background"
                 />
                 <Button

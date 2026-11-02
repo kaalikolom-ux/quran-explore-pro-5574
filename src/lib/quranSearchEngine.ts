@@ -1764,3 +1764,112 @@ export function searchQuranSurahs(query: string): {
     didYouMean: results.length === 0 && bestFuzzyMatch ? bestFuzzyMatch.name : undefined,
   };
 }
+
+export interface ParsedQuranReference {
+  surahId?: number;
+  fromAyah?: number;
+  toAyah?: number;
+  surahMeta?: SurahMeta;
+  error?: string;
+}
+
+/**
+ * Universal Quran reference parser.
+ * Supports:
+ * - "25/64", "25:64", "25-64", "25.64", "25 64", "25,64"
+ * - Bengali numerals: "২৫/৬৪", "২৫:৬৪", "২৫-৬৪"
+ * - Ranges: "25:64-66", "২৫/৬৪-৬৬", "২৫:৬৪–৬৬"
+ * - Surah name + Ayah: "সুরা ফুরকান ৬৪", "সূরা ফুরকান ৬৪-৬৬", "ফুরকান:৬৪", "বাকারা ২৫৫"
+ * - Standalone Surah: "২৫", "সুরা ২৫", "সূরা ফুরকান", "ফুরকান", "Al-Furqan"
+ * - Well-known ayat: "আয়াতুল কুরসি", "ayatul kursi", "kursi"
+ */
+export function parseQuranReference(input: string): ParsedQuranReference | null {
+  const trimmed = input.trim();
+  if (!trimmed) return null;
+
+  // 1. Ayatul kursi / famous ayah special case
+  const lower = trimmed.toLowerCase();
+  if (/আয়াতুল\s*কুরসি|আয়াতুল\s*কুরসী|ayatul\s*kursi|kursi/i.test(lower)) {
+    const meta = ALL_SURAHS_DATABASE.find((s) => s.id === 2);
+    if (meta) {
+      return { surahId: 2, fromAyah: 255, toAyah: 255, surahMeta: meta };
+    }
+  }
+
+  // 2. Normalize Bengali digits to English
+  const normalized = bnToEnDigits(trimmed);
+
+  // 3. Strip leading surah prefix (e.g. "সুরা ", "সূরা ", "surah ")
+  const withoutPrefix = normalized.replace(/^(?:সুরাহ্|সুরাহ|সূরাহ|সূরা|সুরা|সুরত|surah|surat|sura)\s+/i, "").trim();
+
+  // 4. Match format: surah delimiter fromAyah (optional delimiter toAyah)
+  // e.g. '25/64', '25:64', '25-64', '25.64', '25,64', '25 64', '25/64-66', '25:64–66'
+  const rangeMatch = withoutPrefix.match(
+    /^(\d{1,3})\s*[:ঃ：\/\.\-–—−_\\|,\s]+\s*(\d{1,3})(?:\s*[-–—−_:ঃ：\/\.\s]+\s*(\d{1,3}))?$/
+  );
+  if (rangeMatch) {
+    const sId = parseInt(rangeMatch[1], 10);
+    const aFrom = parseInt(rangeMatch[2], 10);
+    const aTo = rangeMatch[3] ? parseInt(rangeMatch[3], 10) : aFrom;
+
+    const meta = ALL_SURAHS_DATABASE.find((s) => s.id === sId);
+    if (!meta) {
+      return { error: "১ থেকে ১১৪-এর মধ্যে সঠিক সূরা নম্বর দিন।" };
+    }
+    if (aFrom < 1 || aFrom > meta.total_verses) {
+      return { error: `সূরা ${meta.name_bn}-এ আয়াত রয়েছে ১ থেকে ${meta.total_verses} পর্যন্ত।` };
+    }
+    const validTo = Math.max(aFrom, Math.min(aTo, meta.total_verses));
+    return { surahId: sId, fromAyah: aFrom, toAyah: validTo, surahMeta: meta };
+  }
+
+  // 5. Standalone Surah number (e.g. '25', '২৫', 'সুরা ২৫', 'surah 25')
+  const surahOnlyMatch = withoutPrefix.match(/^(\d{1,3})$/);
+  if (surahOnlyMatch) {
+    const sId = parseInt(surahOnlyMatch[1], 10);
+    const meta = ALL_SURAHS_DATABASE.find((s) => s.id === sId);
+    if (meta) {
+      return { surahId: sId, fromAyah: 1, toAyah: 1, surahMeta: meta };
+    }
+    return { error: "১ থেকে ১১৪-এর মধ্যে সঠিক সূরা নম্বর দিন।" };
+  }
+
+  // 6. Named Surah + Ayah / Range (e.g. 'সুরা ফুরকান ৬৪', 'ফুরকান ৬৪-৬৬', 'ফুরকান:৬৪', 'বাকারা ২৫৫')
+  const nameThenRangeRegex = /^(.+?)\s*(?:এর)?\s*(?:নং)?\s*(?:আয়াত|আয়াত|verse|ayah|[:ঃ：\/\.\-–—−_\\|,\s]+)\s*(?:নং)?\s*(\d{1,3})(?:\s*[-–—−_:ঃ：\/\.\s]+\s*(\d{1,3}))?$/i;
+  const matchNameRange = withoutPrefix.match(nameThenRangeRegex);
+  if (matchNameRange) {
+    const sName = matchNameRange[1].trim();
+    const aFrom = parseInt(matchNameRange[2], 10);
+    const aTo = matchNameRange[3] ? parseInt(matchNameRange[3], 10) : aFrom;
+    const found = findBestSurahMatch(sName, 60);
+    if (found) {
+      if (aFrom < 1 || aFrom > found.total_verses) {
+        return { error: `সূরা ${found.name_bn}-এ আয়াত রয়েছে ১ থেকে ${found.total_verses} পর্যন্ত।` };
+      }
+      const validTo = Math.max(aFrom, Math.min(aTo, found.total_verses));
+      return { surahId: found.id, fromAyah: aFrom, toAyah: validTo, surahMeta: found };
+    }
+  }
+
+  // 7. Try normalizeQuranQuery as fallback
+  const qRes = normalizeQuranQuery(trimmed);
+  if (qRes.targetSurah) {
+    const meta = ALL_SURAHS_DATABASE.find((s) => s.id === qRes.targetSurah);
+    if (meta) {
+      const aNum = qRes.targetAyah || 1;
+      if (aNum < 1 || aNum > meta.total_verses) {
+        return { error: `সূরা ${meta.name_bn}-এ আয়াত রয়েছে ১ থেকে ${meta.total_verses} পর্যন্ত।` };
+      }
+      return { surahId: meta.id, fromAyah: aNum, toAyah: aNum, surahMeta: meta };
+    }
+  }
+
+  // 8. Standalone Surah name (e.g. 'ফুরকান', 'বাকারা', 'yasin', 'আল ফুরকান')
+  const foundSurah = findBestSurahMatch(withoutPrefix, 60);
+  if (foundSurah) {
+    return { surahId: foundSurah.id, fromAyah: 1, toAyah: 1, surahMeta: foundSurah };
+  }
+
+  return null;
+}
+
