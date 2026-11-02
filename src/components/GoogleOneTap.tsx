@@ -172,8 +172,8 @@ export function GoogleOneTap() {
         ? "https://www.quraan.bd/auth"
         : `${window.location.origin}/auth`;
 
-      const nonce = Math.random().toString(36).substring(2);
-      const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(config.client_id.trim())}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token%20id_token&scope=openid%20email%20profile&nonce=${nonce}`;
+      const nonce = Math.random().toString(36).substring(2) + Date.now().toString(36);
+      const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(config.client_id.trim())}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token%20id_token&scope=openid%20email%20profile&nonce=${nonce}&prompt=select_account`;
 
       window.location.href = googleAuthUrl;
       return;

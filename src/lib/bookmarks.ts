@@ -1,6 +1,6 @@
 // src/lib/bookmarks.ts
 import { useEffect, useState } from "react";
-import { getStoredAuthToken } from "@/lib/auth";
+import { getStoredAuthToken, onAuthChange } from "@/lib/auth";
 
 export type BookmarkTarget =
   | { kind: "surah"; surah: number; label: string; slug?: never; ayah?: never }
@@ -53,6 +53,12 @@ function syncBookmarkWithD1(action: "toggle" | "clear" | "sync", target?: Bookma
 
 // Background fetch from Cloudflare D1 on user login
 let _syncedWithD1 = false;
+
+if (typeof window !== "undefined") {
+  onAuthChange(() => {
+    _syncedWithD1 = false;
+  });
+}
 export function syncCloudBookmarks() {
   if (typeof window === "undefined" || _syncedWithD1) return;
   const token = getStoredAuthToken();

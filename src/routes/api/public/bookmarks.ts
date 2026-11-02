@@ -1,7 +1,7 @@
 // src/routes/api/public/bookmarks.ts
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { d1Query, d1Execute, d1QueryOne } from "@/lib/d1";
+import { d1Query, d1Execute, d1QueryOne, setD1Database } from "@/lib/d1";
 
 const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -10,6 +10,12 @@ const CORS_HEADERS: Record<string, string> = {
 };
 
 async function getUserIdFromToken(request: Request): Promise<string | null> {
+  const reqAny = request as any;
+  const cfEnv = reqAny.runtime?.cloudflare?.env || reqAny.env || reqAny.context?.env;
+  if (cfEnv?.DB) {
+    setD1Database(cfEnv.DB);
+  }
+
   const authHeader = request.headers.get("Authorization") || "";
   let token = "";
   if (authHeader.startsWith("Bearer ")) {
