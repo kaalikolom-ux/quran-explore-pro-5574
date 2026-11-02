@@ -287,16 +287,18 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
             : "max-w-[760px] rounded-[28px] border-[3.5px] p-5 sm:p-8 md:p-10"
         }`}
       >
-        {/* Subtle Islamic 8-Point Star Geometry Watermark Background */}
+        {/* Subtle Islamic Circular Concentric Geometry Watermark Background */}
         <div
           className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
           style={{ opacity: s.watermarkOpacity }}
         >
-          <svg className="w-[1200px] h-[1200px]" viewBox="0 0 100 100" fill="currentColor">
-            <polygon points="50,0 63,35 100,50 63,65 50,100 37,65 0,50 37,35" />
-            <polygon points="50,5 61,37 95,50 61,63 50,95 39,63 5,50 39,37" />
-            <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" strokeWidth="0.5" />
-            <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" strokeWidth="0.5" />
+          <svg className="w-[1000px] h-[1000px]" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="48" stroke="currentColor" strokeWidth="0.35" />
+            <circle cx="50" cy="50" r="44" stroke="currentColor" strokeWidth="0.4" strokeDasharray="1.5 2" />
+            <circle cx="50" cy="50" r="38" stroke="currentColor" strokeWidth="0.5" />
+            <circle cx="50" cy="50" r="30" stroke="currentColor" strokeWidth="0.35" strokeDasharray="1 2" />
+            <circle cx="50" cy="50" r="22" stroke="currentColor" strokeWidth="0.45" />
+            <circle cx="50" cy="50" r="14" stroke="currentColor" strokeWidth="0.3" strokeDasharray="1 1.5" />
           </svg>
         </div>
 
