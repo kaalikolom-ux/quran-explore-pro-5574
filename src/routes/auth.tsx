@@ -245,8 +245,14 @@ function AuthPage() {
       idToken = hashParams.get("id_token");
     }
 
+    let stateVal = searchParams.get("state");
+    if (!stateVal && hash && hash.includes("state=")) {
+      const hashParams = new URLSearchParams(hash.replace(/^#/, ""));
+      stateVal = hashParams.get("state");
+    }
+
     if (idToken) {
-      window.history.replaceState(null, "", window.location.pathname);
+      window.history.replaceState(null, "", window.location.pathname + (window.location.search || ""));
       setOauthBusy("google");
       edgeGoogleLogin(idToken)
         .then((res) => {
@@ -256,7 +262,7 @@ function AuthPage() {
               localStorage.setItem(`is_admin_${res.user.id}`, "true");
             }
             toast.success(lang === "bn" ? "🎉 গুগল দিয়ে সফলভাবে সাইন-ইন সম্পন্ন হয়েছে!" : "Google Sign-In successful!");
-            handlePostLoginRedirect(res.user);
+            handlePostLoginRedirect(res.user, stateVal);
           }
         })
         .catch((err: any) => {
@@ -281,18 +287,25 @@ function AuthPage() {
     }
   }, []);
 
-  function handlePostLoginRedirect(_loggedInUser?: any) {
-    if (
-      search.redirect &&
-      search.redirect !== "/auth" &&
-      search.redirect !== "/admin"
-    ) {
-      if (search.redirect.startsWith("/")) {
-        navigate({ to: search.redirect as any });
+  function handlePostLoginRedirect(_loggedInUser?: any, customRedirect?: string | null) {
+    const rawRedirect = customRedirect || search.redirect;
+    if (rawRedirect && rawRedirect !== "/auth") {
+      if (rawRedirect.startsWith("/admin")) {
+        const isAdmin =
+          _loggedInUser?.isAdmin ||
+          _loggedInUser?.role === "admin" ||
+          _loggedInUser?.email?.toLowerCase() === "notabene.inc@gmail.com";
+        if (isAdmin) {
+          navigate({ to: "/admin" as any });
+          return;
+        }
+      } else if (rawRedirect.startsWith("/")) {
+        navigate({ to: rawRedirect as any });
+        return;
+      } else {
+        window.location.href = rawRedirect;
         return;
       }
-      window.location.href = search.redirect;
-      return;
     }
 
     navigate({ to: "/" });
@@ -320,8 +333,9 @@ function AuthPage() {
           ? `${window.location.origin}/auth`
           : "https://www.quraan.bd/auth";
 
+        const stateParam = search.redirect ? encodeURIComponent(search.redirect) : "";
         const nonce = Math.random().toString(36).substring(2);
-        const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(clientId.trim())}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token%20id_token&scope=openid%20email%20profile&nonce=${nonce}`;
+        const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(clientId.trim())}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token%20id_token&scope=openid%20email%20profile&nonce=${nonce}${stateParam ? `&state=${stateParam}` : ""}`;
 
         // Try Google Identity Services (GIS) in-page prompt first for instant 1-tap sign-in
         if (typeof window !== "undefined" && window.google?.accounts?.id) {
