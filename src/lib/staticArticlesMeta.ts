@@ -3,6 +3,69 @@
 
 export const STATIC_ARTICLES_META = [
 {
+  "id": "e6f7a104-5829-4b12-8901-ragebait5574",
+  "slug": "our-attention-in-the-outrage-market-psychology-of-digital-business",
+  "title_bn": "ক্ষোভের বাজারে আমাদের মনোযোগ: ধর্মীয় আবেগকে পুঁজি করে ডিজিটাল ব্যবসার মনস্তত্ত্ব",
+  "title_en": "Our Attention in the Outrage Market: The Psychology of Digital Business Capitalizing on Religious Emotion",
+  "excerpt_bn": "সামাজিক যোগাযোগমাধ্যমে ধর্মীয় বিশ্বাস ও অনুভূতিতে আঘাত দিয়ে ক্ষোভ উসকে দেওয়ার বাণিজ্যিক কৌশল—Rage Baiting-এর গভীর মনস্তাত্ত্বিক বিশ্লেষণ। আমাদের ক্ষোভ, কমেন্ট ও প্রতিবাদ কীভাবে উসকানিদাতার ব্যবসার মূলধন হয়ে উঠছে এবং এই অ্যালগরিদমিক ফাঁদ থেকে উত্তরণের ৫টি বাস্তবসম্মত উপায় নিয়ে আলম এম.-এর মৌলিক তাত্ত্বিক গবেষণা নিবন্ধ।",
+  "excerpt_en": "A deep sociological and psychological analysis by Alam M on 'Rage Baiting' and attention economy on digital platforms, exploring how manufactured religious outrage fuels engagement algorithms, and 5 conscious steps to escape the algorithmic outrage cycle.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-11-03T11:15:00.000Z",
+  "created_at": "2026-11-03T11:15:00.000Z",
+  "updated_at": "2026-11-03T11:15:00.000Z",
+  "reading_time_minutes": 7,
+  "views_count": 0,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+  "category_ids": [
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "গবেষণা",
+    "ডিজিটাল মনস্তত্ত্ব",
+    "রেজ বেইটিং",
+    "Rage Baiting",
+    "অ্যালগরিদম",
+    "ধর্মীয় আবেগ",
+    "মনোযোগের অর্থনীতি",
+    "সামাজিক যোগাযোগমাধ্যম",
+    "আলম এম."
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "name_bn": "গবেষণা",
+    "name_en": "Research",
+    "slug": "research",
+    "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+    "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+    "sort_order": 4,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+{
   "id": "a7e4d921-6834-4b92-8012-quranshariah5574",
   "slug": "quran-itself-the-book-of-shariah",
   "title_bn": "কুরআনিক হিকমাহ: কুরআন নিজেই শরীয়তের কিতাব",
