@@ -225,20 +225,34 @@ function AuthPage() {
       ? search.redirect
       : "/";
 
-  // যদি ইউজার আগেই লগইন অবস্থায় থাকে এবং কোনো নির্দিষ্ট redirect না থাকে, তবে তাকে হোমপেজে রিডাইরেক্ট করা
+  // যদি ইউজার আগেই লগইন অবস্থায় থাকে এবং কোনো নির্দিষ্ট redirect বা incoming OAuth token না থাকে, তবে তাকে হোমপেজে রিডাইরেক্ট করা
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (search.redirect) return;
+
+    // Incoming OAuth verification চলছে কিনা যাচাই (যাতে নতুন Google লগইন ব্যাহত না হয়)
+    const hash = window.location.hash || "";
+    const searchParams = new URLSearchParams(window.location.search);
+    const hasIncomingAuth =
+      hash.includes("id_token=") ||
+      hash.includes("access_token=") ||
+      searchParams.has("id_token") ||
+      searchParams.has("credential") ||
+      sessionStorage.getItem("quran_pending_google_id_token") ||
+      localStorage.getItem("quran_pending_google_id_token");
+
+    if (hasIncomingAuth) return;
+
     const token = getStoredAuthToken();
     if (token) {
       navigate({ to: "/" });
     }
   }, [navigate, search.redirect]);
 
-  // Catch id_token from Google OAuth 2.0 redirect URL hash or query params
+  // Catch id_token from Google OAuth 2.0 redirect URL hash, query params, or early storage capture
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const hash = window.location.hash;
+    const hash = window.location.hash || "";
     const searchParams = new URLSearchParams(window.location.search);
     let idToken = searchParams.get("id_token") || searchParams.get("credential");
     if (!idToken && hash && hash.includes("id_token=")) {
@@ -246,11 +260,35 @@ function AuthPage() {
       idToken = hashParams.get("id_token");
     }
 
+    // Fallback: Check early captured storage (vital for iOS CriOS / WebKit hash-stripping protection)
+    if (!idToken) {
+      try {
+        idToken =
+          sessionStorage.getItem("quran_pending_google_id_token") ||
+          localStorage.getItem("quran_pending_google_id_token");
+      } catch {}
+    }
+
     let stateVal = searchParams.get("state");
     if (!stateVal && hash && hash.includes("state=")) {
       const hashParams = new URLSearchParams(hash.replace(/^#/, ""));
       stateVal = hashParams.get("state");
     }
+    if (!stateVal) {
+      try {
+        stateVal =
+          sessionStorage.getItem("quran_pending_google_state") ||
+          localStorage.getItem("quran_pending_google_state");
+      } catch {}
+    }
+
+    // Clean up stored pending tokens
+    try {
+      sessionStorage.removeItem("quran_pending_google_id_token");
+      sessionStorage.removeItem("quran_pending_google_state");
+      localStorage.removeItem("quran_pending_google_id_token");
+      localStorage.removeItem("quran_pending_google_state");
+    } catch {}
 
     if (idToken) {
       window.history.replaceState(null, "", window.location.pathname + (window.location.search || ""));
@@ -267,6 +305,7 @@ function AuthPage() {
           }
         })
         .catch((err: any) => {
+          console.error("Google Sign-In Error:", err);
           toast.error(err.message || "গুগল লগইন সম্পন্ন করা যায়নি");
         })
         .finally(() => setOauthBusy(null));
@@ -336,7 +375,7 @@ function AuthPage() {
 
         const stateParam = search.redirect ? encodeURIComponent(search.redirect) : "";
         const nonce = Math.random().toString(36).substring(2);
-        const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(clientId.trim())}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token%20id_token&scope=openid%20email%20profile&nonce=${nonce}${stateParam ? `&state=${stateParam}` : ""}`;
+        const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(clientId.trim())}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token%20id_token&scope=openid%20email%20profile&nonce=${nonce}&prompt=select_account${stateParam ? `&state=${stateParam}` : ""}`;
 
         // Direct OAuth 2.0 navigation on button click (never hangs, never gets suppressed by GSI debounce)
         window.location.href = googleAuthUrl;

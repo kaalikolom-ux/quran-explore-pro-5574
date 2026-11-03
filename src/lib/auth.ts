@@ -212,29 +212,33 @@ export function setCachedSession(session: any) {
   _sessionLoaded = true;
 
   if (typeof window !== "undefined") {
-    if (_currentSession) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(_currentSession));
-      if (_currentSession.access_token) {
-        localStorage.setItem(TOKEN_KEY, _currentSession.access_token);
-        document.cookie = `quran_anwesha_token=${_currentSession.access_token}; path=/; max-age=${3600 * 24 * 30}; SameSite=Lax; Secure`;
+    try {
+      if (_currentSession) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(_currentSession)); } catch {}
+        if (_currentSession.access_token) {
+          try { localStorage.setItem(TOKEN_KEY, _currentSession.access_token); } catch {}
+          document.cookie = `quran_anwesha_token=${_currentSession.access_token}; path=/; max-age=${3600 * 24 * 30}; SameSite=Lax; Secure`;
+          try {
+            document.cookie = `quran_anwesha_token=${_currentSession.access_token}; path=/; domain=.quraan.bd; max-age=${3600 * 24 * 30}; SameSite=Lax; Secure`;
+          } catch {}
+        }
+        if (_currentSession.user?.id) {
+          try { localStorage.setItem(`is_admin_${_currentSession.user.id}`, _currentSession.user.isAdmin ? "true" : "false"); } catch {}
+        }
+      } else {
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        try { localStorage.removeItem(TOKEN_KEY); } catch {}
+        document.cookie = "quran_anwesha_token=; path=/; max-age=0; SameSite=Lax; Secure";
         try {
-          document.cookie = `quran_anwesha_token=${_currentSession.access_token}; path=/; domain=.quraan.bd; max-age=${3600 * 24 * 30}; SameSite=Lax; Secure`;
+          document.cookie = "quran_anwesha_token=; path=/; domain=.quraan.bd; max-age=0; SameSite=Lax; Secure";
         } catch {}
       }
-      if (_currentSession.user?.id) {
-        localStorage.setItem(`is_admin_${_currentSession.user.id}`, _currentSession.user.isAdmin ? "true" : "false");
-      }
-    } else {
-      localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem(TOKEN_KEY);
-      document.cookie = "quran_anwesha_token=; path=/; max-age=0; SameSite=Lax; Secure";
-      try {
-        document.cookie = "quran_anwesha_token=; path=/; domain=.quraan.bd; max-age=0; SameSite=Lax; Secure";
-      } catch {}
-    }
+    } catch {}
   }
 
-  _listeners.forEach((fn) => fn(_currentSession));
+  _listeners.forEach((fn) => {
+    try { fn(_currentSession); } catch {}
+  });
 }
 
 export function onAuthChange(callback: (session: Session | null) => void) {

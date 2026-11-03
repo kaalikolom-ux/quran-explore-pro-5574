@@ -168,12 +168,15 @@ export function GoogleOneTap() {
   // Direct Google prompt button trigger
   const handleDirectGoogleLogin = async () => {
     if (config.client_id) {
-      const redirectUri = window.location.origin.includes("appassets.androidplatform.net") || window.location.origin.includes("localhost")
-        ? "https://www.quraan.bd/auth"
-        : `${window.location.origin}/auth`;
+      const isLocal = typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+      const redirectUri = isLocal
+        ? `${window.location.origin}/auth`
+        : "https://www.quraan.bd/auth";
 
+      const currentPath = typeof window !== "undefined" ? window.location.pathname + window.location.search : "/";
+      const stateParam = currentPath && currentPath !== "/auth" ? encodeURIComponent(currentPath) : "";
       const nonce = Math.random().toString(36).substring(2) + Date.now().toString(36);
-      const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(config.client_id.trim())}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token%20id_token&scope=openid%20email%20profile&nonce=${nonce}&prompt=select_account`;
+      const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${encodeURIComponent(config.client_id.trim())}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token%20id_token&scope=openid%20email%20profile&nonce=${nonce}&prompt=select_account${stateParam ? `&state=${stateParam}` : ""}`;
 
       window.location.href = googleAuthUrl;
       return;

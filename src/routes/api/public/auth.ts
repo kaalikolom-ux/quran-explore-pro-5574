@@ -679,7 +679,10 @@ export const Route = createFileRoute("/api/public/auth")({
             // Fallback: If network fetch to oauth2.googleapis.com timed out, parse payload directly
             if (!googleUser?.email) {
               try {
-                const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+                let base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+                while (base64.length % 4 !== 0) {
+                  base64 += "=";
+                }
                 const jsonPayload = decodeURIComponent(
                   atob(base64)
                     .split("")
@@ -693,7 +696,9 @@ export const Route = createFileRoute("/api/public/auth")({
                 if (isGoogle && notExpired && decoded.email) {
                   googleUser = decoded;
                 }
-              } catch {}
+              } catch (parseErr) {
+                console.warn("JWT payload fallback parse error:", parseErr);
+              }
             }
 
             if (!googleUser?.email) {
