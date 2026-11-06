@@ -3,6 +3,82 @@
 
 export const STATIC_ARTICLES_META = [
 {
+  "id": "c9d8e705-8251-4f90-8b21-musa28435574",
+  "slug": "can-muhammad-be-the-last-prophet-after-musa-analysis-of-quran-28-43",
+  "title_bn": "মুসাকে কিতাব দেওয়ার পরও কি মুহাম্মদ শেষ নবী হতে পারেন? ২৮:৪৩ আয়াতের আলোকে একটি পর্যালোচনা",
+  "title_en": "Can Muhammad Be the Last Prophet After Moses? An Analysis of Quran 28:43",
+  "excerpt_bn": "সূরা আল-কাসাসের ২৮:৪৩ আয়াতে পূর্ববর্তী প্রজন্মগুলোকে ধ্বংসের পর মুসাকে কিতাব দেওয়ার বর্ণনাকে ভিত্তি করে সামাজিক যোগাযোগমাধ্যমে উত্থাপিত এক প্রশ্নের তাত্ত্বিক ও ভাষাতাত্ত্বিক খণ্ডন। ঈসার আগমন, তাওরাত-ইঞ্জিলের সম্পর্ক, ৩৩:৪০ আয়াতে খাতামান নাবিয়্যীন এবং ৫:৩ আয়াতে দ্বীনের পূর্ণতার আলোকে আলম এম.-এর যুক্তিনির্ভর মৌলিক গবেষণা নিবন্ধ।",
+  "excerpt_en": "A critical linguistic and scriptural examination of Quran 28:43 in response to recent social media skepticism regarding the finality of Prophet Muhammad's prophethood. Analyzed through the context of Moses, Jesus's mission to the Israelites, Surah 33:40, and the completion of Deen in Surah 5:3 by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-11-06T03:00:00.000Z",
+  "created_at": "2026-11-06T03:00:00.000Z",
+  "updated_at": "2026-11-06T03:00:00.000Z",
+  "reading_time_minutes": 6,
+  "views_count": 0,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সূরা আল-কাসাস",
+    "মুসা",
+    "মুহাম্মদ",
+    "খাতামান নাবিয়্যীন",
+    "ঈসা",
+    "তাওরাত",
+    "ইঞ্জিল",
+    "আলম এম."
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 1,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 1,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+{
   "id": "b8f2c301-7140-4e89-9a10-blessings5574",
   "slug": "blessings-of-allah-examples-from-the-quran",
   "title_bn": "আল্লাহর নিয়ামত: কুরআনের আলোকে কিছু উদাহরণ",
