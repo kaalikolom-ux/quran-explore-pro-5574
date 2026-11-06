@@ -48,6 +48,7 @@ interface EdgeCaptionResult {
   thumbnail?: string;
   languageCode?: string;
   availableLanguages?: Array<{ code: string; name: string }>;
+  timedtextUrl?: string;
 }
 
 function parseTimedTextXml(xml: string): TranscriptSegment[] {
@@ -333,11 +334,34 @@ async function fetchYouTubeCaptionsEdge(videoId: string, lang = "", debugLogs: s
       });
     }
 
+    // Fallback via video.google.com domain
+    if (!transcriptRes.ok) {
+      const googleTimedtextUrl = timedtextUrl.replace(
+        "https://www.youtube.com/api/timedtext",
+        "https://video.google.com/timedtext"
+      );
+      debugLogs.push(`timedtext retry via video.google.com...`);
+      transcriptRes = await fetch(googleTimedtextUrl, {
+        headers: {
+          "Accept-Language": "en-US,en;q=0.9",
+        },
+      });
+    }
+
     debugLogs.push(`timedtext HTTP status: ${transcriptRes.status}`);
     if (!transcriptRes.ok) {
       const ttErr = await transcriptRes.text().catch(() => "");
       debugLogs.push(`timedtext err body: ${ttErr.slice(0, 200)}`);
-      return null;
+      // Return track info and timedtextUrl so client browser can fetch it directly without datacenter IP limits
+      return {
+        segments: [],
+        title: title || `YouTube Video (${videoId})`,
+        duration: duration || 0,
+        thumbnail,
+        languageCode: selectedTrack.languageCode || "",
+        availableLanguages,
+        timedtextUrl,
+      };
     }
 
     const bodyText = await transcriptRes.text();
@@ -422,26 +446,49 @@ async function processTranscribeRequest(url: string, lang = "") {
   // 1. TIER 1: Edge Native YouTube Fetch (Sub-second latency)
   if (ytId) {
     const edgeData = await fetchYouTubeCaptionsEdge(ytId, lang, debugLogs);
-    if (edgeData && edgeData.segments && edgeData.segments.length > 0) {
-      const fullText = edgeData.segments.map((s) => s.text).join(" ");
-      const duration = edgeData.duration || edgeData.segments[edgeData.segments.length - 1]?.end || 0;
+    if (edgeData) {
+      if (edgeData.segments && edgeData.segments.length > 0) {
+        const fullText = edgeData.segments.map((s) => s.text).join(" ");
+        const duration = edgeData.duration || edgeData.segments[edgeData.segments.length - 1]?.end || 0;
 
-      return Response.json(
-        {
-          ok: true,
-          source: "youtube",
-          videoId: ytId,
-          title: edgeData.title || `YouTube Video (${ytId})`,
-          thumbnail: edgeData.thumbnail || `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`,
-          duration,
-          durationFormatted: formatTimestamp(duration),
-          totalSegments: edgeData.segments.length,
-          fullText,
-          segments: edgeData.segments,
-          available_languages: edgeData.availableLanguages || [],
-        },
-        { headers: CORS_HEADERS }
-      );
+        return Response.json(
+          {
+            ok: true,
+            source: "youtube",
+            videoId: ytId,
+            title: edgeData.title || `YouTube Video (${ytId})`,
+            thumbnail: edgeData.thumbnail || `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`,
+            duration,
+            durationFormatted: formatTimestamp(duration),
+            totalSegments: edgeData.segments.length,
+            fullText,
+            segments: edgeData.segments,
+            available_languages: edgeData.availableLanguages || [],
+          },
+          { headers: CORS_HEADERS }
+        );
+      } else if (edgeData.timedtextUrl) {
+        return Response.json(
+          {
+            ok: true,
+            source: "youtube",
+            videoId: ytId,
+            title: edgeData.title || `YouTube Video (${ytId})`,
+            thumbnail: edgeData.thumbnail || `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`,
+            duration: edgeData.duration || 0,
+            durationFormatted: formatTimestamp(edgeData.duration || 0),
+            totalSegments: 0,
+            fullText: "",
+            segments: [],
+            timedtextUrl: edgeData.timedtextUrl,
+            needsClientFetch: true,
+            available_languages: edgeData.availableLanguages || [],
+            message: "ভিডিওটির স্পিচ ট্র্যাক সফলভাবে পাওয়া গেছে।",
+            debug: debugLogs,
+          },
+          { headers: CORS_HEADERS }
+        );
+      }
     }
   }
 
@@ -480,7 +527,7 @@ async function processTranscribeRequest(url: string, lang = "") {
       videoId: ytId || undefined,
       debug: debugLogs,
       message:
-        "ভিডিওটিতে কোনো পূর্ব-রেকর্ডকৃত অটো বা ম্যানুয়াল ক্যাপশন পাওয়া যায়নি। নিচে লাইভ অডিও প্লেয়ার বা স্পিচ রিকগনিশন ব্যবহার করুন।",
+        "ভিডিওটির এআই স্পিচ-টু-টেক্সট ট্র্যাক সরাসরি উদ্ধার করা যায়নি। ভিডিওটি চালু করে নিচের 'লাইভ স্পিচ শুনুন' বাটনে ক্লিক করুন — এআই সরাসরি ভয়েস শুনে প্রতিটি কথা টাইমস্ট্যাম্পসহ লিখে দেবে।",
     },
     { status: 200, headers: CORS_HEADERS }
   );

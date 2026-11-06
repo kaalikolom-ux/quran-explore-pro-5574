@@ -42,7 +42,112 @@ interface TranscribeResponse {
   segments?: TranscriptSegment[];
   message?: string;
   error?: string;
+  timedtextUrl?: string;
+  needsClientFetch?: boolean;
   available_languages?: Array<{ code: string; name: string; is_generated?: boolean }>;
+}
+
+function formatTimestamp(seconds: number): string {
+  const s = Math.max(0, Math.floor(seconds));
+  const hrs = Math.floor(s / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const secs = s % 60;
+  if (hrs > 0) {
+    return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+function parseTimedTextInBrowser(xmlOrJson: string): TranscriptSegment[] {
+  const cues: TranscriptSegment[] = [];
+  if (!xmlOrJson || !xmlOrJson.trim()) return cues;
+
+  if (xmlOrJson.trim().startsWith("{")) {
+    try {
+      const json3 = JSON.parse(xmlOrJson);
+      const events = json3?.events || [];
+      for (const ev of events) {
+        if (!ev.segs || !Array.isArray(ev.segs)) continue;
+        const startMs = ev.tStartMs || 0;
+        const durationMs = ev.dDurationMs || 0;
+        const text = ev.segs
+          .map((s: any) => s.utf8 || "")
+          .join("")
+          .replace(/\n/g, " ")
+          .trim();
+        if (!text) continue;
+        const startSec = startMs / 1000;
+        const endSec = (startMs + durationMs) / 1000;
+        cues.push({
+          start: startSec,
+          end: endSec,
+          duration: durationMs / 1000,
+          timestamp: formatTimestamp(startSec),
+          text,
+        });
+      }
+      if (cues.length > 0) return cues;
+    } catch {}
+  }
+
+  // Format 3: <p t="..." d="...">text</p>
+  const pRegex = /<p\s+t="(\d+)"\s+d="(\d+)"[^>]*>([\s\S]*?)<\/p>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = pRegex.exec(xmlOrJson)) !== null) {
+    const startMs = parseInt(match[1], 10);
+    const durationMs = parseInt(match[2], 10);
+    const rawText = match[3]
+      .replace(/<[^>]+>/g, "")
+      .replace(/&#39;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/&amp;/g, "&")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/\n/g, " ")
+      .trim();
+
+    if (rawText) {
+      const startSec = startMs / 1000;
+      const endSec = (startMs + durationMs) / 1000;
+      cues.push({
+        start: startSec,
+        end: endSec,
+        duration: durationMs / 1000,
+        timestamp: formatTimestamp(startSec),
+        text: rawText,
+      });
+    }
+  }
+
+  // Format 1: <text start="..." dur="...">text</text>
+  if (cues.length === 0) {
+    const textRegex = /<text\s+start="([\d.]+)"\s+dur="([\d.]+)"[^>]*>([\s\S]*?)<\/text>/gi;
+    while ((match = textRegex.exec(xmlOrJson)) !== null) {
+      const startSec = parseFloat(match[1]);
+      const durSec = parseFloat(match[2]);
+      const rawText = match[3]
+        .replace(/<[^>]+>/g, "")
+        .replace(/&#39;/g, "'")
+        .replace(/&quot;/g, '"')
+        .replace(/&amp;/g, "&")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/\n/g, " ")
+        .trim();
+
+      if (rawText) {
+        cues.push({
+          start: startSec,
+          end: startSec + durSec,
+          duration: durSec,
+          timestamp: formatTimestamp(startSec),
+          text: rawText,
+        });
+      }
+    }
+  }
+
+  return cues;
 }
 
 interface VideoTranscriberAdminProps {
@@ -134,15 +239,41 @@ export function VideoTranscriberAdmin({
         body: JSON.stringify({ url: urlToFetch, lang: selectedLang }),
       });
 
-      const data: TranscribeResponse = await res.json();
+      let data: TranscribeResponse = await res.json();
+
+      // If edge server returned signed timedtextUrl for client-side direct fetch (bypassing datacenter IP rate limits):
+      if (data.ok && (!data.segments || data.segments.length === 0) && data.timedtextUrl) {
+        try {
+          const clientRes = await fetch(data.timedtextUrl);
+          if (clientRes.ok) {
+            const bodyText = await clientRes.text();
+            const clientSegments = parseTimedTextInBrowser(bodyText);
+            if (clientSegments.length > 0) {
+              const fullText = clientSegments.map((s) => s.text).join(" ");
+              const duration = data.duration || clientSegments[clientSegments.length - 1]?.end || 0;
+              data = {
+                ...data,
+                segments: clientSegments,
+                totalSegments: clientSegments.length,
+                fullText,
+                duration,
+                durationFormatted: formatTimestamp(duration),
+                needsClientFetch: false,
+              };
+            }
+          }
+        } catch (clientErr) {
+          console.warn("[Client TimedText Fetch Error]:", clientErr);
+        }
+      }
 
       if (data.ok && data.segments && data.segments.length > 0) {
         setResult(data);
-        toast.success(`সফলভাবে ${data.segments.length}টি টাইমস্ট্যাম্প উদ্ধার করা হয়েছে!`);
+        toast.success(`সফলভাবে ${data.segments.length}টি বাক্য ও টাইমস্ট্যাম্প উদ্ধার করা হয়েছে!`);
       } else {
         // Fallback message
         setResult(data);
-        toast.info(data.message || "ভিডিওটির সরাসরি ক্যাপশন পাওয়া যায়নি।");
+        toast.info(data.message || "ভিডিওটির সরাসরি স্পিচ ট্র্যাক পাওয়া যায়নি।");
       }
     } catch (err: any) {
       toast.error(err?.message || "ট্রান্সক্রিপশন রিকোয়েস্টে সমস্যা হয়েছে।");
@@ -557,13 +688,14 @@ export function VideoTranscriberAdmin({
               <button
                 type="button"
                 onClick={() => {
-                  const url = "https://youtube.com/shorts/BDTXW8qySFs?si=OtOG0gtflBgPY6G6";
+                  const url = "https://youtube.com/shorts/51NcEaNmPSc";
                   setVideoUrl(url);
+                  setSelectedLang("bn");
                   handleTranscribe(url);
                 }}
                 className="px-2.5 py-1 rounded-lg border border-[#c4aa82]/60 dark:border-[#b88e58]/30 hover:bg-[#b88e58]/15 text-[#a16e03] dark:text-[#ecd599] transition-colors cursor-pointer"
               >
-                🎥 নমুনা ২ (শর্টস ভিডিও)
+                🎥 নমুনা ২ (বাংলা শর্টস ভিডিও)
               </button>
               <button
                 type="button"
@@ -879,11 +1011,11 @@ export function VideoTranscriberAdmin({
             <AlertCircle className="size-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <div className="space-y-1 flex-1">
               <h3 className="text-sm font-bold text-foreground">
-                স্বয়ংক্রিয় ক্যাপশন পাওয়া যায়নি
+                সরাসরি স্পিচ-টু-টেক্সট পাওয়া যায়নি
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 {result.message ||
-                  "এই ভিডিওটিতে পূর্বে সংরক্ষিত কোনো স্বয়ংক্রিয় বা ম্যানুয়াল সাবটাইটেল ট্র্যাক নেই। আপনি নিচের লাইভ ভয়েস রিকগনিশন বোতাম ব্যবহার করে ভিডিও চলাকালীন লাইভ টেক্সট তৈরি করতে পারেন।"}
+                  "ভিডিওটির এআই স্পিচ ট্র্যাক সরাসরি সংগ্রহ করা সম্ভব হয়নি। আপনি নিচের 'লাইভ স্পিচ শুনুন' বাটনে ক্লিক করে ভিডিওটি প্লে করলে ব্রাউজারের এআই সরাসরি ভয়েস শুনে রিয়েল-টাইমে প্রতিটি বাক্য লিখে দেবে।"}
               </p>
             </div>
           </div>
