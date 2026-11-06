@@ -115,110 +115,172 @@ function parseTimedTextXml(xml: string): TranscriptSegment[] {
 
 /**
  * Pure JavaScript / Edge fetch for YouTube Timedtext Subtitles
- * Uses InnerTube API + session cookie forward to bypass YouTube timedtext rate-limits.
+ * Implements youtube_transcript_api's exact session flow:
+ * 1. Visit watch page to establish fresh visitor session & capture cookies + INNERTUBE_API_KEY
+ * 2. If ytInitialPlayerResponse has clean captionTracks, use them
+ * 3. Call InnerTube Player API passing the fresh session cookies (bypasses LOGIN_REQUIRED)
+ * 4. Fetch signed timedtext baseUrl with the session cookies and parse XML cues
  */
-async function fetchYouTubeCaptionsEdge(videoId: string, lang = ""): Promise<EdgeCaptionResult | null> {
+async function fetchYouTubeCaptionsEdge(videoId: string, lang = "", debugLogs: string[] = []): Promise<EdgeCaptionResult | null> {
   try {
-    const ua =
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36";
-    const mobileUa = "com.google.android.youtube/20.10.38 (Linux; U; Android 14) gzip";
+    const desktopUa =
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
+    const androidUa = "com.google.android.youtube/20.10.38 (Linux; U; Android 14) gzip";
+    const iosUa = "com.google.ios.youtube/21.26.4 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)";
 
     let title = "";
     let duration = 0;
     let thumbnail = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
     let captionTracks: any[] = [];
     let cookieHeader = "";
+    let innertubeApiKey = "AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8";
 
-    // 1. Direct InnerTube Player API with official Android keys (never blocked by web consent walls)
-    const innertubeKeys = [
-      "AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8",
-      "AIzaSyAO_FJ2SlqU8Q4VhANkdif-Fvqq1828jzo",
-    ];
+    // STEP 1: Fetch YouTube watch HTML page to acquire fresh session cookies & API key
+    try {
+      debugLogs.push(`Fetching watch page for ${videoId}...`);
+      const pageRes = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
+        headers: {
+          "User-Agent": desktopUa,
+          "Accept-Language": "en-US,en;q=0.9,bn;q=0.8,ar;q=0.7",
+          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        },
+      });
 
-    for (const apiKey of innertubeKeys) {
-      try {
-        const itRes = await fetch(
-          `https://www.youtube.com/youtubei/v1/player?key=${apiKey}`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "User-Agent": mobileUa,
-              "X-YouTube-Client-Name": "3",
-              "X-YouTube-Client-Version": "20.10.38",
-            },
-            body: JSON.stringify({
-              context: {
-                client: {
-                  clientName: "ANDROID",
-                  clientVersion: "20.10.38",
-                  hl: "en",
-                  gl: "US",
-                },
-              },
-              videoId,
-            }),
-          }
-        );
+      debugLogs.push(`Watch page HTTP status: ${pageRes.status}`);
+      if (pageRes.ok) {
+        // Collect all set-cookie headers
+        const rawCookies = (pageRes.headers as any).getSetCookie
+          ? (pageRes.headers as any).getSetCookie()
+          : [pageRes.headers.get("set-cookie") || ""];
 
-        if (itRes.ok) {
-          const playerJson = (await itRes.json()) as any;
-          const tracks =
-            playerJson?.captions?.playerCaptionsTracklistRenderer?.captionTracks;
-          if (Array.isArray(tracks) && tracks.length > 0) {
-            captionTracks = tracks;
-          }
-          if (playerJson?.videoDetails) {
-            title = playerJson.videoDetails.title || "";
-            duration = parseInt(playerJson.videoDetails.lengthSeconds || "0", 10);
-            const thumbs = playerJson.videoDetails.thumbnail?.thumbnails;
-            if (Array.isArray(thumbs) && thumbs.length > 0) {
-              thumbnail = thumbs[thumbs.length - 1].url || thumbnail;
-            }
-          }
-          if (captionTracks.length > 0) break;
+        cookieHeader = (Array.isArray(rawCookies) ? rawCookies : [rawCookies])
+          .map((c: string) => (c || "").split(";")[0])
+          .filter(Boolean)
+          .join("; ");
+
+        debugLogs.push(`Session cookies captured: ${Boolean(cookieHeader)} (${cookieHeader.length} chars)`);
+
+        const html = await pageRes.text();
+
+        // Extract dynamic INNERTUBE_API_KEY from watch page
+        const keyMatch = html.match(/"INNERTUBE_API_KEY":\s*"([a-zA-Z0-9_-]+)"/);
+        if (keyMatch && keyMatch[1]) {
+          innertubeApiKey = keyMatch[1];
+          debugLogs.push(`Extracted INNERTUBE_API_KEY: ${innertubeApiKey.slice(0, 10)}...`);
         }
-      } catch (err) {
-        console.warn("[InnerTube Android API Error]:", err);
+
+        // Extract title
+        const titleMatch = html.match(/<title>([^<]+)<\/title>/);
+        if (titleMatch) {
+          title = titleMatch[1].replace(" - YouTube", "").trim();
+        }
+
+        // Check if ytInitialPlayerResponse contains captionTracks
+        const playerResponseMatch = html.match(/ytInitialPlayerResponse\s*=\s*({.+?});(?:var\s+meta|<\/script|\n)/s);
+        if (playerResponseMatch) {
+          try {
+            const parsed = JSON.parse(playerResponseMatch[1]);
+            const pTracks = parsed?.captions?.playerCaptionsTracklistRenderer?.captionTracks;
+            if (Array.isArray(pTracks) && pTracks.length > 0) {
+              captionTracks = pTracks;
+              debugLogs.push(`Found ${pTracks.length} caption tracks in watch page ytInitialPlayerResponse`);
+            }
+            if (parsed?.videoDetails?.title) {
+              title = parsed.videoDetails.title;
+            }
+            if (parsed?.videoDetails?.lengthSeconds) {
+              duration = parseInt(parsed.videoDetails.lengthSeconds, 10);
+            }
+          } catch {}
+        }
       }
+    } catch (pageErr: any) {
+      debugLogs.push(`Watch page error: ${pageErr?.message}`);
     }
 
-    // 2. Fallback: Visit video page if InnerTube didn't return tracks
-    if (captionTracks.length === 0) {
-      try {
-        const videoPageRes = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
-          headers: {
-            "User-Agent": ua,
-            "Accept-Language": "en-US,en;q=0.9,bn;q=0.8,ar;q=0.7",
+    // STEP 2: If captionTracks need fresh signed baseUrl, query InnerTube player API with session cookies
+    // InnerTube returns signed baseUrl with valid expiry
+    const clientConfigs = [
+      {
+        name: "ANDROID",
+        userAgent: androidUa,
+        headerClientName: "3",
+        headerClientVersion: "20.10.38",
+        context: {
+          client: {
+            clientName: "ANDROID",
+            clientVersion: "20.10.38",
+            hl: "en",
+            gl: "US",
           },
+        },
+      },
+      {
+        name: "IOS",
+        userAgent: iosUa,
+        headerClientName: "5",
+        headerClientVersion: "21.26.4",
+        context: {
+          client: {
+            clientName: "IOS",
+            clientVersion: "21.26.4",
+            deviceMake: "Apple",
+            deviceModel: "iPhone16,2",
+            osName: "iPhone",
+            osVersion: "18.3.2.22D82",
+            hl: "en",
+            gl: "US",
+          },
+        },
+      },
+    ];
+
+    for (const c of clientConfigs) {
+      try {
+        debugLogs.push(`Invoking InnerTube ${c.name} with session cookies...`);
+        const itRes = await fetch(`https://www.youtube.com/youtubei/v1/player?key=${innertubeApiKey}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "User-Agent": c.userAgent,
+            "X-YouTube-Client-Name": c.headerClientName,
+            "X-YouTube-Client-Version": c.headerClientVersion,
+            ...(cookieHeader ? { Cookie: cookieHeader } : {}),
+            Referer: `https://www.youtube.com/watch?v=${videoId}`,
+          },
+          body: JSON.stringify({
+            context: c.context,
+            videoId,
+          }),
         });
 
-        if (videoPageRes.ok) {
-          const rawCookies = (videoPageRes.headers as any).getSetCookie
-            ? (videoPageRes.headers as any).getSetCookie()
-            : [videoPageRes.headers.get("set-cookie") || ""];
+        debugLogs.push(`InnerTube ${c.name} HTTP: ${itRes.status}`);
+        if (itRes.ok) {
+          const json = (await itRes.json()) as any;
+          const status = json?.playabilityStatus?.status || "none";
+          const reason = json?.playabilityStatus?.reason || "";
+          debugLogs.push(`InnerTube ${c.name} status: ${status} ${reason ? `(${reason})` : ""}`);
 
-          cookieHeader = (Array.isArray(rawCookies) ? rawCookies : [rawCookies])
-            .map((c: string) => (c || "").split(";")[0])
-            .filter(Boolean)
-            .join("; ");
-
-          const html = await videoPageRes.text();
-          const trackMatch = html.match(/"captionTracks":\s*(\[.+?\])\s*,\s*"/);
-          if (trackMatch) {
-            captionTracks = JSON.parse(trackMatch[1]);
-          }
-          const titleMatch = html.match(/<title>([^<]+)<\/title>/);
-          if (titleMatch && !title) {
-            title = titleMatch[1].replace(" - YouTube", "").trim();
+          const itTracks = json?.captions?.playerCaptionsTracklistRenderer?.captionTracks;
+          if (Array.isArray(itTracks) && itTracks.length > 0) {
+            captionTracks = itTracks;
+            debugLogs.push(`Acquired ${itTracks.length} signed caption tracks via InnerTube ${c.name}`);
+            if (json?.videoDetails?.title && !title) {
+              title = json.videoDetails.title;
+            }
+            if (json?.videoDetails?.lengthSeconds && !duration) {
+              duration = parseInt(json.videoDetails.lengthSeconds, 10);
+            }
+            break;
           }
         }
-      } catch (htmlErr) {
-        console.warn("[Watch HTML fallback error]:", htmlErr);
+      } catch (itErr: any) {
+        debugLogs.push(`InnerTube ${c.name} exception: ${itErr?.message}`);
       }
     }
 
     if (!Array.isArray(captionTracks) || captionTracks.length === 0) {
+      debugLogs.push(`No captionTracks found after watch page and InnerTube queries.`);
       return null;
     }
 
@@ -240,26 +302,53 @@ async function fetchYouTubeCaptionsEdge(videoId: string, lang = ""): Promise<Edg
       if (matched) selectedTrack = matched;
     }
 
-    // 3. Fetch timedtext with preserved cookies
-    const timedtextUrl = selectedTrack.baseUrl || "";
-    if (!timedtextUrl) return null;
+    debugLogs.push(`Selected track: ${selectedTrack.languageCode || "unknown"} (baseUrl exists: ${Boolean(selectedTrack.baseUrl)})`);
 
-    const transcriptRes = await fetch(timedtextUrl, {
+    // STEP 3: Fetch timedtext with clean URL and session cookies
+    let timedtextUrl = selectedTrack.baseUrl || "";
+    if (!timedtextUrl) {
+      debugLogs.push(`No baseUrl on selectedTrack`);
+      return null;
+    }
+
+    // Strip srv3 if present so YouTube returns standard timedtext XML
+    timedtextUrl = timedtextUrl.replace("&fmt=srv3", "");
+
+    debugLogs.push(`Fetching timedtext: ${timedtextUrl.slice(0, 100)}...`);
+    let transcriptRes = await fetch(timedtextUrl, {
       headers: {
-        "User-Agent": ua,
+        "User-Agent": androidUa,
+        "Accept-Language": "en-US,en;q=0.9",
         ...(cookieHeader ? { Cookie: cookieHeader } : {}),
-        Referer: "https://www.youtube.com/",
       },
     });
 
-    if (!transcriptRes.ok) return null;
+    // Fallback without headers if Android UA is challenged
+    if (!transcriptRes.ok) {
+      debugLogs.push(`timedtext with Android UA failed (${transcriptRes.status}), retrying with default headers...`);
+      transcriptRes = await fetch(timedtextUrl, {
+        headers: {
+          "Accept-Language": "en-US,en;q=0.9",
+        },
+      });
+    }
+
+    debugLogs.push(`timedtext HTTP status: ${transcriptRes.status}`);
+    if (!transcriptRes.ok) {
+      const ttErr = await transcriptRes.text().catch(() => "");
+      debugLogs.push(`timedtext err body: ${ttErr.slice(0, 200)}`);
+      return null;
+    }
+
     const bodyText = await transcriptRes.text();
+    debugLogs.push(`timedtext body length: ${bodyText ? bodyText.length : 0}`);
     if (!bodyText || bodyText.length === 0) return null;
 
     // Parse XML cues
     let segments: TranscriptSegment[] = [];
     if (bodyText.includes("<timedtext") || bodyText.includes("<transcript")) {
       segments = parseTimedTextXml(bodyText);
+      debugLogs.push(`parseTimedTextXml returned ${segments.length} segments`);
     } else {
       // Try JSON3 parsing
       try {
@@ -286,10 +375,16 @@ async function fetchYouTubeCaptionsEdge(videoId: string, lang = ""): Promise<Edg
             text,
           });
         }
-      } catch {}
+        debugLogs.push(`json3 parsed ${segments.length} segments`);
+      } catch (jErr: any) {
+        debugLogs.push(`json3 parse error: ${jErr?.message}`);
+      }
     }
 
-    if (segments.length === 0) return null;
+    if (segments.length === 0) {
+      debugLogs.push(`segments array is empty`);
+      return null;
+    }
 
     return {
       segments,
@@ -299,7 +394,8 @@ async function fetchYouTubeCaptionsEdge(videoId: string, lang = ""): Promise<Edg
       languageCode: selectedTrack.languageCode || "",
       availableLanguages,
     };
-  } catch (err) {
+  } catch (err: any) {
+    debugLogs.push(`fetchYouTubeCaptionsEdge fatal: ${err?.message}`);
     console.warn("[Edge YouTube Captions Fetch Error]:", err);
     return null;
   }
@@ -311,6 +407,8 @@ const reqSchema = z.object({
 });
 
 async function processTranscribeRequest(url: string, lang = "") {
+  const debugLogs: string[] = [];
+
   if (!url || url.length < 3) {
     return Response.json(
       { ok: false, error: "invalid_url", message: "সঠিক ভিডিও লিংক প্রদান করুন।" },
@@ -319,10 +417,11 @@ async function processTranscribeRequest(url: string, lang = "") {
   }
 
   const ytId = extractYouTubeId(url);
+  debugLogs.push(`Extracted ytId: ${ytId || "none"}`);
 
   // 1. TIER 1: Edge Native YouTube Fetch (Sub-second latency)
   if (ytId) {
-    const edgeData = await fetchYouTubeCaptionsEdge(ytId, lang);
+    const edgeData = await fetchYouTubeCaptionsEdge(ytId, lang, debugLogs);
     if (edgeData && edgeData.segments && edgeData.segments.length > 0) {
       const fullText = edgeData.segments.map((s) => s.text).join(" ");
       const duration = edgeData.duration || edgeData.segments[edgeData.segments.length - 1]?.end || 0;
@@ -369,6 +468,7 @@ async function processTranscribeRequest(url: string, lang = "") {
       }
     }
   } catch (pyErr: any) {
+    debugLogs.push(`Python fallback error: ${pyErr?.message}`);
     console.warn("[Python Transcribe Fallback Notice]:", pyErr?.message);
   }
 
@@ -378,6 +478,7 @@ async function processTranscribeRequest(url: string, lang = "") {
       ok: false,
       source: ytId ? "youtube" : "video",
       videoId: ytId || undefined,
+      debug: debugLogs,
       message:
         "ভিডিওটিতে কোনো পূর্ব-রেকর্ডকৃত অটো বা ম্যানুয়াল ক্যাপশন পাওয়া যায়নি। নিচে লাইভ অডিও প্লেয়ার বা স্পিচ রিকগনিশন ব্যবহার করুন।",
     },
