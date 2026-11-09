@@ -3,6 +3,82 @@
 
 export const STATIC_ARTICLES_META = [
 {
+  "id": "e8a9d012-7254-4f91-8c23-deen536655574",
+  "slug": "completion-of-deen-and-blessings-in-surah-5-3-analysis-of-665-verses",
+  "title_bn": "সূরা ৫:৩-এ দ্বীন পূর্ণতা ও নিয়ামত সম্পূর্ণতার ঘোষণা: ২:১ থেকে ৫:৩ পর্যন্ত ৬৬৫টি আয়াতের মধ্যে কি এর পূর্ণাঙ্গ বিবরণ রয়েছে?",
+  "title_en": "Declaration of Completion of Deen and Perfection of Blessings in Surah 5:3: Is the Full Manifestation Contained in the 665 Verses from 2:1 to 5:3?",
+  "excerpt_bn": "সূরা আল-মায়িদাহ ৫:৩ আয়াতে দ্বীন পূর্ণতা ও নিয়ামত সম্পূর্ণতার ঘোষণা এবং সূরা আল-বাকারা ২:১ থেকে ৫:৩ পর্যন্ত ৬৬৫টি আয়াতের কাঠামোগত বিন্যাস। কিতাবের তথ্যগত ব্যাপকতা (১৬:৮৯), অভ্যন্তরীণ সামঞ্জস্য (৪:৮২), সমন্বিত পরিশুদ্ধির ধারণা (৫:৬) এবং সূরা আন-নাসের শেষ আয়াত পর্যন্ত পূর্ণতার অবস্থান নিয়ে আলম এম.-এর পদ্ধতিগত ও গভীর বিশ্লেষণধর্মী গবেষণা নিবন্ধ।",
+  "excerpt_en": "A rigorous thematic and structural examination of the declaration of the completion of Deen and perfection of divine blessings in Surah Al-Ma'idah 5:3 across the 665 verses spanning 2:1 to 5:3. Investigating internal Quranic coherence (4:82), holistic purification (5:6), scriptural comprehensiveness (16:89), and the architectural placement up to Surah An-Nas by Alam M.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-11-09T01:15:00.000Z",
+  "created_at": "2026-11-09T01:15:00.000Z",
+  "updated_at": "2026-11-09T01:15:00.000Z",
+  "reading_time_minutes": 9,
+  "views_count": 0,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সূরা আল-মায়িদাহ",
+    "দ্বীন পূর্ণতা",
+    "নিয়ামত",
+    "সূরা আল-বাকারা",
+    "৬৬৫ আয়াত",
+    "কুরআনের অভ্যন্তরীণ সামঞ্জস্য",
+    "৪:৮২",
+    "আলম এম."
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  },
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 1,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 1,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ]
+},
+{
   "id": "c9d8e705-8251-4f90-8b21-musa28435574",
   "slug": "can-muhammad-be-the-last-prophet-after-musa-analysis-of-quran-28-43",
   "title_bn": "মুসাকে কিতাব দেওয়ার পরও কি মুহাম্মদ শেষ নবী হতে পারেন? ২৮:৪৩ আয়াতের আলোকে একটি পর্যালোচনা",
