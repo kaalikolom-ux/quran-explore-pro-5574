@@ -4,9 +4,9 @@
 export const STATIC_ARTICLES = [
 {
   "id": "e8a9d012-7254-4f91-8c23-deen536655574",
-  "slug": "completion-of-deen-and-blessings-in-surah-5-3-analysis-of-665-verses",
-  "title_bn": "সূরা ৫:৩-এ দ্বীন পূর্ণতা ও নিয়ামত সম্পূর্ণতার ঘোষণা: ২:১ থেকে ৫:৩ পর্যন্ত ৬৬৫টি আয়াতের মধ্যে কি এর পূর্ণাঙ্গ বিবরণ রয়েছে?",
-  "title_en": "Declaration of Completion of Deen and Perfection of Blessings in Surah 5:3: Is the Full Manifestation Contained in the 665 Verses from 2:1 to 5:3?",
+  "slug": "surah-5-3-completion-of-deen",
+  "title_bn": "সূরা ৫:৩-এ দ্বীন ও নিয়ামত পূর্ণতা: ৬৬৫ আয়াতের পর্যালোচনা",
+  "title_en": "Completion of Deen and Blessings in Surah 5:3: Analysis of 665 Verses",
   "excerpt_bn": "সূরা আল-মায়িদাহ ৫:৩ আয়াতে দ্বীন পূর্ণতা ও নিয়ামত সম্পূর্ণতার ঘোষণা এবং সূরা আল-বাকারা ২:১ থেকে ৫:৩ পর্যন্ত ৬৬৫টি আয়াতের কাঠামোগত বিন্যাস। কিতাবের তথ্যগত ব্যাপকতা (১৬:৮৯), অভ্যন্তরীণ সামঞ্জস্য (৪:৮২), সমন্বিত পরিশুদ্ধির ধারণা (৫:৬) এবং সূরা আন-নাসের শেষ আয়াত পর্যন্ত পূর্ণতার অবস্থান নিয়ে আলম এম.-এর পদ্ধতিগত ও গভীর বিশ্লেষণধর্মী গবেষণা নিবন্ধ।",
   "excerpt_en": "A rigorous thematic and structural examination of the declaration of the completion of Deen and perfection of divine blessings in Surah Al-Ma'idah 5:3 across the 665 verses spanning 2:1 to 5:3. Investigating internal Quranic coherence (4:82), holistic purification (5:6), scriptural comprehensiveness (16:89), and the architectural placement up to Surah An-Nas by Alam M.",
   "cover_image_url": null,
