@@ -334,6 +334,7 @@ export default {
       const isApexOrAltHost =
         host === "quraan.bd" ||
         (host.endsWith(".quraan.bd") && host !== "www.quraan.bd") ||
+        host.endsWith(".workers.dev") ||
         host === "wooniche.com" ||
         host === "www.wooniche.com" ||
         host === "quran.wooniche.com" ||
