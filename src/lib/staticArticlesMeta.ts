@@ -2,6 +2,81 @@
 // Auto-generated static metadata for articles (Duplicates cleaned)
 
 export const STATIC_ARTICLES_META = [
+  {
+    "id": "b4c9e821-7140-4f90-8b12-turarticle5574",
+    "slug": "tur",
+    "title_bn": "তূর (طُور) : পাহাড়, নাকি এক বিশেষ দৃষ্টিভঙ্গি ও জ্ঞানের স্তর?",
+    "title_en": "At-Tur (طُور): A Mountain, or a Cognitive Paradigm and Level of Consciousness?",
+    "excerpt_bn": "তূর (طُور) শব্দের মূল অর্থ পর্যায়, ধাপ বা দৃষ্টিভঙ্গি, পাহাড় নয়। কুরআনে কোথাও জাবাল শব্দের সাথে তূর ব্যবহার হয়নি। সূরা বাকারা ২:৬৩-এ তূরকে পাহাড় ধরলে ধারণ ও স্মরণের নির্দেশ অসঙ্গত হয়। কিন্তু জ্ঞানগত স্তর হিসেবে বোঝালে মিসাক, ফীহি ও ফাওকাকুম অর্থবহ হয় এবং আয়াত সর্বকালের জন্য কার্যকর থাকে — ৪:৮২ ফিল্টারে আলম এম.-এর পদ্ধতিগত গবেষণা।",
+    "excerpt_en": "A root-level linguistic and systemic examination of the Quranic term At-Tur (طُور). Exploring root Ta-Waw-Ra, syntactic coherence in 2:63, and demonstrating that Tur signifies an elevated cognitive paradigm and station of consciousness rather than a physical geological mountain by Alam M.",
+    "cover_image_url": null,
+    "published": true,
+    "published_at": "2026-11-12T23:00:00.000Z",
+    "created_at": "2026-11-12T23:00:00.000Z",
+    "updated_at": "2026-11-12T23:00:00.000Z",
+    "reading_time_minutes": 8,
+    "views_count": 0,
+    "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "category_ids": [
+      "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+    ],
+    "tags": [
+      "কুরআনিক",
+      "গবেষণা",
+      "তূর",
+      "طُور",
+      "সূরা বাকারা ২:৬৩",
+      "রুট বিশ্লেষণ",
+      "৪:৮২ ফিল্টার",
+      "আলম এম.",
+      "কুরআন অন্বেষা"
+    ],
+    "author": {
+      "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+      "name_bn": "আলম এম.",
+      "name_en": "Alam M",
+      "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+      "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+      "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+    },
+    "category": {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 1,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    "categories": [
+      {
+        "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+        "name_bn": "কুরআনিক",
+        "name_en": "Quranic",
+        "slug": "quranic",
+        "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+        "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+        "sort_order": 1,
+        "is_restricted": false,
+        "show_in_menu": true
+      },
+      {
+        "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+        "name_bn": "গবেষণা",
+        "name_en": "Research",
+        "slug": "research",
+        "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+        "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+        "sort_order": 4,
+        "is_restricted": false,
+        "show_in_menu": true
+      }
+    ]
+  },
 {
   "id": "e8a9d012-7254-4f91-8c23-deen536655574",
   "slug": "surah-5-3-completion-of-deen",
