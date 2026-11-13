@@ -3,6 +3,51 @@
 
 export const STATIC_ARTICLES_META = [
   {
+  "id": "c7a10982-4123-4e89-9a10-understandquran5574",
+  "slug": "do-we-really-want-to-understand-the-quran-or-just-believe",
+  "title_bn": "কুরআনকে কি আমরা সত্যিই বুঝতে চাই, নাকি শুধু বিশ্বাস করেই সন্তুষ্ট?",
+  "title_en": "Do We Really Want to Understand the Quran, or Are We Content Just to Believe?",
+  "excerpt_bn": "আমরা কি সত্যিই কুরআন বুঝতে চাই, নাকি প্রজন্মের পর প্রজন্ম ধরে প্রচলিত অনুবাদ ও ধারণা প্রশ্নহীনভাবে গ্রহণ করেই নিজেদের সন্তুষ্ট রাখি? আহলে আকল, ফুরকান, শব্দমূলের ব্যুৎপত্তি, কিতাবের ব্যাপকতা, গায়েব, সিজদা ও মানবিক সহাবস্থানের গভীর অনুসন্ধানে আলম এম.-এর এক অনবদ্য বুদ্ধিবৃত্তিক গবেষণা।",
+  "excerpt_en": "Do we truly seek to comprehend the Quran, or merely inherit dogmatic interpretations without intellectual reflection? An in-depth contemplative study by Alam M exploring Ahl al-Aql, Furqan, root-level semantics, the holistic nature of Kitab, and human coexistence beyond sectarian labels.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-11-13T06:00:00.000Z",
+  "created_at": "2026-11-13T06:00:00.000Z",
+  "updated_at": "2026-11-13T06:00:00.000Z",
+  "reading_time_minutes": 8,
+  "views_count": 0,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "আহলে আকল",
+    "ফুরকান",
+    "শব্দমূল",
+    "কিতাব",
+    "সিজদা",
+    "গায়েব",
+    "আলম এম.",
+    "কুরআন অন্বেষা"
+  ],
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic"
+  },
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "avatar_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  }
+},
+  {
     "id": "b4c9e821-7140-4f90-8b12-turarticle5574",
     "slug": "tur",
     "title_bn": "তূর (طُور) : পাহাড়, নাকি এক বিশেষ দৃষ্টিভঙ্গি ও জ্ঞানের স্তর?",
