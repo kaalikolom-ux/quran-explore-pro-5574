@@ -3,6 +3,50 @@
 
 export const STATIC_ARTICLES_META = [
   {
+  "id": "e3b8a140-5219-4c8a-9f12-philosophy5574",
+  "slug": "what-is-philosophy-what-does-the-quran-say",
+  "title_bn": "ফিলসফি কি? কোরআন কি বলে?",
+  "title_en": "What is Philosophy? What Does the Quran Say?",
+  "excerpt_bn": "ফিলসফি বা দর্শন মানে কেবল চোখে দেখা নয়; অন্তরের, প্রজ্ঞার ও হিকমার চোখে জীবনকে অবলোকন করার নামই প্রকৃত দর্শন। সূরা আল-হাজ্জের ৪৬ নম্বর আয়াতের আলোকে অন্তরের চোখ, হিকমাহ, তাদাব্বুর এবং আধুনিক বিজ্ঞান বনাম কুরআনিক দর্শনের তুলনামূলক বিশ্লেষণে এম. লিয়াকতের এক অনন্য তাত্ত্বিক গবেষণা।",
+  "excerpt_en": "What is Philosophy from the Quranic perspective? An in-depth contemplative study by Md Liakat analyzing Surah Al-Hajj 22:46, the perception of the spiritual heart, Hikmah, Tadabbur, and a profound comparison between empirical science and Quranic philosophy.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-11-14T17:30:00.000Z",
+  "created_at": "2026-11-14T17:30:00.000Z",
+  "updated_at": "2026-11-14T17:30:00.000Z",
+  "reading_time_minutes": 6,
+  "views_count": 0,
+  "author_id": "36db4dd6-c85d-472c-9685-66488486c8b8",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "দর্শন",
+    "ফিলসফি",
+    "হিকমাহ",
+    "বিজ্ঞান বনাম দর্শন",
+    "সূরা আল-হাজ্জ",
+    "এম. লিয়াকত",
+    "কুরআন অন্বেষা"
+  ],
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic"
+  },
+  "author": {
+    "id": "36db4dd6-c85d-472c-9685-66488486c8b8",
+    "name_bn": "এম. লিয়াকত",
+    "name_en": "Md Liakat",
+    "avatar_url": "https://res.cloudinary.com/coindyna/image/upload/v1790221446/liakat.jpg"
+  }
+},
+  {
   "id": "c7a10982-4123-4e89-9a10-understandquran5574",
   "slug": "do-we-really-want-to-understand-the-quran-or-just-believe",
   "title_bn": "কুরআনকে কি আমরা সত্যিই বুঝতে চাই, নাকি শুধু বিশ্বাস করেই সন্তুষ্ট?",
