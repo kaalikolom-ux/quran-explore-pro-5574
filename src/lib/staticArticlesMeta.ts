@@ -3,6 +3,49 @@
 
 export const STATIC_ARTICLES_META = [
   {
+  "id": "d5c8a910-3841-4e12-b910-dhormovsdeen5574",
+  "slug": "dhormo-vs-deen",
+  "title_bn": "ধর্ম vs দ্বীন",
+  "title_en": "Dharma vs Deen: Why Islam is a System, Not a Religion",
+  "excerpt_bn": "আল্লাহ ইসলামকে দ্বীন বলেছেন, ধর্ম নয়—অর্থাৎ ইসলাম প্রচলিত কোনো ধর্ম নয়। আরবি দ্বীন ও দিয়ানাহ শব্দের প্রকৃত বিপ্লবী অর্থ আড়াল করতে বিকৃত অনুবাদে ইংরেজিতে Religion ও বাংলায় ধর্ম রূপান্তর করা হয়েছে। সংস্কৃত মূলের ধর্ম বনাম আরবি মূলের দ্বীন-এর ভাষাতাত্ত্বিক ও প্রাতিষ্ঠানিক ব্যবধান নিয়ে আলম এম.-এর অনুসন্ধানী গবেষণা।",
+  "excerpt_en": "Allah termed Islam as Deen, not Dharma or mere religion. An incisive ontological and linguistic inquiry by Alam M analyzing the profound distinction between Sanskrit Dharma, Western Religion, and the all-encompassing Quranic sovereignty of Deen.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-11-15T00:25:00.000Z",
+  "created_at": "2026-11-15T00:25:00.000Z",
+  "updated_at": "2026-11-15T00:25:00.000Z",
+  "reading_time_minutes": 5,
+  "views_count": 0,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "ধর্ম vs দ্বীন",
+    "দ্বীন",
+    "দাইন",
+    "জীবনব্যবস্থা",
+    "আলম এম.",
+    "কুরআন অন্বেষা"
+  ],
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic"
+  },
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "avatar_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  }
+},
+  {
   "id": "e3b8a140-5219-4c8a-9f12-philosophy5574",
   "slug": "what-is-philosophy-what-does-the-quran-say",
   "title_bn": "ফিলসফি কি? কোরআন কি বলে?",
