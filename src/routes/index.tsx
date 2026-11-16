@@ -26,7 +26,6 @@ import { SocialShareBar } from "@/components/SocialShareBar";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";
 import { ArticleCard } from "@/components/ArticleCard";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
-import { ModernBentoDashboard } from "@/components/ModernBentoDashboard";
 
 const HOME_FEATURED_TOPICS = [
   {
@@ -637,11 +636,6 @@ function HomePage() {
         {/* নিচের সেকশনের সাথে গ্র্যাডিয়েন্ট জয়েন্ট */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 sm:h-16 bg-gradient-to-b from-transparent via-[var(--background)]/60 to-[var(--background)]" />
       </section>
-
-      {/* 3D Bento-Grid & Neumorphic Dashboard (মডার্ন মোবাইল ও ট্যাবলেট কার্ড ড্যাশবোর্ড) */}
-      <div id="modern-bento-dashboard" className="w-full">
-        <ModernBentoDashboard onOpenSearch={() => setSearchDialogOpen(true)} />
-      </div>
 
       {/* সুরা তালিকা ও সার্চ */}
       <section id="surah-list-section" className="mx-auto w-full max-w-6xl px-3 sm:px-4 py-8 sm:py-14 scroll-mt-16 sm:scroll-mt-20">
