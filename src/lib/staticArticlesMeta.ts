@@ -3,6 +3,51 @@
 
 export const STATIC_ARTICLES_META = [
   {
+  "id": "3e81a940-4217-4f18-a820-salatshongjog5574",
+  "slug": "salat-ki-namaz-naki-allahr-shonge-songjog",
+  "title_bn": "সালাত কি নামাজ, নাকি আল্লাহর সঙ্গে সংযোগ?",
+  "title_en": "Is Salat Namaz, or a Connection with Allah? A Quranic Linguistic Inquiry",
+  "excerpt_bn": "সালাত কি নিছক একটি ধর্মীয় আচার বা নামাজ, নাকি মহান আল্লাহর সঙ্গে সার্বক্ষণিক সক্রিয় সংযোগ ও আনুগত্য? সূরা আল-বাকারাহ ২:৪৫, ধাতুমূল ص-ل-و এবং কুরআনের বিভিন্ন আয়াতে আল্লাহ, রাসুল ও মালাইকাদের সালাওয়াতের বহুমাত্রিক প্রয়োগের আলোকে আলম এম.-এর অনুসন্ধানী ভাষাতাত্ত্বিক গবেষণা। অনুবাদ আমার প্রয়াস, কুরআনই আমার মানদণ্ড।",
+  "excerpt_en": "Is Salat merely ritualistic prayer (Namaz), or a conscious, continuous connection with Allah? An incisive linguistic and Quranic investigation by Alam M. into Surah Al-Baqarah 2:45, root s-l-w, and the multifaceted Quranic applications of Salawat.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-11-19T08:23:03.144Z",
+  "created_at": "2026-11-19T08:23:03.147Z",
+  "updated_at": "2026-11-19T08:23:03.147Z",
+  "reading_time_minutes": 4,
+  "views_count": 0,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সালাত",
+    "নামাজ",
+    "আল্লাহর সঙ্গে সংযোগ",
+    "সূরা আল-বাকারাহ ২:৪৫",
+    "ص ل و",
+    "আল-খাশিঈন",
+    "আলম এম.",
+    "কুরআন অন্বেষা"
+  ],
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic"
+  },
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "avatar_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  }
+},
+  {
   "id": "d5c8a910-3841-4e12-b910-dhormovsdeen5574",
   "slug": "dhormo-vs-deen",
   "title_bn": "ধর্ম vs দ্বীন",
