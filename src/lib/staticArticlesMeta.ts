@@ -3,6 +3,52 @@
 
 export const STATIC_ARTICLES_META = [
   {
+  "id": "7b92a410-5321-4d19-b930-quranerrochoita5574",
+  "slug": "quraner-rochoita-ke-quran-nijer-porichoy",
+  "title_bn": "কুরআনের রচয়িতা কে? কুরআন নিজের পরিচয় সম্পর্কে কী বলে?",
+  "title_en": "Who is the Author of the Quran? What Does the Quran Say About Its Own Identity?",
+  "excerpt_bn": "কুরআনের রচয়িতা কে? এটি কার বাণী? নিজের উৎস ও সত্যতা প্রমাণের জন্য কুরআন কী ধরনের যুক্তি ও চ্যালেঞ্জ উপস্থাপন করেছে? সূরা আল-বাকারা ২:২৩, ইউনুস ১০:৩৭-৩৮, ফুসসিলাত ৪১:৪২, আন-নাজম ৫৩:৩-৪ ও আল-হাক্কাহ ৬৯:৪৩ এর আলোকে আলম এম.-এর গভীর তাত্ত্বিক ও পদ্ধতিগত পর্যালোচনা।",
+  "excerpt_en": "Who authored the Quran? How does the Quran define its own origin and truth? An incisive intellectual inquiry by Alam M exploring verses 2:23, 10:37-38, 41:42, 53:3-4, and 69:43, analyzing divine authorship, falsification challenges, and intra-Quranic consistency.",
+  "cover_image_url": null,
+  "published": true,
+  "published_at": "2026-11-20T02:51:14.425Z",
+  "created_at": "2026-11-20T02:51:14.430Z",
+  "updated_at": "2026-11-20T02:51:14.430Z",
+  "reading_time_minutes": 6,
+  "views_count": 0,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "কুরআনের রচয়িতা কে",
+    "কুরআনের পরিচয়",
+    "রব্বুল আলামিন",
+    "ওহি",
+    "সূরা বাকারা ২:২৩",
+    "সূরা ইউনুস ১০:৩৭",
+    "সূরা ফুসসিলাত ৪১:৪২",
+    "আলম এম.",
+    "কুরআন অন্বেষা"
+  ],
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic"
+  },
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "avatar_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  }
+},
+  {
   "id": "3e81a940-4217-4f18-a820-salatshongjog5574",
   "slug": "salat-ki-namaz-naki-allahr-shonge-songjog",
   "title_bn": "সালাত কি নামাজ, নাকি আল্লাহর সঙ্গে সংযোগ?",
