@@ -243,6 +243,33 @@ async function getServerEntry(): Promise<ServerEntry> {
   return serverEntryPromise;
 }
 
+export const STANDARD_CSP =
+  "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; media-src 'self' https: data: blob:; object-src 'none'; base-uri 'self'; frame-src 'self' https:; frame-ancestors 'self' https://www.quraan.bd https://quraan.bd https://wooniche.com;";
+
+export function applySecurityHeaders(headers: Headers, isHtmlOrDocument: boolean = true, isEmbed: boolean = false): void {
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
+
+  if (isEmbed) {
+    headers.delete("X-Frame-Options");
+    if (isHtmlOrDocument) {
+      headers.set(
+        "Content-Security-Policy",
+        "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; connect-src 'self' https:; frame-ancestors *;"
+      );
+    }
+  } else {
+    if (!headers.has("X-Frame-Options")) {
+      headers.set("X-Frame-Options", "SAMEORIGIN");
+    }
+    if (isHtmlOrDocument) {
+      headers.set("Content-Security-Policy", STANDARD_CSP);
+    }
+  }
+}
+
 // Infallible Catastrophic SSR Recovery:
 // If an SSR error occurs, NEVER return HTTP 500 to search crawlers (which triggers GSC alerts).
 // Instead, return an edge-recovered 200 OK HTML response with canonical links so crawlers and users succeed.
@@ -260,13 +287,15 @@ async function normalizeCatastrophicSsrResponse(response: Response, request?: Re
       }
     } catch {}
     console.error(`[Catastrophic SSR Recovered with 200 OK for ${path}]`);
+    const h = new Headers({
+      "content-type": "text/html; charset=utf-8",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "X-Edge-Fallback": "SSR-RECOVERED",
+    });
+    applySecurityHeaders(h, true, false);
     return new Response(renderResilientFallbackPage(path), {
       status: 200,
-      headers: {
-        "content-type": "text/html; charset=utf-8",
-        "Cache-Control": "public, max-age=0, must-revalidate",
-        "X-Edge-Fallback": "SSR-RECOVERED",
-      },
+      headers: h,
     });
   }
 
@@ -736,8 +765,10 @@ export default {
         url.searchParams.has("preview") ||
         url.searchParams.has("_t") ||
         url.searchParams.get("admin") === "1" ||
-        url.pathname.startsWith("/admin") ||
-        url.pathname.startsWith("/auth") ||
+        url.pathname === "/admin" ||
+        url.pathname.startsWith("/admin/") ||
+        url.pathname === "/auth" ||
+        url.pathname.startsWith("/auth/") ||
         url.pathname.startsWith("/api/admin") ||
         url.pathname.startsWith("/api/public/auth") ||
         url.pathname.startsWith("/api/public/2fa") ||
@@ -859,6 +890,10 @@ export default {
       if (isDynamic) {
         const h = new Headers(normalized.headers);
         h.set("Cache-Control", "private, no-cache, no-store, must-revalidate");
+        const isEmbed = url.pathname.startsWith("/embed/");
+        const ct = h.get("content-type") || "";
+        const isDoc = ct.includes("text/html") || ct.includes("application/xhtml") || !ct;
+        applySecurityHeaders(h, isDoc, isEmbed);
         return new Response(normalized.body, {
           status: normalized.status,
           statusText: normalized.statusText,
@@ -889,6 +924,7 @@ export default {
           h.set("Cloudflare-CDN-Cache-Control", "max-age=31536000");
           h.set("CDN-Cache-Control", "max-age=31536000");
           h.set("Access-Control-Allow-Origin", "*");
+          applySecurityHeaders(h, false, false);
           return new Response(normalized.body, {
             status: normalized.status,
             statusText: normalized.statusText,
@@ -905,15 +941,7 @@ export default {
           h.set("Cloudflare-CDN-Cache-Control", "no-cache");
           h.set("CDN-Cache-Control", "no-cache");
           h.set("X-Edge-Cache", "MISS");
-          h.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
-          h.set("X-Content-Type-Options", "nosniff");
-          h.set("X-Frame-Options", "SAMEORIGIN");
-          h.set("Referrer-Policy", "strict-origin-when-cross-origin");
-          h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
-          h.set(
-            "Content-Security-Policy",
-            "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; media-src 'self' https: data: blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self' https://www.quraan.bd https://quraan.bd https://wooniche.com;"
-          );
+          applySecurityHeaders(h, true, url.pathname.startsWith("/embed/"));
 
           let bodyBuffer = await normalized.arrayBuffer();
           let html = new TextDecoder().decode(bodyBuffer);
@@ -1586,7 +1614,16 @@ export default {
         }
       }
 
-      return normalized;
+      const fallbackHeaders = new Headers(normalized.headers);
+      const isEmbed = url.pathname.startsWith("/embed/");
+      const ct = fallbackHeaders.get("content-type") || "";
+      const isDoc = ct.includes("text/html") || ct.includes("application/xhtml") || ct.includes("text/plain") || !ct;
+      applySecurityHeaders(fallbackHeaders, isDoc, isEmbed);
+      return new Response(normalized.body, {
+        status: normalized.status,
+        statusText: normalized.statusText,
+        headers: fallbackHeaders,
+      });
     } catch (error) {
       console.error("[CRITICAL_RECOVERED_EDGE_EXCEPTION]:", error);
       try {
@@ -1595,20 +1632,24 @@ export default {
         const isHtml = request.method === "GET" && (accept.includes("text/html") || !accept.includes("application/json"));
 
         if (isHtml) {
+          const h = new Headers({
+            "content-type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=0, must-revalidate",
+            "X-Edge-Fallback": "TOP-LEVEL-RECOVERED",
+          });
+          applySecurityHeaders(h, true, url.pathname.startsWith("/embed/"));
           return new Response(renderResilientFallbackPage(url.pathname), {
             status: 200,
-            headers: {
-              "content-type": "text/html; charset=utf-8",
-              "Cache-Control": "public, max-age=0, must-revalidate",
-              "X-Edge-Fallback": "TOP-LEVEL-RECOVERED",
-            },
+            headers: h,
           });
         }
       } catch {}
 
+      const h = new Headers({ "content-type": "application/json" });
+      applySecurityHeaders(h, false, false);
       return new Response(JSON.stringify({ ok: false, error: "Service temporarily busy, please retry" }), {
         status: 200,
-        headers: { "content-type": "application/json" },
+        headers: h,
       });
     }
   },
