@@ -125,21 +125,21 @@ export function ArticleVisitorStatsWidget({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl border border-[#c4aa82]/60 dark:border-[#8a6137]/35 bg-[var(--gradient-hero)] p-4 sm:p-5 shadow-xl contain-paint transition-colors duration-300 space-y-4 ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 bg-[var(--gradient-hero)] p-4 sm:p-5 shadow-xl contain-paint transition-colors duration-300 space-y-4 ${className}`}
     >
       <PageHeroBackground intensity="subtle" fadeBottom={false} />
       <div className="relative z-10 space-y-4">
         {/* Header */}
-        <div className="flex items-center justify-between gap-2 border-b border-[#c4aa82]/30 dark:border-[#8a6137]/25 pb-3">
+        <div className="flex items-center justify-between gap-2 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25 pb-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#573c22] to-[#8a6137] text-white shadow-xs shrink-0">
+            <div className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#b07818] to-[#b88e58] text-white shadow-xs shrink-0">
               <BarChart3 className="size-4" />
             </div>
             <div className="min-w-0">
               <span className="text-xs sm:text-sm font-bold text-stone-900 dark:text-stone-100 block truncate">
                 {lang === "bn" ? "পোস্ট ভিজিটর পরিসংখ্যান" : "Article Visitor Stats"}
               </span>
-              <span className="text-[10px] sm:text-[11px] text-[#8e5a07] dark:text-[#f5ebd7] font-medium block">
+              <span className="text-[10px] sm:text-[11px] text-[#8e5a07] dark:text-[#ecd599] font-medium block">
                 {lang === "bn" ? "পাঠক এনগেজমেন্ট ও পরিসংখ্যান" : "Reader Engagement & Stats"}
               </span>
             </div>
@@ -162,16 +162,16 @@ export function ArticleVisitorStatsWidget({
               size="sm"
               onClick={() => refetch()}
               disabled={isFetching}
-              className="size-7 p-0 text-stone-600 dark:text-stone-400 hover:text-[#8e5a07] dark:hover:text-[#f5ebd7] hover:bg-white/40 dark:hover:bg-white/10 cursor-pointer rounded-lg transition-colors"
+              className="size-7 p-0 text-stone-600 dark:text-stone-400 hover:text-[#8e5a07] dark:hover:text-[#ecd599] hover:bg-white/40 dark:hover:bg-white/10 cursor-pointer rounded-lg transition-colors"
               title={lang === "bn" ? "তথ্য রিফ্রেশ করুন" : "Refresh stats"}
             >
-              <RefreshCw className={`size-3.5 ${isFetching ? "animate-spin text-[#8a6137] dark:text-[#f5ebd7]" : ""}`} />
+              <RefreshCw className={`size-3.5 ${isFetching ? "animate-spin text-[#b07818] dark:text-[#ecd599]" : ""}`} />
             </Button>
           </div>
         </div>
 
         {/* Timeframe Filter Tabs */}
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-white/40 dark:bg-black/30 backdrop-blur-md border border-[#c4aa82]/40 dark:border-[#8a6137]/25 text-[11px] font-semibold">
+        <div className="flex items-center gap-1 p-1 rounded-xl bg-white/40 dark:bg-black/30 backdrop-blur-md border border-[#c4aa82]/40 dark:border-[#b88e58]/25 text-[11px] font-semibold">
           {(
             [
               { id: "today", bn: "আজকে", en: "Today" },
@@ -186,8 +186,8 @@ export function ArticleVisitorStatsWidget({
               onClick={() => setTimeframe(t.id)}
               className={`flex-1 py-1 rounded-lg text-center transition-all cursor-pointer ${
                 timeframe === t.id
-                  ? "bg-gradient-to-r from-[#573c22] to-[#8a6137] text-white font-bold shadow-xs"
-                  : "text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#f5ebd7] hover:bg-white/30 dark:hover:bg-white/5"
+                  ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white font-bold shadow-xs"
+                  : "text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] hover:bg-white/30 dark:hover:bg-white/5"
               }`}
             >
               {lang === "bn" ? t.bn : t.en}
@@ -198,10 +198,10 @@ export function ArticleVisitorStatsWidget({
         {/* Primary Metrics Grid (2x2) */}
         <div className="grid grid-cols-2 gap-2.5">
           {/* Metric 1: পাঠক সংখ্যা / Readers */}
-          <div className="p-3 sm:p-3.5 rounded-xl border border-[#c4aa82]/60 dark:border-[#8a6137]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#f5ebd7]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/60 bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md shadow-xs flex flex-col justify-between space-y-1">
+          <div className="p-3 sm:p-3.5 rounded-xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/60 bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md shadow-xs flex flex-col justify-between space-y-1">
             <div className="flex items-center justify-between text-stone-600 dark:text-stone-400">
               <span className="text-[11px] font-semibold text-stone-700 dark:text-stone-300">{lang === "bn" ? "মোট পাঠক" : "Readers"}</span>
-              <Users className="size-3.5 text-[#8a6137] dark:text-[#f5ebd7]" />
+              <Users className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
             </div>
             <div className="text-base sm:text-lg font-bold text-stone-900 dark:text-stone-100 font-sans tracking-tight">
               {formatNum(summary.uniqueIps)} <span className="text-[11px] font-normal text-stone-500 dark:text-stone-400">{lang === "bn" ? "জন" : "users"}</span>
@@ -228,12 +228,12 @@ export function ArticleVisitorStatsWidget({
           </div>
 
           {/* Metric 3: গড় সময় / Average Duration */}
-          <div className="p-3 sm:p-3.5 rounded-xl border border-[#c4aa82]/60 dark:border-[#8a6137]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#f5ebd7]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/60 bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md shadow-xs flex flex-col justify-between space-y-1">
+          <div className="p-3 sm:p-3.5 rounded-xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/60 bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md shadow-xs flex flex-col justify-between space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-[#8e5a07] dark:text-[#f5ebd7]">
+              <span className="text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599]">
                 {lang === "bn" ? "গড় পঠন সময়" : "Avg Read Time"}
               </span>
-              <Activity className="size-3.5 text-[#8a6137] dark:text-[#f5ebd7]" />
+              <Activity className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
             </div>
             <div className="text-xs sm:text-sm font-bold text-stone-900 dark:text-stone-100 leading-snug">
               {formatDur(summary.avgDurationSeconds || 0)}
@@ -280,7 +280,7 @@ export function ArticleVisitorStatsWidget({
                     if (d.count <= 0) return null;
                     const color =
                       d.key === "mobile"
-                        ? "bg-gradient-to-r from-[#573c22] to-[#8a6137]"
+                        ? "bg-gradient-to-r from-[#b07818] to-[#b88e58]"
                         : d.key === "desktop"
                         ? "bg-emerald-500"
                         : "bg-amber-500";
@@ -301,13 +301,13 @@ export function ArticleVisitorStatsWidget({
             {data.countryBreakdown && data.countryBreakdown.length > 0 && (
               <div className="flex items-center gap-1.5 flex-wrap pt-1">
                 <span className="text-[10px] text-stone-500 dark:text-stone-400 flex items-center gap-1 font-medium">
-                  <Globe className="size-3 text-[#8a6137] dark:text-[#f5ebd7]" />
+                  <Globe className="size-3 text-[#b07818] dark:text-[#ecd599]" />
                   <span>{lang === "bn" ? "দেশ:" : "Country:"}</span>
                 </span>
                 {data.countryBreakdown.slice(0, 3).map((c) => (
                   <span
                     key={c.code}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-medium bg-white/50 dark:bg-[#12171f]/70 border border-[#c4aa82]/40 dark:border-[#8a6137]/30 text-stone-800 dark:text-stone-200 backdrop-blur-xs"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-medium bg-white/50 dark:bg-[#12171f]/70 border border-[#c4aa82]/40 dark:border-[#b88e58]/30 text-stone-800 dark:text-stone-200 backdrop-blur-xs"
                   >
                     <span>{c.flag}</span>
                     <span className="font-semibold">{lang === "bn" ? c.nameBn : c.nameEn}</span>
@@ -321,11 +321,11 @@ export function ArticleVisitorStatsWidget({
 
         {/* Recent Readers List Toggle */}
         {data?.sessions && data.sessions.length > 0 && (
-          <div className="pt-2 border-t border-[#c4aa82]/30 dark:border-[#8a6137]/25">
+          <div className="pt-2 border-t border-[#c4aa82]/30 dark:border-[#b88e58]/25">
             <button
               type="button"
               onClick={() => setShowRecentVisitors(!showRecentVisitors)}
-              className="w-full flex items-center justify-between text-[11px] font-semibold text-[#8e5a07] dark:text-[#f5ebd7] hover:text-[#8a6137] transition-colors py-1 cursor-pointer"
+              className="w-full flex items-center justify-between text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599] hover:text-[#b07818] transition-colors py-1 cursor-pointer"
             >
               <span>
                 {lang === "bn"

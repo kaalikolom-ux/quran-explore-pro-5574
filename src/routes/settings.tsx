@@ -391,8 +391,8 @@ function SettingsPage() {
         <div className="relative z-10 mx-auto max-w-4xl px-4">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#8a6137]/35 dark:bg-[#12171f]/90 dark:text-[#f5ebd7] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
-                <Sliders className="size-3.5 text-[#a16e03] dark:text-[#d8b184]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
+                <Sliders className="size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
                 <span>কনফিগারেশন</span>
               </span>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-foreground leading-snug">
@@ -502,17 +502,17 @@ function SettingsPage() {
             onClick={() => setThemeMode("dark")}
             className={`group relative flex flex-col justify-between rounded-xl border-2 p-3.5 sm:p-4 text-left transition-all cursor-pointer bg-[#0b0f13] ${
               themeMode === "dark"
-                ? "border-[#8a6137] ring-2 ring-[#b88e58]/40 shadow-md scale-[1.01]"
-                : "border-white/15 hover:border-[#8a6137]/60 shadow-xs"
+                ? "border-[#b88e58] ring-2 ring-[#b88e58]/40 shadow-md scale-[1.01]"
+                : "border-white/15 hover:border-[#b88e58]/60 shadow-xs"
             }`}
           >
             <div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#f4f4f6]">
-                  <span className="size-3.5 rounded-full bg-[#12171f] border border-[#8a6137] inline-block shadow-xs shrink-0" />
+                  <span className="size-3.5 rounded-full bg-[#12171f] border border-[#b88e58] inline-block shadow-xs shrink-0" />
                   {lang === "bn" ? "লাক্সারি ও গোল্ডেন ডার্ক" : "Luxury Obsidian & Gold"}
                 </span>
-                <Moon className="size-4 text-[#8a6137] dark:text-[#d8b184]" />
+                <Moon className="size-4 text-[#b88e58]" />
               </div>
               <p className="mt-2 text-[11px] sm:text-xs text-[#9ca3af] leading-relaxed">
                 {lang === "bn"
@@ -521,7 +521,7 @@ function SettingsPage() {
               </p>
             </div>
             <div className="mt-3 flex items-center justify-between border-t border-white/15 pt-2 text-[11px]">
-              <span className="font-mono text-[#8a6137] dark:text-[#d8b184] font-bold">
+              <span className="font-mono text-[#b88e58] font-bold">
                 {themeMode === "dark" ? "✓ " + (lang === "bn" ? "সক্রিয়" : "Active") : (lang === "bn" ? "নির্বাচন করুন" : "Select")}
               </span>
             </div>

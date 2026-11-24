@@ -50,8 +50,8 @@ function PrivacyPolicyPage() {
           </Button>
 
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#8a6137]/35 dark:bg-[#12171f]/90 dark:text-[#f5ebd7] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
-              <ShieldCheck className="size-3.5 text-[#a16e03] dark:text-[#d8b184]" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
+              <ShieldCheck className="size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
               <span>তথ্য সুরক্ষা ও স্বচ্ছতা</span>
             </div>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-foreground leading-snug">

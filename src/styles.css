@@ -226,36 +226,36 @@
   --card-foreground: #f4f4f6;
   --popover: #141a23;
   --popover-foreground: #f4f4f6;
-  --primary: #48331e;
-  --primary-foreground: #f5ebd7;
+  --primary: #b88e58;
+  --primary-foreground: #0b0f13;
   --secondary: #1a202a;
-  --secondary-foreground: #d8b184;
+  --secondary-foreground: #ecd599;
   --muted: #161c24;
   --muted-foreground: #9ca3af;
   --accent: #1e2532;
-  --accent-foreground: #d8b184;
+  --accent-foreground: #ecd599;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: rgba(138, 97, 55, 0.35);
-  --input: rgba(138, 97, 55, 0.30);
-  --ring: #7a5430;
+  --border: rgba(184, 142, 88, 0.22);
+  --input: rgba(184, 142, 88, 0.25);
+  --ring: #b88e58;
   --sidebar: #0b0f13;
   --sidebar-foreground: #f4f4f6;
-  --sidebar-primary: #48331e;
-  --sidebar-primary-foreground: #f5ebd7;
+  --sidebar-primary: #b88e58;
+  --sidebar-primary-foreground: #0b0f13;
   --sidebar-accent: #141a23;
-  --sidebar-accent-foreground: #d8b184;
-  --sidebar-border: rgba(138, 97, 55, 0.28);
-  --sidebar-ring: #7a5430;
+  --sidebar-accent-foreground: #ecd599;
+  --sidebar-border: rgba(184, 142, 88, 0.18);
+  --sidebar-ring: #b88e58;
 
-  --gradient-hero: radial-gradient(ellipse 80% 65% at 50% -5%, rgba(122, 84, 48, 0.30) 0%, transparent 75%), linear-gradient(180deg, #1f160e 0%, #111419 45%, #0b0f13 100%);
+  --gradient-hero: radial-gradient(ellipse 80% 65% at 50% -5%, rgba(184, 142, 88, 0.22) 0%, transparent 75%), linear-gradient(180deg, #18140e 0%, #111419 45%, #0b0f13 100%);
 
-  /* Dark Mode — Luxury Bronze Glass Style */
-  --sparkle-glow: rgba(138, 97, 55, 0.25);
-  --sparkle-border: rgba(216, 177, 132, 0.45);
-  --sparkle-bg: linear-gradient(135deg, rgba(87, 60, 34, 0.35) 0%, rgba(42, 33, 23, 0.45) 100%);
-  --sparkle-text: #f5ebd7;
-  --sparkle-accent: #dfb782;
+  /* Dark Mode — Luminous Light Golden Glass Style */
+  --sparkle-glow: rgba(236, 213, 153, 0.18);
+  --sparkle-border: rgba(236, 213, 153, 0.52);
+  --sparkle-bg: linear-gradient(135deg, rgba(236, 213, 153, 0.25) 0%, rgba(184, 142, 88, 0.18) 100%);
+  --sparkle-text: #ecd599;
+  --sparkle-accent: #f3e5c0;
 }
 
 @layer base {
@@ -383,10 +383,10 @@ blockquote {
 
 .dark .prose blockquote,
 .dark blockquote {
-  border: 1px solid rgba(138, 97, 55, 0.40) !important;
-  background-color: rgba(87, 60, 34, 0.08) !important;
-  border-left: 4px solid #8a6137 !important;
-  box-shadow: 0 4px 16px -3px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(184, 142, 88, 0.35) !important;
+  background-color: rgba(184, 142, 88, 0.05) !important;
+  border-left: 4px solid #b88e58 !important;
+  box-shadow: 0 4px 16px -3px rgba(0, 0, 0, 0.25);
 }
 
 .prose blockquote::before,
@@ -404,7 +404,7 @@ blockquote::before {
 
 .dark .prose blockquote::before,
 .dark blockquote::before {
-  color: #8a6137 !important;
+  color: #b88e58 !important;
 }
 
 /* Global divider lines & horizontal borders */
@@ -415,7 +415,7 @@ hr,
 
 .dark hr,
 .dark .prose hr {
-  border-color: rgba(138, 97, 55, 0.30) !important;
+  border-color: rgba(184, 142, 88, 0.25) !important;
 }
 
 /* Ensure all legacy emerald/teal borders, lines, and accents in articles render harmoniously */
@@ -427,7 +427,7 @@ hr,
 .dark .prose [class*="border-emerald"],
 .dark .prose [class*="border-teal"],
 .dark .prose [class*="border-cyan"] {
-  border-color: rgba(138, 97, 55, 0.35) !important;
+  border-color: rgba(184, 142, 88, 0.35) !important;
 }
 
 .prose [class*="border-l-emerald"],
@@ -438,7 +438,7 @@ hr,
 .dark .prose [class*="border-l-emerald"],
 .dark .prose [class*="border-l-teal"],
 .dark .prose [class*="border-l-cyan"] {
-  border-left-color: #8a6137 !important;
+  border-left-color: #b88e58 !important;
 }
 
 .prose [class*="border-t-emerald"],
@@ -447,7 +447,7 @@ hr,
 }
 .dark .prose [class*="border-t-emerald"],
 .dark .prose [class*="border-t-teal"] {
-  border-top-color: rgba(138, 97, 55, 0.30) !important;
+  border-top-color: rgba(184, 142, 88, 0.3) !important;
 }
 
 .prose [class*="border-b-emerald"],
@@ -456,7 +456,7 @@ hr,
 }
 .dark .prose [class*="border-b-emerald"],
 .dark .prose [class*="border-b-teal"] {
-  border-bottom-color: rgba(138, 97, 55, 0.30) !important;
+  border-bottom-color: rgba(184, 142, 88, 0.3) !important;
 }
 
 /* Light mode text accents: Deep Golden (#855600) with strong visibility */
@@ -464,10 +464,10 @@ hr,
 .prose [class*="text-teal"] {
   color: #855600 !important;
 }
-/* Dark mode text accents: Luminous Bronze-Gold / Warm Ivory (#f5ebd7) */
+/* Dark mode text accents: Luminous Royal Gold (#ecd599) */
 .dark .prose [class*="text-emerald"],
 .dark .prose [class*="text-teal"] {
-  color: #f5ebd7 !important;
+  color: #ecd599 !important;
 }
 
 /* Dark emerald text (e.g. text-emerald-950, 900, 800) in light mode: deep espresso golden tone for high contrast */
@@ -479,7 +479,7 @@ hr,
 .dark .prose [class*="text-emerald-950"],
 .dark .prose [class*="text-emerald-900"],
 .dark .prose [class*="text-emerald-800"] {
-  color: #f5ebd7 !important;
+  color: #ecd599 !important;
 }
 
 .prose [class*="bg-emerald-500/20"],
@@ -492,7 +492,7 @@ hr,
 .dark .prose [class*="bg-emerald-500/10"],
 .dark .prose [class*="bg-emerald-500/15"],
 .dark .prose [class*="bg-emerald-600/10"] {
-  background-color: rgba(87, 60, 34, 0.20) !important;
+  background-color: rgba(184, 142, 88, 0.15) !important;
 }
 
 /* ========================================================================== */
@@ -542,11 +542,11 @@ article [dir="rtl"] {
 .dark article .arabic,
 .dark article [class*="font-arabic"],
 .dark article [dir="rtl"] {
-  color: #f5ebd7 !important;
+  color: #ecd599 !important;
 }
 
 /* 2. Elevated Contrast for Light Theme:
-   Replaces washed-out sandy gold with rich Deep Golden/Bronze (#855600, contrast > 5.9:1).
+   Replaces washed-out sandy gold (#b88e58, contrast ~2.9:1) with rich Deep Golden (#855600, contrast > 5.9:1).
    Ensures transliterations, verse reference badges, section numbers, etc. are crisp and easily readable.
 */
 :root:not(.dark) [class*="text-[#b88e58]"],
@@ -584,11 +584,11 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
 }
 
 .dark [class*="text-[#b88e58]"] {
-  color: #d8b184;
+  color: #b88e58;
 }
 .dark .prose [class*="text-[#b88e58]"],
 .dark article [class*="text-[#b88e58]"] {
-  color: #f5ebd7 !important;
+  color: #ecd599 !important;
 }
 
 .font-logo,
@@ -767,11 +767,11 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
 }
 
 .dark .glossary-slim-scroll {
-  scrollbar-color: #7a5430 transparent;
+  scrollbar-color: #b88e58 transparent;
 }
 
 .dark .glossary-slim-scroll::-webkit-scrollbar-thumb {
-  background-color: #7a5430;
+  background-color: #b88e58;
 }
 
 .dark .glossary-slim-scroll::-webkit-scrollbar-track {
@@ -840,31 +840,31 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
 .dark .glossary-cat-btn {
   background-color: #161c24;
   color: #f4f4f6;
-  border-color: rgba(138, 97, 55, 0.30);
+  border-color: rgba(184, 142, 88, 0.25);
 }
 
 .dark .glossary-cat-btn:hover {
   background-color: #1e2633;
-  color: #f5ebd7;
-  border-color: #8a6137;
+  color: #ecd599;
+  border-color: #b88e58;
 }
 
 .dark .glossary-cat-btn .badge-count {
   background-color: #252e3d;
-  color: #d8b184;
+  color: #ecd599;
 }
 
 .dark .glossary-cat-btn.active {
-  background: linear-gradient(135deg, #573c22 0%, #3f2e1d 100%) !important;
-  color: #f5ebd7 !important;
-  border-color: #8a6137 !important;
-  box-shadow: 0 3px 8px rgba(87, 60, 34, 0.45) !important;
+  background: linear-gradient(135deg, #b88e58 0%, #9c733f 100%) !important;
+  color: #0b0f13 !important;
+  border-color: #b88e58 !important;
+  box-shadow: 0 3px 8px rgba(184, 142, 88, 0.35) !important;
   transform: translateY(-1px);
 }
 
 .dark .glossary-cat-btn.active .badge-count {
-  background-color: rgba(245, 235, 215, 0.2) !important;
-  color: #f5ebd7 !important;
+  background-color: rgba(11, 15, 19, 0.35) !important;
+  color: #0b0f13 !important;
 }
 
 /* ========================================================================== */
@@ -968,16 +968,16 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
 }
 
 /* ========================================================================== */
-/* UNIVERSAL BRONZE LEATHER CTA BUTTON & MENU HOVER RULES (IVORY TEXT & ICONS)*/
+/* UNIVERSAL GOLDEN CTA BUTTON & MENU HOVER RULES (BLACK TEXT & ICONS)        */
 /* ========================================================================== */
 
 .btn-cta,
 .cta-button {
-  background: linear-gradient(135deg, #573c22 0%, #3f2e1d 100%) !important;
-  color: #f5ebd7 !important;
-  border: 1px solid #8a6137 !important;
+  background-color: #b88e58 !important;
+  color: #000000 !important;
+  border: 1px solid #b88e58 !important;
   font-weight: 700 !important;
-  box-shadow: 0 4px 14px rgba(87, 60, 34, 0.45) !important;
+  box-shadow: 0 4px 14px rgba(184, 142, 88, 0.35) !important;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -986,33 +986,33 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
 
 .btn-cta *,
 .cta-button * {
-  color: #f5ebd7 !important;
+  color: #000000 !important;
 }
 
 .btn-cta svg,
 .cta-button svg {
-  color: #f5ebd7 !important;
-  stroke: #f5ebd7 !important;
+  color: #000000 !important;
+  stroke: #000000 !important;
 }
 
 .btn-cta:hover,
 .cta-button:hover {
-  background: linear-gradient(135deg, #6b4b2c 0%, #4a3723 100%) !important;
-  border-color: #a87948 !important;
-  color: #ffffff !important;
-  box-shadow: 0 6px 20px rgba(87, 60, 34, 0.60) !important;
+  background-color: #c99f66 !important;
+  border-color: #c99f66 !important;
+  color: #000000 !important;
+  box-shadow: 0 6px 20px rgba(184, 142, 88, 0.5) !important;
   transform: translateY(-1px);
 }
 
 .btn-cta:hover *,
 .cta-button:hover * {
-  color: #ffffff !important;
+  color: #000000 !important;
 }
 
 .btn-cta:hover svg,
 .cta-button:hover svg {
-  color: #ffffff !important;
-  stroke: #ffffff !important;
+  color: #000000 !important;
+  stroke: #000000 !important;
 }
 
 .btn-cta:active,
@@ -1020,32 +1020,32 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
   transform: translateY(0) scale(0.98);
 }
 
-/* Bronze Active State: When an item is explicitly active */
+/* Golden Active State: When an item is explicitly active */
 .golden-active,
 .golden-active *,
 .golden-active svg {
-  background-color: #48331e !important;
-  color: #f5ebd7 !important;
-  stroke: #f5ebd7 !important;
+  background-color: #b88e58 !important;
+  color: #000000 !important;
+  stroke: #000000 !important;
 }
 
-/* Bronze Hover State: When hovered on elements with .golden-hover */
+/* Golden Hover State: When hovered on elements with .golden-hover */
 .golden-hover:hover,
 .golden-hover:hover *,
 .golden-hover:hover svg {
-  background-color: #573c22 !important;
-  color: #f5ebd7 !important;
-  stroke: #f5ebd7 !important;
+  background-color: #b88e58 !important;
+  color: #000000 !important;
+  stroke: #000000 !important;
 }
 
-/* Article Card: Full Title & Bronze Hover */
+/* Article Card: Full Title & Golden Hover */
 .article-card {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 .article-card:hover {
-  border-color: #8a6137 !important;
-  box-shadow: 0 8px 30px rgba(87, 60, 34, 0.40) !important;
+  border-color: #b88e58 !important;
+  box-shadow: 0 8px 30px rgba(184, 142, 88, 0.35) !important;
   transform: translateY(-3px) !important;
 }
 
@@ -1056,11 +1056,11 @@ html:not(.dark) [class*="bg-[#b88e58]/15"] {
   transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1), text-shadow 0.25s ease !important;
 }
 
-/* মাউস হোভার করলে শিরোনামটি লাক্সারি আইভরি/ব্রোঞ্জ রঙ ধারণ করবে */
+/* মাউস হোভার করলে শিরোনামটি গোল্ডেন রঙ ধারণ করবে */
 .article-card:hover .article-card-title,
 .article-card:hover h3 {
-  color: #f5ebd7 !important;
-  text-shadow: 0 2px 14px rgba(245, 235, 215, 0.5) !important;
+  color: #ecd599 !important;
+  text-shadow: 0 2px 14px rgba(236, 213, 153, 0.6) !important;
 }
 /* Light / Sepia Mode Surah Card Hover Crisp Definition */
 .theme-sepia .progressive-surah-card:hover {

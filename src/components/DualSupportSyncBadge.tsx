@@ -44,8 +44,8 @@ export function DualSupportSyncBadge({ className = "", showLabel = false, varian
       disabled={isSyncing}
       className={
         isGhost
-          ? `relative flex size-10 items-center justify-center rounded-xl text-[#8a6137] dark:text-[#d8b184] hover:text-[#ecd599] hover:bg-secondary/70 transition-all cursor-pointer active:scale-95 shrink-0 ${className}`
-          : `relative flex size-7.5 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 hover:bg-secondary text-[#8a6137] dark:text-[#d8b184] hover:text-[#ecd599] transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0 ${className}`
+          ? `relative flex size-10 items-center justify-center rounded-xl text-[#b88e58] hover:text-[#ecd599] hover:bg-secondary/70 transition-all cursor-pointer active:scale-95 shrink-0 ${className}`
+          : `relative flex size-7.5 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 hover:bg-secondary text-[#b88e58] hover:text-[#ecd599] transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0 ${className}`
       }
       title={tooltipText}
       aria-label={isOnline ? "Sync Status: Online" : "Sync Status: Offline"}
@@ -53,8 +53,8 @@ export function DualSupportSyncBadge({ className = "", showLabel = false, varian
       <RefreshCw
         className={`${
           isGhost ? "size-4.5" : "size-3.5 sm:size-4"
-        } text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7] transition-transform ${
-          isSyncing ? "animate-spin text-[#8a6137] dark:text-[#d8b184]" : "hover:rotate-45"
+        } text-[#b88e58] dark:text-[#ecd599] transition-transform ${
+          isSyncing ? "animate-spin text-[#b88e58]" : "hover:rotate-45"
         }`}
       />
       

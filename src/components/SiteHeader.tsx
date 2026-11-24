@@ -136,9 +136,9 @@ export function SiteHeader() {
       default:
         return {
           num: 1,
-          icon: <Moon className="size-4 text-[#8a6137] dark:text-[#d8b184]" />,
-          name: lang === "bn" ? "লাক্সারি ব্রোঞ্জ" : "Luxury Bronze",
-          title: lang === "bn" ? "থিম ১: লাক্সারি ব্রোঞ্জ লেদার (ক্লিক করলে মুসহাফ সেপিয়া হবে)" : "Theme 1: Luxury Bronze Leather (Click for Mushaf Sepia)",
+          icon: <Moon className="size-4 text-[#b88e58]" />,
+          name: lang === "bn" ? "লাক্সারি গোল্ড" : "Luxury Gold",
+          title: lang === "bn" ? "থিম ১: লাক্সারি ও গোল্ডেন (ক্লিক করলে মুসহাফ সেপিয়া হবে)" : "Theme 1: Luxury Obsidian & Gold (Click for Mushaf Sepia)",
         };
       case "sepia":
         return {
@@ -233,13 +233,13 @@ export function SiteHeader() {
                       onClick={() => setPhotocardDropdownOpen(false)}
                       className={`group flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2 2xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap ${
                         isActive
-                          ? "golden-active bg-[#573c22] hover:bg-[#6b4b2c] text-[#f5ebd7] border border-[#8a6137]/50 font-bold shadow-[0_2px_10px_rgba(87,60,34,0.45)]"
-                          : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#573c22] hover:text-[#f5ebd7] hover:font-bold hover:shadow-xs"
+                          ? "golden-active bg-[#b88e58] hover:bg-[#c99f66] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)]"
+                          : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black hover:font-bold hover:shadow-xs"
                       }`}
                     >
-                      <Sparkles className={`size-3.5 shrink-0 transition-colors ${isActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-[#f5ebd7]"}`} />
-                      <span className={`transition-colors ${isActive ? "text-black font-bold" : "text-foreground/90 dark:text-zinc-200 group-hover:text-[#f5ebd7] group-hover:font-bold"}`}>{item.label}</span>
-                      <ChevronRight className={`size-3 transition-transform ml-0.5 ${isActive ? "text-black opacity-90" : "opacity-70 text-muted-foreground dark:text-zinc-400 group-hover:text-[#f5ebd7]"} ${photocardDropdownOpen ? "rotate-90" : ""}`} />
+                      <Sparkles className={`size-3.5 shrink-0 transition-colors ${isActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
+                      <span className={`transition-colors ${isActive ? "text-black font-bold" : "text-foreground/90 dark:text-zinc-200 group-hover:text-black group-hover:font-bold"}`}>{item.label}</span>
+                      <ChevronRight className={`size-3 transition-transform ml-0.5 ${isActive ? "text-black opacity-90" : "opacity-70 text-muted-foreground dark:text-zinc-400 group-hover:text-black"} ${photocardDropdownOpen ? "rotate-90" : ""}`} />
                     </Link>
 
                     {/* ফটোকার্ড সাব-মেনু: সহজ ফটোকার্ড ও প্রো ফটোকার্ড */}
@@ -250,14 +250,14 @@ export function SiteHeader() {
                             to="/photocard"
                             search={{ mode: "lite" }}
                             onClick={() => setPhotocardDropdownOpen(false)}
-                            className="group golden-hover flex items-center gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#573c22] hover:text-[#f5ebd7] transition-colors"
+                            className="group golden-hover flex items-center gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black transition-colors"
                           >
-                            <span className="p-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 group-hover:bg-black/20 group-hover:text-[#f5ebd7] shrink-0">
+                            <span className="p-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 group-hover:bg-black/20 group-hover:text-black shrink-0">
                               <Zap className="size-3.5" />
                             </span>
                             <div className="flex flex-col">
-                              <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-[#f5ebd7]">{lang === "bn" ? "সহজ ফটোকার্ড (Lite)" : "Quick Photocard (Lite)"}</span>
-                              <span className="text-[10px] text-muted-foreground group-hover:text-[#f5ebd7]/80">{lang === "bn" ? "৫ সেকেন্ডে সোশ্যাল শেয়ার" : "Fast & simple"}</span>
+                              <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-black">{lang === "bn" ? "সহজ ফটোকার্ড (Lite)" : "Quick Photocard (Lite)"}</span>
+                              <span className="text-[10px] text-muted-foreground group-hover:text-black/80">{lang === "bn" ? "৫ সেকেন্ডে সোশ্যাল শেয়ার" : "Fast & simple"}</span>
                             </div>
                           </Link>
 
@@ -265,14 +265,14 @@ export function SiteHeader() {
                             to="/photocard"
                             search={{ mode: "pro" }}
                             onClick={() => setPhotocardDropdownOpen(false)}
-                            className="group golden-hover flex items-center gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#573c22] hover:text-[#f5ebd7] transition-colors"
+                            className="group golden-hover flex items-center gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black transition-colors"
                           >
-                            <span className="p-1 rounded-md bg-primary/15 text-primary group-hover:bg-black/20 group-hover:text-[#f5ebd7] shrink-0">
+                            <span className="p-1 rounded-md bg-primary/15 text-primary group-hover:bg-black/20 group-hover:text-black shrink-0">
                               <Sliders className="size-3.5" />
                             </span>
                             <div className="flex flex-col">
-                              <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-[#f5ebd7]">{lang === "bn" ? "প্রো ফটোকার্ড (Studio)" : "Pro Studio"}</span>
-                              <span className="text-[10px] text-muted-foreground group-hover:text-[#f5ebd7]/80">{lang === "bn" ? "শব্দে-শব্দে ও বহু অনুবাদ" : "Word-by-word & deep"}</span>
+                              <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-black">{lang === "bn" ? "প্রো ফটোকার্ড (Studio)" : "Pro Studio"}</span>
+                              <span className="text-[10px] text-muted-foreground group-hover:text-black/80">{lang === "bn" ? "শব্দে-শব্দে ও বহু অনুবাদ" : "Word-by-word & deep"}</span>
                             </div>
                           </Link>
                         </div>
@@ -297,13 +297,13 @@ export function SiteHeader() {
                       onClick={() => setLexiconDropdownOpen(false)}
                       className={`group flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2 2xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap ${
                         isLexiconActive
-                          ? "golden-active bg-[#573c22] hover:bg-[#6b4b2c] text-[#f5ebd7] border border-[#8a6137]/50 font-bold shadow-[0_2px_10px_rgba(87,60,34,0.45)]"
-                          : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#573c22] hover:text-[#f5ebd7] hover:font-bold hover:shadow-xs"
+                          ? "golden-active bg-[#b88e58] hover:bg-[#c99f66] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)]"
+                          : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black hover:font-bold hover:shadow-xs"
                       }`}
                     >
-                      <BookA className={`size-3.5 shrink-0 transition-colors ${isLexiconActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-[#f5ebd7]"}`} />
-                      <span className={`transition-colors ${isLexiconActive ? "text-black font-bold" : "text-foreground/90 dark:text-zinc-200 group-hover:text-[#f5ebd7] group-hover:font-bold"}`}>{item.label}</span>
-                      <ChevronRight className={`size-3 transition-transform ml-0.5 ${isLexiconActive ? "text-black opacity-90" : "opacity-70 text-muted-foreground dark:text-zinc-400 group-hover:text-[#f5ebd7]"} ${lexiconDropdownOpen ? "rotate-90" : ""}`} />
+                      <BookA className={`size-3.5 shrink-0 transition-colors ${isLexiconActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
+                      <span className={`transition-colors ${isLexiconActive ? "text-black font-bold" : "text-foreground/90 dark:text-zinc-200 group-hover:text-black group-hover:font-bold"}`}>{item.label}</span>
+                      <ChevronRight className={`size-3 transition-transform ml-0.5 ${isLexiconActive ? "text-black opacity-90" : "opacity-70 text-muted-foreground dark:text-zinc-400 group-hover:text-black"} ${lexiconDropdownOpen ? "rotate-90" : ""}`} />
                     </Link>
 
                     {/* অভিধান সাব-মেনু: মূল অভিধান ও শব্দকোষ বিশ্লেষণ */}
@@ -313,16 +313,16 @@ export function SiteHeader() {
                           <Link
                             to="/lexicon"
                             onClick={() => setLexiconDropdownOpen(false)}
-                            className="group golden-hover flex items-center gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#573c22] hover:text-[#f5ebd7] transition-colors"
+                            className="group golden-hover flex items-center gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black transition-colors"
                           >
-                            <span className="p-1 rounded-md bg-primary/15 text-primary group-hover:bg-black/20 group-hover:text-[#f5ebd7] shrink-0">
+                            <span className="p-1 rounded-md bg-primary/15 text-primary group-hover:bg-black/20 group-hover:text-black shrink-0">
                               <BookA className="size-3.5" />
                             </span>
                             <div className="flex flex-col">
-                              <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-[#f5ebd7]">
+                              <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-black">
                                 {lang === "bn" ? "কুরআনিক অভিধান (Lexicon)" : "Quranic Lexicon"}
                               </span>
-                              <span className="text-[10px] text-muted-foreground group-hover:text-[#f5ebd7]/80">
+                              <span className="text-[10px] text-muted-foreground group-hover:text-black/80">
                                 {lang === "bn" ? "১,৬০০+ মূল ধাতু ও পরিভাষা" : "1,600+ Arabic roots & index"}
                               </span>
                             </div>
@@ -331,16 +331,16 @@ export function SiteHeader() {
                           <Link
                             to="/lexicon/most-common-words"
                             onClick={() => setLexiconDropdownOpen(false)}
-                            className="group golden-hover flex items-center gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#573c22] hover:text-[#f5ebd7] transition-colors"
+                            className="group golden-hover flex items-center gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black transition-colors"
                           >
-                            <span className="p-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 group-hover:bg-black/20 group-hover:text-[#f5ebd7] shrink-0">
+                            <span className="p-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 group-hover:bg-black/20 group-hover:text-black shrink-0">
                               <BarChart3 className="size-3.5" />
                             </span>
                             <div className="flex flex-col">
-                              <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-[#f5ebd7]">
+                              <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-black">
                                 {lang === "bn" ? "শব্দকোষ ও বিশ্লেষণ" : "Most Common Words"}
                               </span>
-                              <span className="text-[10px] text-muted-foreground group-hover:text-[#f5ebd7]/80">
+                              <span className="text-[10px] text-muted-foreground group-hover:text-black/80">
                                 {lang === "bn" ? "কুরআনের সর্বাধিক ব্যবহৃত শব্দসমূহ" : "Top frequent Quranic vocabulary"}
                               </span>
                             </div>
@@ -370,13 +370,13 @@ export function SiteHeader() {
                       onClick={closeArticlesMenu}
                       className={`group flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2 2xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap ${
                         isActive
-                          ? "golden-active bg-[#573c22] hover:bg-[#6b4b2c] text-[#f5ebd7] border border-[#8a6137]/50 font-bold shadow-[0_2px_10px_rgba(87,60,34,0.45)]"
-                          : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#573c22] hover:text-[#f5ebd7] hover:font-bold hover:shadow-xs"
+                          ? "golden-active bg-[#b88e58] hover:bg-[#c99f66] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)]"
+                          : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black hover:font-bold hover:shadow-xs"
                       }`}
                     >
-                      <Icon className={`size-3.5 shrink-0 transition-colors ${isActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-[#f5ebd7]"}`} />
-                      <span className={`transition-colors ${isActive ? "text-black font-bold" : "text-foreground/90 dark:text-zinc-200 group-hover:text-[#f5ebd7] group-hover:font-bold"}`}>{item.label}</span>
-                      <ChevronRight className={`size-3 transition-transform ml-0.5 ${isActive ? "text-black opacity-90" : "opacity-70 text-muted-foreground dark:text-zinc-400 group-hover:text-[#f5ebd7]"} ${articlesDropdownOpen ? "rotate-90" : ""}`} />
+                      <Icon className={`size-3.5 shrink-0 transition-colors ${isActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
+                      <span className={`transition-colors ${isActive ? "text-black font-bold" : "text-foreground/90 dark:text-zinc-200 group-hover:text-black group-hover:font-bold"}`}>{item.label}</span>
+                      <ChevronRight className={`size-3 transition-transform ml-0.5 ${isActive ? "text-black opacity-90" : "opacity-70 text-muted-foreground dark:text-zinc-400 group-hover:text-black"} ${articlesDropdownOpen ? "rotate-90" : ""}`} />
                     </Link>
 
                     {/* ড্রপডাউন মেনু: ফিচার্ড পোস্ট ও ক্যাটাগরিসমূহ */}
@@ -386,10 +386,10 @@ export function SiteHeader() {
                           <Link
                             to="/articles"
                             onClick={closeArticlesMenu}
-                            className="group golden-hover flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#573c22] hover:text-[#f5ebd7] transition-colors"
+                            className="group golden-hover flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black transition-colors"
                           >
-                            <FileText className="size-3.5 text-primary group-hover:text-[#f5ebd7]" />
-                            <span className="text-foreground/90 dark:text-zinc-200 group-hover:text-[#f5ebd7] font-semibold">{lang === "bn" ? "সকল আর্টিকেল" : "All Articles"}</span>
+                            <FileText className="size-3.5 text-primary group-hover:text-black" />
+                            <span className="text-foreground/90 dark:text-zinc-200 group-hover:text-black font-semibold">{lang === "bn" ? "সকল আর্টিকেল" : "All Articles"}</span>
                           </Link>
 
                           {/* বিষয়ভিত্তিক (৯টি বিষয়) সাব-মেন্যু ফ্লাইআউট */}
@@ -405,17 +405,17 @@ export function SiteHeader() {
                               to="/articles/topics"
                               onClick={closeArticlesMenu}
                               className={`group w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
-                                topicSubmenuOpen ? "golden-active bg-[#573c22] text-[#f5ebd7] font-bold" : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#573c22] hover:text-[#f5ebd7]"
+                                topicSubmenuOpen ? "golden-active bg-[#b88e58] text-black font-bold" : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black"
                               }`}
                             >
                               <div className="flex items-center gap-2">
-                                <Layers className={`size-3.5 ${topicSubmenuOpen ? "text-black" : "text-primary group-hover:text-[#f5ebd7]"}`} />
-                                <span className={topicSubmenuOpen ? "text-black font-bold" : "group-hover:text-[#f5ebd7] font-semibold"}>{lang === "bn" ? "বিষয়ভিত্তিক" : "By Topics"}</span>
+                                <Layers className={`size-3.5 ${topicSubmenuOpen ? "text-black" : "text-primary group-hover:text-black"}`} />
+                                <span className={topicSubmenuOpen ? "text-black font-bold" : "group-hover:text-black font-semibold"}>{lang === "bn" ? "বিষয়ভিত্তিক" : "By Topics"}</span>
                                 <span className={`text-[10px] font-mono px-1 py-0.5 rounded leading-none ${topicSubmenuOpen ? "bg-black/20 text-black font-bold" : "bg-primary/15 text-primary font-bold"}`}>
                                   ৯
                                 </span>
                               </div>
-                              <ChevronRight className={`size-3 translate-x-0.5 ${topicSubmenuOpen ? "text-black" : "text-muted-foreground group-hover:text-[#f5ebd7]"}`} />
+                              <ChevronRight className={`size-3 translate-x-0.5 ${topicSubmenuOpen ? "text-black" : "text-muted-foreground group-hover:text-black"}`} />
                             </Link>
 
                             {/* বিষয়ভিত্তিক ফ্লাইআউট প্যানেল (ডানে প্রসারিত) */}
@@ -478,17 +478,17 @@ export function SiteHeader() {
                               type="button"
                               onClick={() => setFeaturedSubmenuOpen((prev) => !prev)}
                               className={`group w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
-                                featuredSubmenuOpen ? "golden-active bg-[#573c22] text-[#f5ebd7] font-bold" : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#573c22] hover:text-[#f5ebd7]"
+                                featuredSubmenuOpen ? "golden-active bg-[#b88e58] text-black font-bold" : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black"
                               }`}
                             >
                               <div className="flex items-center gap-2">
-                                <Flame className={`size-3.5 ${featuredSubmenuOpen ? "text-black" : "text-amber-500 fill-amber-500/20 group-hover:text-[#f5ebd7]"}`} />
-                                <span className={featuredSubmenuOpen ? "text-black font-bold" : "group-hover:text-[#f5ebd7] font-semibold"}>{lang === "bn" ? "ফিচার্ড পোস্ট" : "Featured Posts"}</span>
+                                <Flame className={`size-3.5 ${featuredSubmenuOpen ? "text-black" : "text-amber-500 fill-amber-500/20 group-hover:text-black"}`} />
+                                <span className={featuredSubmenuOpen ? "text-black font-bold" : "group-hover:text-black font-semibold"}>{lang === "bn" ? "ফিচার্ড পোস্ট" : "Featured Posts"}</span>
                                 <span className={`text-[10px] font-mono px-1 py-0.5 rounded leading-none ${featuredSubmenuOpen ? "bg-black/20 text-black font-bold" : "bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold"}`}>
                                   ১৫
                                 </span>
                               </div>
-                              <ChevronRight className={`size-3 translate-x-0.5 ${featuredSubmenuOpen ? "text-black" : "text-muted-foreground group-hover:text-[#f5ebd7]"}`} />
+                              <ChevronRight className={`size-3 translate-x-0.5 ${featuredSubmenuOpen ? "text-black" : "text-muted-foreground group-hover:text-black"}`} />
                             </button>
 
                             {/* ফ্লাইআউট সাব-মেন্যু প্যানেল (ডানে প্রসারিত) */}
@@ -593,12 +593,12 @@ export function SiteHeader() {
                   }
                   className={`group flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2 2xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? "golden-active bg-[#573c22] hover:bg-[#6b4b2c] text-[#f5ebd7] border border-[#8a6137]/50 font-bold shadow-[0_2px_10px_rgba(87,60,34,0.45)]"
-                      : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#573c22] hover:text-[#f5ebd7] hover:font-bold hover:shadow-xs"
+                      ? "golden-active bg-[#b88e58] hover:bg-[#c99f66] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)]"
+                      : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black hover:font-bold hover:shadow-xs"
                   }`}
                 >
-                  <Icon className={`size-3.5 shrink-0 transition-colors ${isActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-[#f5ebd7]"}`} />
-                  <span className={`transition-colors ${isActive ? "text-black font-bold" : "text-foreground/90 dark:text-zinc-200 group-hover:text-[#f5ebd7] group-hover:font-bold"}`}>{item.label}</span>
+                  <Icon className={`size-3.5 shrink-0 transition-colors ${isActive ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
+                  <span className={`transition-colors ${isActive ? "text-black font-bold" : "text-foreground/90 dark:text-zinc-200 group-hover:text-black group-hover:font-bold"}`}>{item.label}</span>
                 </Link>
               );
             })}
@@ -608,9 +608,9 @@ export function SiteHeader() {
               <a
                 key={m.id}
                 href={m.href}
-                className="group golden-hover flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2 2xl:px-2.5 py-1.5 text-xs font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#573c22] hover:text-[#f5ebd7] hover:font-bold hover:shadow-xs transition-all whitespace-nowrap"
+                className="group golden-hover flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2 2xl:px-2.5 py-1.5 text-xs font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black hover:font-bold hover:shadow-xs transition-all whitespace-nowrap"
               >
-                <span className="text-foreground/90 dark:text-zinc-200 group-hover:text-[#f5ebd7] group-hover:font-bold">{lang === "en" && m.label_en ? m.label_en : m.label_bn}</span>
+                <span className="text-foreground/90 dark:text-zinc-200 group-hover:text-black group-hover:font-bold">{lang === "en" && m.label_en ? m.label_en : m.label_bn}</span>
               </a>
             ))}
           </nav>
@@ -624,12 +624,12 @@ export function SiteHeader() {
               onClick={cycleTheme}
               title={getThemeDetails().title}
               aria-label={lang === "bn" ? `থিম ${getThemeDetails().num} পরিবর্তন করুন` : `Toggle Theme ${getThemeDetails().num}`}
-              className="relative flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-[#573c22] hover:text-[#f5ebd7] hover:border-[#8a6137] [&:hover_svg]:text-[#f5ebd7] transition-all cursor-pointer group shrink-0 shadow-2xs active:scale-95"
+              className="relative flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-foreground hover:bg-[#b88e58] hover:text-black hover:border-[#b88e58] [&:hover_svg]:text-black transition-all cursor-pointer group shrink-0 shadow-2xs active:scale-95"
             >
               <span className="transition-transform duration-200 group-hover:scale-115 [&>svg]:text-current">
                 {getThemeDetails().icon}
               </span>
-              <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-[#573c22] text-[#f5ebd7] text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
+              <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-[#b88e58] text-black text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
                 {getThemeDetails().num}
               </span>
             </button>
@@ -641,10 +641,10 @@ export function SiteHeader() {
                 onClick={toggleLang}
                 title={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
                 aria-label={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
-                className="group flex h-8.5 items-center gap-1 rounded-xl border border-border/80 bg-card/90 px-2 text-xs font-semibold text-foreground hover:bg-[#573c22] hover:text-[#f5ebd7] hover:border-[#8a6137] transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
+                className="group flex h-8.5 items-center gap-1 rounded-xl border border-border/80 bg-card/90 px-2 text-xs font-semibold text-foreground hover:bg-[#b88e58] hover:text-black hover:border-[#b88e58] transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95"
               >
-                <Languages className="size-3.5 text-primary group-hover:text-[#f5ebd7]" />
-                <span className="uppercase font-mono text-[11px] group-hover:text-[#f5ebd7] group-hover:font-bold">{lang}</span>
+                <Languages className="size-3.5 text-primary group-hover:text-black" />
+                <span className="uppercase font-mono text-[11px] group-hover:text-black group-hover:font-bold">{lang}</span>
               </button>
             )}
 
@@ -655,13 +655,13 @@ export function SiteHeader() {
                 onClick={() => setSearchOpen(true)}
                 title={lang === "bn" ? "কুরআন, বিষয় ও আর্টিকেল খুঁজুন (Ctrl + K)" : "Search Quran, Topics & Articles (Ctrl + K)"}
                 aria-label="Search"
-                className="group flex size-8.5 2xl:w-auto 2xl:px-2.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-muted-foreground hover:text-black hover:bg-[#b88e58] hover:border-[#8a6137] transition-all cursor-pointer text-xs shrink-0 shadow-2xs active:scale-95"
+                className="group flex size-8.5 2xl:w-auto 2xl:px-2.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-muted-foreground hover:text-black hover:bg-[#b88e58] hover:border-[#b88e58] transition-all cursor-pointer text-xs shrink-0 shadow-2xs active:scale-95"
               >
-                <Search className="size-3.5 sm:size-4 text-primary group-hover:text-[#f5ebd7] group-hover:scale-110 transition-transform" />
-                <span className="hidden 2xl:inline font-medium text-[11px] ml-1.5 group-hover:text-[#f5ebd7] group-hover:font-bold">
+                <Search className="size-3.5 sm:size-4 text-primary group-hover:text-black group-hover:scale-110 transition-transform" />
+                <span className="hidden 2xl:inline font-medium text-[11px] ml-1.5 group-hover:text-black group-hover:font-bold">
                   {lang === "bn" ? "অনুসন্ধান..." : "Search..."}
                 </span>
-                <kbd className="hidden 2xl:inline-flex items-center rounded border border-border/80 bg-muted/80 px-1 text-[9px] font-mono font-semibold text-muted-foreground ml-1.5 group-hover:text-[#f5ebd7] group-hover:border-black/30">
+                <kbd className="hidden 2xl:inline-flex items-center rounded border border-border/80 bg-muted/80 px-1 text-[9px] font-mono font-semibold text-muted-foreground ml-1.5 group-hover:text-black group-hover:border-black/30">
                   ⌘K
                 </kbd>
               </button>
@@ -678,8 +678,8 @@ export function SiteHeader() {
                 aria-label="Dashboard"
                 className={`group flex size-8.5 items-center justify-center rounded-xl border transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
                   currentPath.startsWith("/admin")
-                    ? "golden-active border-[#8a6137] bg-[#573c22] text-[#f5ebd7] font-bold shadow-[0_2px_10px_rgba(87,60,34,0.45)] [&>svg]:text-[#f5ebd7]"
-                    : "golden-hover border-border/80 bg-card/90 text-[#8a6137] dark:text-[#d8b184] hover:bg-[#573c22] hover:text-[#f5ebd7] hover:border-[#8a6137] [&:hover_svg]:text-[#f5ebd7]"
+                    ? "golden-active border-[#b88e58] bg-[#b88e58] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)] [&>svg]:text-black"
+                    : "golden-hover border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58] hover:text-black hover:border-[#b88e58] [&:hover_svg]:text-black"
                 }`}
               >
                 <LayoutGrid className="size-4 hover:scale-110 transition-transform" />
@@ -692,8 +692,8 @@ export function SiteHeader() {
                 aria-label="Settings"
                 className={`group flex size-8.5 items-center justify-center rounded-xl border transition-colors cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
                   currentPath === "/settings"
-                    ? "golden-active border-[#8a6137] bg-[#573c22] text-[#f5ebd7] font-bold shadow-[0_2px_10px_rgba(87,60,34,0.45)] [&>svg]:text-[#f5ebd7]"
-                    : "golden-hover border-border/80 bg-card/90 text-[#8a6137] dark:text-[#d8b184] hover:bg-[#573c22] hover:text-[#f5ebd7] hover:border-[#8a6137] [&:hover_svg]:text-[#f5ebd7]"
+                    ? "golden-active border-[#b88e58] bg-[#b88e58] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)] [&>svg]:text-black"
+                    : "golden-hover border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58] hover:text-black hover:border-[#b88e58] [&:hover_svg]:text-black"
                 }`}
               >
                 <Settings className="size-4 hover:rotate-45 transition-transform" />
@@ -720,8 +720,8 @@ export function SiteHeader() {
                 aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
                 className={`group flex size-8.5 items-center justify-center rounded-xl border transition-all cursor-pointer shrink-0 shadow-2xs active:scale-95 ${
                   currentPath === "/auth"
-                    ? "golden-active border-[#8a6137] bg-[#573c22] text-[#f5ebd7] font-bold shadow-[0_2px_10px_rgba(87,60,34,0.45)] [&>svg]:text-[#f5ebd7]"
-                    : "golden-hover border-border/80 bg-card/90 text-[#8a6137] dark:text-[#d8b184] hover:bg-[#573c22] hover:text-[#f5ebd7] hover:border-[#8a6137] [&:hover_svg]:text-[#f5ebd7]"
+                    ? "golden-active border-[#b88e58] bg-[#b88e58] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)] [&>svg]:text-black"
+                    : "golden-hover border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58] hover:text-black hover:border-[#b88e58] [&:hover_svg]:text-black"
                 }`}
               >
                 <LogIn className="size-3.5 sm:size-4" />
@@ -737,7 +737,7 @@ export function SiteHeader() {
                 to="/admin"
                 title={lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard"}
                 aria-label="Dashboard"
-                className="flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-[#8a6137] dark:text-[#d8b184] hover:bg-[#573c22] hover:text-[#f5ebd7] transition-colors"
+                className="flex size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 text-[#b88e58] hover:bg-[#b88e58] hover:text-black transition-colors"
               >
                 <LayoutGrid className="size-4" />
               </Link>
@@ -757,7 +757,7 @@ export function SiteHeader() {
                 to="/auth"
                 title={lang === "bn" ? "লগইন করুন" : "Sign In"}
                 aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
-                className="flex size-8.5 items-center justify-center rounded-xl border border-[#8a6137]/80 bg-[#573c22]/20 text-[#8a6137] dark:text-[#d8b184] hover:bg-[#573c22] hover:text-[#f5ebd7] transition-colors"
+                className="flex size-8.5 items-center justify-center rounded-xl border border-[#b88e58]/80 bg-[#b88e58]/15 text-[#b88e58] hover:bg-[#b88e58] hover:text-black transition-colors"
               >
                 <LogIn className="size-4" />
                 <span className="sr-only">{lang === "bn" ? "লগইন করুন" : "Sign In"}</span>
@@ -781,12 +781,12 @@ export function SiteHeader() {
             onClick={cycleTheme}
             title={getThemeDetails().title}
             aria-label={lang === "bn" ? `থিম ${getThemeDetails().num} পরিবর্তন করুন` : `Toggle Theme ${getThemeDetails().num}`}
-            className="relative flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:text-black hover:bg-[#b88e58] [&:hover_svg]:text-[#f5ebd7] transition-all cursor-pointer group active:scale-95"
+            className="relative flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:text-black hover:bg-[#b88e58] [&:hover_svg]:text-black transition-all cursor-pointer group active:scale-95"
           >
             <span className="transition-transform duration-200 group-hover:scale-115 [&>svg]:size-5 [&>svg]:text-current">
               {getThemeDetails().icon}
             </span>
-            <span className="absolute top-0.5 right-0.5 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-[#573c22] text-[#f5ebd7] text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
+            <span className="absolute top-0.5 right-0.5 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-[#b88e58] text-black text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
               {getThemeDetails().num}
             </span>
           </button>
@@ -800,8 +800,8 @@ export function SiteHeader() {
               aria-label={lang === "bn" ? "Switch to English" : "বাংলায় পরিবর্তন করুন"}
               className="flex h-10 px-2.5 items-center justify-center gap-1.5 rounded-xl text-muted-foreground hover:text-black hover:bg-[#b88e58] transition-colors cursor-pointer active:scale-95 group"
             >
-              <Languages className="size-4.5 text-primary group-hover:text-[#f5ebd7]" />
-              <span className="uppercase font-mono text-xs font-bold text-foreground group-hover:text-[#f5ebd7]">{lang}</span>
+              <Languages className="size-4.5 text-primary group-hover:text-black" />
+              <span className="uppercase font-mono text-xs font-bold text-foreground group-hover:text-black">{lang}</span>
             </button>
           )}
 
@@ -814,7 +814,7 @@ export function SiteHeader() {
               aria-label={lang === "bn" ? "অনুসন্ধান" : "Search"}
               className="flex size-10 items-center justify-center rounded-xl text-primary hover:text-black hover:bg-[#b88e58] transition-colors cursor-pointer active:scale-95 group"
             >
-              <Search className="size-5 hover:scale-110 transition-transform group-hover:text-[#f5ebd7]" />
+              <Search className="size-5 hover:scale-110 transition-transform group-hover:text-black" />
             </button>
           )}
 
@@ -825,11 +825,11 @@ export function SiteHeader() {
             aria-label={lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}
             className={`flex size-10 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
               currentPath === "/download"
-                ? "bg-[#573c22] text-[#f5ebd7] font-bold shadow-xs [&>svg]:text-[#f5ebd7]"
-                : "text-muted-foreground hover:text-black hover:bg-[#b88e58] [&:hover_svg]:text-[#f5ebd7]"
+                ? "bg-[#b88e58] text-black font-bold shadow-xs [&>svg]:text-black"
+                : "text-muted-foreground hover:text-black hover:bg-[#b88e58] [&:hover_svg]:text-black"
             }`}
           >
-            <Download className="size-5 text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7] group-hover:text-[#f5ebd7]" />
+            <Download className="size-5 text-[#b88e58] dark:text-[#ecd599] group-hover:text-black" />
             <span className="sr-only">{lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}</span>
           </Link>
 

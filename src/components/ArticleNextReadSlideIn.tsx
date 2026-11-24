@@ -297,7 +297,7 @@ export function ArticleNextReadSlideIn({
           : "opacity-0 translate-y-8 pointer-events-none scale-95 shadow-none"
       }`}
     >
-      <div className="relative w-full rounded-2xl border border-[#c4aa82]/60 dark:border-[#8a6137]/40 bg-[var(--gradient-hero)] text-foreground backdrop-blur-md p-4 overflow-hidden group hover:border-[#8a6137]/80 transition-all duration-300 shadow-2xl contain-paint">
+      <div className="relative w-full rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] text-foreground backdrop-blur-md p-4 overflow-hidden group hover:border-[#b88e58]/80 transition-all duration-300 shadow-2xl contain-paint">
         {/* হোম পেইজের হিরো সেকশনের মতো ব্র্যান্ড ব্যাকগ্রাউন্ড আবহ ও সূক্ষ্ম আর্টওয়ার্ক */}
         <PageHeroBackground
           alt={lang === "en" ? "Recommended Next Read" : "পরবর্তী প্রস্তাবিত পাঠ"}
@@ -305,20 +305,20 @@ export function ArticleNextReadSlideIn({
           loading="lazy"
         />
 
-        {/* ব্রোঞ্জ অ্যাম্বিয়েন্ট আভা (Bronze Ambient Glow) */}
+        {/* গোল্ডেন অ্যাম্বিয়েন্ট আভা (Golden Ambient Glow) */}
         <div
           aria-hidden="true"
-          className="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-[#573c22]/20 blur-2xl pointer-events-none"
+          className="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-[#b88e58]/20 blur-2xl pointer-events-none"
         />
         <div
           aria-hidden="true"
-          className="absolute -left-8 -bottom-8 w-28 h-28 rounded-full bg-[#573c22]/15 blur-2xl pointer-events-none"
+          className="absolute -left-8 -bottom-8 w-28 h-28 rounded-full bg-[#b88e58]/15 blur-2xl pointer-events-none"
         />
 
         {/* Top Header: Badge & Close Button */}
         <div className="flex items-center justify-between gap-2 mb-2 relative z-10">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#8e5a07] dark:text-[#f5ebd7]">
-            <span className="flex size-5 items-center justify-center rounded-md bg-[#573c22]/15 dark:bg-[#573c22]/30 text-[#8e5a07] dark:text-[#f5ebd7] border border-[#8a6137]/35 shadow-2xs">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#8e5a07] dark:text-[#ecd599]">
+            <span className="flex size-5 items-center justify-center rounded-md bg-[#b07818]/15 dark:bg-[#b88e58]/25 text-[#b07818] dark:text-[#ecd599] border border-[#b88e58]/30 shadow-2xs">
               <Sparkles className="size-3" />
             </span>
             <span>{lang === "en" ? "Next Recommended Read" : "পরবর্তী প্রস্তাবিত পাঠ"}</span>
@@ -344,7 +344,7 @@ export function ArticleNextReadSlideIn({
           {/* Category & Time */}
           <div className="flex items-center gap-2 text-[11px] text-muted-foreground mb-1.5">
             {categoryName && (
-              <span className="font-semibold text-[#8e5a07] dark:text-[#f5ebd7] bg-[#573c22]/15 dark:bg-[#573c22]/30 border border-[#8a6137]/35 px-1.5 py-0.2 rounded text-[10px]">
+              <span className="font-semibold text-[#8e5a07] dark:text-[#ecd599] bg-[#b07818]/12 dark:bg-[#b88e58]/20 border border-[#b88e58]/30 px-1.5 py-0.2 rounded text-[10px]">
                 {categoryName}
               </span>
             )}
@@ -355,7 +355,7 @@ export function ArticleNextReadSlideIn({
           </div>
 
           {/* Title */}
-          <h4 className="font-serif font-bold text-xs sm:text-sm text-foreground group-hover/link:text-[#8e5a07] dark:group-hover/link:text-[#f5ebd7] transition-colors line-clamp-2 leading-snug">
+          <h4 className="font-serif font-bold text-xs sm:text-sm text-foreground group-hover/link:text-[#8e5a07] dark:group-hover/link:text-[#ecd599] transition-colors line-clamp-2 leading-snug">
             {title}
           </h4>
 
@@ -367,12 +367,12 @@ export function ArticleNextReadSlideIn({
           )}
 
           {/* CTA Button */}
-          <div className="mt-3 flex items-center justify-between pt-2 border-t border-[#c4aa82]/35 dark:border-border/60 text-xs font-semibold text-[#8e5a07] dark:text-[#f5ebd7]">
-            <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground group-hover/link:text-[#8e5a07] dark:group-hover/link:text-[#f5ebd7] transition-colors">
+          <div className="mt-3 flex items-center justify-between pt-2 border-t border-[#c4aa82]/35 dark:border-border/60 text-xs font-semibold text-[#8e5a07] dark:text-[#ecd599]">
+            <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground group-hover/link:text-[#8e5a07] dark:group-hover/link:text-[#ecd599] transition-colors">
               <BookOpen className="size-3" />
               <span>{lang === "en" ? "Continue Reading" : "পড়া চালিয়ে যান"}</span>
             </span>
-            <span className="inline-flex items-center gap-1 rounded-lg bg-[#573c22]/15 dark:bg-[#573c22]/40 text-[#8e5a07] dark:text-[#f5ebd7] group-hover/link:bg-[#573c22] group-hover/link:text-[#f5ebd7] dark:group-hover/link:bg-[#573c22] dark:group-hover/link:text-[#f5ebd7] border border-[#8a6137]/45 px-2.5 py-1 text-xs font-semibold transition-all duration-200 shadow-xs">
+            <span className="inline-flex items-center gap-1 rounded-lg bg-[#b07818]/15 dark:bg-[#b88e58]/25 text-[#8e5a07] dark:text-[#ecd599] group-hover/link:bg-[#b07818] group-hover/link:text-white dark:group-hover/link:bg-[#ecd599] dark:group-hover/link:text-stone-900 border border-[#b88e58]/35 px-2.5 py-1 text-xs font-semibold transition-all duration-200 shadow-xs">
               <span>{lang === "en" ? "Read Now" : "এখনই পড়ুন"}</span>
               <ArrowRight className="size-3 transition-transform duration-200 group-hover/link:translate-x-1" />
             </span>

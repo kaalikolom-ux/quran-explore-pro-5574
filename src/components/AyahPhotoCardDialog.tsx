@@ -49,7 +49,7 @@ export function AyahPhotoCardDialog({
             onClick={() => setDialogMode("lite")}
             className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               dialogMode === "lite"
-                ? "bg-[#573c22] text-[#f5ebd7] border border-[#8a6137]/40 shadow-xs"
+                ? "bg-[#b88e58] text-black shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -61,7 +61,7 @@ export function AyahPhotoCardDialog({
             onClick={() => setDialogMode("pro")}
             className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               dialogMode === "pro"
-                ? "bg-[#573c22] text-[#f5ebd7] border border-[#8a6137]/40 shadow-xs"
+                ? "bg-[#b88e58] text-black shadow-xs"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >

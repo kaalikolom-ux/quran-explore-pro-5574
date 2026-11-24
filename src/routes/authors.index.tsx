@@ -216,8 +216,8 @@ function AuthorsDirectoryPage() {
         <PageHeroBackground alt="লেখক ও গবেষকবৃন্দ" fadeBottom />
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#8a6137]/35 dark:bg-[#12171f]/90 dark:text-[#f5ebd7] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
-            <PenTool className="size-3.5 text-[#a16e03] dark:text-[#d8b184]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
+            <PenTool className="size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
             <span>{lang === "en" ? "Authors & Scholars" : "লেখক ও গবেষকবৃন্দ"}</span>
           </span>
 
@@ -262,11 +262,11 @@ function AuthorsDirectoryPage() {
                   key={author.id}
                   to="/authors/$id"
                   params={{ id: author.id }}
-                  className="group relative flex flex-col justify-between p-6 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#8a6137]/40 bg-[var(--gradient-hero)] hover:border-[#8a6137] dark:hover:border-[#8a6137]/80 hover:shadow-[0_4px_22px_rgba(87,60,34,0.30)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer overflow-hidden contain-paint"
+                  className="group relative flex flex-col justify-between p-6 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer overflow-hidden contain-paint"
                 >
                   <PageHeroBackground alt={name} intensity="subtle" loading="lazy" />
-                  <div aria-hidden="true" className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#573c22]/15 blur-xl pointer-events-none" />
-                  <div aria-hidden="true" className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#573c22]/10 blur-xl pointer-events-none" />
+                  <div aria-hidden="true" className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none" />
+                  <div aria-hidden="true" className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none" />
 
                   <div className="relative z-10 flex flex-col justify-between h-full">
                     <div className="space-y-4">
@@ -275,10 +275,10 @@ function AuthorsDirectoryPage() {
                           <img
                             src={author.image_url}
                             alt={name}
-                            className="size-14 rounded-full object-cover border-2 border-[#8a6137]/60 shadow-xs"
+                            className="size-14 rounded-full object-cover border-2 border-[#b88e58]/60 shadow-xs"
                           />
                         ) : (
-                          <div className="flex size-14 items-center justify-center rounded-full bg-primary/15 text-primary border border-[#c4aa82]/60 dark:border-[#8a6137]/40 shadow-xs">
+                          <div className="flex size-14 items-center justify-center rounded-full bg-primary/15 text-primary border border-[#c4aa82]/60 dark:border-[#b88e58]/40 shadow-xs">
                             <User className="size-7" />
                           </div>
                         )}
@@ -300,7 +300,7 @@ function AuthorsDirectoryPage() {
                       )}
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-[#c4aa82]/40 dark:border-[#8a6137]/30 pt-3 text-xs font-semibold text-primary">
+                    <div className="mt-5 flex items-center justify-between border-t border-[#c4aa82]/40 dark:border-[#b88e58]/30 pt-3 text-xs font-semibold text-primary">
                       <span>{lang === "en" ? "View all articles" : "সব লেখা দেখুন"}</span>
                       <ChevronRight className="size-4 ml-0.5 transition-transform group-hover:translate-x-1" />
                     </div>
