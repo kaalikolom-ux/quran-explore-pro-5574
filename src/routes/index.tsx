@@ -428,7 +428,7 @@ function HomePage() {
   return (
     <div>
       {/* হিরো সেকশন */}
-      <section id="hero-section" className="relative overflow-hidden text-foreground pb-12 sm:pb-16 min-h-[440px] sm:min-h-[500px] contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 scroll-mt-16 sm:scroll-mt-20">
+      <section id="hero-section" className="relative overflow-hidden text-foreground pb-6 sm:pb-16 min-h-0 sm:min-h-[500px] contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 scroll-mt-16 sm:scroll-mt-20">
         {/* শুধুমাত্র পিওর ব্যাকগ্রাউন্ড ইমেজ (মোবাইলে লাইটওয়েট ১৩KB ওয়েবপি, ডেস্কে পূর্ণাঙ্গ) */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
           <picture className="w-full h-full">
@@ -449,98 +449,108 @@ function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#d3b88e]/35 via-transparent to-[#f1e2cb]/80 dark:hidden pointer-events-none" />
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-6 sm:pt-10 md:pt-12 flex flex-col items-center text-center sm:items-start sm:text-left">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-3 sm:pt-10 md:pt-12 flex flex-col items-center text-center sm:items-start sm:text-left">
           
-          {/* শীর্ষ স্থির স্পার্কল নোটিশ বার (লগইন নোটিশ) */}
-          <div className="w-full max-w-xl mb-3 sm:mb-3.5 mx-auto sm:mx-0">
-            <SparkleCtaNotice variant="hero" />
-          </div>
+          {/* স্ক্রিন রিডার ও এসইও ক্রলারদের জন্য অ্যাক্সেসিবল H1 */}
+          <h1 className="sr-only">
+            {lang === "bn"
+              ? "কুরআন বুঝে পড়ুন — কুরআন অন্বেষা (শব্দে শব্দে অর্থ ও বৈজ্ঞানিক অনুবাদ | Quran Explorer)"
+              : "The Holy Quran — Quran Explorer (Word by Word Translation & Scientific Research)"}
+          </h1>
 
-          {/* কম্প্যাক্ট 3D ট্রান্সপারেন্ট ম্যানিফেস্টো (মোবাইলে সেন্ট্রাল, ডেস্কটপে লেফট-অ্যালাইন্ড) */}
-          <div className="hero-3d-compact-card w-full max-w-xl p-3 sm:py-2.5 sm:px-4 mb-3 sm:mb-4 text-center sm:text-left mx-auto sm:mx-0">
-            {/* লাইন ১: কুরআনকে কুরআনের ভাষায় */}
-            <div className="flex items-center justify-center sm:justify-start gap-1.5 mb-1 font-bold text-xs sm:text-sm text-[#a16e03] dark:text-[#ecd599] tracking-wide font-serif">
-              <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#b07818] dark:text-[#b88e58]" />
-              <span>{lang === "bn" ? "কুরআনকে কুরআনের ভাষায়" : "The Qur’an in the Language of the Qur’an"}</span>
-              <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#a16e03] dark:text-[#ecd599]" />
+          {/* ডেস্কটপ ও ট্যাবলেটে দৃশ্যমান হিরো কনটেন্ট (মোবাইলে ব্যবহারকারীর চাহিদা অনুযায়ী লুকায়িত — শুরু হবে ৪টি বাটন দিয়ে) */}
+          <div className="hidden sm:flex flex-col items-center text-center sm:items-start sm:text-left w-full">
+            {/* শীর্ষ স্থির স্পার্কল নোটিশ বার (লগইন নোটিশ) */}
+            <div className="w-full max-w-xl mb-3 sm:mb-3.5 mx-auto sm:mx-0">
+              <SparkleCtaNotice variant="hero" />
             </div>
 
-            {/* লাইন ২: শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • কুরআন অন্বেষা */}
-            <p className="text-[11px] sm:text-xs font-medium text-[#4b3c2e] dark:text-[#f4f4f6]/90 leading-normal mb-1">
-              {lang === "bn"
-                ? "শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • কুরআন অন্বেষা"
-                : "Roots • Grammar • Literal Meaning • Interpretive Meaning • Qur'an Explorer"}
-            </p>
+            {/* কম্প্যাক্ট 3D ট্রান্সপারেন্ট ম্যানিফেস্টো (মোবাইলে সেন্ট্রাল, ডেস্কটপে লেফট-অ্যালাইন্ড) */}
+            <div className="hero-3d-compact-card w-full max-w-xl p-3 sm:py-2.5 sm:px-4 mb-3 sm:mb-4 text-center sm:text-left mx-auto sm:mx-0">
+              {/* লাইন ১: কুরআনকে কুরআনের ভাষায় */}
+              <div className="flex items-center justify-center sm:justify-start gap-1.5 mb-1 font-bold text-xs sm:text-sm text-[#a16e03] dark:text-[#ecd599] tracking-wide font-serif">
+                <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#b07818] dark:text-[#b88e58]" />
+                <span>{lang === "bn" ? "কুরআনকে কুরআনের ভাষায়" : "The Qur’an in the Language of the Qur’an"}</span>
+                <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#a16e03] dark:text-[#ecd599]" />
+              </div>
 
-            {/* লাইন ৩: “তারা কি কুরআন নিয়ে চিন্তা করে না? এতে কোনো বৈপরীত্য থাকত না।” — ৪:৮২ */}
-            <p className="text-[11px] sm:text-xs font-serif italic text-[#8a5d10] dark:text-[#ecd599] leading-snug mb-1.5">
-              {lang === "bn"
-                ? "“তারা কি কুরআন নিয়ে চিন্তা করে না? এতে কোনো বৈপরীত্য থাকত না।” — ৪:৮২"
-                : "“Do they not reflect upon the Qur’an? Had it been from other than Allah, they would have found in it much inconsistency.” — 4:82"}
-            </p>
-
-            {/* লাইন ৪: অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড। */}
-            <div className="pt-1.5 border-t border-[#c4aa82] dark:border-[#b88e58]/25 flex items-center justify-center sm:justify-start gap-1.5">
-              <span className="size-1.5 rounded-full bg-[#a16e03] dark:bg-[#b88e58] shadow-[0_0_8px_rgba(161,110,3,0.6)] dark:shadow-[0_0_8px_rgba(184,142,88,0.8)] shrink-0" />
-              <p className="text-[11px] sm:text-xs font-semibold text-[#1e150f] dark:text-[#f4f4f6] tracking-wide">
+              {/* লাইন ২: শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • কুরআন অন্বেষা */}
+              <p className="text-[11px] sm:text-xs font-medium text-[#4b3c2e] dark:text-[#f4f4f6]/90 leading-normal mb-1">
                 {lang === "bn"
-                  ? "অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড।"
-                  : "Translation is our endeavor; the Qur’an is our standard."}
+                  ? "শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • কুরআন অন্বেষা"
+                  : "Roots • Grammar • Literal Meaning • Interpretive Meaning • Qur'an Explorer"}
               </p>
-            </div>
-          </div>
 
-          {/* max-w-4xl ও whitespace ফিক্স যাতে ইংরেজি লাইন না ভাঙ্গে */}
-          <div className="mt-3 sm:mt-4 max-w-4xl">
-            <h1 className="text-3xl font-bold leading-normal text-[#1e150f] dark:text-white sm:text-4xl md:text-5xl font-serif">
+              {/* লাইন ৩: “তারা কি কুরআন নিয়ে চিন্তা করে না? এতে কোনো বৈপরীত্য থাকত না।” — ৪:৮২ */}
+              <p className="text-[11px] sm:text-xs font-serif italic text-[#8a5d10] dark:text-[#ecd599] leading-snug mb-1.5">
+                {lang === "bn"
+                  ? "“তারা কি কুরআন নিয়ে চিন্তা করে না? এতে কোনো বৈপরীত্য থাকত না।” — ৪:৮২"
+                  : "“Do they not reflect upon the Qur’an? Had it been from other than Allah, they would have found in it much inconsistency.” — 4:82"}
+              </p>
+
+              {/* লাইন ৪: অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড। */}
+              <div className="pt-1.5 border-t border-[#c4aa82] dark:border-[#b88e58]/25 flex items-center justify-center sm:justify-start gap-1.5">
+                <span className="size-1.5 rounded-full bg-[#a16e03] dark:bg-[#b88e58] shadow-[0_0_8px_rgba(161,110,3,0.6)] dark:shadow-[0_0_8px_rgba(184,142,88,0.8)] shrink-0" />
+                <p className="text-[11px] sm:text-xs font-semibold text-[#1e150f] dark:text-[#f4f4f6] tracking-wide">
+                  {lang === "bn"
+                    ? "অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড।"
+                    : "Translation is our endeavor; the Qur’an is our standard."}
+                </p>
+              </div>
+            </div>
+
+            {/* max-w-4xl ও whitespace ফিক্স যাতে ইংরেজি লাইন না ভাঙ্গে */}
+            <div className="mt-3 sm:mt-4 max-w-4xl">
+              <h2 className="text-3xl font-bold leading-normal text-[#1e150f] dark:text-white sm:text-4xl md:text-5xl font-serif">
+                {lang === "bn" ? (
+                  <>
+                    কুরআন বুঝে পড়ুন — কুরআন অন্বেষা
+                    <span className="sr-only"> (শব্দে শব্দে অর্থ ও বৈজ্ঞানিক অনুবাদ | Quran Explorer — Scientific Translation)</span>
+                  </>
+                ) : (
+                  <span>
+                    The Holy Quran — <span className="inline-block sm:inline whitespace-nowrap">understand it</span>
+                  </span>
+                )}
+              </h2>
+
+              {/* ফিক্সড মিনিমাম হাইট দিয়ে লেআউট শিফট প্রতিরোধ */}
+              <div className="mt-3 sm:mt-4 min-h-[40px] sm:min-h-[48px] text-xl font-bold sm:text-2xl md:text-3xl font-serif flex items-center justify-center sm:justify-start text-[#a16e03] dark:text-[#ecd599]">
+                <Typewriter
+                  words={
+                    lang === "bn"
+                      ? [
+                          "শব্দে শব্দে অর্থসহ",
+                          "বিজ্ঞানভিত্তিক ব্যাখ্যায়",
+                          "সহজ বাংলা অনুবাদে",
+                          "প্রামাণ্য তথ্যসূত্রসহ",
+                        ]
+                      : [
+                          "word by word",
+                          "with scientific context",
+                          "in clear translation",
+                          "with authentic notes",
+                        ]
+                  }
+                  delayBetweenWords={4500}
+                  className="text-[#a16e03] dark:text-[#ecd599] drop-shadow-none dark:drop-shadow-md"
+                />
+              </div>
+            </div>
+
+            <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-[#4b3c2e] dark:text-white/80 font-medium">
               {lang === "bn" ? (
                 <>
-                  কুরআন বুঝে পড়ুন — কুরআন অন্বেষা
-                  <span className="sr-only"> (শব্দে শব্দে অর্থ ও বৈজ্ঞানিক অনুবাদ | Quran Explorer — Scientific Translation)</span>
+                  পবিত্র কুরআন বুঝে পড়ুন <strong className="font-medium">সহজ বাংলা অনুবাদ</strong> ও গবেষণা সহ।<span className="sr-only">. </span><strong className="font-medium">কুরআন অন্বেষা</strong> প্ল্যাটফর্মে প্রতিটি আয়াতের <strong className="font-medium">শব্দে শব্দে অর্থ</strong> ও নির্ভরযোগ্য তাফসির জানুন।<span className="sr-only">. </span>যেকোনো অংশ টগল করে দেখুন বা লুকান।<span className="sr-only">.</span>
                 </>
               ) : (
-                <span>
-                  The Holy Quran — <span className="inline-block sm:inline whitespace-nowrap">understand it</span>
-                </span>
+                t("heroSub")
               )}
-            </h1>
-
-            {/* ফিক্সড মিনিমাম হাইট দিয়ে লেআউট শিফট প্রতিরোধ */}
-            <div className="mt-3 sm:mt-4 min-h-[40px] sm:min-h-[48px] text-xl font-bold sm:text-2xl md:text-3xl font-serif flex items-center justify-center sm:justify-start text-[#a16e03] dark:text-[#ecd599]">
-              <Typewriter
-                words={
-                  lang === "bn"
-                    ? [
-                        "শব্দে শব্দে অর্থসহ",
-                        "বিজ্ঞানভিত্তিক ব্যাখ্যায়",
-                        "সহজ বাংলা অনুবাদে",
-                        "প্রামাণ্য তথ্যসূত্রসহ",
-                      ]
-                    : [
-                        "word by word",
-                        "with scientific context",
-                        "in clear translation",
-                        "with authentic notes",
-                      ]
-                }
-                delayBetweenWords={4500}
-                className="text-[#a16e03] dark:text-[#ecd599] drop-shadow-none dark:drop-shadow-md"
-              />
-            </div>
+            </p>
           </div>
-
-          <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-[#4b3c2e] dark:text-white/80 font-medium">
-            {lang === "bn" ? (
-              <>
-                পবিত্র কুরআন বুঝে পড়ুন <strong className="font-medium">সহজ বাংলা অনুবাদ</strong> ও গবেষণা সহ।<span className="sr-only">. </span><strong className="font-medium">কুরআন অন্বেষা</strong> প্ল্যাটফর্মে প্রতিটি আয়াতের <strong className="font-medium">শব্দে শব্দে অর্থ</strong> ও নির্ভরযোগ্য তাফসির জানুন।<span className="sr-only">. </span>যেকোনো অংশ টগল করে দেখুন বা লুকান।<span className="sr-only">.</span>
-              </>
-            ) : (
-              t("heroSub")
-            )}
-          </p>
           
-          {/* ৪টি সমান সাইজের বাটন */}
-          <div className="mt-5 sm:mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-xl w-full mx-auto sm:mx-0">
+          {/* ৪টি সমান সাইজের বাটন (মোবাইলে সরাসরি এই বাটনগুলো দিয়ে শুরু হবে) */}
+          <div className="mt-1 sm:mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-xl w-full mx-auto sm:mx-0">
             {/* ১. প্রধান অ্যাকশন বাটন: সলিড ওয়ার্ম গোল্ডেন (Warm Bronze/Gold #b88e58) */}
             <Button
               asChild
@@ -773,8 +783,8 @@ function HomePage() {
             </div>
           </div>
 
-          {/* অনুবাদ উন্নয়ন ও ৪:৮২ সম্পর্কিত নোটিশ বক্স */}
-          <div className="relative mt-6 w-full rounded-2xl">
+          {/* অনুবাদ উন্নয়ন ও ৪:৮২ সম্পর্কিত নোটিশ বক্স (মোবাইলে ব্যবহারকারীর নির্দেশনা অনুযায়ী লুকায়িত, ডেস্কে দৃশ্যমান) */}
+          <div className="relative mt-6 w-full rounded-2xl hidden sm:block">
             <div
               className="relative z-0 rounded-2xl border p-4 sm:p-5 text-center backdrop-blur-md transition-colors duration-200"
               style={{
