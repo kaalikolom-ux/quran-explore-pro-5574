@@ -1,7 +1,18 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import React, { useMemo, useState, useDeferredValue, useEffect } from "react";
-import { ArrowRight, BookOpen, BookA, FileText, Search, Settings, Sparkles, Compass, LayoutGrid, X } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  BookA,
+  FileText,
+  Search,
+  Settings,
+  Sparkles,
+  Compass,
+  LayoutGrid,
+  X,
+} from "lucide-react";
 
 import { chaptersQuery, localNumber } from "@/lib/quran";
 import { usePrefs } from "@/lib/prefs";
@@ -12,7 +23,7 @@ import { Typewriter } from "@/components/Typewriter";
 const GlobalSearchDialog = React.lazy(() =>
   import("@/components/GlobalSearchDialog").then((m) => ({
     default: m.GlobalSearchDialog,
-  }))
+  })),
 );
 import { searchQuranSurahs, ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
 import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
@@ -21,7 +32,11 @@ import { STATIC_HOME_ARTICLES } from "@/lib/staticHomeArticles";
 import { useCategories } from "@/lib/menu";
 import { Pagination } from "@/components/ui/pagination";
 import { useResponsivePageSize } from "@/hooks/use-mobile";
-import { getCachedDynamicArticles, cacheDynamicArticles, getSyncCachedArticles } from "@/lib/dualSupportSync";
+import {
+  getCachedDynamicArticles,
+  cacheDynamicArticles,
+  getSyncCachedArticles,
+} from "@/lib/dualSupportSync";
 import { SocialShareBar } from "@/components/SocialShareBar";
 import { hasBengaliCharacters } from "@/lib/articleTranslation";
 import { ArticleCard } from "@/components/ArticleCard";
@@ -34,7 +49,8 @@ const HOME_FEATURED_TOPICS = [
     title_en: "Expanding Universe & Cosmology",
     category_bn: "বিজ্ঞান ও সৃষ্টিতত্ত্ব",
     category_en: "Science & Cosmology",
-    description_bn: "মহাবিশ্ব যে প্রতিনিয়ত সম্প্রসারিত হচ্ছে সে সম্পর্কে কুরআনের বৈজ্ঞানিক নিদর্শন।",
+    description_bn:
+      "মহাবিশ্ব যে প্রতিনিয়ত সম্প্রসারিত হচ্ছে সে সম্পর্কে কুরআনের বৈজ্ঞানিক নিদর্শন।",
     description_en: "Scientific Quranic verses about the continuous expansion of the universe.",
     refCount: 1,
   },
@@ -44,8 +60,10 @@ const HOME_FEATURED_TOPICS = [
     title_en: "The Big Bang & Origins of Life",
     category_bn: "বিজ্ঞান ও সৃষ্টিতত্ত্ব",
     category_en: "Science & Cosmology",
-    description_bn: "আসমান ও জমিনের একত্রিত অবস্থা থেকে বিস্ফোরণ এবং পানি থেকে সমস্ত প্রাণের সৃষ্টি।",
-    description_en: "The heavens and the earth joined together, split apart, and life created from water.",
+    description_bn:
+      "আসমান ও জমিনের একত্রিত অবস্থা থেকে বিস্ফোরণ এবং পানি থেকে সমস্ত প্রাণের সৃষ্টি।",
+    description_en:
+      "The heavens and the earth joined together, split apart, and life created from water.",
     refCount: 1,
   },
   {
@@ -75,7 +93,8 @@ const HOME_FEATURED_TOPICS = [
     category_bn: "বিজ্ঞান ও সৃষ্টিতত্ত্ব",
     category_en: "Science & Oceanography",
     description_bn: "মিষ্টি ও নোনা পানির এবং দুই সমুদ্রের মিলনস্থলে অদৃশ্য ঘনত্বের প্রাচীর।",
-    description_en: "The invisible barrier between meeting seas preventing them from transgressing.",
+    description_en:
+      "The invisible barrier between meeting seas preventing them from transgressing.",
     refCount: 2,
   },
   {
@@ -84,7 +103,8 @@ const HOME_FEATURED_TOPICS = [
     title_en: "Origin of Iron & Astronomy",
     category_bn: "বিজ্ঞান ও সৃষ্টিতত্ত্ব",
     category_en: "Science & Astronomy",
-    description_bn: "লোহা পৃথিবীতে তৈরি হয়নি বরং মহাকাশ থেকে সুপারনোভার মাধ্যমে নাযিল বা প্রেরিত হয়েছে।",
+    description_bn:
+      "লোহা পৃথিবীতে তৈরি হয়নি বরং মহাকাশ থেকে সুপারনোভার মাধ্যমে নাযিল বা প্রেরিত হয়েছে।",
     description_en: "Iron was sent down from space with great power and immense human benefit.",
     refCount: 1,
   },
@@ -93,13 +113,24 @@ const HOME_FEATURED_TOPICS = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ | Qur'an Explorer: Quran Scientific Translation" },
+      {
+        title:
+          "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ | Qur'an Explorer: Quran Scientific Translation",
+      },
       {
         name: "description",
-        content: "কুরআন অন্বেষা (Qur'an Explorer): পবিত্র কুরআনের প্রতিটি আয়াতের শব্দে শব্দে অর্থ, সহজ বাংলা অনুবাদ, আধুনিক ভাবানুবাদ ও বিজ্ঞানভিত্তিক মহাজাগতিক অনুবাদ (Scientific Translation)। ১১৪টি সূরা, শব্দকোষ ও গবেষণামূলক প্রবন্ধ।",
+        content:
+          "কুরআন অন্বেষা (Qur'an Explorer): পবিত্র কুরআনের প্রতিটি আয়াতের শব্দে শব্দে অর্থ, সহজ বাংলা অনুবাদ, আধুনিক ভাবানুবাদ ও বিজ্ঞানভিত্তিক মহাজাগতিক অনুবাদ (Scientific Translation)। ১১৪টি সূরা, শব্দকোষ ও গবেষণামূলক প্রবন্ধ।",
       },
-      { name: "keywords", content: "কুরআন অন্বেষা, Quran Explorer, Qur'an Explorer, বৈজ্ঞানিক অনুবাদ, Scientific Translation, কুরআনের বৈজ্ঞানিক অনুবাদ, Quran Scientific Translation, আধুনিক ভাবানুবাদ, শব্দে শব্দে কুরআন, তাদাব্বুর, তাফসীর, বাংলা কুরআন, আল কুরআন" },
-      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      {
+        name: "keywords",
+        content:
+          "কুরআন অন্বেষা, Quran Explorer, Qur'an Explorer, বৈজ্ঞানিক অনুবাদ, Scientific Translation, কুরআনের বৈজ্ঞানিক অনুবাদ, Quran Scientific Translation, আধুনিক ভাবানুবাদ, শব্দে শব্দে কুরআন, তাদাব্বুর, তাফসীর, বাংলা কুরআন, আল কুরআন",
+      },
+      {
+        name: "robots",
+        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
       { name: "author", content: "আলম এম., কুরআন অন্বেষা" },
       { name: "publisher", content: "কুরআন অন্বেষা — Quran Explorer" },
       { httpEquiv: "content-language", content: "bn" },
@@ -108,22 +139,34 @@ export const Route = createFileRoute("/")({
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
       { property: "og:locale", content: "bn_BD" },
       { property: "og:locale:alternate", content: "en_US" },
-      { property: "og:title", content: "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ | Qur'an Explorer" },
+      {
+        property: "og:title",
+        content:
+          "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ | Qur'an Explorer",
+      },
       {
         property: "og:description",
-        content: "কুরআন অন্বেষা (Qur'an Explorer): পবিত্র কুরআনের প্রতিটি আয়াতের শব্দে শব্দে অর্থ, সহজ বাংলা অনুবাদ, আধুনিক ভাবানুবাদ ও বিজ্ঞানভিত্তিক মহাজাগতিক অনুবাদ (Scientific Translation)।",
+        content:
+          "কুরআন অন্বেষা (Qur'an Explorer): পবিত্র কুরআনের প্রতিটি আয়াতের শব্দে শব্দে অর্থ, সহজ বাংলা অনুবাদ, আধুনিক ভাবানুবাদ ও বিজ্ঞানভিত্তিক মহাজাগতিক অনুবাদ (Scientific Translation)।",
       },
       { property: "og:image", content: "https://www.quraan.bd/og-preview-v3.jpg" },
       { property: "og:image:secure_url", content: "https://www.quraan.bd/og-preview-v3.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "কুরআন অন্বেষা — Qur'an Explorer: Quran Scientific Translation" },
+      {
+        property: "og:image:alt",
+        content: "কুরআন অন্বেষা — Qur'an Explorer: Quran Scientific Translation",
+      },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "কুরআন অন্বেষা — আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ | Qur'an Explorer" },
+      {
+        name: "twitter:title",
+        content: "কুরআন অন্বেষা — আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ | Qur'an Explorer",
+      },
       {
         name: "twitter:description",
-        content: "কুরআন অন্বেষা (Qur'an Explorer): পবিত্র কুরআনের প্রতিটি আয়াতের শব্দে শব্দে অর্থ, সহজ বাংলা অনুবাদ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ (Scientific Translation)।",
+        content:
+          "কুরআন অন্বেষা (Qur'an Explorer): পবিত্র কুরআনের প্রতিটি আয়াতের শব্দে শব্দে অর্থ, সহজ বাংলা অনুবাদ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ (Scientific Translation)।",
       },
       { name: "twitter:image", content: "https://www.quraan.bd/og-preview-v3.jpg" },
     ],
@@ -140,54 +183,56 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          "mainEntity": [
+          mainEntity: [
             {
               "@type": "Question",
-              "name": "কুরআন অন্বেষা প্ল্যাটফর্মের মূল উদ্দেশ্য কী?",
-              "acceptedAnswer": {
+              name: "কুরআন অন্বেষা প্ল্যাটফর্মের মূল উদ্দেশ্য কী?",
+              acceptedAnswer: {
                 "@type": "Answer",
-                "text": "কুরআন অন্বেষা (Quran Explorer) হলো পবিত্র কুরআনের প্রতিটি শব্দের মূলধাতু (Root Word), ব্যাকরণিক রূপ ও বাংলা অর্থসহ ১১৪টি সূরার আধুনিক তাদাব্বুর ও গবেষণামূলক ডিজিটাল প্ল্যাটফর্ম।"
-              }
+                text: "কুরআন অন্বেষা (Quran Explorer) হলো পবিত্র কুরআনের প্রতিটি শব্দের মূলধাতু (Root Word), ব্যাকরণিক রূপ ও বাংলা অর্থসহ ১১৪টি সূরার আধুনিক তাদাব্বুর ও গবেষণামূলক ডিজিটাল প্ল্যাটফর্ম।",
+              },
             },
             {
               "@type": "Question",
-              "name": "কুরআন অন্বেষায় কি বৈজ্ঞানিক শব্দকোষ ও গবেষণামূলক প্রবন্ধ রয়েছে?",
-              "acceptedAnswer": {
+              name: "কুরআন অন্বেষায় কি বৈজ্ঞানিক শব্দকোষ ও গবেষণামূলক প্রবন্ধ রয়েছে?",
+              acceptedAnswer: {
                 "@type": "Answer",
-                "text": "হ্যাঁ, এতে ৮০০+ কুরআনিক পরিভাষার প্রামাণ্য ও বিজ্ঞানভিত্তিক গ্লোসারি (Master Lexicon) এবং সূরা ৪:৮২ এর মেথডোলজি অনুসারে রচিত সমসাময়িক গবেষণামূলক প্রবন্ধ নিয়মিত প্রকাশিত হয়।"
-              }
+                text: "হ্যাঁ, এতে ৮০০+ কুরআনিক পরিভাষার প্রামাণ্য ও বিজ্ঞানভিত্তিক গ্লোসারি (Master Lexicon) এবং সূরা ৪:৮২ এর মেথডোলজি অনুসারে রচিত সমসাময়িক গবেষণামূলক প্রবন্ধ নিয়মিত প্রকাশিত হয়।",
+              },
             },
             {
               "@type": "Question",
-              "name": "কুরআন অন্বেষা কি অফলাইনে ও মোবাইল ফোনে ব্যবহার করা যায়?",
-              "acceptedAnswer": {
+              name: "কুরআন অন্বেষা কি অফলাইনে ও মোবাইল ফোনে ব্যবহার করা যায়?",
+              acceptedAnswer: {
                 "@type": "Answer",
-                "text": "হ্যাঁ, কুরআন অন্বেষা একটি প্রগ্রেসিভ ওয়েব অ্যাপ (PWA) এবং এর রয়েছে ডেডিকেটেড অ্যান্ড্রয়েড এভারগ্রিন হাইব্রিড অ্যাপ (APK), যা ইন্টারনেট ছাড়াও অফলাইনে সম্পূর্ণ ১১৪টি সূরা পড়ার সুবিধা দেয়।"
-              }
+                text: "হ্যাঁ, কুরআন অন্বেষা একটি প্রগ্রেসিভ ওয়েব অ্যাপ (PWA) এবং এর রয়েছে ডেডিকেটেড অ্যান্ড্রয়েড এভারগ্রিন হাইব্রিড অ্যাপ (APK), যা ইন্টারনেট ছাড়াও অফলাইনে সম্পূর্ণ ১১৪টি সূরা পড়ার সুবিধা দেয়।",
+              },
             },
             {
               "@type": "Question",
-              "name": "এখানে কীভাবে শব্দে শব্দে অনুসন্ধান করা যায়?",
-              "acceptedAnswer": {
+              name: "এখানে কীভাবে শব্দে শব্দে অনুসন্ধান করা যায়?",
+              acceptedAnswer: {
                 "@type": "Answer",
-                "text": "যেকোনো পাতার গ্লোবাল সার্চ (⌘K / Ctrl+K) ডায়ালগ ব্যবহার করে বাংলা অর্থ, আরবী শব্দ বা ইংরেজি উচ্চারণ দিয়ে তাৎক্ষণিকভাবে সমগ্র কুরআনের প্রাসঙ্গিক আয়াত ও প্রবন্ধ খুঁজে নেওয়া যায়।"
-              }
-            }
-          ]
-        })
-      }
-    ]
+                text: "যেকোনো পাতার গ্লোবাল সার্চ (⌘K / Ctrl+K) ডায়ালগ ব্যবহার করে বাংলা অর্থ, আরবী শব্দ বা ইংরেজি উচ্চারণ দিয়ে তাৎক্ষণিকভাবে সমগ্র কুরআনের প্রাসঙ্গিক আয়াত ও প্রবন্ধ খুঁজে নেওয়া যায়।",
+              },
+            },
+          ],
+        }),
+      },
+    ],
   }),
   component: HomePage,
 });
-
 
 function getCleanExcerpt(excerpt?: string | null, body?: string | null, maxLength = 130): string {
   if (excerpt && excerpt.trim().length > 0) {
     return excerpt.trim();
   }
   if (!body) return "বিস্তারিত প্রবন্ধটি পড়তে ক্লিক করুন...";
-  const clean = body.replace(/<[^>]*>?/gm, "").replace(/\s+/g, " ").trim();
+  const clean = body
+    .replace(/<[^>]*>?/gm, "")
+    .replace(/\s+/g, " ")
+    .trim();
   return clean.length > maxLength ? `${clean.slice(0, maxLength)}...` : clean;
 }
 
@@ -266,7 +311,9 @@ function HomePage() {
             const { supabase } = await import("@/integrations/supabase/client");
             const { data } = await supabase
               .from("articles")
-              .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)")
+              .select(
+                "*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)",
+              )
               .eq("published", true)
               .order("created_at", { ascending: false });
             if (data) dbArticles = data;
@@ -279,15 +326,17 @@ function HomePage() {
           const key = item.slug || item.id;
           if (!key) return;
           const existing = combinedMap.get(key);
-          const staticMatch = STATIC_HOME_ARTICLES.find(
-            (s) => s.slug === key || s.id === key
-          );
+          const staticMatch = STATIC_HOME_ARTICLES.find((s) => s.slug === key || s.id === key);
           const itemTitleEnValid = item.title_en && !hasBengaliCharacters(item.title_en);
-          const existingTitleEnValid = existing?.title_en && !hasBengaliCharacters(existing.title_en);
+          const existingTitleEnValid =
+            existing?.title_en && !hasBengaliCharacters(existing.title_en);
           const finalTitleEn = itemTitleEnValid
             ? item.title_en
-            : (existingTitleEnValid ? existing.title_en : (staticMatch?.title_en || item.title_en));
-          const finalExcerptEn = item.excerpt_en || existing?.excerpt_en || staticMatch?.excerpt_en || null;
+            : existingTitleEnValid
+              ? existing.title_en
+              : staticMatch?.title_en || item.title_en;
+          const finalExcerptEn =
+            item.excerpt_en || existing?.excerpt_en || staticMatch?.excerpt_en || null;
 
           combinedMap.set(key, {
             ...(existing || {}),
@@ -422,18 +471,31 @@ function HomePage() {
   const safeHomeArticlePage = Math.min(homeArticlePage, homeTotalPages);
   const displayedHomeArticles = homeArticlesList.slice(
     (safeHomeArticlePage - 1) * homePostsPerPage,
-    safeHomeArticlePage * homePostsPerPage
+    safeHomeArticlePage * homePostsPerPage,
   );
 
   return (
     <div>
       {/* হিরো সেকশন */}
-      <section id="hero-section" className="relative overflow-hidden text-foreground pb-6 sm:pb-16 min-h-0 sm:min-h-[500px] contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 scroll-mt-16 sm:scroll-mt-20">
+      <section
+        id="hero-section"
+        className="relative overflow-hidden text-foreground pb-6 sm:pb-16 min-h-0 sm:min-h-[500px] contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 scroll-mt-16 sm:scroll-mt-20"
+      >
         {/* শুধুমাত্র পিওর ব্যাকগ্রাউন্ড ইমেজ (মোবাইলে লাইটওয়েট ১৩KB ওয়েবপি, ডেস্কে পূর্ণাঙ্গ) */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
           <picture className="w-full h-full">
-            <source media="(max-width: 640px)" srcSet="/images/hero-bg-sm.webp" width="480" height="320" />
-            <source media="(max-width: 1024px)" srcSet="/images/hero-bg-mobile.webp" width="720" height="480" />
+            <source
+              media="(max-width: 640px)"
+              srcSet="/images/hero-bg-sm.webp"
+              width="480"
+              height="320"
+            />
+            <source
+              media="(max-width: 1024px)"
+              srcSet="/images/hero-bg-mobile.webp"
+              width="720"
+              height="480"
+            />
             <img
               src="/images/hero-bg.webp"
               alt="কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ ও গবেষণা | Quran Explorer"
@@ -450,7 +512,6 @@ function HomePage() {
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-3 sm:pt-10 md:pt-12 flex flex-col items-center text-center sm:items-start sm:text-left">
-          
           {/* স্ক্রিন রিডার ও এসইও ক্রলারদের জন্য অ্যাক্সেসিবল H1 */}
           <h1 className="sr-only">
             {lang === "bn"
@@ -470,7 +531,11 @@ function HomePage() {
               {/* লাইন ১: কুরআনকে কুরআনের ভাষায় */}
               <div className="flex items-center justify-center sm:justify-start gap-1.5 mb-1 font-bold text-xs sm:text-sm text-[#a16e03] dark:text-[#ecd599] tracking-wide font-serif">
                 <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#b07818] dark:text-[#b88e58]" />
-                <span>{lang === "bn" ? "কুরআনকে কুরআনের ভাষায়" : "The Qur’an in the Language of the Qur’an"}</span>
+                <span>
+                  {lang === "bn"
+                    ? "কুরআনকে কুরআনের ভাষায়"
+                    : "The Qur’an in the Language of the Qur’an"}
+                </span>
                 <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#a16e03] dark:text-[#ecd599]" />
               </div>
 
@@ -505,11 +570,16 @@ function HomePage() {
                 {lang === "bn" ? (
                   <>
                     কুরআন বুঝে পড়ুন — কুরআন অন্বেষা
-                    <span className="sr-only"> (শব্দে শব্দে অর্থ ও বৈজ্ঞানিক অনুবাদ | Quran Explorer — Scientific Translation)</span>
+                    <span className="sr-only">
+                      {" "}
+                      (শব্দে শব্দে অর্থ ও বৈজ্ঞানিক অনুবাদ | Quran Explorer — Scientific
+                      Translation)
+                    </span>
                   </>
                 ) : (
                   <span>
-                    The Holy Quran — <span className="inline-block sm:inline whitespace-nowrap">understand it</span>
+                    The Holy Quran —{" "}
+                    <span className="inline-block sm:inline whitespace-nowrap">understand it</span>
                   </span>
                 )}
               </h2>
@@ -541,14 +611,19 @@ function HomePage() {
             <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-[#4b3c2e] dark:text-white/80 font-medium">
               {lang === "bn" ? (
                 <>
-                  পবিত্র কুরআন বুঝে পড়ুন <strong className="font-medium">সহজ বাংলা অনুবাদ</strong> ও গবেষণা সহ।<span className="sr-only">. </span><strong className="font-medium">কুরআন অন্বেষা</strong> প্ল্যাটফর্মে প্রতিটি আয়াতের <strong className="font-medium">শব্দে শব্দে অর্থ</strong> ও নির্ভরযোগ্য তাফসির জানুন।<span className="sr-only">. </span>যেকোনো অংশ টগল করে দেখুন বা লুকান।<span className="sr-only">.</span>
+                  পবিত্র কুরআন বুঝে পড়ুন <strong className="font-medium">সহজ বাংলা অনুবাদ</strong> ও
+                  গবেষণা সহ।<span className="sr-only">. </span>
+                  <strong className="font-medium">কুরআন অন্বেষা</strong> প্ল্যাটফর্মে প্রতিটি আয়াতের{" "}
+                  <strong className="font-medium">শব্দে শব্দে অর্থ</strong> ও নির্ভরযোগ্য তাফসির
+                  জানুন।<span className="sr-only">. </span>যেকোনো অংশ টগল করে দেখুন বা লুকান।
+                  <span className="sr-only">.</span>
                 </>
               ) : (
                 t("heroSub")
               )}
             </p>
           </div>
-          
+
           {/* ৪টি সমান সাইজের বাটন (মোবাইলে সরাসরি এই বাটনগুলো দিয়ে শুরু হবে) */}
           <div className="mt-1 sm:mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-xl w-full mx-auto sm:mx-0">
             {/* ১. প্রধান অ্যাকশন বাটন: সলিড ওয়ার্ম গোল্ডেন (Warm Bronze/Gold #b88e58) */}
@@ -569,7 +644,9 @@ function HomePage() {
                 className="flex items-center justify-center gap-2 text-black hover:text-black"
               >
                 <BookOpen className="size-4 shrink-0 text-black group-hover:text-black" />
-                <span className="text-black group-hover:text-black font-bold">{lang === "bn" ? "কুরআন পাঠ" : "Read Quran"}</span>
+                <span className="text-black group-hover:text-black font-bold">
+                  {lang === "bn" ? "কুরআন পাঠ" : "Read Quran"}
+                </span>
               </a>
             </Button>
 
@@ -579,9 +656,14 @@ function HomePage() {
               variant="ghost"
               className="h-11 sm:h-12 w-full rounded-xl border border-[#dbcebb] hover:border-[#b88e58] bg-[#fff9ef]/95 hover:bg-[#b88e58] text-[#2c231b] hover:text-black shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-black dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
             >
-              <Link to="/lexicon" className="flex items-center justify-center gap-2 group-hover:text-black">
+              <Link
+                to="/lexicon"
+                className="flex items-center justify-center gap-2 group-hover:text-black"
+              >
                 <BookA className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58] group-hover:text-black transition-colors" />
-                <span className="group-hover:text-black font-semibold transition-colors">{lang === "bn" ? "অভিধান" : "Lexicon"}</span>
+                <span className="group-hover:text-black font-semibold transition-colors">
+                  {lang === "bn" ? "অভিধান" : "Lexicon"}
+                </span>
               </Link>
             </Button>
 
@@ -610,7 +692,9 @@ function HomePage() {
                 className="flex items-center justify-center gap-2 group-hover:text-black"
               >
                 <FileText className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58] group-hover:text-black transition-colors" />
-                <span className="group-hover:text-black font-semibold transition-colors">{lang === "bn" ? "আর্টিকেল" : "Articles"}</span>
+                <span className="group-hover:text-black font-semibold transition-colors">
+                  {lang === "bn" ? "আর্টিকেল" : "Articles"}
+                </span>
               </a>
             </Button>
 
@@ -620,25 +704,31 @@ function HomePage() {
               variant="ghost"
               className="h-11 sm:h-12 w-full rounded-xl border border-[#dbcebb] hover:border-[#b88e58] bg-[#fff9ef]/95 hover:bg-[#b88e58] text-[#2c231b] hover:text-black shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-black dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
             >
-              <Link to={isAdmin ? "/admin" : "/settings"} className="flex items-center justify-center gap-2 group-hover:text-black">
+              <Link
+                to={isAdmin ? "/admin" : "/settings"}
+                className="flex items-center justify-center gap-2 group-hover:text-black"
+              >
                 {isAdmin ? (
                   <>
                     <LayoutGrid className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58] group-hover:text-black transition-colors" />
-                    <span className="group-hover:text-black font-semibold transition-colors">{lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard"}</span>
+                    <span className="group-hover:text-black font-semibold transition-colors">
+                      {lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard"}
+                    </span>
                   </>
                 ) : (
                   <>
                     <Settings className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58] group-hover:text-black transition-colors" />
-                    <span className="group-hover:text-black font-semibold transition-colors">{lang === "bn" ? "সেটিংস" : "Settings"}</span>
+                    <span className="group-hover:text-black font-semibold transition-colors">
+                      {lang === "bn" ? "সেটিংস" : "Settings"}
+                    </span>
                   </>
                 )}
               </Link>
             </Button>
           </div>
 
-
           {/* সোশ্যাল মিডিয়া শেয়ারিং অপশনস */}
-          <div className="mt-4 max-w-xl w-full mx-auto sm:mx-0">
+          <div className="mt-4 max-w-xl w-full mx-auto sm:mx-0 hidden sm:block">
             <SocialShareBar lang={lang} className="justify-center sm:justify-start" />
           </div>
         </div>
@@ -648,12 +738,20 @@ function HomePage() {
       </section>
 
       {/* সুরা তালিকা ও সার্চ */}
-      <section id="surah-list-section" className="mx-auto w-full max-w-6xl px-3 sm:px-4 py-8 sm:py-14 scroll-mt-16 sm:scroll-mt-20">
+      <section
+        id="surah-list-section"
+        className="mx-auto w-full max-w-6xl px-3 sm:px-4 py-8 sm:py-14 scroll-mt-16 sm:scroll-mt-20"
+      >
         <div className="w-full min-w-0">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <h2 className="text-2xl font-semibold text-foreground">
-              {t("surahs")} <span className="text-muted-foreground">({localNumber(114, lang)})</span>
-              <span className="sr-only">{lang === "bn" ? " — পবিত্র কুরআনের পূর্ণাঙ্গ সুরা তালিকা" : " — Complete Quran Chapters"}</span>
+              {t("surahs")}{" "}
+              <span className="text-muted-foreground">({localNumber(114, lang)})</span>
+              <span className="sr-only">
+                {lang === "bn"
+                  ? " — পবিত্র কুরআনের পূর্ণাঙ্গ সুরা তালিকা"
+                  : " — Complete Quran Chapters"}
+              </span>
             </h2>
 
             <div className="w-full max-w-sm space-y-1.5 relative">
@@ -667,9 +765,7 @@ function HomePage() {
                   value={term}
                   onChange={(e) => setTerm(e.target.value)}
                   placeholder={
-                    lang === "bn"
-                      ? "সুরা খুঁজুন... / আয়াত খুঁজুন..."
-                      : "Search Surah... / Ayah..."
+                    lang === "bn" ? "সুরা খুঁজুন... / আয়াত খুঁজুন..." : "Search Surah... / Ayah..."
                   }
                   className="w-full bg-transparent border-none outline-none text-sm text-foreground placeholder:text-muted-foreground pr-7"
                 />
@@ -759,9 +855,7 @@ function HomePage() {
                     </div>
                   ) : (
                     <div className="p-3 text-center space-y-2">
-                      <p className="text-xs text-muted-foreground">
-                        সরাসরি সুরা বা আয়াত মেলেনি
-                      </p>
+                      <p className="text-xs text-muted-foreground">সরাসরি সুরা বা আয়াত মেলেনি</p>
                       <button
                         type="button"
                         onClick={() => handleOpenSearchWith(term)}
@@ -798,13 +892,23 @@ function HomePage() {
                 style={{ color: "var(--sparkle-text)" }}
               >
                 <Sparkles className="size-4 shrink-0" style={{ color: "var(--sparkle-text)" }} />
-                <span>{lang === "bn" ? "অনুবাদ পরিমার্জন ও ৪:৮২ সামঞ্জস্য নীতি" : "Translation Refinement & 4:82 Consistency Principle"}</span>
+                <span>
+                  {lang === "bn"
+                    ? "অনুবাদ পরিমার্জন ও ৪:৮২ সামঞ্জস্য নীতি"
+                    : "Translation Refinement & 4:82 Consistency Principle"}
+                </span>
                 <Sparkles className="size-4 shrink-0" style={{ color: "var(--sparkle-accent)" }} />
               </div>
               <p className="text-xs sm:text-sm text-foreground/90 dark:text-foreground/90 leading-relaxed font-normal">
                 {lang === "bn" ? (
                   <>
-                    আধুনিক ও বিজ্ঞানভিত্তিক এই অনুবাদগুলোর কাজ এখনও চলমান।<span className="sr-only">. </span>আমাদের বিশ্বাস, পরিমার্জন, সংশোধন ও উন্নতির এই প্রক্রিয়া ভবিষ্যতেও অব্যাহত থাকবে।<span className="sr-only">. </span>যদি কোনো অনুবাদ কুরআনের ৪:৮২ আয়াতের মূলভাবের সঙ্গে সাংঘর্ষিক হয়, তাহলে সেই অনুবাদ গ্রহণযোগ্য বলে বিবেচিত হবে না।<span className="sr-only">. </span>এই বিষয়ে আপনার জ্ঞানভিত্তিক ও চিন্তাশীল পরামর্শ সবসময়ই আমরা সাদরে গ্রহণ করি।<span className="sr-only">.</span>
+                    আধুনিক ও বিজ্ঞানভিত্তিক এই অনুবাদগুলোর কাজ এখনও চলমান।
+                    <span className="sr-only">. </span>আমাদের বিশ্বাস, পরিমার্জন, সংশোধন ও উন্নতির
+                    এই প্রক্রিয়া ভবিষ্যতেও অব্যাহত থাকবে।<span className="sr-only">. </span>যদি কোনো
+                    অনুবাদ কুরআনের ৪:৮২ আয়াতের মূলভাবের সঙ্গে সাংঘর্ষিক হয়, তাহলে সেই অনুবাদ
+                    গ্রহণযোগ্য বলে বিবেচিত হবে না।<span className="sr-only">. </span>এই বিষয়ে আপনার
+                    জ্ঞানভিত্তিক ও চিন্তাশীল পরামর্শ সবসময়ই আমরা সাদরে গ্রহণ করি।
+                    <span className="sr-only">.</span>
                   </>
                 ) : (
                   "The work on these modern, science-based translations is still ongoing. We believe that this process of revision, refinement, and improvement will continue over time. If any translation contradicts the core essence of verse 4:82 [of the Quran], it will be considered invalid. In this regard, your thoughtful, knowledge-based suggestions and feedback are always warmly welcomed."
@@ -818,7 +922,11 @@ function HomePage() {
           ) : (
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 w-full min-w-0">
               {filtered.map((c: any) => {
-                const targetAyah = c.targetAyah || (searchAyahTarget && searchAyahTarget.surah === c.id ? searchAyahTarget.ayah : undefined);
+                const targetAyah =
+                  c.targetAyah ||
+                  (searchAyahTarget && searchAyahTarget.surah === c.id
+                    ? searchAyahTarget.ayah
+                    : undefined);
 
                 return (
                   <Link
@@ -866,7 +974,9 @@ function HomePage() {
                 {lang === "bn" ? "ভাবার্থ ও বিষয়ভিত্তিক অন্বেষা" : "Thematic & Conceptual Explorer"}
               </span>
               <h2 className="text-2xl sm:text-3xl font-semibold text-foreground">
-                {lang === "bn" ? "কুরআনের বিষয়ভিত্তিক জ্ঞানভাণ্ডার" : "Thematic Quranic Knowledge Base"}
+                {lang === "bn"
+                  ? "কুরআনের বিষয়ভিত্তিক জ্ঞানভাণ্ডার"
+                  : "Thematic Quranic Knowledge Base"}
               </h2>
               <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
                 {lang === "bn"
@@ -881,7 +991,9 @@ function HomePage() {
               className="inline-flex items-center gap-2 rounded-xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] font-bold px-4 py-2 text-xs shadow-xs transition-all cursor-pointer shrink-0"
             >
               <Search className="size-3.5 text-[#0b0f13]" />
-              <span>{lang === "bn" ? "সকল বিষয় ও আর্টিকেল সার্চ" : "Search All Topics & Articles"}</span>
+              <span>
+                {lang === "bn" ? "সকল বিষয় ও আর্টিকেল সার্চ" : "Search All Topics & Articles"}
+              </span>
             </button>
           </div>
 
@@ -929,7 +1041,9 @@ function HomePage() {
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-[#c4aa82]/40 dark:border-[#b88e58]/30 flex items-center justify-between text-xs font-semibold text-primary">
-                    <span>{lang === "bn" ? "আয়াতসমূহ ও তাফসির দেখুন" : "View Verses & Insights"}</span>
+                    <span>
+                      {lang === "bn" ? "আয়াতসমূহ ও তাফসির দেখুন" : "View Verses & Insights"}
+                    </span>
                     <ArrowRight className="size-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
@@ -940,13 +1054,18 @@ function HomePage() {
       </section>
 
       {/* আর্টিকেল সেকশন */}
-      <section id="latest-articles-section" className="border-t border-border bg-secondary/40 scroll-mt-24 lg:scroll-mt-16 section-deferred">
+      <section
+        id="latest-articles-section"
+        className="border-t border-border bg-secondary/40 scroll-mt-24 lg:scroll-mt-16 section-deferred"
+      >
         <div className="mx-auto w-full max-w-6xl px-4 py-14">
           <div className="flex items-end justify-between gap-4">
             <div>
               <h2 className="text-2xl font-semibold text-foreground">{t("latestArticles")}</h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                {lang === "bn" ? "কুরআনের গবেষণা, তাফসির ও সমসাময়িক প্রবন্ধসমূহ" : "Quranic research, reflections, and contemporary articles"}
+                {lang === "bn"
+                  ? "কুরআনের গবেষণা, তাফসির ও সমসাময়িক প্রবন্ধসমূহ"
+                  : "Quranic research, reflections, and contemporary articles"}
               </p>
             </div>
             <Link
@@ -991,20 +1110,31 @@ function HomePage() {
       </section>
 
       {/* কুরআন অন্বেষা পরিচিতি ও তাদাব্বুর গাইডলাইন (SEO & Educational Overview Section) */}
-      <section id="about-quran-explore" className="border-t border-border bg-gradient-to-b from-background via-card/40 to-background py-16 scroll-mt-6 section-deferred">
+      <section
+        id="about-quran-explore"
+        className="border-t border-border bg-gradient-to-b from-background via-card/40 to-background py-16 scroll-mt-6 section-deferred"
+      >
         <div className="mx-auto w-full max-w-6xl px-4">
           <div className="max-w-3xl mb-12">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 px-2.5 py-1 rounded-md mb-3">
               <BookOpen className="size-3.5 text-primary" />
-              {lang === "bn" ? "কুরআনিক দর্শন ও প্ল্যাটফর্ম নির্দেশিকা" : "Platform Overview & Philosophy"}
+              {lang === "bn"
+                ? "কুরআনিক দর্শন ও প্ল্যাটফর্ম নির্দেশিকা"
+                : "Platform Overview & Philosophy"}
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif text-foreground tracking-tight">
-              {lang === "bn" ? "কুরআন অন্বেষা — প্রতিটি শব্দের গভীর অর্থ ও কুরআনিক তাদাব্বুর" : "Quran Explorer — In-depth Word-by-Word Study & Tadabbur"}
+              {lang === "bn"
+                ? "কুরআন অন্বেষা — প্রতিটি শব্দের গভীর অর্থ ও কুরআনিক তাদাব্বুর"
+                : "Quran Explorer — In-depth Word-by-Word Study & Tadabbur"}
             </h2>
             <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed font-serif">
               {lang === "bn" ? (
                 <>
-                  কুরআন কেবল তিলাওয়াতের জন্য নয়, বরং গভীর চিন্তা, শব্দমূলের অনুসন্ধান ও জীবনের বাস্তবতায় প্রয়োগের ঐশ্বরিক হেদায়েত। <strong className="font-normal">কুরআন অন্বেষা (Quran Explorer)</strong> প্রথাগত অনুবাদের গণ্ডি পেরিয়ে প্রতিটি আরবি শব্দের নিজস্ব মূলধাতু (Root Word) ও সামগ্রিক কুরআনিক সামঞ্জস্যের আলোকে পাঠকদের জন্য উন্মোচন করে এক অনন্য জ্ঞানভাণ্ডার।
+                  কুরআন কেবল তিলাওয়াতের জন্য নয়, বরং গভীর চিন্তা, শব্দমূলের অনুসন্ধান ও জীবনের
+                  বাস্তবতায় প্রয়োগের ঐশ্বরিক হেদায়েত।{" "}
+                  <strong className="font-normal">কুরআন অন্বেষা (Quran Explorer)</strong> প্রথাগত
+                  অনুবাদের গণ্ডি পেরিয়ে প্রতিটি আরবি শব্দের নিজস্ব মূলধাতু (Root Word) ও সামগ্রিক
+                  কুরআনিক সামঞ্জস্যের আলোকে পাঠকদের জন্য উন্মোচন করে এক অনন্য জ্ঞানভাণ্ডার।
                 </>
               ) : (
                 "A modern digital sanctuary for deep contemplation, word-by-word linguistic morphology, and scientific analysis of the Noble Quran."
@@ -1015,9 +1145,19 @@ function HomePage() {
           {/* ৪টি মূল স্তম্ভ (4 Pillars of Quran Explorer) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
             <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
-              <PageHeroBackground alt={lang === "bn" ? "শব্দে শব্দে অর্থ ও উচ্চারণ" : "Word-by-Word Breakdown"} intensity="subtle" loading="lazy" />
-              <div aria-hidden="true" className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none" />
-              <div aria-hidden="true" className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none" />
+              <PageHeroBackground
+                alt={lang === "bn" ? "শব্দে শব্দে অর্থ ও উচ্চারণ" : "Word-by-Word Breakdown"}
+                intensity="subtle"
+                loading="lazy"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none"
+              />
               <div className="relative z-10 flex flex-col justify-between h-full">
                 <div>
                   <div className="size-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-bold text-lg mb-3 border border-[#c4aa82]/50 dark:border-[#b88e58]/40 shadow-xs">
@@ -1036,16 +1176,30 @@ function HomePage() {
             </div>
 
             <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
-              <PageHeroBackground alt={lang === "bn" ? "সূরা ৪:৮২ এর তাদাব্বুর ফিল্টার" : "Surah 4:82 Tadabbur Filter"} intensity="subtle" loading="lazy" />
-              <div aria-hidden="true" className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none" />
-              <div aria-hidden="true" className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none" />
+              <PageHeroBackground
+                alt={
+                  lang === "bn" ? "সূরা ৪:৮২ এর তাদাব্বুর ফিল্টার" : "Surah 4:82 Tadabbur Filter"
+                }
+                intensity="subtle"
+                loading="lazy"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none"
+              />
               <div className="relative z-10 flex flex-col justify-between h-full">
                 <div>
                   <div className="size-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-bold text-lg mb-3 border border-[#c4aa82]/50 dark:border-[#b88e58]/40 shadow-xs">
                     <Compass className="size-5" />
                   </div>
                   <h3 className="font-bold text-base text-stone-900 dark:text-white mb-1.5 font-serif">
-                    {lang === "bn" ? "সূরা ৪:৮২ এর তাদাব্বুর ফিল্টার" : "Surah 4:82 Tadabbur Filter"}
+                    {lang === "bn"
+                      ? "সূরা ৪:৮২ এর তাদাব্বুর ফিল্টার"
+                      : "Surah 4:82 Tadabbur Filter"}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#5c4936] dark:text-stone-300 leading-relaxed font-serif">
                     {lang === "bn"
@@ -1057,9 +1211,19 @@ function HomePage() {
             </div>
 
             <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
-              <PageHeroBackground alt={lang === "bn" ? "বিজ্ঞান ও পরিভাষা শব্দকোষ" : "Scientific Quranic Lexicon"} intensity="subtle" loading="lazy" />
-              <div aria-hidden="true" className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none" />
-              <div aria-hidden="true" className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none" />
+              <PageHeroBackground
+                alt={lang === "bn" ? "বিজ্ঞান ও পরিভাষা শব্দকোষ" : "Scientific Quranic Lexicon"}
+                intensity="subtle"
+                loading="lazy"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none"
+              />
               <div className="relative z-10 flex flex-col justify-between h-full">
                 <div>
                   <div className="size-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-bold text-lg mb-3 border border-[#c4aa82]/50 dark:border-[#b88e58]/40 shadow-xs">
@@ -1078,9 +1242,19 @@ function HomePage() {
             </div>
 
             <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
-              <PageHeroBackground alt={lang === "bn" ? "অফলাইন এভারগ্রিন অ্যাপ" : "Offline Evergreen Hybrid App"} intensity="subtle" loading="lazy" />
-              <div aria-hidden="true" className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none" />
-              <div aria-hidden="true" className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none" />
+              <PageHeroBackground
+                alt={lang === "bn" ? "অফলাইন এভারগ্রিন অ্যাপ" : "Offline Evergreen Hybrid App"}
+                intensity="subtle"
+                loading="lazy"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none"
+              />
               <div className="relative z-10 flex flex-col justify-between h-full">
                 <div>
                   <div className="size-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-bold text-lg mb-3 border border-[#c4aa82]/50 dark:border-[#b88e58]/40 shadow-xs">
@@ -1101,9 +1275,19 @@ function HomePage() {
 
           {/* সাধারণ প্রশ্নোত্তর (Frequently Asked Questions - FAQ) */}
           <div className="group relative max-w-4xl mx-auto rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] p-6 sm:p-8 overflow-hidden contain-paint">
-            <PageHeroBackground alt={lang === "bn" ? "প্রয়োজনীয় প্রশ্নোত্তর" : "Frequently Asked Questions"} intensity="subtle" loading="lazy" />
-            <div aria-hidden="true" className="absolute -right-12 -top-12 w-36 h-36 rounded-full bg-[#b88e58]/15 blur-2xl pointer-events-none" />
-            <div aria-hidden="true" className="absolute -left-12 -bottom-12 w-36 h-36 rounded-full bg-[#b88e58]/10 blur-2xl pointer-events-none" />
+            <PageHeroBackground
+              alt={lang === "bn" ? "প্রয়োজনীয় প্রশ্নোত্তর" : "Frequently Asked Questions"}
+              intensity="subtle"
+              loading="lazy"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -right-12 -top-12 w-36 h-36 rounded-full bg-[#b88e58]/15 blur-2xl pointer-events-none"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -left-12 -bottom-12 w-36 h-36 rounded-full bg-[#b88e58]/10 blur-2xl pointer-events-none"
+            />
 
             <div className="relative z-10">
               <div className="mb-6 text-center sm:text-left">
@@ -1111,19 +1295,26 @@ function HomePage() {
                   {lang === "bn" ? "প্রয়োজনীয় প্রশ্নোত্তর (FAQ)" : "Frequently Asked Questions"}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#5c4936] dark:text-stone-300 mt-1">
-                  {lang === "bn" ? "কুরআন অন্বেষা ব্যবহারের পদ্ধতি ও সুবিধা সম্পর্কে সাধারণ কিছু প্রশ্নের উত্তর:" : "Common answers about using Quran Explorer:"}
+                  {lang === "bn"
+                    ? "কুরআন অন্বেষা ব্যবহারের পদ্ধতি ও সুবিধা সম্পর্কে সাধারণ কিছু প্রশ্নের উত্তর:"
+                    : "Common answers about using Quran Explorer:"}
                 </p>
               </div>
 
               <div className="space-y-4">
                 <div className="rounded-xl border border-[#dbcebb]/80 dark:border-[#b88e58]/30 bg-[#fff9ef]/90 dark:bg-[#12171f]/85 p-4 backdrop-blur-xs">
                   <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
-                    {lang === "bn" ? "১. শব্দে শব্দে অর্থ পড়ার সুবিধা কী?" : "1. What is the benefit of word-by-word reading?"}
+                    {lang === "bn"
+                      ? "১. শব্দে শব্দে অর্থ পড়ার সুবিধা কী?"
+                      : "1. What is the benefit of word-by-word reading?"}
                   </h4>
                   <p className="mt-2 text-xs sm:text-sm text-stone-800 dark:text-stone-200 leading-relaxed font-serif">
                     {lang === "bn" ? (
                       <>
-                        প্রথাগত ভাবানুবাদে অনেক সময় মূল আরবী শব্দের সূক্ষ্ম ভাব হারিয়ে যায়। <strong className="font-normal">শব্দে শব্দে বাংলা অনুবাদ</strong> ও মূলধাতু জানার মাধ্যমে কুরআনের প্রতিটি শব্দের প্রকৃত ব্যঞ্জনা ও ব্যাকরণিক অবস্থান পরিষ্কার হয়।
+                        প্রথাগত ভাবানুবাদে অনেক সময় মূল আরবী শব্দের সূক্ষ্ম ভাব হারিয়ে যায়।{" "}
+                        <strong className="font-normal">শব্দে শব্দে বাংলা অনুবাদ</strong> ও মূলধাতু
+                        জানার মাধ্যমে কুরআনের প্রতিটি শব্দের প্রকৃত ব্যঞ্জনা ও ব্যাকরণিক অবস্থান
+                        পরিষ্কার হয়।
                       </>
                     ) : (
                       "Word-by-word breakdown reveals the nuances of root words, allowing direct connection to the divine text without losing semantic subtleties."
@@ -1133,7 +1324,9 @@ function HomePage() {
 
                 <div className="rounded-xl border border-[#dbcebb]/80 dark:border-[#b88e58]/30 bg-[#fff9ef]/90 dark:bg-[#12171f]/85 p-4 backdrop-blur-xs">
                   <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
-                    {lang === "bn" ? "২. কুরআন অন্বেষা কি অফলাইনে কাজ করে?" : "2. Does Quran Explorer work offline?"}
+                    {lang === "bn"
+                      ? "২. কুরআন অন্বেষা কি অফলাইনে কাজ করে?"
+                      : "2. Does Quran Explorer work offline?"}
                   </h4>
                   <p className="mt-2 text-xs sm:text-sm text-stone-800 dark:text-stone-200 leading-relaxed font-serif">
                     {lang === "bn"
@@ -1144,7 +1337,9 @@ function HomePage() {
 
                 <div className="rounded-xl border border-[#dbcebb]/80 dark:border-[#b88e58]/30 bg-[#fff9ef]/90 dark:bg-[#12171f]/85 p-4 backdrop-blur-xs">
                   <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
-                    {lang === "bn" ? "৩. আমি কীভাবে নির্দিষ্ট বিষয় বা আয়াত অনুসন্ধান করব?" : "3. How do I search for specific topics or verses?"}
+                    {lang === "bn"
+                      ? "৩. আমি কীভাবে নির্দিষ্ট বিষয় বা আয়াত অনুসন্ধান করব?"
+                      : "3. How do I search for specific topics or verses?"}
                   </h4>
                   <p className="mt-2 text-xs sm:text-sm text-stone-800 dark:text-stone-200 leading-relaxed font-serif">
                     {lang === "bn"
@@ -1162,12 +1357,22 @@ function HomePage() {
       <section className="mx-auto w-full max-w-3xl px-4 py-16">
         <div className="group relative rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] p-8 text-center overflow-hidden contain-paint shadow-xs">
           <PageHeroBackground alt={t("newsletter")} intensity="subtle" loading="lazy" />
-          <div aria-hidden="true" className="absolute -right-10 -top-10 w-32 h-32 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none" />
-          <div aria-hidden="true" className="absolute -left-10 -bottom-10 w-32 h-32 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none" />
+          <div
+            aria-hidden="true"
+            className="absolute -right-10 -top-10 w-32 h-32 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -left-10 -bottom-10 w-32 h-32 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none"
+          />
 
           <div className="relative z-10">
-            <h2 className="text-xl font-bold text-stone-900 dark:text-white font-serif">{t("newsletter")}</h2>
-            <p className="mx-auto mt-2 max-w-md text-sm text-[#5c4936] dark:text-stone-300 font-medium">{t("newsletterSub")}</p>
+            <h2 className="text-xl font-bold text-stone-900 dark:text-white font-serif">
+              {t("newsletter")}
+            </h2>
+            <p className="mx-auto mt-2 max-w-md text-sm text-[#5c4936] dark:text-stone-300 font-medium">
+              {t("newsletterSub")}
+            </p>
             <div className="mt-6">
               <NewsletterForm />
             </div>

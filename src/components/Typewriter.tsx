@@ -6,16 +6,13 @@ interface TypewriterProps {
   className?: string;
 }
 
-export function Typewriter({
-  words,
-  delayBetweenWords = 2800,
-  className = "",
-}: TypewriterProps) {
+export function Typewriter({ words, delayBetweenWords = 2800, className = "" }: TypewriterProps) {
   const [index, setIndex] = useState(0);
   const [isRolling, setIsRolling] = useState(false);
 
   useEffect(() => {
     if (!words || words.length <= 1) return;
+    if (typeof window !== "undefined" && window.innerWidth < 640) return;
 
     const timer = setInterval(() => {
       // ১. বর্তমান লাইনটি স্মুথলি উপরে রোল আউট ও ফেড আউট হবে
