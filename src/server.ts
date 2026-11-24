@@ -256,13 +256,20 @@ async function getServerEntry(): Promise<ServerEntry> {
   return serverEntryPromise;
 }
 
-export function buildCsp(nonce?: string, isEmbed: boolean = false): string {
+export function buildCsp(
+  nonce?: string,
+  isEmbed: boolean = false,
+  isAuthOrAdmin: boolean = false,
+): string {
   if (isEmbed) {
     return "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; connect-src 'self' https:; frame-ancestors *;";
   }
+  if (isAuthOrAdmin) {
+    return "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; media-src 'self' https: data: blob:; object-src 'none'; base-uri 'self'; frame-src 'self' https:; frame-ancestors 'self' https://www.quraan.bd https://quraan.bd https://wooniche.com;";
+  }
   const scriptDirectives = nonce
     ? `'self' 'nonce-${nonce}' 'strict-dynamic' https: blob:`
-    : `'self' 'strict-dynamic' https: blob:`;
+    : `'self' https: blob:`;
   return `default-src 'self' https: data: blob:; script-src ${scriptDirectives}; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; media-src 'self' https: data: blob:; object-src 'none'; base-uri 'self'; frame-src 'self' https:; frame-ancestors 'self' https://www.quraan.bd https://quraan.bd https://wooniche.com;`;
 }
 
@@ -273,6 +280,7 @@ export function applySecurityHeaders(
   isHtmlOrDocument: boolean = true,
   isEmbed: boolean = false,
   nonce?: string,
+  isAuthOrAdmin: boolean = false,
 ): void {
   headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
   headers.set("X-Content-Type-Options", "nosniff");
@@ -289,7 +297,7 @@ export function applySecurityHeaders(
       headers.set("X-Frame-Options", "SAMEORIGIN");
     }
     if (isHtmlOrDocument) {
-      headers.set("Content-Security-Policy", buildCsp(nonce, false));
+      headers.set("Content-Security-Policy", buildCsp(nonce, false, isAuthOrAdmin));
     }
   }
 }
@@ -410,6 +418,16 @@ export default {
             "Cache-Control": "public, max-age=31536000, immutable",
             "CDN-Cache-Control": "public, max-age=31536000, immutable",
             "Cloudflare-CDN-Cache-Control": "public, max-age=31536000, immutable",
+          },
+        });
+      }
+
+      if (url.pathname === "/login") {
+        const target = `/auth${url.search || ""}`;
+        return new Response(null, {
+          status: 302,
+          headers: {
+            Location: target,
           },
         });
       }
@@ -938,9 +956,30 @@ export default {
         const h = new Headers(normalized.headers);
         h.set("Cache-Control", "private, no-cache, no-store, must-revalidate");
         const isEmbed = url.pathname.startsWith("/embed/");
+        const isAuthOrAdmin =
+          url.pathname === "/auth" ||
+          url.pathname.startsWith("/auth/") ||
+          url.pathname === "/admin" ||
+          url.pathname.startsWith("/admin/");
         const ct = h.get("content-type") || "";
         const isDoc = ct.includes("text/html") || ct.includes("application/xhtml") || !ct;
-        applySecurityHeaders(h, isDoc, isEmbed);
+
+        if (isDoc) {
+          const nonce =
+            typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+              ? crypto.randomUUID().replace(/-/g, "")
+              : Math.random().toString(36).substring(2) + Date.now().toString(36);
+          let bodyText = await normalized.text();
+          bodyText = bodyText.replace(/<script\b(?![^>]*\bnonce=)/gi, `<script nonce="${nonce}"`);
+          applySecurityHeaders(h, true, isEmbed, nonce, isAuthOrAdmin);
+          return new Response(bodyText, {
+            status: normalized.status,
+            statusText: normalized.statusText,
+            headers: h,
+          });
+        }
+
+        applySecurityHeaders(h, isDoc, isEmbed, undefined, isAuthOrAdmin);
         return new Response(normalized.body, {
           status: normalized.status,
           statusText: normalized.statusText,
@@ -987,7 +1026,6 @@ export default {
           h.set("Cloudflare-CDN-Cache-Control", "no-cache");
           h.set("CDN-Cache-Control", "no-cache");
           h.set("X-Edge-Cache", "MISS");
-          applySecurityHeaders(h, true, url.pathname.startsWith("/embed/"));
 
           let bodyBuffer = await normalized.arrayBuffer();
           let html = new TextDecoder().decode(bodyBuffer);
@@ -1751,13 +1789,18 @@ export default {
 
       const fallbackHeaders = new Headers(normalized.headers);
       const isEmbed = url.pathname.startsWith("/embed/");
+      const isAuthOrAdmin =
+        url.pathname === "/auth" ||
+        url.pathname.startsWith("/auth/") ||
+        url.pathname === "/admin" ||
+        url.pathname.startsWith("/admin/");
       const ct = fallbackHeaders.get("content-type") || "";
       const isDoc =
         ct.includes("text/html") ||
         ct.includes("application/xhtml") ||
         ct.includes("text/plain") ||
         !ct;
-      applySecurityHeaders(fallbackHeaders, isDoc, isEmbed);
+      applySecurityHeaders(fallbackHeaders, isDoc, isEmbed, undefined, isAuthOrAdmin);
       return new Response(normalized.body, {
         status: normalized.status,
         statusText: normalized.statusText,
@@ -1773,12 +1816,17 @@ export default {
           (accept.includes("text/html") || !accept.includes("application/json"));
 
         if (isHtml) {
+          const isAuthOrAdmin =
+            url.pathname === "/auth" ||
+            url.pathname.startsWith("/auth/") ||
+            url.pathname === "/admin" ||
+            url.pathname.startsWith("/admin/");
           const h = new Headers({
             "content-type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=0, must-revalidate",
             "X-Edge-Fallback": "TOP-LEVEL-RECOVERED",
           });
-          applySecurityHeaders(h, true, url.pathname.startsWith("/embed/"));
+          applySecurityHeaders(h, true, url.pathname.startsWith("/embed/"), undefined, isAuthOrAdmin);
           return new Response(renderResilientFallbackPage(url.pathname), {
             status: 200,
             headers: h,

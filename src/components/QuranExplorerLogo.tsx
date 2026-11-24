@@ -9,24 +9,24 @@ interface QuranExplorerLogoProps {
 export function QuranExplorerLogo({ className = "", size = "md", fill }: QuranExplorerLogoProps) {
   const sizeConfig = {
     xs: {
-      title: "text-[11px] sm:text-[12px]",
-      sub: "text-[5.5px] sm:text-[6px]",
-      gap: "gap-[1px]",
+      title: "text-[10px] sm:text-[11px]",
+      sub: "text-[5px] sm:text-[5.5px]",
+      gap: "gap-[1.5px]",
     },
     sm: {
-      title: "text-[13px] sm:text-[15px]",
-      sub: "text-[6.5px] sm:text-[7.5px]",
-      gap: "gap-[1px]",
+      title: "text-[12px] sm:text-[13px]",
+      sub: "text-[6px] sm:text-[6.5px]",
+      gap: "gap-[1.5px]",
     },
     md: {
-      title: "text-[16px] sm:text-[18px]",
-      sub: "text-[8px] sm:text-[9px]",
+      title: "text-[15px] sm:text-[16.5px]",
+      sub: "text-[7px] sm:text-[7.5px]",
       gap: "gap-[2px]",
     },
     lg: {
-      title: "text-[22px] sm:text-[25px]",
-      sub: "text-[10px] sm:text-[11.5px]",
-      gap: "gap-[3px]",
+      title: "text-[20px] sm:text-[23px]",
+      sub: "text-[9.5px] sm:text-[10.5px]",
+      gap: "gap-[2.5px]",
     },
   }[size];
 
@@ -37,19 +37,26 @@ export function QuranExplorerLogo({ className = "", size = "md", fill }: QuranEx
     <div
       className={`inline-flex flex-col justify-center leading-none select-none text-left ${sizeConfig.gap} ${className}`}
       role="img"
-      aria-label="QUR'AN EXPLORER"
+      aria-label="QURAAN.BD EXPLORER"
     >
       <span
-        className={`font-brand-serif font-black uppercase leading-none tracking-[0.06em] drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)] ${sizeConfig.title} ${titleColor}`}
-        style={{ letterSpacing: "0.06em" }}
+        className={`font-brand-serif font-black uppercase leading-none whitespace-nowrap tracking-[0.04em] drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)] ${sizeConfig.title} ${titleColor}`}
+        style={{ letterSpacing: "0.04em" }}
       >
-        QUR'AN
+        QURAAN.BD
       </span>
       <span
-        className={`font-brand-sans font-bold uppercase leading-none ${sizeConfig.sub} ${subColor}`}
-        style={{ letterSpacing: "0.34em" }}
+        className={`font-brand-sans font-bold uppercase leading-none w-full flex justify-between items-center whitespace-nowrap ${sizeConfig.sub} ${subColor}`}
+        aria-hidden="true"
       >
-        EXPLORER
+        <span>E</span>
+        <span>X</span>
+        <span>P</span>
+        <span>L</span>
+        <span>O</span>
+        <span>R</span>
+        <span>E</span>
+        <span>R</span>
       </span>
     </div>
   );
