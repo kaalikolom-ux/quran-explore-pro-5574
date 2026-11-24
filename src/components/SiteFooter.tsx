@@ -288,7 +288,7 @@ export function SiteFooter() {
           <div className="pt-3.5 mt-1 text-xs text-[#5c4a38] dark:text-muted-foreground border-t border-[#c4aa82]/30 dark:border-border/80 space-y-1.5">
             <p className="flex items-center gap-1.5 flex-wrap">
               <span>© {lang === "bn" ? formatNumberBn(new Date().getFullYear()) : new Date().getFullYear()}</span>
-              <span className="font-logo text-[15px] font-semibold text-[#b88e58] dark:text-[#ecd599] tracking-wide select-none">
+              <span className="font-logo text-[15px] font-semibold text-[#8a6137] dark:text-[#d8b184] tracking-wide select-none">
                 Qur'an Explorer
               </span>
               <span>— {lang === "en" ? "All rights reserved." : "সর্বস্বত্ব সংরক্ষিত।"}</span>
@@ -299,7 +299,7 @@ export function SiteFooter() {
                 to="/authors/$id"
                 params={{ id: "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1" }}
                 title="Alam M — Author Profile"
-                className="font-logo text-[15px] font-bold text-[#b88e58] dark:text-[#ecd599] hover:underline hover:opacity-90 transition-opacity tracking-wide inline-flex items-center gap-1"
+                className="font-logo text-[15px] font-bold text-[#8a6137] dark:text-[#d8b184] hover:underline hover:opacity-90 transition-opacity tracking-wide inline-flex items-center gap-1"
               >
                 Alam M
               </Link>

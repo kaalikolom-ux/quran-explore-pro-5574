@@ -51,7 +51,7 @@ function renderLinkifiedText(text: string) {
             href={href}
             target={isInternal ? undefined : "_blank"}
             rel={isInternal ? undefined : "noopener noreferrer nofollow"}
-            className="text-[#b88e58] dark:text-[#ecd599] hover:underline underline-offset-2 break-all font-medium transition-colors inline-flex items-center gap-0.5"
+            className="text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7] hover:underline underline-offset-2 break-all font-medium transition-colors inline-flex items-center gap-0.5"
           >
             <span>{cleanUrl}</span>
             {!isInternal && <ExternalLink className="size-3 inline-block shrink-0 opacity-70 ml-0.5" />}
@@ -324,7 +324,7 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
   return (
     <section className="mt-14 border-t border-border/70 pt-10">
       <div className="flex items-center gap-2 mb-6">
-        <MessageSquare className="size-5 text-[#b88e58] dark:text-[#ecd599]" />
+        <MessageSquare className="size-5 text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7]" />
         <h3 className="text-xl font-bold font-serif text-foreground">
           {lang === "en" ? `Comments (${comments.length})` : `মন্তব্যসমূহ (${comments.length})`}
         </h3>
@@ -392,7 +392,7 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
         <Button
           type="submit"
           disabled={submitComment.isPending}
-          className="bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] text-xs font-bold px-5 cursor-pointer"
+          className="bg-[#573c22] hover:bg-[#6b4b2c] text-[#f5ebd7] text-xs font-bold px-5 cursor-pointer"
         >
           {submitComment.isPending ? (
             lang === "bn" ? "সংরক্ষণ হচ্ছে..." : "Submitting..."
@@ -422,7 +422,7 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
               <div key={c.id} className="rounded-xl border border-border/60 bg-card p-4 text-xs space-y-3">
                 <div className="flex items-center justify-between border-b border-border/40 pb-2">
                   <span className="font-semibold text-foreground inline-flex items-center gap-1.5">
-                    <User className="size-3.5 text-[#b88e58] dark:text-[#ecd599]" />
+                    <User className="size-3.5 text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7]" />
                     {c.author_name}
                   </span>
                   <span className="text-[10px] text-muted-foreground inline-flex items-center gap-1">
@@ -454,7 +454,7 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
                         setReplyCaptcha(generateMathChallenge());
                       }
                     }}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#b88e58] hover:underline dark:text-[#ecd599] cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8a6137] dark:text-[#d8b184] hover:underline dark:text-[#f5ebd7] cursor-pointer"
                   >
                     {isReplying ? (
                       <><X className="size-3" /> বাতিল</>
@@ -524,7 +524,7 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
                         type="submit"
                         size="sm"
                         disabled={submitComment.isPending}
-                        className="h-7 bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] font-bold text-xs cursor-pointer"
+                        className="h-7 bg-[#573c22] hover:bg-[#6b4b2c] text-[#f5ebd7] font-bold text-xs cursor-pointer"
                       >
                         {submitComment.isPending ? "পাঠানো হচ্ছে..." : "উত্তর পোস্ট করুন"}
                       </Button>
@@ -534,12 +534,12 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
 
                 {/* নেস্টেড রিপ্লাইসমূহ */}
                 {replies.length > 0 && (
-                  <div className="mt-3 space-y-2.5 border-l-2 border-[#b88e58]/40 pl-3 pt-2">
+                  <div className="mt-3 space-y-2.5 border-l-2 border-[#8a6137]/40 pl-3 pt-2">
                     {replies.map((reply: any) => (
                       <div key={reply.id} className="rounded-lg bg-muted/40 p-3 text-xs space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="font-semibold text-foreground inline-flex items-center gap-1">
-                            <CornerDownRight className="size-3 text-[#b88e58] dark:text-[#ecd599]" />
+                            <CornerDownRight className="size-3 text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7]" />
                             {reply.author_name}
                           </span>
                           <span className="text-[10px] text-muted-foreground">

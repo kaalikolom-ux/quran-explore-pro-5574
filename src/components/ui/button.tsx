@@ -10,17 +10,17 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[#b88e58] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.3)] hover:bg-[#c99f66] hover:text-black hover:shadow-[0_4px_16px_rgba(184,142,88,0.45)] border border-[#b88e58] hover:border-[#c99f66] active:scale-95 transition-all [&_svg]:text-black [&_svg]:stroke-black",
+          "bg-gradient-to-r from-[#573c22] via-[#48331e] to-[#3b2c1c] text-[#f5ebd7] font-bold shadow-[0_2px_10px_rgba(87,60,34,0.4)] hover:from-[#6b4b2c] hover:to-[#48331e] hover:text-white hover:shadow-[0_4px_16px_rgba(87,60,34,0.55)] border border-[#8a6137] active:scale-95 transition-all [&_svg]:text-[#f5ebd7] [&_svg]:stroke-[#f5ebd7]",
         cta:
-          "bg-[#b88e58] text-black font-bold shadow-[0_4px_14px_rgba(184,142,88,0.35)] hover:bg-[#c99f66] hover:text-black hover:shadow-[0_6px_20px_rgba(184,142,88,0.5)] border border-[#b88e58] hover:border-[#c99f66] active:scale-95 transition-all [&_svg]:text-black [&_svg]:stroke-black",
+          "bg-gradient-to-r from-[#573c22] via-[#48331e] to-[#2a2117] text-[#f5ebd7] font-bold shadow-[0_4px_14px_rgba(87,60,34,0.45)] hover:from-[#6b4b2c] hover:to-[#3b2c1c] hover:text-white hover:shadow-[0_6px_20px_rgba(87,60,34,0.6)] border border-[#8a6137] active:scale-95 transition-all [&_svg]:text-[#f5ebd7] [&_svg]:stroke-[#f5ebd7]",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
-          "border border-input bg-background shadow-xs hover:bg-[#b88e58] hover:text-black hover:border-[#b88e58] [&:hover_svg]:text-black [&:hover_svg]:stroke-black transition-all",
+          "border border-input bg-background shadow-xs hover:bg-[#573c22] hover:text-[#f5ebd7] hover:border-[#8a6137] [&:hover_svg]:text-[#f5ebd7] [&:hover_svg]:stroke-[#f5ebd7] transition-all",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-xs hover:bg-[#b88e58] hover:text-black [&:hover_svg]:text-black [&:hover_svg]:stroke-black transition-all",
+          "bg-secondary text-secondary-foreground shadow-xs hover:bg-[#573c22] hover:text-[#f5ebd7] [&:hover_svg]:text-[#f5ebd7] [&:hover_svg]:stroke-[#f5ebd7] transition-all",
         ghost:
-          "hover:bg-[#b88e58] hover:text-black [&:hover_svg]:text-black [&:hover_svg]:stroke-black transition-all",
-        link: "text-[#b88e58] underline-offset-4 hover:underline font-semibold",
+          "hover:bg-[#573c22] hover:text-[#f5ebd7] [&:hover_svg]:text-[#f5ebd7] [&:hover_svg]:stroke-[#f5ebd7] transition-all",
+        link: "text-[#8a6137] dark:text-[#d8b184] underline-offset-4 hover:underline font-semibold",
       },
       size: {
         default: "h-9 px-4 py-2",

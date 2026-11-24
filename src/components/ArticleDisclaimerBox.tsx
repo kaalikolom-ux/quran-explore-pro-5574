@@ -90,27 +90,27 @@ export function ArticleDisclaimerBox({
           ? "Quranic Principle & Note to Readers"
           : "কুরআনিক ঘোষণা ও পাঠকদের প্রতি বিনীত অনুরোধ"
       }
-      className={`my-8 rounded-none border border-[#b88e58]/35 bg-gradient-to-br from-[#b88e58]/10 via-[#b88e58]/5 to-transparent dark:from-[#b88e58]/15 dark:via-[#141a23]/60 dark:to-transparent p-5 sm:p-7 border-l-[5px] border-l-[#b88e58] shadow-xs relative overflow-hidden not-prose ${className}`}
+      className={`my-8 rounded-none border border-[#8a6137]/35 bg-gradient-to-br from-[#8a6137]/10 via-[#8a6137]/5 to-transparent dark:from-[#573c22]/20 dark:via-[#141a23]/60 dark:to-transparent p-5 sm:p-7 border-l-[5px] border-l-[#8a6137] shadow-xs relative overflow-hidden not-prose ${className}`}
     >
       {/* Decorative background quote watermark */}
       <Quote
-        className="size-24 text-[#b88e58]/12 dark:text-[#b88e58]/15 absolute -right-3 -bottom-3 pointer-events-none select-none rotate-180"
+        className="size-24 text-[#8a6137]/12 dark:text-[#8a6137]/15 absolute -right-3 -bottom-3 pointer-events-none select-none rotate-180"
         aria-hidden="true"
       />
 
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 relative z-10 border-b border-[#b88e58]/25 pb-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 relative z-10 border-b border-[#8a6137]/25 pb-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="size-8 rounded-none bg-[#b88e58]/15 text-[#b88e58] dark:text-[#ecd599] flex items-center justify-center shrink-0 border border-[#b88e58]/35 shadow-2xs">
+          <div className="size-8 rounded-none bg-[#8a6137]/15 text-[#8a6137] dark:text-[#f5ebd7] flex items-center justify-center shrink-0 border border-[#8a6137]/35 shadow-2xs">
             <Quote className="size-4 rotate-180" />
           </div>
           <div>
-            <h4 className="text-xs sm:text-sm font-bold text-[#b88e58] dark:text-[#ecd599] font-serif leading-none">
+            <h4 className="text-xs sm:text-sm font-bold text-[#8a6137] dark:text-[#f5ebd7] font-serif leading-none">
               {isEn
                 ? "Quranic Principle & Note to Readers"
                 : "কুরআনিক ঘোষণা ও পাঠকদের প্রতি বিনীত অনুরোধ"}
             </h4>
-            <span className="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-none bg-[#b88e58]/15 border border-[#b88e58]/35 text-[#b88e58] dark:text-[#ecd599] font-sans">
+            <span className="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-none bg-[#8a6137]/15 border border-[#8a6137]/35 text-[#8a6137] dark:text-[#f5ebd7] font-sans">
               {isEn ? "Surah An-Nisa (4:82)" : "সূরা আন-নিসা (৪:৮২)"}
             </span>
           </div>
@@ -121,7 +121,7 @@ export function ArticleDisclaimerBox({
       <div className="space-y-4 relative z-10">
         <div className="space-y-1.5">
           <blockquote className="!border-none !bg-transparent !p-0 !m-0 !shadow-none before:!hidden">
-            <p className="text-sm sm:text-base leading-relaxed text-foreground/95 dark:text-foreground/90 font-serif italic selection:bg-[#b88e58]/20">
+            <p className="text-sm sm:text-base leading-relaxed text-foreground/95 dark:text-foreground/90 font-serif italic selection:bg-[#8a6137]/20">
               “{isEn ? textEn : textBn}”
             </p>
           </blockquote>
@@ -129,12 +129,12 @@ export function ArticleDisclaimerBox({
       </div>
 
       {/* Footer Navigation Link to Ayah 4:82 */}
-      <div className="mt-4 pt-3.5 border-t border-[#b88e58]/25 flex flex-wrap items-center justify-between gap-2 text-xs relative z-10">
+      <div className="mt-4 pt-3.5 border-t border-[#8a6137]/25 flex flex-wrap items-center justify-between gap-2 text-xs relative z-10">
         <Link
           to="/surah/$id"
           params={{ id: "4" }}
           search={{ ayah: 82 } as any}
-          className="inline-flex items-center gap-1.5 font-semibold text-[#b88e58] dark:text-[#ecd599] hover:text-[#d4af6a] hover:underline transition-colors"
+          className="inline-flex items-center gap-1.5 font-semibold text-[#8a6137] dark:text-[#f5ebd7] hover:text-[#d8b184] hover:underline transition-colors"
         >
           <BookOpen className="size-3.5" />
           <span>

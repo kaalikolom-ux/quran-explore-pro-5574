@@ -52,8 +52,8 @@ function DownloadPage() {
 
           <div className="relative z-10">
             {/* ব্যাজ */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold shadow-xs backdrop-blur-md mb-6 transition-colors">
-              <Sparkles className="size-3.5 animate-pulse text-[#a16e03] dark:text-[#b88e58]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#8a6137]/35 dark:bg-[#12171f]/90 dark:text-[#f5ebd7] px-3.5 py-1 text-xs font-semibold shadow-xs backdrop-blur-md mb-6 transition-colors">
+              <Sparkles className="size-3.5 animate-pulse text-[#a16e03] dark:text-[#d8b184]" />
               <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + অটো-সিঙ্ক + quraan bd (v3.3.7)" : "Dual Support: Offline + Auto-Sync + quraan bd (v3.3.7)"}</span>
             </div>
 
@@ -70,7 +70,7 @@ function DownloadPage() {
               <span>কুরআন</span>
             </h1>
 
-            <p className="mt-2 text-xs sm:text-sm font-semibold text-[#a16e03] dark:text-[#ecd599]">
+            <p className="mt-2 text-xs sm:text-sm font-semibold text-[#a16e03] dark:text-[#f5ebd7]">
               Published by quraan bd • Created by Alam M
             </p>
 
@@ -83,13 +83,13 @@ function DownloadPage() {
             {/* মেটাডাটা ব্যাজ গ্রিড */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs">
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
-                🏷️ Version: <strong className="text-[#a16e03] dark:text-[#ecd599] font-bold">3.3.7</strong>
+                🏷️ Version: <strong className="text-[#a16e03] dark:text-[#f5ebd7] font-bold">3.3.7</strong>
               </span>
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
                 🏢 Publisher: <strong className="text-foreground font-bold">quraan bd</strong>
               </span>
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
-                📦 Package: <code className="text-[#a16e03] dark:text-[#ecd599] font-mono font-bold">com.notabene.quranexplorer</code>
+                📦 Package: <code className="text-[#a16e03] dark:text-[#f5ebd7] font-mono font-bold">com.notabene.quranexplorer</code>
               </span>
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
                 👤 Creator: <strong className="text-foreground font-bold">Alam M</strong>
@@ -101,7 +101,7 @@ function DownloadPage() {
 
             {/* ডাউনলোড অ্যাকশন বাটন */}
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-              <Button asChild size="lg" className="w-full sm:w-auto h-12 px-8 text-sm font-bold rounded-2xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] shadow-lg shadow-[rgba(184,142,88,0.35)] cursor-pointer">
+              <Button asChild size="lg" className="w-full sm:w-auto h-12 px-8 text-sm font-bold rounded-2xl bg-[#573c22] hover:bg-[#6b4b2c] text-[#f5ebd7] shadow-lg shadow-[rgba(184,142,88,0.35)] cursor-pointer">
                 <a href="/downloads/Quran-Explorer-Offline-v3.3.7.apk" download="Quran-Explorer-Offline-v3.3.7.apk">
                   <Download className="size-4.5 mr-2 text-[#0b0f13]" />
                   <span>{lang === "bn" ? "অ্যান্ড্রয়েড APK ডাউনলোড (v3.3.7)" : "Download Android APK (v3.3.7)"}</span>
@@ -116,7 +116,7 @@ function DownloadPage() {
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
-              <span className="text-[#a16e03] dark:text-[#ecd599] font-medium">
+              <span className="text-[#a16e03] dark:text-[#f5ebd7] font-medium">
                 ✓ {lang === "bn" ? "১০০% অফলাইন + অনলাইন অটো-সিঙ্ক" : "100% Offline + Online Auto-Sync"}
               </span>
               <span>•</span>
@@ -136,7 +136,7 @@ function DownloadPage() {
         {/* অ্যাপের বিশেষ বৈশিষ্ট্যসমূহ */}
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-border bg-card p-5 space-y-2 shadow-xs">
-            <div className="size-8 rounded-xl bg-[#b88e58]/10 border border-[#b88e58]/20 flex items-center justify-center text-[#b88e58] dark:text-[#ecd599]">
+            <div className="size-8 rounded-xl bg-[#573c22]/10 border border-[#8a6137]/20 flex items-center justify-center text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7]">
               <Smartphone className="size-4" />
             </div>
             <h3 className="text-sm font-bold text-foreground">
@@ -181,7 +181,7 @@ function DownloadPage() {
         {/* অ্যান্ড্রয়েড ইনস্টলেশন গাইড */}
         <div className="rounded-3xl border border-border bg-card p-6 sm:p-8 space-y-6 shadow-xs">
           <div className="flex items-center gap-2 pb-2 border-b border-border">
-            <Info className="size-5 text-[#b88e58] dark:text-[#ecd599]" />
+            <Info className="size-5 text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7]" />
             <h2 className="text-base sm:text-lg font-bold text-foreground">
               {lang === "bn" ? "অ্যান্ড্রয়েড: সহজ ৩ ধাপে কীভাবে ইনস্টল করবেন?" : "Android: Easy 3-Step Installation Guide"}
             </h2>
@@ -189,7 +189,7 @@ function DownloadPage() {
 
           <div className="space-y-4 text-xs sm:text-sm">
             <div className="flex items-start gap-3">
-              <div className="size-6 rounded-full bg-[#b88e58]/15 border border-[#b88e58]/30 flex items-center justify-center text-xs font-bold text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5">
+              <div className="size-6 rounded-full bg-[#573c22]/15 border border-[#8a6137]/30 flex items-center justify-center text-xs font-bold text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7] shrink-0 mt-0.5">
                 ১
               </div>
               <p className="text-muted-foreground leading-relaxed">
@@ -201,7 +201,7 @@ function DownloadPage() {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="size-6 rounded-full bg-[#b88e58]/15 border border-[#b88e58]/30 flex items-center justify-center text-xs font-bold text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5">
+              <div className="size-6 rounded-full bg-[#573c22]/15 border border-[#8a6137]/30 flex items-center justify-center text-xs font-bold text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7] shrink-0 mt-0.5">
                 ২
               </div>
               <p className="text-muted-foreground leading-relaxed">
@@ -213,7 +213,7 @@ function DownloadPage() {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="size-6 rounded-full bg-[#b88e58]/15 border border-[#b88e58]/30 flex items-center justify-center text-xs font-bold text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5">
+              <div className="size-6 rounded-full bg-[#573c22]/15 border border-[#8a6137]/30 flex items-center justify-center text-xs font-bold text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7] shrink-0 mt-0.5">
                 ৩
               </div>
               <p className="text-muted-foreground leading-relaxed">
@@ -226,9 +226,9 @@ function DownloadPage() {
           </div>
 
           {/* সিকিউরিটি ও স্ক্যানিং নোটিশ */}
-          <div className="rounded-2xl border border-[#b88e58]/25 bg-[#b88e58]/5 p-4 text-xs text-muted-foreground leading-relaxed space-y-1">
+          <div className="rounded-2xl border border-[#8a6137]/25 bg-[#573c22]/5 p-4 text-xs text-muted-foreground leading-relaxed space-y-1">
             <p className="font-semibold text-foreground flex items-center gap-1.5">
-              <ShieldCheck className="size-4 text-[#b88e58] dark:text-[#ecd599]" />
+              <ShieldCheck className="size-4 text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7]" />
               <span>{lang === "bn" ? "নিরাপত্তা ও ভাইরাস স্ক্যান (Security Scan):" : "Security & Malware Scan:"}</span>
             </p>
             <p>
@@ -255,13 +255,13 @@ function DownloadPage() {
                 </span>
               </div>
             </div>
-            <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#b88e58]/10 text-[#b88e58] dark:text-[#ecd599] border border-[#b88e58]/20">
+            <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#573c22]/10 text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7] border border-[#8a6137]/20">
               iOS 14+ Ready
             </span>
           </div>
 
           {/* ব্যাখ্যা নোট */}
-          <div className="rounded-2xl border border-[#b88e58]/20 bg-[#b88e58]/5 p-4 text-xs text-muted-foreground leading-relaxed">
+          <div className="rounded-2xl border border-[#8a6137]/20 bg-[#573c22]/5 p-4 text-xs text-muted-foreground leading-relaxed">
             <p className="font-medium text-foreground mb-1">
               💡 {lang === "bn" ? "আইফোনে কেন PWA ইনস্টলেশন সেরা উপায়?" : "Why PWA is the Best Way on iPhone?"}
             </p>
@@ -274,7 +274,7 @@ function DownloadPage() {
 
           <div className="space-y-4 text-xs sm:text-sm">
             <div className="flex items-start gap-3">
-              <div className="size-6 rounded-full bg-[#b88e58]/15 border border-[#b88e58]/30 flex items-center justify-center text-xs font-bold text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5">
+              <div className="size-6 rounded-full bg-[#573c22]/15 border border-[#8a6137]/30 flex items-center justify-center text-xs font-bold text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7] shrink-0 mt-0.5">
                 ১
               </div>
               <p className="text-muted-foreground leading-relaxed">
@@ -286,7 +286,7 @@ function DownloadPage() {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="size-6 rounded-full bg-[#b88e58]/15 border border-[#b88e58]/30 flex items-center justify-center text-xs font-bold text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5">
+              <div className="size-6 rounded-full bg-[#573c22]/15 border border-[#8a6137]/30 flex items-center justify-center text-xs font-bold text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7] shrink-0 mt-0.5">
                 ২
               </div>
               <p className="text-muted-foreground leading-relaxed">
@@ -298,7 +298,7 @@ function DownloadPage() {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="size-6 rounded-full bg-[#b88e58]/15 border border-[#b88e58]/30 flex items-center justify-center text-xs font-bold text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5">
+              <div className="size-6 rounded-full bg-[#573c22]/15 border border-[#8a6137]/30 flex items-center justify-center text-xs font-bold text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7] shrink-0 mt-0.5">
                 ৩
               </div>
               <p className="text-muted-foreground leading-relaxed">
@@ -310,7 +310,7 @@ function DownloadPage() {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="size-6 rounded-full bg-[#b88e58]/15 border border-[#b88e58]/30 flex items-center justify-center text-xs font-bold text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5">
+              <div className="size-6 rounded-full bg-[#573c22]/15 border border-[#8a6137]/30 flex items-center justify-center text-xs font-bold text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7] shrink-0 mt-0.5">
                 ৪
               </div>
               <p className="text-muted-foreground leading-relaxed">
@@ -325,10 +325,10 @@ function DownloadPage() {
 
         {/* গুগল প্লে স্টোর পাবলিশিং কিট (শুধুমাত্র অ্যাডমিনদের জন্য দৃশ্যমান, সাধারণ ভিজিটরদের থেকে সম্পূর্ণ লুকানো) */}
         {isAdmin && (
-          <div className="rounded-3xl border border-[#b88e58]/30 bg-gradient-to-b from-card via-card to-[#b88e58]/5 p-6 sm:p-8 space-y-6 shadow-md">
+          <div className="rounded-3xl border border-[#8a6137]/30 bg-gradient-to-b from-card via-card to-[#b88e58]/5 p-6 sm:p-8 space-y-6 shadow-md">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-border/80">
               <div className="flex items-center gap-2.5">
-                <Package className="size-5 text-[#b88e58] dark:text-[#ecd599] shrink-0" />
+                <Package className="size-5 text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7] shrink-0" />
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h2 className="text-base sm:text-lg font-bold text-foreground">
@@ -365,7 +365,7 @@ function DownloadPage() {
               <div className="rounded-2xl border border-border bg-card/80 p-4 flex flex-col justify-between space-y-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <div className="size-7 rounded-lg bg-[#b88e58]/10 flex items-center justify-center text-[#b88e58] dark:text-[#ecd599]">
+                    <div className="size-7 rounded-lg bg-[#573c22]/10 flex items-center justify-center text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7]">
                       <Smartphone className="size-4" />
                     </div>
                     <h3 className="text-sm font-bold text-foreground">
@@ -378,7 +378,7 @@ function DownloadPage() {
                       : "The official binary required by Google Play Console (v3.2.8 • Size: ~88 KB). Mandatory format for Play Store releases."}
                   </p>
                 </div>
-                <Button asChild size="sm" className="w-full h-10 text-xs font-bold rounded-xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] cursor-pointer">
+                <Button asChild size="sm" className="w-full h-10 text-xs font-bold rounded-xl bg-[#573c22] hover:bg-[#6b4b2c] text-[#f5ebd7] cursor-pointer">
                   <a href="/quran.aab" download="quran-v3.2.8.aab">
                     <Download className="size-3.5 mr-1.5" />
                     {lang === "bn" ? "AAB বান্ডেল ডাউনলোড (.aab)" : "Download AAB Bundle (.aab)"}
@@ -402,7 +402,7 @@ function DownloadPage() {
                       : "All-in-one ZIP: AAB binary, 512px icon, 1024x500 banner, screenshots, and ready-to-paste store-listing.txt."}
                   </p>
                 </div>
-                <Button asChild variant="outline" size="sm" className="w-full h-10 text-xs font-bold rounded-xl border-[#b88e58]/40 text-[#b88e58] dark:text-[#ecd599] hover:bg-[#b88e58]/10 cursor-pointer">
+                <Button asChild variant="outline" size="sm" className="w-full h-10 text-xs font-bold rounded-xl border-[#8a6137]/40 text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7] hover:bg-[#573c22]/10 cursor-pointer">
                   <a href="/quran-playstore-package.zip" download="quran-playstore-package.zip">
                     <Download className="size-3.5 mr-1.5" />
                     {lang === "bn" ? "সম্পূর্ণ কিট ডাউনলোড (.zip)" : "Download Full Package (.zip)"}
@@ -414,7 +414,7 @@ function DownloadPage() {
             {/* প্লে স্টোরে সাবমিশনের সহজ ধাপ */}
             <div className="pt-2 border-t border-border/60 space-y-3">
               <h3 className="text-xs sm:text-sm font-bold text-foreground flex items-center gap-1.5">
-                <CheckCircle2 className="size-4 text-[#b88e58] dark:text-[#ecd599]" />
+                <CheckCircle2 className="size-4 text-[#8a6137] dark:text-[#d8b184] dark:text-[#f5ebd7]" />
                 <span>{lang === "bn" ? "গুগল প্লে কনসোলে আপলোডের ৪টি সহজ ধাপ:" : "4 Steps to Publish in Google Play Console:"}</span>
               </h3>
               <ul className="text-xs text-muted-foreground space-y-2 list-none">

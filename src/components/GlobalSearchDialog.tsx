@@ -534,15 +534,15 @@ export function GlobalSearchDialog({
 
           {/* ০ মিলিসেকেন্ডে সরাসরি আয়াত ফলাফল কার্ড */}
           {cleanQ && matchedSurahs.length > 0 && matchedSurahs[0].targetAyah && (
-            <div className="p-4 rounded-2xl border-2 border-[#b88e58]/80 bg-gradient-to-r from-[#b88e58]/20 via-amber-500/10 to-primary/10 shadow-lg">
+            <div className="p-4 rounded-2xl border-2 border-[#8a6137]/80 bg-gradient-to-r from-[#b88e58]/20 via-amber-500/10 to-primary/10 shadow-lg">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3.5">
-                  <span className="flex size-12 items-center justify-center rounded-xl bg-[#b88e58] text-[#0b0f13] font-bold text-base shadow-sm shrink-0">
+                  <span className="flex size-12 items-center justify-center rounded-xl bg-[#573c22] text-[#f5ebd7] font-bold text-base shadow-sm shrink-0">
                     {localNumber(matchedSurahs[0].id, lang)}
                   </span>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-bold text-[#b88e58] uppercase tracking-wider">
+                      <span className="text-[11px] font-bold text-[#8a6137] dark:text-[#d8b184] uppercase tracking-wider">
                         {lang === "bn" ? "তাৎক্ষণিক আয়াত ফলাফল" : "Direct Verse Jump"}
                       </span>
                       <span className="text-[10px] bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold px-2 py-0.5 rounded-full">
@@ -551,7 +551,7 @@ export function GlobalSearchDialog({
                     </div>
                     <h3 className="text-base sm:text-lg font-bold text-foreground">
                       {lang === "bn" ? matchedSurahs[0].name_bn : matchedSurahs[0].name_en} —{" "}
-                      <span className="text-[#b88e58] font-serif">
+                      <span className="text-[#8a6137] dark:text-[#d8b184] font-serif">
                         {localNumber(matchedSurahs[0].targetAyah, lang)} নং আয়াত
                       </span>
                     </h3>
@@ -563,7 +563,7 @@ export function GlobalSearchDialog({
                 <button
                   type="button"
                   onClick={() => handleSelectSurah(matchedSurahs[0].id, matchedSurahs[0].targetAyah)}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] font-bold text-sm shadow-md transition-all hover:scale-[1.02] cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#573c22] hover:bg-[#6b4b2c] text-[#f5ebd7] font-bold text-sm shadow-md transition-all hover:scale-[1.02] cursor-pointer"
                 >
                   <span>{lang === "bn" ? "আয়াতে যান" : "Go to Verse"}</span>
                   <ArrowRight className="size-4" />
