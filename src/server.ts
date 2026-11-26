@@ -422,6 +422,30 @@ export default {
         });
       }
 
+      // Malformed URL Sanitization:
+      // Catch broken external backlinks or typos like https://www.quraan.bd/& or /&fbclid=... or /&amp;
+      // Permanently 301-redirect to clean canonical URL to prevent Google Search Console 404 indexing alerts
+      if (
+        url.pathname === "/&" ||
+        url.pathname.startsWith("/&") ||
+        url.pathname.includes("/&") ||
+        url.pathname === "/&amp;" ||
+        url.pathname === "/&amp"
+      ) {
+        const cleanPath = url.pathname.replace(/\/&(?:amp;?)?.*$/, "") || "/";
+        const queryPart = url.search || "";
+        const target = `https://www.quraan.bd${cleanPath}${queryPart}`;
+        return new Response(null, {
+          status: 301,
+          headers: {
+            Location: target,
+            "Cache-Control": "public, max-age=31536000, immutable",
+            "CDN-Cache-Control": "public, max-age=31536000, immutable",
+            "Cloudflare-CDN-Cache-Control": "public, max-age=31536000, immutable",
+          },
+        });
+      }
+
       if (url.pathname === "/login") {
         const target = `/auth${url.search || ""}`;
         return new Response(null, {
