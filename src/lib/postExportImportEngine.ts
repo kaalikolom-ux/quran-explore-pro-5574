@@ -153,7 +153,7 @@ export function exportToWordPressXml(articles: ArticleExportItem[]): string {
     }
 
     const authName = a.author?.name_bn || a.author?.name_en || "আলম এম.";
-    const authSlug = bnToEnSlug(authName, "author");
+    const authSlug = a.author?.slug || bnToEnSlug(authName, "author");
     if (!authorMap.has(authSlug)) {
       authorMap.set(authSlug, { name: authName, slug: authSlug });
     }
@@ -193,6 +193,7 @@ export function exportToWordPressXml(articles: ArticleExportItem[]): string {
       const catName = art.category?.name_bn || art.category?.name_en || "কুরআনিক";
       const catSlug = art.category?.slug || bnToEnSlug(catName, "cat");
       const authName = art.author?.name_bn || art.author?.name_en || "আলম এম.";
+      const authSlug = art.author?.slug || bnToEnSlug(authName, "author");
       const postStatus = art.published && !art.deleted_at ? "publish" : "draft";
 
       const tagsXml = (art.tags || [])
