@@ -135,27 +135,198 @@ export function filterArticlesForExport(
 /* 2. EXPORT IMPLEMENTATIONS                                                  */
 /* ========================================================================== */
 
+export interface AuthorMetaInfo {
+  id: string;
+  name_bn: string;
+  name_en: string;
+  slug: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  role: "administrator" | "author";
+}
+
+/**
+ * Canonical Author Mapping for Quran Explore Pro (কুরআন অন্বেষা).
+ * Guarantees all 7 site authors have persistent, unique WordPress-compliant slugs and correct roles.
+ */
+export const KNOWN_AUTHORS_MAP: Record<string, AuthorMetaInfo> = {
+  // 1. আলম এম. (Alam M) - Admin & Founder
+  "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1": {
+    id: "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    name_bn: "আলম এম.",
+    name_en: "Alam M",
+    slug: "alam-m",
+    first_name: "আলম",
+    last_name: "এম.",
+    email: "alam@quraan.bd",
+    role: "administrator",
+  },
+  // 2. তাওফিক উসমানি (Tawfiq Usmani)
+  "113fa30d-a5f5-4ba3-8863-7496f6404257": {
+    id: "113fa30d-a5f5-4ba3-8863-7496f6404257",
+    name_bn: "তাওফিক উসমানি",
+    name_en: "Tawfiq Usmani",
+    slug: "tawfiq-usmani",
+    first_name: "তাওফিক",
+    last_name: "উসমানি",
+    email: "tawfiq@quraan.bd",
+    role: "author",
+  },
+  "5b11dcbc-f2c6-4be7-ad4e-e4da21823f93": {
+    id: "113fa30d-a5f5-4ba3-8863-7496f6404257",
+    name_bn: "তাওফিক উসমানি",
+    name_en: "Tawfiq Usmani",
+    slug: "tawfiq-usmani",
+    first_name: "তাওফিক",
+    last_name: "উসমানি",
+    email: "tawfiq@quraan.bd",
+    role: "author",
+  },
+  // 3. শফিকুল ইসলাম (Shafiqul Islam)
+  "947970c2-44be-4b74-bdb5-220f0a98f223": {
+    id: "947970c2-44be-4b74-bdb5-220f0a98f223",
+    name_bn: "শফিকুল ইসলাম",
+    name_en: "Shafiqul Islam",
+    slug: "shafiqul-islam",
+    first_name: "শফিকুল",
+    last_name: "ইসলাম",
+    email: "shafiqul@quraan.bd",
+    role: "author",
+  },
+  // 4. এম. লিয়াকত (Md Liakat)
+  "36db4dd6-c85d-472c-9685-66488486c8b8": {
+    id: "36db4dd6-c85d-472c-9685-66488486c8b8",
+    name_bn: "এম. লিয়াকত",
+    name_en: "Md Liakat",
+    slug: "md-liakat",
+    first_name: "এম.",
+    last_name: "লিয়াকত",
+    email: "liakat@quraan.bd",
+    role: "author",
+  },
+  // 5. এআর প্রধান (AR Prodhan)
+  "d70139dc-cebc-4e25-a2cc-80c92a18b021": {
+    id: "d70139dc-cebc-4e25-a2cc-80c92a18b021",
+    name_bn: "এআর প্রধান",
+    name_en: "AR Prodhan",
+    slug: "ar-prodhan",
+    first_name: "এআর",
+    last_name: "প্রধান",
+    email: "arprodhan@quraan.bd",
+    role: "author",
+  },
+  // 6. আব্দুর রহমান (Abdur Rahman)
+  "8294f018-d8df-470b-a7ed-312dff34be4e": {
+    id: "8294f018-d8df-470b-a7ed-312dff34be4e",
+    name_bn: "আব্দুর রহমান",
+    name_en: "Abdur Rahman",
+    slug: "abdur-rahman",
+    first_name: "আব্দুর",
+    last_name: "রহমান",
+    email: "abdurrahman@quraan.bd",
+    role: "author",
+  },
+  // 7. খাজা মইন উদ্দিন (Khaza Moyin Uddin)
+  "1b5d0b4e-530f-4f2a-9bc2-9e4381efef31": {
+    id: "1b5d0b4e-530f-4f2a-9bc2-9e4381efef31",
+    name_bn: "খাজা মইন উদ্দিন",
+    name_en: "Khaza Moyin Uddin",
+    slug: "khaza-moyin-uddin",
+    first_name: "খাজা",
+    last_name: "মইন উদ্দিন",
+    email: "khazamoyin@quraan.bd",
+    role: "author",
+  },
+};
+
+export function resolveAuthorMeta(authorObj?: any, authorId?: string | null): AuthorMetaInfo {
+  const targetId = authorObj?.id || authorId || "";
+  if (targetId && KNOWN_AUTHORS_MAP[targetId]) {
+    return KNOWN_AUTHORS_MAP[targetId];
+  }
+
+  const rawBn = (authorObj?.name_bn || "").trim();
+  const rawEn = (authorObj?.name_en || "").trim();
+
+  // Search by Bangla or English name
+  for (const k of Object.values(KNOWN_AUTHORS_MAP)) {
+    if (
+      (rawBn && (rawBn === k.name_bn || rawBn.includes(k.name_bn) || k.name_bn.includes(rawBn))) ||
+      (rawEn && (rawEn.toLowerCase() === k.name_en.toLowerCase() || rawEn.toLowerCase().includes(k.name_en.toLowerCase()) || k.name_en.toLowerCase().includes(rawEn.toLowerCase())))
+    ) {
+      return k;
+    }
+  }
+
+  // Dynamic author fallback
+  const displayName = rawBn || rawEn || "আলম এম.";
+  const nameEn = rawEn || "Author";
+  const slug = (
+    authorObj?.slug ||
+    (rawEn ? rawEn.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") : "") ||
+    "author"
+  ).replace(/^author-?/, "") || "author";
+
+  const isAlam = displayName.includes("আলম") || nameEn.toLowerCase().includes("alam");
+  const parts = displayName.split(/\s+/);
+
+  return {
+    id: targetId || String(Math.abs(hashString(displayName))),
+    name_bn: displayName,
+    name_en: nameEn,
+    slug,
+    first_name: parts[0] || displayName,
+    last_name: parts.slice(1).join(" ") || "",
+    email: `${slug}@quraan.bd`,
+    role: isAlam ? "administrator" : "author",
+  };
+}
+
 /**
  * Generates official WordPress eXtended RSS (WXR 1.2) XML compliant with WordPress exporter.
+ * Seamlessly includes all 7 site authors, proper roles, and 100% matched author logins for post assignment.
  */
-export function exportToWordPressXml(articles: ArticleExportItem[]): string {
+export function exportToWordPressXml(articles: ArticleExportItem[], allSiteAuthors?: any[]): string {
   const now = new Date().toUTCString();
 
-  // Gather unique categories & authors
+  // 1. Gather unique categories
   const categoryMap = new Map<string, { name: string; slug: string }>();
-  const authorMap = new Map<string, { name: string; slug: string }>();
-
   articles.forEach((a) => {
     const catName = a.category?.name_bn || a.category?.name_en || "কুরআনিক";
     const catSlug = a.category?.slug || bnToEnSlug(catName, "cat");
     if (!categoryMap.has(catSlug)) {
       categoryMap.set(catSlug, { name: catName, slug: catSlug });
     }
+  });
 
-    const authName = a.author?.name_bn || a.author?.name_en || "আলম এম.";
-    const authSlug = a.author?.slug || bnToEnSlug(authName, "author");
-    if (!authorMap.has(authSlug)) {
-      authorMap.set(authSlug, { name: authName, slug: authSlug });
+  // 2. Gather ALL 7 canonical authors + any extra from database or articles
+  const authorMap = new Map<string, AuthorMetaInfo>();
+
+  // Pre-seed all 7 canonical Quraan.BD authors
+  const seenSlugs = new Set<string>();
+  Object.values(KNOWN_AUTHORS_MAP).forEach((k) => {
+    if (!seenSlugs.has(k.slug)) {
+      seenSlugs.add(k.slug);
+      authorMap.set(k.slug, k);
+    }
+  });
+
+  // Include any extra authors from allSiteAuthors (database)
+  if (Array.isArray(allSiteAuthors)) {
+    allSiteAuthors.forEach((sa) => {
+      const meta = resolveAuthorMeta(sa, sa.id);
+      if (!authorMap.has(meta.slug)) {
+        authorMap.set(meta.slug, meta);
+      }
+    });
+  }
+
+  // Include any authors found on articles
+  articles.forEach((a) => {
+    const meta = resolveAuthorMeta(a.author, a.author_id);
+    if (!authorMap.has(meta.slug)) {
+      authorMap.set(meta.slug, meta);
     }
   });
 
@@ -177,10 +348,12 @@ export function exportToWordPressXml(articles: ArticleExportItem[]): string {
     <wp:author>
       <wp:author_id>${Math.abs(hashString(a.slug))}</wp:author_id>
       <wp:author_login><![CDATA[${a.slug}]]></wp:author_login>
-      <wp:author_email><![CDATA[${a.slug}@quraan.bd]]></wp:author_email>
-      <wp:author_display_name><![CDATA[${a.name}]]></wp:author_display_name>
-      <wp:author_first_name><![CDATA[${a.name}]]></wp:author_first_name>
-      <wp:author_last_name><![CDATA[]]></wp:author_last_name>
+      <wp:author_email><![CDATA[${a.email}]]></wp:author_email>
+      <wp:author_display_name><![CDATA[${a.name_bn}]]></wp:author_display_name>
+      <wp:author_first_name><![CDATA[${a.first_name}]]></wp:author_first_name>
+      <wp:author_last_name><![CDATA[${a.last_name}]]></wp:author_last_name>
+      <wp:author_role><![CDATA[${a.role}]]></wp:author_role>
+      <wp:role><![CDATA[${a.role}]]></wp:role>
     </wp:author>`
     )
     .join("");
@@ -192,8 +365,7 @@ export function exportToWordPressXml(articles: ArticleExportItem[]): string {
       const dateLocal = dateGmt;
       const catName = art.category?.name_bn || art.category?.name_en || "কুরআনিক";
       const catSlug = art.category?.slug || bnToEnSlug(catName, "cat");
-      const authName = art.author?.name_bn || art.author?.name_en || "আলম এম.";
-      const authSlug = art.author?.slug || bnToEnSlug(authName, "author");
+      const authMeta = resolveAuthorMeta(art.author, art.author_id);
       const postStatus = art.published && !art.deleted_at ? "publish" : "draft";
 
       const tagsXml = (art.tags || [])
@@ -209,7 +381,7 @@ export function exportToWordPressXml(articles: ArticleExportItem[]): string {
       <title><![CDATA[${art.title_bn || art.title_en || "শিরোনামহীন"}]]></title>
       <link>https://www.quraan.bd/articles/${art.slug}</link>
       <pubDate>${pubDate.toUTCString()}</pubDate>
-      <dc:creator><![CDATA[${authSlug}]]></dc:creator>
+      <dc:creator><![CDATA[${authMeta.slug}]]></dc:creator>
       <guid isPermaLink="false">https://www.quraan.bd/?p=${art.id}</guid>
       <description></description>
       <content:encoded><![CDATA[${art.content_bn || art.content_en || ""}]]></content:encoded>
@@ -440,11 +612,19 @@ export function parseWordPressXml(text: string): ParsedImportResult {
       "";
     const fullName = `${firstName} ${lastName}`.trim();
 
-    const bestName = displayName || fullName || login;
+    const matchedKnown = Object.values(KNOWN_AUTHORS_MAP).find(
+      (k) =>
+        k.slug === login.toLowerCase() ||
+        k.name_en.toLowerCase() === login.toLowerCase() ||
+        (displayName && (k.name_bn === displayName || k.name_en.toLowerCase() === displayName.toLowerCase()))
+    );
+
+    const bestName = displayName || matchedKnown?.name_bn || fullName || login;
     if (bestName) {
       if (login) authorLookup.set(login.toLowerCase(), bestName);
       if (displayName) authorLookup.set(displayName.toLowerCase(), bestName);
       if (fullName) authorLookup.set(fullName.toLowerCase(), bestName);
+      if (matchedKnown) authorLookup.set(matchedKnown.slug, matchedKnown.name_bn);
       detectedAuthors.add(bestName);
     }
   });
@@ -471,7 +651,13 @@ export function parseWordPressXml(text: string): ParsedImportResult {
         item.querySelector("creator, dc\\:creator")?.textContent?.trim() ||
         "";
 
-      const resolvedAuthor = (rawCreator ? authorLookup.get(rawCreator.toLowerCase()) : "") || rawCreator;
+      let resolvedAuthor = (rawCreator ? authorLookup.get(rawCreator.toLowerCase()) : "") || rawCreator;
+      if (!resolvedAuthor || resolvedAuthor === rawCreator) {
+        const directKnown = Object.values(KNOWN_AUTHORS_MAP).find(
+          (k) => k.slug === rawCreator.toLowerCase() || k.name_en.toLowerCase() === rawCreator.toLowerCase()
+        );
+        if (directKnown) resolvedAuthor = directKnown.name_bn;
+      }
       if (resolvedAuthor) detectedAuthors.add(resolvedAuthor);
 
       const categoryElements = item.querySelectorAll('category[domain="category"]');

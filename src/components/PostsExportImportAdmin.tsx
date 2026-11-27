@@ -225,7 +225,7 @@ export function PostsExportImportAdmin({
       const dateStr = new Date().toISOString().slice(0, 10);
 
       if (exportFormat === "wordpress") {
-        const xml = exportToWordPressXml(articlesWithFullContent);
+        const xml = exportToWordPressXml(articlesWithFullContent, authorsQuery.data);
         downloadFile(xml, `quran-explore-wordpress-${dateStr}.xml`, "application/xml;charset=utf-8");
         toast.success(`সফলভাবে ${articlesWithFullContent.length}টি পোস্ট WordPress XML আকারে ডাউনলোড হয়েছে!`, { id: toastId });
       } else if (exportFormat === "json") {
