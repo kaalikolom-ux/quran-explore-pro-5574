@@ -208,7 +208,7 @@ export function exportToWordPressXml(articles: ArticleExportItem[]): string {
       <title><![CDATA[${art.title_bn || art.title_en || "শিরোনামহীন"}]]></title>
       <link>https://www.quraan.bd/articles/${art.slug}</link>
       <pubDate>${pubDate.toUTCString()}</pubDate>
-      <dc:creator><![CDATA[${authName}]]></dc:creator>
+      <dc:creator><![CDATA[${authSlug}]]></dc:creator>
       <guid isPermaLink="false">https://www.quraan.bd/?p=${art.id}</guid>
       <description></description>
       <content:encoded><![CDATA[${art.content_bn || art.content_en || ""}]]></content:encoded>
@@ -417,6 +417,37 @@ export function parseWordPressXml(text: string): ParsedImportResult {
   const detectedCategories = new Set<string>();
   const posts: ParsedImportPost[] = [];
 
+  // Parse all <wp:author> elements from the channel header
+  const authorLookup = new Map<string, string>(); // login / name in lowercase -> display name
+  const authorElements = xmlDoc.querySelectorAll("author, wp\\:author");
+  authorElements.forEach((authEl) => {
+    const login =
+      authEl.querySelector("author_login, wp\\:author_login")?.textContent?.trim() ||
+      authEl.getElementsByTagNameNS("*", "author_login")[0]?.textContent?.trim() ||
+      "";
+    const displayName =
+      authEl.querySelector("author_display_name, wp\\:author_display_name")?.textContent?.trim() ||
+      authEl.getElementsByTagNameNS("*", "author_display_name")[0]?.textContent?.trim() ||
+      "";
+    const firstName =
+      authEl.querySelector("author_first_name, wp\\:author_first_name")?.textContent?.trim() ||
+      authEl.getElementsByTagNameNS("*", "author_first_name")[0]?.textContent?.trim() ||
+      "";
+    const lastName =
+      authEl.querySelector("author_last_name, wp\\:author_last_name")?.textContent?.trim() ||
+      authEl.getElementsByTagNameNS("*", "author_last_name")[0]?.textContent?.trim() ||
+      "";
+    const fullName = `${firstName} ${lastName}`.trim();
+
+    const bestName = displayName || fullName || login;
+    if (bestName) {
+      if (login) authorLookup.set(login.toLowerCase(), bestName);
+      if (displayName) authorLookup.set(displayName.toLowerCase(), bestName);
+      if (fullName) authorLookup.set(fullName.toLowerCase(), bestName);
+      detectedAuthors.add(bestName);
+    }
+  });
+
   const items = xmlDoc.querySelectorAll("item");
   items.forEach((item, index) => {
     const postType = item.querySelector("post_type")?.textContent || "post";
@@ -434,9 +465,13 @@ export function parseWordPressXml(text: string): ParsedImportResult {
         "";
       const postDate = item.querySelector("post_date")?.textContent || new Date().toISOString();
       const postName = item.querySelector("post_name")?.textContent?.trim();
-      const creator = item.getElementsByTagNameNS("*", "creator")[0]?.textContent?.trim() || "";
+      const rawCreator =
+        item.getElementsByTagNameNS("*", "creator")[0]?.textContent?.trim() ||
+        item.querySelector("creator, dc\\:creator")?.textContent?.trim() ||
+        "";
 
-      if (creator) detectedAuthors.add(creator);
+      const resolvedAuthor = (rawCreator ? authorLookup.get(rawCreator.toLowerCase()) : "") || rawCreator;
+      if (resolvedAuthor) detectedAuthors.add(resolvedAuthor);
 
       const categoryElements = item.querySelectorAll('category[domain="category"]');
       const tagElements = item.querySelectorAll('category[domain="post_tag"]');
@@ -461,7 +496,7 @@ export function parseWordPressXml(text: string): ParsedImportResult {
         excerpt_bn: cleanExcerpt,
         excerpt_en: cleanExcerpt,
         cover_image_url: extractFirstImage(content),
-        author_name: creator || undefined,
+        author_name: resolvedAuthor || undefined,
         category_name: rawCategory || undefined,
         tags: rawTags,
         published: status === "publish",

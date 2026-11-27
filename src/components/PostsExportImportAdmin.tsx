@@ -330,30 +330,76 @@ export function PostsExportImportAdmin({
     try {
       const dbAuthors = authorsQuery.data || [];
       const dbCategories = categoriesQuery.data || [];
+      const token = getStoredAuthToken();
 
       // 1. Author Mapping & Auto Insertion
       const authorMap = new Map<string, string>();
       dbAuthors.forEach((a) => {
-        authorMap.set(a.name_bn.toLowerCase(), a.id);
-        if (a.name_en) authorMap.set(a.name_en.toLowerCase(), a.id);
+        if (a.id) {
+          if (a.name_bn) authorMap.set(a.name_bn.toLowerCase().trim(), a.id);
+          if (a.name_en) authorMap.set(a.name_en.toLowerCase().trim(), a.id);
+          if (a.slug) authorMap.set(a.slug.toLowerCase().trim(), a.id);
+        }
       });
 
       if (importOptions.keepAuthor && parsedData.detectedAuthors.length > 0) {
         for (const authName of parsedData.detectedAuthors) {
-          if (!authorMap.has(authName.toLowerCase())) {
-            const { data: newAuth } = await supabase
-              .from("authors")
-              .insert({
-                name_bn: authName,
-                name_en: authName,
-                bio_bn: "লেখক ও গবেষক",
-                bio_en: "Author & Contributor",
-              })
-              .select("id, name_bn")
-              .maybeSingle();
+          const cleanName = authName.trim();
+          if (!cleanName) continue;
+          if (!authorMap.has(cleanName.toLowerCase())) {
+            let createdId: string | null = null;
 
-            if (newAuth) {
-              authorMap.set(newAuth.name_bn.toLowerCase(), newAuth.id);
+            // 1a. Insert into Cloudflare D1
+            if (token) {
+              try {
+                const res = await fetch("/api/public/authors", {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                  },
+                  body: JSON.stringify({
+                    action: "save",
+                    name_bn: cleanName,
+                    name_en: cleanName,
+                    bio_bn: "লেখক ও গবেষক",
+                    bio_en: "Author & Contributor",
+                  }),
+                });
+                if (res.ok) {
+                  const json = await res.json();
+                  if (json && json.ok && json.id) {
+                    createdId = json.id;
+                  }
+                }
+              } catch (e) {
+                console.error("D1 author auto-create error:", e);
+              }
+            }
+
+            // 1b. Insert into Supabase (dual-support fallback)
+            try {
+              const { data: newAuth } = await supabase
+                .from("authors")
+                .insert({
+                  ...(createdId ? { id: createdId } : {}),
+                  name_bn: cleanName,
+                  name_en: cleanName,
+                  bio_bn: "লেখক ও গবেষক",
+                  bio_en: "Author & Contributor",
+                })
+                .select("id, name_bn")
+                .maybeSingle();
+
+              if (!createdId && newAuth?.id) {
+                createdId = newAuth.id;
+              }
+            } catch (e) {
+              // Ignore Supabase error if already exists or D1 primary
+            }
+
+            if (createdId) {
+              authorMap.set(cleanName.toLowerCase(), createdId);
             }
           }
         }
@@ -362,28 +408,74 @@ export function PostsExportImportAdmin({
       // 2. Category Mapping & Auto Insertion
       const categoryMap = new Map<string, string>();
       dbCategories.forEach((c) => {
-        categoryMap.set(c.name_bn.toLowerCase(), c.id);
-        if (c.name_en) categoryMap.set(c.name_en.toLowerCase(), c.id);
+        if (c.id) {
+          if (c.name_bn) categoryMap.set(c.name_bn.toLowerCase().trim(), c.id);
+          if (c.name_en) categoryMap.set(c.name_en.toLowerCase().trim(), c.id);
+          if (c.slug) categoryMap.set(c.slug.toLowerCase().trim(), c.id);
+        }
       });
 
       if (importOptions.keepCategory && parsedData.detectedCategories.length > 0) {
         for (const catName of parsedData.detectedCategories) {
-          if (!categoryMap.has(catName.toLowerCase())) {
-            const catSlug = bnToEnSlug(catName, "cat");
-            const { data: newCat } = await supabase
-              .from("categories")
-              .insert({
-                name_bn: catName,
-                name_en: catName,
-                slug: catSlug,
-                show_in_menu: false,
-                sort_order: 10,
-              })
-              .select("id, name_bn")
-              .maybeSingle();
+          const cleanCat = catName.trim();
+          if (!cleanCat || cleanCat.toLowerCase() === "uncategorized") continue;
+          if (!categoryMap.has(cleanCat.toLowerCase())) {
+            const catSlug = bnToEnSlug(cleanCat, "cat");
+            let createdCatId: string | null = null;
 
-            if (newCat) {
-              categoryMap.set(newCat.name_bn.toLowerCase(), newCat.id);
+            // 2a. Insert into Cloudflare D1
+            if (token) {
+              try {
+                const res = await fetch("/api/public/categories", {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`,
+                  },
+                  body: JSON.stringify({
+                    action: "save",
+                    slug: catSlug,
+                    name_bn: cleanCat,
+                    name_en: cleanCat,
+                    sort_order: 10,
+                    show_in_menu: false,
+                  }),
+                });
+                if (res.ok) {
+                  const json = await res.json();
+                  if (json && json.ok && json.id) {
+                    createdCatId = json.id;
+                  }
+                }
+              } catch (e) {
+                console.error("D1 category auto-create error:", e);
+              }
+            }
+
+            // 2b. Insert into Supabase (dual-support fallback)
+            try {
+              const { data: newCat } = await supabase
+                .from("categories")
+                .insert({
+                  ...(createdCatId ? { id: createdCatId } : {}),
+                  name_bn: cleanCat,
+                  name_en: cleanCat,
+                  slug: catSlug,
+                  show_in_menu: false,
+                  sort_order: 10,
+                })
+                .select("id, name_bn")
+                .maybeSingle();
+
+              if (!createdCatId && newCat?.id) {
+                createdCatId = newCat.id;
+              }
+            } catch (e) {
+              // Ignore Supabase error if already exists or D1 primary
+            }
+
+            if (createdCatId) {
+              categoryMap.set(cleanCat.toLowerCase(), createdCatId);
             }
           }
         }
@@ -397,13 +489,26 @@ export function PostsExportImportAdmin({
         const item = parsedData.posts[i];
 
         let resolvedAuthorId = fallbackAuthorId || null;
-        if (importOptions.keepAuthor && item.author_name && authorMap.has(item.author_name.toLowerCase())) {
-          resolvedAuthorId = authorMap.get(item.author_name.toLowerCase()) || null;
+        if (importOptions.keepAuthor && item.author_name) {
+          const key = item.author_name.toLowerCase().trim();
+          if (authorMap.has(key)) {
+            resolvedAuthorId = authorMap.get(key) || null;
+          }
+        }
+        // Fallback: If still no author resolved, use fallbackAuthorId, and if none, first dbAuthor
+        if (!resolvedAuthorId) {
+          resolvedAuthorId = fallbackAuthorId || dbAuthors[0]?.id || null;
         }
 
         let resolvedCategoryId = fallbackCategoryId || null;
-        if (importOptions.keepCategory && item.category_name && categoryMap.has(item.category_name.toLowerCase())) {
-          resolvedCategoryId = categoryMap.get(item.category_name.toLowerCase()) || null;
+        if (importOptions.keepCategory && item.category_name) {
+          const key = item.category_name.toLowerCase().trim();
+          if (categoryMap.has(key)) {
+            resolvedCategoryId = categoryMap.get(key) || null;
+          }
+        }
+        if (!resolvedCategoryId) {
+          resolvedCategoryId = fallbackCategoryId || dbCategories[0]?.id || null;
         }
 
         let finalSlug = importOptions.keepPermalink && item.slug ? item.slug : bnToEnSlug(item.title_bn, String(i));
@@ -436,7 +541,6 @@ export function PostsExportImportAdmin({
       const chunkSize = 50;
       let insertedCount = 0;
 
-      const token = getStoredAuthToken();
       for (let i = 0; i < articlesToInsert.length; i += chunkSize) {
         const chunk = articlesToInsert.slice(i, i + chunkSize);
         
