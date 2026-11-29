@@ -17,6 +17,7 @@ import {
   Compass,
   Download,
   ChevronRight,
+  ExternalLink,
   Layers,
   Flame,
   Eye,
@@ -45,6 +46,7 @@ export function SiteBottomBar() {
   const { data: featuredArticles = [] } = useFeaturedArticles();
   const [featuredAccordionOpen, setFeaturedAccordionOpen] = useState(false);
   const [topicsAccordionOpen, setTopicsAccordionOpen] = useState(false);
+  const [speedTestAccordionOpen, setSpeedTestAccordionOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { user } = useSession();
   const routerState = useRouterState();
@@ -118,10 +120,10 @@ export function SiteBottomBar() {
     { to: "/readme", label: lang === "bn" ? "অন্বেষা" : "Onnesha", icon: Compass },
     { to: "/contact", label: lang === "bn" ? "যোগাযোগ" : "Contact", icon: Mail },
     {
-      to: "https://testmynet.quraan.bd/",
+      to: "/speedtest",
       label: lang === "bn" ? "গতি যাচাই" : "TestMyNet",
       icon: Gauge,
-      external: true,
+      isSpeedTest: true,
     },
   ];
 
@@ -296,6 +298,66 @@ export function SiteBottomBar() {
                   ? currentPath === item.to && searchTab === item.search.tab
                   : currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
                 const isHome = item.to === "/";
+
+                if (item.isSpeedTest) {
+                  return (
+                    <div key="speedtest-mobile" className="space-y-1">
+                      <button
+                        type="button"
+                        onClick={() => setSpeedTestAccordionOpen((prev) => !prev)}
+                        className={`group w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                          speedTestAccordionOpen
+                            ? "bg-[#b88e58] text-black font-bold shadow-xs [&>svg]:text-black"
+                            : "text-foreground/90 hover:bg-[#b88e58] hover:text-black hover:font-bold [&:hover>svg]:text-black"
+                        }`}
+                      >
+                        <div className="flex items-center gap-3">
+                          <Gauge className={`size-4 shrink-0 transition-colors ${speedTestAccordionOpen ? "text-black" : "text-muted-foreground group-hover:text-black"}`} />
+                          <span className={speedTestAccordionOpen ? "text-black font-bold" : "group-hover:text-black group-hover:font-bold"}>{item.label}</span>
+                        </div>
+                        <ChevronDown className={`size-4 transition-transform duration-200 ${speedTestAccordionOpen ? "rotate-180 text-black" : "text-muted-foreground group-hover:text-black"}`} />
+                      </button>
+
+                      {speedTestAccordionOpen && (
+                        <div className="pl-4 space-y-1 my-1.5 border-l-2 border-[#b88e58]/30 ml-5 animate-in fade-in-50 duration-150">
+                          {/* ১। গুগল পেজস্পিড ইনসাইটস */}
+                          <a
+                            href="https://pagespeed.quraan.bd/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setMobileOpen(false)}
+                            className="group flex items-center justify-between px-3 py-2 rounded-lg text-xs text-muted-foreground hover:bg-[#b88e58] hover:text-black hover:font-bold transition-colors"
+                          >
+                            <div className="flex items-center gap-2">
+                              <Zap className="size-3.5 text-emerald-500 group-hover:text-black shrink-0" />
+                              <span className="group-hover:text-black font-medium">
+                                {lang === "bn" ? "গুগল পেজস্পিড ইনসাইটস" : "Google PageSpeed Insights"}
+                              </span>
+                            </div>
+                            <ExternalLink className="size-3 opacity-60 group-hover:opacity-100 group-hover:text-black shrink-0" />
+                          </a>
+
+                          {/* ২। ইন্টারনেট গতি পরীক্ষা */}
+                          <a
+                            href="https://testmynet.quraan.bd/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setMobileOpen(false)}
+                            className="group flex items-center justify-between px-3 py-2 rounded-lg text-xs text-muted-foreground hover:bg-[#b88e58] hover:text-black hover:font-bold transition-colors"
+                          >
+                            <div className="flex items-center gap-2">
+                              <Gauge className="size-3.5 text-amber-500 group-hover:text-black shrink-0" />
+                              <span className="group-hover:text-black font-medium">
+                                {lang === "bn" ? "ইন্টারনেট গতি পরীক্ষা" : "Internet Speed Test"}
+                              </span>
+                            </div>
+                            <ExternalLink className="size-3 opacity-60 group-hover:opacity-100 group-hover:text-black shrink-0" />
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
 
                 if (item.external) {
                   return (

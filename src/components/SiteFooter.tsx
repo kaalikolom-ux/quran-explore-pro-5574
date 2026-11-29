@@ -207,13 +207,22 @@ export function SiteFooter() {
               {t("contact")}
             </Link>
             <a
+              href="https://pagespeed.quraan.bd/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={footerLinkClass}
+              title={lang === "en" ? "Google PageSpeed Insights" : "গুগল পেজস্পিড ইনসাইটস"}
+            >
+              {lang === "en" ? "Google PageSpeed Insights" : "গুগল পেজস্পিড ইনসাইটস"}
+            </a>
+            <a
               href="https://testmynet.quraan.bd/"
               target="_blank"
               rel="noopener noreferrer"
               className={footerLinkClass}
-              title={lang === "en" ? "TestMyNet Speed Test" : "ইন্টারনেট গতি যাচাই (TestMyNet)"}
+              title={lang === "en" ? "Internet Speed Test (TestMyNet)" : "ইন্টারনেট গতি পরীক্ষা (TestMyNet)"}
             >
-              {lang === "en" ? "TestMyNet" : "গতি যাচাই"}
+              {lang === "en" ? "Internet Speed Test" : "ইন্টারনেট গতি পরীক্ষা"}
             </a>
             <a href="/sitemap.xml" className="sr-only">
               XML Sitemap

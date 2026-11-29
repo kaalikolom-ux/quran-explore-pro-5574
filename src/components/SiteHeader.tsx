@@ -19,6 +19,7 @@ import {
   Compass,
   Download,
   ChevronRight,
+  ExternalLink,
   Flame,
   Eye,
   Layers,
@@ -85,6 +86,7 @@ export function SiteHeader() {
   const [articlesDropdownOpen, setArticlesDropdownOpen] = useState(false);
   const [photocardDropdownOpen, setPhotocardDropdownOpen] = useState(false);
   const [lexiconDropdownOpen, setLexiconDropdownOpen] = useState(false);
+  const [speedTestDropdownOpen, setSpeedTestDropdownOpen] = useState(false);
   const [topicSubmenuOpen, setTopicSubmenuOpen] = useState(false);
   const [featuredSubmenuOpen, setFeaturedSubmenuOpen] = useState(false);
   const { user } = useSession();
@@ -99,6 +101,7 @@ export function SiteHeader() {
     setArticlesDropdownOpen(false);
     setPhotocardDropdownOpen(false);
     setLexiconDropdownOpen(false);
+    setSpeedTestDropdownOpen(false);
     setTopicSubmenuOpen(false);
     setFeaturedSubmenuOpen(false);
     if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
@@ -167,10 +170,10 @@ export function SiteHeader() {
     { to: "/readme", label: lang === "bn" ? "অন্বেষা" : "Onnesha", icon: Compass },
     { to: "/contact", label: lang === "bn" ? "যোগাযোগ" : "Contact", icon: Mail },
     {
-      to: "https://testmynet.quraan.bd/",
+      to: "/speedtest",
       label: lang === "bn" ? "গতি যাচাই" : "TestMyNet",
       icon: Gauge,
-      external: true,
+      isSpeedTest: true,
     },
   ];
 
@@ -579,21 +582,84 @@ export function SiteHeader() {
                 );
               }
 
-              if (item.external) {
+              if (item.isSpeedTest) {
                 return (
-                  <a
+                  <div
                     key={item.to}
-                    href={item.to}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={item.label}
-                    className="group golden-hover flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2 2xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap cursor-pointer text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black hover:font-bold hover:shadow-xs"
+                    className="relative"
+                    onMouseEnter={() => setSpeedTestDropdownOpen(true)}
+                    onMouseLeave={() => setSpeedTestDropdownOpen(false)}
                   >
-                    <Icon className="size-3.5 shrink-0 transition-colors text-muted-foreground dark:text-zinc-400 group-hover:text-black" />
-                    <span className="transition-colors text-foreground/90 dark:text-zinc-200 group-hover:text-black group-hover:font-bold">
-                      {item.label}
-                    </span>
-                  </a>
+                    <button
+                      type="button"
+                      title={item.label}
+                      onClick={() => setSpeedTestDropdownOpen((prev) => !prev)}
+                      className={`group flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2 2xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap cursor-pointer ${
+                        speedTestDropdownOpen
+                          ? "golden-active bg-[#b88e58] hover:bg-[#c99f66] text-black font-bold shadow-[0_2px_10px_rgba(184,142,88,0.35)]"
+                          : "golden-hover text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black hover:font-bold hover:shadow-xs"
+                      }`}
+                    >
+                      <Gauge className={`size-3.5 shrink-0 transition-colors ${speedTestDropdownOpen ? "text-black" : "text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
+                      <span className={`transition-colors ${speedTestDropdownOpen ? "text-black font-bold" : "text-foreground/90 dark:text-zinc-200 group-hover:text-black group-hover:font-bold"}`}>{item.label}</span>
+                      <ChevronRight className={`size-3 transition-transform ml-0.5 ${speedTestDropdownOpen ? "rotate-90 text-black opacity-90" : "opacity-70 text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
+                    </button>
+
+                    {/* সাব-মেনু: ১. গুগল পেজস্পিড ইনসাইটস ও ২. ইন্টারনেট গতি পরীক্ষা */}
+                    {speedTestDropdownOpen && (
+                      <div className="absolute top-full right-0 pt-1 z-50 min-w-[270px] animate-in fade-in-50 zoom-in-95 duration-100">
+                        <div className="rounded-xl border border-border/80 bg-popover/98 backdrop-blur-md p-1.5 shadow-xl text-xs space-y-1">
+                          {/* ১। গুগল পেজস্পিড ইনসাইটস */}
+                          <a
+                            href="https://pagespeed.quraan.bd/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setSpeedTestDropdownOpen(false)}
+                            className="group golden-hover flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black transition-colors"
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <span className="p-1 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 group-hover:bg-black/20 group-hover:text-black shrink-0">
+                                <Zap className="size-3.5" />
+                              </span>
+                              <div className="flex flex-col">
+                                <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-black">
+                                  {lang === "bn" ? "গুগল পেজস্পিড ইনসাইটস" : "Google PageSpeed Insights"}
+                                </span>
+                                <span className="text-[10px] text-muted-foreground group-hover:text-black/80 font-mono">
+                                  pagespeed.quraan.bd
+                                </span>
+                              </div>
+                            </div>
+                            <ExternalLink className="size-3 opacity-60 group-hover:opacity-100 group-hover:text-black shrink-0" />
+                          </a>
+
+                          {/* ২। ইন্টারনেট গতি পরীক্ষা */}
+                          <a
+                            href="https://testmynet.quraan.bd/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setSpeedTestDropdownOpen(false)}
+                            className="group golden-hover flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black transition-colors"
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <span className="p-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 group-hover:bg-black/20 group-hover:text-black shrink-0">
+                                <Gauge className="size-3.5" />
+                              </span>
+                              <div className="flex flex-col">
+                                <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-black">
+                                  {lang === "bn" ? "ইন্টারনেট গতি পরীক্ষা" : "Internet Speed Test"}
+                                </span>
+                                <span className="text-[10px] text-muted-foreground group-hover:text-black/80 font-mono">
+                                  testmynet.quraan.bd
+                                </span>
+                              </div>
+                            </div>
+                            <ExternalLink className="size-3 opacity-60 group-hover:opacity-100 group-hover:text-black shrink-0" />
+                          </a>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 );
               }
 
