@@ -293,6 +293,7 @@ export function applySecurityHeaders(
       headers.set("Content-Security-Policy", buildCsp(undefined, true));
     }
   } else {
+    headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
     if (!headers.has("X-Frame-Options")) {
       headers.set("X-Frame-Options", "SAMEORIGIN");
     }
@@ -543,6 +544,24 @@ export default {
       if (url.pathname === "/sitemap_index.xml" || url.pathname === "/wp-sitemap.xml") {
         url.pathname = "/sitemap.xml";
         return Response.redirect(url.toString(), 301);
+      }
+
+      if (url.pathname === "/.well-known/security.txt") {
+        const h = new Headers({
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "public, max-age=86400",
+        });
+        applySecurityHeaders(h, false, false);
+        return new Response(
+          [
+            "Contact: mailto:kaali.kolom@gmail.com",
+            "Expires: 2027-11-29T00:00:00.000Z",
+            "Preferred-Languages: en, bn",
+            "Canonical: https://www.quraan.bd/.well-known/security.txt",
+            "",
+          ].join("\n"),
+          { status: 200, headers: h },
+        );
       }
 
       // 301 Redirect: 'পরিচিতি' (/about) এবং /onnesha পেজ 'অন্বেষা' (/readme)-তে মার্জ করা হয়েছে
