@@ -37,6 +37,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 export const Route = createFileRoute("/lexicon/")({
   head: () => ({
@@ -577,24 +578,8 @@ function QuranLexiconPage() {
       
       {/* ১. পেইজ হিরো ব্যানার — হোম পেইজের আদলে লাইট ও ডার্ক মোডের পূর্ণাঙ্গ লাক্সারি থিম */}
       <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300">
-        {/* শুধুমাত্র পিওর ব্যাকগ্রাউন্ড ইমেজ (হোম পেইজের মতো হুবহু লাইটওয়েট রেসপনসিভ ওয়েবপি) */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
-          <picture className="w-full h-full">
-            <source media="(max-width: 640px)" srcSet="/images/hero-bg-sm.webp" width="480" height="320" />
-            <source media="(max-width: 1024px)" srcSet="/images/hero-bg-mobile.webp" width="720" height="480" />
-            <img
-              src="/images/hero-bg.webp"
-              alt="কুরআনিক আরবি শব্দকোষ ও বিজ্ঞানভিত্তিক অর্থ"
-              width="1024"
-              height="682"
-              className="w-full h-full object-cover object-center -scale-x-100 select-none pointer-events-none opacity-30 sm:opacity-35 mix-blend-multiply filter sepia-[0.9] contrast-[1.25] dark:opacity-40 dark:mix-blend-normal dark:filter-none transition-all duration-300"
-              loading="eager"
-              decoding="async"
-            />
-          </picture>
-          {/* Sepia warm radiant ambient tint overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#d3b88e]/35 via-transparent to-[#fbf7ee]/70 dark:hidden pointer-events-none" />
-        </div>
+        {/* পিওর সিএসএস অ্যাম্বিয়েন্ট ব্যাকগ্রাউন্ড আবহ */}
+        <PageHeroBackground fadeBottom />
 
         <div className={`relative z-10 mx-auto px-4 text-center transition-all duration-300 ${isGlossaryExpanded ? "max-w-7xl xl:max-w-[1450px]" : "max-w-5xl"}`}>
           <div className="max-w-3xl mx-auto">

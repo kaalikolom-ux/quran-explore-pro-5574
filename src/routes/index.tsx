@@ -481,35 +481,8 @@ function HomePage() {
         id="hero-section"
         className="relative overflow-hidden text-foreground pb-6 sm:pb-16 min-h-0 sm:min-h-[500px] contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 scroll-mt-16 sm:scroll-mt-20"
       >
-        {/* শুধুমাত্র পিওর ব্যাকগ্রাউন্ড ইমেজ (মোবাইলে লাইটওয়েট ১৩KB ওয়েবপি, ডেস্কে পূর্ণাঙ্গ) */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
-          <picture className="w-full h-full">
-            <source
-              media="(max-width: 640px)"
-              srcSet="/images/hero-bg-sm.webp"
-              width="480"
-              height="320"
-            />
-            <source
-              media="(max-width: 1024px)"
-              srcSet="/images/hero-bg-mobile.webp"
-              width="720"
-              height="480"
-            />
-            <img
-              src="/images/hero-bg.webp"
-              alt="কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ ও গবেষণা | Quran Explorer"
-              title="কুরআন অন্বেষা — শব্দে শব্দে বাংলা অনুবাদ ও গবেষণা | Quran Explorer"
-              width="1024"
-              height="682"
-              className="w-full h-full object-cover object-center -scale-x-100 select-none pointer-events-none opacity-30 sm:opacity-35 mix-blend-multiply filter sepia-[0.9] contrast-[1.25] dark:opacity-40 dark:mix-blend-normal dark:filter-none transition-all duration-300"
-              loading="eager"
-              decoding="async"
-            />
-          </picture>
-          {/* Sepia warm radiant ambient tint overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#d3b88e]/35 via-transparent to-[#f1e2cb]/80 dark:hidden pointer-events-none" />
-        </div>
+        {/* পিওর সিএসএস অ্যাম্বিয়েন্ট ব্যাকগ্রাউন্ড আবহ (জিরো রাস্টার ইমেজ ওভারহেড) */}
+        <PageHeroBackground fadeBottom />
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-3 sm:pt-10 md:pt-12 flex flex-col items-center text-center sm:items-start sm:text-left">
           {/* স্ক্রিন রিডার ও এসইও ক্রলারদের জন্য অ্যাক্সেসিবল H1 */}
