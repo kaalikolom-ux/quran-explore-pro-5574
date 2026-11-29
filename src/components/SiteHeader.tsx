@@ -32,7 +32,8 @@ import {
   ShieldCheck,
   Clock,
   HelpCircle,
-  BarChart3
+  BarChart3,
+  ArrowRight
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePrefs, type ThemeMode } from "@/lib/prefs";
@@ -704,6 +705,22 @@ export function SiteHeader() {
                               </a>
                             </div>
                           </div>
+
+                          {/* ৪। স্পিড টেস্ট হাব ও ফুল ড্যাশবোর্ড */}
+                          <Link
+                            to="/speedtest"
+                            onClick={() => setSpeedTestDropdownOpen(false)}
+                            className="group/hub flex items-center justify-between p-2 rounded-xl bg-[#b88e58]/15 hover:bg-[#b88e58] hover:text-black border border-[#b88e58]/40 transition-all font-semibold text-[11px]"
+                            title={lang === "bn" ? "স্পিড টেস্ট ও পারফরম্যান্স হাব ড্যাশবোর্ড দেখুন" : "View Full Speed Test Hub"}
+                          >
+                            <div className="flex items-center gap-1.5">
+                              <Sparkles className="size-3 text-[#a16e03] dark:text-[#b88e58] group-hover/hub:text-black shrink-0" />
+                              <span className="text-foreground group-hover/hub:text-black">
+                                {lang === "bn" ? "সকল টুলস ও বিস্তারিত ড্যাশবোর্ড" : "All Tools & Full Dashboard"}
+                              </span>
+                            </div>
+                            <ArrowRight className="size-3 opacity-60 group-hover/hub:opacity-100 group-hover/hub:text-black shrink-0" />
+                          </Link>
                         </div>
                       </div>
                     )}

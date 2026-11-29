@@ -26,6 +26,7 @@ import {
   Zap,
   Sliders,
   ShieldCheck,
+  ArrowRight,
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePrefs } from "@/lib/prefs";
@@ -395,6 +396,19 @@ export function SiteBottomBar() {
                               </a>
                             </div>
                           </div>
+
+                          {/* ৪। স্পিড টেস্ট হাব ও ফুল ড্যাশবোর্ড */}
+                          <Link
+                            to="/speedtest"
+                            onClick={() => setMobileOpen(false)}
+                            className="flex items-center justify-between px-2.5 py-2 rounded-lg text-xs bg-[#b88e58]/20 text-foreground font-semibold hover:bg-[#b88e58] hover:text-black transition-colors"
+                          >
+                            <div className="flex items-center gap-1.5">
+                              <Sparkles className="size-3 text-[#a16e03] dark:text-[#b88e58]" />
+                              <span>{lang === "bn" ? "স্পিড টেস্ট হাব ও ফুল ড্যাশবোর্ড" : "Speed Test Hub & Dashboard"}</span>
+                            </div>
+                            <ArrowRight className="size-3 opacity-60" />
+                          </Link>
                         </div>
                       )}
                     </div>

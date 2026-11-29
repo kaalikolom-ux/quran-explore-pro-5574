@@ -12,6 +12,7 @@ async function main() {
   // 1. Static Core Pages
   const corePages = [
     { url: `${BASE_URL}/`, priority: "1.0", changefreq: "daily" },
+    { url: `${BASE_URL}/speedtest`, priority: "0.95", changefreq: "daily" },
     { url: `${BASE_URL}/photocard`, priority: "0.9", changefreq: "weekly" },
     { url: `${BASE_URL}/articles`, priority: "0.9", changefreq: "daily" },
     { url: `${BASE_URL}/articles/topics`, priority: "0.85", changefreq: "weekly" },
@@ -185,6 +186,11 @@ async function main() {
 
   // 5. Generate Secondary Tools / Speed Test Sitemap (sitemap2.xml)
   const toolPages = [
+    {
+      url: `${BASE_URL}/speedtest`,
+      priority: "0.95",
+      changefreq: "daily",
+    },
     {
       url: "https://testmynet.quraan.bd/",
       priority: "0.85",

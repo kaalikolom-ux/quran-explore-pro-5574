@@ -206,6 +206,13 @@ export function SiteFooter() {
             <Link to="/contact" className={footerLinkClass}>
               {t("contact")}
             </Link>
+            <Link
+              to="/speedtest"
+              className={`${footerLinkClass} text-[#b88e58] dark:text-[#ecd599] font-bold`}
+              title="স্পিড টেস্ট ও পারফরম্যান্স হাব"
+            >
+              {lang === "en" ? "Speed Test Hub" : "স্পিড টেস্ট হাব"}
+            </Link>
             <a
               href="https://testmynet.quraan.bd/"
               target="_blank"

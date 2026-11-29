@@ -550,6 +550,11 @@ export default {
         return Response.redirect("https://www.quraan.bd/readme", 301);
       }
 
+      // 301 Redirect: /speed-test -> /speedtest
+      if (url.pathname === "/speed-test" || url.pathname === "/speed-test/") {
+        return Response.redirect("https://www.quraan.bd/speedtest", 301);
+      }
+
       // Legacy cPanel suspendedpage.cgi (Soft 404 cleanup from July 2026)
       if (url.pathname.startsWith("/cgi-sys/")) {
         return Response.redirect("https://www.quraan.bd/", 301);

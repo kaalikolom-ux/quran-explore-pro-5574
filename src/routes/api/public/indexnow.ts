@@ -6,11 +6,13 @@ const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 
 const DEFAULT_URLS = [
   `https://${HOST}/`,
+  `https://${HOST}/speedtest`,
   `https://${HOST}/articles`,
   `https://${HOST}/lexicon`,
   `https://${HOST}/download`,
   `https://${HOST}/readme`,
   `https://${HOST}/sitemap.xml`,
+  `https://${HOST}/sitemap2.xml`,
 ];
 
 export const Route = createFileRoute("/api/public/indexnow")({
