@@ -182,6 +182,56 @@ async function main() {
   console.log(`   - Surahs     : ${surahPages.length}`);
   console.log(`   - Articles   : ${allArticles.length}`);
   console.log(`   - Total URLs : ${allUrls.length} (100% Canonical)`);
+
+  // 5. Generate Secondary Tools / Speed Test Sitemap (sitemap2.xml)
+  const toolPages = [
+    {
+      url: "https://pagespeed.quraan.bd/",
+      priority: "0.85",
+      changefreq: "daily",
+    },
+    {
+      url: "https://pagespeed.quraan.bd/?url=https://www.quraan.bd/",
+      priority: "0.80",
+      changefreq: "weekly",
+    },
+    {
+      url: "https://testmynet.quraan.bd/",
+      priority: "0.85",
+      changefreq: "daily",
+    },
+    {
+      url: "https://sitecheck.quraan.bd/",
+      priority: "0.85",
+      changefreq: "daily",
+    },
+    {
+      url: "https://sitecheck.quraan.bd/scan/4b374b0f-ec7a",
+      priority: "0.80",
+      changefreq: "weekly",
+    },
+  ];
+
+  const xml2Lines = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ];
+
+  for (const page of toolPages) {
+    xml2Lines.push("  <url>");
+    xml2Lines.push(`    <loc>${page.url}</loc>`);
+    xml2Lines.push(`    <lastmod>${today}</lastmod>`);
+    xml2Lines.push(`    <changefreq>${page.changefreq}</changefreq>`);
+    xml2Lines.push(`    <priority>${page.priority}</priority>`);
+    xml2Lines.push("  </url>");
+  }
+
+  xml2Lines.push("</urlset>");
+  const xml2Content = xml2Lines.join("\n") + "\n";
+  const sitemap2Path = path.resolve("public/sitemap2.xml");
+  fs.writeFileSync(sitemap2Path, xml2Content, "utf-8");
+
+  console.log(`✅ Generated ${sitemap2Path} (${toolPages.length} Tool URLs)`);
 }
 
 main().catch((e) => {

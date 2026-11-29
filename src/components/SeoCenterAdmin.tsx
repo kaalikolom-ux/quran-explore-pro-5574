@@ -706,15 +706,18 @@ export function SeoCenterAdmin() {
               </div>
 
               <div className="p-3 bg-slate-50 dark:bg-slate-900 rounded-md border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
-                <code className="text-xs font-mono text-[#2271b1] dark:text-blue-400 break-all select-all">
-                  https://www.quraan.bd/sitemap.xml
-                </code>
+                <div>
+                  <span className="text-[10px] text-muted-foreground block font-medium">মূল সাইটম্যাপ (Core, Surahs & Articles)</span>
+                  <code className="text-xs font-mono text-[#2271b1] dark:text-blue-400 break-all select-all">
+                    https://www.quraan.bd/sitemap.xml
+                  </code>
+                </div>
                 <div className="flex items-center gap-1 shrink-0">
                   <Button
                     size="sm"
                     variant="ghost"
                     className="h-7 px-2 text-xs"
-                    onClick={() => handleCopy("https://www.quraan.bd/sitemap.xml", "সাইটম্যাপ ইউআরএল")}
+                    onClick={() => handleCopy("https://www.quraan.bd/sitemap.xml", "মূল সাইটম্যাপ ইউআরএল")}
                   >
                     {copiedUrl === "https://www.quraan.bd/sitemap.xml" ? (
                       <Check className="size-3.5 text-emerald-600" />
@@ -727,7 +730,39 @@ export function SeoCenterAdmin() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center size-7 rounded text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800"
-                    title="নতুন ট্যাবে সাইটম্যাপ দেখুন"
+                    title="নতুন ট্যাবে মূল সাইটম্যাপ দেখুন"
+                  >
+                    <ExternalLink className="size-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="p-3 bg-slate-50 dark:bg-slate-900 rounded-md border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                <div>
+                  <span className="text-[10px] text-muted-foreground block font-medium">স্পিড টেস্ট ও ইউটিলিটি সাইটম্যাপ (Tools)</span>
+                  <code className="text-xs font-mono text-emerald-600 dark:text-emerald-400 break-all select-all">
+                    https://www.quraan.bd/sitemap2.xml
+                  </code>
+                </div>
+                <div className="flex items-center gap-1 shrink-0">
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    className="h-7 px-2 text-xs"
+                    onClick={() => handleCopy("https://www.quraan.bd/sitemap2.xml", "টুলস সাইটম্যাপ ইউআরএল")}
+                  >
+                    {copiedUrl === "https://www.quraan.bd/sitemap2.xml" ? (
+                      <Check className="size-3.5 text-emerald-600" />
+                    ) : (
+                      <Copy className="size-3.5 text-slate-500" />
+                    )}
+                  </Button>
+                  <a
+                    href="https://www.quraan.bd/sitemap2.xml"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center size-7 rounded text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800"
+                    title="নতুন ট্যাবে sitemap2.xml দেখুন"
                   >
                     <ExternalLink className="size-3.5" />
                   </a>
@@ -809,6 +844,7 @@ export function SeoCenterAdmin() {
                 <p><span className="text-emerald-400">Allow:</span> /</p>
                 <p><span className="text-rose-400">Disallow:</span> /admin, /bookmarks, /reset-password</p>
                 <p><span className="text-blue-400">Sitemap:</span> https://www.quraan.bd/sitemap.xml</p>
+                <p><span className="text-blue-400">Sitemap:</span> https://www.quraan.bd/sitemap2.xml</p>
               </div>
             </div>
           </div>
