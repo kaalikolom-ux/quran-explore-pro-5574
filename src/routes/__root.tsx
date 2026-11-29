@@ -266,10 +266,13 @@ function RootShell({ children }: { children: ReactNode }) {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              :root{--background:#0b0f13;--foreground:#f4f4f6;--primary:#b88e58;--card:#12171f;--border:rgba(184,142,88,0.22);--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(184,142,88,0.20) 0%,transparent 75%),linear-gradient(180deg,#18140e 0%,#111419 45%,#0b0f13 100%)}
-              html.dark{--background:#0b0f13;--foreground:#f4f4f6;--primary:#b88e58;--card:#12171f;--border:rgba(184,142,88,0.22);--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(184,142,88,0.20) 0%,transparent 75%),linear-gradient(180deg,#18140e 0%,#111419 45%,#0b0f13 100%)}
+              :root{--background:#070d19;--foreground:#f4f4f6;--primary:#b88e58;--card:#0d1524;--border:rgba(56,189,248,0.16);--gradient-hero:radial-gradient(ellipse 80% 60% at 50% -5%,rgba(34,211,238,0.14) 0%,rgba(184,142,88,0.12) 40%,transparent 75%)}
+              html.dark{--background:#070d19;--foreground:#f4f4f6;--primary:#b88e58;--card:#0d1524;--border:rgba(56,189,248,0.16);--gradient-hero:radial-gradient(ellipse 80% 60% at 50% -5%,rgba(34,211,238,0.14) 0%,rgba(184,142,88,0.12) 40%,transparent 75%)}
               html.theme-sepia{--background:#f1e2cb;--foreground:#2c231b;--primary:#9b6803;--card:#fff9ef;--border:#dbcebb;--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(225,175,95,0.32) 0%,transparent 75%),linear-gradient(180deg,#d3b88e 0%,#e1cbb0 35%,#ebd8be 70%,#f1e2cb 100%)}
-              html,body{margin:0;padding:0;background-color:var(--background,#0b0f13);color:var(--foreground,#f4f4f6);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+              html,body{margin:0;padding:0;background-color:var(--background,#070d19);color:var(--foreground,#f4f4f6);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+              .bg-tech-grid{background-image:linear-gradient(to right,rgba(14,165,233,0.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(14,165,233,0.06) 1px,transparent 1px);background-size:32px 32px}
+              html.dark .bg-tech-grid,html.dark body{background-image:linear-gradient(to right,rgba(34,211,238,0.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(34,211,238,0.06) 1px,transparent 1px);background-size:32px 32px}
+              html.theme-sepia .bg-tech-grid,html.theme-sepia body{background-image:linear-gradient(to right,rgba(145,105,45,0.065) 1px,transparent 1px),linear-gradient(to bottom,rgba(145,105,45,0.065) 1px,transparent 1px);background-size:32px 32px}
               a{color:inherit;text-decoration:none}
               svg{max-width:100%}
             `,
@@ -281,7 +284,7 @@ function RootShell({ children }: { children: ReactNode }) {
           }}
         />
       </head>
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-primary/20 selection:text-primary">
+      <body className="min-h-screen bg-background bg-tech-grid font-sans text-foreground antialiased selection:bg-primary/20 selection:text-primary">
         {children}
         <Scripts />
       </body>
@@ -325,9 +328,14 @@ function RootComponent() {
         <Suspense fallback={null}>
           <OfflineBoot />
         </Suspense>
-        <div className="flex min-h-screen flex-col bg-background w-full min-w-0">
+        <div className="flex min-h-screen flex-col bg-background bg-tech-grid w-full min-w-0 relative">
+          {/* Top Atmospheric Radial Aura (matches PageSpeed graph aesthetic) */}
+          <div
+            className="pointer-events-none fixed -top-32 left-1/2 h-72 w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-cyan-400/20 via-blue-500/15 to-violet-500/20 blur-3xl opacity-75 dark:opacity-90 z-0"
+            aria-hidden="true"
+          />
           {!isBareLayout && <SiteHeader />}
-          <main className="flex-1 pb-16 lg:pb-0">
+          <main className="flex-1 pb-16 lg:pb-0 relative z-10">
             <Outlet />
           </main>
           {!isBareLayout && (

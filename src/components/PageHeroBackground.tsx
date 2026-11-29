@@ -44,8 +44,8 @@ export function PageHeroBackground({
           height="682"
           className={`w-full h-full object-cover object-center -scale-x-100 select-none pointer-events-none mix-blend-multiply filter sepia-[0.9] contrast-[1.25] dark:mix-blend-normal dark:filter-none transition-all duration-300 ${
             isSubtle
-              ? "opacity-20 sm:opacity-25 dark:opacity-25"
-              : "opacity-30 sm:opacity-35 dark:opacity-40"
+              ? "opacity-20 sm:opacity-25 dark:opacity-15"
+              : "opacity-30 sm:opacity-35 dark:opacity-20"
           }`}
           loading={loading}
           decoding="async"
@@ -54,6 +54,9 @@ export function PageHeroBackground({
 
       {/* Sepia warm radiant ambient tint overlay for Light theme */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#d3b88e]/35 via-transparent to-[#f1e2cb]/80 dark:hidden pointer-events-none" />
+
+      {/* Dark mode cyber tech graph aura overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/[0.07] via-sky-500/[0.03] to-transparent hidden dark:block pointer-events-none" />
 
       {/* Optional smooth top fade into body background */}
       {fadeTop && (
