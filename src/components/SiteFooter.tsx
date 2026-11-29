@@ -207,31 +207,31 @@ export function SiteFooter() {
               {t("contact")}
             </Link>
             <a
-              href="https://pagespeed.quraan.bd/"
+              href="https://pagespeed.quraan.bd/?url=https://www.quraan.bd/"
               target="_blank"
               rel="noopener noreferrer"
               className={footerLinkClass}
-              title={lang === "en" ? "Google PageSpeed Insights" : "গুগল পেজস্পিড ইনসাইটস"}
+              title={lang === "en" ? "Google Pagespeed Inside (This Site)" : "গুগুল পেইজস্পিড ইন্সাইড (এই সাইট)"}
             >
-              {lang === "en" ? "Google PageSpeed Insights" : "গুগল পেজস্পিড ইনসাইটস"}
+              {lang === "en" ? "Pagespeed (This Site)" : "পেইজস্পিড (এই সাইট)"}
             </a>
             <a
               href="https://testmynet.quraan.bd/"
               target="_blank"
               rel="noopener noreferrer"
               className={footerLinkClass}
-              title={lang === "en" ? "Internet Speed Test (TestMyNet)" : "ইন্টারনেট গতি পরীক্ষা (TestMyNet)"}
+              title={lang === "en" ? "Internet Speed Test (TestMyNet)" : "ইন্টারনেট স্পিড টেস্ট"}
             >
-              {lang === "en" ? "Internet Speed Test" : "ইন্টারনেট গতি পরীক্ষা"}
+              {lang === "en" ? "Internet Speed Test" : "ইন্টারনেট স্পিড টেস্ট"}
             </a>
             <a
-              href="https://sitecheck.quraan.bd/"
+              href="https://sitecheck.quraan.bd/scan/4b374b0f-ec7a"
               target="_blank"
               rel="noopener noreferrer"
               className={footerLinkClass}
-              title={lang === "en" ? "Sucuri Sitecheck Scanner" : "সাইটচেক (Sitecheck)"}
+              title={lang === "en" ? "Sitecheck Security Scan (This Site)" : "সাইট চেক (এই সাইট)"}
             >
-              {lang === "en" ? "Sitecheck" : "সাইটচেক"}
+              {lang === "en" ? "Sitecheck (This Site)" : "সাইট চেক (এই সাইট)"}
             </a>
             <a href="/sitemap.xml" className="sr-only">
               XML Sitemap

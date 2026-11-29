@@ -605,81 +605,123 @@ export function SiteHeader() {
                       <ChevronRight className={`size-3 transition-transform ml-0.5 ${speedTestDropdownOpen ? "rotate-90 text-black opacity-90" : "opacity-70 text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
                     </button>
 
-                    {/* সাব-মেনু: ১. গুগল পেজস্পিড ইনসাইটস ও ২. ইন্টারনেট গতি পরীক্ষা */}
+                    {/* সাব-মেনু: ১. গুগুল পেইজস্পিড ইন্সাইড, ২. ইন্টারনেট স্পিড টেস্ট, ৩. সাইট চেক */}
                     {speedTestDropdownOpen && (
-                      <div className="absolute top-full right-0 pt-1 z-50 min-w-[270px] animate-in fade-in-50 zoom-in-95 duration-100">
-                        <div className="rounded-xl border border-border/80 bg-popover/98 backdrop-blur-md p-1.5 shadow-xl text-xs space-y-1">
-                          {/* ১। গুগল পেজস্পিড ইনসাইটস */}
-                          <a
-                            href="https://pagespeed.quraan.bd/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => setSpeedTestDropdownOpen(false)}
-                            className="group golden-hover flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black transition-colors"
-                          >
-                            <div className="flex items-center gap-2.5">
-                              <span className="p-1 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 group-hover:bg-black/20 group-hover:text-black shrink-0">
-                                <Zap className="size-3.5" />
-                              </span>
-                              <div className="flex flex-col">
-                                <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-black">
-                                  {lang === "bn" ? "গুগল পেজস্পিড ইনসাইটস" : "Google PageSpeed Insights"}
+                      <div className="absolute top-full right-0 pt-1.5 z-50 min-w-[310px] sm:min-w-[340px] animate-in fade-in-50 zoom-in-95 duration-100">
+                        <div className="rounded-2xl border border-border/80 bg-popover/98 backdrop-blur-md p-2 shadow-2xl text-xs space-y-2">
+                          {/* ১। গুগুল পেইজস্পিড ইন্সাইড */}
+                          <div className="p-2.5 rounded-xl border border-border/50 bg-secondary/30 hover:bg-secondary/50 transition-colors">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center gap-2">
+                                <span className="p-1 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">
+                                  <Zap className="size-3.5" />
                                 </span>
-                                <span className="text-[10px] text-muted-foreground group-hover:text-black/80 font-mono">
-                                  pagespeed.quraan.bd
+                                <span className="font-bold text-foreground text-xs">
+                                  {lang === "bn" ? "গুগুল পেইজস্পিড ইন্সাইড" : "Google Pagespeed Inside"}
                                 </span>
                               </div>
                             </div>
-                            <ExternalLink className="size-3 opacity-60 group-hover:opacity-100 group-hover:text-black shrink-0" />
-                          </a>
+                            <div className="grid grid-cols-2 gap-1.5 pl-5.5">
+                              <a
+                                href="https://pagespeed.quraan.bd/?url=https://www.quraan.bd/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setSpeedTestDropdownOpen(false)}
+                                className="group/link flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-background/80 hover:bg-[#b88e58] hover:text-black border border-border/40 font-medium text-[11px] text-foreground transition-all shadow-2xs"
+                                title={lang === "bn" ? "এই সাইটের (quraan.bd) পেইজস্পিড রিপোর্ট" : "PageSpeed for this site (quraan.bd)"}
+                              >
+                                <span className="group-hover/link:font-bold">{lang === "bn" ? "এই সাইট" : "This Site"}</span>
+                                <ExternalLink className="size-2.5 opacity-60 group-hover/link:opacity-100 group-hover/link:text-black shrink-0" />
+                              </a>
+                              <a
+                                href="https://pagespeed.quraan.bd/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setSpeedTestDropdownOpen(false)}
+                                className="group/link flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-background/80 hover:bg-[#b88e58] hover:text-black border border-border/40 font-medium text-[11px] text-foreground transition-all shadow-2xs"
+                                title={lang === "bn" ? "অন্য যেকোনো সাইটের পেইজস্পিড পরীক্ষা করুন" : "Analyze any other website"}
+                              >
+                                <span className="group-hover/link:font-bold">{lang === "bn" ? "অন্য সাইট" : "Other Site"}</span>
+                                <ExternalLink className="size-2.5 opacity-60 group-hover/link:opacity-100 group-hover/link:text-black shrink-0" />
+                              </a>
+                            </div>
+                          </div>
 
-                          {/* ২। ইন্টারনেট গতি পরীক্ষা */}
-                          <a
-                            href="https://testmynet.quraan.bd/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => setSpeedTestDropdownOpen(false)}
-                            className="group golden-hover flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black transition-colors"
-                          >
-                            <div className="flex items-center gap-2.5">
-                              <span className="p-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 group-hover:bg-black/20 group-hover:text-black shrink-0">
-                                <Gauge className="size-3.5" />
-                              </span>
-                              <div className="flex flex-col">
-                                <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-black">
-                                  {lang === "bn" ? "ইন্টারনেট গতি পরীক্ষা" : "Internet Speed Test"}
+                          {/* ২। ইন্টারনেট স্পিড টেস্ট */}
+                          <div className="p-2.5 rounded-xl border border-border/50 bg-secondary/30 hover:bg-secondary/50 transition-colors">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center gap-2">
+                                <span className="p-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
+                                  <Gauge className="size-3.5" />
                                 </span>
-                                <span className="text-[10px] text-muted-foreground group-hover:text-black/80 font-mono">
-                                  testmynet.quraan.bd
+                                <span className="font-bold text-foreground text-xs">
+                                  {lang === "bn" ? "ইন্টারনেট স্পিড টেস্ট" : "Internet Speed Test"}
                                 </span>
                               </div>
                             </div>
-                            <ExternalLink className="size-3 opacity-60 group-hover:opacity-100 group-hover:text-black shrink-0" />
-                          </a>
+                            <div className="grid grid-cols-2 gap-1.5 pl-5.5">
+                              <a
+                                href="https://testmynet.quraan.bd/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setSpeedTestDropdownOpen(false)}
+                                className="group/link flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-background/80 hover:bg-[#b88e58] hover:text-black border border-border/40 font-medium text-[11px] text-foreground transition-all shadow-2xs"
+                                title={lang === "bn" ? "এই সার্ভারে ইন্টারনেট স্পিড টেস্ট করুন" : "Run speedtest on this server"}
+                              >
+                                <span className="group-hover/link:font-bold">{lang === "bn" ? "এই সাইট" : "This Site"}</span>
+                                <ExternalLink className="size-2.5 opacity-60 group-hover/link:opacity-100 group-hover/link:text-black shrink-0" />
+                              </a>
+                              <a
+                                href="https://fast.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setSpeedTestDropdownOpen(false)}
+                                className="group/link flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-background/80 hover:bg-[#b88e58] hover:text-black border border-border/40 font-medium text-[11px] text-foreground transition-all shadow-2xs"
+                                title={lang === "bn" ? "অন্য সাইটে (Fast.com) স্পিড টেস্ট করুন" : "Run speedtest on another site (Fast.com)"}
+                              >
+                                <span className="group-hover/link:font-bold">{lang === "bn" ? "অন্য সাইট" : "Other Site"}</span>
+                                <ExternalLink className="size-2.5 opacity-60 group-hover/link:opacity-100 group-hover/link:text-black shrink-0" />
+                              </a>
+                            </div>
+                          </div>
 
-                          {/* ৩। সাইটচেক */}
-                          <a
-                            href="https://sitecheck.quraan.bd/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => setSpeedTestDropdownOpen(false)}
-                            className="group golden-hover flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black transition-colors"
-                          >
-                            <div className="flex items-center gap-2.5">
-                              <span className="p-1 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 group-hover:bg-black/20 group-hover:text-black shrink-0">
-                                <ShieldCheck className="size-3.5" />
-                              </span>
-                              <div className="flex flex-col">
-                                <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-black">
-                                  {lang === "bn" ? "সাইটচেক" : "Sitecheck"}
+                          {/* ৩। সাইট চেক */}
+                          <div className="p-2.5 rounded-xl border border-border/50 bg-secondary/30 hover:bg-secondary/50 transition-colors">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center gap-2">
+                                <span className="p-1 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 shrink-0">
+                                  <ShieldCheck className="size-3.5" />
                                 </span>
-                                <span className="text-[10px] text-muted-foreground group-hover:text-black/80 font-mono">
-                                  sitecheck.quraan.bd
+                                <span className="font-bold text-foreground text-xs">
+                                  {lang === "bn" ? "সাইট চেক" : "Sitecheck"}
                                 </span>
                               </div>
                             </div>
-                            <ExternalLink className="size-3 opacity-60 group-hover:opacity-100 group-hover:text-black shrink-0" />
-                          </a>
+                            <div className="grid grid-cols-2 gap-1.5 pl-5.5">
+                              <a
+                                href="https://sitecheck.quraan.bd/scan/4b374b0f-ec7a"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setSpeedTestDropdownOpen(false)}
+                                className="group/link flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-background/80 hover:bg-[#b88e58] hover:text-black border border-border/40 font-medium text-[11px] text-foreground transition-all shadow-2xs"
+                                title={lang === "bn" ? "এই সাইটের (quraan.bd) সিকিউরিটি রিপোর্ট" : "Security scan for this site (quraan.bd)"}
+                              >
+                                <span className="group-hover/link:font-bold">{lang === "bn" ? "এই সাইট" : "This Site"}</span>
+                                <ExternalLink className="size-2.5 opacity-60 group-hover/link:opacity-100 group-hover/link:text-black shrink-0" />
+                              </a>
+                              <a
+                                href="https://sitecheck.quraan.bd/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setSpeedTestDropdownOpen(false)}
+                                className="group/link flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-background/80 hover:bg-[#b88e58] hover:text-black border border-border/40 font-medium text-[11px] text-foreground transition-all shadow-2xs"
+                                title={lang === "bn" ? "অন্য যেকোনো ওয়েবসাইটের সিকিউরিটি স্ক্যান করুন" : "Scan any other website"}
+                              >
+                                <span className="group-hover/link:font-bold">{lang === "bn" ? "অন্য সাইট" : "Other Site"}</span>
+                                <ExternalLink className="size-2.5 opacity-60 group-hover/link:opacity-100 group-hover/link:text-black shrink-0" />
+                              </a>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     )}
