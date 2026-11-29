@@ -9,7 +9,7 @@ const DEFAULT_URLS = [
   `https://${HOST}/articles`,
   `https://${HOST}/lexicon`,
   `https://${HOST}/download`,
-  `https://${HOST}/about`,
+  `https://${HOST}/readme`,
   `https://${HOST}/sitemap.xml`,
 ];
 

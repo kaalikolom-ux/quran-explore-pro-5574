@@ -157,7 +157,7 @@ export function SeoCenterAdmin() {
         "https://www.quraan.bd/articles",
         "https://www.quraan.bd/lexicon",
         "https://www.quraan.bd/download",
-        "https://www.quraan.bd/about",
+        "https://www.quraan.bd/readme",
         "https://www.quraan.bd/sitemap.xml",
       ];
 

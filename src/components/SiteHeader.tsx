@@ -8,8 +8,8 @@ import {
   Bookmark, 
   Settings, 
   Mail, 
+  Gauge,
   Languages, 
-  Info,
   Search,
   Moon,
   Sun,
@@ -164,9 +164,14 @@ export function SiteHeader() {
     { to: "/articles", label: lang === "bn" ? "আর্টিকেল" : "Articles", icon: FileText },
     { to: "/authors", label: lang === "bn" ? "লেখকবৃন্দ" : "Authors", icon: PenTool },
     { to: "/bookmarks", label: lang === "bn" ? "বুকমার্ক" : "Bookmarks", icon: Bookmark },
-    { to: "/about", label: lang === "bn" ? "পরিচিতি" : "About", icon: Info },
-    { to: "/readme", label: lang === "bn" ? "অন্বেষা" : "Readme", icon: Compass },
+    { to: "/readme", label: lang === "bn" ? "অন্বেষা" : "Onnesha", icon: Compass },
     { to: "/contact", label: lang === "bn" ? "যোগাযোগ" : "Contact", icon: Mail },
+    {
+      to: "https://testmynet.quraan.bd/",
+      label: lang === "bn" ? "গতি যাচাই" : "TestMyNet",
+      icon: Gauge,
+      external: true,
+    },
   ];
 
   return (
@@ -571,6 +576,24 @@ export function SiteHeader() {
                       </div>
                     )}
                   </div>
+                );
+              }
+
+              if (item.external) {
+                return (
+                  <a
+                    key={item.to}
+                    href={item.to}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={item.label}
+                    className="group golden-hover flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2 2xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap cursor-pointer text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black hover:font-bold hover:shadow-xs"
+                  >
+                    <Icon className="size-3.5 shrink-0 transition-colors text-muted-foreground dark:text-zinc-400 group-hover:text-black" />
+                    <span className="transition-colors text-foreground/90 dark:text-zinc-200 group-hover:text-black group-hover:font-bold">
+                      {item.label}
+                    </span>
+                  </a>
                 );
               }
 

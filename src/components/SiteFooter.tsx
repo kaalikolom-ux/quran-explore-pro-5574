@@ -178,11 +178,8 @@ export function SiteFooter() {
             >
               {t("home")}
             </Link>
-            <Link to="/about" className={footerLinkClass}>
-              {lang === "en" ? "About Us" : "আমাদের সম্পর্কে"}
-            </Link>
             <Link to="/readme" className={footerLinkClass}>
-              {lang === "en" ? "Readme / Explore" : "অন্বেষা (Readme)"}
+              {lang === "en" ? "Onnesha (Explore)" : "অন্বেষা"}
             </Link>
             <Link to="/surah/$id" params={{ id: "1" }} className={footerLinkClass}>
               {t("readQuran")}
@@ -209,6 +206,15 @@ export function SiteFooter() {
             <Link to="/contact" className={footerLinkClass}>
               {t("contact")}
             </Link>
+            <a
+              href="https://testmynet.quraan.bd/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={footerLinkClass}
+              title={lang === "en" ? "TestMyNet Speed Test" : "ইন্টারনেট গতি যাচাই (TestMyNet)"}
+            >
+              {lang === "en" ? "TestMyNet" : "গতি যাচাই"}
+            </a>
             <a href="/sitemap.xml" className="sr-only">
               XML Sitemap
             </a>

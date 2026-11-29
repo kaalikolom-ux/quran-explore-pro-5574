@@ -26,10 +26,12 @@ import {
   Archive, 
   BookA, 
   Palette, 
-  Search, 
   ArrowRight,
   Clock,
-  Code2
+  Code2,
+  Languages,
+  FileText,
+  Eye
 } from "lucide-react";
 import { usePrefs } from "@/lib/prefs";
 import { toast } from "sonner";
@@ -37,24 +39,25 @@ import { QuranLogoBadge } from "@/components/QuranLogoBadge";
 import { useIsAdmin } from "@/lib/auth";
 import { formatNumberBn } from "@/lib/visitorTracker";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/readme")({
   head: () => ({
     meta: [
-      { title: "অন্বেষা ও প্ল্যাটফর্ম নির্দেশিকা — কুরআন অন্বেষা | Readme & System Architecture" },
+      { title: "অন্বেষা — প্ল্যাটফর্ম পরিচিতি, গবেষণা ও প্রযুক্তি ম্যানিফেস্টো | কুরআন অন্বেষা (Quran Explorer)" },
       {
         name: "description",
         content:
-          "কুরআন অন্বেষা প্ল্যাটফর্মের পূর্ণাঙ্গ রূপরেখা, বিজ্ঞানভিত্তিক অনুবাদ পদ্ধতি, ৫-স্তরের ক্যাশিং আর্কিটেকচার ও আধুনিক টেক স্ট্যাক নির্দেশিকা।",
+          "কুরআন অন্বেষার দর্শন, ১০টি ডিসপ্লে লেয়ার, প্রচলিত ও আধুনিক বিজ্ঞানভিত্তিক অনুবাদ, ৫-স্তরের ক্যাশিং এবং উচ্চগতির এজ আর্কিটেকচার রূপরেখা।",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.quraan.bd/readme" },
       { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
-      { property: "og:title", content: "অন্বেষা ও প্ল্যাটফর্ম নির্দেশিকা — কুরআন অন্বেষা | Readme" },
+      { property: "og:title", content: "অন্বেষা — প্ল্যাটফর্ম পরিচিতি ও গবেষণা রূপরেখা" },
       {
         property: "og:description",
         content:
-          "বিজ্ঞানভিত্তিক গবেষণা, শব্দে শব্দে অর্থ, ৫-স্তরের ক্যাশিং ও আধুনিক আর্কিটেকচার সম্বলিত কুরআন অন্বেষার সম্পূর্ণ নির্দেশিকা।",
+          "১০টি ডিসপ্লে লেয়ার, বিজ্ঞানভিত্তিক অনুবাদ, শব্দে শব্দে অর্থ ও ৫-স্তরের ক্যাশিং আর্কিটেকচার সম্বলিত কুরআন অন্বেষার পূর্ণাঙ্গ রূপরেখা।",
       },
       { property: "og:image", content: "https://www.quraan.bd/og-preview-v3.jpg" },
       { property: "og:image:secure_url", content: "https://www.quraan.bd/og-preview-v3.jpg" },
@@ -85,6 +88,110 @@ function ReadmePage() {
       setCopiedKey(null);
     }, 2000);
   };
+
+  // ১০টি ডিসপ্লে লেয়ার তালিকা (পরিচিতি ও অন্বেষা সমন্বিত)
+  const layersList = [
+    {
+      num: "০১",
+      title_bn: "আরবি টেক্সট (Arabic Mushaf)",
+      title_en: "Arabic Mushaf Text",
+      desc_bn: "স্পষ্ট আরবি ফন্ট ও স্বাধীন ফন্ট সাইজ নিয়ন্ত্রণসহ মূল কুরআন পাঠ।",
+      desc_en: "Crystal-clear Arabic script with independent font scaling.",
+      badge: "কোর ভিত্তি",
+      icon: BookOpen,
+      color: "from-emerald-500/20 to-teal-500/10 border-emerald-500/30",
+    },
+    {
+      num: "০২",
+      title_bn: "শব্দে শব্দে অর্থ (Word-by-Word)",
+      title_en: "Word by Word Meaning",
+      desc_bn: "প্রতিটি শব্দের নিচে স্বতন্ত্র বাংলা অর্থ ও উচ্চারণ যাতে আরবি বোঝা সহজ হয়।",
+      desc_en: "Precise word-by-word Bengali meanings and phonetics under each word.",
+      badge: "শব্দকোষ",
+      icon: BookA,
+      color: "from-blue-500/20 to-cyan-500/10 border-blue-500/30",
+    },
+    {
+      num: "০৩",
+      title_bn: "উচ্চারণ (Transliteration)",
+      title_en: "Bengali Transliteration",
+      desc_bn: "সহজে ও নির্ভুলভাবে পড়ার জন্য আয়াতের প্রমিত বাংলা উচ্চারণ নির্দেশিকা।",
+      desc_en: "Standard transliteration for beginner readers.",
+      badge: "সহায়ক",
+      icon: Languages,
+      color: "from-indigo-500/20 to-blue-500/10 border-indigo-500/30",
+    },
+    {
+      num: "০৪",
+      title_bn: "১. ইসলামিক ফাউন্ডেশন অনুবাদ",
+      title_en: "1. Islamic Foundation Translation",
+      desc_bn: "ইসলামিক ফাউন্ডেশন বাংলাদেশ ভিত্তিক নির্ভরযোগ্য ও প্রমিত বাংলা অনুবাদ।",
+      desc_en: "Authentic and standard Bengali translation by Islamic Foundation Bangladesh.",
+      badge: "বাংলা মানদণ্ড",
+      icon: CheckCircle2,
+      color: "from-amber-500/20 to-yellow-500/10 border-amber-500/30",
+    },
+    {
+      num: "০৫",
+      title_bn: "২. Marmaduke Pickthall অনুবাদ",
+      title_en: "2. Marmaduke Pickthall Translation",
+      desc_bn: "মুহাম্মদ মারমাডিউক পিকথল (Marmaduke Pickthall) রচিত বিশ্বখ্যাত প্রমিত ইংরেজি অনুবাদ।",
+      desc_en: "World-renowned authentic English translation by Muhammad Marmaduke Pickthall.",
+      badge: "পিকথল মানদণ্ড",
+      icon: Globe,
+      color: "from-slate-500/20 to-zinc-500/10 border-slate-500/30",
+    },
+    {
+      num: "০৬",
+      title_bn: "৩. আধুনিক বাংলা অনুবাদ",
+      title_en: "3. Modern Bengali Translation",
+      desc_bn: "আমাদের প্রাঞ্জল, সমসাময়িক ও সহজবোধ্য আধুনিক বাংলা অনুবাদ।",
+      desc_en: "Contemporary, refined and highly accessible modern Bengali translation.",
+      badge: "আধুনিক গবেষণা",
+      icon: Sparkles,
+      color: "from-teal-500/20 to-emerald-500/10 border-teal-500/30",
+    },
+    {
+      num: "০৭",
+      title_bn: "৪. Modern English",
+      title_en: "4. Modern English Translation",
+      desc_bn: "আধুনিক ইংরেজি ভাষাভাষী পাঠকদের জন্য সমসাময়িক অনুবাদ ও ব্যাখ্যা।",
+      desc_en: "Contemporary English translation optimized for modern context.",
+      badge: "গবেষণা",
+      icon: FileText,
+      color: "from-sky-500/20 to-blue-500/10 border-sky-500/30",
+    },
+    {
+      num: "০৮",
+      title_bn: "অভিধান / Lexicon",
+      title_en: "Quranic Lexicon & Roots",
+      desc_bn: "শব্দকোষ, মূল ধাতু (Root Word) ও ব্যাকরণগত পূর্ণাঙ্গ ভাষাতাত্ত্বিক বিশ্লেষণ।",
+      desc_en: "Comprehensive root word analysis and linguistic grammar breakdown.",
+      badge: "ভাষাতত্ত্ব",
+      icon: BookA,
+      color: "from-purple-500/20 to-violet-500/10 border-purple-500/30",
+    },
+    {
+      num: "০৯",
+      title_bn: "বিজ্ঞানভিত্তিক অর্থ ও গবেষণা",
+      title_en: "Scientific Insights & Context",
+      desc_bn: "অভিধানে মূল ধাতুর আধুনিক বিজ্ঞানভিত্তিক ব্যাখ্যা ও ঐতিহাসিক প্রেক্ষাপট।",
+      desc_en: "Scientific perspectives and contextual discoveries linked to root words.",
+      badge: "বিজ্ঞানভিত্তিক",
+      icon: Cpu,
+      color: "from-pink-500/20 to-rose-500/10 border-pink-500/30",
+    },
+    {
+      num: "১০",
+      title_bn: "আয়াত মেটা ডাটা (Topic Tags)",
+      title_en: "Ayah Meta Data & Topics",
+      desc_bn: "প্রতিটি আয়াতের নম্বরের পাশে বিষয়ভিত্তিক মেটা ডাটা ও প্রাসঙ্গিক টপিক ট্যাগ।",
+      desc_en: "Contextual topic tags and thematic categorizations for every verse.",
+      badge: "মেটা ডাটা",
+      icon: Sliders,
+      color: "from-emerald-500/20 to-green-500/10 border-emerald-500/30",
+    },
+  ];
 
   const cachingTiers = [
     {
@@ -172,7 +279,7 @@ function ReadmePage() {
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:py-12 space-y-12 sm:space-y-16">
       
-      {/* ১. শীর্ষ নোটিশ ও দর্শন বক্স */}
+      {/* ১. শীর্ষ নোটিশ ও অন্বেষা দর্শন বক্স */}
       <div className="relative w-full max-w-4xl mx-auto rounded-3xl">
         <div
           className="relative z-0 rounded-3xl border p-6 sm:p-8 text-center backdrop-blur-md transition-colors duration-200 space-y-3.5"
@@ -184,20 +291,20 @@ function ReadmePage() {
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/15 text-primary text-xs font-bold border border-primary/25 font-sans">
             <Compass className="size-3.5 text-primary" />
-            <span>{lang === "bn" ? "অন্বেষা ম্যানিফেস্টো • README & ARCHITECTURE" : "ONNESHA MANIFESTO • SYSTEM README"}</span>
+            <span>{lang === "bn" ? "অন্বেষা ম্যানিফেস্টো • ONNESHA & ARCHITECTURE" : "ONNESHA MANIFESTO • SYSTEM OVERVIEW"}</span>
           </div>
           <h2
             className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center justify-center gap-2.5 font-sans"
             style={{ color: "var(--sparkle-text)" }}
           >
             <Sparkles className="size-6 shrink-0" style={{ color: "var(--sparkle-text)" }} />
-            <span>{lang === "bn" ? "কুরআন অন্বেষা — প্ল্যাটফর্ম ও প্রযুক্তি ম্যানিফেস্টো" : "Quran Explorer — Platform & Technology Manifesto"}</span>
+            <span>{lang === "bn" ? "কুরআন অন্বেষা — প্ল্যাটফর্ম ও গবেষণা ম্যানিফেস্টো" : "Quran Explorer — Platform & Research Manifesto"}</span>
             <Sparkles className="size-6 shrink-0" style={{ color: "var(--sparkle-accent)" }} />
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-normal max-w-3xl mx-auto">
             {lang === "bn"
               ? "কুরআন অন্বেষা (quraan.bd) হলো আধুনিক বিজ্ঞান, ভাষাতাত্ত্বিক শব্দমূল (Root Words), শব্দে শব্দে ইন্টারলিনিয়ার অর্থ ও ক্লাউডফ্লেয়ার এজ আর্কিটেকচারে পরিচালিত একটি দ্রুতগতির উন্মুক্ত কুরআন গবেষণা প্ল্যাটফর্ম।"
-              : "Quran Explorer (quraan.bd) is an ultra-fast, modern Quranic research platform built on Cloudflare Edge Workers, Upstash Serverless Redis, and Supabase PostgreSQL with scientific interlinear analysis."}
+              : "Quran Explorer (quraan.bd) is an ultra-fast, modern Quranic research platform built on Cloudflare Edge Workers, Upstash Serverless Redis, and Cloudflare D1 with scientific interlinear analysis."}
           </p>
         </div>
       </div>
@@ -275,7 +382,7 @@ function ReadmePage() {
             </div>
             <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
               <div className="text-[10px] uppercase font-bold text-muted-foreground">Database</div>
-              <div className="text-xs font-bold text-teal-600 dark:text-teal-400">Postgres RLS</div>
+              <div className="text-xs font-bold text-teal-600 dark:text-teal-400">Cloudflare D1</div>
             </div>
             <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
               <div className="text-[10px] uppercase font-bold text-muted-foreground">Runtime</div>
@@ -285,7 +392,167 @@ function ReadmePage() {
         </div>
       </div>
 
-      {/* ৩. ৫-স্তরের ক্যাশিং আর্কিটেকচার (Interactive 5-Tier Caching Visualizer) */}
+      {/* ৩. অনুবাদ পরিমার্জন ও ৪:৮২ সামঞ্জস্য নীতি */}
+      <div className="relative overflow-hidden rounded-3xl border border-primary/20 bg-card p-6 sm:p-8 space-y-3.5 shadow-sm">
+        <div className="flex items-center gap-3">
+          <div className="size-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+            <Sparkles className="size-5 text-primary" />
+          </div>
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold text-foreground">
+              {lang === "bn" ? "অনুবাদ পরিমার্জন ও ৪:৮২ সামঞ্জস্য নীতি" : "Translation Refinement & 4:82 Consistency Principle"}
+            </h2>
+            <span className="text-[11px] text-muted-foreground">কুরআনের সার্বজনীন মানদণ্ড ও সামঞ্জস্য নীতি</span>
+          </div>
+        </div>
+        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+          {lang === "bn"
+            ? "আধুনিক ও বিজ্ঞানভিত্তিক এই অনুবাদগুলোর কাজ এখনও চলমান। আমাদের বিশ্বাস, পরিমার্জন, সংশোধন ও উন্নতির এই প্রক্রিয়া ভবিষ্যতেও অব্যাহত থাকবে। যদি কোনো অনুবাদ কুরআনের ৪:৮২ আয়াতের মূলভাবের সঙ্গে সাংঘর্ষিক হয়, তাহলে সেই অনুবাদ গ্রহণযোগ্য বলে বিবেচিত হবে না। এই বিষয়ে আপনার জ্ঞানভিত্তিক ও চিন্তাশীল পরামর্শ সবসময়ই আমরা সাদরে গ্রহণ করি।"
+            : "The work on these modern, science-based translations is still ongoing. We believe that this process of revision, refinement, and improvement will continue over time. If any translation contradicts the core essence of verse 4:82 [of the Quran], it will be considered invalid. In this regard, your thoughtful, knowledge-based suggestions and feedback are always warmly welcomed."}
+        </p>
+      </div>
+
+      {/* ৪. ১০টি স্বাধীন ডিসপ্লে লেয়ার গ্যালারি */}
+      <div className="space-y-6">
+        <div className="text-center space-y-1.5 max-w-2xl mx-auto">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold border border-emerald-500/20">
+            <Layers className="size-3.5" />
+            <span>{lang === "bn" ? "১০টি ডিসপ্লে লেয়ার" : "10 Display Layers"}</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground flex items-center justify-center gap-2.5">
+            <Layers className="size-6 text-primary" />
+            <span>{lang === "bn" ? "১০টি স্বাধীন ডিসপ্লে লেয়ার গ্যালারি" : "10 Independent Display Layers"}</span>
+          </h2>
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            {lang === "bn"
+              ? "আপনার প্রয়োজন ও পছন্দ অনুযায়ী প্রতিটি অংশকে স্বাধীনভাবে চালু বা বন্ধ করে পড়ার পূর্ণ স্বাধীনতা।"
+              : "Customize your reading experience by toggling independent display layers."}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+          {layersList.map((layer) => {
+            const Icon = layer.icon;
+            return (
+              <div
+                key={layer.num}
+                className={`relative flex flex-col justify-between rounded-2xl border p-4 sm:p-5 bg-card hover:shadow-md transition-all duration-200 ${layer.color}`}
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center justify-center size-7 rounded-lg bg-background/80 font-mono text-xs font-bold text-foreground border border-border/60">
+                      {layer.num}
+                    </span>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+                      {layer.badge}
+                    </span>
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="text-sm sm:text-base font-bold text-foreground flex items-center gap-2">
+                      <Icon className="size-4 text-primary shrink-0" />
+                      <span>{lang === "bn" ? layer.title_bn : layer.title_en}</span>
+                    </h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      {lang === "bn" ? layer.desc_bn : layer.desc_en}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* ৫. অনুবাদ ও গবেষণা কাঠামোর তুলনামূলক বিশ্লেষণ */}
+      <div className="space-y-6">
+        <div className="text-center space-y-1.5 max-w-2xl mx-auto">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-bold border border-amber-500/20">
+            <BookOpen className="size-3.5" />
+            <span>{lang === "bn" ? "অনুবাদ গবেষণা" : "Translation Framework"}</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground flex items-center justify-center gap-2.5">
+            <BookOpen className="size-6 text-primary" />
+            <span>{lang === "bn" ? "অনুবাদ ও গবেষণা কাঠামোর তুলনা" : "Translation & Research Matrix"}</span>
+          </h2>
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            {lang === "bn"
+              ? "প্রচলিত অনুবাদের পাশাপাশি আমাদের আধুনিক ও বিজ্ঞানভিত্তিক গবেষণার তুলনামূলক রূপরেখা।"
+              : "Comparison between classical standards and our contemporary scientific research."}
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-border/80 bg-card overflow-hidden shadow-xs">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr className="border-b border-border bg-muted/60 text-foreground font-bold">
+                  <th className="p-3.5 sm:p-4">{lang === "bn" ? "লেয়ারের নাম" : "Layer"}</th>
+                  <th className="p-3.5 sm:p-4">{lang === "bn" ? "অনুবাদ শৈলী ও বৈশিষ্ট্য" : "Style & Focus"}</th>
+                  <th className="p-3.5 sm:p-4">{lang === "bn" ? "উৎস / মানদণ্ড" : "Source Reference"}</th>
+                  <th className="p-3.5 sm:p-4">{lang === "bn" ? "উপযুক্ত পাঠক" : "Target Audience"}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/60 text-muted-foreground">
+                <tr className="hover:bg-muted/20 transition-colors">
+                  <td className="p-3.5 sm:p-4 font-semibold text-foreground flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-amber-500" />
+                    {lang === "bn" ? "ইসলামিক ফাউন্ডেশন / Marmaduke Pickthall" : "Islamic Foundation / Marmaduke Pickthall"}
+                  </td>
+                  <td className="p-3.5 sm:p-4 leading-relaxed">
+                    {lang === "bn"
+                      ? "শব্দার্থের ঐতিহ্যবাহী আক্ষরিক রূপ ও ক্লাসিক্যাল প্রমিত বাক্যবিন্যাস।"
+                      : "Traditional literal phrasing and classical scholarship."}
+                  </td>
+                  <td className="p-3.5 sm:p-4 font-medium text-foreground">
+                    ইসলামিক ফাউন্ডেশন বাংলাদেশ / Marmaduke Pickthall
+                  </td>
+                  <td className="p-3.5 sm:p-4">
+                    {lang === "bn" ? "সাধারণ তিলাওয়াত ও ঐতিহ্যগত পাঠ" : "General recitation & traditional study"}
+                  </td>
+                </tr>
+
+                <tr className="hover:bg-muted/20 transition-colors bg-primary/2">
+                  <td className="p-3.5 sm:p-4 font-semibold text-primary flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-emerald-500" />
+                    {lang === "bn" ? "কুরআন অন্বেষা" : "Qur'an Explorer"}
+                  </td>
+                  <td className="p-3.5 sm:p-4 leading-relaxed text-foreground">
+                    {lang === "bn"
+                      ? "সহজ, প্রাঞ্জল ও গতিশীল বাক্য যা সমসাময়িক ভাষায় কুরআনের মূল বার্তা স্পষ্ট করে।"
+                      : "Fluid, contemporary language making core messages crystal clear."}
+                  </td>
+                  <td className="p-3.5 sm:p-4 font-medium text-foreground">
+                    {lang === "bn" ? "আলম এম. (Alam M)" : "Alam M"}
+                  </td>
+                  <td className="p-3.5 sm:p-4 font-medium text-emerald-600 dark:text-emerald-400">
+                    {lang === "bn" ? "নতুন প্রজন্ম ও গভীর ভাবার্থ সন্ধানকারী" : "Next generation & conceptual readers"}
+                  </td>
+                </tr>
+
+                <tr className="hover:bg-muted/20 transition-colors">
+                  <td className="p-3.5 sm:p-4 font-semibold text-purple-600 dark:text-purple-400 flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-purple-500" />
+                    {lang === "bn" ? "বিজ্ঞানভিত্তিক অর্থ (Scientific)" : "Scientific Meanings"}
+                  </td>
+                  <td className="p-3.5 sm:p-4 leading-relaxed">
+                    {lang === "bn"
+                      ? "মূল আরবি ধাতুর বৈজ্ঞানিক, মহাজাগতিক ও জীববৈচিত্র্যমূলক গভীর অর্থ বিশ্লেষণ।"
+                      : "Root word cosmological, biological, and natural science alignments."}
+                  </td>
+                  <td className="p-3.5 sm:p-4 font-medium text-foreground">
+                    কুরআনিক লেক্সিকন ও আধুনিক গবেষণা
+                  </td>
+                  <td className="p-3.5 sm:p-4">
+                    {lang === "bn" ? "গবেষক, চিন্তাবিদ ও বিজ্ঞানমনস্ক পাঠক" : "Researchers, scholars & rational thinkers"}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      {/* ৬. ৫-স্তরের ক্যাশিং আর্কিটেকচার (Interactive 5-Tier Caching Visualizer) */}
       <div className="space-y-6">
         <div className="text-center space-y-1.5 max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold border border-emerald-500/20">
@@ -409,7 +676,52 @@ function ReadmePage() {
         </div>
       </div>
 
-      {/* ৪. প্রধান সুবিধাসমূহ ও ফিচার ম্যাট্রিক্স (Features Matrix) */}
+      {/* ৭. আমাদের কোর নীতি ও সিকিউরিটি */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="rounded-2xl border border-border bg-card p-5 space-y-2.5 shadow-xs">
+          <div className="size-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+            <ShieldCheck className="size-5" />
+          </div>
+          <h3 className="text-base font-bold text-foreground">
+            {lang === "bn" ? "ডেটা নির্ভুলতার গ্যারান্টি" : "Immutable Data Integrity"}
+          </h3>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            {lang === "bn"
+              ? "১১৪টি সুরার মূল পাঠ্য গিট-ব্যাকড স্ট্যাটিক সোর্সে সংরক্ষিত। ডাটাবেজের যেকোনো পরিস্থিতিতেও কুরআনের মূল টেক্সট অক্ষত থাকে।"
+              : "Core Quran text is backed by version-controlled static structures guaranteeing zero corruption."}
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-border bg-card p-5 space-y-2.5 shadow-xs">
+          <div className="size-9 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
+            <Zap className="size-5" />
+          </div>
+          <h3 className="text-base font-bold text-foreground">
+            {lang === "bn" ? "১.০০ সেকেন্ডে আল্ট্রাফাস্ট স্পিড" : "Edge-Accelerated Speed"}
+          </h3>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            {lang === "bn"
+              ? "ক্লাউডফ্লেয়ার এজ নেটওয়ার্কের মাধ্যমে পরিচালিত হওয়ায় পৃথিবীর যেকোনো প্রান্ত থেকে গড়ে ১.০০ সেকেন্ডের মধ্যে দ্রুততম পেজ লোড সম্পন্ন হয়।"
+              : "Delivered via Cloudflare Global Edge CDN ensuring instantaneous page loads within ~1.00 second."}
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-border bg-card p-5 space-y-2.5 shadow-xs">
+          <div className="size-9 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400">
+            <Eye className="size-5" />
+          </div>
+          <h3 className="text-base font-bold text-foreground">
+            {lang === "bn" ? "চক্ষু-বান্ধব পাঠাভিজ্ঞতা" : "Reader-Centric Design"}
+          </h3>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            {lang === "bn"
+              ? "মুসহাফ সেপিয়া ও ডীপ চারকোল ডার্ক মোডের মাধ্যমে দীর্ঘ সময় একটানা পড়ার পূর্ণ স্বাচ্ছন্দ্য।"
+              : "Eye-comfort themes including Mushaf Sepia and Deep Charcoal for effortless study."}
+          </p>
+        </div>
+      </div>
+
+      {/* ৮. প্রধান সুবিধাসমূহ ও ফিচার ম্যাট্রিক্স (Features Matrix) */}
       <div className="space-y-6">
         <div className="text-center space-y-1.5 max-w-2xl mx-auto">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-bold border border-blue-500/20">
@@ -547,7 +859,7 @@ function ReadmePage() {
         </div>
       </div>
 
-      {/* ৫. অ্যান্ড্রয়েড অ্যাপ ও অফলাইন সাপোর্ট (PWA & Offline APK v3.2.8) */}
+      {/* ৯. অ্যান্ড্রয়েড অ্যাপ ও অফলাইন সাপোর্ট (PWA & Offline APK v3.3.7) */}
       <div className="rounded-3xl border border-emerald-500/30 bg-linear-to-r from-emerald-500/10 via-teal-500/5 to-background p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
         <div className="flex items-center gap-4">
           <div className="size-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-600 dark:text-emerald-400">
@@ -589,7 +901,7 @@ function ReadmePage() {
         </div>
       </div>
 
-      {/* ৬. ডেটাবেজ স্কিমা ও সিকিউরিটি মডেল (RLS) */}
+      {/* ১০. ডেটাবেজ স্কিমা ও সিকিউরিটি মডেল (RLS) */}
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-border pb-3">
           <div>
@@ -623,7 +935,7 @@ function ReadmePage() {
         </div>
       </div>
 
-      {/* ৭. প্রযুক্তিগত স্ট্যাক (Technology Stack) */}
+      {/* ১১. প্রযুক্তিগত স্ট্যাক (Technology Stack) */}
       <div className="space-y-4">
         <div className="border-b border-border pb-3">
           <h2 className="text-xl sm:text-2xl font-bold text-foreground flex items-center gap-2">
@@ -660,13 +972,13 @@ function ReadmePage() {
           </div>
           <div className="rounded-xl border border-border bg-card p-3 space-y-1">
             <span className="text-[10px] uppercase font-bold text-muted-foreground">Database</span>
-            <div className="font-bold text-foreground">Supabase PostgreSQL</div>
-            <p className="text-[11px] text-muted-foreground">RLS + Auth + Realtime</p>
+            <div className="font-bold text-foreground">Cloudflare D1 + Supabase</div>
+            <p className="text-[11px] text-muted-foreground">Dual relational engines</p>
           </div>
           <div className="rounded-xl border border-border bg-card p-3 space-y-1">
             <span className="text-[10px] uppercase font-bold text-muted-foreground">Edge CDN</span>
             <div className="font-bold text-foreground">Cloudflare Workers</div>
-            <p className="text-[11px] text-muted-foreground">Dual worker (apex + www)</p>
+            <p className="text-[11px] text-muted-foreground">Global Edge Network</p>
           </div>
           <div className="rounded-xl border border-border bg-card p-3 space-y-1">
             <span className="text-[10px] uppercase font-bold text-muted-foreground">Rich Text Editor</span>
@@ -676,7 +988,7 @@ function ReadmePage() {
         </div>
       </div>
 
-      {/* ৮. লোকাল সেটআপ ও ব্যাকআপ পাইপলাইন (Developer & Backup Pipeline - শুধুমাত্র অ্যাডমিনদের জন্য দৃশ্যমান, সাধারণ ভিজিটরদের থেকে সম্পূর্ণ লুকানো) */}
+      {/* ১২. লোকাল সেটআপ ও ব্যাকআপ পাইপলাইন (Admin Only) */}
       {isAdmin && (
         <div className="space-y-4 rounded-3xl border border-primary/25 bg-card/60 p-5 sm:p-7 shadow-sm">
           <div className="border-b border-border pb-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
@@ -769,32 +1081,60 @@ function ReadmePage() {
         </div>
       )}
 
-      {/* ৯. ক্রেডিট ও ফুটার নোট */}
-      <div className="rounded-3xl border border-border/80 bg-muted/30 p-6 sm:p-8 text-center space-y-3">
-        <h3 className="text-base sm:text-lg font-bold text-foreground">
-          {lang === "bn" ? "কুরআন অন্বেষা — Quran Explorer" : "Quran Explorer Platform"}
-        </h3>
-        <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
+      {/* ১৩. কল টু অ্যাকশন ও প্ল্যাটফর্ম সমাপনী */}
+      <div className="rounded-3xl border border-border bg-linear-to-r from-card via-muted/30 to-card p-6 sm:p-10 text-center space-y-5 shadow-xs">
+        <h2 className="text-xl sm:text-2xl font-bold text-foreground">
+          {lang === "bn" ? "আজই শুরু হোক আপনার কুরআন অন্বেষা" : "Begin Your Quranic Journey Today"}
+        </h2>
+        <p className="text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto">
           {lang === "bn"
-            ? `ডেভেলপমেন্ট ও প্রকাশনা: quraan bd • গবেষণা ও পরিকল্পনা: Alam M • প্যাকেজ: com.notabene.quranexplorer • ওয়েবসাইট: quraan.bd • সর্বস্বত্ব সংরক্ষিত © ${formatNumberBn(new Date().getFullYear())}।`
-            : `Development & Publishing by quraan bd • Research & Concept: Alam M • Package: com.notabene.quranexplorer • Website: quraan.bd • All Rights Reserved © ${new Date().getFullYear()}.`}
+            ? "আপনার সুবিধামতো সুরার তালিকা ব্রাউজ করুন অথবা সেটিংস থেকে ডিসপ্লে লেয়ারগুলো নিজের মতো সাজিয়ে নিন।"
+            : "Browse surahs with full translation control or customize your display layers in settings."}
         </p>
+
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <Link
-            to="/authors/$id"
-            params={{ id: "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1" }}
-            className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline font-semibold"
-          >
-            <span>Alam M (Author Profile)</span>
-          </Link>
-          <span className="text-muted-foreground">•</span>
-          <Link to="/about" className="text-xs text-muted-foreground hover:text-foreground">
-            {lang === "bn" ? "পরিচিতি (About)" : "About"}
-          </Link>
-          <span className="text-muted-foreground">•</span>
-          <Link to="/contact" className="text-xs text-muted-foreground hover:text-foreground">
-            {lang === "bn" ? "যোগাযোগ (Contact)" : "Contact"}
-          </Link>
+          <Button asChild size="default" className="text-xs h-9 px-5">
+            <Link to="/">
+              <BookOpen className="size-4 mr-1.5" />
+              {lang === "bn" ? "কুরআন পাঠ শুরু করুন" : "Explore Quran"}
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="default" className="text-xs h-9 px-5">
+            <Link to="/settings">
+              <Sliders className="size-4 mr-1.5" />
+              {lang === "bn" ? "সেটিংস কাস্টমাইজ করুন" : "Customize Settings"}
+            </Link>
+          </Button>
+          <Button asChild variant="ghost" size="default" className="text-xs h-9 px-5">
+            <Link to="/contact">
+              {lang === "bn" ? "যোগাযোগ ও মতামত" : "Contact Us"}
+              <ArrowRight className="size-3.5 ml-1.5" />
+            </Link>
+          </Button>
+          <Button asChild variant="secondary" size="default" className="text-xs h-9 px-5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20">
+            <Link to="/download">
+              <Download className="size-3.5 mr-1.5" />
+              {lang === "bn" ? "অফলাইন অ্যাপ (APK)" : "Offline App (APK)"}
+            </Link>
+          </Button>
+        </div>
+
+        {/* অ্যাপ ক্রিয়েটর, ডেভেলপার ও প্রকাশনা তথ্য */}
+        <div className="pt-5 border-t border-border/60 flex flex-col items-center justify-center gap-2 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 font-medium">
+            <span>App: <strong className="text-foreground">কুরআন অন্বেষা (Quran Explorer)</strong></span>
+            <span>•</span>
+            <span>Developer & Publisher: <strong className="text-foreground">quraan bd</strong></span>
+            <span>•</span>
+            <span>Creator: <Link to="/authors/$id" params={{ id: "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1" }} className="text-primary hover:underline font-bold">Alam M</Link></span>
+            <span>•</span>
+            <span>Package: <code className="bg-muted px-1.5 py-0.5 rounded text-[11px] font-mono text-primary">com.notabene.quranexplorer</code></span>
+            <span>•</span>
+            <span>Version: <strong className="text-foreground">4.0.0 (ডুয়েল সাপোর্ট)</strong></span>
+          </div>
+          <div className="text-[11px] text-muted-foreground pt-1">
+            © {new Date().getFullYear()} <strong>quraan bd</strong>. All rights reserved. Developed by quraan bd • Support: <a href="mailto:contact@quraan.bd" className="text-primary hover:underline">contact@quraan.bd</a>
+          </div>
         </div>
       </div>
 

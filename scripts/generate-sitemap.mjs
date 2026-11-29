@@ -18,10 +18,9 @@ async function main() {
     { url: `${BASE_URL}/lexicon`, priority: "0.9", changefreq: "weekly" },
     { url: `${BASE_URL}/download`, priority: "0.8", changefreq: "weekly" },
     { url: `${BASE_URL}/authors`, priority: "0.8", changefreq: "weekly" },
-    { url: `${BASE_URL}/about`, priority: "0.7", changefreq: "monthly" },
+    { url: `${BASE_URL}/readme`, priority: "0.8", changefreq: "weekly" },
     { url: `${BASE_URL}/contact`, priority: "0.5", changefreq: "monthly" },
     { url: `${BASE_URL}/privacy`, priority: "0.3", changefreq: "monthly" },
-    { url: `${BASE_URL}/readme`, priority: "0.5", changefreq: "monthly" },
   ];
 
   // 2. All 114 Surahs (Canonical Surah Pages)

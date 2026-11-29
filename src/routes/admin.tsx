@@ -1155,18 +1155,11 @@ function AdminPage() {
                   <ExternalLink className="size-3 opacity-60" />
                 </Link>
                 <Link
-                  to="/about"
-                  className="block px-3 py-1.5 hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors"
-                  onClick={() => setSiteDropdown(false)}
-                >
-                  আমাদের সম্পর্কে (About)
-                </Link>
-                <Link
                   to="/readme"
                   className="block px-3 py-1.5 hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors"
                   onClick={() => setSiteDropdown(false)}
                 >
-                  অন্বেষা ও বিবরণী (Readme)
+                  অন্বেষা (Onnesha)
                 </Link>
                 <Link
                   to="/contact"

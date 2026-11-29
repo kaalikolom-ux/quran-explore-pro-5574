@@ -545,6 +545,11 @@ export default {
         return Response.redirect(url.toString(), 301);
       }
 
+      // 301 Redirect: 'পরিচিতি' (/about) এবং /onnesha পেজ 'অন্বেষা' (/readme)-তে মার্জ করা হয়েছে
+      if (url.pathname === "/about" || url.pathname === "/about/" || url.pathname === "/onnesha" || url.pathname === "/onnesha/") {
+        return Response.redirect("https://www.quraan.bd/readme", 301);
+      }
+
       // Legacy cPanel suspendedpage.cgi (Soft 404 cleanup from July 2026)
       if (url.pathname.startsWith("/cgi-sys/")) {
         return Response.redirect("https://www.quraan.bd/", 301);

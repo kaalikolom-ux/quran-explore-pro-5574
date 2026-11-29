@@ -8,7 +8,7 @@ import {
   Bookmark,
   Settings,
   Mail,
-  Info,
+  Gauge,
   Menu,
   X,
   LogIn,
@@ -115,9 +115,14 @@ export function SiteBottomBar() {
         ]
       : []),
     { to: "/download", label: lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App", icon: Download },
-    { to: "/about", label: lang === "bn" ? "পরিচিতি" : "About", icon: Info },
-    { to: "/readme", label: lang === "bn" ? "অন্বেষা" : "Readme", icon: Compass },
+    { to: "/readme", label: lang === "bn" ? "অন্বেষা" : "Onnesha", icon: Compass },
     { to: "/contact", label: lang === "bn" ? "যোগাযোগ" : "Contact", icon: Mail },
+    {
+      to: "https://testmynet.quraan.bd/",
+      label: lang === "bn" ? "গতি যাচাই" : "TestMyNet",
+      icon: Gauge,
+      external: true,
+    },
   ];
 
   return (
@@ -291,6 +296,23 @@ export function SiteBottomBar() {
                   ? currentPath === item.to && searchTab === item.search.tab
                   : currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
                 const isHome = item.to === "/";
+
+                if (item.external) {
+                  return (
+                    <a
+                      key={item.to}
+                      href={item.to}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileOpen(false)}
+                      className="group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer text-foreground/90 hover:bg-[#b88e58] hover:text-black hover:font-bold [&:hover>svg]:text-black"
+                    >
+                      <Icon className="size-4 shrink-0 transition-colors text-muted-foreground group-hover:text-black" />
+                      <span className="group-hover:text-black group-hover:font-bold">{item.label}</span>
+                    </a>
+                  );
+                }
+
                 return (
                   <React.Fragment key={item.to + (item.search?.tab || "") + item.label}>
                     <Link
