@@ -121,7 +121,7 @@ export function SiteBottomBar() {
     { to: "/contact", label: lang === "bn" ? "যোগাযোগ" : "Contact", icon: Mail },
     {
       to: "/speedtest",
-      label: lang === "bn" ? "গতি যাচাই" : "TestMyNet",
+      label: lang === "bn" ? "স্পিড টেস্ট" : "Speed Test",
       icon: Gauge,
       isSpeedTest: true,
     },
