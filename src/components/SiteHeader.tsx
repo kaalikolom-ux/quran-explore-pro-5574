@@ -656,6 +656,30 @@ export function SiteHeader() {
                             </div>
                             <ExternalLink className="size-3 opacity-60 group-hover:opacity-100 group-hover:text-black shrink-0" />
                           </a>
+
+                          {/* ৩। সাইটচেক */}
+                          <a
+                            href="https://sitecheck.quraan.bd/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setSpeedTestDropdownOpen(false)}
+                            className="group golden-hover flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-lg font-medium text-foreground/90 dark:text-zinc-200 hover:bg-[#b88e58] hover:text-black transition-colors"
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <span className="p-1 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 group-hover:bg-black/20 group-hover:text-black shrink-0">
+                                <ShieldCheck className="size-3.5" />
+                              </span>
+                              <div className="flex flex-col">
+                                <span className="font-bold text-foreground/90 dark:text-zinc-200 group-hover:text-black">
+                                  {lang === "bn" ? "সাইটচেক" : "Sitecheck"}
+                                </span>
+                                <span className="text-[10px] text-muted-foreground group-hover:text-black/80 font-mono">
+                                  sitecheck.quraan.bd
+                                </span>
+                              </div>
+                            </div>
+                            <ExternalLink className="size-3 opacity-60 group-hover:opacity-100 group-hover:text-black shrink-0" />
+                          </a>
                         </div>
                       </div>
                     )}

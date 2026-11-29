@@ -224,6 +224,15 @@ export function SiteFooter() {
             >
               {lang === "en" ? "Internet Speed Test" : "ইন্টারনেট গতি পরীক্ষা"}
             </a>
+            <a
+              href="https://sitecheck.quraan.bd/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={footerLinkClass}
+              title={lang === "en" ? "Sucuri Sitecheck Scanner" : "সাইটচেক (Sitecheck)"}
+            >
+              {lang === "en" ? "Sitecheck" : "সাইটচেক"}
+            </a>
             <a href="/sitemap.xml" className="sr-only">
               XML Sitemap
             </a>

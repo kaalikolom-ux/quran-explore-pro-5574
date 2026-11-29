@@ -25,6 +25,7 @@ import {
   Sparkles,
   Zap,
   Sliders,
+  ShieldCheck,
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePrefs } from "@/lib/prefs";
@@ -349,6 +350,23 @@ export function SiteBottomBar() {
                               <Gauge className="size-3.5 text-amber-500 group-hover:text-black shrink-0" />
                               <span className="group-hover:text-black font-medium">
                                 {lang === "bn" ? "ইন্টারনেট গতি পরীক্ষা" : "Internet Speed Test"}
+                              </span>
+                            </div>
+                            <ExternalLink className="size-3 opacity-60 group-hover:opacity-100 group-hover:text-black shrink-0" />
+                          </a>
+
+                          {/* ৩। সাইটচেক */}
+                          <a
+                            href="https://sitecheck.quraan.bd/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setMobileOpen(false)}
+                            className="group flex items-center justify-between px-3 py-2 rounded-lg text-xs text-muted-foreground hover:bg-[#b88e58] hover:text-black hover:font-bold transition-colors"
+                          >
+                            <div className="flex items-center gap-2">
+                              <ShieldCheck className="size-3.5 text-sky-500 group-hover:text-black shrink-0" />
+                              <span className="group-hover:text-black font-medium">
+                                {lang === "bn" ? "সাইটচেক" : "Sitecheck"}
                               </span>
                             </div>
                             <ExternalLink className="size-3 opacity-60 group-hover:opacity-100 group-hover:text-black shrink-0" />
