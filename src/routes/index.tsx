@@ -735,6 +735,8 @@ function HomePage() {
                 <Search className="size-4 text-muted-foreground shrink-0 mr-2" />
                 <input
                   type="text"
+                  id="home-surah-search"
+                  name="q"
                   value={term}
                   onChange={(e) => setTerm(e.target.value)}
                   aria-label={

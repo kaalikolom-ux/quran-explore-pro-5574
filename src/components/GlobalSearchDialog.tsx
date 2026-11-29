@@ -412,6 +412,11 @@ export function GlobalSearchDialog({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
+            aria-label={
+              lang === "bn"
+                ? "কুরআন, সুরা, আয়াত বা বিষয় খুঁজুন"
+                : "Search Quran, Surahs, Ayahs or Topics"
+            }
             placeholder={
               lang === "bn"
                 ? "কুরআন, সুরা, আয়াত বা বিষয় খুঁজুন..."
@@ -424,6 +429,7 @@ export function GlobalSearchDialog({
           {query && (
             <button
               type="button"
+              aria-label={lang === "bn" ? "অনুসন্ধান মুছুন" : "Clear search"}
               onClick={() => {
                 setQuery("");
                 inputRef.current?.focus();

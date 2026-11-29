@@ -56,6 +56,8 @@ export function NewsletterForm() {
     >
       <Input
         type="email"
+        id="newsletter-form-email"
+        name="email"
         required
         maxLength={255}
         value={email}

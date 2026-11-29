@@ -286,6 +286,9 @@ export function SiteFooter() {
                     <div className="relative flex-1">
                       <Input
                         type="email"
+                        id="footer-newsletter-email"
+                        name="email"
+                        aria-label={lang === "en" ? "Your email address" : "আপনার ইমেইল অ্যাড্রেস"}
                         placeholder={lang === "en" ? "Your email address..." : "আপনার ইমেইল অ্যাড্রেস..."}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
