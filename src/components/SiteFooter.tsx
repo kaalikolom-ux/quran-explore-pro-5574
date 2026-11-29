@@ -207,15 +207,6 @@ export function SiteFooter() {
               {t("contact")}
             </Link>
             <a
-              href="https://pagespeed.quraan.bd/?url=https://www.quraan.bd/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={footerLinkClass}
-              title={lang === "en" ? "Google Pagespeed Inside (This Site)" : "গুগুল পেইজস্পিড ইন্সাইড (এই সাইট)"}
-            >
-              {lang === "en" ? "Pagespeed (This Site)" : "পেইজস্পিড (এই সাইট)"}
-            </a>
-            <a
               href="https://testmynet.quraan.bd/"
               target="_blank"
               rel="noopener noreferrer"
@@ -223,6 +214,15 @@ export function SiteFooter() {
               title={lang === "en" ? "Internet Speed Test (TestMyNet)" : "ইন্টারনেট স্পিড টেস্ট"}
             >
               {lang === "en" ? "Internet Speed Test" : "ইন্টারনেট স্পিড টেস্ট"}
+            </a>
+            <a
+              href="https://pagespeed.quraan.bd/?url=https://www.quraan.bd/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={footerLinkClass}
+              title={lang === "en" ? "Google Pagespeed Inside (This Site)" : "গুগুল পেইজস্পিড ইন্সাইড (এই সাইট)"}
+            >
+              {lang === "en" ? "Pagespeed (This Site)" : "পেইজস্পিড (এই সাইট)"}
             </a>
             <a
               href="https://sitecheck.quraan.bd/scan/4b374b0f-ec7a"

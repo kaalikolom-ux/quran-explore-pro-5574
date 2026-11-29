@@ -605,11 +605,31 @@ export function SiteHeader() {
                       <ChevronRight className={`size-3 transition-transform ml-0.5 ${speedTestDropdownOpen ? "rotate-90 text-black opacity-90" : "opacity-70 text-muted-foreground dark:text-zinc-400 group-hover:text-black"}`} />
                     </button>
 
-                    {/* সাব-মেনু: ১. গুগুল পেইজস্পিড ইন্সাইড, ২. ইন্টারনেট স্পিড টেস্ট, ৩. সাইট চেক */}
+                    {/* সাব-মেনু: ১. ইন্টারনেট স্পিড টেস্ট, ২. গুগুল পেইজস্পিড ইন্সাইড, ৩. সাইট চেক */}
                     {speedTestDropdownOpen && (
                       <div className="absolute top-full right-0 pt-1.5 z-50 min-w-[310px] sm:min-w-[340px] animate-in fade-in-50 zoom-in-95 duration-100">
                         <div className="rounded-2xl border border-border/80 bg-popover/98 backdrop-blur-md p-2 shadow-2xl text-xs space-y-2">
-                          {/* ১। গুগুল পেইজস্পিড ইন্সাইড */}
+                          {/* ১। ইন্টারনেট স্পিড টেস্ট (সরাসরি ক্লিকেবল) */}
+                          <a
+                            href="https://testmynet.quraan.bd/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setSpeedTestDropdownOpen(false)}
+                            className="group/item flex items-center justify-between p-2.5 rounded-xl border border-border/50 bg-secondary/30 hover:bg-[#b88e58] hover:text-black transition-all shadow-2xs"
+                            title={lang === "bn" ? "ইন্টারনেট স্পিড টেস্ট করুন (TestMyNet)" : "Test Internet Speed (TestMyNet)"}
+                          >
+                            <div className="flex items-center gap-2">
+                              <span className="p-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 group-hover/item:text-black shrink-0">
+                                <Gauge className="size-3.5" />
+                              </span>
+                              <span className="font-bold text-foreground group-hover/item:text-black text-xs">
+                                {lang === "bn" ? "ইন্টারনেট স্পিড টেস্ট" : "Internet Speed Test"}
+                              </span>
+                            </div>
+                            <ExternalLink className="size-3 opacity-60 group-hover/item:opacity-100 group-hover/item:text-black shrink-0" />
+                          </a>
+
+                          {/* ২। গুগুল পেইজস্পিড ইন্সাইড */}
                           <div className="p-2.5 rounded-xl border border-border/50 bg-secondary/30 hover:bg-secondary/50 transition-colors">
                             <div className="flex items-center justify-between mb-2">
                               <div className="flex items-center gap-2">
@@ -640,44 +660,6 @@ export function SiteHeader() {
                                 onClick={() => setSpeedTestDropdownOpen(false)}
                                 className="group/link flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-background/80 hover:bg-[#b88e58] hover:text-black border border-border/40 font-medium text-[11px] text-foreground transition-all shadow-2xs"
                                 title={lang === "bn" ? "অন্য যেকোনো সাইটের পেইজস্পিড পরীক্ষা করুন" : "Analyze any other website"}
-                              >
-                                <span className="group-hover/link:font-bold">{lang === "bn" ? "অন্য সাইট" : "Other Site"}</span>
-                                <ExternalLink className="size-2.5 opacity-60 group-hover/link:opacity-100 group-hover/link:text-black shrink-0" />
-                              </a>
-                            </div>
-                          </div>
-
-                          {/* ২। ইন্টারনেট স্পিড টেস্ট */}
-                          <div className="p-2.5 rounded-xl border border-border/50 bg-secondary/30 hover:bg-secondary/50 transition-colors">
-                            <div className="flex items-center justify-between mb-2">
-                              <div className="flex items-center gap-2">
-                                <span className="p-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
-                                  <Gauge className="size-3.5" />
-                                </span>
-                                <span className="font-bold text-foreground text-xs">
-                                  {lang === "bn" ? "ইন্টারনেট স্পিড টেস্ট" : "Internet Speed Test"}
-                                </span>
-                              </div>
-                            </div>
-                            <div className="grid grid-cols-2 gap-1.5 pl-5.5">
-                              <a
-                                href="https://testmynet.quraan.bd/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => setSpeedTestDropdownOpen(false)}
-                                className="group/link flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-background/80 hover:bg-[#b88e58] hover:text-black border border-border/40 font-medium text-[11px] text-foreground transition-all shadow-2xs"
-                                title={lang === "bn" ? "এই সার্ভারে ইন্টারনেট স্পিড টেস্ট করুন" : "Run speedtest on this server"}
-                              >
-                                <span className="group-hover/link:font-bold">{lang === "bn" ? "এই সাইট" : "This Site"}</span>
-                                <ExternalLink className="size-2.5 opacity-60 group-hover/link:opacity-100 group-hover/link:text-black shrink-0" />
-                              </a>
-                              <a
-                                href="https://fast.com/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => setSpeedTestDropdownOpen(false)}
-                                className="group/link flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-background/80 hover:bg-[#b88e58] hover:text-black border border-border/40 font-medium text-[11px] text-foreground transition-all shadow-2xs"
-                                title={lang === "bn" ? "অন্য সাইটে (Fast.com) স্পিড টেস্ট করুন" : "Run speedtest on another site (Fast.com)"}
                               >
                                 <span className="group-hover/link:font-bold">{lang === "bn" ? "অন্য সাইট" : "Other Site"}</span>
                                 <ExternalLink className="size-2.5 opacity-60 group-hover/link:opacity-100 group-hover/link:text-black shrink-0" />

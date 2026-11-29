@@ -321,7 +321,22 @@ export function SiteBottomBar() {
 
                       {speedTestAccordionOpen && (
                         <div className="pl-3 space-y-2.5 my-2 border-l-2 border-[#b88e58]/35 ml-4 animate-in fade-in-50 duration-150">
-                          {/* ১। গুগুল পেইজস্পিড ইন্সাইড */}
+                          {/* ১। ইন্টারনেট স্পিড টেস্ট (সরাসরি ক্লিকেবল লিঙ্ক) */}
+                          <a
+                            href="https://testmynet.quraan.bd/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setMobileOpen(false)}
+                            className="flex items-center justify-between px-2.5 py-2 rounded-lg text-xs bg-secondary/50 text-foreground/90 hover:bg-[#b88e58] hover:text-black font-medium transition-colors"
+                          >
+                            <div className="flex items-center gap-1.5 font-bold">
+                              <Gauge className="size-3 text-amber-500" />
+                              <span>{lang === "bn" ? "ইন্টারনেট স্পিড টেস্ট" : "Internet Speed Test"}</span>
+                            </div>
+                            <ExternalLink className="size-3 opacity-60" />
+                          </a>
+
+                          {/* ২। গুগুল পেইজস্পিড ইন্সাইড */}
                           <div className="space-y-1">
                             <div className="flex items-center gap-1.5 text-xs font-bold text-foreground">
                               <Zap className="size-3 text-emerald-500" />
@@ -340,36 +355,6 @@ export function SiteBottomBar() {
                               </a>
                               <a
                                 href="https://pagespeed.quraan.bd/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => setMobileOpen(false)}
-                                className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs bg-secondary/50 text-foreground/90 hover:bg-[#b88e58] hover:text-black font-medium transition-colors"
-                              >
-                                <span>{lang === "bn" ? "অন্য সাইট" : "Other Site"}</span>
-                                <ExternalLink className="size-2.5 opacity-60" />
-                              </a>
-                            </div>
-                          </div>
-
-                          {/* ২। ইন্টারনেট স্পিড টেস্ট */}
-                          <div className="space-y-1">
-                            <div className="flex items-center gap-1.5 text-xs font-bold text-foreground">
-                              <Gauge className="size-3 text-amber-500" />
-                              <span>{lang === "bn" ? "ইন্টারনেট স্পিড টেস্ট" : "Internet Speed Test"}</span>
-                            </div>
-                            <div className="grid grid-cols-2 gap-1.5 pl-4">
-                              <a
-                                href="https://testmynet.quraan.bd/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => setMobileOpen(false)}
-                                className="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs bg-secondary/50 text-foreground/90 hover:bg-[#b88e58] hover:text-black font-medium transition-colors"
-                              >
-                                <span>{lang === "bn" ? "এই সাইট" : "This Site"}</span>
-                                <ExternalLink className="size-2.5 opacity-60" />
-                              </a>
-                              <a
-                                href="https://fast.com/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => setMobileOpen(false)}

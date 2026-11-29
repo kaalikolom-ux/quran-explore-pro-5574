@@ -186,6 +186,11 @@ async function main() {
   // 5. Generate Secondary Tools / Speed Test Sitemap (sitemap2.xml)
   const toolPages = [
     {
+      url: "https://testmynet.quraan.bd/",
+      priority: "0.85",
+      changefreq: "daily",
+    },
+    {
       url: "https://pagespeed.quraan.bd/",
       priority: "0.85",
       changefreq: "daily",
@@ -194,11 +199,6 @@ async function main() {
       url: "https://pagespeed.quraan.bd/?url=https://www.quraan.bd/",
       priority: "0.80",
       changefreq: "weekly",
-    },
-    {
-      url: "https://testmynet.quraan.bd/",
-      priority: "0.85",
-      changefreq: "daily",
     },
     {
       url: "https://sitecheck.quraan.bd/",
