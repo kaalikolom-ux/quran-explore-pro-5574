@@ -60,6 +60,7 @@ export function NewsletterForm() {
         maxLength={255}
         value={email}
         onChange={(e) => setEmail(e.target.value)}
+        aria-label={t("email") || "Email"}
         placeholder={t("email")}
       />
       <Button type="submit" disabled={mutation.isPending}>

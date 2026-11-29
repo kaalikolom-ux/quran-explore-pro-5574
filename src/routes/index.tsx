@@ -737,6 +737,9 @@ function HomePage() {
                   type="text"
                   value={term}
                   onChange={(e) => setTerm(e.target.value)}
+                  aria-label={
+                    lang === "bn" ? "সুরা বা আয়াত অনুসন্ধান করুন" : "Search Surah or Ayah"
+                  }
                   placeholder={
                     lang === "bn" ? "সুরা খুঁজুন... / আয়াত খুঁজুন..." : "Search Surah... / Ayah..."
                   }
