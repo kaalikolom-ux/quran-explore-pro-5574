@@ -64,8 +64,9 @@ export function NewsletterForm() {
         onChange={(e) => setEmail(e.target.value)}
         aria-label={t("email") || "Email"}
         placeholder={t("email")}
+        className="bg-background border-border text-foreground placeholder:text-muted-foreground"
       />
-      <Button type="submit" disabled={mutation.isPending}>
+      <Button type="submit" disabled={mutation.isPending} className="shrink-0">
         {t("subscribe")}
       </Button>
     </form>

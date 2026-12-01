@@ -635,48 +635,36 @@ article [dir="rtl"] {
 }
 
 /* 2. Harmonize legacy gold utility tokens cleanly into Emerald (Light) / Sand (Dark) */
-:root:not(.dark) [class*="text-[#b88e58]"],
-html:not(.dark) [class*="text-[#b88e58]"],
-body:not(.dark) [class*="text-[#b88e58]"],
-.prose:not(.dark) [class*="text-[#b88e58]"],
-article:not(.dark) [class*="text-[#b88e58]"] {
+html:not(.dark) [class*="text-[#b88e58]"] {
   color: #0f5c4d !important;
 }
 
-:root:not(.dark) [class*="hover:text-[#ecd599]"]:hover,
 html:not(.dark) [class*="hover:text-[#ecd599]"]:hover {
   color: #0b473b !important;
 }
 
-:root:not(.dark) [class*="border-[#b88e58]"],
-html:not(.dark) [class*="border-[#b88e58]"],
-body:not(.dark) [class*="border-[#b88e58]"] {
+html:not(.dark) [class*="border-[#b88e58]"] {
   border-color: rgba(145, 110, 68, 0.28) !important;
 }
 
-:root:not(.dark) [class*="bg-[#b88e58]/5"],
 html:not(.dark) [class*="bg-[#b88e58]/5"] {
   background-color: rgba(15, 92, 77, 0.05) !important;
 }
 
-:root:not(.dark) [class*="bg-[#b88e58]/10"],
 html:not(.dark) [class*="bg-[#b88e58]/10"] {
   background-color: rgba(15, 92, 77, 0.09) !important;
 }
 
-:root:not(.dark) [class*="bg-[#b88e58]/15"],
 html:not(.dark) [class*="bg-[#b88e58]/15"] {
   background-color: rgba(15, 92, 77, 0.14) !important;
 }
 
-.dark [class*="text-[#b88e58]"] {
-  color: #e0ceba;
-}
-.dark .prose [class*="text-[#b88e58]"],
-.dark article [class*="text-[#b88e58]"] {
+html.dark [class*="text-[#b88e58]"],
+html.dark .prose [class*="text-[#b88e58]"],
+html.dark article [class*="text-[#b88e58]"] {
   color: #e0ceba !important;
 }
-.dark [class*="border-[#b88e58]"] {
+html.dark [class*="border-[#b88e58]"] {
   border-color: rgba(224, 206, 186, 0.24) !important;
 }
 

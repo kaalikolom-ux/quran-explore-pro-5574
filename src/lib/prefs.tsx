@@ -690,6 +690,8 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       noArticles: { bn: "কোনো আর্টিকেল পাওয়া যায়নি।", en: "No articles found." },
       newsletter: { bn: "আমাদের নিউজলেটার সাবস্ক্রাইব করুন", en: "Subscribe to our Newsletter" },
       newsletterSub: { bn: "কুরআনের গভীর তাদাব্বুর ও নতুন গবেষণামূলক আর্টিকেল সরাসরি আপনার ইনবক্সে পান।", en: "Get Quranic tadabbur and new analytical articles directly in your inbox." },
+      subscribe: { bn: "সাবস্ক্রাইব করুন", en: "Subscribe" },
+      thanks: { bn: "ধন্যবাদ! সফলভাবে সাবস্ক্রাইব করা হয়েছে।", en: "Thank you for subscribing!" },
       menuLinks: { bn: "মেনু লিংক", en: "Menu Links" },
       rights: { bn: "সর্বস্বত্ব সংরক্ষিত।", en: "All rights reserved." },
       allCategories: { bn: "সকল ক্যাটাগরি", en: "All Categories" },

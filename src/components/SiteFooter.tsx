@@ -189,7 +189,7 @@ export function SiteFooter() {
             </Link>
             <Link
               to="/download"
-              className={`${footerLinkClass} text-[#b88e58] dark:text-[#ecd599] font-semibold flex items-center gap-1.5`}
+              className={`${footerLinkClass} text-[#0f5c4d] dark:text-[#e0ceba] font-semibold flex items-center gap-1.5`}
               title="কুরআন অ্যান্ড্রয়েড অ্যাপ (১০০% অফলাইন APK)"
             >
               <Download className="size-3.5" />
@@ -208,7 +208,7 @@ export function SiteFooter() {
             </Link>
             <Link
               to="/speedtest"
-              className={`${footerLinkClass} text-[#b88e58] dark:text-[#ecd599] font-bold`}
+              className={`${footerLinkClass} text-[#0f5c4d] dark:text-[#e0ceba] font-bold`}
               title="স্পিড টেস্ট ও পারফরম্যান্স হাব"
             >
               {lang === "en" ? "Speed Test Hub" : "স্পিড টেস্ট হাব"}
