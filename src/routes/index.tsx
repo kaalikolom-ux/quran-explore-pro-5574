@@ -509,11 +509,11 @@ function HomePage() {
                     ? "কুরআনকে কুরআনের ভাষায়"
                     : "The Qur’an in the Language of the Qur’an"}
                 </span>
-                <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#b58938] dark:text-[#e0ceba]" />
+                <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#7a5418] dark:text-[#e0ceba]" />
               </div>
 
               {/* লাইন ২: শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • কুরআন অন্বেষা */}
-              <p className="text-[11px] sm:text-xs font-medium text-[#4c5a54] dark:text-[#e0ceba]/85 leading-normal mb-1">
+              <p className="text-[11px] sm:text-xs font-medium text-[#3a4741] dark:text-[#e0ceba]/85 leading-normal mb-1">
                 {lang === "bn"
                   ? "শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • কুরআন অন্বেষা"
                   : "Roots • Grammar • Literal Meaning • Interpretive Meaning • Qur'an Explorer"}
@@ -581,7 +581,7 @@ function HomePage() {
               </div>
             </div>
 
-            <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-[#4c5a54] dark:text-[#e0ceba]/85 font-medium">
+            <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-[#3a4741] dark:text-[#e0ceba]/85 font-medium">
               {lang === "bn" ? (
                 <>
                   পবিত্র কুরআন বুঝে পড়ুন <strong className="font-medium">সহজ বাংলা অনুবাদ</strong> ও
@@ -945,7 +945,7 @@ function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 border border-border px-2.5 py-0.5 rounded-md mb-2">
-                <Sparkles className="size-3.5 text-[#b58938] dark:text-[#e0ceba]" />
+                <Sparkles className="size-3.5 text-[#7a5418] dark:text-[#e0ceba]" />
                 {lang === "bn" ? "ভাবার্থ ও বিষয়ভিত্তিক অন্বেষা" : "Thematic & Conceptual Explorer"}
               </span>
               <h2 className="text-2xl sm:text-3xl font-semibold text-foreground">

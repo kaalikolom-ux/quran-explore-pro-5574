@@ -2072,23 +2072,23 @@ export function WordPressSettingsAdmin({
                 <button
                   type="button"
                   onClick={() => setThemeMode("sepia")}
-                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#fff3e3] ${
+                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#e0ceba] ${
                     themeMode === "sepia"
                       ? "border-[#0f5c4d] ring-2 ring-[#0f5c4d]/35 shadow-sm"
-                      : "border-[#916e44]/30 hover:border-[#0f5c4d]/60 shadow-2xs"
+                      : "border-[#5c4328]/30 hover:border-[#0f5c4d]/60 shadow-2xs"
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5 text-xs font-bold text-[#17201c]">
                       <span className="size-3 rounded-full bg-[#fffaf3] border border-[#0f5c4d] inline-block shadow-2xs shrink-0" />
-                      লাইট (পার্সমেন্ট ও এমারেল্ড)
+                      লাইট (ডিফল্ট • #E0CEBA)
                     </span>
                     <Sun className="size-3 text-[#0f5c4d]" />
                   </div>
-                  <p className="mt-1.5 text-[10px] text-[#4c5a54] leading-relaxed">
-                    উষ্ণ ক্রিম পার্সমেন্ট ও এমারেল্ড গ্রিন টোন।
+                  <p className="mt-1.5 text-[10px] text-[#3a4741] leading-relaxed">
+                    উষ্ণ স্যামপেইন স্যান্ড ও এমারেল্ড গ্রিন টোন।
                   </p>
-                  <div className="mt-2 border-t border-[#916e44]/25 pt-1.5 text-[10px]">
+                  <div className="mt-2 border-t border-[#5c4328]/25 pt-1.5 text-[10px]">
                     <span className="font-mono text-[#0f5c4d] font-bold">
                       {themeMode === "sepia" ? "✓ সক্রিয়" : "নির্বাচন করুন"}
                     </span>

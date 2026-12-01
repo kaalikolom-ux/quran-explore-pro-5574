@@ -121,8 +121,8 @@ export function SiteHeader() {
     setThemeMode(next);
 
     const themeNames: Record<ThemeMode, { num: number; bn: string; en: string }> = {
-      dark: { num: 1, bn: "চারকোল ও স্যান্ড ডার্ক", en: "Charcoal & Sand Dark" },
-      sepia: { num: 2, bn: "পার্সমেন্ট ও এমারেল্ড লাইট", en: "Parchment & Emerald Light" },
+      sepia: { num: 1, bn: "স্যামপেইন স্যান্ড ও এমারেল্ড লাইট", en: "Champagne Sand & Emerald Light" },
+      dark: { num: 2, bn: "চারকোল ও স্যান্ড ডার্ক", en: "Charcoal & Sand Dark" },
     };
 
     const target = themeNames[next];
@@ -136,20 +136,20 @@ export function SiteHeader() {
 
   const getThemeDetails = () => {
     switch (currentTheme) {
-      case "dark":
+      case "sepia":
       default:
         return {
           num: 1,
-          icon: <Moon className="size-4 text-[#e0ceba]" />,
-          name: lang === "bn" ? "ডার্ক মোড" : "Dark Mode",
-          title: lang === "bn" ? "থিম ১: চারকোল ও স্যান্ড ডার্ক (ক্লিক করলে লাইট মোড হবে)" : "Theme 1: Charcoal & Sand Dark (Click for Light Mode)",
-        };
-      case "sepia":
-        return {
-          num: 2,
           icon: <Sun className="size-4 text-[#0f5c4d]" />,
           name: lang === "bn" ? "লাইট মোড" : "Light Mode",
-          title: lang === "bn" ? "থিম ২: পার্সমেন্ট ও এমারেল্ড লাইট (ক্লিক করলে ডার্ক মোড হবে)" : "Theme 2: Parchment & Emerald Light (Click for Dark Mode)",
+          title: lang === "bn" ? "থিম ১: স্যামপেইন স্যান্ড ও এমারেল্ড লাইট (ক্লিক করলে ডার্ক মোড হবে)" : "Theme 1: Champagne Sand & Emerald Light (Click for Dark Mode)",
+        };
+      case "dark":
+        return {
+          num: 2,
+          icon: <Moon className="size-4 text-[#e0ceba]" />,
+          name: lang === "bn" ? "ডার্ক মোড" : "Dark Mode",
+          title: lang === "bn" ? "থিম ২: চারকোল ও স্যান্ড ডার্ক (ক্লিক করলে লাইট মোড হবে)" : "Theme 2: Charcoal & Sand Dark (Click for Light Mode)",
         };
     }
   };

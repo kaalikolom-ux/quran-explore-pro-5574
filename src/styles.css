@@ -152,24 +152,24 @@
   --chrome-foreground: #17201c;
   --radius: 0.75rem;
 
-  --background: #fff3e3;
+  --background: #e0ceba;
   --foreground: #17201c;
-  --card: rgba(255, 250, 243, 0.88);
+  --card: rgba(255, 250, 243, 0.90);
   --card-foreground: #17201c;
   --popover: #fffaf3;
   --popover-foreground: #17201c;
   --primary: #0f5c4d;
   --primary-foreground: #ffffff;
-  --secondary: #f4e5ce;
+  --secondary: #efe2d1;
   --secondary-foreground: #17201c;
-  --muted: #f4e5ce;
-  --muted-foreground: #4c5a54;
+  --muted: #efe2d1;
+  --muted-foreground: #3a4741;
   --accent: #f3e4cd;
   --accent-foreground: #0b473b;
   --destructive: #b02a37;
   --destructive-foreground: #ffffff;
-  --border: rgba(145, 110, 68, 0.24);
-  --input: rgba(145, 110, 68, 0.28);
+  --border: rgba(92, 67, 40, 0.28);
+  --input: rgba(92, 67, 40, 0.34);
   --ring: #0f5c4d;
   --sidebar: #fffaf3;
   --sidebar-foreground: #17201c;
@@ -177,49 +177,49 @@
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #f3e4cd;
   --sidebar-accent-foreground: #0f5c4d;
-  --sidebar-border: rgba(145, 110, 68, 0.22);
+  --sidebar-border: rgba(92, 67, 40, 0.24);
   --sidebar-ring: #0f5c4d;
-  --accent-gold: #b58938;
+  --accent-gold: #7a5418;
 
   --gradient-hero:
-    radial-gradient(ellipse at top, rgba(15, 92, 77, 0.08) 0%, transparent 65%),
+    radial-gradient(ellipse at top, rgba(15, 92, 77, 0.09) 0%, transparent 65%),
     linear-gradient(180deg, rgba(15, 92, 77, 0.06) 0%, transparent 70%);
 
-  /* Notice badge & card colors — Amilus Salihat Warm Parchment & Emerald style */
-  --sparkle-glow: rgba(15, 92, 77, 0.08);
-  --sparkle-border: rgba(15, 92, 77, 0.28);
+  /* Notice badge & card colors — Warm Champagne Sand (#e0ceba) & Emerald style */
+  --sparkle-glow: rgba(15, 92, 77, 0.10);
+  --sparkle-border: rgba(15, 92, 77, 0.34);
   --sparkle-bg: linear-gradient(
     135deg,
-    rgba(255, 250, 243, 0.92) 0%,
-    rgba(244, 229, 206, 0.85) 100%
+    rgba(255, 250, 243, 0.94) 0%,
+    rgba(244, 229, 206, 0.88) 100%
   );
   --sparkle-text: #0f5c4d;
-  --sparkle-accent: #b58938;
+  --sparkle-accent: #7a5418;
 }
 
-/* ১. লাইট মোড (Amilus Salihat Warm Parchment & Emerald Theme) */
+/* ১. লাইট মোড (Champagne Sand #e0ceba & Deep Emerald Theme) */
 .theme-sepia {
   --chrome: #fffaf3;
   --chrome-foreground: #17201c;
 
-  --background: #fff3e3;
+  --background: #e0ceba;
   --foreground: #17201c;
-  --card: rgba(255, 250, 243, 0.88);
+  --card: rgba(255, 250, 243, 0.90);
   --card-foreground: #17201c;
   --popover: #fffaf3;
   --popover-foreground: #17201c;
   --primary: #0f5c4d;
   --primary-foreground: #ffffff;
-  --secondary: #f4e5ce;
+  --secondary: #efe2d1;
   --secondary-foreground: #17201c;
-  --muted: #f4e5ce;
-  --muted-foreground: #4c5a54;
+  --muted: #efe2d1;
+  --muted-foreground: #3a4741;
   --accent: #f3e4cd;
   --accent-foreground: #0b473b;
   --destructive: #b02a37;
   --destructive-foreground: #ffffff;
-  --border: rgba(145, 110, 68, 0.24);
-  --input: rgba(145, 110, 68, 0.28);
+  --border: rgba(92, 67, 40, 0.28);
+  --input: rgba(92, 67, 40, 0.34);
   --ring: #0f5c4d;
   --sidebar: #fffaf3;
   --sidebar-foreground: #17201c;
@@ -227,23 +227,23 @@
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #f3e4cd;
   --sidebar-accent-foreground: #0f5c4d;
-  --sidebar-border: rgba(145, 110, 68, 0.22);
+  --sidebar-border: rgba(92, 67, 40, 0.24);
   --sidebar-ring: #0f5c4d;
-  --accent-gold: #b58938;
+  --accent-gold: #7a5418;
 
   --gradient-hero:
-    radial-gradient(ellipse at top, rgba(15, 92, 77, 0.08) 0%, transparent 65%),
+    radial-gradient(ellipse at top, rgba(15, 92, 77, 0.09) 0%, transparent 65%),
     linear-gradient(180deg, rgba(15, 92, 77, 0.06) 0%, transparent 70%);
 
-  --sparkle-glow: rgba(15, 92, 77, 0.08);
-  --sparkle-border: rgba(15, 92, 77, 0.28);
+  --sparkle-glow: rgba(15, 92, 77, 0.10);
+  --sparkle-border: rgba(15, 92, 77, 0.34);
   --sparkle-bg: linear-gradient(
     135deg,
-    rgba(255, 250, 243, 0.92) 0%,
-    rgba(244, 229, 206, 0.85) 100%
+    rgba(255, 250, 243, 0.94) 0%,
+    rgba(244, 229, 206, 0.88) 100%
   );
   --sparkle-text: #0f5c4d;
-  --sparkle-accent: #b58938;
+  --sparkle-accent: #7a5418;
 }
 
 /* ২. ডার্ক মোড (Amilus Salihat Matte Charcoal & Champagne Sand Theme) */
@@ -303,7 +303,7 @@
 .bg-tech-grid,
 .site-graph-bg,
 .bg-honeycomb {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%238a663a' stroke-opacity='0.24' stroke-width='0.28'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%235c4328' stroke-opacity='0.36' stroke-width='0.55'/%3E%3C/svg%3E");
   background-position: 0 0;
   background-size: 56px 97px;
 }
@@ -312,7 +312,7 @@
 html.dark .bg-tech-grid,
 .dark .bg-honeycomb,
 html.dark .bg-honeycomb {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%23E0CEBA' stroke-opacity='0.20' stroke-width='0.28'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%23E0CEBA' stroke-opacity='0.24' stroke-width='0.55'/%3E%3C/svg%3E");
   background-position: 0 0;
   background-size: 56px 97px;
 }
@@ -321,7 +321,7 @@ html.dark .bg-honeycomb {
 html.theme-sepia .bg-tech-grid,
 .theme-sepia .bg-honeycomb,
 html.theme-sepia .bg-honeycomb {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%238a663a' stroke-opacity='0.24' stroke-width='0.28'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%235c4328' stroke-opacity='0.36' stroke-width='0.55'/%3E%3C/svg%3E");
   background-position: 0 0;
   background-size: 56px 97px;
 }
@@ -887,8 +887,8 @@ html.dark [class*="border-[#b88e58]"] {
   font-size: 11px;
   padding: 2px 7px;
   border-radius: 9999px;
-  background-color: #f4e5ce;
-  color: #4c5a54;
+  background-color: #efe2d1;
+  color: #3a4741;
   font-weight: 700;
   transition: all 0.18s ease;
 }

@@ -15,7 +15,7 @@ interface PageHeroBackgroundProps {
  * - 100% Pure CSS ambient glows (0 bytes raster image payload, 0ms decode time)
  * - Seamlessly lets the hexagonal honeycomb pattern show through hero & cards
  * - Dark mode: Soft neutral champagne-alabaster top aura over matte charcoal (#26292e)
- * - Light mode: Subtle emerald & warm cream top glow over parchment (#fff3e3)
+ * - Light mode: Subtle emerald & warm cream top glow over champagne sand (#e0ceba)
  * - Perfect 60fps GPU performance across mobile & desktop
  */
 export function PageHeroBackground({

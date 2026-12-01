@@ -469,27 +469,27 @@ function SettingsPage() {
           <button
             type="button"
             onClick={() => setThemeMode("sepia")}
-            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3.5 sm:p-4 text-left transition-all cursor-pointer bg-[#fff3e3] ${
+            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3.5 sm:p-4 text-left transition-all cursor-pointer bg-[#e0ceba] ${
               themeMode === "sepia"
                 ? "border-[#0f5c4d] ring-2 ring-[#0f5c4d]/35 shadow-md scale-[1.01]"
-                : "border-[#916e44]/30 hover:border-[#0f5c4d]/60 shadow-xs"
+                : "border-[#5c4328]/30 hover:border-[#0f5c4d]/60 shadow-xs"
             }`}
           >
             <div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#17201c]">
                   <span className="size-3.5 rounded-full bg-[#fffaf3] border border-[#0f5c4d] inline-block shadow-xs shrink-0" />
-                  {lang === "bn" ? "লাইট মোড (পার্সমেন্ট ও এমারেল্ড)" : "Parchment & Emerald Light"}
+                  {lang === "bn" ? "লাইট মোড (ডিফল্ট • স্যামপেইন ও এমারেল্ড)" : "Champagne Sand & Emerald Light (Default)"}
                 </span>
                 <Sun className="size-4 text-[#0f5c4d]" />
               </div>
-              <p className="mt-2 text-[11px] sm:text-xs text-[#4c5a54] leading-relaxed">
+              <p className="mt-2 text-[11px] sm:text-xs text-[#3a4741] leading-relaxed">
                 {lang === "bn"
-                  ? "উষ্ণ ক্রিম পার্সমেন্ট ব্যাকগ্রাউন্ড ও এমারেল্ড গ্রিন অ্যাকসেন্ট — চোখে আরামদায়ক ও স্পষ্ট।"
-                  : "Warm cream parchment tone with deep emerald accents and zero harsh glare."}
+                  ? "উষ্ণ স্যামপেইন স্যান্ড (#E0CEBA) ব্যাকগ্রাউন্ড ও এমারেল্ড গ্রিন অ্যাকসেন্ট — চোখে আরামদায়ক ও স্পষ্ট।"
+                  : "Warm champagne sand (#E0CEBA) tone with deep emerald accents and zero harsh glare."}
               </p>
             </div>
-            <div className="mt-3 flex items-center justify-between border-t border-[#916e44]/25 pt-2 text-[11px]">
+            <div className="mt-3 flex items-center justify-between border-t border-[#5c4328]/25 pt-2 text-[11px]">
               <span className="font-mono text-[#0f5c4d] font-bold">
                 {themeMode === "sepia" ? "✓ " + (lang === "bn" ? "সক্রিয়" : "Active") : (lang === "bn" ? "নির্বাচন করুন" : "Select")}
               </span>
