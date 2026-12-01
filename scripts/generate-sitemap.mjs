@@ -87,10 +87,11 @@ async function main() {
   }
 
   // Fetch from Cloudflare D1 database (Production Source of Truth)
+  const d1AuthorsMap = new Map();
   try {
     const { execSync } = await import("node:child_process");
     const d1Raw = execSync(
-      `bun x wrangler d1 execute quran-explore-db --remote --json --command="SELECT slug, title_bn, title_en, excerpt_bn, excerpt_en, published_at, updated_at, created_at FROM articles WHERE published = 1;"`,
+      `bun x wrangler d1 execute quran-explore-db --remote --json --command="SELECT slug, title_bn, title_en, excerpt_bn, excerpt_en, published_at, updated_at, created_at FROM articles WHERE published = 1 AND (deleted_at IS NULL OR deleted_at = '');"`,
       { encoding: "utf-8", maxBuffer: 50 * 1024 * 1024 }
     );
     const d1Rows = JSON.parse(d1Raw)[0]?.results || [];
@@ -98,6 +99,15 @@ async function main() {
       registerArticle(a);
     }
     console.log(`✅ Loaded ${d1Rows.length} published articles from Cloudflare D1.`);
+
+    const d1AuthorsRaw = execSync(
+      `bun x wrangler d1 execute quran-explore-db --remote --json --command="SELECT id, name_bn, name_en, bio_bn, bio_en FROM authors WHERE is_active = 1;"`,
+      { encoding: "utf-8", maxBuffer: 10 * 1024 * 1024 }
+    );
+    const d1AuthorRows = JSON.parse(d1AuthorsRaw)[0]?.results || [];
+    for (const au of d1AuthorRows) {
+      if (au?.id) d1AuthorsMap.set(au.id, au);
+    }
   } catch (err) {
     console.warn("⚠️ D1 sitemap fetch notice (continuing with static/supabase):", err.message);
   }
@@ -127,43 +137,53 @@ async function main() {
     console.warn("⚠️ Supabase sitemap fetch notice (continuing with static articles):", err.message);
   }
 
+  // Canonical Authors (Static + active D1, skipping legacy redirected IDs)
+  const LEGACY_AUTHOR_IDS = new Set([
+    "13fa3770-af74-4052-8c49-60570fa6edb0",
+    "5b11dcbc-f2c6-4be7-ad4e-e4da21823f93",
+  ]);
+  const authorsById = new Map();
+  try {
+    const catMod = await import("../src/lib/staticCategories.ts");
+    for (const au of Object.values(catMod.STATIC_AUTHORS || {})) {
+      if (au?.id && !LEGACY_AUTHOR_IDS.has(au.id)) {
+        authorsById.set(au.id, au);
+      }
+    }
+  } catch {}
+  for (const [id, au] of d1AuthorsMap.entries()) {
+    if (!LEGACY_AUTHOR_IDS.has(id) && !authorsById.has(id)) {
+      authorsById.set(id, au);
+    }
+  }
+  const authorsList = Array.from(authorsById.values());
+  const authorPages = authorsList.map((au) => ({
+    url: `${BASE_URL}/authors/${au.id}`,
+    priority: "0.75",
+    changefreq: "weekly",
+  }));
+
   const allArticles = Array.from(articlesMap.values());
-  const allUrls = [...corePages, ...surahPages, ...allArticles];
+  const allUrls = [...corePages, ...authorPages, ...surahPages, ...allArticles];
 
   // 4. Build clean XML output without non-ASCII comments or multi-line urlset attributes
   const today = new Date().toISOString().slice(0, 10);
+  const appendUrlEntries = (lines, entries) => {
+    for (const entry of entries) {
+      lines.push("  <url>");
+      lines.push(`    <loc>${entry.url}</loc>`);
+      lines.push(`    <lastmod>${entry.lastmod || today}</lastmod>`);
+      lines.push(`    <changefreq>${entry.changefreq}</changefreq>`);
+      lines.push(`    <priority>${entry.priority}</priority>`);
+      lines.push("  </url>");
+    }
+  };
+
   const xmlLines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ];
-
-  for (const page of corePages) {
-    xmlLines.push("  <url>");
-    xmlLines.push(`    <loc>${page.url}</loc>`);
-    xmlLines.push(`    <lastmod>${today}</lastmod>`);
-    xmlLines.push(`    <changefreq>${page.changefreq}</changefreq>`);
-    xmlLines.push(`    <priority>${page.priority}</priority>`);
-    xmlLines.push("  </url>");
-  }
-
-  for (const surah of surahPages) {
-    xmlLines.push("  <url>");
-    xmlLines.push(`    <loc>${surah.url}</loc>`);
-    xmlLines.push(`    <lastmod>${today}</lastmod>`);
-    xmlLines.push(`    <changefreq>${surah.changefreq}</changefreq>`);
-    xmlLines.push(`    <priority>${surah.priority}</priority>`);
-    xmlLines.push("  </url>");
-  }
-
-  for (const art of allArticles) {
-    xmlLines.push("  <url>");
-    xmlLines.push(`    <loc>${art.url}</loc>`);
-    xmlLines.push(`    <lastmod>${art.lastmod || today}</lastmod>`);
-    xmlLines.push(`    <changefreq>${art.changefreq}</changefreq>`);
-    xmlLines.push(`    <priority>${art.priority}</priority>`);
-    xmlLines.push("  </url>");
-  }
-
+  appendUrlEntries(xmlLines, allUrls);
   xmlLines.push("</urlset>");
   const xmlContent = xmlLines.join("\n") + "\n";
 
@@ -172,6 +192,7 @@ async function main() {
 
   console.log(`✅ Generated ${sitemapPath}`);
   console.log(`   - Core Pages : ${corePages.length}`);
+  console.log(`   - Authors    : ${authorPages.length}`);
   console.log(`   - Surahs     : ${surahPages.length}`);
   console.log(`   - Articles   : ${allArticles.length}`);
   console.log(`   - Total URLs : ${allUrls.length} (100% Canonical)`);
@@ -214,16 +235,7 @@ async function main() {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ];
-
-  for (const page of toolPages) {
-    xml2Lines.push("  <url>");
-    xml2Lines.push(`    <loc>${page.url}</loc>`);
-    xml2Lines.push(`    <lastmod>${today}</lastmod>`);
-    xml2Lines.push(`    <changefreq>${page.changefreq}</changefreq>`);
-    xml2Lines.push(`    <priority>${page.priority}</priority>`);
-    xml2Lines.push("  </url>");
-  }
-
+  appendUrlEntries(xml2Lines, toolPages);
   xml2Lines.push("</urlset>");
   const xml2Content = xml2Lines.join("\n") + "\n";
   const sitemap2Path = path.resolve("public/sitemap2.xml");
@@ -236,19 +248,6 @@ async function main() {
   try {
     const topicMod = await import("../src/lib/articleTopics.ts");
     topicsList = topicMod.ARTICLE_TOPICS || [];
-  } catch {}
-
-  let authorsList = [];
-  try {
-    const catMod = await import("../src/lib/staticCategories.ts");
-    const rawAuthors = Object.values(catMod.STATIC_AUTHORS || {});
-    const seenIds = new Set();
-    for (const au of rawAuthors) {
-      if (au?.id && !seenIds.has(au.id)) {
-        seenIds.add(au.id);
-        authorsList.push(au);
-      }
-    }
   } catch {}
 
   const llmsLines = [
