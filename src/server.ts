@@ -5,8 +5,16 @@ import { renderErrorPage, renderResilientFallbackPage } from "./lib/error-page";
 import { STATIC_ARTICLES_META } from "./lib/staticArticlesMeta";
 import { SLUG_ALIASES } from "./lib/slugAliases";
 import { ALL_SURAHS_DATABASE } from "./lib/quranSearchEngine";
-import { setD1Database } from "./lib/d1";
+import { STATIC_AUTHORS } from "./lib/staticCategories";
+import { ARTICLE_TOPICS } from "./lib/articleTopics";
+import { setD1Database, d1FindArticle, d1Query } from "./lib/d1";
 import { setCloudflareAI } from "./lib/cloudflare-ai";
+import {
+  buildRootGraphSchema,
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  resolveCanonicalAuthorId,
+} from "./lib/seoSchema";
 
 const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
 function toBnDigits(n: number | string): string {
@@ -17,6 +25,8 @@ function cleanTextForSeo(str?: string | null): string {
   if (!str) return "";
   return String(str)
     .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -544,6 +554,94 @@ export default {
       if (url.pathname === "/sitemap_index.xml" || url.pathname === "/wp-sitemap.xml") {
         url.pathname = "/sitemap.xml";
         return Response.redirect(url.toString(), 301);
+      }
+
+      if (url.pathname === "/llms-full.txt" || url.pathname === "/llms-full.md") {
+        const memKey = `llms-full:${effectiveBuildVersion}`;
+        const memCached = MEMORY_CACHE.get(memKey);
+        if (memCached && memCached.expiresAt > Date.now()) {
+          const h = new Headers(memCached.headers);
+          h.set("X-Edge-Cache", "HIT");
+          return new Response(memCached.body.slice().buffer, { status: 200, headers: h });
+        }
+
+        const mergedArticles = new Map<string, any>();
+        for (const a of STATIC_ARTICLES_META) {
+          if (a && a.published !== false && a.slug) {
+            const cSlug = SLUG_ALIASES[a.slug] || a.slug;
+            mergedArticles.set(cSlug, { ...a, slug: cSlug });
+          }
+        }
+        try {
+          if ((env as any)?.DB) {
+            const d1Rows = await d1Query<any>(
+              "SELECT slug, title_bn, title_en, excerpt_bn, excerpt_en, author_id FROM articles WHERE published = 1 AND deleted_at IS NULL ORDER BY published_at DESC LIMIT 600",
+            );
+            for (const row of d1Rows) {
+              if (row?.slug) {
+                const cSlug = SLUG_ALIASES[row.slug] || row.slug;
+                const prev = mergedArticles.get(cSlug);
+                mergedArticles.set(cSlug, { ...prev, ...row, slug: cSlug });
+              }
+            }
+          }
+        } catch {}
+
+        const uniqueAuthors = Array.from(
+          new Map(Object.values(STATIC_AUTHORS).map((au) => [au.id, au])).values(),
+        );
+
+        const lines: string[] = [
+          "# কুরআন অন্বেষা — Quran Explorer Full Knowledge Index",
+          "",
+          "> Complete structured directory of all 114 Surahs, contributing Qur'anic researchers, thematic research topics, and published bilingual articles on https://www.quraan.bd/.",
+          "",
+          `Canonical site: https://www.quraan.bd/ | Summary index: https://www.quraan.bd/llms.txt | Sitemap: https://www.quraan.bd/sitemap.xml`,
+          "",
+          "## All 114 Surahs of the Holy Quran (6,236 Ayahs)",
+          ...ALL_SURAHS_DATABASE.map(
+            (s) =>
+              `- Surah ${s.id}: ${s.name_bn} / ${s.name_en} (${s.name_arabic}) — ${s.total_verses} verses | https://www.quraan.bd/surah/${s.id}`,
+          ),
+          "",
+          "## Thematic Research Topics",
+          ...ARTICLE_TOPICS.map(
+            (t) =>
+              `- ${t.name_bn} (${t.name_en}): ${t.description_en || t.description_bn} | https://www.quraan.bd/articles/topics?t=${encodeURIComponent(t.slug)}`,
+          ),
+          "",
+          "## Authors & Researchers",
+          ...uniqueAuthors.map(
+            (au) =>
+              `- ${au.name_bn} (${au.name_en}) | https://www.quraan.bd/authors/${au.id} — ${(au.bio_en || au.bio_bn || "").replace(/\s+/g, " ").trim()}`,
+          ),
+          "",
+          `## Published Research Articles (${mergedArticles.size})`,
+          ...Array.from(mergedArticles.values()).map((art) => {
+            const title = [art.title_bn, art.title_en].filter(Boolean).join(" / ") || art.slug;
+            const summary = cleanTextForSeo(art.excerpt_en || art.excerpt_bn).slice(0, 240);
+            return `- [${title}](https://www.quraan.bd/articles/${art.slug})${summary ? `: ${summary}` : ""}`;
+          }),
+          "",
+        ];
+
+        const txt = lines.join("\n");
+        const bytes = new TextEncoder().encode(txt);
+        const h = new Headers({
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+          "Access-Control-Allow-Origin": "*",
+          "X-Robots-Tag": "all",
+        });
+        applySecurityHeaders(h, false, false);
+        MEMORY_CACHE.set(memKey, {
+          body: bytes,
+          status: 200,
+          statusText: "OK",
+          headers: Array.from(h.entries()),
+          expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
+        });
+        return new Response(bytes, { status: 200, headers: h });
       }
 
       if (url.pathname === "/.well-known/security.txt") {
@@ -1129,32 +1227,7 @@ export default {
             html = html.replace(/<meta\s+name=["']description["'][^>]*>/gi, "");
             html = html.replace(/<meta\s+name=["']keywords["'][^>]*>/gi, "");
 
-            const websiteJsonLd = JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              "@id": "https://www.quraan.bd/#website",
-              url: homeUrl,
-              name: "কুরআন অন্বেষা — Quran Explorer",
-              alternateName: [
-                "কুরআন অন্বেষা",
-                "Qur'an Explorer",
-                "Quran Explorer",
-                "বৈজ্ঞানিক অনুবাদ",
-                "Scientific Translation",
-                "কুরআনের বৈজ্ঞানিক অনুবাদ",
-                "Quran Scientific Translation",
-              ],
-              description: pageDesc,
-              inLanguage: ["bn-BD", "ar", "en"],
-              potentialAction: {
-                "@type": "SearchAction",
-                target: {
-                  "@type": "EntryPoint",
-                  urlTemplate: "https://www.quraan.bd/?search={search_term_string}",
-                },
-                "query-input": "required name=search_term_string",
-              },
-            });
+            const websiteJsonLd = JSON.stringify(buildRootGraphSchema());
 
             const metaTags = `
     <meta name="description" content="${escapeHtml(pageDesc)}" />
@@ -1178,10 +1251,10 @@ export default {
             html = html.replace("</head>", `${metaTags}\n  </head>`);
           }
 
-          // Edge HTML meta injection for /articles/:slug routes
-          // Ensures search crawlers and social media debuggers (Facebook, Twitter, WhatsApp, etc.)
-          // always receive the exact per-article OG image banner and canonical URL.
-          if (normalizedPath.startsWith("/articles/")) {
+          // Edge HTML meta, schema & resilient SSR body injection for /articles/:slug routes
+          // Ensures search crawlers, AI assistants (ChatGPT/Gemini/Perplexity), and social debuggers
+          // receive exact OG tags, canonical URL, Article JSON-LD, and full article text even for fresh D1 posts.
+          if (normalizedPath.startsWith("/articles/") && normalizedPath !== "/articles/topics") {
             const rawSlug = normalizedPath.slice("/articles/".length);
             if (rawSlug && !rawSlug.includes("/")) {
               let cleanSlug = rawSlug;
@@ -1189,10 +1262,20 @@ export default {
                 cleanSlug = decodeURIComponent(rawSlug);
               } catch {}
               const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[rawSlug] || cleanSlug;
-              const art =
+              const staticArt =
                 STATIC_META_MAP.get(effectiveSlug) ||
                 STATIC_META_MAP.get(cleanSlug) ||
                 STATIC_META_MAP.get(rawSlug);
+              let d1Art: any = null;
+              if ((env as any)?.DB) {
+                d1Art =
+                  (await d1FindArticle(effectiveSlug)) ||
+                  (cleanSlug !== effectiveSlug ? await d1FindArticle(cleanSlug) : null);
+              }
+              const art: any =
+                d1Art && !d1Art.deleted_at && d1Art.published !== 0 && d1Art.published !== false
+                  ? { ...(staticArt || {}), ...d1Art }
+                  : staticArt;
               if (art) {
                 const canonicalSlug = art.slug || effectiveSlug || cleanSlug;
                 const articleUrl = `https://www.quraan.bd/articles/${canonicalSlug}`;
@@ -1218,6 +1301,60 @@ export default {
                 const ogImage = rawOg
                   .replace(/^https?:\/\/(?:www\.)?quraan\.bd/, "https://www.quraan.bd")
                   .replace(/\?v=[^&]+/, "");
+
+                const canonicalAuthorId = resolveCanonicalAuthorId(art.author?.id || art.author_id);
+                const staticAuthor = canonicalAuthorId ? STATIC_AUTHORS[canonicalAuthorId] : undefined;
+                const authorName =
+                  art.author?.name_bn ||
+                  art.author?.name_en ||
+                  staticAuthor?.name_bn ||
+                  staticAuthor?.name_en ||
+                  "আলম এম.";
+                const authorBio =
+                  art.author?.bio_bn ||
+                  art.author?.bio_en ||
+                  staticAuthor?.bio_bn ||
+                  staticAuthor?.bio_en ||
+                  undefined;
+                const catName = art.category?.name_bn || art.category?.name_en || undefined;
+                const hasEn = Boolean(
+                  (art.title_en && String(art.title_en).trim()) ||
+                  (art.content_en && String(art.content_en).trim().length > 20),
+                );
+                const artTags = Array.isArray(art.tags) ? art.tags : [];
+
+                const articleSchemaJson = !html.includes('"@type":"Article"') && !html.includes('"@type": "Article"')
+                  ? `<script type="application/ld+json">${JSON.stringify(
+                      buildArticleSchema({
+                        url: articleUrl,
+                        headline: socialTitle,
+                        alternativeHeadline: art.title_en || undefined,
+                        description: pageDesc,
+                        images: [ogImage],
+                        datePublished: art.published_at || art.created_at || new Date().toISOString(),
+                        dateModified:
+                          art.updated_at || art.published_at || art.created_at || new Date().toISOString(),
+                        authorName,
+                        authorId: canonicalAuthorId || art.author?.id || art.author_id,
+                        authorBio,
+                        inLanguage: hasEn ? ["bn-BD", "en"] : ["bn-BD"],
+                        keywords: [
+                          "কুরআন অন্বেষা",
+                          "Quran Explorer",
+                          ...(catName ? [catName] : []),
+                          ...artTags,
+                        ],
+                        articleSection: catName,
+                        readingTimeMinutes: art.reading_time_minutes,
+                      }),
+                    )}</script><script type="application/ld+json">${JSON.stringify(
+                      buildBreadcrumbSchema([
+                        { name: "হোম", url: "https://www.quraan.bd" },
+                        { name: "আর্টিকেল", url: "https://www.quraan.bd/articles" },
+                        { name: postTitle || "আর্টিকেল", url: articleUrl },
+                      ]),
+                    )}</script>`
+                  : "";
 
                 // Replace title tag
                 if (html.includes("<title>")) {
@@ -1260,9 +1397,25 @@ export default {
     <meta name="twitter:image:src" content="${ogImage}" />
     <meta name="thumbnail" content="${ogImage}" />
     <meta itemprop="image" content="${ogImage}" />
-    <link rel="image_src" href="${ogImage}" />`;
+    <link rel="image_src" href="${ogImage}" />
+    ${articleSchemaJson}`;
 
                 html = html.replace("</head>", `${metaTags}\n  </head>`);
+
+                // Ensure raw-HTML crawlers & AI search bots receive structured article text if route SSR fell back
+                if (!html.includes('id="ssr-article-seo-content"') && !/<h1[^>]*font-serif/i.test(html)) {
+                  const bnBodyText = cleanTextForSeo(art.content_bn);
+                  const enBodyText = cleanTextForSeo(art.content_en);
+                  const ssrArticleBlock = `<article id="ssr-article-seo-content" class="sr-only">
+  <h1>${escapeHtml(postTitle || socialTitle)}${art.title_en ? ` | ${escapeHtml(art.title_en)}` : ""}</h1>
+  <p><strong>লেখক (Author):</strong> <a href="https://www.quraan.bd/authors/${escapeHtml(canonicalAuthorId || "")}">${escapeHtml(authorName)}</a>${catName ? ` • <strong>বিভাগ:</strong> ${escapeHtml(catName)}` : ""}</p>
+  <section class="article-key-takeaways"><h2>মূল সারসংক্ষেপ (Key Summary)</h2><p>${escapeHtml(pageDesc)}</p>${art.excerpt_en ? `<p lang="en">${escapeHtml(art.excerpt_en)}</p>` : ""}</section>
+  ${bnBodyText ? `<div class="article-body-bn"><p>${escapeHtml(bnBodyText.slice(0, 18000))}</p></div>` : ""}
+  ${enBodyText ? `<div class="article-body-en" lang="en"><p>${escapeHtml(enBodyText.slice(0, 18000))}</p></div>` : ""}
+  <nav aria-label="সম্পর্কিত বিভাগ"><a href="https://www.quraan.bd/articles">সকল প্রবন্ধ</a> | <a href="https://www.quraan.bd/articles/topics">বিষয়ভিত্তিক প্রবন্ধমালা</a> | <a href="https://www.quraan.bd/lexicon">কুরআনিক শব্দকোষ</a></nav>
+</article>`;
+                  html = html.replace("</body>", `${ssrArticleBlock}\n</body>`);
+                }
               }
             }
           }
@@ -1733,7 +1886,7 @@ export default {
           // so every SEO crawler immediately detects canonical and sitemap before any modulepreload tags.
           html = html.replace(/<link\s+[^>]*rel=["']canonical["'][^>]*>/gi, "");
           html = html.replace(/<link\s+[^>]*rel=["']sitemap["'][^>]*>/gi, "");
-          const topSeoLinks = `<link rel="canonical" href="${canonicalUrl}" /><link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.quraan.bd/sitemap.xml" />`;
+          const topSeoLinks = `<link rel="canonical" href="${canonicalUrl}" /><link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.quraan.bd/sitemap.xml" /><link rel="alternate" type="text/plain" title="LLMs Context" href="https://www.quraan.bd/llms.txt" />`;
           if (/<\/title>/i.test(html)) {
             html = html.replace(/<\/title>/i, `</title>${topSeoLinks}`);
           } else {

@@ -21,6 +21,11 @@ import {
 } from "lucide-react";
 import { usePrefs } from "@/lib/prefs";
 import { QURAN_COMMON_WORDS, QuranCommonWord } from "@/lib/quranCommonWordsData";
+import {
+  DEFAULT_OG_IMAGE,
+  buildDefinedTermSetSchema,
+  buildBreadcrumbSchema,
+} from "@/lib/seoSchema";
 
 export const Route = createFileRoute("/lexicon/most-common-words")({
   head: () => ({
@@ -34,17 +39,68 @@ export const Route = createFileRoute("/lexicon/most-common-words")({
         content:
           "পবিত্র কুরআনের সর্বোচ্চ পুনরাবৃত্ত শব্দসমূহ, ব্যাকরণিক বিশ্লেষণ (ইসম, ফি'ল, হরফ), মূল ধাতু ও আয়াতের উদাহরণসহ পূর্ণাঙ্গ শব্দকোষ।",
       },
+      { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
       {
         property: "og:title",
         content: "কুরআনের সর্বাধিক ব্যবহৃত শব্দসমূহ — কুরআন অন্বেষা",
       },
       {
+        property: "og:description",
+        content:
+          "পবিত্র কুরআনের সর্বোচ্চ পুনরাবৃত্ত শব্দসমূহ, ব্যাকরণিক বিশ্লেষণ ও মূল ধাতুসহ পূর্ণাঙ্গ শব্দকোষ।",
+      },
+      {
         property: "og:url",
         content: "https://www.quraan.bd/lexicon/most-common-words",
       },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
+      { property: "og:image:secure_url", content: DEFAULT_OG_IMAGE },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
         content: "কুরআনের সর্বাধিক ব্যবহৃত শব্দসমূহ — কুরআন অন্বেষা",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "পবিত্র কুরআনের সর্বোচ্চ পুনরাবৃত্ত শব্দসমূহ ও ব্যাকরণিক বিশ্লেষণ।",
+      },
+      { name: "twitter:image", content: DEFAULT_OG_IMAGE },
+    ],
+    links: [
+      { rel: "canonical", href: "https://www.quraan.bd/lexicon/most-common-words" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          buildDefinedTermSetSchema({
+            url: "https://www.quraan.bd/lexicon/most-common-words",
+            name: "কুরআনের সর্বাধিক ব্যবহৃত শব্দসমূহ — Quran Most Common Words",
+            description:
+              "পবিত্র কুরআনের সর্বাধিক পুনরাবৃত্ত আরবি শব্দ, উচ্চারণ, বাংলা ও ইংরেজি অর্থ এবং মূল ধাতু বিশ্লেষণ।",
+            terms: QURAN_COMMON_WORDS.slice(0, 20).map((w) => ({
+              name: `${w.arabic_word} (${w.transliteration}) — ${w.meaning_bn}`,
+              description: `${w.meaning_bn} (${w.meaning_en}). Frequency: ${w.frequency} occurrences.`,
+              termCode: w.root_word || w.transliteration,
+              url: `https://www.quraan.bd/surah/${w.example_surah}?ayah=${w.example_ayah}`,
+            })),
+          })
+        ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          buildBreadcrumbSchema([
+            { name: "হোম", url: "https://www.quraan.bd" },
+            { name: "শব্দকোষ", url: "https://www.quraan.bd/lexicon" },
+            { name: "সর্বাধিক ব্যবহৃত শব্দ", url: "https://www.quraan.bd/lexicon/most-common-words" },
+          ])
+        ),
       },
     ],
   }),

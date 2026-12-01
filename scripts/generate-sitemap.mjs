@@ -4,10 +4,10 @@ import path from "node:path";
 const BASE_URL = "https://www.quraan.bd";
 const SUPABASE_KEY = "sb_publishable_AGmD3MCDM_5-9yqQuqnDLw_WDAIfNGp";
 const SUPABASE_REST_URL =
-  "https://djoshusyzfsndnmwpoxd.supabase.co/rest/v1/articles?select=slug,published_at,updated_at,created_at&published=eq.true&deleted_at=is.null&order=published_at.desc";
+  "https://djoshusyzfsndnmwpoxd.supabase.co/rest/v1/articles?select=slug,title_bn,title_en,excerpt_bn,excerpt_en,published_at,updated_at,created_at&published=eq.true&deleted_at=is.null&order=published_at.desc";
 
 async function main() {
-  console.log("🗺️ Generating production sitemap for quraan.bd...");
+  console.log("🗺️ Generating production sitemap and llms.txt for quraan.bd...");
 
   // 1. Static Core Pages
   const corePages = [
@@ -17,6 +17,7 @@ async function main() {
     { url: `${BASE_URL}/articles`, priority: "0.9", changefreq: "daily" },
     { url: `${BASE_URL}/articles/topics`, priority: "0.85", changefreq: "weekly" },
     { url: `${BASE_URL}/lexicon`, priority: "0.9", changefreq: "weekly" },
+    { url: `${BASE_URL}/lexicon/most-common-words`, priority: "0.85", changefreq: "weekly" },
     { url: `${BASE_URL}/download`, priority: "0.8", changefreq: "weekly" },
     { url: `${BASE_URL}/authors`, priority: "0.8", changefreq: "weekly" },
     { url: `${BASE_URL}/readme`, priority: "0.8", changefreq: "weekly" },
@@ -36,7 +37,7 @@ async function main() {
     });
   }
 
-  // 3. Articles (Static + Supabase Database)
+  // 3. Articles (Static + Cloudflare D1 + Supabase Database)
   const articlesMap = new Map();
   let slugAliases = {};
   try {
@@ -53,21 +54,32 @@ async function main() {
     return slugAliases[clean] || slugAliases[s] || clean;
   };
 
+  const registerArticle = (a) => {
+    if (!a || !a.slug) return;
+    const canonicalSlug = normalizeSlug(a.slug);
+    if (!canonicalSlug || canonicalSlug === "topics") return;
+    const prev = articlesMap.get(canonicalSlug);
+    const lastmod = (a.updated_at || a.published_at || a.created_at || "").slice(0, 10);
+    articlesMap.set(canonicalSlug, {
+      slug: canonicalSlug,
+      url: `${BASE_URL}/articles/${canonicalSlug}`,
+      priority: "0.8",
+      changefreq: "weekly",
+      lastmod: lastmod || prev?.lastmod || "",
+      title_bn: a.title_bn || prev?.title_bn || "",
+      title_en: a.title_en || prev?.title_en || "",
+      excerpt_bn: a.excerpt_bn || prev?.excerpt_bn || "",
+      excerpt_en: a.excerpt_en || prev?.excerpt_en || "",
+    });
+  };
+
   // Load from staticArticlesMeta.ts
   try {
     const metaMod = await import("../src/lib/staticArticlesMeta.ts");
     const staticList = metaMod.STATIC_ARTICLES_META || [];
     for (const a of staticList) {
       if (a.published !== false && a.slug) {
-        const canonicalSlug = normalizeSlug(a.slug);
-        if (canonicalSlug && canonicalSlug !== "topics") {
-          articlesMap.set(canonicalSlug, {
-            url: `${BASE_URL}/articles/${canonicalSlug}`,
-            priority: "0.8",
-            changefreq: "weekly",
-            lastmod: (a.updated_at || a.published_at || a.created_at || "").slice(0, 10),
-          });
-        }
+        registerArticle(a);
       }
     }
   } catch (err) {
@@ -78,22 +90,12 @@ async function main() {
   try {
     const { execSync } = await import("node:child_process");
     const d1Raw = execSync(
-      `bun x wrangler d1 execute quran-explore-db --remote --json --command="SELECT slug, published_at, updated_at, created_at FROM articles WHERE published = 1;"`,
+      `bun x wrangler d1 execute quran-explore-db --remote --json --command="SELECT slug, title_bn, title_en, excerpt_bn, excerpt_en, published_at, updated_at, created_at FROM articles WHERE published = 1;"`,
       { encoding: "utf-8", maxBuffer: 50 * 1024 * 1024 }
     );
     const d1Rows = JSON.parse(d1Raw)[0]?.results || [];
     for (const a of d1Rows) {
-      if (a.slug) {
-        const canonicalSlug = normalizeSlug(a.slug);
-        if (canonicalSlug && canonicalSlug !== "topics" && !articlesMap.has(canonicalSlug)) {
-          articlesMap.set(canonicalSlug, {
-            url: `${BASE_URL}/articles/${canonicalSlug}`,
-            priority: "0.8",
-            changefreq: "weekly",
-            lastmod: (a.updated_at || a.published_at || a.created_at || "").slice(0, 10),
-          });
-        }
-      }
+      registerArticle(a);
     }
     console.log(`✅ Loaded ${d1Rows.length} published articles from Cloudflare D1.`);
   } catch (err) {
@@ -117,17 +119,7 @@ async function main() {
       const dbArticles = await res.json();
       if (Array.isArray(dbArticles)) {
         for (const a of dbArticles) {
-          if (a.slug) {
-            const canonicalSlug = normalizeSlug(a.slug);
-            if (canonicalSlug && canonicalSlug !== "topics" && !articlesMap.has(canonicalSlug)) {
-              articlesMap.set(canonicalSlug, {
-                url: `${BASE_URL}/articles/${canonicalSlug}`,
-                priority: "0.8",
-                changefreq: "weekly",
-                lastmod: (a.updated_at || a.published_at || a.created_at || "").slice(0, 10),
-              });
-            }
-          }
+          registerArticle(a);
         }
       }
     }
@@ -238,6 +230,91 @@ async function main() {
   fs.writeFileSync(sitemap2Path, xml2Content, "utf-8");
 
   console.log(`✅ Generated ${sitemap2Path} (${toolPages.length} Tool URLs)`);
+
+  // 6. Generate /llms.txt for AI Search Assistants (ChatGPT, Gemini, Perplexity, Claude)
+  let topicsList = [];
+  try {
+    const topicMod = await import("../src/lib/articleTopics.ts");
+    topicsList = topicMod.ARTICLE_TOPICS || [];
+  } catch {}
+
+  let authorsList = [];
+  try {
+    const catMod = await import("../src/lib/staticCategories.ts");
+    const rawAuthors = Object.values(catMod.STATIC_AUTHORS || {});
+    const seenIds = new Set();
+    for (const au of rawAuthors) {
+      if (au?.id && !seenIds.has(au.id)) {
+        seenIds.add(au.id);
+        authorsList.push(au);
+      }
+    }
+  } catch {}
+
+  const llmsLines = [
+    "# কুরআন অন্বেষা — Quran Explorer (www.quraan.bd)",
+    "",
+    "> Independent Bengali and English Qur'anic research platform featuring word-by-word Arabic root analysis, a 1,600+ root Qur'anic lexicon, conventional, modern, and scientific translations across all 114 Surahs (6,236 ayahs), and peer-reviewed thematic essays.",
+    "",
+    "## Core Sections",
+    `- [Home & Full Quran Index](${BASE_URL}/): Interactive 114-Surah explorer with global Bengali, Arabic root, and English search.`,
+    `- [Quranic Root Lexicon](${BASE_URL}/lexicon): Morphological dictionary covering 1,600+ Qur'anic Arabic roots, pronunciations, and scientific semantic notes.`,
+    `- [Most Common Quranic Words](${BASE_URL}/lexicon/most-common-words): Frequency-ordered glossary of nouns, verbs, and particles with verse citations.`,
+    `- [Research Articles Archive](${BASE_URL}/articles): In-depth linguistic, scientific, and thematic essays in Bengali and English.`,
+    `- [Thematic Research Topics](${BASE_URL}/articles/topics): Curated topical index (Tawheed, Linguistics, Cosmology & Science, Salah, History, Ethics).`,
+    `- [Authors & Researchers](${BASE_URL}/authors): Profiles and bibliographies of contributing Qur'anic researchers.`,
+    `- [Platform Methodology & Architecture](${BASE_URL}/readme): Intra-Qur'anic (Surah 4:82) methodology, 10 display layers, and Cloudflare Edge architecture.`,
+    `- [Verse Photocard Generator](${BASE_URL}/photocard): Create shareable bilingual Qur'anic ayah cards with word-by-word meaning.`,
+    `- [Offline Android App](${BASE_URL}/download): Download offline APK & PWA support.`,
+    `- [Internet & Web Performance Diagnostics](${BASE_URL}/speedtest): Cloudflare Edge speed test & Core Web Vitals tools.`,
+    `- [Contact & Editorial Corrections](${BASE_URL}/contact): Reader questions, translation feedback, and scholarly inquiry form.`,
+    "",
+    "## Translation Layers & URL Patterns",
+    `- Full Surah pages: \`${BASE_URL}/surah/{1..114}\` (each page includes Uthmani Arabic, Bengali transliteration, Word-by-Word roots, Conventional Bengali/English, Modern Explorative 'Quran Explorer' Bengali/English, and Scientific Translation Bengali/English).`,
+    `- Specific Verse deep links: \`${BASE_URL}/surah/{surah}?ayah={ayah}\` (for direct citation, e.g. \`${BASE_URL}/surah/2?ayah=255\`).`,
+    `- Full Machine Index of all 114 Surahs & Articles: ${BASE_URL}/llms-full.txt`,
+    `- Canonical Sitemaps: ${BASE_URL}/sitemap.xml and ${BASE_URL}/sitemap2.xml`,
+    "",
+  ];
+
+  if (topicsList.length > 0) {
+    llmsLines.push("## Thematic Research Topics");
+    for (const topic of topicsList) {
+      llmsLines.push(
+        `- [${topic.name_bn} — ${topic.name_en}](${BASE_URL}/articles/topics?t=${encodeURIComponent(topic.slug)}): ${topic.description_en || topic.description_bn}`,
+      );
+    }
+    llmsLines.push("");
+  }
+
+  if (authorsList.length > 0) {
+    llmsLines.push("## Authors & Researchers");
+    for (const au of authorsList) {
+      const bio = (au.bio_en || au.bio_bn || "").replace(/\s+/g, " ").trim();
+      llmsLines.push(
+        `- [${au.name_bn} (${au.name_en})](${BASE_URL}/authors/${au.id}): ${bio}`,
+      );
+    }
+    llmsLines.push("");
+  }
+
+  llmsLines.push(`## Recent & Featured Research Articles (${allArticles.length} total published)`);
+  for (const art of allArticles.slice(0, 45)) {
+    const title = [art.title_bn, art.title_en].filter(Boolean).join(" / ") || art.slug;
+    const desc = (art.excerpt_en || art.excerpt_bn || "")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/&amp;/gi, "&")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 220);
+    llmsLines.push(`- [${title}](${art.url})${desc ? `: ${desc}` : ""}`);
+  }
+  llmsLines.push("");
+
+  const llmsPath = path.resolve("public/llms.txt");
+  fs.writeFileSync(llmsPath, llmsLines.join("\n"), "utf-8");
+  console.log(`✅ Generated ${llmsPath} (Last updated: ${today})`);
 }
 
 main().catch((e) => {

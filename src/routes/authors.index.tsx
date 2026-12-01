@@ -10,6 +10,7 @@ import { STATIC_AUTHORS } from "@/lib/staticCategories";
 import { Pagination } from "@/components/ui/pagination";
 import { useResponsivePageSize } from "@/hooks/use-mobile";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
+import { buildCollectionSchema, buildBreadcrumbSchema } from "@/lib/seoSchema";
 
 function toBnDigits(num: number | string, isBn: boolean): string {
   if (!isBn) return String(num);
@@ -84,6 +85,27 @@ export const Route = createFileRoute("/authors/")({
     ],
     links: [
       { rel: "canonical", href: "https://www.quraan.bd/authors" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          buildCollectionSchema({
+            url: "https://www.quraan.bd/authors",
+            name: "লেখক ও গবেষকবৃন্দ — কুরআন অন্বেষা",
+            description: "কুরআন অন্বেষার সম্মানিত লেখক ও গবেষকবৃন্দের তালিকা।",
+          })
+        ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          buildBreadcrumbSchema([
+            { name: "হোম", url: "https://www.quraan.bd" },
+            { name: "লেখক ও গবেষকবৃন্দ", url: "https://www.quraan.bd/authors" },
+          ])
+        ),
+      },
     ],
   }),
   component: AuthorsDirectoryPage,

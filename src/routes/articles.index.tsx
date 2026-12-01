@@ -21,6 +21,7 @@ import { matchArticleSearch } from "@/lib/articleSearch";
 import { ArticleCard } from "@/components/ArticleCard";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { useAppDesignSettings } from "@/lib/designSync";
+import { buildCollectionSchema, buildBreadcrumbSchema } from "@/lib/seoSchema";
 
 export const Route = createFileRoute("/articles/")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -59,6 +60,27 @@ export const Route = createFileRoute("/articles/")({
     ],
     links: [
       { rel: "canonical", href: "https://www.quraan.bd/articles" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          buildCollectionSchema({
+            url: "https://www.quraan.bd/articles",
+            name: "কুরআন অন্বেষা — কুরআনের প্রবন্ধ ও গবেষণা | Quran Explorer",
+            description: "পবিত্র কুরআন সম্পর্কিত তথ্যবহুল প্রবন্ধ, গবেষণা ও আধুনিক তাদাব্বুর।",
+          })
+        ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          buildBreadcrumbSchema([
+            { name: "হোম", url: "https://www.quraan.bd" },
+            { name: "আর্টিকেল", url: "https://www.quraan.bd/articles" },
+          ])
+        ),
+      },
     ],
   }),
   component: ArticlesIndexPage,

@@ -44,6 +44,7 @@ import { Pagination } from "@/components/ui/pagination";
 import { useResponsivePageSize } from "@/hooks/use-mobile";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { formatNumberBn } from "@/lib/visitorTracker";
+import { buildCollectionSchema, buildBreadcrumbSchema } from "@/lib/seoSchema";
 
 export const Route = createFileRoute("/articles/topics")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -78,6 +79,34 @@ export const Route = createFileRoute("/articles/topics")({
     ],
     links: [
       { rel: "canonical", href: "https://www.quraan.bd/articles/topics" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          buildCollectionSchema({
+            url: "https://www.quraan.bd/articles/topics",
+            name: "বিষয়ভিত্তিক কুরআন গবেষণা ও প্রবন্ধমালা | কুরআন অন্বেষা",
+            description:
+              "পবিত্র কুরআনের মূল বিষয়ভিত্তিক গবেষণা, তাওহীদ, শব্দতত্ত্ব, কসমিক ওএস ও বিজ্ঞান, সালাত, সমাজনীতি ও জীবনদর্শনের সুবিন্যস্ত প্রবন্ধমালা।",
+            items: ARTICLE_TOPICS.map((topic) => ({
+              name: `${topic.name_bn} — ${topic.name_en}`,
+              url: `https://www.quraan.bd/articles/topics?t=${encodeURIComponent(topic.slug)}`,
+              description: topic.description_bn,
+            })),
+          })
+        ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          buildBreadcrumbSchema([
+            { name: "হোম", url: "https://www.quraan.bd" },
+            { name: "আর্টিকেল", url: "https://www.quraan.bd/articles" },
+            { name: "বিষয়ভিত্তিক প্রবন্ধমালা", url: "https://www.quraan.bd/articles/topics" },
+          ])
+        ),
+      },
     ],
   }),
   component: ArticlesTopicsPage,

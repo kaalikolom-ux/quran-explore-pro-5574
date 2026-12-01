@@ -108,7 +108,7 @@ export function normalizeHeadersFile(filePath) {
   }
 
   // Ensure HTML entry pages and SEO discovery files are never cached long-term at Cloudflare Edge
-  const htmlRoutes = ["/", "/surah/*", "/articles/*", "/sitemap.xml", "/robots.txt"];
+  const htmlRoutes = ["/", "/surah/*", "/articles/*", "/sitemap.xml", "/robots.txt", "/llms.txt", "/llms-full.txt"];
   for (const hr of htmlRoutes) {
     if (sections.has(hr)) {
       const m = sections.get(hr);

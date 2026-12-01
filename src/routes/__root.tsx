@@ -16,6 +16,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { SiteBottomBar } from "../components/SiteBottomBar";
 import { onAuthChange } from "../lib/auth";
 import { DEFAULT_FB_APP_ID } from "../lib/site";
+import { buildRootGraphSchema } from "../lib/seoSchema";
 
 const SiteFooter = lazy(() =>
   import("../components/SiteFooter").then((m) => ({ default: m.SiteFooter }))
@@ -162,6 +163,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "sitemap", type: "application/xml", title: "Sitemap", href: "https://www.quraan.bd/sitemap.xml" },
+      { rel: "alternate", type: "text/plain", title: "LLMs Context", href: "https://www.quraan.bd/llms.txt" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -187,68 +189,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "WebSite",
-              "@id": "https://www.quraan.bd/#website",
-              "url": "https://www.quraan.bd/",
-              "name": "কুরআন অন্বেষা — Quran Explorer",
-              "alternateName": [
-                "কুরআন অন্বেষা",
-                "Qur'an Explorer",
-                "Quran Explorer",
-                "বৈজ্ঞানিক অনুবাদ",
-                "Scientific Translation",
-                "কুরআনের বৈজ্ঞানিক অনুবাদ",
-                "Quran Scientific Translation"
-              ],
-              "description": "পবিত্র কুরআনের প্রতিটি আয়াতের শব্দে শব্দে অর্থ, সহজ বাংলা অনুবাদ, আধুনিক ভাবানুবাদ ও বিজ্ঞানভিত্তিক মহাজাগতিক অনুবাদ (Scientific Translation)।",
-              "inLanguage": "bn",
-              "potentialAction": {
-                "@type": "SearchAction",
-                "target": {
-                  "@type": "EntryPoint",
-                  "urlTemplate": "https://www.quraan.bd/?search={search_term_string}",
-                },
-                "query-input": "required name=search_term_string",
-              },
-            },
-            {
-              "@type": "Organization",
-              "@id": "https://www.quraan.bd/#organization",
-              "name": "কুরআন অন্বেষা — Quran Explorer",
-              "alternateName": [
-                "কুরআন অন্বেষা",
-                "Qur'an Explorer",
-                "Quran Explorer",
-                "বৈজ্ঞানিক অনুবাদ",
-                "Scientific Translation",
-                "কুরআনের বৈজ্ঞানিক অনুবাদ",
-                "Quran Scientific Translation"
-              ],
-              "url": "https://www.quraan.bd/",
-              "logo": {
-                "@type": "ImageObject",
-                "@id": "https://www.quraan.bd/#logo",
-                "url": "https://www.quraan.bd/favicon.png",
-                "caption": "কুরআন অন্বেষা লোগো",
-              },
-              "image": {
-                "@id": "https://www.quraan.bd/#logo",
-              },
-              "sameAs": [
-                "https://facebook.com/quranexplore",
-                "https://x.com/quranexplore",
-                "https://youtube.com/@quranexplore",
-                "https://instagram.com/quranexplore",
-                "https://t.me/quranexplore",
-                "https://github.com/kaalikolom-ux",
-              ],
-            },
-          ],
-        }),
+        children: JSON.stringify(buildRootGraphSchema()),
       },
     ],
   }),

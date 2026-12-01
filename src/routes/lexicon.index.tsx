@@ -38,6 +38,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
+import { buildDefinedTermSetSchema, buildBreadcrumbSchema } from "@/lib/seoSchema";
 
 export const Route = createFileRoute("/lexicon/")({
   head: () => ({
@@ -69,7 +70,35 @@ export const Route = createFileRoute("/lexicon/")({
     ],
     links: [
       { rel: "canonical", href: "https://www.quraan.bd/lexicon" }
-    ]
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          buildDefinedTermSetSchema({
+            url: "https://www.quraan.bd/lexicon",
+            name: "কুরআনিক অভিধান ও শব্দকোষ — Quranic Root Lexicon",
+            description:
+              "পবিত্র কুরআনের ১,৬০০+ মূল ধাতু (Root), প্রতিটি আরবি শব্দের বাংলা উচ্চারণ, ঐতিহ্যগত ও আধুনিক বিজ্ঞানভিত্তিক অর্থ এবং রেফারেন্স।",
+            terms: Object.entries(INITIAL_SCIENTIFIC_SEED).map(([root, note]) => ({
+              name: `${root} — ${note.summary || ""}`,
+              description: `${note.details || ""} (${note.references || ""})`,
+              termCode: root,
+              url: `https://www.quraan.bd/lexicon?q=${encodeURIComponent(root)}`,
+            })),
+          })
+        ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          buildBreadcrumbSchema([
+            { name: "হোম", url: "https://www.quraan.bd" },
+            { name: "কুরআনিক শব্দকোষ", url: "https://www.quraan.bd/lexicon" },
+          ])
+        ),
+      },
+    ],
   }),
   component: QuranLexiconPage,
 });

@@ -40,6 +40,7 @@ import { useIsAdmin } from "@/lib/auth";
 import { formatNumberBn } from "@/lib/visitorTracker";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { Button } from "@/components/ui/button";
+import { buildAboutPageSchema, buildBreadcrumbSchema } from "@/lib/seoSchema";
 
 export const Route = createFileRoute("/readme")({
   head: () => ({
@@ -69,6 +70,28 @@ export const Route = createFileRoute("/readme")({
     ],
     links: [
       { rel: "canonical", href: "https://www.quraan.bd/readme" }
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          buildAboutPageSchema({
+            url: "https://www.quraan.bd/readme",
+            name: "অন্বেষা — প্ল্যাটফর্ম পরিচিতি, গবেষণা ও প্রযুক্তি ম্যানিফেস্টো | কুরআন অন্বেষা",
+            description:
+              "কুরআন অন্বেষার দর্শন, ১০টি ডিসপ্লে লেয়ার, প্রচলিত ও আধুনিক বিজ্ঞানভিত্তিক অনুবাদ এবং এজ আর্কিটেকচার রূপরেখা।",
+          })
+        ),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          buildBreadcrumbSchema([
+            { name: "হোম", url: "https://www.quraan.bd" },
+            { name: "প্ল্যাটফর্ম পরিচিতি (অন্বেষা)", url: "https://www.quraan.bd/readme" },
+          ])
+        ),
+      },
     ],
   }),
   component: ReadmePage,

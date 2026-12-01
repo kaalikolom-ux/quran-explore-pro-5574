@@ -13,6 +13,7 @@ import { STATIC_AUTHORS, STATIC_CATEGORIES } from "@/lib/staticCategories";
 import { isUuid } from "@/lib/utils";
 import { ArticleCard } from "@/components/ArticleCard";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
+import { buildProfileSchema, buildBreadcrumbSchema } from "@/lib/seoSchema";
 
 export const Route = createFileRoute("/authors/$id")({
   beforeLoad: ({ params }) => {
@@ -59,6 +60,30 @@ export const Route = createFileRoute("/authors/$id")({
       ],
       links: [
         { rel: "canonical", href: `https://www.quraan.bd/authors/${authorId}` },
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            buildProfileSchema({
+              id: authorId,
+              name: authorName,
+              alternateName: authorObj?.name_en || undefined,
+              description: pageDesc,
+              image: authorObj?.image_url || undefined,
+            })
+          ),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            buildBreadcrumbSchema([
+              { name: "হোম", url: "https://www.quraan.bd" },
+              { name: "লেখকবৃন্দ", url: "https://www.quraan.bd/authors" },
+              { name: authorName, url: `https://www.quraan.bd/authors/${authorId}` },
+            ])
+          ),
+        },
       ],
     };
   },

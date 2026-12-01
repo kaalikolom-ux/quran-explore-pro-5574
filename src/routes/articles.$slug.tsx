@@ -118,6 +118,11 @@ import {
 import { DEFAULT_FB_APP_ID, useSocialMediaSettings } from "@/lib/site";
 import { SLUG_ALIASES } from "@/lib/slugAliases";
 import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  resolveCanonicalAuthorId,
+} from "@/lib/seoSchema";
+import {
   translateBengaliHtml,
   getCachedArticleTranslation,
   setCachedArticleTranslation,
@@ -460,58 +465,42 @@ export const Route = createFileRoute("/articles/$slug")({
     const publishDate = meta?.published_at || meta?.created_at || new Date().toISOString();
     const modifiedDate = meta?.updated_at || meta?.published_at || meta?.created_at || new Date().toISOString();
 
-    const articleJsonLd = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": articleUrl,
-      },
-      "headline": postTitle || pageTitle,
-      "description": pageDesc,
-      "image": [articleImage],
-      "datePublished": publishDate,
-      "dateModified": modifiedDate,
-      "author": {
-        "@type": "Person",
-        "name": authorName,
-        "url": "https://www.quraan.bd/authors",
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "কুরআন অন্বেষা — Quran Explorer",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.quraan.bd/favicon.png",
-        },
-      },
-      "inLanguage": "bn",
-    };
+    const canonicalAuthorId = resolveCanonicalAuthorId(meta?.author?.id || meta?.author_id);
+    const authorBio = meta?.author?.bio_bn || meta?.author?.bio_en || undefined;
+    const categoryName = meta?.category?.name_bn || meta?.category?.name_en || undefined;
+    const hasEn = Boolean(
+      (meta?.title_en && String(meta.title_en).trim()) ||
+      (meta?.content_en && String(meta.content_en).trim().length > 20)
+    );
+    const artTags = Array.isArray(meta?.tags) ? meta.tags : [];
 
-    const breadcrumbJsonLd = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "হোম",
-          "item": "https://www.quraan.bd",
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "আর্টিকেল",
-          "item": "https://www.quraan.bd/articles",
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": postTitle || "আর্টিকেল",
-          "item": articleUrl,
-        },
+    const articleJsonLd = buildArticleSchema({
+      url: articleUrl,
+      headline: postTitle || pageTitle,
+      alternativeHeadline: meta?.title_en || undefined,
+      description: pageDesc,
+      images: [articleImage],
+      datePublished: publishDate,
+      dateModified: modifiedDate,
+      authorName,
+      authorId: canonicalAuthorId,
+      authorBio,
+      inLanguage: hasEn ? ["bn-BD", "en"] : ["bn-BD"],
+      keywords: [
+        "কুরআন অন্বেষা",
+        "Quran Explorer",
+        ...(categoryName ? [categoryName] : []),
+        ...artTags,
       ],
-    };
+      articleSection: categoryName,
+      readingTimeMinutes: meta?.reading_time_minutes,
+    });
+
+    const breadcrumbJsonLd = buildBreadcrumbSchema([
+      { name: "হোম", url: "https://www.quraan.bd" },
+      { name: "আর্টিকেল", url: "https://www.quraan.bd/articles" },
+      { name: postTitle || "আর্টিকেল", url: articleUrl },
+    ]);
 
     return {
       meta: [
