@@ -270,9 +270,9 @@ function RootShell({ children }: { children: ReactNode }) {
               html.dark{--background:#26292e;--foreground:#e0ceba;--primary:#e0ceba;--card:rgba(46,50,56,0.86);--border:rgba(224,206,186,0.22);--gradient-hero:radial-gradient(ellipse at top,rgba(255,255,255,0.06) 0%,transparent 65%),linear-gradient(180deg,rgba(255,255,255,0.04) 0%,transparent 70%)}
               html.theme-sepia{--background:#fff3e3;--foreground:#17201c;--primary:#0f5c4d;--card:rgba(255,250,243,0.88);--border:rgba(145,110,68,0.24);--gradient-hero:radial-gradient(ellipse at top,rgba(15,92,77,0.08) 0%,transparent 65%),linear-gradient(180deg,rgba(15,92,77,0.06) 0%,transparent 70%)}
               html,body{margin:0;padding:0;background-color:var(--background,#26292e);color:var(--foreground,#e0ceba);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
-              .bg-tech-grid,.bg-honeycomb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.4256' height='96' viewBox='0 0 55.4256 96'%3E%3Cpath d='M27.7128 0V16M0 32L27.7128 16L55.4256 32M0 32V64M55.4256 32V64M0 64L27.7128 80L55.4256 64M27.7128 80V96' fill='none' stroke='%238a663a' stroke-opacity='0.22' stroke-width='0.65'/%3E%3C/svg%3E");background-position:0 0;background-size:110.851px 192px}
-              html.dark .bg-tech-grid,html.dark body,html.dark .bg-honeycomb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.4256' height='96' viewBox='0 0 55.4256 96'%3E%3Cpath d='M27.7128 0V16M0 32L27.7128 16L55.4256 32M0 32V64M55.4256 32V64M0 64L27.7128 80L55.4256 64M27.7128 80V96' fill='none' stroke='%23E0CEBA' stroke-opacity='0.18' stroke-width='0.65'/%3E%3C/svg%3E");background-position:0 0;background-size:110.851px 192px}
-              html.theme-sepia .bg-tech-grid,html.theme-sepia body,html.theme-sepia .bg-honeycomb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.4256' height='96' viewBox='0 0 55.4256 96'%3E%3Cpath d='M27.7128 0V16M0 32L27.7128 16L55.4256 32M0 32V64M55.4256 32V64M0 64L27.7128 80L55.4256 64M27.7128 80V96' fill='none' stroke='%238a663a' stroke-opacity='0.22' stroke-width='0.65'/%3E%3C/svg%3E");background-position:0 0;background-size:110.851px 192px}
+              .bg-tech-grid,.bg-honeycomb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%238a663a' stroke-opacity='0.24' stroke-width='0.28'/%3E%3C/svg%3E");background-position:0 0;background-size:56px 97px}
+              html.dark .bg-tech-grid,html.dark .bg-honeycomb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%23E0CEBA' stroke-opacity='0.20' stroke-width='0.28'/%3E%3C/svg%3E");background-position:0 0;background-size:56px 97px}
+              html.theme-sepia .bg-tech-grid,html.theme-sepia .bg-honeycomb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%238a663a' stroke-opacity='0.24' stroke-width='0.28'/%3E%3C/svg%3E");background-position:0 0;background-size:56px 97px}
               a{color:inherit;text-decoration:none}
               svg{max-width:100%}
             `,
@@ -284,12 +284,31 @@ function RootShell({ children }: { children: ReactNode }) {
           }}
         />
       </head>
-      <body className="min-h-screen bg-background bg-tech-grid font-sans text-foreground antialiased selection:bg-primary/20 selection:text-primary">
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-primary/20 selection:text-primary">
         {children}
         <Scripts />
       </body>
     </html>
   );
+}
+
+function shouldShowHoneycombBackground(pathname: string): boolean {
+  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname || "/";
+  if (
+    normalized.startsWith("/admin") ||
+    normalized.startsWith("/embed") ||
+    normalized.startsWith("/auth") ||
+    normalized.startsWith("/reset-password") ||
+    normalized === "/p" ||
+    normalized.startsWith("/p/")
+  ) {
+    return false;
+  }
+  // আর্টিক্যাল পেজ (/articles/$slug) হানিকম্ব ব্যাকগ্রাউন্ড ছাড়া ক্লিন থাকবে
+  if (normalized.startsWith("/articles/") && normalized !== "/articles/topics") {
+    return false;
+  }
+  return true;
 }
 
 function AuthSync() {
@@ -308,6 +327,7 @@ function RootComponent() {
   const isAdminRoute = pathname.startsWith("/admin");
   const isEmbedRoute = pathname.startsWith("/embed");
   const isBareLayout = isAdminRoute || isEmbedRoute;
+  const showHoneycomb = shouldShowHoneycombBackground(pathname);
 
   if (isEmbedRoute) {
     return (
@@ -328,12 +348,18 @@ function RootComponent() {
         <Suspense fallback={null}>
           <OfflineBoot />
         </Suspense>
-        <div className="flex min-h-screen flex-col bg-transparent w-full min-w-0 relative">
-          {/* Top Atmospheric Radial Aura (matches Amilus Salihat emerald / charcoal-sand aesthetic) */}
-          <div
-            className="pointer-events-none fixed -top-32 left-1/2 h-72 w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#0f5c4d]/10 via-[#b58938]/8 to-[#0f5c4d]/10 dark:from-[#e0ceba]/10 dark:via-white/5 dark:to-[#e0ceba]/8 blur-3xl opacity-80 dark:opacity-75 z-0"
-            aria-hidden="true"
-          />
+        <div
+          className={`flex min-h-screen flex-col w-full min-w-0 relative bg-background ${
+            showHoneycomb ? "bg-honeycomb" : ""
+          }`}
+        >
+          {/* Top Atmospheric Radial Aura (matches Amilus Salihat emerald / charcoal-sand aesthetic on main pages) */}
+          {showHoneycomb && (
+            <div
+              className="pointer-events-none fixed -top-32 left-1/2 h-72 w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#0f5c4d]/10 via-[#b58938]/8 to-[#0f5c4d]/10 dark:from-[#e0ceba]/10 dark:via-white/5 dark:to-[#e0ceba]/8 blur-3xl opacity-80 dark:opacity-75 z-0"
+              aria-hidden="true"
+            />
+          )}
           {!isBareLayout && <SiteHeader />}
           <main className="flex-1 pb-16 lg:pb-0 relative z-10">
             <Outlet />

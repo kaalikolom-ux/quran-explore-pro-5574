@@ -298,32 +298,32 @@
 }
 
 /* ========================================================================== */
-/* HONEYCOMB HEXAGONAL BACKGROUND (Amilus Salihat Sacred Geometry Style)       */
+/* HONEYCOMB HEXAGONAL BACKGROUND (Half-Size Hairline Amilus Salihat Style)   */
 /* ========================================================================== */
 .bg-tech-grid,
 .site-graph-bg,
 .bg-honeycomb {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.4256' height='96' viewBox='0 0 55.4256 96'%3E%3Cpath d='M27.7128 0V16M0 32L27.7128 16L55.4256 32M0 32V64M55.4256 32V64M0 64L27.7128 80L55.4256 64M27.7128 80V96' fill='none' stroke='%238a663a' stroke-opacity='0.22' stroke-width='0.65'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%238a663a' stroke-opacity='0.24' stroke-width='0.28'/%3E%3C/svg%3E");
   background-position: 0 0;
-  background-size: 110.851px 192px;
+  background-size: 56px 97px;
 }
 
 .dark .bg-tech-grid,
 html.dark .bg-tech-grid,
 .dark .bg-honeycomb,
 html.dark .bg-honeycomb {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.4256' height='96' viewBox='0 0 55.4256 96'%3E%3Cpath d='M27.7128 0V16M0 32L27.7128 16L55.4256 32M0 32V64M55.4256 32V64M0 64L27.7128 80L55.4256 64M27.7128 80V96' fill='none' stroke='%23E0CEBA' stroke-opacity='0.18' stroke-width='0.65'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%23E0CEBA' stroke-opacity='0.20' stroke-width='0.28'/%3E%3C/svg%3E");
   background-position: 0 0;
-  background-size: 110.851px 192px;
+  background-size: 56px 97px;
 }
 
 .theme-sepia .bg-tech-grid,
 html.theme-sepia .bg-tech-grid,
 .theme-sepia .bg-honeycomb,
 html.theme-sepia .bg-honeycomb {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.4256' height='96' viewBox='0 0 55.4256 96'%3E%3Cpath d='M27.7128 0V16M0 32L27.7128 16L55.4256 32M0 32V64M55.4256 32V64M0 64L27.7128 80L55.4256 64M27.7128 80V96' fill='none' stroke='%238a663a' stroke-opacity='0.22' stroke-width='0.65'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%238a663a' stroke-opacity='0.24' stroke-width='0.28'/%3E%3C/svg%3E");
   background-position: 0 0;
-  background-size: 110.851px 192px;
+  background-size: 56px 97px;
 }
 
 @layer base {
@@ -350,23 +350,6 @@ html.theme-sepia .bg-honeycomb {
     text-rendering: optimizeLegibility;
     overflow-x: clip;
     max-width: 100vw;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.4256' height='96' viewBox='0 0 55.4256 96'%3E%3Cpath d='M27.7128 0V16M0 32L27.7128 16L55.4256 32M0 32V64M55.4256 32V64M0 64L27.7128 80L55.4256 64M27.7128 80V96' fill='none' stroke='%238a663a' stroke-opacity='0.22' stroke-width='0.65'/%3E%3C/svg%3E");
-    background-position: 0 0;
-    background-size: 110.851px 192px;
-  }
-
-  .dark body,
-  html.dark body {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.4256' height='96' viewBox='0 0 55.4256 96'%3E%3Cpath d='M27.7128 0V16M0 32L27.7128 16L55.4256 32M0 32V64M55.4256 32V64M0 64L27.7128 80L55.4256 64M27.7128 80V96' fill='none' stroke='%23E0CEBA' stroke-opacity='0.18' stroke-width='0.65'/%3E%3C/svg%3E");
-    background-position: 0 0;
-    background-size: 110.851px 192px;
-  }
-
-  .theme-sepia body,
-  html.theme-sepia body {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.4256' height='96' viewBox='0 0 55.4256 96'%3E%3Cpath d='M27.7128 0V16M0 32L27.7128 16L55.4256 32M0 32V64M55.4256 32V64M0 64L27.7128 80L55.4256 64M27.7128 80V96' fill='none' stroke='%238a663a' stroke-opacity='0.22' stroke-width='0.65'/%3E%3C/svg%3E");
-    background-position: 0 0;
-    background-size: 110.851px 192px;
   }
 
   h1,

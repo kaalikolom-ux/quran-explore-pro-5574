@@ -1917,13 +1917,14 @@ function SingleArticlePage() {
         lang={lang}
         fallbackNextArticle={nextArticle}
       />
-      <div
-        className={`mx-auto px-4 py-10 sm:py-14 transition-all duration-300 ${
-        isWideArticle
-          ? "max-w-7xl xl:max-w-[1450px]"
-          : "max-w-5xl xl:max-w-6xl"
-      }`}
-    >
+      <div className="min-h-screen w-full bg-background text-foreground">
+        <div
+          className={`mx-auto px-4 py-10 sm:py-14 transition-all duration-300 ${
+          isWideArticle
+            ? "max-w-7xl xl:max-w-[1450px]"
+            : "max-w-5xl xl:max-w-6xl"
+        }`}
+      >
       <div className={!isWideArticle ? "lg:flex lg:gap-8 lg:items-start" : ""}>
         <article className={`min-w-0 w-full ${!isWideArticle ? "flex-1 max-w-3xl" : "max-w-3xl mx-auto"}`}>
       {isWideArticle && (
@@ -2071,10 +2072,8 @@ function SingleArticlePage() {
         </div>
       </div>
 
-      {/* আর্টিকেল হিরো ব্যানার — হোম পেইজের আদলে লাইট ও ডার্ক মোডের ব্র্যান্ড ব্যাকগ্রাউন্ড */}
-      <header className="relative overflow-hidden text-foreground mb-8 rounded-2xl sm:rounded-3xl border border-[#c4aa82]/40 dark:border-primary/20 bg-[var(--gradient-hero)] p-5 sm:p-8 shadow-xs contain-paint transition-colors duration-300">
-        <PageHeroBackground alt={title} fadeBottom />
-
+      {/* আর্টিকেল হেডার কার্ড (ক্লিন ও পড়ার উপযোগী ব্যাকগ্রাউন্ড) */}
+      <header className="relative overflow-hidden text-foreground mb-8 rounded-2xl sm:rounded-3xl border border-border bg-[#fffaf3] dark:bg-[#2e3238] p-5 sm:p-8 shadow-xs transition-colors duration-300">
         <div className="relative z-10 space-y-4">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground font-serif leading-tight">
             {title}
@@ -2285,32 +2284,16 @@ function SingleArticlePage() {
 
       {/* লেখক পরিচিতি বক্স (যদি থাকে) */}
       {author && (
-        <div className="mt-10 rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] p-5 sm:p-6 flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left relative overflow-hidden contain-paint shadow-md transition-all duration-300">
-          {/* হোম পেইজের হিরো সেকশনের মতো ব্র্যান্ড ব্যাকগ্রাউন্ড আবহ ও সূক্ষ্ম আর্টওয়ার্ক */}
-          <PageHeroBackground
-            alt={authorName || "লেখক পরিচিতি"}
-            intensity="subtle"
-            loading="lazy"
-          />
-
-          {/* গোল্ডেন অ্যাম্বিয়েন্ট আভা (Golden Ambient Glow) */}
-          <div
-            aria-hidden="true"
-            className="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-[#b88e58]/20 blur-2xl pointer-events-none"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute -left-8 -bottom-8 w-28 h-28 rounded-full bg-[#b88e58]/15 blur-2xl pointer-events-none"
-          />
+        <div className="mt-10 rounded-2xl border border-border bg-[#fffaf3] dark:bg-[#2e3238] p-5 sm:p-6 flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left relative overflow-hidden shadow-md transition-all duration-300">
 
           {author.image_url ? (
             <img
               src={author.image_url}
               alt={authorName || ""}
-              className="size-16 rounded-full object-cover border-2 border-[#b88e58]/50 shrink-0 shadow-md relative z-10"
+              className="size-16 rounded-full object-cover border-2 border-[#0f5c4d]/35 dark:border-[#e0ceba]/45 shrink-0 shadow-md relative z-10"
             />
           ) : (
-            <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#b07818]/15 dark:bg-[#b88e58]/25 text-[#b07818] dark:text-[#ecd599] border border-[#b88e58]/40 relative z-10 shadow-sm">
+            <div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#0f5c4d]/12 dark:bg-[#e0ceba]/15 text-[#0f5c4d] dark:text-[#e0ceba] border border-[#0f5c4d]/30 dark:border-[#e0ceba]/35 relative z-10 shadow-sm">
               <User className="size-8" />
             </div>
           )}
@@ -2322,7 +2305,7 @@ function SingleArticlePage() {
               <Link
                 to="/authors/$id"
                 params={{ id: author.id }}
-                className="hidden sm:inline-block text-xs font-semibold text-[#8e5a07] dark:text-[#ecd599] hover:underline"
+                className="hidden sm:inline-block text-xs font-semibold text-[#0f5c4d] dark:text-[#e0ceba] hover:underline"
               >
                 লেখকের সকল লেখা →
               </Link>
@@ -2336,7 +2319,7 @@ function SingleArticlePage() {
               <Link
                 to="/authors/$id"
                 params={{ id: author.id }}
-                className="text-xs font-semibold text-[#8e5a07] dark:text-[#ecd599] hover:underline"
+                className="text-xs font-semibold text-[#0f5c4d] dark:text-[#e0ceba] hover:underline"
               >
                 লেখকের সকল লেখা →
               </Link>
@@ -2356,36 +2339,22 @@ function SingleArticlePage() {
             <Link
               to="/articles/$slug"
               params={{ slug: prevArticle.slug }}
-              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58]/80 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-0.5 text-left cursor-pointer overflow-hidden contain-paint"
+              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-border bg-[#fffaf3] dark:bg-[#2e3238] hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-0.5 text-left cursor-pointer overflow-hidden"
             >
-              {/* হোম পেইজের হিরো সেকশনের মতো ব্র্যান্ড ব্যাকগ্রাউন্ড আবহ */}
-              <PageHeroBackground
-                alt={prevArticle.title_bn}
-                intensity="subtle"
-                loading="lazy"
-              />
-
-              {/* গোল্ডেন অ্যাম্বিয়েন্ট আভা */}
-              <div
-                aria-hidden="true"
-                className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-2xl pointer-events-none"
-              />
-
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#8e5a07] dark:text-[#ecd599] mb-2 relative z-10">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0f5c4d] dark:text-[#e0ceba] mb-2 relative z-10">
                 <ChevronLeft className="size-4 transition-transform group-hover:-translate-x-1" />
                 <span>{lang === "en" ? "Previous Article" : "পূর্ববর্তী আর্টিকেল"}</span>
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-foreground group-hover:text-[#8e5a07] dark:group-hover:text-[#ecd599] transition-colors font-serif line-clamp-2 leading-snug relative z-10">
+              <h3 className="text-sm sm:text-base font-bold text-foreground group-hover:text-[#0f5c4d] dark:group-hover:text-white transition-colors font-serif line-clamp-2 leading-snug relative z-10">
                 {lang === "en" && prevArticle.title_en ? prevArticle.title_en : prevArticle.title_bn}
               </h3>
             </Link>
           ) : (
             <Link
               to="/articles"
-              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-dashed border-[#c4aa82]/50 dark:border-border/70 bg-[var(--gradient-hero)]/60 hover:bg-[var(--gradient-hero)] hover:border-[#b88e58]/70 transition-all duration-300 text-left cursor-pointer overflow-hidden contain-paint"
+              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-dashed border-border bg-[#fffaf3]/90 dark:bg-[#2e3238]/90 hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 transition-all duration-300 text-left cursor-pointer overflow-hidden"
             >
-              <PageHeroBackground intensity="subtle" loading="lazy" />
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#8e5a07] dark:text-[#ecd599] mb-2 relative z-10">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0f5c4d] dark:text-[#e0ceba] mb-2 relative z-10">
                 <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
                 <span>{lang === "en" ? "Beginning of Archive" : "প্রথম আর্টিকেল • সকল আর্টিকেল"}</span>
               </div>
@@ -2400,36 +2369,22 @@ function SingleArticlePage() {
             <Link
               to="/articles/$slug"
               params={{ slug: nextArticle.slug }}
-              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58]/80 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-0.5 text-left sm:text-right cursor-pointer overflow-hidden contain-paint"
+              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-border bg-[#fffaf3] dark:bg-[#2e3238] hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-0.5 text-left sm:text-right cursor-pointer overflow-hidden"
             >
-              {/* হোম পেইজের হিরো সেকশনের মতো ব্র্যান্ড ব্যাকগ্রাউন্ড আবহ */}
-              <PageHeroBackground
-                alt={nextArticle.title_bn}
-                intensity="subtle"
-                loading="lazy"
-              />
-
-              {/* গোল্ডেন অ্যাম্বিয়েন্ট আভা */}
-              <div
-                aria-hidden="true"
-                className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-2xl pointer-events-none"
-              />
-
-              <div className="flex items-center sm:justify-end gap-1.5 text-xs font-semibold text-[#8e5a07] dark:text-[#ecd599] mb-2 relative z-10">
+              <div className="flex items-center sm:justify-end gap-1.5 text-xs font-semibold text-[#0f5c4d] dark:text-[#e0ceba] mb-2 relative z-10">
                 <span>{lang === "en" ? "Next Article" : "পরবর্তী আর্টিকেল"}</span>
                 <ChevronRight className="size-4 transition-transform group-hover:translate-x-1" />
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-foreground group-hover:text-[#8e5a07] dark:group-hover:text-[#ecd599] transition-colors font-serif line-clamp-2 leading-snug relative z-10">
+              <h3 className="text-sm sm:text-base font-bold text-foreground group-hover:text-[#0f5c4d] dark:group-hover:text-white transition-colors font-serif line-clamp-2 leading-snug relative z-10">
                 {lang === "en" && nextArticle.title_en ? nextArticle.title_en : nextArticle.title_bn}
               </h3>
             </Link>
           ) : (
             <Link
               to="/articles"
-              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-dashed border-[#c4aa82]/50 dark:border-border/70 bg-[var(--gradient-hero)]/60 hover:bg-[var(--gradient-hero)] hover:border-[#b88e58]/70 transition-all duration-300 text-left sm:text-right cursor-pointer overflow-hidden contain-paint"
+              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-dashed border-border bg-[#fffaf3]/90 dark:bg-[#2e3238]/90 hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 transition-all duration-300 text-left sm:text-right cursor-pointer overflow-hidden"
             >
-              <PageHeroBackground intensity="subtle" loading="lazy" />
-              <div className="flex items-center sm:justify-end gap-1.5 text-xs font-semibold text-[#8e5a07] dark:text-[#ecd599] mb-2 relative z-10">
+              <div className="flex items-center sm:justify-end gap-1.5 text-xs font-semibold text-[#0f5c4d] dark:text-[#e0ceba] mb-2 relative z-10">
                 <span>{lang === "en" ? "Latest Article • Browse All" : "সর্বশেষ আর্টিকেল • সকল আর্টিকেল"}</span>
                 <ChevronRight className="size-4 transition-transform group-hover:translate-x-1" />
               </div>
@@ -2568,6 +2523,7 @@ function SingleArticlePage() {
         </aside>
       )}
       </div>
+    </div>
     </div>
 
     {/* ফ্লোটিং অ্যাডমিন কন্ট্রোল প্যানেল (মোবাইল/ট্যাবলেট ও ওয়াইড আর্টিকেলে স্ক্রল করার পরপরই ভেসে উঠবে - শুধুমাত্র টগল চালু থাকলে) */}
