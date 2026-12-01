@@ -2068,55 +2068,55 @@ export function WordPressSettingsAdmin({
 
               {/* 2 Eye Comfort Themes */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
-                {/* Option 1: Mushaf Sepia */}
+                {/* Option 1: Warm Parchment & Emerald Light */}
                 <button
                   type="button"
                   onClick={() => setThemeMode("sepia")}
-                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#f1e2cb] ${
+                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#fff3e3] ${
                     themeMode === "sepia"
-                      ? "border-[#a16e03] ring-2 ring-[#a16e03]/40 shadow-sm"
-                      : "border-[#e2d3bb] hover:border-[#a16e03]/60 shadow-2xs"
+                      ? "border-[#0f5c4d] ring-2 ring-[#0f5c4d]/35 shadow-sm"
+                      : "border-[#916e44]/30 hover:border-[#0f5c4d]/60 shadow-2xs"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#2c231b]">
-                      <span className="size-3 rounded-full bg-[#fff9ef] border border-[#dbcebb] inline-block shadow-2xs shrink-0" />
-                      মুসহাফ সেপিয়া
+                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#17201c]">
+                      <span className="size-3 rounded-full bg-[#fffaf3] border border-[#0f5c4d] inline-block shadow-2xs shrink-0" />
+                      লাইট (পার্সমেন্ট ও এমারেল্ড)
                     </span>
-                    <Sun className="size-3 text-[#b07818]" />
+                    <Sun className="size-3 text-[#0f5c4d]" />
                   </div>
-                  <p className="mt-1.5 text-[10px] text-[#796c5c] leading-relaxed">
-                    মুদ্রিত কুরআনের মতো উষ্ণ ক্রিম টোন।
+                  <p className="mt-1.5 text-[10px] text-[#4c5a54] leading-relaxed">
+                    উষ্ণ ক্রিম পার্সমেন্ট ও এমারেল্ড গ্রিন টোন।
                   </p>
-                  <div className="mt-2 border-t border-[#e2d3bb] pt-1.5 text-[10px]">
-                    <span className="font-mono text-[#a16e03] font-bold">
+                  <div className="mt-2 border-t border-[#916e44]/25 pt-1.5 text-[10px]">
+                    <span className="font-mono text-[#0f5c4d] font-bold">
                       {themeMode === "sepia" ? "✓ সক্রিয়" : "নির্বাচন করুন"}
                     </span>
                   </div>
                 </button>
 
-                {/* Option 2: Luxury Obsidian & Royal Gold Dark */}
+                {/* Option 2: Matte Charcoal & Champagne Sand Dark */}
                 <button
                   type="button"
                   onClick={() => setThemeMode("dark")}
-                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#0b0f13] ${
+                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#26292e] ${
                     themeMode === "dark"
-                      ? "border-[#b88e58] ring-2 ring-[#b88e58]/40 shadow-sm"
-                      : "border-white/15 hover:border-[#b88e58]/60 shadow-2xs"
+                      ? "border-[#e0ceba] ring-2 ring-[#e0ceba]/35 shadow-sm"
+                      : "border-[#e0ceba]/25 hover:border-[#e0ceba]/60 shadow-2xs"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#f4f4f6]">
-                      <span className="size-3 rounded-full bg-[#12171f] border border-[#b88e58] inline-block shadow-2xs shrink-0" />
-                      লাক্সারি ও গোল্ডেন
+                    <span className="flex items-center gap-1.5 text-xs font-bold text-[#e0ceba]">
+                      <span className="size-3 rounded-full bg-[#2e3238] border border-[#e0ceba] inline-block shadow-2xs shrink-0" />
+                      ডার্ক (চারকোল ও স্যান্ড)
                     </span>
-                    <Moon className="size-3 text-[#b88e58]" />
+                    <Moon className="size-3 text-[#e0ceba]" />
                   </div>
-                  <p className="mt-1.5 text-[10px] text-[#9ca3af] leading-relaxed">
-                    প্রিমিয়াম অবসিডিয়ান ও রয়্যাল গোল্ডেন কন্ট্রাস্ট।
+                  <p className="mt-1.5 text-[10px] text-[#e0ceba]/80 leading-relaxed">
+                    ম্যাট চারকোল ও উষ্ণ শ্যাম্পেইন স্যান্ড কন্ট্রাস্ট।
                   </p>
-                  <div className="mt-2 border-t border-white/15 pt-1.5 text-[10px]">
-                    <span className="font-mono text-[#b88e58] font-bold">
+                  <div className="mt-2 border-t border-[#e0ceba]/25 pt-1.5 text-[10px]">
+                    <span className="font-mono text-[#e0ceba] font-bold">
                       {themeMode === "dark" ? "✓ সক্রিয়" : "নির্বাচন করুন"}
                     </span>
                   </div>

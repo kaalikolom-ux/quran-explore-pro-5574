@@ -167,7 +167,7 @@ function SpeedTestHubPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground py-10 px-4 sm:px-6">
+    <div className="min-h-screen bg-transparent text-foreground py-10 px-4 sm:px-6">
       {/* Inject Structured Data */}
       <script
         type="application/ld+json"
@@ -181,18 +181,18 @@ function SpeedTestHubPage() {
             {lang === "bn" ? "হোম" : "Home"}
           </Link>
           <ChevronRight className="size-3 opacity-60" />
-          <span className="text-[#a16e03] dark:text-[#b88e58] font-semibold">
+          <span className="text-primary font-semibold">
             {lang === "bn" ? "স্পিড টেস্ট ও পারফরম্যান্স হাব" : "Speed Test & Performance Hub"}
           </span>
         </nav>
 
         {/* Hero Section */}
-        <div className="relative overflow-hidden rounded-3xl border border-[#c4aa82]/40 dark:border-primary/20 bg-[var(--gradient-hero)] p-6 sm:p-12 text-center shadow-xl backdrop-blur-xl">
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-12 text-center shadow-xl backdrop-blur-xl">
           <PageHeroBackground alt="স্পিড টেস্ট ও পারফরম্যান্স হাব" />
 
           <div className="relative z-10 max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 text-[#a16e03] dark:text-[#ecd599] px-4 py-1.5 text-xs font-semibold shadow-xs mb-6">
-              <Sparkles className="size-3.5 animate-pulse text-[#a16e03] dark:text-[#b88e58]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#0f5c4d]/25 bg-[#0f5c4d]/10 text-[#0f5c4d] dark:border-[#e0ceba]/25 dark:bg-white/10 dark:text-[#e0ceba] px-4 py-1.5 text-xs font-semibold shadow-xs mb-6">
+              <Sparkles className="size-3.5 animate-pulse text-[#0f5c4d] dark:text-[#e0ceba]" />
               <span>{lang === "bn" ? "অফিসিয়াল পারফরম্যান্স ও সিকিউরিটি স্যুট" : "Official Performance & Security Suite"}</span>
             </div>
 
@@ -200,7 +200,7 @@ function SpeedTestHubPage() {
               {lang === "bn" ? "স্পিড টেস্ট ও পারফরম্যান্স হাব" : "Speed Test & Performance Hub"}
             </h1>
 
-            <p className="mt-4 text-base sm:text-lg text-[#5c4a38] dark:text-muted-foreground leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-muted-foreground leading-relaxed">
               {lang === "bn"
                 ? "আপনার ইন্টারনেট গতি পরীক্ষা করুন, গুগল পেজস্পিড ইনসাইটস দিয়ে ওয়েবসাইট অপ্টিমাইজেশন যাচাই করুন এবং সাইটচেক দিয়ে ম্যালওয়্যার ও সিকিউরিটি স্ক্যান করুন।"
                 : "Test real-time internet bandwidth, inspect Google PageSpeed Insights & Core Web Vitals, and scan website security & malware with zero latency."}
@@ -211,9 +211,9 @@ function SpeedTestHubPage() {
                 variant="outline"
                 size="sm"
                 onClick={handleCopyLink}
-                className="gap-2 rounded-full border-[#c4aa82] hover:bg-[#b88e58] hover:text-black transition-all"
+                className="btn-logo-outline gap-2 rounded-full transition-all"
               >
-                {copied ? <Check className="size-3.5 text-emerald-600" /> : <Copy className="size-3.5" />}
+                {copied ? <Check className="size-3.5 text-emerald-600 dark:text-[#e0ceba]" /> : <Copy className="size-3.5" />}
                 <span>{lang === "bn" ? "হাবের লিংক শেয়ার করুন" : "Share Hub Link"}</span>
               </Button>
               <div className="inline-flex items-center gap-2 text-xs text-muted-foreground">

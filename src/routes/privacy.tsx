@@ -37,21 +37,21 @@ function PrivacyPolicyPage() {
   const lastUpdated = "১৬ আগস্ট, ২০২৬";
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* হিরো ব্যানার সেকশন — হোম পেইজের আদলে লাইট ও ডার্ক মোডের ব্র্যান্ড ব্যাকগ্রাউন্ড */}
-      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border/40">
+    <div className="min-h-screen bg-transparent text-foreground">
+      {/* হিরো ব্যানার সেকশন */}
+      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border">
         <PageHeroBackground alt="গোপনীয়তা নীতি — কুরআন অন্বেষা" fadeBottom />
 
         <div className="relative z-10 mx-auto max-w-4xl px-4">
-          <Button asChild variant="ghost" size="sm" className="h-8 px-2 text-xs text-[#a16e03] hover:text-[#785303] dark:text-muted-foreground dark:hover:text-foreground mb-4">
+          <Button asChild variant="ghost" size="sm" className="h-8 px-2 text-xs text-primary hover:text-foreground mb-4">
             <Link to="/">
               <ArrowLeft className="size-3.5 mr-1.5" /> হোমে ফিরুন
             </Link>
           </Button>
 
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
-              <ShieldCheck className="size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#0f5c4d]/25 bg-[#0f5c4d]/10 text-[#0f5c4d] dark:border-[#e0ceba]/25 dark:bg-white/10 dark:text-[#e0ceba] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
+              <ShieldCheck className="size-3.5 text-[#0f5c4d] dark:text-[#e0ceba]" />
               <span>তথ্য সুরক্ষা ও স্বচ্ছতা</span>
             </div>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-foreground leading-snug">

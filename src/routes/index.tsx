@@ -479,9 +479,9 @@ function HomePage() {
       {/* হিরো সেকশন */}
       <section
         id="hero-section"
-        className="relative overflow-hidden text-foreground pb-6 sm:pb-16 min-h-0 sm:min-h-[500px] contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 scroll-mt-16 sm:scroll-mt-20"
+        className="relative overflow-hidden text-foreground pb-6 sm:pb-16 min-h-0 sm:min-h-[500px] contain-paint bg-[var(--gradient-hero)] border-b border-border transition-colors duration-300 scroll-mt-16 sm:scroll-mt-20"
       >
-        {/* পিওর সিএসএস অ্যাম্বিয়েন্ট ব্যাকগ্রাউন্ড আবহ (জিরো রাস্টার ইমেজ ওভারহেড) */}
+        {/* পিওর সিএসএস অ্যাম্বিয়েন্ট ব্যাকগ্রাউন্ড আবহ (হানিকম্ব প্যাটার্ন দৃশ্যমান রেখে) */}
         <PageHeroBackground fadeBottom />
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-3 sm:pt-10 md:pt-12 flex flex-col items-center text-center sm:items-start sm:text-left">
@@ -499,37 +499,37 @@ function HomePage() {
               <SparkleCtaNotice variant="hero" />
             </div>
 
-            {/* কম্প্যাক্ট 3D ট্রান্সপারেন্ট ম্যানিফেস্টো (মোবাইলে সেন্ট্রাল, ডেস্কটপে লেফট-অ্যালাইন্ড) */}
+            {/* কম্প্যাক্ট 3D ট্রান্সপারেন্ট ম্যানিফেস্টো */}
             <div className="hero-3d-compact-card w-full max-w-xl p-3 sm:py-2.5 sm:px-4 mb-3 sm:mb-4 text-center sm:text-left mx-auto sm:mx-0">
               {/* লাইন ১: কুরআনকে কুরআনের ভাষায় */}
-              <div className="flex items-center justify-center sm:justify-start gap-1.5 mb-1 font-bold text-xs sm:text-sm text-[#a16e03] dark:text-[#ecd599] tracking-wide font-serif">
-                <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#b07818] dark:text-[#b88e58]" />
+              <div className="flex items-center justify-center sm:justify-start gap-1.5 mb-1 font-bold text-xs sm:text-sm text-[#0f5c4d] dark:text-[#e0ceba] tracking-wide font-serif">
+                <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#0f5c4d] dark:text-[#e0ceba]" />
                 <span>
                   {lang === "bn"
                     ? "কুরআনকে কুরআনের ভাষায়"
                     : "The Qur’an in the Language of the Qur’an"}
                 </span>
-                <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#a16e03] dark:text-[#ecd599]" />
+                <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#b58938] dark:text-[#e0ceba]" />
               </div>
 
               {/* লাইন ২: শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • কুরআন অন্বেষা */}
-              <p className="text-[11px] sm:text-xs font-medium text-[#4b3c2e] dark:text-[#f4f4f6]/90 leading-normal mb-1">
+              <p className="text-[11px] sm:text-xs font-medium text-[#4c5a54] dark:text-[#e0ceba]/85 leading-normal mb-1">
                 {lang === "bn"
                   ? "শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • কুরআন অন্বেষা"
                   : "Roots • Grammar • Literal Meaning • Interpretive Meaning • Qur'an Explorer"}
               </p>
 
               {/* লাইন ৩: “তারা কি কুরআন নিয়ে চিন্তা করে না? এতে কোনো বৈপরীত্য থাকত না।” — ৪:৮২ */}
-              <p className="text-[11px] sm:text-xs font-serif italic text-[#8a5d10] dark:text-[#ecd599] leading-snug mb-1.5">
+              <p className="text-[11px] sm:text-xs font-serif italic text-[#0f5c4d] dark:text-[#e0ceba] leading-snug mb-1.5">
                 {lang === "bn"
                   ? "“তারা কি কুরআন নিয়ে চিন্তা করে না? এতে কোনো বৈপরীত্য থাকত না।” — ৪:৮২"
                   : "“Do they not reflect upon the Qur’an? Had it been from other than Allah, they would have found in it much inconsistency.” — 4:82"}
               </p>
 
               {/* লাইন ৪: অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড। */}
-              <div className="pt-1.5 border-t border-[#c4aa82] dark:border-[#b88e58]/25 flex items-center justify-center sm:justify-start gap-1.5">
-                <span className="size-1.5 rounded-full bg-[#a16e03] dark:bg-[#b88e58] shadow-[0_0_8px_rgba(161,110,3,0.6)] dark:shadow-[0_0_8px_rgba(184,142,88,0.8)] shrink-0" />
-                <p className="text-[11px] sm:text-xs font-semibold text-[#1e150f] dark:text-[#f4f4f6] tracking-wide">
+              <div className="pt-1.5 border-t border-border flex items-center justify-center sm:justify-start gap-1.5">
+                <span className="size-1.5 rounded-full bg-[#0f5c4d] dark:bg-[#e0ceba] shrink-0" />
+                <p className="text-[11px] sm:text-xs font-semibold text-foreground tracking-wide">
                   {lang === "bn"
                     ? "অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড।"
                     : "Translation is our endeavor; the Qur’an is our standard."}
@@ -539,7 +539,7 @@ function HomePage() {
 
             {/* max-w-4xl ও whitespace ফিক্স যাতে ইংরেজি লাইন না ভাঙ্গে */}
             <div className="mt-3 sm:mt-4 max-w-4xl">
-              <h2 className="text-3xl font-bold leading-normal text-[#1e150f] dark:text-white sm:text-4xl md:text-5xl font-serif">
+              <h2 className="text-3xl font-bold leading-normal text-foreground sm:text-4xl md:text-5xl font-serif">
                 {lang === "bn" ? (
                   <>
                     কুরআন বুঝে পড়ুন — কুরআন অন্বেষা
@@ -558,7 +558,7 @@ function HomePage() {
               </h2>
 
               {/* ফিক্সড মিনিমাম হাইট দিয়ে লেআউট শিফট প্রতিরোধ */}
-              <div className="mt-3 sm:mt-4 min-h-[40px] sm:min-h-[48px] text-xl font-bold sm:text-2xl md:text-3xl font-serif flex items-center justify-center sm:justify-start text-[#a16e03] dark:text-[#ecd599]">
+              <div className="mt-3 sm:mt-4 min-h-[40px] sm:min-h-[48px] text-xl font-bold sm:text-2xl md:text-3xl font-serif flex items-center justify-center sm:justify-start text-[#0f5c4d] dark:text-[#e0ceba]">
                 <Typewriter
                   words={
                     lang === "bn"
@@ -576,12 +576,12 @@ function HomePage() {
                         ]
                   }
                   delayBetweenWords={4500}
-                  className="text-[#a16e03] dark:text-[#ecd599] drop-shadow-none dark:drop-shadow-md"
+                  className="text-[#0f5c4d] dark:text-[#e0ceba] drop-shadow-none dark:drop-shadow-md"
                 />
               </div>
             </div>
 
-            <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-[#4b3c2e] dark:text-white/80 font-medium">
+            <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-[#4c5a54] dark:text-[#e0ceba]/85 font-medium">
               {lang === "bn" ? (
                 <>
                   পবিত্র কুরআন বুঝে পড়ুন <strong className="font-medium">সহজ বাংলা অনুবাদ</strong> ও
@@ -597,13 +597,13 @@ function HomePage() {
             </p>
           </div>
 
-          {/* ৪টি সমান সাইজের বাটন (মোবাইলে সরাসরি এই বাটনগুলো দিয়ে শুরু হবে) */}
+          {/* ৪টি সমান সাইজের বাটন (আমিলুস সালিহাত স্টাইলে) */}
           <div className="mt-1 sm:mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-xl w-full mx-auto sm:mx-0">
-            {/* ১. প্রধান অ্যাকশন বাটন: সলিড ওয়ার্ম গোল্ডেন (Warm Bronze/Gold #b88e58) */}
+            {/* ১. প্রধান অ্যাকশন বাটন: Light এ এমারেল্ড গ্রিন, Dark এ চারকোল মেটালিক ও স্যান্ড বর্ডার */}
             <Button
               asChild
               size="lg"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#b88e58] bg-[#b88e58] hover:bg-[#c99f66] text-black hover:text-black hover:border-[#c99f66] shadow-[0_4px_16px_rgba(184,142,88,0.35)] hover:shadow-[0_6px_20px_rgba(184,142,88,0.45)] font-bold backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base cursor-pointer group"
+              className="btn-logo h-11 sm:h-12 w-full rounded-xl font-bold transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base cursor-pointer group"
             >
               <a
                 href="#surah-list-section"
@@ -614,10 +614,10 @@ function HomePage() {
                     el.scrollIntoView({ behavior: "smooth", block: "start" });
                   }
                 }}
-                className="flex items-center justify-center gap-2 text-black hover:text-black"
+                className="flex items-center justify-center gap-2"
               >
-                <BookOpen className="size-4 shrink-0 text-black group-hover:text-black" />
-                <span className="text-black group-hover:text-black font-bold">
+                <BookOpen className="size-4 shrink-0" />
+                <span className="font-bold">
                   {lang === "bn" ? "কুরআন পাঠ" : "Read Quran"}
                 </span>
               </a>
@@ -627,14 +627,14 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#dbcebb] hover:border-[#b88e58] bg-[#fff9ef]/95 hover:bg-[#b88e58] text-[#2c231b] hover:text-black shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-black dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
+              className="btn-logo-outline h-11 sm:h-12 w-full rounded-xl transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
             >
               <Link
                 to="/lexicon"
-                className="flex items-center justify-center gap-2 group-hover:text-black"
+                className="flex items-center justify-center gap-2"
               >
-                <BookA className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58] group-hover:text-black transition-colors" />
-                <span className="group-hover:text-black font-semibold transition-colors">
+                <BookA className="size-4 shrink-0 text-[#0f5c4d] dark:text-[#e0ceba] transition-colors" />
+                <span className="font-semibold transition-colors">
                   {lang === "bn" ? "অভিধান" : "Lexicon"}
                 </span>
               </Link>
@@ -644,7 +644,7 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#dbcebb] hover:border-[#b88e58] bg-[#fff9ef]/95 hover:bg-[#b88e58] text-[#2c231b] hover:text-black shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-black dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
+              className="btn-logo-outline h-11 sm:h-12 w-full rounded-xl transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
             >
               <a
                 href="#latest-articles-section"
@@ -662,10 +662,10 @@ function HomePage() {
                     }, 450);
                   }
                 }}
-                className="flex items-center justify-center gap-2 group-hover:text-black"
+                className="flex items-center justify-center gap-2"
               >
-                <FileText className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58] group-hover:text-black transition-colors" />
-                <span className="group-hover:text-black font-semibold transition-colors">
+                <FileText className="size-4 shrink-0 text-[#0f5c4d] dark:text-[#e0ceba] transition-colors" />
+                <span className="font-semibold transition-colors">
                   {lang === "bn" ? "আর্টিকেল" : "Articles"}
                 </span>
               </a>
@@ -675,23 +675,23 @@ function HomePage() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-11 sm:h-12 w-full rounded-xl border border-[#dbcebb] hover:border-[#b88e58] bg-[#fff9ef]/95 hover:bg-[#b88e58] text-[#2c231b] hover:text-black shadow-xs hover:shadow-md dark:border-[#b88e58]/35 dark:bg-[#12171f]/85 dark:text-[#f4f4f6] dark:hover:bg-[#b88e58] dark:hover:text-black dark:hover:border-[#b88e58] backdrop-blur-sm transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
+              className="btn-logo-outline h-11 sm:h-12 w-full rounded-xl transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
             >
               <Link
                 to={isAdmin ? "/admin" : "/settings"}
-                className="flex items-center justify-center gap-2 group-hover:text-black"
+                className="flex items-center justify-center gap-2"
               >
                 {isAdmin ? (
                   <>
-                    <LayoutGrid className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58] group-hover:text-black transition-colors" />
-                    <span className="group-hover:text-black font-semibold transition-colors">
+                    <LayoutGrid className="size-4 shrink-0 text-[#0f5c4d] dark:text-[#e0ceba] transition-colors" />
+                    <span className="font-semibold transition-colors">
                       {lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard"}
                     </span>
                   </>
                 ) : (
                   <>
-                    <Settings className="size-4 shrink-0 text-[#a16e03] dark:text-[#b88e58] group-hover:text-black transition-colors" />
-                    <span className="group-hover:text-black font-semibold transition-colors">
+                    <Settings className="size-4 shrink-0 text-[#0f5c4d] dark:text-[#e0ceba] transition-colors" />
+                    <span className="font-semibold transition-colors">
                       {lang === "bn" ? "সেটিংস" : "Settings"}
                     </span>
                   </>
@@ -705,9 +705,6 @@ function HomePage() {
             <SocialShareBar lang={lang} className="justify-center sm:justify-start" />
           </div>
         </div>
-
-        {/* নিচের সেকশনের সাথে গ্র্যাডিয়েন্ট জয়েন্ট */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 sm:h-16 bg-gradient-to-b from-transparent via-[var(--background)]/60 to-[var(--background)]" />
       </section>
 
       {/* সুরা তালিকা ও সার্চ */}
@@ -760,7 +757,7 @@ function HomePage() {
                 <button
                   type="submit"
                   aria-label={lang === "bn" ? "সুরা বা আয়াত খুঁজুন" : "Search surah or ayah"}
-                  className="rounded-lg bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] font-bold px-3 py-1 text-xs transition-colors shrink-0 cursor-pointer shadow-xs"
+                  className="btn-logo rounded-lg font-bold px-3 py-1 text-xs transition-colors shrink-0 cursor-pointer shadow-xs"
                 >
                   যান
                 </button>
@@ -943,12 +940,12 @@ function HomePage() {
       </section>
 
       {/* বিষয়ভিত্তিক কুরআন ও গবেষণা অন্বেষা (Thematic & Scientific Quran Explorer) */}
-      <section className="border-t border-border bg-gradient-to-b from-card/60 to-background py-14 section-deferred">
+      <section className="border-t border-border bg-gradient-to-b from-card/30 via-transparent to-transparent py-14 section-deferred">
         <div className="mx-auto w-full max-w-6xl px-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-md mb-2">
-                <Sparkles className="size-3.5 text-amber-500" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 border border-border px-2.5 py-0.5 rounded-md mb-2">
+                <Sparkles className="size-3.5 text-[#b58938] dark:text-[#e0ceba]" />
                 {lang === "bn" ? "ভাবার্থ ও বিষয়ভিত্তিক অন্বেষা" : "Thematic & Conceptual Explorer"}
               </span>
               <h2 className="text-2xl sm:text-3xl font-semibold text-foreground">
@@ -966,9 +963,9 @@ function HomePage() {
             <button
               type="button"
               onClick={() => handleOpenSearchWith("")}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] font-bold px-4 py-2 text-xs shadow-xs transition-all cursor-pointer shrink-0"
+              className="btn-logo inline-flex items-center gap-2 rounded-xl font-bold px-4 py-2 text-xs shadow-xs transition-all cursor-pointer shrink-0"
             >
-              <Search className="size-3.5 text-[#0b0f13]" />
+              <Search className="size-3.5" />
               <span>
                 {lang === "bn" ? "সকল বিষয় ও আর্টিকেল সার্চ" : "Search All Topics & Articles"}
               </span>
@@ -981,44 +978,33 @@ function HomePage() {
               <div
                 key={topic.id}
                 onClick={() => handleOpenSearchWith(topic.title_bn.split(" ")[0])}
-                className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer overflow-hidden contain-paint text-left"
+                className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card backdrop-blur-sm hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 cursor-pointer overflow-hidden contain-paint text-left"
               >
-                {/* হোম পেইজের হিরো সেকশনের মতো ব্যাকগ্রাউন্ড আর্ট ও আবহ */}
                 <PageHeroBackground
                   alt={lang === "en" ? topic.title_en : topic.title_bn}
                   intensity="subtle"
                   loading="lazy"
                 />
 
-                {/* গোল্ডেন অ্যাম্বিয়েন্ট আভা (Golden Ambient Glow) */}
-                <div
-                  aria-hidden="true"
-                  className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none"
-                />
-
                 <div className="relative z-10 flex flex-col justify-between h-full">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599] border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[#fbf7ee]/90 dark:bg-[#12171f]/90 hover:bg-white dark:hover:bg-[#181f2a] transition-all shadow-2xs">
+                      <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-[#0b473b] bg-[#0f5c4d]/10 border border-[#0f5c4d]/25 dark:border-[#e0ceba]/25 dark:bg-white/10 dark:text-[#e0ceba] transition-all shadow-2xs">
                         {lang === "en" ? topic.category_en : topic.category_bn}
                       </span>
-                      <span className="text-[11px] text-[#5c4936] dark:text-stone-300 font-medium">
+                      <span className="text-[11px] text-muted-foreground font-medium">
                         {localNumber(topic.refCount, lang)}টি রেফারেন্স
                       </span>
                     </div>
-                    <h3 className="text-base font-bold text-stone-900 dark:text-white group-hover:text-primary transition-colors">
+                    <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors">
                       {lang === "en" ? topic.title_en : topic.title_bn}
                     </h3>
-                    <p className="mt-1.5 text-xs text-[#5c4936] dark:text-stone-300 leading-relaxed line-clamp-2">
+                    <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed line-clamp-2">
                       {lang === "en" ? topic.description_en : topic.description_bn}
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[#c4aa82]/40 dark:border-[#b88e58]/30 flex items-center justify-between text-xs font-semibold text-primary">
+                  <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-xs font-semibold text-primary">
                     <span>
                       {lang === "bn" ? "আয়াতসমূহ ও তাফসির দেখুন" : "View Verses & Insights"}
                     </span>
@@ -1034,7 +1020,7 @@ function HomePage() {
       {/* আর্টিকেল সেকশন */}
       <section
         id="latest-articles-section"
-        className="border-t border-border bg-secondary/40 scroll-mt-24 lg:scroll-mt-16 section-deferred"
+        className="border-t border-border bg-secondary/20 scroll-mt-24 lg:scroll-mt-16 section-deferred"
       >
         <div className="mx-auto w-full max-w-6xl px-4 py-14">
           <div className="flex items-end justify-between gap-4">
@@ -1048,10 +1034,10 @@ function HomePage() {
             </div>
             <Link
               to="/articles"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#b88e58] bg-[#b88e58] hover:bg-[#c99f66] hover:border-[#c99f66] text-[#0b0f13] font-bold px-4 py-2 text-xs sm:text-sm shadow-[0_4px_14px_rgba(184,142,88,0.3)] hover:shadow-[0_6px_18px_rgba(184,142,88,0.45)] transition-all duration-200 hover:scale-[1.02] active:scale-95 shrink-0 cursor-pointer"
+              className="btn-logo inline-flex items-center gap-2 rounded-xl font-bold px-4 py-2 text-xs sm:text-sm transition-all duration-200 hover:scale-[1.02] active:scale-95 shrink-0 cursor-pointer"
             >
               <span>{lang === "bn" ? "সকল প্রবন্ধ" : "All Articles"}</span>
-              <ArrowRight className="size-4 shrink-0 text-[#0b0f13]" />
+              <ArrowRight className="size-4 shrink-0" />
             </Link>
           </div>
           {homeArticlesList.length > 0 ? (
@@ -1090,11 +1076,11 @@ function HomePage() {
       {/* কুরআন অন্বেষা পরিচিতি ও তাদাব্বুর গাইডলাইন (SEO & Educational Overview Section) */}
       <section
         id="about-quran-explore"
-        className="border-t border-border bg-gradient-to-b from-background via-card/40 to-background py-16 scroll-mt-6 section-deferred"
+        className="border-t border-border bg-gradient-to-b from-card/25 via-transparent to-transparent py-16 scroll-mt-6 section-deferred"
       >
         <div className="mx-auto w-full max-w-6xl px-4">
           <div className="max-w-3xl mb-12">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 px-2.5 py-1 rounded-md mb-3">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 border border-border px-2.5 py-1 rounded-md mb-3">
               <BookOpen className="size-3.5 text-primary" />
               {lang === "bn"
                 ? "কুরআনিক দর্শন ও প্ল্যাটফর্ম নির্দেশিকা"
@@ -1122,29 +1108,21 @@ function HomePage() {
 
           {/* ৪টি মূল স্তম্ভ (4 Pillars of Quran Explorer) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
-            <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
+            <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card backdrop-blur-sm hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
               <PageHeroBackground
                 alt={lang === "bn" ? "শব্দে শব্দে অর্থ ও উচ্চারণ" : "Word-by-Word Breakdown"}
                 intensity="subtle"
                 loading="lazy"
               />
-              <div
-                aria-hidden="true"
-                className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none"
-              />
               <div className="relative z-10 flex flex-col justify-between h-full">
                 <div>
-                  <div className="size-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-bold text-lg mb-3 border border-[#c4aa82]/50 dark:border-[#b88e58]/40 shadow-xs">
+                  <div className="size-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-bold text-lg mb-3 border border-border shadow-xs">
                     <BookA className="size-5" />
                   </div>
-                  <h3 className="font-bold text-base text-stone-900 dark:text-white mb-1.5 font-serif">
+                  <h3 className="font-bold text-base text-foreground mb-1.5 font-serif">
                     {lang === "bn" ? "শব্দে শব্দে অর্থ ও উচ্চারণ" : "Word-by-Word Breakdown"}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#5c4936] dark:text-stone-300 leading-relaxed font-serif">
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-serif">
                     {lang === "bn"
                       ? "প্রতিটি আয়াতের প্রতিটি শব্দের আরবী বানান, আন্তর্জাতিক ফোনেটিক উচ্চারণ এবং প্রাসঙ্গিক বাংলা অর্থ পাশাপাশি সাজানো।"
                       : "Grammatical roots, transliteration, and precise Bengali meanings for every single word."}
@@ -1153,7 +1131,7 @@ function HomePage() {
               </div>
             </div>
 
-            <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
+            <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card backdrop-blur-sm hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
               <PageHeroBackground
                 alt={
                   lang === "bn" ? "সূরা ৪:৮২ এর তাদাব্বুর ফিল্টার" : "Surah 4:82 Tadabbur Filter"
@@ -1161,25 +1139,17 @@ function HomePage() {
                 intensity="subtle"
                 loading="lazy"
               />
-              <div
-                aria-hidden="true"
-                className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none"
-              />
               <div className="relative z-10 flex flex-col justify-between h-full">
                 <div>
-                  <div className="size-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-bold text-lg mb-3 border border-[#c4aa82]/50 dark:border-[#b88e58]/40 shadow-xs">
+                  <div className="size-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-bold text-lg mb-3 border border-border shadow-xs">
                     <Compass className="size-5" />
                   </div>
-                  <h3 className="font-bold text-base text-stone-900 dark:text-white mb-1.5 font-serif">
+                  <h3 className="font-bold text-base text-foreground mb-1.5 font-serif">
                     {lang === "bn"
                       ? "সূরা ৪:৮২ এর তাদাব্বুর ফিল্টার"
                       : "Surah 4:82 Tadabbur Filter"}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#5c4936] dark:text-stone-300 leading-relaxed font-serif">
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-serif">
                     {lang === "bn"
                       ? "কুরআনে কোনো বৈপরীত্য নেই—এই মূলনীতির ভিত্তিতে শব্দতাত্ত্বিক আন্তঃপাঠ ও যৌক্তিক সুসংগতি বিশ্লেষণ।"
                       : "Exploring the profound internal consistency and non-contradiction principle of the Quran."}
@@ -1188,29 +1158,21 @@ function HomePage() {
               </div>
             </div>
 
-            <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
+            <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card backdrop-blur-sm hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
               <PageHeroBackground
                 alt={lang === "bn" ? "বিজ্ঞান ও পরিভাষা শব্দকোষ" : "Scientific Quranic Lexicon"}
                 intensity="subtle"
                 loading="lazy"
               />
-              <div
-                aria-hidden="true"
-                className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none"
-              />
               <div className="relative z-10 flex flex-col justify-between h-full">
                 <div>
-                  <div className="size-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-bold text-lg mb-3 border border-[#c4aa82]/50 dark:border-[#b88e58]/40 shadow-xs">
+                  <div className="size-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-bold text-lg mb-3 border border-border shadow-xs">
                     <Sparkles className="size-5" />
                   </div>
-                  <h3 className="font-bold text-base text-stone-900 dark:text-white mb-1.5 font-serif">
+                  <h3 className="font-bold text-base text-foreground mb-1.5 font-serif">
                     {lang === "bn" ? "বিজ্ঞান ও পরিভাষা শব্দকোষ" : "Scientific Quranic Lexicon"}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#5c4936] dark:text-stone-300 leading-relaxed font-serif">
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-serif">
                     {lang === "bn"
                       ? "৮০০+ কুরআনিক পরিভাষার ৩-কলাম বিশিষ্ট পূর্ণাঙ্গ বিজ্ঞানভিত্তিক মাস্টার গ্লোসারি ও ফিল্টারিং সুবিধা।"
                       : "Over 800+ Quranic terms analyzed with classical morphology and modern scientific concordance."}
@@ -1219,29 +1181,21 @@ function HomePage() {
               </div>
             </div>
 
-            <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
+            <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card backdrop-blur-sm hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
               <PageHeroBackground
                 alt={lang === "bn" ? "অফলাইন এভারগ্রিন অ্যাপ" : "Offline Evergreen Hybrid App"}
                 intensity="subtle"
                 loading="lazy"
               />
-              <div
-                aria-hidden="true"
-                className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none"
-              />
               <div className="relative z-10 flex flex-col justify-between h-full">
                 <div>
-                  <div className="size-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-bold text-lg mb-3 border border-[#c4aa82]/50 dark:border-[#b88e58]/40 shadow-xs">
+                  <div className="size-10 rounded-xl bg-primary/15 text-primary flex items-center justify-center font-bold text-lg mb-3 border border-border shadow-xs">
                     <FileText className="size-5" />
                   </div>
-                  <h3 className="font-bold text-base text-stone-900 dark:text-white mb-1.5 font-serif">
+                  <h3 className="font-bold text-base text-foreground mb-1.5 font-serif">
                     {lang === "bn" ? "অফলাইন এভারগ্রিন অ্যাপ" : "Offline Evergreen Hybrid App"}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#5c4936] dark:text-stone-300 leading-relaxed font-serif">
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-serif">
                     {lang === "bn"
                       ? "মোবাইল ও ব্রাউজারে সম্পূর্ণ অফলাইনে ১১৪টি সূরার তিলাওয়াত, অডিও ও বুকমার্ক সংরক্ষণের নির্ভরযোগ্য ব্যবস্থা।"
                       : "Zero-reinstall evergreen architecture for live updates with 100% offline fallback."}
@@ -1252,27 +1206,19 @@ function HomePage() {
           </div>
 
           {/* সাধারণ প্রশ্নোত্তর (Frequently Asked Questions - FAQ) */}
-          <div className="group relative max-w-4xl mx-auto rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] p-6 sm:p-8 overflow-hidden contain-paint">
+          <div className="group relative max-w-4xl mx-auto rounded-2xl border border-border bg-card backdrop-blur-sm p-6 sm:p-8 overflow-hidden contain-paint">
             <PageHeroBackground
               alt={lang === "bn" ? "প্রয়োজনীয় প্রশ্নোত্তর" : "Frequently Asked Questions"}
               intensity="subtle"
               loading="lazy"
             />
-            <div
-              aria-hidden="true"
-              className="absolute -right-12 -top-12 w-36 h-36 rounded-full bg-[#b88e58]/15 blur-2xl pointer-events-none"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute -left-12 -bottom-12 w-36 h-36 rounded-full bg-[#b88e58]/10 blur-2xl pointer-events-none"
-            />
 
             <div className="relative z-10">
               <div className="mb-6 text-center sm:text-left">
-                <h3 className="text-lg sm:text-xl font-bold font-serif text-stone-900 dark:text-white">
+                <h3 className="text-lg sm:text-xl font-bold font-serif text-foreground">
                   {lang === "bn" ? "প্রয়োজনীয় প্রশ্নোত্তর (FAQ)" : "Frequently Asked Questions"}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#5c4936] dark:text-stone-300 mt-1">
+                <p className="text-xs sm:text-sm text-muted-foreground mt-1">
                   {lang === "bn"
                     ? "কুরআন অন্বেষা ব্যবহারের পদ্ধতি ও সুবিধা সম্পর্কে সাধারণ কিছু প্রশ্নের উত্তর:"
                     : "Common answers about using Quran Explorer:"}
@@ -1280,13 +1226,13 @@ function HomePage() {
               </div>
 
               <div className="space-y-4">
-                <div className="rounded-xl border border-[#dbcebb]/80 dark:border-[#b88e58]/30 bg-[#fff9ef]/90 dark:bg-[#12171f]/85 p-4 backdrop-blur-xs">
+                <div className="rounded-xl border border-border bg-background/70 p-4 backdrop-blur-xs">
                   <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
                     {lang === "bn"
                       ? "১. শব্দে শব্দে অর্থ পড়ার সুবিধা কী?"
                       : "1. What is the benefit of word-by-word reading?"}
                   </h4>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-800 dark:text-stone-200 leading-relaxed font-serif">
+                  <p className="mt-2 text-xs sm:text-sm text-foreground/85 leading-relaxed font-serif">
                     {lang === "bn" ? (
                       <>
                         প্রথাগত ভাবানুবাদে অনেক সময় মূল আরবী শব্দের সূক্ষ্ম ভাব হারিয়ে যায়।{" "}
@@ -1300,26 +1246,26 @@ function HomePage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#dbcebb]/80 dark:border-[#b88e58]/30 bg-[#fff9ef]/90 dark:bg-[#12171f]/85 p-4 backdrop-blur-xs">
+                <div className="rounded-xl border border-border bg-background/70 p-4 backdrop-blur-xs">
                   <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
                     {lang === "bn"
                       ? "২. কুরআন অন্বেষা কি অফলাইনে কাজ করে?"
                       : "2. Does Quran Explorer work offline?"}
                   </h4>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-800 dark:text-stone-200 leading-relaxed font-serif">
+                  <p className="mt-2 text-xs sm:text-sm text-foreground/85 leading-relaxed font-serif">
                     {lang === "bn"
                       ? "হ্যাঁ, সম্পূর্ণ ১১৪টি সূরার আরবী, অর্থ, উচ্চারণ এবং বুকমার্ক সিস্টেম ডিভাইসে অফলাইন ক্যাশড থাকে। এছাড়া অ্যান্ড্রয়েডের ডেডিকেটেড APK-এর মাধ্যমে ইন্টারনেট ছাড়াও নির্বিঘ্নে পড়া যায়।"
                       : "Yes, all 114 surahs with phonetic transliteration and translation are cached locally for complete offline reading."}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#dbcebb]/80 dark:border-[#b88e58]/30 bg-[#fff9ef]/90 dark:bg-[#12171f]/85 p-4 backdrop-blur-xs">
+                <div className="rounded-xl border border-border bg-background/70 p-4 backdrop-blur-xs">
                   <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
                     {lang === "bn"
                       ? "৩. আমি কীভাবে নির্দিষ্ট বিষয় বা আয়াত অনুসন্ধান করব?"
                       : "3. How do I search for specific topics or verses?"}
                   </h4>
-                  <p className="mt-2 text-xs sm:text-sm text-stone-800 dark:text-stone-200 leading-relaxed font-serif">
+                  <p className="mt-2 text-xs sm:text-sm text-foreground/85 leading-relaxed font-serif">
                     {lang === "bn"
                       ? "হিরো সেকশনের সার্চ বারে অথবা কীবোর্ডের ⌘K / Ctrl+K চেপে যেকোনো বাংলা শব্দ, আরবী পরিভাষা কিংবা সূরার নাম লিখলেই ইনস্ট্যান্ট ফিল্টারিং ফলাফল পাওয়া যাবে।"
                       : "Use the instant omni-search dialog (⌘K / Ctrl+K) or the hero search bar to query by Arabic, Bengali keywords, or Surah numbers."}
@@ -1333,22 +1279,14 @@ function HomePage() {
 
       {/* নিউজলেটার */}
       <section className="mx-auto w-full max-w-3xl px-4 py-16">
-        <div className="group relative rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] p-8 text-center overflow-hidden contain-paint shadow-xs">
+        <div className="group relative rounded-2xl border border-border bg-card backdrop-blur-md p-8 text-center overflow-hidden contain-paint shadow-sm">
           <PageHeroBackground alt={t("newsletter")} intensity="subtle" loading="lazy" />
-          <div
-            aria-hidden="true"
-            className="absolute -right-10 -top-10 w-32 h-32 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute -left-10 -bottom-10 w-32 h-32 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none"
-          />
 
           <div className="relative z-10">
-            <h2 className="text-xl font-bold text-stone-900 dark:text-white font-serif">
+            <h2 className="text-xl font-bold text-foreground font-serif">
               {t("newsletter")}
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm text-[#5c4936] dark:text-stone-300 font-medium">
+            <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground font-medium">
               {t("newsletterSub")}
             </p>
             <div className="mt-6">

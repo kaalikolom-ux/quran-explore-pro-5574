@@ -138,19 +138,19 @@ export function SiteBottomBar() {
       {/* ========================================================================= */}
       <nav
         aria-label="Universal Mobile Bottom Navigation"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-background/95 backdrop-blur-md border-t border-border/80 flex items-center justify-around px-2 safe-area-bottom shadow-lg select-none"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-card/95 backdrop-blur-md border-t border-border flex items-center justify-around px-2 safe-area-bottom shadow-lg select-none"
       >
         <div className="w-full max-w-md sm:max-w-lg mx-auto flex items-center justify-around">
-          {/* ১. লগইন / লগআউট (Login / Logout - খুব বামে) */}
+          {/* ১. লগইন / লগআউট */}
           {user ? (
             <button
               type="button"
               onClick={handleLogout}
               title={lang === "bn" ? "লগআউট" : "Log out"}
               aria-label={lang === "bn" ? "লগআউট" : "Log out"}
-              className="flex size-11 items-center justify-center rounded-xl text-[#b88e58] hover:text-destructive hover:bg-destructive/10 transition-all cursor-pointer active:scale-95"
+              className="flex size-11 items-center justify-center rounded-xl text-primary hover:text-destructive hover:bg-destructive/10 transition-all cursor-pointer active:scale-95"
             >
-              <LogOut className="size-5 text-[#b88e58] dark:text-[#ecd599]" />
+              <LogOut className="size-5" />
             </button>
           ) : (
             <Link
@@ -159,16 +159,16 @@ export function SiteBottomBar() {
               aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
               className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
                 currentPath === "/auth"
-                  ? "text-black bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)] [&>svg]:text-black"
-                  : "text-[#b88e58] hover:text-black hover:bg-[#b88e58] [&:hover_svg]:text-black"
+                  ? "golden-active font-bold shadow-xs"
+                  : "golden-hover text-primary"
               }`}
             >
-              <LogIn className="size-5 text-[#b88e58] dark:text-[#ecd599] group-hover:text-black" />
+              <LogIn className="size-5" />
               <span className="sr-only">{lang === "bn" ? "লগইন করুন" : "Sign In"}</span>
             </Link>
           )}
 
-          {/* ২. পঠন ও প্রদর্শন লেয়ার কন্ট্রোল (এডমিন) / সেটিংস (সাধারণ ইউজার) */}
+          {/* ২. পঠন ও প্রদর্শন লেয়ার কন্ট্রোল (এডমিন) / সেটিংস */}
           {user && isAdmin ? (
             <Link
               to="/admin"
@@ -185,11 +185,11 @@ export function SiteBottomBar() {
               }
               className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
                 currentPath.startsWith("/admin")
-                  ? "text-black bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)] [&>svg]:text-black"
-                  : "text-muted-foreground hover:text-black hover:bg-[#b88e58] [&:hover_svg]:text-black"
+                  ? "golden-active font-bold shadow-xs"
+                  : "golden-hover text-muted-foreground"
               }`}
             >
-              <Layers className="size-5 group-hover:text-black" />
+              <Layers className="size-5" />
               <span className="sr-only">{lang === "bn" ? "লেয়ার কন্ট্রোল" : "Display Layers"}</span>
             </Link>
           ) : (
@@ -199,16 +199,16 @@ export function SiteBottomBar() {
               aria-label={lang === "bn" ? "সেটিংস" : "Settings"}
               className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
                 currentPath === "/settings"
-                  ? "text-black bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)] [&>svg]:text-black"
-                  : "text-muted-foreground hover:text-black hover:bg-[#b88e58] [&:hover_svg]:text-black"
+                  ? "golden-active font-bold shadow-xs"
+                  : "golden-hover text-muted-foreground"
               }`}
             >
-              <Settings className="size-5 group-hover:text-black" />
+              <Settings className="size-5" />
               <span className="sr-only">{lang === "bn" ? "সেটিংস" : "Settings"}</span>
             </Link>
           )}
 
-          {/* ৩. হোম (Home - মাঝে) */}
+          {/* ৩. হোম (Home) */}
           <Link
             to="/"
             resetScroll={true}
@@ -222,11 +222,11 @@ export function SiteBottomBar() {
             }}
             className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
               currentPath === "/"
-                ? "text-black bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)] [&>svg]:text-black"
-                : "text-muted-foreground hover:text-black hover:bg-[#b88e58] [&:hover_svg]:text-black"
+                ? "golden-active font-bold shadow-xs"
+                : "golden-hover text-muted-foreground"
             }`}
           >
-            <Home className="size-5 group-hover:text-black" />
+            <Home className="size-5" />
             <span className="sr-only">{lang === "bn" ? "হোম" : "Home"}</span>
           </Link>
 
@@ -237,15 +237,15 @@ export function SiteBottomBar() {
             aria-label={lang === "bn" ? "লেখকবৃন্দ" : "Authors"}
             className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
               currentPath.startsWith("/authors")
-                ? "text-black bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)] [&>svg]:text-black"
-                : "text-muted-foreground hover:text-black hover:bg-[#b88e58] [&:hover_svg]:text-black"
+                ? "golden-active font-bold shadow-xs"
+                : "golden-hover text-muted-foreground"
             }`}
           >
-            <PenTool className="size-5 group-hover:text-black" />
+            <PenTool className="size-5" />
             <span className="sr-only">{lang === "bn" ? "লেখকবৃন্দ" : "Authors"}</span>
           </Link>
 
-          {/* ৫. Hamburger Menu (☰) - ড্রয়ার মেনু টগল */}
+          {/* ৫. Hamburger Menu */}
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -253,29 +253,24 @@ export function SiteBottomBar() {
             aria-label={lang === "bn" ? "মেনু (☰)" : "Menu (☰)"}
             className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
               mobileOpen
-                ? "text-black bg-[#b88e58] font-bold shadow-[0_2px_8px_rgba(184,142,88,0.3)] [&>svg]:text-black"
-                : "text-muted-foreground hover:text-black hover:bg-[#b88e58] [&:hover_svg]:text-black"
+                ? "golden-active font-bold shadow-xs"
+                : "golden-hover text-muted-foreground"
             }`}
           >
-            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5 group-hover:text-black" />}
+            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
       </nav>
 
-      {/* ========================================================================= */}
-      {/* স্লাইড-আউট নেভিগেশন ড্রয়ার প্যানেল (সকল পেজ থেকে উন্মুক্তযোগ্য) */}
-      {/* ========================================================================= */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex justify-end">
-          {/* ব্যাকড্রপ ওভারলে (ক্লিক করলে মেনু বন্ধ হবে) */}
           <div
             className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
 
-          {/* ড্রয়ার প্যানেল */}
-          <div className="relative w-full max-w-[280px] sm:max-w-xs h-full bg-card text-card-foreground border-l border-border shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-200">
+          <div className="relative w-full max-w-[280px] sm:max-w-xs h-full bg-popover text-popover-foreground border-l border-border shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-200">
             {/* ড্রয়ার হেডার */}
             <div className="flex items-center justify-between px-4 py-3.5 border-b border-border bg-muted/40">
               <span className="text-sm font-bold text-foreground">
@@ -448,12 +443,12 @@ export function SiteBottomBar() {
                       }}
                       className={`group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
                         isActive
-                          ? "bg-[#b88e58] text-black font-bold shadow-xs [&>svg]:text-black"
-                          : "text-foreground/90 hover:bg-[#b88e58] hover:text-black hover:font-bold [&:hover>svg]:text-black"
+                          ? "golden-active font-bold shadow-xs"
+                          : "golden-hover text-foreground/90"
                       }`}
                     >
-                      <Icon className={`size-4 shrink-0 transition-colors ${isActive ? "text-black" : "text-muted-foreground group-hover:text-black"}`} />
-                      <span className={isActive ? "text-black font-bold" : "group-hover:text-black group-hover:font-bold"}>{item.label}</span>
+                      <Icon className={`size-4 shrink-0 transition-colors ${isActive ? "" : "text-muted-foreground"}`} />
+                      <span className={isActive ? "font-bold" : "group-hover:font-bold"}>{item.label}</span>
                     </Link>
 
                     {/* অভিধান সাব-মেনু: মূল অভিধান ও শব্দকোষ বিশ্লেষণ */}

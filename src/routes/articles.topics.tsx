@@ -232,14 +232,14 @@ function ArticlesTopicsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* হিরো ব্যানার সেকশন — হোম পেইজের আদলে লাইট ও ডার্ক মোডের পূর্ণাঙ্গ লাক্সারি থিম */}
-      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border/40">
+    <div className="min-h-screen bg-transparent text-foreground">
+      {/* হিরো ব্যানার সেকশন */}
+      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border">
         <PageHeroBackground alt="বিষয়ভিত্তিক প্রবন্ধমালা" fadeBottom />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4">
           {/* ব্রেডক্রাম্ব */}
-          <nav className="mb-4 flex items-center gap-1.5 text-xs text-[#4b3c2e]/80 dark:text-muted-foreground">
+          <nav className="mb-4 flex items-center gap-1.5 text-xs text-muted-foreground">
             <Link to="/" className="hover:text-primary transition-colors">
               {lang === "bn" ? "হোম" : "Home"}
             </Link>

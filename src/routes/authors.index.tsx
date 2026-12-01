@@ -210,14 +210,14 @@ function AuthorsDirectoryPage() {
   );
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* হিরো ব্যানার সেকশন — হোম পেইজের আদলে লাইট ও ডার্ক মোডের পূর্ণাঙ্গ লাক্সারি থিম */}
-      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border/40">
+    <div className="min-h-screen bg-transparent text-foreground">
+      {/* হিরো ব্যানার সেকশন */}
+      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border">
         <PageHeroBackground alt="লেখক ও গবেষকবৃন্দ" fadeBottom />
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
-            <PenTool className="size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0f5c4d]/25 bg-[#0f5c4d]/10 text-[#0f5c4d] dark:border-[#e0ceba]/25 dark:bg-white/10 dark:text-[#e0ceba] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
+            <PenTool className="size-3.5 text-[#0f5c4d] dark:text-[#e0ceba]" />
             <span>{lang === "en" ? "Authors & Scholars" : "লেখক ও গবেষকবৃন্দ"}</span>
           </span>
 
@@ -225,7 +225,7 @@ function AuthorsDirectoryPage() {
             {lang === "en" ? "Authors & Contributors" : "লেখক ও গবেষকবৃন্দ"}
           </h1>
 
-          <p className="mt-2 text-xs sm:text-sm text-[#4b3c2e]/90 dark:text-[#f4f4f6]/85 max-w-xl mx-auto leading-relaxed font-normal">
+          <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed font-normal">
             {lang === "en"
               ? "Distinguished scholars and reflective researchers contributing deep Tadabbur articles."
               : "পবিত্র কুরআনের জ্ঞানগর্ভ তাদাব্বুর ও গবেষণাধর্মী লেখালেখির সাথে যুক্ত বিজ্ঞ লেখক ও চিন্তকগণ।"}
@@ -262,11 +262,9 @@ function AuthorsDirectoryPage() {
                   key={author.id}
                   to="/authors/$id"
                   params={{ id: author.id }}
-                  className="group relative flex flex-col justify-between p-6 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer overflow-hidden contain-paint"
+                  className="group relative flex flex-col justify-between p-6 rounded-xl sm:rounded-2xl border border-border bg-card backdrop-blur-sm hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 cursor-pointer overflow-hidden contain-paint"
                 >
                   <PageHeroBackground alt={name} intensity="subtle" loading="lazy" />
-                  <div aria-hidden="true" className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none" />
-                  <div aria-hidden="true" className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none" />
 
                   <div className="relative z-10 flex flex-col justify-between h-full">
                     <div className="space-y-4">
@@ -275,18 +273,18 @@ function AuthorsDirectoryPage() {
                           <img
                             src={author.image_url}
                             alt={name}
-                            className="size-14 rounded-full object-cover border-2 border-[#b88e58]/60 shadow-xs"
+                            className="size-14 rounded-full object-cover border-2 border-[#0f5c4d]/40 dark:border-[#e0ceba]/45 shadow-xs"
                           />
                         ) : (
-                          <div className="flex size-14 items-center justify-center rounded-full bg-primary/15 text-primary border border-[#c4aa82]/60 dark:border-[#b88e58]/40 shadow-xs">
+                          <div className="flex size-14 items-center justify-center rounded-full bg-primary/15 text-primary border border-border shadow-xs">
                             <User className="size-7" />
                           </div>
                         )}
                         <div>
-                          <h2 className="text-base font-bold font-serif text-stone-900 dark:text-white group-hover:text-primary transition-colors">
+                          <h2 className="text-base font-bold font-serif text-foreground group-hover:text-primary transition-colors">
                             {name}
                           </h2>
-                          <span className="inline-flex items-center gap-1 text-[11px] text-[#5c4936] dark:text-stone-300 mt-0.5 font-medium">
+                          <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground mt-0.5 font-medium">
                             <FileText className="size-3" />
                             {toBnDigits(publishedCount, lang !== "en")} {lang === "en" ? "Published Articles" : "টি প্রকাশিত আর্টিকেল"}
                           </span>
@@ -294,13 +292,13 @@ function AuthorsDirectoryPage() {
                       </div>
 
                       {bio && (
-                        <p className="text-xs text-[#5c4936] dark:text-stone-300 line-clamp-3 leading-relaxed font-serif">
+                        <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed font-serif">
                           {bio}
                         </p>
                       )}
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-[#c4aa82]/40 dark:border-[#b88e58]/30 pt-3 text-xs font-semibold text-primary">
+                    <div className="mt-5 flex items-center justify-between border-t border-border pt-3 text-xs font-semibold text-primary">
                       <span>{lang === "en" ? "View all articles" : "সব লেখা দেখুন"}</span>
                       <ChevronRight className="size-4 ml-0.5 transition-transform group-hover:translate-x-1" />
                     </div>

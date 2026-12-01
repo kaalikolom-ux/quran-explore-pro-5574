@@ -147,37 +147,26 @@ export function ArticleCard({
     <Link
       to="/articles/$slug"
       params={{ slug }}
-      className={`group article-card relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer overflow-hidden contain-paint text-left ${className}`}
+      className={`group article-card relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card backdrop-blur-sm hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 cursor-pointer overflow-hidden contain-paint text-left ${className}`}
     >
-      {/* ১. হোম পেইজের হিরো সেকশনের মতো ব্র্যান্ড ব্যাকগ্রাউন্ড আর্ট ও আবহ */}
+      {/* হিরো সেকশনের আদলে সাবলীল ব্র্যান্ড আবহ */}
       <PageHeroBackground alt={title} intensity="subtle" loading="lazy" />
-
-      {/* ২. গোল্ডেন অ্যাম্বিয়েন্ট আভা (Golden Ambient Glow) */}
-      <div
-        aria-hidden="true"
-        className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none group-hover:bg-[#b88e58]/25 transition-all duration-300"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -left-8 -bottom-8 w-24 h-24 rounded-full bg-[#b88e58]/10 blur-xl pointer-events-none group-hover:bg-[#b88e58]/20 transition-all duration-300"
-      />
 
       <div className="relative z-10 flex flex-col justify-between h-full w-full">
         <div>
-          {/* শিরোনাম: স্বাভাবিক অবস্থায় সাদা, হোভার করলে সোনালী */}
-          <h3 className="article-card-title text-base sm:text-[17px] font-bold text-white group-hover:text-[#ecd599] transition-colors leading-snug">
+          {/* শিরোনাম */}
+          <h3 className="article-card-title text-base sm:text-[17px] font-bold text-[#17201c] dark:text-[#e0ceba] group-hover:text-[#0f5c4d] dark:group-hover:text-white transition-colors leading-snug">
             {title}
           </h3>
 
           {/* সংক্ষিপ্ত বিবরণ (Excerpt): ২ লাইন ক্ল্যাম্প */}
-          <p className="mt-1.5 text-xs text-[#5c4936] dark:text-stone-300 leading-relaxed line-clamp-2">
+          <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed line-clamp-2">
             {excerpt}
           </p>
         </div>
 
-        {/* নীচের দিকে হালকা সোনালী সরলরেখা দিয়ে ডিভাইড করা অংশ: বামে ক্যাটাগরি, ডানে লেখক (সোনালী বাটনের মতো ও ক্লিকএবল) */}
-        <div className="mt-4 pt-3 border-t border-[#c4aa82]/40 dark:border-[#b88e58]/30 flex items-center justify-between gap-2">
-          {/* বামদিকে ক্যাটাগরীর নাম — সোনালী বাটনের মতো ও ক্লিকএবল */}
+        {/* নীচের ডিভাইডার অংশ: বামে ক্যাটাগরি, ডানে লেখক */}
+        <div className="mt-4 pt-3 border-t border-border flex items-center justify-between gap-2">
           <span
             role="button"
             tabIndex={0}
@@ -188,12 +177,11 @@ export function ArticleCard({
               }
             }}
             title={categoryName}
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 sm:py-1 text-[10.5px] sm:text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599] border border-[#c4aa82]/70 dark:border-[#b88e58]/50 bg-[#fbf7ee]/95 dark:bg-[#12171f]/95 hover:bg-[#b88e58] hover:text-black hover:border-[#b88e58] dark:hover:bg-[#b88e58] dark:hover:text-black dark:hover:border-[#b88e58] active:scale-95 transition-all shadow-2xs select-none cursor-pointer truncate max-w-[48%]"
+            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 sm:py-1 text-[10.5px] sm:text-[11px] font-semibold text-[#0b473b] bg-[#0f5c4d]/10 border border-[#0f5c4d]/25 hover:bg-[#0f5c4d] hover:text-white dark:text-[#e0ceba] dark:border-[#e0ceba]/25 dark:bg-white/10 dark:hover:bg-[#e0ceba] dark:hover:text-[#26292e] active:scale-95 transition-all shadow-2xs select-none cursor-pointer truncate max-w-[48%]"
           >
             <span className="truncate">{categoryName}</span>
           </span>
 
-          {/* ডানদিকে লেখকের নাম — সোনালী বাটনের মতো ও ক্লিকএবল */}
           <span
             role="button"
             tabIndex={0}
@@ -204,7 +192,7 @@ export function ArticleCard({
               }
             }}
             title={authorName}
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 sm:py-1 text-[10.5px] sm:text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599] border border-[#c4aa82]/70 dark:border-[#b88e58]/50 bg-[#fbf7ee]/95 dark:bg-[#12171f]/95 hover:bg-[#b88e58] hover:text-black hover:border-[#b88e58] dark:hover:bg-[#b88e58] dark:hover:text-black dark:hover:border-[#b88e58] active:scale-95 transition-all shadow-2xs select-none cursor-pointer truncate max-w-[48%]"
+            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 sm:py-1 text-[10.5px] sm:text-[11px] font-semibold text-[#0b473b] bg-[#0f5c4d]/10 border border-[#0f5c4d]/25 hover:bg-[#0f5c4d] hover:text-white dark:text-[#e0ceba] dark:border-[#e0ceba]/25 dark:bg-white/10 dark:hover:bg-[#e0ceba] dark:hover:text-[#26292e] active:scale-95 transition-all shadow-2xs select-none cursor-pointer truncate max-w-[48%]"
           >
             <span className="opacity-80 shrink-0">✍️</span>
             <span className="truncate">{authorName}</span>

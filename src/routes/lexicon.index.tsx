@@ -574,17 +574,17 @@ function QuranLexiconPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-transparent text-foreground">
       
-      {/* ১. পেইজ হিরো ব্যানার — হোম পেইজের আদলে লাইট ও ডার্ক মোডের পূর্ণাঙ্গ লাক্সারি থিম */}
-      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300">
+      {/* ১. পেইজ হিরো ব্যানার */}
+      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] border-b border-border transition-colors duration-300">
         {/* পিওর সিএসএস অ্যাম্বিয়েন্ট ব্যাকগ্রাউন্ড আবহ */}
         <PageHeroBackground fadeBottom />
 
         <div className={`relative z-10 mx-auto px-4 text-center transition-all duration-300 ${isGlossaryExpanded ? "max-w-7xl xl:max-w-[1450px]" : "max-w-5xl"}`}>
           <div className="max-w-3xl mx-auto">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
-              <BookA className="size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0f5c4d]/25 bg-[#0f5c4d]/10 text-[#0f5c4d] dark:border-[#e0ceba]/25 dark:bg-white/10 dark:text-[#e0ceba] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
+              <BookA className="size-3.5 text-[#0f5c4d] dark:text-[#e0ceba]" />
               {lang === "bn" ? "শব্দে শব্দে কুরআনিক অভিধান, উচ্চারণ ও বিজ্ঞান" : "Quranic Lexicon & Scientific Research"}
             </span>
 
@@ -592,16 +592,16 @@ function QuranLexiconPage() {
               {lang === "bn" ? "কুরআনিক আরবি শব্দকোষ ও বিজ্ঞানভিত্তিক অর্থ" : "Quranic Arabic Lexicon & Scientific Notes"}
             </h1>
 
-            <p className="mt-2 text-xs sm:text-sm text-[#4b3c2e]/90 dark:text-[#f4f4f6]/85 max-w-2xl mx-auto leading-relaxed font-normal">
+            <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed font-normal">
               {lang === "bn"
                 ? "পবিত্র কুরআনের ১,৬৪২টি মূল ধাতু (Roots) ও শব্দের সহজ বাংলা উচ্চারণ, অর্থ এবং আধুনিক বিজ্ঞানভিত্তিক গবেষণামূলক ব্যাখ্যা।"
                 : "Explore 1,642 Quranic roots with Bengali phonetics, meanings, grammar, and modern scientific contextual research."}
             </p>
           </div>
 
-          {/* পবিত্র কুরআনের বৈজ্ঞানিক পরিভাষা অভিধান — ফিচারড পোস্ট কার্ড ও ড্রপডাউন স্ক্রোলিং ভিউ */}
+          {/* পবিত্র কুরআনের বৈজ্ঞানিক পরিভাষা অভিধান */}
           <div className={`mt-5 sm:mt-6 mx-auto text-left transition-all duration-300 ${isGlossaryExpanded ? "w-full max-w-7xl xl:max-w-[1450px]" : "max-w-4xl sm:max-w-5xl"}`}>
-            {/* ১. পোস্ট হেডার কার্ড (হোম পেইজের মতো 3D লাক্সারি কমপ্যাক্ট কার্ড) */}
+            {/* ১. পোস্ট হেডার কার্ড */}
             <div
               onClick={handleToggleGlossary}
               role="button"
@@ -612,35 +612,32 @@ function QuranLexiconPage() {
                   handleToggleGlossary();
                 }
               }}
-              className={`hero-3d-compact-card relative overflow-hidden rounded-2xl border border-[#c4aa82] bg-[#fbf7ee]/95 text-[#4b3c2e] dark:border-[rgba(184,142,88,0.32)] dark:bg-[rgba(18,23,31,0.85)] dark:text-foreground cursor-pointer select-none group transition-all duration-300 p-5 sm:p-6 ${
+              className={`hero-3d-compact-card relative overflow-hidden rounded-2xl cursor-pointer select-none group transition-all duration-300 p-5 sm:p-6 ${
                 isGlossaryExpanded ? "ring-2 ring-primary/40 scale-[1.002]" : "hover:scale-[1.005]"
               }`}
             >
-              {/* ব্যাকগ্রাউন্ড ডেকোরেশন লাইট গ্লো */}
-              <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-amber-500/10 dark:bg-[#b88e58]/15 blur-2xl group-hover:bg-amber-500/20 transition-all" />
-
               <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="space-y-2.5 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 dark:border-[#b88e58]/40 px-3 py-0.5 text-xs font-bold text-[#a16e03] dark:text-[#ecd599] shadow-xs">
-                      <Sparkles className="size-3.5 text-[#a16e03] dark:text-[#b88e58] animate-pulse" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 dark:border-[#e0ceba]/35 dark:bg-white/10 px-3 py-0.5 text-xs font-bold text-[#0f5c4d] dark:text-[#e0ceba] shadow-xs">
+                      <Sparkles className="size-3.5 text-[#b58938] dark:text-[#e0ceba] animate-pulse" />
                       {lang === "bn" ? "বিশেষ বৈজ্ঞানিক অভিধান সংকলন" : "Featured Scientific Lexicon"}
                     </span>
-                    <span className="rounded-full bg-emerald-600/10 border border-emerald-600/25 dark:bg-emerald-500/15 dark:border-emerald-500/30 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">
+                    <span className="rounded-full bg-[#0f5c4d]/10 border border-[#0f5c4d]/25 dark:bg-white/10 dark:border-[#e0ceba]/25 px-2.5 py-0.5 text-xs font-bold text-[#0f5c4d] dark:text-[#e0ceba]">
                       {lang === "bn" ? "২,১৫০+ শব্দ" : "2,150+ Words"}
                     </span>
-                    <span className="rounded-full border border-border/80 bg-muted/70 dark:bg-white/10 dark:border-white/15 px-2.5 py-0.5 text-xs font-semibold text-[#4b3c2e] dark:text-white/80">
+                    <span className="rounded-full border border-border bg-secondary/70 px-2.5 py-0.5 text-xs font-semibold text-foreground/85">
                       {lang === "bn" ? "৩-কলাম স্ক্রোলিং টেবিল" : "3-Column Scrolling View"}
                     </span>
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold font-serif text-[#a16e03] dark:text-[#ecd599] group-hover:text-primary transition-colors leading-snug">
+                  <h3 className="text-lg sm:text-xl font-bold font-serif text-[#0f5c4d] dark:text-[#e0ceba] group-hover:text-primary transition-colors leading-snug">
                     {lang === "bn"
                       ? "পবিত্র কুরআনের বৈজ্ঞানিক পরিভাষা অভিধান — ৩-কলাম বিশিষ্ট পূর্ণাঙ্গ বিজ্ঞানভিত্তিক মাস্টার গ্লোসারি (Scrolling System)"
                       : "The Quranic Scientific Lexicon — Comprehensive 3-Column Master Glossary"}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-[#4b3c2e]/90 dark:text-[#f4f4f6]/85 line-clamp-2 leading-relaxed font-normal">
+                  <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 leading-relaxed font-normal">
                     {lang === "bn"
                       ? "সূরা আন-নিসা (৪:৮২)-এর মূলনীতি অনুসারে কুরআনে কোনো অসঙ্গতি নেই। মালাক/মালাইকা, জ্বীন, ইবলিস, শয়তান, সালাত, রুকু, সিজদা, আদম সহ ২,১৫০+ বিজ্ঞানভিত্তিক পরিভাষার পূর্ণাঙ্গ সংকলন, লাইভ সার্চ ও ক্যাটাগরি ফিল্টারিং ব্যবস্থা।"
                       : "A comprehensive 3-column scientific lexicon and scrolling glossary of 2,150+ Quranic terms aligned with Surah 4:82 root-level coherence, featuring instant search and category filtering."}

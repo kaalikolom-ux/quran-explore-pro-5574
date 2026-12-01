@@ -383,16 +383,16 @@ function SettingsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* হিরো ব্যানার সেকশন — হোম পেইজের আদলে লাইট ও ডার্ক মোডের ব্র্যান্ড ব্যাকগ্রাউন্ড */}
-      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border/40">
+    <div className="min-h-screen bg-transparent text-foreground">
+      {/* হিরো ব্যানার সেকশন */}
+      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border">
         <PageHeroBackground alt="সেটিংস ও পছন্দসমূহ — কুরআন অন্বেষা" fadeBottom />
 
         <div className="relative z-10 mx-auto max-w-4xl px-4">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
-                <Sliders className="size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0f5c4d]/25 bg-[#0f5c4d]/10 text-[#0f5c4d] dark:border-[#e0ceba]/25 dark:bg-white/10 dark:text-[#e0ceba] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
+                <Sliders className="size-3.5 text-[#0f5c4d] dark:text-[#e0ceba]" />
                 <span>কনফিগারেশন</span>
               </span>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-foreground leading-snug">
@@ -465,63 +465,63 @@ function SettingsPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 max-w-2xl">
-          {/* Option 1: Mushaf Sepia (Warm Paper) */}
+          {/* Option 1: Warm Parchment & Emerald Light */}
           <button
             type="button"
             onClick={() => setThemeMode("sepia")}
-            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3.5 sm:p-4 text-left transition-all cursor-pointer bg-[#f1e2cb] ${
+            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3.5 sm:p-4 text-left transition-all cursor-pointer bg-[#fff3e3] ${
               themeMode === "sepia"
-                ? "border-[#a16e03] ring-2 ring-[#a16e03]/40 shadow-md scale-[1.01]"
-                : "border-[#dbcebb] hover:border-[#a16e03]/60 shadow-xs"
+                ? "border-[#0f5c4d] ring-2 ring-[#0f5c4d]/35 shadow-md scale-[1.01]"
+                : "border-[#916e44]/30 hover:border-[#0f5c4d]/60 shadow-xs"
             }`}
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#2c231b]">
-                  <span className="size-3.5 rounded-full bg-[#fff9ef] border border-[#dbcebb] inline-block shadow-xs shrink-0" />
-                  {lang === "bn" ? "মুসহাফ সেপিয়া" : "Mushaf Sepia"}
+                <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#17201c]">
+                  <span className="size-3.5 rounded-full bg-[#fffaf3] border border-[#0f5c4d] inline-block shadow-xs shrink-0" />
+                  {lang === "bn" ? "লাইট মোড (পার্সমেন্ট ও এমারেল্ড)" : "Parchment & Emerald Light"}
                 </span>
-                <Sun className="size-4 text-[#b07818]" />
+                <Sun className="size-4 text-[#0f5c4d]" />
               </div>
-              <p className="mt-2 text-[11px] sm:text-xs text-[#796c5c] leading-relaxed">
+              <p className="mt-2 text-[11px] sm:text-xs text-[#4c5a54] leading-relaxed">
                 {lang === "bn"
-                  ? "মুদ্রিত কুরআনের মতো উষ্ণ ক্রিম পেপার টোন। চোখে আলো লাগে না।"
-                  : "Warm parchment cream tone with zero harsh glare."}
+                  ? "উষ্ণ ক্রিম পার্সমেন্ট ব্যাকগ্রাউন্ড ও এমারেল্ড গ্রিন অ্যাকসেন্ট — চোখে আরামদায়ক ও স্পষ্ট।"
+                  : "Warm cream parchment tone with deep emerald accents and zero harsh glare."}
               </p>
             </div>
-            <div className="mt-3 flex items-center justify-between border-t border-[#dbcebb] pt-2 text-[11px]">
-              <span className="font-mono text-[#a16e03] font-bold">
+            <div className="mt-3 flex items-center justify-between border-t border-[#916e44]/25 pt-2 text-[11px]">
+              <span className="font-mono text-[#0f5c4d] font-bold">
                 {themeMode === "sepia" ? "✓ " + (lang === "bn" ? "সক্রিয়" : "Active") : (lang === "bn" ? "নির্বাচন করুন" : "Select")}
               </span>
             </div>
           </button>
 
-          {/* Option 2: Deep Charcoal Dark */}
+          {/* Option 2: Matte Charcoal & Champagne Sand Dark */}
           <button
             type="button"
             onClick={() => setThemeMode("dark")}
-            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3.5 sm:p-4 text-left transition-all cursor-pointer bg-[#0b0f13] ${
+            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3.5 sm:p-4 text-left transition-all cursor-pointer bg-[#26292e] ${
               themeMode === "dark"
-                ? "border-[#b88e58] ring-2 ring-[#b88e58]/40 shadow-md scale-[1.01]"
-                : "border-white/15 hover:border-[#b88e58]/60 shadow-xs"
+                ? "border-[#e0ceba] ring-2 ring-[#e0ceba]/35 shadow-md scale-[1.01]"
+                : "border-[#e0ceba]/25 hover:border-[#e0ceba]/60 shadow-xs"
             }`}
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#f4f4f6]">
-                  <span className="size-3.5 rounded-full bg-[#12171f] border border-[#b88e58] inline-block shadow-xs shrink-0" />
-                  {lang === "bn" ? "লাক্সারি ও গোল্ডেন ডার্ক" : "Luxury Obsidian & Gold"}
+                <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#e0ceba]">
+                  <span className="size-3.5 rounded-full bg-[#2e3238] border border-[#e0ceba] inline-block shadow-xs shrink-0" />
+                  {lang === "bn" ? "ডার্ক মোড (চারকোল ও স্যান্ড)" : "Charcoal & Sand Dark"}
                 </span>
-                <Moon className="size-4 text-[#b88e58]" />
+                <Moon className="size-4 text-[#e0ceba]" />
               </div>
-              <p className="mt-2 text-[11px] sm:text-xs text-[#9ca3af] leading-relaxed">
+              <p className="mt-2 text-[11px] sm:text-xs text-[#e0ceba]/80 leading-relaxed">
                 {lang === "bn"
-                  ? "প্রিমিয়াম অবসিডিয়ান ব্যাকগ্রাউন্ড ও রয়্যাল গোল্ডেন কন্ট্রাস্ট। রাজকীয় ও মার্জিত পাঠ অভিজ্ঞতা।"
-                  : "Premium obsidian black finish with royal gold accents. Elegant and prestigious reading experience."}
+                  ? "ম্যাট চারকোল ব্যাকগ্রাউন্ড ও উষ্ণ শ্যাম্পেইন স্যান্ড অ্যাকসেন্ট — শান্ত ও মার্জিত পাঠ অভিজ্ঞতা।"
+                  : "Matte charcoal finish with warm champagne-sand honeycomb accents for relaxed reading."}
               </p>
             </div>
-            <div className="mt-3 flex items-center justify-between border-t border-white/15 pt-2 text-[11px]">
-              <span className="font-mono text-[#b88e58] font-bold">
+            <div className="mt-3 flex items-center justify-between border-t border-[#e0ceba]/25 pt-2 text-[11px]">
+              <span className="font-mono text-[#e0ceba] font-bold">
                 {themeMode === "dark" ? "✓ " + (lang === "bn" ? "সক্রিয়" : "Active") : (lang === "bn" ? "নির্বাচন করুন" : "Select")}
               </span>
             </div>

@@ -588,16 +588,16 @@ function ArticlesIndexPage() {
   }, [selectedTag, allArticles]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* হিরো ব্যানার সেকশন — হোম পেইজের আদলে লাইট ও ডার্ক মোডের পূর্ণাঙ্গ লাক্সারি থিম */}
-      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border/40">
+    <div className="min-h-screen bg-transparent text-foreground">
+      {/* হিরো ব্যানার সেকশন */}
+      <section className="relative overflow-hidden text-foreground pb-8 sm:pb-12 pt-6 sm:pt-10 contain-paint bg-[var(--gradient-hero)] transition-colors duration-300 border-b border-border">
         <PageHeroBackground alt="কুরআন অন্বেষা — প্রবন্ধ ও গবেষণা" fadeBottom />
 
         <div className="relative z-10 mx-auto max-w-5xl px-4">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
-                <FileText className="size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0f5c4d]/25 bg-[#0f5c4d]/10 text-[#0f5c4d] dark:border-[#e0ceba]/25 dark:bg-white/10 dark:text-[#e0ceba] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
+                <FileText className="size-3.5 text-[#0f5c4d] dark:text-[#e0ceba]" />
                 <span>{lang === "bn" ? "কুরআনিক গবেষণা ও প্রবন্ধমালা" : "Quranic Research Articles"}</span>
               </span>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-foreground leading-snug">

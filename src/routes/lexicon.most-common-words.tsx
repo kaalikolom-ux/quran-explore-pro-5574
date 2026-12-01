@@ -137,7 +137,7 @@ function MostCommonWordsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground pb-24">
+    <div className="min-h-screen bg-transparent text-foreground pb-24">
       {/* ব্রেডক্রাম্ব ও টপ ন্যাভিগেশন বার */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-5">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-muted-foreground">

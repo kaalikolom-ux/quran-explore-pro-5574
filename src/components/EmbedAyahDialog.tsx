@@ -48,8 +48,8 @@ export function EmbedAyahDialog({
   const directUrl = `https://www.quraan.bd/surah/${surahId}?ayah=${ayahNum}`;
 
   const embedHtmlCode = useMemo(() => {
-    const borderColor = theme === "sepia" ? "#c4aa82" : "rgba(255, 255, 255, 0.12)";
-    const bgAttr = theme === "sepia" ? "#f1e2cb" : "#131416";
+    const borderColor = theme === "sepia" ? "rgba(145, 110, 68, 0.28)" : "rgba(224, 206, 186, 0.24)";
+    const bgAttr = theme === "sepia" ? "#fff3e3" : "#26292e";
 
     return `<!-- পবিত্র কুরআন অন্বেষা (Quran Explorer) এম্বেড উইজেট -->
 <div style="max-width:680px;margin:16px auto;font-family:system-ui,-apple-system,sans-serif;">

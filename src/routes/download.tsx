@@ -43,17 +43,17 @@ function DownloadPage() {
   const { isAdmin } = useIsAdmin();
 
   return (
-    <div className="min-h-screen bg-background text-foreground py-12 px-4 sm:px-6">
+    <div className="min-h-screen bg-transparent text-foreground py-12 px-4 sm:px-6">
       <div className="max-w-3xl mx-auto space-y-10">
         
         {/* হিরো সেকশন */}
-        <div className="relative overflow-hidden rounded-3xl border border-[#c4aa82]/40 dark:border-primary/20 bg-[var(--gradient-hero)] contain-paint transition-colors duration-300 p-6 sm:p-10 text-center shadow-xl backdrop-blur-xl">
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-card contain-paint transition-colors duration-300 p-6 sm:p-10 text-center shadow-xl backdrop-blur-xl">
           <PageHeroBackground alt="কুরআন অ্যান্ড্রয়েড অ্যাপ ডাউনলোড" />
 
           <div className="relative z-10">
             {/* ব্যাজ */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-3.5 py-1 text-xs font-semibold shadow-xs backdrop-blur-md mb-6 transition-colors">
-              <Sparkles className="size-3.5 animate-pulse text-[#a16e03] dark:text-[#b88e58]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#0f5c4d]/25 bg-[#0f5c4d]/10 text-[#0f5c4d] dark:border-[#e0ceba]/25 dark:bg-white/10 dark:text-[#e0ceba] px-3.5 py-1 text-xs font-semibold shadow-xs backdrop-blur-md mb-6 transition-colors">
+              <Sparkles className="size-3.5 animate-pulse text-[#0f5c4d] dark:text-[#e0ceba]" />
               <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + অটো-সিঙ্ক + quraan bd (v3.3.7)" : "Dual Support: Offline + Auto-Sync + quraan bd (v3.3.7)"}</span>
             </div>
 

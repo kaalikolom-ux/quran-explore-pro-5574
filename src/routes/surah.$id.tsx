@@ -4926,25 +4926,25 @@ function SurahDetailPage() {
   return (
     <div className="mx-auto w-full max-w-4xl px-3 sm:px-4 py-2 sm:py-3 space-y-3.5 sm:space-y-4">
       
-      {/* ১. সুরার মূল হিরো সেকশন — কম্প্যাক্ট ও স্লিম লাক্সারি থিম (যাতে পুরো হিরো একসাথে স্ক্রিনে দেখা যায়) */}
-      <header className="relative overflow-hidden text-foreground rounded-2xl sm:rounded-3xl border border-[#c4aa82]/40 dark:border-primary/20 bg-[var(--gradient-hero)] px-4 py-3.5 sm:px-6 sm:py-5 text-center shadow-md contain-paint transition-colors duration-300">
+      {/* ১. সুরার মূল হিরো সেকশন */}
+      <header className="relative overflow-hidden text-foreground rounded-2xl sm:rounded-3xl border border-border bg-card backdrop-blur-md px-4 py-3.5 sm:px-6 sm:py-5 text-center shadow-md contain-paint transition-colors duration-300">
         <PageHeroBackground alt={`সুরা ${meta.name_bn} (${meta.name_ar})`} fadeBottom />
 
         <div className="relative z-10 space-y-2 sm:space-y-2.5 max-w-3xl mx-auto">
           {/* ব্যাজসমূহ (সুরা নং, মাক্কী/মাদানী, আয়াত সংখ্যা) */}
           <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#c4aa82] bg-[#fbf7ee]/95 hover:bg-[#ffffff] text-[#a16e03] dark:border-[#b88e58]/35 dark:bg-[#12171f]/90 dark:text-[#ecd599] px-2.5 sm:px-3 py-0.5 font-semibold tracking-wide shadow-2xs backdrop-blur-md transition-colors">
-              <BookOpen className="size-3 sm:size-3.5 text-[#a16e03] dark:text-[#b88e58]" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#0f5c4d]/25 bg-[#0f5c4d]/10 text-[#0f5c4d] dark:border-[#e0ceba]/25 dark:bg-white/10 dark:text-[#e0ceba] px-2.5 sm:px-3 py-0.5 font-semibold tracking-wide shadow-2xs backdrop-blur-md transition-colors">
+              <BookOpen className="size-3 sm:size-3.5 text-[#0f5c4d] dark:text-[#e0ceba]" />
               <span>{lang === "bn" ? `সুরা নং ${formatNumber(surahId, lang)}` : `Surah ${formatNumber(surahId, lang)}`}</span>
             </span>
 
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#c4aa82]/50 dark:border-border/80 bg-card/85 text-foreground px-2.5 sm:px-3 py-0.5 font-medium shadow-2xs backdrop-blur-md">
+            <span className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary/70 text-foreground px-2.5 sm:px-3 py-0.5 font-medium shadow-2xs backdrop-blur-md">
               <Compass className="size-3 text-primary" />
               <span>{meta.type}</span>
             </span>
 
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#c4aa82]/50 dark:border-border/80 bg-card/85 text-foreground px-2.5 sm:px-3 py-0.5 font-medium shadow-2xs backdrop-blur-md">
-              <Sparkles className="size-3 text-[#a16e03] dark:text-[#ecd599]" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary/70 text-foreground px-2.5 sm:px-3 py-0.5 font-medium shadow-2xs backdrop-blur-md">
+              <Sparkles className="size-3 text-[#b58938] dark:text-[#e0ceba]" />
               <span>{lang === "bn" ? `মোট আয়াত: ${formatNumber(meta.total, lang)}` : `Ayahs: ${formatNumber(meta.total, lang)}`}</span>
             </span>
           </div>
@@ -4955,7 +4955,7 @@ function SurahDetailPage() {
               سُورَةُ {meta.name_ar}
               <span className="sr-only"> — সুরা {formatNumber(surahId, lang)} ({surahNameEn}) | বৈজ্ঞানিক ও সহজ বাংলা অনুবাদ (Scientific Translation) | কুরআন অন্বেষা (Quran Explorer)</span>
             </h1>
-            <p className="text-lg sm:text-xl md:text-2xl font-bold font-serif text-[#a16e03] dark:text-[#ecd599] tracking-tight">
+            <p className="text-lg sm:text-xl md:text-2xl font-bold font-serif text-[#0f5c4d] dark:text-[#e0ceba] tracking-tight">
               {meta.name_bn}
               {surahNameEn ? (
                 <span className="ml-1.5 text-xs sm:text-sm font-normal text-muted-foreground font-sans">
@@ -4967,10 +4967,10 @@ function SurahDetailPage() {
 
           {/* সুরার নামের প্রচলিত ও বিজ্ঞানভিত্তিক অর্থ ব্যানার (Responsive & Glassmorphism) */}
           {isLayerAllowed("showSurahScientificMeaning", effectiveIsAdmin) && prefs.showSurahScientificMeaning && surahMeaning && (
-            <div className="mt-2 pt-2 border-t border-[#c4aa82]/30 dark:border-border/60 text-left space-y-1.5">
+            <div className="mt-2 pt-2 border-t border-border text-left space-y-1.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-foreground">
-                  <Sparkles className="size-3 text-[#a16e03] dark:text-primary" />
+                  <Sparkles className="size-3 text-primary" />
                   {lang === "bn" ? `সুরা ${meta.name_bn}-এর নামের অর্থ ও বিজ্ঞানভিত্তিক তাৎপর্য` : `Meanings of Surah ${surahNameEn || meta.name_bn}`}
                 </span>
                 {isAdmin && (

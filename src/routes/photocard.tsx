@@ -100,16 +100,16 @@ function PhotocardRouteComponent() {
   const ayahTo = search.to || ayahFrom;
 
   return (
-    <div className="min-h-screen bg-background pb-12">
+    <div className="min-h-screen bg-transparent pb-12">
       {/* Top Mode Segmented Switcher */}
-      <div className="w-full bg-background/95 backdrop-blur-md border-b border-border/60 py-3 px-4">
-        <div className="max-w-md mx-auto flex items-center justify-center p-1 rounded-2xl bg-muted/80 border border-border/80 shadow-xs">
+      <div className="w-full bg-card/90 backdrop-blur-md border-b border-border py-3 px-4">
+        <div className="max-w-md mx-auto flex items-center justify-center p-1 rounded-2xl bg-secondary border border-border shadow-xs">
           <button
             type="button"
             onClick={() => handleModeChange("lite")}
             className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeMode === "lite"
-                ? "bg-[#b88e58] text-black shadow-md scale-100"
+                ? "golden-active shadow-md scale-100"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -121,7 +121,7 @@ function PhotocardRouteComponent() {
             onClick={() => handleModeChange("pro")}
             className={`flex-1 flex items-center justify-center gap-2 py-2 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeMode === "pro"
-                ? "bg-[#b88e58] text-black shadow-md scale-100"
+                ? "golden-active shadow-md scale-100"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >

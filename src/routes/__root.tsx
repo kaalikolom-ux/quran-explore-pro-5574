@@ -149,7 +149,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:locale", content: "bn_BD" },
       { property: "og:locale:alternate", content: "en_US" },
       ...(DEFAULT_FB_APP_ID ? [{ property: "fb:app_id", content: DEFAULT_FB_APP_ID }] : []),
-      { name: "theme-color", content: "#f1e2cb" },
+      { name: "theme-color", content: "#26292e" },
       ...((typeof process !== "undefined" && (process.env?.GOOGLE_SITE_VERIFICATION || process.env?.VITE_GOOGLE_SITE_VERIFICATION)) ||
       (typeof import.meta !== "undefined" && ((import.meta as any).env?.GOOGLE_SITE_VERIFICATION || (import.meta as any).env?.VITE_GOOGLE_SITE_VERIFICATION))
         ? [{
@@ -266,13 +266,13 @@ function RootShell({ children }: { children: ReactNode }) {
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              :root{--background:#070d19;--foreground:#f4f4f6;--primary:#b88e58;--card:#0d1524;--border:rgba(56,189,248,0.16);--gradient-hero:radial-gradient(ellipse 80% 60% at 50% -5%,rgba(34,211,238,0.14) 0%,rgba(184,142,88,0.12) 40%,transparent 75%)}
-              html.dark{--background:#070d19;--foreground:#f4f4f6;--primary:#b88e58;--card:#0d1524;--border:rgba(56,189,248,0.16);--gradient-hero:radial-gradient(ellipse 80% 60% at 50% -5%,rgba(34,211,238,0.14) 0%,rgba(184,142,88,0.12) 40%,transparent 75%)}
-              html.theme-sepia{--background:#f1e2cb;--foreground:#2c231b;--primary:#9b6803;--card:#fff9ef;--border:#dbcebb;--gradient-hero:radial-gradient(ellipse 80% 65% at 50% -5%,rgba(225,175,95,0.32) 0%,transparent 75%),linear-gradient(180deg,#d3b88e 0%,#e1cbb0 35%,#ebd8be 70%,#f1e2cb 100%)}
-              html,body{margin:0;padding:0;background-color:var(--background,#070d19);color:var(--foreground,#f4f4f6);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
-              .bg-tech-grid{background-image:linear-gradient(to right,rgba(14,165,233,0.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(14,165,233,0.06) 1px,transparent 1px);background-size:32px 32px}
-              html.dark .bg-tech-grid,html.dark body{background-image:linear-gradient(to right,rgba(34,211,238,0.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(34,211,238,0.06) 1px,transparent 1px);background-size:32px 32px}
-              html.theme-sepia .bg-tech-grid,html.theme-sepia body{background-image:linear-gradient(to right,rgba(145,105,45,0.065) 1px,transparent 1px),linear-gradient(to bottom,rgba(145,105,45,0.065) 1px,transparent 1px);background-size:32px 32px}
+              :root{--background:#fff3e3;--foreground:#17201c;--primary:#0f5c4d;--card:rgba(255,250,243,0.88);--border:rgba(145,110,68,0.24);--gradient-hero:radial-gradient(ellipse at top,rgba(15,92,77,0.08) 0%,transparent 65%),linear-gradient(180deg,rgba(15,92,77,0.06) 0%,transparent 70%)}
+              html.dark{--background:#26292e;--foreground:#e0ceba;--primary:#e0ceba;--card:rgba(46,50,56,0.86);--border:rgba(224,206,186,0.22);--gradient-hero:radial-gradient(ellipse at top,rgba(255,255,255,0.06) 0%,transparent 65%),linear-gradient(180deg,rgba(255,255,255,0.04) 0%,transparent 70%)}
+              html.theme-sepia{--background:#fff3e3;--foreground:#17201c;--primary:#0f5c4d;--card:rgba(255,250,243,0.88);--border:rgba(145,110,68,0.24);--gradient-hero:radial-gradient(ellipse at top,rgba(15,92,77,0.08) 0%,transparent 65%),linear-gradient(180deg,rgba(15,92,77,0.06) 0%,transparent 70%)}
+              html,body{margin:0;padding:0;background-color:var(--background,#26292e);color:var(--foreground,#e0ceba);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+              .bg-tech-grid,.bg-honeycomb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.4256' height='96' viewBox='0 0 55.4256 96'%3E%3Cpath d='M27.7128 0V16M0 32L27.7128 16L55.4256 32M0 32V64M55.4256 32V64M0 64L27.7128 80L55.4256 64M27.7128 80V96' fill='none' stroke='%238a663a' stroke-opacity='0.22' stroke-width='0.65'/%3E%3C/svg%3E");background-position:0 0;background-size:110.851px 192px}
+              html.dark .bg-tech-grid,html.dark body,html.dark .bg-honeycomb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.4256' height='96' viewBox='0 0 55.4256 96'%3E%3Cpath d='M27.7128 0V16M0 32L27.7128 16L55.4256 32M0 32V64M55.4256 32V64M0 64L27.7128 80L55.4256 64M27.7128 80V96' fill='none' stroke='%23E0CEBA' stroke-opacity='0.18' stroke-width='0.65'/%3E%3C/svg%3E");background-position:0 0;background-size:110.851px 192px}
+              html.theme-sepia .bg-tech-grid,html.theme-sepia body,html.theme-sepia .bg-honeycomb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='55.4256' height='96' viewBox='0 0 55.4256 96'%3E%3Cpath d='M27.7128 0V16M0 32L27.7128 16L55.4256 32M0 32V64M55.4256 32V64M0 64L27.7128 80L55.4256 64M27.7128 80V96' fill='none' stroke='%238a663a' stroke-opacity='0.22' stroke-width='0.65'/%3E%3C/svg%3E");background-position:0 0;background-size:110.851px 192px}
               a{color:inherit;text-decoration:none}
               svg{max-width:100%}
             `,
@@ -328,10 +328,10 @@ function RootComponent() {
         <Suspense fallback={null}>
           <OfflineBoot />
         </Suspense>
-        <div className="flex min-h-screen flex-col bg-background bg-tech-grid w-full min-w-0 relative">
-          {/* Top Atmospheric Radial Aura (matches PageSpeed graph aesthetic) */}
+        <div className="flex min-h-screen flex-col bg-transparent w-full min-w-0 relative">
+          {/* Top Atmospheric Radial Aura (matches Amilus Salihat emerald / charcoal-sand aesthetic) */}
           <div
-            className="pointer-events-none fixed -top-32 left-1/2 h-72 w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-cyan-400/20 via-blue-500/15 to-violet-500/20 blur-3xl opacity-75 dark:opacity-90 z-0"
+            className="pointer-events-none fixed -top-32 left-1/2 h-72 w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#0f5c4d]/10 via-[#b58938]/8 to-[#0f5c4d]/10 dark:from-[#e0ceba]/10 dark:via-white/5 dark:to-[#e0ceba]/8 blur-3xl opacity-80 dark:opacity-75 z-0"
             aria-hidden="true"
           />
           {!isBareLayout && <SiteHeader />}
