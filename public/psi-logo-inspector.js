@@ -19,7 +19,6 @@
   var shadowRoot = null;
   var tooltipEl = null;
   var modalBackdropEl = null;
-  var keydownBound = false;
   var previousBodyOverflow = "";
   var lastPointerType = "mouse";
 
@@ -33,62 +32,110 @@
     ".psi-tooltip-arrow{position:absolute;top:-5px;left:24px;width:8px;height:8px;background:#0f172a;border-left:1px solid #334155;border-top:1px solid #334155;transform:rotate(45deg);}",
 
     /* Modal Backdrop & Shell */
-    ".psi-modal-backdrop{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,0.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;animation:psiFadeIn 180ms ease forwards;}",
-    ".psi-modal-dialog{width:100%;max-width:780px;max-height:calc(100vh - 28px);overflow-y:auto;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:16px;box-shadow:0 25px 60px -12px rgba(0,0,0,0.75),0 0 0 1px rgba(148,163,184,0.08);padding:18px 20px;transform:translateY(8px) scale(0.985);animation:psiSlideUp 200ms cubic-bezier(0.16,1,0.3,1) forwards;}",
+    ".psi-modal-backdrop{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,0.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;animation:psiFadeIn 180ms ease forwards;}",
+    ".psi-modal-dialog{width:100%;max-width:760px;max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#334155 transparent;background:#0b1220;color:#f8fafc;border:1px solid #1e293b;border-radius:16px;box-shadow:0 25px 60px -12px rgba(0,0,0,0.82),0 0 0 1px rgba(148,163,184,0.08);padding:20px 22px;transform:translateY(8px) scale(0.985);animation:psiSlideUp 200ms cubic-bezier(0.16,1,0.3,1) forwards;}",
+    ".psi-modal-dialog::-webkit-scrollbar{width:7px;}",
+    ".psi-modal-dialog::-webkit-scrollbar-track{background:transparent;}",
+    ".psi-modal-dialog::-webkit-scrollbar-thumb{background:#334155;border-radius:9999px;}",
     "@keyframes psiFadeIn{to{opacity:1;}}",
     "@keyframes psiSlideUp{to{transform:translateY(0) scale(1);}}",
 
     /* Header */
-    ".psi-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid #334155;}",
+    ".psi-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #1e293b;}",
     ".psi-modal-title-wrap{min-width:0;flex:1;}",
     ".psi-modal-title-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;}",
-    ".psi-modal-bolt{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.32);color:#38bdf8;flex-shrink:0;}",
+    ".psi-modal-bolt{display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1;color:#fb923c;flex-shrink:0;}",
     ".psi-modal-title{font-size:17px;font-weight:700;color:#f8fafc;letter-spacing:-0.01em;line-height:1.25;}",
-    ".psi-modal-status-pill{display:inline-flex;align-items:center;gap:5px;border-radius:9999px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:0.02em;border:1px solid transparent;}",
-    ".psi-status-fast{background:rgba(16,185,129,0.14);color:#34d399;border-color:rgba(16,185,129,0.35);}",
-    ".psi-status-moderate{background:rgba(245,158,11,0.14);color:#fbbf24;border-color:rgba(245,158,11,0.35);}",
-    ".psi-status-slow{background:rgba(239,68,68,0.15);color:#f87171;border-color:rgba(239,68,68,0.38);}",
-    ".psi-modal-subtitle{margin-top:7px;font-size:12px;color:#94a3b8;display:flex;align-items:center;flex-wrap:wrap;gap:6px;line-height:1.4;}",
-    ".psi-modal-url{color:#cbd5e1;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11.5px;max-width:440px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom;}",
+    ".psi-modal-status-pill{display:inline-flex;align-items:center;gap:5px;border-radius:9999px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:0.01em;border:1px solid transparent;}",
+    ".psi-status-fast{background:rgba(16,185,129,0.12);color:#34d399;border-color:rgba(16,185,129,0.4);}",
+    ".psi-status-moderate{background:rgba(245,158,11,0.12);color:#fbbf24;border-color:rgba(245,158,11,0.45);}",
+    ".psi-status-slow{background:rgba(239,68,68,0.14);color:#f87171;border-color:rgba(239,68,68,0.45);}",
+    ".psi-modal-subtitle{margin-top:6px;font-size:12px;color:#94a3b8;display:flex;align-items:center;flex-wrap:wrap;gap:6px;line-height:1.4;}",
+    ".psi-modal-url{color:#38bdf8;font-size:12px;max-width:460px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom;}",
     ".psi-modal-sep{color:#475569;}",
-    ".psi-modal-chip{background:#1e293b;border:1px solid #334155;border-radius:5px;padding:1px 6px;font-size:11px;font-weight:600;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}",
-    ".psi-modal-close{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#94a3b8;font-size:20px;line-height:1;cursor:pointer;transition:background 150ms ease,color 150ms ease,border-color 150ms ease;flex-shrink:0;}",
-    ".psi-modal-close:hover{background:#334155;color:#f8fafc;border-color:#475569;}",
+    ".psi-modal-meta-txt{color:#94a3b8;font-size:12px;font-weight:500;}",
+    ".psi-modal-close{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;border:1px solid #334155;background:#111c31;color:#94a3b8;font-size:19px;line-height:1;cursor:pointer;transition:background 150ms ease,color 150ms ease,border-color 150ms ease;flex-shrink:0;}",
+    ".psi-modal-close:hover{background:#1e293b;color:#f8fafc;border-color:#475569;}",
     ".psi-modal-close:focus-visible{outline:2px solid #38bdf8;outline-offset:2px;}",
 
     /* 4 Summary Cards Grid */
-    ".psi-modal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;}",
-    ".psi-modal-card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;}",
-    ".psi-modal-card-label{font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#94a3b8;}",
-    ".psi-modal-card-val-row{margin-top:6px;display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;}",
-    ".psi-modal-card-val{font-size:20px;font-weight:700;color:#f8fafc;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;line-height:1.15;}",
-    ".psi-modal-card-sub{margin-top:5px;font-size:10.5px;color:#94a3b8;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}",
+    ".psi-modal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px;}",
+    ".psi-modal-card{background:#111a2c;border:1px solid #1e293b;border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;}",
+    ".psi-modal-card-label{font-size:10.5px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#94a3b8;}",
+    ".psi-modal-card-val{margin-top:6px;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15;letter-spacing:-0.02em;}",
+    ".psi-val-white{color:#f8fafc;}",
+    ".psi-val-cyan{color:#38bdf8;}",
+    ".psi-val-purple{color:#c084fc;}",
+    ".psi-val-green{color:#34d399;}",
+    ".psi-val-amber{color:#fbbf24;}",
+    ".psi-val-red{color:#f87171;}",
+    ".psi-modal-card-sub{margin-top:6px;font-size:11px;color:#94a3b8;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}",
+    ".psi-sub-fast{color:#34d399;font-weight:600;}",
+    ".psi-sub-moderate{color:#fbbf24;font-weight:600;}",
+    ".psi-sub-slow{color:#f87171;font-weight:600;}",
 
-    /* Timing Breakdown Card */
-    ".psi-modal-breakdown{margin-top:12px;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:13px 15px;}",
-    ".psi-modal-breakdown-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:1px solid #334155;flex-wrap:wrap;}",
-    ".psi-modal-breakdown-title{font-size:13px;font-weight:700;color:#f8fafc;}",
-    ".psi-modal-breakdown-sum{font-size:12px;font-weight:600;color:#cbd5e1;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums;}",
-    ".psi-modal-rows{margin-top:10px;display:flex;flex-direction:column;gap:9px;}",
-    ".psi-modal-row{display:flex;flex-direction:column;gap:4px;}",
+    /* Shared Section Box */
+    ".psi-modal-section{margin-top:14px;background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:16px;}",
+    ".psi-modal-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid rgba(51,65,85,0.55);flex-wrap:wrap;}",
+    ".psi-modal-section-title{font-size:13.5px;font-weight:700;color:#f8fafc;display:flex;align-items:center;gap:7px;}",
+    ".psi-modal-section-right{font-size:12px;font-weight:600;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums;}",
+
+    /* Timing Breakdown Rows */
+    ".psi-modal-rows{display:flex;flex-direction:column;gap:12px;}",
+    ".psi-modal-row{display:flex;flex-direction:column;gap:5px;}",
     ".psi-modal-row-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}",
-    ".psi-modal-row-label-wrap{display:flex;align-items:center;gap:8px;min-width:0;}",
-    ".psi-modal-row-icon{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:rgba(15,23,42,0.75);border:1px solid #334155;flex-shrink:0;}",
-    ".psi-modal-row-label{font-size:12px;font-weight:500;color:#e2e8f0;line-height:1.35;}",
-    ".psi-modal-row-sub{font-size:11px;color:#94a3b8;margin-left:4px;}",
+    ".psi-modal-row-label{font-size:12.5px;font-weight:500;color:#e2e8f0;line-height:1.35;display:flex;align-items:center;gap:6px;min-width:0;}",
     ".psi-modal-row-ms{font-size:12px;font-weight:700;color:#f8fafc;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0;}",
-    ".psi-modal-track{height:6px;width:100%;border-radius:9999px;background:#0f172a;overflow:hidden;border:1px solid rgba(51,65,85,0.7);}",
+    ".psi-modal-row-ms-accent{color:#38bdf8;}",
+    ".psi-modal-track{height:6px;width:100%;border-radius:9999px;background:#1e293b;overflow:hidden;}",
     ".psi-modal-bar{height:100%;border-radius:9999px;transition:width 360ms cubic-bezier(0.22,1,0.36,1);}",
+    ".psi-bar-blue{background:#38bdf8;}",
+    ".psi-bar-purple{background:#a78bfa;}",
+    ".psi-bar-cyan{background:#22d3ee;}",
+    ".psi-bar-green{background:#34d399;}",
+    ".psi-bar-pink{background:#f472b6;}",
 
-    /* Bar accent colors */
-    ".psi-bar-blue{background:linear-gradient(90deg,#2563eb,#60a5fa);}",
-    ".psi-bar-purple{background:linear-gradient(90deg,#7c3aed,#a78bfa);}",
-    ".psi-bar-cyan{background:linear-gradient(90deg,#0891b2,#22d3ee);}",
-    ".psi-bar-green{background:linear-gradient(90deg,#059669,#34d399);}",
-    ".psi-bar-pink{background:linear-gradient(90deg,#db2777,#f472b6);}",
+    /* Slowest Resources Table */
+    ".psi-res-table-wrap{width:100%;overflow-x:auto;}",
+    ".psi-res-table{width:100%;border-collapse:collapse;font-size:12px;}",
+    ".psi-res-table th{text-align:left;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#64748b;padding:0 8px 10px 8px;border-bottom:1px solid #1e293b;}",
+    ".psi-res-table th.psi-align-right,.psi-res-table td.psi-align-right{text-align:right;}",
+    ".psi-res-table td{padding:9px 8px;border-bottom:1px solid rgba(30,41,59,0.75);vertical-align:middle;}",
+    ".psi-res-table tr:last-child td{border-bottom:none;}",
+    ".psi-res-name{color:#e2e8f0;font-weight:500;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;}",
+    ".psi-res-badge{display:inline-block;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}",
+    ".psi-type-img{background:rgba(16,185,129,0.16);color:#34d399;}",
+    ".psi-type-link{background:rgba(59,130,246,0.18);color:#60a5fa;}",
+    ".psi-type-script{background:rgba(245,158,11,0.16);color:#fbbf24;}",
+    ".psi-type-fetch{background:rgba(168,85,247,0.18);color:#c084fc;}",
+    ".psi-type-font{background:rgba(236,72,153,0.16);color:#f472b6;}",
+    ".psi-type-other{background:rgba(100,116,139,0.22);color:#94a3b8;}",
+    ".psi-res-size{color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11.5px;white-space:nowrap;}",
+    ".psi-res-cached{font-style:italic;color:#64748b;}",
+    ".psi-res-dur{font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;}",
+    ".psi-dur-slow{color:#f87171;}",
+    ".psi-dur-warn{color:#fbbf24;}",
+    ".psi-dur-ok{color:#38bdf8;}",
+    ".psi-res-empty{padding:12px 4px;text-align:center;color:#94a3b8;font-size:12px;}",
 
-    "@media (max-width:600px){.psi-modal-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.psi-modal-dialog{padding:15px;}}",
-    "@media (max-width:480px){.psi-modal-card-val{font-size:19px;}.psi-modal-row-label{font-size:12px;}.psi-tooltip{font-size:11px;padding:6px 9px;}}",
+    /* Diagnostic Insight Callout */
+    ".psi-analysis-box{margin-top:14px;background:rgba(30,58,138,0.22);border:1px solid rgba(59,130,246,0.45);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.6;color:#cbd5e1;}",
+    ".psi-analysis-lead{font-weight:700;color:#93c5fd;}",
+
+    /* Footer */
+    ".psi-modal-footer{margin-top:16px;padding-top:14px;border-top:1px solid #1e293b;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}",
+    ".psi-shortcut-hint{font-size:11.5px;color:#64748b;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}",
+    ".psi-kbd{background:#1e293b;border:1px solid #334155;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:600;color:#cbd5e1;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}",
+    ".psi-footer-actions{display:flex;align-items:center;gap:10px;}",
+    ".psi-btn{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:600;cursor:pointer;transition:background 150ms ease,border-color 150ms ease,color 150ms ease;font-family:inherit;}",
+    ".psi-btn-secondary{background:#1e293b;border:1px solid #334155;color:#e2e8f0;}",
+    ".psi-btn-secondary:hover{background:#334155;border-color:#475569;color:#ffffff;}",
+    ".psi-btn-primary{background:#2563eb;border:1px solid #3b82f6;color:#ffffff;}",
+    ".psi-btn-primary:hover{background:#1d4ed8;border-color:#2563eb;}",
+    ".psi-btn:focus-visible{outline:2px solid #38bdf8;outline-offset:2px;}",
+
+    "@media (max-width:600px){.psi-modal-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.psi-modal-dialog{padding:14px;}}",
+    "@media (max-width:480px){.psi-modal-card-val{font-size:20px;}.psi-res-name{max-width:140px;}.psi-tooltip{font-size:11px;padding:6px 9px;}}",
   ].join("\n");
 
   function ensureShadowHost() {
@@ -128,7 +175,6 @@
       return wrapper || direct;
     }
 
-    // Fallback: header/nav a containing img logo (e.g. "header a img")
     var headerOrNav = node.closest ? node.closest("header, nav") : null;
     if (headerOrNav) {
       var anchor = node.closest("a");
@@ -136,7 +182,6 @@
         if (anchor.querySelector("img")) {
           return anchor;
         }
-        // Fallback for first root-pointing link with SVG logo in header
         var href = anchor.getAttribute("href") || "";
         if ((href === "/" || href === "./") && anchor.querySelector("svg")) {
           var firstHome = headerOrNav.querySelector('a[href="/"], a[href="./"]');
@@ -266,7 +311,9 @@
   function formatBytes(bytes) {
     var b = Number(bytes) || 0;
     if (b >= 1024 * 1024) return (b / (1024 * 1024)).toFixed(2) + " MB";
-    return (b / 1024).toFixed(1) + " KB";
+    if (b >= 1024) return Math.round(b / 1024) + " KB";
+    if (b > 0) return b + " B";
+    return "0 KB";
   }
 
   function formatProtocol(raw) {
@@ -280,6 +327,41 @@
   function formatDurationCompact(ms) {
     if (ms >= 1000) return (ms / 1000).toFixed(2) + " s";
     return Math.round(ms) + " ms";
+  }
+
+  function extractResourceName(rawUrl) {
+    if (!rawUrl) return "(unknown)";
+    try {
+      var u = new URL(rawUrl, window.location.href);
+      var segs = u.pathname.split("/").filter(Boolean);
+      var last = segs.length > 0 ? segs[segs.length - 1] : u.hostname;
+      if (u.search && last.length < 36) {
+        last += u.search;
+      }
+      return last || u.pathname || rawUrl;
+    } catch (e) {
+      return String(rawUrl);
+    }
+  }
+
+  function classifyResourceType(initiatorType, rawUrl) {
+    var t = String(initiatorType || "other").toLowerCase();
+    if (t === "img" || /\.(png|jpe?g|webp|svg|gif|avif|ico)(\?|$)/i.test(rawUrl || "")) {
+      return { label: "IMG", badgeClass: "psi-type-img" };
+    }
+    if (t === "link" || t === "css" || /\.css(\?|$)/i.test(rawUrl || "")) {
+      return { label: "LINK", badgeClass: "psi-type-link" };
+    }
+    if (t === "script" || /\.(m?js)(\?|$)/i.test(rawUrl || "")) {
+      return { label: "SCRIPT", badgeClass: "psi-type-script" };
+    }
+    if (t === "fetch" || t === "xmlhttprequest") {
+      return { label: "FETCH", badgeClass: "psi-type-fetch" };
+    }
+    if (/\.(woff2?|ttf|otf)(\?|$)/i.test(rawUrl || "")) {
+      return { label: "FONT", badgeClass: "psi-type-font" };
+    }
+    return { label: t.toUpperCase().slice(0, 8) || "OTHER", badgeClass: "psi-type-other" };
   }
 
   function collectPerformanceMetrics() {
@@ -342,38 +424,103 @@
     }
 
     var transferTotal = nav && typeof nav.transferSize === "number" ? nav.transferSize : 0;
+    var cachedResourcesCount = 0;
+    var sortedResources = [];
+
     for (var i = 0; i < resources.length; i++) {
       var res = resources[i];
-      if (res && typeof res.transferSize === "number") {
-        transferTotal += res.transferSize;
-      }
+      if (!res) continue;
+      var tSize = typeof res.transferSize === "number" ? res.transferSize : 0;
+      transferTotal += tSize;
+      if (tSize === 0) cachedResourcesCount++;
+      var dur = typeof res.duration === "number" ? Math.max(0, res.duration) : 0;
+      sortedResources.push({
+        fullUrl: res.name || "",
+        name: extractResourceName(res.name),
+        typeInfo: classifyResourceType(res.initiatorType, res.name),
+        transferSize: tSize,
+        sizeLabel: tSize > 0 ? formatBytes(tSize) : "cached",
+        durationMs: dur,
+        durationLabel: formatDurationCompact(dur),
+      });
     }
 
-    var serverTimingNote = "";
+    sortedResources.sort(function (a, b) {
+      return b.durationMs - a.durationMs;
+    });
+    var slowestResources = sortedResources.slice(0, 7);
+
+    var serverTimingShort = "";
+    var serverTimingDetail = "";
     if (nav && Array.isArray(nav.serverTiming) && nav.serverTiming.length > 0) {
       var stParts = [];
       for (var j = 0; j < Math.min(2, nav.serverTiming.length); j++) {
         var st = nav.serverTiming[j];
         if (!st) continue;
-        var stLabel = st.name || st.description || "server";
-        var stDur = typeof st.duration === "number" && st.duration > 0 ? " " + Math.round(st.duration) + "ms" : "";
-        stParts.push(stLabel + stDur);
+        var stName = st.description || st.name || "Server";
+        var stDur = typeof st.duration === "number" && st.duration > 0 ? Math.round(st.duration) + "ms" : "";
+        stParts.push(stDur ? stName + ": " + stDur : stName);
       }
       if (stParts.length > 0) {
-        serverTimingNote = "Server-Timing: " + stParts.join(", ");
+        serverTimingShort = stParts[0];
+        serverTimingDetail = stParts.join(", ");
       }
     }
 
     var statusInfo;
     if (totalLoadMs < 1500) {
-      statusInfo = { label: "⚡ Fast", shortLabel: "Fast", className: "psi-status-fast" };
+      statusInfo = {
+        label: "⚡ Fast",
+        shortLabel: "⚡ Fast",
+        className: "psi-status-fast",
+        subClass: "psi-sub-fast",
+      };
     } else if (totalLoadMs <= 3000) {
-      statusInfo = { label: "▲ Moderate", shortLabel: "Moderate", className: "psi-status-moderate" };
+      statusInfo = {
+        label: "▲ Moderate",
+        shortLabel: "▲ Moderate",
+        className: "psi-status-moderate",
+        subClass: "psi-sub-moderate",
+      };
     } else {
-      statusInfo = { label: "● Slow", shortLabel: "Slow", className: "psi-status-slow" };
+      statusInfo = {
+        label: "● Slow",
+        shortLabel: "● Slow",
+        className: "psi-status-slow",
+        subClass: "psi-sub-slow",
+      };
     }
 
     var phaseSumMs = dnsMs + connectMs + ttfbMs + downloadMs + renderMs;
+    var sumFormatted =
+      totalLoadMs >= 1000
+        ? "Sum: ~" + (totalLoadMs / 1000).toFixed(2) + " s"
+        : "Sum: ~" + Math.round(totalLoadMs) + " ms";
+
+    // Dynamic Bengali performance insight summary
+    var insights = [];
+    if (totalLoadMs < 1500) {
+      insights.push("পেজ লোড অত্যন্ত দ্রুত হয়েছে।");
+    } else if (totalLoadMs <= 3000) {
+      insights.push("পেজ লোডে কিছুটা বেশি সময় লেগেছে, অ্যাসেট ক্যাশিং পরীক্ষা করুন।");
+    } else {
+      insights.push("পেজ লোড তুলনামূলকভাবে ধীর হয়েছে, বড় স্ক্রিপ্ট ও ইমেজ অপ্টিমাইজ করুন।");
+    }
+
+    if (ttfbMs < 300) {
+      insights.push("সার্ভার রেসপন্স (TTFB) দ্রুত।");
+    } else if (ttfbMs <= 800) {
+      insights.push("সার্ভার রেসপন্সে মাঝারি সময় লেগেছে।");
+    } else {
+      insights.push("সার্ভার রেসপন্সে বিলম্ব হচ্ছে (TTFB > 800ms)।");
+    }
+
+    if (dnsMs <= 5) {
+      insights.push("ডোমেইন ক্যাশিং কার্যকর রয়েছে।");
+    }
+    if (cachedResourcesCount > 0 && resources.length > 0 && cachedResourcesCount === resources.length) {
+      insights.push("অ্যাসেটগুলো ব্রাউজার ক্যাশ থেকে পরিবেশিত হয়েছে।");
+    }
 
     return {
       url: window.location.href,
@@ -383,60 +530,94 @@
       totalLoadSec: (totalLoadMs / 1000).toFixed(2) + " s",
       ttfbMs: ttfbMs,
       ttfbFormatted: formatDurationCompact(ttfbMs),
-      serverTimingNote: serverTimingNote || "First Byte Response Latency",
+      serverTimingCardSub: serverTimingShort || "Server Response",
+      serverTimingRowNote: serverTimingDetail,
       domInteractiveSec: (domInteractiveMs / 1000).toFixed(2) + " s",
       payloadFormatted: formatBytes(transferTotal),
       transferTotalBytes: transferTotal,
       status: statusInfo,
       phaseSumMs: phaseSumMs,
+      sumFormatted: sumFormatted,
+      slowestResources: slowestResources,
+      analysisText: insights.join(" "),
       phases: [
         {
           id: "dns",
-          label: "1. DNS Resolution (ডোমেইন আইপি খোঁজা)",
-          sub: "",
+          icon: "🌐",
+          label: "1. 🌐 DNS Resolution (ডোমেইন আইপি খোঁজা)",
+          rightText: Math.round(dnsMs) + " ms",
           ms: dnsMs,
           barClass: "psi-bar-blue",
-          color: "#60a5fa",
-          icon: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+          accent: false,
         },
         {
           id: "tcp",
-          label: "2. TCP Connect & SSL Handshake (কানেকশন ও সিকিউরিটি)",
-          sub: sslMs > 0 ? "(SSL: " + Math.round(sslMs) + " ms)" : "",
+          icon: "🔒",
+          label: "2. 🔒 TCP Connect & SSL Handshake (কানেকশন ও সিকিউরিটি)",
+          rightText:
+            Math.round(connectMs) + " ms" + (sslMs > 0 ? " (SSL: " + Math.round(sslMs) + "ms)" : ""),
           ms: connectMs,
           barClass: "psi-bar-purple",
-          color: "#a78bfa",
-          icon: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+          accent: false,
         },
         {
           id: "ttfb",
-          label: "3. Server Processing & TTFB (সার্ভার প্রসেসিং ও প্রথম রেসপন্স)",
-          sub: "",
+          icon: "⚡",
+          label: "3. ⚡ Server Processing & TTFB (সার্ভার প্রসেসিং ও প্রথম রেসপন্স)",
+          rightText:
+            Math.round(ttfbMs) + " ms" + (serverTimingDetail ? " • " + serverTimingDetail : ""),
           ms: ttfbMs,
           barClass: "psi-bar-cyan",
-          color: "#22d3ee",
-          icon: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>',
+          accent: true,
         },
         {
           id: "download",
-          label: "4. Content Download (HTML ডাটা ট্রান্সফার)",
-          sub: "",
+          icon: "📦",
+          label: "4. 📦 Content Download (HTML ডাটা ট্রান্সফার)",
+          rightText: Math.round(downloadMs) + " ms",
           ms: downloadMs,
           barClass: "psi-bar-green",
-          color: "#34d399",
-          icon: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+          accent: false,
         },
         {
           id: "render",
-          label: "5. DOM Interactive & Page Rendering (ব্রাউজার রেন্ডারিং)",
-          sub: "",
+          icon: "⚙️",
+          label: "5. ⚙️ DOM Interactive & Page Rendering (ব্রাউজার রেন্ডারিং)",
+          rightText: Math.round(renderMs) + " ms",
           ms: renderMs,
           barClass: "psi-bar-pink",
-          color: "#f472b6",
-          icon: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>',
+          accent: false,
         },
       ],
     };
+  }
+
+  function buildCopySummary(metrics) {
+    var lines = [
+      "Page Load Speed & Network Inspector Report",
+      "URL: " + metrics.url,
+      "Protocol: " + metrics.protocol + " | Requests: " + metrics.totalRequests + " | Status: " + metrics.status.shortLabel,
+      "Total Load Time: " + metrics.totalLoadSec,
+      "Server TTFB: " + metrics.ttfbFormatted + (metrics.serverTimingRowNote ? " (" + metrics.serverTimingRowNote + ")" : ""),
+      "DOM Interactive: " + metrics.domInteractiveSec,
+      "Page Payload: " + metrics.payloadFormatted,
+      "",
+      "Timing Breakdown:",
+    ];
+    for (var i = 0; i < metrics.phases.length; i++) {
+      lines.push("  " + metrics.phases[i].label + ": " + metrics.phases[i].rightText);
+    }
+    if (metrics.slowestResources.length > 0) {
+      lines.push("", "Slowest Loaded Resources:");
+      for (var r = 0; r < metrics.slowestResources.length; r++) {
+        var res = metrics.slowestResources[r];
+        lines.push(
+          "  - " + res.name + " [" + res.typeInfo.label + "] (" + res.sizeLabel + "): " + res.durationLabel
+        );
+      }
+    }
+    lines.push("", "Analysis: " + metrics.analysisText);
+    return lines.join("\n");
   }
 
   function closeModal() {
@@ -446,18 +627,6 @@
     modalBackdropEl = null;
     if (document.body) {
       document.body.style.overflow = previousBodyOverflow;
-    }
-    if (keydownBound) {
-      document.removeEventListener("keydown", handleEscKey, true);
-      keydownBound = false;
-    }
-  }
-
-  function handleEscKey(e) {
-    if (e.key === "Escape" && modalBackdropEl) {
-      e.preventDefault();
-      e.stopPropagation();
-      closeModal();
     }
   }
 
@@ -471,19 +640,14 @@
 
     var rowsHtml = metrics.phases
       .map(function (p) {
-        var msRounded = Math.round(p.ms);
         var pct = p.ms > 0 ? Math.min(100, Math.max(2.5, (p.ms / denominator) * 100)) : 0;
         return (
           '<div class="psi-modal-row">' +
           '  <div class="psi-modal-row-top">' +
-          '    <div class="psi-modal-row-label-wrap">' +
-          '      <span class="psi-modal-row-icon" style="color:' + p.color + '">' + p.icon + "</span>" +
-          '      <span class="psi-modal-row-label">' +
-          escapeHtml(p.label) +
-          (p.sub ? '<span class="psi-modal-row-sub">' + escapeHtml(p.sub) + "</span>" : "") +
-          "      </span>" +
-          "    </div>" +
-          '    <span class="psi-modal-row-ms">' + msRounded + " ms</span>" +
+          '    <span class="psi-modal-row-label">' + escapeHtml(p.label) + "</span>" +
+          '    <span class="psi-modal-row-ms' + (p.accent ? " psi-modal-row-ms-accent" : "") + '">' +
+          escapeHtml(p.rightText) +
+          "    </span>" +
           "  </div>" +
           '  <div class="psi-modal-track">' +
           '    <div class="psi-modal-bar ' + p.barClass + '" style="width:' + pct.toFixed(1) + '%"></div>' +
@@ -493,10 +657,27 @@
       })
       .join("");
 
-    var boltSvg =
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
-      '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>' +
-      "</svg>";
+    var tableRowsHtml =
+      metrics.slowestResources.length > 0
+        ? metrics.slowestResources
+            .map(function (res) {
+              var durClass =
+                res.durationMs >= 800
+                  ? "psi-dur-slow"
+                  : res.durationMs >= 300
+                  ? "psi-dur-warn"
+                  : "psi-dur-ok";
+              return (
+                "<tr>" +
+                '  <td><span class="psi-res-name" title="' + escapeHtml(res.fullUrl) + '">' + escapeHtml(res.name) + "</span></td>" +
+                '  <td><span class="psi-res-badge ' + res.typeInfo.badgeClass + '">' + escapeHtml(res.typeInfo.label) + "</span></td>" +
+                '  <td class="psi-align-right psi-res-size' + (res.transferSize === 0 ? " psi-res-cached" : "") + '">' + escapeHtml(res.sizeLabel) + "</td>" +
+                '  <td class="psi-align-right psi-res-dur ' + durClass + '">' + escapeHtml(res.durationLabel) + "</td>" +
+                "</tr>"
+              );
+            })
+            .join("")
+        : '<tr><td colspan="4" class="psi-res-empty">No external subresources recorded for this navigation.</td></tr>';
 
     modalBackdropEl = document.createElement("div");
     modalBackdropEl.className = "psi-modal-backdrop";
@@ -509,7 +690,7 @@
       '  <div class="psi-modal-header">' +
       '    <div class="psi-modal-title-wrap">' +
       '      <div class="psi-modal-title-row">' +
-      '        <span class="psi-modal-bolt">' + boltSvg + "</span>" +
+      '        <span class="psi-modal-bolt" aria-hidden="true">⚡</span>' +
       '        <h2 class="psi-modal-title">Page Load Speed &amp; Network Inspector</h2>' +
       '        <span class="psi-modal-status-pill ' + metrics.status.className + '">' +
       escapeHtml(metrics.status.label) +
@@ -518,9 +699,9 @@
       '      <div class="psi-modal-subtitle">' +
       '        <span class="psi-modal-url" title="' + escapeHtml(metrics.url) + '">' + escapeHtml(metrics.url) + "</span>" +
       '        <span class="psi-modal-sep">•</span>' +
-      '        <span class="psi-modal-chip">' + escapeHtml(metrics.protocol) + "</span>" +
+      '        <span class="psi-modal-meta-txt">' + escapeHtml(metrics.protocol) + "</span>" +
       '        <span class="psi-modal-sep">•</span>' +
-      '        <span class="psi-modal-chip">' + metrics.totalRequests + " Requests</span>" +
+      '        <span class="psi-modal-meta-txt">' + metrics.totalRequests + " Requests</span>" +
       "      </div>" +
       "    </div>" +
       '    <button type="button" class="psi-modal-close" aria-label="Close Inspector" title="Close (Esc)">&times;</button>' +
@@ -529,46 +710,69 @@
       '  <div class="psi-modal-grid">' +
       '    <div class="psi-modal-card">' +
       '      <span class="psi-modal-card-label">TOTAL LOAD TIME</span>' +
-      '      <div class="psi-modal-card-val-row">' +
-      '        <span class="psi-modal-card-val">' + escapeHtml(metrics.totalLoadSec) + "</span>" +
-      '        <span class="psi-modal-status-pill ' + metrics.status.className + '">' + escapeHtml(metrics.status.shortLabel) + "</span>" +
-      "      </div>" +
-      '      <div class="psi-modal-card-sub">Navigation Load Event</div>' +
+      '      <div class="psi-modal-card-val psi-val-white">' + escapeHtml(metrics.totalLoadSec) + "</div>" +
+      '      <div class="psi-modal-card-sub ' + metrics.status.subClass + '">' + escapeHtml(metrics.status.shortLabel) + "</div>" +
       "    </div>" +
 
       '    <div class="psi-modal-card">' +
       '      <span class="psi-modal-card-label">SERVER TTFB</span>' +
-      '      <div class="psi-modal-card-val-row">' +
-      '        <span class="psi-modal-card-val">' + escapeHtml(metrics.ttfbFormatted) + "</span>" +
-      "      </div>" +
-      '      <div class="psi-modal-card-sub" title="' + escapeHtml(metrics.serverTimingNote) + '">' + escapeHtml(metrics.serverTimingNote) + "</div>" +
+      '      <div class="psi-modal-card-val psi-val-cyan">' + escapeHtml(metrics.ttfbFormatted) + "</div>" +
+      '      <div class="psi-modal-card-sub" title="' + escapeHtml(metrics.serverTimingCardSub) + '">' + escapeHtml(metrics.serverTimingCardSub) + "</div>" +
       "    </div>" +
 
       '    <div class="psi-modal-card">' +
       '      <span class="psi-modal-card-label">DOM INTERACTIVE</span>' +
-      '      <div class="psi-modal-card-val-row">' +
-      '        <span class="psi-modal-card-val">' + escapeHtml(metrics.domInteractiveSec) + "</span>" +
-      "      </div>" +
-      '      <div class="psi-modal-card-sub">DOM Parsed &amp; Ready</div>' +
+      '      <div class="psi-modal-card-val psi-val-purple">' + escapeHtml(metrics.domInteractiveSec) + "</div>" +
+      '      <div class="psi-modal-card-sub">UI Interactive</div>' +
       "    </div>" +
 
       '    <div class="psi-modal-card">' +
       '      <span class="psi-modal-card-label">PAGE PAYLOAD</span>' +
-      '      <div class="psi-modal-card-val-row">' +
-      '        <span class="psi-modal-card-val">' + escapeHtml(metrics.payloadFormatted) + "</span>" +
-      "      </div>" +
+      '      <div class="psi-modal-card-val psi-val-green">' + escapeHtml(metrics.payloadFormatted) + "</div>" +
       '      <div class="psi-modal-card-sub">' +
-      (metrics.transferTotalBytes === 0 ? "Served from Cache / 0 B network" : metrics.totalRequests + " Total Transfers") +
+      (metrics.transferTotalBytes === 0 ? "Served from Cache" : "Transferred data") +
       "      </div>" +
       "    </div>" +
       "  </div>" +
 
-      '  <div class="psi-modal-breakdown">' +
-      '    <div class="psi-modal-breakdown-head">' +
-      '      <span class="psi-modal-breakdown-title">Timing Breakdown (কোথায় কতটুকু সময় ব্যয় হয়েছে)</span>' +
-      '      <span class="psi-modal-breakdown-sum">Sum: ' + Math.round(metrics.phaseSumMs) + " ms</span>" +
+      '  <div class="psi-modal-section">' +
+      '    <div class="psi-modal-section-head">' +
+      '      <span class="psi-modal-section-title">⏱️ Timing Breakdown (কোথায় কতটুকু সময় ব্যয় হয়েছে)</span>' +
+      '      <span class="psi-modal-section-right">' + escapeHtml(metrics.sumFormatted) + "</span>" +
       "    </div>" +
       '    <div class="psi-modal-rows">' + rowsHtml + "</div>" +
+      "  </div>" +
+
+      '  <div class="psi-modal-section">' +
+      '    <div class="psi-modal-section-head">' +
+      '      <span class="psi-modal-section-title">🐌 Slowest Loaded Resources (সবচেয়ে ধীরগতির অ্যাসেটসমূহ)</span>' +
+      "    </div>" +
+      '    <div class="psi-res-table-wrap">' +
+      '      <table class="psi-res-table">' +
+      "        <thead>" +
+      "          <tr>" +
+      "            <th>RESOURCE NAME</th>" +
+      "            <th>TYPE</th>" +
+      '            <th class="psi-align-right">SIZE</th>' +
+      '            <th class="psi-align-right">DURATION</th>' +
+      "          </tr>" +
+      "        </thead>" +
+      "        <tbody>" + tableRowsHtml + "</tbody>" +
+      "      </table>" +
+      "    </div>" +
+      "  </div>" +
+
+      '  <div class="psi-analysis-box">' +
+      '    <span class="psi-analysis-lead">💡 পারফরম্যান্স বিশ্লেষণ:</span> ' +
+      escapeHtml(metrics.analysisText) +
+      "  </div>" +
+
+      '  <div class="psi-modal-footer">' +
+      '    <div class="psi-shortcut-hint">Shortcut: <span class="psi-kbd">Shift + P</span> or Double-Click Logo</div>' +
+      '    <div class="psi-footer-actions">' +
+      '      <button type="button" class="psi-btn psi-btn-secondary psi-copy-report-btn">📋 Copy Report</button>' +
+      '      <button type="button" class="psi-btn psi-btn-primary psi-done-btn">Done</button>' +
+      "    </div>" +
       "  </div>" +
       "</div>";
 
@@ -588,16 +792,61 @@
       closeBtn.focus();
     }
 
+    var doneBtn = modalBackdropEl.querySelector(".psi-done-btn");
+    if (doneBtn) {
+      doneBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        closeModal();
+      });
+    }
+
+    var copyBtn = modalBackdropEl.querySelector(".psi-copy-report-btn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var summaryText = buildCopySummary(metrics);
+        var setCopied = function () {
+          copyBtn.textContent = "✓ Copied!";
+          window.setTimeout(function () {
+            if (copyBtn) copyBtn.textContent = "📋 Copy Report";
+          }, 1800);
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(summaryText).then(setCopied).catch(function () {});
+        } else {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = summaryText;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            setCopied();
+          } catch (err) {}
+        }
+      });
+    }
+
     modalBackdropEl.addEventListener("click", function (ev) {
       if (ev.target === modalBackdropEl) {
         closeModal();
       }
     });
+  }
 
-    if (!keydownBound) {
-      document.addEventListener("keydown", handleEscKey, true);
-      keydownBound = true;
+  function isEditableTarget(e) {
+    var path = typeof e.composedPath === "function" ? e.composedPath() : [e.target];
+    for (var i = 0; i < path.length; i++) {
+      var el = path[i];
+      if (!el || el.nodeType !== 1) continue;
+      var tag = el.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable) {
+        return true;
+      }
     }
+    return false;
   }
 
   /* Global Delegated Event Listeners (Capture Phase for Zero Conflict) */
@@ -663,6 +912,31 @@
     true
   );
 
+  document.addEventListener(
+    "keydown",
+    function (e) {
+      if (e.key === "Escape" && modalBackdropEl) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeModal();
+        return;
+      }
+
+      if (
+        (e.key === "P" || e.key === "p") &&
+        e.shiftKey &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !isEditableTarget(e)
+      ) {
+        e.preventDefault();
+        openInspectorModal();
+      }
+    },
+    true
+  );
+
   window.addEventListener("scroll", hideTooltip, { passive: true });
   window.addEventListener("resize", hideTooltip, { passive: true });
 
@@ -672,7 +946,6 @@
       var logoEl = resolveClickableLogo(e.target);
       if (!logoEl) return;
 
-      // Ignore modified clicks (Ctrl/Cmd/Middle click to open new tab)
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
         return;
       }
@@ -685,7 +958,6 @@
 
       hideTooltip();
 
-      // Second click of a rapid double-click: cancel single-click timer cleanly
       if (e.detail >= 2 || clickTimer !== null) {
         if (clickTimer !== null) {
           clearTimeout(clickTimer);
