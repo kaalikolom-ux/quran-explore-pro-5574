@@ -81,7 +81,7 @@
     ".psi-modal-section-right{font-size:12px;font-weight:600;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums;}",
 
     /* Timing Breakdown Rows */
-    ".psi-modal-rows{display:flex;flex-direction:column;gap:12px;}",
+    ".psi-modal-rows{display:flex;flex-direction:column;gap:10px;}",
     ".psi-modal-row{display:flex;flex-direction:column;gap:5px;}",
     ".psi-modal-row-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}",
     ".psi-modal-row-label{font-size:12.5px;font-weight:500;color:#e2e8f0;line-height:1.35;display:flex;align-items:center;gap:6px;min-width:0;}",
@@ -93,7 +93,9 @@
     ".psi-bar-purple{background:#a78bfa;}",
     ".psi-bar-cyan{background:#22d3ee;}",
     ".psi-bar-green{background:#34d399;}",
+    ".psi-bar-amber{background:#fbbf24;}",
     ".psi-bar-pink{background:#f472b6;}",
+    ".psi-spa-notice{margin-top:10px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.35);border-radius:8px;padding:8px 12px;font-size:11.5px;line-height:1.45;color:#fde68a;}",
 
     /* Slowest Resources Table */
     ".psi-res-table-wrap{width:100%;overflow-x:auto;}",
@@ -335,12 +337,30 @@
       var u = new URL(rawUrl, window.location.href);
       var segs = u.pathname.split("/").filter(Boolean);
       var last = segs.length > 0 ? segs[segs.length - 1] : u.hostname;
-      if (u.search && last.length < 36) {
-        last += u.search;
+      if (u.search) {
+        last += u.search.length <= 26 ? u.search : u.search.slice(0, 22) + "…";
       }
       return last || u.pathname || rawUrl;
     } catch (e) {
       return String(rawUrl);
+    }
+  }
+
+  function normalizeOriginPath(rawUrl) {
+    try {
+      var u = new URL(rawUrl, window.location.href);
+      return u.origin + u.pathname;
+    } catch (e) {
+      return String(rawUrl || "");
+    }
+  }
+
+  function extractShortPath(rawUrl) {
+    try {
+      var u = new URL(rawUrl, window.location.href);
+      return u.pathname || "/";
+    } catch (e) {
+      return "/";
     }
   }
 
@@ -414,16 +434,25 @@
     var domInteractiveMs = nav
       ? Math.max(0, (nav.domInteractive || 0) - startTime)
       : 0;
+    var parseBlockingMs =
+      nav && nav.domInteractive > 0 && nav.responseEnd > 0 && nav.domInteractive >= nav.responseEnd
+        ? nav.domInteractive - nav.responseEnd
+        : 0;
     var renderMs = 0;
     if (nav) {
-      if (nav.domComplete > 0 && nav.domInteractive > 0 && nav.domComplete >= nav.domInteractive) {
-        renderMs = nav.domComplete - nav.domInteractive;
-      } else if (rawLoadEnd > 0 && nav.domInteractive > 0 && rawLoadEnd >= nav.domInteractive) {
-        renderMs = rawLoadEnd - nav.domInteractive;
+      var endMarker = rawLoadEnd > 0 ? rawLoadEnd : nav.domComplete || 0;
+      if (endMarker > 0 && nav.domInteractive > 0 && endMarker >= nav.domInteractive) {
+        renderMs = endMarker - nav.domInteractive;
       }
     }
 
+    var isSpaNavigated = Boolean(
+      nav && nav.name && normalizeOriginPath(nav.name) !== normalizeOriginPath(window.location.href)
+    );
+    var navOriginPath = nav && nav.name ? extractShortPath(nav.name) : "/";
+
     var transferTotal = nav && typeof nav.transferSize === "number" ? nav.transferSize : 0;
+    var hiddenCorsCount = 0;
     var cachedResourcesCount = 0;
     var sortedResources = [];
 
@@ -431,15 +460,44 @@
       var res = resources[i];
       if (!res) continue;
       var tSize = typeof res.transferSize === "number" ? res.transferSize : 0;
+      var eSize = typeof res.encodedBodySize === "number" ? res.encodedBodySize : 0;
+      var dSize = typeof res.decodedBodySize === "number" ? res.decodedBodySize : 0;
       transferTotal += tSize;
-      if (tSize === 0) cachedResourcesCount++;
+
+      var isCrossOrigin = false;
+      try {
+        isCrossOrigin = new URL(res.name, window.location.href).origin !== window.location.origin;
+      } catch (e) {}
+
+      var sizeLabel;
+      var sizeClassExtra = "";
+      if (tSize > 0) {
+        sizeLabel = formatBytes(tSize);
+      } else if (eSize > 0 || dSize > 0) {
+        cachedResourcesCount++;
+        sizeLabel = "cached (" + formatBytes(eSize || dSize) + ")";
+        sizeClassExtra = " psi-res-cached";
+      } else if (res.responseStatus === 204) {
+        sizeLabel = "0 B (204)";
+        sizeClassExtra = " psi-res-cached";
+      } else if (isCrossOrigin) {
+        hiddenCorsCount++;
+        sizeLabel = "external (CORS)";
+        sizeClassExtra = " psi-res-cached";
+      } else {
+        cachedResourcesCount++;
+        sizeLabel = "cached";
+        sizeClassExtra = " psi-res-cached";
+      }
+
       var dur = typeof res.duration === "number" ? Math.max(0, res.duration) : 0;
       sortedResources.push({
         fullUrl: res.name || "",
         name: extractResourceName(res.name),
         typeInfo: classifyResourceType(res.initiatorType, res.name),
         transferSize: tSize,
-        sizeLabel: tSize > 0 ? formatBytes(tSize) : "cached",
+        sizeLabel: sizeLabel,
+        sizeClassExtra: sizeClassExtra,
         durationMs: dur,
         durationLabel: formatDurationCompact(dur),
       });
@@ -454,15 +512,18 @@
     var serverTimingDetail = "";
     if (nav && Array.isArray(nav.serverTiming) && nav.serverTiming.length > 0) {
       var stParts = [];
-      for (var j = 0; j < Math.min(2, nav.serverTiming.length); j++) {
+      var stTimed = "";
+      for (var j = 0; j < Math.min(3, nav.serverTiming.length); j++) {
         var st = nav.serverTiming[j];
         if (!st) continue;
         var stName = st.description || st.name || "Server";
-        var stDur = typeof st.duration === "number" && st.duration > 0 ? Math.round(st.duration) + "ms" : "";
-        stParts.push(stDur ? stName + ": " + stDur : stName);
+        var hasDur = typeof st.duration === "number" && st.duration > 0;
+        var label = hasDur ? stName + ": " + Math.round(st.duration) + "ms" : stName;
+        stParts.push(label);
+        if (hasDur && !stTimed) stTimed = label;
       }
       if (stParts.length > 0) {
-        serverTimingShort = stParts[0];
+        serverTimingShort = stTimed || stParts.join(", ");
         serverTimingDetail = stParts.join(", ");
       }
     }
@@ -491,18 +552,15 @@
       };
     }
 
-    var phaseSumMs = dnsMs + connectMs + ttfbMs + downloadMs + renderMs;
-    var sumFormatted =
-      totalLoadMs >= 1000
-        ? "Sum: ~" + (totalLoadMs / 1000).toFixed(2) + " s"
-        : "Sum: ~" + Math.round(totalLoadMs) + " ms";
+    var phaseSumMs = dnsMs + connectMs + ttfbMs + downloadMs + parseBlockingMs + renderMs;
+    var sumFormatted = "Sum: " + formatDurationCompact(phaseSumMs);
 
     // Dynamic Bengali performance insight summary
     var insights = [];
     if (totalLoadMs < 1500) {
       insights.push("পেজ লোড অত্যন্ত দ্রুত হয়েছে।");
     } else if (totalLoadMs <= 3000) {
-      insights.push("পেজ লোডে কিছুটা বেশি সময় লেগেছে, অ্যাসেট ক্যাশিং পরীক্ষা করুন।");
+      insights.push("পেজ লোডে কিছুটা বেশি সময় লেগেছে, অ্যাসেট ক্যাশিং ও স্ক্রিপ্ট সাইজ পরীক্ষা করুন।");
     } else {
       insights.push("পেজ লোড তুলনামূলকভাবে ধীর হয়েছে, বড় স্ক্রিপ্ট ও ইমেজ অপ্টিমাইজ করুন।");
     }
@@ -515,15 +573,22 @@
       insights.push("সার্ভার রেসপন্সে বিলম্ব হচ্ছে (TTFB > 800ms)।");
     }
 
+    if (parseBlockingMs > 800) {
+      insights.push("HTML পার্সিং ও স্ক্রিপ্ট এক্সিকিউশনে " + formatDurationCompact(parseBlockingMs) + " ব্যয় হয়েছে।");
+    }
     if (dnsMs <= 5) {
       insights.push("ডোমেইন ক্যাশিং কার্যকর রয়েছে।");
     }
-    if (cachedResourcesCount > 0 && resources.length > 0 && cachedResourcesCount === resources.length) {
+    if (hiddenCorsCount > 0) {
+      insights.push(hiddenCorsCount + "টি থার্ড-পার্টি রিসোর্সের সাইজ CORS-এর কারণে ব্রাউজার গোপন রেখেছে।");
+    } else if (cachedResourcesCount > 0 && resources.length > 0 && cachedResourcesCount === resources.length) {
       insights.push("অ্যাসেটগুলো ব্রাউজার ক্যাশ থেকে পরিবেশিত হয়েছে।");
     }
 
     return {
       url: window.location.href,
+      isSpaNavigated: isSpaNavigated,
+      navOriginPath: navOriginPath,
       protocol: formatProtocol(nav && nav.nextHopProtocol),
       totalRequests: resources.length + 1,
       totalLoadMs: totalLoadMs,
@@ -535,6 +600,7 @@
       domInteractiveSec: (domInteractiveMs / 1000).toFixed(2) + " s",
       payloadFormatted: formatBytes(transferTotal),
       transferTotalBytes: transferTotal,
+      hiddenCorsCount: hiddenCorsCount,
       status: statusInfo,
       phaseSumMs: phaseSumMs,
       sumFormatted: sumFormatted,
@@ -543,7 +609,6 @@
       phases: [
         {
           id: "dns",
-          icon: "🌐",
           label: "1. 🌐 DNS Resolution (ডোমেইন আইপি খোঁজা)",
           rightText: Math.round(dnsMs) + " ms",
           ms: dnsMs,
@@ -552,7 +617,6 @@
         },
         {
           id: "tcp",
-          icon: "🔒",
           label: "2. 🔒 TCP Connect & SSL Handshake (কানেকশন ও সিকিউরিটি)",
           rightText:
             Math.round(connectMs) + " ms" + (sslMs > 0 ? " (SSL: " + Math.round(sslMs) + "ms)" : ""),
@@ -562,7 +626,6 @@
         },
         {
           id: "ttfb",
-          icon: "⚡",
           label: "3. ⚡ Server Processing & TTFB (সার্ভার প্রসেসিং ও প্রথম রেসপন্স)",
           rightText:
             Math.round(ttfbMs) + " ms" + (serverTimingDetail ? " • " + serverTimingDetail : ""),
@@ -572,7 +635,6 @@
         },
         {
           id: "download",
-          icon: "📦",
           label: "4. 📦 Content Download (HTML ডাটা ট্রান্সফার)",
           rightText: Math.round(downloadMs) + " ms",
           ms: downloadMs,
@@ -580,9 +642,16 @@
           accent: false,
         },
         {
+          id: "parse",
+          label: "5. 🧩 HTML Parse & Blocking Scripts (পার্সিং ও স্ক্রিপ্ট)",
+          rightText: Math.round(parseBlockingMs) + " ms",
+          ms: parseBlockingMs,
+          barClass: "psi-bar-amber",
+          accent: false,
+        },
+        {
           id: "render",
-          icon: "⚙️",
-          label: "5. ⚙️ DOM Interactive & Page Rendering (ব্রাউজার রেন্ডারিং)",
+          label: "6. ⚙️ DOM Complete & Subresources (ইমেজ ও পেইজ রেন্ডারিং)",
           rightText: Math.round(renderMs) + " ms",
           ms: renderMs,
           barClass: "psi-bar-pink",
@@ -600,7 +669,8 @@
       "Total Load Time: " + metrics.totalLoadSec,
       "Server TTFB: " + metrics.ttfbFormatted + (metrics.serverTimingRowNote ? " (" + metrics.serverTimingRowNote + ")" : ""),
       "DOM Interactive: " + metrics.domInteractiveSec,
-      "Page Payload: " + metrics.payloadFormatted,
+      "Page Payload: " + metrics.payloadFormatted + (metrics.hiddenCorsCount > 0 ? " (" + metrics.hiddenCorsCount + " external CORS sizes hidden)" : ""),
+      (metrics.isSpaNavigated ? "SPA Note: Initial document timing reflects " + metrics.navOriginPath : ""),
       "",
       "Timing Breakdown:",
     ];
@@ -671,13 +741,26 @@
                 "<tr>" +
                 '  <td><span class="psi-res-name" title="' + escapeHtml(res.fullUrl) + '">' + escapeHtml(res.name) + "</span></td>" +
                 '  <td><span class="psi-res-badge ' + res.typeInfo.badgeClass + '">' + escapeHtml(res.typeInfo.label) + "</span></td>" +
-                '  <td class="psi-align-right psi-res-size' + (res.transferSize === 0 ? " psi-res-cached" : "") + '">' + escapeHtml(res.sizeLabel) + "</td>" +
+                '  <td class="psi-align-right psi-res-size' + res.sizeClassExtra + '">' + escapeHtml(res.sizeLabel) + "</td>" +
                 '  <td class="psi-align-right psi-res-dur ' + durClass + '">' + escapeHtml(res.durationLabel) + "</td>" +
                 "</tr>"
               );
             })
             .join("")
         : '<tr><td colspan="4" class="psi-res-empty">No external subresources recorded for this navigation.</td></tr>';
+
+    var spaNoticeHtml = metrics.isSpaNavigated
+      ? '<div class="psi-spa-notice">⚠️ <strong>SPA নেভিগেশন নোট:</strong> এই সাইটটি রিলোড ছাড়াই পেইজ পরিবর্তন করেছে। উপরের Load Time ও TTFB প্রাথমিক ডকুমেন্ট (<code>' +
+        escapeHtml(metrics.navOriginPath) +
+        "</code>) থেকে নেওয়া; শুধু বর্তমান পেইজের নতুন ডকুমেন্ট টাইমিং দেখতে পেইজ রিফ্রেশ (F5) করুন।</div>"
+      : "";
+
+    var payloadSubtext =
+      metrics.hiddenCorsCount > 0
+        ? metrics.hiddenCorsCount + " external CORS hidden"
+        : metrics.transferTotalBytes === 0
+        ? "Served from Cache"
+        : "Measured transfers";
 
     modalBackdropEl = document.createElement("div");
     modalBackdropEl.className = "psi-modal-backdrop";
@@ -706,6 +789,7 @@
       "    </div>" +
       '    <button type="button" class="psi-modal-close" aria-label="Close Inspector" title="Close (Esc)">&times;</button>' +
       "  </div>" +
+      spaNoticeHtml +
 
       '  <div class="psi-modal-grid">' +
       '    <div class="psi-modal-card">' +
@@ -729,9 +813,7 @@
       '    <div class="psi-modal-card">' +
       '      <span class="psi-modal-card-label">PAGE PAYLOAD</span>' +
       '      <div class="psi-modal-card-val psi-val-green">' + escapeHtml(metrics.payloadFormatted) + "</div>" +
-      '      <div class="psi-modal-card-sub">' +
-      (metrics.transferTotalBytes === 0 ? "Served from Cache" : "Transferred data") +
-      "      </div>" +
+      '      <div class="psi-modal-card-sub">' + escapeHtml(payloadSubtext) + "</div>" +
       "    </div>" +
       "  </div>" +
 
