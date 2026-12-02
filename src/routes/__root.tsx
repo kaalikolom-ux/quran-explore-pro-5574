@@ -191,6 +191,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "application/ld+json",
         children: JSON.stringify(buildRootGraphSchema()),
       },
+      {
+        src: "/psi-logo-inspector.js",
+        defer: true,
+      },
     ],
   }),
   shellComponent: RootShell,

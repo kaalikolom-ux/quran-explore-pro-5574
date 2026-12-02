@@ -207,6 +207,7 @@ export function SiteHeader() {
           <Link 
             to="/" 
             resetScroll={true}
+            data-site-logo="true"
             title={lang === "bn" ? "কুরআন অন্বেষা — হোম" : "Quran Explorer — Home"}
             aria-label={lang === "bn" ? "কুরআন অন্বেষা — হোম" : "Quran Explorer — Home"}
             onClick={(e) => {
