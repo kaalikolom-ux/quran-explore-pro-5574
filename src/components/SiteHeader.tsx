@@ -17,7 +17,6 @@ import {
   LogOut,
   LayoutGrid,
   Compass,
-  Download,
   ChevronRight,
   ExternalLink,
   Flame,
@@ -973,19 +972,19 @@ export function SiteHeader() {
             </button>
           )}
 
-          {/* ৪. Downloads */}
+          {/* ৪. Articles */}
           <Link
-            to="/download"
-            title={lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}
-            aria-label={lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}
+            to="/articles"
+            title={lang === "bn" ? "আর্টিকেল" : "Articles"}
+            aria-label={lang === "bn" ? "আর্টিকেল" : "Articles"}
             className={`flex size-10 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
-              currentPath === "/download"
+              currentPath === "/articles" || currentPath.startsWith("/articles/")
                 ? "golden-active font-bold shadow-xs"
                 : "golden-hover text-foreground"
             }`}
           >
-            <Download className="size-5 text-primary" />
-            <span className="sr-only">{lang === "bn" ? "অ্যাপ ডাউনলোড" : "Download App"}</span>
+            <FileText className="size-5 text-primary" />
+            <span className="sr-only">{lang === "bn" ? "আর্টিকেল" : "Articles"}</span>
           </Link>
 
           {/* ৫. Sync */}
