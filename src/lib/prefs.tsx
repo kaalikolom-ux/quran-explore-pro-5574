@@ -46,6 +46,7 @@ export type Prefs = DisplayLayers & {
   _themeLuxuryGoldV1?: boolean;
   _themeLightDefaultV2?: boolean;
   _themeViewportDefaultV3?: boolean;
+  _themeAlwaysResetV4?: boolean;
   _themeUserSelected?: boolean;
   arabicFontSize: number;
   translationFontSize: number;
@@ -66,6 +67,9 @@ export function isMobileViewport(): boolean {
 export function getViewportDefaultThemeMode(): ThemeMode {
   return isMobileViewport() ? "sepia" : "dark";
 }
+
+// In-memory only override for the current live visit; always resets when leaving/closing/reopening
+let sessionThemeOverride: ThemeMode | null = null;
 
 export const DEFAULT_PREFS: Prefs = {
   lang: "bn",
@@ -226,10 +230,11 @@ export function getStoredSurahAudioPermissions(): SurahAudioPermissions {
 export function getStoredPrefs(): Prefs {
   if (typeof window === "undefined") return DEFAULT_PREFS;
   const vpDefaultMode = getViewportDefaultThemeMode();
+  const activeMode = sessionThemeOverride ?? vpDefaultMode;
   const vpFallback: Prefs = {
     ...DEFAULT_PREFS,
-    themeMode: vpDefaultMode,
-    dark: vpDefaultMode === "dark",
+    themeMode: activeMode,
+    dark: activeMode === "dark",
     _themeLuxuryGoldV1: true,
     _themeLightDefaultV2: true,
     _themeViewportDefaultV3: true,
@@ -269,22 +274,33 @@ export function getStoredPrefs(): Prefs {
       } catch {}
     }
 
-    // Auto-migrate: Mobile defaults to Light Mode (sepia), Desktop defaults to Dark Mode (dark)
-    if (!parsed._themeViewportDefaultV3) {
+    // Never persist manual Light/Dark choice across site exits or tab closes:
+    // Mobile/App always starts in Light Mode (sepia); Desktop always starts in Dark Mode (dark).
+    if (
+      parsed._themeUserSelected ||
+      !parsed._themeAlwaysResetV4 ||
+      parsed.themeMode !== vpDefaultMode ||
+      parsed.dark !== (vpDefaultMode === "dark")
+    ) {
       parsed.themeMode = vpDefaultMode;
       parsed.dark = vpDefaultMode === "dark";
       parsed._themeLuxuryGoldV1 = true;
       parsed._themeLightDefaultV2 = true;
       parsed._themeViewportDefaultV3 = true;
+      parsed._themeAlwaysResetV4 = true;
       parsed._themeUserSelected = false;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
       } catch {}
-    } else if (!parsed._themeUserSelected) {
-      parsed.themeMode = vpDefaultMode;
-      parsed.dark = vpDefaultMode === "dark";
     }
-    return { ...DEFAULT_PREFS, ...parsed };
+
+    return {
+      ...DEFAULT_PREFS,
+      ...parsed,
+      themeMode: activeMode,
+      dark: activeMode === "dark",
+      _themeUserSelected: false,
+    };
   } catch {
     return vpFallback;
   }
@@ -292,7 +308,16 @@ export function getStoredPrefs(): Prefs {
 
 export function savePrefs(newPrefs: Prefs) {
   if (typeof window === "undefined") return;
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(newPrefs));
+  const vpDefaultMode = getViewportDefaultThemeMode();
+  const persistedPrefs = {
+    ...newPrefs,
+    themeMode: vpDefaultMode,
+    dark: vpDefaultMode === "dark",
+    _themeViewportDefaultV3: true,
+    _themeAlwaysResetV4: true,
+    _themeUserSelected: false,
+  };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(persistedPrefs));
   window.dispatchEvent(new Event("prefs-updated"));
 }
 
@@ -535,21 +560,41 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     }
   }, [themeMode]);
 
-  // Keep viewport default synced dynamically across resizes until the user explicitly chooses a theme
+  // Keep viewport default synced dynamically across resizes and bfcache returns (persisted pageshow)
   useEffect(() => {
     const syncViewportTheme = () => {
+      if (sessionThemeOverride !== null) return;
       const current = getStoredPrefs();
-      if (current._themeUserSelected) return;
       const vpMode = getViewportDefaultThemeMode();
       if (current.themeMode !== vpMode || current.dark !== (vpMode === "dark")) {
         setPrefsState({ ...current, themeMode: vpMode, dark: vpMode === "dark" });
       }
     };
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        sessionThemeOverride = null;
+        const vpMode = getViewportDefaultThemeMode();
+        const current = getStoredPrefs();
+        setPrefsState({ ...current, themeMode: vpMode, dark: vpMode === "dark" });
+      }
+    };
     window.addEventListener("resize", syncViewportTheme);
-    return () => window.removeEventListener("resize", syncViewportTheme);
+    window.addEventListener("pageshow", handlePageShow);
+    return () => {
+      window.removeEventListener("resize", syncViewportTheme);
+      window.removeEventListener("pageshow", handlePageShow);
+    };
   }, []);
 
   const updatePref = <K extends keyof Prefs>(key: K, value: Prefs[K]) => {
+    if (key === "themeMode") {
+      setThemeMode(value === "dark" ? "dark" : "sepia");
+      return;
+    }
+    if (key === "dark") {
+      setDark(Boolean(value));
+      return;
+    }
     const current = getStoredPrefs();
     const updated = { ...current, [key]: value };
     setPrefsState(updated);
@@ -682,30 +727,32 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
 
   const setDark = (dark: boolean) => {
     const newMode: ThemeMode = dark ? "dark" : "sepia";
+    sessionThemeOverride = newMode;
     const current = getStoredPrefs();
     const updated: Prefs = {
       ...current,
       dark,
       themeMode: newMode,
       _themeViewportDefaultV3: true,
-      _themeUserSelected: true,
+      _themeUserSelected: false,
     };
     setPrefsState(updated);
-    savePrefs(updated);
+    window.dispatchEvent(new Event("prefs-updated"));
   };
 
   const setThemeMode = (mode: ThemeMode) => {
     const isDark = mode === "dark";
+    sessionThemeOverride = mode;
     const current = getStoredPrefs();
     const updated: Prefs = {
       ...current,
       dark: isDark,
       themeMode: mode,
       _themeViewportDefaultV3: true,
-      _themeUserSelected: true,
+      _themeUserSelected: false,
     };
     setPrefsState(updated);
-    savePrefs(updated);
+    window.dispatchEvent(new Event("prefs-updated"));
   };
 
   const t = (key: string) => {
