@@ -3,12 +3,9 @@ import * as React from "react";
 const MOBILE_BREAKPOINT = 768;
 
 export function useIsMobile() {
-  const [isMobile, setIsMobile] = React.useState<boolean>(() => {
-    if (typeof window !== "undefined") {
-      return window.innerWidth < MOBILE_BREAKPOINT;
-    }
-    return false;
-  });
+  // Always start false on initial hydration pass to match SSR bit-for-bit,
+  // then sync with the actual viewport width in useEffect.
+  const [isMobile, setIsMobile] = React.useState<boolean>(false);
 
   React.useEffect(() => {
     const check = () => {
@@ -28,16 +25,7 @@ export function useIsMobile() {
  */
 export function useResponsivePageSize(desktopSize = 18, mobileSize = 10): number {
   const isMobile = useIsMobile();
-  const [isApp, setIsApp] = React.useState<boolean>(() => {
-    if (typeof window !== "undefined") {
-      return Boolean(
-        (window as any).QuranNative ||
-        navigator.userAgent.includes("QuranExplorer") ||
-        window.innerWidth < MOBILE_BREAKPOINT
-      );
-    }
-    return false;
-  });
+  const [isApp, setIsApp] = React.useState<boolean>(false);
 
   React.useEffect(() => {
     if (typeof window !== "undefined") {

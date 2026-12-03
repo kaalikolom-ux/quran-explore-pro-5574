@@ -164,12 +164,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "sitemap", type: "application/xml", title: "Sitemap", href: "https://www.quraan.bd/sitemap.xml" },
       { rel: "alternate", type: "text/plain", title: "LLMs Context", href: "https://www.quraan.bd/llms.txt" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap",
-      },
       {
         rel: "preload",
         href: "/fonts/noto-sans-bengali-v33.woff2",
@@ -205,7 +199,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="bn" className="theme-sepia">
+    <html lang="bn" className="theme-sepia" suppressHydrationWarning>
       <head>
         <HeadContent />
         <style
@@ -224,6 +218,7 @@ function RootShell({ children }: { children: ReactNode }) {
           }}
         />
         <script
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: `(function(){if(typeof window!=="undefined"){try{var _h=window.location.hash||"";if(_h&&(_h.indexOf("id_token=")!==-1||_h.indexOf("access_token=")!==-1)){var _p=new URLSearchParams(_h.replace(/^#/,""));var _idt=_p.get("id_token");if(_idt){sessionStorage.setItem("quran_pending_google_id_token",_idt);try{localStorage.setItem("quran_pending_google_id_token",_idt);}catch(e){}}var _st=_p.get("state");if(_st){sessionStorage.setItem("quran_pending_google_state",_st);try{localStorage.setItem("quran_pending_google_state",_st);}catch(e){}}}}catch(e){}if(window.location.hostname==="wooniche.com"||window.location.hostname==="www.wooniche.com"||window.location.hostname==="quraan.bd"||window.location.hostname==="quran.wooniche.com"||window.location.hostname.endsWith(".workers.dev")){try{var t=localStorage.getItem("quran_auth_token_v1")||localStorage.getItem("quran_explorer_session_v1");if(t){var tok=typeof t==="string"&&t.startsWith("{")?(JSON.parse(t).token||JSON.parse(t).access_token):t;if(tok){document.cookie="quran_anwesha_token="+tok+"; path=/; domain=.quraan.bd; max-age="+(3600*24*30)+"; SameSite=Lax; Secure";}}}catch(err){}window.location.replace("https://www.quraan.bd"+window.location.pathname+window.location.search+window.location.hash);return;}try{var isMob=window.innerWidth<768||Boolean(window.QuranNative)||(navigator.userAgent||"").indexOf("QuranExplorer")!==-1;var vpMode=isMob?"sepia":"dark";var raw=localStorage.getItem("quran_explorer_unified_prefs_v1");if(raw){var p=JSON.parse(raw);if(p&&(!p._themeAlwaysResetV4||p._themeUserSelected||p.themeMode!==vpMode||p.dark!==(vpMode==="dark"))){p._themeLuxuryGoldV1=true;p._themeLightDefaultV2=true;p._themeViewportDefaultV3=true;p._themeAlwaysResetV4=true;p._themeUserSelected=false;p.themeMode=vpMode;p.dark=vpMode==="dark";try{localStorage.setItem("quran_explorer_unified_prefs_v1",JSON.stringify(p));}catch(err){}}}document.documentElement.classList.remove("dark","theme-sepia");document.documentElement.classList.add(vpMode==="dark"?"dark":"theme-sepia");var mt=document.querySelector('meta[name="theme-color"]');if(mt){mt.setAttribute("content",vpMode==="dark"?"#26292e":"#e0ceba");}}catch(e){var fbDark=typeof window!=="undefined"&&window.innerWidth>=768&&!window.QuranNative;document.documentElement.classList.remove("dark","theme-sepia");document.documentElement.classList.add(fbDark?"dark":"theme-sepia");}}})();`,
           }}
@@ -273,6 +268,23 @@ function RootComponent() {
   const isEmbedRoute = pathname.startsWith("/embed");
   const isBareLayout = isAdminRoute || isEmbedRoute;
   const showHoneycomb = shouldShowHoneycombBackground(pathname);
+
+  // Load secondary decorative display fonts asynchronously after initial paint & hydration
+  // so they never block FCP/LCP or trigger unused-preconnect audit warnings.
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    if (document.getElementById("google-display-fonts")) return;
+    const timer = window.setTimeout(() => {
+      if (document.getElementById("google-display-fonts")) return;
+      const link = document.createElement("link");
+      link.id = "google-display-fonts";
+      link.rel = "stylesheet";
+      link.href =
+        "https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap";
+      document.head.appendChild(link);
+    }, 2000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   if (isEmbedRoute) {
     return (

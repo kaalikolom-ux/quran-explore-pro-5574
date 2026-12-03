@@ -18,15 +18,7 @@ export function SocialShareBar({
   lang = "bn",
 }: SocialShareBarProps) {
   const [copied, setCopied] = useState(false);
-  const [activeUrl, setActiveUrl] = useState<string>(() => {
-    if (url && url !== "https://www.quraan.bd/" && url !== "https://www.quraan.bd") {
-      return url;
-    }
-    if (typeof window !== "undefined" && window.location.href) {
-      return window.location.href;
-    }
-    return url || "https://www.quraan.bd/";
-  });
+  const [activeUrl, setActiveUrl] = useState<string>(() => url || "https://www.quraan.bd/");
 
   React.useEffect(() => {
     if (typeof window !== "undefined") {

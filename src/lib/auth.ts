@@ -249,8 +249,8 @@ export function onAuthChange(callback: (session: Session | null) => void) {
 }
 
 export function useSession() {
-  const [session, setSession] = useState<Session | null>(() => _currentSession);
-  const [loading, setLoading] = useState<boolean>(() => (typeof window === "undefined" ? true : !_sessionLoaded));
+  const [session, setSession] = useState<Session | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     const handler = (s: Session | null) => {

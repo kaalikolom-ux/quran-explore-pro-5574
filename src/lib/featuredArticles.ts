@@ -141,7 +141,9 @@ export function useFeaturedArticles() {
       }
     },
     initialData: DEFAULT_FEATURED,
-    staleTime: 60 * 1000, // 1 minute fresh time
+    staleTime: 5 * 60 * 1000, // 5 minutes fresh time so initial load doesn't double-fetch
+    refetchOnMount: false,
+    refetchOnWindowFocus: false,
     refetchInterval: 5 * 60 * 1000, // Background poll every 5 minutes
   });
 }

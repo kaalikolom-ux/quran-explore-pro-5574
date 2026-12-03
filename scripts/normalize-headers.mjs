@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { transformSync } from "esbuild";
 
 export function normalizeHeadersFile(filePath) {
   if (!fs.existsSync(filePath)) {
@@ -180,4 +181,23 @@ if (fs.existsSync(targetPath)) {
 const publicPath = path.resolve("public/_headers");
 if (fs.existsSync(publicPath)) {
   normalizeHeadersFile(publicPath);
+}
+
+// Minify public runtime scripts copied verbatim into .output/public during build
+const inspectorBuiltPath = path.resolve(".output/public/psi-logo-inspector.js");
+if (fs.existsSync(inspectorBuiltPath)) {
+  try {
+    const rawJs = fs.readFileSync(inspectorBuiltPath, "utf-8");
+    const result = transformSync(rawJs, {
+      loader: "js",
+      minify: true,
+      target: "es2020",
+    });
+    fs.writeFileSync(inspectorBuiltPath, result.code, "utf-8");
+    console.log(
+      `[normalize-headers] Minified psi-logo-inspector.js (${rawJs.length} -> ${result.code.length} bytes)`
+    );
+  } catch (err) {
+    console.warn("[normalize-headers] Failed to minify psi-logo-inspector.js:", err?.message || err);
+  }
 }

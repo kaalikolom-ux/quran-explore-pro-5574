@@ -782,10 +782,12 @@ export function SiteHeader() {
               className="btn-logo-outline relative flex size-8.5 items-center justify-center rounded-xl transition-all cursor-pointer group shrink-0 active:scale-95"
             >
               <span className="transition-transform duration-200 group-hover:scale-115 [&>svg]:text-current">
-                {getThemeDetails().icon}
+                <Sun className="size-4 text-[#0f5c4d] dark:hidden" />
+                <Moon className="hidden size-4 text-[#e0ceba] dark:block" />
               </span>
               <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-[#0f5c4d] text-white dark:bg-[#e0ceba] dark:text-[#26292e] text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
-                {getThemeDetails().num}
+                <span className="dark:hidden">1</span>
+                <span className="hidden dark:inline">2</span>
               </span>
             </button>
 
@@ -935,10 +937,12 @@ export function SiteHeader() {
             className="relative golden-hover flex size-10 items-center justify-center rounded-xl text-foreground transition-all cursor-pointer group active:scale-95"
           >
             <span className="transition-transform duration-200 group-hover:scale-115 [&>svg]:size-5 [&>svg]:text-current">
-              {getThemeDetails().icon}
+              <Sun className="size-4 text-[#0f5c4d] dark:hidden" />
+              <Moon className="hidden size-4 text-[#e0ceba] dark:block" />
             </span>
             <span className="absolute top-0.5 right-0.5 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-[#0f5c4d] text-white dark:bg-[#e0ceba] dark:text-[#26292e] text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
-              {getThemeDetails().num}
+              <span className="dark:hidden">1</span>
+              <span className="hidden dark:inline">2</span>
             </span>
           </button>
 

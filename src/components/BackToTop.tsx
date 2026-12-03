@@ -13,6 +13,7 @@ export function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    let rafId = 0;
     const handleScroll = () => {
       if (typeof window !== "undefined") {
         // Show after scrolling 250px down
@@ -21,10 +22,11 @@ export function BackToTop() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    rafId = window.requestAnimationFrame(handleScroll);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.cancelAnimationFrame(rafId);
     };
   }, []);
 

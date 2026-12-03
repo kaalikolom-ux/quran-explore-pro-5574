@@ -146,7 +146,7 @@ export function ArticleCard({
     <Link
       to="/articles/$slug"
       params={{ slug }}
-      className={`group article-card relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-[#fffaf3] dark:bg-[#2e3238] hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 cursor-pointer overflow-hidden contain-paint text-left ${className}`}
+      className={`group article-card relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-[#fffaf3] dark:bg-[#2e3238] hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-300 cursor-pointer overflow-hidden contain-paint text-left ${className}`}
     >
 
       <div className="relative z-10 flex flex-col justify-between h-full w-full">

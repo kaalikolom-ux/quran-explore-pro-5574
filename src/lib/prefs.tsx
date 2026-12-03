@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 
 export type DisplayLayers = {
   showArabic: boolean;
@@ -364,19 +364,28 @@ type PrefsContextType = {
 const PrefsContext = createContext<PrefsContextType | null>(null);
 
 export function PrefsProvider({ children }: { children: React.ReactNode }) {
-  const [prefs, setPrefsState] = useState<Prefs>(getStoredPrefs);
-  const [publicPermissions, setPublicPermissions] = useState<PublicDisplayPermissions>(getStoredPublicPermissions);
-  const [surahAudioPermissions, setSurahAudioPermissions] = useState<SurahAudioPermissions>(getStoredSurahAudioPermissions);
-  const [translationAudioPermissions, setTranslationAudioPermissions] = useState<TranslationAudioPermissions>(getStoredTranslationAudioPermissions);
+  // Always start with SSR-matching defaults during initial hydration pass so
+  // Desktop dark mode / stored client prefs never cause React hydration mismatch (#418).
+  // The pre-paint <head> script already sets html.dark / .theme-sepia at 0ms.
+  const [prefs, setPrefsState] = useState<Prefs>(DEFAULT_PREFS);
+  const [publicPermissions, setPublicPermissions] = useState<PublicDisplayPermissions>(DEFAULT_PUBLIC_PERMISSIONS);
+  const [surahAudioPermissions, setSurahAudioPermissions] = useState<SurahAudioPermissions>({});
+  const [translationAudioPermissions, setTranslationAudioPermissions] = useState<TranslationAudioPermissions>(DEFAULT_TRANSLATION_AUDIO_PERMISSIONS);
   const [userPermissions, setUserPermissions] = useState<PublicDisplayPermissions | null>(null);
+  const hasSyncedClientPrefsRef = useRef(false);
 
   useEffect(() => {
-    const handleUpdate = () => {
-      setPrefsState(getStoredPrefs());
-      setPublicPermissions(getStoredPublicPermissions());
-      setSurahAudioPermissions(getStoredSurahAudioPermissions());
-      setTranslationAudioPermissions(getStoredTranslationAudioPermissions());
+    const syncIfChanged = <T,>(setter: React.Dispatch<React.SetStateAction<T>>, nextVal: T) => {
+      setter((prev) => (JSON.stringify(prev) === JSON.stringify(nextVal) ? prev : nextVal));
     };
+    const handleUpdate = () => {
+      syncIfChanged(setPrefsState, getStoredPrefs());
+      syncIfChanged(setPublicPermissions, getStoredPublicPermissions());
+      syncIfChanged(setSurahAudioPermissions, getStoredSurahAudioPermissions());
+      syncIfChanged(setTranslationAudioPermissions, getStoredTranslationAudioPermissions());
+    };
+    hasSyncedClientPrefsRef.current = true;
+    handleUpdate();
     window.addEventListener("prefs-updated", handleUpdate);
     window.addEventListener("public-perms-updated", handleUpdate);
     window.addEventListener("surah-audio-perms-updated", handleUpdate);
@@ -402,17 +411,20 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
           ...DEFAULT_PUBLIC_PERMISSIONS,
           ...data.public_display_permissions,
         };
-        setPublicPermissions(merged);
+        setPublicPermissions((prev) => (JSON.stringify(prev) === JSON.stringify(merged) ? prev : merged));
         try {
           localStorage.setItem(PUBLIC_PERMS_STORAGE_KEY, JSON.stringify(merged));
         } catch {}
       }
       if (data.surah_audio_permissions) {
-        setSurahAudioPermissions(data.surah_audio_permissions);
+        const nextSurahAudio = data.surah_audio_permissions;
+        setSurahAudioPermissions((prev) =>
+          JSON.stringify(prev) === JSON.stringify(nextSurahAudio) ? prev : nextSurahAudio
+        );
         try {
           localStorage.setItem(
             SURAH_AUDIO_PERMS_STORAGE_KEY,
-            JSON.stringify(data.surah_audio_permissions)
+            JSON.stringify(nextSurahAudio)
           );
         } catch {}
       }
@@ -421,7 +433,9 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
           ...DEFAULT_TRANSLATION_AUDIO_PERMISSIONS,
           ...data.translation_audio_permissions,
         };
-        setTranslationAudioPermissions(merged);
+        setTranslationAudioPermissions((prev) =>
+          JSON.stringify(prev) === JSON.stringify(merged) ? prev : merged
+        );
         try {
           localStorage.setItem(
             TRANSLATION_AUDIO_PERMS_STORAGE_KEY,
@@ -545,6 +559,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const themeMode: ThemeMode = prefs.themeMode === "dark" ? "dark" : "sepia";
 
   useEffect(() => {
+    if (!hasSyncedClientPrefsRef.current) return;
     const root = document.documentElement;
     root.classList.remove("dark", "theme-sepia");
 

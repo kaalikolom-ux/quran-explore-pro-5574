@@ -46,9 +46,8 @@ export function useCategories() {
   return useQuery({
     queryKey: ["categories"],
     initialData: STATIC_CATEGORIES as any,
-    initialDataUpdatedAt: 0,
-    staleTime: 60 * 1000,
-    refetchOnMount: "always",
+    staleTime: 5 * 60 * 1000,
+    refetchOnMount: false,
     refetchOnWindowFocus: false,
     queryFn: async () => {
       // 1. Try public API first (Cloudflare D1 Edge)

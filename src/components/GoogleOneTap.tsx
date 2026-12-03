@@ -43,17 +43,43 @@ export function GoogleOneTap() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   
   const [isSigningIn, setIsSigningIn] = useState(false);
-  const [pillDismissed, setPillDismissed] = useState<boolean>(() => {
-    if (typeof window === "undefined") return true;
-    return sessionStorage.getItem("google_one_tap_pill_dismissed") === "true";
-  });
+  const [pillDismissed, setPillDismissed] = useState<boolean>(true);
+  const [shouldBootGis, setShouldBootGis] = useState<boolean>(false);
   const [gisPromptTriggered, setGisPromptTriggered] = useState(false);
   const [gisLoaded, setGisLoaded] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
+  // Defer Google Identity Services (100 KiB+) & fallback pill until user interaction or 4.5s idle
+  // so SSR hydration matches 100% and main-thread TBT stays clean during initial load.
+  useEffect(() => {
+    if (typeof window === "undefined" || user) return;
+    let done = false;
+    const activate = () => {
+      if (done) return;
+      done = true;
+      setShouldBootGis(true);
+      try {
+        setPillDismissed(sessionStorage.getItem("google_one_tap_pill_dismissed") === "true");
+      } catch {}
+      cleanup();
+    };
+    const cleanup = () => {
+      clearTimeout(timer);
+      window.removeEventListener("pointerdown", activate);
+      window.removeEventListener("keydown", activate);
+      window.removeEventListener("scroll", activate);
+    };
+    const timer = window.setTimeout(activate, 4500);
+    window.addEventListener("pointerdown", activate, { passive: true, once: true });
+    window.addEventListener("keydown", activate, { passive: true, once: true });
+    window.addEventListener("scroll", activate, { passive: true, once: true });
+    return cleanup;
+  }, [user]);
+
   // 1. Fetch Google One Tap Settings from Cloudflare D1 / Public Settings first
   const settingsQuery = useQuery({
     queryKey: ["site-settings-google-one-tap"],
+    enabled: !user && shouldBootGis,
     staleTime: 5 * 60 * 1000,
     queryFn: async (): Promise<GoogleOneTapConfig> => {
       try {
@@ -77,7 +103,7 @@ export function GoogleOneTap() {
   // 2. Load Google Identity Services (GIS) script
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (user || !isEnabled) return;
+    if (user || !isEnabled || !shouldBootGis) return;
 
     if (window.google?.accounts?.id) {
       setGisLoaded(true);

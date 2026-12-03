@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import React, { useMemo, useState, useDeferredValue, useEffect } from "react";
 import {
   ArrowRight,
@@ -238,6 +238,7 @@ function getCleanExcerpt(excerpt?: string | null, body?: string | null, maxLengt
 
 function HomePage() {
   const { t, lang } = usePrefs();
+  const queryClient = useQueryClient();
   const { isAdmin } = useIsAdmin();
   const categoriesQuery = useCategories();
   const [term, setTerm] = useState("");
@@ -266,16 +267,9 @@ function HomePage() {
 
   const articles = useQuery({
     queryKey: ["articles", "published", "home"],
-    initialData: () => {
-      const syncCached = getSyncCachedArticles();
-      if (syncCached.length > 0) {
-        return syncCached;
-      }
-      return STATIC_HOME_ARTICLES as any;
-    },
-    initialDataUpdatedAt: 0,
-    refetchOnMount: true,
-    staleTime: 15 * 1000,
+    initialData: () => STATIC_HOME_ARTICLES as any,
+    refetchOnMount: false,
+    staleTime: 5 * 60 * 1000,
     queryFn: async () => {
       try {
         let apiArticles: any[] = [];
@@ -322,11 +316,15 @@ function HomePage() {
         const cachedArticles = (await getCachedDynamicArticles().catch(() => [])) || [];
         const combinedMap = new Map<string, any>();
 
+        for (const item of STATIC_HOME_ARTICLES) {
+          const key = item.slug || item.id;
+          if (key) combinedMap.set(key, item);
+        }
+
         const mergeItem = (item: any) => {
           const key = item.slug || item.id;
           if (!key) return;
           const existing = combinedMap.get(key);
-          const staticMatch = STATIC_HOME_ARTICLES.find((s) => s.slug === key || s.id === key);
           const itemTitleEnValid = item.title_en && !hasBengaliCharacters(item.title_en);
           const existingTitleEnValid =
             existing?.title_en && !hasBengaliCharacters(existing.title_en);
@@ -334,9 +332,8 @@ function HomePage() {
             ? item.title_en
             : existingTitleEnValid
               ? existing.title_en
-              : staticMatch?.title_en || item.title_en;
-          const finalExcerptEn =
-            item.excerpt_en || existing?.excerpt_en || staticMatch?.excerpt_en || null;
+              : item.title_en;
+          const finalExcerptEn = item.excerpt_en || existing?.excerpt_en || null;
 
           combinedMap.set(key, {
             ...(existing || {}),
@@ -345,11 +342,6 @@ function HomePage() {
             excerpt_en: finalExcerptEn,
           });
         };
-
-        for (const item of STATIC_HOME_ARTICLES) {
-          const key = item.slug || item.id;
-          if (key) combinedMap.set(key, item);
-        }
 
         for (const item of cachedArticles) {
           mergeItem(item);
@@ -377,6 +369,17 @@ function HomePage() {
       }
     },
   });
+
+  useEffect(() => {
+    const syncCached = getSyncCachedArticles();
+    if (syncCached.length > 0 && syncCached.length !== STATIC_HOME_ARTICLES.length) {
+      queryClient.setQueryData(["articles", "published", "home"], syncCached);
+    }
+    const refreshTimer = window.setTimeout(() => {
+      void articles.refetch();
+    }, 5500);
+    return () => window.clearTimeout(refreshTimer);
+  }, [queryClient]);
 
   useEffect(() => {
     const handleSync = () => {
@@ -910,7 +913,7 @@ function HomePage() {
                     params={{ id: String(c.id) }}
                     search={targetAyah ? { ayah: targetAyah } : undefined}
                     rel={targetAyah ? "nofollow" : undefined}
-                    className="card-soft progressive-surah-card group flex items-center justify-between gap-2.5 sm:gap-4 p-3 sm:p-4 transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] cursor-pointer w-full min-w-0 max-w-full overflow-hidden"
+                    className="card-soft progressive-surah-card group flex items-center justify-between gap-2.5 sm:gap-4 p-3 sm:p-4 transition-[transform,box-shadow,border-color] hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] cursor-pointer w-full min-w-0 max-w-full overflow-hidden"
                   >
                     <span className="flex size-9 sm:size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-xs sm:text-sm font-semibold text-accent-foreground">
                       {localNumber(c.id, lang)}

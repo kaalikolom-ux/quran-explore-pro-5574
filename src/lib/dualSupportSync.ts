@@ -902,21 +902,29 @@ export function useDualSupportSync() {
     window.addEventListener("online", onOnline);
     window.addEventListener("offline", onOffline);
 
-    // Initial check on mount: perform lightweight background sync once (deferred to idle)
+    // Initial check on mount: defer lightweight background sync well after FCP/LCP/TBT window
+    let bootTimer: number | undefined;
+    let idleId: number | undefined;
     if (isInitialMount.current) {
       isInitialMount.current = false;
-      if (typeof window !== "undefined" && "requestIdleCallback" in window) {
-        (window as any).requestIdleCallback(() => {
-          performDualSync(queryClient, { lightBoot: true }).catch(() => {});
-        });
-      } else {
-        setTimeout(() => {
-          performDualSync(queryClient, { lightBoot: true }).catch(() => {});
-        }, 2500);
+      if (typeof window !== "undefined") {
+        bootTimer = window.setTimeout(() => {
+          if ("requestIdleCallback" in window) {
+            idleId = (window as any).requestIdleCallback(() => {
+              performDualSync(queryClient, { lightBoot: true }).catch(() => {});
+            });
+          } else {
+            performDualSync(queryClient, { lightBoot: true }).catch(() => {});
+          }
+        }, 6000);
       }
     }
 
     return () => {
+      if (bootTimer !== undefined) window.clearTimeout(bootTimer);
+      if (idleId !== undefined && typeof window !== "undefined" && "cancelIdleCallback" in window) {
+        (window as any).cancelIdleCallback(idleId);
+      }
       listeners.delete(setStatus);
       window.removeEventListener("online", onOnline);
       window.removeEventListener("offline", onOffline);
