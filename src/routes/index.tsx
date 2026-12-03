@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import React, { useMemo, useState, useDeferredValue, useEffect } from "react";
 import {
   ArrowRight,
@@ -27,19 +27,7 @@ const GlobalSearchDialog = React.lazy(() =>
 );
 import { searchQuranSurahs, ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
 import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
-import { STATIC_CATEGORIES, isArticleInVisibleCategory } from "@/lib/staticCategories";
-import { STATIC_HOME_ARTICLES } from "@/lib/staticHomeArticles";
-import { useCategories } from "@/lib/menu";
-import { Pagination } from "@/components/ui/pagination";
-import { useResponsivePageSize } from "@/hooks/use-mobile";
-import {
-  getCachedDynamicArticles,
-  cacheDynamicArticles,
-  getSyncCachedArticles,
-} from "@/lib/dualSupportSync";
 import { SocialShareBar } from "@/components/SocialShareBar";
-import { hasBengaliCharacters } from "@/lib/articleTranslation";
-import { ArticleCard } from "@/components/ArticleCard";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 const HOME_FEATURED_TOPICS = [
@@ -224,28 +212,13 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-function getCleanExcerpt(excerpt?: string | null, body?: string | null, maxLength = 130): string {
-  if (excerpt && excerpt.trim().length > 0) {
-    return excerpt.trim();
-  }
-  if (!body) return "বিস্তারিত প্রবন্ধটি পড়তে ক্লিক করুন...";
-  const clean = body
-    .replace(/<[^>]*>?/gm, "")
-    .replace(/\s+/g, " ")
-    .trim();
-  return clean.length > maxLength ? `${clean.slice(0, maxLength)}...` : clean;
-}
-
 function HomePage() {
   const { t, lang } = usePrefs();
-  const queryClient = useQueryClient();
   const { isAdmin } = useIsAdmin();
-  const categoriesQuery = useCategories();
   const [term, setTerm] = useState("");
   const deferredTerm = useDeferredValue(term);
   const [searchDialogOpen, setSearchDialogOpen] = useState(false);
   const [searchDialogQuery, setSearchDialogQuery] = useState("");
-  const [homeArticlePage, setHomeArticlePage] = useState(1);
   const chapters = useQuery({
     ...chaptersQuery(lang),
     initialData: () =>
@@ -264,131 +237,6 @@ function HomePage() {
     setSearchDialogQuery(q);
     setSearchDialogOpen(true);
   };
-
-  const articles = useQuery({
-    queryKey: ["articles", "published", "home"],
-    initialData: () => STATIC_HOME_ARTICLES as any,
-    refetchOnMount: false,
-    staleTime: 5 * 60 * 1000,
-    queryFn: async () => {
-      try {
-        let apiArticles: any[] = [];
-        try {
-          const isLocalOrApp =
-            typeof window !== "undefined" &&
-            (window.location.hostname.includes("androidplatform.net") ||
-              window.location.hostname === "localhost" ||
-              window.location.protocol === "file:");
-          const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
-          const controller = new AbortController();
-          const timeout = setTimeout(() => controller.abort(), 6000);
-          const res = await fetch(`${baseUrl}/api/public/articles?t=${Date.now()}`, {
-            cache: "no-store",
-            signal: controller.signal,
-            headers: { Accept: "application/json", "Cache-Control": "no-cache" },
-          });
-          clearTimeout(timeout);
-          if (res.ok) {
-            const json = await res.json();
-            if (json && Array.isArray(json.articles)) {
-              apiArticles = json.articles;
-              cacheDynamicArticles(json.articles).catch(() => {});
-            }
-          }
-        } catch {
-          // Ignore API fetch error
-        }
-
-        let dbArticles: any[] = [];
-        if (apiArticles.length === 0) {
-          try {
-            const { supabase } = await import("@/integrations/supabase/client");
-            const { data } = await supabase
-              .from("articles")
-              .select(
-                "*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted, show_in_menu)",
-              )
-              .eq("published", true)
-              .order("created_at", { ascending: false });
-            if (data) dbArticles = data;
-          } catch {}
-        }
-        const cachedArticles = (await getCachedDynamicArticles().catch(() => [])) || [];
-        const combinedMap = new Map<string, any>();
-
-        for (const item of STATIC_HOME_ARTICLES) {
-          const key = item.slug || item.id;
-          if (key) combinedMap.set(key, item);
-        }
-
-        const mergeItem = (item: any) => {
-          const key = item.slug || item.id;
-          if (!key) return;
-          const existing = combinedMap.get(key);
-          const itemTitleEnValid = item.title_en && !hasBengaliCharacters(item.title_en);
-          const existingTitleEnValid =
-            existing?.title_en && !hasBengaliCharacters(existing.title_en);
-          const finalTitleEn = itemTitleEnValid
-            ? item.title_en
-            : existingTitleEnValid
-              ? existing.title_en
-              : item.title_en;
-          const finalExcerptEn = item.excerpt_en || existing?.excerpt_en || null;
-
-          combinedMap.set(key, {
-            ...(existing || {}),
-            ...item,
-            title_en: finalTitleEn,
-            excerpt_en: finalExcerptEn,
-          });
-        };
-
-        for (const item of cachedArticles) {
-          mergeItem(item);
-        }
-
-        for (const item of dbArticles) {
-          mergeItem(item);
-        }
-
-        for (const item of apiArticles) {
-          mergeItem(item);
-        }
-
-        const sorted = Array.from(combinedMap.values()).sort((a: any, b: any) => {
-          const timeA = new Date(a.created_at || a.published_at || 0).getTime();
-          const timeB = new Date(b.created_at || b.published_at || 0).getTime();
-          return timeB - timeA;
-        });
-
-        return sorted;
-      } catch {
-        const syncCached = getSyncCachedArticles();
-        if (syncCached.length > 0) return syncCached;
-        return STATIC_HOME_ARTICLES;
-      }
-    },
-  });
-
-  useEffect(() => {
-    const syncCached = getSyncCachedArticles();
-    if (syncCached.length > 0 && syncCached.length !== STATIC_HOME_ARTICLES.length) {
-      queryClient.setQueryData(["articles", "published", "home"], syncCached);
-    }
-    const refreshTimer = window.setTimeout(() => {
-      void articles.refetch();
-    }, 5500);
-    return () => window.clearTimeout(refreshTimer);
-  }, [queryClient]);
-
-  useEffect(() => {
-    const handleSync = () => {
-      articles.refetch();
-      categoriesQuery.refetch();
-    };
-    window.addEventListener("quran:articles-synced", handleSync);
-    return () => window.removeEventListener("quran:articles-synced", handleSync);
-  }, [articles, categoriesQuery]);
 
   useEffect(() => {
     const handleScrollHero = () => {
@@ -461,21 +309,6 @@ function HomePage() {
     // সরাসরি সুরার সাথে না মিললে গ্লোবাল সার্চ ডায়ালগ ওপেন করা
     handleOpenSearchWith(rawTerm);
   };
-
-  const homePostsPerPage = useResponsivePageSize(18, 10);
-  const categoriesList = categoriesQuery.data || STATIC_CATEGORIES;
-  const homeArticlesList = useMemo(() => {
-    const list = articles.data || [];
-    if (isAdmin) return list;
-
-    return list.filter((art: any) => isArticleInVisibleCategory(art, categoriesList));
-  }, [articles.data, categoriesList, isAdmin]);
-  const homeTotalPages = Math.max(1, Math.ceil(homeArticlesList.length / homePostsPerPage));
-  const safeHomeArticlePage = Math.min(homeArticlePage, homeTotalPages);
-  const displayedHomeArticles = homeArticlesList.slice(
-    (safeHomeArticlePage - 1) * homePostsPerPage,
-    safeHomeArticlePage * homePostsPerPage,
-  );
 
   return (
     <div>
@@ -649,29 +482,15 @@ function HomePage() {
               variant="ghost"
               className="btn-logo-outline h-11 sm:h-12 w-full rounded-xl transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
             >
-              <a
-                href="#latest-articles-section"
-                onClick={(e) => {
-                  e.preventDefault();
-                  const el = document.getElementById("latest-articles-section");
-                  if (el) {
-                    el.scrollIntoView({ behavior: "smooth", block: "start" });
-                    setTimeout(() => {
-                      const rect = el.getBoundingClientRect();
-                      const headerOffset = window.innerWidth < 1024 ? 100 : 64;
-                      if (Math.abs(rect.top - headerOffset) > 40) {
-                        el.scrollIntoView({ behavior: "smooth", block: "start" });
-                      }
-                    }, 450);
-                  }
-                }}
+              <Link
+                to="/articles"
                 className="flex items-center justify-center gap-2"
               >
                 <FileText className="size-4 shrink-0 text-[#0f5c4d] dark:text-[#e0ceba] transition-colors" />
                 <span className="font-semibold transition-colors">
                   {lang === "bn" ? "আর্টিকেল" : "Articles"}
                 </span>
-              </a>
+              </Link>
             </Button>
 
             <Button
@@ -1017,62 +836,6 @@ function HomePage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* আর্টিকেল সেকশন */}
-      <section
-        id="latest-articles-section"
-        className="border-t border-border bg-secondary/20 scroll-mt-24 lg:scroll-mt-16 section-deferred"
-      >
-        <div className="mx-auto w-full max-w-6xl px-4 py-14">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <h2 className="text-2xl font-semibold text-foreground">{t("latestArticles")}</h2>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {lang === "bn"
-                  ? "কুরআনের গবেষণা, তাফসির ও সমসাময়িক প্রবন্ধসমূহ"
-                  : "Quranic research, reflections, and contemporary articles"}
-              </p>
-            </div>
-            <Link
-              to="/articles"
-              className="btn-logo inline-flex items-center gap-2 rounded-xl font-bold px-4 py-2 text-xs sm:text-sm transition-all duration-200 hover:scale-[1.02] active:scale-95 shrink-0 cursor-pointer"
-            >
-              <span>{lang === "bn" ? "সকল প্রবন্ধ" : "All Articles"}</span>
-              <ArrowRight className="size-4 shrink-0" />
-            </Link>
-          </div>
-          {homeArticlesList.length > 0 ? (
-            <>
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 w-full min-w-0 items-stretch">
-                {displayedHomeArticles.map((a: any) => (
-                  <ArticleCard key={a.id || a.slug} article={a} lang={lang} />
-                ))}
-              </div>
-
-              {homeTotalPages > 1 && (
-                <div className="mt-8">
-                  <Pagination
-                    currentPage={safeHomeArticlePage}
-                    totalPages={homeTotalPages}
-                    totalItems={homeArticlesList.length}
-                    itemsPerPage={homePostsPerPage}
-                    onPageChange={(p) => {
-                      setHomeArticlePage(p);
-                      const el = document.getElementById("latest-articles-section");
-                      if (el) {
-                        el.scrollIntoView({ behavior: "smooth", block: "start" });
-                      }
-                    }}
-                    scrollToId="latest-articles-section"
-                  />
-                </div>
-              )}
-            </>
-          ) : (
-            <p className="mt-6 text-sm text-muted-foreground font-medium">{t("noArticles")}</p>
-          )}
         </div>
       </section>
 
