@@ -43,12 +43,29 @@ export type Prefs = DisplayLayers & {
   lang: "bn" | "en";
   dark: boolean;
   themeMode?: ThemeMode;
+  _themeLuxuryGoldV1?: boolean;
+  _themeLightDefaultV2?: boolean;
+  _themeViewportDefaultV3?: boolean;
+  _themeUserSelected?: boolean;
   arabicFontSize: number;
   translationFontSize: number;
   audioPlaybackMode: AudioPlaybackMode;
   translationAudioTrack: TranslationAudioTrack;
   wordByWordMode: WordByWordMode;
 };
+
+export function isMobileViewport(): boolean {
+  if (typeof window === "undefined") return true;
+  return Boolean(
+    window.innerWidth < 768 ||
+      (window as any).QuranNative ||
+      (typeof navigator !== "undefined" && navigator.userAgent.includes("QuranExplorer"))
+  );
+}
+
+export function getViewportDefaultThemeMode(): ThemeMode {
+  return isMobileViewport() ? "sepia" : "dark";
+}
 
 export const DEFAULT_PREFS: Prefs = {
   lang: "bn",
@@ -208,9 +225,19 @@ export function getStoredSurahAudioPermissions(): SurahAudioPermissions {
 
 export function getStoredPrefs(): Prefs {
   if (typeof window === "undefined") return DEFAULT_PREFS;
+  const vpDefaultMode = getViewportDefaultThemeMode();
+  const vpFallback: Prefs = {
+    ...DEFAULT_PREFS,
+    themeMode: vpDefaultMode,
+    dark: vpDefaultMode === "dark",
+    _themeLuxuryGoldV1: true,
+    _themeLightDefaultV2: true,
+    _themeViewportDefaultV3: true,
+    _themeUserSelected: false,
+  };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_PREFS;
+    if (!raw) return vpFallback;
     const parsed = JSON.parse(raw);
     if (parsed.arabicFontSize === 28) parsed.arabicFontSize = 22;
     if (parsed.translationFontSize === 15) parsed.translationFontSize = 12;
@@ -242,19 +269,24 @@ export function getStoredPrefs(): Prefs {
       } catch {}
     }
 
-    // Auto-migrate: Ensure Light Champagne Sand (#e0ceba) is the guaranteed default
-    if (!parsed._themeLightDefaultV2) {
-      parsed.themeMode = "sepia";
-      parsed.dark = false;
+    // Auto-migrate: Mobile defaults to Light Mode (sepia), Desktop defaults to Dark Mode (dark)
+    if (!parsed._themeViewportDefaultV3) {
+      parsed.themeMode = vpDefaultMode;
+      parsed.dark = vpDefaultMode === "dark";
       parsed._themeLuxuryGoldV1 = true;
       parsed._themeLightDefaultV2 = true;
+      parsed._themeViewportDefaultV3 = true;
+      parsed._themeUserSelected = false;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
       } catch {}
+    } else if (!parsed._themeUserSelected) {
+      parsed.themeMode = vpDefaultMode;
+      parsed.dark = vpDefaultMode === "dark";
     }
     return { ...DEFAULT_PREFS, ...parsed };
   } catch {
-    return DEFAULT_PREFS;
+    return vpFallback;
   }
 }
 
@@ -503,6 +535,20 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     }
   }, [themeMode]);
 
+  // Keep viewport default synced dynamically across resizes until the user explicitly chooses a theme
+  useEffect(() => {
+    const syncViewportTheme = () => {
+      const current = getStoredPrefs();
+      if (current._themeUserSelected) return;
+      const vpMode = getViewportDefaultThemeMode();
+      if (current.themeMode !== vpMode || current.dark !== (vpMode === "dark")) {
+        setPrefsState({ ...current, themeMode: vpMode, dark: vpMode === "dark" });
+      }
+    };
+    window.addEventListener("resize", syncViewportTheme);
+    return () => window.removeEventListener("resize", syncViewportTheme);
+  }, []);
+
   const updatePref = <K extends keyof Prefs>(key: K, value: Prefs[K]) => {
     const current = getStoredPrefs();
     const updated = { ...current, [key]: value };
@@ -637,7 +683,13 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const setDark = (dark: boolean) => {
     const newMode: ThemeMode = dark ? "dark" : "sepia";
     const current = getStoredPrefs();
-    const updated: Prefs = { ...current, dark, themeMode: newMode };
+    const updated: Prefs = {
+      ...current,
+      dark,
+      themeMode: newMode,
+      _themeViewportDefaultV3: true,
+      _themeUserSelected: true,
+    };
     setPrefsState(updated);
     savePrefs(updated);
   };
@@ -645,7 +697,13 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const setThemeMode = (mode: ThemeMode) => {
     const isDark = mode === "dark";
     const current = getStoredPrefs();
-    const updated: Prefs = { ...current, dark: isDark, themeMode: mode };
+    const updated: Prefs = {
+      ...current,
+      dark: isDark,
+      themeMode: mode,
+      _themeViewportDefaultV3: true,
+      _themeUserSelected: true,
+    };
     setPrefsState(updated);
     savePrefs(updated);
   };
