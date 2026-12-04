@@ -107,6 +107,7 @@ import { SocialLinksAdmin } from "@/components/SocialLinksAdmin";
 import { NewsletterBroadcastModal } from "@/components/NewsletterBroadcastModal";
 import { MessagesAdmin } from "@/components/MessagesAdmin";
 import { QuranExportAdmin } from "@/components/QuranExportAdmin";
+import { ArticlesBookExportAdmin } from "@/components/ArticlesBookExportAdmin";
 import { SurahAudioAdmin } from "@/components/SurahAudioAdmin";
 import { WordPressDashboardOverview } from "@/components/WordPressDashboardOverview";
 import { WordPressSettingsAdmin } from "@/components/WordPressSettingsAdmin";
@@ -130,6 +131,12 @@ import {
   downloadFile,
   downloadBlob,
 } from "@/lib/postExportImportEngine";
+import {
+  createDefaultArticleBookOptions,
+  hydrateArticlesFullContent,
+  openArticlesPrintPdfWindow,
+  generateArticlesEpub,
+} from "@/lib/articlesBookExportEngine";
 import { saveSurahOffline } from "@/lib/offline";
 
 export const Route = createFileRoute("/admin")({
@@ -923,6 +930,7 @@ function AdminPage() {
         { tab: "articles", label: "নতুন পোস্ট যোগ করুন" },
         { tab: "categories", label: "ক্যাটাগরি" },
         { tab: "tags", label: "ট্যাগসমূহ" },
+        { tab: "articles-book-export", label: "বই ও PDF পাবলিশার" },
       ],
     },
     {
@@ -997,6 +1005,7 @@ function AdminPage() {
         { tab: "image-to-text", label: "ইমেজ টু টেক্সট (OCR)" },
         { tab: "import", label: "পোস্ট ইমপোর্ট ও এক্সপোর্ট" },
         { tab: "export", label: "পোস্ট এক্সপোর্ট" },
+        { tab: "articles-book-export", label: "আর্টিকেল PDF ও বই তৈরি" },
         { tab: "offline", label: "অফলাইন সিঙ্ক ও ক্যাশ" },
         { tab: "d1-status", label: "Cloudflare D1 ও এজ স্ট্যাটাস" },
       ],
@@ -1041,6 +1050,7 @@ function AdminPage() {
     translations: "কুরআন আয়াত ও অনুবাদ পরিচালনা",
     "surah-audio": "সুরার অডিও কন্ট্রোল প্যানেল",
     "quran-export": "কুরআন PDF ও E-Book এক্সপোর্টার",
+    "articles-book-export": "আর্টিকেল বই ও PDF পাবলিশার (Book & Print Exporter)",
     posts: "লেখক ও গবেষকবৃন্দ (Authors)",
     categories: "বিষয়ভিত্তিক ক্যাটাগরি (Categories)",
     tags: "ট্যাগসমূহ (Tags)",
@@ -1947,6 +1957,15 @@ function AdminPage() {
                       <Smartphone className="size-3.5 text-primary" />
                       <span>মোবাইল ফ্লোটিং পপআপ: {mobileFloatingPopupEnabled ? "চালু" : "বন্ধ"}</span>
                     </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("articles-book-export")}
+                      className="border border-[#0f5c4d]/40 text-[#0f5c4d] dark:text-[#e0ceba] dark:border-[#e0ceba]/40 hover:bg-[#0f5c4d] hover:text-white text-xs px-2.5 py-1 rounded bg-[#0f5c4d]/10 dark:bg-white/10 font-semibold transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                      title="সকল পোস্ট, লেখক বা ক্যাটাগরি অনুযায়ী প্রিন্ট-রেডি বই ও PDF তৈরি করুন"
+                    >
+                      <BookOpen className="size-3.5" />
+                      <span>বই / PDF তৈরি করুন</span>
+                    </button>
                   </div>
                 )}
               </div>
@@ -2093,6 +2112,7 @@ function AdminPage() {
                 <PostsExportImportAdmin
                   initialSubTab="export"
                   onNavigateToArticles={() => setActiveTab("articles")}
+                  onNavigateToBookPublisher={() => setActiveTab("articles-book-export")}
                 />
               </TabsContent>
 
@@ -2109,6 +2129,11 @@ function AdminPage() {
               {/* 6. QURAN EXPORT */}
               <TabsContent value="quran-export" className="mt-0 focus-visible:outline-none">
                 <QuranExportAdmin />
+              </TabsContent>
+
+              {/* 6b. ARTICLES BOOK & PDF PUBLISHER */}
+              <TabsContent value="articles-book-export" className="mt-0 focus-visible:outline-none">
+                <ArticlesBookExportAdmin />
               </TabsContent>
 
               {/* 7. AUTHORS */}
@@ -2676,33 +2701,37 @@ function ArticlesAdmin({
         bulkAction === "export-json" ||
         bulkAction === "export-xml" ||
         bulkAction === "export-csv" ||
-        bulkAction === "export-zip"
+        bulkAction === "export-zip" ||
+        bulkAction === "export-pdf-book" ||
+        bulkAction === "export-epub-book"
       ) {
         const targetArticles = (list.data || []).filter((a) => selectedIds.includes(a.id));
         if (targetArticles.length === 0) throw new Error("কোনো পোস্ট নির্বাচন করা হয়নি");
 
-        const articlesWithFullContent = await Promise.all(
-          targetArticles.map(async (art) => {
-            if (art.content_bn) return art;
-            try {
-              const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
-              const full = STATIC_ARTICLES.find((sa) => sa.id === art.id || sa.slug === art.slug);
-              if (full) {
-                return {
-                  ...art,
-                  content_bn: full.content_bn,
-                  content_en: full.content_en,
-                };
-              }
-            } catch (e) {
-              console.warn("Could not load full static content for export:", art.slug);
-            }
-            return art;
-          })
-        );
-
+        const articlesWithFullContent = await hydrateArticlesFullContent(targetArticles as any);
         const dateStr = new Date().toISOString().slice(0, 10);
-        if (bulkAction === "export-json") {
+
+        if (bulkAction === "export-pdf-book" || bulkAction === "export-epub-book") {
+          const firstArticle = articlesWithFullContent[0];
+          const defaultTitle =
+            articlesWithFullContent.length === 1 && firstArticle
+              ? firstArticle.title_bn || firstArticle.title_en || "নির্বাচিত প্রবন্ধ"
+              : `কুরআন অন্বেষা — নির্বাচিত ${articlesWithFullContent.length}টি প্রবন্ধ সংকলন`;
+          const bookOpts = createDefaultArticleBookOptions({
+            bookTitle: defaultTitle,
+            includeCover: bulkAction === "export-epub-book" || articlesWithFullContent.length > 1,
+            includeToc: articlesWithFullContent.length > 1,
+            pageBreakPerArticle: articlesWithFullContent.length > 1,
+          });
+          if (bulkAction === "export-pdf-book") {
+            openArticlesPrintPdfWindow(bookOpts, articlesWithFullContent, categories.data || []);
+            toast.success(`${articlesWithFullContent.length}টি পোস্টের প্রিন্ট-রেডি বই / PDF উইন্ডো চালু হয়েছে`);
+          } else {
+            const epubBlob = await generateArticlesEpub(bookOpts, articlesWithFullContent, categories.data || []);
+            downloadBlob(epubBlob, `selected-articles-book-${dateStr}.epub`);
+            toast.success(`${articlesWithFullContent.length}টি পোস্টের EPUB ই-বুক ডাউনলোড হয়েছে`);
+          }
+        } else if (bulkAction === "export-json") {
           const json = exportToJson(articlesWithFullContent as any);
           downloadFile(json, `selected-articles-${dateStr}.json`, "application/json;charset=utf-8");
           toast.success(`${articlesWithFullContent.length}টি পোস্টের JSON ফাইল ডাউনলোড হয়েছে`);
@@ -3863,6 +3892,8 @@ function ArticlesAdmin({
                 <option value="change-author">👤 একসাথে লেখক পরিবর্তন করুন</option>
                 <option value="change-category">📁 একসাথে ক্যাটাগরি পরিবর্তন করুন</option>
                 <optgroup label="পোস্ট এক্সপোর্ট (Export)">
+                  <option value="export-pdf-book">📖 নির্বাচিতগুলো বই / PDF প্রিন্ট করুন</option>
+                  <option value="export-epub-book">📚 নির্বাচিতগুলো EPUB ই-বুক (.epub)</option>
                   <option value="export-json">📥 নির্বাচিতগুলো JSON হিসেবে এক্সপোর্ট</option>
                   <option value="export-xml">📥 নির্বাচিতগুলো WordPress XML হিসেবে এক্সপোর্ট</option>
                   <option value="export-csv">📥 নির্বাচিতগুলো CSV স্প্রেডশিট হিসেবে এক্সপোর্ট</option>

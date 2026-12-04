@@ -52,11 +52,13 @@ import { bnToEnSlug } from "@/lib/slugHelper";
 interface PostsExportImportAdminProps {
   initialSubTab?: "import" | "export";
   onNavigateToArticles?: () => void;
+  onNavigateToBookPublisher?: () => void;
 }
 
 export function PostsExportImportAdmin({
   initialSubTab = "import",
   onNavigateToArticles,
+  onNavigateToBookPublisher,
 }: PostsExportImportAdminProps) {
   const { user } = useSession();
   const queryClient = useQueryClient();
@@ -1136,6 +1138,26 @@ export function PostsExportImportAdmin({
         {/* =================================================================== */}
         {activeSubTab === "export" && (
           <div className="pt-6 space-y-6">
+            {onNavigateToBookPublisher && (
+              <div className="rounded-xl border border-[#0f5c4d]/30 bg-[#0f5c4d]/5 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="text-xs space-y-0.5">
+                  <div className="font-bold text-[#0f5c4d] dark:text-[#e0ceba]">
+                    📖 প্রবন্ধগুলো বই আকারে ছাপাতে বা PDF / EPUB করতে চান?
+                  </div>
+                  <p className="text-muted-foreground">
+                    কভার, সূচিপত্র, একক/একাধিক লেখক ও ক্যাটাগরি ফিল্টারসহ আমাদের ডেডিকেটেড বই পাবলিশার ব্যবহার করুন।
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={onNavigateToBookPublisher}
+                  className="bg-[#0f5c4d] hover:bg-[#0b473b] text-white text-xs font-semibold shrink-0 cursor-pointer"
+                >
+                  বই ও PDF পাবলিশার খুলুন →
+                </Button>
+              </div>
+            )}
             {/* Step 1: Filter Scope */}
             <div className="space-y-3">
               <h3 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
