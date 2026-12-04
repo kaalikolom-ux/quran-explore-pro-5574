@@ -48,7 +48,7 @@ export const Route = createFileRoute("/api/public/articles")({
               return Response.json({ error: "unauthorized" }, { status: 401, headers: CORS_HEADERS });
             }
             const allArticles = await d1Query<any>(`
-              SELECT a.id, a.slug, a.title_bn, a.title_en, a.excerpt_bn, a.excerpt_en, a.cover_image_url, a.published, a.published_at, a.created_at, a.updated_at, a.deleted_at, a.author_id, a.category_id, a.tags,
+              SELECT a.id, a.slug, a.title_bn, a.title_en, a.excerpt_bn, a.excerpt_en, a.cover_image_url, a.published, a.published_at, a.created_at, a.updated_at, a.deleted_at, a.author_id, a.category_id, a.category_ids, a.tags,
                 json_object('id', au.id, 'name_bn', au.name_bn, 'name_en', au.name_en, 'image_url', au.avatar_url, 'bio_bn', au.bio_bn, 'bio_en', au.bio_en) as author,
                 json_object('id', c.id, 'name_bn', c.name_bn, 'name_en', c.name_en, 'slug', c.slug, 'is_restricted', c.is_restricted) as category
               FROM articles a
@@ -62,6 +62,9 @@ export const Route = createFileRoute("/api/public/articles")({
               }
               if (typeof item.category === "string") {
                 try { item.category = JSON.parse(item.category); } catch {}
+              }
+              if (typeof item.category_ids === "string") {
+                try { item.category_ids = JSON.parse(item.category_ids); } catch {}
               }
               if (typeof item.tags === "string") {
                 try { item.tags = JSON.parse(item.tags); } catch {}
@@ -240,7 +243,7 @@ export const Route = createFileRoute("/api/public/articles")({
             // 1. D1 First (0-2ms latency)
             dbCategories = await d1GetCategories();
             dbArticles = await d1Query(`
-              SELECT a.id, a.slug, a.title_bn, a.title_en, a.excerpt_bn, a.excerpt_en, a.cover_image_url, a.published, a.published_at, a.created_at, a.updated_at, a.author_id, a.category_id, a.tags,
+              SELECT a.id, a.slug, a.title_bn, a.title_en, a.excerpt_bn, a.excerpt_en, a.cover_image_url, a.published, a.published_at, a.created_at, a.updated_at, a.author_id, a.category_id, a.category_ids, a.tags,
                 json_object('id', au.id, 'name_bn', au.name_bn, 'name_en', au.name_en, 'image_url', au.avatar_url, 'bio_bn', au.bio_bn, 'bio_en', au.bio_en) as author,
                 json_object('id', c.id, 'name_bn', c.name_bn, 'name_en', c.name_en, 'slug', c.slug, 'is_restricted', c.is_restricted) as category
               FROM articles a
@@ -257,6 +260,9 @@ export const Route = createFileRoute("/api/public/articles")({
               }
               if (typeof item.category === "string") {
                 try { item.category = JSON.parse(item.category); } catch {}
+              }
+              if (typeof item.category_ids === "string") {
+                try { item.category_ids = JSON.parse(item.category_ids); } catch {}
               }
               if (typeof item.tags === "string") {
                 try { item.tags = JSON.parse(item.tags); } catch {}
@@ -327,6 +333,8 @@ export const Route = createFileRoute("/api/public/articles")({
               ...art,
               title_en: finalTitleEn,
               excerpt_en: finalExcerptEn,
+              category_ids: Array.isArray(art.category_ids) && art.category_ids.length > 0 ? art.category_ids : staticMatch?.category_ids,
+              categories: Array.isArray((art as any).categories) && (art as any).categories.length > 0 ? (art as any).categories : (staticMatch as any)?.categories,
             });
           }
 

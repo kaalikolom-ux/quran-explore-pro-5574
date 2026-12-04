@@ -2,6 +2,7 @@
  * Cloudflare D1 Native Database Client & Helper Utilities
  * Runs at Cloudflare Edge (0-2ms latency) with graceful fallback to Supabase
  */
+import { STATIC_CATEGORIES } from "@/lib/staticCategories";
 
 export interface D1Database {
   prepare(query: string): D1PreparedStatement;
@@ -144,6 +145,23 @@ export async function d1FindArticle(candidate: string) {
     }
     if (typeof row.tags === "string") {
       try { row.tags = JSON.parse(row.tags); } catch {}
+    }
+
+    if (Array.isArray(row.category_ids) && row.category_ids.length > 0 && (!Array.isArray(row.categories) || row.categories.length === 0)) {
+      const catLookup = new Map<string, any>();
+      for (const sc of STATIC_CATEGORIES) {
+        if (sc?.id) catLookup.set(String(sc.id), sc);
+        if (sc?.slug) catLookup.set(String(sc.slug).toLowerCase(), sc);
+      }
+      if (row.category?.id) {
+        catLookup.set(String(row.category.id), { ...catLookup.get(String(row.category.id)), ...row.category });
+      }
+      const resolvedCats = row.category_ids
+        .map((cid: any) => catLookup.get(String(cid)) || catLookup.get(String(cid).toLowerCase()))
+        .filter(Boolean);
+      if (resolvedCats.length > 0) {
+        row.categories = resolvedCats;
+      }
     }
 
     return row;

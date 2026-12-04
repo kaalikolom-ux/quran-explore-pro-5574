@@ -13,6 +13,46 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "a94f2d18-7b3c-4e85-9f12-5574nafsdev01",
+  "slug": "nafs-is-human-self-development-central-theme-of-quran",
+  "title_bn": "নফস: কুরআনের মূল আলোচ্য কি মানুষের নিজের সত্তার বিকাশ?",
+  "title_en": "Nafs: Is the Central Theme of the Quran the Development of the Human Self?",
+  "published_at": "2026-12-04T10:13:54.194Z",
+  "reading_time_minutes": 8,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "author_name_bn": "আলম এম.",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_name_bn": "কুরআনিক",
+  "category_slug": "quranic",
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research"
+    }
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "নফস",
+    "আত্মগঠন",
+    "তাযকিয়া",
+    "যাকাত",
+    "হিজরত",
+    "সূরা আর-রহমান",
+    "সূরা আল-ফুরকান ২৫:৭৩",
+    "কুরআন অন্বেষা",
+    "আলম এম."
+  ]
+},
+{
   "id": "c839f103-4921-482a-9e12-sajdahruku5574",
   "slug": "sajdah-and-ruku-two-expressions-of-the-same-stream-of-obedience",
   "title_bn": "সিজদাকারী ও রুকুকারী: আনুগত্যের একই ধারার দুটি প্রকাশ",

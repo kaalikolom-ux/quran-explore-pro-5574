@@ -44,6 +44,7 @@ async function getSupabase() {
 }
 
 import { d1FindArticle } from "@/lib/d1";
+import { STATIC_CATEGORIES } from "@/lib/staticCategories";
 import { usePrefs } from "@/lib/prefs";
 import { useCategoryAccess } from "@/lib/accessControl";
 import { useIsAdmin } from "@/lib/auth";
@@ -1882,9 +1883,21 @@ function SingleArticlePage() {
     : null;
 
   const category = article.category;
-  const categoriesList: any[] = Array.isArray(article.categories) && article.categories.length > 0
-    ? article.categories
-    : (category ? [category] : []);
+  const categoriesList: any[] = useMemo(() => {
+    if (Array.isArray(article.categories) && article.categories.length > 0) {
+      return article.categories;
+    }
+    if (Array.isArray(article.category_ids) && article.category_ids.length > 0) {
+      const resolved = article.category_ids
+        .map((cid: any) => {
+          if (category && (category.id === cid || category.slug === cid)) return category;
+          return STATIC_CATEGORIES.find((sc) => sc.id === cid || sc.slug === cid);
+        })
+        .filter(Boolean);
+      if (resolved.length > 0) return resolved;
+    }
+    return category ? [category] : [];
+  }, [article.categories, article.category_ids, category]);
   const categoryName = category
     ? lang === "en" && category.name_en ? category.name_en : category.name_bn
     : null;
