@@ -50,6 +50,8 @@ import {
 } from "lucide-react";
 import { usePrefs, type AudioPlaybackMode, type TranslationAudioTrack } from "@/lib/prefs";
 import { resolveWordMeaning, type WordByWordMode } from "@/lib/wordMeaningHelper";
+import { cleanArabicForDisplay, extractAuthenticRoot } from "@/lib/arabicTokenizer";
+import { QuranConcordanceDialog, type ConcordanceTarget } from "@/components/QuranConcordanceDialog";
 import { useBookmarks, type BookmarkTarget } from "@/lib/bookmarks";
 import { useIsAdmin, getStoredAuthToken } from "@/lib/auth";
 import { getSurahMeaning, saveCustomSurahMeaning, type SurahMeaningItem } from "@/lib/surahMeaningsData";
@@ -472,42 +474,8 @@ function formatNumber(num: number | string, lang: string) {
   return String(num).replace(/\d/g, (d) => bnDigits[Number(d)]);
 }
 
-function cleanArabicText(text: string): string {
-  if (!text) return "";
-  return text
-    .replace(/[\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E8\u06EA-\u06ED]/g, "")
-    .replace(/[ٱإأآ]/g, "ا")
-    .replace(/ى/g, "ي")
-    .replace(/ة/g, "ه")
-    .replace(/[\s\-\.\,\/]/g, "")
-    .trim();
-}
-
 function extractIntelligentRoot(wordObj: QuranWord): string {
-  if (wordObj.root && wordObj.root !== "—" && wordObj.root.trim().length > 0) {
-    return cleanArabicText(wordObj.root);
-  }
-
-  let base = cleanArabicText(wordObj.lemma || wordObj.text_uthmani);
-  if (!base) return "";
-
-  if (base.startsWith("ال") && base.length > 4) base = base.slice(2);
-  if ((base.startsWith("و") || base.startsWith("ف") || base.startsWith("ব") || base.startsWith("ل") || base.startsWith("س") || base.startsWith("ك")) && base.length > 4) {
-    base = base.slice(1);
-  }
-  if (base.startsWith("ال") && base.length > 4) base = base.slice(2);
-
-  if ((base.endsWith("ون") || base.endsWith("ين") || base.endsWith("ات") || base.endsWith("هم") || base.endsWith("كم") || base.endsWith("না") || base.endsWith("হা")) && base.length > 4) {
-    base = base.slice(0, -2);
-  } else if ((base.endsWith("ه") || base.endsWith("ي") || base.endsWith("ك")) && base.length > 3) {
-    base = base.slice(0, -1);
-  }
-
-  if ((base.startsWith("م") || base.startsWith("ت") || base.startsWith("ي") || base.startsWith("ন") || base.startsWith("ا")) && base.length === 4) {
-    base = base.slice(1);
-  }
-
-  return base;
+  return extractAuthenticRoot(wordObj);
 }
 
 export const hasBengaliScript = (text?: string | null): boolean => {
@@ -2027,10 +1995,11 @@ const AyahCard = React.memo(function AyahCard({
                         word,
                       })
                     }
+                    title={lang === "bn" ? "ক্লিক করে শব্দটি ও এর রূট কুরআনে খুঁজুন" : "Click to search this word & its root across the Quran"}
                     className={`group flex flex-col items-center cursor-pointer rounded-xl p-1.5 transition-all ${
                       isActiveWord
                         ? "quran-word-3d-active"
-                        : "hover:bg-muted/60 active:scale-95"
+                        : "hover:bg-primary/10 hover:ring-1 hover:ring-primary/25 active:scale-95"
                     }`}
                   >
                     <span
@@ -6299,15 +6268,6 @@ function SurahDetailPage() {
   );
 }
 
-const searchCacheMap = new Map<string, MatchedOccurrence[]>();
-
-type MatchedOccurrence = {
-  surah: number;
-  ayah: number;
-  matchedWords: QuranWord[];
-  allWords: QuranWord[];
-};
-
 function WordAndRootSearchDialog({
   selectedWord,
   onClose,
@@ -6319,296 +6279,22 @@ function WordAndRootSearchDialog({
   } | null;
   onClose: () => void;
 }) {
-  const { lang } = usePrefs();
-  const [searchType, setSearchType] = useState<"word" | "root">("word");
-  const [results, setResults] = useState<MatchedOccurrence[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
-
-  const activeRoot = useMemo(() => {
-    if (!selectedWord) return "";
-    return extractIntelligentRoot(selectedWord.word);
+  const target: ConcordanceTarget | null = useMemo(() => {
+    if (!selectedWord) return null;
+    const w = selectedWord.word;
+    const authRoot = extractAuthenticRoot(w);
+    const lemmaClean = cleanArabicForDisplay(w.lemma || "");
+    return {
+      mode: "exact",
+      arabicText: cleanArabicForDisplay(w.text_uthmani),
+      root: authRoot || undefined,
+      lemma: lemmaClean || undefined,
+      grammar: w.grammar_bn || undefined,
+      transliteration: w.transliteration || undefined,
+      meaningBn: w.translation_bn || undefined,
+      meaningEn: (w as any).translation_en || undefined,
+    };
   }, [selectedWord]);
 
-  useEffect(() => {
-    if (!selectedWord) return;
-
-    const cacheKey = `${searchType}:${searchType === "word" ? cleanArabicText(selectedWord.word.text_uthmani) : activeRoot}`;
-    
-    if (searchCacheMap.has(cacheKey)) {
-      setResults(searchCacheMap.get(cacheKey)!);
-      return;
-    }
-
-    let isMounted = true;
-    setIsLoading(true);
-    setResults([]);
-
-    const runSearch = async () => {
-      const matchedAyahs: MatchedOccurrence[] = [];
-      const cleanTargetWord = cleanArabicText(selectedWord.word.text_uthmani);
-      const surahIds = Array.from({ length: 114 }, (_, i) => i + 1);
-
-      await Promise.all(
-        surahIds.map(async (sId) => {
-          try {
-            const data: SurahData = await queryClient.fetchQuery({
-              queryKey: ["local-surah-cache", sId],
-              queryFn: () => fetchSurahData(sId),
-              staleTime: Infinity,
-            });
-
-            data.ayahs.forEach((a) => {
-              const matchedWordsInThisAyah: QuranWord[] = [];
-
-              a.words.forEach((w) => {
-                let isMatch = false;
-
-                if (searchType === "word") {
-                  isMatch = cleanArabicText(w.text_uthmani) === cleanTargetWord;
-                } else if (searchType === "root" && activeRoot) {
-                  const wRoot = extractIntelligentRoot(w);
-                  isMatch = wRoot === activeRoot;
-                }
-
-                if (isMatch) {
-                  matchedWordsInThisAyah.push(w);
-                }
-              });
-
-              if (matchedWordsInThisAyah.length > 0) {
-                matchedAyahs.push({
-                  surah: sId,
-                  ayah: a.ayah,
-                  matchedWords: matchedWordsInThisAyah,
-                  allWords: a.words,
-                });
-              }
-            });
-          } catch (e) {}
-        })
-      );
-
-      if (isMounted) {
-        matchedAyahs.sort((a, b) => a.surah - b.surah || a.ayah - b.ayah);
-        searchCacheMap.set(cacheKey, matchedAyahs);
-        setResults(matchedAyahs);
-        setIsLoading(false);
-      }
-    };
-
-    runSearch();
-
-    return () => {
-      isMounted = false;
-    };
-  }, [selectedWord, searchType, activeRoot, queryClient]);
-
-  if (!selectedWord) return null;
-  const { word, surah, ayah } = selectedWord;
-
-  const handleJumpToAyah = (sId: number, aNum: number) => {
-    onClose();
-    navigate({
-      to: "/surah/$id",
-      params: { id: String(sId) },
-      search: { ayah: aNum },
-    });
-  };
-
-  const totalWordOccurrences = results.reduce((acc, curr) => acc + curr.matchedWords.length, 0);
-
-  return (
-    <Dialog open={!!selectedWord} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-h-[90vh] overflow-hidden flex flex-col sm:max-w-2xl p-0 gap-0 border border-border/80 shadow-2xl bg-card">
-        
-        <DialogHeader className="p-5 pb-3 border-b border-border/60 bg-muted/20 text-center shrink-0">
-          <div className="flex items-center justify-center gap-2 mb-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">
-              <span className="size-1.5 rounded-full bg-primary" />
-              {word.grammar_bn || "শব্দ"}
-            </span>
-          </div>
-
-          <DialogTitle className="arabic text-3xl text-foreground font-bold tracking-wide my-1">
-            {word.text_uthmani}
-          </DialogTitle>
-
-          {word.transliteration && (
-            <p className="text-xs italic text-[#946300] dark:text-[#ecd599] font-mono tracking-wide font-medium">
-              [{word.transliteration}]
-            </p>
-          )}
-          {(word.translation_bn || (word as any).translation_en) && (
-            <div className="mt-1 space-y-0.5">
-              {word.translation_bn && (
-                <p className="text-sm font-medium text-foreground/90">
-                  "{word.translation_bn}"
-                </p>
-              )}
-              {(word as any).translation_en && (
-                <p className="text-xs text-muted-foreground italic">
-                  "{(word as any).translation_en}"
-                </p>
-              )}
-            </div>
-          )}
-
-          <div className="grid grid-cols-2 gap-2 max-w-xs mx-auto mt-3">
-            <div className="rounded-xl border border-border/70 bg-card p-2 text-center shadow-xs">
-              <span className="text-[10px] text-muted-foreground block mb-0.5">ক্রিয়ামূল:</span>
-              <span className="arabic text-sm font-semibold text-foreground">
-                {word.lemma || word.text_uthmani}
-              </span>
-            </div>
-
-            <div className="rounded-xl border border-border/70 bg-card p-2 text-center shadow-xs">
-              <span className="text-[10px] text-muted-foreground block mb-0.5">মূল ধাতু (Root):</span>
-              <span className="arabic text-sm font-semibold text-foreground">
-                {activeRoot || "—"}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-center gap-1 mt-3 p-1 rounded-xl bg-muted/80 w-fit mx-auto border border-border/60">
-            <button
-              type="button"
-              onClick={() => setSearchType("word")}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium transition-all cursor-pointer ${
-                searchType === "word"
-                  ? "bg-background text-foreground shadow-xs font-semibold"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <BookOpen className="size-3.5" /> হুবহু এই শব্দ
-            </button>
-            <button
-              type="button"
-              disabled={!activeRoot}
-              onClick={() => setSearchType("root")}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium transition-all cursor-pointer ${
-                searchType === "root"
-                  ? "bg-background text-primary shadow-xs font-semibold"
-                  : "text-muted-foreground hover:text-foreground disabled:opacity-40"
-              }`}
-            >
-              <Sparkles className="size-3.5 text-primary" /> মূল রুট ({activeRoot || "নেই"})
-            </button>
-          </div>
-        </DialogHeader>
-
-        <div className="flex-1 overflow-y-auto p-4 space-y-3">
-          <div className="flex items-center justify-between text-xs text-muted-foreground px-1 border-b border-border/40 pb-2">
-            <span>
-              {searchType === "word" 
-                ? `হুবহু "${word.text_uthmani}" শব্দের ব্যবহার` 
-                : `মূল ধাতু "${activeRoot}" থেকে গঠিত সকল শব্দের ব্যবহার`}
-            </span>
-            <span className="font-semibold text-foreground bg-muted px-2 py-0.5 rounded-md">
-              {formatNumber(results.length, lang)} টি আয়াতে মোট {formatNumber(totalWordOccurrences, lang)} বার
-            </span>
-          </div>
-
-          {isLoading ? (
-            <div className="py-12 text-center text-xs text-muted-foreground flex flex-col items-center gap-2">
-              <Loader2 className="size-5 animate-spin text-primary" />
-              <span>কুরআন জুড়ে অনুসন্ধান করা হচ্ছে...</span>
-            </div>
-          ) : results.length === 0 ? (
-            <div className="py-12 text-center text-xs text-muted-foreground">
-              কোনো ফলাফল পাওয়া যায়নি।
-            </div>
-          ) : (
-            results.map((res, index) => {
-              const surahObj = SURAH_META_MAP[res.surah] || { name_bn: `সুরা ${res.surah}` };
-              const cleanTargetWord = cleanArabicText(word.text_uthmani);
-
-              return (
-                <div
-                  key={`${res.surah}-${res.ayah}-${index}`}
-                  className="rounded-xl border border-border/70 bg-card p-3.5 space-y-2.5 shadow-xs hover:border-primary/40 transition-all"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground font-mono">
-                      <span className="size-2 rounded-full bg-primary" />
-                      {surahObj.name_bn} ({res.surah}:{res.ayah})
-                    </span>
-                    
-                    <button
-                      type="button"
-                      onClick={() => handleJumpToAyah(res.surah, res.ayah)}
-                      className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline font-medium cursor-pointer"
-                    >
-                      <span>আয়াতে যান</span>
-                      <ExternalLink className="size-3" />
-                    </button>
-                  </div>
-
-                  <div 
-                    dir="rtl" 
-                    className="flex flex-wrap items-center justify-start gap-x-2 gap-y-2 py-1 leading-loose"
-                  >
-                    {res.allWords.map((w, wIdx) => {
-                      let isHighlighted = false;
-                      if (searchType === "word") {
-                        isHighlighted = cleanArabicText(w.text_uthmani) === cleanTargetWord;
-                      } else if (searchType === "root" && activeRoot) {
-                        const wRoot = extractIntelligentRoot(w);
-                        const wText = cleanArabicText(w.text_uthmani);
-                        const wLemma = cleanArabicText(w.lemma || "");
-                        isHighlighted = (wRoot === activeRoot) || wLemma.includes(activeRoot) || wText.includes(activeRoot);
-                      }
-
-                      return (
-                        <span
-                          key={wIdx}
-                          className={`arabic text-lg rounded-md px-1.5 py-0.5 transition-all ${
-                            isHighlighted
-                              ? "bg-primary/20 text-primary font-bold border border-primary/40 shadow-2xs"
-                              : "text-foreground/90 font-normal"
-                          }`}
-                        >
-                          {w.text_uthmani}
-                        </span>
-                      );
-                    })}
-                  </div>
-
-                  <div className="space-y-1.5 pt-1">
-                    {res.matchedWords.map((mw, mIdx) => (
-                      <div 
-                        key={mIdx} 
-                        className="rounded-lg bg-muted/40 p-2 border border-border/40 flex items-center justify-between gap-2 text-xs"
-                      >
-                        <div className="flex items-center gap-2">
-                          <span className="font-semibold text-foreground arabic text-sm">
-                            {mw.text_uthmani}
-                          </span>
-                          {mw.transliteration && (
-                            <span className="italic text-[#946300] dark:text-[#ecd599] font-mono text-[11px] font-medium">
-                              [{mw.transliteration}]
-                            </span>
-                          )}
-                          {mw.translation_bn && (
-                            <span className="text-foreground/90 font-medium">
-                              : {mw.translation_bn}
-                            </span>
-                          )}
-                        </div>
-
-                        <span className="text-[10px] text-muted-foreground shrink-0 font-mono">
-                          শব্দ নং {formatNumber(mw.position, lang)}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              );
-            })
-          )}
-        </div>
-      </DialogContent>
-    </Dialog>
-  );
+  return <QuranConcordanceDialog target={target} onClose={onClose} />;
 }

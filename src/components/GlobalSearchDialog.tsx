@@ -10,7 +10,8 @@ import {
   X,
   Flame,
   HelpCircle,
-  Loader2
+  Loader2,
+  BookA,
 } from "lucide-react";
 
 import { usePrefs } from "@/lib/prefs";
@@ -25,6 +26,19 @@ import {
   ALL_SURAHS_DATABASE,
   SearchMatchedSurah
 } from "@/lib/quranSearchEngine";
+import {
+  formatRootSpaced,
+  hasArabicScript,
+} from "@/lib/arabicTokenizer";
+import {
+  buildGreentechSummaryHits,
+  fetchSearchDictionary,
+  QuranSearchDictionary,
+} from "@/lib/quranLexiconSearchEngine";
+import {
+  ConcordanceTarget,
+  QuranConcordanceDialog,
+} from "@/components/QuranConcordanceDialog";
 import type { TadabburAiResult } from "@/lib/cloudflare-ai";
 import {
   Dialog,
@@ -46,8 +60,17 @@ export function GlobalSearchDialog({
   const navigate = useNavigate();
   const [query, setQuery] = useState(initialQuery);
   const deferredQuery = useDeferredValue(query);
-  const [activeTab, setActiveTab] = useState<"all" | "ai" | "articles" | "topics" | "surahs">("all");
+  const [activeTab, setActiveTab] = useState<"all" | "ai" | "lexicon" | "articles" | "topics" | "surahs">("all");
+  const [concordanceTarget, setConcordanceTarget] = useState<ConcordanceTarget | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const shouldLoadDict = open && (activeTab === "lexicon" || hasArabicScript(query) || query.trim().length >= 2);
+  const { data: searchDict, isFetching: isDictLoading } = useQuery<QuranSearchDictionary>({
+    queryKey: ["quran-search-dictionary-v1"],
+    queryFn: fetchSearchDictionary,
+    staleTime: Infinity,
+    enabled: shouldLoadDict,
+  });
 
   // Sync initial query when opened
   useEffect(() => {
@@ -205,10 +228,215 @@ export function GlobalSearchDialog({
     { label: "আকাশ ও পৃথিবীর নিখুঁত ভারসাম্য", q: "আকাশ ও পৃথিবীর ভারসাম্য" },
   ];
 
+  // 3.5. Greentech Root / Lemma / Exact Word concordance matches
+  const lexiconHits = useMemo(() => {
+    if (!searchDict || !cleanQ) return { lemmas: [], words: [], roots: [] };
+    return buildGreentechSummaryHits(query, searchDict, 6);
+  }, [searchDict, cleanQ, query]);
+
+  const totalLexiconHits =
+    lexiconHits.roots.length + lexiconHits.lemmas.length + lexiconHits.words.length;
+
   const totalResults =
     (cleanQ ? matchedArticles.length : 0) +
     (cleanQ ? matchedTopics.length : 0) +
-    (cleanQ ? matchedSurahs.length : 0);
+    (cleanQ ? matchedSurahs.length : 0) +
+    (cleanQ ? totalLexiconHits : 0);
+
+  const renderLexiconSection = () => {
+    if (activeTab !== "all" && activeTab !== "lexicon") return null;
+    if (activeTab === "all" && !hasArabicScript(query) && totalLexiconHits === 0) return null;
+    if (activeTab === "lexicon" && !cleanQ && !searchDict) {
+      return (
+        <div className="py-10 text-center text-xs text-muted-foreground flex flex-col items-center gap-2">
+          <Loader2 className="size-5 animate-spin text-primary" />
+          <span>কুরআনিক রূট ও মূল শব্দভাণ্ডার লোড হচ্ছে...</span>
+        </div>
+      );
+    }
+    if (activeTab === "all" && totalLexiconHits === 0) return null;
+
+    const lemmaList = activeTab === "lexicon" && !cleanQ && searchDict
+      ? searchDict.lemmas.slice(0, 6)
+      : lexiconHits.lemmas;
+    const wordList = activeTab === "lexicon" && !cleanQ && searchDict
+      ? searchDict.words.slice(0, 6)
+      : lexiconHits.words;
+    const rootList = lexiconHits.roots;
+
+    if (rootList.length === 0 && lemmaList.length === 0 && wordList.length === 0) {
+      if (activeTab === "lexicon") {
+        return (
+          <div className="py-10 text-center space-y-2 text-xs text-muted-foreground">
+            {isDictLoading ? (
+              <>
+                <Loader2 className="size-5 animate-spin text-primary mx-auto" />
+                <span>কুরআনিক শব্দভাণ্ডার অনুসন্ধান করা হচ্ছে...</span>
+              </>
+            ) : (
+              <p>"{query}" এর জন্য কোনো রূট বা আরবি শব্দ পাওয়া যায়নি।</p>
+            )}
+          </div>
+        );
+      }
+      return null;
+    }
+
+    return (
+      <div className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
+            <BookA className="size-3.5 text-primary" />{" "}
+            {lang === "en" ? "Quranic Roots & Exact Words (No Tafsir)" : "কুরআনিক রূট, মূল শব্দ ও হুবহু শব্দ"}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              onOpenChange(false);
+              navigate({
+                to: "/lexicon",
+                search: {
+                  q: query.trim() || undefined,
+                  mode: hasArabicScript(query) ? "lemma" : "root",
+                  letter: undefined,
+                },
+              });
+            }}
+            className="text-[11px] font-semibold text-primary hover:underline cursor-pointer"
+          >
+            {lang === "en" ? "Open Full Lexicon →" : "পূর্ণাঙ্গ শব্দকোষে যান →"}
+          </button>
+        </div>
+
+        <div className="grid gap-2 sm:grid-cols-2">
+          {rootList.map((r) => (
+            <button
+              key={`r-${r.id}`}
+              type="button"
+              onClick={() =>
+                setConcordanceTarget({
+                  mode: "root",
+                  arabicText: r.rootFormatted,
+                  root: r.rootNorm,
+                  lemma: r.lemma,
+                  meaningBn: r.meaningBn,
+                  meaningEn: r.meaningEn,
+                })
+              }
+              className="flex items-center justify-between p-3 rounded-xl border border-[#b88e58]/40 bg-[#b88e58]/5 hover:bg-[#b88e58]/15 text-left transition-all cursor-pointer"
+            >
+              <div className="min-w-0">
+                <span className="text-[10px] font-bold uppercase text-[#8a6212] dark:text-[#ecd599] block">
+                  রূট (Root Concordance)
+                </span>
+                <span className="arabic text-xl font-bold text-foreground">
+                  {formatRootSpaced(r.rootNorm)}
+                </span>
+                {r.meaningBn && (
+                  <span className="block text-[11px] text-muted-foreground truncate mt-0.5">
+                    {r.meaningBn}
+                  </span>
+                )}
+              </div>
+              <ArrowRight className="size-4 text-primary shrink-0 ml-2" />
+            </button>
+          ))}
+
+          {lemmaList.map((l) => (
+            <button
+              key={`l-${l.id}`}
+              type="button"
+              onClick={() =>
+                setConcordanceTarget({
+                  mode: "lemma",
+                  arabicText: l.lemma,
+                  lemma: l.lemma,
+                  root: l.rootNorm || undefined,
+                  grammar: l.grammar,
+                  transliteration: l.transliteration,
+                  meaningBn: l.meaningBn,
+                  meaningEn: l.meaningEn,
+                })
+              }
+              className="flex items-center justify-between p-3 rounded-xl border border-border/75 bg-card hover:border-primary/50 hover:bg-primary/5 text-left transition-all cursor-pointer"
+            >
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[10px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">
+                    মূল শব্দ
+                  </span>
+                  {l.rootFormatted && (
+                    <span className="text-[10px] text-muted-foreground arabic">
+                      ({l.rootFormatted})
+                    </span>
+                  )}
+                </div>
+                <div className="flex items-baseline gap-2 mt-1">
+                  <span className="arabic text-lg font-bold text-foreground">{l.lemma}</span>
+                  {l.transliteration && (
+                    <span className="text-[11px] italic font-mono text-muted-foreground">
+                      [{l.transliteration}]
+                    </span>
+                  )}
+                </div>
+                {l.meaningBn && (
+                  <span className="block text-[11px] text-muted-foreground truncate">
+                    {l.meaningBn} · {localNumber(l.ayahsCount, lang)} আয়াত ({localNumber(l.count, lang)} বার)
+                  </span>
+                )}
+              </div>
+              <ArrowRight className="size-4 text-primary shrink-0 ml-2" />
+            </button>
+          ))}
+
+          {wordList.slice(0, 4).map((w) => (
+            <button
+              key={`w-${w.id}`}
+              type="button"
+              onClick={() =>
+                setConcordanceTarget({
+                  mode: "exact",
+                  arabicText: w.word,
+                  root: w.rootNorm || undefined,
+                  grammar: w.grammar,
+                  transliteration: w.transliteration,
+                  meaningBn: w.meaningBn,
+                  meaningEn: w.meaningEn,
+                })
+              }
+              className="flex items-center justify-between p-3 rounded-xl border border-border/75 bg-card hover:border-emerald-500/40 hover:bg-emerald-500/5 text-left transition-all cursor-pointer"
+            >
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                    হুবহু শব্দ
+                  </span>
+                  {w.rootFormatted && (
+                    <span className="text-[10px] text-muted-foreground arabic">
+                      ({w.rootFormatted})
+                    </span>
+                  )}
+                </div>
+                <div className="flex items-baseline gap-2 mt-1">
+                  <span className="arabic text-lg font-bold text-foreground">{w.word}</span>
+                  {w.transliteration && (
+                    <span className="text-[11px] italic font-mono text-muted-foreground">
+                      [{w.transliteration}]
+                    </span>
+                  )}
+                </div>
+                <span className="block text-[11px] text-muted-foreground truncate">
+                  {w.meaningBn ? `${w.meaningBn} · ` : ""}
+                  {localNumber(w.ayahsCount, lang)} আয়াত ({localNumber(w.count, lang)} বার)
+                </span>
+              </div>
+              <ArrowRight className="size-4 text-primary shrink-0 ml-2" />
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  };
 
   const handleSelectSurah = (surahId: number, targetAyah?: number) => {
     onOpenChange(false);
@@ -396,7 +624,8 @@ export function GlobalSearchDialog({
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <>
+    <Dialog open={open && !concordanceTarget} onOpenChange={onOpenChange}>
       <DialogContent 
         hideCloseButton={true}
         className="w-[calc(100vw-1.25rem)] sm:w-full max-w-3xl p-0 gap-0 border border-border/80 bg-card shadow-2xl overflow-hidden rounded-2xl max-h-[85vh] sm:max-h-[88vh] flex flex-col"
@@ -435,7 +664,6 @@ export function GlobalSearchDialog({
                 inputRef.current?.focus();
               }}
               title={lang === "bn" ? "মুছুন" : "Clear"}
-              aria-label={lang === "bn" ? "টেক্সট মুছুন" : "Clear text"}
               className="size-7 sm:size-7.5 rounded-full bg-muted/80 hover:bg-muted text-muted-foreground hover:text-foreground flex items-center justify-center shrink-0 cursor-pointer transition-colors active:scale-95"
             >
               <X className="size-3.5 sm:size-4" />
@@ -459,11 +687,11 @@ export function GlobalSearchDialog({
           </button>
         </div>
 
-        {/* ফিল্টার ট্যাব বার */}
-        <div className="flex items-center gap-1 px-4 py-2 border-b border-border/50 bg-background/50 overflow-x-auto no-scrollbar">
+        {/* ফিল্টার ট্যাব বার (ডায়ালগে সব ট্যাব ক্লিপ ছাড়াই দৃশ্যমান রাখতে flex-wrap) */}
+        <div className="flex flex-wrap items-center gap-1 px-4 py-2 border-b border-border/50 bg-background/50">
           <button
             onClick={() => setActiveTab("all")}
-            className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
+            className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
               activeTab === "all"
                 ? "bg-primary text-white shadow-xs"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
@@ -473,7 +701,7 @@ export function GlobalSearchDialog({
           </button>
           <button
             onClick={() => setActiveTab("ai")}
-            className={`flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
+            className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
               activeTab === "ai"
                 ? "bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-xs font-bold"
                 : "text-amber-600 dark:text-amber-400 hover:bg-amber-500/10"
@@ -483,7 +711,7 @@ export function GlobalSearchDialog({
           </button>
           <button
             onClick={() => setActiveTab("articles")}
-            className={`flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
+            className={`flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
               activeTab === "articles"
                 ? "bg-primary text-white shadow-xs"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
@@ -493,7 +721,7 @@ export function GlobalSearchDialog({
           </button>
           <button
             onClick={() => setActiveTab("topics")}
-            className={`flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
+            className={`flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
               activeTab === "topics"
                 ? "bg-primary text-white shadow-xs"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
@@ -503,13 +731,23 @@ export function GlobalSearchDialog({
           </button>
           <button
             onClick={() => setActiveTab("surahs")}
-            className={`flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
+            className={`flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
               activeTab === "surahs"
                 ? "bg-primary text-white shadow-xs"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
             }`}
           >
             <BookOpen className="size-3" /> সুরা ও আয়াত ({matchedSurahs.length})
+          </button>
+          <button
+            onClick={() => setActiveTab("lexicon")}
+            className={`flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg transition-all shrink-0 cursor-pointer ${
+              activeTab === "lexicon"
+                ? "bg-[#b88e58] text-[#0b0f13] shadow-xs font-bold"
+                : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+            }`}
+          >
+            <BookA className="size-3" /> রূট ও শব্দ {cleanQ && totalLexiconHits > 0 ? `(${totalLexiconHits})` : ""}
           </button>
         </div>
 
@@ -769,14 +1007,23 @@ export function GlobalSearchDialog({
           {/* ফলাফল সেকশনসমূহ - সুরহ/আয়াত সার্চে সবার আগে সুরা ও আয়াত দৃশ্যমান */}
           {activeTab !== "ai" && (
             <>
-              {isVerseOrSurahQuery ? (
+              {hasArabicScript(query) || activeTab === "lexicon" ? (
+                <>
+                  {renderLexiconSection()}
+                  {renderSurahsSection()}
+                  {renderArticlesSection()}
+                  {renderTopicsSection()}
+                </>
+              ) : isVerseOrSurahQuery ? (
                 <>
                   {renderSurahsSection()}
+                  {renderLexiconSection()}
                   {renderArticlesSection()}
                   {renderTopicsSection()}
                 </>
               ) : (
                 <>
+                  {renderLexiconSection()}
                   {renderArticlesSection()}
                   {renderTopicsSection()}
                   {renderSurahsSection()}
@@ -786,7 +1033,7 @@ export function GlobalSearchDialog({
           )}
 
           {/* ফলাফল পাওয়া না গেলে */}
-          {cleanQ && activeTab !== "ai" && matchedTopics.length === 0 && matchedSurahs.length === 0 && matchedArticles.length === 0 && (
+          {cleanQ && activeTab !== "ai" && activeTab !== "lexicon" && matchedTopics.length === 0 && matchedSurahs.length === 0 && matchedArticles.length === 0 && totalLexiconHits === 0 && (
             <div className="py-12 text-center space-y-3">
               <HelpCircle className="size-10 text-muted-foreground mx-auto opacity-50" />
               <p className="text-sm font-semibold text-foreground">
@@ -802,12 +1049,23 @@ export function GlobalSearchDialog({
 
         {/* ফুটার টিপস */}
         <div className="px-4 py-2.5 border-t border-border/50 bg-muted/30 flex items-center justify-between text-[11px] text-muted-foreground">
-          <div className="flex items-center gap-3">
-            <span>💡 <strong>টিপ:</strong> সুরা বা নির্দিষ্ট আয়াতে যেতে <code className="bg-muted px-1 rounded">২/২৫৫</code>, <code className="bg-muted px-1 rounded">২ঃ২৫৫</code>, <code className="bg-muted px-1 rounded">২:255</code> বা <code className="bg-muted px-1 rounded">2-255</code> লিখুন</span>
+          <div className="flex items-center gap-3 flex-wrap">
+            <span>💡 <strong>টিপ:</strong> আয়াতে যেতে <code className="bg-muted px-1 rounded">২:২৫৫</code> এবং রূট/শব্দ খুঁজতে <code className="bg-muted px-1 rounded">كتب</code> বা <code className="bg-muted px-1 rounded">الحمد</code> লিখুন</span>
           </div>
-          <span className="hidden sm:inline">Quran Explorer Global AI Search</span>
+          <span className="hidden sm:inline shrink-0">Quran Explorer Search</span>
         </div>
       </DialogContent>
     </Dialog>
+
+      {/* Direct Concordance Preview from Global Search (Zero Tafsir) */}
+      <QuranConcordanceDialog
+        target={concordanceTarget}
+        onClose={() => setConcordanceTarget(null)}
+        onNavigateAyah={() => {
+          setConcordanceTarget(null);
+          onOpenChange(false);
+        }}
+      />
+    </>
   );
 }

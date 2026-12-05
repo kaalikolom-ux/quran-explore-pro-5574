@@ -1,4 +1,4 @@
-// src/routes/lexicon.tsx
+// src/routes/lexicon.index.tsx
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, useMemo, useEffect } from "react";
@@ -19,6 +19,8 @@ import {
   ChevronDown,
   ChevronUp,
   Lock,
+  Layers,
+  Check,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -28,6 +30,27 @@ import { usePrefs } from "@/lib/prefs";
 import { localNumber } from "@/lib/quran";
 import { useIsAdmin } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
+import {
+  cleanArabicForDisplay,
+  formatRootSpaced,
+  hasArabicScript,
+  isVerseEndMarkerToken,
+  tokenizeArabicQuery,
+} from "@/lib/arabicTokenizer";
+import {
+  fetchSearchDictionary,
+  filterRootEntriesGreentech,
+  hydrateConcordancePage,
+  HydratedConcordanceAyah,
+  QuranSearchDictionary,
+  searchArabicPhraseRefs,
+  searchExactWordsInDictionary,
+  searchLemmasInDictionary,
+} from "@/lib/quranLexiconSearchEngine";
+import {
+  ConcordanceTarget,
+  QuranConcordanceDialog,
+} from "@/components/QuranConcordanceDialog";
 import {
   Dialog,
   DialogContent,
@@ -41,6 +64,14 @@ import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { buildDefinedTermSetSchema, buildBreadcrumbSchema } from "@/lib/seoSchema";
 
 export const Route = createFileRoute("/lexicon/")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    q: typeof search["q"] === "string" ? search["q"] : undefined,
+    mode:
+      search["mode"] === "root" || search["mode"] === "lemma" || search["mode"] === "exact"
+        ? (search["mode"] as "root" | "lemma" | "exact")
+        : undefined,
+    letter: typeof search["letter"] === "string" ? search["letter"] : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "কুরআনিক অভিধান ও শব্দকোষ (বিজ্ঞানভিত্তিক অর্থ ও উচ্চারণসহ) — Quranic Lexicon | কুরআন অন্বেষা" },
@@ -232,12 +263,30 @@ function QuranLexiconPage() {
   const { lang, prefs, isLayerAllowed } = usePrefs();
   const { isAdmin } = useIsAdmin();
   const queryClient = useQueryClient();
+  const routeSearch = Route.useSearch();
 
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchTerm, setSearchTerm] = useState(routeSearch.q || "");
+  const [searchMode, setSearchMode] = useState<"root" | "lemma" | "exact">(routeSearch.mode || "root");
+  const [matchDiacritics, setMatchDiacritics] = useState(false);
   const [lexiconViewMode, setLexiconViewMode] = useState<"all" | "scientific" | "modern">("all");
-  const [selectedLetter, setSelectedLetter] = useState("সব");
+  const [selectedLetter, setSelectedLetter] = useState(routeSearch.letter || "সব");
   const [page, setPage] = useState(1);
   const itemsPerPage = 18;
+
+  useEffect(() => {
+    if (routeSearch.q !== undefined) {
+      setSearchTerm(routeSearch.q);
+      setPage(1);
+    }
+    if (routeSearch.mode) {
+      setSearchMode(routeSearch.mode);
+      setPage(1);
+    }
+    if (routeSearch.letter) {
+      setSelectedLetter(routeSearch.letter);
+      setPage(1);
+    }
+  }, [routeSearch.q, routeSearch.mode, routeSearch.letter]);
 
   // এডিট মোডাল স্টেট (Admin Edit Modal)
   const [editingRoot, setEditingRoot] = useState<LexiconEntry | null>(null);
@@ -245,8 +294,8 @@ function QuranLexiconPage() {
   const [editDetails, setEditDetails] = useState("");
   const [editRefs, setEditRefs] = useState("");
 
-  // আয়াতসমূহ দেখার ডায়ালগ স্টেট (Ayahs Modal State)
-  const [viewingAyahsRoot, setViewingAyahsRoot] = useState<LexiconEntry | null>(null);
+  // ইউনিফায়েড রূট / মূল শব্দ / হুবহু শব্দ কনকর্ড্যান্স ডায়ালগ স্টেট
+  const [concordanceTarget, setConcordanceTarget] = useState<ConcordanceTarget | null>(null);
 
   // ফিচারড মাস্টার গ্লোসারি পোস্ট এক্সপ্যান্ডেড স্টেট
   const [isGlossaryExpanded, setIsGlossaryExpanded] = useState(false);
@@ -278,11 +327,31 @@ function QuranLexiconPage() {
     }
   };
 
-  // ১. মূল অভিধান ডাটাবেজ
+  // ১. মূল রূট অভিধান ডাটাবেজ
   const { data: lexicon = [], isLoading } = useQuery<LexiconEntry[]>({
     queryKey: ["quran-lexicon-database-v3"],
     queryFn: fetchLexiconData,
     staleTime: 1000 * 60 * 60 * 24,
+  });
+
+  // ১.৫. পূর্ণাঙ্গ কুরআন লেম্মা ও শব্দ কনকর্ড্যান্স ইনডেক্স (Greentech Style Index)
+  const cleanQuery = searchTerm.trim().toLowerCase();
+  const isMultiWordArabic = useMemo(
+    () => hasArabicScript(searchTerm) && tokenizeArabicQuery(searchTerm).length >= 2,
+    [searchTerm]
+  );
+
+  const shouldLoadDict =
+    searchMode !== "root" ||
+    Boolean(concordanceTarget) ||
+    isMultiWordArabic ||
+    cleanQuery.length > 0;
+
+  const { data: searchDict, isFetching: isDictLoading } = useQuery<QuranSearchDictionary>({
+    queryKey: ["quran-search-dictionary-v1"],
+    queryFn: fetchSearchDictionary,
+    staleTime: Infinity,
+    enabled: shouldLoadDict,
   });
 
   // ২. বিজ্ঞানভিত্তিক অর্থ ও রিসার্চ ডাটাবেজ (Supabase site_settings)
@@ -400,8 +469,6 @@ function QuranLexiconPage() {
     });
   };
 
-  const cleanQuery = searchTerm.trim().toLowerCase();
-
   const filteredEntries = useMemo(() => {
     let list = lexicon;
 
@@ -414,7 +481,6 @@ function QuranLexiconPage() {
     } else if (lexiconViewMode === "modern") {
       list = list.filter((item) => {
         const sci = scientificMap[item.root];
-        const m = (item.primary_meanings_bn || "").toLowerCase();
         return Boolean(
           (sci && (sci.details?.includes("কুরআন অন্বেষা") || sci.summary?.includes("আধুনিক"))) ||
           item.derived_words.some((w) => (w.meaning_bn || "").length > 0)
@@ -422,36 +488,67 @@ function QuranLexiconPage() {
       });
     }
 
-    if (selectedLetter !== "সব") {
-      list = list.filter((item) => item.first_letter === selectedLetter);
-    }
+    return filterRootEntriesGreentech(list, searchTerm, scientificMap, selectedLetter);
+  }, [lexicon, selectedLetter, searchTerm, scientificMap, lexiconViewMode]);
 
-    if (!cleanQuery) return list;
+  const filteredLemmas = useMemo(() => {
+    if (!searchDict || searchMode !== "lemma") return [];
+    return searchLemmasInDictionary(searchTerm, searchDict, selectedLetter);
+  }, [searchDict, searchMode, searchTerm, selectedLetter]);
 
-    return list.filter((item) => {
-      const sci = scientificMap[item.root];
-      const matchRoot = item.root.includes(cleanQuery) || item.root_formatted.includes(cleanQuery);
-      const matchMeaning = (item.primary_meanings_bn || "").toLowerCase().includes(cleanQuery);
-      const matchSci = sci && (
-        (sci.summary || "").toLowerCase().includes(cleanQuery) ||
-        (sci.details || "").toLowerCase().includes(cleanQuery)
-      );
-      const matchWords = item.derived_words.some(
-        (w) =>
-          w.text_uthmani.includes(cleanQuery) ||
-          w.pronunciation_bn.toLowerCase().includes(cleanQuery) ||
-          w.transliteration.toLowerCase().includes(cleanQuery) ||
-          w.meaning_bn.toLowerCase().includes(cleanQuery)
-      );
-      return matchRoot || matchMeaning || matchWords || matchSci;
+  const filteredExactWords = useMemo(() => {
+    if (!searchDict || searchMode !== "exact") return [];
+    return searchExactWordsInDictionary(searchTerm, searchDict, {
+      selectedLetter,
+      matchDiacritics,
     });
-  }, [lexicon, selectedLetter, cleanQuery, scientificMap, lexiconViewMode]);
+  }, [searchDict, searchMode, searchTerm, selectedLetter, matchDiacritics]);
 
-  const totalPages = Math.ceil(filteredEntries.length / itemsPerPage) || 1;
+  // Multi-word Arabic Phrase Direct Ayah Search (Greentech Tokenizer)
+  const phraseRefs = useMemo(() => {
+    if (!searchDict || !isMultiWordArabic) return [];
+    return searchArabicPhraseRefs(searchTerm, searchDict);
+  }, [searchDict, isMultiWordArabic, searchTerm]);
+
+  const [hydratedPhraseAyahs, setHydratedPhraseAyahs] = useState<HydratedConcordanceAyah[]>([]);
+  useEffect(() => {
+    if (phraseRefs.length === 0) {
+      setHydratedPhraseAyahs([]);
+      return;
+    }
+    let cancelled = false;
+    hydrateConcordancePage(phraseRefs, 1, 12).then((rows) => {
+      if (!cancelled) setHydratedPhraseAyahs(rows);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [phraseRefs]);
+
+  const activeTotalCount =
+    searchMode === "root"
+      ? filteredEntries.length
+      : searchMode === "lemma"
+      ? filteredLemmas.length
+      : filteredExactWords.length;
+
+  const totalPages = Math.ceil(activeTotalCount / itemsPerPage) || 1;
+  const safePage = Math.min(page, totalPages);
+
   const paginatedEntries = useMemo(() => {
-    const start = (page - 1) * itemsPerPage;
+    const start = (safePage - 1) * itemsPerPage;
     return filteredEntries.slice(start, start + itemsPerPage);
-  }, [filteredEntries, page]);
+  }, [filteredEntries, safePage]);
+
+  const paginatedLemmas = useMemo(() => {
+    const start = (safePage - 1) * itemsPerPage;
+    return filteredLemmas.slice(start, start + itemsPerPage);
+  }, [filteredLemmas, safePage]);
+
+  const paginatedWords = useMemo(() => {
+    const start = (safePage - 1) * itemsPerPage;
+    return filteredExactWords.slice(start, start + itemsPerPage);
+  }, [filteredExactWords, safePage]);
 
   const handleLetterClick = (letter: string) => {
     setSelectedLetter(letter);
@@ -510,6 +607,7 @@ function QuranLexiconPage() {
 
       for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
+        if (!row) continue;
         const rowCat = row.getAttribute("data-category");
         const catMatches = targetCat === "all" || rowCat === targetCat;
 
@@ -549,6 +647,7 @@ function QuranLexiconPage() {
 
       for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
+        if (!row) continue;
         const rowCat = row.getAttribute("data-category");
         const catMatches = targetCat === "all" || rowCat === targetCat;
 
@@ -825,50 +924,111 @@ function QuranLexiconPage() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 sm:h-12 bg-gradient-to-b from-transparent via-[var(--background)]/60 to-[var(--background)]" />
       </section>
 
-      {/* ২. বর্ণানুক্রমিক ফিল্টার বার ও রুট সার্চ */}
+      {/* ২. Greentech-Style সার্চ মোড, বর্ণ ফিল্টার ও শব্দ অনুসন্ধান বার */}
       <div className="sticky top-[102px] lg:top-16 z-30 border-b border-border/80 bg-background/95 backdrop-blur-md py-2.5 shadow-xs">
         <div className="mx-auto max-w-6xl px-4 flex flex-col gap-2.5 pb-2">
-          {/* অভিধানের ধরণ (Lexicon View Modes) */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-muted/40 rounded-xl border border-border/60 self-start">
-            <button
-              type="button"
-              onClick={() => { setLexiconViewMode("all"); setPage(1); }}
-              className={`px-3 py-1 text-xs rounded-lg font-semibold transition-all cursor-pointer ${
-                lexiconViewMode === "all"
-                  ? "bg-primary text-primary-foreground shadow-2xs"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              📜 সকল মূল ধাতু ({lexicon.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => { setLexiconViewMode("scientific"); setPage(1); }}
-              className={`px-3 py-1 text-xs rounded-lg font-semibold transition-all cursor-pointer ${
-                lexiconViewMode === "scientific"
-                  ? "bg-teal-600 text-white shadow-2xs"
-                  : "text-teal-700 dark:text-teal-300 hover:text-teal-800 hover:bg-teal-500/10"
-              }`}
-            >
-              ⚛️ বিজ্ঞানভিত্তিক অভিধান ({Object.keys(scientificMap).length}+)
-            </button>
-            <button
-              type="button"
-              onClick={() => { setLexiconViewMode("modern"); setPage(1); }}
-              className={`px-3 py-1 text-xs rounded-lg font-semibold transition-all cursor-pointer ${
-                lexiconViewMode === "modern"
-                  ? "bg-amber-600 text-white shadow-2xs"
-                  : "text-amber-700 dark:text-amber-300 hover:text-amber-800 hover:bg-amber-500/10"
-              }`}
-            >
-              🔍 কুরআন অন্বেষা পরিভাষা
-            </button>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {/* Greentech Apps Inspired Search Type Tabs: Root / Lemma / Exact Word */}
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-muted/50 rounded-xl border border-border/70">
+              <button
+                type="button"
+                onClick={() => { setSearchMode("root"); setPage(1); }}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs rounded-lg font-bold transition-all cursor-pointer ${
+                  searchMode === "root"
+                    ? "bg-[#b88e58] text-[#0b0f13] shadow-xs"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Sparkles className="size-3.5" />
+                <span>{lang === "bn" ? `রূট অনুযায়ী (${localNumber(lexicon.length || 1642, lang)})` : `By Root (${lexicon.length || 1642})`}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => { setSearchMode("lemma"); setPage(1); }}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs rounded-lg font-bold transition-all cursor-pointer ${
+                  searchMode === "lemma"
+                    ? "bg-primary text-primary-foreground shadow-xs"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Layers className="size-3.5" />
+                <span>{lang === "bn" ? `মূল শব্দ / লেম্মা (${localNumber(searchDict?.lemmasCount || 4369, lang)})` : `Base Word / Lemma (${searchDict?.lemmasCount || 4369})`}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => { setSearchMode("exact"); setPage(1); }}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs rounded-lg font-bold transition-all cursor-pointer ${
+                  searchMode === "exact"
+                    ? "bg-emerald-700 text-white shadow-xs"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <BookOpen className="size-3.5" />
+                <span>{lang === "bn" ? `হুবহু শব্দ (${localNumber(searchDict?.wordsCount || 14637, lang)})` : `Exact Word (${searchDict?.wordsCount || 14637})`}</span>
+              </button>
+            </div>
+
+            {/* অভিধান সাব-ফিল্টার (Root মোডে বিজ্ঞানভিত্তিক ফিল্টার / Exact মোডে তাশকীল টগল) */}
+            {searchMode === "root" ? (
+              <div className="flex flex-wrap items-center gap-1 p-1 bg-muted/40 rounded-xl border border-border/60">
+                <button
+                  type="button"
+                  onClick={() => { setLexiconViewMode("all"); setPage(1); }}
+                  className={`px-2.5 py-1 text-[11px] rounded-lg font-semibold transition-all cursor-pointer ${
+                    lexiconViewMode === "all"
+                      ? "bg-primary text-primary-foreground shadow-2xs"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  📜 সব রূট ({lexicon.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setLexiconViewMode("scientific"); setPage(1); }}
+                  className={`px-2.5 py-1 text-[11px] rounded-lg font-semibold transition-all cursor-pointer ${
+                    lexiconViewMode === "scientific"
+                      ? "bg-teal-600 text-white shadow-2xs"
+                      : "text-teal-700 dark:text-teal-300 hover:bg-teal-500/10"
+                  }`}
+                >
+                  ⚛️ বিজ্ঞানভিত্তিক ({Object.keys(scientificMap).length}+)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setLexiconViewMode("modern"); setPage(1); }}
+                  className={`px-2.5 py-1 text-[11px] rounded-lg font-semibold transition-all cursor-pointer ${
+                    lexiconViewMode === "modern"
+                      ? "bg-amber-600 text-white shadow-2xs"
+                      : "text-amber-700 dark:text-amber-300 hover:bg-amber-500/10"
+                  }`}
+                >
+                  🔍 পরিভাষা
+                </button>
+              </div>
+            ) : searchMode === "exact" ? (
+              <button
+                type="button"
+                onClick={() => { setMatchDiacritics((v) => !v); setPage(1); }}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold border transition-all cursor-pointer ${
+                  matchDiacritics
+                    ? "bg-amber-500/15 border-amber-500/40 text-amber-700 dark:text-amber-300 shadow-2xs"
+                    : "bg-card border-border/80 text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {matchDiacritics && <Check className="size-3.5" />}
+                <span>
+                  {matchDiacritics
+                    ? lang === "bn" ? "হুবহু তাশকীলসহ (Exact Harakat)" : "Exact Diacritics ON"
+                    : lang === "bn" ? "হরকত ছাড়া খুঁজুন (Greentech Tokenizer)" : "Normalized (No Harakat)"}
+                </span>
+              </button>
+            ) : null}
           </div>
         </div>
 
-        <div className="mx-auto max-w-6xl px-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-          {/* বর্ণ বাটনসমূহ */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 flex-1">
+        <div className="mx-auto max-w-6xl px-4 flex flex-col md:flex-row items-stretch md:items-start justify-between gap-3">
+          {/* বর্ণ বাটনসমূহ (ডেস্কটপে সব অক্ষর দৃশ্যমান রাখতে wrap; মোবাইলে স্ক্রলযোগ্য) */}
+          <div className="flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap no-scrollbar pb-1 md:pb-0 flex-1 min-w-0">
             <span className="text-xs font-semibold text-muted-foreground mr-1 flex items-center gap-1 shrink-0">
               <Filter className="size-3.5" /> বর্ণ:
             </span>
@@ -887,21 +1047,27 @@ function QuranLexiconPage() {
             ))}
           </div>
 
-          {/* রুট সার্চ ইনপুট (কমপ্যাক্ট ও সহজে অ্যাক্সেসযোগ্য) */}
-          <div className="relative flex items-center rounded-xl border border-border/80 bg-card px-3 py-1.5 shadow-xs focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all min-w-[240px] md:max-w-xs shrink-0">
+          {/* স্মার্ট রূট / মূল শব্দ সার্চ ইনপুট (Greentech Tokenizer Supported) */}
+          <div className="relative flex items-center rounded-xl border border-border/80 bg-card px-3 py-1.5 shadow-xs focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all min-w-[260px] md:min-w-[310px] md:max-w-sm shrink-0">
             <Search className="size-4 text-muted-foreground shrink-0 mr-2" />
             <input
               type="text"
               value={searchTerm}
               onChange={handleSearchChange}
-              placeholder={lang === "bn" ? "রুট, উচ্চারণ বা অর্থ খুঁজুন..." : "Search roots, pronunciation..."}
+              placeholder={
+                searchMode === "root"
+                  ? "রূট (যেমন: كتب বা ك ت ب), অর্থ বা উচ্চারণ..."
+                  : searchMode === "lemma"
+                  ? "মূল শব্দ / লেম্মা (যেমন: الحمد, نفس, على)..."
+                  : "হুবহু আরবি শব্দ (যেমন: صلاة, قلوب, بسم الله)..."
+              }
               className="w-full bg-transparent text-xs sm:text-sm text-foreground placeholder:text-muted-foreground outline-none border-none font-medium"
             />
             {searchTerm && (
               <button
                 type="button"
-                onClick={() => setSearchTerm("")}
-                className="text-muted-foreground hover:text-foreground text-[11px] px-1.5 py-0.5 bg-muted rounded cursor-pointer"
+                onClick={() => { setSearchTerm(""); setPage(1); }}
+                className="text-muted-foreground hover:text-foreground text-[11px] px-1.5 py-0.5 bg-muted rounded cursor-pointer shrink-0"
               >
                 মুছুন
               </button>
@@ -911,49 +1077,415 @@ function QuranLexiconPage() {
       </div>
 
       {/* ৩. মূল কন্টেন্ট ও কার্ড গ্রিড */}
-      <main className="mx-auto max-w-6xl px-4 py-10">
-        
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:py-10 space-y-8">
+        {/* Multi-Word Arabic Phrase Search Panel (when user types 2+ Arabic words like بسم الله / الحمد لله) */}
+        {isMultiWordArabic && (
+          <section className="rounded-2xl border border-primary/35 bg-primary/[0.04] p-4 sm:p-5 space-y-3 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-2.5">
+              <div className="flex items-center gap-2">
+                <Sparkles className="size-4 text-primary" />
+                <h2 className="text-sm sm:text-base font-bold text-foreground">
+                  {lang === "bn"
+                    ? `আরবি বাক্যাংশ অনুসন্ধান (Greentech Tokenizer): "${searchTerm.trim()}"`
+                    : `Arabic Phrase Search: "${searchTerm.trim()}"`}
+                </h2>
+              </div>
+              <span className="rounded-full bg-primary/15 text-primary px-2.5 py-0.5 text-xs font-bold">
+                {localNumber(phraseRefs.length, lang)}টি আয়াতে পাওয়া গেছে
+              </span>
+            </div>
+
+            {hydratedPhraseAyahs.length === 0 ? (
+              <p className="text-xs text-muted-foreground py-2">
+                {isDictLoading
+                  ? "বাক্যাংশ খোঁজা হচ্ছে..."
+                  : "এই হুবহু ধারাবাহিক আরবি বাক্যাংশটি কোনো আয়াতে পাওয়া যায়নি।"}
+              </p>
+            ) : (
+              <div className="grid gap-3 md:grid-cols-2">
+                {hydratedPhraseAyahs.map((item) => {
+                  const surahName = SURAH_NAMES_BN[item.surah] || `সুরা ${item.surah}`;
+                  const posSet = new Set(item.positions);
+                  return (
+                    <div
+                      key={`phrase-${item.surah}:${item.ayah}`}
+                      className="rounded-xl border border-border/75 bg-card p-3.5 space-y-2 shadow-2xs"
+                    >
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-bold text-foreground font-mono">
+                          {surahName} ({localNumber(item.surah, lang)}:{localNumber(item.ayah, lang)})
+                        </span>
+                        <Link
+                          to="/surah/$id"
+                          params={{ id: String(item.surah) }}
+                          search={{ ayah: item.ayah }}
+                          className="inline-flex items-center gap-1 text-primary font-semibold hover:underline"
+                        >
+                          <span>আয়াতে যান</span>
+                          <ExternalLink className="size-3" />
+                        </Link>
+                      </div>
+                      <div dir="rtl" className="flex flex-wrap gap-x-1.5 gap-y-1.5 leading-loose">
+                        {item.words
+                          .filter((w) => !isVerseEndMarkerToken(w))
+                          .map((w, idx) => (
+                            <span
+                              key={idx}
+                              className={`arabic text-base sm:text-lg rounded px-1 ${
+                                posSet.has(Number(w.position))
+                                  ? "bg-primary/20 text-primary dark:text-[#ecd599] font-bold border border-primary/40"
+                                  : "text-foreground/90"
+                              }`}
+                            >
+                              {w.text_uthmani}
+                            </span>
+                          ))}
+                      </div>
+                      {item.translationBn && (
+                        <p className="text-xs text-muted-foreground line-clamp-2 border-t border-border/40 pt-1.5">
+                          {item.translationBn}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        )}
+
         {/* রেজাল্ট হেডার স্ট্যাটাস */}
-        <div className="flex items-center justify-between gap-4 mb-6 pb-3 border-b border-border/60">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-border/60">
           <div>
             <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
               <Sparkles className="size-4 text-amber-500" />
               <span>
-                {selectedLetter === "সব"
-                  ? "সকল মূল ধাতু (Roots)"
-                  : `"${selectedLetter}" বর্ণ দিয়ে শুরু রুটসমূহ`}
+                {searchMode === "root"
+                  ? selectedLetter === "সব"
+                    ? "সকল মূল ধাতু (Roots)"
+                    : `"${selectedLetter}" বর্ণ দিয়ে শুরু রূটসমূহ`
+                  : searchMode === "lemma"
+                  ? "মূল শব্দ / ডিকশনারি রূপ (Lemmas)"
+                  : "হুবহু ও সমরূপ কুরআনিক শব্দসমূহ (Exact Words)"}
               </span>
             </h2>
             <p className="text-xs text-muted-foreground mt-0.5 font-medium">
-              মোট {localNumber(filteredEntries.length, lang)}টি রুট পাওয়া গেছে
+              মোট {localNumber(activeTotalCount, lang)}টি{" "}
+              {searchMode === "root" ? "রূট" : searchMode === "lemma" ? "মূল শব্দ" : "শব্দ রূপ"} পাওয়া গেছে
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            {isAdmin && (
+            {isAdmin && searchMode === "root" && (
               <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
                 <ShieldCheck className="size-3" /> এডমিন এডিটিং সক্রিয়
               </span>
             )}
             <div className="text-xs text-muted-foreground font-medium">
-              পৃষ্ঠা {localNumber(page, lang)} / {localNumber(totalPages, lang)}
+              পৃষ্ঠা {localNumber(safePage, lang)} / {localNumber(totalPages, lang)}
             </div>
           </div>
         </div>
 
-        {/* লোডিং স্টেট */}
-        {isLoading ? (
+        {/* লোডিং বা ফলাফল গ্রিড */}
+        {(searchMode === "root" ? isLoading : isDictLoading && !searchDict) ? (
           <div className="py-20 text-center space-y-3">
             <div className="size-8 border-3 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-sm text-muted-foreground font-medium">অভিধান ডাটাবেজ লোড হচ্ছে...</p>
-          </div>
-        ) : filteredEntries.length === 0 ? (
-          <div className="py-20 text-center space-y-3">
-            <BookA className="size-12 text-muted-foreground mx-auto opacity-40" />
-            <p className="text-base font-semibold text-foreground">কোনো শব্দ বা রুট পাওয়া যায়নি</p>
-            <p className="text-xs text-muted-foreground max-w-md mx-auto">
-              অন্য কোনো প্রতিশব্দ বা বাংলা উচ্চারণ দিয়ে খুঁজুন (যেমন: রব্বি, রহমান, কিতাব, জান্নাত)।
+            <p className="text-sm text-muted-foreground font-medium">
+              {searchMode === "root"
+                ? "অভিধান ডাটাবেজ লোড হচ্ছে..."
+                : "৭৭,৪২৯টি কুরআনিক শব্দের কনকর্ড্যান্স ইনডেক্স লোড হচ্ছে..."}
             </p>
+          </div>
+        ) : activeTotalCount === 0 ? (
+          <div className="py-16 text-center space-y-4">
+            <BookA className="size-12 text-muted-foreground mx-auto opacity-40" />
+            <div className="space-y-1.5">
+              <p className="text-base font-semibold text-foreground">
+                কোনো {searchMode === "root" ? "রূট" : searchMode === "lemma" ? "মূল শব্দ" : "শব্দ"} পাওয়া যায়নি
+              </p>
+              <p className="text-xs text-muted-foreground max-w-md mx-auto">
+                সর্বনাম বা অব্যয়ের জন্য <strong>মূল শব্দ (Lemma)</strong> বা <strong>হুবহু শব্দ</strong> মোডে খুঁজে দেখুন। উদাহরণস্বরূপ ক্লিক করুন:
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+              {[
+                { label: "রূট: كتب", q: "كتب", mode: "root" as const },
+                { label: "রূট: ن ف س", q: "نفس", mode: "root" as const },
+                { label: "মূল শব্দ: الحمد", q: "الحمد", mode: "lemma" as const },
+                { label: "সর্বনাম: إياك", q: "إياك", mode: "lemma" as const },
+                { label: "হুবহু: صلاة", q: "صلاة", mode: "exact" as const },
+              ].map((ex) => (
+                <button
+                  key={ex.label}
+                  type="button"
+                  onClick={() => {
+                    setSearchMode(ex.mode);
+                    setSearchTerm(ex.q);
+                    setSelectedLetter("সব");
+                    setPage(1);
+                  }}
+                  className="rounded-lg border border-border bg-card hover:border-primary/50 hover:bg-primary/5 px-3 py-1.5 text-xs font-semibold text-foreground cursor-pointer transition-all"
+                >
+                  {ex.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : searchMode === "lemma" ? (
+          <div className="grid gap-4 md:grid-cols-2">
+            {paginatedLemmas.map((lem) => (
+              <div
+                key={`lem-${lem.id}`}
+                className="card-soft group flex flex-col justify-between p-5 border border-border/80 hover:border-primary/50 transition-all hover:shadow-[var(--shadow-lift)]"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-start justify-between gap-3 border-b border-border/50 pb-3">
+                    <div>
+                      <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider block mb-0.5">
+                        মূল শব্দ / লেম্মা (Base Word)
+                      </span>
+                      <h3 className="arabic text-2xl sm:text-3xl font-bold text-primary">
+                        {lem.lemma}
+                      </h3>
+                      {lem.transliteration && (
+                        <span className="text-xs italic font-mono text-[#946300] dark:text-[#ecd599]">
+                          [{lem.transliteration}]
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-right shrink-0 space-y-1">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary">
+                        {localNumber(lem.count, lang)} বার
+                      </span>
+                      <span className="block text-[10px] text-muted-foreground">
+                        {localNumber(lem.ayahsCount, lang)}টি আয়াতে · {localNumber(lem.wordIds.length, lang)} রূপ
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    {lem.grammar && (
+                      <span className="rounded-md bg-muted px-2 py-0.5 font-semibold text-foreground/90">
+                        {lem.grammar}
+                      </span>
+                    )}
+                    {lem.rootNorm ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setConcordanceTarget({
+                            mode: "root",
+                            arabicText: lem.rootFormatted,
+                            root: lem.rootNorm,
+                            lemma: lem.lemma,
+                            meaningBn: lem.meaningBn,
+                            meaningEn: lem.meaningEn,
+                          })
+                        }
+                        className="inline-flex items-center gap-1 rounded-md bg-[#b88e58]/15 border border-[#b88e58]/35 px-2 py-0.5 font-bold text-[#8a6212] dark:text-[#ecd599] hover:bg-[#b88e58]/25 cursor-pointer"
+                      >
+                        <span>রূট:</span>
+                        <span className="arabic text-xs">{lem.rootFormatted}</span>
+                      </button>
+                    ) : (
+                      <span className="rounded-md bg-muted/60 px-2 py-0.5 text-muted-foreground">
+                        অব্যয় / সর্বনাম
+                      </span>
+                    )}
+                  </div>
+
+                  {(lem.meaningBn || lem.meaningEn) && (
+                    <div className="space-y-0.5">
+                      {lem.meaningBn && (
+                        <p className="text-sm font-semibold text-foreground/95">"{lem.meaningBn}"</p>
+                      )}
+                      {lem.meaningEn && (
+                        <p className="text-xs text-muted-foreground italic">"{lem.meaningEn}"</p>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-border/40 flex items-center justify-between text-xs">
+                  <span className="text-muted-foreground">
+                    {localNumber(lem.wordIds.length, lang)}টি শব্দরূপ একত্রে
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setConcordanceTarget({
+                        mode: "lemma",
+                        arabicText: lem.lemma,
+                        lemma: lem.lemma,
+                        root: lem.rootNorm || undefined,
+                        grammar: lem.grammar,
+                        transliteration: lem.transliteration,
+                        meaningBn: lem.meaningBn,
+                        meaningEn: lem.meaningEn,
+                      })
+                    }
+                    className="text-xs text-primary font-bold inline-flex items-center gap-1.5 hover:underline cursor-pointer group/btn"
+                  >
+                    <span>{localNumber(lem.ayahsCount, lang)}টি আয়াত ও রূপ দেখুন</span>
+                    <ArrowRight className="size-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : searchMode === "exact" ? (
+          <div className="grid gap-4 md:grid-cols-2">
+            {paginatedWords.map((wItem) => {
+              const lemmaObj = wItem.lemmaId >= 0 && searchDict ? searchDict.lemmas[wItem.lemmaId] : undefined;
+              return (
+                <div
+                  key={`word-${wItem.id}`}
+                  className="card-soft group flex flex-col justify-between p-5 border border-border/80 hover:border-primary/50 transition-all hover:shadow-[var(--shadow-lift)]"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-3 border-b border-border/50 pb-3">
+                      <div>
+                        <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider block mb-0.5">
+                          কুরআনিক শব্দ (Exact Surface Form)
+                        </span>
+                        <h3 className="arabic text-2xl sm:text-3xl font-bold text-primary">
+                          {wItem.word}
+                        </h3>
+                        {wItem.transliteration && (
+                          <span className="text-xs italic font-mono text-[#946300] dark:text-[#ecd599]">
+                            [{wItem.transliteration}]
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-right shrink-0 space-y-1">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2.5 py-0.5 text-xs font-bold">
+                          {localNumber(wItem.count, lang)} বার
+                        </span>
+                        <span className="block text-[10px] text-muted-foreground">
+                          {localNumber(wItem.ayahsCount, lang)}টি আয়াতে
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                      {wItem.grammar && (
+                        <span className="rounded-md bg-muted px-2 py-0.5 font-semibold text-foreground/90">
+                          {wItem.grammar}
+                        </span>
+                      )}
+                      {lemmaObj && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setConcordanceTarget({
+                              mode: "lemma",
+                              arabicText: lemmaObj.lemma,
+                              lemma: lemmaObj.lemma,
+                              root: wItem.rootNorm || undefined,
+                              grammar: lemmaObj.grammar,
+                              transliteration: lemmaObj.transliteration,
+                              meaningBn: lemmaObj.meaningBn,
+                              meaningEn: lemmaObj.meaningEn,
+                            })
+                          }
+                          className="inline-flex items-center gap-1 rounded-md bg-primary/10 border border-primary/25 px-2 py-0.5 font-semibold text-primary hover:bg-primary/20 cursor-pointer"
+                        >
+                          <span>মূল শব্দ:</span>
+                          <span className="arabic text-xs">{lemmaObj.lemma}</span>
+                        </button>
+                      )}
+                      {wItem.rootNorm && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setConcordanceTarget({
+                              mode: "root",
+                              arabicText: wItem.rootFormatted,
+                              root: wItem.rootNorm,
+                              lemma: lemmaObj?.lemma,
+                              meaningBn: wItem.meaningBn,
+                              meaningEn: wItem.meaningEn,
+                            })
+                          }
+                          className="inline-flex items-center gap-1 rounded-md bg-[#b88e58]/15 border border-[#b88e58]/35 px-2 py-0.5 font-bold text-[#8a6212] dark:text-[#ecd599] hover:bg-[#b88e58]/25 cursor-pointer"
+                        >
+                          <span>রূট:</span>
+                          <span className="arabic text-xs">{wItem.rootFormatted}</span>
+                        </button>
+                      )}
+                    </div>
+
+                    {(wItem.meaningBn || wItem.meaningEn) && (
+                      <div className="space-y-0.5">
+                        {wItem.meaningBn && (
+                          <p className="text-sm font-semibold text-foreground/95">"{wItem.meaningBn}"</p>
+                        )}
+                        {wItem.meaningEn && (
+                          <p className="text-xs text-muted-foreground italic">"{wItem.meaningEn}"</p>
+                        )}
+                      </div>
+                    )}
+
+                    {wItem.variants.length > 1 && (
+                      <div className="flex flex-wrap gap-1 pt-0.5">
+                        {wItem.variants.slice(0, 6).map((v, idx) => (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() =>
+                              setConcordanceTarget({
+                                mode: "exact",
+                                arabicText: v,
+                                root: wItem.rootNorm || undefined,
+                                lemma: lemmaObj?.lemma,
+                                grammar: wItem.grammar,
+                                transliteration: wItem.transliteration,
+                                meaningBn: wItem.meaningBn,
+                                meaningEn: wItem.meaningEn,
+                                initialExactDiacritics: true,
+                              })
+                            }
+                            className="arabic text-sm rounded-md bg-muted/60 hover:bg-primary/15 border border-border/60 px-2 py-0.5 cursor-pointer transition-colors"
+                            title="হুবহু এই তাশকীল অনুযায়ী দেখুন"
+                          >
+                            {v}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-border/40 flex items-center justify-between text-xs">
+                    <span className="text-muted-foreground">
+                      {wItem.variants.length > 1
+                        ? `${localNumber(wItem.variants.length, lang)}টি তাশকীল বৈচিত্র্য`
+                        : "একক তাশকীল রূপ"}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setConcordanceTarget({
+                          mode: "exact",
+                          arabicText: matchDiacritics ? wItem.variants[0] || wItem.word : wItem.word,
+                          root: wItem.rootNorm || undefined,
+                          lemma: lemmaObj?.lemma,
+                          grammar: wItem.grammar,
+                          transliteration: wItem.transliteration,
+                          meaningBn: wItem.meaningBn,
+                          meaningEn: wItem.meaningEn,
+                          initialExactDiacritics: matchDiacritics,
+                        })
+                      }
+                      className="text-xs text-primary font-bold inline-flex items-center gap-1.5 hover:underline cursor-pointer group/btn"
+                    >
+                      <span>{localNumber(wItem.ayahsCount, lang)}টি আয়াতে দেখুন</span>
+                      <ArrowRight className="size-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         ) : (
           <div className="grid gap-5 md:grid-cols-2">
@@ -1011,7 +1543,33 @@ function QuranLexiconPage() {
                         {item.derived_words.slice(0, 4).map((w, idx) => (
                           <div
                             key={idx}
-                            className="flex items-center justify-between rounded-xl bg-muted/40 p-2.5 text-xs border border-border/40 hover:bg-muted/70 transition-colors"
+                            onClick={() =>
+                              setConcordanceTarget({
+                                mode: "exact",
+                                arabicText: w.text_uthmani,
+                                root: item.root,
+                                lemma: cleanArabicForDisplay(w.lemma || ""),
+                                transliteration: w.transliteration,
+                                meaningBn: w.meaning_bn,
+                              })
+                            }
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                setConcordanceTarget({
+                                  mode: "exact",
+                                  arabicText: w.text_uthmani,
+                                  root: item.root,
+                                  lemma: cleanArabicForDisplay(w.lemma || ""),
+                                  transliteration: w.transliteration,
+                                  meaningBn: w.meaning_bn,
+                                });
+                              }
+                            }}
+                            title="এই নির্দিষ্ট শব্দটির সব আয়াত দেখুন"
+                            className="flex items-center justify-between rounded-xl bg-muted/40 p-2.5 text-xs border border-border/40 hover:bg-muted/70 hover:border-primary/40 transition-colors cursor-pointer"
                           >
                             <div className="min-w-0 flex items-center gap-2.5">
                               <span className="arabic text-base font-bold text-foreground shrink-0">
@@ -1036,6 +1594,7 @@ function QuranLexiconPage() {
                                   to="/surah/$id"
                                   params={{ id: String(sRef.surah) }}
                                   search={{ ayah: sRef.ayah }}
+                                  onClick={(e) => e.stopPropagation()}
                                   className="inline-flex items-center gap-0.5 rounded-md bg-background px-2 py-1 text-[10px] font-semibold text-foreground hover:bg-primary hover:text-white border border-border transition-all"
                                   title="আয়াতটি পড়ুন"
                                 >
@@ -1106,13 +1665,21 @@ function QuranLexiconPage() {
                       </span>
                     )}
 
-                    {/* আয়াতসমূহ দেখার ডায়ালগ ওপেন বাটন */}
+                    {/* আয়াতসমূহ দেখার Greentech-Style ডায়ালগ ওপেন বাটন */}
                     <button
                       type="button"
-                      onClick={() => setViewingAyahsRoot(item)}
+                      onClick={() =>
+                        setConcordanceTarget({
+                          mode: "root",
+                          arabicText: item.root_formatted,
+                          root: item.root,
+                          lemma: cleanArabicForDisplay(item.derived_words[0]?.lemma || ""),
+                          meaningBn: item.primary_meanings_bn,
+                        })
+                      }
                       className="text-xs text-primary font-semibold inline-flex items-center gap-1.5 hover:underline cursor-pointer group/btn"
                     >
-                      <span>{localNumber(item.ayahs_count, lang)}টি আয়াত দেখুন</span>
+                      <span>{localNumber(item.ayahs_count, lang)}টি আয়াত ও শব্দরূপ দেখুন</span>
                       <ArrowRight className="size-3.5 group-hover/btn:translate-x-1 transition-transform" />
                     </button>
                   </div>
@@ -1127,7 +1694,7 @@ function QuranLexiconPage() {
           <div className="mt-10 flex items-center justify-center gap-2 flex-wrap">
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              disabled={page === 1}
+              disabled={safePage === 1}
               className="rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted disabled:opacity-40 cursor-pointer"
             >
               পূর্ববর্তী
@@ -1135,13 +1702,15 @@ function QuranLexiconPage() {
 
             <div className="flex items-center gap-1">
               {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                const pNum = i + 1;
+                const startP = Math.max(1, Math.min(safePage - 2, totalPages - 4));
+                const pNum = startP + i;
+                if (pNum > totalPages) return null;
                 return (
                   <button
                     key={pNum}
                     onClick={() => setPage(pNum)}
                     className={`size-8 rounded-lg text-xs font-semibold cursor-pointer ${
-                      page === pNum
+                      safePage === pNum
                         ? "bg-[#b88e58] text-[#0b0f13] font-bold"
                         : "border border-border bg-card text-foreground hover:bg-muted"
                     }`}
@@ -1155,7 +1724,7 @@ function QuranLexiconPage() {
 
             <button
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              disabled={page === totalPages}
+              disabled={safePage === totalPages}
               className="rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted disabled:opacity-40 cursor-pointer"
             >
               পরবর্তী
@@ -1268,76 +1837,11 @@ function QuranLexiconPage() {
         </DialogContent>
       </Dialog>
 
-      {/* ৭. আয়াতসমূহ প্রদর্শনের ইন্টারেক্টিভ ডায়ালগ (Ayahs Explorer Modal) */}
-      <Dialog
-        open={!!viewingAyahsRoot}
-        onOpenChange={(open) => !open && setViewingAyahsRoot(null)}
-      >
-        <DialogContent className="max-w-2xl p-6 bg-card border-border shadow-2xl rounded-2xl max-h-[85vh] flex flex-col">
-          <DialogHeader>
-            <DialogTitle className="flex items-center justify-between gap-2 text-lg font-bold text-foreground border-b border-border/60 pb-3">
-              <div className="flex items-center gap-2">
-                <BookOpen className="size-5 text-primary" />
-                <span>পবিত্র কুরআনে আয়াতের রেফারেন্সসমূহ</span>
-              </div>
-              {viewingAyahsRoot && (
-                <span className="arabic text-2xl text-primary font-bold">
-                  {viewingAyahsRoot.root_formatted}
-                </span>
-              )}
-            </DialogTitle>
-          </DialogHeader>
-
-          {viewingAyahsRoot && (
-            <div className="space-y-4 overflow-y-auto pr-1 flex-1">
-              <div className="flex flex-wrap items-center justify-between p-3 rounded-xl bg-muted/40 border border-border/50 text-xs gap-2">
-                <div>
-                  <span className="text-muted-foreground">মূল অর্থ: </span>
-                  <span className="font-semibold text-foreground">"{viewingAyahsRoot.primary_meanings_bn}"</span>
-                </div>
-                <div className="font-mono text-primary font-bold">
-                  মোট {localNumber(viewingAyahsRoot.total_occurrences, lang)} বার · {localNumber(viewingAyahsRoot.ayahs_count, lang)}টি আয়াতে
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <p className="text-xs font-semibold text-muted-foreground">
-                  নিচের যেকোনো আয়াতে ক্লিক করে সরাসরি পাঠ করুন:
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                  {(viewingAyahsRoot.all_ayahs || []).map((ref, idx) => {
-                    const surahNum = Array.isArray(ref) ? ref[0] : (ref as any).surah;
-                    const ayahNum = Array.isArray(ref) ? ref[1] : (ref as any).ayah;
-                    const sName = SURAH_NAMES_BN[surahNum] || `সুরা ${surahNum}`;
-                    return (
-                      <Link
-                        key={idx}
-                        to="/surah/$id"
-                        params={{ id: String(surahNum) }}
-                        search={{ ayah: ayahNum }}
-                        onClick={() => setViewingAyahsRoot(null)}
-                        className="flex items-center justify-between p-2.5 rounded-xl border border-border/70 bg-card hover:bg-primary/10 hover:border-primary/50 text-foreground transition-all group cursor-pointer"
-                      >
-                        <div className="min-w-0">
-                          <span className="block text-xs font-semibold text-foreground group-hover:text-primary truncate">
-                            {sName}
-                          </span>
-                          <span className="block text-[10px] text-muted-foreground font-mono">
-                            আয়াত {localNumber(ayahNum, lang)}
-                          </span>
-                        </div>
-                        <span className="text-[11px] font-mono font-bold text-primary shrink-0 ml-1">
-                          {surahNum}:{ayahNum}
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+      {/* ৭. Greentech-Style ইউনিফায়েড রূট, মূল শব্দ ও হুবহু শব্দ কনকর্ড্যান্স ডায়ালগ */}
+      <QuranConcordanceDialog
+        target={concordanceTarget}
+        onClose={() => setConcordanceTarget(null)}
+      />
     </div>
   );
 }
