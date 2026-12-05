@@ -1998,6 +1998,7 @@ const AyahCard = React.memo(function AyahCard({
                 return (
                   <div
                     key={word.position}
+                    data-ayah-word={`${ayah.ayah}:${word.position}`}
                     onClick={() =>
                       onSelectWord({
                         surah: surahId,
@@ -3477,6 +3478,95 @@ function SurahDetailPage() {
     activeWordPosRef.current = activeWordPos;
   }, [activeWordPos]);
 
+  const ayahScrollSettlingUntilRef = useRef<number>(0);
+  const manualScrollPauseUntilRef = useRef<number>(0);
+  const lastAutoScrollTargetYRef = useRef<number>(-1);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || playingAyah === null) return;
+    const pauseAutoFollow = () => {
+      manualScrollPauseUntilRef.current = Date.now() + 3000;
+    };
+    window.addEventListener("wheel", pauseAutoFollow, { passive: true });
+    window.addEventListener("touchmove", pauseAutoFollow, { passive: true });
+    return () => {
+      window.removeEventListener("wheel", pauseAutoFollow);
+      window.removeEventListener("touchmove", pauseAutoFollow);
+    };
+  }, [playingAyah]);
+
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      playingAyah === null ||
+      activeWordPos === null ||
+      playingPhase === "translation"
+    ) {
+      return;
+    }
+
+    let timerId: number | null = null;
+
+    const followActiveWord = () => {
+      if (Date.now() < manualScrollPauseUntilRef.current) return;
+
+      const remainingAyahSettleMs = ayahScrollSettlingUntilRef.current - Date.now();
+      if (remainingAyahSettleMs > 0) {
+        timerId = window.setTimeout(followActiveWord, remainingAyahSettleMs + 20);
+        return;
+      }
+
+      const activeWordEl = document.querySelector<HTMLElement>(
+        `[data-ayah-word="${playingAyah}:${activeWordPos}"]`
+      );
+      if (!activeWordEl) return;
+
+      const rect = activeWordEl.getBoundingClientRect();
+      if (rect.width === 0 && rect.height === 0) return;
+
+      const stickyToolbar = document.getElementById("surah-sticky-toolbar");
+      const toolbarBottom = stickyToolbar
+        ? stickyToolbar.getBoundingClientRect().bottom
+        : window.innerWidth < 1024
+        ? 195
+        : 120;
+      const safeTop = Math.max(toolbarBottom, 64) + 16;
+      const bottomReserve = window.innerWidth < 1024 ? 92 : 40;
+      const safeBottom = window.innerHeight - bottomReserve;
+
+      if (safeBottom <= safeTop + 40) return;
+
+      const isAboveViewport = rect.top < safeTop;
+      const isNearOrBelowBottom = rect.bottom > safeBottom - 16;
+
+      if (!isAboveViewport && !isNearOrBelowBottom) return;
+
+      // Position active word row near upper ~22% of clear viewport so 75%+ remains visible ahead
+      const preferredTop = Math.min(
+        safeTop + 28,
+        safeTop + Math.max(12, (safeBottom - safeTop) * 0.22)
+      );
+      let delta = rect.top - preferredTop;
+      if (rect.height > safeBottom - preferredTop) {
+        delta = Math.max(delta, rect.bottom - safeBottom + 16);
+      }
+      if (Math.abs(delta) < 12) return;
+
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const nextScrollY = Math.max(0, Math.min(maxScroll, Math.round(window.scrollY + delta)));
+      if (Math.abs(nextScrollY - lastAutoScrollTargetYRef.current) < 20) return;
+
+      lastAutoScrollTargetYRef.current = nextScrollY;
+      window.scrollTo({ top: nextScrollY, behavior: "smooth" });
+    };
+
+    followActiveWord();
+
+    return () => {
+      if (timerId !== null) window.clearTimeout(timerId);
+    };
+  }, [playingAyah, activeWordPos, playingPhase]);
+
   useEffect(() => {
     surahTimingsRef.current = surahTimings;
   }, [surahTimings]);
@@ -4078,6 +4168,8 @@ function SurahDetailPage() {
   const scrollToAyah = useCallback((ayahNum: number) => {
     // নিশ্চিত করা যেন স্ক্রলের টার্গেট আয়াতটি DOM-এ মাউন্ট করা থাকে
     setVisibleCount((prev) => Math.max(prev, ayahNum + 10));
+    ayahScrollSettlingUntilRef.current = Date.now() + 450;
+    lastAutoScrollTargetYRef.current = -1;
 
     if (scrollIntervalRef.current) {
       clearInterval(scrollIntervalRef.current);
@@ -4152,6 +4244,8 @@ function SurahDetailPage() {
       audio.loop = isLoopingSurah;
 
       audio.onplay = () => {
+        manualScrollPauseUntilRef.current = 0;
+        lastAutoScrollTargetYRef.current = -1;
         setIsPlayingFullSurah(true);
         setPlayingAyah(1);
         playingAyahRef.current = 1;
@@ -4515,6 +4609,8 @@ function SurahDetailPage() {
 
       const initialPhase =
         prefs.audioPlaybackMode === "translation_only" ? "translation" : "arabic";
+      manualScrollPauseUntilRef.current = 0;
+      lastAutoScrollTargetYRef.current = -1;
       playAyahSequentially(1, initialPhase);
     }
   }, [
@@ -4569,6 +4665,8 @@ function SurahDetailPage() {
         const timings = surahTimingsRef.current?.timestamps;
         const targetTiming = timings?.find((t) => t.ayah === ayahNum);
         if (targetTiming) {
+          manualScrollPauseUntilRef.current = 0;
+          lastAutoScrollTargetYRef.current = -1;
           audioRef.current.currentTime = targetTiming.start / 1000;
           setPlayingAyah(ayahNum);
           playingAyahRef.current = ayahNum;
@@ -4587,6 +4685,8 @@ function SurahDetailPage() {
       } else {
         const initialPhase =
           prefs.audioPlaybackMode === "translation_only" ? "translation" : "arabic";
+        manualScrollPauseUntilRef.current = 0;
+        lastAutoScrollTargetYRef.current = -1;
         playAyahSequentially(ayahNum, initialPhase);
       }
     },
@@ -5205,7 +5305,10 @@ function SurahDetailPage() {
       </nav>
 
       {/* ৩. ফ্লোটিং স্টিকি হেডার (হেডারের নিচে মোবাইল ও ডেস্কটপ উভয় ভিউতে স্টিকি) */}
-      <div className="sticky top-[102px] lg:top-16 z-40 bg-card/95 backdrop-blur-md border border-[#c4aa82]/40 dark:border-border/80 rounded-2xl p-2.5 sm:px-4 sm:py-2.5 shadow-md transition-all">
+      <div
+        id="surah-sticky-toolbar"
+        className="sticky top-[102px] lg:top-16 z-40 bg-card/95 backdrop-blur-md border border-[#c4aa82]/40 dark:border-border/80 rounded-2xl p-2.5 sm:px-4 sm:py-2.5 shadow-md transition-all"
+      >
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
           
           {/* হেডারের শীর্ষ অংশ */}
