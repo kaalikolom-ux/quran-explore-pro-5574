@@ -73,21 +73,9 @@ async function main() {
     });
   };
 
-  // Load from staticArticlesMeta.ts
-  try {
-    const metaMod = await import("../src/lib/staticArticlesMeta.ts");
-    const staticList = metaMod.STATIC_ARTICLES_META || [];
-    for (const a of staticList) {
-      if (a.published !== false && a.slug) {
-        registerArticle(a);
-      }
-    }
-  } catch (err) {
-    console.warn("⚠️ Warning reading staticArticlesMeta:", err.message);
-  }
-
-  // Fetch from Cloudflare D1 database (Production Source of Truth)
+  // Fetch from Cloudflare D1 database FIRST (Production Source of Truth for SSR)
   const d1AuthorsMap = new Map();
+  let hasD1ArticlesTruth = false;
   try {
     const { execSync } = await import("node:child_process");
     const d1Raw = execSync(
@@ -97,6 +85,9 @@ async function main() {
     const d1Rows = JSON.parse(d1Raw)[0]?.results || [];
     for (const a of d1Rows) {
       registerArticle(a);
+    }
+    if (d1Rows.length > 0) {
+      hasD1ArticlesTruth = true;
     }
     console.log(`✅ Loaded ${d1Rows.length} published articles from Cloudflare D1.`);
 
@@ -112,29 +103,57 @@ async function main() {
     console.warn("⚠️ D1 sitemap fetch notice (continuing with static/supabase):", err.message);
   }
 
-  // Fetch from Supabase
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
-    const res = await fetch(SUPABASE_REST_URL, {
-      signal: controller.signal,
-      headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
-      },
-    });
-    clearTimeout(timeout);
-
-    if (res.ok) {
-      const dbArticles = await res.json();
-      if (Array.isArray(dbArticles)) {
-        for (const a of dbArticles) {
+  // Enrich existing D1 articles with static title_en/excerpt_en for llms.txt,
+  // or fall back to staticArticlesMeta.ts + Supabase ONLY if D1 was unreachable
+  // (prevents unpublished/deleted D1 slugs that return SSR `noindex` from entering sitemap.xml)
+  if (hasD1ArticlesTruth) {
+    try {
+      const metaMod = await import("../src/lib/staticArticlesMeta.ts");
+      for (const a of metaMod.STATIC_ARTICLES_META || []) {
+        const cSlug = normalizeSlug(a.slug);
+        if (cSlug && articlesMap.has(cSlug)) {
+          const prev = articlesMap.get(cSlug);
+          if (!prev.title_en && a.title_en) prev.title_en = a.title_en;
+          if (!prev.excerpt_en && a.excerpt_en) prev.excerpt_en = a.excerpt_en;
+        }
+      }
+    } catch {}
+  } else {
+    try {
+      const metaMod = await import("../src/lib/staticArticlesMeta.ts");
+      const staticList = metaMod.STATIC_ARTICLES_META || [];
+      for (const a of staticList) {
+        if (a.published !== false && a.slug) {
           registerArticle(a);
         }
       }
+    } catch (err) {
+      console.warn("⚠️ Warning reading staticArticlesMeta:", err.message);
     }
-  } catch (err) {
-    console.warn("⚠️ Supabase sitemap fetch notice (continuing with static articles):", err.message);
+
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      const res = await fetch(SUPABASE_REST_URL, {
+        signal: controller.signal,
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
+        },
+      });
+      clearTimeout(timeout);
+
+      if (res.ok) {
+        const dbArticles = await res.json();
+        if (Array.isArray(dbArticles)) {
+          for (const a of dbArticles) {
+            registerArticle(a);
+          }
+        }
+      }
+    } catch (err) {
+      console.warn("⚠️ Supabase sitemap fetch notice (continuing with static articles):", err.message);
+    }
   }
 
   // Canonical Authors (Static + active D1, skipping legacy redirected IDs)
@@ -197,7 +216,7 @@ async function main() {
   console.log(`   - Articles   : ${allArticles.length}`);
   console.log(`   - Total URLs : ${allUrls.length} (100% Canonical)`);
 
-  // 5. Generate Secondary Tools / Speed Test Sitemap (sitemap2.xml)
+  // 5. Generate Secondary Tools / Speed Test Sitemap (sitemap2.xml — strictly canonical URLs)
   const toolPages = [
     {
       url: `${BASE_URL}/speedtest`,
@@ -215,19 +234,9 @@ async function main() {
       changefreq: "daily",
     },
     {
-      url: "https://pagespeed.quraan.bd/?url=https://www.quraan.bd/",
-      priority: "0.80",
-      changefreq: "weekly",
-    },
-    {
       url: "https://sitecheck.quraan.bd/",
       priority: "0.85",
       changefreq: "daily",
-    },
-    {
-      url: "https://sitecheck.quraan.bd/scan/4b374b0f-ec7a",
-      priority: "0.80",
-      changefreq: "weekly",
     },
   ];
 
