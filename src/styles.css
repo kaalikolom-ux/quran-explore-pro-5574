@@ -993,53 +993,28 @@ html.dark [class*="border-[#b88e58]"] {
 }
 
 /* ========================================================================== */
-/* 3D WORD-BY-WORD RECITATION HIGHLIGHT EFFECT (BORDERLESS 3D ELEVATION)      */
+/* WORD-BY-WORD RECITATION HIGHLIGHT (FLAT BLUE COLOR SHIFT — LIGHT & DARK)   */
 /* ========================================================================== */
 
-.quran-word-3d-active {
-  transform: translateY(-5px) scale(1.08) !important;
-  background: linear-gradient(
-    180deg,
-    rgba(15, 92, 77, 0.18) 0%,
-    rgba(15, 92, 77, 0.06) 100%
-  ) !important;
-  border: none !important;
-  outline: none !important;
-  box-shadow:
-    0 12px 24px -2px rgba(15, 92, 77, 0.26),
-    0 4px 10px rgba(0, 0, 0, 0.08) !important;
-  border-radius: 0.85rem !important;
-  z-index: 20 !important;
-  position: relative !important;
+.quran-word-active {
+  background-color: rgba(219, 234, 254, 0.78);
+  border-radius: 0.75rem;
   transition:
-    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 180ms ease-out,
-    background 180ms ease-out !important;
+    background-color 220ms ease-out,
+    color 220ms ease-out;
 }
 
-.dark .quran-word-3d-active {
-  background: linear-gradient(
-    180deg,
-    rgba(224, 206, 186, 0.24) 0%,
-    rgba(224, 206, 186, 0.10) 100%
-  ) !important;
-  border: none !important;
-  outline: none !important;
-  box-shadow:
-    0 14px 28px -3px rgba(224, 206, 186, 0.26),
-    0 6px 14px rgba(0, 0, 0, 0.45) !important;
+.dark .quran-word-active {
+  background-color: rgba(59, 130, 246, 0.16);
 }
 
-.quran-word-3d-active .arabic {
-  color: var(--primary) !important;
-  font-weight: 700 !important;
-  filter: drop-shadow(0 3px 6px rgba(15, 92, 77, 0.35)) !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+:root:not(.dark) .quran-word-active .arabic,
+.quran-word-active .arabic {
+  color: #1d4ed8 !important;
 }
 
-.dark .quran-word-3d-active .arabic {
-  filter: drop-shadow(0 3px 8px rgba(224, 206, 186, 0.55)) !important;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+.dark .quran-word-active .arabic {
+  color: #93c5fd !important;
 }
 
 /* ========================================================================== */

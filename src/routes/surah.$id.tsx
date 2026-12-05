@@ -1996,16 +1996,16 @@ const AyahCard = React.memo(function AyahCard({
                       })
                     }
                     title={lang === "bn" ? "ক্লিক করে শব্দটি ও এর রূট কুরআনে খুঁজুন" : "Click to search this word & its root across the Quran"}
-                    className={`group flex flex-col items-center cursor-pointer rounded-xl p-1.5 transition-all ${
+                    className={`group flex flex-col items-center cursor-pointer rounded-xl p-1.5 transition-colors duration-200 ${
                       isActiveWord
-                        ? "quran-word-3d-active"
+                        ? "quran-word-active"
                         : "hover:bg-primary/10 hover:ring-1 hover:ring-primary/25 active:scale-95"
                     }`}
                   >
                     <span
-                      className={`arabic transition-colors leading-loose ${
+                      className={`arabic transition-colors duration-200 leading-loose ${
                         isActiveWord
-                          ? "text-primary font-bold"
+                          ? "text-[#1d4ed8] dark:text-[#93c5fd]"
                           : "text-foreground group-hover:text-primary"
                       }`}
                       style={{ fontSize: `${arabicFontSize}px` }}
@@ -2017,9 +2017,9 @@ const AyahCard = React.memo(function AyahCard({
                         display: showWordByWord && !collapsedRows.word_by_word && word.transliteration ? "block" : "none",
                         fontSize: `${Math.max(10, translationFontSize - 4)}px`,
                       }}
-                      className={`font-mono italic mt-0.5 tracking-wide transition-colors ${
+                      className={`font-mono italic mt-0.5 tracking-wide transition-colors duration-200 ${
                         isActiveWord
-                          ? "text-[#b47a00] dark:text-[#fde68a] font-bold"
+                          ? "text-[#2563eb] dark:text-[#7dd3fc]"
                           : "text-[#946300] dark:text-[#ecd599] group-hover:text-[#b47a00] dark:group-hover:text-[#fde68a]"
                       }`}
                     >
@@ -2033,13 +2033,13 @@ const AyahCard = React.memo(function AyahCard({
                             display: showWordByWord && !collapsedRows.word_by_word && !!resolvedMeaning.text ? "block" : "none",
                             fontSize: `${Math.max(11, translationFontSize - 3)}px`,
                           }}
-                          className={`font-medium transition-colors mt-0.5 text-center ${
-                            resolvedMeaning.isCustom
+                          className={`font-medium transition-colors duration-200 mt-0.5 text-center ${
+                            isActiveWord
+                              ? "text-[#1e40af] dark:text-[#bfdbfe]"
+                              : resolvedMeaning.isCustom
                               ? resolvedMeaning.mode === "scientific"
                                 ? "text-teal-600 dark:text-teal-300 font-semibold"
                                 : "text-amber-600 dark:text-amber-400 font-semibold"
-                              : isActiveWord
-                              ? "text-foreground font-semibold"
                               : "text-foreground/85 dark:text-foreground/90 group-hover:text-foreground"
                           }`}
                         >
