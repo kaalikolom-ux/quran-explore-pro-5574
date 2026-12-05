@@ -1,7 +1,32 @@
 import { supabase } from "@/integrations/supabase/client";
 import { get, set, del } from "idb-keyval";
 import { getCachedDynamicArticles, cacheDynamicArticles } from "@/lib/dualSupportSync";
-import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
+
+let _staticArticleKeysCache: Set<string> | null = null;
+let _staticArticleKeysLoading = false;
+
+function isKnownStaticArticleKey(identifier?: string | null): boolean {
+  if (!identifier || typeof window === "undefined") return false;
+  if (_staticArticleKeysCache) {
+    return _staticArticleKeysCache.has(String(identifier).toLowerCase());
+  }
+  if (!_staticArticleKeysLoading) {
+    _staticArticleKeysLoading = true;
+    import("@/lib/staticArticlesMeta")
+      .then(({ STATIC_ARTICLES_META }) => {
+        const s = new Set<string>();
+        for (const sa of STATIC_ARTICLES_META) {
+          if (sa.slug) s.add(sa.slug.toLowerCase());
+          if (sa.id) s.add(sa.id.toLowerCase());
+        }
+        _staticArticleKeysCache = s;
+      })
+      .catch(() => {
+        _staticArticleKeysLoading = false;
+      });
+  }
+  return false;
+}
 
 const TRASHED_STORAGE_KEY = "quran_trashed_articles_v1";
 const PERMANENT_DELETED_KEY = "quran_permanently_deleted_articles_v1";
@@ -54,14 +79,15 @@ export function getTrashedArticleKeys(): Set<string> {
  * Check if an article is marked as permanently deleted
  */
 export function isArticlePermanentlyDeleted(identifier?: string | null): boolean {
-  if (!identifier) return false;
+  if (!identifier || typeof window === "undefined") return false;
   const clean = String(identifier).toLowerCase();
+  const setKeys = getPermanentlyDeletedKeys();
+  if (!setKeys.has(clean)) return false;
   // কোডবেসের সক্রিয় প্রকাশিত স্ট্যাটিক আর্টিকেল কখনোই পার্মানেন্ট ডিলিট হবে না
-  if (STATIC_ARTICLES_META.some((sa) => sa.slug?.toLowerCase() === clean || sa.id?.toLowerCase() === clean)) {
+  if (isKnownStaticArticleKey(clean)) {
     return false;
   }
-  const setKeys = getPermanentlyDeletedKeys();
-  return setKeys.has(clean);
+  return true;
 }
 
 /**
@@ -69,17 +95,17 @@ export function isArticlePermanentlyDeleted(identifier?: string | null): boolean
  */
 export function isArticleTrashed(article?: { id?: string; slug?: string; deleted_at?: string | null } | null): boolean {
   if (!article) return false;
+  if (typeof window === "undefined") return Boolean(article.deleted_at);
   const artSlug = article.slug?.toLowerCase();
   const artId = article.id?.toLowerCase();
+  const trashedKeys = getTrashedArticleKeys();
+  const hasLocalTrash = Boolean((artId && trashedKeys.has(artId)) || (artSlug && trashedKeys.has(artSlug)));
+  if (!article.deleted_at && !hasLocalTrash) return false;
   // কোডবেসের সক্রিয় প্রকাশিত স্ট্যাটিক আর্টিকেল কখনোই ট্র্যাশ হবে না
-  if (STATIC_ARTICLES_META.some((sa) => (artSlug && sa.slug?.toLowerCase() === artSlug) || (artId && sa.id?.toLowerCase() === artId))) {
+  if ((artSlug && isKnownStaticArticleKey(artSlug)) || (artId && isKnownStaticArticleKey(artId))) {
     return false;
   }
-  if (article.deleted_at) return true;
-  const trashedKeys = getTrashedArticleKeys();
-  if (artId && trashedKeys.has(artId)) return true;
-  if (artSlug && trashedKeys.has(artSlug)) return true;
-  return false;
+  return true;
 }
 
 

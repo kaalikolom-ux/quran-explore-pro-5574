@@ -2,7 +2,6 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage, renderResilientFallbackPage } from "./lib/error-page";
-import { STATIC_ARTICLES_META } from "./lib/staticArticlesMeta";
 import { SLUG_ALIASES } from "./lib/slugAliases";
 import { ALL_SURAHS_DATABASE } from "./lib/quranSearchEngine";
 import { STATIC_AUTHORS } from "./lib/staticCategories";
@@ -231,6 +230,10 @@ async function getSurahSeoData(sId: number, env: unknown): Promise<SlimSeoSurah>
         };
 
         await applyCloudSeoOverrides(sId, slimSurah);
+        if (SURAH_SEO_CACHE.size >= 6) {
+          const oldestSurah = SURAH_SEO_CACHE.keys().next().value;
+          if (oldestSurah !== undefined) SURAH_SEO_CACHE.delete(oldestSurah);
+        }
         SURAH_SEO_CACHE.set(sId, slimSurah);
         return slimSurah;
       }
@@ -361,10 +364,52 @@ declare const __BUILD_ID__: string | undefined;
 const BUILD_VERSION = typeof __BUILD_ID__ !== "undefined" ? __BUILD_ID__ : "v" + Date.now();
 let cacheEpoch = 0;
 
-const STATIC_META_MAP = new Map<string, (typeof STATIC_ARTICLES_META)[number]>();
-for (const item of STATIC_ARTICLES_META) {
-  if (item.slug) STATIC_META_MAP.set(item.slug, item);
-  if (item.id) STATIC_META_MAP.set(item.id, item);
+let _staticArticlesMetaCache: any[] | null = null;
+let _staticMetaMapCache: Map<string, any> | null = null;
+
+async function getStaticArticlesMetaList() {
+  if (!_staticArticlesMetaCache) {
+    const { STATIC_ARTICLES_META } = await import("./lib/staticArticlesMeta");
+    _staticArticlesMetaCache = STATIC_ARTICLES_META;
+  }
+  return _staticArticlesMetaCache;
+}
+
+async function getStaticMetaMap() {
+  if (!_staticMetaMapCache) {
+    const list = await getStaticArticlesMetaList();
+    const m = new Map<string, any>();
+    for (const item of list) {
+      if (item.slug) m.set(item.slug, item);
+      if (item.id) m.set(item.id, item);
+    }
+    _staticMetaMapCache = m;
+  }
+  return _staticMetaMapCache;
+}
+
+function replaceInHead(html: string, transform: (headHtml: string) => string): string {
+  const headCloseIdx = html.indexOf("</head>");
+  if (headCloseIdx === -1) return transform(html);
+  const splitAt = headCloseIdx + 7;
+  return transform(html.slice(0, splitAt)) + html.slice(splitAt);
+}
+
+function injectScriptNonce(html: string, nonce: string): string {
+  const re = /<script\b/gi;
+  let match: RegExpExecArray | null;
+  let out = "";
+  let last = 0;
+  while ((match = re.exec(html)) !== null) {
+    const end = html.indexOf(">", match.index + 7);
+    if (end === -1) break;
+    const tagAttrs = html.slice(match.index + 7, end);
+    if (!tagAttrs.includes("nonce=") && !tagAttrs.toLowerCase().includes("nonce=")) {
+      out += html.slice(last, match.index + 7) + ` nonce="${nonce}"`;
+      last = match.index + 7;
+    }
+  }
+  return last === 0 ? html : out + html.slice(last);
 }
 
 interface MemoryCacheEntry {
@@ -375,9 +420,10 @@ interface MemoryCacheEntry {
   expiresAt: number;
 }
 
-// L1 In-Memory RAM Cache inside Worker Isolate
+// L1 In-Memory RAM Cache inside Worker Isolate (strictly bounded to protect 128MB heap limit)
 const MEMORY_CACHE = new Map<string, MemoryCacheEntry>();
-const MEMORY_CACHE_MAX_ENTRIES = 250;
+const MEMORY_CACHE_MAX_ENTRIES = 24;
+const MEMORY_CACHE_MAX_BYTES = 140_000;
 const MEMORY_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
 export default {
@@ -566,7 +612,8 @@ export default {
         }
 
         const mergedArticles = new Map<string, any>();
-        for (const a of STATIC_ARTICLES_META) {
+        const staticArticlesMeta = await getStaticArticlesMetaList();
+        for (const a of staticArticlesMeta) {
           if (a && a.published !== false && a.slug) {
             const cSlug = SLUG_ALIASES[a.slug] || a.slug;
             mergedArticles.set(cSlug, { ...a, slug: cSlug });
@@ -712,8 +759,8 @@ export default {
           const canonicalSlug =
             SLUG_ALIASES[cleanRootSlug] ||
             SLUG_ALIASES[rawRootSlug] ||
-            STATIC_META_MAP.get(cleanRootSlug)?.slug ||
-            STATIC_META_MAP.get(rawRootSlug)?.slug;
+            (await getStaticMetaMap()).get(cleanRootSlug)?.slug ||
+            (await getStaticMetaMap()).get(rawRootSlug)?.slug;
           if (canonicalSlug) {
             return Response.redirect(`https://www.quraan.bd/articles/${canonicalSlug}`, 301);
           }
@@ -1006,11 +1053,13 @@ export default {
         "gclid",
         "_speed_test",
         "_t",
-        "t",
         "ref",
       ];
       for (const p of trackingParams) {
         cleanParams.delete(p);
+      }
+      if (url.pathname !== "/articles/topics") {
+        cleanParams.delete("t");
       }
       cleanParams.sort();
       const queryString = cleanParams.toString();
@@ -1052,18 +1101,20 @@ export default {
             h.set("X-Edge-Cache", "HIT");
             h.set("X-Cache-Level", "L2-EDGE");
 
-            // Populate L1 cache for subsequent hits
-            if (MEMORY_CACHE.size >= MEMORY_CACHE_MAX_ENTRIES) {
-              const oldest = MEMORY_CACHE.keys().next().value;
-              if (oldest) MEMORY_CACHE.delete(oldest);
+            // Populate L1 cache only for compact responses to prevent V8 heap exhaustion (Error 1102)
+            if (bodyBuffer.byteLength <= MEMORY_CACHE_MAX_BYTES) {
+              if (MEMORY_CACHE.size >= MEMORY_CACHE_MAX_ENTRIES) {
+                const oldest = MEMORY_CACHE.keys().next().value;
+                if (oldest) MEMORY_CACHE.delete(oldest);
+              }
+              MEMORY_CACHE.set(cachePathKey, {
+                body: new Uint8Array(bodyBuffer),
+                status: edgeCached.status,
+                statusText: edgeCached.statusText,
+                headers: Array.from(h.entries()),
+                expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
+              });
             }
-            MEMORY_CACHE.set(cachePathKey, {
-              body: new Uint8Array(bodyBuffer),
-              status: edgeCached.status,
-              statusText: edgeCached.statusText,
-              headers: Array.from(h.entries()),
-              expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
-            });
 
             return new Response(bodyBuffer, {
               status: edgeCached.status,
@@ -1121,7 +1172,7 @@ export default {
               ? crypto.randomUUID().replace(/-/g, "")
               : Math.random().toString(36).substring(2) + Date.now().toString(36);
           let bodyText = await normalized.text();
-          bodyText = bodyText.replace(/<script\b(?![^>]*\bnonce=)/gi, `<script nonce="${nonce}"`);
+          bodyText = injectScriptNonce(bodyText, nonce);
           applySecurityHeaders(h, true, isEmbed, nonce, isAuthOrAdmin);
           return new Response(bodyText, {
             status: normalized.status,
@@ -1185,14 +1236,30 @@ export default {
               ? "https://www.quraan.bd/"
               : `https://www.quraan.bd${normalizedPath}`;
 
-          // Extract existing canonical URL if present in SSR output
+          // Extract existing canonical URL if present in SSR <head> output (avoid scanning multi-MB body)
+          const headEndForCanonical = html.indexOf("</head>");
+          const headSlice = headEndForCanonical !== -1 ? html.slice(0, headEndForCanonical + 7) : html.slice(0, 32000);
           const existingCanonicalMatch =
-            html.match(/<link\s+[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["'][^>]*>/i) ||
-            html.match(/<link\s+[^>]*href=["']([^"']+)["'][^>]*rel=["']canonical["'][^>]*>/i);
+            headSlice.match(/<link\s+[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["'][^>]*>/i) ||
+            headSlice.match(/<link\s+[^>]*href=["']([^"']+)["'][^>]*rel=["']canonical["'][^>]*>/i);
           if (existingCanonicalMatch?.[1]) {
             canonicalUrl = existingCanonicalMatch[1].replace(
               /https?:\/\/(?:www\.)?wooniche\.com/gi,
               "https://www.quraan.bd",
+            );
+          }
+
+          if (normalizedPath.startsWith("/embed/")) {
+            if (normalizedPath.startsWith("/embed/surah/")) {
+              const embedSurahId = Number(normalizedPath.slice("/embed/surah/".length));
+              if (embedSurahId >= 1 && embedSurahId <= 114) {
+                canonicalUrl = `https://www.quraan.bd/surah/${embedSurahId}`;
+              }
+            }
+            html = replaceInHead(html, (head) =>
+              head
+                .replace(/<meta\s+name=["']robots["'][^>]*>/gi, "")
+                .replace(/<\/title>/i, `</title><meta name="robots" content="noindex, follow" />`),
             );
           }
 
@@ -1262,121 +1329,121 @@ export default {
                 cleanSlug = decodeURIComponent(rawSlug);
               } catch {}
               const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[rawSlug] || cleanSlug;
-              const staticArt =
-                STATIC_META_MAP.get(effectiveSlug) ||
-                STATIC_META_MAP.get(cleanSlug) ||
-                STATIC_META_MAP.get(rawSlug);
-              let d1Art: any = null;
-              if ((env as any)?.DB) {
-                d1Art =
-                  (await d1FindArticle(effectiveSlug)) ||
-                  (cleanSlug !== effectiveSlug ? await d1FindArticle(cleanSlug) : null);
-              }
-              const art: any =
-                d1Art && !d1Art.deleted_at && d1Art.published !== 0 && d1Art.published !== false
-                  ? { ...(staticArt || {}), ...d1Art }
-                  : staticArt;
-              if (art) {
-                const canonicalSlug = art.slug || effectiveSlug || cleanSlug;
-                const articleUrl = `https://www.quraan.bd/articles/${canonicalSlug}`;
-                canonicalUrl = articleUrl;
-                const postTitle = art.title_bn || art.title_en || "";
-                const pageTitle = postTitle
-                  ? `${postTitle} | কুরআন অন্বেষা`
-                  : "কুরআন অন্বেষা — আর্টিকেল | Quran Explorer";
-                const socialTitle = postTitle || pageTitle;
-                const pageDesc =
-                  art.excerpt_bn ||
-                  art.excerpt_en ||
-                  "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
-                let rawOg =
-                  art.cover_image_url || `https://www.quraan.bd/og/articles/${canonicalSlug}.png`;
-                if (rawOg.startsWith("//")) {
-                  rawOg = `https:${rawOg}`;
-                } else if (rawOg.startsWith("/")) {
-                  rawOg = `https://www.quraan.bd${rawOg}`;
-                } else if (!rawOg.startsWith("http://") && !rawOg.startsWith("https://")) {
-                  rawOg = `https://www.quraan.bd/${rawOg}`;
+
+              const artHeadEnd = html.indexOf("</head>");
+              const artHeadSlice = artHeadEnd !== -1 ? html.slice(0, artHeadEnd + 7) : html;
+              const artBodyPreview =
+                artHeadEnd !== -1 ? html.slice(artHeadEnd + 7, artHeadEnd + 85000) : html.slice(0, 85000);
+              const isNoindexArticle = /<meta\s+[^>]*name=["']robots["'][^>]*noindex/i.test(artHeadSlice);
+              const hasRouteArticleSeo =
+                !isNoindexArticle &&
+                artHeadSlice.includes('content="article"') &&
+                (artHeadSlice.includes('"@type":"Article"') || artHeadSlice.includes('"@type": "Article"'));
+              const hasRenderedArticleH1 =
+                artBodyPreview.includes('id="ssr-article-seo-content"') ||
+                /<h1[^>]*font-serif/i.test(artBodyPreview);
+
+              // When TanStack SSR already rendered full article head + schema + H1, skip redundant D1 query & multi-MB <head> regex passes
+              if (!isNoindexArticle && (!hasRouteArticleSeo || !hasRenderedArticleH1)) {
+                let d1Art: any = null;
+                if ((env as any)?.DB) {
+                  d1Art =
+                    (await d1FindArticle(effectiveSlug)) ||
+                    (cleanSlug !== effectiveSlug ? await d1FindArticle(cleanSlug) : null);
                 }
-                const ogImage = rawOg
-                  .replace(/^https?:\/\/(?:www\.)?quraan\.bd/, "https://www.quraan.bd")
-                  .replace(/\?v=[^&]+/, "");
+                const staticArt =
+                  d1Art
+                    ? null
+                    : (await getStaticMetaMap()).get(effectiveSlug) ||
+                      (await getStaticMetaMap()).get(cleanSlug) ||
+                      (await getStaticMetaMap()).get(rawSlug);
+                const art: any =
+                  d1Art && !d1Art.deleted_at && d1Art.published !== 0 && d1Art.published !== false
+                    ? d1Art
+                    : staticArt;
+                if (art) {
+                  const canonicalSlug = art.slug || effectiveSlug || cleanSlug;
+                  const articleUrl = `https://www.quraan.bd/articles/${canonicalSlug}`;
+                  canonicalUrl = articleUrl;
+                  const postTitle = art.title_bn || art.title_en || "";
+                  const pageTitle = postTitle
+                    ? `${postTitle} | কুরআন অন্বেষা`
+                    : "কুরআন অন্বেষা — আর্টিকেল | Quran Explorer";
+                  const socialTitle = postTitle || pageTitle;
+                  const pageDesc =
+                    art.excerpt_bn ||
+                    art.excerpt_en ||
+                    "পবিত্র কুরআনের গভীর গবেষণা ও সমসাময়িক প্রবন্ধ।";
+                  let rawOg =
+                    art.cover_image_url || `https://www.quraan.bd/og/articles/${canonicalSlug}.png`;
+                  if (rawOg.startsWith("//")) {
+                    rawOg = `https:${rawOg}`;
+                  } else if (rawOg.startsWith("/")) {
+                    rawOg = `https://www.quraan.bd${rawOg}`;
+                  } else if (!rawOg.startsWith("http://") && !rawOg.startsWith("https://")) {
+                    rawOg = `https://www.quraan.bd/${rawOg}`;
+                  }
+                  const ogImage = rawOg
+                    .replace(/^https?:\/\/(?:www\.)?quraan\.bd/, "https://www.quraan.bd")
+                    .replace(/\?v=[^&]+/, "");
 
-                const canonicalAuthorId = resolveCanonicalAuthorId(art.author?.id || art.author_id);
-                const staticAuthor = canonicalAuthorId ? STATIC_AUTHORS[canonicalAuthorId] : undefined;
-                const authorName =
-                  art.author?.name_bn ||
-                  art.author?.name_en ||
-                  staticAuthor?.name_bn ||
-                  staticAuthor?.name_en ||
-                  "আলম এম.";
-                const authorBio =
-                  art.author?.bio_bn ||
-                  art.author?.bio_en ||
-                  staticAuthor?.bio_bn ||
-                  staticAuthor?.bio_en ||
-                  undefined;
-                const catName = art.category?.name_bn || art.category?.name_en || undefined;
-                const hasEn = Boolean(
-                  (art.title_en && String(art.title_en).trim()) ||
-                  (art.content_en && String(art.content_en).trim().length > 20),
-                );
-                const artTags = Array.isArray(art.tags) ? art.tags : [];
-
-                const articleSchemaJson = !html.includes('"@type":"Article"') && !html.includes('"@type": "Article"')
-                  ? `<script type="application/ld+json">${JSON.stringify(
-                      buildArticleSchema({
-                        url: articleUrl,
-                        headline: socialTitle,
-                        alternativeHeadline: art.title_en || undefined,
-                        description: pageDesc,
-                        images: [ogImage],
-                        datePublished: art.published_at || art.created_at || new Date().toISOString(),
-                        dateModified:
-                          art.updated_at || art.published_at || art.created_at || new Date().toISOString(),
-                        authorName,
-                        authorId: canonicalAuthorId || art.author?.id || art.author_id,
-                        authorBio,
-                        inLanguage: hasEn ? ["bn-BD", "en"] : ["bn-BD"],
-                        keywords: [
-                          "কুরআন অন্বেষা",
-                          "Quran Explorer",
-                          ...(catName ? [catName] : []),
-                          ...artTags,
-                        ],
-                        articleSection: catName,
-                        readingTimeMinutes: art.reading_time_minutes,
-                      }),
-                    )}</script><script type="application/ld+json">${JSON.stringify(
-                      buildBreadcrumbSchema([
-                        { name: "হোম", url: "https://www.quraan.bd" },
-                        { name: "আর্টিকেল", url: "https://www.quraan.bd/articles" },
-                        { name: postTitle || "আর্টিকেল", url: articleUrl },
-                      ]),
-                    )}</script>`
-                  : "";
-
-                // Replace title tag
-                if (html.includes("<title>")) {
-                  html = html.replace(
-                    /<title>[^<]*<\/title>/i,
-                    `<title>${escapeHtml(pageTitle)}</title>`,
+                  const canonicalAuthorId = resolveCanonicalAuthorId(art.author?.id || art.author_id);
+                  const staticAuthor = canonicalAuthorId ? STATIC_AUTHORS[canonicalAuthorId] : undefined;
+                  const authorName =
+                    art.author?.name_bn ||
+                    art.author?.name_en ||
+                    staticAuthor?.name_bn ||
+                    staticAuthor?.name_en ||
+                    "আলম এম.";
+                  const authorBio =
+                    art.author?.bio_bn ||
+                    art.author?.bio_en ||
+                    staticAuthor?.bio_bn ||
+                    staticAuthor?.bio_en ||
+                    undefined;
+                  const catName = art.category?.name_bn || art.category?.name_en || undefined;
+                  const hasEn = Boolean(
+                    (art.title_en && String(art.title_en).trim()) ||
+                    (art.content_en && String(art.content_en).trim().length > 20),
                   );
-                } else {
-                  html = html.replace("<head>", `<head><title>${escapeHtml(pageTitle)}</title>`);
-                }
+                  const artTags = Array.isArray(art.tags) ? art.tags : [];
 
-                // Remove existing conflicting OG/Twitter/description meta tags
-                html = html.replace(/<meta\s+property=["']og:[^"']+["'][^>]*>/gi, "");
-                html = html.replace(
-                  /<meta\s+name=["'](twitter:[^"']+|description|thumbnail)["'][^>]*>/gi,
-                  "",
-                );
-                html = html.replace(/<meta\s+itemprop=["']image["'][^>]*>/gi, "");
-                html = html.replace(/<link\s+rel=["']image_src["'][^>]*>/gi, "");
+                  if (!hasRouteArticleSeo) {
+                    const articleSchemaJson =
+                      !artHeadSlice.includes('"@type":"Article"') && !artHeadSlice.includes('"@type": "Article"')
+                        ? `<script type="application/ld+json">${JSON.stringify(
+                            buildArticleSchema({
+                              url: articleUrl,
+                              headline: socialTitle,
+                              alternativeHeadline: art.title_en || undefined,
+                              description: pageDesc,
+                              images: [ogImage],
+                              datePublished: art.published_at || art.created_at || new Date().toISOString(),
+                              dateModified:
+                                art.updated_at || art.published_at || art.created_at || new Date().toISOString(),
+                              authorName,
+                              authorId: canonicalAuthorId || art.author?.id || art.author_id,
+                              authorBio,
+                              inLanguage: hasEn ? ["bn-BD", "en"] : ["bn-BD"],
+                              keywords: [
+                                "কুরআন অন্বেষা",
+                                "Quran Explorer",
+                                ...(catName ? [catName] : []),
+                                ...artTags,
+                              ],
+                              articleSection: catName,
+                              readingTimeMinutes: art.reading_time_minutes,
+                            }),
+                          )}</script><script type="application/ld+json">${JSON.stringify(
+                            buildBreadcrumbSchema([
+                              { name: "হোম", url: "https://www.quraan.bd" },
+                              { name: "আর্টিকেল", url: "https://www.quraan.bd/articles" },
+                              { name: postTitle || "আর্টিকেল", url: articleUrl },
+                            ]),
+                          )}</script>`
+                        : "";
 
-                // Build fresh meta injection tags
-                const metaTags = `
+                    const metaTags = `
     <meta name="description" content="${escapeHtml(pageDesc)}" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="${articleUrl}" />
@@ -1400,13 +1467,24 @@ export default {
     <link rel="image_src" href="${ogImage}" />
     ${articleSchemaJson}`;
 
-                html = html.replace("</head>", `${metaTags}\n  </head>`);
+                    html = replaceInHead(html, (head) => {
+                      let nextHead = head.includes("<title>")
+                        ? head.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(pageTitle)}</title>`)
+                        : head.replace("<head>", `<head><title>${escapeHtml(pageTitle)}</title>`);
+                      nextHead = nextHead
+                        .replace(/<meta\s+property=["']og:[^"']+["'][^>]*>/gi, "")
+                        .replace(/<meta\s+name=["'](twitter:[^"']+|description|thumbnail)["'][^>]*>/gi, "")
+                        .replace(/<meta\s+itemprop=["']image["'][^>]*>/gi, "")
+                        .replace(/<link\s+rel=["']image_src["'][^>]*>/gi, "");
+                      return nextHead.replace("</head>", `${metaTags}\n  </head>`);
+                    });
+                  }
 
-                // Ensure raw-HTML crawlers & AI search bots receive structured article text if route SSR fell back
-                if (!html.includes('id="ssr-article-seo-content"') && !/<h1[^>]*font-serif/i.test(html)) {
-                  const bnBodyText = cleanTextForSeo(art.content_bn);
-                  const enBodyText = cleanTextForSeo(art.content_en);
-                  const ssrArticleBlock = `<article id="ssr-article-seo-content" class="sr-only">
+                  // Ensure raw-HTML crawlers & AI search bots receive structured article text if route SSR fell back
+                  if (!hasRenderedArticleH1) {
+                    const bnBodyText = cleanTextForSeo(art.content_bn);
+                    const enBodyText = cleanTextForSeo(art.content_en);
+                    const ssrArticleBlock = `<article id="ssr-article-seo-content" class="sr-only">
   <h1>${escapeHtml(postTitle || socialTitle)}${art.title_en ? ` | ${escapeHtml(art.title_en)}` : ""}</h1>
   <p><strong>লেখক (Author):</strong> <a href="https://www.quraan.bd/authors/${escapeHtml(canonicalAuthorId || "")}">${escapeHtml(authorName)}</a>${catName ? ` • <strong>বিভাগ:</strong> ${escapeHtml(catName)}` : ""}</p>
   <section class="article-key-takeaways"><h2>মূল সারসংক্ষেপ (Key Summary)</h2><p>${escapeHtml(pageDesc)}</p>${art.excerpt_en ? `<p lang="en">${escapeHtml(art.excerpt_en)}</p>` : ""}</section>
@@ -1414,7 +1492,11 @@ export default {
   ${enBodyText ? `<div class="article-body-en" lang="en"><p>${escapeHtml(enBodyText.slice(0, 18000))}</p></div>` : ""}
   <nav aria-label="সম্পর্কিত বিভাগ"><a href="https://www.quraan.bd/articles">সকল প্রবন্ধ</a> | <a href="https://www.quraan.bd/articles/topics">বিষয়ভিত্তিক প্রবন্ধমালা</a> | <a href="https://www.quraan.bd/lexicon">কুরআনিক শব্দকোষ</a></nav>
 </article>`;
-                  html = html.replace("</body>", `${ssrArticleBlock}\n</body>`);
+                    const bodyCloseIdx = html.lastIndexOf("</body>");
+                    if (bodyCloseIdx !== -1) {
+                      html = html.slice(0, bodyCloseIdx) + `${ssrArticleBlock}\n` + html.slice(bodyCloseIdx);
+                    }
+                  }
                 }
               }
             }
@@ -1528,7 +1610,7 @@ export default {
               if (isValidAyah) {
                 const ayahBn = toBnDigits(rawAyah);
                 const ayahUrl = `https://www.quraan.bd/surah/${sId}?ayah=${rawAyah}`;
-                canonicalUrl = ayahUrl;
+                canonicalUrl = `https://www.quraan.bd/surah/${sId}`;
 
                 const targetAyahObj = surahData?.ayahs?.find(
                   (a: any) => Number(a.ayah) === rawAyah,
@@ -1623,7 +1705,7 @@ export default {
                   "@type": "Article",
                   mainEntityOfPage: {
                     "@type": "WebPage",
-                    "@id": ayahUrl,
+                    "@id": canonicalUrl,
                   },
                   headline: `সূরা ${surahMeta.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}) — কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ`,
                   alternativeHeadline: `Surah ${surahMeta.name_en} Verse ${sId}:${rawAyah} — Qur'an Explorer & Scientific Translation`,
@@ -1883,51 +1965,56 @@ export default {
           }
 
           // Guarantee a single <link rel="canonical"> and <link rel="sitemap"> right at the top of <head> (immediately after </title>)
-          // so every SEO crawler immediately detects canonical and sitemap before any modulepreload tags.
-          html = html.replace(/<link\s+[^>]*rel=["']canonical["'][^>]*>/gi, "");
-          html = html.replace(/<link\s+[^>]*rel=["']sitemap["'][^>]*>/gi, "");
+          // Operating strictly on <head> avoids scanning multi-MB article HTML bodies.
           const topSeoLinks = `<link rel="canonical" href="${canonicalUrl}" /><link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.quraan.bd/sitemap.xml" /><link rel="alternate" type="text/plain" title="LLMs Context" href="https://www.quraan.bd/llms.txt" />`;
-          if (/<\/title>/i.test(html)) {
-            html = html.replace(/<\/title>/i, `</title>${topSeoLinks}`);
-          } else {
-            html = html.replace(/<head>/i, `<head>${topSeoLinks}`);
-          }
+          html = replaceInHead(html, (head) => {
+            let nextHead = head
+              .replace(/<link\s+[^>]*rel=["']canonical["'][^>]*>/gi, "")
+              .replace(/<link\s+[^>]*rel=["']sitemap["'][^>]*>/gi, "");
+            if (/<\/title>/i.test(nextHead)) {
+              return nextHead.replace(/<\/title>/i, `</title>${topSeoLinks}`);
+            }
+            return nextHead.replace(/<head>/i, `<head>${topSeoLinks}`);
+          });
 
           h.set("Link", `<${canonicalUrl}>; rel="canonical"`);
-          html = html.replaceAll("https://quraan.bd", "https://www.quraan.bd");
-          html = html.replaceAll("http://quraan.bd", "https://www.quraan.bd");
-          html = html.replaceAll("http://www.quraan.bd", "https://www.quraan.bd");
+          if (html.indexOf("://quraan.bd") !== -1 || html.indexOf("http://www.quraan.bd") !== -1) {
+            html = html
+              .replace(/https?:\/\/quraan\.bd(?=[/"'<&\s]|$)/g, "https://www.quraan.bd")
+              .replaceAll("http://www.quraan.bd", "https://www.quraan.bd");
+          }
 
           const nonce =
             typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
               ? crypto.randomUUID().replace(/-/g, "")
               : Math.random().toString(36).substring(2) + Date.now().toString(36);
-          html = html.replace(/<script\b(?![^>]*\bnonce=)/gi, `<script nonce="${nonce}"`);
+          html = injectScriptNonce(html, nonce);
           applySecurityHeaders(h, true, url.pathname.startsWith("/embed/"), nonce);
 
           bodyBuffer = new TextEncoder().encode(html).buffer as ArrayBuffer;
 
           const uint8 = new Uint8Array(bodyBuffer);
 
-          // Populate L1 Memory Cache
-          if (MEMORY_CACHE.size >= MEMORY_CACHE_MAX_ENTRIES) {
-            const oldest = MEMORY_CACHE.keys().next().value;
-            if (oldest) MEMORY_CACHE.delete(oldest);
+          // Populate L1 Memory Cache only for compact payloads (protect Worker 128MB memory limit)
+          if (uint8.byteLength <= MEMORY_CACHE_MAX_BYTES) {
+            if (MEMORY_CACHE.size >= MEMORY_CACHE_MAX_ENTRIES) {
+              const oldest = MEMORY_CACHE.keys().next().value;
+              if (oldest) MEMORY_CACHE.delete(oldest);
+            }
+            MEMORY_CACHE.set(cachePathKey, {
+              body: uint8,
+              status: normalized.status,
+              statusText: normalized.statusText,
+              headers: Array.from(h.entries()),
+              expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
+            });
           }
-          MEMORY_CACHE.set(cachePathKey, {
-            body: uint8,
-            status: normalized.status,
-            statusText: normalized.statusText,
-            headers: Array.from(h.entries()),
-            expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
-          });
 
-          // Populate L2 Edge Cache (caches.default) using cacheable headers
-          // (The cacheKey already includes __cf_v=effectiveBuildVersion so it auto-invalidates on deploy/mutation)
+          // Populate L2 Edge Cache (caches.default) for 30m (key includes __cf_v so deploys & edits purge instantly)
           if (cfCache) {
             try {
               const edgeHeaders = new Headers(h);
-              edgeHeaders.set("Cache-Control", "public, max-age=180, s-maxage=180");
+              edgeHeaders.set("Cache-Control", "public, max-age=1800, s-maxage=1800");
               edgeHeaders.delete("Cloudflare-CDN-Cache-Control");
               edgeHeaders.delete("CDN-Cache-Control");
               const cacheResponse = new Response(bodyBuffer, {
@@ -1958,18 +2045,20 @@ export default {
           const bodyBuffer = await normalized.arrayBuffer();
           const uint8 = new Uint8Array(bodyBuffer);
 
-          // Populate L1 Memory Cache
-          if (MEMORY_CACHE.size >= MEMORY_CACHE_MAX_ENTRIES) {
-            const oldest = MEMORY_CACHE.keys().next().value;
-            if (oldest) MEMORY_CACHE.delete(oldest);
+          // Populate L1 Memory Cache (bounded)
+          if (uint8.byteLength <= MEMORY_CACHE_MAX_BYTES) {
+            if (MEMORY_CACHE.size >= MEMORY_CACHE_MAX_ENTRIES) {
+              const oldest = MEMORY_CACHE.keys().next().value;
+              if (oldest) MEMORY_CACHE.delete(oldest);
+            }
+            MEMORY_CACHE.set(cachePathKey, {
+              body: uint8,
+              status: normalized.status,
+              statusText: normalized.statusText,
+              headers: Array.from(h.entries()),
+              expiresAt: Date.now() + 60 * 1000,
+            });
           }
-          MEMORY_CACHE.set(cachePathKey, {
-            body: uint8,
-            status: normalized.status,
-            statusText: normalized.statusText,
-            headers: Array.from(h.entries()),
-            expiresAt: Date.now() + 60 * 1000,
-          });
 
           // Populate L2 Edge Cache (caches.default)
           if (cfCache) {

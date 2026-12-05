@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { STATIC_CATEGORIES } from "@/lib/staticCategories";
 import { SLUG_ALIASES } from "@/lib/slugAliases";
 import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
@@ -14,10 +13,28 @@ const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Requested-With",
 };
 
-const STATIC_META_MAP = new Map<string, (typeof STATIC_ARTICLES_META)[number]>();
-for (const item of STATIC_ARTICLES_META) {
-  if (item.slug) STATIC_META_MAP.set(item.slug, item);
-  if (item.id) STATIC_META_MAP.set(item.id, item);
+let _staticArticlesMetaCache: any[] | null = null;
+let _staticMetaMapCache: Map<string, any> | null = null;
+
+async function getStaticArticlesMeta() {
+  if (!_staticArticlesMetaCache) {
+    const { STATIC_ARTICLES_META } = await import("@/lib/staticArticlesMeta");
+    _staticArticlesMetaCache = STATIC_ARTICLES_META;
+  }
+  return _staticArticlesMetaCache;
+}
+
+async function getStaticMetaMap() {
+  if (!_staticMetaMapCache) {
+    const list = await getStaticArticlesMeta();
+    const m = new Map<string, any>();
+    for (const item of list) {
+      if (item.slug) m.set(item.slug, item);
+      if (item.id) m.set(item.id, item);
+    }
+    _staticMetaMapCache = m;
+  }
+  return _staticMetaMapCache;
 }
 
 let cachedPublicListJson: string | null = null;
@@ -87,11 +104,12 @@ export const Route = createFileRoute("/api/public/articles")({
             } catch {}
             const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[slugParam] || cleanSlug;
 
-            // Check lightweight STATIC_META_MAP in O(1) (0ms, no 14.7MB module load)
+            // Lazy-loaded static metadata map (avoids loading 1.45MB chunk at cold isolate boot)
+            const staticMetaMap = await getStaticMetaMap();
             const metaMatch =
-              STATIC_META_MAP.get(effectiveSlug) ||
-              STATIC_META_MAP.get(cleanSlug) ||
-              STATIC_META_MAP.get(slugParam);
+              staticMetaMap.get(effectiveSlug) ||
+              staticMetaMap.get(cleanSlug) ||
+              staticMetaMap.get(slugParam);
 
             // Check Cloudflare D1 first (sub-1ms), then Supabase fallback if needed
             let dbMatch: any = null;
@@ -303,8 +321,9 @@ export const Route = createFileRoute("/api/public/articles")({
           const staticList =
             fullParam === "1"
               ? (await import("@/lib/staticArticlesData")).STATIC_ARTICLES
-              : STATIC_ARTICLES_META;
+              : await getStaticArticlesMeta();
 
+          const staticMetaMap = fullParam === "1" ? null : await getStaticMetaMap();
           let fullStaticMap: Map<string, any> | null = null;
           if (fullParam === "1") {
             fullStaticMap = new Map();
@@ -322,7 +341,7 @@ export const Route = createFileRoute("/api/public/articles")({
           for (const art of dbArticles) {
             if (art.slug) seen.add(art.slug);
             if (art.id) seen.add(art.id);
-            const lookupMap = fullStaticMap || STATIC_META_MAP;
+            const lookupMap = fullStaticMap || staticMetaMap!;
             const staticMatch =
               (art.slug ? lookupMap.get(art.slug) : undefined) ||
               (art.id ? lookupMap.get(art.id) : undefined);

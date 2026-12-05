@@ -30,10 +30,10 @@ export const Route = createFileRoute("/embed/surah/$id")({
       meta: [
         { title: `সুরা ${surahMeta.name_bn} — আয়াত ${ayahNum} | কুরআন অন্বেষা` },
         { name: "description", content: `পবিত্র কুরআন অন্বেষা থেকে সুরা ${surahMeta.name_bn}-এর ${ayahNum} নং আয়াতের শব্দে শব্দে বাংলা অর্থ ও প্রামাণ্য অনুবাদ।` },
-        { name: "robots", content: "index, follow" },
+        { name: "robots", content: "noindex, follow" },
       ],
       links: [
-        { rel: "canonical", href: `https://www.quraan.bd/surah/${sId}?ayah=${ayahNum}` },
+        { rel: "canonical", href: `https://www.quraan.bd/surah/${sId}` },
       ],
     };
   },

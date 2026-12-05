@@ -60,8 +60,11 @@ import {
   DialogDescription,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { CommentsSection } from "@/components/CommentsSection";
 import { formatArticleContent } from "@/lib/contentFormatter";
+
+const LazyCommentsSection = React.lazy(() =>
+  import("@/components/CommentsSection").then((m) => ({ default: m.CommentsSection }))
+);
 import {
   ArticleDisclaimerBox,
   parseArticleDisclaimer,
@@ -70,11 +73,27 @@ import {
 import type { ArticleNavItem } from "@/lib/allArticlesNav";
 
 let _allArticlesNavCache: ArticleNavItem[] = [];
+let _sortedBaseNavList: ArticleNavItem[] = [];
 async function ensureAllArticlesNav(): Promise<ArticleNavItem[]> {
   if (_allArticlesNavCache.length === 0) {
     try {
       const mod = await import("@/lib/allArticlesNav");
       _allArticlesNavCache = mod.ALL_ARTICLES_NAV || [];
+      _sortedBaseNavList = _allArticlesNavCache
+        .filter((a) => a && (a.slug || a.id))
+        .map((a) => ({
+          id: a.id,
+          slug: SLUG_ALIASES[a.slug] || a.slug,
+          title_bn: a.title_bn,
+          title_en: a.title_en || null,
+          published_at: (a as any).published_at,
+          category_id: (a as any).category_id,
+        }))
+        .sort((a, b) => {
+          const timeA = a.published_at ? new Date(a.published_at).getTime() : 0;
+          const timeB = b.published_at ? new Date(b.published_at).getTime() : 0;
+          return timeB - timeA;
+        });
     } catch {}
   }
   return _allArticlesNavCache;
@@ -92,16 +111,32 @@ async function ensurePrecompiledDbSlugMap(): Promise<Record<string, string>> {
 }
 
 import { SocialShareBar } from "@/components/SocialShareBar";
-import { ArticleReactionBar } from "@/components/ArticleReactionBar";
+const LazyArticleReactionBar = React.lazy(() =>
+  import("@/components/ArticleReactionBar").then((m) => ({
+    default: m.ArticleReactionBar,
+  }))
+);
 const ArticleInlineEditorModal = React.lazy(() =>
   import("@/components/ArticleInlineEditorModal").then((m) => ({
     default: m.ArticleInlineEditorModal,
   }))
 );
-import { ArticleVisitorStatsWidget } from "@/components/ArticleVisitorStatsWidget";
+const LazyArticleVisitorStatsWidget = React.lazy(() =>
+  import("@/components/ArticleVisitorStatsWidget").then((m) => ({
+    default: m.ArticleVisitorStatsWidget,
+  }))
+);
 import { ArticleReadingProgressBar } from "@/components/ArticleReadingProgressBar";
-import { ArticleRelatedGrid } from "@/components/ArticleRelatedGrid";
-import { ArticleNextReadSlideIn } from "@/components/ArticleNextReadSlideIn";
+const LazyArticleRelatedGrid = React.lazy(() =>
+  import("@/components/ArticleRelatedGrid").then((m) => ({
+    default: m.ArticleRelatedGrid,
+  }))
+);
+const LazyArticleNextReadSlideIn = React.lazy(() =>
+  import("@/components/ArticleNextReadSlideIn").then((m) => ({
+    default: m.ArticleNextReadSlideIn,
+  }))
+);
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { isUuid } from "@/lib/utils";
 import {
@@ -144,6 +179,30 @@ export function getNavArticles(
   } catch {}
   const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[currentSlugOrId || ""] || cleanSlug;
   const targetId = currentArticle?.id || (isUuid(currentSlugOrId || "") ? currentSlugOrId : null);
+
+  // Fast O(N) path when no dynamic additionalArticles are merged
+  if (!additionalArticles || additionalArticles.length === 0) {
+    let curIdx = _sortedBaseNavList.findIndex((a) => {
+      if (targetId && a.id === targetId) return true;
+      if (a.slug === effectiveSlug || a.slug === cleanSlug || a.slug === currentSlugOrId) return true;
+      if (SLUG_ALIASES[a.slug] === effectiveSlug || SLUG_ALIASES[a.slug] === cleanSlug) return true;
+      if (
+        currentArticle?.slug &&
+        (a.slug === currentArticle.slug || a.slug === (SLUG_ALIASES[currentArticle.slug] || currentArticle.slug))
+      )
+        return true;
+      return false;
+    });
+    if (curIdx === -1 && currentArticle?.title_bn) {
+      const cleanTitle = currentArticle.title_bn.trim();
+      curIdx = _sortedBaseNavList.findIndex((a) => a.title_bn.trim() === cleanTitle);
+    }
+    if (curIdx === -1) return { prev: null, next: null };
+    return {
+      prev: curIdx < _sortedBaseNavList.length - 1 ? _sortedBaseNavList[curIdx + 1] : null,
+      next: curIdx > 0 ? _sortedBaseNavList[curIdx - 1] : null,
+    };
+  }
 
   // Master list combines ALL_ARTICLES_NAV and any dynamically passed articles
   const map = new Map<string, ArticleNavItem>();
@@ -235,6 +294,32 @@ export function getNavArticles(
   return { prev, next };
 }
 
+function sliceCleanSsrPreview(html: string, targetChars = 65000, hardMaxChars = 78000): string {
+  if (!html || html.length <= hardMaxChars) return html;
+  const searchSlice = html.slice(targetChars, hardMaxChars);
+  const blockEndMatch = searchSlice.match(/<\/(?:p|div|section|table|tr|li|blockquote|ul|ol)>\s*|\r?\n\r?\n/);
+  const cutIdx = blockEndMatch?.index !== undefined
+    ? targetChars + blockEndMatch.index + blockEndMatch[0].length
+    : targetChars;
+  return html.slice(0, cutIdx);
+}
+
+function trimArticleForSsr(art: any) {
+  if (!art || typeof window !== "undefined") return art;
+  const SSR_MAX_CONTENT_CHARS = 120_000;
+  const bnLen = typeof art.content_bn === "string" ? art.content_bn.length : 0;
+  const enLen = typeof art.content_en === "string" ? art.content_en.length : 0;
+  if (bnLen <= SSR_MAX_CONTENT_CHARS && enLen <= SSR_MAX_CONTENT_CHARS) {
+    return art;
+  }
+  return {
+    ...art,
+    _ssrTruncated: true,
+    content_bn: bnLen > SSR_MAX_CONTENT_CHARS ? sliceCleanSsrPreview(art.content_bn) : art.content_bn,
+    content_en: enLen > SSR_MAX_CONTENT_CHARS ? sliceCleanSsrPreview(art.content_en) : art.content_en,
+  };
+}
+
 export const Route = createFileRoute("/articles/$slug")({
   loader: async ({ params }) => {
     await ensureAllArticlesNav();
@@ -269,7 +354,8 @@ export const Route = createFileRoute("/articles/$slug")({
             ((d1Art.content_bn && d1Art.content_bn.trim().length > 20) ||
              (d1Art.content_en && d1Art.content_en.trim().length > 20))
           ) {
-            return { article: d1Art, navArticles: getNavArticles(params.slug, d1Art) };
+            const safeArt = trimArticleForSsr(d1Art);
+            return { article: safeArt, navArticles: getNavArticles(params.slug, safeArt) };
           }
         }
       } catch {}
@@ -289,20 +375,22 @@ export const Route = createFileRoute("/articles/$slug")({
       }
     } catch {}
 
-    // 2. Fallback to STATIC_ARTICLES bundle (only loaded if D1 and IndexedDB did not match)
+    // 2. Fallback to STATIC_ARTICLES bundle ONLY on client browser (15.7MB module must never be loaded into Cloudflare Worker SSR RAM)
     let staticMatch: any = null;
-    try {
-      const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
-      staticMatch = STATIC_ARTICLES.find(
-        (a) =>
-          a.slug === params.slug ||
-          a.slug === cleanSlug ||
-          a.slug === effectiveSlug ||
-          a.id === params.slug ||
-          a.id === cleanSlug
-      );
-    } catch (e) {
-      console.warn("Failed to load static articles data:", e);
+    if (typeof window !== "undefined") {
+      try {
+        const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
+        staticMatch = STATIC_ARTICLES.find(
+          (a) =>
+            a.slug === params.slug ||
+            a.slug === cleanSlug ||
+            a.slug === effectiveSlug ||
+            a.id === params.slug ||
+            a.id === cleanSlug
+        );
+      } catch (e) {
+        console.warn("Failed to load static articles data:", e);
+      }
     }
     if (
       staticMatch &&
@@ -313,37 +401,38 @@ export const Route = createFileRoute("/articles/$slug")({
       return { article: art, navArticles: getNavArticles(params.slug, art) };
     }
 
-    // 3. Query Edge API or Supabase fallback
+    // 3. Query Edge API (client only) or single-row Supabase lookup
     try {
-      // B. Edge Public API fetch (sub-5ms worldwide CDN / D1 bridge)
-      try {
-        const isLocalOrApp =
-          typeof window !== "undefined" &&
-          (window.location.hostname.includes("androidplatform.net") ||
+      // B. Edge Public API fetch (client browser / offline APK only)
+      if (typeof window !== "undefined") {
+        try {
+          const isLocalOrApp =
+            window.location.hostname.includes("androidplatform.net") ||
             window.location.hostname === "localhost" ||
-            window.location.protocol === "file:");
-        const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 4000);
-        const res = await fetch(`${baseUrl}/api/public/articles?slug=${encodeURIComponent(effectiveSlug)}&t=${Date.now()}`, {
-          signal: controller.signal,
-          headers: { Accept: "application/json" },
-        });
-        clearTimeout(timeout);
-        if (res.ok) {
-          const apiArt = await res.json();
-          if (
-            apiArt &&
-            !apiArt.error &&
-            !apiArt.deleted_at &&
-            apiArt.published !== false &&
-            ((apiArt.content_bn && apiArt.content_bn.trim().length > 20) ||
-             (apiArt.content_en && apiArt.content_en.trim().length > 20))
-          ) {
-            return { article: apiArt, navArticles: getNavArticles(params.slug, apiArt) };
+            window.location.protocol === "file:";
+          const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 4000);
+          const res = await fetch(`${baseUrl}/api/public/articles?slug=${encodeURIComponent(effectiveSlug)}&t=${Date.now()}`, {
+            signal: controller.signal,
+            headers: { Accept: "application/json" },
+          });
+          clearTimeout(timeout);
+          if (res.ok) {
+            const apiArt = await res.json();
+            if (
+              apiArt &&
+              !apiArt.error &&
+              !apiArt.deleted_at &&
+              apiArt.published !== false &&
+              ((apiArt.content_bn && apiArt.content_bn.trim().length > 20) ||
+               (apiArt.content_en && apiArt.content_en.trim().length > 20))
+            ) {
+              return { article: apiArt, navArticles: getNavArticles(params.slug, apiArt) };
+            }
           }
-        }
-      } catch {}
+        } catch {}
+      }
 
       // 3. Fallback to Supabase Database (if not found in D1)
       const supabase = await getSupabase();
@@ -398,24 +487,26 @@ export const Route = createFileRoute("/articles/$slug")({
         }
       }
 
-      // 5. Fallback: match by title keywords or partial slug
-      const slugTokens = cleanSlug.split("-").filter((t) => t.length > 3);
-      if (slugTokens.length > 0) {
-        const { data: dbAll } = await supabase
-          .from("articles")
-          .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
-          .limit(100);
-        if (Array.isArray(dbAll)) {
-          const match = dbAll.find((a) => {
-            const aSlug = (a.slug || "").toLowerCase();
-            return slugTokens.filter((tok) => aSlug.includes(tok.toLowerCase())).length >= Math.min(2, slugTokens.length);
-          });
-          if (
-            match &&
-            ((match.content_bn && match.content_bn.trim().length > 20) ||
-             (match.content_en && match.content_en.trim().length > 20))
-          ) {
-            return { article: match, navArticles: getNavArticles(params.slug, match) };
+      // 5. Fallback keyword scan ONLY on client (never fetch 100 full articles inside Worker SSR)
+      if (typeof window !== "undefined") {
+        const slugTokens = cleanSlug.split("-").filter((t) => t.length > 3);
+        if (slugTokens.length > 0) {
+          const { data: dbAll } = await supabase
+            .from("articles")
+            .select("*, author:authors(id, name_bn, name_en, image_url, bio_bn, bio_en), category:categories(id, name_bn, name_en, slug, is_restricted)")
+            .limit(100);
+          if (Array.isArray(dbAll)) {
+            const match = dbAll.find((a) => {
+              const aSlug = (a.slug || "").toLowerCase();
+              return slugTokens.filter((tok) => aSlug.includes(tok.toLowerCase())).length >= Math.min(2, slugTokens.length);
+            });
+            if (
+              match &&
+              ((match.content_bn && match.content_bn.trim().length > 20) ||
+               (match.content_en && match.content_en.trim().length > 20))
+            ) {
+              return { article: match, navArticles: getNavArticles(params.slug, match) };
+            }
           }
         }
       }
@@ -507,6 +598,7 @@ export const Route = createFileRoute("/articles/$slug")({
       meta: [
         { title: pageTitle },
         { name: "description", content: pageDesc },
+        ...(!meta ? [{ name: "robots", content: "noindex, nofollow" }] : []),
         { property: "og:type", content: "article" },
         { property: "og:url", content: articleUrl },
         { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
@@ -801,6 +893,10 @@ function SingleArticlePage() {
   const queryClient = useQueryClient();
   const [copied, setCopied] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
+  const [isClientMounted, setIsClientMounted] = useState(false);
+  useEffect(() => {
+    setIsClientMounted(true);
+  }, []);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [isScrolledForAdmin, setIsScrolledForAdmin] = useState(false);
@@ -918,7 +1014,7 @@ function SingleArticlePage() {
           }
         }
       });
-    } else {
+    } else if (!initialStaticArticle._ssrTruncated) {
       // যদি স্ট্যাটিক আর্টিকেল কোডে থাকে, ব্রাউজারের অফলাইন ক্যাশকে সাথে সাথে আপডেট করে দেওয়া যাতে পুরনো ক্যাশ মুছে যায়
       saveArticleToOfflineCache(initialStaticArticle).catch(() => {});
     }
@@ -932,7 +1028,8 @@ function SingleArticlePage() {
       : isArticleComplete(initialCachedArticle)
       ? initialCachedArticle
       : undefined,
-    staleTime: 1000 * 15,
+    staleTime: initialStaticArticle?._ssrTruncated ? 0 : 1000 * 15,
+    refetchOnMount: initialStaticArticle?._ssrTruncated ? "always" : true,
     queryFn: async () => {
       let cleanSlug = slug;
       try {
@@ -956,7 +1053,7 @@ function SingleArticlePage() {
       }
 
       // ৩. লোকাল স্ট্যাটিক বান্ডেল মেলানো (কেবল প্রয়োজন হলে ১৪.৭ মেগাবাইট মডিউল লোড করা হবে)
-      let staticMatch = loaderData?.article;
+      let staticMatch = loaderData?.article?._ssrTruncated ? null : loaderData?.article;
       if (!isArticleComplete(staticMatch) && !isArticleComplete(onlineArt) && !isArticleComplete(cached)) {
         try {
           const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
@@ -1127,7 +1224,7 @@ function SingleArticlePage() {
       const isActuallyDeleted = Boolean(art.deleted_at) || isArticleTrashed(art);
 
       // অফলাইনে ভবিষ্যতে যাতে ইন্টারনেট ছাড়াই খোলা যায় সেজন্য ক্যাশে সংরক্ষণ (যদি ট্র্যাশ বা পার্মানেন্ট ডিলিট না হয় এবং কন্টেন্ট থাকে)
-      if (isArticleComplete(art) && !isActuallyDeleted && !isArticlePermanentlyDeleted(art.slug || art.id)) {
+      if (!art._ssrTruncated && isArticleComplete(art) && !isActuallyDeleted && !isArticlePermanentlyDeleted(art.slug || art.id)) {
         saveArticleToOfflineCache(art).catch(() => {});
       }
 
@@ -1863,6 +1960,10 @@ function SingleArticlePage() {
     return stripArticleDisclaimerComment(content || "");
   }, [content]);
 
+  const formattedHtml = useMemo(() => {
+    return cleanContent ? formatArticleContent(cleanContent, title) : "";
+  }, [cleanContent, title]);
+
   const formatArticleDate = (dateVal: any, l: "bn" | "en") => {
     if (!dateVal) return null;
     try {
@@ -1907,18 +2008,24 @@ function SingleArticlePage() {
 
   return (
     <>
-      <ArticleReadingProgressBar
-        targetContentId="article-content-root"
-        content={cleanContent || ""}
-        lang={lang}
-      />
-      <ArticleNextReadSlideIn
-        currentArticle={article}
-        currentSlug={slug}
-        targetContentId="article-content-root"
-        lang={lang}
-        fallbackNextArticle={nextArticle}
-      />
+      {isClientMounted && (
+        <ArticleReadingProgressBar
+          targetContentId="article-content-root"
+          content={cleanContent || ""}
+          lang={lang}
+        />
+      )}
+      {isClientMounted && (
+        <React.Suspense fallback={null}>
+          <LazyArticleNextReadSlideIn
+            currentArticle={article}
+            currentSlug={slug}
+            targetContentId="article-content-root"
+            lang={lang}
+            fallbackNextArticle={nextArticle}
+          />
+        </React.Suspense>
+      )}
       <div className="min-h-screen w-full bg-background text-foreground">
         <div
           className={`mx-auto px-4 py-10 sm:py-14 transition-all duration-300 ${
@@ -2115,12 +2222,16 @@ function SingleArticlePage() {
             </div>
 
             <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap justify-end">
-              <ArticleReactionBar
-                slug={article.slug}
-                articleId={article.id}
-                lang={lang}
-                variant="compact"
-              />
+              {isClientMounted && (
+                <React.Suspense fallback={null}>
+                  <LazyArticleReactionBar
+                    slug={article.slug}
+                    articleId={article.id}
+                    lang={lang}
+                    variant="compact"
+                  />
+                </React.Suspense>
+              )}
 
               <button
                 type="button"
@@ -2202,8 +2313,15 @@ function SingleArticlePage() {
               (window as any).__executeGlossarySearch?.((target as HTMLInputElement).value);
             }
           }}
-          dangerouslySetInnerHTML={{ __html: formatArticleContent(cleanContent || "", title) }}
+          dangerouslySetInnerHTML={{ __html: formattedHtml }}
         />
+      )}
+
+      {article?._ssrTruncated && (
+        <div className="my-6 flex items-center justify-center gap-2.5 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-xs font-medium text-primary">
+          <Loader2 className="size-4 animate-spin" />
+          <span>{lang === "en" ? "Loading full entries..." : "সম্পূর্ণ তালিকা লোড হচ্ছে..."}</span>
+        </div>
       )}
 
       {/* 🔴 লাল কোটেশন বক্স: ৪:৮২ কুরআনিক শ্বাশত সত্য ও পাঠকদের প্রতি নিবেদন */}
@@ -2216,14 +2334,18 @@ function SingleArticlePage() {
       )}
 
       {/* 👍❤️👎 পাঠক প্রতিক্রিয়া বার (Like, Love, Dislike Reactions) */}
-      <div className="mt-8">
-        <ArticleReactionBar
-          slug={article.slug}
-          articleId={article.id}
-          lang={lang}
-          variant="full"
-        />
-      </div>
+      {isClientMounted && (
+        <div className="mt-8">
+          <React.Suspense fallback={null}>
+            <LazyArticleReactionBar
+              slug={article.slug}
+              articleId={article.id}
+              lang={lang}
+              variant="full"
+            />
+          </React.Suspense>
+        </div>
+      )}
 
       {/* ট্যাগসমূহ */}
       {tagsList.length > 0 && (
@@ -2262,9 +2384,13 @@ function SingleArticlePage() {
       </div>
 
       {/* পোস্ট ভিজিটর পরিসংখ্যান (মোবাইল ভিউ: পোস্টের শেষে, লেখক পরিচিতির আগে - সাধারণ ভিজিটর ও অ্যাডমিন উভয়ের জন্য) */}
-      <div className="lg:hidden mt-8">
-        <ArticleVisitorStatsWidget slug={article.slug} lang={lang} />
-      </div>
+      {isClientMounted && (
+        <div className="lg:hidden mt-8">
+          <React.Suspense fallback={null}>
+            <LazyArticleVisitorStatsWidget slug={article.slug} lang={lang} />
+          </React.Suspense>
+        </div>
+      )}
 
       {/* অ্যাডমিন সেকশন (মোবাইল ভিউ: শুধুমাত্র অ্যাডমিনদের জন্য - পোস্টের নিচে স্বাভাবিকভাবে প্রদর্শিত হবে) */}
       {isAdmin && (
@@ -2399,17 +2525,25 @@ function SingleArticlePage() {
       )}
 
       {/* সম্পর্কিত গবেষণা ও প্রাসঙ্গিক বিষয়সমূহ গ্রিড (Smart Related Articles Grid) */}
-      <ArticleRelatedGrid
-        currentArticle={article}
-        currentSlug={slug}
-        lang={lang}
-        limit={48}
-      />
+      {isClientMounted && (
+        <React.Suspense fallback={null}>
+          <LazyArticleRelatedGrid
+            currentArticle={article}
+            currentSlug={slug}
+            lang={lang}
+            limit={48}
+          />
+        </React.Suspense>
+      )}
 
       {/* মন্তব্য সেকশন */}
-      <div className="mt-12 pt-8 border-t border-border/60">
-        <CommentsSection articleId={article.id} />
-      </div>
+      {isClientMounted && (
+        <div className="mt-12 pt-8 border-t border-border/60">
+          <React.Suspense fallback={null}>
+            <LazyCommentsSection articleId={article.id} />
+          </React.Suspense>
+        </div>
+      )}
 
       {/* অ্যাডমিন ইন-লাইন এডিটর মোডাল (এই পেজ থেকেই সরাসরি এডিটের জন্য) */}
       {isAdmin && article && isEditModalOpen && (
@@ -2469,16 +2603,20 @@ function SingleArticlePage() {
       {!isWideArticle && (
         <aside id="article-right-sidebar" className="hidden lg:block w-72 xl:w-80 shrink-0 sticky top-24 space-y-4">
           {/* ১. পোস্ট ভিজিটর পরিসংখ্যান (প্রথম আইটেম: পেজ লোড ও শুরুতে স্টিকি থাকবে; আরেকটু নিচে স্ক্রল করার পর ওপরের দিকে চলে যাবে) */}
-          <div
-            id="article-sidebar-stats-card"
-            className={`transition-all duration-700 ease-in-out transform ${
-              isAdmin && isScrolledForAdmin && !showStatsWhileScrolled
-                ? "-translate-y-6 opacity-0 max-h-0 overflow-hidden pointer-events-none mb-0 scale-95"
-                : "translate-y-0 opacity-100 max-h-[1400px] pointer-events-auto mb-4 scale-100"
-            }`}
-          >
-            <ArticleVisitorStatsWidget slug={article.slug} lang={lang} />
-          </div>
+          {isClientMounted && (
+            <div
+              id="article-sidebar-stats-card"
+              className={`transition-all duration-700 ease-in-out transform ${
+                isAdmin && isScrolledForAdmin && !showStatsWhileScrolled
+                  ? "-translate-y-6 opacity-0 max-h-0 overflow-hidden pointer-events-none mb-0 scale-95"
+                  : "translate-y-0 opacity-100 max-h-[1400px] pointer-events-auto mb-4 scale-100"
+              }`}
+            >
+              <React.Suspense fallback={null}>
+                <LazyArticleVisitorStatsWidget slug={article.slug} lang={lang} />
+              </React.Suspense>
+            </div>
+          )}
 
           {/* ২. অ্যাডমিন কন্ট্রোল কুইক ম্যানেজ কার্ড (দ্বিতীয় আইটেম: শুরুতে নিচে থাকবে; স্ক্রল করে নামার পর ওপরের দিকে উঠে সামনে স্টিকি হবে) */}
           {isAdmin && (

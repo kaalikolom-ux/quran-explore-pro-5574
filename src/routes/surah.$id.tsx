@@ -235,9 +235,10 @@ export const Route = createFileRoute("/surah/$id")({
     const sIdBn = toBn(sId);
     const ayahBn = isValidAyah ? toBn(rawAyah) : "";
 
-    const canonicalHref = isValidAyah
+    const ogHref = isValidAyah
       ? `https://www.quraan.bd/surah/${sId}?ayah=${rawAyah}`
       : `https://www.quraan.bd/surah/${sId}`;
+    const canonicalHref = `https://www.quraan.bd/surah/${sId}`;
 
     const pageTitle = isValidAyah
       ? `সূরা ${metaObj.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}, ${sId}:${rawAyah}) — কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ | Surah ${nameEn} — Qur'an Explorer & Scientific Translation`
@@ -353,7 +354,7 @@ export const Route = createFileRoute("/surah/$id")({
         { name: "description", content: pageDesc },
         { name: "keywords", content: pageKeywords },
         { property: "og:type", content: "article" },
-        { property: "og:url", content: canonicalHref },
+        { property: "og:url", content: ogHref },
         { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
         { property: "og:title", content: pageTitle },
         { property: "og:description", content: pageDesc },

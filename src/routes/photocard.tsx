@@ -1,8 +1,17 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, lazy, Suspense } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Zap, Sliders } from "lucide-react";
-import { AyahPhotoCardGenerator } from "@/components/AyahPhotoCardGenerator";
-import { AyahPhotoCardLiteGenerator } from "@/components/AyahPhotoCardLiteGenerator";
+
+const AyahPhotoCardGenerator = lazy(() =>
+  import("@/components/AyahPhotoCardGenerator").then((m) => ({
+    default: m.AyahPhotoCardGenerator,
+  }))
+);
+const AyahPhotoCardLiteGenerator = lazy(() =>
+  import("@/components/AyahPhotoCardLiteGenerator").then((m) => ({
+    default: m.AyahPhotoCardLiteGenerator,
+  }))
+);
 
 interface PhotocardSearchParams {
   mode?: "lite" | "pro";
@@ -78,6 +87,11 @@ function PhotocardRouteComponent() {
   const [activeMode, setActiveMode] = useState<"lite" | "pro">(
     search.mode === "pro" ? "pro" : "lite"
   );
+  const [isClientReady, setIsClientReady] = useState(false);
+
+  useEffect(() => {
+    setIsClientReady(true);
+  }, []);
 
   useEffect(() => {
     if (search.mode === "pro" || search.mode === "lite") {
@@ -131,20 +145,39 @@ function PhotocardRouteComponent() {
         </div>
       </div>
 
-      {/* Render Active Generator */}
-      {activeMode === "lite" ? (
-        <AyahPhotoCardLiteGenerator
-          initialSurah={surahId}
-          initialAyah={ayahFrom}
-          onSwitchToPro={() => handleModeChange("pro")}
-        />
+      {/* Render Active Generator (client-mounted to keep Cloudflare Worker SSR fast under burst traffic) */}
+      {isClientReady ? (
+        <Suspense
+          fallback={
+            <div className="mx-auto max-w-3xl px-4 py-12 text-center text-sm text-muted-foreground">
+              ফটোকার্ড স্টুডিও লোড হচ্ছে...
+            </div>
+          }
+        >
+          {activeMode === "lite" ? (
+            <AyahPhotoCardLiteGenerator
+              initialSurah={surahId}
+              initialAyah={ayahFrom}
+              onSwitchToPro={() => handleModeChange("pro")}
+            />
+          ) : (
+            <AyahPhotoCardGenerator
+              initialSurah={surahId}
+              initialAyah={ayahFrom}
+              initialToAyah={ayahTo}
+              onSwitchToLite={() => handleModeChange("lite")}
+            />
+          )}
+        </Suspense>
       ) : (
-        <AyahPhotoCardGenerator
-          initialSurah={surahId}
-          initialAyah={ayahFrom}
-          initialToAyah={ayahTo}
-          onSwitchToLite={() => handleModeChange("lite")}
-        />
+        <section className="mx-auto max-w-3xl px-4 py-10 text-center space-y-2">
+          <h1 className="text-xl sm:text-2xl font-bold font-serif text-foreground">
+            কুরআন আয়াত ফটোকার্ড জেনারেটর
+          </h1>
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            পবিত্র কুরআনের যেকোনো সুরার নির্দিষ্ট আয়াতের শব্দে শব্দে ও পূর্ণ অনুবাদসহ ফটোকার্ড তৈরি করুন।
+          </p>
+        </section>
       )}
     </div>
   );

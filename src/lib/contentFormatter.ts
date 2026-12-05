@@ -7,16 +7,35 @@ import { sanitizeHtmlContent } from "./sanitizer";
  */
 
 function formatInlineText(str: string): string {
-  return str
-    // **bold** বা __bold__ (অনুবাদক কর্তৃক ইনসার্ট করা স্পেস সহ: ** text **)
-    .replace(/\*\*\s*([\s\S]*?)\s*\*\*/g, "<strong>$1</strong>")
-    .replace(/\*\s+\*\s*([\s\S]*?)\s*\*\s+\*/g, "<strong>$1</strong>")
-    .replace(/__\s*([\s\S]*?)\s*__/g, "<strong>$1</strong>")
-    // *italic* বা _italic_
-    .replace(/(^|[^*])\*\s*([^*\n\r]+?)\s*\*([^*]|$)/g, "$1<em>$2</em>$3")
-    .replace(/(^|[^_])_\s*([^_\n\r]+?)\s*_([^_]|$)/g, "$1<em>$2</em>$3")
-    // [text](url) -> <a>
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-primary underline">$1</a>');
+  if (!str || (!str.includes("*") && !str.includes("_") && !str.includes("]("))) {
+    return str;
+  }
+  let out = str;
+  if (out.includes("*")) {
+    // **bold** বা * * bold * * (অনুবাদক কর্তৃক ইনসার্ট করা স্পেস সহ: ** text **)
+    if (out.includes("**")) {
+      out = out.replace(/\*\*\s*([\s\S]*?)\s*\*\*/g, "<strong>$1</strong>");
+    }
+    if (out.includes("* *")) {
+      out = out.replace(/\*\s+\*\s*([\s\S]*?)\s*\*\s+\*/g, "<strong>$1</strong>");
+    }
+    if (out.includes("*")) {
+      out = out.replace(/(^|[^*])\*\s*([^*\n\r]+?)\s*\*([^*]|$)/g, "$1<em>$2</em>$3");
+    }
+  }
+  if (out.includes("_")) {
+    if (out.includes("__")) {
+      out = out.replace(/__\s*([\s\S]*?)\s*__/g, "<strong>$1</strong>");
+    }
+    if (out.includes("_")) {
+      out = out.replace(/(^|[^_])_\s*([^_\n\r]+?)\s*_([^_]|$)/g, "$1<em>$2</em>$3");
+    }
+  }
+  // [text](url) -> <a>
+  if (out.includes("](")) {
+    out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-primary underline">$1</a>');
+  }
+  return out;
 }
 
 /**
@@ -24,15 +43,41 @@ function formatInlineText(str: string): string {
  * যাতে <img>, <a> এর src/href লিঙ্ক ও অ্যাট্রিবিউট সুরক্ষিত থাকে।
  */
 function safeFormatInlineTextInHtml(html: string): string {
-  return html
-    .split(/(<[^>]+>)/g)
-    .map((part) => {
-      if (part.startsWith("<") && part.endsWith(">")) {
-        return part;
+  if (!html || (!html.includes("*") && !html.includes("_") && !html.includes("]("))) {
+    return html;
+  }
+  const parts: string[] = [];
+  let changed = false;
+  let last = 0;
+  const len = html.length;
+  while (last < len) {
+    const lt = html.indexOf("<", last);
+    if (lt === -1) {
+      const tail = html.slice(last);
+      const formattedTail = formatInlineText(tail);
+      if (formattedTail !== tail) changed = true;
+      parts.push(formattedTail);
+      break;
+    }
+    if (lt > last) {
+      const textSeg = html.slice(last, lt);
+      if (textSeg.includes("*") || textSeg.includes("_") || textSeg.includes("](")) {
+        const formatted = formatInlineText(textSeg);
+        if (formatted !== textSeg) changed = true;
+        parts.push(formatted);
+      } else {
+        parts.push(textSeg);
       }
-      return formatInlineText(part);
-    })
-    .join("");
+    }
+    const gt = html.indexOf(">", lt + 1);
+    if (gt === -1) {
+      parts.push(html.slice(lt));
+      break;
+    }
+    parts.push(html.slice(lt, gt + 1));
+    last = gt + 1;
+  }
+  return changed ? parts.join("") : html;
 }
 
 /**
@@ -42,35 +87,57 @@ function safeFormatInlineTextInHtml(html: string): string {
 export function stripRedundantAuthorCards(html: string): string {
   if (!html || typeof html !== "string") return "";
 
+  const hasAuthorMarker =
+    html.includes("i_am_alam.webp") ||
+    html.includes("গবেষক ও লেখক") ||
+    html.includes("নিবন্ধ বিভাগ") ||
+    html.includes("✍️") ||
+    html.includes("আলম এম.") ||
+    html.includes("Author Note") ||
+    html.includes("Author Signature");
+  if (!hasAuthorMarker) return html;
+
   let cleaned = html;
 
   // ১. "Author Note & Signature Card" ব্লক (i_am_alam.webp / আলম এম. (Alam M) / কুরআন অন্বেষা)
-  cleaned = cleaned.replace(
-    /(?:<!--\s*Author Note[^\n>]*-->\s*)?<div[^>]*class="[^"]*(?:bg-card|bg-muted)[^"]*"[^>]*>[\s\S]*?(?:i_am_alam\.webp|গবেষক ও লেখক,\s*কুরআন অন্বেষা)[\s\S]*?চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে[\s\S]*?<\/p>\s*<\/div>/gi,
-    ""
-  );
+  if ((cleaned.includes("i_am_alam.webp") || cleaned.includes("কুরআন অন্বেষা")) && cleaned.includes("চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে")) {
+    cleaned = cleaned.replace(
+      /(?:<!--\s*Author Note[^\n>]*-->\s*)?<div[^>]*class="[^"]*(?:bg-card|bg-muted)[^"]*"[^>]*>[\s\S]*?(?:i_am_alam\.webp|গবেষক ও লেখক,\s*কুরআন অন্বেষা)[\s\S]*?চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে[\s\S]*?<\/p>\s*<\/div>/gi,
+      ""
+    );
+  }
 
   // ২. "Author Signature Badge" ব্লক (<span>আলম</span> / গবেষক ও লেখক / নিবন্ধ বিভাগ)
-  cleaned = cleaned.replace(
-    /(?:<!--\s*Author Signature[^\n>]*-->\s*)?<div[^>]*class="[^"]*(?:bg-card|bg-muted)[^"]*"[^>]*>[\s\S]*?(?:<span>আলম<\/span>|গবেষক ও লেখক)[\s\S]*?নিবন্ধ বিভাগ[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/gi,
-    ""
-  );
+  if ((cleaned.includes("<span>আলম</span>") || cleaned.includes("গবেষক ও লেখক")) && cleaned.includes("নিবন্ধ বিভাগ")) {
+    cleaned = cleaned.replace(
+      /(?:<!--\s*Author Signature[^\n>]*-->\s*)?<div[^>]*class="[^"]*(?:bg-card|bg-muted)[^"]*"[^>]*>[\s\S]*?(?:<span>আলম<\/span>|গবেষক ও লেখক)[\s\S]*?নিবন্ধ বিভাগ[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/gi,
+      ""
+    );
+  }
 
   // ৩. "✍️ লেখক ও গবেষক:" পিল ব্যাজ ব্লক
-  cleaned = cleaned.replace(
-    /<div[^>]*class="[^"]*(?:pt-[0-9]+|flex\s+justify-center)[^"]*"[^>]*>\s*<div[^>]*class="[^"]*inline-flex\s+items-center[^"]*"[^>]*>[\s\S]*?✍️\s*লেখক ও গবেষক:[\s\S]*?<\/div>\s*<\/div>/gi,
-    ""
-  );
+  if (cleaned.includes("✍️")) {
+    cleaned = cleaned.replace(
+      /<div[^>]*class="[^"]*(?:pt-[0-9]+|flex\s+justify-center)[^"]*"[^>]*>\s*<div[^>]*class="[^"]*inline-flex\s+items-center[^"]*"[^>]*>[\s\S]*?✍️\s*লেখক ও গবেষক:[\s\S]*?<\/div>\s*<\/div>/gi,
+      ""
+    );
+  }
 
   // ৪. ট্রেইলিং সাইন-অফ "— আলম এম." বক্স
-  cleaned = cleaned.replace(
-    /<div[^>]*class="[^"]*border-primary\/20[^"]*"[^>]*>\s*—\s*আলম এম\.[\s\S]*?<\/div>/gi,
-    ""
-  );
+  if (cleaned.includes("আলম এম.")) {
+    cleaned = cleaned.replace(
+      /<div[^>]*class="[^"]*border-primary\/20[^"]*"[^>]*>\s*—\s*আলম এম\.[\s\S]*?<\/div>/gi,
+      ""
+    );
+  }
 
   // ৫. অতিরিক্ত কমেন্ট ট্যাগ দূর করা
-  cleaned = cleaned.replace(/<!--\s*Author Note[^\n>]*-->/gi, "");
-  cleaned = cleaned.replace(/<!--\s*Author Signature[^\n>]*-->/gi, "");
+  if (cleaned.includes("Author Note")) {
+    cleaned = cleaned.replace(/<!--\s*Author Note[^\n>]*-->/gi, "");
+  }
+  if (cleaned.includes("Author Signature")) {
+    cleaned = cleaned.replace(/<!--\s*Author Signature[^\n>]*-->/gi, "");
+  }
 
   return cleaned;
 }
@@ -81,28 +148,46 @@ export function stripRedundantAuthorCards(html: string): string {
 export function stripArticleImages(html: string): string {
   if (!html || typeof html !== "string") return "";
 
+  const hasImg = html.includes("<img") || html.includes("<IMG");
+  const hasMdImg = html.includes("![");
+  const hasSep = html.includes("separator");
+  const hasAnchor = html.includes("<a") || html.includes("<A");
+  if (!hasImg && !hasMdImg && !hasSep && !hasAnchor) return html;
+
   let cleaned = html;
 
   // ১. ব্লগারে যুক্ত করা ছবির সেপারেটর কন্টেইনার (<div class="separator">...<img ...>...</div>)
-  cleaned = cleaned.replace(/<div[^>]*class="[^"]*separator[^"]*"[^>]*>[\s\S]*?<\/div>/gi, (match) => {
-    return /<img\b/i.test(match) ? "" : match;
-  });
+  if (hasSep && hasImg) {
+    cleaned = cleaned.replace(/<div[^>]*class="[^"]*separator[^"]*"[^>]*>[\s\S]*?<\/div>/gi, (match) => {
+      return /<img\b/i.test(match) ? "" : match;
+    });
+  }
 
   // ২. লিঙ্কে মোড়ানো ছবি (<a ...><img ...></a>)
-  cleaned = cleaned.replace(/<a[^>]*>[\s\S]*?<img[^>]*>[\s\S]*?<\/a>/gi, "");
+  if (hasAnchor && hasImg) {
+    cleaned = cleaned.replace(/<a[^>]*>[\s\S]*?<img[^>]*>[\s\S]*?<\/a>/gi, "");
+  }
 
   // ৩. সাধারণ যেকোনো <img> ট্যাগ
-  cleaned = cleaned.replace(/<img\b[^>]*\/?>/gi, "");
+  if (hasImg) {
+    cleaned = cleaned.replace(/<img\b[^>]*\/?>/gi, "");
+  }
 
   // ৪. মার্কডাউন ছবি: ![alt](url)
-  cleaned = cleaned.replace(/!\[[^\]]*\]\([^)]+\)/gi, "");
+  if (hasMdImg) {
+    cleaned = cleaned.replace(/!\[[^\]]*\]\([^)]+\)/gi, "");
+  }
 
   // ৫. ইমেজ লিঙ্কের অবশিষ্টাংশ বা টেক্সটবিহীন খালি <a> ট্যাগ
-  cleaned = cleaned.replace(/<a\b[^>]*href="[^"]*(?:\.(?:jpe?g|png|webp|gif|svg)|googleusercontent\.com|blogspot\.com)[^"]*"[^>]*>\s*(?:https?:\/\/[^\s<]+)?\s*<\/a>/gi, "");
-  cleaned = cleaned.replace(/<a\b[^>]*>\s*<\/a>/gi, "");
+  if (hasAnchor) {
+    cleaned = cleaned.replace(/<a\b[^>]*href="[^"]*(?:\.(?:jpe?g|png|webp|gif|svg)|googleusercontent\.com|blogspot\.com)[^"]*"[^>]*>\s*(?:https?:\/\/[^\s<]+)?\s*<\/a>/gi, "");
+    cleaned = cleaned.replace(/<a\b[^>]*>\s*<\/a>/gi, "");
+  }
 
   // ৬. ছবি সরানোর পর খালি হয়ে যাওয়া <p></p> বা অতিরিক্ত <br>
-  cleaned = cleaned.replace(/<p>\s*(?:<br\s*\/?>)?\s*<\/p>/gi, "");
+  if (hasImg || hasMdImg || hasSep) {
+    cleaned = cleaned.replace(/<p>\s*(?:<br\s*\/?>)?\s*<\/p>/gi, "");
+  }
 
   return cleaned;
 }
@@ -119,9 +204,14 @@ export function stripDuplicateTitleAndHeroCards(html: string, articleTitle?: str
   const cleanTitle = normalize(articleTitle || "");
 
   // ১. Format 1: <!-- Hero Lead Card --> / <!-- Hero Lead & ভূমিকা --> / <!-- Lead Hero Header Card -->
-  cleaned = cleaned.replace(
-    /(?:<!--\s*(?:Hero Lead|Lead Hero)[^>]*-->\s*)?<div[^>]*class="[^"]*my-6[^"]*"[^>]*>\s*<div[^>]*class="[^"]*(?:bg-gradient-to-r|rounded-2xl)[^"]*"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/gi,
-    (match, inner) => {
+  // Hero/lead cards always sit near the top of the document; scan only head slice on very large bodies
+  const headCheck = cleaned.length > 16000 ? cleaned.slice(0, 12000) : cleaned;
+  if (
+    headCheck.includes("my-6") &&
+    (headCheck.includes("bg-gradient-to-r") || headCheck.includes("rounded-2xl") || headCheck.includes("Hero Lead") || headCheck.includes("Lead Hero"))
+  ) {
+    const heroRegex = /(?:<!--\s*(?:Hero Lead|Lead Hero)[^>]*-->\s*)?<div[^>]*class="[^"]*my-6[^"]*"[^>]*>\s*<div[^>]*class="[^"]*(?:bg-gradient-to-r|rounded-2xl)[^"]*"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/gi;
+    const replaceHero = (match: string, inner: string) => {
       const hasH = /<h[12][^>]*>([\s\S]*?)<\/h[12]>/i.test(inner);
       const innerNorm = normalize(inner);
       const isTitleMatch = hasH || (cleanTitle && innerNorm.includes(cleanTitle.slice(0, Math.min(20, cleanTitle.length))));
@@ -146,8 +236,13 @@ export function stripDuplicateTitleAndHeroCards(html: string, articleTitle?: str
       }
 
       return "";
+    };
+    if (cleaned.length > 16000) {
+      cleaned = headCheck.replace(heroRegex, replaceHero) + cleaned.slice(12000);
+    } else {
+      cleaned = cleaned.replace(heroRegex, replaceHero);
     }
-  );
+  }
 
   // ২. Format 2: <div class="article-lead ..."> (ব্যাজ ও মেটাডাটা সহ অপ্রয়োজনীয় লিড কন্টেইনার সম্পূর্ণ পরিষ্কার করা)
   if (cleaned.startsWith('<div class="article-lead') || cleaned.includes('class="article-lead')) {
@@ -162,34 +257,40 @@ export function stripDuplicateTitleAndHeroCards(html: string, articleTitle?: str
   cleaned = cleaned.replace(/^\s*<div class="flex items-center gap-3[^"]*"[^>]*>[\s\S]*?<\/div>/gi, "");
 
   // ৩. Format 3: <!-- ইন্ট্রোডাকশন ব্যানার --> / <!-- ইন্ট্রোডাকশন ও কোর থিসিস কার্ড -->
-  cleaned = cleaned.replace(
-    /(?:<!--\s*ইন্ট্রোডাকশন[^\n>]*-->\s*)?<div class="rounded-3xl border-2 border-primary\/20 bg-linear-to-br[^"]*"[^>]*>([\s\S]*?)<\/div>\s*(?=<(?:div|section|p|h2))/i,
-    (match, inner) => {
-      const thesisMatch = inner.match(/<p class="border-l-4 border-primary pl-4 sm:pl-6 py-1 italic font-medium[^"]*">([\s\S]*?)<\/p>/i);
-      if (thesisMatch) {
-        return `\n<div class="my-6">\n  <div class="p-5 sm:p-6 rounded-2xl bg-primary/5 border-l-4 border-primary text-base sm:text-lg italic font-medium text-foreground/90 shadow-xs leading-relaxed">\n    ${thesisMatch[1].trim()}\n  </div>\n</div>\n`;
+  if (cleaned.includes("rounded-3xl border-2")) {
+    cleaned = cleaned.replace(
+      /(?:<!--\s*ইন্ট্রোডাকশন[^\n>]*-->\s*)?<div class="rounded-3xl border-2 border-primary\/20 bg-linear-to-br[^"]*"[^>]*>([\s\S]*?)<\/div>\s*(?=<(?:div|section|p|h2))/i,
+      (match, inner) => {
+        const thesisMatch = inner.match(/<p class="border-l-4 border-primary pl-4 sm:pl-6 py-1 italic font-medium[^"]*">([\s\S]*?)<\/p>/i);
+        if (thesisMatch) {
+          return `\n<div class="my-6">\n  <div class="p-5 sm:p-6 rounded-2xl bg-primary/5 border-l-4 border-primary text-base sm:text-lg italic font-medium text-foreground/90 shadow-xs leading-relaxed">\n    ${thesisMatch[1].trim()}\n  </div>\n</div>\n`;
+        }
+        return "";
       }
-      return "";
-    }
-  );
+    );
+  }
 
   // ৪. Any remaining <h1...> tag in the article body (article body should never have <h1>)
-  cleaned = cleaned.replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, (match, inner) => {
-    const cleanH1 = normalize(inner);
-    if (!cleanTitle || cleanH1.includes(cleanTitle.slice(0, 15)) || cleanTitle.includes(cleanH1.slice(0, 15)) || cleanH1.length > 30) {
-      return ""; // It's a duplicate title header, remove it
-    }
-    return `<h2>${inner}</h2>`;
-  });
+  if (cleaned.includes("<h1") || cleaned.includes("<H1")) {
+    cleaned = cleaned.replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, (match, inner) => {
+      const cleanH1 = normalize(inner);
+      if (!cleanTitle || cleanH1.includes(cleanTitle.slice(0, 15)) || cleanTitle.includes(cleanH1.slice(0, 15)) || cleanH1.length > 30) {
+        return ""; // It's a duplicate title header, remove it
+      }
+      return `<h2>${inner}</h2>`;
+    });
+  }
 
   // ৫. If plain text starts with # Title or ## Title matching the title
-  cleaned = cleaned.replace(/^\s*#{1,2}\s+[^\n]+\n+/m, (m) => {
-    const line = m.replace(/^#+\s*/, "").trim();
-    if (!cleanTitle || normalize(line).includes(cleanTitle.slice(0, 15))) {
-      return "";
-    }
-    return m;
-  });
+  if (cleaned.trimStart().startsWith("#")) {
+    cleaned = cleaned.replace(/^\s*#{1,2}\s+[^\n]+\n+/m, (m) => {
+      const line = m.replace(/^#+\s*/, "").trim();
+      if (!cleanTitle || normalize(line).includes(cleanTitle.slice(0, 15))) {
+        return "";
+      }
+      return m;
+    });
+  }
 
   // ৬. আর্টিকেলের শুরুতে থাকা রিডান্ডেন্ট মেটাডাটা প্যারাগ্রাফ বা ডুপ্লিকেট শিরোনাম দূর করা
   // (যেমন: <p>কুরআনিক</p>, <p>গবেষণা</p>, <p>লেখক: আলম এম.</p>, <p>শিরোনাম: ...</p>, <p>🟩 বিশেষ আলোচনা!</p> ইত্যাদি)
@@ -612,7 +713,12 @@ export function formatArticleContent(rawHtml: string, articleTitle?: string): st
     text.includes("<!-- আয়াত কার্ড") ||
     text.includes("grid-cols-") ||
     (text.includes("font-arabic") && (text.includes("bg-secondary") || text.includes("bg-card"))) ||
-    (text.includes("<div") && text.includes("<h2") && (text.includes("rounded-") || text.includes("border")));
+    (text.includes("<div") && text.includes("<h2") && (text.includes("rounded-") || text.includes("border"))) ||
+    (text.includes("text-foreground/90") && (text.includes("my-3.5") || text.includes("my-6") || text.includes("leading-relaxed"))) ||
+    text.includes("bg-secondary/50") ||
+    text.includes("bg-primary/5") ||
+    text.includes("bg-primary/10") ||
+    text.includes('<ul class="list-disc');
 
   const hasBloggerJunk =
     text.includes("<style") ||
@@ -626,9 +732,11 @@ export function formatArticleContent(rawHtml: string, articleTitle?: string): st
   }
 
   // ১. জিরো-উইডথ ও অদৃশ্য ক্ষতিকর চিহ্ন দূর করা
-  text = text
-    .replace(/[\u200B-\u200D\uFEFF\u200E\u200F\u202A-\u202E]/g, "")
-    .replace(/\u00A0/g, " ");
+  if (/[\u200B-\u200D\uFEFF\u200E\u200F\u202A-\u202E\u00A0]/.test(text)) {
+    text = text
+      .replace(/[\u200B-\u200D\uFEFF\u200E\u200F\u202A-\u202E]/g, "")
+      .replace(/\u00A0/g, " ");
+  }
 
   // ২. যদি টেক্সটটি প্লেইন টেক্সট বা পিওর মার্কডাউন হয় (কোনো HTML ট্যাগ ছাড়া)
   if (!text.includes("<p") && !text.includes("<div") && !text.includes("<blockquote") && !text.includes("<h")) {
@@ -690,23 +798,34 @@ export function formatArticleContent(rawHtml: string, articleTitle?: string): st
   }
 
   // ৩. যদি টেক্সটের ভেতরে HTML থাকে কিন্তু আন-পার্সড মার্কডাউন চিহ্ন থাকে
-  let html = text
-    // হেডিং রূপান্তর (এমনকি প্যারাগ্রাফের ভেতরে থাকলেও)
-    .replace(/<p>\s*###\s+([\s\S]*?)<\/p>/gi, "<h3>$1</h3>")
-    .replace(/<p>\s*##\s+([\s\S]*?)<\/p>/gi, "<h2>$1</h2>")
-    .replace(/<p>\s*#\s+([\s\S]*?)<\/p>/gi, "<h1>$1</h1>")
-    // প্যারাগ্রাফের ভেতরে থাকা > বা &gt; কে blockquote এ রূপান্তর
-    .replace(/<p>\s*(?:&gt;|>)\s*([\s\S]*?)<\/p>/gi, "<blockquote><p>$1</p></blockquote>")
-    // লিস্ট আইটেম রূপান্তর: <p>- item</p> বা <p>* item</p>
-    .replace(/<p>\s*[-*•]\s+([\s\S]*?)<\/p>/gi, "<ul><li>$1</li></ul>")
-    // ধারাবাহিক <ul> ট্যাগ মার্জ করা
-    .replace(/<\/ul>\s*<ul>/gi, "");
+  let html = text;
+  let hasNewHeadingFromMarkdown = false;
+  if (html.includes("<p>")) {
+    if (html.includes("#")) {
+      hasNewHeadingFromMarkdown = html.includes("<p>#") || html.includes("<p> #");
+      html = html
+        .replace(/<p>\s*###\s+([\s\S]*?)<\/p>/gi, "<h3>$1</h3>")
+        .replace(/<p>\s*##\s+([\s\S]*?)<\/p>/gi, "<h2>$1</h2>")
+        .replace(/<p>\s*#\s+([\s\S]*?)<\/p>/gi, "<h1>$1</h1>");
+    }
+    if (html.includes(">") || html.includes("&gt;")) {
+      html = html.replace(/<p>\s*(?:&gt;|>)\s*([\s\S]*?)<\/p>/gi, "<blockquote><p>$1</p></blockquote>");
+    }
+    if (html.includes("-") || html.includes("*") || html.includes("•")) {
+      html = html.replace(/<p>\s*[-*•]\s+([\s\S]*?)<\/p>/gi, "<ul><li>$1</li></ul>");
+      if (html.includes("</ul>")) {
+        html = html.replace(/<\/ul>\s*<ul>/gi, "");
+      }
+    }
+  }
 
   // **bold** ও *italic* রূপান্তর (ট্যাগের ভেতরের URL অক্ষত রেখে শুধু টেক্সট নোডে কার্যকর)
   html = safeFormatInlineTextInHtml(html);
 
-  // যেকোনো অবশিষ্ট ডুপ্লিকেট শিরোনাম বা ব্যাজ রেজ্যিডিও দূর করা
-  html = stripDuplicateTitleAndHeroCards(html, articleTitle);
+  // যেকোনো অবশিষ্ট ডুপ্লিকেট শিরোনাম বা ব্যাজ রেজ্যিডিও দূর করা (শুধু প্রয়োজনে)
+  if (hasNewHeadingFromMarkdown) {
+    html = stripDuplicateTitleAndHeroCards(html, articleTitle);
+  }
 
   return sanitizeHtmlContent(html);
 }

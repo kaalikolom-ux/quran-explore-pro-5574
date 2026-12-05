@@ -1,8 +1,8 @@
 // src/components/ArticleNextReadSlideIn.tsx
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { X, Sparkles, ArrowRight, Clock, BookOpen } from "lucide-react";
-import { findRelatedArticles, TargetArticleInfo } from "@/lib/relatedArticles";
+import type { TargetArticleInfo } from "@/lib/relatedArticles";
 import { formatNumberBn } from "@/lib/visitorTracker";
 import { StaticArticleMeta } from "@/lib/staticCategories";
 import { SLUG_ALIASES } from "@/lib/slugAliases";
@@ -77,65 +77,66 @@ export function ArticleNextReadSlideIn({
     }
   }, [articleKey, currentCanonical]);
 
-  // Pick the most relevant, unread, diverse article
-  const nextArticle: StaticArticleMeta | null = useMemo(() => {
-    if (!currentArticle) return null;
+  // Pick the most relevant, unread, diverse article ONLY on client (avoids heavy SSR scoring)
+  const [nextArticle, setNextArticle] = useState<StaticArticleMeta | null>(null);
 
-    // Fetch top candidates using the new scoring & strict negative-exclusion engine
-    const candidates = findRelatedArticles(currentArticle, 12, {
-      currentSlug: activeSlug,
-      excludeSlugs: [activeSlug, currentCanonical].filter(Boolean),
-      excludeIds: currentArticle?.id ? [currentArticle.id] : [],
-    });
+  useEffect(() => {
+    if (typeof window === "undefined" || !currentArticle || isDismissed) return;
+    let cancelled = false;
 
-    if (candidates && candidates.length > 0) {
-      // 1. Filter out dismissed suggestions
-      const nonDismissed = candidates.filter((c) => {
-        const canonical = getCanonical(c.slug);
-        return !dismissedSlugs.has(canonical) && !dismissedSlugs.has(c.slug);
-      });
-      const pool = nonDismissed.length > 0 ? nonDismissed : candidates;
+    import("@/lib/relatedArticles")
+      .then(({ findRelatedArticles }) => {
+        if (cancelled) return;
+        const candidates = findRelatedArticles(currentArticle, 12, {
+          currentSlug: activeSlug,
+          excludeSlugs: [activeSlug, currentCanonical].filter(Boolean),
+          excludeIds: currentArticle?.id ? [currentArticle.id] : [],
+        });
 
-      // 2. Filter out articles the user has already read during this session
-      const unreadCandidates = pool.filter((c) => {
-        const canonical = getCanonical(c.slug);
-        return !readSlugs.has(canonical) && !readSlugs.has(c.slug);
-      });
+        if (candidates && candidates.length > 0) {
+          const nonDismissed = candidates.filter((c) => {
+            const canonical = getCanonical(c.slug);
+            return !dismissedSlugs.has(canonical) && !dismissedSlugs.has(c.slug);
+          });
+          const pool = nonDismissed.length > 0 ? nonDismissed : candidates;
+          const unreadCandidates = pool.filter((c) => {
+            const canonical = getCanonical(c.slug);
+            return !readSlugs.has(canonical) && !readSlugs.has(c.slug);
+          });
+          const targetPool = unreadCandidates.length > 0 ? unreadCandidates : pool;
+          if (targetPool.length > 0) {
+            const hashSeed = (activeSlug || "").split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+            const topSlice = targetPool.slice(0, Math.min(3, targetPool.length));
+            setNextArticle(topSlice[hashSeed % topSlice.length] || targetPool[0]);
+            return;
+          }
+        }
 
-      // 3. Select candidate: Prioritize top unread candidate.
-      // If user has read all candidates, pick the top pool candidate
-      const targetPool = unreadCandidates.length > 0 ? unreadCandidates : pool;
+        if (fallbackNextArticle) {
+          const fallbackCanonical = getCanonical(fallbackNextArticle.slug);
+          if (fallbackCanonical !== currentCanonical && fallbackNextArticle.slug !== activeSlug) {
+            setNextArticle({
+              id: "fallback-next",
+              slug: fallbackNextArticle.slug,
+              title_bn: fallbackNextArticle.title_bn,
+              title_en: fallbackNextArticle.title_en,
+              excerpt_bn: "",
+              excerpt_en: "",
+              published: true,
+              published_at: "",
+              created_at: "",
+            } as StaticArticleMeta);
+            return;
+          }
+        }
+        setNextArticle(null);
+      })
+      .catch(() => {});
 
-      // Rotate among the top 3 qualifying candidates based on article slug hash
-      // so recommendations are diverse across different articles instead of static
-      if (targetPool.length > 0) {
-        const hashSeed = (activeSlug || "").split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-        const topSlice = targetPool.slice(0, Math.min(3, targetPool.length));
-        const selected = topSlice[hashSeed % topSlice.length] || targetPool[0];
-        return selected;
-      }
-    }
-
-    // Fallback: only if fallback is not identical to current article
-    if (fallbackNextArticle) {
-      const fallbackCanonical = getCanonical(fallbackNextArticle.slug);
-      if (fallbackCanonical !== currentCanonical && fallbackNextArticle.slug !== activeSlug) {
-        return {
-          id: "fallback-next",
-          slug: fallbackNextArticle.slug,
-          title_bn: fallbackNextArticle.title_bn,
-          title_en: fallbackNextArticle.title_en,
-          excerpt_bn: "",
-          excerpt_en: "",
-          published: true,
-          published_at: "",
-          created_at: "",
-        } as StaticArticleMeta;
-      }
-    }
-
-    return null;
-  }, [currentArticle, activeSlug, currentCanonical, readSlugs, dismissedSlugs, fallbackNextArticle]);
+    return () => {
+      cancelled = true;
+    };
+  }, [currentArticle, activeSlug, currentCanonical, readSlugs, dismissedSlugs, fallbackNextArticle, isDismissed]);
 
   // Scroll listener: trigger slide-in at 60% reading depth
   useEffect(() => {

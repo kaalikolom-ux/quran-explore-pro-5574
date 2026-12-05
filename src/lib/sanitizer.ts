@@ -96,13 +96,18 @@ export const ALLOWED_ATTRIBUTES: Record<string, string[]> = {
   details: ["open"],
 };
 
+const ALLOWED_COMMON_SET = new Set(ALLOWED_ATTRIBUTES["*"]);
+const ALLOWED_TAG_ATTRS_MAP = new Map<string, Set<string>>(
+  Object.entries(ALLOWED_ATTRIBUTES).map(([k, v]) => [k, new Set(v)])
+);
+
 function isAllowedAttr(tag: string, attrName: string): boolean {
   const lower = attrName.toLowerCase();
   if (lower.startsWith("on")) return false;
   if (lower.startsWith("data-") || lower.startsWith("aria-")) return true;
-  if (ALLOWED_ATTRIBUTES["*"].includes(lower)) return true;
-  const tagAllowed = ALLOWED_ATTRIBUTES[tag];
-  return Boolean(tagAllowed && tagAllowed.includes(lower));
+  if (ALLOWED_COMMON_SET.has(lower)) return true;
+  const tagAllowed = ALLOWED_TAG_ATTRS_MAP.get(tag);
+  return Boolean(tagAllowed && tagAllowed.has(lower));
 }
 
 function isSafeUri(tag: string, attrName: string, val: string): boolean {
@@ -129,10 +134,17 @@ export function sanitizeHtmlContent(dirty: string): string {
   if (!dirty || typeof dirty !== "string") return "";
 
   // 1. Strip dangerous container blocks and comments completely
-  let clean = dirty
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/<(script|style|iframe|object|embed|applet|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
-    .replace(/<\/?(script|style|iframe|object|embed|applet|noscript|meta|link|base|form|input|button|textarea|select)\b[^>]*\/?>/gi, "");
+  let clean = dirty;
+  if (clean.includes("<!--")) {
+    clean = clean.replace(/<!--[\s\S]*?-->/g, "");
+  }
+  if (/<(?:script|style|iframe|object|embed|applet|noscript|meta|link|base|form|input|button|textarea|select)\b/i.test(clean)) {
+    clean = clean
+      .replace(/<(script|style|iframe|object|embed|applet|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
+      .replace(/<\/?(script|style|iframe|object|embed|applet|noscript|meta|link|base|form|input|button|textarea|select)\b[^>]*\/?>/gi, "");
+  }
+
+  if (!clean.includes("<")) return clean;
 
   // 2. Sanitize remaining HTML tags and attributes
   clean = clean.replace(/<\/?([a-zA-Z][a-zA-Z0-9:-]*)(\s[^>]*)?\/?>/g, (fullMatch, rawTag, rawAttrs) => {

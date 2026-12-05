@@ -93,6 +93,18 @@ function getCleanExcerpt(excerpt?: string | null, body?: string | null, maxLengt
   return clean.length > maxLength ? `${clean.slice(0, maxLength)}...` : clean;
 }
 
+let _sortedStaticArticlesCache: any[] | null = null;
+function getSortedStaticArticles() {
+  if (!_sortedStaticArticlesCache) {
+    _sortedStaticArticlesCache = [...STATIC_ARTICLES_META].sort((a: any, b: any) => {
+      const timeA = new Date(a.created_at || a.published_at || 0).getTime();
+      const timeB = new Date(b.created_at || b.published_at || 0).getTime();
+      return timeB - timeA;
+    });
+  }
+  return _sortedStaticArticlesCache;
+}
+
 function ArticlesIndexPage() {
   const queryClient = useQueryClient();
   const { lang, t } = usePrefs();
@@ -203,6 +215,9 @@ function ArticlesIndexPage() {
       const permanentlyDeleted = getPermanentlyDeletedKeys();
       const trashedKeys = getTrashedArticleKeys();
       const cached = getSyncCachedArticles();
+      if (permanentlyDeleted.size === 0 && trashedKeys.size === 0 && cached.length === 0) {
+        return getSortedStaticArticles() as any;
+      }
       const combined = new Map<string, any>();
       for (const item of STATIC_ARTICLES_META) {
         const key = item.slug || item.id;
@@ -389,42 +404,48 @@ function ArticlesIndexPage() {
   const permanentlyDeleted = getPermanentlyDeletedKeys();
   const trashedKeys = getTrashedArticleKeys();
 
-  const staticRemaining = STATIC_ARTICLES_META.filter(
-    (sa) => {
+  const allArticles = useMemo(() => {
+    if (rawDbArticles.length === 0 && permanentlyDeleted.size === 0 && trashedKeys.size === 0) {
+      return getSortedStaticArticles();
+    }
+    const dbMap = new Map<string, any>();
+    for (const da of rawDbArticles) {
+      if (da.slug) dbMap.set(da.slug, da);
+      if (da.id) dbMap.set(da.id, da);
+    }
+    const staticRemaining = STATIC_ARTICLES_META.filter((sa) => {
       if (permanentlyDeleted.has(sa.id.toLowerCase()) || permanentlyDeleted.has(sa.slug.toLowerCase())) return false;
       if (!isAdmin && (trashedKeys.has(sa.id.toLowerCase()) || trashedKeys.has(sa.slug.toLowerCase()))) return false;
-      const dbMatch = rawDbArticles.find((da: any) => da.slug === sa.slug || da.id === sa.id);
+      const dbMatch = dbMap.get(sa.slug) || dbMap.get(sa.id);
       if (dbMatch) {
         if (!isAdmin && (dbMatch.deleted_at || dbMatch.published === false)) {
-          // The DB row is deleted or draft, but we have an active published static article!
           return true;
         }
         return false;
       }
       return true;
-    }
-  );
-  // নতুন প্রকাশিত বা ড্রাফট আর্টিকেল সবার উপরে ক্রমানুসারে (created_at descending) দেখানোর জন্য সর্টিং
-  const allArticles = [
-    ...rawDbArticles.filter((da: any) => {
-      if (!isAdmin && (da.deleted_at || da.published === false)) {
-        const hasStatic = STATIC_ARTICLES_META.some((sa) => sa.slug === da.slug || sa.id === da.id);
-        if (hasStatic) return false;
-      }
-      return true;
-    }),
-    ...staticRemaining,
-  ]
-    .filter((a: any) => {
-      if (permanentlyDeleted.has(a.id?.toLowerCase()) || permanentlyDeleted.has(a.slug?.toLowerCase())) return false;
-      if (!isAdmin && (a.deleted_at || trashedKeys.has(a.id?.toLowerCase()) || trashedKeys.has(a.slug?.toLowerCase()))) return false;
-      return true;
-    })
-    .sort((a: any, b: any) => {
-      const timeA = new Date(a.created_at || a.published_at || 0).getTime();
-      const timeB = new Date(b.created_at || b.published_at || 0).getTime();
-      return timeB - timeA;
     });
+    return [
+      ...rawDbArticles.filter((da: any) => {
+        if (!isAdmin && (da.deleted_at || da.published === false)) {
+          const hasStatic = STATIC_ARTICLES_META.some((sa) => sa.slug === da.slug || sa.id === da.id);
+          if (hasStatic) return false;
+        }
+        return true;
+      }),
+      ...staticRemaining,
+    ]
+      .filter((a: any) => {
+        if (permanentlyDeleted.has(a.id?.toLowerCase()) || permanentlyDeleted.has(a.slug?.toLowerCase())) return false;
+        if (!isAdmin && (a.deleted_at || trashedKeys.has(a.id?.toLowerCase()) || trashedKeys.has(a.slug?.toLowerCase()))) return false;
+        return true;
+      })
+      .sort((a: any, b: any) => {
+        const timeA = new Date(a.created_at || a.published_at || 0).getTime();
+        const timeB = new Date(b.created_at || b.published_at || 0).getTime();
+        return timeB - timeA;
+      });
+  }, [rawDbArticles, permanentlyDeleted, trashedKeys, isAdmin]);
 
   const rawDbCategories = Array.isArray(categoriesQuery.data) ? categoriesQuery.data : [];
   const categories = [

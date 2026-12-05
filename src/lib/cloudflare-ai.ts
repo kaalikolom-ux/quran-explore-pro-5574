@@ -2,7 +2,6 @@
 // Cloudflare Workers AI Integration for Quran Explore Pro (কুরআন অন্বেষা)
 
 import { QURAN_THEMATIC_DATABASE } from "./quranThematicData";
-import { STATIC_ARTICLES_META } from "./staticArticlesMeta";
 import { ALL_SURAHS_DATABASE } from "./quranSearchEngine";
 
 export interface CloudflareAiBinding {
@@ -81,7 +80,8 @@ export async function runTadabburAI(query: string, lang: "bn" | "en" = "bn"): Pr
     );
   }).slice(0, 4);
 
-  // 2. Gather relevant articles from STATIC_ARTICLES_META
+  // 2. Gather relevant articles from STATIC_ARTICLES_META (lazy-loaded on demand so SSR root stays lean)
+  const { STATIC_ARTICLES_META } = await import("./staticArticlesMeta");
   const matchedArticles = STATIC_ARTICLES_META.filter((art) => {
     const titleMatch = art.title_bn.toLowerCase().includes(clean) || (art.title_en || "").toLowerCase().includes(clean);
     const tagMatch = (art.tags || []).some((t) => t.toLowerCase().includes(clean));

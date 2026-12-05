@@ -28,9 +28,17 @@ export function ArticleReadingProgressBar({
   const [isHoveringBar, setIsHoveringBar] = useState<boolean>(false);
   const [hoverPercent, setHoverPercent] = useState<number>(0);
 
-  // Calculate word count & estimated reading time (~200 words per minute)
-  const { readingMinutes, wordCount } = useMemo(() => {
-    if (!content) return { readingMinutes: 1, wordCount: 0 };
+  // Calculate word count & estimated reading time cleanly on client (avoids SSR regex CPU on huge articles)
+  const [{ readingMinutes }, setReadStats] = useState<{ readingMinutes: number; wordCount: number }>({
+    readingMinutes: 1,
+    wordCount: 0,
+  });
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !content) {
+      setReadStats({ readingMinutes: 1, wordCount: 0 });
+      return;
+    }
     const text = content
       .replace(/<[^>]*>/g, " ")
       .replace(/&[a-z0-9#]+;/gi, " ")
@@ -39,7 +47,7 @@ export function ArticleReadingProgressBar({
       .trim();
     const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
     const minutes = Math.max(1, Math.ceil(words / 200));
-    return { readingMinutes: minutes, wordCount: words };
+    setReadStats({ readingMinutes: minutes, wordCount: words });
   }, [content]);
 
   // Real-time scroll listener computing reading percentage

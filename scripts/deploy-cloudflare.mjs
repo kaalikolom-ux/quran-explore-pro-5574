@@ -45,6 +45,9 @@ for (const workerName of targetWorkers) {
     };
     config.workers_dev = rootConfig.workers_dev ?? true;
     config.preview_urls = rootConfig.preview_urls ?? true;
+    if (rootConfig.observability) {
+      config.observability = rootConfig.observability;
+    }
     config.routes = customRoutes;
     config.vars = {
       ...(config.vars || {}),
