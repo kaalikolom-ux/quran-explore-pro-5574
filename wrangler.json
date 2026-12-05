@@ -5,6 +5,8 @@
   "compatibility_flags": [
     "nodejs_compat"
   ],
+  "workers_dev": true,
+  "preview_urls": true,
   "d1_databases": [
     {
       "binding": "DB",
@@ -14,5 +16,23 @@
   ],
   "ai": {
     "binding": "AI"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "www.quraan.bd",
+      "custom_domain": true
+    },
+    {
+      "pattern": "quraan.bd",
+      "custom_domain": true
+    },
+    {
+      "pattern": "wooniche.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.wooniche.com",
+      "custom_domain": true
+    }
+  ]
 }
