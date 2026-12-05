@@ -19,6 +19,7 @@ import { Route as DownloadRouteImport } from './routes/download'
 import { Route as OnneshaRouteImport } from './routes/onnesha'
 import { Route as PhotocardRouteImport } from './routes/photocard'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ReadmeRouteImport } from './routes/readme'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -107,6 +108,11 @@ const PhotocardRoute = PhotocardRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReadmeRoute = ReadmeRouteImport.update({
@@ -319,6 +325,7 @@ export interface FileRoutesByFullPath {
   '/onnesha': typeof OnneshaRoute
   '/photocard': typeof PhotocardRoute
   '/privacy': typeof PrivacyRoute
+  '/profile': typeof ProfileRoute
   '/readme': typeof ReadmeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
@@ -370,6 +377,7 @@ export interface FileRoutesByTo {
   '/onnesha': typeof OnneshaRoute
   '/photocard': typeof PhotocardRoute
   '/privacy': typeof PrivacyRoute
+  '/profile': typeof ProfileRoute
   '/readme': typeof ReadmeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
@@ -422,6 +430,7 @@ export interface FileRoutesById {
   '/onnesha': typeof OnneshaRoute
   '/photocard': typeof PhotocardRoute
   '/privacy': typeof PrivacyRoute
+  '/profile': typeof ProfileRoute
   '/readme': typeof ReadmeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
@@ -475,6 +484,7 @@ export interface FileRouteTypes {
     | '/onnesha'
     | '/photocard'
     | '/privacy'
+    | '/profile'
     | '/readme'
     | '/reset-password'
     | '/settings'
@@ -526,6 +536,7 @@ export interface FileRouteTypes {
     | '/onnesha'
     | '/photocard'
     | '/privacy'
+    | '/profile'
     | '/readme'
     | '/reset-password'
     | '/settings'
@@ -577,6 +588,7 @@ export interface FileRouteTypes {
     | '/onnesha'
     | '/photocard'
     | '/privacy'
+    | '/profile'
     | '/readme'
     | '/reset-password'
     | '/settings'
@@ -629,6 +641,7 @@ export interface RootRouteChildren {
   OnneshaRoute: typeof OnneshaRoute
   PhotocardRoute: typeof PhotocardRoute
   PrivacyRoute: typeof PrivacyRoute
+  ProfileRoute: typeof ProfileRoute
   ReadmeRoute: typeof ReadmeRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
@@ -740,6 +753,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/readme': {
@@ -1029,6 +1049,7 @@ const rootRouteChildren: RootRouteChildren = {
   OnneshaRoute: OnneshaRoute,
   PhotocardRoute: PhotocardRoute,
   PrivacyRoute: PrivacyRoute,
+  ProfileRoute: ProfileRoute,
   ReadmeRoute: ReadmeRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,

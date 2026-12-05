@@ -13,6 +13,7 @@ import {
   X,
   LogIn,
   LogOut,
+  CircleUserRound,
   LayoutGrid,
   Compass,
   Download,
@@ -99,6 +100,15 @@ export function SiteBottomBar() {
     { to: "/articles", label: lang === "bn" ? "আর্টিকেল" : "Articles", icon: FileText },
     { to: "/authors", label: lang === "bn" ? "লেখকবৃন্দ" : "Authors", icon: PenTool },
     { to: "/bookmarks", label: lang === "bn" ? "বুকমার্ক" : "Bookmarks", icon: Bookmark },
+    ...(user
+      ? [
+          {
+            to: "/profile",
+            label: lang === "bn" ? "আমার প্রোফাইল" : "My Profile",
+            icon: CircleUserRound,
+          },
+        ]
+      : []),
     ...(user && isAdmin
       ? [
           {
@@ -133,7 +143,7 @@ export function SiteBottomBar() {
     <>
       {/* ========================================================================= */}
       {/* মোবাইল ও সকল পেজের সার্বজনীন বটম নেভিগেশন বার (Bottom Bar) */}
-      {/* ৫টি কলাম: ১. লগইন/আউট (খুব বামে), ২. পঠন ও প্রদর্শন লেয়ার কন্ট্রোল/সেটিংস, ৩. হোম (মাঝে), ৪. লেখকবৃন্দ, ৫. হ্যামবার্গার মেনু */}
+      {/* ৫টি কলাম: ১. লগইন / প্রোফাইল (খুব বামে), ২. পঠন ও প্রদর্শন লেয়ার কন্ট্রোল/সেটিংস, ৩. হোম (মাঝে), ৪. লেখকবৃন্দ, ৫. হ্যামবার্গার মেনু */}
       {/* কোনো টেক্সট ছাড়া শুধু আইকন এবং সকল ক্ষেত্রে অ্যাক্টিভ স্টেট ও টুলটিপ */}
       {/* ========================================================================= */}
       <nav
@@ -141,22 +151,32 @@ export function SiteBottomBar() {
         className="lg:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-card/95 backdrop-blur-md border-t border-border flex items-center justify-around px-2 safe-area-bottom shadow-lg select-none"
       >
         <div className="w-full max-w-md sm:max-w-lg mx-auto flex items-center justify-around">
-          {/* ১. লগইন / লগআউট */}
+          {/* ১. লগআউট অবস্থায় লগইন / লগইন অবস্থায় প্রোফাইল */}
           {user ? (
-            <button
-              type="button"
-              onClick={handleLogout}
-              title={lang === "bn" ? "লগআউট" : "Log out"}
-              aria-label={lang === "bn" ? "লগআউট" : "Log out"}
-              className="flex size-11 items-center justify-center rounded-xl text-primary hover:text-destructive hover:bg-destructive/10 transition-all cursor-pointer active:scale-95"
+            <Link
+              to="/profile"
+              title={
+                lang === "bn"
+                  ? `প্রোফাইল (${user.user_metadata?.display_name || user.email || ""})`
+                  : `Profile (${user.user_metadata?.display_name || user.email || ""})`
+              }
+              aria-label={lang === "bn" ? "প্রোফাইল" : "Profile"}
+              data-testid="bottom-bar-profile-link"
+              className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
+                currentPath === "/profile"
+                  ? "golden-active font-bold shadow-xs"
+                  : "golden-hover text-primary"
+              }`}
             >
-              <LogOut className="size-5" />
-            </button>
+              <CircleUserRound className="size-5" />
+              <span className="sr-only">{lang === "bn" ? "প্রোফাইল" : "Profile"}</span>
+            </Link>
           ) : (
             <Link
               to="/auth"
               title={lang === "bn" ? "লগইন করুন" : "Sign In"}
               aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
+              data-testid="bottom-bar-login-link"
               className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
                 currentPath === "/auth"
                   ? "golden-active font-bold shadow-xs"
