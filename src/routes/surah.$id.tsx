@@ -76,6 +76,7 @@ import {
   findActiveWordForAyah,
   type SurahTimings,
 } from "@/lib/audioTimings";
+import { QuranWordAudioPlayer } from "@/lib/quranWordAudio";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -1538,11 +1539,13 @@ interface AyahCardProps {
   onSaveEdit: (ayahNum: number) => void;
   onCancelEdit: () => void;
   onSelectWord: (info: { surah: number; ayah: number; word: QuranWord }) => void;
+  onPlayWord?: (ayahNum: number, wordPos: number) => void;
   playingPhase?: "arabic" | "translation" | null;
   isAudioRestrictedForVisitor?: boolean;
   isMetaDataPublic?: boolean;
   isSahihPublic?: boolean;
   activeWordPos?: number | null;
+  speakingWordPos?: number | null;
   collapsedRows?: Record<string, boolean>;
   onToggleCollapseRow?: (rowKey: string) => void;
 }
@@ -1602,7 +1605,9 @@ const AyahCard = React.memo(function AyahCard({
   onSaveEdit,
   onCancelEdit,
   onSelectWord,
+  onPlayWord,
   activeWordPos,
+  speakingWordPos,
   collapsedRows = {},
   onToggleCollapseRow = () => {},
 }: AyahCardProps) {
@@ -1984,7 +1989,11 @@ const AyahCard = React.memo(function AyahCard({
                   );
                 }
 
+                const isWbwVisible = Boolean(showWordByWord && !collapsedRows.word_by_word);
                 const isActiveWord = isPlaying && activeWordPos === word.position;
+                const isSpeakingThisWord = speakingWordPos === word.position;
+                const isHighlighted = isActiveWord || isSpeakingThisWord;
+
                 return (
                   <div
                     key={word.position}
@@ -1996,15 +2005,46 @@ const AyahCard = React.memo(function AyahCard({
                       })
                     }
                     title={lang === "bn" ? "ক্লিক করে শব্দটি ও এর রূট কুরআনে খুঁজুন" : "Click to search this word & its root across the Quran"}
-                    className={`group flex flex-col items-center cursor-pointer rounded-xl p-1.5 transition-colors duration-200 ${
-                      isActiveWord
-                        ? "quran-word-active"
-                        : "hover:bg-primary/10 hover:ring-1 hover:ring-primary/25 active:scale-95"
+                    className={`group relative flex flex-col items-center cursor-pointer rounded-xl transition-colors duration-200 ${
+                      isWbwVisible ? "min-w-[76px] px-3.5 pt-5 pb-2 border" : "p-1.5"
+                    } ${
+                      isHighlighted
+                        ? `quran-word-active ${isWbwVisible ? "border-blue-500/45 dark:border-blue-400/40" : ""}`
+                        : isWbwVisible
+                        ? "border-[#c4aa82]/35 bg-[#fffdf9]/55 dark:border-border/50 dark:bg-background/20 hover:bg-primary/[0.06] hover:border-primary/40"
+                        : "hover:bg-primary/10 hover:ring-1 hover:ring-primary/25"
                     }`}
                   >
+                    {isWbwVisible && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onPlayWord?.(ayah.ayah, word.position);
+                        }}
+                        title={
+                          lang === "bn"
+                            ? `"${word.transliteration || word.text_uthmani}" শব্দের উচ্চারণ শুনুন`
+                            : `Play pronunciation of ${word.transliteration || word.text_uthmani}`
+                        }
+                        aria-label={
+                          lang === "bn"
+                            ? `${word.text_uthmani} শব্দের উচ্চারণ শুনুন`
+                            : `Play word ${word.position} pronunciation`
+                        }
+                        data-word-speaker={`${surahId}:${ayah.ayah}:${word.position}`}
+                        className={`absolute top-1 right-1 z-10 inline-flex size-[22px] items-center justify-center rounded-full transition-colors duration-150 cursor-pointer ${
+                          isSpeakingThisWord
+                            ? "bg-blue-600/15 text-[#1d4ed8] ring-[1.5px] ring-[#1d4ed8] dark:bg-sky-400/20 dark:text-[#93c5fd] dark:ring-[#93c5fd]"
+                            : "text-[#0f5c4d]/80 hover:text-[#0f5c4d] hover:bg-[#0f5c4d]/10 dark:text-emerald-400/80 dark:hover:text-emerald-300 dark:hover:bg-emerald-400/15"
+                        }`}
+                      >
+                        <Volume2 className={`size-3.5 ${isSpeakingThisWord ? "animate-pulse" : ""}`} />
+                      </button>
+                    )}
                     <span
                       className={`arabic transition-colors duration-200 leading-loose ${
-                        isActiveWord
+                        isHighlighted
                           ? "text-[#1d4ed8] dark:text-[#93c5fd]"
                           : "text-foreground group-hover:text-primary"
                       }`}
@@ -2018,7 +2058,7 @@ const AyahCard = React.memo(function AyahCard({
                         fontSize: `${Math.max(10, translationFontSize - 4)}px`,
                       }}
                       className={`font-mono italic mt-0.5 tracking-wide transition-colors duration-200 ${
-                        isActiveWord
+                        isHighlighted
                           ? "text-[#2563eb] dark:text-[#7dd3fc]"
                           : "text-[#946300] dark:text-[#ecd599] group-hover:text-[#b47a00] dark:group-hover:text-[#fde68a]"
                       }`}
@@ -2034,7 +2074,7 @@ const AyahCard = React.memo(function AyahCard({
                             fontSize: `${Math.max(11, translationFontSize - 3)}px`,
                           }}
                           className={`font-medium transition-colors duration-200 mt-0.5 text-center ${
-                            isActiveWord
+                            isHighlighted
                               ? "text-[#1e40af] dark:text-[#bfdbfe]"
                               : resolvedMeaning.isCustom
                               ? resolvedMeaning.mode === "scientific"
@@ -3414,6 +3454,19 @@ function SurahDetailPage() {
   const [activeWordPos, setActiveWordPos] = useState<number | null>(null);
   const activeWordPosRef = useRef<number | null>(null);
   const playingAyahRef = useRef<number | null>(null);
+  const wordAudioPlayerRef = useRef<QuranWordAudioPlayer | null>(null);
+  const [speakingWord, setSpeakingWord] = useState<{ ayah: number; pos: number } | null>(null);
+  const speakingWordRef = useRef<{ ayah: number; pos: number } | null>(null);
+
+  useEffect(() => {
+    speakingWordRef.current = speakingWord;
+  }, [speakingWord]);
+
+  const stopWordAudio = useCallback(() => {
+    wordAudioPlayerRef.current?.stop();
+    setSpeakingWord(null);
+    speakingWordRef.current = null;
+  }, []);
 
   useEffect(() => {
     playingAyahRef.current = playingAyah;
@@ -3448,13 +3501,14 @@ function SurahDetailPage() {
       if (sampleAudioRef.current) {
         sampleAudioRef.current.pause();
       }
+      stopWordAudio();
       setIsPlayingFullSurah(false);
       setPlayingAyah(null);
       playingAyahRef.current = null;
       setActiveWordPos(null);
       activeWordPosRef.current = null;
     };
-  }, [surahId]);
+  }, [surahId, stopWordAudio]);
 
   useEffect(() => {
     if (!search.ayah) {
@@ -4083,6 +4137,7 @@ function SurahDetailPage() {
       return;
     }
 
+    stopWordAudio();
     if (audioRef.current) {
       audioRef.current.pause();
     }
@@ -4191,6 +4246,7 @@ function SurahDetailPage() {
         return;
       }
 
+      stopWordAudio();
       if (audioRef.current) {
         audioRef.current.pause();
       }
@@ -4412,6 +4468,7 @@ function SurahDetailPage() {
     }
 
     if (isPlayingFullSurah) {
+      stopWordAudio();
       if (audioRef.current) {
         audioRef.current.pause();
       }
@@ -4425,6 +4482,7 @@ function SurahDetailPage() {
     }
 
     if (playingAyah !== null) {
+      stopWordAudio();
       if (audioRef.current) {
         audioRef.current.pause();
       }
@@ -4495,6 +4553,7 @@ function SurahDetailPage() {
         return;
       }
 
+      stopWordAudio();
       if (isPlayingFullSurah && audioRef.current) {
         if (playingAyah === ayahNum) {
           audioRef.current.pause();
@@ -4530,10 +4589,86 @@ function SurahDetailPage() {
         playAyahSequentially(ayahNum, initialPhase);
       }
     },
-    [playingAyah, isPlayingFullSurah, playAyahSequentially, prefs.audioPlaybackMode, prefs.translationAudioTrack, isAdmin, isSurahAudioAllowed, isTranslationAudioAllowed, surahId, lang, scrollToAyah]
+    [playingAyah, isPlayingFullSurah, playAyahSequentially, prefs.audioPlaybackMode, prefs.translationAudioTrack, isAdmin, isSurahAudioAllowed, isTranslationAudioAllowed, surahId, lang, scrollToAyah, stopWordAudio]
+  );
+
+  // ওয়ার্ড-টু-ওয়ার্ড স্পিকার বাটনে ক্লিক করলে শুধু ওই শব্দটির উচ্চারণ শোনাবে (০ D1 কুয়েরি)
+  const handlePlayWord = useCallback(
+    (ayahNum: number, wordPos: number) => {
+      if (!isAdmin && !isSurahAudioAllowed(surahId, false)) {
+        toast.error(
+          lang === "bn"
+            ? "এই সুরার অডিও প্লেব্যাক বর্তমানে অ্যাডমিন কর্তৃক সাময়িকভাবে স্থগিত রাখা হয়েছে।"
+            : "Audio playback for this surah is currently restricted by administration."
+        );
+        return;
+      }
+
+      const current = speakingWordRef.current;
+      if (current && current.ayah === ayahNum && current.pos === wordPos) {
+        stopWordAudio();
+        return;
+      }
+
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+      if (sampleAudioRef.current) {
+        sampleAudioRef.current.pause();
+        sampleAudioRef.current = null;
+      }
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      setIsPlayingFullSurah(false);
+      setPlayingAyah(null);
+      playingAyahRef.current = null;
+      setActiveWordPos(null);
+      activeWordPosRef.current = null;
+      setPlayingPhase(null);
+
+      if (!wordAudioPlayerRef.current) {
+        wordAudioPlayerRef.current = new QuranWordAudioPlayer();
+      }
+
+      const ayahTiming = surahTimingsRef.current?.timestamps?.find((t) => t.ayah === ayahNum);
+      void wordAudioPlayerRef.current.play({
+        surah: surahId,
+        ayah: ayahNum,
+        wordPos,
+        ayahTiming,
+        resolveOfflineAyahSrc: resolveAudioSrc,
+        onStart: () => {
+          const next = { ayah: ayahNum, pos: wordPos };
+          setSpeakingWord(next);
+          speakingWordRef.current = next;
+        },
+        onEnd: () => {
+          setSpeakingWord((prev) =>
+            prev && prev.ayah === ayahNum && prev.pos === wordPos ? null : prev
+          );
+          if (
+            speakingWordRef.current?.ayah === ayahNum &&
+            speakingWordRef.current?.pos === wordPos
+          ) {
+            speakingWordRef.current = null;
+          }
+        },
+        onError: () => {
+          toast.error(
+            lang === "bn"
+              ? "শব্দটির অডিও উচ্চারণ চালানো যায়নি। অনুগ্রহ করে ইন্টারনেট সংযোগ পরীক্ষা করুন।"
+              : "Could not play word pronunciation audio. Please check your connection."
+          );
+        },
+      });
+    },
+    [surahId, isAdmin, isSurahAudioAllowed, lang, stopWordAudio]
   );
 
   const handlePlayVoiceSample = async (track: TranslationAudioTrack) => {
+    stopWordAudio();
     if (sampleAudioRef.current) {
       sampleAudioRef.current.pause();
       sampleAudioRef.current = null;
@@ -5548,7 +5683,9 @@ function SurahDetailPage() {
               onSaveEdit={handleSaveEdit}
               onCancelEdit={handleCancelEdit}
               onSelectWord={setSelectedWordInfo}
+              onPlayWord={handlePlayWord}
               activeWordPos={isPlaying ? activeWordPos : null}
+              speakingWordPos={speakingWord && speakingWord.ayah === ayah.ayah ? speakingWord.pos : null}
               collapsedRows={collapsedRows}
               onToggleCollapseRow={handleToggleCollapseRow}
             />
