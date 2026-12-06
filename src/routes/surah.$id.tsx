@@ -48,7 +48,7 @@ import {
   FoldVertical,
   UnfoldVertical,
 } from "lucide-react";
-import { usePrefs, type AudioPlaybackMode, type TranslationAudioTrack } from "@/lib/prefs";
+import { usePrefs, type AudioPlaybackMode, type DisplayLayers, type TranslationAudioTrack } from "@/lib/prefs";
 import { resolveWordMeaning, type WordByWordMode } from "@/lib/wordMeaningHelper";
 import { cleanArabicForDisplay, extractAuthenticRoot } from "@/lib/arabicTokenizer";
 import { QuranConcordanceDialog, type ConcordanceTarget } from "@/components/QuranConcordanceDialog";
@@ -3373,6 +3373,90 @@ const AyahCard = React.memo(function AyahCard({
   );
 });
 
+type HeroLayerGroup = "primary" | "context" | "lexicon" | "corpus_en";
+
+type HeroLayerOption = {
+  key: Exclude<keyof DisplayLayers, "showAudioPlayback">;
+  group: HeroLayerGroup;
+  bn: string;
+  en: string;
+};
+
+const SURAH_HERO_LAYER_OPTIONS: HeroLayerOption[] = [
+  { key: "showArabic", group: "primary", bn: "আরবি পাঠ", en: "Arabic" },
+  { key: "showWordByWord", group: "primary", bn: "শব্দে শব্দে", en: "Word-by-Word" },
+  { key: "showTransliteration", group: "primary", bn: "উচ্চারণ", en: "Translit." },
+  { key: "showModernBn", group: "primary", bn: "কুরআন অন্বেষা (বাং)", en: "Modern (BN)" },
+  { key: "showScientificBn", group: "primary", bn: "বিজ্ঞানভিত্তিক (বাং)", en: "Scientific (BN)" },
+  { key: "showConventionalBn", group: "primary", bn: "আক্ষরিক বাংলা", en: "Literal (BN)" },
+  { key: "showLexicon", group: "primary", bn: "অভিধান", en: "Lexicon" },
+  { key: "showMetaData", group: "context", bn: "আয়াত মেটাডাটা", en: "Metadata" },
+  { key: "showSurahScientificMeaning", group: "context", bn: "সুরার নামের অর্থ", en: "Surah Meaning" },
+  { key: "showModernEn", group: "context", bn: "কুরআন অন্বেষা (En)", en: "Modern (EN)" },
+  { key: "showScientificEn", group: "context", bn: "বিজ্ঞানভিত্তিক (En)", en: "Scientific (EN)" },
+  { key: "showConventionalEn", group: "context", bn: "আক্ষরিক ইংরেজি", en: "Literal (EN)" },
+  { key: "showLogicalConsistency", group: "context", bn: "সামঞ্জস্য (৪:৮২)", en: "4:82 Logic" },
+  { key: "showLexiconModern", group: "lexicon", bn: "আধুনিক অভিধান", en: "Modern Lexicon" },
+  { key: "showLexiconScientific", group: "lexicon", bn: "বিজ্ঞান অভিধান", en: "Scientific Lexicon" },
+  { key: "showSahih", group: "corpus_en", bn: "Sahih Int.", en: "Sahih Int." },
+  { key: "showPickthall", group: "corpus_en", bn: "Pickthall", en: "Pickthall" },
+  { key: "showYusufAli", group: "corpus_en", bn: "Yusuf Ali", en: "Yusuf Ali" },
+  { key: "showShakir", group: "corpus_en", bn: "Shakir", en: "Shakir" },
+  { key: "showSarwar", group: "corpus_en", bn: "Sarwar", en: "Sarwar" },
+  { key: "showMohsinKhan", group: "corpus_en", bn: "Mohsin Khan", en: "Mohsin Khan" },
+  { key: "showArberry", group: "corpus_en", bn: "Arberry", en: "Arberry" },
+];
+
+const HERO_EXTRA_GROUPS: { id: Exclude<HeroLayerGroup, "primary">; bn: string; en: string }[] = [
+  { id: "context", bn: "প্রসঙ্গ ও অতিরিক্ত অনুবাদ", en: "Context & Core Translations" },
+  { id: "lexicon", bn: "অভিধান স্তর", en: "Lexicon Layers" },
+  { id: "corpus_en", bn: "আন্তর্জাতিক ইংরেজি অনুবাদ", en: "International English Translations" },
+];
+
+const CLEAN_READ_LAYER_KEYS = new Set<HeroLayerOption["key"]>([
+  "showArabic",
+  "showModernBn",
+  "showConventionalBn",
+]);
+
+function HeroLayerCheckbox({
+  label,
+  checked,
+  onToggle,
+}: {
+  label: string;
+  checked: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <label
+      className={`group inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] sm:text-xs font-medium cursor-pointer select-none transition-all focus-within:ring-2 focus-within:ring-primary/40 ${
+        checked
+          ? "border-[#0f5c4d]/35 bg-[#0f5c4d]/10 text-[#0f5c4d] dark:border-primary/40 dark:bg-primary/15 dark:text-foreground shadow-2xs"
+          : "border-[#c4aa82]/40 bg-background/60 text-muted-foreground hover:border-[#c4aa82]/70 hover:text-foreground dark:border-border/50 dark:bg-background/30"
+      }`}
+    >
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={onToggle}
+        className="sr-only"
+      />
+      <span
+        aria-hidden="true"
+        className={`inline-flex size-3.5 shrink-0 items-center justify-center rounded-[4px] border transition-colors ${
+          checked
+            ? "border-[#0f5c4d] bg-[#0f5c4d] text-white dark:border-primary dark:bg-primary dark:text-primary-foreground"
+            : "border-[#b5996f]/70 bg-transparent dark:border-muted-foreground/50"
+        }`}
+      >
+        {checked && <Check className="size-2.5 stroke-[3]" />}
+      </span>
+      <span className="leading-none">{label}</span>
+    </label>
+  );
+}
+
 function SurahDetailPage() {
   const { id } = Route.useParams();
   const search = Route.useSearch();
@@ -3386,10 +3470,12 @@ function SurahDetailPage() {
     isTranslationAudioAllowed,
     lang,
     updatePref,
+    updatePrefs,
   } = usePrefs();
   const { toggle: toggleBm, isBookmarked: checkBookmarked } = useBookmarks();
   const { isAdmin } = useIsAdmin();
   const [adminVisitorPreviewMode, setAdminVisitorPreviewMode] = useState(false);
+  const [showAllHeroLayers, setShowAllHeroLayers] = useState(false);
   const effectiveIsAdmin = isAdmin && !adminVisitorPreviewMode;
   const isAudioAllowedForThisSurah = isSurahAudioAllowed(surahId, effectiveIsAdmin);
   const isAudioRestrictedForVisitor = !effectiveIsAdmin && !isAudioAllowedForThisSurah;
@@ -5251,6 +5337,160 @@ function SurahDetailPage() {
               variant="hero"
             />
           </div>
+
+          {/* তাৎক্ষণিক তথ্য প্রদর্শন ফিল্টার (Check / Uncheck Display Layers in Hero) */}
+          {(() => {
+            const allowedHeroLayers = SURAH_HERO_LAYER_OPTIONS.filter((opt) =>
+              isLayerAllowed(opt.key, effectiveIsAdmin)
+            );
+            if (allowedHeroLayers.length === 0) return null;
+
+            const primaryHeroLayers = allowedHeroLayers.filter((opt) => opt.group === "primary");
+            const extraHeroLayers = allowedHeroLayers.filter((opt) => opt.group !== "primary");
+            const showInlineOnly = extraHeroLayers.length <= 2;
+            const inlineHeroLayers = showInlineOnly ? allowedHeroLayers : primaryHeroLayers;
+            const drawerHeroLayers = showInlineOnly ? [] : extraHeroLayers;
+            const activeExtraCount = drawerHeroLayers.filter((opt) => prefs[opt.key]).length;
+            const activeTotalCount = allowedHeroLayers.filter((opt) => prefs[opt.key]).length;
+            const allAllowedChecked = activeTotalCount === allowedHeroLayers.length;
+
+            const applyHeroPreset = (mode: "all" | "clean") => {
+              const patch: Partial<DisplayLayers> = {};
+              allowedHeroLayers.forEach((opt) => {
+                patch[opt.key] = mode === "all" ? true : CLEAN_READ_LAYER_KEYS.has(opt.key);
+              });
+              updatePrefs(patch);
+            };
+
+            return (
+              <div className="mt-1.5 pt-2 border-t border-[#c4aa82]/20 dark:border-border/30 space-y-2">
+                <div className="flex flex-wrap items-center justify-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-muted-foreground mr-0.5 select-none">
+                    <Layers className="size-3 text-primary" />
+                    <span>{lang === "bn" ? "তথ্য দেখুন:" : "Layers:"}</span>
+                  </span>
+
+                  {inlineHeroLayers.map((opt) => (
+                    <HeroLayerCheckbox
+                      key={opt.key}
+                      label={lang === "bn" ? opt.bn : opt.en}
+                      checked={Boolean(prefs[opt.key])}
+                      onToggle={() => updatePref(opt.key, !prefs[opt.key])}
+                    />
+                  ))}
+
+                  {showInlineOnly ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => applyHeroPreset(allAllowedChecked ? "clean" : "all")}
+                        className="inline-flex items-center gap-1 rounded-full border border-[#c4aa82]/45 bg-secondary/75 hover:border-primary/40 hover:text-foreground text-foreground/80 dark:border-border/60 dark:bg-secondary/50 px-2.5 py-0.5 text-[11px] font-semibold cursor-pointer transition-all"
+                        title={
+                          allAllowedChecked
+                            ? (lang === "bn" ? "শুধু আরবি ও মূল বাংলা অনুবাদ দেখুন" : "Show only Arabic & core translation")
+                            : (lang === "bn" ? "অনুমোদিত সব তথ্য একসাথে চালু করুন" : "Check all allowed layers")
+                        }
+                      >
+                        <span>
+                          {allAllowedChecked
+                            ? (lang === "bn" ? "শুধু মূল পাঠ" : "Clean Read")
+                            : (lang === "bn" ? "সব চালু" : "Check All")}
+                        </span>
+                      </button>
+                      <Link
+                        to="/settings"
+                        className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-background/70 hover:border-primary/40 px-2 py-0.5 text-[11px] font-medium text-muted-foreground hover:text-primary transition-colors"
+                        title={lang === "bn" ? "বিস্তারিত ডিসপ্লে সেটিংস" : "Full display settings"}
+                      >
+                        <span>{lang === "bn" ? "সেটিংস" : "Settings"}</span>
+                        <ExternalLink className="size-2.5" />
+                      </Link>
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllHeroLayers((prev) => !prev)}
+                      aria-expanded={showAllHeroLayers}
+                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] sm:text-xs font-semibold cursor-pointer transition-all ${
+                        showAllHeroLayers
+                          ? "border-primary/50 bg-primary/15 text-primary shadow-2xs"
+                          : "border-[#c4aa82]/45 bg-secondary/75 text-foreground/85 hover:border-primary/40 hover:text-foreground dark:border-border/60 dark:bg-secondary/50"
+                      }`}
+                    >
+                      <span>
+                        {lang === "bn"
+                          ? `আরো (${formatNumber(activeExtraCount, lang)}/${formatNumber(drawerHeroLayers.length, lang)})`
+                          : `More (${activeExtraCount}/${drawerHeroLayers.length})`}
+                      </span>
+                      <ChevronDown
+                        className={`size-3 transition-transform duration-200 ${
+                          showAllHeroLayers ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                  )}
+                </div>
+
+                {!showInlineOnly && showAllHeroLayers && drawerHeroLayers.length > 0 && (
+                  <div className="rounded-xl border border-[#c4aa82]/35 dark:border-border/60 bg-background/70 dark:bg-background/40 backdrop-blur-xs p-2.5 sm:p-3 text-left space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[#c4aa82]/25 dark:border-border/40">
+                      <span className="text-[11px] font-medium text-muted-foreground">
+                        {lang === "bn"
+                          ? `সক্রিয় তথ্য: ${formatNumber(activeTotalCount, lang)} / ${formatNumber(allowedHeroLayers.length, lang)} টি`
+                          : `Showing ${activeTotalCount} of ${allowedHeroLayers.length} layers`}
+                      </span>
+
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => applyHeroPreset("all")}
+                          className="rounded-md border border-[#0f5c4d]/30 bg-[#0f5c4d]/10 hover:bg-[#0f5c4d]/20 text-[#0f5c4d] dark:border-primary/35 dark:bg-primary/15 dark:text-primary px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold cursor-pointer transition-colors"
+                        >
+                          {lang === "bn" ? "সব চালু" : "Check All"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => applyHeroPreset("clean")}
+                          className="rounded-md border border-[#c4aa82]/45 bg-secondary/70 hover:bg-secondary text-foreground/85 dark:border-border/60 px-2 py-0.5 text-[10px] sm:text-[11px] font-medium cursor-pointer transition-colors"
+                        >
+                          {lang === "bn" ? "শুধু মূল পাঠ" : "Clean Read"}
+                        </button>
+                        <Link
+                          to="/settings"
+                          className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/80 hover:border-primary/40 px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-muted-foreground hover:text-primary transition-colors"
+                        >
+                          <span>{lang === "bn" ? "সেটিংস" : "Settings"}</span>
+                          <ExternalLink className="size-2.5" />
+                        </Link>
+                      </div>
+                    </div>
+
+                    {HERO_EXTRA_GROUPS.map((group) => {
+                      const items = drawerHeroLayers.filter((opt) => opt.group === group.id);
+                      if (items.length === 0) return null;
+                      return (
+                        <div key={group.id} className="space-y-1.5">
+                          <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/85">
+                            {lang === "bn" ? group.bn : group.en}
+                          </div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {items.map((opt) => (
+                              <HeroLayerCheckbox
+                                key={opt.key}
+                                label={lang === "bn" ? opt.bn : opt.en}
+                                checked={Boolean(prefs[opt.key])}
+                                onToggle={() => updatePref(opt.key, !prefs[opt.key])}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
         </div>
       </header>
 

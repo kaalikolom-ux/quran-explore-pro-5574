@@ -349,6 +349,7 @@ type PrefsContextType = {
   setThemeMode: (mode: ThemeMode) => void;
   toggleLang: () => void;
   updatePref: <K extends keyof Prefs>(key: K, value: Prefs[K]) => void;
+  updatePrefs: (patch: Partial<Prefs>) => void;
   updatePublicPermission: (key: keyof PublicDisplayPermissions, value: boolean) => Promise<void>;
   bulkUpdatePublicPermissions: (allowed: boolean) => Promise<void>;
   updateSurahAudioPermission: (surahId: number, allowed: boolean) => Promise<void>;
@@ -601,19 +602,22 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const updatePref = <K extends keyof Prefs>(key: K, value: Prefs[K]) => {
-    if (key === "themeMode") {
-      setThemeMode(value === "dark" ? "dark" : "sepia");
-      return;
+  const updatePrefs = (patch: Partial<Prefs>) => {
+    const { themeMode: nextThemeMode, dark: nextDark, ...restPatch } = patch;
+    if (nextThemeMode !== undefined) {
+      setThemeMode(nextThemeMode === "dark" ? "dark" : "sepia");
+    } else if (nextDark !== undefined) {
+      setDark(Boolean(nextDark));
     }
-    if (key === "dark") {
-      setDark(Boolean(value));
-      return;
-    }
+    if (Object.keys(restPatch).length === 0) return;
     const current = getStoredPrefs();
-    const updated = { ...current, [key]: value };
+    const updated = { ...current, ...restPatch };
     setPrefsState(updated);
     savePrefs(updated);
+  };
+
+  const updatePref = <K extends keyof Prefs>(key: K, value: Prefs[K]) => {
+    updatePrefs({ [key]: value } as Partial<Prefs>);
   };
 
   const syncSettingsWithBackend = async (key: string, value: any) => {
@@ -1000,6 +1004,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
         setThemeMode,
         toggleLang,
         updatePref,
+        updatePrefs,
         updatePublicPermission,
         bulkUpdatePublicPermissions,
         updateSurahAudioPermission,
@@ -1038,6 +1043,7 @@ export function usePrefs() {
       setThemeMode: () => {},
       toggleLang: () => {},
       updatePref: () => {},
+      updatePrefs: () => {},
       updatePublicPermission: async () => {},
       bulkUpdatePublicPermissions: async () => {},
       updateSurahAudioPermission: async () => {},
