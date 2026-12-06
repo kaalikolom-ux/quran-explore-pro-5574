@@ -1,10 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import {
-  renderArticleNewsletterHtml,
-  sendEmailViaResend,
-  type ArticleForNewsletter,
-} from "@/lib/newsletterMailer";
+import type { ArticleForNewsletter } from "@/lib/newsletterMailer";
 import {
   d1SubscribeNewsletter,
   d1UnsubscribeNewsletter,
@@ -209,6 +205,7 @@ export const Route = createFileRoute("/api/public/newsletter")({
             }
 
             // Dispatch emails
+            const { renderArticleNewsletterHtml, sendEmailViaResend } = await import("@/lib/newsletterMailer");
             const subject = `[কুরআন অন্বেষা] নতুন প্রবন্ধ: ${article.title_bn}`;
             let sentCount = 0;
             const chunkSize = 50;
@@ -289,6 +286,7 @@ export const Route = createFileRoute("/api/public/newsletter")({
               fromEmail = "Quran Explore <onboarding@resend.dev>";
             }
 
+            const { renderArticleNewsletterHtml, sendEmailViaResend } = await import("@/lib/newsletterMailer");
             const subject = `[টেস্ট নোটিফিকেশন] ${article.title_bn}`;
             const html = renderArticleNewsletterHtml(article as ArticleForNewsletter, target_email);
 

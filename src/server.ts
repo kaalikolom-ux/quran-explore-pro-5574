@@ -6,7 +6,7 @@ import { SLUG_ALIASES } from "./lib/slugAliases";
 import { ALL_SURAHS_DATABASE } from "./lib/quranSearchEngine";
 import { STATIC_AUTHORS } from "./lib/staticCategories";
 import { ARTICLE_TOPICS } from "./lib/articleTopics";
-import { setD1Database, d1FindArticle, d1Query } from "./lib/d1";
+import { setD1Database, d1FindArticle, d1Query, d1QueryOne } from "./lib/d1";
 import { setCloudflareAI } from "./lib/cloudflare-ai";
 import {
   buildRootGraphSchema,
@@ -756,13 +756,50 @@ export default {
           try {
             cleanRootSlug = decodeURIComponent(rawRootSlug);
           } catch {}
-          const canonicalSlug =
-            SLUG_ALIASES[cleanRootSlug] ||
-            SLUG_ALIASES[rawRootSlug] ||
-            (await getStaticMetaMap()).get(cleanRootSlug)?.slug ||
-            (await getStaticMetaMap()).get(rawRootSlug)?.slug;
-          if (canonicalSlug) {
-            return Response.redirect(`https://www.quraan.bd/articles/${canonicalSlug}`, 301);
+          // Skip top-level app routes cleanly so /auth, /profile, /settings, etc. never load 1.45MB staticArticlesMeta
+          const KNOWN_APP_ROOT_PATHS = new Set([
+            "auth",
+            "admin",
+            "bookmarks",
+            "contact",
+            "download",
+            "onnesha",
+            "privacy",
+            "profile",
+            "readme",
+            "reset-password",
+            "settings",
+            "speedtest",
+            "topics",
+            "articles",
+            "authors",
+            "lexicon",
+            "photocard",
+            "surah",
+            "embed",
+            "p",
+            "login",
+            "offline",
+          ]);
+          if (!KNOWN_APP_ROOT_PATHS.has(cleanRootSlug.toLowerCase())) {
+            let canonicalSlug =
+              SLUG_ALIASES[cleanRootSlug] ||
+              SLUG_ALIASES[rawRootSlug];
+            if (!canonicalSlug && (env as any)?.DB) {
+              const d1RootArt = await d1QueryOne<{ slug: string }>(
+                "SELECT slug FROM articles WHERE slug = ? AND deleted_at IS NULL AND published = 1 LIMIT 1",
+                [cleanRootSlug],
+              );
+              canonicalSlug = d1RootArt?.slug;
+            }
+            if (!canonicalSlug && !(env as any)?.DB) {
+              canonicalSlug =
+                (await getStaticMetaMap()).get(cleanRootSlug)?.slug ||
+                (await getStaticMetaMap()).get(rawRootSlug)?.slug;
+            }
+            if (canonicalSlug) {
+              return Response.redirect(`https://www.quraan.bd/articles/${canonicalSlug}`, 301);
+            }
           }
         }
       }
@@ -1021,6 +1058,18 @@ export default {
       }
 
       const isGet = request.method === "GET" || request.method === "HEAD";
+      const isBarePublicAuthGet =
+        isGet &&
+        url.pathname === "/auth" &&
+        !url.search &&
+        !request.headers.get("authorization") &&
+        !request.headers.get("cookie")?.includes("sb-access-token") &&
+        !request.headers.get("cookie")?.includes("quran_anwesha_token");
+      const isFeaturedAnalyticsGet =
+        isGet &&
+        url.pathname === "/api/public/analytics" &&
+        url.searchParams.get("type") === "featured";
+
       const isDynamic =
         url.searchParams.has("fresh") ||
         url.searchParams.has("preview") ||
@@ -1028,15 +1077,14 @@ export default {
         url.searchParams.get("admin") === "1" ||
         url.pathname === "/admin" ||
         url.pathname.startsWith("/admin/") ||
-        url.pathname === "/auth" ||
-        url.pathname.startsWith("/auth/") ||
+        (!isBarePublicAuthGet && (url.pathname === "/auth" || url.pathname.startsWith("/auth/"))) ||
         url.pathname.startsWith("/api/admin") ||
         url.pathname.startsWith("/api/public/auth") ||
         url.pathname.startsWith("/api/public/2fa") ||
         url.pathname.startsWith("/api/public/auth-otp") ||
         (url.pathname.startsWith("/api/public/settings") && request.method !== "GET") ||
         url.pathname.startsWith("/api/public/contact") ||
-        url.pathname.startsWith("/api/public/analytics") ||
+        (!isFeaturedAnalyticsGet && url.pathname.startsWith("/api/public/analytics")) ||
         Boolean(request.headers.get("authorization")) ||
         Boolean(request.headers.get("cookie")?.includes("sb-access-token")) ||
         Boolean(request.headers.get("cookie")?.includes("quran_anwesha_token"));
@@ -1093,7 +1141,12 @@ export default {
             const bodyBuffer = await edgeCached.arrayBuffer();
             const h = new Headers(edgeCached.headers);
             if ((h.get("content-type") || "").includes("text/html")) {
-              h.set("Cache-Control", "public, max-age=0, must-revalidate");
+              h.set(
+                "Cache-Control",
+                normalizedPath === "/auth"
+                  ? "private, no-cache, no-store, must-revalidate"
+                  : "public, max-age=0, must-revalidate",
+              );
               h.set("Cloudflare-CDN-Cache-Control", "no-cache");
               h.set("CDN-Cache-Control", "no-cache");
             }
@@ -1167,13 +1220,21 @@ export default {
         const isDoc = ct.includes("text/html") || ct.includes("application/xhtml") || !ct;
 
         if (isDoc) {
+          if (isAuthOrAdmin) {
+            applySecurityHeaders(h, true, isEmbed, undefined, true);
+            return new Response(normalized.body, {
+              status: normalized.status,
+              statusText: normalized.statusText,
+              headers: h,
+            });
+          }
           const nonce =
             typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
               ? crypto.randomUUID().replace(/-/g, "")
               : Math.random().toString(36).substring(2) + Date.now().toString(36);
           let bodyText = await normalized.text();
           bodyText = injectScriptNonce(bodyText, nonce);
-          applySecurityHeaders(h, true, isEmbed, nonce, isAuthOrAdmin);
+          applySecurityHeaders(h, true, isEmbed, nonce, false);
           return new Response(bodyText, {
             status: normalized.status,
             statusText: normalized.statusText,
@@ -1984,12 +2045,18 @@ export default {
               .replaceAll("http://www.quraan.bd", "https://www.quraan.bd");
           }
 
-          const nonce =
-            typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-              ? crypto.randomUUID().replace(/-/g, "")
-              : Math.random().toString(36).substring(2) + Date.now().toString(36);
-          html = injectScriptNonce(html, nonce);
-          applySecurityHeaders(h, true, url.pathname.startsWith("/embed/"), nonce);
+          const isAuthRoute = normalizedPath === "/auth" || normalizedPath.startsWith("/auth/");
+          if (isAuthRoute) {
+            h.set("Cache-Control", "private, no-cache, no-store, must-revalidate");
+            applySecurityHeaders(h, true, false, undefined, true);
+          } else {
+            const nonce =
+              typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+                ? crypto.randomUUID().replace(/-/g, "")
+                : Math.random().toString(36).substring(2) + Date.now().toString(36);
+            html = injectScriptNonce(html, nonce);
+            applySecurityHeaders(h, true, url.pathname.startsWith("/embed/"), nonce);
+          }
 
           bodyBuffer = new TextEncoder().encode(html).buffer as ArrayBuffer;
 

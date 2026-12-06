@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import { ALL_ARTICLES_NAV } from "@/lib/allArticlesNav";
 import { SLUG_ALIASES } from "@/lib/slugAliases";
 
 interface VisitedPage {
@@ -153,6 +152,10 @@ function extractClientIp(request: Request): string {
 
 // In-memory fallback cache for fast analytics aggregation and resilience
 const fallbackSessionsMap = new Map<string, VisitorSessionData>();
+
+// Bounded in-memory response cache to shield D1 from redundant analytics polling
+const ANALYTICS_RESPONSE_CACHE = new Map<string, { payload: string; expiresAt: number }>();
+const ANALYTICS_CACHE_MAX_ENTRIES = 32;
 
 // 1-Year Auto Retention: Retains sessions for at least 1 year (365 days), purges older records once per hour
 let lastCleanupTimestamp = 0;
@@ -388,29 +391,76 @@ export const Route = createFileRoute("/api/public/analytics")({
           const pathParam = (url.searchParams.get("path") || "").toLowerCase().trim();
           const typeParam = (url.searchParams.get("type") || "").toLowerCase().trim();
 
+          const isFeaturedReq = typeParam === "featured" || typeParam === "top-articles";
+          const cacheKey = isFeaturedReq
+            ? "featured"
+            : `${timeframe}|${statusFilter}|${pathParam}|${search}`;
+          const cached = ANALYTICS_RESPONSE_CACHE.get(cacheKey);
+          if (cached && cached.expiresAt > Date.now()) {
+            return new Response(cached.payload, {
+              status: 200,
+              headers: {
+                "Content-Type": "application/json; charset=utf-8",
+                "Cache-Control": isFeaturedReq
+                  ? "public, max-age=120, s-maxage=300, stale-while-revalidate=600"
+                  : "no-cache, no-store, must-revalidate, max-age=0",
+                "X-Analytics-Cache": "HIT",
+              },
+            });
+          }
+
           let sessions: VisitorSessionData[] = [];
           let tableExists = true;
 
-          // 1. Fetch from Cloudflare D1 first (Edge-First, 0-2ms latency)
+          // 1. Fetch from Cloudflare D1 first (Edge-First, index-backed date filter to keep D1 rows read low)
           try {
             const { d1Query } = await import("@/lib/d1");
-            let d1Sql = "SELECT * FROM visitor_sessions";
+            const cols = isFeaturedReq
+              ? "current_path, visited_pages, duration_seconds, user_agent, last_active_at"
+              : "session_id, ip_address, country, city, user_agent, device_type, browser, os, initial_path, current_path, page_views, visited_pages, first_seen_at, last_active_at, duration_seconds, is_online";
+            const conditions: string[] = [];
             const params: any[] = [];
-            if (pathParam) {
-              d1Sql += " WHERE current_path LIKE ? OR initial_path LIKE ?";
+
+            if (isFeaturedReq) {
+              conditions.push("last_active_at >= datetime('now', '-7 days')");
+            } else if (timeframe === "today") {
+              conditions.push("last_active_at >= datetime('now', '-25 hours')");
+            } else if (timeframe === "7d") {
+              conditions.push("last_active_at >= datetime('now', '-7 days')");
+            } else if (timeframe === "30d") {
+              conditions.push("last_active_at >= datetime('now', '-30 days')");
+            } else if (timeframe === "90d") {
+              conditions.push("last_active_at >= datetime('now', '-90 days')");
+            } else if (timeframe === "1y" || timeframe === "365d" || timeframe === "year") {
+              conditions.push("last_active_at >= datetime('now', '-365 days')");
+            }
+
+            if (pathParam && !isFeaturedReq) {
+              conditions.push("(current_path LIKE ? OR initial_path LIKE ?)");
               params.push(`%${pathParam}%`, `%${pathParam}%`);
             }
-            d1Sql += " ORDER BY last_active_at DESC LIMIT 10000";
+
+            const rowLimit = isFeaturedReq ? 400 : pathParam ? 1200 : timeframe === "today" ? 1500 : 2500;
+            let d1Sql = `SELECT ${cols} FROM visitor_sessions`;
+            if (conditions.length > 0) {
+              d1Sql += " WHERE " + conditions.join(" AND ");
+            }
+            d1Sql += ` ORDER BY last_active_at DESC LIMIT ${rowLimit}`;
             const d1Rows = await d1Query<any>(d1Sql, params);
             if (Array.isArray(d1Rows) && d1Rows.length > 0) {
-              sessions = d1Rows.map((r) => ({
-                ...r,
-                is_online: Boolean(r.is_online),
-                visited_pages:
-                  typeof r.visited_pages === "string"
-                    ? JSON.parse(r.visited_pages || "[]")
-                    : r.visited_pages || [],
-              }));
+              sessions = d1Rows.map((r) => {
+                let parsedPages: any[] = [];
+                if (typeof r.visited_pages === "string") {
+                  try { parsedPages = JSON.parse(r.visited_pages || "[]"); } catch {}
+                } else if (Array.isArray(r.visited_pages)) {
+                  parsedPages = r.visited_pages;
+                }
+                return {
+                  ...r,
+                  is_online: Boolean(r.is_online),
+                  visited_pages: parsedPages,
+                };
+              });
             }
           } catch {}
 
@@ -475,6 +525,7 @@ export const Route = createFileRoute("/api/public/analytics")({
 
           let filtered = sessions.filter((s) => {
             if (isBotUserAgent(s.user_agent)) return false;
+            if (isFeaturedReq) return true;
             const lastActiveTime = new Date(s.last_active_at).getTime();
             if (timeframe === "today") return lastActiveTime >= rolling24Hours;
             if (timeframe === "7d") return lastActiveTime >= sevenDays;
@@ -700,6 +751,7 @@ export const Route = createFileRoute("/api/public/analytics")({
           }> = [];
 
           const seenSlugs = new Set<string>();
+          const { ALL_ARTICLES_NAV } = await import("@/lib/allArticlesNav");
 
           for (const [slug, metrics] of rankedArticleSlugs) {
             const articleMeta = ALL_ARTICLES_NAV.find(
@@ -736,43 +788,60 @@ export const Route = createFileRoute("/api/public/analytics")({
           }
 
           if (typeParam === "featured" || typeParam === "top-articles") {
-            return Response.json(
-              { topArticles: topArticles.slice(0, 15) },
-              {
-                headers: {
-                  "Cache-Control": "public, max-age=60, s-maxage=120, stale-while-revalidate=300",
-                },
-              }
-            );
+            const featuredJson = JSON.stringify({ topArticles: topArticles.slice(0, 15) });
+            if (ANALYTICS_RESPONSE_CACHE.size >= ANALYTICS_CACHE_MAX_ENTRIES) {
+              const oldest = ANALYTICS_RESPONSE_CACHE.keys().next().value;
+              if (oldest) ANALYTICS_RESPONSE_CACHE.delete(oldest);
+            }
+            ANALYTICS_RESPONSE_CACHE.set(cacheKey, {
+              payload: featuredJson,
+              expiresAt: Date.now() + 5 * 60 * 1000,
+            });
+            return new Response(featuredJson, {
+              status: 200,
+              headers: {
+                "Content-Type": "application/json; charset=utf-8",
+                "Cache-Control": "public, max-age=120, s-maxage=300, stale-while-revalidate=600",
+              },
+            });
           }
 
-          return Response.json(
-            {
-              summary: {
-                totalSessions: filtered.length,
-                liveNow,
-                uniqueIps,
-                avgDurationSeconds,
-                totalDurationSeconds: totalDuration,
-                totalPageViews,
-              },
-              durationDistribution,
-              hourlyTraffic,
-              deviceBreakdown,
-              countryBreakdown,
-              topPages,
-              topArticles: topArticles.slice(0, 15),
-              sessions: filtered.slice(0, 100),
-              databaseConnected: tableExists,
+          const analyticsJson = JSON.stringify({
+            summary: {
+              totalSessions: filtered.length,
+              liveNow,
+              uniqueIps,
+              avgDurationSeconds,
+              totalDurationSeconds: totalDuration,
+              totalPageViews,
             },
-            {
-              headers: {
-                "Cache-Control": "no-cache, no-store, must-revalidate, max-age=0",
-                "Pragma": "no-cache",
-                "Expires": "0",
-              },
-            }
-          );
+            durationDistribution,
+            hourlyTraffic,
+            deviceBreakdown,
+            countryBreakdown,
+            topPages,
+            topArticles: topArticles.slice(0, 15),
+            sessions: filtered.slice(0, 100),
+            databaseConnected: tableExists,
+          });
+          if (ANALYTICS_RESPONSE_CACHE.size >= ANALYTICS_CACHE_MAX_ENTRIES) {
+            const oldest = ANALYTICS_RESPONSE_CACHE.keys().next().value;
+            if (oldest) ANALYTICS_RESPONSE_CACHE.delete(oldest);
+          }
+          ANALYTICS_RESPONSE_CACHE.set(cacheKey, {
+            payload: analyticsJson,
+            expiresAt: Date.now() + 60 * 1000,
+          });
+
+          return new Response(analyticsJson, {
+            status: 200,
+            headers: {
+              "Content-Type": "application/json; charset=utf-8",
+              "Cache-Control": "no-cache, no-store, must-revalidate, max-age=0",
+              "Pragma": "no-cache",
+              "Expires": "0",
+            },
+          });
         } catch (err: any) {
           return Response.json({ error: err?.message || "Failed to fetch analytics" }, { status: 500 });
         }

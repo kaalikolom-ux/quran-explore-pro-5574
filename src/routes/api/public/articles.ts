@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { STATIC_CATEGORIES } from "@/lib/staticCategories";
 import { SLUG_ALIASES } from "@/lib/slugAliases";
-import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { supabase } from "@/integrations/supabase/client";
 import { isUuid } from "@/lib/utils";
 import { d1FindArticle, d1Query, d1GetCategories, d1Execute } from "@/lib/d1";
@@ -104,14 +103,7 @@ export const Route = createFileRoute("/api/public/articles")({
             } catch {}
             const effectiveSlug = SLUG_ALIASES[cleanSlug] || SLUG_ALIASES[slugParam] || cleanSlug;
 
-            // Lazy-loaded static metadata map (avoids loading 1.45MB chunk at cold isolate boot)
-            const staticMetaMap = await getStaticMetaMap();
-            const metaMatch =
-              staticMetaMap.get(effectiveSlug) ||
-              staticMetaMap.get(cleanSlug) ||
-              staticMetaMap.get(slugParam);
-
-            // Check Cloudflare D1 first (sub-1ms), then Supabase fallback if needed
+            // Check Cloudflare D1 first (sub-1ms), then Supabase fallback if needed (avoids loading 1.45MB static meta unless needed)
             let dbMatch: any = null;
             try {
               const reverseAliases: string[] = [];
@@ -159,8 +151,9 @@ export const Route = createFileRoute("/api/public/articles")({
                 if (dataId) dbMatch = dataId;
               }
 
-              // Try PRECOMPILED_DB_SLUG_MAP reverse lookup
+              // Try PRECOMPILED_DB_SLUG_MAP reverse lookup (lazy-loaded only when DB miss)
               if (!dbMatch) {
+                const { PRECOMPILED_DB_SLUG_MAP } = await import("@/lib/precompiledDbSlugMap");
                 for (const [id, s] of Object.entries(PRECOMPILED_DB_SLUG_MAP)) {
                   if (s === effectiveSlug || s === cleanSlug || s === slugParam) {
                     const { data: dataMapped } = await supabase
@@ -186,40 +179,23 @@ export const Route = createFileRoute("/api/public/articles")({
               );
             }
 
-            // Only load 14.7MB staticArticlesData if D1/DB doesn't have the article content
-            // or if static meta indicates a newer static update timestamp
-            const dbTime = dbMatch ? new Date(dbMatch.updated_at || dbMatch.created_at || 0).getTime() : 0;
-            const metaTime = metaMatch ? new Date(metaMatch.updated_at || metaMatch.created_at || 0).getTime() : 0;
-            const needsFullStaticLoad = !dbMatch || !dbMatch.content_bn || (metaMatch && metaTime > dbTime);
-
-            let staticMatch: any = metaMatch || null;
-            if (needsFullStaticLoad) {
-              const { STATIC_ARTICLES } = await import("@/lib/staticArticlesData");
+            let staticMatch: any = null;
+            if (!dbMatch || !dbMatch.content_bn || !dbMatch.title_en || !dbMatch.excerpt_en) {
+              const staticMetaMap = await getStaticMetaMap();
               staticMatch =
-                STATIC_ARTICLES.find(
-                  (a) =>
-                    a.slug === slugParam ||
-                    a.slug === cleanSlug ||
-                    a.slug === effectiveSlug ||
-                    a.id === slugParam ||
-                    a.id === cleanSlug
-                ) || staticMatch;
+                staticMetaMap.get(effectiveSlug) ||
+                staticMetaMap.get(cleanSlug) ||
+                staticMetaMap.get(slugParam) ||
+                null;
             }
 
-            let resultArticle = staticMatch;
+            let resultArticle = dbMatch || staticMatch;
             if (dbMatch && staticMatch) {
-              const staticFullTime = new Date(staticMatch.updated_at || staticMatch.created_at || 0).getTime();
-              resultArticle =
-                needsFullStaticLoad && staticFullTime >= dbTime
-                  ? { ...dbMatch, ...staticMatch }
-                  : { ...staticMatch, ...dbMatch };
-            } else if (dbMatch) {
-              resultArticle = dbMatch;
+              resultArticle = { ...staticMatch, ...dbMatch };
             }
 
-            if (resultArticle && !resultArticle.content_bn) {
-              if (staticMatch?.content_bn) resultArticle.content_bn = staticMatch.content_bn;
-              else if (dbMatch?.content_bn) resultArticle.content_bn = dbMatch.content_bn;
+            if (resultArticle && !resultArticle.content_bn && dbMatch?.content_bn) {
+              resultArticle.content_bn = dbMatch.content_bn;
             }
 
             if (!resultArticle) {
@@ -261,7 +237,7 @@ export const Route = createFileRoute("/api/public/articles")({
             // 1. D1 First (0-2ms latency)
             dbCategories = await d1GetCategories();
             dbArticles = await d1Query(`
-              SELECT a.id, a.slug, a.title_bn, a.title_en, a.excerpt_bn, a.excerpt_en, a.cover_image_url, a.published, a.published_at, a.created_at, a.updated_at, a.author_id, a.category_id, a.category_ids, a.tags,
+              SELECT a.id, a.slug, a.title_bn, a.title_en, a.excerpt_bn, a.excerpt_en, ${fullParam === "1" ? "a.content_bn, a.content_en, " : ""}a.cover_image_url, a.published, a.published_at, a.created_at, a.updated_at, a.author_id, a.category_id, a.category_ids, a.tags,
                 json_object('id', au.id, 'name_bn', au.name_bn, 'name_en', au.name_en, 'image_url', au.avatar_url, 'bio_bn', au.bio_bn, 'bio_en', au.bio_en) as author,
                 json_object('id', c.id, 'name_bn', c.name_bn, 'name_en', c.name_en, 'slug', c.slug, 'is_restricted', c.is_restricted) as category
               FROM articles a
@@ -318,20 +294,8 @@ export const Route = createFileRoute("/api/public/articles")({
             ),
             ...dbCategories,
           ];
-          const staticList =
-            fullParam === "1"
-              ? (await import("@/lib/staticArticlesData")).STATIC_ARTICLES
-              : await getStaticArticlesMeta();
-
-          const staticMetaMap = fullParam === "1" ? null : await getStaticMetaMap();
-          let fullStaticMap: Map<string, any> | null = null;
-          if (fullParam === "1") {
-            fullStaticMap = new Map();
-            for (const item of staticList) {
-              if (item.slug) fullStaticMap.set(item.slug, item);
-              if (item.id) fullStaticMap.set(item.id, item);
-            }
-          }
+          const staticList = await getStaticArticlesMeta();
+          const staticMetaMap = await getStaticMetaMap();
 
           // Merge both, deduplicate by slug and id in O(N) time
           const seen = new Set<string>();
@@ -341,10 +305,9 @@ export const Route = createFileRoute("/api/public/articles")({
           for (const art of dbArticles) {
             if (art.slug) seen.add(art.slug);
             if (art.id) seen.add(art.id);
-            const lookupMap = fullStaticMap || staticMetaMap!;
             const staticMatch =
-              (art.slug ? lookupMap.get(art.slug) : undefined) ||
-              (art.id ? lookupMap.get(art.id) : undefined);
+              (art.slug ? staticMetaMap.get(art.slug) : undefined) ||
+              (art.id ? staticMetaMap.get(art.id) : undefined);
             const hasBnInTitleEn = !art.title_en || /[\u0980-\u09FF]/.test(art.title_en);
             const finalTitleEn = !hasBnInTitleEn ? art.title_en : (staticMatch?.title_en || art.title_en);
             const finalExcerptEn = art.excerpt_en || staticMatch?.excerpt_en || null;

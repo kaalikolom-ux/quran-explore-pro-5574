@@ -203,8 +203,8 @@ function AuthPage() {
     return () => clearInterval(timer);
   }, [smsOtpCooldown]);
 
-  // গণিত সিকিউরিটি ক্যাপচা স্টেট
-  const [captcha, setCaptcha] = useState<MathChallenge>(() => generateMathChallenge());
+  // গণিত সিকিউরিটি ক্যাপচা স্টেট (SSR হাইড্রেশন ম্যাচ রাখতে ডিফল্ট বীজ ব্যবহার, মাউন্টের পর র‍্যান্ডমাইজ)
+  const [captcha, setCaptcha] = useState<MathChallenge>({ num1: 3, num2: 4, operator: "+", answer: 7 });
   const [captchaInput, setCaptchaInput] = useState("");
 
   const refreshCaptcha = useCallback(() => {

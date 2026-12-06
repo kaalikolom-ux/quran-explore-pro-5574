@@ -1,11 +1,6 @@
 // src/routes/api/public/transcribe-video.ts
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { exec } from "node:child_process";
-import { promisify } from "node:util";
-import path from "node:path";
-
-const execAsync = promisify(exec);
 
 const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -463,6 +458,12 @@ async function processTranscribeRequest(url: string, lang = "") {
 
   // 2. TIER 2: Invoke Python helper script (handles long Facebook & YouTube videos)
   try {
+    const [{ exec }, { promisify }, { default: path }] = await Promise.all([
+      import("node:child_process"),
+      import("node:util"),
+      import("node:path"),
+    ]);
+    const execAsync = promisify(exec);
     const scriptPath = path.resolve(process.cwd(), "scripts", "transcribe_video.py");
     const winDefaultPython = process.env.LOCALAPPDATA
       ? path.join(process.env.LOCALAPPDATA, "Programs", "Python", "Python312", "python.exe")

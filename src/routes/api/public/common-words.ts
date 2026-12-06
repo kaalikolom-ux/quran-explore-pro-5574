@@ -1,7 +1,6 @@
 // src/routes/api/public/common-words.ts
 import { createFileRoute } from "@tanstack/react-router";
 import { d1Query } from "@/lib/d1";
-import { QURAN_COMMON_WORDS } from "@/lib/quranCommonWordsData";
 
 const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -66,6 +65,7 @@ export const Route = createFileRoute("/api/public/common-words")({
 
           // Fallback to static dataset if D1 is empty or unavailable
           if (!entries || entries.length === 0) {
+            const { QURAN_COMMON_WORDS } = await import("@/lib/quranCommonWordsData");
             let filtered = [...QURAN_COMMON_WORDS];
             if (pos !== "all") {
               filtered = filtered.filter((w) => w.pos_type === pos);

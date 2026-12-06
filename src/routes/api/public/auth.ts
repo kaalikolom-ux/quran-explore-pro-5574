@@ -2,7 +2,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { d1QueryOne, d1Execute, d1GetSiteSettings, d1SaveSiteSetting, setD1Database, getD1Database } from "@/lib/d1";
-import QRCode from "qrcode";
 import {
   hashPassword,
   verifyPassword,
@@ -863,6 +862,7 @@ export const Route = createFileRoute("/api/public/auth")({
             const qrUri = getTotpAuthUri(secret, user.email);
             let qrCode = "";
             try {
+              const QRCode = (await import("qrcode")).default;
               qrCode = await QRCode.toDataURL(qrUri, { width: 240, margin: 1 });
             } catch (qrErr) {
               console.warn("QR code gen error:", qrErr);

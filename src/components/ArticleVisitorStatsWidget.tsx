@@ -96,7 +96,9 @@ export function ArticleVisitorStatsWidget({
       }
       return res.json();
     },
-    refetchInterval: 30000, // ৩০ সেকেন্ড পর পর লাইভ রিফ্রেশ
+    staleTime: 60 * 1000,
+    refetchInterval: 3 * 60 * 1000, // ৩ মিনিট পর পর হালনাগাদ (D1 রিড সাশ্রয়ী)
+    refetchOnWindowFocus: false,
   });
 
   const summary = data?.summary || {

@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { d1GetSiteSettings, d1SaveSiteSetting, d1Execute, d1QueryOne } from "@/lib/d1";
-import { sendEmailViaResend } from "@/lib/newsletterMailer";
 import { generateRandomToken } from "@/lib/edgeCrypto";
 
 const bodySchema = z.object({
@@ -178,6 +177,7 @@ export const Route = createFileRoute("/api/public/auth-otp")({
 </body>
 </html>`;
 
+            const { sendEmailViaResend } = await import("@/lib/newsletterMailer");
             const emailResult = await sendEmailViaResend({
               apiKey,
               from: fromEmail,
