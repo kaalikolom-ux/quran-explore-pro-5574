@@ -996,16 +996,46 @@ html.dark [class*="border-[#b88e58]"] {
 /* WORD-BY-WORD RECITATION HIGHLIGHT (FLAT BLUE COLOR SHIFT — LIGHT & DARK)   */
 /* ========================================================================== */
 
+.quran-word-card {
+  border-width: 0;
+  box-shadow: inset 0 0 0 0.45px rgba(175, 145, 100, 0.38);
+  transition:
+    background-color 200ms ease-out,
+    box-shadow 200ms ease-out,
+    color 200ms ease-out;
+}
+
+.quran-word-card:hover {
+  box-shadow: inset 0 0 0 0.5px rgba(15, 92, 77, 0.5);
+}
+
+.dark .quran-word-card {
+  box-shadow: inset 0 0 0 0.45px rgba(226, 232, 240, 0.18);
+}
+
+.dark .quran-word-card:hover {
+  box-shadow: inset 0 0 0 0.5px rgba(224, 206, 186, 0.36);
+}
+
 .quran-word-active {
   background-color: rgba(219, 234, 254, 0.78);
   border-radius: 0.75rem;
   transition:
     background-color 220ms ease-out,
+    box-shadow 220ms ease-out,
     color 220ms ease-out;
 }
 
 .dark .quran-word-active {
   background-color: rgba(59, 130, 246, 0.16);
+}
+
+.quran-word-card.quran-word-active {
+  box-shadow: inset 0 0 0 0.65px rgba(37, 99, 235, 0.52);
+}
+
+.dark .quran-word-card.quran-word-active {
+  box-shadow: inset 0 0 0 0.65px rgba(96, 165, 250, 0.48);
 }
 
 :root:not(.dark) .quran-word-active .arabic,

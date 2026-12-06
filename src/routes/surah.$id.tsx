@@ -2007,13 +2007,13 @@ const AyahCard = React.memo(function AyahCard({
                       })
                     }
                     title={lang === "bn" ? "ক্লিক করে শব্দটি ও এর রূট কুরআনে খুঁজুন" : "Click to search this word & its root across the Quran"}
-                    className={`group relative flex flex-col items-center cursor-pointer rounded-xl transition-colors duration-200 ${
-                      isWbwVisible ? "min-w-[76px] px-3.5 pt-5 pb-2 border" : "p-1.5"
+                    className={`group relative flex flex-col items-center cursor-pointer rounded-xl ${
+                      isWbwVisible ? "min-w-[76px] px-3.5 pt-5 pb-2 quran-word-card" : "p-1.5 transition-colors duration-200"
                     } ${
                       isHighlighted
-                        ? `quran-word-active ${isWbwVisible ? "border-blue-500/45 dark:border-blue-400/40" : ""}`
+                        ? "quran-word-active"
                         : isWbwVisible
-                        ? "border-[#c4aa82]/35 bg-[#fffdf9]/55 dark:border-border/50 dark:bg-background/20 hover:bg-primary/[0.06] hover:border-primary/40"
+                        ? "bg-[#fffdf9]/55 dark:bg-background/20 hover:bg-primary/[0.06]"
                         : "hover:bg-primary/10 hover:ring-1 hover:ring-primary/25"
                     }`}
                   >

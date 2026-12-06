@@ -187,7 +187,7 @@ function EmbedSurahPage() {
               return (
                 <div
                   key={idx}
-                  className="flex flex-col items-center bg-card/40 hover:bg-card border border-border/40 rounded-lg px-2 py-1.5 min-w-[46px] transition-colors"
+                  className="flex flex-col items-center bg-card/40 hover:bg-card quran-word-card rounded-lg px-2 py-1.5 min-w-[46px]"
                 >
                   <span className="arabic text-lg sm:text-xl leading-relaxed text-foreground select-text font-serif">
                     {w.text_uthmani}
