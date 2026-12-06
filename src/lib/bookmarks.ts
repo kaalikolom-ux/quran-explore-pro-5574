@@ -1,6 +1,6 @@
 // src/lib/bookmarks.ts
 import { useEffect, useState } from "react";
-import { getStoredAuthToken, onAuthChange } from "@/lib/auth";
+import { getCachedSession, getStoredAuthToken, onAuthChange } from "@/lib/auth";
 
 export type BookmarkTarget =
   | { kind: "surah"; surah: number; label: string; slug?: never; ayah?: never }
@@ -8,6 +8,8 @@ export type BookmarkTarget =
   | { kind: "article"; slug: string; label: string; surah?: never; ayah?: never };
 
 const KEY = "quran_anwesha_bookmarks_v1";
+const OWNER_KEY = "quran_anwesha_bookmarks_owner_v1";
+const GUEST_KEY = "quran_anwesha_guest_bookmarks_v1";
 
 export function getBookmarks(): BookmarkTarget[] {
   if (typeof window === "undefined") return [];
@@ -54,15 +56,48 @@ function syncBookmarkWithD1(action: "toggle" | "clear" | "sync", target?: Bookma
 // Background fetch from Cloudflare D1 on user login
 let _syncedWithD1 = false;
 
-if (typeof window !== "undefined") {
-  onAuthChange(() => {
+function handleBookmarkAuthTransition(uid: string | null) {
+  if (typeof window === "undefined") return;
+  const prevOwner = localStorage.getItem(OWNER_KEY);
+
+  if (uid) {
+    if (!prevOwner) {
+      try {
+        localStorage.setItem(GUEST_KEY, JSON.stringify(getBookmarks()));
+      } catch {}
+    } else if (prevOwner !== uid) {
+      localStorage.setItem(KEY, "[]");
+      window.dispatchEvent(new Event("bookmarks-updated"));
+    }
+    localStorage.setItem(OWNER_KEY, uid);
     _syncedWithD1 = false;
+    syncCloudBookmarks();
+  } else if (prevOwner) {
+    try {
+      const guestRaw = localStorage.getItem(GUEST_KEY);
+      localStorage.setItem(KEY, guestRaw || "[]");
+    } catch {
+      localStorage.setItem(KEY, "[]");
+    }
+    localStorage.removeItem(OWNER_KEY);
+    _syncedWithD1 = false;
+    window.dispatchEvent(new Event("bookmarks-updated"));
+  }
+}
+
+if (typeof window !== "undefined") {
+  onAuthChange((session) => {
+    handleBookmarkAuthTransition(session?.user?.id || null);
   });
 }
 export function syncCloudBookmarks() {
   if (typeof window === "undefined" || _syncedWithD1) return;
   const token = getStoredAuthToken();
   if (!token) return;
+  const sessionUid = getCachedSession()?.user?.id;
+  if (sessionUid && !localStorage.getItem(OWNER_KEY)) {
+    localStorage.setItem(OWNER_KEY, sessionUid);
+  }
   _syncedWithD1 = true;
 
   fetch("/api/public/bookmarks", {
@@ -85,6 +120,10 @@ export function syncCloudBookmarks() {
         }
         localStorage.setItem(KEY, JSON.stringify(merged));
         window.dispatchEvent(new Event("bookmarks-updated"));
+        // Also push any guest items added prior to login up to D1
+        if (merged.length > data.bookmarks.length) {
+          syncBookmarkWithD1("sync", undefined, merged);
+        }
       } else {
         // Push local bookmarks to cloud
         const local = getBookmarks();

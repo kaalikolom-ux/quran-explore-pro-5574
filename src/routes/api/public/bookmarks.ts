@@ -1,39 +1,14 @@
 // src/routes/api/public/bookmarks.ts
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { d1Query, d1Execute, d1QueryOne, setD1Database } from "@/lib/d1";
+import { d1Query, d1Execute, d1QueryOne } from "@/lib/d1";
+import { getSessionUserIdFromRequest } from "@/lib/edgeAuthServer";
 
 const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Requested-With",
 };
-
-async function getUserIdFromToken(request: Request): Promise<string | null> {
-  const reqAny = request as any;
-  const cfEnv = reqAny.runtime?.cloudflare?.env || reqAny.env || reqAny.context?.env;
-  if (cfEnv?.DB) {
-    setD1Database(cfEnv.DB);
-  }
-
-  const authHeader = request.headers.get("Authorization") || "";
-  let token = "";
-  if (authHeader.startsWith("Bearer ")) {
-    token = authHeader.substring(7).trim();
-  }
-  if (!token) {
-    const cookie = request.headers.get("Cookie") || "";
-    const match = cookie.match(/quran_anwesha_token=([^;]+)/);
-    if (match) token = match[1].trim();
-  }
-  if (!token) return null;
-
-  const session = await d1QueryOne<{ user_id: string }>(
-    `SELECT user_id FROM sessions WHERE token = ? AND datetime(expires_at) > datetime('now') LIMIT 1`,
-    [token]
-  );
-  return session?.user_id || null;
-}
 
 const bookmarkItemSchema = z.object({
   kind: z.enum(["surah", "ayah", "article"]),
@@ -53,7 +28,7 @@ export const Route = createFileRoute("/api/public/bookmarks")({
 
       GET: async ({ request }) => {
         try {
-          const userId = await getUserIdFromToken(request);
+          const userId = await getSessionUserIdFromRequest(request);
           if (!userId) {
             return Response.json({ ok: false, bookmarks: [] }, { headers: CORS_HEADERS });
           }
@@ -91,7 +66,7 @@ export const Route = createFileRoute("/api/public/bookmarks")({
 
       POST: async ({ request }) => {
         try {
-          const userId = await getUserIdFromToken(request);
+          const userId = await getSessionUserIdFromRequest(request);
           if (!userId) {
             return Response.json({ ok: false, error: "unauthorized" }, { status: 401, headers: CORS_HEADERS });
           }

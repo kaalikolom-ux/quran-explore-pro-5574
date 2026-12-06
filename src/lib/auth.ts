@@ -66,6 +66,7 @@ function toCompatibleSession(raw: any): any {
     user_metadata: {
       name: user.name,
       display_name: user.name || (user.email ? user.email.split("@")[0] : null),
+      avatar_url: user.avatar_url || user.user_metadata?.avatar_url || "",
       ...(user.user_metadata || {}),
     },
     app_metadata: {
@@ -205,6 +206,10 @@ export function isJwtExpired(token: string): boolean {
 export async function ensureValidAuthToken(): Promise<string> {
   const token = getStoredAuthToken();
   return token || "";
+}
+
+export function getCachedSession(): Session | null {
+  return _currentSession;
 }
 
 export function setCachedSession(session: any) {

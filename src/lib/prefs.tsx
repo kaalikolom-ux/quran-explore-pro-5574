@@ -174,8 +174,57 @@ export function getBaseApiUrl(): string {
 }
 
 export const STORAGE_KEY = "quran_explorer_unified_prefs_v1";
+export const USER_PREFS_OWNER_KEY = "quran_explorer_prefs_owner_v1";
+export const GUEST_PREFS_BACKUP_KEY = "quran_explorer_guest_prefs_v1";
 export const PUBLIC_PERMS_STORAGE_KEY = "quran_explorer_public_display_permissions_v1";
 export const SURAH_AUDIO_PERMS_STORAGE_KEY = "quran_explorer_surah_audio_permissions_v1";
+
+export type CloudPrefStatus = "idle" | "loading" | "saving" | "saved" | "error";
+
+const SYNCABLE_LAYER_KEYS: (keyof DisplayLayers)[] = [
+  "showArabic",
+  "showWordByWord",
+  "showTransliteration",
+  "showConventionalBn",
+  "showConventionalEn",
+  "showSahih",
+  "showPickthall",
+  "showYusufAli",
+  "showShakir",
+  "showSarwar",
+  "showMohsinKhan",
+  "showArberry",
+  "showModernBn",
+  "showModernEn",
+  "showScientificBn",
+  "showScientificEn",
+  "showLexicon",
+  "showLexiconModern",
+  "showLexiconScientific",
+  "showMetaData",
+  "showSurahScientificMeaning",
+  "showLogicalConsistency",
+  "showAudioPlayback",
+];
+
+function extractSyncableAccountPrefs(p: Prefs): Partial<Prefs> {
+  const out: Partial<Prefs> = {
+    lang: p.lang,
+    arabicFontSize: p.arabicFontSize,
+    translationFontSize: p.translationFontSize,
+    audioPlaybackMode: p.audioPlaybackMode,
+    translationAudioTrack: p.translationAudioTrack,
+    wordByWordMode: p.wordByWordMode,
+  };
+  for (const key of SYNCABLE_LAYER_KEYS) {
+    out[key] = Boolean(p[key]);
+  }
+  return out;
+}
+
+function getUserPrefsCacheKey(userId: string) {
+  return `quran_explorer_user_prefs_${userId}`;
+}
 
 export type SurahAudioPermissions = Record<number, boolean>;
 
@@ -350,6 +399,10 @@ type PrefsContextType = {
   toggleLang: () => void;
   updatePref: <K extends keyof Prefs>(key: K, value: Prefs[K]) => void;
   updatePrefs: (patch: Partial<Prefs>) => void;
+  cloudPrefStatus: CloudPrefStatus;
+  lastCloudSavedAt: string | null;
+  saveUserPrefsToCloud: (explicitPrefs?: Prefs) => Promise<boolean>;
+  resetUserPrefs: () => Promise<boolean>;
   updatePublicPermission: (key: keyof PublicDisplayPermissions, value: boolean) => Promise<void>;
   bulkUpdatePublicPermissions: (allowed: boolean) => Promise<void>;
   updateSurahAudioPermission: (surahId: number, allowed: boolean) => Promise<void>;
@@ -373,6 +426,11 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const [surahAudioPermissions, setSurahAudioPermissions] = useState<SurahAudioPermissions>({});
   const [translationAudioPermissions, setTranslationAudioPermissions] = useState<TranslationAudioPermissions>(DEFAULT_TRANSLATION_AUDIO_PERMISSIONS);
   const [userPermissions, setUserPermissions] = useState<PublicDisplayPermissions | null>(null);
+  const [cloudPrefStatus, setCloudPrefStatus] = useState<CloudPrefStatus>("idle");
+  const [lastCloudSavedAt, setLastCloudSavedAt] = useState<string | null>(null);
+  const activeUserIdRef = useRef<string | null>(null);
+  const cloudSaveTimerRef = useRef<number | null>(null);
+  const lastLocalPrefMutationRef = useRef<number>(0);
   const hasSyncedClientPrefsRef = useRef(false);
 
   useEffect(() => {
@@ -540,19 +598,152 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       }
     };
 
+    const syncUserAccountPrefs = async (uid: string | undefined) => {
+      if (cloudSaveTimerRef.current !== null && typeof window !== "undefined") {
+        window.clearTimeout(cloudSaveTimerRef.current);
+        cloudSaveTimerRef.current = null;
+      }
+
+      if (!uid) {
+        const prevUid = activeUserIdRef.current;
+        activeUserIdRef.current = null;
+        if (typeof window !== "undefined") {
+          const storedOwner = localStorage.getItem(USER_PREFS_OWNER_KEY);
+          if (prevUid || storedOwner) {
+            try {
+              const guestRaw = localStorage.getItem(GUEST_PREFS_BACKUP_KEY);
+              const guestPatch = guestRaw ? JSON.parse(guestRaw) : {};
+              const current = getStoredPrefs();
+              const restored: Prefs = {
+                ...DEFAULT_PREFS,
+                ...guestPatch,
+                themeMode: current.themeMode || "sepia",
+                dark: current.dark,
+              };
+              setPrefsState(restored);
+              savePrefs(restored);
+            } catch {}
+            localStorage.removeItem(USER_PREFS_OWNER_KEY);
+          }
+        }
+        if (!isCancelled) {
+          setCloudPrefStatus("idle");
+          setLastCloudSavedAt(null);
+        }
+        return;
+      }
+
+      activeUserIdRef.current = uid;
+      if (typeof window === "undefined") return;
+
+      const prevOwner = localStorage.getItem(USER_PREFS_OWNER_KEY);
+      if (!prevOwner) {
+        try {
+          const guestSnapshot = extractSyncableAccountPrefs(getStoredPrefs());
+          localStorage.setItem(GUEST_PREFS_BACKUP_KEY, JSON.stringify(guestSnapshot));
+        } catch {}
+      }
+
+      let cachedForUser: Partial<Prefs> | null = null;
+      try {
+        const rawUserCache = localStorage.getItem(getUserPrefsCacheKey(uid));
+        if (rawUserCache) {
+          cachedForUser = JSON.parse(rawUserCache);
+        }
+      } catch {}
+
+      if (prevOwner !== uid) {
+        localStorage.setItem(USER_PREFS_OWNER_KEY, uid);
+        const current = getStoredPrefs();
+        const themeModeResolved = current.themeMode || "sepia";
+        const baseline: Prefs = cachedForUser
+          ? { ...DEFAULT_PREFS, ...cachedForUser, themeMode: themeModeResolved, dark: current.dark }
+          : { ...DEFAULT_PREFS, themeMode: themeModeResolved, dark: current.dark };
+        setPrefsState(baseline);
+        savePrefs(baseline);
+      }
+
+      try {
+        const { getStoredAuthToken } = await import("./auth");
+        const token = getStoredAuthToken();
+        if (!token || isCancelled) return;
+        setCloudPrefStatus("loading");
+        const baseUrl = getBaseApiUrl();
+        const syncRequestedAt = Date.now();
+        const res = await fetch(`${baseUrl}/api/public/user-prefs?_t=${syncRequestedAt}`, {
+          headers: { Authorization: `Bearer ${token}` },
+          cache: "no-store",
+        });
+        if (!res.ok || isCancelled) {
+          if (!isCancelled) setCloudPrefStatus("error");
+          return;
+        }
+        const data = await res.json();
+        if (isCancelled || activeUserIdRef.current !== uid) return;
+
+        if (data?.ok && data.prefs) {
+          // Do not overwrite edits made locally while the initial GET request was in flight
+          if (lastLocalPrefMutationRef.current <= syncRequestedAt) {
+            const current = getStoredPrefs();
+            const merged: Prefs = {
+              ...current,
+              ...data.prefs,
+              themeMode: current.themeMode || "sepia",
+              dark: current.dark,
+            };
+            setPrefsState(merged);
+            savePrefs(merged);
+            try {
+              localStorage.setItem(getUserPrefsCacheKey(uid), JSON.stringify(extractSyncableAccountPrefs(merged)));
+            } catch {}
+          }
+          setCloudPrefStatus("saved");
+          setLastCloudSavedAt(data.updated_at || new Date().toISOString());
+        } else if (data?.ok && data.prefs === null) {
+          const initialSnapshot = extractSyncableAccountPrefs(getStoredPrefs());
+          try {
+            localStorage.setItem(getUserPrefsCacheKey(uid), JSON.stringify(initialSnapshot));
+          } catch {}
+          const postRes = await fetch(`${baseUrl}/api/public/user-prefs`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ action: "save", prefs: initialSnapshot }),
+          });
+          if (postRes.ok && !isCancelled) {
+            const postData = await postRes.json().catch(() => null);
+            setCloudPrefStatus("saved");
+            setLastCloudSavedAt(postData?.updated_at || new Date().toISOString());
+          } else if (!isCancelled) {
+            setCloudPrefStatus("idle");
+          }
+        }
+      } catch {
+        if (!isCancelled) setCloudPrefStatus("error");
+      }
+    };
+
     import("./auth").then(({ getCachedSession, onAuthChange }) => {
       if (isCancelled) return;
       const current = getCachedSession();
       if (current?.user?.id) {
         syncForUser(current.user.id);
+        void syncUserAccountPrefs(current.user.id);
       }
       unsubscribeAuth = onAuthChange((session) => {
-        syncForUser(session?.user?.id);
+        const uid = session?.user?.id;
+        syncForUser(uid);
+        void syncUserAccountPrefs(uid);
       });
     }).catch(() => {});
 
     return () => {
       isCancelled = true;
+      if (cloudSaveTimerRef.current !== null && typeof window !== "undefined") {
+        window.clearTimeout(cloudSaveTimerRef.current);
+      }
       unsubscribeAuth?.();
     };
   }, []);
@@ -602,6 +793,87 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  const saveUserPrefsToCloud = async (explicitPrefs?: Prefs): Promise<boolean> => {
+    const uid = activeUserIdRef.current;
+    if (!uid || typeof window === "undefined") return false;
+    if (cloudSaveTimerRef.current !== null) {
+      window.clearTimeout(cloudSaveTimerRef.current);
+      cloudSaveTimerRef.current = null;
+    }
+
+    const targetPrefs = explicitPrefs || getStoredPrefs();
+    const snapshot = extractSyncableAccountPrefs(targetPrefs);
+    try {
+      localStorage.setItem(getUserPrefsCacheKey(uid), JSON.stringify(snapshot));
+    } catch {}
+
+    setCloudPrefStatus("saving");
+    try {
+      const { getStoredAuthToken } = await import("./auth");
+      const token = getStoredAuthToken();
+      if (!token) {
+        setCloudPrefStatus("error");
+        return false;
+      }
+      const baseUrl = getBaseApiUrl();
+      const res = await fetch(`${baseUrl}/api/public/user-prefs`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ action: "save", prefs: snapshot }),
+      });
+      if (!res.ok) {
+        setCloudPrefStatus("error");
+        return false;
+      }
+      const data = await res.json().catch(() => null);
+      setCloudPrefStatus("saved");
+      setLastCloudSavedAt(data?.updated_at || new Date().toISOString());
+      return Boolean(data?.ok);
+    } catch {
+      setCloudPrefStatus("error");
+      return false;
+    }
+  };
+
+  const resetUserPrefs = async (): Promise<boolean> => {
+    const current = getStoredPrefs();
+    const resetState: Prefs = {
+      ...DEFAULT_PREFS,
+      themeMode: current.themeMode || "sepia",
+      dark: current.dark,
+    };
+    lastLocalPrefMutationRef.current = Date.now();
+    setPrefsState(resetState);
+    savePrefs(resetState);
+
+    const uid = activeUserIdRef.current;
+    if (!uid || typeof window === "undefined") return true;
+    try {
+      localStorage.removeItem(getUserPrefsCacheKey(uid));
+      const { getStoredAuthToken } = await import("./auth");
+      const token = getStoredAuthToken();
+      if (!token) return false;
+      const baseUrl = getBaseApiUrl();
+      const res = await fetch(`${baseUrl}/api/public/user-prefs`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ action: "reset" }),
+      });
+      setCloudPrefStatus(res.ok ? "saved" : "error");
+      setLastCloudSavedAt(res.ok ? new Date().toISOString() : null);
+      return res.ok;
+    } catch {
+      setCloudPrefStatus("error");
+      return false;
+    }
+  };
+
   const updatePrefs = (patch: Partial<Prefs>) => {
     const { themeMode: nextThemeMode, dark: nextDark, ...restPatch } = patch;
     if (nextThemeMode !== undefined) {
@@ -610,10 +882,25 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       setDark(Boolean(nextDark));
     }
     if (Object.keys(restPatch).length === 0) return;
+    lastLocalPrefMutationRef.current = Date.now();
     const current = getStoredPrefs();
     const updated = { ...current, ...restPatch };
     setPrefsState(updated);
     savePrefs(updated);
+
+    const uid = activeUserIdRef.current;
+    if (uid && typeof window !== "undefined") {
+      try {
+        localStorage.setItem(getUserPrefsCacheKey(uid), JSON.stringify(extractSyncableAccountPrefs(updated)));
+      } catch {}
+      setCloudPrefStatus("saving");
+      if (cloudSaveTimerRef.current !== null) {
+        window.clearTimeout(cloudSaveTimerRef.current);
+      }
+      cloudSaveTimerRef.current = window.setTimeout(() => {
+        void saveUserPrefsToCloud(updated);
+      }, 650);
+    }
   };
 
   const updatePref = <K extends keyof Prefs>(key: K, value: Prefs[K]) => {
@@ -1005,6 +1292,10 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
         toggleLang,
         updatePref,
         updatePrefs,
+        cloudPrefStatus,
+        lastCloudSavedAt,
+        saveUserPrefsToCloud,
+        resetUserPrefs,
         updatePublicPermission,
         bulkUpdatePublicPermissions,
         updateSurahAudioPermission,
@@ -1044,6 +1335,10 @@ export function usePrefs() {
       toggleLang: () => {},
       updatePref: () => {},
       updatePrefs: () => {},
+      cloudPrefStatus: "idle" as CloudPrefStatus,
+      lastCloudSavedAt: null as string | null,
+      saveUserPrefsToCloud: async () => false,
+      resetUserPrefs: async () => false,
       updatePublicPermission: async () => {},
       bulkUpdatePublicPermissions: async () => {},
       updateSurahAudioPermission: async () => {},

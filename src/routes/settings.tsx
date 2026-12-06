@@ -23,7 +23,7 @@ import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 
 import { usePrefs, type Prefs, type ThemeMode } from "@/lib/prefs";
-import { useIsAdmin } from "@/lib/auth";
+import { useIsAdmin, useSession } from "@/lib/auth";
 import { saveSurahOffline } from "@/lib/offline";
 import { supabase } from "@/integrations/supabase/client";
 import { triggerDualSync } from "@/lib/dualSupportSync";
@@ -52,6 +52,7 @@ export const Route = createFileRoute("/settings")({
 
 function SettingsPage() {
   const queryClient = useQueryClient();
+  const { user } = useSession();
   const { isAdmin } = useIsAdmin();
   const { settings: designSettings, updateSettings: updateDesignSettings } = useAppDesignSettings();
   const {
@@ -64,6 +65,8 @@ function SettingsPage() {
     lang,
     themeMode,
     setThemeMode,
+    cloudPrefStatus,
+    saveUserPrefsToCloud,
   } = usePrefs();
 
   const [downloadingSurahs, setDownloadingSurahs] = useState(false);
@@ -404,10 +407,52 @@ function SettingsPage() {
                   : "Manage offline data, font scaling and customize display layers"}
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 self-start sm:self-auto shadow-xs">
-              <Check className="size-3.5" />
-              {lang === "bn" ? "স্বয়ংক্রিয় সংরক্ষিত" : "Auto saved"}
-            </span>
+            <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 shadow-xs">
+                <Check className="size-3.5" />
+                {user
+                  ? cloudPrefStatus === "saving"
+                    ? lang === "bn"
+                      ? "অ্যাকাউন্টে সেভ হচ্ছে..."
+                      : "Saving to account..."
+                    : lang === "bn"
+                    ? "অ্যাকাউন্টে সংরক্ষিত"
+                    : "Saved to account"
+                  : lang === "bn"
+                  ? "স্বয়ংক্রিয় সংরক্ষিত"
+                  : "Auto saved"}
+              </span>
+
+              {user && (
+                <>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={async () => {
+                      const ok = await saveUserPrefsToCloud();
+                      if (ok) {
+                        toast.success(
+                          lang === "bn"
+                            ? "আপনার ব্যক্তিগত সেটিংস প্রোফাইলে সংরক্ষিত হয়েছে"
+                            : "Settings saved to your profile account"
+                        );
+                      }
+                    }}
+                    className="h-7 gap-1.5 text-xs cursor-pointer bg-card/85"
+                  >
+                    <Check className="size-3 text-primary" />
+                    <span>{lang === "bn" ? "প্রোফাইলে সেভ করুন" : "Save to Profile"}</span>
+                  </Button>
+                  <Button asChild size="sm" variant="outline" className="h-7 gap-1 text-xs bg-card/85">
+                    <Link to="/profile">
+                      <User className="size-3 text-primary" />
+                      <span>{lang === "bn" ? "প্রোফাইল" : "Profile"}</span>
+                    </Link>
+                  </Button>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </section>

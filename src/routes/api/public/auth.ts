@@ -321,6 +321,8 @@ export const Route = createFileRoute("/api/public/auth")({
                 name: user.name,
                 role: user.role,
                 isAdmin: user.isAdmin,
+                avatar_url: user.avatar_url || "",
+                provider: user.provider || "",
                 totp_enabled: user.totp_enabled,
                 phone,
                 maskedPhone: maskPhoneNumber(phone),
