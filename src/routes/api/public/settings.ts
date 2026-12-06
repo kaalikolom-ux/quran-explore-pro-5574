@@ -31,9 +31,9 @@ export const Route = createFileRoute("/api/public/settings")({
                 return Response.json(cached, {
                   headers: {
                     "X-Cache-Source": "REDIS",
-                    "Cache-Control": "public, max-age=120, s-maxage=3600, stale-while-revalidate=86400",
-                    "Cloudflare-CDN-Cache-Control": "max-age=3600, stale-while-revalidate=86400",
-                    "CDN-Cache-Control": "max-age=3600, stale-while-revalidate=86400",
+                    "Cache-Control": "public, max-age=0, s-maxage=300, must-revalidate",
+                    "Cloudflare-CDN-Cache-Control": "max-age=300",
+                    "CDN-Cache-Control": "max-age=300",
                   },
                 });
               }
@@ -82,9 +82,9 @@ export const Route = createFileRoute("/api/public/settings")({
             return Response.json(d1Settings, {
               headers: {
                 "X-Cache-Source": "CLOUDFLARE_D1",
-                "Cache-Control": "public, max-age=120, s-maxage=3600, stale-while-revalidate=86400",
-                "Cloudflare-CDN-Cache-Control": "max-age=3600, stale-while-revalidate=86400",
-                "CDN-Cache-Control": "max-age=3600, stale-while-revalidate=86400",
+                "Cache-Control": "public, max-age=0, s-maxage=300, must-revalidate",
+                "Cloudflare-CDN-Cache-Control": "max-age=300",
+                "CDN-Cache-Control": "max-age=300",
               },
             });
           }

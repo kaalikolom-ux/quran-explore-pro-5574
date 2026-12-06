@@ -58,29 +58,16 @@ export const BRAND_DEFAULT_SOCIAL = [
   { id: "def-gh", platform: "github", label: "GitHub", url: "https://github.com/kaalikolom-ux" },
 ];
 
-function sanitizeSocialUrl(url: string): string {
-  const trimmed = url.trim();
-  if (trimmed === "https://github.com/kaalikolom-ux/quran-explore-pro-5574") {
-    return "https://github.com/kaalikolom-ux";
-  }
-  return trimmed;
-}
-
 export function SocialLinks({ className = "" }: { className?: string }) {
   const links = useSocialLinks();
 
   const dynamicLinks = (links.data || [])
-    .filter((l) => {
-      if (!l.url || l.url.trim() === "") return false;
-      const u = l.url.trim();
-      if (u === "https://linkedin.com/company/quranexplore" || u === "https://wa.me") return false;
-      return true;
-    })
+    .filter((l) => Boolean(l.url && l.url.trim() !== ""))
     .map((l) => ({
       ...l,
-      url: sanitizeSocialUrl(l.url),
+      url: l.url.trim(),
     }));
-  const visibleLinks = dynamicLinks.length > 0 ? dynamicLinks : BRAND_DEFAULT_SOCIAL;
+  const visibleLinks = links.isFetched && Array.isArray(links.data) ? dynamicLinks : BRAND_DEFAULT_SOCIAL;
 
   if (!visibleLinks.length) return null;
 

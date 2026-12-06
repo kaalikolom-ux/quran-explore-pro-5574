@@ -55,9 +55,11 @@ import {
   DEFAULT_SOCIAL_MEDIA_SETTINGS,
   useHeaderSettings,
   useFooterSettings,
-  useSocialMediaSettings
+  useSocialMediaSettings,
+  fetchPublicSettings,
+  savePublicSiteSetting
 } from "@/lib/site";
-import { socialIconFor } from "@/components/SocialLinks";
+import { SOCIAL_PLATFORMS, socialIconFor } from "@/components/SocialLinks";
 import {
   type RedisSettings,
   DEFAULT_REDIS_SETTINGS,
@@ -255,26 +257,13 @@ export function WordPressSettingsAdmin({
     e.preventDefault();
     setSavingHeaderFooter(true);
     try {
-      const [hRes, fRes] = await Promise.all([
-        supabase.from("site_settings").upsert(
-          {
-            key: "header_settings",
-            value: headerSettings,
-            is_public: true,
-          },
-          { onConflict: "key" }
-        ),
-        supabase.from("site_settings").upsert(
-          {
-            key: "footer_settings",
-            value: footerSettings,
-            is_public: true,
-          },
-          { onConflict: "key" }
-        ),
+      await Promise.all([
+        savePublicSiteSetting("header_settings", headerSettings),
+        savePublicSiteSetting("footer_settings", footerSettings),
       ]);
-      if (hRes.error) throw hRes.error;
-      if (fRes.error) throw fRes.error;
+      await fetchPublicSettings(true);
+      queryClient.setQueryData(["site-settings-header"], headerSettings);
+      queryClient.setQueryData(["site-settings-footer"], footerSettings);
       queryClient.invalidateQueries({ queryKey: ["site-settings-header"] });
       queryClient.invalidateQueries({ queryKey: ["site-settings-footer"] });
       toast.success("হেডার ও ফুটার সেটিংস সফলভাবে সংরক্ষণ করা হয়েছে (Header & Footer saved)");
@@ -300,26 +289,30 @@ export function WordPressSettingsAdmin({
     e.preventDefault();
     setSavingSocial(true);
     try {
-      // 1. Save to site_settings with is_public: true
-      const { error: sErr } = await supabase.from("site_settings").upsert(
-        {
-          key: "social_media_settings",
-          value: socialSettings,
-          is_public: true,
-        },
-        { onConflict: "key" }
-      );
-      if (sErr) throw sErr;
+      const normalizedSocial: SocialMediaSettings = {
+        ...socialSettings,
+        links: socialSettings.links.map((l, idx) => ({
+          ...l,
+          platform: l.platform.toLowerCase().trim() || "website",
+          label: (l.label || l.platform || "Social").trim(),
+          url: l.url.trim(),
+          sort_order: idx + 1,
+        })),
+      };
 
-      // 2. Synchronize active links to social_links table
+      // 1. Persist primary copy to Cloudflare D1 Edge (/api/public/settings)
+      await savePublicSiteSetting("social_media_settings", normalizedSocial);
+      await fetchPublicSettings(true);
+
+      // 2. Best-effort sync to legacy Supabase social_links table
       try {
         await supabase.from("social_links").delete().neq("id", "00000000-0000-0000-0000-000000000000");
-        const activeRows = socialSettings.links
-          .filter((l) => l.enabled && l.url && l.url.trim() !== "")
+        const activeRows = normalizedSocial.links
+          .filter((l) => l.enabled && l.url)
           .map((l, idx) => ({
-            platform: l.platform.toLowerCase().trim(),
+            platform: l.platform,
             label: l.label || l.platform,
-            url: l.url.trim(),
+            url: l.url,
             sort_order: idx + 1,
             visible: true,
           }));
@@ -330,6 +323,8 @@ export function WordPressSettingsAdmin({
         console.warn("social_links table sync error:", syncErr);
       }
 
+      setSocialSettings(normalizedSocial);
+      queryClient.setQueryData(["site-settings-social-media"], normalizedSocial);
       queryClient.invalidateQueries({ queryKey: ["site-settings-social-media"] });
       queryClient.invalidateQueries({ queryKey: ["social-links"] });
       queryClient.invalidateQueries({ queryKey: ["admin-social-links"] });
@@ -1779,7 +1774,7 @@ export function WordPressSettingsAdmin({
                       <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary shrink-0 border border-primary/20">
                         <Icon className="size-4" />
                       </div>
-                      <div className="min-w-0">
+                      <div className="min-w-0 space-y-1 flex-1">
                         <Input
                           value={link.label || link.platform}
                           onChange={(e) => {
@@ -1790,9 +1785,22 @@ export function WordPressSettingsAdmin({
                           className="h-7 text-xs font-semibold bg-background"
                           placeholder="Platform Label"
                         />
-                        <span className="text-[10px] text-muted-foreground font-mono uppercase">
-                          {link.platform}
-                        </span>
+                        <select
+                          aria-label="প্ল্যাটফর্ম নির্বাচন"
+                          value={link.platform.toLowerCase()}
+                          onChange={(e) => {
+                            const newLinks = [...socialSettings.links];
+                            newLinks[idx] = { ...newLinks[idx], platform: e.target.value };
+                            setSocialSettings({ ...socialSettings, links: newLinks });
+                          }}
+                          className="h-6 w-full rounded border border-input bg-background px-1.5 text-[10px] font-mono uppercase text-muted-foreground"
+                        >
+                          {Array.from(new Set([...SOCIAL_PLATFORMS, link.platform.toLowerCase()])).map((p) => (
+                            <option key={p} value={p}>
+                              {p}
+                            </option>
+                          ))}
+                        </select>
                       </div>
                     </div>
 

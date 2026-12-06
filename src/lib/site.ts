@@ -1,10 +1,21 @@
 import { useQuery } from "@tanstack/react-query";
 
 let _settingsPromise: Promise<Record<string, any>> | null = null;
-export async function fetchPublicSettings(): Promise<Record<string, any>> {
+
+export function clearPublicSettingsCache(): void {
+  _settingsPromise = null;
+}
+
+export async function fetchPublicSettings(forceRefresh = false): Promise<Record<string, any>> {
   if (typeof window === "undefined") return {};
+  if (forceRefresh) {
+    _settingsPromise = null;
+  }
   if (!_settingsPromise) {
-    _settingsPromise = fetch("/api/public/settings")
+    const endpoint = forceRefresh
+      ? `/api/public/settings?_t=${Date.now()}`
+      : "/api/public/settings";
+    _settingsPromise = fetch(endpoint, forceRefresh ? { cache: "no-store" } : undefined)
       .then((res) => (res.ok ? res.json() : {}))
       .catch(() => ({}))
       .finally(() => {
@@ -14,6 +25,58 @@ export async function fetchPublicSettings(): Promise<Record<string, any>> {
       });
   }
   return _settingsPromise;
+}
+
+function getClientAuthBearer(): string {
+  if (typeof window === "undefined") return "";
+  try {
+    const raw =
+      localStorage.getItem("quran_auth_token_v1") ||
+      localStorage.getItem("quran_explorer_session_v1") ||
+      "";
+    if (!raw) return "";
+    if (raw.startsWith("{")) {
+      const parsed = JSON.parse(raw);
+      return parsed?.token || parsed?.access_token || "";
+    }
+    return raw;
+  } catch {
+    return "";
+  }
+}
+
+export async function savePublicSiteSetting(key: string, value: any): Promise<void> {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  const token = getClientAuthBearer();
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+
+  const res = await fetch("/api/public/settings", {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ key, value }),
+  });
+
+  if (!res.ok) {
+    const errBody = await res.json().catch(() => ({}));
+    throw new Error(errBody?.error || `সেটিংস সংরক্ষণ ব্যর্থ হয়েছে (${res.status})`);
+  }
+
+  try {
+    const { supabase } = await import("@/integrations/supabase/client");
+    await supabase.from("site_settings").upsert(
+      {
+        key,
+        value,
+        is_public: true,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "key" }
+    );
+  } catch {}
+
+  clearPublicSettingsCache();
 }
 
 export interface HeaderSettings {
@@ -186,18 +249,16 @@ export function useSocialLinks() {
             : settings.social_media_settings
           : null;
         if (sVal && Array.isArray(sVal.links)) {
-          const activeLinks = sVal.links
-            .filter((l: any) => l.enabled && l.url && l.url.trim() !== "")
+          return [...sVal.links]
+            .sort((a: any, b: any) => (a.sort_order ?? 999) - (b.sort_order ?? 999))
+            .filter((l: any) => l.enabled !== false && l.url && l.url.trim() !== "")
             .map((l: any, idx: number) => ({
               id: l.id || `social-${l.platform}-${idx}`,
               platform: l.platform,
               label: l.label || l.platform,
-              url: l.url,
+              url: l.url.trim(),
               sort_order: l.sort_order ?? idx,
             }));
-          if (activeLinks.length > 0) {
-            return activeLinks;
-          }
         }
       } catch {
         // Fallback

@@ -979,7 +979,7 @@ function AdminPage() {
       defaultTab: "menu",
       subItems: [
         { tab: "menu", label: "মেনু কনফিগারেশন" },
-        { tab: "social", label: "সোশ্যাল মিডিয়া" },
+        { tab: "social", label: "ফুটার সোশ্যাল লিংক" },
       ],
     },
     {
@@ -1057,7 +1057,7 @@ function AdminPage() {
     pages: "স্থির পেজসমূহ (Pages)",
     messages: "ব্যবহারকারীর বার্তা ও ফিডব্যাক (Messages)",
     menu: "হেডার ও নেভিগেশন মেনু (Menus)",
-    social: "সোশ্যাল মিডিয়া প্রোফাইল লিংক",
+    social: "ফুটার সোশ্যাল মিডিয়া লিংক (Social Links)",
     "registered-users": "নিবন্ধিত অ্যাকাউন্ট ও সাইন-ইন তালিকা (Registered Users)",
     roles: "অ্যাডমিন ও ইউজার রোল (Roles & Access)",
     subs: "গ্রাহক ও ইউজার পারমিশন (Subscribers)",
