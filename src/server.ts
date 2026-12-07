@@ -1196,7 +1196,7 @@ export default {
         cacheEpoch++;
         if (cfCache) {
           const host = url.hostname || "quraan.bd";
-          const pathsToPurge = ["/", "/articles", "/api/public/articles", "/api/public/settings"];
+          const pathsToPurge = ["/", "/articles", "/api/public/articles", "/api/public/categories", "/api/public/settings"];
           dispatchWaitUntil(
             Promise.allSettled(
               pathsToPurge.map((p) =>

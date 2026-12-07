@@ -64,7 +64,6 @@ import { toast } from "sonner";
 import { z } from "zod";
 
 import { bnToEnSlug, generateEnglishSlug, cleanEnglishSlug } from "@/lib/slugHelper";
-import { generateTagSlug } from "@/lib/tagHelper";
 import { formatArticleContent } from "@/lib/contentFormatter";
 import { translateFullArticle } from "@/lib/articleTranslation";
 import { supabase } from "@/integrations/supabase/client";
@@ -82,6 +81,11 @@ import {
   restoreArticleFromTrash,
   permanentlyDeleteArticle,
 } from "@/lib/articleDeletion";
+import {
+  PostCategorySelector,
+  PostTagsSelector,
+  parseTagList,
+} from "@/components/PostTaxonomySelectors";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -2848,7 +2852,6 @@ function ArticlesAdmin({
   const [tagsInput, setTagsInput] = useState<string>("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [newTagInput, setNewTagInput] = useState<string>("");
-  const [tagSearchQuery, setTagSearchQuery] = useState<string>("");
   const [customPublishedAt, setCustomPublishedAt] = useState<string>("");
   const [isAutoSlug, setIsAutoSlug] = useState<boolean>(true);
   const [isGeneratingSlug, setIsGeneratingSlug] = useState<boolean>(false);
@@ -2922,80 +2925,6 @@ function ArticlesAdmin({
   const [isAutoSlugging, setIsAutoSlugging] = useState(false);
 
   const categories = useCategories();
-
-  // নিবন্ধিত সকল ট্যাগ ফেচ (ট্যাগ সিলেক্টরের জন্য)
-  const allTagsQuery = useQuery({
-    queryKey: ["admin-tags-selector-list"],
-    queryFn: async () => {
-      const { data } = await supabase
-        .from("tags")
-        .select("id, name_bn, name_en, slug")
-        .order("name_bn");
-      const dbTags = data || [];
-      const dbNames = new Set(dbTags.map((t: any) => (t.name_bn || "").toLowerCase().trim()));
-
-      const extraTags: { id: string; name_bn: string; slug: string }[] = [];
-      STATIC_ARTICLES_META.forEach((meta) => {
-        if (Array.isArray(meta.tags)) {
-          meta.tags.forEach((t: string) => {
-            const clean = String(t).trim().replace(/^#/, "");
-            if (clean && !dbNames.has(clean.toLowerCase())) {
-              dbNames.add(clean.toLowerCase());
-              extraTags.push({ id: `meta-${clean}`, name_bn: clean, slug: clean });
-            }
-          });
-        }
-      });
-
-      return [...dbTags, ...extraTags];
-    },
-  });
-
-  const availableTags = allTagsQuery.data || [];
-
-  const filteredAvailableTags = useMemo(() => {
-    if (!tagSearchQuery.trim()) return availableTags;
-    const q = tagSearchQuery.toLowerCase().trim();
-    return availableTags.filter((t: any) =>
-      t.name_bn?.toLowerCase().includes(q) ||
-      t.name_en?.toLowerCase().includes(q) ||
-      t.slug?.toLowerCase().includes(q)
-    );
-  }, [availableTags, tagSearchQuery]);
-
-  const toggleTagSelection = (tagName: string) => {
-    const clean = tagName.trim().replace(/^#/, "");
-    if (!clean) return;
-    setSelectedTags((prev) => {
-      const exists = prev.some((t) => t.toLowerCase() === clean.toLowerCase());
-      if (exists) {
-        return prev.filter((t) => t.toLowerCase() !== clean.toLowerCase());
-      } else {
-        return [...prev, clean];
-      }
-    });
-  };
-
-  const handleAddNewTag = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    const clean = newTagInput.trim().replace(/^#/, "");
-    if (!clean) return;
-
-    if (!selectedTags.some((t) => t.toLowerCase() === clean.toLowerCase())) {
-      setSelectedTags((prev) => [...prev, clean]);
-    }
-    setNewTagInput("");
-
-    try {
-      await supabase.from("tags").insert({
-        name_bn: clean,
-        name_en: null,
-        slug: generateTagSlug(clean),
-      });
-      queryClient.invalidateQueries({ queryKey: ["admin-tags-selector-list"] });
-      queryClient.invalidateQueries({ queryKey: ["admin-tags-list"] });
-    } catch {}
-  };
 
   const authors = useQuery({
     queryKey: ["authors"],
@@ -3507,13 +3436,12 @@ function ArticlesAdmin({
         : parsed.data.content_en ? parsed.data.content_en.replace(/<[^>]*>?/gm, "").replace(/\s+/g, " ").slice(0, 160).trim() : null;
 
       // কমা দিয়ে আলাদা করা ও সিলেক্ট করা ট্যাগ কম্বাইন
-      const commaTags = tagsInput
-        .split(",")
-        .map((t) => t.trim().replace(/^#/, ""))
-        .filter((t) => t.length > 0);
-
       const combinedParsedTags = Array.from(
-        new Set([...selectedTags.map((t) => t.trim().replace(/^#/, "")), ...commaTags])
+        new Set([
+          ...selectedTags.map((t) => t.trim().replace(/^#+/, "")).filter(Boolean),
+          ...parseTagList(tagsInput),
+          ...parseTagList(newTagInput),
+        ])
       ).filter(Boolean);
 
       const baseBn = parsed.data.content_bn ? formatArticleContent(parsed.data.content_bn) : "";
@@ -3666,7 +3594,6 @@ function ArticlesAdmin({
       setTagsInput("");
       setSelectedTags([]);
       setNewTagInput("");
-      setTagSearchQuery("");
       setCustomPublishedAt("");
       setPublished(true);
       toast.success(published ? "আর্টিকেল সফলভাবে প্রকাশিত হয়েছে" : "আর্টিকেল সফলভাবে খসড়া (Draft) হিসেবে সংরক্ষিত হয়েছে");
@@ -4052,189 +3979,77 @@ function ArticlesAdmin({
           )}
         </div>
 
-        {/* ট্যাগ নির্বাচন ও ব্যবস্থাপনা প্যানেল (ক্যাটাগরির মতো সহজ নির্বাচন) */}
-        <div className="space-y-3 rounded-xl border border-border/80 bg-muted/20 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-2">
-            <Label className="text-xs font-semibold flex items-center gap-1.5 text-foreground">
-              <TagIcon className="size-3.5 text-primary" />
-              <span>ট্যাগসমূহ (Tags) নির্বাচন করুন</span>
-            </Label>
-            <span className="text-[11px] text-muted-foreground">
-              {selectedTags.length > 0 ? `${selectedTags.length}টি ট্যাগ নির্বাচিত` : "কোনো ট্যাগ নির্বাচিত হয়নি"}
-            </span>
-          </div>
+        {/* ট্যাগ এবং ক্যাটাগরি নির্বাচন ও দ্রুত তৈরি */}
+        <PostTagsSelector
+          selectedTags={selectedTags}
+          onChangeSelectedTags={setSelectedTags}
+          pendingTagInput={newTagInput}
+          onPendingTagInputChange={setNewTagInput}
+        />
 
-          {/* নির্বাচিত ট্যাগসমূহ (Chips/Badges) */}
-          <div className="flex flex-wrap gap-1.5 min-h-[36px] items-center p-2 rounded-lg bg-background border border-border/70 shadow-2xs">
-            {selectedTags.length === 0 ? (
-              <span className="text-[11px] text-muted-foreground italic px-1">
-                নিচের তালিকা থেকে ক্লিক করে ট্যাগ সিলেক্ট করুন অথবা নতুন ট্যাগ লিখে যোগ করুন...
-              </span>
-            ) : (
-              selectedTags.map((t, idx) => (
-                <Badge
-                  key={idx}
-                  variant="secondary"
-                  className="text-xs py-1 px-2.5 gap-1.5 font-normal bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-colors"
-                >
-                  <span>#{t}</span>
+        <div className="space-y-4">
+          <PostCategorySelector
+            value={categoryId}
+            onChange={setCategoryId}
+            categories={categories.data || []}
+            selectId="article-category"
+            label="ক্যাটাগরি নির্বাচন"
+            className="rounded-2xl border border-border/80 bg-card/55 p-4 shadow-2xs"
+          />
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="space-y-1.5">
+              <Label htmlFor="author" className="text-xs font-semibold">লেখক নির্বাচন</Label>
+              <select
+                id="author"
+                value={authorId}
+                onChange={(e) => setAuthorId(e.target.value)}
+                className="h-9 w-full rounded border border-input bg-background px-3 text-xs"
+              >
+                <option value="">কোনো নির্দিষ্ট লেখক নেই</option>
+                {authors.data?.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.name_bn}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="post-status" className="text-xs font-semibold">পোস্ট স্ট্যাটাস</Label>
+              <select
+                id="post-status"
+                value={published ? "published" : "draft"}
+                onChange={(e) => setPublished(e.target.value === "published")}
+                className="h-9 w-full rounded border border-input bg-background px-3 text-xs"
+              >
+                <option value="published">🟢 প্রকাশিত (Published)</option>
+                <option value="draft">🟡 খসড়া (Draft)</option>
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="post-published-at" className="text-xs font-semibold flex items-center justify-between">
+                <span>প্রকাশের তারিখ ও সময়</span>
+                {customPublishedAt && (
                   <button
                     type="button"
-                    onClick={() => toggleTagSelection(t)}
-                    className="hover:text-destructive transition-colors cursor-pointer"
-                    title="মুছে ফেলুন"
+                    onClick={() => setCustomPublishedAt("")}
+                    className="text-[10px] text-muted-foreground hover:text-primary cursor-pointer"
+                    title="বর্তমান সময়ে রিসেট করুন"
                   >
-                    <X className="size-3" />
+                    রিসেট
                   </button>
-                </Badge>
-              ))
-            )}
-          </div>
-
-          {/* নতুন ট্যাগ লেখার ইনপুট ও বাটন */}
-          <div className="flex gap-2">
-            <div className="relative flex-1">
+                )}
+              </Label>
               <Input
-                type="text"
-                placeholder="নতুন কোনো ট্যাগ লিখতে এখানে টাইপ করুন (যেমন: সৃষ্টিতত্ত্ব)..."
-                value={newTagInput}
-                onChange={(e) => setNewTagInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    handleAddNewTag();
-                  }
-                }}
-                className="h-8 text-xs bg-background"
+                id="post-published-at"
+                type="datetime-local"
+                value={customPublishedAt}
+                onChange={(e) => setCustomPublishedAt(e.target.value)}
+                className="h-9 text-xs"
               />
             </div>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => handleAddNewTag()}
-              disabled={!newTagInput.trim()}
-              className="h-8 text-xs gap-1 cursor-pointer bg-background"
-            >
-              <Plus className="size-3.5" /> যোগ করুন
-            </Button>
-          </div>
-
-          {/* বিদ্যমান ট্যাগসমূহ থেকে সিলেক্ট করার তালিকা */}
-          <div className="space-y-1.5 pt-1">
-            <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-              <span>বিদ্যমান ট্যাগ তালিকা থেকে ক্লিক করে সিলেক্ট বা আন-সিলেক্ট করুন:</span>
-              {availableTags.length > 8 && (
-                <input
-                  type="text"
-                  placeholder="ট্যাগ ফিল্টার..."
-                  value={tagSearchQuery}
-                  onChange={(e) => setTagSearchQuery(e.target.value)}
-                  className="h-6 w-28 rounded border border-border bg-background px-2 text-[10px]"
-                />
-              )}
-            </div>
-
-            <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 rounded-lg border border-border/60 bg-card/60">
-              {allTagsQuery.isLoading ? (
-                <span className="text-[11px] text-muted-foreground">ট্যাগ লোড হচ্ছে...</span>
-              ) : filteredAvailableTags.length === 0 ? (
-                <span className="text-[11px] text-muted-foreground">কোনো ট্যাগ নেই। উপরে নতুন ট্যাগ লিখুন।</span>
-              ) : (
-                filteredAvailableTags.map((tagObj: any) => {
-                  const isSelected = selectedTags.some(
-                    (t) => t.toLowerCase() === tagObj.name_bn.toLowerCase()
-                  );
-                  return (
-                    <button
-                      key={tagObj.id}
-                      type="button"
-                      onClick={() => toggleTagSelection(tagObj.name_bn)}
-                      className={`text-xs px-2.5 py-1 rounded-md border transition-all cursor-pointer inline-flex items-center gap-1 ${
-                        isSelected
-                          ? "bg-primary text-primary-foreground border-primary font-medium shadow-2xs"
-                          : "bg-background text-foreground/80 border-border hover:bg-muted/70 hover:border-border/80"
-                      }`}
-                    >
-                      {isSelected ? <Check className="size-3 text-primary-foreground" /> : <TagIcon className="size-2.5 text-muted-foreground" />}
-                      <span>{tagObj.name_bn}</span>
-                    </button>
-                  );
-                })
-              )}
-            </div>
-          </div>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="author" className="text-xs font-semibold">লেখক নির্বাচন</Label>
-            <select
-              id="author"
-              value={authorId}
-              onChange={(e) => setAuthorId(e.target.value)}
-              className="h-9 w-full rounded border border-input bg-background px-3 text-xs"
-            >
-              <option value="">কোনো নির্দিষ্ট লেখক নেই</option>
-              {authors.data?.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {a.name_bn}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="space-y-1.5">
-            <Label htmlFor="article-category" className="text-xs font-semibold">ক্যাটাগরি নির্বাচন</Label>
-            <select
-              id="article-category"
-              value={categoryId}
-              onChange={(e) => setCategoryId(e.target.value)}
-              className="h-9 w-full rounded border border-input bg-background px-3 text-xs"
-            >
-              <option value="">কোনো ক্যাটাগরি নেই</option>
-              {categories.data?.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name_bn}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="space-y-1.5">
-            <Label htmlFor="post-status" className="text-xs font-semibold">পোস্ট স্ট্যাটাস</Label>
-            <select
-              id="post-status"
-              value={published ? "published" : "draft"}
-              onChange={(e) => setPublished(e.target.value === "published")}
-              className="h-9 w-full rounded border border-input bg-background px-3 text-xs"
-            >
-              <option value="published">🟢 প্রকাশিত (Published)</option>
-              <option value="draft">🟡 খসড়া (Draft)</option>
-            </select>
-          </div>
-
-          <div className="space-y-1.5">
-            <Label htmlFor="post-published-at" className="text-xs font-semibold flex items-center justify-between">
-              <span>প্রকাশের তারিখ ও সময়</span>
-              {customPublishedAt && (
-                <button
-                  type="button"
-                  onClick={() => setCustomPublishedAt("")}
-                  className="text-[10px] text-muted-foreground hover:text-primary cursor-pointer"
-                  title="বর্তমান সময়ে রিসেট করুন"
-                >
-                  রিসেট
-                </button>
-              )}
-            </Label>
-            <Input
-              id="post-published-at"
-              type="datetime-local"
-              value={customPublishedAt}
-              onChange={(e) => setCustomPublishedAt(e.target.value)}
-              className="h-9 text-xs"
-            />
           </div>
         </div>
 
@@ -4278,7 +4093,6 @@ function ArticlesAdmin({
                   setTagsInput("");
                   setSelectedTags([]);
                   setNewTagInput("");
-                  setTagSearchQuery("");
                   setCustomPublishedAt("");
                 }}
               >

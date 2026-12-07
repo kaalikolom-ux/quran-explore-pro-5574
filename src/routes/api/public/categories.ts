@@ -27,7 +27,7 @@ export const Route = createFileRoute("/api/public/categories")({
             return Response.json(dbRows, {
               headers: {
                 ...CORS_HEADERS,
-                "Cache-Control": "public, max-age=60, s-maxage=300",
+                "Cache-Control": "public, max-age=0, s-maxage=300, must-revalidate",
               },
             });
           }
@@ -56,7 +56,11 @@ export const Route = createFileRoute("/api/public/categories")({
               return Response.json({ ok: false, error: "slug_and_name_required" }, { status: 400, headers: CORS_HEADERS });
             }
 
-            const targetId = id || crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+            const targetId =
+              id ||
+              (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+                ? crypto.randomUUID()
+                : String(Date.now()));
             await d1Execute(
               `INSERT INTO categories (id, slug, name_bn, name_en, sort_order, show_in_menu, is_restricted, created_at, updated_at)
                VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
