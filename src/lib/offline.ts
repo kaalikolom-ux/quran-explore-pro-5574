@@ -332,12 +332,34 @@ export async function getSurahOffline(surahId: number): Promise<any | null> {
   }
 }
 
-/** Generate offline cache key for an ayah's translation TTS audio */
-export function getTranslationAudioKey(surah: number, ayah: number, track: string): string {
-  return `/api/public/tts?surah=${surah}&ayah=${ayah}&track=${track}&v=toha3`;
+const MEMORY_TRANSLATION_URLS = new Map<string, string>();
+const INFLIGHT_TRANSLATION_FETCHES = new Map<string, Promise<string>>();
+const MAX_MEMORY_TRANSLATION_URLS = 40;
+
+function rememberTranslationBlobUrl(cacheKey: string, blobUrl: string): void {
+  if (MEMORY_TRANSLATION_URLS.has(cacheKey)) {
+    MEMORY_TRANSLATION_URLS.delete(cacheKey);
+  }
+  while (MEMORY_TRANSLATION_URLS.size >= MAX_MEMORY_TRANSLATION_URLS) {
+    const oldestKey = MEMORY_TRANSLATION_URLS.keys().next().value;
+    if (!oldestKey) break;
+    const oldestUrl = MEMORY_TRANSLATION_URLS.get(oldestKey);
+    MEMORY_TRANSLATION_URLS.delete(oldestKey);
+    if (oldestUrl?.startsWith("blob:")) {
+      try {
+        URL.revokeObjectURL(oldestUrl);
+      } catch {}
+    }
+  }
+  MEMORY_TRANSLATION_URLS.set(cacheKey, blobUrl);
 }
 
-/** Fetch translation audio from edge TTS (or offline cache) and cache it */
+/** Generate offline cache key for an ayah's translation TTS audio */
+export function getTranslationAudioKey(surah: number, ayah: number, track: string): string {
+  return `/api/public/tts?surah=${surah}&ayah=${ayah}&track=${track}&v=male4`;
+}
+
+/** Fetch translation audio from edge TTS (with in-memory + offline cache + request deduplication) */
 export async function getOrFetchTranslationAudio(
   surah: number,
   ayah: number,
@@ -347,45 +369,84 @@ export async function getOrFetchTranslationAudio(
 ): Promise<string> {
   const cacheKey = getTranslationAudioKey(surah, ayah, track);
 
-  // 1. If already saved offline, verify & resolve it
-  const isSaved = await isAudioSavedOffline(cacheKey);
-  if (isSaved) {
-    const offlineSrc = await resolveAudioSrc(cacheKey);
-    if (offlineSrc.startsWith("blob:")) {
-      return offlineSrc;
+  const memHit = MEMORY_TRANSLATION_URLS.get(cacheKey);
+  if (memHit) {
+    return memHit;
+  }
+
+  const inflight = INFLIGHT_TRANSLATION_FETCHES.get(cacheKey);
+  if (inflight) {
+    return inflight;
+  }
+
+  const task = (async () => {
+    // 1. If already saved offline, verify & resolve it
+    const isSaved = await isAudioSavedOffline(cacheKey);
+    if (isSaved) {
+      const offlineSrc = await resolveAudioSrc(cacheKey);
+      if (offlineSrc.startsWith("blob:")) {
+        rememberTranslationBlobUrl(cacheKey, offlineSrc);
+        return offlineSrc;
+      }
     }
+
+    // 2. Fetch from TTS API
+    const encodedText = encodeURIComponent(text);
+    const voiceParam = voice ? `&voice=${encodeURIComponent(voice)}` : "";
+    const apiUrl = `/api/public/tts?text=${encodedText}${voiceParam}&v=male4`;
+
+    const res = await fetch(apiUrl);
+    if (!res.ok) {
+      throw new Error(`TTS server responded with status ${res.status}`);
+    }
+
+    const ct = res.headers.get("content-type") || "";
+    if (ct && !ct.includes("audio") && !ct.includes("octet-stream")) {
+      throw new Error(`TTS server returned unexpected content-type: ${ct}`);
+    }
+
+    const buffer = await res.arrayBuffer();
+    if (!isValidAudioBytes(buffer)) {
+      throw new Error("TTS server returned empty or corrupt audio data");
+    }
+
+    const provider = res.headers.get("x-tts-provider") || "";
+    const blob = new Blob([buffer], { type: "audio/mpeg" });
+    // Only persist offline cache for verified male Neural TTS (never cache emergency female fallback)
+    if (provider !== "google-tts") {
+      await saveAudioOffline(cacheKey, blob).catch((e) => {
+        console.warn("Translation audio offline cache skip:", e);
+      });
+    }
+
+    const blobUrl = URL.createObjectURL(blob);
+    rememberTranslationBlobUrl(cacheKey, blobUrl);
+    return blobUrl;
+  })();
+
+  INFLIGHT_TRANSLATION_FETCHES.set(cacheKey, task);
+  try {
+    return await task;
+  } finally {
+    INFLIGHT_TRANSLATION_FETCHES.delete(cacheKey);
   }
+}
 
-  // 2. Fetch from TTS API
-  const encodedText = encodeURIComponent(text);
-  const voiceParam = voice ? `&voice=${encodeURIComponent(voice)}` : "";
-  const apiUrl = `/api/public/tts?text=${encodedText}${voiceParam}&v=male3`;
-
-  const res = await fetch(apiUrl);
-  if (!res.ok) {
-    throw new Error(`TTS server responded with status ${res.status}`);
+/** Silently warm upcoming ayah translation audio into memory & offline cache */
+export function prefetchTranslationAudio(
+  surah: number,
+  ayah: number,
+  track: string,
+  text: string,
+  voice?: string
+): void {
+  if (!text || typeof window === "undefined") return;
+  if (typeof navigator !== "undefined" && !navigator.onLine) return;
+  const cacheKey = getTranslationAudioKey(surah, ayah, track);
+  if (MEMORY_TRANSLATION_URLS.has(cacheKey) || INFLIGHT_TRANSLATION_FETCHES.has(cacheKey)) {
+    return;
   }
-
-  const ct = res.headers.get("content-type") || "";
-  if (ct && !ct.includes("audio") && !ct.includes("octet-stream")) {
-    throw new Error(`TTS server returned unexpected content-type: ${ct}`);
-  }
-
-  const buffer = await res.arrayBuffer();
-  if (!isValidAudioBytes(buffer)) {
-    throw new Error("TTS server returned empty or corrupt audio data");
-  }
-
-  const provider = res.headers.get("x-tts-provider") || "";
-  const blob = new Blob([buffer], { type: "audio/mpeg" });
-  // Only persist offline cache for verified male Neural TTS (never cache emergency female fallback)
-  if (provider !== "google-tts") {
-    await saveAudioOffline(cacheKey, blob).catch((e) => {
-      console.warn("Translation audio offline cache skip:", e);
-    });
-  }
-
-  return URL.createObjectURL(blob);
+  void getOrFetchTranslationAudio(surah, ayah, track, text, voice).catch(() => {});
 }
 
 /** Canonical offline path and link for a full surah MP3 (in the 'quran/audio' storage folder) */

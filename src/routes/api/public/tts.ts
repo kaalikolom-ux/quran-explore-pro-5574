@@ -337,14 +337,22 @@ async function toUint8Array(raw: any): Promise<Uint8Array | null> {
 
 function resolveSsmlProsody(voice: string, lang: string): { pitch: string; rate: string } {
   const isBengali = lang.toLowerCase().startsWith("bn") || voice.startsWith("bn-");
-  // Deep, heavy resonant baritone matching Qari Mishary Al-Afasy
+  // Deep, heavy resonant male voice with crisp, fluent recitation pace
   if (isBengali) {
-    return { pitch: "-16Hz", rate: "-7%" };
+    return { pitch: "-14Hz", rate: "-2%" };
   }
-  return { pitch: "-10Hz", rate: "-4%" };
+  return { pitch: "-10Hz", rate: "+0%" };
 }
 
-async function openEdgeWebSocket(cleanText: string, voice: string, lang: string): Promise<Uint8Array> {
+async function openEdgeWebSocket(
+  cleanText: string,
+  voice: string,
+  lang: string,
+  signal?: AbortSignal,
+): Promise<Uint8Array> {
+  if (signal?.aborted) {
+    throw new Error("Aborted");
+  }
   const secMsGec = generateSecMsGecV2();
   const connectionId = crypto.randomUUID().replace(/-/g, "");
   const endpointParams = `TrustedClientToken=${TRUSTED_CLIENT_TOKEN}&ConnectionId=${connectionId}&Sec-MS-GEC=${secMsGec}&Sec-MS-GEC-Version=${SEC_MS_GEC_VERSION}`;
@@ -403,8 +411,16 @@ async function openEdgeWebSocket(cleanText: string, voice: string, lang: string)
     let pendingProcessing = Promise.resolve();
     let settled = false;
 
+    const onAbort = () => {
+      fail(new Error("Edge TTS hedged request aborted"));
+    };
+
     const cleanup = () => {
+      clearTimeout(firstByteTimeout);
       clearTimeout(timeout);
+      if (signal) {
+        signal.removeEventListener("abort", onAbort);
+      }
       try {
         ws.close();
       } catch {}
@@ -417,9 +433,25 @@ async function openEdgeWebSocket(cleanText: string, voice: string, lang: string)
       reject(err);
     };
 
+    if (signal) {
+      if (signal.aborted) {
+        fail(new Error("Aborted"));
+        return;
+      }
+      signal.addEventListener("abort", onAbort, { once: true });
+    }
+
+    // Abort stalled connections while allowing longer Bengali verses enough synthesis lead time
+    const firstByteMs = Math.min(3800, 2200 + cleanText.length * 4);
+    const firstByteTimeout = setTimeout(() => {
+      if (audioChunks.length === 0) {
+        fail(new Error("Edge TTS stalled before first byte"));
+      }
+    }, firstByteMs);
+
     const timeout = setTimeout(() => {
       fail(new Error("Edge TTS synthesis timed out"));
-    }, 5000);
+    }, 7500);
 
     const handleTurnEnd = () => {
       if (settled) return;
@@ -446,6 +478,9 @@ async function openEdgeWebSocket(cleanText: string, voice: string, lang: string)
       if (2 + headerLen <= u8.length) {
         const headerStr = new TextDecoder().decode(u8.subarray(2, 2 + headerLen));
         if (headerStr.includes("Path:audio")) {
+          if (audioChunks.length === 0) {
+            clearTimeout(firstByteTimeout);
+          }
           audioChunks.push(u8.subarray(2 + headerLen));
         }
       }
@@ -513,37 +548,57 @@ async function openEdgeWebSocket(cleanText: string, voice: string, lang: string)
   });
 }
 
+async function runValidEdgeAttempt(
+  cleanText: string,
+  voice: string,
+  lang: string,
+  signal: AbortSignal,
+): Promise<Uint8Array> {
+  const audio = await openEdgeWebSocket(cleanText, voice, lang, signal);
+  if (!isAudioPayloadValid(audio)) {
+    throw new Error(`Invalid audio from ${voice}`);
+  }
+  return audio;
+}
+
 async function synthesizeEdgeSpeech(cleanText: string, voice: string, lang: string): Promise<Uint8Array> {
   const isBengali = lang.toLowerCase().startsWith("bn");
-  const candidates: Array<{ voice: string; lang: string }> = isBengali
-    ? [
-        { voice, lang },
-        { voice, lang },
-        voice === "bn-IN-BashkarNeural"
-          ? { voice: "bn-BD-PradeepNeural", lang: "bn-BD" }
-          : { voice: "bn-IN-BashkarNeural", lang: "bn-IN" },
-      ]
-    : [
-        { voice, lang },
-        { voice, lang },
-      ];
+  const backupBn =
+    voice === "bn-IN-BashkarNeural"
+      ? { voice: "bn-BD-PradeepNeural", lang: "bn-BD" }
+      : { voice: "bn-IN-BashkarNeural", lang: "bn-IN" };
 
-  let lastErr: Error = new Error("Edge TTS failed");
-  for (let i = 0; i < candidates.length; i++) {
-    const candidate = candidates[i]!;
-    if (i > 0) {
-      await new Promise((r) => setTimeout(r, 120 * i));
-    }
-    try {
-      const audio = await openEdgeWebSocket(cleanText, candidate.voice, candidate.lang);
-      if (isAudioPayloadValid(audio)) {
-        return audio;
-      }
-    } catch (err: any) {
-      lastErr = err instanceof Error ? err : new Error(String(err));
-    }
+  const controller = new AbortController();
+  const primary = runValidEdgeAttempt(cleanText, voice, lang, controller.signal);
+
+  // Give primary 850ms alone; if stalled or rejected early, race hedged retries immediately
+  const earlyOutcome = await Promise.race([
+    primary.then((audio) => ({ ok: true as const, audio })).catch((err) => ({ ok: false as const, err })),
+    new Promise<{ pending: true }>((r) => setTimeout(() => r({ pending: true }), 850)),
+  ]);
+
+  if ("ok" in earlyOutcome && earlyOutcome.ok) {
+    return earlyOutcome.audio;
   }
-  throw lastErr;
+
+  const racers: Promise<Uint8Array>[] = [];
+  if ("pending" in earlyOutcome) {
+    racers.push(primary);
+  }
+  racers.push(runValidEdgeAttempt(cleanText, voice, lang, controller.signal));
+  if (isBengali) {
+    racers.push(runValidEdgeAttempt(cleanText, backupBn.voice, backupBn.lang, controller.signal));
+  }
+
+  try {
+    const winner = await Promise.any(racers);
+    controller.abort();
+    return winner;
+  } catch (aggErr: any) {
+    controller.abort();
+    const errs = Array.isArray(aggErr?.errors) ? aggErr.errors.map((e: any) => e?.message || e) : [];
+    throw new Error(errs.join(" | ") || "All hedged Edge TTS attempts failed");
+  }
 }
 
 async function synthesizeCloudflareAiEnglish(cleanText: string): Promise<Uint8Array> {
