@@ -720,6 +720,31 @@ function AdminPage() {
   const [siteDropdown, setSiteDropdown] = useState(false);
   const [newDropdown, setNewDropdown] = useState(false);
   const [userDropdown, setUserDropdown] = useState(false);
+
+  useEffect(() => {
+    if (!siteDropdown && !newDropdown && !userDropdown) return;
+    const handleOutside = (e: MouseEvent) => {
+      const bar = document.getElementById("wpadminbar");
+      if (bar && !bar.contains(e.target as Node)) {
+        setSiteDropdown(false);
+        setNewDropdown(false);
+        setUserDropdown(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSiteDropdown(false);
+        setNewDropdown(false);
+        setUserDropdown(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    window.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      window.removeEventListener("keydown", handleEsc);
+    };
+  }, [siteDropdown, newDropdown, userDropdown]);
   const [purgingCfHeader, setPurgingCfHeader] = useState(false);
   const [flushingRedisHeader, setFlushingRedisHeader] = useState(false);
 
@@ -1110,7 +1135,8 @@ function AdminPage() {
       {/* 1. TOP WORDPRESS ADMIN BAR (#wpadminbar) */}
       <div
         id="wpadminbar"
-        className="fixed top-0 left-0 right-0 h-8 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 z-50 flex items-center justify-between px-2 text-[13px] border-b border-[#c4aa82]/60 dark:border-[#b88e58]/35 select-none backdrop-blur-md shadow-xs contain-paint"
+        className="fixed top-0 left-0 right-0 h-8 bg-[#fbf7f0]/95 dark:bg-[#1a1d22]/95 text-stone-800 dark:text-stone-200 z-50 flex items-center justify-between px-2 text-[13px] border-b border-[#c4aa82]/60 dark:border-[#b88e58]/35 select-none backdrop-blur-md shadow-xs"
+        style={{ backgroundImage: "var(--gradient-hero)" }}
       >
         <PageHeroBackground intensity="subtle" fadeBottom={false} />
         {/* Left Side */}
@@ -1147,7 +1173,8 @@ function AdminPage() {
             </Link>
             {siteDropdown && (
               <div
-                className="absolute left-0 top-8 w-52 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 py-1 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
+                className="absolute left-0 top-8 w-52 bg-[#fbf7f0] dark:bg-[#1a1d22] text-stone-800 dark:text-stone-200 py-1 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
+                style={{ backgroundImage: "var(--gradient-hero)" }}
               >
                 <div className="px-3 py-1.5 font-bold text-stone-900 dark:text-stone-100 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25 bg-white/30 dark:bg-black/30 flex items-center justify-between">
                   <span>কুরআন অন্বেষা</span>
@@ -1212,24 +1239,38 @@ function AdminPage() {
           <div className="relative">
             <button
               type="button"
-              onClick={() => setNewDropdown(!newDropdown)}
-              className="flex items-center gap-1 h-8 px-2.5 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
+              onClick={() => {
+                setNewDropdown((prev) => !prev);
+                setSiteDropdown(false);
+                setUserDropdown(false);
+              }}
+              aria-expanded={newDropdown}
+              className={`flex items-center gap-1 h-8 px-2.5 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors ${
+                newDropdown
+                  ? "bg-white/60 dark:bg-white/10 text-[#8e5a07] dark:text-[#ecd599]"
+                  : "hover:bg-white/40 dark:hover:bg-white/10"
+              }`}
+              title="দ্রুত নতুন কন্টেন্ট যুক্ত করুন"
             >
               <Plus className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
               <span className="text-xs">নতুন</span>
+              <ChevronDown className={`size-2.5 opacity-70 transition-transform ${newDropdown ? "rotate-180" : ""}`} />
             </button>
             {newDropdown && (
               <div
-                className="absolute left-0 top-8 w-44 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 py-1 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
-                onMouseLeave={() => setNewDropdown(false)}
+                className="absolute left-0 top-8 w-48 bg-[#fbf7f0] dark:bg-[#1a1d22] text-stone-800 dark:text-stone-200 py-1 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
+                style={{ backgroundImage: "var(--gradient-hero)" }}
               >
                 <button
                   type="button"
                   onClick={() => {
                     setActiveTab("articles");
                     setNewDropdown(false);
+                    setTimeout(() => {
+                      document.getElementById("article-editor-top")?.scrollIntoView({ behavior: "smooth" });
+                    }, 60);
                   }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer"
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-[#b88e58]/15 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer"
                 >
                   <Pin className="size-3 text-[#b07818] dark:text-[#ecd599]" />
                   <span>পোস্ট (Post)</span>
@@ -1358,7 +1399,12 @@ function AdminPage() {
         <div className="relative z-10">
           <button
             type="button"
-            onClick={() => setUserDropdown(!userDropdown)}
+            onClick={() => {
+              setUserDropdown((prev) => !prev);
+              setNewDropdown(false);
+              setSiteDropdown(false);
+            }}
+            aria-expanded={userDropdown}
             className="flex items-center gap-2 h-8 px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
           >
             <span className="text-xs hidden sm:inline">
@@ -1370,8 +1416,8 @@ function AdminPage() {
           </button>
           {userDropdown && (
             <div
-              className="absolute right-0 top-8 w-60 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 p-3 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
-              onMouseLeave={() => setUserDropdown(false)}
+              className="absolute right-0 top-8 w-60 bg-[#fbf7f0] dark:bg-[#1a1d22] text-stone-800 dark:text-stone-200 p-3 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
+              style={{ backgroundImage: "var(--gradient-hero)" }}
             >
               <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25">
                 <div className="size-9 rounded-sm bg-gradient-to-br from-[#b07818] to-[#b88e58] text-white flex items-center justify-center text-sm font-bold uppercase select-none shadow-xs">
@@ -1423,12 +1469,18 @@ function AdminPage() {
         {/* DESKTOP WORDPRESS ADMIN MENU (#adminmenuwrap) */}
         <aside
           id="adminmenuwrap"
-          className={`fixed top-8 bottom-0 left-0 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 z-40 hidden md:flex flex-col justify-between select-none border-r border-[#c4aa82]/60 dark:border-[#b88e58]/35 shadow-xl transition-all duration-150 contain-paint ${
+          className={`fixed top-8 bottom-0 left-0 bg-[#fbf7f0]/95 dark:bg-[#1a1d22]/95 text-stone-800 dark:text-stone-200 z-40 hidden md:flex flex-col justify-between select-none border-r border-[#c4aa82]/60 dark:border-[#b88e58]/35 shadow-xl transition-all duration-150 ${
             isSidebarCollapsed ? "w-12" : "w-[220px]"
           }`}
+          style={{ backgroundImage: "var(--gradient-hero)" }}
         >
           <PageHeroBackground intensity="subtle" fadeBottom={false} />
-          <ul id="adminmenu" className="relative z-10 py-2 overflow-y-auto overflow-x-hidden flex-1">
+          <ul
+            id="adminmenu"
+            className={`relative z-10 py-2 flex-1 ${
+              isSidebarCollapsed ? "overflow-visible" : "overflow-y-auto overflow-x-hidden"
+            }`}
+          >
             {wpNavMenu.map((item) => {
               const Icon = item.icon;
               const isCurrent =
@@ -1489,7 +1541,10 @@ function AdminPage() {
 
                   {/* Hover Floating Flyout in Collapsed Mode */}
                   {isSidebarCollapsed && (
-                    <div className="absolute left-12 top-0 hidden group-hover:block w-48 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-l-2 border-l-[#b88e58] z-50 rounded-r-lg py-1 backdrop-blur-md overflow-hidden">
+                    <div
+                      className="absolute left-12 top-0 hidden group-hover:block w-52 bg-[#fbf7f0] dark:bg-[#1a1d22] text-stone-800 dark:text-stone-200 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-l-2 border-l-[#b88e58] z-50 rounded-r-lg py-1 backdrop-blur-md overflow-hidden"
+                      style={{ backgroundImage: "var(--gradient-hero)" }}
+                    >
                       <div className="px-3 py-1.5 font-bold text-xs text-[#8e5a07] dark:text-[#ecd599] border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25 bg-white/20 dark:bg-black/20">
                         {item.title}
                       </div>
