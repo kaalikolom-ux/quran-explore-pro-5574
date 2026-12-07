@@ -325,16 +325,18 @@ async function normalizeCatastrophicSsrResponse(
 ): Promise<Response> {
   if (response.status < 500) return response;
 
+  let path = "/";
+  try {
+    if (request?.url) {
+      path = new URL(request.url).pathname;
+    }
+  } catch {}
+  if (path.startsWith("/api/")) return response;
+
   const accept = request?.headers.get("accept") ?? "";
   const isHtml = accept.includes("text/html") || !request || request.method === "GET";
 
   if (isHtml) {
-    let path = "/";
-    try {
-      if (request?.url) {
-        path = new URL(request.url).pathname;
-      }
-    } catch {}
     console.error(`[Catastrophic SSR Recovered with 200 OK for ${path}]`);
     const h = new Headers({
       "content-type": "text/html; charset=utf-8",
@@ -1187,7 +1189,8 @@ export default {
       // Purge L1 & L2 caches immediately when any admin/content mutation (POST/PUT/PATCH/DELETE) succeeds
       const isVisitorBeacon =
         url.pathname.startsWith("/api/public/analytics") ||
-        url.pathname.startsWith("/api/public/contact");
+        url.pathname.startsWith("/api/public/contact") ||
+        url.pathname.startsWith("/api/public/tts");
       if (!isGet && !isVisitorBeacon && normalized.status < 400) {
         const prevVersion = effectiveBuildVersion;
         MEMORY_CACHE.clear();
@@ -2147,6 +2150,34 @@ export default {
             headers: h,
           });
         }
+
+        // Cache generated TTS audio at L2 Cloudflare Edge (avoid bloating L1 Worker RAM)
+        if (contentType.includes("audio/") && url.pathname === "/api/public/tts") {
+          h.set("Cache-Control", "public, max-age=604800, s-maxage=604800");
+          h.set("Cloudflare-CDN-Cache-Control", "max-age=604800");
+          h.set("CDN-Cache-Control", "max-age=604800");
+          h.set("X-Edge-Cache", "MISS");
+
+          const bodyBuffer = await normalized.arrayBuffer();
+          if (cfCache && bodyBuffer.byteLength > 256) {
+            try {
+              const cacheResponse = new Response(bodyBuffer, {
+                status: normalized.status,
+                statusText: normalized.statusText,
+                headers: h,
+              });
+              dispatchWaitUntil(cfCache.put(cacheKey, cacheResponse));
+            } catch {
+              // ignore cache put error
+            }
+          }
+
+          return new Response(bodyBuffer, {
+            status: normalized.status,
+            statusText: normalized.statusText,
+            headers: h,
+          });
+        }
       }
 
       const fallbackHeaders = new Headers(normalized.headers);
@@ -2170,10 +2201,13 @@ export default {
       });
     } catch (error) {
       console.error("[CRITICAL_RECOVERED_EDGE_EXCEPTION]:", error);
+      let isApiRoute = false;
       try {
         const url = new URL(request.url);
+        isApiRoute = url.pathname.startsWith("/api/");
         const accept = request.headers.get("accept") || "";
         const isHtml =
+          !isApiRoute &&
           request.method === "GET" &&
           (accept.includes("text/html") || !accept.includes("application/json"));
 
@@ -2196,12 +2230,12 @@ export default {
         }
       } catch {}
 
-      const h = new Headers({ "content-type": "application/json" });
+      const h = new Headers({ "content-type": "application/json", "Cache-Control": "no-store" });
       applySecurityHeaders(h, false, false);
       return new Response(
         JSON.stringify({ ok: false, error: "Service temporarily busy, please retry" }),
         {
-          status: 200,
+          status: isApiRoute ? 500 : 200,
           headers: h,
         },
       );

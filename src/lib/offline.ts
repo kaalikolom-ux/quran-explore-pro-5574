@@ -63,10 +63,20 @@ function cachesAvailable() {
   return typeof window !== "undefined" && "caches" in window;
 }
 
+function isValidAudioBytes(data: ArrayBuffer | Uint8Array): boolean {
+  const bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
+  if (bytes.byteLength < 256) return false;
+  if (bytes[0] === 0x3c || bytes[0] === 0x7b) return false;
+  return true;
+}
+
 /** Save audio blob to idb-keyval, Cache Storage and IndexedDB */
 export async function saveAudioOffline(url: string, blob: Blob): Promise<void> {
   const buffer = await blob.arrayBuffer();
-  const type = blob.type || "audio/mpeg";
+  if (!isValidAudioBytes(buffer)) {
+    throw new Error("Refusing to cache invalid or HTML audio payload");
+  }
+  const type = blob.type && blob.type.startsWith("audio/") ? blob.type : "audio/mpeg";
 
   // 1. Primary: idb-keyval (Supported across 100% of modern browsers, WebViews and Android APKs)
   try {
@@ -109,8 +119,13 @@ export async function isAudioSavedOffline(url: string): Promise<boolean> {
   // 1. Check idb-keyval first
   try {
     const item = await get<any>(`quran_audio_${url}`);
-    if (item && (item.buffer || item.byteLength || item instanceof Blob)) {
-      return true;
+    if (item) {
+      if (item instanceof Blob && item.size >= 256 && (!item.type || item.type.startsWith("audio/"))) {
+        return true;
+      }
+      if (item.buffer && isValidAudioBytes(item.buffer)) {
+        return true;
+      }
     }
   } catch {}
 
@@ -147,10 +162,10 @@ export async function resolveAudioSrc(url: string): Promise<string> {
   try {
     const item = await get<any>(`quran_audio_${url}`);
     if (item) {
-      if (item instanceof Blob) {
+      if (item instanceof Blob && item.size >= 256) {
         return URL.createObjectURL(item);
       }
-      if (item.buffer) {
+      if (item.buffer && isValidAudioBytes(item.buffer)) {
         const blob = new Blob([item.buffer], { type: item.type || "audio/mpeg" });
         return URL.createObjectURL(blob);
       }
@@ -319,7 +334,7 @@ export async function getSurahOffline(surahId: number): Promise<any | null> {
 
 /** Generate offline cache key for an ayah's translation TTS audio */
 export function getTranslationAudioKey(surah: number, ayah: number, track: string): string {
-  return `/api/public/tts?surah=${surah}&ayah=${ayah}&track=${track}&v=toha`;
+  return `/api/public/tts?surah=${surah}&ayah=${ayah}&track=${track}&v=toha2`;
 }
 
 /** Fetch translation audio from edge TTS (or offline cache) and cache it */
@@ -332,13 +347,16 @@ export async function getOrFetchTranslationAudio(
 ): Promise<string> {
   const cacheKey = getTranslationAudioKey(surah, ayah, track);
 
-  // 1. If already saved offline, resolve it immediately
+  // 1. If already saved offline, verify & resolve it
   const isSaved = await isAudioSavedOffline(cacheKey);
   if (isSaved) {
-    return await resolveAudioSrc(cacheKey);
+    const offlineSrc = await resolveAudioSrc(cacheKey);
+    if (offlineSrc.startsWith("blob:")) {
+      return offlineSrc;
+    }
   }
 
-  // 2. Fetch from edge TTS API
+  // 2. Fetch from TTS API
   const encodedText = encodeURIComponent(text);
   const voiceParam = voice ? `&voice=${encodeURIComponent(voice)}` : "";
   const apiUrl = `/api/public/tts?text=${encodedText}${voiceParam}`;
@@ -348,9 +366,21 @@ export async function getOrFetchTranslationAudio(
     throw new Error(`TTS server responded with status ${res.status}`);
   }
 
-  const blob = await res.blob();
+  const ct = res.headers.get("content-type") || "";
+  if (ct && !ct.includes("audio") && !ct.includes("octet-stream")) {
+    throw new Error(`TTS server returned unexpected content-type: ${ct}`);
+  }
+
+  const buffer = await res.arrayBuffer();
+  if (!isValidAudioBytes(buffer)) {
+    throw new Error("TTS server returned empty or corrupt audio data");
+  }
+
+  const blob = new Blob([buffer], { type: "audio/mpeg" });
   // Save to offline storage with the persistent cache key
-  await saveAudioOffline(cacheKey, blob);
+  await saveAudioOffline(cacheKey, blob).catch((e) => {
+    console.warn("Translation audio offline cache skip:", e);
+  });
 
   return URL.createObjectURL(blob);
 }

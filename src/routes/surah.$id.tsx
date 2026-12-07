@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
+import { toast } from "sonner";
 import {
   ChevronLeft,
   ChevronRight,
@@ -3675,6 +3676,9 @@ function SurahDetailPage() {
       if (audioRef.current) {
         audioRef.current.pause();
       }
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
       if (sampleAudioRef.current) {
         sampleAudioRef.current.pause();
       }
@@ -4431,6 +4435,9 @@ function SurahDetailPage() {
       if (audioRef.current) {
         audioRef.current.pause();
       }
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
 
       const totalAyahs = meta.total;
       if (ayahNum > totalAyahs) {
@@ -4459,6 +4466,7 @@ function SurahDetailPage() {
         targetPhase || (mode === "translation_only" ? "translation" : "arabic");
 
       setPlayingAyah(ayahNum);
+      playingAyahRef.current = ayahNum;
       setPlayingPhase(phase);
 
       if (phase === "arabic") {
@@ -4565,6 +4573,40 @@ function SurahDetailPage() {
         }
 
         const voice = getVoiceForTrack(prefs.translationAudioTrack);
+        const isBnTrack = prefs.translationAudioTrack.endsWith("_bn");
+        const nextPhase = mode === "translation_only" ? "translation" : "arabic";
+
+        const playSpeechSynthesisFallback = (onFailure: () => void) => {
+          if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+            onFailure();
+            return;
+          }
+          try {
+            window.speechSynthesis.cancel();
+            const cleanSpeech = text.replace(/<[^>]*>/g, " ").replace(/\[\d+\]/g, "").replace(/\s+/g, " ").trim();
+            if (!cleanSpeech) {
+              playAyahSequentially(ayahNum + 1, nextPhase);
+              return;
+            }
+            const utterance = new SpeechSynthesisUtterance(cleanSpeech);
+            utterance.lang = isBnTrack ? "bn-BD" : "en-US";
+            utterance.rate = 0.96;
+            const voices = window.speechSynthesis.getVoices();
+            const matchedVoice = voices.find((v) =>
+              isBnTrack ? v.lang.toLowerCase().startsWith("bn") : v.lang.toLowerCase().startsWith("en")
+            );
+            if (matchedVoice) utterance.voice = matchedVoice;
+            utterance.onend = () => {
+              if (playingAyahRef.current === ayahNum) {
+                playAyahSequentially(ayahNum + 1, nextPhase);
+              }
+            };
+            utterance.onerror = () => onFailure();
+            window.speechSynthesis.speak(utterance);
+          } catch {
+            onFailure();
+          }
+        };
 
         try {
           const audioUrl = await getOrFetchTranslationAudio(
@@ -4574,32 +4616,37 @@ function SurahDetailPage() {
             text,
             voice
           );
+          if (playingAyahRef.current !== ayahNum) return;
           const audio = new Audio(audioUrl);
           audioRef.current = audio;
 
-          audio.play().catch(() => {
-            toast.error(
-              lang === "bn"
-                ? `আয়াত ${ayahNum} এর অনুবাদ অডিও প্লে করা যায়নি`
-                : `Failed to play translation audio for ayah ${ayahNum}`
-            );
-            const nextPhase = mode === "translation_only" ? "translation" : "arabic";
-            playAyahSequentially(ayahNum + 1, nextPhase);
-          });
+          const handlePlaybackFailure = () => {
+            playSpeechSynthesisFallback(() => {
+              toast.error(
+                lang === "bn"
+                  ? `আয়াত ${ayahNum} এর অনুবাদ অডিও প্লে করা যায়নি`
+                  : `Failed to play translation audio for ayah ${ayahNum}`
+              );
+              playAyahSequentially(ayahNum + 1, nextPhase);
+            });
+          };
 
+          audio.onerror = handlePlaybackFailure;
           audio.onended = () => {
-            const nextPhase = mode === "translation_only" ? "translation" : "arabic";
             playAyahSequentially(ayahNum + 1, nextPhase);
           };
+
+          audio.play().catch(handlePlaybackFailure);
         } catch (err) {
           console.error("Translation audio error:", err);
-          toast.error(
-            lang === "bn"
-              ? `আয়াত ${ayahNum} এর অনুবাদ অডিও ফেচ করা যায়নি`
-              : `Could not fetch translation audio for ayah ${ayahNum}`
-          );
-          const nextPhase = mode === "translation_only" ? "translation" : "arabic";
-          playAyahSequentially(ayahNum + 1, nextPhase);
+          playSpeechSynthesisFallback(() => {
+            toast.error(
+              lang === "bn"
+                ? `আয়াত ${ayahNum} এর অনুবাদ অডিও ফেচ করা যায়নি`
+                : `Could not fetch translation audio for ayah ${ayahNum}`
+            );
+            playAyahSequentially(ayahNum + 1, nextPhase);
+          });
         }
       }
     },
@@ -4653,6 +4700,9 @@ function SurahDetailPage() {
       if (audioRef.current) {
         audioRef.current.pause();
       }
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
       setIsPlayingFullSurah(false);
       setPlayingAyah(null);
       playingAyahRef.current = null;
@@ -4666,6 +4716,9 @@ function SurahDetailPage() {
       stopWordAudio();
       if (audioRef.current) {
         audioRef.current.pause();
+      }
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
       }
       setPlayingAyah(null);
       playingAyahRef.current = null;
@@ -4860,6 +4913,9 @@ function SurahDetailPage() {
       sampleAudioRef.current.pause();
       sampleAudioRef.current = null;
     }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
     if (isPlayingVoiceSample) {
       setIsPlayingVoiceSample(false);
       return;
@@ -4875,13 +4931,32 @@ function SurahDetailPage() {
     }
 
     setIsPlayingVoiceSample(true);
-    try {
-      const isBn = track.endsWith("_bn");
-      const voice = getVoiceForTrack(track);
-      const sampleText = isBn
-        ? "পরম করুণাময় অতি দয়ালু আল্লাহর নামে শুরু করছি"
-        : "In the name of Allah, the Entirely Merciful, the Especially Merciful";
+    const isBn = track.endsWith("_bn");
+    const voice = getVoiceForTrack(track);
+    const sampleText = isBn
+      ? "পরম করুণাময় অতি দয়ালু আল্লাহর নামে শুরু করছি"
+      : "In the name of Allah, the Entirely Merciful, the Especially Merciful";
 
+    const fallbackSampleSpeech = () => {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(sampleText);
+          utterance.lang = isBn ? "bn-BD" : "en-US";
+          utterance.onend = () => setIsPlayingVoiceSample(false);
+          utterance.onerror = () => {
+            setIsPlayingVoiceSample(false);
+            toast.error(lang === "bn" ? "ভয়েস প্রিভিউ লোড করা যায়নি" : "Failed to load voice preview");
+          };
+          window.speechSynthesis.speak(utterance);
+          return;
+        } catch {}
+      }
+      setIsPlayingVoiceSample(false);
+      toast.error(lang === "bn" ? "ভয়েস প্রিভিউ লোড করা যায়নি" : "Failed to load voice preview");
+    };
+
+    try {
       const apiUrl = `/api/public/tts?text=${encodeURIComponent(sampleText)}&voice=${encodeURIComponent(voice)}`;
       const audio = new Audio(apiUrl);
       sampleAudioRef.current = audio;
@@ -4889,14 +4964,11 @@ function SurahDetailPage() {
       audio.onended = () => {
         setIsPlayingVoiceSample(false);
       };
-      audio.onerror = () => {
-        setIsPlayingVoiceSample(false);
-        toast.error(lang === "bn" ? "ভয়েস প্রিভিউ লোড করা যায়নি" : "Failed to load voice preview");
-      };
+      audio.onerror = fallbackSampleSpeech;
 
-      await audio.play();
+      await audio.play().catch(fallbackSampleSpeech);
     } catch {
-      setIsPlayingVoiceSample(false);
+      fallbackSampleSpeech();
     }
   };
 
@@ -4904,6 +4976,9 @@ function SurahDetailPage() {
     return () => {
       if (audioRef.current) {
         audioRef.current.pause();
+      }
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
       }
       if (sampleAudioRef.current) {
         sampleAudioRef.current.pause();
