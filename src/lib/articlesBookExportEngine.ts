@@ -486,7 +486,31 @@ function getPageCssRules(options: ArticleBookOptions): string {
   const surface = options.theme === "classic-cream" ? "#f4ecdc" : "#f7faf9";
 
   return `
-  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Serif+Bengali:wght@400;600;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+  @font-face {
+    font-family: 'Bornomala';
+    src: url('${origin}/fonts/Bornomala-Regular.woff2') format('woff2');
+    font-weight: 100 500;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC;
+  }
+  @font-face {
+    font-family: 'Bornomala';
+    src: url('${origin}/fonts/Bornomala-Bold.woff2') format('woff2');
+    font-weight: 600 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC;
+  }
+  @font-face {
+    font-family: 'Quran Sans Latin';
+    src: url('${origin}/fonts/noto-sans-bengali-latin-v33.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122;
+  }
   @font-face {
     font-family: 'Noto Sans Bengali';
     src: url('${origin}/fonts/noto-sans-bengali-v33.woff2') format('woff2');
@@ -500,13 +524,13 @@ function getPageCssRules(options: ArticleBookOptions): string {
     margin: ${marginDecl};
     @top-center {
       content: "${escapeHtml(options.bookTitle).replace(/"/g, '\\"')}";
-      font-family: 'Noto Sans Bengali', sans-serif;
+      font-family: 'Quran Sans Latin', 'Bornomala', 'Noto Sans Bengali', sans-serif;
       font-size: 8.5pt;
       color: #64748b;
     }
     @bottom-center {
       content: counter(page);
-      font-family: 'Noto Sans Bengali', sans-serif;
+      font-family: 'Quran Sans Latin', 'Bornomala', 'Noto Sans Bengali', sans-serif;
       font-size: 9pt;
       font-weight: 600;
       color: #0f5c4d;
@@ -526,8 +550,8 @@ function getPageCssRules(options: ArticleBookOptions): string {
     --book-primary: #0f5c4d;
     --book-gold: #8b6826;
     --book-border: #d5ddd9;
-    --font-bn: 'Noto Serif Bengali', 'Noto Sans Bengali', 'Kalpurush', 'SolaimanLipi', system-ui, sans-serif;
-    --font-sans: 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-bn: 'Quran Sans Latin', 'Bornomala', 'Noto Sans Bengali', 'Kalpurush', 'SolaimanLipi', system-ui, sans-serif;
+    --font-sans: 'Quran Sans Latin', 'Bornomala', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-ar: 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif;
   }
 
@@ -1401,7 +1425,7 @@ export async function generateArticlesEpub(
   );
 
   const epubCss = `
-body { font-family: 'Noto Serif Bengali', 'Noto Sans Bengali', serif; line-height: 1.75; margin: 5%; color: #17201c; }
+body { font-family: 'Bornomala', 'Noto Serif Bengali', 'Noto Sans Bengali', serif; line-height: 1.75; margin: 5%; color: #17201c; }
 h1, h2, h3, h4 { color: #0b473b; line-height: 1.35; }
 .cover { text-align: center; padding: 12% 5%; }
 .title { font-size: 1.8em; font-weight: bold; color: #0f5c4d; margin-bottom: 0.4em; }

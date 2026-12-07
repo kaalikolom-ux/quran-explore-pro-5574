@@ -183,6 +183,22 @@ export function generateHtmlBook(options: ExportOptions, surahs: SurahExportData
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeXml(options.bookTitle)}</title>
   <style>
+    @font-face {
+      font-family: 'Bornomala';
+      src: url('https://www.quraan.bd/fonts/Bornomala-Regular.woff2') format('woff2');
+      font-weight: 100 500;
+      font-style: normal;
+      font-display: swap;
+      unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC;
+    }
+    @font-face {
+      font-family: 'Bornomala';
+      src: url('https://www.quraan.bd/fonts/Bornomala-Bold.woff2') format('woff2');
+      font-weight: 600 900;
+      font-style: normal;
+      font-display: swap;
+      unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC;
+    }
     :root {
       --bg: #ffffff;
       --text: #1a202c;
@@ -194,7 +210,7 @@ export function generateHtmlBook(options: ExportOptions, surahs: SurahExportData
       --meta-border: rgba(16, 185, 129, 0.3);
       --meta-text: #047857;
       --arabic-font: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
-      --bangla-font: 'Kalpurush', 'SolaimanLipi', 'Noto Sans Bengali', system-ui, sans-serif;
+      --bangla-font: 'Bornomala', 'Kalpurush', 'SolaimanLipi', 'Noto Sans Bengali', system-ui, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -752,7 +768,7 @@ export async function generateEpub(options: ExportOptions, surahs: SurahExportDa
   const css = `
 @charset "utf-8";
 body {
-  font-family: 'Kalpurush', 'SolaimanLipi', 'Noto Sans Bengali', system-ui, sans-serif;
+  font-family: 'Bornomala', 'Kalpurush', 'SolaimanLipi', 'Noto Sans Bengali', system-ui, sans-serif;
   line-height: 1.8;
   color: #1a202c;
   background-color: #ffffff;

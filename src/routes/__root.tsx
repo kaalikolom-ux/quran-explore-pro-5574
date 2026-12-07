@@ -166,7 +166,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "alternate", type: "text/plain", title: "LLMs Context", href: "https://www.quraan.bd/llms.txt" },
       {
         rel: "preload",
-        href: "/fonts/noto-sans-bengali-v33.woff2",
+        href: "/fonts/Bornomala-Regular.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        href: "/fonts/Bornomala-Bold.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        href: "/fonts/noto-sans-bengali-latin-v33.woff2",
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",
@@ -208,7 +222,7 @@ function RootShell({ children }: { children: ReactNode }) {
               :root{--background:#e0ceba;--foreground:#17201c;--primary:#0f5c4d;--card:rgba(255,250,243,0.90);--border:rgba(92,67,40,0.28);--gradient-hero:radial-gradient(ellipse at top,rgba(15,92,77,0.09) 0%,transparent 65%),linear-gradient(180deg,rgba(15,92,77,0.06) 0%,transparent 70%)}
               html.theme-sepia{--background:#e0ceba;--foreground:#17201c;--primary:#0f5c4d;--card:rgba(255,250,243,0.90);--border:rgba(92,67,40,0.28);--gradient-hero:radial-gradient(ellipse at top,rgba(15,92,77,0.09) 0%,transparent 65%),linear-gradient(180deg,rgba(15,92,77,0.06) 0%,transparent 70%)}
               html.dark{--background:#26292e;--foreground:#e0ceba;--primary:#e0ceba;--card:rgba(46,50,56,0.86);--border:rgba(224,206,186,0.22);--gradient-hero:radial-gradient(ellipse at top,rgba(255,255,255,0.06) 0%,transparent 65%),linear-gradient(180deg,rgba(255,255,255,0.04) 0%,transparent 70%)}
-              html,body{margin:0;padding:0;background-color:var(--background,#e0ceba);color:var(--foreground,#17201c);font-family:'Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+              html,body{margin:0;padding:0;background-color:var(--background,#e0ceba);color:var(--foreground,#17201c);font-family:'Quran Sans Latin','Bornomala','Noto Sans Bengali',-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
               .bg-tech-grid,.bg-honeycomb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%235c4328' stroke-opacity='0.36' stroke-width='0.55'/%3E%3C/svg%3E");background-position:0 0;background-size:56px 97px}
               html.dark .bg-tech-grid,html.dark .bg-honeycomb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%23E0CEBA' stroke-opacity='0.24' stroke-width='0.55'/%3E%3C/svg%3E");background-position:0 0;background-size:56px 97px}
               html.theme-sepia .bg-tech-grid,html.theme-sepia .bg-honeycomb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%235c4328' stroke-opacity='0.36' stroke-width='0.55'/%3E%3C/svg%3E");background-position:0 0;background-size:56px 97px}

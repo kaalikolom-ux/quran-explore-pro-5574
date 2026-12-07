@@ -131,7 +131,7 @@ async function main() {
   console.log(`✅ Saved updated pre-rendered index.html (${(html.length / 1024).toFixed(1)} KB)`);
 
   // 6. Copy typography fonts (Bengali & Arabic)
-  console.log("🔤 Copying fonts (Noto Sans Bengali & Arabic)...");
+  console.log("🔤 Copying fonts (Bornomala, Noto Sans Bengali & Arabic)...");
   copyDirRecursive(path.join(rootDir, 'public', 'fonts'), path.join(androidAssetsDir, 'fonts'));
 
   // 7. Copy images, icons, logos, manifest

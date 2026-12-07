@@ -80,7 +80,9 @@ export const Route = createFileRoute("/api/public/newsletter")({
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>আনসাবস্ক্রিপশন সম্পন্ন হয়েছে - কুরআন অন্বেষা</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f9fafb; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 16px; }
+    @font-face { font-family: 'Bornomala'; src: url('/fonts/Bornomala-Regular.woff2') format('woff2'); font-weight: 100 500; font-display: swap; unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC; }
+    @font-face { font-family: 'Bornomala'; src: url('/fonts/Bornomala-Bold.woff2') format('woff2'); font-weight: 600 900; font-display: swap; unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC; }
+    body { font-family: 'Bornomala', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f9fafb; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 16px; }
     .card { background: #ffffff; max-width: 480px; width: 100%; border-radius: 12px; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); text-align: center; border: 1px solid #e5e7eb; }
     .icon { font-size: 40px; margin-bottom: 12px; }
     h1 { color: #064e3b; font-size: 22px; margin: 0 0 10px 0; }

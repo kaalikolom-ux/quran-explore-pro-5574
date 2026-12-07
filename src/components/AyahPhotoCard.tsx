@@ -275,7 +275,7 @@ export const AyahPhotoCard = forwardRef<HTMLDivElement, AyahPhotoCardProps>(
         style={{
           background: s.bgGradient,
           borderColor: s.outerBorder,
-          fontFamily: "'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+          fontFamily: "'Quran Sans Latin', 'Bornomala', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
           transform: scale !== 1 ? `scale(${scale})` : undefined,
           transformOrigin: "top center",
         }}

@@ -322,7 +322,7 @@ export const AyahPhotoCardLite = forwardRef<HTMLDivElement, AyahPhotoCardLitePro
           background: t.bgGradient,
           borderColor: t.outerBorder,
           fontFamily:
-            "'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+            "'Quran Sans Latin', 'Bornomala', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
           transform: scale !== 1 ? `scale(${scale})` : undefined,
           transformOrigin: "top center",
         }}
