@@ -57,6 +57,7 @@ import {
   FileImage,
   Cloud,
   Database,
+  AlertCircle,
 } from "lucide-react";
 import { FormattedTranslation } from "@/components/FormattedTranslation";
 import { toast } from "sonner";

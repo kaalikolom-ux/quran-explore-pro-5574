@@ -140,14 +140,18 @@ export function SurahAudioAdmin() {
     );
   };
 
-  const handleBulkDisableAllSurahs = async () => {
+  const handleBulkToggleAllSurahs = async (allow: boolean) => {
     setIsBulkProcessing(true);
     try {
-      await bulkUpdateSurahAudioPermissions(false);
+      await bulkUpdateSurahAudioPermissions(allow);
       toast.success(
-        lang === "bn"
-          ? "সকল ১১৪টি সুরার অডিও ভিজিটরদের জন্য স্থগিত করা হয়েছে"
-          : "Audio for all 114 surahs is now restricted for visitors"
+        allow
+          ? lang === "bn"
+            ? "সকল ১১৪টি সুরার অডিও ভিজিটরদের জন্য উন্মুক্ত করা হয়েছে"
+            : "Audio for all 114 surahs is now allowed for visitors"
+          : lang === "bn"
+            ? "সকল ১১৪টি সুরার অডিও ভিজিটরদের জন্য স্থগিত করা হয়েছে"
+            : "Audio for all 114 surahs is now restricted for visitors"
       );
     } catch {
       toast.error(lang === "bn" ? "আপডেট করতে সমস্যা হয়েছে" : "Failed to update permissions");
@@ -254,7 +258,7 @@ export function SurahAudioAdmin() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={handleBulkEnableAllSurahs}
+                onClick={() => handleBulkToggleAllSurahs(true)}
                 disabled={isBulkProcessing}
                 className="h-8 text-xs border-emerald-500/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 cursor-pointer"
               >
@@ -264,7 +268,7 @@ export function SurahAudioAdmin() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={handleBulkDisableAllSurahs}
+                onClick={() => handleBulkToggleAllSurahs(false)}
                 disabled={isBulkProcessing}
                 className="h-8 text-xs border-amber-500/40 text-amber-700 dark:text-amber-300 hover:bg-amber-500/10 cursor-pointer"
               >
@@ -365,7 +369,7 @@ export function SurahAudioAdmin() {
                         className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground shrink-0 cursor-pointer"
                         title="সুরার অডিও টেস্ট করুন"
                       >
-                        <Link to={`/surah/${surah.id}`} target="_blank">
+                        <Link to="/surah/$id" params={{ id: String(surah.id) }} target="_blank">
                           <ExternalLink className="size-3.5" />
                         </Link>
                       </Button>

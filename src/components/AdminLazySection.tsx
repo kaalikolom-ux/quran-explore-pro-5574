@@ -1,5 +1,44 @@
-import React, { Suspense, useEffect, useRef } from "react";
-import { Loader2, ChevronDown, ChevronUp, CheckCircle2, Sparkles } from "lucide-react";
+import React, { Component, Suspense, useEffect, useRef } from "react";
+import { Loader2, ChevronDown, ChevronUp, CheckCircle2, Sparkles, AlertTriangle, RotateCcw } from "lucide-react";
+
+class AdminSectionErrorBoundary extends Component<
+  { title: string; children: React.ReactNode },
+  { hasError: boolean; message: string }
+> {
+  constructor(props: { title: string; children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false, message: "" };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, message: error?.message || "অজানা ত্রুটি ঘটেছে" };
+  }
+
+  override render() {
+    if (this.state.hasError) {
+      return (
+        <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-5 text-xs space-y-2.5">
+          <div className="flex items-center gap-2 font-semibold text-destructive">
+            <AlertTriangle className="size-4 shrink-0" />
+            <span>{this.props.title} সেকশনটি লোড করতে সমস্যা হয়েছে</span>
+          </div>
+          <p className="font-mono text-[11px] text-muted-foreground break-all">
+            {this.state.message}
+          </p>
+          <button
+            type="button"
+            onClick={() => this.setState({ hasError: false, message: "" })}
+            className="inline-flex items-center gap-1.5 rounded border border-border bg-background px-3 py-1.5 font-medium text-foreground hover:bg-muted cursor-pointer"
+          >
+            <RotateCcw className="size-3.5" />
+            <span>আবার চেষ্টা করুন</span>
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 interface AdminLazySectionProps {
   sectionId: string;
@@ -180,16 +219,18 @@ export function AdminLazySection({
       {!collapsed && (
         <div className={`p-3 sm:p-5 ${!activated ? minHeightClass : ""}`}>
           {activated ? (
-            <Suspense
-              fallback={
-                <div className="py-12 flex flex-col items-center justify-center gap-2.5 text-xs text-muted-foreground">
-                  <Loader2 className="size-6 animate-spin text-[#b07818]" />
-                  <span>সেকশন মডিউল লোড হচ্ছে...</span>
-                </div>
-              }
-            >
-              {children}
-            </Suspense>
+            <AdminSectionErrorBoundary title={title}>
+              <Suspense
+                fallback={
+                  <div className="py-12 flex flex-col items-center justify-center gap-2.5 text-xs text-muted-foreground">
+                    <Loader2 className="size-6 animate-spin text-[#b07818]" />
+                    <span>সেকশন মডিউল লোড হচ্ছে...</span>
+                  </div>
+                }
+              >
+                {children}
+              </Suspense>
+            </AdminSectionErrorBoundary>
           ) : (
             <div
               onClick={() => onActivate(sectionId)}
