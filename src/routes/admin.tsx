@@ -1,4 +1,3 @@
-import { GoogleSearchConsolePerformance } from "@/components/GoogleSearchConsolePerformance";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import React, { useState, useEffect, useMemo, lazy, Suspense } from "react";
@@ -10,9 +9,6 @@ import {
   Shield,
   ShieldCheck,
   UserX,
-  Bold,
-  Italic,
-  List,
   Quote,
   Copy,
   Check,
@@ -41,23 +37,19 @@ import {
   Sparkles,
   BookOpen,
   Headphones,
-  Gauge,
   Pin,
   Palette,
-  Wrench,
   Settings,
   MessageSquare,
   ChevronDown,
-  ChevronUp,
   ChevronLeft,
   Home,
-  Layers,
-  Activity,
   Smartphone,
-  Video,
-  FileImage,
   Cloud,
   Database,
+  Search,
+  PanelLeft,
+  Zap,
 } from "lucide-react";
 import { FormattedTranslation } from "@/components/FormattedTranslation";
 import { toast } from "sonner";
@@ -82,6 +74,12 @@ import {
   restoreArticleFromTrash,
   permanentlyDeleteArticle,
 } from "@/lib/articleDeletion";
+import {
+  ADMIN_NAV_CATEGORIES,
+  ADMIN_TAB_TITLES,
+  findCategoryForTab,
+  isNavItemActive,
+} from "@/lib/adminNavConfig";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -97,32 +95,97 @@ import {
   DialogDescription,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { OfflineSyncAdmin } from "@/components/OfflineSyncAdmin";
-import { AuthorsAdmin } from "@/components/AuthorsAdmin";
-import { CategoriesAdmin } from "@/components/CategoriesAdmin";
-import { TagsAdmin } from "@/components/TagsAdmin";
-import { MenuAdmin } from "@/components/MenuAdmin";
-import { PagesAdmin } from "@/components/PagesAdmin";
-import { SocialLinksAdmin } from "@/components/SocialLinksAdmin";
 import { NewsletterBroadcastModal } from "@/components/NewsletterBroadcastModal";
-import { MessagesAdmin } from "@/components/MessagesAdmin";
-import { QuranExportAdmin } from "@/components/QuranExportAdmin";
-import { ArticlesBookExportAdmin } from "@/components/ArticlesBookExportAdmin";
-import { SurahAudioAdmin } from "@/components/SurahAudioAdmin";
 import { WordPressDashboardOverview } from "@/components/WordPressDashboardOverview";
-import { WordPressSettingsAdmin } from "@/components/WordPressSettingsAdmin";
-import { VisitorAnalyticsAdmin } from "@/components/VisitorAnalyticsAdmin";
-import { SeoCenterAdmin } from "@/components/SeoCenterAdmin";
-import { CloudflareD1StatusAdmin } from "@/components/CloudflareD1StatusAdmin";
-import { CloudflareAnalyticsAdmin } from "@/components/CloudflareAnalyticsAdmin";
-import { RegisteredUsersAdmin } from "@/components/RegisteredUsersAdmin";
-import { PostsExportImportAdmin } from "@/components/PostsExportImportAdmin";
-import { TwoFactorAdmin } from "@/components/TwoFactorAdmin";
-import { VideoTranscriberAdmin } from "@/components/VideoTranscriberAdmin";
-import { ImageToTextAdmin } from "@/components/ImageToTextAdmin";
+import { AdminCommandPalette } from "@/components/AdminCommandPalette";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
+
+const GoogleSearchConsolePerformance = lazy(() =>
+  import("@/components/GoogleSearchConsolePerformance").then((m) => ({
+    default: m.GoogleSearchConsolePerformance,
+  }))
+);
+const OfflineSyncAdmin = lazy(() =>
+  import("@/components/OfflineSyncAdmin").then((m) => ({ default: m.OfflineSyncAdmin }))
+);
+const AuthorsAdmin = lazy(() =>
+  import("@/components/AuthorsAdmin").then((m) => ({ default: m.AuthorsAdmin }))
+);
+const CategoriesAdmin = lazy(() =>
+  import("@/components/CategoriesAdmin").then((m) => ({ default: m.CategoriesAdmin }))
+);
+const TagsAdmin = lazy(() =>
+  import("@/components/TagsAdmin").then((m) => ({ default: m.TagsAdmin }))
+);
+const MenuAdmin = lazy(() =>
+  import("@/components/MenuAdmin").then((m) => ({ default: m.MenuAdmin }))
+);
+const PagesAdmin = lazy(() =>
+  import("@/components/PagesAdmin").then((m) => ({ default: m.PagesAdmin }))
+);
+const SocialLinksAdmin = lazy(() =>
+  import("@/components/SocialLinksAdmin").then((m) => ({ default: m.SocialLinksAdmin }))
+);
+const MessagesAdmin = lazy(() =>
+  import("@/components/MessagesAdmin").then((m) => ({ default: m.MessagesAdmin }))
+);
+const QuranExportAdmin = lazy(() =>
+  import("@/components/QuranExportAdmin").then((m) => ({ default: m.QuranExportAdmin }))
+);
+const ArticlesBookExportAdmin = lazy(() =>
+  import("@/components/ArticlesBookExportAdmin").then((m) => ({
+    default: m.ArticlesBookExportAdmin,
+  }))
+);
+const SurahAudioAdmin = lazy(() =>
+  import("@/components/SurahAudioAdmin").then((m) => ({ default: m.SurahAudioAdmin }))
+);
+const WordPressSettingsAdmin = lazy(() =>
+  import("@/components/WordPressSettingsAdmin").then((m) => ({
+    default: m.WordPressSettingsAdmin,
+  }))
+);
+const VisitorAnalyticsAdmin = lazy(() =>
+  import("@/components/VisitorAnalyticsAdmin").then((m) => ({
+    default: m.VisitorAnalyticsAdmin,
+  }))
+);
+const SeoCenterAdmin = lazy(() =>
+  import("@/components/SeoCenterAdmin").then((m) => ({ default: m.SeoCenterAdmin }))
+);
+const CloudflareD1StatusAdmin = lazy(() =>
+  import("@/components/CloudflareD1StatusAdmin").then((m) => ({
+    default: m.CloudflareD1StatusAdmin,
+  }))
+);
+const CloudflareAnalyticsAdmin = lazy(() =>
+  import("@/components/CloudflareAnalyticsAdmin").then((m) => ({
+    default: m.CloudflareAnalyticsAdmin,
+  }))
+);
+const RegisteredUsersAdmin = lazy(() =>
+  import("@/components/RegisteredUsersAdmin").then((m) => ({
+    default: m.RegisteredUsersAdmin,
+  }))
+);
+const PostsExportImportAdmin = lazy(() =>
+  import("@/components/PostsExportImportAdmin").then((m) => ({
+    default: m.PostsExportImportAdmin,
+  }))
+);
+const TwoFactorAdmin = lazy(() =>
+  import("@/components/TwoFactorAdmin").then((m) => ({ default: m.TwoFactorAdmin }))
+);
+const VideoTranscriberAdmin = lazy(() =>
+  import("@/components/VideoTranscriberAdmin").then((m) => ({
+    default: m.VideoTranscriberAdmin,
+  }))
+);
+const ImageToTextAdmin = lazy(() =>
+  import("@/components/ImageToTextAdmin").then((m) => ({ default: m.ImageToTextAdmin }))
+);
 import {
   exportToWordPressXml,
   exportToJson,
@@ -675,8 +738,37 @@ function AdminPage() {
   const search = Route.useSearch();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [activeTab, setActiveTab] = useState(search?.tab || "dashboard");
+  const [activeTab, setActiveTabState] = useState(search?.tab || "dashboard");
   const [importModalType, setImportModalType] = useState<"wordpress" | "blogger" | null>(null);
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [sidebarFilter, setSidebarFilter] = useState("");
+  const [openCategories, setOpenCategories] = useState<Record<string, boolean>>(() => {
+    const initialCat = findCategoryForTab(search?.tab || "dashboard");
+    return {
+      overview: true,
+      ...(initialCat ? { [initialCat.id]: true } : {}),
+    };
+  });
+
+  const setActiveTab = (nextTab: string) => {
+    setActiveTabState(nextTab);
+    setIsMobileMenuOpen(false);
+    setActionsMenuOpen(false);
+    setNewDropdown(false);
+    setUserDropdown(false);
+    const targetCat = findCategoryForTab(nextTab);
+    if (targetCat) {
+      setOpenCategories((prev) => (prev[targetCat.id] ? prev : { ...prev, [targetCat.id]: true }));
+    }
+    navigate({
+      to: "/admin",
+      search: nextTab === "dashboard" ? { tab: undefined } : { tab: nextTab },
+    });
+  };
+
+  const toggleCategory = (catId: string) => {
+    setOpenCategories((prev) => ({ ...prev, [catId]: !prev[catId] }));
+  };
 
   // Safety fallback: prevent admin loading spinner from hanging indefinitely
   const [authTimedOut, setAuthTimedOut] = useState(false);
@@ -685,6 +777,18 @@ function AdminPage() {
       setAuthTimedOut(true);
     }, 1500);
     return () => clearTimeout(timer);
+  }, []);
+
+  // Global Ctrl+K / Cmd+K Quick Jump Command Palette shortcut
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   const handleLogout = async () => {
@@ -699,7 +803,7 @@ function AdminPage() {
     }
   };
 
-  // WordPress UI states
+  // Sidebar & Header UI states
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() => {
     if (typeof window !== "undefined") {
       return localStorage.getItem("wp_admin_sidebar_collapsed") === "true";
@@ -707,21 +811,31 @@ function AdminPage() {
     return false;
   });
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [screenOptionsOpen, setScreenOptionsOpen] = useState(false);
-  const [helpOpen, setHelpOpen] = useState(false);
-  const [activeHelpTab, setActiveHelpTab] = useState<"overview" | "navigation">("overview");
   const { settings: designSettings, updateSettings: updateDesignSettings } = useAppDesignSettings();
   const mobileFloatingPopupEnabled = designSettings.mobileFloatingPopupEnabled;
   const setMobileFloatingPopupEnabled = (val: boolean) => {
     updateDesignSettings({ mobileFloatingPopupEnabled: val });
   };
 
-  // Dropdown states for Top Admin Bar
-  const [siteDropdown, setSiteDropdown] = useState(false);
+  // Dropdown states for Clean Top Bar
+  const [actionsMenuOpen, setActionsMenuOpen] = useState(false);
   const [newDropdown, setNewDropdown] = useState(false);
   const [userDropdown, setUserDropdown] = useState(false);
   const [purgingCfHeader, setPurgingCfHeader] = useState(false);
   const [flushingRedisHeader, setFlushingRedisHeader] = useState(false);
+
+  const handleToggleMobilePopup = () => {
+    const next = !mobileFloatingPopupEnabled;
+    setMobileFloatingPopupEnabled(next);
+    try {
+      localStorage.setItem("admin_mobile_floating_popup_enabled", String(next));
+    } catch {}
+    toast.success(
+      next
+        ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
+        : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
+    );
+  };
 
   const handleHeaderPurgeCloudflare = async () => {
     if (purgingCfHeader) return;
@@ -833,8 +947,11 @@ function AdminPage() {
   };
 
   useEffect(() => {
-    if (search?.tab) {
-      setActiveTab(search.tab);
+    const tab = search?.tab || "dashboard";
+    setActiveTabState(tab);
+    const cat = findCategoryForTab(tab);
+    if (cat) {
+      setOpenCategories((prev) => (prev[cat.id] ? prev : { ...prev, [cat.id]: true }));
     }
   }, [search?.tab]);
 
@@ -868,210 +985,25 @@ function AdminPage() {
     refetchInterval: 20000,
   });
 
-  // Authentic WordPress Hierarchical Navigation Structure
-  const wpNavMenu = [
-    {
-      id: "dashboard",
-      title: "ড্যাশবোর্ড",
-      icon: Gauge,
-      defaultTab: "dashboard",
-      subItems: [
-        { tab: "dashboard", label: "হোম (Home)" },
-        { tab: "d1-status", label: "Cloudflare D1 ডেটাবেজ" },
-        { tab: "offline", label: "আপডেট (Updates)" },
-      ],
-    },
-    {
-      id: "analytics",
-      title: "ভিজিটর অ্যানালিটিক্স",
-      icon: Activity,
-      defaultTab: "visitor-analytics",
-      badge: liveVisitorsCount > 0 ? liveVisitorsCount : undefined,
-      subItems: [
-        { tab: "visitor-analytics", label: "লাইভ ভিজিটর ও আইপি" },
-        { tab: "visitor-analytics", label: "ব্রাউজিং সময় ও গ্রাফ" },
-      ],
-    },
-    {
-      id: "cloudflare-traffic",
-      title: "ক্লাউডফ্লেয়ার ট্র্যাফিক",
-      icon: Cloud,
-      defaultTab: "cf-requests",
-      badge: "Edge",
-      subItems: [
-        { tab: "cf-requests", label: "অনুরোধ ও ট্রাফিক (Requests)" },
-        { tab: "cf-visitors", label: "ভিজিটর ও দেশ (Visitors)" },
-        { tab: "cf-performance", label: "পারফরম্যান্স ও স্পিড (Performance)" },
-        { tab: "cf-security", label: "নিরাপত্তা ও থ্রেট (Security)" },
-        { tab: "cf-cache", label: "ক্যাশ ও ব্যান্ডউইথ (Cache)" },
-        { tab: "cf-origin", label: "অরিজিন ও D1 (Origin & Workers)" },
-        { tab: "cf-dns", label: "ডিএনএস নেটওয়ার্ক (DNS)" },
-      ],
-    },
-    {
-      id: "seo",
-      title: "এসইও ও সার্চ ইঞ্জিন",
-      icon: Globe,
-      defaultTab: "seo-center",
-      subItems: [
-        { tab: "seo-gsc", label: "গুগল সার্চ কনসোল পারফরম্যান্স" },
-        { tab: "seo-center", label: "সার্চ কনসোল ও সাইটম্যাপ" },
-        { tab: "seo-center", label: "আর্টিকেল এসইও অডিট" },
-        { tab: "seo-center", label: "সার্চ ট্র্যাফিক ও রেফারেল" },
-      ],
-    },
-    {
-      id: "posts",
-      title: "পোস্টসমূহ",
-      icon: Pin,
-      defaultTab: "articles",
-      subItems: [
-        { tab: "articles", label: "সকল পোস্ট" },
-        { tab: "articles", label: "নতুন পোস্ট যোগ করুন" },
-        { tab: "categories", label: "ক্যাটাগরি" },
-        { tab: "tags", label: "ট্যাগসমূহ" },
-        { tab: "articles-book-export", label: "বই ও PDF পাবলিশার" },
-      ],
-    },
-    {
-      id: "quran",
-      title: "কুরআন ডেটা",
-      icon: BookOpen,
-      defaultTab: "translations",
-      subItems: [
-        { tab: "translations", label: "আয়াত ও অনুবাদ" },
-        { tab: "surah-audio", label: "সুরার অডিও" },
-        { tab: "quran-export", label: "PDF ও E-Book এক্সপোর্ট" },
-      ],
-    },
-    {
-      id: "reading-settings",
-      title: "পঠন ও লেয়ার অনুমতি",
-      icon: Layers,
-      defaultTab: "settings-reading",
-      subItems: [
-        { tab: "settings-reading", label: "লেয়ার ও এক্সেস কন্ট্রোল" },
-      ],
-    },
-    {
-      id: "pages",
-      title: "পেজসমূহ",
-      icon: FileCode,
-      defaultTab: "pages",
-      subItems: [
-        { tab: "pages", label: "সকল পেজ" },
-      ],
-    },
-    {
-      id: "messages",
-      title: "মন্তব্য ও বার্তা",
-      icon: MessageSquare,
-      badge: unreadMessagesCount,
-      defaultTab: "messages",
-      subItems: [
-        { tab: "messages", label: "সকল বার্তা" },
-      ],
-    },
-    {
-      id: "appearance",
-      title: "অ্যাপিয়ারেন্স",
-      icon: Palette,
-      defaultTab: "menu",
-      subItems: [
-        { tab: "menu", label: "মেনু কনফিগারেশন" },
-        { tab: "social", label: "ফুটার সোশ্যাল লিংক" },
-      ],
-    },
-    {
-      id: "users",
-      title: "ব্যবহারকারী",
-      icon: Users,
-      defaultTab: "registered-users",
-      subItems: [
-        { tab: "registered-users", label: "নিবন্ধিত অ্যাকাউন্ট ও লগইন" },
-        { tab: "roles", label: "ইউজার রোল ও পারমিশন" },
-        { tab: "2fa-security", label: "2FA সিকিউরিটি (Google Authenticator)" },
-        { tab: "subs", label: "নিউজলেটার গ্রাহক" },
-        { tab: "posts", label: "লেখক ও গবেষক" },
-      ],
-    },
-    {
-      id: "tools",
-      title: "টুলস",
-      icon: Wrench,
-      defaultTab: "import",
-      subItems: [
-        { tab: "video-transcriber", label: "ভিডিও ট্রান্সক্রিপশন ও টাইমস্ট্যাম্প" },
-        { tab: "image-to-text", label: "ইমেজ টু টেক্সট (OCR)" },
-        { tab: "import", label: "পোস্ট ইমপোর্ট ও এক্সপোর্ট" },
-        { tab: "export", label: "পোস্ট এক্সপোর্ট" },
-        { tab: "articles-book-export", label: "আর্টিকেল PDF ও বই তৈরি" },
-        { tab: "offline", label: "অফলাইন সিঙ্ক ও ক্যাশ" },
-        { tab: "d1-status", label: "Cloudflare D1 ও এজ স্ট্যাটাস" },
-      ],
-    },
-    {
-      id: "settings",
-      title: "সেটিংস",
-      icon: Settings,
-      defaultTab: "settings-general",
-      subItems: [
-        { tab: "settings-general", label: "সাধারণ (General)" },
-        { tab: "settings-header-footer", label: "হেডার ও ফুটার (Header & Footer)" },
-        { tab: "settings-social", label: "সোশ্যাল মিডিয়া ও শেয়ার (Social & Sharing)" },
-        { tab: "settings-audio", label: "অডিও ও মিডিয়া (Audio)" },
-        { tab: "settings-offline", label: "ক্লাউডফ্লেয়ার ও রেডিস ক্যাশ (Cloudflare & Redis)" },
-        { tab: "settings-discussion", label: "মন্তব্য ও যোগাযোগ (Discussion)" },
-        { tab: "turnstile", label: "টার্নস্টাইল সিকিউরিটি (Security)" },
-        { tab: "2fa-security", label: "2FA সিকিউরিটি (Google Authenticator)" },
-      ],
-    },
-  ];
+  const activeCategory = useMemo(() => findCategoryForTab(activeTab), [activeTab]);
 
-  const tabTitleMap: Record<string, string> = {
-    dashboard: "এডমিন ড্যাশবোর্ড ওভারভিউ",
-    "video-transcriber": "ভিডিও ট্রান্সক্রিপশন ও টাইমস্ট্যাম্প (Video Transcriber)",
-    "image-to-text": "ইমেজ টু টেক্সট ও ওসিআর (Image to Text OCR)",
-    "d1-status": "Cloudflare D1 SQLite ডেটাবেজ ও এজ স্ট্যাটাস (Cloudflare D1 Overview)",
-    "supabase-status": "Cloudflare D1 SQLite ডেটাবেজ ও এজ স্ট্যাটাস (Cloudflare D1 Overview)",
-    "visitor-analytics": "ভিজিটর ট্র্যাকিং ও অ্যানালিটিক্স (Visitor Analytics)",
-    "cloudflare-analytics": "ক্লাউডফ্লেয়ার এজ ও ট্র্যাফিক অ্যানালিটিক্স (Cloudflare Edge Analytics)",
-    "cf-requests": "ক্লাউডফ্লেয়ার: অনুরোধ ও ট্রাফিক (Requests & Traffic)",
-    "cf-visitors": "ক্লাউডফ্লেয়ার: ভিজিটর ও ভৌগোলিক অবস্থান (Visitors & Locations)",
-    "cf-performance": "ক্লাউডফ্লেয়ার: পারফরম্যান্স ও স্পিড (Performance & Speed)",
-    "cf-security": "ক্লাউডফ্লেয়ার: নিরাপত্তা ও থ্রেট প্রতিরোধ (Security & Threats)",
-    "cf-cache": "ক্লাউডফ্লেয়ার: ক্যাশ রেশিও ও ব্যান্ডউইথ (Cache & Bandwidth)",
-    "cf-origin": "ক্লাউডফ্লেয়ার: অরিজিন রেসপন্স ও D1 সীমা (Origin & Edge Workers)",
-    "cf-dns": "ক্লাউডফ্লেয়ার: এনিকাস্ট ডিএনএস নেটওয়ার্ক (Anycast DNS)",
-    "seo-center": "এসইও ও সার্চ ইঞ্জিন ম্যানেজমেন্ট (SEO Center)",
-    articles: "সকল পোস্ট ও প্রবন্ধ (Posts)",
-    import: "টুলস: পোস্ট ইমপোর্ট ও এক্সপোর্ট (Posts Import & Export)",
-    export: "টুলস: পোস্ট এক্সপোর্ট (Export Posts)",
-    translations: "কুরআন আয়াত ও অনুবাদ পরিচালনা",
-    "surah-audio": "সুরার অডিও কন্ট্রোল প্যানেল",
-    "quran-export": "কুরআন PDF ও E-Book এক্সপোর্টার",
-    "articles-book-export": "আর্টিকেল বই ও PDF পাবলিশার (Book & Print Exporter)",
-    posts: "লেখক ও গবেষকবৃন্দ (Authors)",
-    categories: "বিষয়ভিত্তিক ক্যাটাগরি (Categories)",
-    tags: "ট্যাগসমূহ (Tags)",
-    pages: "স্থির পেজসমূহ (Pages)",
-    messages: "ব্যবহারকারীর বার্তা ও ফিডব্যাক (Messages)",
-    menu: "হেডার ও নেভিগেশন মেনু (Menus)",
-    social: "ফুটার সোশ্যাল মিডিয়া লিংক (Social Links)",
-    "registered-users": "নিবন্ধিত অ্যাকাউন্ট ও সাইন-ইন তালিকা (Registered Users)",
-    roles: "অ্যাডমিন ও ইউজার রোল (Roles & Access)",
-    subs: "গ্রাহক ও ইউজার পারমিশন (Subscribers)",
-    "settings-general": "সাধারণ সেটিংস (General Settings)",
-    "settings-header-footer": "হেডার ও ফুটার সেটিংস (Header & Footer Settings)",
-    "settings-social": "সোশ্যাল মিডিয়া ও শেয়ার সেটিংস (Social Media & Sharing)",
-    "settings-reading": "পঠন ও লেয়ার অনুমতি (Reading Settings)",
-    "settings-audio": "অডিও ও মিডিয়া সেটিংস (Audio Settings)",
-    "settings-offline": "ক্লাউডফ্লেয়ার ও রেডিস ক্যাশ সেটিংস (Cloudflare & Redis Cache)",
-    "settings-discussion": "মন্তব্য ও যোগাযোগ সেটিংস (Discussion Settings)",
-    turnstile: "ক্লাউডফ্লেয়ার টার্নস্টাইল সিকিউরিটি কী (Security Settings)",
-    "2fa-security": "২-ফ্যাক্টর নিরাপত্তা ও গুগল প্রমাণীকরণ (2FA / Google Authenticator)",
-    offline: "অফলাইন ডেটা সিঙ্ক ও ক্যাশ স্ট্যাটাস",
-  };
+  const filteredCategories = useMemo(() => {
+    const q = sidebarFilter.trim().toLowerCase();
+    if (!q) return ADMIN_NAV_CATEGORIES;
+    return ADMIN_NAV_CATEGORIES.map((cat) => {
+      const catMatches =
+        cat.title.toLowerCase().includes(q) || cat.shortTitle.toLowerCase().includes(q);
+      const matchedItems = cat.items.filter(
+        (item) =>
+          item.label.toLowerCase().includes(q) ||
+          (item.subLabel && item.subLabel.toLowerCase().includes(q)) ||
+          item.keywords.toLowerCase().includes(q)
+      );
+      if (catMatches && matchedItems.length === 0) return cat;
+      if (matchedItems.length > 0) return { ...cat, items: matchedItems };
+      return null;
+    }).filter((c): c is NonNullable<typeof c> => c !== null);
+  }, [sidebarFilter]);
 
   if (!authTimedOut && (loading || (user && roleLoading))) {
     return (
@@ -1102,918 +1034,867 @@ function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f0f0f1] text-[#2c3338] dark:bg-[#121212] dark:text-[#f0f0f1] font-sans antialiased w-full max-w-full overflow-x-hidden">
+    <div className="min-h-screen bg-[#f4f3ef] text-[#2c3338] dark:bg-[#111316] dark:text-[#f0f0f1] font-sans antialiased w-full max-w-full overflow-x-hidden flex">
       {importModalType && (
         <InlineImportModal type={importModalType} onClose={() => setImportModalType(null)} />
       )}
 
-      {/* 1. TOP WORDPRESS ADMIN BAR (#wpadminbar) */}
-      <div
-        id="wpadminbar"
-        className="fixed top-0 left-0 right-0 h-8 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 z-50 flex items-center justify-between px-2 text-[13px] border-b border-[#c4aa82]/60 dark:border-[#b88e58]/35 select-none backdrop-blur-md shadow-xs contain-paint"
+      <AdminCommandPalette
+        open={commandOpen}
+        onOpenChange={setCommandOpen}
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        onPurgeCloudflare={handleHeaderPurgeCloudflare}
+        onFlushRedis={handleHeaderFlushRedis}
+        mobileFloatingPopupEnabled={mobileFloatingPopupEnabled}
+        onToggleMobilePopup={handleToggleMobilePopup}
+      />
+
+      {/* 1. WIDER DESKTOP LEFT SIDEBAR (260px expanded / 68px collapsed) */}
+      <aside
+        id="adminmenuwrap"
+        className={`fixed inset-y-0 left-0 z-40 hidden md:flex flex-col bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 border-r border-[#c4aa82]/60 dark:border-[#b88e58]/35 shadow-xl transition-all duration-200 select-none contain-paint ${
+          isSidebarCollapsed ? "w-[68px]" : "w-[260px]"
+        }`}
       >
         <PageHeroBackground intensity="subtle" fadeBottom={false} />
-        {/* Left Side */}
-        <div className="flex items-center gap-1 relative z-10">
-          {/* Mobile hamburger toggle */}
-          <button
-            type="button"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden flex items-center justify-center h-8 px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
-            title="মেনু টগল"
-          >
-            <MenuIcon className="size-4" />
-          </button>
 
-          {/* Qur'an Explorer Branded Logo with Dropdown */}
-          <div
-            className="relative flex items-center"
-            onMouseEnter={() => setSiteDropdown(true)}
-            onMouseLeave={() => setSiteDropdown(false)}
-          >
-            <Link
-              to="/"
-              className="flex items-center gap-2 h-8 px-2.5 hover:bg-white/40 dark:hover:bg-white/10 text-stone-800 dark:text-stone-200 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors group select-none"
-              title="কুরআন অন্বেষা — হোমপেজে যান (Visit Site)"
-            >
-              <QuranLogoBadge
-                className="h-6.5 w-6.5 rounded-[4px] shrink-0 shadow-xs"
-                iconClassName="size-3.5"
-              />
-              <div className="flex flex-col justify-center leading-none shrink-0">
-                <QuranExplorerLogo size="xs" />
-              </div>
-              <ChevronDown className="size-2.5 text-[#8c8f94] group-hover:text-[#ecd599] transition-transform ml-0.5" />
-            </Link>
-            {siteDropdown && (
-              <div
-                className="absolute left-0 top-8 w-52 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 py-1 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
-              >
-                <div className="px-3 py-1.5 font-bold text-stone-900 dark:text-stone-100 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25 bg-white/30 dark:bg-black/30 flex items-center justify-between">
-                  <span>কুরআন অন্বেষা</span>
-                  <span className="text-[10px] text-[#8e5a07] dark:text-[#ecd599] font-mono">v4.0.0</span>
-                </div>
-                <Link
-                  to="/"
-                  className="flex items-center justify-between px-3 py-1.5 hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors"
-                  onClick={() => setSiteDropdown(false)}
-                >
-                  <span className="flex items-center gap-1.5">
-                    <Home className="size-3 text-[#b07818] dark:text-[#ecd599]" />
-                    <span>ওয়েবসাইট দেখুন (Visit Site)</span>
-                  </span>
-                  <ExternalLink className="size-3 opacity-60" />
-                </Link>
-                <Link
-                  to="/readme"
-                  className="block px-3 py-1.5 hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors"
-                  onClick={() => setSiteDropdown(false)}
-                >
-                  অন্বেষা (Onnesha)
-                </Link>
-                <Link
-                  to="/contact"
-                  className="block px-3 py-1.5 hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors"
-                  onClick={() => setSiteDropdown(false)}
-                >
-                  সহায়তা ফোরাম (Support)
-                </Link>
-              </div>
-            )}
-          </div>
-
-          {/* Updates icon */}
-          <button
-            type="button"
-            onClick={() => setActiveTab("offline")}
-            className="flex items-center gap-1 h-8 px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
-            title="আপডেট ও অফলাইন সিঙ্ক"
-          >
-            <RefreshCw className="size-3" />
-            <span className="hidden sm:inline text-[11px]">0</span>
-          </button>
-
-          {/* Comments / Messages */}
-          <button
-            type="button"
-            onClick={() => setActiveTab("messages")}
-            className="flex items-center gap-1 h-8 px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
-            title="বার্তা ও ফিডব্যাক"
-          >
-            <MessageSquare className="size-3.5" />
-            {unreadMessagesCount > 0 && (
-              <span className="rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-1.5 py-0.2 text-[10px] font-bold text-white leading-none shadow-xs">
-                {unreadMessagesCount}
-              </span>
-            )}
-          </button>
-
-          {/* + New dropdown */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setNewDropdown(!newDropdown)}
-              className="flex items-center gap-1 h-8 px-2.5 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
-            >
-              <Plus className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
-              <span className="text-xs">নতুন</span>
-            </button>
-            {newDropdown && (
-              <div
-                className="absolute left-0 top-8 w-44 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 py-1 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
-                onMouseLeave={() => setNewDropdown(false)}
-              >
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("articles");
-                    setNewDropdown(false);
-                  }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer"
-                >
-                  <Pin className="size-3 text-[#b07818] dark:text-[#ecd599]" />
-                  <span>পোস্ট (Post)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("surah-audio");
-                    setNewDropdown(false);
-                  }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer"
-                >
-                  <Headphones className="size-3 text-[#b07818] dark:text-[#ecd599]" />
-                  <span>সুরার অডিও</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("pages");
-                    setNewDropdown(false);
-                  }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer"
-                >
-                  <FileCode className="size-3 text-[#b07818] dark:text-[#ecd599]" />
-                  <span>পেজ (Page)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("posts");
-                    setNewDropdown(false);
-                  }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer"
-                >
-                  <Users className="size-3 text-[#b07818] dark:text-[#ecd599]" />
-                  <span>লেখক ও গবেষক</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("categories");
-                    setNewDropdown(false);
-                  }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer"
-                >
-                  <FolderTree className="size-3 text-[#b07818] dark:text-[#ecd599]" />
-                  <span>ক্যাটাগরি</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("tags");
-                    setNewDropdown(false);
-                  }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer"
-                >
-                  <TagIcon className="size-3 text-[#b07818] dark:text-[#ecd599]" />
-                  <span>ট্যাগ (Tag)</span>
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Center/Right - Cloudflare & Redis Cache Quick Clear + Mobile Floating Popup Quick Toggle */}
-        <div className="flex items-center gap-1.5 ml-auto mr-3 relative z-10">
-          <button
-            type="button"
-            onClick={handleHeaderPurgeCloudflare}
-            disabled={purgingCfHeader}
-            className="flex items-center gap-1.5 h-6.5 px-2.5 rounded text-xs font-semibold cursor-pointer transition-all border bg-orange-500/20 text-orange-800 dark:text-orange-300 border-orange-500/40 hover:bg-orange-500/30 disabled:opacity-60"
-            title="ক্লাউডফ্লেয়ার এজ ক্যাশ এবং ব্রাউজার ক্যাশ ক্লিয়ার করুন (Purge Cloudflare Cache)"
-          >
-            {purgingCfHeader ? (
-              <Loader2 className="size-3.5 animate-spin" />
-            ) : (
-              <Cloud className="size-3.5" />
-            )}
-            <span className="hidden sm:inline">ক্লাউডফ্লেয়ার ক্যাশ ক্লিয়ার</span>
-            <span className="sm:hidden">CF ক্যাশ</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleHeaderFlushRedis}
-            disabled={flushingRedisHeader}
-            className="flex items-center gap-1.5 h-6.5 px-2.5 rounded text-xs font-semibold cursor-pointer transition-all border bg-rose-500/20 text-rose-800 dark:text-rose-300 border-rose-500/40 hover:bg-rose-500/30 disabled:opacity-60"
-            title="রেডিস ক্যাশ এবং ইন-মেমরি র‍্যাম ক্যাশ ক্লিয়ার করুন (Flush Redis Cache)"
-          >
-            {flushingRedisHeader ? (
-              <Loader2 className="size-3.5 animate-spin" />
-            ) : (
-              <Database className="size-3.5" />
-            )}
-            <span className="hidden sm:inline">রেডিস ক্যাশ ক্লিয়ার</span>
-            <span className="sm:hidden">Redis ক্যাশ</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              const next = !mobileFloatingPopupEnabled;
-              setMobileFloatingPopupEnabled(next);
-              try {
-                localStorage.setItem("admin_mobile_floating_popup_enabled", String(next));
-              } catch {}
-              toast.success(
-                next
-                  ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
-                  : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
-              );
-            }}
-            className={`hidden md:flex items-center gap-1.5 h-6.5 px-2.5 rounded text-xs font-semibold cursor-pointer transition-all border ${
-              mobileFloatingPopupEnabled
-                ? "bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/40 hover:bg-amber-500/30"
-                : "bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30"
-            }`}
-            title="মোবাইল ভিউতে আর্টিকেলে ফ্লোটিং অ্যাডমিন পপআপ চালু বা বন্ধ করুন"
-          >
-            <Smartphone className="size-3.5" />
-            <span>মোবাইল পপআপ: {mobileFloatingPopupEnabled ? "চালু (ON)" : "বন্ধ (OFF)"}</span>
-          </button>
-        </div>
-
-        {/* Right Side - Howdy, Admin */}
-        <div className="relative z-10">
-          <button
-            type="button"
-            onClick={() => setUserDropdown(!userDropdown)}
-            className="flex items-center gap-2 h-8 px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
-          >
-            <span className="text-xs hidden sm:inline">
-              হ্যালো, <strong className="text-stone-900 dark:text-stone-100 font-semibold">{user.email?.split("@")[0] || "admin"}</strong>
-            </span>
-            <div className="size-5 rounded-sm bg-gradient-to-br from-[#b07818] to-[#b88e58] text-white flex items-center justify-center text-[10px] font-bold uppercase select-none shadow-xs">
-              {(user.email?.[0] || "A").toUpperCase()}
-            </div>
-          </button>
-          {userDropdown && (
-            <div
-              className="absolute right-0 top-8 w-60 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 p-3 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
-              onMouseLeave={() => setUserDropdown(false)}
-            >
-              <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25">
-                <div className="size-9 rounded-sm bg-gradient-to-br from-[#b07818] to-[#b88e58] text-white flex items-center justify-center text-sm font-bold uppercase select-none shadow-xs">
-                  {(user.email?.[0] || "A").toUpperCase()}
-                </div>
-                <div className="overflow-hidden">
-                  <p className="font-semibold text-stone-900 dark:text-stone-100 truncate text-xs">{user.email}</p>
-                  <p className="text-[11px] text-[#8e5a07] dark:text-[#ecd599] font-medium">সুপার অ্যাডমিনিস্ট্রেটর</p>
-                </div>
-              </div>
-              <div className="pt-2.5 space-y-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("2fa-security");
-                    setUserDropdown(false);
-                  }}
-                  className="w-full text-left px-2 py-1.5 rounded hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer text-xs flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300 font-medium"
-                >
-                  <ShieldCheck className="size-3" />
-                  <span>২-ফ্যাক্টর নিরাপত্তা (2FA Settings)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("roles");
-                    setUserDropdown(false);
-                  }}
-                  className="w-full text-left px-2 py-1.5 rounded hover:bg-white/40 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer text-xs"
-                >
-                  প্রোফাইল ও পারমিশন দেখুন
-                </button>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="w-full text-left px-2 py-1.5 rounded text-red-500 hover:bg-red-500/15 hover:text-red-600 dark:hover:text-red-400 transition-colors cursor-pointer text-xs flex items-center gap-1.5"
-                >
-                  <LogOut className="size-3" />
-                  <span>লগআউট (Log Out)</span>
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* 2. MAIN LAYOUT: SIDEBAR + BODY */}
-      <div className="flex pt-8 min-h-screen w-full max-w-full overflow-x-hidden">
-        {/* DESKTOP WORDPRESS ADMIN MENU (#adminmenuwrap) */}
-        <aside
-          id="adminmenuwrap"
-          className={`fixed top-8 bottom-0 left-0 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 z-40 hidden md:flex flex-col justify-between select-none border-r border-[#c4aa82]/60 dark:border-[#b88e58]/35 shadow-xl transition-all duration-150 contain-paint ${
-            isSidebarCollapsed ? "w-12" : "w-[160px]"
+        {/* Sidebar Brand Header */}
+        <div
+          className={`relative z-10 h-14 shrink-0 border-b border-[#c4aa82]/40 dark:border-[#b88e58]/25 flex items-center bg-white/25 dark:bg-black/25 backdrop-blur-xs ${
+            isSidebarCollapsed ? "justify-center px-2" : "justify-between px-3.5"
           }`}
         >
-          <PageHeroBackground intensity="subtle" fadeBottom={false} />
-          <ul id="adminmenu" className="relative z-10 py-2 overflow-y-auto overflow-x-hidden flex-1">
-            {wpNavMenu.map((item) => {
-              const Icon = item.icon;
-              const isCurrent =
-                item.subItems.some((s) => s.tab === activeTab) ||
-                (item.id === "dashboard" && activeTab === "dashboard") ||
-                (item.id === "cloudflare-traffic" && (activeTab === "cloudflare-analytics" || (typeof activeTab === "string" && activeTab.startsWith("cf-"))));
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 min-w-0 group"
+            title="কুরআন অন্বেষা — ওয়েবসাইটে যান"
+          >
+            <QuranLogoBadge className="h-8 w-8 rounded-lg shrink-0 shadow-xs" iconClassName="size-4" />
+            {!isSidebarCollapsed && (
+              <div className="min-w-0 leading-tight">
+                <QuranExplorerLogo size="xs" />
+                <span className="block text-[10px] font-semibold text-[#8e5a07] dark:text-[#ecd599]/90 truncate mt-0.5">
+                  স্মার্ট অ্যাডমিন প্যানেল
+                </span>
+              </div>
+            )}
+          </Link>
+          {!isSidebarCollapsed && (
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              className="p-1.5 rounded-lg text-stone-600 dark:text-stone-300 hover:bg-white/50 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer shrink-0"
+              title="সাইডবার সংকুচিত করুন"
+            >
+              <ChevronLeft className="size-4" />
+            </button>
+          )}
+        </div>
+
+        {/* Inline Sidebar Menu Filter */}
+        {!isSidebarCollapsed && (
+          <div className="relative z-10 px-3 pt-3 pb-1.5 shrink-0">
+            <div className="relative">
+              <Search className="size-3.5 text-stone-500 dark:text-stone-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={sidebarFilter}
+                onChange={(e) => setSidebarFilter(e.target.value)}
+                placeholder="মেনু খুঁজুন..."
+                className="w-full h-8 pl-8 pr-7 rounded-lg bg-white/65 dark:bg-[#12171f]/75 border border-[#c4aa82]/50 dark:border-[#b88e58]/30 text-xs text-stone-800 dark:text-stone-100 placeholder:text-stone-500 dark:placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#b07818]/40 transition-all"
+              />
+              {sidebarFilter && (
+                <button
+                  type="button"
+                  onClick={() => setSidebarFilter("")}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-stone-500 hover:text-stone-800 dark:hover:text-white cursor-pointer"
+                  aria-label="খোঁজ মুছুন"
+                >
+                  <X className="size-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Categorized Navigation List */}
+        <nav
+          id="adminmenu"
+          className="relative z-10 flex-1 overflow-y-auto overflow-x-hidden px-2.5 py-2 space-y-1.5"
+        >
+          {filteredCategories.length === 0 ? (
+            !isSidebarCollapsed && (
+              <div className="px-3 py-6 text-center text-xs text-stone-500 dark:text-stone-400">
+                কোনো মেনু পাওয়া যায়নি
+              </div>
+            )
+          ) : (
+            filteredCategories.map((cat) => {
+              const CatIcon = cat.icon;
+              const isCatActive = cat.items.some((item) => isNavItemActive(item, activeTab));
+              const isSearching = sidebarFilter.trim().length > 0;
+              const isOpen = isSearching || Boolean(openCategories[cat.id]);
+
+              if (isSidebarCollapsed) {
+                return (
+                  <div key={cat.id} className="relative group flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab(cat.items[0]?.tab || "dashboard")}
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl transition-all cursor-pointer ${
+                        isCatActive
+                          ? "bg-gradient-to-br from-[#b07818] to-[#b88e58] text-white shadow-md"
+                          : "text-stone-700 dark:text-stone-300 hover:bg-white/55 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599]"
+                      }`}
+                      title={cat.title}
+                    >
+                      <CatIcon className="size-4.5" />
+                    </button>
+
+                    {/* Hover Flyout Menu in Collapsed Mode */}
+                    <div className="absolute left-[56px] top-0 hidden group-hover:block w-60 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-l-2 border-l-[#b88e58] z-50 rounded-r-xl py-1.5 backdrop-blur-md">
+                      <div className="px-3.5 py-1.5 font-bold text-xs text-[#8e5a07] dark:text-[#ecd599] border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25 bg-white/25 dark:bg-black/25 flex items-center gap-2">
+                        <CatIcon className="size-3.5" />
+                        <span>{cat.title}</span>
+                      </div>
+                      <ul className="py-1 max-h-80 overflow-y-auto">
+                        {cat.items.map((item) => {
+                          const ItemIcon = item.icon;
+                          const itemActive = isNavItemActive(item, activeTab);
+                          return (
+                            <li key={item.tab}>
+                              <button
+                                type="button"
+                                onClick={() => setActiveTab(item.tab)}
+                                className={`flex w-full items-center justify-between gap-2 px-3.5 py-2 text-left text-xs transition-colors cursor-pointer ${
+                                  itemActive
+                                    ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white font-semibold"
+                                    : "hover:bg-white/45 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599]"
+                                }`}
+                              >
+                                <span className="flex items-center gap-2 min-w-0">
+                                  <ItemIcon className="size-3.5 shrink-0" />
+                                  <span className="truncate">{item.label}</span>
+                                </span>
+                                {item.badgeType === "unreadMessages" && unreadMessagesCount > 0 && (
+                                  <span className="rounded-full bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white leading-none">
+                                    {unreadMessagesCount}
+                                  </span>
+                                )}
+                                {item.badgeType === "liveVisitors" && liveVisitorsCount > 0 && (
+                                  <span className="rounded-full bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white leading-none">
+                                    {liveVisitorsCount}
+                                  </span>
+                                )}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  </div>
+                );
+              }
 
               return (
-                <li key={item.id} className="relative group">
+                <div
+                  key={cat.id}
+                  className={`rounded-xl transition-colors ${
+                    isOpen ? "bg-white/20 dark:bg-black/15 pb-1" : ""
+                  }`}
+                >
                   <button
                     type="button"
-                    onClick={() => setActiveTab(item.defaultTab)}
-                    className={`relative flex w-full items-center transition-all duration-150 cursor-pointer ${
-                      isSidebarCollapsed ? "justify-center h-10 px-0" : "justify-between h-9 px-3"
-                    } ${
-                      isCurrent
-                        ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white font-semibold shadow-xs after:content-[''] after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:border-y-[5px] after:border-y-transparent after:border-r-[5px] after:border-r-[#f0f0f1] dark:after:border-r-[#121212]"
-                        : "text-stone-700 dark:text-stone-300 hover:bg-white/45 dark:hover:bg-white/5 hover:text-[#8e5a07] dark:hover:text-[#ecd599]"
+                    onClick={() => toggleCategory(cat.id)}
+                    className={`flex w-full items-center justify-between px-2.5 py-2 rounded-xl text-[11px] font-bold tracking-wide transition-colors cursor-pointer ${
+                      isCatActive
+                        ? "text-[#8e5a07] dark:text-[#ecd599]"
+                        : "text-stone-600 dark:text-stone-300 hover:bg-white/40 dark:hover:bg-white/5"
                     }`}
-                    title={isSidebarCollapsed ? item.title : undefined}
                   >
-                    <div className="flex items-center gap-2">
-                      <Icon className={`size-4 shrink-0 transition-colors ${isCurrent ? "text-white" : "text-[#94764d] dark:text-[#c4aa82]/85 group-hover:text-[#8e5a07] dark:group-hover:text-[#ecd599]"}`} />
-                      {!isSidebarCollapsed && (
-                        <span className="text-xs truncate">{item.title}</span>
+                    <span className="flex items-center gap-2 min-w-0">
+                      <CatIcon className="size-3.5 shrink-0 opacity-85" />
+                      <span className="truncate">{cat.title}</span>
+                    </span>
+                    <span className="flex items-center gap-1.5 shrink-0">
+                      {!isOpen && cat.id === "overview" && liveVisitorsCount > 0 && (
+                        <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" title="লাইভ ভিজিটর" />
                       )}
-                    </div>
-                    {!isSidebarCollapsed && typeof item.badge === "number" && item.badge > 0 && (
-                      <span className="rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-1.5 py-0.2 text-[10px] font-bold text-white leading-none shadow-xs">
-                        {item.badge}
-                      </span>
-                    )}
+                      {!isOpen && cat.id === "growth-users" && unreadMessagesCount > 0 && (
+                        <span className="rounded-full bg-red-600 px-1.5 py-0.2 text-[9px] font-bold text-white leading-tight">
+                          {unreadMessagesCount}
+                        </span>
+                      )}
+                      <ChevronDown
+                        className={`size-3.5 opacity-65 transition-transform duration-150 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </span>
                   </button>
 
-                  {/* Expanded Submenu */}
-                  {!isSidebarCollapsed && isCurrent && item.subItems.length > 0 && (
-                    <ul className="bg-white/35 dark:bg-[#12171f]/65 backdrop-blur-md py-1 border-y border-[#c4aa82]/30 dark:border-[#b88e58]/20">
-                      {item.subItems.map((sub, sIdx) => {
-                        const isSubActive = activeTab === sub.tab;
+                  {isOpen && (
+                    <ul className="mt-0.5 space-y-0.5 px-1.5">
+                      {cat.items.map((item) => {
+                        const ItemIcon = item.icon;
+                        const active = isNavItemActive(item, activeTab);
                         return (
-                          <li key={sIdx}>
+                          <li key={item.tab}>
                             <button
                               type="button"
-                              onClick={() => setActiveTab(sub.tab)}
-                              className={`flex w-full items-center pl-7 pr-3 py-1.5 text-left text-[11px] transition-all cursor-pointer ${
-                                isSubActive
-                                  ? "text-[#8e5a07] dark:text-[#ecd599] font-bold bg-[#b88e58]/15 border-l-2 border-[#b88e58]"
-                                  : "text-stone-600 dark:text-stone-400 hover:text-[#8e5a07] dark:hover:text-[#ecd599] hover:bg-white/35 dark:hover:bg-white/5"
+                              onClick={() => setActiveTab(item.tab)}
+                              className={`flex w-full items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left transition-all cursor-pointer ${
+                                active
+                                  ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white font-semibold shadow-sm"
+                                  : "text-stone-700 dark:text-stone-300 hover:bg-white/55 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599]"
                               }`}
                             >
-                              <span>{sub.label}</span>
+                              <span className="flex items-center gap-2.5 min-w-0">
+                                <ItemIcon
+                                  className={`size-4 shrink-0 ${
+                                    active
+                                      ? "text-white"
+                                      : "text-[#94764d] dark:text-[#c4aa82]/85"
+                                  }`}
+                                />
+                                <span className="text-[12.5px] leading-snug truncate">
+                                  {item.label}
+                                </span>
+                              </span>
+
+                              {item.badgeType === "liveVisitors" && liveVisitorsCount > 0 && (
+                                <span
+                                  className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${
+                                    active
+                                      ? "bg-white/25 text-white"
+                                      : "bg-emerald-500/20 text-emerald-700 dark:text-emerald-300"
+                                  }`}
+                                >
+                                  {liveVisitorsCount}
+                                </span>
+                              )}
+                              {item.badgeType === "unreadMessages" && unreadMessagesCount > 0 && (
+                                <span className="shrink-0 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-1.5 py-0.5 text-[10px] font-bold text-white leading-none shadow-xs">
+                                  {unreadMessagesCount}
+                                </span>
+                              )}
+                              {item.badgeType === "ai" && (
+                                <span
+                                  className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider leading-none ${
+                                    active
+                                      ? "bg-white/25 text-white"
+                                      : "bg-amber-500/20 text-amber-800 dark:text-[#ecd599]"
+                                  }`}
+                                >
+                                  AI
+                                </span>
+                              )}
+                              {item.badgeType === "edge" && (
+                                <span
+                                  className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider leading-none ${
+                                    active
+                                      ? "bg-white/25 text-white"
+                                      : "bg-sky-500/20 text-sky-700 dark:text-sky-300"
+                                  }`}
+                                >
+                                  Edge
+                                </span>
+                              )}
                             </button>
                           </li>
                         );
                       })}
                     </ul>
                   )}
-
-                  {/* Hover Floating Flyout in Collapsed Mode */}
-                  {isSidebarCollapsed && (
-                    <div className="absolute left-12 top-0 hidden group-hover:block w-48 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-l-2 border-l-[#b88e58] z-50 rounded-r-lg py-1 backdrop-blur-md overflow-hidden">
-                      <div className="px-3 py-1.5 font-bold text-xs text-[#8e5a07] dark:text-[#ecd599] border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25 bg-white/20 dark:bg-black/20">
-                        {item.title}
-                      </div>
-                      <ul>
-                        {item.subItems.map((sub, sIdx) => (
-                          <li key={sIdx}>
-                            <button
-                              type="button"
-                              onClick={() => setActiveTab(sub.tab)}
-                              className={`block w-full text-left px-3 py-1.5 text-xs transition-colors cursor-pointer ${
-                                activeTab === sub.tab
-                                  ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white font-semibold"
-                                  : "hover:bg-white/40 dark:hover:bg-white/5 hover:text-[#8e5a07] dark:hover:text-[#ecd599]"
-                              }`}
-                            >
-                              {sub.label}
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </li>
+                </div>
               );
-            })}
-          </ul>
+            })
+          )}
+        </nav>
 
-          {/* WordPress Collapse Menu Button */}
-          <div className="relative z-10 border-t border-[#c4aa82]/40 dark:border-[#b88e58]/25 p-1.5 bg-white/20 dark:bg-black/20 backdrop-blur-xs">
+        {/* Sidebar Bottom Bar */}
+        <div className="relative z-10 border-t border-[#c4aa82]/40 dark:border-[#b88e58]/25 p-2.5 bg-white/20 dark:bg-black/20 backdrop-blur-xs shrink-0">
+          {isSidebarCollapsed ? (
             <button
               type="button"
               onClick={toggleSidebar}
-              className={`flex w-full items-center gap-2 px-2.5 py-1.5 text-[11px] text-stone-600 dark:text-stone-400 hover:text-[#8e5a07] dark:hover:text-[#ecd599] hover:bg-white/40 dark:hover:bg-white/10 rounded transition-colors cursor-pointer ${
-                isSidebarCollapsed ? "justify-center" : ""
-              }`}
-              title={isSidebarCollapsed ? "মেনু প্রসারিত করুন" : "মেনু সংকুচিত করুন"}
+              className="flex w-full items-center justify-center py-2 rounded-lg text-stone-700 dark:text-stone-300 hover:bg-white/50 dark:hover:bg-white/10 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
+              title="সাইডবার প্রসারিত করুন"
             >
-              {isSidebarCollapsed ? (
-                <ChevronRight className="size-4" />
-              ) : (
-                <>
-                  <ChevronLeft className="size-4" />
-                  <span>মেনু সংকুচিত করুন</span>
-                </>
-              )}
+              <ChevronRight className="size-4" />
             </button>
-          </div>
-        </aside>
-
-        {/* MOBILE DRAWER OVERLAY & MENU */}
-        {isMobileMenuOpen && (
-          <div className="fixed inset-0 z-50 md:hidden flex">
-            <div
-              className="fixed inset-0 bg-black/60 backdrop-blur-xs"
-              onClick={() => setIsMobileMenuOpen(false)}
-            />
-            <div className="relative w-64 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 h-full overflow-y-auto flex flex-col justify-between z-10 border-r border-[#c4aa82]/60 dark:border-[#b88e58]/35 shadow-2xl contain-paint">
-              <PageHeroBackground intensity="subtle" fadeBottom={false} />
-              <div className="relative z-10">
-                <div className="flex items-center justify-between p-3 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25 bg-white/20 dark:bg-black/30 backdrop-blur-xs">
-                  <Link
-                    to="/"
-                    className="flex items-center gap-2 select-none group"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    title="কুরআন অন্বেষা — হোমপেজে যান"
-                  >
-                    <QuranLogoBadge
-                      className="h-7 w-7 rounded-[4px] shrink-0 shadow-xs"
-                      iconClassName="size-4"
-                    />
-                    <div className="flex flex-col justify-center leading-none">
-                      <QuranExplorerLogo size="xs" />
-                    </div>
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="p-1 hover:bg-black/10 dark:hover:bg-white/10 text-stone-600 dark:text-stone-300 rounded transition-colors"
-                  >
-                    <X className="size-4" />
-                  </button>
-                </div>
-                <ul className="py-2">
-                  {wpNavMenu.map((item) => {
-                    const Icon = item.icon;
-                    const isCurrent =
-                      item.subItems.some((s) => s.tab === activeTab) ||
-                      (item.id === "dashboard" && activeTab === "dashboard") ||
-                      (item.id === "cloudflare-traffic" && (activeTab === "cloudflare-analytics" || (typeof activeTab === "string" && activeTab.startsWith("cf-"))));
-                    return (
-                      <li key={item.id}>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setActiveTab(item.defaultTab);
-                            setIsMobileMenuOpen(false);
-                          }}
-                          className={`flex w-full items-center justify-between px-3.5 py-2 text-xs transition-all cursor-pointer ${
-                            isCurrent
-                              ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white font-semibold shadow-xs"
-                              : "text-stone-700 dark:text-stone-300 hover:bg-white/40 dark:hover:bg-white/5 hover:text-[#8e5a07] dark:hover:text-[#ecd599]"
-                          }`}
-                        >
-                          <div className="flex items-center gap-2.5">
-                            <Icon className={`size-4 ${isCurrent ? "text-white" : "text-[#94764d] dark:text-[#c4aa82]/85"}`} />
-                            <span>{item.title}</span>
-                          </div>
-                          {typeof item.badge === "number" && item.badge > 0 && (
-                            <span className="rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-1.5 py-0.2 text-[10px] font-bold text-white shadow-xs">
-                              {item.badge}
-                            </span>
-                          )}
-                        </button>
-                        {isCurrent && item.subItems.length > 0 && (
-                          <ul className="bg-white/35 dark:bg-[#12171f]/65 backdrop-blur-md py-1 border-y border-[#c4aa82]/30 dark:border-[#b88e58]/20">
-                            {item.subItems.map((sub, sIdx) => (
-                              <li key={sIdx}>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setActiveTab(sub.tab);
-                                    setIsMobileMenuOpen(false);
-                                  }}
-                                  className={`block w-full text-left pl-9 pr-3 py-1.5 text-[11px] transition-colors ${
-                                    activeTab === sub.tab
-                                      ? "text-[#8e5a07] dark:text-[#ecd599] font-bold bg-[#b88e58]/15 border-l-2 border-[#b88e58]"
-                                      : "text-stone-600 dark:text-stone-400 hover:text-[#8e5a07] dark:hover:text-[#ecd599] hover:bg-white/35 dark:hover:bg-white/5"
-                                  }`}
-                                >
-                                  {sub.label}
-                                </button>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-              <div className="relative z-10 p-3 border-t border-[#c4aa82]/30 dark:border-[#b88e58]/20 text-[11px] text-stone-500 dark:text-stone-400 text-center bg-white/10 dark:bg-black/20">
-                এডমিন ড্যাশবোর্ড &bull; v4.0.0
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* 3. MAIN WORDPRESS CONTENT BODY (#wpbody) */}
-        <div
-          id="wpbody"
-          className={`flex-1 min-w-0 w-full max-w-full overflow-x-hidden transition-all duration-150 ${
-            isSidebarCollapsed ? "md:ml-12" : "md:ml-[160px]"
-          }`}
-        >
-          {/* SCREEN META: SCREEN OPTIONS & HELP TOGGLE BUTTONS */}
-          <div className="flex justify-end gap-1 px-4 sm:px-6 pt-1 select-none flex-wrap">
-            <button
-              type="button"
-              onClick={() => {
-                const next = !mobileFloatingPopupEnabled;
-                setMobileFloatingPopupEnabled(next);
-                try {
-                  localStorage.setItem("admin_mobile_floating_popup_enabled", String(next));
-                } catch {}
-                toast.success(
-                  next
-                    ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
-                    : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
-                );
-              }}
-              className={`inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold border border-t-0 border-[#c3c4c7] dark:border-[#3c434a] rounded-b transition-colors cursor-pointer shadow-2xs ${
-                mobileFloatingPopupEnabled
-                  ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 hover:bg-amber-500/25"
-                  : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25"
-              }`}
-              title="মোবাইল ভিউতে আর্টিকেলে ভাসমান অ্যাডমিন পপআপ প্রদর্শন নিয়ন্ত্রণ করুন"
-            >
-              <Smartphone className="size-3" />
-              <span>মোবাইল পপআপ: {mobileFloatingPopupEnabled ? "চালু (ON)" : "বন্ধ (OFF)"}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setHelpOpen(!helpOpen);
-                if (screenOptionsOpen) setScreenOptionsOpen(false);
-              }}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium border border-t-0 border-[#c3c4c7] dark:border-[#3c434a] rounded-b transition-colors cursor-pointer ${
-                helpOpen
-                  ? "bg-white dark:bg-[#1e1e1e] text-[#2271b1] shadow-xs"
-                  : "bg-[#f0f0f1] dark:bg-[#2c3338] text-[#50575e] dark:text-[#a7aaad] hover:bg-white dark:hover:bg-[#1e1e1e]"
-              }`}
-            >
-              <span>সহায়তা (Help)</span>
-              {helpOpen ? <ChevronUp className="size-3" /> : <ChevronDown className="size-3" />}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setScreenOptionsOpen(!screenOptionsOpen);
-                if (helpOpen) setHelpOpen(false);
-              }}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium border border-t-0 border-[#c3c4c7] dark:border-[#3c434a] rounded-b transition-colors cursor-pointer ${
-                screenOptionsOpen
-                  ? "bg-white dark:bg-[#1e1e1e] text-[#2271b1] shadow-xs"
-                  : "bg-[#f0f0f1] dark:bg-[#2c3338] text-[#50575e] dark:text-[#a7aaad] hover:bg-white dark:hover:bg-[#1e1e1e]"
-              }`}
-            >
-              <span>স্ক্রিন অপশন (Screen Options)</span>
-              {screenOptionsOpen ? <ChevronUp className="size-3" /> : <ChevronDown className="size-3" />}
-            </button>
-          </div>
-
-          {/* SLIDE DOWN HELP PANEL */}
-          {helpOpen && (
-            <div className="bg-white dark:bg-[#1e1e1e] border-b border-[#c3c4c7] dark:border-[#3c434a] p-4 shadow-sm mx-4 sm:mx-6 mb-4 rounded-b text-xs transition-all">
-              <div className="flex flex-col sm:flex-row gap-4">
-                <div className="sm:w-48 border-b sm:border-b-0 sm:border-r border-[#dcdcde] dark:border-[#3c434a] pr-3 space-y-1">
-                  <button
-                    type="button"
-                    onClick={() => setActiveHelpTab("overview")}
-                    className={`block w-full text-left px-2 py-1.5 rounded text-xs cursor-pointer ${
-                      activeHelpTab === "overview"
-                        ? "bg-[#2271b1] text-white font-medium"
-                        : "text-[#50575e] dark:text-[#a7aaad] hover:bg-slate-100 dark:hover:bg-slate-800"
-                    }`}
-                  >
-                    সংক্ষিপ্ত বিবরণ (Overview)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveHelpTab("navigation")}
-                    className={`block w-full text-left px-2 py-1.5 rounded text-xs cursor-pointer ${
-                      activeHelpTab === "navigation"
-                        ? "bg-[#2271b1] text-white font-medium"
-                        : "text-[#50575e] dark:text-[#a7aaad] hover:bg-slate-100 dark:hover:bg-slate-800"
-                    }`}
-                  >
-                    ন্যাভিগেশন নির্দেশিকা
-                  </button>
-                </div>
-                <div className="flex-1 space-y-2 text-[#50575e] dark:text-[#c3c4c7] leading-relaxed">
-                  {activeHelpTab === "overview" ? (
-                    <div>
-                      <h3 className="font-bold text-[#1d2327] dark:text-white mb-1">
-                        এডমিন ড্যাশবোর্ড ওভারভিউ
-                      </h3>
-                      <p>
-                        কুরআন অন্বেষার নতুন এডমিন ড্যাশবোর্ডে আপনাকে স্বাগতম। এই প্যানেল থেকে আপনি সম্পূর্ণ ওয়েবসাইট, আর্টিকেল, কুরআনের আয়াত ও অনুবাদ, অডিও তেলাওয়াত, এবং ব্যবহারকারী রোল নিয়ন্ত্রণ করতে পারবেন।
-                      </p>
-                    </div>
-                  ) : (
-                    <div>
-                      <h3 className="font-bold text-[#1d2327] dark:text-white mb-1">
-                        ন্যাভিগেশন ও ব্যবহার পদ্ধতি
-                      </h3>
-                      <p>
-                        বামের সাইডবার মেনু থেকে যেকোনো সেকশনে প্রবেশ করতে পারেন। উপরের কালো অ্যাডমিন বার দিয়ে দ্রুত নতুন পোস্ট যুক্ত করা, বার্তা দেখা ও সরাসরি লাইভ ওয়েবসাইট ব্রাউজ করা যায়।
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </div>
+          ) : (
+            <div className="flex items-center justify-between gap-2 px-1">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors"
+              >
+                <ExternalLink className="size-3.5" />
+                <span>সাইট ভিজিট করুন</span>
+              </Link>
+              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/45 dark:bg-black/30 text-stone-600 dark:text-stone-300">
+                v4.0
+              </span>
             </div>
           )}
+        </div>
+      </aside>
 
-          {/* SLIDE DOWN SCREEN OPTIONS PANEL */}
-          {screenOptionsOpen && (
-            <div className="bg-white dark:bg-[#1e1e1e] border-b border-[#c3c4c7] dark:border-[#3c434a] p-4 shadow-sm mx-4 sm:mx-6 mb-4 rounded-b text-xs transition-all">
-              <h4 className="font-bold text-[#1d2327] dark:text-white mb-2">
-                স্ক্রিনে উপাদান প্রদর্শন করুন (Show on screen)
-              </h4>
-              <div className="flex flex-wrap gap-4 text-xs">
-                <label className="flex items-center gap-1.5 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={visibleWidgets.welcome}
-                    onChange={() => toggleWidget("welcome")}
-                    className="rounded border-[#8c8f94] text-[#2271b1] focus:ring-[#2271b1]"
-                  />
-                  <span>স্বাগতম প্যানেল (Welcome Panel)</span>
-                </label>
-                <label className="flex items-center gap-1.5 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={visibleWidgets.atAGlance}
-                    onChange={() => toggleWidget("atAGlance")}
-                    className="rounded border-[#8c8f94] text-[#2271b1] focus:ring-[#2271b1]"
-                  />
-                  <span>এক নজরে (At a Glance)</span>
-                </label>
-                <label className="flex items-center gap-1.5 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={visibleWidgets.quickDraft}
-                    onChange={() => toggleWidget("quickDraft")}
-                    className="rounded border-[#8c8f94] text-[#2271b1] focus:ring-[#2271b1]"
-                  />
-                  <span>দ্রুত খসড়া (Quick Draft)</span>
-                </label>
-                <label className="flex items-center gap-1.5 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={visibleWidgets.recentActivity}
-                    onChange={() => toggleWidget("recentActivity")}
-                    className="rounded border-[#8c8f94] text-[#2271b1] focus:ring-[#2271b1]"
-                  />
-                  <span>সাম্প্রতিক কার্যকলাপ (Activity)</span>
-                </label>
-                <label className="flex items-center gap-1.5 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={visibleWidgets.siteHealth}
-                    onChange={() => toggleWidget("siteHealth")}
-                    className="rounded border-[#8c8f94] text-[#2271b1] focus:ring-[#2271b1]"
-                  />
-                  <span>সাইট হেলথ ও সার্ভার স্ট্যাটাস</span>
-                </label>
-                <label className="flex items-center gap-1.5 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={visibleWidgets.visitorAnalytics}
-                    onChange={() => toggleWidget("visitorAnalytics")}
-                    className="rounded border-[#8c8f94] text-[#2271b1] focus:ring-[#2271b1]"
-                  />
-                  <span>লাইভ ভিজিটর ও ব্রাউজিং সময়</span>
-                </label>
-                <label className="flex items-center gap-1.5 cursor-pointer border-l border-[#dcdcde] dark:border-[#3c434a] pl-3 ml-2 font-medium">
-                  <input
-                    type="checkbox"
-                    checked={mobileFloatingPopupEnabled}
-                    onChange={(e) => {
-                      const next = e.target.checked;
-                      setMobileFloatingPopupEnabled(next);
-                      try {
-                        localStorage.setItem("admin_mobile_floating_popup_enabled", String(next));
-                      } catch {}
-                      toast.success(
-                        next
-                          ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
-                          : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
-                      );
-                    }}
-                    className="rounded border-[#8c8f94] text-[#2271b1] focus:ring-[#2271b1]"
-                  />
-                  <span>মোবাইল ভিউতে ভাসমান পপআপ (Mobile Popup)</span>
-                </label>
-              </div>
-            </div>
-          )}
-
-          {/* MAIN CONTENT AREA CONTAINER */}
-          <main className="p-3 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full min-w-0 pb-20 sm:pb-24 lg:pb-8">
-            {/* LUXURY HERO-STYLE DUAL CTA ACTIONS (ভিডিও ট্রান্সক্রিপশন ও ইমেজ টু টেক্সট) */}
-            <div className="mb-6 relative overflow-hidden rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 bg-[var(--gradient-hero)] p-5 shadow-xl contain-paint transition-colors duration-300">
-              <PageHeroBackground intensity="subtle" fadeBottom={false} />
-
-              <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                <div className="space-y-1.5">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[11px] font-bold text-amber-800 dark:text-[#ecd599] shadow-2xs">
-                    <Sparkles className="size-3 text-amber-500 dark:text-[#ecd599] animate-pulse" />
-                    <span>কুরআন অন্বেষা — এআই ও মাল্টিমিডিয়া কনভার্টার</span>
-                  </div>
-                  <h2 className="text-base sm:text-lg font-bold text-[#1e150f] dark:text-white font-serif">
-                    ভিডিও ট্রান্সক্রিপশন ও ইমেজ টু টেক্সট (OCR)
-                  </h2>
-                  <p className="text-xs text-[#50575e] dark:text-[#c3c4c7] max-w-xl">
-                    ইউটিউব ও ফেসবুক ভিডিওর টাইমস্ট্যাম্পসহ নিখুঁত স্ক্রিপ্ট এবং যেকোনো পাতার ছবি থেকে তাত্ক্ষণিক বাংলা, আরবি ও ইংরেজি টেক্সট এক্সট্রাক্ট করুন।
-                  </p>
+      {/* 2. MOBILE WIDER DRAWER (w-72) */}
+      {isMobileMenuOpen && (
+        <div className="fixed inset-0 z-50 md:hidden flex">
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+            onClick={() => setIsMobileMenuOpen(false)}
+          />
+          <div className="relative w-72 max-w-[85vw] bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 h-full flex flex-col z-10 border-r border-[#c4aa82]/60 dark:border-[#b88e58]/35 shadow-2xl contain-paint">
+            <PageHeroBackground intensity="subtle" fadeBottom={false} />
+            <div className="relative z-10 flex items-center justify-between px-3.5 h-14 border-b border-[#c4aa82]/40 dark:border-[#b88e58]/25 bg-white/25 dark:bg-black/25 shrink-0">
+              <Link
+                to="/"
+                className="flex items-center gap-2.5 select-none"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <QuranLogoBadge className="h-7 w-7 rounded-md shrink-0 shadow-xs" iconClassName="size-3.5" />
+                <div className="leading-tight">
+                  <QuranExplorerLogo size="xs" />
+                  <span className="block text-[10px] font-semibold text-[#8e5a07] dark:text-[#ecd599]">
+                    অ্যাডমিন নেভিগেশন
+                  </span>
                 </div>
-
-                {/* 2 PROMINENT CTA BUTTONS */}
-                <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full md:w-auto shrink-0">
-                  {/* CTA BUTTON 1: VIDEO TRANSCRIBER */}
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("video-transcriber")}
-                    className={`group relative flex-1 sm:flex-initial flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all duration-200 cursor-pointer shadow-md hover:shadow-xl active:scale-[0.98] ${
-                      activeTab === "video-transcriber"
-                        ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white border-transparent ring-2 ring-[#b88e58]/50"
-                        : "bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md text-[#1e150f] dark:text-white border-[#c4aa82]/50 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/60 hover:border-[#b88e58] dark:hover:border-[#ecd599]"
-                    }`}
-                  >
-                    <div className="p-2 rounded-lg bg-amber-500/15 dark:bg-amber-500/20 text-[#a16e03] dark:text-[#ecd599] shrink-0 group-hover:scale-110 transition-transform">
-                      <Video className="size-5" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-xs sm:text-sm font-bold tracking-tight text-[#1e150f] dark:text-white">
-                          ভিডিও ট্রান্সক্রিপশন ও টাইমস্ট্যাম্প
-                        </span>
-                        <Sparkles className="size-3 text-[#b07818] dark:text-[#ecd599] animate-pulse shrink-0" />
-                      </div>
-                      <p className="text-[10px] text-[#675b4c] dark:text-[#ecd599]/90 truncate">
-                        YouTube ও FB ভিডিও • ১+ ঘণ্টা • সব ভাষা
-                      </p>
-                    </div>
-                  </button>
-
-                  {/* CTA BUTTON 2: IMAGE TO TEXT OCR */}
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("image-to-text")}
-                    className={`group relative flex-1 sm:flex-initial flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all duration-200 cursor-pointer shadow-md hover:shadow-xl active:scale-[0.98] ${
-                      activeTab === "image-to-text"
-                        ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white border-transparent ring-2 ring-[#b88e58]/50"
-                        : "bg-white/45 dark:bg-[#12171f]/60 backdrop-blur-md text-[#1e150f] dark:text-white border-[#c4aa82]/50 dark:border-[#b88e58]/35 border-t-[1.5px] border-t-[#dfc7a5] dark:border-t-[#ecd599]/70 border-b-2 border-b-[#b3946a]/35 dark:border-b-black/60 hover:border-[#b88e58] dark:hover:border-[#ecd599]"
-                    }`}
-                  >
-                    <div className="p-2 rounded-lg bg-amber-500/15 dark:bg-amber-500/20 text-[#a16e03] dark:text-[#ecd599] shrink-0 group-hover:scale-110 transition-transform">
-                      <FileImage className="size-5" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-xs sm:text-sm font-bold tracking-tight text-[#1e150f] dark:text-white">
-                          ইমেজ টু টেক্সট (OCR)
-                        </span>
-                        <Sparkles className="size-3 text-[#b07818] dark:text-[#ecd599] animate-pulse shrink-0" />
-                      </div>
-                      <p className="text-[10px] text-[#675b4c] dark:text-muted-foreground truncate">
-                        ছবি আপলোড / Ctrl+V • বাংলা, আরবি ও ইংরেজি
-                      </p>
-                    </div>
-                  </button>
-                </div>
-              </div>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="p-1.5 hover:bg-black/10 dark:hover:bg-white/10 text-stone-600 dark:text-stone-300 rounded-lg transition-colors cursor-pointer"
+              >
+                <X className="size-4" />
+              </button>
             </div>
 
-            {/* WORDPRESS PAGE HEADER */}
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#c3c4c7]/60 dark:border-[#3c434a]">
-              <div className="flex items-center gap-3">
-                <h1 className="text-[23px] font-normal leading-[1.3] text-[#1d2327] dark:text-[#f0f0f1]">
-                  {tabTitleMap[activeTab] || "ড্যাশবোর্ড"}
-                </h1>
-                {activeTab === "articles" && (
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const el = document.getElementById("article-editor-top");
-                        if (el) {
-                          el.scrollIntoView({ behavior: "smooth" });
-                        }
-                      }}
-                      className="border border-[#2271b1] text-[#2271b1] hover:bg-[#2271b1] hover:text-white text-xs px-2.5 py-1 rounded bg-[#f6f7f7] dark:bg-[#2c3338] font-medium transition-colors cursor-pointer shadow-2xs"
-                    >
-                      নতুন যোগ করুন (Add New)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const next = !mobileFloatingPopupEnabled;
-                        setMobileFloatingPopupEnabled(next);
-                        try {
-                          localStorage.setItem("admin_mobile_floating_popup_enabled", String(next));
-                        } catch {}
-                        toast.success(
-                          next
-                            ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
-                            : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
-                        );
-                      }}
-                      className="border border-border text-xs px-2.5 py-1 rounded bg-[#f6f7f7] dark:bg-[#2c3338] text-foreground hover:bg-muted font-medium transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
-                      title="মোবাইল ভিউতে আর্টিকেলে ফ্লোটিং অ্যাডমিন পপআপ নিয়ন্ত্রণ"
-                    >
-                      <Smartphone className="size-3.5 text-primary" />
-                      <span>মোবাইল ফ্লোটিং পপআপ: {mobileFloatingPopupEnabled ? "চালু" : "বন্ধ"}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab("articles-book-export")}
-                      className="border border-[#0f5c4d]/40 text-[#0f5c4d] dark:text-[#e0ceba] dark:border-[#e0ceba]/40 hover:bg-[#0f5c4d] hover:text-white text-xs px-2.5 py-1 rounded bg-[#0f5c4d]/10 dark:bg-white/10 font-semibold transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
-                      title="সকল পোস্ট, লেখক বা ক্যাটাগরি অনুযায়ী প্রিন্ট-রেডি বই ও PDF তৈরি করুন"
-                    >
-                      <BookOpen className="size-3.5" />
-                      <span>বই / PDF তৈরি করুন</span>
-                    </button>
-                  </div>
+            <div className="relative z-10 px-3 pt-3 pb-1.5 shrink-0">
+              <div className="relative">
+                <Search className="size-3.5 text-stone-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={sidebarFilter}
+                  onChange={(e) => setSidebarFilter(e.target.value)}
+                  placeholder="মেনু খুঁজুন..."
+                  className="w-full h-8 pl-8 pr-7 rounded-lg bg-white/70 dark:bg-[#12171f]/80 border border-[#c4aa82]/50 dark:border-[#b88e58]/30 text-xs text-stone-800 dark:text-stone-100 placeholder:text-stone-500 focus:outline-none focus:ring-2 focus:ring-[#b07818]/40"
+                />
+                {sidebarFilter && (
+                  <button
+                    type="button"
+                    onClick={() => setSidebarFilter("")}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-stone-500"
+                  >
+                    <X className="size-3.5" />
+                  </button>
                 )}
               </div>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#646970] dark:text-[#8c8f94]">
-                <button
-                  type="button"
-                  onClick={handleHeaderPurgeCloudflare}
-                  disabled={purgingCfHeader}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-orange-500/40 bg-orange-500/10 hover:bg-orange-500/20 text-orange-700 dark:text-orange-300 font-medium transition-colors cursor-pointer shadow-2xs disabled:opacity-60"
-                  title="ক্লাউডফ্লেয়ার এজ ক্যাশ এবং ব্রাউজার ক্যাশ ক্লিয়ার করুন"
-                >
-                  {purgingCfHeader ? (
-                    <Loader2 className="size-3.5 animate-spin" />
-                  ) : (
-                    <Cloud className="size-3.5" />
-                  )}
-                  <span>ক্লাউডফ্লেয়ার ক্যাশ ক্লিয়ার</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleHeaderFlushRedis}
-                  disabled={flushingRedisHeader}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-medium transition-colors cursor-pointer shadow-2xs disabled:opacity-60"
-                  title="রেডিস ক্যাশ এবং ইন-মেমরি র‍্যাম ক্যাশ ক্লিয়ার করুন"
-                >
-                  {flushingRedisHeader ? (
-                    <Loader2 className="size-3.5 animate-spin" />
-                  ) : (
-                    <Database className="size-3.5" />
-                  )}
-                  <span>রেডিস ক্যাশ ক্লিয়ার</span>
-                </button>
-                <span className="hidden lg:inline">&bull;</span>
-                <span className="hidden lg:inline">Admin Dashboard Interface</span>
-                <span className="hidden sm:inline">&bull;</span>
-                <span className="font-mono text-[11px] bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded">
-                  v4.0.0
+            </div>
+
+            <nav className="relative z-10 flex-1 overflow-y-auto px-2.5 py-2 space-y-1.5">
+              {filteredCategories.map((cat) => {
+                const CatIcon = cat.icon;
+                const isCatActive = cat.items.some((item) => isNavItemActive(item, activeTab));
+                const isOpen = sidebarFilter.trim().length > 0 || Boolean(openCategories[cat.id]);
+                return (
+                  <div key={cat.id} className={isOpen ? "rounded-xl bg-white/20 dark:bg-black/15 pb-1" : ""}>
+                    <button
+                      type="button"
+                      onClick={() => toggleCategory(cat.id)}
+                      className={`flex w-full items-center justify-between px-2.5 py-2 rounded-xl text-[11px] font-bold transition-colors cursor-pointer ${
+                        isCatActive
+                          ? "text-[#8e5a07] dark:text-[#ecd599]"
+                          : "text-stone-700 dark:text-stone-300"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2 min-w-0">
+                        <CatIcon className="size-3.5 shrink-0" />
+                        <span className="truncate">{cat.title}</span>
+                      </span>
+                      <ChevronDown
+                        className={`size-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <ul className="mt-0.5 space-y-0.5 px-1.5">
+                        {cat.items.map((item) => {
+                          const ItemIcon = item.icon;
+                          const active = isNavItemActive(item, activeTab);
+                          return (
+                            <li key={item.tab}>
+                              <button
+                                type="button"
+                                onClick={() => setActiveTab(item.tab)}
+                                className={`flex w-full items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left text-xs transition-all cursor-pointer ${
+                                  active
+                                    ? "bg-gradient-to-r from-[#b07818] to-[#b88e58] text-white font-semibold shadow-xs"
+                                    : "text-stone-700 dark:text-stone-300 hover:bg-white/50 dark:hover:bg-white/10"
+                                }`}
+                              >
+                                <span className="flex items-center gap-2 min-w-0">
+                                  <ItemIcon className="size-4 shrink-0" />
+                                  <span className="truncate">{item.label}</span>
+                                </span>
+                                {item.badgeType === "unreadMessages" && unreadMessagesCount > 0 && (
+                                  <span className="rounded-full bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white leading-none">
+                                    {unreadMessagesCount}
+                                  </span>
+                                )}
+                                {item.badgeType === "liveVisitors" && liveVisitorsCount > 0 && (
+                                  <span className="rounded-full bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white leading-none">
+                                    {liveVisitorsCount}
+                                  </span>
+                                )}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
+            </nav>
+
+            <div className="relative z-10 p-3 border-t border-[#c4aa82]/30 dark:border-[#b88e58]/20 text-[11px] text-stone-600 dark:text-stone-300 flex items-center justify-between bg-white/15 dark:bg-black/25 shrink-0">
+              <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className="inline-flex items-center gap-1.5 font-semibold">
+                <ExternalLink className="size-3.5" />
+                <span>ওয়েবসাইট দেখুন</span>
+              </Link>
+              <span className="font-mono text-[10px]">v4.0.0</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Backdrop for topbar dropdowns */}
+      {(actionsMenuOpen || newDropdown || userDropdown) && (
+        <div
+          className="fixed inset-0 z-20"
+          onClick={() => {
+            setActionsMenuOpen(false);
+            setNewDropdown(false);
+            setUserDropdown(false);
+          }}
+        />
+      )}
+
+      {/* 3. MAIN SAAS CONTENT COLUMN */}
+      <div
+        id="wpbody"
+        className={`flex-1 min-w-0 w-full flex flex-col min-h-screen transition-all duration-200 ${
+          isSidebarCollapsed ? "md:pl-[68px]" : "md:pl-[260px]"
+        }`}
+      >
+        {/* UNIFIED CLEAN TOPBAR (h-14) */}
+        <header
+          id="wpadminbar"
+          className="sticky top-0 z-30 h-14 bg-white/90 dark:bg-[#17191c]/92 backdrop-blur-md border-b border-[#c4aa82]/45 dark:border-[#3c434a] px-3 sm:px-6 flex items-center justify-between gap-2 select-none"
+        >
+          {/* Left: Toggles + Breadcrumb */}
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen(true)}
+              className="md:hidden inline-flex items-center justify-center h-9 w-9 rounded-lg border border-border/70 bg-background/70 text-stone-700 dark:text-stone-200 hover:bg-muted cursor-pointer shrink-0"
+              title="মেনু খুলুন"
+            >
+              <MenuIcon className="size-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              className="hidden md:inline-flex items-center justify-center h-8 w-8 rounded-lg border border-border/60 bg-background/60 text-stone-600 dark:text-stone-300 hover:bg-muted hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer shrink-0 transition-colors"
+              title={isSidebarCollapsed ? "সাইডবার প্রসারিত করুন" : "সাইডবার সংকুচিত করুন"}
+            >
+              <PanelLeft className="size-4" />
+            </button>
+
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs min-w-0">
+              <button
+                type="button"
+                onClick={() => setActiveTab("dashboard")}
+                className="inline-flex items-center gap-1 text-muted-foreground hover:text-[#8e5a07] dark:hover:text-[#ecd599] transition-colors cursor-pointer shrink-0"
+                title="ড্যাশবোর্ড হোম"
+              >
+                <Home className="size-3.5" />
+                <span className="hidden sm:inline">ড্যাশবোর্ড</span>
+              </button>
+              {activeCategory && (
+                <>
+                  <ChevronRight className="size-3.5 text-muted-foreground/60 hidden lg:inline shrink-0" />
+                  <span className="hidden lg:inline text-muted-foreground truncate max-w-[140px]">
+                    {activeCategory.shortTitle}
+                  </span>
+                </>
+              )}
+              <ChevronRight className="size-3.5 text-muted-foreground/60 shrink-0" />
+              <span className="font-semibold text-foreground truncate max-w-[140px] sm:max-w-[240px]">
+                {ADMIN_TAB_TITLES[activeTab] || "ওভারভিউ"}
+              </span>
+            </nav>
+          </div>
+
+          {/* Right: Command Palette, Consolidated Quick Actions, + New, Messages, Profile */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Ctrl+K Quick Jump Button */}
+            <button
+              type="button"
+              onClick={() => setCommandOpen(true)}
+              className="inline-flex items-center gap-2 h-8 px-2.5 sm:px-3 rounded-lg border border-border/80 bg-muted/40 hover:bg-muted text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              title="দ্রুত খুঁজুন (Ctrl+K)"
+            >
+              <Search className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
+              <span className="hidden sm:inline">দ্রুত খুঁজুন...</span>
+              <kbd className="hidden md:inline-flex items-center rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                Ctrl+K
+              </kbd>
+            </button>
+
+            {/* + New Quick Create */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  setNewDropdown((v) => !v);
+                  setActionsMenuOpen(false);
+                  setUserDropdown(false);
+                }}
+                className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-[#b88e58]/40 bg-[#b88e58]/10 hover:bg-[#b88e58]/20 text-xs font-semibold text-[#8e5a07] dark:text-[#ecd599] transition-colors cursor-pointer"
+              >
+                <Plus className="size-3.5" />
+                <span className="hidden sm:inline">নতুন</span>
+              </button>
+              {newDropdown && (
+                <div className="absolute right-0 top-10 w-48 bg-popover text-popover-foreground py-1.5 shadow-2xl border border-border rounded-xl z-40 text-xs overflow-hidden">
+                  <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    দ্রুত তৈরি / যোগ করুন
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("articles")}
+                    className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-muted transition-colors cursor-pointer"
+                  >
+                    <Pin className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
+                    <span>পোস্ট (Post)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("surah-audio")}
+                    className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-muted transition-colors cursor-pointer"
+                  >
+                    <Headphones className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
+                    <span>সুরার অডিও</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("pages")}
+                    className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-muted transition-colors cursor-pointer"
+                  >
+                    <FileCode className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
+                    <span>পেজ (Page)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("posts")}
+                    className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-muted transition-colors cursor-pointer"
+                  >
+                    <Users className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
+                    <span>লেখক ও গবেষক</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("categories")}
+                    className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-muted transition-colors cursor-pointer"
+                  >
+                    <FolderTree className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
+                    <span>ক্যাটাগরি</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("tags")}
+                    className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-muted transition-colors cursor-pointer"
+                  >
+                    <TagIcon className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
+                    <span>ট্যাগ (Tag)</span>
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Consolidated Quick Actions & Cache Menu */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  setActionsMenuOpen((v) => !v);
+                  setNewDropdown(false);
+                  setUserDropdown(false);
+                }}
+                className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-border bg-background hover:bg-muted text-xs font-medium text-foreground transition-colors cursor-pointer"
+                title="ক্যাশ ক্লিয়ার, মোবাইল পপআপ ও সাইট লিংক"
+              >
+                {purgingCfHeader || flushingRedisHeader ? (
+                  <Loader2 className="size-3.5 animate-spin text-amber-600" />
+                ) : (
+                  <Zap className="size-3.5 text-amber-600 dark:text-[#ecd599]" />
+                )}
+                <span className="hidden lg:inline">কুইক অ্যাকশন</span>
+                <ChevronDown className="size-3 text-muted-foreground" />
+              </button>
+              {actionsMenuOpen && (
+                <div className="absolute right-0 top-10 w-72 bg-popover text-popover-foreground p-1.5 shadow-2xl border border-border rounded-xl z-40 text-xs">
+                  <div className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    ক্যাশ ও অপারেশন কন্ট্রোল
+                  </div>
+                  <button
+                    type="button"
+                    disabled={purgingCfHeader}
+                    onClick={() => {
+                      setActionsMenuOpen(false);
+                      handleHeaderPurgeCloudflare();
+                    }}
+                    className="flex w-full items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-orange-500/10 text-orange-700 dark:text-orange-300 transition-colors cursor-pointer disabled:opacity-60"
+                  >
+                    <Cloud className="size-4 shrink-0" />
+                    <div className="min-w-0">
+                      <div className="font-semibold">ক্লাউডফ্লেয়ার ক্যাশ ক্লিয়ার</div>
+                      <div className="text-[10px] text-muted-foreground">এজ ও ব্রাউজার ক্যাশ রিসেট</div>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={flushingRedisHeader}
+                    onClick={() => {
+                      setActionsMenuOpen(false);
+                      handleHeaderFlushRedis();
+                    }}
+                    className="flex w-full items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-rose-500/10 text-rose-700 dark:text-rose-300 transition-colors cursor-pointer disabled:opacity-60"
+                  >
+                    <Database className="size-4 shrink-0" />
+                    <div className="min-w-0">
+                      <div className="font-semibold">রেডিস ক্যাশ ক্লিয়ার</div>
+                      <div className="text-[10px] text-muted-foreground">মেমরি ও কুয়েরি ক্যাশ ফ্লাশ</div>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleToggleMobilePopup}
+                    className="flex w-full items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left hover:bg-muted transition-colors cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Smartphone className="size-4 text-[#b07818] dark:text-[#ecd599]" />
+                      <span>মোবাইল ভাসমান পপআপ</span>
+                    </span>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                        mobileFloatingPopupEnabled
+                          ? "bg-amber-500/20 text-amber-700 dark:text-amber-300"
+                          : "bg-emerald-500/20 text-emerald-700 dark:text-emerald-300"
+                      }`}
+                    >
+                      {mobileFloatingPopupEnabled ? "চালু" : "বন্ধ"}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("offline")}
+                    className="flex w-full items-center gap-2.5 px-2.5 py-2 rounded-lg text-left hover:bg-muted transition-colors cursor-pointer"
+                  >
+                    <RefreshCw className="size-4 text-muted-foreground" />
+                    <span>আপডেট ও অফলাইন সিঙ্ক</span>
+                  </button>
+
+                  <div className="my-1 border-t border-border" />
+                  <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    ওয়েবসাইট শর্টকাট
+                  </div>
+                  <Link
+                    to="/"
+                    onClick={() => setActionsMenuOpen(false)}
+                    className="flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-muted transition-colors"
+                  >
+                    <span className="flex items-center gap-2">
+                      <Home className="size-3.5 text-[#b07818]" />
+                      <span>লাইভ ওয়েবসাইট দেখুন</span>
+                    </span>
+                    <ExternalLink className="size-3 opacity-60" />
+                  </Link>
+                  <Link
+                    to="/readme"
+                    onClick={() => setActionsMenuOpen(false)}
+                    className="block px-2.5 py-1.5 rounded-lg hover:bg-muted transition-colors"
+                  >
+                    অন্বেষা (Onnesha)
+                  </Link>
+                  <Link
+                    to="/contact"
+                    onClick={() => setActionsMenuOpen(false)}
+                    className="block px-2.5 py-1.5 rounded-lg hover:bg-muted transition-colors"
+                  >
+                    সহায়তা ফোরাম (Support)
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Unread Messages Shortcut */}
+            <button
+              type="button"
+              onClick={() => setActiveTab("messages")}
+              className="relative inline-flex items-center justify-center h-8 w-8 rounded-lg border border-border bg-background hover:bg-muted text-stone-700 dark:text-stone-200 transition-colors cursor-pointer"
+              title="বার্তা ও ফিডব্যাক"
+            >
+              <MessageSquare className="size-4" />
+              {unreadMessagesCount > 0 && (
+                <span className="absolute -top-1 -right-1 rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-1.5 py-0.5 text-[9px] font-bold text-white leading-none shadow-xs">
+                  {unreadMessagesCount}
                 </span>
+              )}
+            </button>
+
+            {/* User Profile Dropdown */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  setUserDropdown((v) => !v);
+                  setActionsMenuOpen(false);
+                  setNewDropdown(false);
+                }}
+                className="flex items-center gap-2 h-8 pl-1.5 pr-2 rounded-lg border border-border bg-background hover:bg-muted transition-colors cursor-pointer"
+              >
+                <div className="size-6 rounded-md bg-gradient-to-br from-[#b07818] to-[#b88e58] text-white flex items-center justify-center text-[11px] font-bold uppercase select-none shadow-xs">
+                  {(user.email?.[0] || "A").toUpperCase()}
+                </div>
+                <span className="text-xs font-medium hidden lg:inline max-w-[100px] truncate">
+                  {user.email?.split("@")[0] || "admin"}
+                </span>
+                <ChevronDown className="size-3 text-muted-foreground hidden sm:inline" />
+              </button>
+              {userDropdown && (
+                <div className="absolute right-0 top-10 w-64 bg-popover text-popover-foreground p-3 shadow-2xl border border-border rounded-xl z-40 text-xs">
+                  <div className="flex items-center gap-2.5 pb-2.5 border-b border-border">
+                    <div className="size-9 rounded-lg bg-gradient-to-br from-[#b07818] to-[#b88e58] text-white flex items-center justify-center text-sm font-bold uppercase select-none shadow-xs shrink-0">
+                      {(user.email?.[0] || "A").toUpperCase()}
+                    </div>
+                    <div className="overflow-hidden">
+                      <p className="font-semibold truncate text-xs">{user.email}</p>
+                      <p className="text-[11px] text-[#8e5a07] dark:text-[#ecd599] font-medium">
+                        সুপার অ্যাডমিনিস্ট্রেটর
+                      </p>
+                    </div>
+                  </div>
+                  <div className="pt-2 space-y-1">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("2fa-security")}
+                      className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-muted transition-colors cursor-pointer text-xs flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-medium"
+                    >
+                      <ShieldCheck className="size-4" />
+                      <span>২-ফ্যাক্টর নিরাপত্তা (2FA Settings)</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("roles")}
+                      className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-muted transition-colors cursor-pointer text-xs flex items-center gap-2"
+                    >
+                      <Shield className="size-4 text-muted-foreground" />
+                      <span>প্রোফাইল ও পারমিশন দেখুন</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="w-full text-left px-2.5 py-2 rounded-lg text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer text-xs flex items-center gap-2"
+                    >
+                      <LogOut className="size-4" />
+                      <span>লগআউট (Log Out)</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </header>
+
+        {/* MAIN CONTENT AREA */}
+        <main className="p-3 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full min-w-0 flex-1 pb-20 sm:pb-12">
+          {/* CLEAN SECTION HEADER */}
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#c3c4c7]/60 dark:border-[#3c434a]">
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1d2327] dark:text-[#f0f0f1]">
+                  {ADMIN_TAB_TITLES[activeTab] || "এডমিন ড্যাশবোর্ড"}
+                </h1>
+                {activeCategory && (
+                  <span className="inline-flex items-center rounded-full border border-[#b88e58]/35 bg-[#b88e58]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#8e5a07] dark:text-[#ecd599]">
+                    {activeCategory.shortTitle}
+                  </span>
+                )}
               </div>
             </div>
 
-            {/* TAB CONTENTS */}
+            {activeTab === "articles" && (
+              <div className="flex items-center gap-2 flex-wrap">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById("article-editor-top");
+                    if (el) {
+                      el.scrollIntoView({ behavior: "smooth" });
+                    }
+                  }}
+                  className="border border-[#2271b1] text-[#2271b1] hover:bg-[#2271b1] hover:text-white text-xs px-3 py-1.5 rounded-lg bg-white dark:bg-[#2c3338] font-medium transition-colors cursor-pointer shadow-2xs"
+                >
+                  নতুন যোগ করুন (Add New)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("articles-book-export")}
+                  className="border border-[#0f5c4d]/40 text-[#0f5c4d] dark:text-[#e0ceba] dark:border-[#e0ceba]/40 hover:bg-[#0f5c4d] hover:text-white text-xs px-3 py-1.5 rounded-lg bg-[#0f5c4d]/10 dark:bg-white/10 font-semibold transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                  title="সকল পোস্ট, লেখক বা ক্যাটাগরি অনুযায়ী প্রিন্ট-রেডি বই ও PDF তৈরি করুন"
+                >
+                  <BookOpen className="size-3.5" />
+                  <span>বই / PDF তৈরি করুন</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("export")}
+                  className="border border-border text-xs px-3 py-1.5 rounded-lg bg-background hover:bg-muted text-foreground font-medium transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                >
+                  <Download className="size-3.5" />
+                  <span>পোস্ট এক্সপোর্ট</span>
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* TAB CONTENTS (Code-split via React.lazy + Suspense) */}
+          <Suspense
+            fallback={
+              <div className="py-20 flex flex-col items-center justify-center gap-3 rounded-2xl border border-border/60 bg-background/60">
+                <Loader2 className="size-7 animate-spin text-[#b07818]" />
+                <p className="text-xs font-medium text-muted-foreground">
+                  সেকশন লোড হচ্ছে...
+                </p>
+              </div>
+            }
+          >
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
               {/* 1. DASHBOARD OVERVIEW */}
               <TabsContent value="dashboard" className="mt-0 focus-visible:outline-none">
                 <WordPressDashboardOverview
                   setActiveTab={setActiveTab}
                   visibleWidgets={visibleWidgets}
+                  onToggleWidget={toggleWidget}
                 />
               </TabsContent>
 
@@ -2052,7 +1933,7 @@ function AdminPage() {
                 <VisitorAnalyticsAdmin />
               </TabsContent>
 
-{/* 1.1.B CLOUDFLARE EDGE ANALYTICS (7 TABS) */}
+              {/* 1.1.B CLOUDFLARE EDGE ANALYTICS (7 TABS) */}
               <TabsContent value="cloudflare-analytics" className="mt-0 focus-visible:outline-none">
                 <CloudflareAnalyticsAdmin initialTab="requests" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
               </TabsContent>
@@ -2079,14 +1960,13 @@ function AdminPage() {
               </TabsContent>
 
               {/* 1.2 SEO & SEARCH ENGINE CENTER */}
-                            {/* 1.1 GOOGLE SEARCH CONSOLE PERFORMANCE */}
               <TabsContent value="seo-gsc" className="mt-0 focus-visible:outline-none">
                 <div className="space-y-4">
                   <GoogleSearchConsolePerformance />
                 </div>
               </TabsContent>
 
-<TabsContent value="seo-center" className="mt-0 focus-visible:outline-none">
+              <TabsContent value="seo-center" className="mt-0 focus-visible:outline-none">
                 <SeoCenterAdmin />
               </TabsContent>
 
@@ -2184,17 +2064,17 @@ function AdminPage() {
                 <SocialLinksAdmin />
               </TabsContent>
 
-              {/* 14. SETTINGS (WORDPRESS DASHBOARD SETTINGS) */}
+              {/* 14. SETTINGS */}
               <TabsContent value="settings-general" className="mt-0 focus-visible:outline-none">
-                <WordPressSettingsAdmin initialSubTab="settings-general" setActiveTab={setActiveTab} />
+                <WordPressSettingsAdmin initialSubTab="settings-general" setActiveTab={setActiveTab} hideSubTabSelector={true} />
               </TabsContent>
 
               <TabsContent value="settings-header-footer" className="mt-0 focus-visible:outline-none">
-                <WordPressSettingsAdmin initialSubTab="settings-header-footer" setActiveTab={setActiveTab} />
+                <WordPressSettingsAdmin initialSubTab="settings-header-footer" setActiveTab={setActiveTab} hideSubTabSelector={true} />
               </TabsContent>
 
               <TabsContent value="settings-social" className="mt-0 focus-visible:outline-none">
-                <WordPressSettingsAdmin initialSubTab="settings-social" setActiveTab={setActiveTab} />
+                <WordPressSettingsAdmin initialSubTab="settings-social" setActiveTab={setActiveTab} hideSubTabSelector={true} />
               </TabsContent>
 
               <TabsContent value="settings-reading" className="mt-0 focus-visible:outline-none">
@@ -2202,19 +2082,19 @@ function AdminPage() {
               </TabsContent>
 
               <TabsContent value="settings-audio" className="mt-0 focus-visible:outline-none">
-                <WordPressSettingsAdmin initialSubTab="settings-audio" setActiveTab={setActiveTab} />
+                <WordPressSettingsAdmin initialSubTab="settings-audio" setActiveTab={setActiveTab} hideSubTabSelector={true} />
               </TabsContent>
 
               <TabsContent value="settings-offline" className="mt-0 focus-visible:outline-none">
-                <WordPressSettingsAdmin initialSubTab="settings-offline" setActiveTab={setActiveTab} />
+                <WordPressSettingsAdmin initialSubTab="settings-offline" setActiveTab={setActiveTab} hideSubTabSelector={true} />
               </TabsContent>
 
               <TabsContent value="settings-discussion" className="mt-0 focus-visible:outline-none">
-                <WordPressSettingsAdmin initialSubTab="settings-discussion" setActiveTab={setActiveTab} />
+                <WordPressSettingsAdmin initialSubTab="settings-discussion" setActiveTab={setActiveTab} hideSubTabSelector={true} />
               </TabsContent>
 
               <TabsContent value="turnstile" className="mt-0 focus-visible:outline-none">
-                <WordPressSettingsAdmin initialSubTab="turnstile" setActiveTab={setActiveTab} />
+                <WordPressSettingsAdmin initialSubTab="turnstile" setActiveTab={setActiveTab} hideSubTabSelector={true} />
               </TabsContent>
 
               <TabsContent value="2fa-security" className="mt-0 focus-visible:outline-none">
@@ -2244,21 +2124,21 @@ function AdminPage() {
                 <CloudflareD1StatusAdmin />
               </TabsContent>
             </Tabs>
+          </Suspense>
 
-            {/* 4. WORDPRESS FOOTER (#wpfooter) */}
-            <footer
-              id="wpfooter"
-              className="mt-12 border-t border-[#c3c4c7] dark:border-[#3c434a] py-3 text-xs text-[#646970] dark:text-[#8c8f94] flex flex-wrap items-center justify-between gap-2 px-1 select-none"
-            >
-              <div>
-                <span>কুরআন অন্বেষা দিয়ে তৈরি করার জন্য ধন্যবাদ। (Thank you for creating with Quran Explorer.)</span>
-              </div>
-              <div>
-                <span>ভার্সন ৩.৩.০ (Version 3.3.0)</span>
-              </div>
-            </footer>
-          </main>
-        </div>
+          {/* FOOTER */}
+          <footer
+            id="wpfooter"
+            className="mt-12 border-t border-[#c3c4c7]/70 dark:border-[#3c434a] py-3 text-xs text-[#646970] dark:text-[#8c8f94] flex flex-wrap items-center justify-between gap-2 px-1 select-none"
+          >
+            <div>
+              <span>কুরআন অন্বেষা দিয়ে তৈরি করার জন্য ধন্যবাদ। (Thank you for creating with Quran Explorer.)</span>
+            </div>
+            <div>
+              <span>এডমিন ইন্টারফেস v4.0.0 &bull; Shortcut: Ctrl+K</span>
+            </div>
+          </footer>
+        </main>
       </div>
     </div>
   );
