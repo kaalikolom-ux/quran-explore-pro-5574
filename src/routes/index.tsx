@@ -677,7 +677,7 @@ function HomePage() {
           {/* অনুবাদ উন্নয়ন ও ৪:৮২ সম্পর্কিত নোটিশ বক্স (মোবাইলে ব্যবহারকারীর নির্দেশনা অনুযায়ী লুকায়িত, ডেস্কে দৃশ্যমান) */}
           <div className="relative mt-6 w-full rounded-2xl hidden sm:block">
             <div
-              className="relative z-0 rounded-2xl border p-4 sm:p-5 text-center backdrop-blur-md transition-colors duration-200"
+              className="relative z-0 rounded-2xl border p-4 sm:p-5 text-center transition-colors duration-200"
               style={{
                 borderColor: "var(--sparkle-border)",
                 background: "var(--sparkle-bg)",
@@ -724,14 +724,33 @@ function HomePage() {
                   (searchAyahTarget && searchAyahTarget.surah === c.id
                     ? searchAyahTarget.ayah
                     : undefined);
+                const surahHref = targetAyah
+                  ? `/surah/${c.id}?ayah=${targetAyah}`
+                  : `/surah/${c.id}`;
 
                 return (
-                  <Link
+                  <a
                     key={c.id}
-                    to="/surah/$id"
-                    params={{ id: String(c.id) }}
-                    search={targetAyah ? { ayah: targetAyah } : undefined}
+                    href={surahHref}
                     rel={targetAyah ? "nofollow" : undefined}
+                    onClick={(e) => {
+                      if (
+                        e.defaultPrevented ||
+                        e.button !== 0 ||
+                        e.metaKey ||
+                        e.ctrlKey ||
+                        e.shiftKey ||
+                        e.altKey
+                      ) {
+                        return;
+                      }
+                      e.preventDefault();
+                      navigate({
+                        to: "/surah/$id",
+                        params: { id: String(c.id) },
+                        search: targetAyah ? { ayah: targetAyah } : undefined,
+                      });
+                    }}
                     className="card-soft progressive-surah-card group flex items-center justify-between gap-2.5 sm:gap-4 p-3 sm:p-4 transition-[transform,box-shadow,border-color] hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] cursor-pointer w-full min-w-0 max-w-full overflow-hidden"
                   >
                     <span className="flex size-9 sm:size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-xs sm:text-sm font-semibold text-accent-foreground">
@@ -753,7 +772,7 @@ function HomePage() {
                     <span className="arabic text-base sm:text-lg text-primary shrink-0 text-right select-none pl-1">
                       {c.name_arabic}
                     </span>
-                  </Link>
+                  </a>
                 );
               })}
             </div>
@@ -800,7 +819,7 @@ function HomePage() {
               <div
                 key={topic.id}
                 onClick={() => handleOpenSearchWith(topic.title_bn.split(" ")[0])}
-                className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card backdrop-blur-sm hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 cursor-pointer overflow-hidden contain-paint text-left"
+                className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 cursor-pointer overflow-hidden contain-paint text-left"
               >
                 <PageHeroBackground
                   alt={lang === "en" ? topic.title_en : topic.title_bn}
@@ -874,7 +893,7 @@ function HomePage() {
 
           {/* ৪টি মূল স্তম্ভ (4 Pillars of Quran Explorer) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
-            <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card backdrop-blur-sm hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
+            <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
               <PageHeroBackground
                 alt={lang === "bn" ? "শব্দে শব্দে অর্থ ও উচ্চারণ" : "Word-by-Word Breakdown"}
                 intensity="subtle"
@@ -897,7 +916,7 @@ function HomePage() {
               </div>
             </div>
 
-            <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card backdrop-blur-sm hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
+            <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
               <PageHeroBackground
                 alt={
                   lang === "bn" ? "সূরা ৪:৮২ এর তাদাব্বুর ফিল্টার" : "Surah 4:82 Tadabbur Filter"
@@ -924,7 +943,7 @@ function HomePage() {
               </div>
             </div>
 
-            <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card backdrop-blur-sm hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
+            <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
               <PageHeroBackground
                 alt={lang === "bn" ? "বিজ্ঞান ও পরিভাষা শব্দকোষ" : "Scientific Quranic Lexicon"}
                 intensity="subtle"
@@ -947,7 +966,7 @@ function HomePage() {
               </div>
             </div>
 
-            <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card backdrop-blur-sm hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
+            <div className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint">
               <PageHeroBackground
                 alt={lang === "bn" ? "অফলাইন এভারগ্রিন অ্যাপ" : "Offline Evergreen Hybrid App"}
                 intensity="subtle"
@@ -972,7 +991,7 @@ function HomePage() {
           </div>
 
           {/* সাধারণ প্রশ্নোত্তর (Frequently Asked Questions - FAQ) */}
-          <div className="group relative max-w-4xl mx-auto rounded-2xl border border-border bg-card backdrop-blur-sm p-6 sm:p-8 overflow-hidden contain-paint">
+          <div className="group relative max-w-4xl mx-auto rounded-2xl border border-border bg-card p-6 sm:p-8 overflow-hidden contain-paint">
             <PageHeroBackground
               alt={lang === "bn" ? "প্রয়োজনীয় প্রশ্নোত্তর" : "Frequently Asked Questions"}
               intensity="subtle"
@@ -992,7 +1011,7 @@ function HomePage() {
               </div>
 
               <div className="space-y-4">
-                <div className="rounded-xl border border-border bg-background/70 p-4 backdrop-blur-xs">
+                <div className="rounded-xl border border-border bg-background/70 p-4">
                   <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
                     {lang === "bn"
                       ? "১. শব্দে শব্দে অর্থ পড়ার সুবিধা কী?"
@@ -1012,7 +1031,7 @@ function HomePage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-border bg-background/70 p-4 backdrop-blur-xs">
+                <div className="rounded-xl border border-border bg-background/70 p-4">
                   <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
                     {lang === "bn"
                       ? "২. কুরআন অন্বেষা কি অফলাইনে কাজ করে?"
@@ -1025,7 +1044,7 @@ function HomePage() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-border bg-background/70 p-4 backdrop-blur-xs">
+                <div className="rounded-xl border border-border bg-background/70 p-4">
                   <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
                     {lang === "bn"
                       ? "৩. আমি কীভাবে নির্দিষ্ট বিষয় বা আয়াত অনুসন্ধান করব?"
@@ -1045,7 +1064,7 @@ function HomePage() {
 
       {/* নিউজলেটার */}
       <section className="mx-auto w-full max-w-3xl px-4 py-16">
-        <div className="group relative rounded-2xl border border-border bg-card backdrop-blur-md p-8 text-center overflow-hidden contain-paint shadow-sm">
+        <div className="group relative rounded-2xl border border-border bg-card p-8 text-center overflow-hidden contain-paint shadow-sm">
           <PageHeroBackground alt={t("newsletter")} intensity="subtle" loading="lazy" />
 
           <div className="relative z-10">

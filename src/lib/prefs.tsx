@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import { fetchPublicSettings } from "@/lib/site";
 
 export type DisplayLayers = {
   showArabic: boolean;
@@ -457,22 +458,30 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       }
     };
 
-    const syncPublicSettings = async () => {
+    const syncPublicSettings = async (forceRefresh = false) => {
       const baseUrl = getBaseApiUrl();
       try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 6000);
-        const res = await fetch(`${baseUrl}/api/public/settings?_t=${Date.now()}`, {
-          cache: "no-store",
-          signal: controller.signal,
-        });
-        clearTimeout(timeoutId);
-        if (res.ok) {
-          const data = await res.json();
-          if (data && (data.public_display_permissions || data.surah_audio_permissions)) {
-            applyPublicData(data);
-            return;
+        let data: any = null;
+        if (!baseUrl) {
+          data = await fetchPublicSettings(forceRefresh);
+        } else {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 6000);
+          const url = forceRefresh
+            ? `${baseUrl}/api/public/settings?_t=${Date.now()}`
+            : `${baseUrl}/api/public/settings`;
+          const res = await fetch(url, {
+            ...(forceRefresh ? { cache: "no-store" as RequestCache } : {}),
+            signal: controller.signal,
+          });
+          clearTimeout(timeoutId);
+          if (res.ok) {
+            data = await res.json();
           }
+        }
+        if (data && (data.public_display_permissions || data.surah_audio_permissions)) {
+          applyPublicData(data);
+          return;
         }
         await syncFromSupabaseDirectly();
       } catch {
@@ -480,11 +489,11 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       }
     };
 
-    syncPublicSettings();
+    syncPublicSettings(false);
 
     const handleVisibility = () => {
       if (typeof document !== "undefined" && document.visibilityState === "visible") {
-        syncPublicSettings();
+        syncPublicSettings(true);
       }
     };
     document.addEventListener("visibilitychange", handleVisibility);

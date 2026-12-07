@@ -85,7 +85,7 @@ export function saveLocalDesignSettings(settings: AppDesignSettings): void {
  * Fetch latest design settings from Cloud (Supabase / D1 site_settings) and sync locally.
  * Called automatically during All-in-One Cloud Sync or app initialization.
  */
-export async function syncAppDesignSettings(): Promise<AppDesignSettings> {
+export async function syncAppDesignSettings(forceFresh = false): Promise<AppDesignSettings> {
   const current = getLocalDesignSettings();
 
   // 1. Fetch from Cloudflare Edge / D1 site_settings (Primary, sub-1ms)
@@ -97,9 +97,10 @@ export async function syncAppDesignSettings(): Promise<AppDesignSettings> {
         window.location.protocol === "file:");
     const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
 
-    const res = await fetch(`${baseUrl}/api/public/settings?key=${SITE_SETTINGS_KEY}&v=${Date.now()}`, {
-      cache: "no-store",
-    });
+    const url = forceFresh
+      ? `${baseUrl}/api/public/settings?key=${SITE_SETTINGS_KEY}&v=${Date.now()}`
+      : `${baseUrl}/api/public/settings`;
+    const res = await fetch(url, forceFresh ? { cache: "no-store" } : undefined);
     if (res.ok) {
       const edgeData = await res.json();
       const rawVal = edgeData?.app_design_settings || edgeData?.value;
@@ -251,7 +252,7 @@ export function useAppDesignSettings() {
   const triggerSync = useCallback(async () => {
     setIsSyncing(true);
     try {
-      const fresh = await syncAppDesignSettings();
+      const fresh = await syncAppDesignSettings(true);
       setSettings(fresh);
       return fresh;
     } finally {

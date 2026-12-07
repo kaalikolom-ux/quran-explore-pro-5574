@@ -67,13 +67,11 @@ export function DualSupportSyncBadge({ className = "", showLabel = false, varian
         }`}
       />
       
-      {/* ছোট স্ট্যাটাস ডট (অনলাইনে গোল্ডেন, অফলাইনে অ্যাম্বার) */}
+      {/* ছোট স্ট্যাটাস ডট (অনলাইনে গোল্ডেন, অফলাইনে অ্যাম্বার — শুধুমাত্র সক্রিয় সিঙ্কের সময় অ্যানিমেট হবে) */}
       <span className={`absolute ${isGhost ? "top-1.5 right-1.5" : "top-1 right-1"} flex size-2 pointer-events-none`}>
-        <span
-          className={`absolute inline-flex size-full rounded-full opacity-75 ${
-            showOnline ? "animate-ping bg-[#b88e58]" : "bg-amber-400"
-          }`}
-        />
+        {showSyncing && (
+          <span className="absolute inline-flex size-full rounded-full opacity-75 animate-ping bg-[#b88e58]" />
+        )}
         <span
           className={`relative inline-flex size-2 rounded-full ring-1 ring-card ${
             showOnline ? "bg-[#b88e58]" : "bg-amber-500"

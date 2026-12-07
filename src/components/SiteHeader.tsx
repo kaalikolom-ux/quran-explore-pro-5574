@@ -37,6 +37,7 @@ import {
   Check,
   Loader2,
   ChevronDown,
+  RefreshCw,
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePrefs, type ThemeMode } from "@/lib/prefs";
@@ -49,7 +50,7 @@ import { useFeaturedArticles } from "@/lib/featuredArticles";
 import { formatNumberBn } from "@/lib/visitorTracker";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 import { ARTICLE_TOPICS } from "@/lib/articleTopics";
-import { scrollToHero } from "@/lib/utils";
+import { scrollToHero, scheduleOnFirstInteractionOrIdle } from "@/lib/utils";
 
 const TOPIC_ICONS: Record<string, any> = {
   Sparkles,
@@ -75,7 +76,60 @@ const GlobalSearchDialog = React.lazy(() =>
   }))
 );
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
-import { DualSupportSyncBadge } from "@/components/DualSupportSyncBadge";
+const LazyDualSupportSyncBadge = React.lazy(() =>
+  import("@/components/DualSupportSyncBadge").then((m) => ({
+    default: m.DualSupportSyncBadge,
+  }))
+);
+
+function DeferredDualSupportSyncBadge({
+  className = "",
+  variant = "default",
+  lang,
+}: {
+  className?: string;
+  variant?: "default" | "ghost";
+  lang: string;
+}) {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    return scheduleOnFirstInteractionOrIdle(() => setReady(true), 30000);
+  }, []);
+
+  const isGhost = variant === "ghost";
+  const placeholder = (
+    <button
+      type="button"
+      onClick={() => setReady(true)}
+      onPointerEnter={() => setReady(true)}
+      className={
+        isGhost
+          ? `relative flex size-10 items-center justify-center rounded-xl text-[#b88e58] hover:text-[#ecd599] hover:bg-secondary/70 transition-all cursor-pointer active:scale-95 shrink-0 ${className}`
+          : `relative flex size-7.5 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 hover:bg-secondary text-[#b88e58] hover:text-[#ecd599] transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0 ${className}`
+      }
+      title={lang === "bn" ? "অনলাইন সিঙ্ক সক্রিয় করতে ক্লিক করুন" : "Click to activate sync status"}
+      aria-label="Sync Status"
+    >
+      <RefreshCw
+        className={`${isGhost ? "size-4.5" : "size-3.5 sm:size-4"} text-[#b88e58] dark:text-[#ecd599]`}
+      />
+      <span className={`absolute ${isGhost ? "top-1.5 right-1.5" : "top-1 right-1"} flex size-2 pointer-events-none`}>
+        <span className="relative inline-flex size-2 rounded-full ring-1 ring-card bg-[#b88e58]" />
+      </span>
+    </button>
+  );
+
+  if (!ready) {
+    return placeholder;
+  }
+
+  return (
+    <React.Suspense fallback={placeholder}>
+      <LazyDualSupportSyncBadge className={className} variant={variant} />
+    </React.Suspense>
+  );
+}
 
 export function SiteHeader() {
   const {
@@ -865,8 +919,8 @@ export function SiteHeader() {
               </button>
             )}
 
-            {/* ৪. Sync (ডেস্কটপ ডুয়াল সাপোর্ট অফলাইন/অনলাইন সিঙ্ক আইকন বাটন) */}
-            <DualSupportSyncBadge className="flex shrink-0 size-8.5" />
+            {/* ৪. Sync (ডেস্কটপ ডুয়াল সাপোর্ট অফলাইন/অনলাইন সিঙ্ক আইকন বাটন — ডিফার্ড লেজি লোড) */}
+            <DeferredDualSupportSyncBadge className="flex shrink-0 size-8.5" lang={lang} />
 
             {/* ৫. ডেস্কটপ এডমিন ড্যাশবোর্ড / সেটিংস বাটন */}
             {user && isAdmin ? (
@@ -1308,7 +1362,7 @@ export function SiteHeader() {
           </Link>
 
           {/* ৫. Sync */}
-          <DualSupportSyncBadge variant="ghost" className="size-10" />
+          <DeferredDualSupportSyncBadge variant="ghost" className="size-10" lang={lang} />
         </div>
       </header>
 

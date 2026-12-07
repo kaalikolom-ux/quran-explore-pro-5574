@@ -1357,7 +1357,8 @@ export default {
             html = html.replace(/<meta\s+name=["']description["'][^>]*>/gi, "");
             html = html.replace(/<meta\s+name=["']keywords["'][^>]*>/gi, "");
 
-            const websiteJsonLd = JSON.stringify(buildRootGraphSchema());
+            const hasRootGraphSchema = html.includes("https://www.quraan.bd/#website");
+            const websiteJsonLd = hasRootGraphSchema ? "" : JSON.stringify(buildRootGraphSchema());
 
             const metaTags = `
     <meta name="description" content="${escapeHtml(pageDesc)}" />
@@ -1375,8 +1376,11 @@ export default {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
     <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
-    <meta name="twitter:image" content="${ogImage}" />
-    <script type="application/ld+json">${websiteJsonLd}</script>`;
+    <meta name="twitter:image" content="${ogImage}" />${
+              websiteJsonLd
+                ? `\n    <script type="application/ld+json">${websiteJsonLd}</script>`
+                : ""
+            }`;
 
             html = html.replace("</head>", `${metaTags}\n  </head>`);
           }

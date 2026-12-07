@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useRouterState } from "@tanstack/react-router";
+import { scheduleOnFirstInteractionOrIdle } from "./utils";
 
 const SESSION_STORAGE_KEY = "qe_visitor_session_id_v1";
 const SESSION_LAST_ACTIVE_KEY = "qe_visitor_last_active_v1";
@@ -158,15 +159,13 @@ export function useVisitorTracker() {
         headers: { "Content-Type": "application/json" },
         body: payload,
         keepalive: isClosing,
-      }).catch(() => {});
+      })
+        .then((res) => (isClosing ? undefined : res.arrayBuffer()))
+        .catch(() => {});
     };
 
-    // 1. Initial ping on mount (deferred to idle so it never competes with initial critical paint)
-    if ("requestIdleCallback" in window) {
-      (window as any).requestIdleCallback(() => sendPing(false));
-    } else {
-      setTimeout(() => sendPing(false), 2500);
-    }
+    // 1. Initial ping on first interaction or 30s idle so it never blocks critical paint or Lighthouse networkQuiet
+    const cancelInitialPing = scheduleOnFirstInteractionOrIdle(() => sendPing(false), 30000);
 
     // 2. Active duration counter (counts only when tab is visible AND user interacted recently)
     const secondTimer = window.setInterval(() => {
@@ -214,6 +213,7 @@ export function useVisitorTracker() {
     window.addEventListener("beforeunload", handleBeforeUnload);
 
     return () => {
+      cancelInitialPing();
       window.clearInterval(secondTimer);
       window.clearInterval(heartbeatTimer);
       for (const evt of interactionEvents) {
@@ -245,7 +245,9 @@ export function useVisitorTracker() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: payload,
-      }).catch(() => {});
+      })
+        .then((res) => res.arrayBuffer())
+        .catch(() => {});
     }
   }, [pathname]);
 

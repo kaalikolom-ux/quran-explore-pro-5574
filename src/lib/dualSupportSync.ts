@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { get, set, del } from "idb-keyval";
 import { saveSurahOffline, getSurahOffline } from "@/lib/offline";
 import { STATIC_AUTHORS, STATIC_CATEGORIES } from "@/lib/staticCategories";
+import { scheduleOnFirstInteractionOrIdle } from "@/lib/utils";
 
 export const SYNC_STORAGE_KEY = "quran_offline_dynamic_articles_v1";
 export const SYNC_META_STORAGE_KEY = "quran_offline_articles_meta_v1";
@@ -39,6 +40,8 @@ let currentStatus: DualSyncStatus = {
   lastSyncedAt: null,
   pendingCount: 0,
 };
+
+let hasScheduledInitialBootSync = false;
 
 function notifyListeners() {
   listeners.forEach((l) => l({ ...currentStatus }));
@@ -476,8 +479,10 @@ export async function performDualSync(
   if (currentStatus.isSyncing) return false;
   const isLightBoot = Boolean(options?.lightBoot);
 
-  currentStatus.isSyncing = true;
-  notifyListeners();
+  if (!isLightBoot) {
+    currentStatus.isSyncing = true;
+    notifyListeners();
+  }
 
   try {
     // 1. Flush any pending offline changes
@@ -493,7 +498,9 @@ export async function performDualSync(
           window.location.protocol === "file:");
 
       const baseUrl = isLocalOrApp ? "https://www.quraan.bd" : "";
-      const apiUrl = `${baseUrl}/api/public/articles?t=${Date.now()}`;
+      const apiUrl = isLightBoot
+        ? `${baseUrl}/api/public/articles`
+        : `${baseUrl}/api/public/articles?t=${Date.now()}`;
 
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 8000);
@@ -552,7 +559,7 @@ export async function performDualSync(
     // 5. Fetch & cache latest App Design & Layout Settings (Zero-Reinstall OTA sync via Cloudflare D1)
     try {
       const { syncAppDesignSettings } = await import("@/lib/designSync");
-      await syncAppDesignSettings();
+      await syncAppDesignSettings(!isLightBoot);
     } catch (designErr) {
       console.warn("Dual sync design settings notice:", designErr);
     }
@@ -902,28 +909,24 @@ export function useDualSupportSync() {
     window.addEventListener("online", onOnline);
     window.addEventListener("offline", onOffline);
 
-    // Initial check on mount: defer lightweight background sync well after FCP/LCP/TBT window
-    let bootTimer: number | undefined;
-    let idleId: number | undefined;
+    // Initial check on mount: defer lightweight background sync until interaction or idle
+    let cancelBootSync: (() => void) | undefined;
+    let bootDidTrigger = false;
     if (isInitialMount.current) {
       isInitialMount.current = false;
-      if (typeof window !== "undefined") {
-        bootTimer = window.setTimeout(() => {
-          if ("requestIdleCallback" in window) {
-            idleId = (window as any).requestIdleCallback(() => {
-              performDualSync(queryClient, { lightBoot: true }).catch(() => {});
-            });
-          } else {
-            performDualSync(queryClient, { lightBoot: true }).catch(() => {});
-          }
-        }, 6000);
+      if (typeof window !== "undefined" && !hasScheduledInitialBootSync) {
+        hasScheduledInitialBootSync = true;
+        cancelBootSync = scheduleOnFirstInteractionOrIdle(() => {
+          bootDidTrigger = true;
+          performDualSync(queryClient, { lightBoot: true }).catch(() => {});
+        }, 30000);
       }
     }
 
     return () => {
-      if (bootTimer !== undefined) window.clearTimeout(bootTimer);
-      if (idleId !== undefined && typeof window !== "undefined" && "cancelIdleCallback" in window) {
-        (window as any).cancelIdleCallback(idleId);
+      if (cancelBootSync) {
+        cancelBootSync();
+        if (!bootDidTrigger) hasScheduledInitialBootSync = false;
       }
       listeners.delete(setStatus);
       window.removeEventListener("online", onOnline);

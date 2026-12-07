@@ -739,15 +739,22 @@ html.dark [class*="border-[#b88e58]"] {
    সাদা ব্যাকগ্রাউন্ড সম্পূর্ণ বর্জন ও আল্ট্রা-চিকন প্রিমিয়াম স্টাইলিং
    ========================================================================== */
 
-/* ১. সব ব্রাউজারের জন্য স্ট্যান্ডার্ড সিএসএস স্ক্রোলবার কালার ও উইডথ */
-* {
+/* ১. সব ব্রাউজারের জন্য স্ট্যান্ডার্ড সিএসএস স্ক্রোলবার কালার ও উইডথ (স্কোপড যাতে ইউনিভার্সাল স্টাইল রিক্যালক এড়ানো যায়) */
+html,
+body,
+[class*="overflow-y-"],
+[class*="overflow-auto"] {
   scrollbar-width: thin;
   scrollbar-color: rgba(140, 140, 140, 0.35) transparent;
 }
 
 /* ডার্ক মোডে স্ক্রোলবার কালার */
-.dark *,
-[data-theme="dark"] *,
+html.dark,
+.dark body,
+.dark [class*="overflow-y-"],
+.dark [class*="overflow-auto"],
+[data-theme="dark"] [class*="overflow-y-"],
+[data-theme="dark"] [class*="overflow-auto"],
 .dark,
 [data-theme="dark"] {
   scrollbar-color: rgba(255, 255, 255, 0.22) transparent;

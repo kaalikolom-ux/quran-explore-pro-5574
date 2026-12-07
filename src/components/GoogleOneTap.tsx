@@ -5,6 +5,7 @@ import { X, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { useSession, setCachedSession, edgeGoogleLogin } from "@/lib/auth";
 import { fetchPublicSettings } from "@/lib/site";
+import { scheduleOnFirstInteractionOrIdle } from "@/lib/utils";
 
 export interface GoogleOneTapConfig {
   enabled: boolean;
@@ -49,31 +50,16 @@ export function GoogleOneTap() {
   const [gisLoaded, setGisLoaded] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Defer Google Identity Services (100 KiB+) & fallback pill until user interaction or 4.5s idle
+  // Defer Google Identity Services (100 KiB+) & fallback pill until user interaction or 10s idle
   // so SSR hydration matches 100% and main-thread TBT stays clean during initial load.
   useEffect(() => {
     if (typeof window === "undefined" || user) return;
-    let done = false;
-    const activate = () => {
-      if (done) return;
-      done = true;
+    return scheduleOnFirstInteractionOrIdle(() => {
       setShouldBootGis(true);
       try {
         setPillDismissed(sessionStorage.getItem("google_one_tap_pill_dismissed") === "true");
       } catch {}
-      cleanup();
-    };
-    const cleanup = () => {
-      clearTimeout(timer);
-      window.removeEventListener("pointerdown", activate);
-      window.removeEventListener("keydown", activate);
-      window.removeEventListener("scroll", activate);
-    };
-    const timer = window.setTimeout(activate, 4500);
-    window.addEventListener("pointerdown", activate, { passive: true, once: true });
-    window.addEventListener("keydown", activate, { passive: true, once: true });
-    window.addEventListener("scroll", activate, { passive: true, once: true });
-    return cleanup;
+    }, 30000);
   }, [user]);
 
   // 1. Fetch Google One Tap Settings from Cloudflare D1 / Public Settings first
@@ -124,7 +110,7 @@ export function GoogleOneTap() {
     script.defer = true;
     script.onload = () => setGisLoaded(true);
     document.head.appendChild(script);
-  }, [user, isEnabled]);
+  }, [user, isEnabled, shouldBootGis]);
 
   // 3. Initialize Google One Tap Prompt
   useEffect(() => {

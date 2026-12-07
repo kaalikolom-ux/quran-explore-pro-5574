@@ -17,6 +17,7 @@ import { SiteBottomBar } from "../components/SiteBottomBar";
 import { onAuthChange } from "../lib/auth";
 import { DEFAULT_FB_APP_ID } from "../lib/site";
 import { buildRootGraphSchema } from "../lib/seoSchema";
+import { scheduleOnFirstInteractionOrIdle } from "../lib/utils";
 
 const SiteFooter = lazy(() =>
   import("../components/SiteFooter").then((m) => ({ default: m.SiteFooter }))
@@ -179,13 +180,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         crossOrigin: "anonymous",
       },
       {
-        rel: "preload",
-        href: "/fonts/noto-sans-bengali-latin-v33.woff2",
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
-      {
         rel: "stylesheet",
         href: appCss,
       },
@@ -219,6 +213,8 @@ function RootShell({ children }: { children: ReactNode }) {
         <style
           dangerouslySetInnerHTML={{
             __html: `
+              @font-face{font-family:'Bornomala';font-style:normal;font-weight:100 500;font-display:swap;src:url('/fonts/Bornomala-Regular.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+20B9,U+25CC}
+              @font-face{font-family:'Bornomala';font-style:normal;font-weight:600 900;font-display:swap;src:url('/fonts/Bornomala-Bold.woff2') format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+20B9,U+25CC}
               :root{--background:#e0ceba;--foreground:#17201c;--primary:#0f5c4d;--card:rgba(255,250,243,0.90);--border:rgba(92,67,40,0.28);--gradient-hero:radial-gradient(ellipse at top,rgba(15,92,77,0.09) 0%,transparent 65%),linear-gradient(180deg,rgba(15,92,77,0.06) 0%,transparent 70%)}
               html.theme-sepia{--background:#e0ceba;--foreground:#17201c;--primary:#0f5c4d;--card:rgba(255,250,243,0.90);--border:rgba(92,67,40,0.28);--gradient-hero:radial-gradient(ellipse at top,rgba(15,92,77,0.09) 0%,transparent 65%),linear-gradient(180deg,rgba(15,92,77,0.06) 0%,transparent 70%)}
               html.dark{--background:#26292e;--foreground:#e0ceba;--primary:#e0ceba;--card:rgba(46,50,56,0.86);--border:rgba(224,206,186,0.22);--gradient-hero:radial-gradient(ellipse at top,rgba(255,255,255,0.06) 0%,transparent 65%),linear-gradient(180deg,rgba(255,255,255,0.04) 0%,transparent 70%)}
@@ -283,12 +279,12 @@ function RootComponent() {
   const isBareLayout = isAdminRoute || isEmbedRoute;
   const showHoneycomb = shouldShowHoneycombBackground(pathname);
 
-  // Load secondary decorative display fonts asynchronously after initial paint & hydration
-  // so they never block FCP/LCP or trigger unused-preconnect audit warnings.
+  // Load secondary decorative display fonts asynchronously on interaction or idle
+  // so they never block FCP/LCP or trigger cold-trace penalties.
   useEffect(() => {
     if (typeof document === "undefined") return;
     if (document.getElementById("google-display-fonts")) return;
-    const timer = window.setTimeout(() => {
+    return scheduleOnFirstInteractionOrIdle(() => {
       if (document.getElementById("google-display-fonts")) return;
       const link = document.createElement("link");
       link.id = "google-display-fonts";
@@ -296,8 +292,7 @@ function RootComponent() {
       link.href =
         "https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap";
       document.head.appendChild(link);
-    }, 2000);
-    return () => window.clearTimeout(timer);
+    }, 30000);
   }, []);
 
   if (isEmbedRoute) {
@@ -324,12 +319,26 @@ function RootComponent() {
             showHoneycomb ? "bg-honeycomb" : ""
           }`}
         >
-          {/* Top Atmospheric Radial Aura (matches Amilus Salihat emerald / charcoal-sand aesthetic on main pages) */}
+          {/* Top Atmospheric Radial Aura (Pure CSS radial gradient — zero blur filter GPU pass) */}
           {showHoneycomb && (
-            <div
-              className="pointer-events-none fixed -top-32 left-1/2 h-72 w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-[#0f5c4d]/10 via-[#b58938]/8 to-[#0f5c4d]/10 dark:from-[#e0ceba]/10 dark:via-white/5 dark:to-[#e0ceba]/8 blur-3xl opacity-80 dark:opacity-75 z-0"
-              aria-hidden="true"
-            />
+            <>
+              <div
+                className="pointer-events-none fixed -top-32 left-1/2 h-80 w-[64rem] -translate-x-1/2 dark:hidden z-0"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 65% 65% at 50% 35%, rgba(15, 92, 77, 0.08) 0%, rgba(181, 137, 56, 0.06) 40%, transparent 75%)",
+                }}
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none fixed -top-32 left-1/2 h-80 w-[64rem] -translate-x-1/2 hidden dark:block z-0"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 65% 65% at 50% 35%, rgba(224, 206, 186, 0.08) 0%, rgba(255, 255, 255, 0.03) 40%, transparent 75%)",
+                }}
+                aria-hidden="true"
+              />
+            </>
           )}
           {!isBareLayout && <SiteHeader />}
           <main className="flex-1 pb-16 lg:pb-0 relative z-10">

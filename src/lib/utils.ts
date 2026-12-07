@@ -24,3 +24,52 @@ export function scrollToHero() {
   window.dispatchEvent(new CustomEvent("scroll-to-hero"));
 }
 
+/**
+ * Schedule non-critical background work on first user interaction
+ * or after an idle timeout fallback (keeps initial paint & TBT clean).
+ */
+export function scheduleOnFirstInteractionOrIdle(
+  callback: () => void,
+  fallbackMs = 10000
+): () => void {
+  if (typeof window === "undefined") return () => {};
+  let triggered = false;
+  let idleHandle: number | undefined;
+  let timerId: number | undefined;
+
+  const cleanup = () => {
+    if (timerId !== undefined) window.clearTimeout(timerId);
+    if (idleHandle !== undefined && "cancelIdleCallback" in window) {
+      (window as unknown as { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(
+        idleHandle
+      );
+    }
+    window.removeEventListener("pointerdown", trigger);
+    window.removeEventListener("keydown", trigger);
+    window.removeEventListener("scroll", trigger);
+  };
+
+  const trigger = () => {
+    if (triggered) return;
+    triggered = true;
+    cleanup();
+    callback();
+  };
+
+  timerId = window.setTimeout(() => {
+    if ("requestIdleCallback" in window) {
+      idleHandle = (
+        window as unknown as { requestIdleCallback: (cb: () => void) => number }
+      ).requestIdleCallback(trigger);
+    } else {
+      trigger();
+    }
+  }, fallbackMs);
+
+  window.addEventListener("pointerdown", trigger, { passive: true, once: true });
+  window.addEventListener("keydown", trigger, { passive: true, once: true });
+  window.addEventListener("scroll", trigger, { passive: true, once: true });
+
+  return cleanup;
+}
+

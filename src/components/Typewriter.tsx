@@ -33,10 +33,10 @@ export function Typewriter({ words, delayBetweenWords = 2800, className = "" }: 
   return (
     <span className="inline-flex items-center overflow-hidden py-1 min-h-[1.4em]">
       <span
-        className={`inline-block transition-all duration-500 ease-out transform ${
+        className={`inline-block transition-[opacity,transform] duration-500 ease-out ${
           isRolling
-            ? "opacity-0 -translate-y-4 scale-98 blur-[1px]"
-            : "opacity-100 translate-y-0 scale-100 blur-0"
+            ? "opacity-0 -translate-y-3"
+            : "opacity-100 translate-y-0"
         } ${className}`}
       >
         {words[index % words.length]}
