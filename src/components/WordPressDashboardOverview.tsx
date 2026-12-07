@@ -22,11 +22,7 @@ import {
   Database,
   UserCheck,
   Smartphone,
-  ChevronRight,
-  Video,
-  FileImage,
-  Sparkles,
-  SlidersHorizontal
+  ChevronRight
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -55,9 +51,6 @@ interface WordPressDashboardOverviewProps {
     visitorAnalytics?: boolean;
     supabaseStatus?: boolean;
   };
-  onToggleWidget?: (
-    key: "welcome" | "atAGlance" | "quickDraft" | "recentActivity" | "siteHealth" | "visitorAnalytics"
-  ) => void;
 }
 
 export function WordPressDashboardOverview({
@@ -71,9 +64,7 @@ export function WordPressDashboardOverview({
     visitorAnalytics: true,
     supabaseStatus: true,
   },
-  onToggleWidget,
 }: WordPressDashboardOverviewProps) {
-  const [customizeOpen, setCustomizeOpen] = useState(false);
   const { user } = useSession();
   const queryClient = useQueryClient();
 
@@ -224,81 +215,8 @@ export function WordPressDashboardOverview({
                   </p>
                 </div>
               </div>
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
-                {onToggleWidget && (
-                  <div className="relative">
-                    <button
-                      type="button"
-                      onClick={() => setCustomizeOpen((prev) => !prev)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground bg-white/60 dark:bg-white/10 hover:bg-white dark:hover:bg-white/15 px-3 py-1.5 rounded-full border border-[#c4aa82]/60 dark:border-[#b88e58]/35 shadow-2xs transition-colors cursor-pointer"
-                    >
-                      <SlidersHorizontal className="size-3.5 text-[#a16e03] dark:text-[#ecd599]" />
-                      <span>উইজেট কাস্টমাইজ</span>
-                    </button>
-                    {customizeOpen && (
-                      <div className="absolute right-0 top-9 w-64 rounded-xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-white dark:bg-[#161b22] shadow-2xl p-3 z-30 space-y-2 text-xs">
-                        <div className="font-bold text-foreground pb-1.5 border-b border-border/60">
-                          ড্যাশবোর্ড উইজেট প্রদর্শন
-                        </div>
-                        {(
-                          [
-                            ["atAGlance", "এক নজরে (At a Glance)"],
-                            ["visitorAnalytics", "লাইভ ভিজিটর ও গ্রাফ"],
-                            ["quickDraft", "দ্রুত খসড়া (Quick Draft)"],
-                            ["recentActivity", "সাম্প্রতিক কার্যকলাপ"],
-                            ["siteHealth", "সাইট হেলথ ও স্ট্যাটাস"],
-                          ] as const
-                        ).map(([k, label]) => (
-                          <label key={k} className="flex items-center gap-2 cursor-pointer py-0.5">
-                            <input
-                              type="checkbox"
-                              checked={visibleWidgets[k] !== false}
-                              onChange={() => onToggleWidget(k)}
-                              className="rounded border-border text-[#b07818]"
-                            />
-                            <span>{label}</span>
-                          </label>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-                <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/15 px-3 py-1 rounded-full border border-emerald-500/30 w-fit shrink-0 shadow-2xs">
-                  ● সংস্করণ ৪.০ (Active)
-                </div>
-              </div>
-            </div>
-
-            {/* AI মিডিয়া স্টুডিও কুইক লঞ্চার (শুধু হোম ওভারভিউতে) */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-white/50 dark:bg-[#12171f]/65 border border-[#c4aa82]/45 dark:border-[#b88e58]/25 backdrop-blur-md">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="size-8 rounded-lg bg-amber-500/15 text-[#a16e03] dark:text-[#ecd599] flex items-center justify-center shrink-0">
-                  <Sparkles className="size-4" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-bold text-foreground">AI ও মিডিয়া কনভার্টার স্টুডিও</div>
-                  <p className="text-[11px] text-muted-foreground truncate">
-                    ইউটিউব/ফেসবুক ভিডিও ট্রান্সক্রিপশন বা ছবি থেকে OCR টেক্সট তৈরি করুন
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("video-transcriber")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-white/75 dark:bg-white/5 hover:border-[#b88e58] text-xs font-semibold text-foreground transition-all cursor-pointer"
-                >
-                  <Video className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
-                  <span>ভিডিও ট্রান্সক্রাইবার</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("image-to-text")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-white/75 dark:bg-white/5 hover:border-[#b88e58] text-xs font-semibold text-foreground transition-all cursor-pointer"
-                >
-                  <FileImage className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
-                  <span>ইমেজ OCR</span>
-                </button>
+              <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/15 px-3 py-1 rounded-full border border-emerald-500/30 w-fit shrink-0 shadow-2xs">
+                ● সংস্করণ ৩.৩.০ (Active)
               </div>
             </div>
 
