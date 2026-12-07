@@ -1424,7 +1424,7 @@ function AdminPage() {
         <aside
           id="adminmenuwrap"
           className={`fixed top-8 bottom-0 left-0 bg-[var(--gradient-hero)] text-stone-800 dark:text-stone-200 z-40 hidden md:flex flex-col justify-between select-none border-r border-[#c4aa82]/60 dark:border-[#b88e58]/35 shadow-xl transition-all duration-150 contain-paint ${
-            isSidebarCollapsed ? "w-12" : "w-[160px]"
+            isSidebarCollapsed ? "w-12" : "w-[220px]"
           }`}
         >
           <PageHeroBackground intensity="subtle" fadeBottom={false} />
@@ -1450,7 +1450,7 @@ function AdminPage() {
                     }`}
                     title={isSidebarCollapsed ? item.title : undefined}
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 min-w-0 flex-1">
                       <Icon className={`size-4 shrink-0 transition-colors ${isCurrent ? "text-white" : "text-[#94764d] dark:text-[#c4aa82]/85 group-hover:text-[#8e5a07] dark:group-hover:text-[#ecd599]"}`} />
                       {!isSidebarCollapsed && (
                         <span className="text-xs truncate">{item.title}</span>
@@ -1641,7 +1641,7 @@ function AdminPage() {
         <div
           id="wpbody"
           className={`flex-1 min-w-0 w-full max-w-full overflow-x-hidden transition-all duration-150 ${
-            isSidebarCollapsed ? "md:ml-12" : "md:ml-[160px]"
+            isSidebarCollapsed ? "md:ml-12" : "md:ml-[220px]"
           }`}
         >
           {/* SCREEN META: SCREEN OPTIONS & HELP TOGGLE BUTTONS */}
