@@ -2151,24 +2151,34 @@ export default {
           });
         }
 
-        // Cache generated TTS audio at L2 Cloudflare Edge (avoid bloating L1 Worker RAM)
+        // Cache verified male Neural TTS audio at L2 Cloudflare Edge (avoid caching emergency female fallback)
         if (contentType.includes("audio/") && url.pathname === "/api/public/tts") {
-          h.set("Cache-Control", "public, max-age=604800, s-maxage=604800");
-          h.set("Cloudflare-CDN-Cache-Control", "max-age=604800");
-          h.set("CDN-Cache-Control", "max-age=604800");
-          h.set("X-Edge-Cache", "MISS");
-
+          const isFallbackTts =
+            h.get("x-tts-provider") === "google-tts" ||
+            (h.get("cache-control") || "").includes("no-store");
           const bodyBuffer = await normalized.arrayBuffer();
-          if (cfCache && bodyBuffer.byteLength > 256) {
-            try {
-              const cacheResponse = new Response(bodyBuffer, {
-                status: normalized.status,
-                statusText: normalized.statusText,
-                headers: h,
-              });
-              dispatchWaitUntil(cfCache.put(cacheKey, cacheResponse));
-            } catch {
-              // ignore cache put error
+          if (isFallbackTts) {
+            h.set("Cache-Control", "no-store");
+            h.set("Cloudflare-CDN-Cache-Control", "no-store");
+            h.set("CDN-Cache-Control", "no-store");
+            h.set("X-Edge-Cache", "BYPASS");
+          } else {
+            h.set("Cache-Control", "public, max-age=604800, s-maxage=604800");
+            h.set("Cloudflare-CDN-Cache-Control", "max-age=604800");
+            h.set("CDN-Cache-Control", "max-age=604800");
+            h.set("X-Edge-Cache", "MISS");
+
+            if (cfCache && bodyBuffer.byteLength > 256) {
+              try {
+                const cacheResponse = new Response(bodyBuffer, {
+                  status: normalized.status,
+                  statusText: normalized.statusText,
+                  headers: h,
+                });
+                dispatchWaitUntil(cfCache.put(cacheKey, cacheResponse));
+              } catch {
+                // ignore cache put error
+              }
             }
           }
 

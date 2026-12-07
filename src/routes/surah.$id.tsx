@@ -1143,6 +1143,23 @@ const fetchSurahInitData = async (sId: number, targetAyah?: number): Promise<Sur
   return fetchSurahData(sId);
 };
 
+function createMaleSpeechUtterance(text: string, isBn: boolean): SpeechSynthesisUtterance {
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = isBn ? "bn-BD" : "en-US";
+  utterance.pitch = 0.72;
+  utterance.rate = 0.92;
+  const voices = window.speechSynthesis.getVoices();
+  const matchedVoice =
+    voices.find(
+      (v) =>
+        (isBn ? v.lang.toLowerCase().startsWith("bn") : v.lang.toLowerCase().startsWith("en")) &&
+        /male|pradeep|bashkar|guy|david|andrew|mark/i.test(v.name)
+    ) ||
+    voices.find((v) => (isBn ? v.lang.toLowerCase().startsWith("bn") : v.lang.toLowerCase().startsWith("en")));
+  if (matchedVoice) utterance.voice = matchedVoice;
+  return utterance;
+}
+
 const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
   surahId,
   totalAyahs,
@@ -1338,12 +1355,12 @@ const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
         type="text"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="২/২৫৫, ২:255 বা ২৫৫..."
-        className="bg-transparent border-none outline-none text-xs w-24 sm:w-32 text-foreground placeholder:text-muted-foreground font-medium"
+        placeholder="২/২৫৫..."
+        className="bg-transparent border-none outline-none text-xs w-[68px] min-[420px]:w-24 sm:w-32 text-foreground placeholder:text-muted-foreground font-medium"
       />
       <button
         type="submit"
-        className="rounded bg-background px-1.5 py-0.5 text-[10px] font-medium text-foreground hover:bg-muted transition-colors border border-border/50 cursor-pointer"
+        className="rounded bg-primary/15 dark:bg-background px-1.5 py-0.5 text-[10px] font-semibold text-primary dark:text-foreground hover:bg-primary/25 dark:hover:bg-muted transition-colors border border-primary/25 dark:border-border/50 cursor-pointer shrink-0"
       >
         যান
       </button>
@@ -4588,14 +4605,7 @@ function SurahDetailPage() {
               playAyahSequentially(ayahNum + 1, nextPhase);
               return;
             }
-            const utterance = new SpeechSynthesisUtterance(cleanSpeech);
-            utterance.lang = isBnTrack ? "bn-BD" : "en-US";
-            utterance.rate = 0.96;
-            const voices = window.speechSynthesis.getVoices();
-            const matchedVoice = voices.find((v) =>
-              isBnTrack ? v.lang.toLowerCase().startsWith("bn") : v.lang.toLowerCase().startsWith("en")
-            );
-            if (matchedVoice) utterance.voice = matchedVoice;
+            const utterance = createMaleSpeechUtterance(cleanSpeech, isBnTrack);
             utterance.onend = () => {
               if (playingAyahRef.current === ayahNum) {
                 playAyahSequentially(ayahNum + 1, nextPhase);
@@ -4941,8 +4951,7 @@ function SurahDetailPage() {
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         try {
           window.speechSynthesis.cancel();
-          const utterance = new SpeechSynthesisUtterance(sampleText);
-          utterance.lang = isBn ? "bn-BD" : "en-US";
+          const utterance = createMaleSpeechUtterance(sampleText, isBn);
           utterance.onend = () => setIsPlayingVoiceSample(false);
           utterance.onerror = () => {
             setIsPlayingVoiceSample(false);
@@ -4957,14 +4966,23 @@ function SurahDetailPage() {
     };
 
     try {
-      const apiUrl = `/api/public/tts?text=${encodeURIComponent(sampleText)}&voice=${encodeURIComponent(voice)}`;
-      const audio = new Audio(apiUrl);
+      const apiUrl = `/api/public/tts?text=${encodeURIComponent(sampleText)}&voice=${encodeURIComponent(voice)}&v=male3`;
+      const res = await fetch(apiUrl);
+      if (!res.ok) throw new Error(`TTS HTTP ${res.status}`);
+      const buf = await res.arrayBuffer();
+      if (buf.byteLength < 256) throw new Error("Empty sample audio");
+      const sampleUrl = URL.createObjectURL(new Blob([buf], { type: "audio/mpeg" }));
+      const audio = new Audio(sampleUrl);
       sampleAudioRef.current = audio;
 
       audio.onended = () => {
+        URL.revokeObjectURL(sampleUrl);
         setIsPlayingVoiceSample(false);
       };
-      audio.onerror = fallbackSampleSpeech;
+      audio.onerror = () => {
+        URL.revokeObjectURL(sampleUrl);
+        fallbackSampleSpeech();
+      };
 
       await audio.play().catch(fallbackSampleSpeech);
     } catch {
@@ -5622,13 +5640,13 @@ function SurahDetailPage() {
       {/* ৩. ফ্লোটিং স্টিকি হেডার (হেডারের নিচে মোবাইল ও ডেস্কটপ উভয় ভিউতে স্টিকি) */}
       <div
         id="surah-sticky-toolbar"
-        className="sticky top-[102px] lg:top-16 z-40 bg-card/95 backdrop-blur-md border border-[#c4aa82]/40 dark:border-border/80 rounded-2xl p-2.5 sm:px-4 sm:py-2.5 shadow-md transition-all"
+        className="sticky top-[102px] lg:top-16 z-40 bg-card/95 backdrop-blur-md border border-[#c4aa82]/40 dark:border-border/80 rounded-2xl p-2 sm:px-4 sm:py-2.5 shadow-md transition-all overflow-hidden"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div className="flex flex-col gap-2">
           
-          {/* হেডারের শীর্ষ অংশ */}
-          <div className="flex items-center justify-between gap-2 min-w-0">
-            <div className="flex items-center gap-2 min-w-0">
+          {/* হেডারের শীর্ষ অংশ (সুরা পরিচিতি + আয়াত জাম্প সার্চ + নেভিগেশন) */}
+          <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
+            <div className="flex items-center gap-2 min-w-0 flex-1">
               <span className="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-md bg-muted font-bold text-xs text-foreground shrink-0">
                 {formatNumber(surahId, lang)}
               </span>
@@ -5645,7 +5663,7 @@ function SurahDetailPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-1 shrink-0 ml-auto">
               <AyahJumpSearchForm
                 surahId={surahId}
                 totalAyahs={meta.total}
@@ -5708,8 +5726,8 @@ function SurahDetailPage() {
             </div>
           </div>
 
-          {/* বাটনের অংশ (অডিও ও মিডিয়া কন্ট্রোল) */}
-          <div className="flex items-center gap-1.5 shrink-0 overflow-x-auto no-scrollbar pt-1 sm:pt-0 border-t sm:border-t-0 border-border/30 sm:justify-end">
+          {/* বাটনের অংশ (মোবাইলে দুই লাইনে সবগুলো অপশন দৃশ্যমান, ডেস্কটপে এক সারিতে বিন্যস্ত) */}
+          <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 pt-2 border-t border-border/30">
             {isAudioRestrictedForVisitor ? (
               <div
                 onClick={() => {
@@ -5733,7 +5751,7 @@ function SurahDetailPage() {
                     <select
                       value={prefs.wordByWordMode || "conventional"}
                       onChange={(e) => updatePref("wordByWordMode", e.target.value as any)}
-                      className="h-7 px-2 rounded-lg border border-border/70 bg-background text-[11px] font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer shadow-2xs"
+                      className="h-7 max-w-[126px] sm:max-w-none px-1.5 sm:px-2 rounded-lg border border-border/70 bg-background text-[10.5px] sm:text-[11px] font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer shadow-2xs truncate"
                       title={lang === "bn" ? "শব্দে শব্দে অর্থ প্রদর্শনের মোড (প্রচলিত / কুরআন অন্বেষা / বিজ্ঞানভিত্তিক)" : "Word-by-Word Mode (Conventional / Qur'an Explorer / Scientific)"}
                     >
                       <option value="conventional">📜 শব্দার্থ: প্রচলিত</option>
@@ -5748,15 +5766,15 @@ function SurahDetailPage() {
                   size="sm"
                   variant="outline"
                   onClick={() => setAudioSettingsOpen(true)}
-                  className={`h-7 px-2 text-[11px] font-medium transition-all shrink-0 flex items-center gap-1 cursor-pointer ${
+                  className={`h-7 px-1.5 sm:px-2 text-[10.5px] sm:text-[11px] font-medium transition-all shrink-0 flex items-center gap-1 cursor-pointer ${
                     prefs.audioPlaybackMode !== "arabic_only"
                       ? "bg-primary/15 text-primary border-primary/50 shadow-2xs font-semibold"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                   title="অডিও প্লেব্যাক মোড ও অনুবাদের ভয়েস সেটিংস"
                 >
-                  <Headphones className="size-3.5 text-primary shrink-0" />
-                  <span className="hidden sm:inline">
+                  <Headphones className="size-3 sm:size-3.5 text-primary shrink-0" />
+                  <span>
                     {prefs.audioPlaybackMode === "arabic_only"
                       ? "শুধু আরবী"
                       : prefs.audioPlaybackMode === "arabic_and_translation"
@@ -5803,19 +5821,19 @@ function SurahDetailPage() {
                   size="sm"
                   variant={isSurahPlaying ? "default" : "outline"}
                   onClick={handleToggleSurahPlay}
-                  className={`h-7 px-2 sm:px-2.5 text-[11px] font-medium transition-all shrink-0 ${
+                  className={`h-7 px-1.5 sm:px-2.5 text-[10.5px] sm:text-[11px] font-medium transition-all shrink-0 ${
                     isSurahPlaying ? "bg-primary text-primary-foreground shadow-xs animate-pulse" : ""
                   }`}
                   title={isSurahPlaying ? "তেলাওয়াত বন্ধ করুন" : "সম্পূর্ণ সুরা একনাগাড়ে শুনুন"}
                 >
                   {isSurahPlaying ? (
                     <>
-                      <Pause className="size-3.5 mr-1 fill-current shrink-0" />
+                      <Pause className="size-3 sm:size-3.5 mr-1 fill-current shrink-0" />
                       <span>{`আয়াত ${formatNumber(playingAyah || 1, lang)}`}</span>
                     </>
                   ) : (
                     <>
-                      <Play className="size-3.5 mr-1 fill-current text-primary shrink-0" />
+                      <Play className="size-3 sm:size-3.5 mr-1 fill-current text-primary shrink-0" />
                       <span>শুনুন</span>
                     </>
                   )}
@@ -5835,7 +5853,7 @@ function SurahDetailPage() {
                   toast.info(lang === "bn" ? "লুপ মোড বন্ধ করা হয়েছে" : "Loop mode disabled");
                 }
               }}
-              className={`h-7 px-2 text-[11px] font-medium transition-all shrink-0 ${
+              className={`h-7 w-7 sm:w-auto px-0 sm:px-2 text-[11px] font-medium transition-all shrink-0 ${
                 isLoopingSurah
                   ? "bg-primary/15 text-primary border-primary/50 shadow-2xs font-semibold"
                   : "text-muted-foreground hover:text-foreground"
@@ -5851,11 +5869,11 @@ function SurahDetailPage() {
               variant="outline"
               disabled={isSyncingCloud}
               onClick={handleSyncFromCloud}
-              className="h-7 px-2 text-[11px] font-medium transition-all shrink-0 cursor-pointer text-muted-foreground hover:text-foreground hover:border-primary/40"
+              className="h-7 px-1.5 sm:px-2 text-[10.5px] sm:text-[11px] font-medium transition-all shrink-0 cursor-pointer text-muted-foreground hover:text-foreground hover:border-primary/40"
               title={lang === "bn" ? "ক্লাউড থেকে এই সুরার সর্বশেষ অনুবাদ ও মেটাডাটা রিফ্রেশ করুন" : "Sync latest translations for this surah from cloud"}
             >
-              <RefreshCw className={`size-3.5 ${isSyncingCloud ? "animate-spin text-primary" : "text-primary"}`} />
-              <span className="ml-1 text-[11px] font-medium">{lang === "bn" ? "সিঙ্ক" : "Sync"}</span>
+              <RefreshCw className={`size-3 sm:size-3.5 ${isSyncingCloud ? "animate-spin text-primary" : "text-primary"}`} />
+              <span className="ml-1 font-medium">{lang === "bn" ? "সিঙ্ক" : "Sync"}</span>
             </Button>
 
             {/* লাইভ সারি কলাপ্স / এক্সপ্যান্ড বাটন */}
@@ -5863,7 +5881,7 @@ function SurahDetailPage() {
               size="sm"
               variant="outline"
               onClick={isAnyRowCollapsed ? handleExpandAllRows : handleCollapseAllRows}
-              className={`h-7 px-2 text-[11px] font-medium transition-all shrink-0 cursor-pointer flex items-center gap-1 ${
+              className={`h-7 px-1.5 sm:px-2 text-[10.5px] sm:text-[11px] font-medium transition-all shrink-0 cursor-pointer flex items-center gap-1 ${
                 isAnyRowCollapsed
                   ? "bg-primary/10 text-primary border-primary/40 font-semibold"
                   : "text-muted-foreground hover:text-foreground hover:border-primary/40"
@@ -5876,12 +5894,14 @@ function SurahDetailPage() {
             >
               {isAnyRowCollapsed ? (
                 <>
-                  <UnfoldVertical className="size-3.5 text-primary" />
+                  <UnfoldVertical className="size-3 sm:size-3.5 text-primary" />
+                  <span className="sm:hidden">{lang === "bn" ? "খুলুন" : "Expand"}</span>
                   <span className="hidden sm:inline">{lang === "bn" ? "সব খুলুন" : "Expand All"}</span>
                 </>
               ) : (
                 <>
-                  <FoldVertical className="size-3.5" />
+                  <FoldVertical className="size-3 sm:size-3.5" />
+                  <span className="sm:hidden">{lang === "bn" ? "গুটিয়ে" : "Collapse"}</span>
                   <span className="hidden sm:inline">{lang === "bn" ? "সব গুটিয়ে নিন" : "Collapse All"}</span>
                 </>
               )}
@@ -5892,11 +5912,11 @@ function SurahDetailPage() {
               size="sm"
               variant="outline"
               onClick={() => handleShareAyah(1)}
-              className="h-7 px-2 text-[11px] font-medium transition-all shrink-0 cursor-pointer text-muted-foreground hover:text-foreground hover:border-primary/40 flex items-center gap-1"
+              className="h-7 px-1.5 sm:px-2 text-[10.5px] sm:text-[11px] font-medium transition-all shrink-0 cursor-pointer text-muted-foreground hover:text-foreground hover:border-primary/40 flex items-center gap-1"
               title={lang === "bn" ? "আয়াত বা সম্পূর্ণ সুরা শেয়ার করুন" : "Share Ayahs or Surah"}
             >
-              <Share2 className="size-3.5 text-primary" />
-              <span className="hidden sm:inline">{lang === "bn" ? "শেয়ার" : "Share"}</span>
+              <Share2 className="size-3 sm:size-3.5 text-primary" />
+              <span>{lang === "bn" ? "শেয়ার" : "Share"}</span>
             </Button>
 
             <Button
@@ -5904,7 +5924,7 @@ function SurahDetailPage() {
               variant="outline"
               disabled={downloadingSurahAudio || isAudioDownloaded}
               onClick={handleDownloadThisSurahAudio}
-              className="h-7 px-2 text-[11px] font-medium hidden md:inline-flex shrink-0"
+              className="h-7 px-1.5 sm:px-2 text-[10.5px] sm:text-[11px] font-medium inline-flex items-center shrink-0"
               title={isAudioDownloaded ? "এই সুরার অডিও অফলাইনে সংরক্ষিত আছে" : "ওয়েব প্লেয়ারের জন্য সম্পূর্ণ সুরার অডিও ক্যাশ করুন"}
             >
               {downloadingSurahAudio ? (
@@ -5915,12 +5935,12 @@ function SurahDetailPage() {
               ) : isAudioDownloaded ? (
                 <>
                   <Check className="size-3 mr-1 text-emerald-500" />
-                  <span className="hidden sm:inline">ক্যাশড</span>
+                  <span>ক্যাশড</span>
                 </>
               ) : (
                 <>
                   <CheckCircle2 className="size-3 mr-1 text-primary" />
-                  <span className="hidden sm:inline">ক্যাশ</span>
+                  <span>ক্যাশ</span>
                 </>
               )}
             </Button>
@@ -5941,7 +5961,7 @@ function SurahDetailPage() {
                   handleDownloadFullSurahMp3ToDevice();
                 }
               }}
-              className={`h-7 px-2 text-[11px] font-medium shrink-0 transition-all cursor-pointer ${
+              className={`h-7 px-1.5 sm:px-2 text-[10.5px] sm:text-[11px] font-medium shrink-0 transition-all cursor-pointer ${
                 isPlayingFullSurah
                   ? "bg-primary text-primary-foreground animate-pulse shadow-xs"
                   : isFullSurahMp3Saved

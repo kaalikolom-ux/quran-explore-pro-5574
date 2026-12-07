@@ -335,6 +335,15 @@ async function toUint8Array(raw: any): Promise<Uint8Array | null> {
   return null;
 }
 
+function resolveSsmlProsody(voice: string, lang: string): { pitch: string; rate: string } {
+  const isBengali = lang.toLowerCase().startsWith("bn") || voice.startsWith("bn-");
+  // Deep, heavy resonant baritone matching Qari Mishary Al-Afasy
+  if (isBengali) {
+    return { pitch: "-16Hz", rate: "-7%" };
+  }
+  return { pitch: "-10Hz", rate: "-4%" };
+}
+
 async function openEdgeWebSocket(cleanText: string, voice: string, lang: string): Promise<Uint8Array> {
   const secMsGec = generateSecMsGecV2();
   const connectionId = crypto.randomUUID().replace(/-/g, "");
@@ -389,24 +398,33 @@ async function openEdgeWebSocket(cleanText: string, voice: string, lang: string)
     throw new Error("Unable to establish WebSocket connection for TTS");
   }
 
-  const isBengali = lang === "bn-BD";
-
   return new Promise<Uint8Array>((resolve, reject) => {
     const audioChunks: Uint8Array[] = [];
     let pendingProcessing = Promise.resolve();
+    let settled = false;
 
-    const timeout = setTimeout(() => {
-      try {
-        ws.close();
-      } catch {}
-      reject(new Error("Edge TTS synthesis timed out"));
-    }, 6500);
-
-    const handleTurnEnd = () => {
+    const cleanup = () => {
       clearTimeout(timeout);
       try {
         ws.close();
       } catch {}
+    };
+
+    const fail = (err: Error) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      reject(err);
+    };
+
+    const timeout = setTimeout(() => {
+      fail(new Error("Edge TTS synthesis timed out"));
+    }, 5000);
+
+    const handleTurnEnd = () => {
+      if (settled) return;
+      settled = true;
+      cleanup();
       const totalLength = audioChunks.reduce((acc, c) => acc + c.byteLength, 0);
       if (totalLength === 0) {
         reject(new Error("Edge TTS returned empty audio"));
@@ -447,8 +465,7 @@ async function openEdgeWebSocket(cleanText: string, voice: string, lang: string)
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&apos;");
 
-      const pitch = isBengali ? "-4Hz" : "+0Hz";
-      const rate = isBengali ? "-4%" : "+0%";
+      const { pitch, rate } = resolveSsmlProsody(voice, lang);
       const ssml = `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='${lang}'><voice name='${voice}'><prosody pitch='${pitch}' rate='${rate}' volume='+0%'>${escapedText}</prosody></voice></speak>`;
       ws.send(`X-RequestId:${requestId}\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:${ts}\r\nPath:ssml\r\n\r\n${ssml}`);
     }
@@ -466,8 +483,12 @@ async function openEdgeWebSocket(cleanText: string, voice: string, lang: string)
         }
       });
       ws.on("error", (err: any) => {
-        clearTimeout(timeout);
-        reject(err);
+        fail(err instanceof Error ? err : new Error(String(err)));
+      });
+      ws.on("close", (code: number) => {
+        if (!settled && audioChunks.length === 0) {
+          fail(new Error(`Edge TTS socket closed early (${code})`));
+        }
       });
     } else if (typeof ws.addEventListener === "function") {
       ws.addEventListener("message", (event: any) => {
@@ -480,8 +501,12 @@ async function openEdgeWebSocket(cleanText: string, voice: string, lang: string)
         }
       });
       ws.addEventListener("error", (err: any) => {
-        clearTimeout(timeout);
-        reject(new Error(`WebSocket error: ${err?.message || err}`));
+        fail(new Error(`WebSocket error: ${err?.message || err}`));
+      });
+      ws.addEventListener("close", (ev: any) => {
+        if (!settled && audioChunks.length === 0) {
+          fail(new Error(`Edge TTS socket closed early (${ev?.code ?? "unknown"})`));
+        }
       });
       sendPayload();
     }
@@ -489,24 +514,36 @@ async function openEdgeWebSocket(cleanText: string, voice: string, lang: string)
 }
 
 async function synthesizeEdgeSpeech(cleanText: string, voice: string, lang: string): Promise<Uint8Array> {
-  if (Date.now() < edgeBlockedUntilMs) {
-    throw new Error("Edge TTS temporarily circuit-broken after recent 403");
-  }
-  try {
-    return await openEdgeWebSocket(cleanText, voice, lang);
-  } catch (firstErr: any) {
-    const msg = String(firstErr?.message || firstErr);
-    if (msg.includes("403")) {
-      // Retry once after clock-skew adjustment before tripping short circuit-breaker
-      try {
-        return await openEdgeWebSocket(cleanText, voice, lang);
-      } catch (retryErr: any) {
-        edgeBlockedUntilMs = Date.now() + 60_000;
-        throw retryErr;
-      }
+  const isBengali = lang.toLowerCase().startsWith("bn");
+  const candidates: Array<{ voice: string; lang: string }> = isBengali
+    ? [
+        { voice, lang },
+        { voice, lang },
+        voice === "bn-IN-BashkarNeural"
+          ? { voice: "bn-BD-PradeepNeural", lang: "bn-BD" }
+          : { voice: "bn-IN-BashkarNeural", lang: "bn-IN" },
+      ]
+    : [
+        { voice, lang },
+        { voice, lang },
+      ];
+
+  let lastErr: Error = new Error("Edge TTS failed");
+  for (let i = 0; i < candidates.length; i++) {
+    const candidate = candidates[i]!;
+    if (i > 0) {
+      await new Promise((r) => setTimeout(r, 120 * i));
     }
-    throw firstErr;
+    try {
+      const audio = await openEdgeWebSocket(cleanText, candidate.voice, candidate.lang);
+      if (isAudioPayloadValid(audio)) {
+        return audio;
+      }
+    } catch (err: any) {
+      lastErr = err instanceof Error ? err : new Error(String(err));
+    }
   }
+  throw lastErr;
 }
 
 async function synthesizeCloudflareAiEnglish(cleanText: string): Promise<Uint8Array> {
@@ -647,14 +684,17 @@ async function handleTtsRequest(text: string, voice?: string): Promise<Response>
   }
   try {
     const { audio, provider } = await synthesizeWithFallback(text, voice);
+    const isMaleNeural = provider !== "google-tts";
     const bodyBuffer = audio.buffer.slice(audio.byteOffset, audio.byteOffset + audio.byteLength) as ArrayBuffer;
     return new Response(bodyBuffer, {
       status: 200,
       headers: {
         "Content-Type": "audio/mpeg",
         "Content-Length": String(audio.byteLength),
-        "Cache-Control": "public, max-age=604800, s-maxage=604800",
+        // Never cache female Google fallback at Edge/Browser; only cache true male Neural voices
+        "Cache-Control": isMaleNeural ? "public, max-age=604800, s-maxage=604800" : "no-store",
         "X-TTS-Provider": provider,
+        "X-TTS-Gender": isMaleNeural ? "male" : "female-fallback",
         "Access-Control-Allow-Origin": "*",
       },
     });
