@@ -36,6 +36,7 @@ import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as SurahIdRouteImport } from './routes/surah.$id'
 import { Route as ApiAdminCacheRouteImport } from './routes/api/admin/cache'
 import { Route as ApiAdminContactMessagesRouteImport } from './routes/api/admin/contact-messages'
+import { Route as ApiAdminGscRouteImport } from './routes/api/admin/gsc'
 import { Route as ApiPublicAiSearchRouteImport } from './routes/api/public/ai-search'
 import { Route as ApiPublicAnalyticsRouteImport } from './routes/api/public/analytics'
 import { Route as ApiPublicArticlesRouteImport } from './routes/api/public/articles'
@@ -195,6 +196,11 @@ const ApiAdminContactMessagesRoute = ApiAdminContactMessagesRouteImport.update({
   path: '/api/admin/contact-messages',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminGscRoute = ApiAdminGscRouteImport.update({
+  id: '/api/admin/gsc',
+  path: '/api/admin/gsc',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAiSearchRoute = ApiPublicAiSearchRouteImport.update({
   id: '/api/public/ai-search',
   path: '/api/public/ai-search',
@@ -342,6 +348,7 @@ export interface FileRoutesByFullPath {
   '/lexicon/': typeof LexiconIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/admin/contact-messages': typeof ApiAdminContactMessagesRoute
+  '/api/admin/gsc': typeof ApiAdminGscRoute
   '/api/public/ai-search': typeof ApiPublicAiSearchRoute
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/articles': typeof ApiPublicArticlesRoute
@@ -394,6 +401,7 @@ export interface FileRoutesByTo {
   '/lexicon': typeof LexiconIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/admin/contact-messages': typeof ApiAdminContactMessagesRoute
+  '/api/admin/gsc': typeof ApiAdminGscRoute
   '/api/public/ai-search': typeof ApiPublicAiSearchRoute
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/articles': typeof ApiPublicArticlesRoute
@@ -447,6 +455,7 @@ export interface FileRoutesById {
   '/lexicon/': typeof LexiconIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/admin/contact-messages': typeof ApiAdminContactMessagesRoute
+  '/api/admin/gsc': typeof ApiAdminGscRoute
   '/api/public/ai-search': typeof ApiPublicAiSearchRoute
   '/api/public/analytics': typeof ApiPublicAnalyticsRoute
   '/api/public/articles': typeof ApiPublicArticlesRoute
@@ -501,6 +510,7 @@ export interface FileRouteTypes {
     | '/lexicon/'
     | '/api/admin/cache'
     | '/api/admin/contact-messages'
+    | '/api/admin/gsc'
     | '/api/public/ai-search'
     | '/api/public/analytics'
     | '/api/public/articles'
@@ -553,6 +563,7 @@ export interface FileRouteTypes {
     | '/lexicon'
     | '/api/admin/cache'
     | '/api/admin/contact-messages'
+    | '/api/admin/gsc'
     | '/api/public/ai-search'
     | '/api/public/analytics'
     | '/api/public/articles'
@@ -605,6 +616,7 @@ export interface FileRouteTypes {
     | '/lexicon/'
     | '/api/admin/cache'
     | '/api/admin/contact-messages'
+    | '/api/admin/gsc'
     | '/api/public/ai-search'
     | '/api/public/analytics'
     | '/api/public/articles'
@@ -658,6 +670,7 @@ export interface RootRouteChildren {
   LexiconIndexRoute: typeof LexiconIndexRoute
   ApiAdminCacheRoute: typeof ApiAdminCacheRoute
   ApiAdminContactMessagesRoute: typeof ApiAdminContactMessagesRoute
+  ApiAdminGscRoute: typeof ApiAdminGscRoute
   ApiPublicAiSearchRoute: typeof ApiPublicAiSearchRoute
   ApiPublicAnalyticsRoute: typeof ApiPublicAnalyticsRoute
   ApiPublicArticlesRoute: typeof ApiPublicArticlesRoute
@@ -874,6 +887,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminContactMessagesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/gsc': {
+      id: '/api/admin/gsc'
+      path: '/api/admin/gsc'
+      fullPath: '/api/admin/gsc'
+      preLoaderRoute: typeof ApiAdminGscRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/ai-search': {
       id: '/api/public/ai-search'
       path: '/api/public/ai-search'
@@ -1066,6 +1086,7 @@ const rootRouteChildren: RootRouteChildren = {
   LexiconIndexRoute: LexiconIndexRoute,
   ApiAdminCacheRoute: ApiAdminCacheRoute,
   ApiAdminContactMessagesRoute: ApiAdminContactMessagesRoute,
+  ApiAdminGscRoute: ApiAdminGscRoute,
   ApiPublicAiSearchRoute: ApiPublicAiSearchRoute,
   ApiPublicAnalyticsRoute: ApiPublicAnalyticsRoute,
   ApiPublicArticlesRoute: ApiPublicArticlesRoute,
