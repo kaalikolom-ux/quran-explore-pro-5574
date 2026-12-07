@@ -31,14 +31,6 @@ export type ThemeMode = "dark" | "sepia";
 
 export type WordByWordMode = "conventional" | "modern" | "scientific";
 
-export type AudioPlaybackMode = "arabic_only" | "arabic_and_translation" | "translation_only";
-
-export type TranslationAudioTrack =
-  | "conventional_bn"
-  | "modern_bn"
-  | "conventional_en"
-  | "modern_en";
-
 export type Prefs = DisplayLayers & {
   lang: "bn" | "en";
   dark: boolean;
@@ -50,8 +42,6 @@ export type Prefs = DisplayLayers & {
   _themeUserSelected?: boolean;
   arabicFontSize: number;
   translationFontSize: number;
-  audioPlaybackMode: AudioPlaybackMode;
-  translationAudioTrack: TranslationAudioTrack;
   wordByWordMode: WordByWordMode;
 };
 
@@ -77,8 +67,6 @@ export const DEFAULT_PREFS: Prefs = {
   themeMode: "sepia",
   arabicFontSize: 22,
   translationFontSize: 12,
-  audioPlaybackMode: "arabic_only",
-  translationAudioTrack: "conventional_bn",
   wordByWordMode: "conventional",
   showArabic: true,
   showWordByWord: true,
@@ -212,8 +200,6 @@ function extractSyncableAccountPrefs(p: Prefs): Partial<Prefs> {
     lang: p.lang,
     arabicFontSize: p.arabicFontSize,
     translationFontSize: p.translationFontSize,
-    audioPlaybackMode: p.audioPlaybackMode,
-    translationAudioTrack: p.translationAudioTrack,
     wordByWordMode: p.wordByWordMode,
   };
   for (const key of SYNCABLE_LAYER_KEYS) {
@@ -227,43 +213,6 @@ function getUserPrefsCacheKey(userId: string) {
 }
 
 export type SurahAudioPermissions = Record<number, boolean>;
-
-export type TranslationAudioPermissions = {
-  conventional_bn: boolean;
-  modern_bn: boolean;
-  conventional_en: boolean;
-  modern_en: boolean;
-  arabic?: boolean;
-};
-
-export const DEFAULT_TRANSLATION_AUDIO_PERMISSIONS: TranslationAudioPermissions = {
-  conventional_bn: true,
-  modern_bn: true,
-  conventional_en: true,
-  modern_en: true,
-  arabic: true,
-};
-
-export const TRANSLATION_AUDIO_PERMS_STORAGE_KEY = "quran_explorer_translation_audio_permissions_v1";
-
-export const TRACK_TO_LAYER_MAP: Record<TranslationAudioTrack | "arabic", keyof PublicDisplayPermissions> = {
-  conventional_bn: "showConventionalBn",
-  modern_bn: "showModernBn",
-  conventional_en: "showConventionalEn",
-  modern_en: "showModernEn",
-  arabic: "showArabic",
-};
-
-export function getStoredTranslationAudioPermissions(): TranslationAudioPermissions {
-  if (typeof window === "undefined") return DEFAULT_TRANSLATION_AUDIO_PERMISSIONS;
-  try {
-    const raw = localStorage.getItem(TRANSLATION_AUDIO_PERMS_STORAGE_KEY);
-    if (!raw) return DEFAULT_TRANSLATION_AUDIO_PERMISSIONS;
-    return { ...DEFAULT_TRANSLATION_AUDIO_PERMISSIONS, ...JSON.parse(raw) };
-  } catch {
-    return DEFAULT_TRANSLATION_AUDIO_PERMISSIONS;
-  }
-}
 
 export function getStoredSurahAudioPermissions(): SurahAudioPermissions {
   if (typeof window === "undefined") return {};
@@ -390,7 +339,6 @@ type PrefsContextType = {
   publicPermissions: PublicDisplayPermissions;
   userPermissions: PublicDisplayPermissions | null;
   surahAudioPermissions: SurahAudioPermissions;
-  translationAudioPermissions: TranslationAudioPermissions;
   lang: "bn" | "en";
   dark: boolean;
   themeMode: ThemeMode;
@@ -407,11 +355,8 @@ type PrefsContextType = {
   bulkUpdatePublicPermissions: (allowed: boolean) => Promise<void>;
   updateSurahAudioPermission: (surahId: number, allowed: boolean) => Promise<void>;
   bulkUpdateSurahAudioPermissions: (allowed: boolean) => Promise<void>;
-  updateTranslationAudioPermission: (track: keyof TranslationAudioPermissions, allowed: boolean) => Promise<void>;
-  bulkUpdateTranslationAudioPermissions: (allowed: boolean) => Promise<void>;
   isLayerAllowed: (layerKey: keyof PublicDisplayPermissions, isAdmin?: boolean) => boolean;
   isSurahAudioAllowed: (surahId: number, isAdmin?: boolean) => boolean;
-  isTranslationAudioAllowed: (track: TranslationAudioTrack | "arabic", isAdmin?: boolean) => boolean;
   t: (key: string) => string;
 };
 
@@ -424,7 +369,6 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   const [prefs, setPrefsState] = useState<Prefs>(DEFAULT_PREFS);
   const [publicPermissions, setPublicPermissions] = useState<PublicDisplayPermissions>(DEFAULT_PUBLIC_PERMISSIONS);
   const [surahAudioPermissions, setSurahAudioPermissions] = useState<SurahAudioPermissions>({});
-  const [translationAudioPermissions, setTranslationAudioPermissions] = useState<TranslationAudioPermissions>(DEFAULT_TRANSLATION_AUDIO_PERMISSIONS);
   const [userPermissions, setUserPermissions] = useState<PublicDisplayPermissions | null>(null);
   const [cloudPrefStatus, setCloudPrefStatus] = useState<CloudPrefStatus>("idle");
   const [lastCloudSavedAt, setLastCloudSavedAt] = useState<string | null>(null);
@@ -441,20 +385,17 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       syncIfChanged(setPrefsState, getStoredPrefs());
       syncIfChanged(setPublicPermissions, getStoredPublicPermissions());
       syncIfChanged(setSurahAudioPermissions, getStoredSurahAudioPermissions());
-      syncIfChanged(setTranslationAudioPermissions, getStoredTranslationAudioPermissions());
     };
     hasSyncedClientPrefsRef.current = true;
     handleUpdate();
     window.addEventListener("prefs-updated", handleUpdate);
     window.addEventListener("public-perms-updated", handleUpdate);
     window.addEventListener("surah-audio-perms-updated", handleUpdate);
-    window.addEventListener("translation-audio-perms-updated", handleUpdate);
     window.addEventListener("storage", handleUpdate);
     return () => {
       window.removeEventListener("prefs-updated", handleUpdate);
       window.removeEventListener("public-perms-updated", handleUpdate);
       window.removeEventListener("surah-audio-perms-updated", handleUpdate);
-      window.removeEventListener("translation-audio-perms-updated", handleUpdate);
       window.removeEventListener("storage", handleUpdate);
     };
   }, []);
@@ -487,21 +428,6 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
           );
         } catch {}
       }
-      if (data.translation_audio_permissions) {
-        const merged = {
-          ...DEFAULT_TRANSLATION_AUDIO_PERMISSIONS,
-          ...data.translation_audio_permissions,
-        };
-        setTranslationAudioPermissions((prev) =>
-          JSON.stringify(prev) === JSON.stringify(merged) ? prev : merged
-        );
-        try {
-          localStorage.setItem(
-            TRANSLATION_AUDIO_PERMS_STORAGE_KEY,
-            JSON.stringify(merged)
-          );
-        } catch {}
-      }
     };
 
     const syncFromSupabaseDirectly = async () => {
@@ -513,7 +439,6 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
           .in("key", [
             "public_display_permissions",
             "surah_audio_permissions",
-            "translation_audio_permissions",
           ]);
 
         if (rows && rows.length > 0) {
@@ -997,36 +922,6 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     await syncSettingsWithBackend("surah_audio_permissions", updated);
   };
 
-  const updateTranslationAudioPermission = async (
-    track: keyof TranslationAudioPermissions,
-    allowed: boolean
-  ) => {
-    const current = getStoredTranslationAudioPermissions();
-    const updated: TranslationAudioPermissions = { ...current, [track]: allowed };
-    setTranslationAudioPermissions(updated);
-    if (typeof window !== "undefined") {
-      localStorage.setItem(TRANSLATION_AUDIO_PERMS_STORAGE_KEY, JSON.stringify(updated));
-      window.dispatchEvent(new Event("translation-audio-perms-updated"));
-    }
-    await syncSettingsWithBackend("translation_audio_permissions", updated);
-  };
-
-  const bulkUpdateTranslationAudioPermissions = async (allowed: boolean) => {
-    const updated: TranslationAudioPermissions = {
-      conventional_bn: allowed,
-      modern_bn: allowed,
-      conventional_en: allowed,
-      modern_en: allowed,
-      arabic: allowed,
-    };
-    setTranslationAudioPermissions(updated);
-    if (typeof window !== "undefined") {
-      localStorage.setItem(TRANSLATION_AUDIO_PERMS_STORAGE_KEY, JSON.stringify(updated));
-      window.dispatchEvent(new Event("translation-audio-perms-updated"));
-    }
-    await syncSettingsWithBackend("translation_audio_permissions", updated);
-  };
-
   const toggleLang = () => {
     updatePref("lang", prefs.lang === "bn" ? "en" : "bn");
   };
@@ -1261,21 +1156,6 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     return true;
   };
 
-  const isTranslationAudioAllowed = (
-    track: TranslationAudioTrack | "arabic",
-    isAdminUser: boolean = false
-  ): boolean => {
-    if (isAdminUser) return true;
-    // 1. Global master audio switch
-    if (publicPermissions.showAudioPlayback === false) return false;
-    // 2. Underlying text translation visibility (if text is hidden, audio is also hidden)
-    const layerKey = TRACK_TO_LAYER_MAP[track];
-    if (layerKey && publicPermissions[layerKey] === false) return false;
-    // 3. Granular translation audio switch
-    if (translationAudioPermissions[track] === false) return false;
-    return true;
-  };
-
   return (
     <PrefsContext.Provider
       value={{
@@ -1283,7 +1163,6 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
         publicPermissions,
         userPermissions,
         surahAudioPermissions,
-        translationAudioPermissions,
         lang: prefs.lang,
         dark: prefs.dark,
         themeMode,
@@ -1300,11 +1179,8 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
         bulkUpdatePublicPermissions,
         updateSurahAudioPermission,
         bulkUpdateSurahAudioPermissions,
-        updateTranslationAudioPermission,
-        bulkUpdateTranslationAudioPermissions,
         isLayerAllowed,
         isSurahAudioAllowed,
-        isTranslationAudioAllowed,
         t,
       }}
     >
@@ -1319,14 +1195,12 @@ export function usePrefs() {
     const fallbackPrefs = getStoredPrefs();
     const fallbackPublicPerms = getStoredPublicPermissions();
     const fallbackSurahAudio = getStoredSurahAudioPermissions();
-    const fallbackTranslationAudio = getStoredTranslationAudioPermissions();
     const fallbackMode: ThemeMode = fallbackPrefs.themeMode === "dark" ? "dark" : "sepia";
     return {
       prefs: fallbackPrefs,
       publicPermissions: fallbackPublicPerms,
       userPermissions: null,
       surahAudioPermissions: fallbackSurahAudio,
-      translationAudioPermissions: fallbackTranslationAudio,
       lang: fallbackPrefs.lang,
       dark: fallbackPrefs.dark,
       themeMode: fallbackMode,
@@ -1343,8 +1217,6 @@ export function usePrefs() {
       bulkUpdatePublicPermissions: async () => {},
       updateSurahAudioPermission: async () => {},
       bulkUpdateSurahAudioPermissions: async () => {},
-      updateTranslationAudioPermission: async () => {},
-      bulkUpdateTranslationAudioPermissions: async () => {},
       isLayerAllowed: (layerKey: keyof PublicDisplayPermissions, isAdminUser: boolean = false) => {
         if (isAdminUser) return true;
         return fallbackPublicPerms[layerKey] ?? false;
@@ -1353,14 +1225,6 @@ export function usePrefs() {
         if (isAdminUser) return true;
         if (fallbackPublicPerms.showAudioPlayback === false) return false;
         if (fallbackSurahAudio[surahId] === false) return false;
-        return true;
-      },
-      isTranslationAudioAllowed: (track: TranslationAudioTrack | "arabic", isAdminUser: boolean = false) => {
-        if (isAdminUser) return true;
-        if (fallbackPublicPerms.showAudioPlayback === false) return false;
-        const layerKey = TRACK_TO_LAYER_MAP[track];
-        if (layerKey && fallbackPublicPerms[layerKey] === false) return false;
-        if (fallbackTranslationAudio[track] === false) return false;
         return true;
       },
       t: (key: string) => key,

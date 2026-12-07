@@ -12,7 +12,6 @@ export interface RedisSettings {
   ttl: number; // in seconds
   cacheSettings: boolean;
   cacheSurahs: boolean;
-  cacheTts: boolean;
   cacheLexicon: boolean;
   cacheArticles: boolean;
   edgeStaleWhileRevalidate: number;
@@ -30,7 +29,6 @@ export const DEFAULT_REDIS_SETTINGS: RedisSettings = {
   ttl: 86400, // 24 hours
   cacheSettings: true,
   cacheSurahs: true,
-  cacheTts: true,
   cacheLexicon: true,
   cacheArticles: true,
   edgeStaleWhileRevalidate: 604800, // 7 days

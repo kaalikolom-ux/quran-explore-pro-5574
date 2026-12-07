@@ -48,8 +48,6 @@ const prefsInputSchema = z
     lang: z.enum(["bn", "en"]).optional(),
     arabicFontSize: z.number().min(14).max(48).optional(),
     translationFontSize: z.number().min(10).max(32).optional(),
-    audioPlaybackMode: z.enum(["arabic_only", "arabic_and_translation", "translation_only"]).optional(),
-    translationAudioTrack: z.enum(["conventional_bn", "modern_bn", "conventional_en", "modern_en"]).optional(),
     wordByWordMode: z.enum(["conventional", "modern", "scientific"]).optional(),
   })
   .catchall(z.boolean().optional());
@@ -67,25 +65,6 @@ function sanitizePrefsPayload(raw: Record<string, unknown>): Record<string, unkn
   const translationFontSize = raw["translationFontSize"];
   if (typeof translationFontSize === "number" && Number.isFinite(translationFontSize)) {
     clean["translationFontSize"] = Math.min(32, Math.max(10, Math.round(translationFontSize)));
-  }
-
-  const audioMode = raw["audioPlaybackMode"];
-  if (
-    audioMode === "arabic_only" ||
-    audioMode === "arabic_and_translation" ||
-    audioMode === "translation_only"
-  ) {
-    clean["audioPlaybackMode"] = audioMode;
-  }
-
-  const audioTrack = raw["translationAudioTrack"];
-  if (
-    audioTrack === "conventional_bn" ||
-    audioTrack === "modern_bn" ||
-    audioTrack === "conventional_en" ||
-    audioTrack === "modern_en"
-  ) {
-    clean["translationAudioTrack"] = audioTrack;
   }
 
   const wbwMode = raw["wordByWordMode"];

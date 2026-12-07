@@ -35,8 +35,6 @@ import {
   Cpu,
   Scale,
   Compass,
-  Headphones,
-  Mic,
   ChevronDown,
   Lock,
   ShieldCheck,
@@ -49,7 +47,7 @@ import {
   FoldVertical,
   UnfoldVertical,
 } from "lucide-react";
-import { usePrefs, type AudioPlaybackMode, type DisplayLayers, type TranslationAudioTrack } from "@/lib/prefs";
+import { usePrefs, type DisplayLayers } from "@/lib/prefs";
 import { resolveWordMeaning, type WordByWordMode } from "@/lib/wordMeaningHelper";
 import { cleanArabicForDisplay, extractAuthenticRoot } from "@/lib/arabicTokenizer";
 import { QuranConcordanceDialog, type ConcordanceTarget } from "@/components/QuranConcordanceDialog";
@@ -65,8 +63,6 @@ import {
   deleteAudioOffline, 
   saveSurahOffline, 
   getSurahOffline,
-  getOrFetchTranslationAudio,
-  prefetchTranslationAudio,
   getFullSurahRemoteUrl,
   isFullSurahAudioSaved,
   saveFullSurahAudioOffline,
@@ -432,59 +428,6 @@ export type SurahData = {
   surah: number;
   ayahs: QuranAyah[];
 };
-
-export function getAyahTranslationText(ayah: QuranAyah, track: TranslationAudioTrack): string {
-  const pickValid = (...vals: Array<string | undefined | null>) =>
-    vals.find((v) => typeof v === "string" && v.trim().length > 0 && v.trim() !== "—") || "";
-
-  let text = "";
-  switch (track) {
-    case "conventional_bn":
-      text = pickValid(
-        ayah.conventional_bn,
-        ayah.translation_bn,
-        ayah.modern_translation_bn,
-        ayah.scientific_translation_bn
-      );
-      break;
-    case "modern_bn":
-      text = pickValid(
-        ayah.modern_translation_bn,
-        ayah.scientific_translation_bn,
-        ayah.conventional_bn,
-        ayah.translation_bn
-      );
-      break;
-    case "conventional_en":
-      text = pickValid(
-        ayah.conventional_en,
-        ayah.translation_en,
-        ayah.scientific_translation_en
-      );
-      break;
-    case "modern_en":
-      text = pickValid(
-        ayah.modern_translation_en,
-        ayah.scientific_translation_en,
-        ayah.conventional_en,
-        ayah.translation_en
-      );
-      break;
-  }
-  return text
-    .replace(/<[^>]*>/g, " ")
-    .replace(/\[\d+\]/g, "")
-    .replace(/[\{\}\[\]\<\>]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-export function getVoiceForTrack(track: TranslationAudioTrack): string {
-  if (track.endsWith("_bn")) {
-    return "bn-BD-PradeepNeural"; // Syed Ismat Toha Recitation Voice Persona
-  }
-  return "en-US-GuyNeural"; // Natural American Male Human Voice
-}
 
 function toEnglishNumber(str: string): string {
   const bnToEn: Record<string, string> = {
@@ -1166,23 +1109,6 @@ const fetchSurahInitData = async (sId: number, targetAyah?: number): Promise<Sur
   return fetchSurahData(sId);
 };
 
-function createMaleSpeechUtterance(text: string, isBn: boolean): SpeechSynthesisUtterance {
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = isBn ? "bn-BD" : "en-US";
-  utterance.pitch = 0.72;
-  utterance.rate = 0.92;
-  const voices = window.speechSynthesis.getVoices();
-  const matchedVoice =
-    voices.find(
-      (v) =>
-        (isBn ? v.lang.toLowerCase().startsWith("bn") : v.lang.toLowerCase().startsWith("en")) &&
-        /male|pradeep|bashkar|guy|david|andrew|mark/i.test(v.name)
-    ) ||
-    voices.find((v) => (isBn ? v.lang.toLowerCase().startsWith("bn") : v.lang.toLowerCase().startsWith("en")));
-  if (matchedVoice) utterance.voice = matchedVoice;
-  return utterance;
-}
-
 const AyahJumpSearchForm = React.memo(function AyahJumpSearchForm({
   surahId,
   totalAyahs,
@@ -1582,7 +1508,6 @@ interface AyahCardProps {
   onCancelEdit: () => void;
   onSelectWord: (info: { surah: number; ayah: number; word: QuranWord }) => void;
   onPlayWord?: (ayahNum: number, wordPos: number) => void;
-  playingPhase?: "arabic" | "translation" | null;
   isAudioRestrictedForVisitor?: boolean;
   isMetaDataPublic?: boolean;
   isSahihPublic?: boolean;
@@ -1596,7 +1521,6 @@ const AyahCard = React.memo(function AyahCard({
   ayah,
   surahId,
   isPlaying,
-  playingPhase,
   isAudioRestrictedForVisitor,
   isMetaDataPublic = true,
   isSahihPublic = true,
@@ -1775,11 +1699,7 @@ const AyahCard = React.memo(function AyahCard({
               {isAudioRestrictedForVisitor ? (
                 <Lock className="size-4 text-amber-500" />
               ) : isPlaying ? (
-                playingPhase === "translation" ? (
-                  <Mic className="size-4 text-primary animate-pulse" />
-                ) : (
-                  <Pause className="size-4 fill-current" />
-                )
+                <Pause className="size-4 fill-current" />
               ) : (
                 <Play className="size-4 fill-current" />
               )}
@@ -1787,17 +1707,8 @@ const AyahCard = React.memo(function AyahCard({
 
             {isPlaying && (
               <span className="text-[10px] font-semibold text-primary bg-primary/15 border border-primary/30 px-1.5 py-0.5 rounded-md flex items-center gap-1 animate-pulse">
-                {playingPhase === "translation" ? (
-                  <>
-                    <Mic className="size-2.5" />
-                    <span>{lang === "bn" ? "অনুবাদ পাঠ" : "Translation"}</span>
-                  </>
-                ) : (
-                  <>
-                    <Volume2 className="size-2.5" />
-                    <span>{lang === "bn" ? "তেলাওয়াত" : "Recitation"}</span>
-                  </>
-                )}
+                <Volume2 className="size-2.5" />
+                <span>{lang === "bn" ? "তেলাওয়াত" : "Recitation"}</span>
               </span>
             )}
 
@@ -3508,7 +3419,6 @@ function SurahDetailPage() {
     userPermissions,
     isLayerAllowed,
     isSurahAudioAllowed,
-    isTranslationAudioAllowed,
     lang,
     updatePref,
     updatePrefs,
@@ -3562,17 +3472,13 @@ function SurahDetailPage() {
   }, [isAdmin, surahId]);
 
   const [playingAyah, setPlayingAyah] = useState<number | null>(null);
-  const [playingPhase, setPlayingPhase] = useState<"arabic" | "translation" | null>(null);
   const [isLoopingSurah, setIsLoopingSurah] = useState(false);
-  const [audioSettingsOpen, setAudioSettingsOpen] = useState(false);
   const [toolbarActionsHidden, setToolbarActionsHidden] = useState(false);
   const stickyToolbarRef = useRef<HTMLDivElement | null>(null);
   const lastToolbarScrollYRef = useRef<number>(0);
   const toolbarScrollDeltaRef = useRef<number>(0);
   const toolbarTransitionCooldownUntilRef = useRef<number>(0);
-  const [isPlayingVoiceSample, setIsPlayingVoiceSample] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const sampleAudioRef = useRef<HTMLAudioElement | null>(null);
   const mp3DownloadTimeoutRef = useRef<any>(null);
 
   const [isAudioDownloaded, setIsAudioDownloaded] = useState(false);
@@ -3590,15 +3496,12 @@ function SurahDetailPage() {
   const playingAyahRef = useRef<number | null>(null);
   const playbackSessionIdRef = useRef<number>(0);
   const currentSurahDataRef = useRef<SurahData | undefined>(undefined);
-  const prefsRef = useRef(prefs);
   const isLoopingSurahRef = useRef(isLoopingSurah);
-  const surahQueryLoadingRef = useRef<boolean>(true);
-  const playAyahSequentiallyRef = useRef<((ayahNum: number, targetPhase?: "arabic" | "translation") => Promise<void>) | null>(null);
+  const playAyahSequentiallyRef = useRef<((ayahNum: number) => Promise<void>) | null>(null);
   const wordAudioPlayerRef = useRef<QuranWordAudioPlayer | null>(null);
   const [speakingWord, setSpeakingWord] = useState<{ ayah: number; pos: number } | null>(null);
   const speakingWordRef = useRef<{ ayah: number; pos: number } | null>(null);
 
-  prefsRef.current = prefs;
   isLoopingSurahRef.current = isLoopingSurah;
 
   const audioUnlockedRef = useRef(false);
@@ -3672,10 +3575,7 @@ function SurahDetailPage() {
         return;
       }
 
-      if (
-        audioSettingsOpen ||
-        (stickyEl && stickyEl.contains(document.activeElement))
-      ) {
+      if (stickyEl && stickyEl.contains(document.activeElement)) {
         lastToolbarScrollYRef.current = currentY;
         return;
       }
@@ -3715,7 +3615,7 @@ function SurahDetailPage() {
 
     window.addEventListener("scroll", handleToolbarScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleToolbarScroll);
-  }, [surahId, audioSettingsOpen]);
+  }, [surahId]);
 
   const ayahScrollSettlingUntilRef = useRef<number>(0);
   const manualScrollPauseUntilRef = useRef<number>(0);
@@ -3738,8 +3638,7 @@ function SurahDetailPage() {
     if (
       typeof window === "undefined" ||
       playingAyah === null ||
-      activeWordPos === null ||
-      playingPhase === "translation"
+      activeWordPos === null
     ) {
       return;
     }
@@ -3804,7 +3703,7 @@ function SurahDetailPage() {
     return () => {
       if (timerId !== null) window.clearTimeout(timerId);
     };
-  }, [playingAyah, activeWordPos, playingPhase]);
+  }, [playingAyah, activeWordPos]);
 
   useEffect(() => {
     surahTimingsRef.current = surahTimings;
@@ -3830,12 +3729,6 @@ function SurahDetailPage() {
         audioRef.current.onended = null;
         audioRef.current.onerror = null;
         audioRef.current.pause();
-      }
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      if (sampleAudioRef.current) {
-        sampleAudioRef.current.pause();
       }
       stopWordAudio();
       setIsPlayingFullSurah(false);
@@ -4092,35 +3985,6 @@ function SurahDetailPage() {
   const isFullDataLoaded = Boolean(surahQuery.data?.ayahs && surahQuery.data.ayahs.length > 5);
 
   currentSurahDataRef.current = currentSurahData;
-  surahQueryLoadingRef.current = surahQuery.isLoading || surahQuery.isFetching;
-
-  const prefetchUpcomingTranslations = useCallback(
-    (startAyah: number, count = 2) => {
-      const track = prefsRef.current.translationAudioTrack;
-      if (!isAdmin && !isTranslationAudioAllowed(track, false)) return;
-      const ayahs = currentSurahDataRef.current?.ayahs || [];
-      if (ayahs.length === 0) return;
-      const voice = getVoiceForTrack(track);
-      for (let i = 0; i < count; i++) {
-        const targetNum = startAyah + i;
-        if (targetNum > meta.total) break;
-        const targetObj = ayahs.find((a) => a.ayah === targetNum);
-        if (!targetObj) continue;
-        const txt = getAyahTranslationText(targetObj, track);
-        if (txt) {
-          prefetchTranslationAudio(surahId, targetNum, track, txt, voice);
-        }
-      }
-    },
-    [surahId, meta.total, isAdmin, isTranslationAudioAllowed]
-  );
-
-  // Pre-warm first 2 ayahs when translation mode is enabled so initial Play starts cleanly & quickly
-  useEffect(() => {
-    if (prefs.audioPlaybackMode === "arabic_only") return;
-    if (!isAdmin && !isSurahAudioAllowed(surahId, false)) return;
-    prefetchUpcomingTranslations(1, 2);
-  }, [surahId, prefs.audioPlaybackMode, prefs.translationAudioTrack, currentSurahData?.ayahs?.length, isAdmin, isSurahAudioAllowed, prefetchUpcomingTranslations]);
 
   // প্রগ্রেসিভ ভার্চুয়ালাইজড স্ক্রল রেন্ডারিং (যদি সার্চে নির্দিষ্ট আয়াত চাওয়া হয়, শুরুতেই দৃশ্যমান কাউন্ট সেই পর্যন্ত সেট থাকবে)
   const INITIAL_BATCH_SIZE = 5;
@@ -4525,7 +4389,6 @@ function SurahDetailPage() {
         setIsPlayingFullSurah(true);
         setPlayingAyah(1);
         playingAyahRef.current = 1;
-        setPlayingPhase("arabic");
       };
 
       audio.ontimeupdate = () => {
@@ -4558,7 +4421,6 @@ function SurahDetailPage() {
           playingAyahRef.current = null;
           setActiveWordPos(null);
           activeWordPosRef.current = null;
-          setPlayingPhase(null);
           toast.success(
             lang === "bn"
               ? `সুরা ${meta.name_bn} MP3 সম্পন্ন হয়েছে`
@@ -4574,7 +4436,6 @@ function SurahDetailPage() {
         playingAyahRef.current = null;
         setActiveWordPos(null);
         activeWordPosRef.current = null;
-        setPlayingPhase(null);
         toast.error(
           lang === "bn"
             ? `সুরা ${meta.name_bn}-এর MP3 প্লে করা যায়নি। ফাইলটি পুনরায় নির্বাচন করুন।`
@@ -4597,7 +4458,6 @@ function SurahDetailPage() {
       playingAyahRef.current = null;
       setActiveWordPos(null);
       activeWordPosRef.current = null;
-      setPlayingPhase(null);
       toast.error(
         lang === "bn"
           ? "সংরক্ষিত MP3 প্লে করতে সমস্যা হয়েছে। অনুগ্রহ করে ফাইলটি চেক করুন বা ডিভাইসের ফোল্ডার থেকে নির্বাচন করুন।"
@@ -4607,7 +4467,7 @@ function SurahDetailPage() {
   }, [surahId, isLoopingSurah, lang, meta.name_bn, isAdmin, isSurahAudioAllowed, scrollToAyah]);
 
   const playAyahSequentially = useCallback(
-    async (ayahNum: number, targetPhase?: "arabic" | "translation") => {
+    async (ayahNum: number) => {
       if (!isAdmin && !isSurahAudioAllowed(surahId, false)) {
         toast.error(
           lang === "bn"
@@ -4626,26 +4486,19 @@ function SurahDetailPage() {
         audioRef.current.ontimeupdate = null;
         audioRef.current.pause();
       }
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
 
-      const activePrefs = prefsRef.current;
-      const mode = activePrefs.audioPlaybackMode;
       const totalAyahs = meta.total;
 
       if (ayahNum > totalAyahs) {
         if (isLoopingSurahRef.current) {
-          const startPhase = mode === "translation_only" ? "translation" : "arabic";
-          playAyahSequentiallyRef.current?.(1, startPhase);
+          playAyahSequentiallyRef.current?.(1);
         } else {
           setPlayingAyah(null);
           playingAyahRef.current = null;
-          setPlayingPhase(null);
           toast.success(
             lang === "bn"
-              ? `সুরা ${meta.name_bn} তেলাওয়াত ও পাঠ সম্পন্ন হয়েছে`
-              : `Completed recitation and playback of Surah ${meta.name_bn}`
+              ? `সুরা ${meta.name_bn} তেলাওয়াত সম্পন্ন হয়েছে`
+              : `Completed recitation of Surah ${meta.name_bn}`
           );
         }
         return;
@@ -4655,213 +4508,68 @@ function SurahDetailPage() {
       setVisibleCount((prev) => Math.max(prev, ayahNum + 5));
       scrollToAyah(ayahNum);
 
-      const phase: "arabic" | "translation" =
-        targetPhase || (mode === "translation_only" ? "translation" : "arabic");
-
       setPlayingAyah(ayahNum);
       playingAyahRef.current = ayahNum;
-      setPlayingPhase(phase);
 
-      if (phase === "arabic") {
-        if (mode === "arabic_and_translation") {
-          prefetchUpcomingTranslations(ayahNum, 2);
-        }
+      const sStr = String(surahId).padStart(3, "0");
+      const aStr = String(ayahNum).padStart(3, "0");
+      const rawAudioUrl = `https://everyayah.com/data/Alafasy_128kbps/${sStr}${aStr}.mp3`;
 
-        // ১. আরবী তেলাওয়াত প্লেব্যাক
-        const sStr = String(surahId).padStart(3, "0");
-        const aStr = String(ayahNum).padStart(3, "0");
-        const rawAudioUrl = `https://everyayah.com/data/Alafasy_128kbps/${sStr}${aStr}.mp3`;
+      try {
+        const audioUrl = await resolveAudioSrc(rawAudioUrl);
+        if (playbackSessionIdRef.current !== sessionId) return;
 
-        try {
-          const audioUrl = await resolveAudioSrc(rawAudioUrl);
+        const audio = getOrCreatePlayerAudio();
+        audio.src = audioUrl;
+
+        audio.ontimeupdate = () => {
+          const currentAyahMs = audio.currentTime * 1000;
+          const timings = surahTimingsRef.current?.timestamps;
+          const ayahTiming = timings?.find((t) => t.ayah === ayahNum);
+          const currentAyahObj = (currentSurahDataRef.current?.ayahs || []).find((a) => a.ayah === ayahNum);
+          const totalWords = currentAyahObj?.words?.length || 0;
+          const durationMs = audio.duration ? audio.duration * 1000 : 0;
+
+          const matchedWordPos = findActiveWordForAyah(ayahTiming, currentAyahMs, totalWords, durationMs);
+          if (matchedWordPos !== activeWordPosRef.current) {
+            setActiveWordPos(matchedWordPos);
+            activeWordPosRef.current = matchedWordPos;
+          }
+        };
+
+        audio.onended = () => {
           if (playbackSessionIdRef.current !== sessionId) return;
+          setActiveWordPos(null);
+          activeWordPosRef.current = null;
+          playAyahSequentiallyRef.current?.(ayahNum + 1);
+        };
 
-          const audio = getOrCreatePlayerAudio();
-          audio.src = audioUrl;
-
-          audio.ontimeupdate = () => {
-            const currentAyahMs = audio.currentTime * 1000;
-            const timings = surahTimingsRef.current?.timestamps;
-            const ayahTiming = timings?.find((t) => t.ayah === ayahNum);
-            const currentAyahObj = (currentSurahDataRef.current?.ayahs || []).find((a) => a.ayah === ayahNum);
-            const totalWords = currentAyahObj?.words?.length || 0;
-            const durationMs = audio.duration ? audio.duration * 1000 : 0;
-
-            const matchedWordPos = findActiveWordForAyah(ayahTiming, currentAyahMs, totalWords, durationMs);
-            if (matchedWordPos !== activeWordPosRef.current) {
-              setActiveWordPos(matchedWordPos);
-              activeWordPosRef.current = matchedWordPos;
-            }
-          };
-
-          audio.onended = () => {
-            if (playbackSessionIdRef.current !== sessionId) return;
-            setActiveWordPos(null);
-            activeWordPosRef.current = null;
-            const latestMode = prefsRef.current.audioPlaybackMode;
-            if (latestMode === "arabic_and_translation") {
-              playAyahSequentiallyRef.current?.(ayahNum, "translation");
-            } else {
-              playAyahSequentiallyRef.current?.(ayahNum + 1, "arabic");
-            }
-          };
-
-          audio.play().catch(() => {
-            if (playbackSessionIdRef.current !== sessionId) return;
-            setActiveWordPos(null);
-            activeWordPosRef.current = null;
-            if (ayahNum === 1 && isFullSurahMp3Saved) {
-              playFullSurahOfflineAudio();
-              return;
-            }
-            toast.error(
-              lang === "bn"
-                ? `আয়াত ${ayahNum} এর আরবী অডিও প্লে করা যায়নি`
-                : `Failed to play Arabic audio for ayah ${ayahNum}`
-            );
-            const latestMode = prefsRef.current.audioPlaybackMode;
-            if (latestMode === "arabic_and_translation") {
-              playAyahSequentiallyRef.current?.(ayahNum, "translation");
-            } else {
-              setPlayingAyah(null);
-              playingAyahRef.current = null;
-              setPlayingPhase(null);
-            }
-          });
-        } catch (err) {
+        audio.play().catch(() => {
           if (playbackSessionIdRef.current !== sessionId) return;
-          console.error("Arabic playback error:", err);
           setActiveWordPos(null);
           activeWordPosRef.current = null;
           if (ayahNum === 1 && isFullSurahMp3Saved) {
             playFullSurahOfflineAudio();
             return;
           }
-          const latestMode = prefsRef.current.audioPlaybackMode;
-          if (latestMode === "arabic_and_translation") {
-            playAyahSequentiallyRef.current?.(ayahNum, "translation");
-          } else {
-            playAyahSequentiallyRef.current?.(ayahNum + 1, "arabic");
-          }
-        }
-      } else {
+          toast.error(
+            lang === "bn"
+              ? `আয়াত ${ayahNum} এর আরবী অডিও প্লে করা যায়নি`
+              : `Failed to play Arabic audio for ayah ${ayahNum}`
+          );
+          setPlayingAyah(null);
+          playingAyahRef.current = null;
+        });
+      } catch (err) {
+        if (playbackSessionIdRef.current !== sessionId) return;
+        console.error("Arabic playback error:", err);
         setActiveWordPos(null);
         activeWordPosRef.current = null;
-        const activeTrack = activePrefs.translationAudioTrack;
-        // ২. ন্যাচারাল পুরুষ AI কণ্ঠে অনুবাদের অডিও প্লেব্যাক
-        if (!isAdmin && !isTranslationAudioAllowed(activeTrack, false)) {
-          if (mode === "translation_only") {
-            toast.error(
-              lang === "bn"
-                ? "নির্বাচিত অনুবাদের অডিও প্লেব্যাক সাধারণ ভিজিটরদের জন্য সাময়িকভাবে স্থগিত রাখা হয়েছে।"
-                : "Audio playback for this translation is temporarily restricted."
-            );
-            setPlayingAyah(null);
-            playingAyahRef.current = null;
-            setPlayingPhase(null);
-            return;
-          } else {
-            playAyahSequentiallyRef.current?.(ayahNum + 1, "arabic");
-            return;
-          }
-        }
-
-        // Wait briefly if full surah data is still hydrating beyond initial 5 ayahs
-        let ayahObj = (currentSurahDataRef.current?.ayahs || []).find((a) => a.ayah === ayahNum);
-        let waitTries = 0;
-        while (!ayahObj && surahQueryLoadingRef.current && waitTries < 12) {
-          await new Promise((r) => setTimeout(r, 250));
-          if (playbackSessionIdRef.current !== sessionId) return;
-          ayahObj = (currentSurahDataRef.current?.ayahs || []).find((a) => a.ayah === ayahNum);
-          waitTries++;
-        }
-
-        const text = ayahObj ? getAyahTranslationText(ayahObj, activeTrack) : "";
-        const nextPhase = mode === "translation_only" ? "translation" : "arabic";
-
-        if (!text) {
-          playAyahSequentiallyRef.current?.(ayahNum + 1, nextPhase);
+        if (ayahNum === 1 && isFullSurahMp3Saved) {
+          playFullSurahOfflineAudio();
           return;
         }
-
-        // Prefetch next 2 ayahs immediately so subsequent verses start with 0ms gap
-        prefetchUpcomingTranslations(ayahNum + 1, 2);
-
-        const voice = getVoiceForTrack(activeTrack);
-        const isBnTrack = activeTrack.endsWith("_bn");
-
-        const advanceToNext = () => {
-          if (playbackSessionIdRef.current !== sessionId) return;
-          const latestMode = prefsRef.current.audioPlaybackMode;
-          const targetNextPhase = latestMode === "translation_only" ? "translation" : "arabic";
-          playAyahSequentiallyRef.current?.(ayahNum + 1, targetNextPhase);
-        };
-
-        const playSpeechSynthesisFallback = (onFailure: () => void) => {
-          if (playbackSessionIdRef.current !== sessionId) return;
-          if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-            onFailure();
-            return;
-          }
-          try {
-            window.speechSynthesis.cancel();
-            const cleanSpeech = text.replace(/<[^>]*>/g, " ").replace(/\[\d+\]/g, "").replace(/\s+/g, " ").trim();
-            if (!cleanSpeech) {
-              advanceToNext();
-              return;
-            }
-            const utterance = createMaleSpeechUtterance(cleanSpeech, isBnTrack);
-            utterance.onend = advanceToNext;
-            utterance.onerror = () => onFailure();
-            window.speechSynthesis.speak(utterance);
-          } catch {
-            onFailure();
-          }
-        };
-
-        try {
-          const audioUrl = await getOrFetchTranslationAudio(
-            surahId,
-            ayahNum,
-            activeTrack,
-            text,
-            voice
-          );
-          if (playbackSessionIdRef.current !== sessionId) return;
-
-          const audio = getOrCreatePlayerAudio();
-          audio.src = audioUrl;
-
-          const handlePlaybackFailure = () => {
-            if (playbackSessionIdRef.current !== sessionId) return;
-            playSpeechSynthesisFallback(() => {
-              if (playbackSessionIdRef.current !== sessionId) return;
-              toast.error(
-                lang === "bn"
-                  ? `আয়াত ${ayahNum} এর অনুবাদ অডিও প্লে করা যায়নি`
-                  : `Failed to play translation audio for ayah ${ayahNum}`
-              );
-              advanceToNext();
-            });
-          };
-
-          audio.onerror = handlePlaybackFailure;
-          audio.onended = advanceToNext;
-
-          audio.play().catch(handlePlaybackFailure);
-        } catch (err) {
-          if (playbackSessionIdRef.current !== sessionId) return;
-          console.error("Translation audio error:", err);
-          playSpeechSynthesisFallback(() => {
-            if (playbackSessionIdRef.current !== sessionId) return;
-            toast.error(
-              lang === "bn"
-                ? `আয়াত ${ayahNum} এর অনুবাদ অডিও ফেচ করা যায়নি`
-                : `Could not fetch translation audio for ayah ${ayahNum}`
-            );
-            advanceToNext();
-          });
-        }
+        playAyahSequentiallyRef.current?.(ayahNum + 1);
       }
     },
     [
@@ -4871,14 +4579,11 @@ function SurahDetailPage() {
       lang,
       isAdmin,
       isSurahAudioAllowed,
-      isTranslationAudioAllowed,
       isFullSurahMp3Saved,
       playFullSurahOfflineAudio,
       scrollToAyah,
       stopWordAudio,
       getOrCreatePlayerAudio,
-      unlockPlayerAudio,
-      prefetchUpcomingTranslations,
     ]
   );
 
@@ -4905,29 +4610,16 @@ function SurahDetailPage() {
       return;
     }
 
-    if (!isAdmin && prefs.audioPlaybackMode === "translation_only" && !isTranslationAudioAllowed(prefs.translationAudioTrack, false)) {
-      toast.error(
-        lang === "bn"
-          ? "নির্বাচিত অনুবাদের অডিও প্লেব্যাক সাধারণ ভিজিটরদের জন্য স্থগিত রাখা হয়েছে। অনুগ্রহ করে অন্য অনুবাদ নির্বাচন করুন বা শুধু আরবী তেলাওয়াত শুনুন।"
-          : "Audio playback for this translation is restricted. Please select another translation or Arabic only."
-      );
-      return;
-    }
-
     if (isPlayingFullSurah) {
       stopWordAudio();
       if (audioRef.current) {
         audioRef.current.pause();
-      }
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
       }
       setIsPlayingFullSurah(false);
       setPlayingAyah(null);
       playingAyahRef.current = null;
       setActiveWordPos(null);
       activeWordPosRef.current = null;
-      setPlayingPhase(null);
       return;
     }
 
@@ -4939,14 +4631,10 @@ function SurahDetailPage() {
         audioRef.current.onerror = null;
         audioRef.current.pause();
       }
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
       setPlayingAyah(null);
       playingAyahRef.current = null;
       setActiveWordPos(null);
       activeWordPosRef.current = null;
-      setPlayingPhase(null);
     } else {
       // Unlock audio element synchronously during tap gesture (iOS Safari / Android Chrome support)
       unlockPlayerAudio();
@@ -4955,7 +4643,7 @@ function SurahDetailPage() {
       const fullSaved = isFullSurahMp3Saved || (await isFullSurahAudioSaved(surahId));
 
       // যদি ডিভাইস অফলাইন থাকে বা আয়াতের অডিও ক্যাশ না থাকে, কিন্তু ফুল সুরা MP3 সেভ করা থাকে:
-      if (fullSaved && (isDeviceOffline || !hasAyahsCached) && prefs.audioPlaybackMode !== "translation_only") {
+      if (fullSaved && (isDeviceOffline || !hasAyahsCached)) {
         playFullSurahOfflineAudio();
         return;
       }
@@ -4970,11 +4658,9 @@ function SurahDetailPage() {
         return;
       }
 
-      const initialPhase =
-        prefs.audioPlaybackMode === "translation_only" ? "translation" : "arabic";
       manualScrollPauseUntilRef.current = 0;
       lastAutoScrollTargetYRef.current = -1;
-      playAyahSequentially(1, initialPhase);
+      playAyahSequentially(1);
     }
   }, [
     isPlayingFullSurah,
@@ -4984,11 +4670,10 @@ function SurahDetailPage() {
     cachedAyahs.size,
     meta.total,
     playAyahSequentially,
-    prefs.audioPlaybackMode,
-    prefs.translationAudioTrack,
     isAdmin,
     isSurahAudioAllowed,
-    isTranslationAudioAllowed,
+    unlockPlayerAudio,
+    stopWordAudio,
     surahId,
     lang
   ]);
@@ -5004,15 +4689,6 @@ function SurahDetailPage() {
         return;
       }
 
-      if (!isAdmin && prefs.audioPlaybackMode === "translation_only" && !isTranslationAudioAllowed(prefs.translationAudioTrack, false)) {
-        toast.error(
-          lang === "bn"
-            ? "নির্বাচিত অনুবাদের অডিও প্লেব্যাক সাধারণ ভিজিটরদের জন্য স্থগিত রাখা হয়েছে। অনুগ্রহ করে অন্য অনুবাদ নির্বাচন করুন বা শুধু আরবী তেলাওয়াত শুনুন।"
-            : "Audio playback for this translation is restricted. Please select another translation or Arabic only."
-        );
-        return;
-      }
-
       stopWordAudio();
       if (isPlayingFullSurah && audioRef.current) {
         if (playingAyah === ayahNum) {
@@ -5022,7 +4698,6 @@ function SurahDetailPage() {
           playingAyahRef.current = null;
           setActiveWordPos(null);
           activeWordPosRef.current = null;
-          setPlayingPhase(null);
           return;
         }
         const timings = surahTimingsRef.current?.timestamps;
@@ -5045,24 +4720,18 @@ function SurahDetailPage() {
           audioRef.current.onerror = null;
           audioRef.current.pause();
         }
-        if (typeof window !== "undefined" && "speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-        }
         setPlayingAyah(null);
         playingAyahRef.current = null;
         setActiveWordPos(null);
         activeWordPosRef.current = null;
-        setPlayingPhase(null);
       } else {
         unlockPlayerAudio();
-        const initialPhase =
-          prefs.audioPlaybackMode === "translation_only" ? "translation" : "arabic";
         manualScrollPauseUntilRef.current = 0;
         lastAutoScrollTargetYRef.current = -1;
-        playAyahSequentially(ayahNum, initialPhase);
+        playAyahSequentially(ayahNum);
       }
     },
-    [playingAyah, isPlayingFullSurah, playAyahSequentially, prefs.audioPlaybackMode, prefs.translationAudioTrack, isAdmin, isSurahAudioAllowed, isTranslationAudioAllowed, surahId, lang, scrollToAyah, stopWordAudio]
+    [playingAyah, isPlayingFullSurah, playAyahSequentially, isAdmin, isSurahAudioAllowed, unlockPlayerAudio, surahId, lang, scrollToAyah, stopWordAudio]
   );
 
   // ওয়ার্ড-টু-ওয়ার্ড স্পিকার বাটনে ক্লিক করলে শুধু ওই শব্দটির উচ্চারণ শোনাবে (০ D1 কুয়েরি)
@@ -5090,19 +4759,11 @@ function SurahDetailPage() {
         audioRef.current.pause();
         audioRef.current = null;
       }
-      if (sampleAudioRef.current) {
-        sampleAudioRef.current.pause();
-        sampleAudioRef.current = null;
-      }
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
       setIsPlayingFullSurah(false);
       setPlayingAyah(null);
       playingAyahRef.current = null;
       setActiveWordPos(null);
       activeWordPosRef.current = null;
-      setPlayingPhase(null);
 
       if (!wordAudioPlayerRef.current) {
         wordAudioPlayerRef.current = new QuranWordAudioPlayer();
@@ -5143,79 +4804,6 @@ function SurahDetailPage() {
     [surahId, isAdmin, isSurahAudioAllowed, lang, stopWordAudio]
   );
 
-  const handlePlayVoiceSample = async (track: TranslationAudioTrack) => {
-    stopWordAudio();
-    if (sampleAudioRef.current) {
-      sampleAudioRef.current.pause();
-      sampleAudioRef.current = null;
-    }
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-    if (isPlayingVoiceSample) {
-      setIsPlayingVoiceSample(false);
-      return;
-    }
-
-    if (!isAdmin && !isTranslationAudioAllowed(track, false)) {
-      toast.error(
-        lang === "bn"
-          ? "প্রশাসনিক নির্দেশনায় এই অনুবাদের ভয়েস প্রিভিউ সাধারণ ভিজিটরদের জন্য স্থগিত রয়েছে।"
-          : "Voice preview for this translation is restricted by administration."
-      );
-      return;
-    }
-
-    setIsPlayingVoiceSample(true);
-    const isBn = track.endsWith("_bn");
-    const voice = getVoiceForTrack(track);
-    const sampleText = isBn
-      ? "পরম করুণাময় অতি দয়ালু আল্লাহর নামে শুরু করছি"
-      : "In the name of Allah, the Entirely Merciful, the Especially Merciful";
-
-    const fallbackSampleSpeech = () => {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const utterance = createMaleSpeechUtterance(sampleText, isBn);
-          utterance.onend = () => setIsPlayingVoiceSample(false);
-          utterance.onerror = () => {
-            setIsPlayingVoiceSample(false);
-            toast.error(lang === "bn" ? "ভয়েস প্রিভিউ লোড করা যায়নি" : "Failed to load voice preview");
-          };
-          window.speechSynthesis.speak(utterance);
-          return;
-        } catch {}
-      }
-      setIsPlayingVoiceSample(false);
-      toast.error(lang === "bn" ? "ভয়েস প্রিভিউ লোড করা যায়নি" : "Failed to load voice preview");
-    };
-
-    try {
-      const apiUrl = `/api/public/tts?text=${encodeURIComponent(sampleText)}&voice=${encodeURIComponent(voice)}&v=male4`;
-      const res = await fetch(apiUrl);
-      if (!res.ok) throw new Error(`TTS HTTP ${res.status}`);
-      const buf = await res.arrayBuffer();
-      if (buf.byteLength < 256) throw new Error("Empty sample audio");
-      const sampleUrl = URL.createObjectURL(new Blob([buf], { type: "audio/mpeg" }));
-      const audio = new Audio(sampleUrl);
-      sampleAudioRef.current = audio;
-
-      audio.onended = () => {
-        URL.revokeObjectURL(sampleUrl);
-        setIsPlayingVoiceSample(false);
-      };
-      audio.onerror = () => {
-        URL.revokeObjectURL(sampleUrl);
-        fallbackSampleSpeech();
-      };
-
-      await audio.play().catch(fallbackSampleSpeech);
-    } catch {
-      fallbackSampleSpeech();
-    }
-  };
-
   useEffect(() => {
     return () => {
       playbackSessionIdRef.current++;
@@ -5223,12 +4811,6 @@ function SurahDetailPage() {
         audioRef.current.onended = null;
         audioRef.current.onerror = null;
         audioRef.current.pause();
-      }
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      if (sampleAudioRef.current) {
-        sampleAudioRef.current.pause();
       }
       setIsPlayingFullSurah(false);
     };
@@ -6001,29 +5583,6 @@ function SurahDetailPage() {
                   </div>
                 )}
 
-                {/* অডিও সেটিংস ও মোড সিলেক্টর বাটন */}
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setAudioSettingsOpen(true)}
-                  className={`h-7 px-1.5 sm:px-2 text-[10.5px] sm:text-[11px] font-medium transition-all shrink-0 flex items-center gap-1 cursor-pointer ${
-                    prefs.audioPlaybackMode !== "arabic_only"
-                      ? "bg-primary/15 text-primary border-primary/50 shadow-2xs font-semibold"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                  title="অডিও প্লেব্যাক মোড ও অনুবাদের ভয়েস সেটিংস"
-                >
-                  <Headphones className="size-3 sm:size-3.5 text-primary shrink-0" />
-                  <span>
-                    {prefs.audioPlaybackMode === "arabic_only"
-                      ? "শুধু আরবী"
-                      : prefs.audioPlaybackMode === "arabic_and_translation"
-                      ? "আরবী + অনুবাদ"
-                      : "অনুবাদ শুধু"}
-                  </span>
-                  <ChevronDown className="size-3 text-muted-foreground opacity-70 shrink-0" />
-                </Button>
-
                 {/* অ্যাডমিন মোড নোটিশ ব্যাজ (যখন ভিজিটরদের জন্য অডিও বন্ধ কিন্তু এডমিন শুনতে পাচ্ছেন) */}
                 {isAdmin && !isSurahAudioAllowed(surahId, false) && (
                   <span
@@ -6042,11 +5601,6 @@ function SurahDetailPage() {
                       <>
                         <Volume2 className="size-2.5" />
                         <span>MP3 (আয়াত {formatNumber(playingAyah || 1, lang)})...</span>
-                      </>
-                    ) : playingPhase === "translation" ? (
-                      <>
-                        <Mic className="size-2.5" />
-                        <span>অনুবাদ পাঠ...</span>
                       </>
                     ) : (
                       <>
@@ -6193,7 +5747,6 @@ function SurahDetailPage() {
                   if (audioRef.current) audioRef.current.pause();
                   setIsPlayingFullSurah(false);
                   setPlayingAyah(null);
-                  setPlayingPhase(null);
                 } else if (isFullSurahMp3Saved && !e.shiftKey && !e.altKey) {
                   playFullSurahOfflineAudio();
                 } else {
@@ -6313,7 +5866,6 @@ function SurahDetailPage() {
               ayah={ayah}
               surahId={surahId}
               isPlaying={isPlaying}
-              playingPhase={playingPhase}
               isAudioRestrictedForVisitor={isAudioRestrictedForVisitor}
               isMetaDataPublic={isLayerAllowed("showMetaData", false)}
               isSahihPublic={isLayerAllowed("showSahih", false)}
@@ -6632,251 +6184,6 @@ function SurahDetailPage() {
                 সংরক্ষণ করুন
               </Button>
             </div>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* অডিও প্লেব্যাক মোড ও অনুবাদের ভয়েস সেটিংস ডায়ালগ */}
-      <Dialog open={audioSettingsOpen} onOpenChange={setAudioSettingsOpen}>
-        <DialogContent className="max-w-md w-[92vw] p-4 sm:p-6 rounded-2xl max-h-[88vh] overflow-y-auto">
-          <DialogHeader className="space-y-1 border-b border-border/40 pb-3">
-            <DialogTitle className="text-base sm:text-lg font-bold flex items-center gap-2 text-foreground">
-              <Headphones className="size-5 text-primary" />
-              <span>{lang === "bn" ? "অডিও প্লেব্যাক ও ভয়েস সেটিংস" : "Audio Playback & Voice Settings"}</span>
-            </DialogTitle>
-            <p className="text-xs text-muted-foreground">
-              {lang === "bn"
-                ? "আরবী তেলাওয়াত ও সৈয়দ ইসমত তোহার বাচিক কণ্ঠে বাংলা অনুবাদ"
-                : "Select Arabic recitation and Syed Ismat Toha translation narration"}
-            </p>
-          </DialogHeader>
-
-          <div className="py-2 space-y-4 text-sm">
-            {/* ১. প্লেব্যাক মোড */}
-            <div className="space-y-2">
-              <Label className="text-xs font-semibold text-foreground uppercase tracking-wider">
-                {lang === "bn" ? "১. প্লেব্যাক মোড নির্বাচন করুন" : "1. Select Playback Mode"}
-              </Label>
-              <div className="grid grid-cols-1 gap-2">
-                {[
-                  {
-                    id: "arabic_only",
-                    icon: "🕋",
-                    titleBn: "শুধু আরবী তেলাওয়াত",
-                    titleEn: "Arabic Recitation Only",
-                    descBn: "কারি মিশারী রাশিদ আল-আফাসীর সুললিত কণ্ঠ",
-                    descEn: "Mishary Rashid Al-Afasy recitation",
-                  },
-                  {
-                    id: "arabic_and_translation",
-                    icon: "🎙️",
-                    titleBn: "আরবী তেলাওয়াত + অনুবাদ",
-                    titleEn: "Arabic + Translation",
-                    descBn: "প্রথমে আরবী আয়াত, এরপর সৈয়দ ইসমত তোহার বাচিক কণ্ঠে অনুবাদ পাঠ",
-                    descEn: "Arabic ayah followed by Syed Ismat Toha translation recitation",
-                  },
-                  {
-                    id: "translation_only",
-                    icon: "🗣️",
-                    titleBn: "শুধুমাত্র অনুবাদ পাঠ",
-                    titleEn: "Translation Only",
-                    descBn: "আরবী ব্যতীত সরাসরি সৈয়দ ইসমত তোহার বাচিক কণ্ঠে অনুবাদ পাঠ",
-                    descEn: "Listen directly to translation in Syed Ismat Toha's voice",
-                  },
-                ].map((mode) => {
-                  const isSelected = prefs.audioPlaybackMode === mode.id;
-                  return (
-                    <button
-                      key={mode.id}
-                      type="button"
-                      onClick={() => {
-                        updatePref("audioPlaybackMode", mode.id as AudioPlaybackMode);
-                        toast.success(
-                          lang === "bn"
-                            ? `${mode.titleBn} মোড নির্বাচন করা হয়েছে`
-                            : `Switched to ${mode.titleEn}`
-                        );
-                      }}
-                      className={`flex items-start gap-3 p-2.5 sm:p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                        isSelected
-                          ? "border-primary bg-primary/10 ring-1 ring-primary/40 text-foreground"
-                          : "border-border/60 hover:border-border hover:bg-muted/40 text-muted-foreground"
-                      }`}
-                    >
-                      <span className="text-xl shrink-0 mt-0.5">{mode.icon}</span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between">
-                          <span className={`font-semibold text-xs sm:text-sm ${isSelected ? "text-primary" : "text-foreground"}`}>
-                            {lang === "bn" ? mode.titleBn : mode.titleEn}
-                          </span>
-                          {isSelected && <Check className="size-4 text-primary shrink-0" />}
-                        </div>
-                        <p className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
-                          {lang === "bn" ? mode.descBn : mode.descEn}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* ২. অনুবাদ নির্বাচন (৬টি অনুবাদ) */}
-            <div className="space-y-2.5 pt-2 border-t border-border/40">
-              <div className="flex items-center justify-between">
-                <Label className="text-xs font-semibold text-foreground uppercase tracking-wider">
-                  {lang === "bn" ? "২. অনুবাদের ভয়েস ট্র্যাক (৬টি অনুবাদ)" : "2. Translation Voice Track (6 Options)"}
-                </Label>
-                <button
-                  type="button"
-                  onClick={() => handlePlayVoiceSample(prefs.translationAudioTrack)}
-                  disabled={isPlayingVoiceSample}
-                  className="text-[11px] font-medium text-primary hover:underline flex items-center gap-1 cursor-pointer bg-primary/10 px-2 py-0.5 rounded-md"
-                >
-                  {isPlayingVoiceSample ? (
-                    <>
-                      <Loader2 className="size-3 animate-spin" />
-                      <span>{lang === "bn" ? "বাজছে..." : "Playing..."}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Volume2 className="size-3" />
-                      <span>{lang === "bn" ? "ভয়েস প্রিভিউ শুনুন" : "Preview Voice"}</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              {/* বাংলা অনুবাদ অপশনসমূহ */}
-              <div className="space-y-1.5">
-                <div className="text-[11px] font-bold text-muted-foreground flex items-center gap-1">
-                  <span>🇧🇩 বাংলা অনুবাদ (সৈয়দ ইসমত তোহা - বাচিক কণ্ঠ):</span>
-                </div>
-                <div className="grid grid-cols-1 gap-1.5">
-                  {[
-                    { id: "conventional_bn", label: "১. প্রচলিত ও আক্ষরিক অনুবাদ", sub: "Conventional / Literal" },
-                    { id: "modern_bn", label: "২. কুরআন অন্বেষা", sub: "Qur'an Explorer" },
-                  ].map((t) => {
-                    const isSelected = prefs.translationAudioTrack === t.id;
-                    const isAllowedForUser = isTranslationAudioAllowed(t.id as TranslationAudioTrack, isAdmin);
-                    const isPublicRestricted = !isTranslationAudioAllowed(t.id as TranslationAudioTrack, false);
-
-                    return (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => {
-                          if (!isAllowedForUser) {
-                            toast.error(
-                              lang === "bn"
-                                ? "প্রশাসনিক নির্দেশনায় এই অনুবাদের অডিও প্লেব্যাক সাধারণ ভিজিটরদের জন্য সাময়িকভাবে স্থগিত রয়েছে।"
-                                : "Audio playback for this translation is temporarily restricted."
-                            );
-                            return;
-                          }
-                          updatePref("translationAudioTrack", t.id as TranslationAudioTrack);
-                          toast.success(lang === "bn" ? `${t.label} নির্বাচিত হয়েছে` : `Selected ${t.label}`);
-                        }}
-                        className={`flex items-center justify-between px-3 py-2 rounded-lg border text-left text-xs transition-all ${
-                          !isAllowedForUser
-                            ? "border-border/40 bg-muted/20 opacity-60 cursor-not-allowed text-muted-foreground"
-                            : isSelected
-                            ? "border-primary/80 bg-primary/10 font-semibold text-foreground cursor-pointer"
-                            : "border-border/60 hover:bg-muted/40 text-muted-foreground cursor-pointer"
-                        }`}
-                      >
-                        <div className="flex items-center flex-wrap gap-1.5">
-                          <span className={isSelected ? "text-primary" : "text-foreground"}>{t.label}</span>
-                          <span className="text-[10px] text-muted-foreground hidden sm:inline">({t.sub})</span>
-                          {!isAllowedForUser && (
-                            <span className="text-[10px] font-bold text-amber-600 bg-amber-500/15 px-1.5 py-0.2 rounded inline-flex items-center gap-0.5">
-                              <Lock className="size-2.5" />
-                              {lang === "bn" ? "স্থগিত" : "Restricted"}
-                            </span>
-                          )}
-                          {isAdmin && isPublicRestricted && (
-                            <span className="text-[10px] font-medium text-blue-600 dark:text-blue-400 bg-blue-500/10 px-1.5 py-0.2 rounded inline-flex items-center gap-0.5">
-                              <ShieldCheck className="size-2.5" />
-                              {lang === "bn" ? "এডমিন প্রিভিউ" : "Admin Preview"}
-                            </span>
-                          )}
-                        </div>
-                        {isSelected && <Check className="size-3.5 text-primary shrink-0 ml-2" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* ইংরেজি অনুবাদ অপশনসমূহ */}
-              <div className="space-y-1.5 pt-1.5">
-                <div className="text-[11px] font-bold text-muted-foreground flex items-center gap-1">
-                  <span>🇬🇧 English Translations (Guy - Natural Male Voice):</span>
-                </div>
-                <div className="grid grid-cols-1 gap-1.5">
-                  {[
-                    { id: "conventional_en", label: "3. Conventional / Surface Translation", sub: "Surface Meaning" },
-                    { id: "modern_en", label: "4. Qur'an Explorer", sub: "Qur'an Explorer" },
-                  ].map((t) => {
-                    const isSelected = prefs.translationAudioTrack === t.id;
-                    const isAllowedForUser = isTranslationAudioAllowed(t.id as TranslationAudioTrack, isAdmin);
-                    const isPublicRestricted = !isTranslationAudioAllowed(t.id as TranslationAudioTrack, false);
-
-                    return (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => {
-                          if (!isAllowedForUser) {
-                            toast.error(
-                              lang === "bn"
-                                ? "প্রশাসনিক নির্দেশনায় এই অনুবাদের অডিও প্লেব্যাক সাধারণ ভিজিটরদের জন্য সাময়িকভাবে স্থগিত রয়েছে।"
-                                : "Audio playback for this translation is temporarily restricted."
-                            );
-                            return;
-                          }
-                          updatePref("translationAudioTrack", t.id as TranslationAudioTrack);
-                          toast.success(`Selected ${t.label}`);
-                        }}
-                        className={`flex items-center justify-between px-3 py-2 rounded-lg border text-left text-xs transition-all ${
-                          !isAllowedForUser
-                            ? "border-border/40 bg-muted/20 opacity-60 cursor-not-allowed text-muted-foreground"
-                            : isSelected
-                            ? "border-primary/80 bg-primary/10 font-semibold text-foreground cursor-pointer"
-                            : "border-border/60 hover:bg-muted/40 text-muted-foreground cursor-pointer"
-                        }`}
-                      >
-                        <div className="flex items-center flex-wrap gap-1.5">
-                          <span className={isSelected ? "text-primary" : "text-foreground"}>{t.label}</span>
-                          <span className="text-[10px] text-muted-foreground hidden sm:inline">({t.sub})</span>
-                          {!isAllowedForUser && (
-                            <span className="text-[10px] font-bold text-amber-600 bg-amber-500/15 px-1.5 py-0.2 rounded inline-flex items-center gap-0.5">
-                              <Lock className="size-2.5" />
-                              {lang === "bn" ? "Restricted" : "Restricted"}
-                            </span>
-                          )}
-                          {isAdmin && isPublicRestricted && (
-                            <span className="text-[10px] font-medium text-blue-600 dark:text-blue-400 bg-blue-500/10 px-1.5 py-0.2 rounded inline-flex items-center gap-0.5">
-                              <ShieldCheck className="size-2.5" />
-                              {lang === "bn" ? "এডমিন প্রিভিউ" : "Admin Preview"}
-                            </span>
-                          )}
-                        </div>
-                        {isSelected && <Check className="size-3.5 text-primary shrink-0 ml-2" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            <Button
-              type="button"
-              className="w-full h-8 text-xs font-semibold cursor-pointer"
-              onClick={() => setAudioSettingsOpen(false)}
-            >
-              {lang === "bn" ? "ঠিক আছে" : "Done"}
-            </Button>
           </div>
         </DialogContent>
       </Dialog>

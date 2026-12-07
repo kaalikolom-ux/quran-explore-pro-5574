@@ -5702,7 +5702,7 @@ function UserPermissionsDialog({
     { key: "showLexiconModern", title: "১২.২ কুরআন অন্বেষা আধুনিক অভিধান", desc: "গবেষণাধর্মী আধুনিক পারিভাষিক অর্থ ও বিশ্লেষণ", highlight: true },
     { key: "showLexiconScientific", title: "১২.৩ বিজ্ঞানভিত্তিক অভিধান ও লেক্সিকন নোট", desc: "অভিধানে আধুনিক বিজ্ঞানভিত্তিক গভীর ব্যাখ্যা ও প্রেক্ষাপট", highlight: true },
     { key: "showLogicalConsistency", title: "১৪. লজিক্যাল কন্সিসট্যান্সি ফ্রেমওয়ার্ক (৪:৮২)", desc: "কুরআনের সার্বজনীন ইনফরমেশন আর্কিটেকচার ও অভ্যন্তরীণ সামঞ্জস্য", highlight: true },
-    { key: "showAudioPlayback", title: "১৫. সুরার অডিও প্লেব্যাক ও কন্ট্রোল (Audio Recitation & Player)", desc: "আরবি তেলাওয়াত ও বহুভাষিক AI অনুবাদ পাঠের সার্বজনীন প্লেয়ার", highlight: true },
+    { key: "showAudioPlayback", title: "১৫. সুরার অডিও প্লেব্যাক ও কন্ট্রোল (Audio Recitation & Player)", desc: "মূল আরবি কুরআন তেলাওয়াত ও শব্দ-অডিও প্লেয়ার", highlight: true },
   ];
 
   return (

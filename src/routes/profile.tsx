@@ -30,7 +30,6 @@ import { useSession, useIsAdmin, signOutFast } from "@/lib/auth";
 import { useBookmarks, type BookmarkTarget } from "@/lib/bookmarks";
 import {
   usePrefs,
-  type AudioPlaybackMode,
   type DisplayLayers,
 } from "@/lib/prefs";
 import { type WordByWordMode } from "@/lib/wordMeaningHelper";
@@ -420,22 +419,6 @@ function ProfilePage() {
                 <option value="conventional">{lang === "bn" ? "প্রচলিত" : "Conventional"}</option>
                 <option value="modern">{lang === "bn" ? "কুরআন অন্বেষা" : "Qur'an Explorer"}</option>
                 <option value="scientific">{lang === "bn" ? "বিজ্ঞানভিত্তিক" : "Scientific"}</option>
-              </select>
-            </div>
-
-            <div className="rounded-xl border border-border/60 bg-background/60 p-3 flex items-center justify-between gap-2">
-              <label htmlFor="profile-audio-mode" className="text-xs font-semibold text-foreground">
-                {lang === "bn" ? "অডিও প্লেব্যাক মোড" : "Audio Playback Mode"}
-              </label>
-              <select
-                id="profile-audio-mode"
-                value={prefs.audioPlaybackMode || "arabic_only"}
-                onChange={(e) => updatePref("audioPlaybackMode", e.target.value as AudioPlaybackMode)}
-                className="h-7 rounded-lg border border-border bg-card px-2 text-xs font-semibold text-foreground cursor-pointer"
-              >
-                <option value="arabic_only">{lang === "bn" ? "শুধু আরবী" : "Arabic Only"}</option>
-                <option value="arabic_and_translation">{lang === "bn" ? "আরবী + অনুবাদ" : "Arabic + Translation"}</option>
-                <option value="translation_only">{lang === "bn" ? "অনুবাদ শুধু" : "Translation Only"}</option>
               </select>
             </div>
           </div>

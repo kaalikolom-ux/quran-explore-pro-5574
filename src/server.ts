@@ -1189,8 +1189,7 @@ export default {
       // Purge L1 & L2 caches immediately when any admin/content mutation (POST/PUT/PATCH/DELETE) succeeds
       const isVisitorBeacon =
         url.pathname.startsWith("/api/public/analytics") ||
-        url.pathname.startsWith("/api/public/contact") ||
-        url.pathname.startsWith("/api/public/tts");
+        url.pathname.startsWith("/api/public/contact");
       if (!isGet && !isVisitorBeacon && normalized.status < 400) {
         const prevVersion = effectiveBuildVersion;
         MEMORY_CACHE.clear();
@@ -2141,44 +2140,6 @@ export default {
               dispatchWaitUntil(cfCache.put(cacheKey, cacheResponse));
             } catch {
               // ignore cache put error
-            }
-          }
-
-          return new Response(bodyBuffer, {
-            status: normalized.status,
-            statusText: normalized.statusText,
-            headers: h,
-          });
-        }
-
-        // Cache verified male Neural TTS audio at L2 Cloudflare Edge (avoid caching emergency female fallback)
-        if (contentType.includes("audio/") && url.pathname === "/api/public/tts") {
-          const isFallbackTts =
-            h.get("x-tts-provider") === "google-tts" ||
-            (h.get("cache-control") || "").includes("no-store");
-          const bodyBuffer = await normalized.arrayBuffer();
-          if (isFallbackTts) {
-            h.set("Cache-Control", "no-store");
-            h.set("Cloudflare-CDN-Cache-Control", "no-store");
-            h.set("CDN-Cache-Control", "no-store");
-            h.set("X-Edge-Cache", "BYPASS");
-          } else {
-            h.set("Cache-Control", "public, max-age=604800, s-maxage=604800");
-            h.set("Cloudflare-CDN-Cache-Control", "max-age=604800");
-            h.set("CDN-Cache-Control", "max-age=604800");
-            h.set("X-Edge-Cache", "MISS");
-
-            if (cfCache && bodyBuffer.byteLength > 256) {
-              try {
-                const cacheResponse = new Response(bodyBuffer, {
-                  status: normalized.status,
-                  statusText: normalized.statusText,
-                  headers: h,
-                });
-                dispatchWaitUntil(cfCache.put(cacheKey, cacheResponse));
-              } catch {
-                // ignore cache put error
-              }
             }
           }
 

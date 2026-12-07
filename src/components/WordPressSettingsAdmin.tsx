@@ -76,7 +76,6 @@ import {
   usePrefs,
   type Prefs,
   type ThemeMode,
-  type TranslationAudioPermissions,
   type PublicDisplayPermissions,
   savePrefs,
   PUBLIC_PERMS_STORAGE_KEY,
@@ -119,9 +118,6 @@ export function WordPressSettingsAdmin({
     updatePref,
     publicPermissions,
     updatePublicPermission,
-    bulkUpdateTranslationAudioPermissions,
-    isTranslationAudioAllowed,
-    updateTranslationAudioPermission,
     lang,
     themeMode,
     setThemeMode,
@@ -964,39 +960,7 @@ export function WordPressSettingsAdmin({
     {
       key: "showAudioPlayback",
       title: "১৫. সুরার অডিও প্লেব্যাক ও কন্ট্রোল (Audio Recitation & Player)",
-      desc: "আরবি তেলাওয়াত ও বহুভাষিক AI অনুবাদ পাঠের সার্বজনীন প্লেয়ার",
-    },
-  ];
-
-  const translationTracksList: {
-    key: keyof TranslationAudioPermissions;
-    label: string;
-    desc: string;
-  }[] = [
-    {
-      key: "conventional_bn",
-      label: "মুহিউদ্দীন খান আক্ষরিক বাংলা অনুবাদ অডিও",
-      desc: "স্ট্যান্ডার্ড বাংলা অনুবাদ পাঠ অডিও ফাইল",
-    },
-    {
-      key: "conventional_en",
-      label: "সহীহ ইন্টারন্যাশনাল ইংরেজি অনুবাদ অডিও",
-      desc: "Sahih International English recitation",
-    },
-    {
-      key: "modern_bn",
-      label: "কুরআন অন্বেষা বাংলা অনুবাদ অডিও",
-      desc: "আমাদের আধুনিক গবেষণার আলোকে অডিও পাঠ",
-    },
-    {
-      key: "modern_en",
-      label: "Qur'an Explorer English Audio",
-      desc: "Scientific research translation narration",
-    },
-    {
-      key: "arabic",
-      label: "মূল আরবি তেলাওয়াত (Mishary Rashid Alafasy)",
-      desc: "সম্পূর্ণ ১১৪টি সুরার মূল আরবি বিশুদ্ধ অডিও ট্র্যাক",
+      desc: "মূল আরবি কুরআন তেলাওয়াত (মিশারী রাশিদ আল-আফাসী) ও শব্দ-অডিও প্লেয়ার",
     },
   ];
 
@@ -2186,32 +2150,14 @@ export function WordPressSettingsAdmin({
               <div>
                 <h2 className="text-base font-semibold text-[#1d2327] dark:text-white flex items-center gap-2">
                   <Headphones className="size-4 text-[#2271b1]" />
-                  <span>অডিও ও মিডিয়া সেটিংস (Audio & Reciters Management)</span>
+                  <span>অডিও ও মিডিয়া সেটিংস (Arabic Audio & Reciters)</span>
                 </h2>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  কুরআন তেলাওয়াত ও বিভিন্ন ভাষার অনুবাদ অডিও ট্র্যাকের সাধারণ ভিজিটর পারমিশন নিয়ন্ত্রণ।
+                  মূল আরবি কুরআন তেলাওয়াতের সাধারণ ভিজিটর পারমিশন এবং ১১৪টি সুরার অডিও নিয়ন্ত্রণ।
                 </p>
               </div>
 
               <div className="flex items-center gap-2 flex-wrap">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => bulkUpdateTranslationAudioPermissions(true)}
-                  className="h-7 text-xs border-emerald-500/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 cursor-pointer"
-                >
-                  <Check className="size-3 mr-1 text-emerald-600" />
-                  সকল অডিও উন্মুক্ত
-                </Button>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => bulkUpdateTranslationAudioPermissions(false)}
-                  className="h-7 text-xs border-amber-500/40 text-amber-700 dark:text-amber-300 hover:bg-amber-500/10 cursor-pointer"
-                >
-                  <Lock className="size-3 mr-1 text-amber-600" />
-                  সকল অডিও স্থগিত
-                </Button>
                 <Button
                   size="sm"
                   onClick={() => setActiveTab("surah-audio")}
@@ -2223,53 +2169,41 @@ export function WordPressSettingsAdmin({
               </div>
             </div>
 
-            {/* Translation Tracks List */}
             <div className="divide-y divide-border/60 border border-border/70 rounded-lg overflow-hidden">
-              {translationTracksList.map((track) => {
-                const isAllowed = isTranslationAudioAllowed(track.key, false);
-
-                return (
-                  <div
-                    key={track.key}
-                    className="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
-                  >
-                    <div className="space-y-0.5 flex-1 pr-4">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-bold text-foreground">
-                          {track.label}
-                        </span>
-                        <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                            isAllowed
-                              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                              : "bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                          }`}
-                        >
-                          {isAllowed ? "✓ অডিও উন্মুক্ত" : "🔒 ভিজিটরদের জন্য লুকানো"}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-muted-foreground leading-relaxed">
-                        {track.desc}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
-                      <Switch
-                        id={`wp-audio-${track.key}`}
-                        checked={isAllowed}
-                        onCheckedChange={async (val) => {
-                          await updateTranslationAudioPermission(track.key, val);
-                          toast.success(
-                            `"${track.label}" এর অডিও ${
-                              val ? "উন্মুক্ত" : "স্থগিত"
-                            } করা হয়েছে`
-                          );
-                        }}
-                      />
-                    </div>
+              <div className="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                <div className="space-y-0.5 flex-1 pr-4">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-xs font-bold text-foreground">
+                      মূল আরবি তেলাওয়াত (Mishary Rashid Alafasy) ও শব্দ-অডিও
+                    </span>
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        publicPermissions.showAudioPlayback !== false
+                          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                          : "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                      }`}
+                    >
+                      {publicPermissions.showAudioPlayback !== false ? "✓ অডিও উন্মুক্ত" : "🔒 ভিজিটরদের জন্য লুকানো"}
+                    </span>
                   </div>
-                );
-              })}
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">
+                    সম্পূর্ণ ১১৪টি সুরার মূল আরবি বিশুদ্ধ তেলাওয়াত, আয়াত ও শব্দ-ভিত্তিক অডিও প্লেয়ার।
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
+                  <Switch
+                    id="wp-audio-master"
+                    checked={publicPermissions.showAudioPlayback !== false}
+                    onCheckedChange={async (val) => {
+                      await updatePublicPermission("showAudioPlayback", val);
+                      toast.success(
+                        `আরবি তেলাওয়াত অডিও ${val ? "উন্মুক্ত" : "স্থগিত"} করা হয়েছে`
+                      );
+                    }}
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -2660,17 +2594,6 @@ export function WordPressSettingsAdmin({
                       className="rounded border-input text-[#2271b1] focus:ring-[#2271b1]"
                     />
                     <span>১১৪ সুরার মেটাডাটা ও আয়াত</span>
-                  </label>
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={redisSettings.cacheTts}
-                      onChange={(e) =>
-                        setRedisSettings((prev) => ({ ...prev, cacheTts: e.target.checked }))
-                      }
-                      className="rounded border-input text-[#2271b1] focus:ring-[#2271b1]"
-                    />
-                    <span>টেক্সট-টু-স্পিচ (TTS) অডিও ক্যাশ</span>
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer">
                     <input
@@ -3137,7 +3060,7 @@ export function WordPressSettingsAdmin({
                   rows={2}
                   value={customPurgeUrls}
                   onChange={(e) => setCustomPurgeUrls(e.target.value)}
-                  placeholder={"https://www.quraan.bd/\nhttps://www.quraan.bd/download\nhttps://www.quraan.bd/api/public/tts"}
+                  placeholder={"https://www.quraan.bd/\nhttps://www.quraan.bd/download\nhttps://www.quraan.bd/surah/1"}
                   className="w-full p-2 text-xs font-mono rounded-md border border-input bg-background text-foreground resize-y"
                 />
                 <div className="flex items-center justify-between flex-wrap gap-2">

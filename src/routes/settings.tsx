@@ -361,7 +361,7 @@ function SettingsPage() {
     {
       key: "showAudioPlayback",
       title: lang === "bn" ? "১৫. সুরার অডিও প্লেব্যাক ও কন্ট্রোল" : "15. Audio Playback & Recitation",
-      desc: lang === "bn" ? "আরবী তেলাওয়াত ও বহুভাষিক AI অনুবাদ পাঠের অডিও প্লেয়ার ও অডিও কন্ট্রোল" : "Arabic recitation and multilingual AI translation audio playback controls",
+      desc: lang === "bn" ? "মূল আরবী তেলাওয়াত ও শব্দ-অডিও প্লেয়ার কন্ট্রোল" : "Original Arabic recitation player and word audio controls",
     },
   ];
 

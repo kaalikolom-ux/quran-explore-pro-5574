@@ -62,7 +62,6 @@ export const Route = createFileRoute("/api/public/settings")({
           const targetKeys = [
             "public_display_permissions",
             "surah_audio_permissions",
-            "translation_audio_permissions",
             "header_settings",
             "footer_settings",
             "social_media_settings",
