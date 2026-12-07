@@ -2,7 +2,7 @@
 // Comprehensive Post Export & Import Interface for Quran Explore Pro (কুরআন অন্বেষা)
 // Complete WordPress-grade Export & Import suite supporting WXR XML, Blogger, JSON, CSV & Markdown.
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Download,
@@ -65,6 +65,10 @@ export function PostsExportImportAdmin({
   const categoriesQuery = useCategories();
 
   const [activeSubTab, setActiveSubTab] = useState<"import" | "export">(initialSubTab);
+
+  useEffect(() => {
+    setActiveSubTab(initialSubTab);
+  }, [initialSubTab]);
 
   // --- QUERY: ALL ARTICLES (FOR EXPORT) ---
   const articlesQuery = useQuery({

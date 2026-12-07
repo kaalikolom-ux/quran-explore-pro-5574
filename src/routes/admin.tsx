@@ -1,7 +1,6 @@
-import { GoogleSearchConsolePerformance } from "@/components/GoogleSearchConsolePerformance";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import React, { useState, useEffect, useMemo, lazy, Suspense } from "react";
+import React, { useState, useEffect, useMemo, useRef, useCallback, lazy } from "react";
 import {
   Pencil,
   Plus,
@@ -88,7 +87,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
-import { Tabs, TabsContent } from "@/components/ui/tabs";
 import {
   Dialog,
   DialogContent,
@@ -97,32 +95,97 @@ import {
   DialogDescription,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { OfflineSyncAdmin } from "@/components/OfflineSyncAdmin";
-import { AuthorsAdmin } from "@/components/AuthorsAdmin";
-import { CategoriesAdmin } from "@/components/CategoriesAdmin";
-import { TagsAdmin } from "@/components/TagsAdmin";
-import { MenuAdmin } from "@/components/MenuAdmin";
-import { PagesAdmin } from "@/components/PagesAdmin";
-import { SocialLinksAdmin } from "@/components/SocialLinksAdmin";
 import { NewsletterBroadcastModal } from "@/components/NewsletterBroadcastModal";
-import { MessagesAdmin } from "@/components/MessagesAdmin";
-import { QuranExportAdmin } from "@/components/QuranExportAdmin";
-import { ArticlesBookExportAdmin } from "@/components/ArticlesBookExportAdmin";
-import { SurahAudioAdmin } from "@/components/SurahAudioAdmin";
 import { WordPressDashboardOverview } from "@/components/WordPressDashboardOverview";
-import { WordPressSettingsAdmin } from "@/components/WordPressSettingsAdmin";
-import { VisitorAnalyticsAdmin } from "@/components/VisitorAnalyticsAdmin";
-import { SeoCenterAdmin } from "@/components/SeoCenterAdmin";
-import { CloudflareD1StatusAdmin } from "@/components/CloudflareD1StatusAdmin";
-import { CloudflareAnalyticsAdmin } from "@/components/CloudflareAnalyticsAdmin";
-import { RegisteredUsersAdmin } from "@/components/RegisteredUsersAdmin";
-import { PostsExportImportAdmin } from "@/components/PostsExportImportAdmin";
-import { TwoFactorAdmin } from "@/components/TwoFactorAdmin";
-import { VideoTranscriberAdmin } from "@/components/VideoTranscriberAdmin";
-import { ImageToTextAdmin } from "@/components/ImageToTextAdmin";
+import { AdminLazySection } from "@/components/AdminLazySection";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
+
+const GoogleSearchConsolePerformance = lazy(() =>
+  import("@/components/GoogleSearchConsolePerformance").then((m) => ({
+    default: m.GoogleSearchConsolePerformance,
+  }))
+);
+const OfflineSyncAdmin = lazy(() =>
+  import("@/components/OfflineSyncAdmin").then((m) => ({ default: m.OfflineSyncAdmin }))
+);
+const AuthorsAdmin = lazy(() =>
+  import("@/components/AuthorsAdmin").then((m) => ({ default: m.AuthorsAdmin }))
+);
+const CategoriesAdmin = lazy(() =>
+  import("@/components/CategoriesAdmin").then((m) => ({ default: m.CategoriesAdmin }))
+);
+const TagsAdmin = lazy(() =>
+  import("@/components/TagsAdmin").then((m) => ({ default: m.TagsAdmin }))
+);
+const MenuAdmin = lazy(() =>
+  import("@/components/MenuAdmin").then((m) => ({ default: m.MenuAdmin }))
+);
+const PagesAdmin = lazy(() =>
+  import("@/components/PagesAdmin").then((m) => ({ default: m.PagesAdmin }))
+);
+const SocialLinksAdmin = lazy(() =>
+  import("@/components/SocialLinksAdmin").then((m) => ({ default: m.SocialLinksAdmin }))
+);
+const MessagesAdmin = lazy(() =>
+  import("@/components/MessagesAdmin").then((m) => ({ default: m.MessagesAdmin }))
+);
+const QuranExportAdmin = lazy(() =>
+  import("@/components/QuranExportAdmin").then((m) => ({ default: m.QuranExportAdmin }))
+);
+const ArticlesBookExportAdmin = lazy(() =>
+  import("@/components/ArticlesBookExportAdmin").then((m) => ({
+    default: m.ArticlesBookExportAdmin,
+  }))
+);
+const SurahAudioAdmin = lazy(() =>
+  import("@/components/SurahAudioAdmin").then((m) => ({ default: m.SurahAudioAdmin }))
+);
+const WordPressSettingsAdmin = lazy(() =>
+  import("@/components/WordPressSettingsAdmin").then((m) => ({
+    default: m.WordPressSettingsAdmin,
+  }))
+);
+const VisitorAnalyticsAdmin = lazy(() =>
+  import("@/components/VisitorAnalyticsAdmin").then((m) => ({
+    default: m.VisitorAnalyticsAdmin,
+  }))
+);
+const SeoCenterAdmin = lazy(() =>
+  import("@/components/SeoCenterAdmin").then((m) => ({ default: m.SeoCenterAdmin }))
+);
+const CloudflareD1StatusAdmin = lazy(() =>
+  import("@/components/CloudflareD1StatusAdmin").then((m) => ({
+    default: m.CloudflareD1StatusAdmin,
+  }))
+);
+const CloudflareAnalyticsAdmin = lazy(() =>
+  import("@/components/CloudflareAnalyticsAdmin").then((m) => ({
+    default: m.CloudflareAnalyticsAdmin,
+  }))
+);
+const RegisteredUsersAdmin = lazy(() =>
+  import("@/components/RegisteredUsersAdmin").then((m) => ({
+    default: m.RegisteredUsersAdmin,
+  }))
+);
+const PostsExportImportAdmin = lazy(() =>
+  import("@/components/PostsExportImportAdmin").then((m) => ({
+    default: m.PostsExportImportAdmin,
+  }))
+);
+const TwoFactorAdmin = lazy(() =>
+  import("@/components/TwoFactorAdmin").then((m) => ({ default: m.TwoFactorAdmin }))
+);
+const VideoTranscriberAdmin = lazy(() =>
+  import("@/components/VideoTranscriberAdmin").then((m) => ({
+    default: m.VideoTranscriberAdmin,
+  }))
+);
+const ImageToTextAdmin = lazy(() =>
+  import("@/components/ImageToTextAdmin").then((m) => ({ default: m.ImageToTextAdmin }))
+);
 import {
   exportToWordPressXml,
   exportToJson,
@@ -669,13 +732,146 @@ import {
 /* ========================================================================== */
 /* MAIN ADMIN PAGE                                                            */
 /* ========================================================================== */
+type CfSubTab = "requests" | "visitors" | "performance" | "security" | "cache" | "origin" | "dns";
+
+function resolveOnePageTarget(tab: string): {
+  sectionId: string;
+  cfSub?: CfSubTab;
+  settingsSub?: string;
+  ioSub?: "import" | "export";
+} {
+  if (tab === "cloudflare-analytics") return { sectionId: "cf-requests", cfSub: "requests" };
+  if (tab.startsWith("cf-")) {
+    const sub = tab.slice(3) as CfSubTab;
+    return { sectionId: "cf-requests", cfSub: sub || "requests" };
+  }
+  if (tab.startsWith("settings-") || tab === "turnstile") {
+    return { sectionId: "settings-general", settingsSub: tab };
+  }
+  if (tab === "import" || tab === "export") {
+    return { sectionId: "import", ioSub: tab };
+  }
+  if (tab === "supabase-status") {
+    return { sectionId: "d1-status" };
+  }
+  return { sectionId: tab || "dashboard" };
+}
+
+const ALL_ONE_PAGE_SECTION_IDS = [
+  "dashboard",
+  "d1-status",
+  "offline",
+  "visitor-analytics",
+  "cf-requests",
+  "seo-gsc",
+  "seo-center",
+  "articles",
+  "categories",
+  "tags",
+  "articles-book-export",
+  "translations",
+  "surah-audio",
+  "quran-export",
+  "video-transcriber",
+  "image-to-text",
+  "import",
+  "pages",
+  "messages",
+  "menu",
+  "social",
+  "registered-users",
+  "roles",
+  "subs",
+  "posts",
+  "settings-general",
+  "2fa-security",
+];
+
 function AdminPage() {
   const { user, loading } = useSession();
   const { isAdmin, loading: roleLoading } = useIsAdmin();
   const search = Route.useSearch();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [activeTab, setActiveTab] = useState(search?.tab || "dashboard");
+  const initialTarget = resolveOnePageTarget(search?.tab || "dashboard");
+  const [activeTab, setActiveTabState] = useState(search?.tab || "dashboard");
+  const [cfSubTab, setCfSubTab] = useState<CfSubTab>(initialTarget.cfSub || "requests");
+  const [settingsSubTab, setSettingsSubTab] = useState<string>(
+    initialTarget.settingsSub || "settings-general"
+  );
+  const [postsIoSubTab, setPostsIoSubTab] = useState<"import" | "export">(
+    initialTarget.ioSub || "import"
+  );
+  const [activatedSections, setActivatedSections] = useState<Record<string, boolean>>(() => ({
+    dashboard: true,
+    [initialTarget.sectionId]: true,
+  }));
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  const isProgrammaticScrollRef = useRef(false);
+  const scrollUnlockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const didInitialDeepScrollRef = useRef(false);
+
+  useEffect(() => {
+    return () => {
+      if (scrollUnlockTimerRef.current) clearTimeout(scrollUnlockTimerRef.current);
+    };
+  }, []);
+
+  const activateSection = useCallback((sectionId: string) => {
+    setActivatedSections((prev) => (prev[sectionId] ? prev : { ...prev, [sectionId]: true }));
+  }, []);
+
+  const activateAllSections = useCallback(() => {
+    setActivatedSections((prev) => {
+      const next = { ...prev };
+      for (const id of ALL_ONE_PAGE_SECTION_IDS) {
+        next[id] = true;
+      }
+      return next;
+    });
+    toast.success("সবগুলো সেকশন লোড শুরু করা হয়েছে!");
+  }, []);
+
+  const setActiveTab = useCallback(
+    (nextTab: string, options?: { skipScroll?: boolean }) => {
+      const target = resolveOnePageTarget(nextTab);
+      setActiveTabState(nextTab);
+      if (target.cfSub) setCfSubTab(target.cfSub);
+      if (target.settingsSub) setSettingsSubTab(target.settingsSub);
+      if (target.ioSub) setPostsIoSubTab(target.ioSub);
+      activateSection(target.sectionId);
+
+      if (typeof window !== "undefined") {
+        try {
+          const url = new URL(window.location.href);
+          if (!nextTab || nextTab === "dashboard") {
+            url.searchParams.delete("tab");
+          } else {
+            url.searchParams.set("tab", nextTab);
+          }
+          window.history.replaceState(null, "", url.toString());
+        } catch {}
+      }
+
+      if (!options?.skipScroll && typeof document !== "undefined") {
+        isProgrammaticScrollRef.current = true;
+        if (scrollUnlockTimerRef.current) clearTimeout(scrollUnlockTimerRef.current);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            const el = document.getElementById(`admin-section-${target.sectionId}`);
+            if (el) {
+              el.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            scrollUnlockTimerRef.current = setTimeout(() => {
+              isProgrammaticScrollRef.current = false;
+            }, 850);
+          });
+        });
+      }
+    },
+    [activateSection]
+  );
+
   const [importModalType, setImportModalType] = useState<"wordpress" | "blogger" | null>(null);
 
   // Safety fallback: prevent admin loading spinner from hanging indefinitely
@@ -858,10 +1054,62 @@ function AdminPage() {
   };
 
   useEffect(() => {
-    if (search?.tab) {
-      setActiveTab(search.tab);
+    if (!didInitialDeepScrollRef.current && user && isAdmin && search?.tab && search.tab !== "dashboard") {
+      didInitialDeepScrollRef.current = true;
+      setTimeout(() => {
+        setActiveTab(search.tab!);
+      }, 150);
     }
-  }, [search?.tab]);
+  }, [user, isAdmin, search?.tab, setActiveTab]);
+
+  // Passive ScrollSpy syncing active sidebar indicator while user scrolls manually
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    let rafId: number | null = null;
+
+    const updateScrollSpy = () => {
+      rafId = null;
+      setShowBackToTop(window.scrollY > 420);
+      if (isProgrammaticScrollRef.current) return;
+
+      const sections = document.querySelectorAll<HTMLElement>("[data-admin-section]");
+      if (!sections.length) return;
+
+      let bestId: string | null = null;
+      let bestDistance = Infinity;
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.bottom < 48 || rect.top > window.innerHeight * 0.72) continue;
+        const distance = Math.abs(rect.top - 72);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          bestId = sec.dataset.adminSection || null;
+        }
+      }
+
+      if (bestId) {
+        setActiveTabState((prev) => {
+          const prevTarget = resolveOnePageTarget(prev);
+          if (prevTarget.sectionId === bestId) return prev;
+          if (bestId === "cf-requests") return `cf-${cfSubTab}`;
+          if (bestId === "settings-general") return settingsSubTab;
+          if (bestId === "import") return postsIoSubTab;
+          return bestId;
+        });
+      }
+    };
+
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(updateScrollSpy);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [cfSubTab, settingsSubTab, postsIoSubTab]);
 
   // Unread messages count for Top Bar badge
   const { data: unreadMessagesCount = 0 } = useQuery({
@@ -1972,56 +2220,23 @@ function AdminPage() {
               </div>
             </div>
 
-            {/* WORDPRESS PAGE HEADER */}
+            {/* WORDPRESS PAGE HEADER (ONE-PAGE STATUS & QUICK LOAD BAR) */}
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[#c3c4c7]/60 dark:border-[#3c434a]">
-              <div className="flex items-center gap-3">
-                <h1 className="text-[23px] font-normal leading-[1.3] text-[#1d2327] dark:text-[#f0f0f1]">
-                  {tabTitleMap[activeTab] || "ড্যাশবোর্ড"}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1 className="text-[22px] sm:text-[23px] font-normal leading-[1.3] text-[#1d2327] dark:text-[#f0f0f1]">
+                  {tabTitleMap[activeTab] || "এডমিন ড্যাশবোর্ড"}
                 </h1>
-                {activeTab === "articles" && (
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const el = document.getElementById("article-editor-top");
-                        if (el) {
-                          el.scrollIntoView({ behavior: "smooth" });
-                        }
-                      }}
-                      className="border border-[#2271b1] text-[#2271b1] hover:bg-[#2271b1] hover:text-white text-xs px-2.5 py-1 rounded bg-[#f6f7f7] dark:bg-[#2c3338] font-medium transition-colors cursor-pointer shadow-2xs"
-                    >
-                      নতুন যোগ করুন (Add New)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const next = !mobileFloatingPopupEnabled;
-                        setMobileFloatingPopupEnabled(next);
-                        try {
-                          localStorage.setItem("admin_mobile_floating_popup_enabled", String(next));
-                        } catch {}
-                        toast.success(
-                          next
-                            ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
-                            : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
-                        );
-                      }}
-                      className="border border-border text-xs px-2.5 py-1 rounded bg-[#f6f7f7] dark:bg-[#2c3338] text-foreground hover:bg-muted font-medium transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
-                      title="মোবাইল ভিউতে আর্টিকেলে ফ্লোটিং অ্যাডমিন পপআপ নিয়ন্ত্রণ"
-                    >
-                      <Smartphone className="size-3.5 text-primary" />
-                      <span>মোবাইল ফ্লোটিং পপআপ: {mobileFloatingPopupEnabled ? "চালু" : "বন্ধ"}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab("articles-book-export")}
-                      className="border border-[#0f5c4d]/40 text-[#0f5c4d] dark:text-[#e0ceba] dark:border-[#e0ceba]/40 hover:bg-[#0f5c4d] hover:text-white text-xs px-2.5 py-1 rounded bg-[#0f5c4d]/10 dark:bg-white/10 font-semibold transition-colors cursor-pointer flex items-center gap-1.5 shadow-2xs"
-                      title="সকল পোস্ট, লেখক বা ক্যাটাগরি অনুযায়ী প্রিন্ট-রেডি বই ও PDF তৈরি করুন"
-                    >
-                      <BookOpen className="size-3.5" />
-                      <span>বই / PDF তৈরি করুন</span>
-                    </button>
-                  </div>
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#b88e58]/40 bg-[#b88e58]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599]">
+                  One Page &bull; {Object.keys(activatedSections).length}/{ALL_ONE_PAGE_SECTION_IDS.length} লোডেড
+                </span>
+                {Object.keys(activatedSections).length < ALL_ONE_PAGE_SECTION_IDS.length && (
+                  <button
+                    type="button"
+                    onClick={activateAllSections}
+                    className="border border-[#b88e58]/50 text-[#8e5a07] dark:text-[#ecd599] hover:bg-[#b88e58] hover:text-white text-[11px] px-2.5 py-0.5 rounded bg-white/70 dark:bg-[#2c3338] font-semibold transition-colors cursor-pointer shadow-2xs"
+                  >
+                    সব সেকশন লোড করুন
+                  </button>
                 )}
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs text-[#646970] dark:text-[#8c8f94]">
@@ -2054,7 +2269,7 @@ function AdminPage() {
                   <span>রেডিস ক্যাশ ক্লিয়ার</span>
                 </button>
                 <span className="hidden lg:inline">&bull;</span>
-                <span className="hidden lg:inline">Admin Dashboard Interface</span>
+                <span className="hidden lg:inline">Smart Lazy One-Page Admin</span>
                 <span className="hidden sm:inline">&bull;</span>
                 <span className="font-mono text-[11px] bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded">
                   v4.0.0
@@ -2062,243 +2277,501 @@ function AdminPage() {
               </div>
             </div>
 
-            {/* TAB CONTENTS */}
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            {/* SMART LAZY ONE-PAGE SECTIONS (Viewport Dwell + Click Scroll) */}
+            <div className="space-y-6 w-full">
               {/* 1. DASHBOARD OVERVIEW */}
-              <TabsContent value="dashboard" className="mt-0 focus-visible:outline-none">
+              <AdminLazySection
+                sectionId="dashboard"
+                title="এডমিন ড্যাশবোর্ড ওভারভিউ"
+                subtitle="এক নজরে ওয়েবসাইটের পরিসংখ্যান, দ্রুত খসড়া ও সার্ভার স্বাস্থ্য"
+                icon={Gauge}
+                activated={Boolean(activatedSections["dashboard"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "dashboard"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("dashboard")}
+              >
                 <WordPressDashboardOverview
                   setActiveTab={setActiveTab}
                   visibleWidgets={visibleWidgets}
                 />
-              </TabsContent>
+              </AdminLazySection>
 
-              {/* 1.A VIDEO TRANSCRIBER WITH TIMESTAMPS */}
-              <TabsContent value="video-transcriber" className="mt-0 focus-visible:outline-none">
+              {/* 2. CLOUDFLARE D1 STATUS */}
+              <AdminLazySection
+                sectionId="d1-status"
+                title="Cloudflare D1 SQLite ডেটাবেজ ও এজ স্ট্যাটাস"
+                subtitle="D1 SQLite সংযোগ, টেবিল সংখ্যা ও এজ সিঙ্ক অবস্থা"
+                badge="D1 Edge"
+                icon={Database}
+                activated={Boolean(activatedSections["d1-status"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "d1-status"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("d1-status")}
+              >
+                <CloudflareD1StatusAdmin />
+              </AdminLazySection>
+
+              {/* 3. OFFLINE SYNC & UPDATES */}
+              <AdminLazySection
+                sectionId="offline"
+                title="আপডেট ও অফলাইন ডেটা সিঙ্ক"
+                subtitle="সুরা ডেটা ও অফলাইন ক্যাশ সিঙ্ক ম্যানেজমেন্ট"
+                icon={RefreshCw}
+                activated={Boolean(activatedSections["offline"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "offline"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("offline")}
+              >
+                <OfflineSyncAdmin onGoToCacheSettings={() => setActiveTab("settings-offline")} />
+              </AdminLazySection>
+
+              {/* 4. VISITOR ANALYTICS */}
+              <AdminLazySection
+                sectionId="visitor-analytics"
+                title="ভিজিটর ট্র্যাকিং ও অ্যানালিটিক্স"
+                subtitle="লাইভ ভিজিটর, আইপি, ডিভাইস ও ব্রাউজিং গ্রাফ"
+                badge={liveVisitorsCount > 0 ? `${liveVisitorsCount} লাইভ` : undefined}
+                icon={Activity}
+                activated={Boolean(activatedSections["visitor-analytics"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "visitor-analytics"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("visitor-analytics")}
+              >
+                <VisitorAnalyticsAdmin />
+              </AdminLazySection>
+
+              {/* 5. CLOUDFLARE EDGE ANALYTICS (ALL 7 SUB-TABS) */}
+              <AdminLazySection
+                sectionId="cf-requests"
+                title="ক্লাউডফ্লেয়ার এজ ও ট্র্যাফিক অ্যানালিটিক্স"
+                subtitle="Requests, Visitors, Performance, Security, Cache, Origin & DNS"
+                badge="Edge • 7 Tabs"
+                icon={Cloud}
+                activated={Boolean(activatedSections["cf-requests"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "cf-requests"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab(`cf-${cfSubTab}`)}
+              >
+                <CloudflareAnalyticsAdmin
+                  initialTab={cfSubTab}
+                  onTabChange={(t) => setActiveTab(`cf-${t}`, { skipScroll: true })}
+                />
+              </AdminLazySection>
+
+              {/* 6. GOOGLE SEARCH CONSOLE PERFORMANCE */}
+              <AdminLazySection
+                sectionId="seo-gsc"
+                title="গুগল সার্চ কনসোল পারফরম্যান্স"
+                subtitle="সার্চ ক্লিক, ইম্প্রেশন ও কীওয়ার্ড বিশ্লেষণ"
+                badge="GSC"
+                icon={Globe}
+                activated={Boolean(activatedSections["seo-gsc"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "seo-gsc"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("seo-gsc")}
+              >
+                <div className="space-y-4">
+                  <GoogleSearchConsolePerformance />
+                </div>
+              </AdminLazySection>
+
+              {/* 7. SEO & SEARCH ENGINE CENTER */}
+              <AdminLazySection
+                sectionId="seo-center"
+                title="এসইও ও সার্চ ইঞ্জিন ম্যানেজমেন্ট (SEO Center)"
+                subtitle="সাইটম্যাপ, আর্টিকেল এসইও অডিট ও সার্চ রেফারেল"
+                icon={Globe}
+                activated={Boolean(activatedSections["seo-center"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "seo-center"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("seo-center")}
+              >
+                <SeoCenterAdmin />
+              </AdminLazySection>
+
+              {/* 8. ALL ARTICLES & EDITOR */}
+              <AdminLazySection
+                sectionId="articles"
+                title="সকল পোস্ট ও নতুন আর্টিকেল এডিটর"
+                subtitle="নতুন পোস্ট লিখুন, সম্পাদনা করুন, ইমপোর্ট ও ট্র্যাশ পরিচালনা করুন"
+                icon={Pin}
+                activated={Boolean(activatedSections["articles"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "articles"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("articles")}
+                headerActions={
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        activateSection("articles");
+                        setTimeout(() => {
+                          document
+                            .getElementById("article-editor-top")
+                            ?.scrollIntoView({ behavior: "smooth" });
+                        }, 60);
+                      }}
+                      className="border border-[#2271b1] text-[#2271b1] hover:bg-[#2271b1] hover:text-white text-[11px] px-2.5 py-1 rounded bg-[#f6f7f7] dark:bg-[#2c3338] font-medium transition-colors cursor-pointer"
+                    >
+                      নতুন যোগ করুন
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("articles-book-export")}
+                      className="border border-[#0f5c4d]/40 text-[#0f5c4d] dark:text-[#e0ceba] hover:bg-[#0f5c4d] hover:text-white text-[11px] px-2.5 py-1 rounded bg-[#0f5c4d]/10 dark:bg-white/10 font-semibold transition-colors cursor-pointer flex items-center gap-1"
+                    >
+                      <BookOpen className="size-3" />
+                      <span>বই / PDF তৈরি</span>
+                    </button>
+                  </div>
+                }
+              >
+                <div id="article-editor-top" className="scroll-mt-14">
+                  <ArticlesAdmin
+                    onOpenImport={(type) => setImportModalType(type)}
+                    onGoToExport={() => setActiveTab("export")}
+                  />
+                </div>
+              </AdminLazySection>
+
+              {/* 9. CATEGORIES */}
+              <AdminLazySection
+                sectionId="categories"
+                title="বিষয়ভিত্তিক ক্যাটাগরি (Categories)"
+                subtitle="আর্টিকেল ক্যাটাগরি তৈরি, সম্পাদনা ও সাজানো"
+                icon={FolderTree}
+                activated={Boolean(activatedSections["categories"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "categories"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("categories")}
+              >
+                <CategoriesAdmin />
+              </AdminLazySection>
+
+              {/* 10. TAGS */}
+              <AdminLazySection
+                sectionId="tags"
+                title="ট্যাগসমূহ (Tags)"
+                subtitle="ট্যাগ ব্যবস্থাপনা ও স্লাগ নির্ধারণ"
+                icon={TagIcon}
+                activated={Boolean(activatedSections["tags"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "tags"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("tags")}
+              >
+                <TagsAdmin />
+              </AdminLazySection>
+
+              {/* 11. ARTICLES BOOK & PDF PUBLISHER */}
+              <AdminLazySection
+                sectionId="articles-book-export"
+                title="আর্টিকেল বই ও PDF পাবলিশার"
+                subtitle="সকল পোস্ট, লেখক বা ক্যাটাগরি অনুযায়ী প্রিন্ট-রেডি বই ও EPUB"
+                icon={BookOpen}
+                activated={Boolean(activatedSections["articles-book-export"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "articles-book-export"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("articles-book-export")}
+              >
+                <ArticlesBookExportAdmin />
+              </AdminLazySection>
+
+              {/* 12. QURAN TRANSLATIONS */}
+              <AdminLazySection
+                sectionId="translations"
+                title="কুরআন আয়াত ও অনুবাদ পরিচালনা"
+                subtitle="সুরাভিত্তিক শব্দার্থ, অনুবাদ, তাফসীর ও মেটাডেটা সম্পাদনা"
+                icon={BookOpen}
+                activated={Boolean(activatedSections["translations"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "translations"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("translations")}
+              >
+                <TranslationsAdmin />
+              </AdminLazySection>
+
+              {/* 13. SURAH AUDIO */}
+              <AdminLazySection
+                sectionId="surah-audio"
+                title="সুরার অডিও কন্ট্রোল প্যানেল"
+                subtitle="তেলাওয়াত ও সুরা অডিও রিসোর্স ব্যবস্থাপনা"
+                icon={Headphones}
+                activated={Boolean(activatedSections["surah-audio"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "surah-audio"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("surah-audio")}
+              >
+                <SurahAudioAdmin />
+              </AdminLazySection>
+
+              {/* 14. QURAN EXPORT */}
+              <AdminLazySection
+                sectionId="quran-export"
+                title="কুরআন PDF ও E-Book এক্সপোর্টার"
+                subtitle="মুদ্রণযোগ্য কুরআন PDF ও ডিজিটাল সংস্করণ তৈরি"
+                icon={Download}
+                activated={Boolean(activatedSections["quran-export"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "quran-export"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("quran-export")}
+              >
+                <QuranExportAdmin />
+              </AdminLazySection>
+
+              {/* 15. VIDEO TRANSCRIBER */}
+              <AdminLazySection
+                sectionId="video-transcriber"
+                title="ভিডিও ট্রান্সক্রিপশন ও টাইমস্ট্যাম্প (Video Transcriber)"
+                subtitle="YouTube ও Facebook ভিডিও থেকে বাংলা/আরবি/ইংরেজি ট্রান্সক্রিপ্ট"
+                badge="AI"
+                icon={Video}
+                activated={Boolean(activatedSections["video-transcriber"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "video-transcriber"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("video-transcriber")}
+              >
                 <VideoTranscriberAdmin
                   onSendToArticleDraft={(content, title) => {
                     try {
                       sessionStorage.setItem("admin_draft_content", content);
                       if (title) sessionStorage.setItem("admin_draft_title", title);
+                      window.dispatchEvent(new CustomEvent("admin-draft-ready"));
                     } catch {}
                     setActiveTab("articles");
                     toast.success("ট্রান্সক্রিপশন টেক্সট আর্টিকেল এডিটরে পাঠানো হয়েছে!");
                   }}
                   onBackToDashboard={() => setActiveTab("dashboard")}
                 />
-              </TabsContent>
+              </AdminLazySection>
 
-              {/* 1.B IMAGE TO TEXT OCR */}
-              <TabsContent value="image-to-text" className="mt-0 focus-visible:outline-none">
+              {/* 16. IMAGE TO TEXT OCR */}
+              <AdminLazySection
+                sectionId="image-to-text"
+                title="ইমেজ টু টেক্সট ও ওসিআর (Image to Text OCR)"
+                subtitle="ছবি আপলোড বা Ctrl+V থেকে দ্রুত টেক্সট এক্সট্রাক্ট"
+                badge="AI OCR"
+                icon={FileImage}
+                activated={Boolean(activatedSections["image-to-text"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "image-to-text"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("image-to-text")}
+              >
                 <ImageToTextAdmin
                   onSendToArticleDraft={(content, title) => {
                     try {
                       sessionStorage.setItem("admin_draft_content", content);
                       if (title) sessionStorage.setItem("admin_draft_title", title);
+                      window.dispatchEvent(new CustomEvent("admin-draft-ready"));
                     } catch {}
                     setActiveTab("articles");
                     toast.success("ওসিআর টেক্সট আর্টিকেল এডিটরে পাঠানো হয়েছে!");
                   }}
                   onBackToDashboard={() => setActiveTab("dashboard")}
                 />
-              </TabsContent>
+              </AdminLazySection>
 
-              {/* 1.1 VISITOR ANALYTICS */}
-              <TabsContent value="visitor-analytics" className="mt-0 focus-visible:outline-none">
-                <VisitorAnalyticsAdmin />
-              </TabsContent>
-
-{/* 1.1.B CLOUDFLARE EDGE ANALYTICS (7 TABS) */}
-              <TabsContent value="cloudflare-analytics" className="mt-0 focus-visible:outline-none">
-                <CloudflareAnalyticsAdmin initialTab="requests" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
-              </TabsContent>
-              <TabsContent value="cf-requests" className="mt-0 focus-visible:outline-none">
-                <CloudflareAnalyticsAdmin initialTab="requests" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
-              </TabsContent>
-              <TabsContent value="cf-visitors" className="mt-0 focus-visible:outline-none">
-                <CloudflareAnalyticsAdmin initialTab="visitors" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
-              </TabsContent>
-              <TabsContent value="cf-performance" className="mt-0 focus-visible:outline-none">
-                <CloudflareAnalyticsAdmin initialTab="performance" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
-              </TabsContent>
-              <TabsContent value="cf-security" className="mt-0 focus-visible:outline-none">
-                <CloudflareAnalyticsAdmin initialTab="security" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
-              </TabsContent>
-              <TabsContent value="cf-cache" className="mt-0 focus-visible:outline-none">
-                <CloudflareAnalyticsAdmin initialTab="cache" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
-              </TabsContent>
-              <TabsContent value="cf-origin" className="mt-0 focus-visible:outline-none">
-                <CloudflareAnalyticsAdmin initialTab="origin" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
-              </TabsContent>
-              <TabsContent value="cf-dns" className="mt-0 focus-visible:outline-none">
-                <CloudflareAnalyticsAdmin initialTab="dns" onTabChange={(t) => setActiveTab(`cf-${t}`)} />
-              </TabsContent>
-
-              {/* 1.2 SEO & SEARCH ENGINE CENTER */}
-                            {/* 1.1 GOOGLE SEARCH CONSOLE PERFORMANCE */}
-              <TabsContent value="seo-gsc" className="mt-0 focus-visible:outline-none">
-                <div className="space-y-4">
-                  <GoogleSearchConsolePerformance />
-                </div>
-              </TabsContent>
-
-<TabsContent value="seo-center" className="mt-0 focus-visible:outline-none">
-                <SeoCenterAdmin />
-              </TabsContent>
-
-              {/* 2. ALL ARTICLES */}
-              <TabsContent value="articles" className="mt-0 focus-visible:outline-none">
-                <div id="article-editor-top">
-                  <ArticlesAdmin
-                    onOpenImport={(type) => setImportModalType(type)}
-                    onGoToExport={() => setActiveTab("export")}
-                  />
-                </div>
-              </TabsContent>
-
-              {/* 3. IMPORT & EXPORT POSTS */}
-              <TabsContent value="import" className="mt-0 focus-visible:outline-none">
+              {/* 17. POSTS IMPORT & EXPORT */}
+              <AdminLazySection
+                sectionId="import"
+                title="পোস্ট ইমপোর্ট ও এক্সপোর্ট (Import & Export Posts)"
+                subtitle="WordPress XML, Blogger XML, JSON, CSV ও Markdown ব্যাকআপ"
+                icon={Upload}
+                activated={Boolean(activatedSections["import"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "import"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab(postsIoSubTab)}
+              >
                 <PostsExportImportAdmin
-                  initialSubTab="import"
-                  onNavigateToArticles={() => setActiveTab("articles")}
-                />
-              </TabsContent>
-
-              <TabsContent value="export" className="mt-0 focus-visible:outline-none">
-                <PostsExportImportAdmin
-                  initialSubTab="export"
+                  initialSubTab={postsIoSubTab}
                   onNavigateToArticles={() => setActiveTab("articles")}
                   onNavigateToBookPublisher={() => setActiveTab("articles-book-export")}
                 />
-              </TabsContent>
+              </AdminLazySection>
 
-              {/* 4. TRANSLATIONS */}
-              <TabsContent value="translations" className="mt-0 focus-visible:outline-none">
-                <TranslationsAdmin />
-              </TabsContent>
-
-              {/* 5. SURAH AUDIO */}
-              <TabsContent value="surah-audio" className="mt-0 focus-visible:outline-none">
-                <SurahAudioAdmin />
-              </TabsContent>
-
-              {/* 6. QURAN EXPORT */}
-              <TabsContent value="quran-export" className="mt-0 focus-visible:outline-none">
-                <QuranExportAdmin />
-              </TabsContent>
-
-              {/* 6b. ARTICLES BOOK & PDF PUBLISHER */}
-              <TabsContent value="articles-book-export" className="mt-0 focus-visible:outline-none">
-                <ArticlesBookExportAdmin />
-              </TabsContent>
-
-              {/* 7. AUTHORS */}
-              <TabsContent value="posts" className="mt-0 focus-visible:outline-none">
-                <div className="space-y-4">
-                  <div className="border-b border-border/50 pb-2">
-                    <h2 className="text-base font-semibold">লেখক ও গবেষক ব্যবস্থাপনা</h2>
-                    <p className="text-xs text-muted-foreground">
-                      নতুন লেখক যুক্ত করুন এবং প্রোফাইল তথ্য পরিচালনা করুন।
-                    </p>
-                  </div>
-                  <AuthorsAdmin />
-                </div>
-              </TabsContent>
-
-              {/* 8. CATEGORIES */}
-              <TabsContent value="categories" className="mt-0 focus-visible:outline-none">
-                <CategoriesAdmin />
-              </TabsContent>
-
-              {/* 9. TAGS */}
-              <TabsContent value="tags" className="mt-0 focus-visible:outline-none">
-                <TagsAdmin />
-              </TabsContent>
-
-              {/* 10. REGISTERED USERS & SIGN-IN LIST */}
-              <TabsContent value="registered-users" className="mt-0 focus-visible:outline-none">
-                <RegisteredUsersAdmin onGoToRoles={() => setActiveTab("roles")} />
-              </TabsContent>
-
-              {/* 11. ROLES */}
-              <TabsContent value="roles" className="mt-0 focus-visible:outline-none">
-                <RolesAdmin />
-              </TabsContent>
-
-              {/* 11. MENUS */}
-              <TabsContent value="menu" className="mt-0 focus-visible:outline-none">
-                <MenuAdmin />
-              </TabsContent>
-
-              {/* 12. PAGES */}
-              <TabsContent value="pages" className="mt-0 focus-visible:outline-none">
+              {/* 18. STATIC PAGES */}
+              <AdminLazySection
+                sectionId="pages"
+                title="স্থির পেজসমূহ (Pages)"
+                subtitle="About, Readme ও কাস্টম স্ট্যাটিক পেজ পরিচালনা"
+                icon={FileCode}
+                activated={Boolean(activatedSections["pages"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "pages"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("pages")}
+              >
                 <PagesAdmin />
-              </TabsContent>
+              </AdminLazySection>
 
-              {/* 13. SOCIAL LINKS */}
-              <TabsContent value="social" className="mt-0 focus-visible:outline-none">
-                <SocialLinksAdmin />
-              </TabsContent>
-
-              {/* 14. SETTINGS (WORDPRESS DASHBOARD SETTINGS) */}
-              <TabsContent value="settings-general" className="mt-0 focus-visible:outline-none">
-                <WordPressSettingsAdmin initialSubTab="settings-general" setActiveTab={setActiveTab} />
-              </TabsContent>
-
-              <TabsContent value="settings-header-footer" className="mt-0 focus-visible:outline-none">
-                <WordPressSettingsAdmin initialSubTab="settings-header-footer" setActiveTab={setActiveTab} />
-              </TabsContent>
-
-              <TabsContent value="settings-social" className="mt-0 focus-visible:outline-none">
-                <WordPressSettingsAdmin initialSubTab="settings-social" setActiveTab={setActiveTab} />
-              </TabsContent>
-
-              <TabsContent value="settings-reading" className="mt-0 focus-visible:outline-none">
-                <WordPressSettingsAdmin initialSubTab="settings-reading" setActiveTab={setActiveTab} hideSubTabSelector={true} />
-              </TabsContent>
-
-              <TabsContent value="settings-audio" className="mt-0 focus-visible:outline-none">
-                <WordPressSettingsAdmin initialSubTab="settings-audio" setActiveTab={setActiveTab} />
-              </TabsContent>
-
-              <TabsContent value="settings-offline" className="mt-0 focus-visible:outline-none">
-                <WordPressSettingsAdmin initialSubTab="settings-offline" setActiveTab={setActiveTab} />
-              </TabsContent>
-
-              <TabsContent value="settings-discussion" className="mt-0 focus-visible:outline-none">
-                <WordPressSettingsAdmin initialSubTab="settings-discussion" setActiveTab={setActiveTab} />
-              </TabsContent>
-
-              <TabsContent value="turnstile" className="mt-0 focus-visible:outline-none">
-                <WordPressSettingsAdmin initialSubTab="turnstile" setActiveTab={setActiveTab} />
-              </TabsContent>
-
-              <TabsContent value="2fa-security" className="mt-0 focus-visible:outline-none">
-                <TwoFactorAdmin />
-              </TabsContent>
-
-              {/* 15. MESSAGES */}
-              <TabsContent value="messages" className="mt-0 focus-visible:outline-none">
+              {/* 19. MESSAGES & FEEDBACK */}
+              <AdminLazySection
+                sectionId="messages"
+                title="ব্যবহারকারীর বার্তা ও ফিডব্যাক (Messages)"
+                subtitle="ইনবক্স ও কন্টাক্ট ফর্মের বার্তা পর্যালোচনা"
+                badge={unreadMessagesCount > 0 ? `${unreadMessagesCount} অপঠিত` : undefined}
+                icon={MessageSquare}
+                activated={Boolean(activatedSections["messages"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "messages"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("messages")}
+              >
                 <MessagesAdmin />
-              </TabsContent>
+              </AdminLazySection>
 
-              {/* 16. OFFLINE SYNC */}
-              <TabsContent value="offline" className="mt-0 focus-visible:outline-none">
-                <OfflineSyncAdmin onGoToCacheSettings={() => setActiveTab("settings-offline")} />
-              </TabsContent>
+              {/* 20. MENUS */}
+              <AdminLazySection
+                sectionId="menu"
+                title="হেডার ও নেভিগেশন মেনু (Menus)"
+                subtitle="সাইটের ন্যাভিগেশন মেনু ও ক্রম বিন্যাস"
+                icon={Palette}
+                activated={Boolean(activatedSections["menu"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "menu"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("menu")}
+              >
+                <MenuAdmin />
+              </AdminLazySection>
 
-              {/* 17. SUBSCRIBERS */}
-              <TabsContent value="subs" className="mt-0 focus-visible:outline-none">
+              {/* 21. SOCIAL LINKS */}
+              <AdminLazySection
+                sectionId="social"
+                title="ফুটার সোশ্যাল মিডিয়া লিংক (Social Links)"
+                subtitle="ফেসবুক, ইউটিউব ও অন্যান্য সোশ্যাল প্রোফাইল"
+                icon={Globe}
+                activated={Boolean(activatedSections["social"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "social"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("social")}
+              >
+                <SocialLinksAdmin />
+              </AdminLazySection>
+
+              {/* 22. REGISTERED USERS */}
+              <AdminLazySection
+                sectionId="registered-users"
+                title="নিবন্ধিত অ্যাকাউন্ট ও সাইন-ইন তালিকা"
+                subtitle="ব্যবহারকারীর তালিকা ও অ্যাক্সেস অনুমোদন"
+                icon={Users}
+                activated={Boolean(activatedSections["registered-users"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "registered-users"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("registered-users")}
+              >
+                <RegisteredUsersAdmin onGoToRoles={() => setActiveTab("roles")} />
+              </AdminLazySection>
+
+              {/* 23. ROLES & PERMISSIONS */}
+              <AdminLazySection
+                sectionId="roles"
+                title="অ্যাডমিন ও ইউজার রোল (Roles & Access)"
+                subtitle="রোলভিত্তিক পারমিশন ও কন্ট্রোল"
+                icon={Shield}
+                activated={Boolean(activatedSections["roles"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "roles"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("roles")}
+              >
+                <RolesAdmin />
+              </AdminLazySection>
+
+              {/* 24. SUBSCRIBERS */}
+              <AdminLazySection
+                sectionId="subs"
+                title="নিউজলেটার গ্রাহক ও পারমিশন (Subscribers)"
+                subtitle="গ্রাহক তালিকা, ব্রডকাস্ট ইমেইল ও সুরা অনুবাদ অ্যাক্সেস"
+                icon={Mail}
+                activated={Boolean(activatedSections["subs"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "subs"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("subs")}
+              >
                 <SubscribersAdmin />
-              </TabsContent>
+              </AdminLazySection>
 
-              {/* 18. CLOUDFLARE D1 SQLITE STATUS & OVERVIEW */}
-              <TabsContent value="d1-status" className="mt-0 focus-visible:outline-none">
-                <CloudflareD1StatusAdmin />
-              </TabsContent>
-              <TabsContent value="supabase-status" className="mt-0 focus-visible:outline-none">
-                <CloudflareD1StatusAdmin />
-              </TabsContent>
-            </Tabs>
+              {/* 25. AUTHORS */}
+              <AdminLazySection
+                sectionId="posts"
+                title="লেখক ও গবেষকবৃন্দ (Authors)"
+                subtitle="নতুন লেখক যুক্ত করুন এবং প্রোফাইল তথ্য পরিচালনা করুন"
+                icon={Users}
+                activated={Boolean(activatedSections["posts"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "posts"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("posts")}
+              >
+                <AuthorsAdmin />
+              </AdminLazySection>
+
+              {/* 26. SETTINGS (ALL 8 SETTINGS SUB-TABS COMBINED IN ONE SECTION) */}
+              <AdminLazySection
+                sectionId="settings-general"
+                title="সাইট সেটিংস ও পঠন নিয়ন্ত্রণ (General, Reading, Audio, Cache & Turnstile)"
+                subtitle="সাধারণ, হেডার ও ফুটার, সোশ্যাল, পঠন ও লেয়ার অনুমতি, অডিও, ক্যাশ ও টার্নস্টাইল"
+                badge="8 Tabs"
+                icon={Settings}
+                activated={Boolean(activatedSections["settings-general"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "settings-general"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab(settingsSubTab)}
+              >
+                <WordPressSettingsAdmin
+                  initialSubTab={settingsSubTab}
+                  setActiveTab={(tab) => setActiveTab(tab, { skipScroll: true })}
+                />
+              </AdminLazySection>
+
+              {/* 27. 2FA SECURITY */}
+              <AdminLazySection
+                sectionId="2fa-security"
+                title="২-ফ্যাক্টর নিরাপত্তা ও গুগল প্রমাণীকরণ (2FA Security)"
+                subtitle="Google Authenticator TOTP কনফিগারেশন"
+                icon={ShieldCheck}
+                activated={Boolean(activatedSections["2fa-security"])}
+                isActive={resolveOnePageTarget(activeTab).sectionId === "2fa-security"}
+                isProgrammaticScrollRef={isProgrammaticScrollRef}
+                onActivate={activateSection}
+                onSelectTitle={() => setActiveTab("2fa-security")}
+              >
+                <TwoFactorAdmin />
+              </AdminLazySection>
+            </div>
+
+            {showBackToTop && (
+              <button
+                type="button"
+                onClick={() => setActiveTab("dashboard")}
+                className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#b07818] to-[#b88e58] px-3.5 py-2 text-xs font-semibold text-white shadow-xl hover:brightness-110 transition-all cursor-pointer"
+                title="ড্যাশবোর্ডের একদম উপরে যান"
+              >
+                <ChevronUp className="size-4" />
+                <span>ড্যাশবোর্ড উপরে</span>
+              </button>
+            )}
 
             {/* 4. WORDPRESS FOOTER (#wpfooter) */}
             <footer
@@ -2414,23 +2887,29 @@ function ArticlesAdmin({
 
   // স্বয়ংক্রিয় ড্রাফট প্রিপোপুলেশন (ভিডিও ট্রান্সক্রিপশন বা ওসিআর থেকে পাঠানো হলে)
   useEffect(() => {
-    try {
-      const draftContent = sessionStorage.getItem("admin_draft_content");
-      const draftTitle = sessionStorage.getItem("admin_draft_title");
-      if (draftContent) {
-        setForm((prev) => ({
-          ...prev,
-          title_bn: draftTitle || prev.title_bn || "নতুন নিবন্ধ / নোট",
-          content_bn: draftContent,
-        }));
-        sessionStorage.removeItem("admin_draft_content");
-        sessionStorage.removeItem("admin_draft_title");
-        const editorTop = document.getElementById("article-editor-top");
-        if (editorTop) {
-          editorTop.scrollIntoView({ behavior: "smooth" });
+    const consumeDraftFromSession = () => {
+      try {
+        const draftContent = sessionStorage.getItem("admin_draft_content");
+        const draftTitle = sessionStorage.getItem("admin_draft_title");
+        if (draftContent) {
+          setForm((prev) => ({
+            ...prev,
+            title_bn: draftTitle || prev.title_bn || "নতুন নিবন্ধ / নোট",
+            content_bn: draftContent,
+          }));
+          sessionStorage.removeItem("admin_draft_content");
+          sessionStorage.removeItem("admin_draft_title");
+          const editorTop = document.getElementById("article-editor-top");
+          if (editorTop) {
+            editorTop.scrollIntoView({ behavior: "smooth" });
+          }
         }
-      }
-    } catch {}
+      } catch {}
+    };
+
+    consumeDraftFromSession();
+    window.addEventListener("admin-draft-ready", consumeDraftFromSession);
+    return () => window.removeEventListener("admin-draft-ready", consumeDraftFromSession);
   }, []);
 
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft" | "trash">("all");
