@@ -3542,6 +3542,11 @@ function SurahDetailPage() {
   const [playingPhase, setPlayingPhase] = useState<"arabic" | "translation" | null>(null);
   const [isLoopingSurah, setIsLoopingSurah] = useState(false);
   const [audioSettingsOpen, setAudioSettingsOpen] = useState(false);
+  const [toolbarActionsHidden, setToolbarActionsHidden] = useState(false);
+  const stickyToolbarRef = useRef<HTMLDivElement | null>(null);
+  const lastToolbarScrollYRef = useRef<number>(0);
+  const toolbarScrollDeltaRef = useRef<number>(0);
+  const toolbarTransitionCooldownUntilRef = useRef<number>(0);
   const [isPlayingVoiceSample, setIsPlayingVoiceSample] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const sampleAudioRef = useRef<HTMLAudioElement | null>(null);
@@ -3581,6 +3586,77 @@ function SurahDetailPage() {
   useEffect(() => {
     activeWordPosRef.current = activeWordPos;
   }, [activeWordPos]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    lastToolbarScrollYRef.current = Math.max(0, window.scrollY);
+    toolbarScrollDeltaRef.current = 0;
+
+    const handleToolbarScroll = () => {
+      const currentY = Math.max(0, window.scrollY);
+      const now = Date.now();
+      const stickyEl = stickyToolbarRef.current;
+      const stickyTopOffset = window.innerWidth < 1024 ? 102 : 64;
+      const isPinned = stickyEl
+        ? stickyEl.getBoundingClientRect().top <= stickyTopOffset + 12
+        : currentY >= 480;
+
+      if (!isPinned || currentY < 450) {
+        toolbarScrollDeltaRef.current = 0;
+        lastToolbarScrollYRef.current = currentY;
+        setToolbarActionsHidden(false);
+        return;
+      }
+
+      if (now < toolbarTransitionCooldownUntilRef.current) {
+        lastToolbarScrollYRef.current = currentY;
+        return;
+      }
+
+      if (
+        audioSettingsOpen ||
+        (stickyEl && stickyEl.contains(document.activeElement))
+      ) {
+        lastToolbarScrollYRef.current = currentY;
+        return;
+      }
+
+      const delta = currentY - lastToolbarScrollYRef.current;
+      lastToolbarScrollYRef.current = currentY;
+      if (Math.abs(delta) < 1) return;
+
+      if (
+        toolbarScrollDeltaRef.current !== 0 &&
+        Math.sign(delta) !== Math.sign(toolbarScrollDeltaRef.current)
+      ) {
+        toolbarScrollDeltaRef.current = 0;
+      }
+      toolbarScrollDeltaRef.current += delta;
+
+      if (toolbarScrollDeltaRef.current >= 28) {
+        toolbarScrollDeltaRef.current = 0;
+        setToolbarActionsHidden((prev) => {
+          if (!prev) {
+            toolbarTransitionCooldownUntilRef.current = now + 360;
+            return true;
+          }
+          return prev;
+        });
+      } else if (toolbarScrollDeltaRef.current <= -20) {
+        toolbarScrollDeltaRef.current = 0;
+        setToolbarActionsHidden((prev) => {
+          if (prev) {
+            toolbarTransitionCooldownUntilRef.current = now + 360;
+            return false;
+          }
+          return prev;
+        });
+      }
+    };
+
+    window.addEventListener("scroll", handleToolbarScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleToolbarScroll);
+  }, [surahId, audioSettingsOpen]);
 
   const ayahScrollSettlingUntilRef = useRef<number>(0);
   const manualScrollPauseUntilRef = useRef<number>(0);
@@ -5640,9 +5716,10 @@ function SurahDetailPage() {
       {/* ৩. ফ্লোটিং স্টিকি হেডার (হেডারের নিচে মোবাইল ও ডেস্কটপ উভয় ভিউতে স্টিকি) */}
       <div
         id="surah-sticky-toolbar"
+        ref={stickyToolbarRef}
         className="sticky top-[102px] lg:top-16 z-40 bg-card/95 backdrop-blur-md border border-[#c4aa82]/40 dark:border-border/80 rounded-2xl p-2 sm:px-4 sm:py-2.5 shadow-md transition-all overflow-hidden"
       >
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col">
           
           {/* হেডারের শীর্ষ অংশ (সুরা পরিচিতি + আয়াত জাম্প সার্চ + নেভিগেশন) */}
           <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
@@ -5726,8 +5803,18 @@ function SurahDetailPage() {
             </div>
           </div>
 
-          {/* বাটনের অংশ (মোবাইলে দুই লাইনে সবগুলো অপশন দৃশ্যমান, ডেস্কটপে এক সারিতে বিন্যস্ত) */}
-          <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 pt-2 border-t border-border/30">
+          {/* বাটনের অংশ (পড়ার সময় নিচে নামলে স্মুথলি হাইড হয়, ওপরে উঠলে পুনরায় দৃশ্যমান হয়) */}
+          <div
+            id="surah-sticky-actions"
+            aria-hidden={toolbarActionsHidden}
+            className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${
+              toolbarActionsHidden
+                ? "grid-rows-[0fr] opacity-0 pointer-events-none"
+                : "grid-rows-[1fr] opacity-100"
+            }`}
+          >
+            <div className="overflow-hidden min-h-0">
+              <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 mt-2 pt-2 border-t border-border/30">
             {isAudioRestrictedForVisitor ? (
               <div
                 onClick={() => {
@@ -6021,6 +6108,8 @@ function SurahDetailPage() {
                 )}
               </Button>
             )}
+              </div>
+            </div>
           </div>
         </div>
       </div>
