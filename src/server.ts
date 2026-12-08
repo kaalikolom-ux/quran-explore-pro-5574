@@ -397,6 +397,29 @@ function replaceInHead(html: string, transform: (headHtml: string) => string): s
   return transform(html.slice(0, splitAt)) + html.slice(splitAt);
 }
 
+// Module-level cached critical CSS for `/` loaded once per isolate from ASSETS
+let cachedCriticalHomeCss: string | null = null;
+
+async function getCriticalHomeCss(env: any, origin: string): Promise<string> {
+  if (cachedCriticalHomeCss !== null) return cachedCriticalHomeCss;
+  try {
+    const assetsBinding = env?.ASSETS;
+    if (assetsBinding && typeof assetsBinding.fetch === "function") {
+      const res = await assetsBinding.fetch(new Request(new URL("/critical-home.css", origin).toString()));
+      if (res && res.ok) {
+        const text = await res.text();
+        if (text && text.length > 500) {
+          cachedCriticalHomeCss = text;
+          return text;
+        }
+      }
+    }
+  } catch {
+    // Fallback cleanly to standard stylesheet if asset unavailable
+  }
+  return "";
+}
+
 function injectScriptNonce(html: string, nonce: string): string {
   const re = /<script\b/gi;
   let match: RegExpExecArray | null;
@@ -1235,6 +1258,21 @@ export default {
               ? crypto.randomUUID().replace(/-/g, "")
               : Math.random().toString(36).substring(2) + Date.now().toString(36);
           let bodyText = await normalized.text();
+          const normalizedDynPath = url.pathname.replace(/\/+$/, "") || "/";
+          if (normalizedDynPath === "/") {
+            const dynamicAssetsEnv = env || (globalThis as any).__env__ || (globalThis as any).env;
+            const criticalHomeCss = await getCriticalHomeCss(dynamicAssetsEnv, url.origin);
+            if (criticalHomeCss) {
+              bodyText = replaceInHead(bodyText, (head) =>
+                head.replace(
+                  /<style\b[^>]*\bid=["']critical-home-css["'][^>]*>[\s\S]*?<\/style>/i,
+                  `<style id="critical-home-css">${criticalHomeCss}</style>`,
+                ),
+              );
+            }
+            h.append("Link", "</fonts/Bornomala-Regular.woff2>; rel=preload; as=font; type=font/woff2; crossorigin");
+            h.append("Link", "</fonts/Bornomala-Bold.woff2>; rel=preload; as=font; type=font/woff2; crossorigin");
+          }
           bodyText = injectScriptNonce(bodyText, nonce);
           applySecurityHeaders(h, true, isEmbed, nonce, false);
           return new Response(bodyText, {
@@ -2033,11 +2071,23 @@ export default {
 
           // Guarantee a single <link rel="canonical"> and <link rel="sitemap"> right at the top of <head> (immediately after </title>)
           // Operating strictly on <head> avoids scanning multi-MB article HTML bodies.
+          const effectiveAssetsEnv = env || (globalThis as any).__env__ || (globalThis as any).env;
+          const criticalHomeCss =
+            normalizedPath === "/" ? await getCriticalHomeCss(effectiveAssetsEnv, url.origin) : "";
+
           const topSeoLinks = `<link rel="canonical" href="${canonicalUrl}" /><link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.quraan.bd/sitemap.xml" /><link rel="alternate" type="text/plain" title="LLMs Context" href="https://www.quraan.bd/llms.txt" />`;
           html = replaceInHead(html, (head) => {
             let nextHead = head
               .replace(/<link\s+[^>]*rel=["']canonical["'][^>]*>/gi, "")
               .replace(/<link\s+[^>]*rel=["']sitemap["'][^>]*>/gi, "");
+
+            if (normalizedPath === "/" && criticalHomeCss) {
+              nextHead = nextHead.replace(
+                /<style\b[^>]*\bid=["']critical-home-css["'][^>]*>[\s\S]*?<\/style>/i,
+                `<style id="critical-home-css">${criticalHomeCss}</style>`,
+              );
+            }
+
             if (/<\/title>/i.test(nextHead)) {
               return nextHead.replace(/<\/title>/i, `</title>${topSeoLinks}`);
             }
@@ -2045,6 +2095,10 @@ export default {
           });
 
           h.set("Link", `<${canonicalUrl}>; rel="canonical"`);
+          if (normalizedPath === "/") {
+            h.append("Link", "</fonts/Bornomala-Regular.woff2>; rel=preload; as=font; type=font/woff2; crossorigin");
+            h.append("Link", "</fonts/Bornomala-Bold.woff2>; rel=preload; as=font; type=font/woff2; crossorigin");
+          }
           if (html.indexOf("://quraan.bd") !== -1 || html.indexOf("http://www.quraan.bd") !== -1) {
             html = html
               .replace(/https?:\/\/quraan\.bd(?=[/"'<&\s]|$)/g, "https://www.quraan.bd")

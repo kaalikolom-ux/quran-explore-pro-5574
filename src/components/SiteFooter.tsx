@@ -120,7 +120,7 @@ export function SiteFooter() {
     socialSettings?.showFooterSocial !== false;
 
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-card/90 backdrop-blur-sm text-foreground contain-paint transition-colors duration-300">
+    <footer className="relative overflow-hidden border-t border-border bg-card/90 backdrop-blur-sm text-foreground contain-paint transition-colors duration-300 section-deferred">
       <PageHeroBackground alt="কুরআন অন্বেষা ফুটার আবহ" intensity="subtle" />
       <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-8 px-4 pt-10 pb-32 sm:py-12 sm:grid-cols-3">
         

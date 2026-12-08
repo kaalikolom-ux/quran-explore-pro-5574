@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { transformSync } from "esbuild";
+import { generateCriticalHomeCss } from "./generate-critical-css.mjs";
 
 export function normalizeHeadersFile(filePath) {
   if (!fs.existsSync(filePath)) {
@@ -200,4 +201,10 @@ if (fs.existsSync(inspectorBuiltPath)) {
   } catch (err) {
     console.warn("[normalize-headers] Failed to minify psi-logo-inspector.js:", err?.message || err);
   }
+}
+
+try {
+  generateCriticalHomeCss();
+} catch (err) {
+  console.warn("[normalize-headers] Critical CSS generation notice:", err?.message || err);
 }

@@ -6,7 +6,7 @@ interface TypewriterProps {
   className?: string;
 }
 
-export function Typewriter({ words, delayBetweenWords = 2800, className = "" }: TypewriterProps) {
+export function Typewriter({ words, delayBetweenWords = 3500, className = "" }: TypewriterProps) {
   const [index, setIndex] = useState(0);
   const [isRolling, setIsRolling] = useState(false);
 

@@ -751,13 +751,13 @@ function HomePage() {
                         search: targetAyah ? { ayah: targetAyah } : undefined,
                       });
                     }}
-                    className="card-soft progressive-surah-card group flex items-center justify-between gap-2.5 sm:gap-4 p-3 sm:p-4 transition-[transform,box-shadow,border-color] hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] cursor-pointer w-full min-w-0 max-w-full overflow-hidden"
+                    className="card-soft progressive-surah-card surah-card-link group"
                   >
-                    <span className="flex size-9 sm:size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-xs sm:text-sm font-semibold text-accent-foreground">
+                    <span className="surah-card-num">
                       {localNumber(c.id, lang)}
                     </span>
-                    <span className="min-w-0 flex-1 overflow-hidden pr-1">
-                      <span className="block truncate font-medium text-sm sm:text-base text-foreground">
+                    <span className="surah-card-body">
+                      <span className="surah-card-title">
                         {c.name_simple}
                         {targetAyah && (
                           <span className="ml-1.5 text-xs font-semibold text-[#b88e58] dark:text-[#ecd599]">
@@ -765,11 +765,11 @@ function HomePage() {
                           </span>
                         )}
                       </span>
-                      <span className="block truncate text-[11px] sm:text-xs text-muted-foreground font-medium">
+                      <span className="surah-card-sub">
                         {c.translated_name.name} · {localNumber(c.verses_count, lang)} {t("verses")}
                       </span>
                     </span>
-                    <span className="arabic text-base sm:text-lg text-primary shrink-0 text-right select-none pl-1">
+                    <span className="surah-card-ar">
                       {c.name_arabic}
                     </span>
                   </a>
@@ -1063,7 +1063,7 @@ function HomePage() {
       </section>
 
       {/* নিউজলেটার */}
-      <section className="mx-auto w-full max-w-3xl px-4 py-16">
+      <section className="mx-auto w-full max-w-3xl px-4 py-16 section-deferred">
         <div className="group relative rounded-2xl border border-border bg-card p-8 text-center overflow-hidden contain-paint shadow-sm">
           <PageHeroBackground alt={t("newsletter")} intensity="subtle" loading="lazy" />
 
