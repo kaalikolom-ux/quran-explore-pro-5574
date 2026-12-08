@@ -545,7 +545,7 @@ function SettingsPage() {
           <button
             type="button"
             onClick={() => setThemeMode("dark")}
-            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3.5 sm:p-4 text-left transition-all cursor-pointer bg-[#26292e] ${
+            className={`group relative flex flex-col justify-between rounded-xl border-2 p-3.5 sm:p-4 text-left transition-all cursor-pointer bg-[#434342] ${
               themeMode === "dark"
                 ? "border-[#e0ceba] ring-2 ring-[#e0ceba]/35 shadow-md scale-[1.01]"
                 : "border-[#e0ceba]/25 hover:border-[#e0ceba]/60 shadow-xs"
@@ -554,15 +554,15 @@ function SettingsPage() {
             <div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#e0ceba]">
-                  <span className="size-3.5 rounded-full bg-[#2e3238] border border-[#e0ceba] inline-block shadow-xs shrink-0" />
-                  {lang === "bn" ? "ডার্ক মোড (চারকোল ও স্যান্ড)" : "Charcoal & Sand Dark"}
+                  <span className="size-3.5 rounded-full bg-[#363635] border border-[#e0ceba] inline-block shadow-xs shrink-0" />
+                  {lang === "bn" ? "ডার্ক মোড (গ্রাফাইট ও স্যান্ড)" : "Graphite & Sand Dark"}
                 </span>
                 <Moon className="size-4 text-[#e0ceba]" />
               </div>
               <p className="mt-2 text-[11px] sm:text-xs text-[#e0ceba]/80 leading-relaxed">
                 {lang === "bn"
-                  ? "ম্যাট চারকোল ব্যাকগ্রাউন্ড ও উষ্ণ শ্যাম্পেইন স্যান্ড অ্যাকসেন্ট — শান্ত ও মার্জিত পাঠ অভিজ্ঞতা।"
-                  : "Matte charcoal finish with warm champagne-sand honeycomb accents for relaxed reading."}
+                  ? "ম্যাট গ্রাফাইট ব্যাকগ্রাউন্ড ও উষ্ণ শ্যাম্পেইন স্যান্ড অ্যাকসেন্ট — শান্ত ও মার্জিত পাঠ অভিজ্ঞতা।"
+                  : "Matte graphite finish with warm champagne-sand honeycomb accents for relaxed reading."}
               </p>
             </div>
             <div className="mt-3 flex items-center justify-between border-t border-[#e0ceba]/25 pt-2 text-[11px]">

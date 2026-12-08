@@ -38,7 +38,7 @@ export function PageHeroBackground({
         }`}
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, 0.06) 0%, rgba(224, 206, 186, 0.04) 42%, transparent 72%)",
+            "radial-gradient(ellipse 80% 60% at 30% 0%, rgba(255, 255, 255, 0.035) 0%, rgba(224, 206, 186, 0.02) 42%, transparent 72%)",
         }}
       />
 

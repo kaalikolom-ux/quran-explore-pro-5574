@@ -49,7 +49,7 @@ export function EmbedAyahDialog({
 
   const embedHtmlCode = useMemo(() => {
     const borderColor = theme === "sepia" ? "rgba(145, 110, 68, 0.28)" : "rgba(224, 206, 186, 0.24)";
-    const bgAttr = theme === "sepia" ? "#e0ceba" : "#26292e";
+    const bgAttr = theme === "sepia" ? "#e0ceba" : "#434342";
 
     return `<!-- পবিত্র কুরআন অন্বেষা (Quran Explorer) এম্বেড উইজেট -->
 <div style="max-width:680px;margin:16px auto;font-family:system-ui,-apple-system,sans-serif;">

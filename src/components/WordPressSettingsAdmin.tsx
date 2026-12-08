@@ -2071,7 +2071,7 @@ export function WordPressSettingsAdmin({
                 <button
                   type="button"
                   onClick={() => setThemeMode("dark")}
-                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#26292e] ${
+                  className={`flex flex-col justify-between rounded-xl border-2 p-3 text-left transition-all cursor-pointer bg-[#434342] ${
                     themeMode === "dark"
                       ? "border-[#e0ceba] ring-2 ring-[#e0ceba]/35 shadow-sm"
                       : "border-[#e0ceba]/25 hover:border-[#e0ceba]/60 shadow-2xs"
@@ -2079,13 +2079,13 @@ export function WordPressSettingsAdmin({
                 >
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5 text-xs font-bold text-[#e0ceba]">
-                      <span className="size-3 rounded-full bg-[#2e3238] border border-[#e0ceba] inline-block shadow-2xs shrink-0" />
-                      ডার্ক (চারকোল ও স্যান্ড)
+                      <span className="size-3 rounded-full bg-[#363635] border border-[#e0ceba] inline-block shadow-2xs shrink-0" />
+                      ডার্ক (গ্রাফাইট ও স্যান্ড)
                     </span>
                     <Moon className="size-3 text-[#e0ceba]" />
                   </div>
                   <p className="mt-1.5 text-[10px] text-[#e0ceba]/80 leading-relaxed">
-                    ম্যাট চারকোল ও উষ্ণ শ্যাম্পেইন স্যান্ড কন্ট্রাস্ট।
+                    ম্যাট গ্রাফাইট ও উষ্ণ শ্যাম্পেইন স্যান্ড কন্ট্রাস্ট।
                   </p>
                   <div className="mt-2 border-t border-[#e0ceba]/25 pt-1.5 text-[10px]">
                     <span className="font-mono text-[#e0ceba] font-bold">

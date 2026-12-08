@@ -255,7 +255,7 @@ export function SiteFooter() {
               <div className="relative z-10 space-y-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="flex size-6 items-center justify-center rounded-lg bg-[#0f5c4d] text-white dark:bg-[#3a3f47] dark:text-[#e0ceba] dark:border dark:border-[#e0ceba]/30 shadow-xs">
+                    <span className="flex size-6 items-center justify-center rounded-lg bg-[#0f5c4d] text-white dark:bg-[#3b3b3a] dark:text-[#e0ceba] dark:border dark:border-[#e0ceba]/30 shadow-xs">
                       <Mail className="size-3.5" aria-hidden="true" />
                     </span>
                     <p className="font-bold text-foreground text-sm tracking-wide">

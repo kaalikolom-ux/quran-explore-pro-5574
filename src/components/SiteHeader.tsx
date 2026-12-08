@@ -880,7 +880,7 @@ export function SiteHeader() {
                 <Sun className="size-4 text-[#0f5c4d] dark:hidden" />
                 <Moon className="hidden size-4 text-[#e0ceba] dark:block" />
               </span>
-              <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-[#0f5c4d] text-white dark:bg-[#e0ceba] dark:text-[#26292e] text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
+              <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-[#0f5c4d] text-white dark:bg-[#e0ceba] dark:text-[#343433] text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
                 <span className="dark:hidden">1</span>
                 <span className="hidden dark:inline">2</span>
               </span>
@@ -1313,7 +1313,7 @@ export function SiteHeader() {
               <Sun className="size-4 text-[#0f5c4d] dark:hidden" />
               <Moon className="hidden size-4 text-[#e0ceba] dark:block" />
             </span>
-            <span className="absolute top-0.5 right-0.5 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-[#0f5c4d] text-white dark:bg-[#e0ceba] dark:text-[#26292e] text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
+            <span className="absolute top-0.5 right-0.5 flex items-center justify-center min-w-3.5 h-3.5 px-0.5 rounded-full bg-[#0f5c4d] text-white dark:bg-[#e0ceba] dark:text-[#343433] text-[8.5px] font-bold font-mono leading-none shadow-2xs pointer-events-none select-none border border-background">
               <span className="dark:hidden">1</span>
               <span className="hidden dark:inline">2</span>
             </span>

@@ -107,7 +107,7 @@ function EmbedSurahPage() {
   const themeClass =
     theme === "sepia"
       ? "theme-sepia bg-[#e0ceba] text-[#17201c] border-[#5c4328]/28"
-      : "dark bg-[#26292e] text-[#e0ceba] border-[#e0ceba]/25";
+      : "dark bg-[#434342] text-[#e0ceba] border-[#e0ceba]/25";
 
   if (isLoading) {
     return (

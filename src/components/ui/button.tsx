@@ -17,7 +17,7 @@ const buttonVariants = cva(
         outline:
           "btn-logo-outline shadow-xs active:scale-95 transition-all",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-xs hover:bg-[#0f5c4d] hover:text-white dark:hover:bg-[#3a3f47] dark:hover:text-[#e0ceba] transition-all",
+          "bg-secondary text-secondary-foreground shadow-xs hover:bg-[#0f5c4d] hover:text-white dark:hover:bg-[#4b4b4a] dark:hover:text-[#e0ceba] transition-all",
         ghost:
           "hover:bg-[#0f5c4d]/10 hover:text-[#0f5c4d] dark:hover:bg-[#e0ceba]/10 dark:hover:text-[#e0ceba] transition-all",
         link: "text-primary underline-offset-4 hover:underline font-semibold",

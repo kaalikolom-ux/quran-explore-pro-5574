@@ -2182,7 +2182,7 @@ function SingleArticlePage() {
       </div>
 
       {/* আর্টিকেল হেডার কার্ড (ক্লিন ও পড়ার উপযোগী ব্যাকগ্রাউন্ড) */}
-      <header className="relative overflow-hidden text-foreground mb-8 rounded-2xl sm:rounded-3xl border border-border bg-[#fffaf3] dark:bg-[#2e3238] p-5 sm:p-8 shadow-xs transition-colors duration-300">
+      <header className="relative overflow-hidden text-foreground mb-8 rounded-2xl sm:rounded-3xl border border-border bg-[#fffaf3] dark:bg-[#363635] p-5 sm:p-8 shadow-xs transition-colors duration-300">
         <div className="relative z-10 space-y-4">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground font-serif leading-tight">
             {title}
@@ -2412,7 +2412,7 @@ function SingleArticlePage() {
 
       {/* লেখক পরিচিতি বক্স (যদি থাকে) */}
       {author && (
-        <div className="mt-10 rounded-2xl border border-border bg-[#fffaf3] dark:bg-[#2e3238] p-5 sm:p-6 flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left relative overflow-hidden shadow-md transition-all duration-300">
+        <div className="mt-10 rounded-2xl border border-border bg-[#fffaf3] dark:bg-[#363635] p-5 sm:p-6 flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left relative overflow-hidden shadow-md transition-all duration-300">
 
           {author.image_url ? (
             <img
@@ -2467,7 +2467,7 @@ function SingleArticlePage() {
             <Link
               to="/articles/$slug"
               params={{ slug: prevArticle.slug }}
-              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-border bg-[#fffaf3] dark:bg-[#2e3238] hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-0.5 text-left cursor-pointer overflow-hidden"
+              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-border bg-[#fffaf3] dark:bg-[#363635] hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-0.5 text-left cursor-pointer overflow-hidden"
             >
               <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0f5c4d] dark:text-[#e0ceba] mb-2 relative z-10">
                 <ChevronLeft className="size-4 transition-transform group-hover:-translate-x-1" />
@@ -2480,7 +2480,7 @@ function SingleArticlePage() {
           ) : (
             <Link
               to="/articles"
-              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-dashed border-border bg-[#fffaf3]/90 dark:bg-[#2e3238]/90 hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 transition-all duration-300 text-left cursor-pointer overflow-hidden"
+              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-dashed border-border bg-[#fffaf3]/90 dark:bg-[#363635]/90 hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 transition-all duration-300 text-left cursor-pointer overflow-hidden"
             >
               <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0f5c4d] dark:text-[#e0ceba] mb-2 relative z-10">
                 <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />

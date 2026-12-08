@@ -417,7 +417,7 @@ function HomePage() {
               </div>
             </div>
 
-            <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-[#3a4741] dark:text-[#e0ceba]/85 font-medium">
+            <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-[#3a4741] dark:text-[#e0ceba]/90 font-medium">
               {lang === "bn" ? (
                 <>
                   পবিত্র কুরআন বুঝে পড়ুন <strong className="font-medium">সহজ বাংলা অনুবাদ</strong> ও

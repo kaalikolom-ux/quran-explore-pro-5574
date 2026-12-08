@@ -553,7 +553,7 @@ export function ArticlesBookExportAdmin() {
                   <div
                     className={`size-7 rounded-lg flex items-center justify-center shrink-0 ${
                       active
-                        ? "bg-[#0f5c4d] text-white dark:bg-[#e0ceba] dark:text-[#26292e]"
+                        ? "bg-[#0f5c4d] text-white dark:bg-[#e0ceba] dark:text-[#343433]"
                         : "bg-muted text-muted-foreground"
                     }`}
                   >
