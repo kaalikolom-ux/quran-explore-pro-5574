@@ -342,7 +342,7 @@
 
 /* ২. ডার্ক মোড (Amilus Salihat Neutral Stone Graphite & Champagne Sand Theme) */
 .dark {
-  --chrome: #3e3e3d;
+  --chrome: #000000;
   --chrome-foreground: #e0ceba;
   --radius: 0.75rem;
 

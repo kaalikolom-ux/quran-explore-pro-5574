@@ -106,7 +106,7 @@ function DeferredDualSupportSyncBadge({
       className={
         isGhost
           ? `relative flex size-10 items-center justify-center rounded-xl text-[#b88e58] hover:text-[#ecd599] hover:bg-secondary/70 transition-all cursor-pointer active:scale-95 shrink-0 ${className}`
-          : `relative flex size-7.5 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 hover:bg-secondary text-[#b88e58] hover:text-[#ecd599] transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0 ${className}`
+          : `relative flex size-7.5 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 dark:border-white/15 bg-card/90 dark:bg-[#141414] hover:bg-secondary dark:hover:bg-white/10 text-[#b88e58] hover:text-[#ecd599] transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0 ${className}`
       }
       title={lang === "bn" ? "অনলাইন সিঙ্ক সক্রিয় করতে ক্লিক করুন" : "Click to activate sync status"}
       aria-label="Sync Status"
@@ -275,7 +275,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className={`${headerSettings?.stickyHeader !== false ? "sticky top-0" : "relative"} z-40 w-full border-b border-border bg-card/90 backdrop-blur-md transition-colors`}>
+      <header className={`${headerSettings?.stickyHeader !== false ? "sticky top-0" : "relative"} z-40 w-full border-b border-border dark:border-white/15 bg-card/90 dark:bg-black backdrop-blur-md transition-colors`}>
         {/* জরুরি নোটিশ / ঘোষণা বার (যদি সক্রিয় থাকে) */}
         {headerSettings?.announcement?.enabled && headerSettings?.announcement?.text && (
           <div className="bg-primary/95 text-primary-foreground py-1.5 px-4 text-center text-xs font-medium flex items-center justify-center gap-2 border-b border-primary/20">
@@ -349,8 +349,8 @@ export function SiteHeader() {
 
                     {/* ফটোকার্ড সাব-মেনু: সহজ ফটোকার্ড ও প্রো ফটোকার্ড */}
                     {photocardDropdownOpen && (
-                      <div className="absolute top-full left-0 pt-1 z-50 min-w-[220px] animate-in fade-in-50 zoom-in-95 duration-100">
-                        <div className="rounded-xl border border-border bg-popover/98 backdrop-blur-md p-1.5 shadow-xl text-xs space-y-1">
+                      <div className="absolute top-full left-0 pt-1 z-50 min-w-[220px]">
+                        <div className="rounded-xl border border-border dark:border-white/15 bg-popover dark:bg-[#0a0a0a] p-1.5 shadow-xl text-xs space-y-1">
                           <Link
                             to="/photocard"
                             search={{ mode: "lite" }}
@@ -413,8 +413,8 @@ export function SiteHeader() {
 
                     {/* অভিধান সাব-মেনু: মূল অভিধান ও শব্দকোষ বিশ্লেষণ */}
                     {lexiconDropdownOpen && (
-                      <div className="absolute top-full left-0 pt-1 z-50 min-w-[250px] animate-in fade-in-50 zoom-in-95 duration-100">
-                        <div className="rounded-xl border border-border bg-popover/98 backdrop-blur-md p-1.5 shadow-xl text-xs space-y-1">
+                      <div className="absolute top-full left-0 pt-1 z-50 min-w-[250px]">
+                        <div className="rounded-xl border border-border dark:border-white/15 bg-popover dark:bg-[#0a0a0a] p-1.5 shadow-xl text-xs space-y-1">
                           <Link
                             to="/lexicon"
                             onClick={() => setLexiconDropdownOpen(false)}
@@ -486,8 +486,8 @@ export function SiteHeader() {
 
                     {/* ড্রপডাউন মেনু: ফিচার্ড পোস্ট ও ক্যাটাগরিসমূহ */}
                     {articlesDropdownOpen && (
-                      <div className="absolute top-full left-0 pt-1 z-50 min-w-[210px] animate-in fade-in-50 zoom-in-95 duration-100">
-                        <div className="rounded-xl border border-border bg-popover/98 backdrop-blur-md p-1.5 shadow-xl text-xs space-y-0.5">
+                      <div className="absolute top-full left-0 pt-1 z-50 min-w-[210px]">
+                        <div className="rounded-xl border border-border dark:border-white/15 bg-popover dark:bg-[#0a0a0a] p-1.5 shadow-xl text-xs space-y-0.5">
                           <Link
                             to="/articles"
                             onClick={closeArticlesMenu}
@@ -525,8 +525,8 @@ export function SiteHeader() {
 
                             {/* বিষয়ভিত্তিক ফ্লাইআউট প্যানেল (ডানে প্রসারিত) */}
                             {topicSubmenuOpen && (
-                              <div className="absolute top-0 left-full pl-1 z-50 w-72 sm:w-80 animate-in fade-in-50 zoom-in-95 duration-100">
-                                <div className="rounded-xl border border-border/80 bg-popover/98 backdrop-blur-md p-2 shadow-2xl text-xs space-y-1">
+                              <div className="absolute top-0 left-full pl-1 z-50 w-72 sm:w-80">
+                                <div className="rounded-xl border border-border/80 dark:border-white/15 bg-popover dark:bg-[#0a0a0a] p-2 shadow-2xl text-xs space-y-1">
                                   <div className="px-2 py-1.5 border-b border-border/50 flex items-center justify-between">
                                     <div className="flex items-center gap-1.5 font-bold text-foreground">
                                       <Layers className="size-3.5 text-primary" />
@@ -598,8 +598,8 @@ export function SiteHeader() {
 
                             {/* ফ্লাইআউট সাব-মেন্যু প্যানেল (ডানে প্রসারিত) */}
                             {featuredSubmenuOpen && (
-                              <div className="absolute top-0 left-full pl-1 z-50 w-72 sm:w-80 animate-in fade-in-50 zoom-in-95 duration-100">
-                                <div className="rounded-xl border border-border/80 bg-popover/98 backdrop-blur-md p-2 shadow-2xl text-xs space-y-1">
+                              <div className="absolute top-0 left-full pl-1 z-50 w-72 sm:w-80">
+                                <div className="rounded-xl border border-border/80 dark:border-white/15 bg-popover dark:bg-[#0a0a0a] p-2 shadow-2xl text-xs space-y-1">
                                   <div className="px-2 py-1.5 border-b border-border/50 flex items-center justify-between">
                                     <div className="flex items-center gap-1.5 font-bold text-foreground">
                                       <Flame className="size-3.5 text-amber-500" />
@@ -704,8 +704,8 @@ export function SiteHeader() {
 
                     {/* সাব-মেনু: ১. ইন্টারনেট স্পিড টেস্ট, ২. গুগুল পেইজস্পিড ইন্সাইড, ৩. সাইট চেক */}
                     {speedTestDropdownOpen && (
-                      <div className="absolute top-full right-0 pt-1.5 z-50 min-w-[310px] sm:min-w-[340px] animate-in fade-in-50 zoom-in-95 duration-100">
-                        <div className="rounded-2xl border border-border bg-popover/98 backdrop-blur-md p-2 shadow-2xl text-xs space-y-2">
+                      <div className="absolute top-full right-0 pt-1.5 z-50 min-w-[310px] sm:min-w-[340px]">
+                        <div className="rounded-2xl border border-border dark:border-white/15 bg-popover dark:bg-[#0a0a0a] p-2 shadow-2xl text-xs space-y-2">
                           {/* ১। ইন্টারনেট স্পিড টেস্ট (সরাসরি ক্লিকেবল) */}
                           <a
                             href="https://testmynet.quraan.bd/"
@@ -1031,7 +1031,7 @@ export function SiteHeader() {
                     <div
                       role="menu"
                       data-testid="desktop-profile-dropdown"
-                      className="absolute right-0 top-full mt-2 z-50 w-80 rounded-2xl border border-border bg-popover/98 backdrop-blur-xl shadow-2xl p-3 text-xs space-y-2.5 animate-in fade-in-50 zoom-in-95 duration-100"
+                      className="absolute right-0 top-full mt-2 z-50 w-80 rounded-2xl border border-border dark:border-white/15 bg-popover dark:bg-[#0a0a0a] shadow-2xl p-3 text-xs space-y-2.5"
                     >
                       {/* অ্যাকাউন্ট পরিচয় হেডার */}
                       <div className="flex items-center gap-2.5 p-2 rounded-xl bg-secondary/50 border border-border/60">
@@ -1278,7 +1278,7 @@ export function SiteHeader() {
                 onClick={handleLogout}
                 title={lang === "bn" ? `লগআউট (${user.email || ""})` : `Log out (${user.email || ""})`}
                 aria-label={lang === "bn" ? "লগআউট" : "Log out"}
-                className="flex size-8.5 items-center justify-center rounded-xl border border-border bg-card/90 text-red-500 hover:bg-destructive hover:text-white transition-colors cursor-pointer"
+                className="flex size-8.5 items-center justify-center rounded-xl border border-border dark:border-white/15 bg-card/90 dark:bg-[#141414] text-red-500 hover:bg-destructive hover:text-white transition-colors cursor-pointer"
               >
                 <LogOut className="size-4" />
               </button>
@@ -1299,7 +1299,7 @@ export function SiteHeader() {
         {/* মোবাইল ভিউ: লোগোর নিচে ৫-কলাম বিশিষ্ট ফিক্সড/স্টিকি টপ সাব-হেডার বার */}
         <div
           aria-label="Mobile Top Sub-Navigation"
-          className="lg:hidden w-full h-11 bg-card/90 backdrop-blur-md border-t border-border flex items-center justify-around px-2 shadow-2xs"
+          className="lg:hidden w-full h-11 bg-card/90 dark:bg-black backdrop-blur-md border-t border-border dark:border-white/15 flex items-center justify-around px-2 shadow-2xs"
         >
           {/* ১. Theme */}
           <button

@@ -148,7 +148,7 @@ export function SiteBottomBar() {
       {/* ========================================================================= */}
       <nav
         aria-label="Universal Mobile Bottom Navigation"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-card/95 backdrop-blur-md border-t border-border flex items-center justify-around px-2 safe-area-bottom shadow-lg select-none"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-card/95 dark:bg-black backdrop-blur-md border-t border-border dark:border-white/15 flex items-center justify-around px-2 safe-area-bottom shadow-lg select-none"
       >
         <div className="w-full max-w-md sm:max-w-lg mx-auto flex items-center justify-around">
           {/* ১. লগআউট অবস্থায় লগইন / লগইন অবস্থায় প্রোফাইল */}
@@ -290,9 +290,9 @@ export function SiteBottomBar() {
             aria-hidden="true"
           />
 
-          <div className="relative w-full max-w-[280px] sm:max-w-xs h-full bg-popover text-popover-foreground border-l border-border shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-200">
+          <div className="relative w-full max-w-[280px] sm:max-w-xs h-full bg-popover dark:bg-black text-popover-foreground border-l border-border dark:border-white/15 shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-200">
             {/* ড্রয়ার হেডার */}
-            <div className="flex items-center justify-between px-4 py-3.5 border-b border-border bg-muted/40">
+            <div className="flex items-center justify-between px-4 py-3.5 border-b border-border dark:border-white/15 bg-muted/40 dark:bg-white/5">
               <span className="text-sm font-bold text-foreground">
                 {lang === "bn" ? "মেনু" : "Menu"}
               </span>

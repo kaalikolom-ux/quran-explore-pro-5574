@@ -16,7 +16,7 @@ import { formatNumberBn } from "@/lib/visitorTracker";
 import { scrollToHero } from "@/lib/utils";
 
 const footerLinkClass =
-  "w-fit rounded-md border border-transparent px-3 py-1.5 text-muted-foreground transition-all duration-200 hover:bg-[#0f5c4d]/10 dark:hover:bg-[#e0ceba]/10 hover:text-[#0f5c4d] dark:hover:text-[#e0ceba] hover:translate-x-1 font-medium";
+  "w-fit max-w-full rounded-md border border-transparent px-2 sm:px-2.5 py-1.5 text-muted-foreground leading-snug transition-all duration-200 hover:bg-[#0f5c4d]/10 dark:hover:bg-[#e0ceba]/10 hover:text-[#0f5c4d] dark:hover:text-[#e0ceba] hover:translate-x-0.5 font-medium";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -120,8 +120,10 @@ export function SiteFooter() {
     socialSettings?.showFooterSocial !== false;
 
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-card/90 backdrop-blur-sm text-foreground contain-paint transition-colors duration-300 section-deferred">
-      <PageHeroBackground alt="কুরআন অন্বেষা ফুটার আবহ" intensity="subtle" />
+    <footer className="relative overflow-hidden border-t border-border dark:border-white/15 bg-card/90 dark:bg-black backdrop-blur-sm text-foreground contain-paint transition-colors duration-300 section-deferred">
+      <div className="dark:hidden">
+        <PageHeroBackground alt="কুরআন অন্বেষা ফুটার আবহ" intensity="subtle" />
+      </div>
       <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-8 px-4 pt-10 pb-32 sm:py-12 sm:grid-cols-3">
         
         {/* ১. পরিচিতি ও সর্ব বামের কলামের সোশ্যাল আইকনসমূহ */}
@@ -158,13 +160,14 @@ export function SiteFooter() {
 
         {/* ২. গুরুত্বপূর্ণ লিংকসমূহ (মাঝের কলাম) */}
         {footerSettings?.showMenuLinks !== false ? (
-          <nav className="flex flex-col gap-1 text-sm">
-            <div className="mb-2">
+          <nav className="flex flex-col gap-2 text-xs sm:text-[13px] min-w-0">
+            <div className="mb-1">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0f5c4d] text-white dark:bg-white/10 dark:text-[#e0ceba] dark:border dark:border-[#e0ceba]/25 font-bold text-xs shadow-xs select-none">
                 <BookOpen className="size-3.5" />
                 <span>{lang === "en" ? "Menu Links" : "মেনু লিংক"}</span>
               </span>
             </div>
+            <div className="grid grid-cols-2 gap-x-2 sm:gap-x-3 gap-y-1 items-start">
             <Link 
               to="/" 
               resetScroll={true}
@@ -192,7 +195,7 @@ export function SiteFooter() {
               className={`${footerLinkClass} text-[#0f5c4d] dark:text-[#e0ceba] font-semibold flex items-center gap-1.5`}
               title="কুরআন অ্যান্ড্রয়েড অ্যাপ (১০০% অফলাইন APK)"
             >
-              <Download className="size-3.5" />
+              <Download className="size-3.5 shrink-0" />
               <span>{lang === "en" ? "Android App (Offline APK)" : "অ্যান্ড্রয়েড অ্যাপ (অফলাইন APK)"}</span>
             </Link>
             {menu.data?.map((m) => (
@@ -240,6 +243,7 @@ export function SiteFooter() {
             >
               {lang === "en" ? "Sitecheck (This Site)" : "সাইট চেক (এই সাইট)"}
             </a>
+            </div>
             <a href="/sitemap.xml" className="sr-only">
               XML Sitemap
             </a>
@@ -251,7 +255,7 @@ export function SiteFooter() {
         {/* ৩. নিউজলেটার সাবস্ক্রিপশন ও কপিরাইট ক্রেডিট (ডান পাশের কলাম) */}
         <div className="space-y-4 text-sm text-muted-foreground">
           {footerSettings?.showNewsletter !== false && (
-            <div className="relative overflow-hidden rounded-2xl p-4 sm:p-5 transition-all duration-300 bg-card border border-border shadow-sm backdrop-blur-md">
+            <div className="relative overflow-hidden rounded-2xl p-4 sm:p-5 transition-all duration-300 bg-card dark:bg-[#111111] border border-border dark:border-white/15 shadow-sm backdrop-blur-md">
               <div className="relative z-10 space-y-3">
                 <div>
                   <div className="flex items-center gap-2">
@@ -286,7 +290,7 @@ export function SiteFooter() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
-                        className="h-11 w-full rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-xs px-3.5 focus-visible:ring-2 focus-visible:ring-ring transition-all"
+                        className="h-11 w-full rounded-xl border border-border dark:border-white/15 bg-background dark:bg-black text-foreground placeholder:text-muted-foreground text-xs px-3.5 focus-visible:ring-2 focus-visible:ring-ring transition-all"
                       />
                     </div>
 
