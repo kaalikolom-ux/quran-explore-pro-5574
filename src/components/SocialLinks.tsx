@@ -58,7 +58,7 @@ export const BRAND_DEFAULT_SOCIAL = [
   { id: "def-gh", platform: "github", label: "GitHub", url: "https://github.com/kaalikolom-ux" },
 ];
 
-export function SocialLinks({ className = "" }: { className?: string }) {
+export function SocialLinks({ className = "", onDarkSurface = false }: { className?: string; onDarkSurface?: boolean }) {
   const links = useSocialLinks();
 
   const dynamicLinks = (links.data || [])
@@ -77,7 +77,16 @@ export function SocialLinks({ className = "" }: { className?: string }) {
         const platformKey = l.platform.toLowerCase().trim();
         const Icon = socialIconFor(platformKey);
         const label = l.label || l.platform;
-        const brandHover = BRAND_HOVER_CLASSES[platformKey] || "hover:bg-primary/15 hover:text-primary hover:border-primary/40";
+        const defaultHover = onDarkSurface
+          ? "hover:bg-white/15 hover:text-[#e0ceba] hover:border-white/40"
+          : "hover:bg-primary/15 hover:text-primary hover:border-primary/40";
+        const brandHover =
+          onDarkSurface && (platformKey === "x" || platformKey === "github" || platformKey === "website")
+            ? "hover:bg-white/15 hover:text-white hover:border-white/40"
+            : BRAND_HOVER_CLASSES[platformKey] || defaultHover;
+        const surfaceClasses = onDarkSurface
+          ? "border-white/15 bg-white/5 text-[#e0ceba]/85"
+          : "border-border/80 bg-background/60 text-muted-foreground";
 
         return (
           <a
@@ -87,7 +96,7 @@ export function SocialLinks({ className = "" }: { className?: string }) {
             rel="me noopener noreferrer"
             aria-label={label}
             title={label}
-            className={`flex size-8.5 sm:size-9 items-center justify-center rounded-xl border border-border/80 bg-background/60 text-muted-foreground shadow-2xs backdrop-blur-xs transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer ${brandHover}`}
+            className={`flex size-8.5 sm:size-9 items-center justify-center rounded-xl border ${surfaceClasses} shadow-2xs backdrop-blur-xs transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer ${brandHover}`}
           >
             <Icon className="size-4 shrink-0" aria-hidden="true" />
             <span className="sr-only">{label}</span>

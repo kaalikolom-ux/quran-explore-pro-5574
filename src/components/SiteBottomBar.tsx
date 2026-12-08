@@ -148,7 +148,7 @@ export function SiteBottomBar() {
       {/* ========================================================================= */}
       <nav
         aria-label="Universal Mobile Bottom Navigation"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-card/95 dark:bg-black backdrop-blur-md border-t border-border dark:border-white/15 flex items-center justify-around px-2 safe-area-bottom shadow-lg select-none"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-black backdrop-blur-md border-t border-white/15 text-[#e0ceba] flex items-center justify-around px-2 safe-area-bottom shadow-lg select-none"
       >
         <div className="w-full max-w-md sm:max-w-lg mx-auto flex items-center justify-around">
           {/* ১. লগআউট অবস্থায় লগইন / লগইন অবস্থায় প্রোফাইল */}
@@ -165,7 +165,7 @@ export function SiteBottomBar() {
               className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
                 currentPath === "/profile"
                   ? "golden-active font-bold shadow-xs"
-                  : "golden-hover text-primary"
+                  : "golden-hover text-[#e0ceba]"
               }`}
             >
               <CircleUserRound className="size-5" />
@@ -180,7 +180,7 @@ export function SiteBottomBar() {
               className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
                 currentPath === "/auth"
                   ? "golden-active font-bold shadow-xs"
-                  : "golden-hover text-primary"
+                  : "golden-hover text-[#e0ceba]"
               }`}
             >
               <LogIn className="size-5" />
@@ -206,7 +206,7 @@ export function SiteBottomBar() {
               className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
                 currentPath.startsWith("/admin")
                   ? "golden-active font-bold shadow-xs"
-                  : "golden-hover text-muted-foreground"
+                  : "golden-hover text-[#e0ceba]"
               }`}
             >
               <Layers className="size-5" />
@@ -220,7 +220,7 @@ export function SiteBottomBar() {
               className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
                 currentPath === "/settings"
                   ? "golden-active font-bold shadow-xs"
-                  : "golden-hover text-muted-foreground"
+                  : "golden-hover text-[#e0ceba]"
               }`}
             >
               <Settings className="size-5" />
@@ -243,7 +243,7 @@ export function SiteBottomBar() {
             className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
               currentPath === "/"
                 ? "golden-active font-bold shadow-xs"
-                : "golden-hover text-muted-foreground"
+                : "golden-hover text-[#e0ceba]"
             }`}
           >
             <Home className="size-5" />
@@ -258,7 +258,7 @@ export function SiteBottomBar() {
             className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
               currentPath.startsWith("/authors")
                 ? "golden-active font-bold shadow-xs"
-                : "golden-hover text-muted-foreground"
+                : "golden-hover text-[#e0ceba]"
             }`}
           >
             <PenTool className="size-5" />
@@ -274,7 +274,7 @@ export function SiteBottomBar() {
             className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
               mobileOpen
                 ? "golden-active font-bold shadow-xs"
-                : "golden-hover text-muted-foreground"
+                : "golden-hover text-[#e0ceba]"
             }`}
           >
             {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}

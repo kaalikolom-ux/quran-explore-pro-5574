@@ -4,9 +4,15 @@ interface QuranExplorerLogoProps {
   className?: string;
   size?: "xs" | "sm" | "md" | "lg";
   fill?: string;
+  onDarkSurface?: boolean;
 }
 
-export function QuranExplorerLogo({ className = "", size = "md", fill }: QuranExplorerLogoProps) {
+export function QuranExplorerLogo({
+  className = "",
+  size = "md",
+  fill,
+  onDarkSurface = false,
+}: QuranExplorerLogoProps) {
   const sizeConfig = {
     xs: {
       title: "text-[10px] sm:text-[11px]",
@@ -30,8 +36,8 @@ export function QuranExplorerLogo({ className = "", size = "md", fill }: QuranEx
     },
   }[size];
 
-  const titleColor = fill || "text-[#17201c] dark:text-[#e0ceba]";
-  const subColor = fill ? "" : "text-[#7a5418] dark:text-[#e0ceba]/85";
+  const titleColor = fill || (onDarkSurface ? "text-[#e0ceba]" : "text-[#17201c] dark:text-[#e0ceba]");
+  const subColor = fill ? "" : onDarkSurface ? "text-[#e0ceba]/85" : "text-[#7a5418] dark:text-[#e0ceba]/85";
 
   return (
     <div

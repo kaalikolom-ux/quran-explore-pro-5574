@@ -11,12 +11,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
-import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { formatNumberBn } from "@/lib/visitorTracker";
 import { scrollToHero } from "@/lib/utils";
 
 const footerLinkClass =
-  "w-fit max-w-full rounded-md border border-transparent px-2 sm:px-2.5 py-1.5 text-muted-foreground leading-snug transition-all duration-200 hover:bg-[#0f5c4d]/10 dark:hover:bg-[#e0ceba]/10 hover:text-[#0f5c4d] dark:hover:text-[#e0ceba] hover:translate-x-0.5 font-medium";
+  "w-fit max-w-full rounded-md border border-transparent px-2 sm:px-2.5 py-1.5 text-zinc-300 leading-snug transition-all duration-200 hover:bg-white/10 hover:text-[#e0ceba] hover:translate-x-0.5 font-medium";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -120,10 +119,7 @@ export function SiteFooter() {
     socialSettings?.showFooterSocial !== false;
 
   return (
-    <footer className="relative overflow-hidden border-t border-border dark:border-white/15 bg-card/90 dark:bg-black backdrop-blur-sm text-foreground contain-paint transition-colors duration-300 section-deferred">
-      <div className="dark:hidden">
-        <PageHeroBackground alt="কুরআন অন্বেষা ফুটার আবহ" intensity="subtle" />
-      </div>
+    <footer className="relative overflow-hidden border-t border-white/15 bg-black backdrop-blur-sm text-[#e0ceba] contain-paint transition-colors duration-300 section-deferred">
       <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-8 px-4 pt-10 pb-32 sm:py-12 sm:grid-cols-3">
         
         {/* ১. পরিচিতি ও সর্ব বামের কলামের সোশ্যাল আইকনসমূহ */}
@@ -140,20 +136,20 @@ export function SiteFooter() {
             className="group inline-flex items-center gap-3 transition-opacity hover:opacity-90 select-none shrink-0 cursor-pointer"
           >
             <QuranLogoBadge className="h-9.5 w-9.5 rounded-xl" iconClassName="size-5" />
-            <QuranExplorerLogo size="md" />
+            <QuranExplorerLogo size="md" onDarkSurface />
           </Link>
 
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground font-normal">
+          <p className="mt-3 text-sm leading-relaxed text-zinc-300 font-normal">
             {footerSettings?.aboutText || t("tagline")}
           </p>
 
           {/* ফুটারের সর্ব বামের কলামের নিচে সোশ্যাল মিডিয়া আইকন এড/প্রদর্শন */}
           {showFooterSocial && (
             <div className="mt-5">
-              <div className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+              <div className="text-[11px] font-semibold text-[#e0ceba]/75 uppercase tracking-wider mb-2">
                 {lang === "en" ? "Connect With Us" : "সোশ্যাল মিডিয়া"}
               </div>
-              <SocialLinks />
+              <SocialLinks onDarkSurface />
             </div>
           )}
         </div>
@@ -162,7 +158,7 @@ export function SiteFooter() {
         {footerSettings?.showMenuLinks !== false ? (
           <nav className="flex flex-col gap-2 text-xs sm:text-[13px] min-w-0">
             <div className="mb-1">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0f5c4d] text-white dark:bg-white/10 dark:text-[#e0ceba] dark:border dark:border-[#e0ceba]/25 font-bold text-xs shadow-xs select-none">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0f5c4d] text-white dark:bg-white/10 dark:text-[#e0ceba] border border-[#0f5c4d]/60 dark:border-[#e0ceba]/25 font-bold text-xs shadow-xs select-none">
                 <BookOpen className="size-3.5" />
                 <span>{lang === "en" ? "Menu Links" : "মেনু লিংক"}</span>
               </span>
@@ -192,7 +188,7 @@ export function SiteFooter() {
             </Link>
             <Link
               to="/download"
-              className={`${footerLinkClass} text-[#0f5c4d] dark:text-[#e0ceba] font-semibold flex items-center gap-1.5`}
+              className={`${footerLinkClass} text-[#e0ceba] font-semibold flex items-center gap-1.5`}
               title="কুরআন অ্যান্ড্রয়েড অ্যাপ (১০০% অফলাইন APK)"
             >
               <Download className="size-3.5 shrink-0" />
@@ -211,7 +207,7 @@ export function SiteFooter() {
             </Link>
             <Link
               to="/speedtest"
-              className={`${footerLinkClass} text-[#0f5c4d] dark:text-[#e0ceba] font-bold`}
+              className={`${footerLinkClass} text-[#e0ceba] font-bold`}
               title="স্পিড টেস্ট ও পারফরম্যান্স হাব"
             >
               {lang === "en" ? "Speed Test Hub" : "স্পিড টেস্ট হাব"}
@@ -253,20 +249,20 @@ export function SiteFooter() {
         )}
 
         {/* ৩. নিউজলেটার সাবস্ক্রিপশন ও কপিরাইট ক্রেডিট (ডান পাশের কলাম) */}
-        <div className="space-y-4 text-sm text-muted-foreground">
+        <div className="space-y-4 text-sm text-zinc-300">
           {footerSettings?.showNewsletter !== false && (
-            <div className="relative overflow-hidden rounded-2xl p-4 sm:p-5 transition-all duration-300 bg-card dark:bg-[#111111] border border-border dark:border-white/15 shadow-sm backdrop-blur-md">
+            <div className="relative overflow-hidden rounded-2xl p-4 sm:p-5 transition-all duration-300 bg-[#111111] border border-white/15 shadow-sm backdrop-blur-md">
               <div className="relative z-10 space-y-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="flex size-6 items-center justify-center rounded-lg bg-[#0f5c4d] text-white dark:bg-[#3b3b3a] dark:text-[#e0ceba] dark:border dark:border-[#e0ceba]/30 shadow-xs">
+                    <span className="flex size-6 items-center justify-center rounded-lg bg-[#0f5c4d] text-white dark:bg-[#3b3b3a] dark:text-[#e0ceba] border border-white/15 dark:border-[#e0ceba]/30 shadow-xs">
                       <Mail className="size-3.5" aria-hidden="true" />
                     </span>
-                    <p className="font-bold text-foreground text-sm tracking-wide">
+                    <p className="font-bold text-[#e0ceba] text-sm tracking-wide">
                       {lang === "en" ? "Subscribe to Newsletter" : "নিউজলেটার সাবস্ক্রাইব করুন"}
                     </p>
                   </div>
-                  <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+                  <p className="mt-1.5 text-xs text-zinc-300 leading-relaxed">
                     {lang === "en"
                       ? "Get updates on new articles and scientific Quran translations."
                       : "নতুন আর্টিকেল এবং বিজ্ঞানভিত্তিক অনুবাদের আপডেট সরাসরি ইমেইলে পান।"}
@@ -274,8 +270,8 @@ export function SiteFooter() {
                 </div>
 
                 {subscribed ? (
-                  <div className="flex items-center gap-2.5 rounded-xl bg-primary/10 p-3 text-xs text-foreground border border-border">
-                    <CheckCircle2 className="size-4.5 text-primary shrink-0" />
+                  <div className="flex items-center gap-2.5 rounded-xl bg-emerald-500/15 p-3 text-xs text-white border border-emerald-400/30">
+                    <CheckCircle2 className="size-4.5 text-emerald-400 shrink-0" />
                     <span className="font-medium">{lang === "en" ? "Subscribed successfully! Welcome aboard." : "সফলভাবে সাবস্ক্রাইব করা হয়েছে! ধন্যবাদ।"}</span>
                   </div>
                 ) : (
@@ -290,7 +286,7 @@ export function SiteFooter() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
-                        className="h-11 w-full rounded-xl border border-border dark:border-white/15 bg-background dark:bg-black text-foreground placeholder:text-muted-foreground text-xs px-3.5 focus-visible:ring-2 focus-visible:ring-ring transition-all"
+                        className="h-11 w-full rounded-xl border border-white/15 bg-black text-white placeholder:text-zinc-400 text-xs px-3.5 focus-visible:ring-2 focus-visible:ring-[#e0ceba]/40 transition-all"
                       />
                     </div>
 
@@ -315,10 +311,10 @@ export function SiteFooter() {
           )}
 
           {/* কপিরাইট ও ডেভেলপার ব্র্যান্ডিং */}
-          <div className="pt-3.5 mt-1 text-xs text-muted-foreground border-t border-border space-y-1.5">
+          <div className="pt-3.5 mt-1 text-xs text-zinc-400 border-t border-white/15 space-y-1.5">
             <p className="flex items-center gap-1.5 flex-wrap">
               <span>© {lang === "bn" ? formatNumberBn(new Date().getFullYear()) : new Date().getFullYear()}</span>
-              <span className="font-logo text-[15px] font-semibold text-primary tracking-wide select-none">
+              <span className="font-logo text-[15px] font-semibold text-[#e0ceba] tracking-wide select-none">
                 Qur'an Explorer
               </span>
               <span>— {lang === "en" ? "All rights reserved." : "সর্বস্বত্ব সংরক্ষিত।"}</span>
@@ -329,7 +325,7 @@ export function SiteFooter() {
                 to="/authors/$id"
                 params={{ id: "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1" }}
                 title="Alam M — Author Profile"
-                className="font-logo text-[15px] font-bold text-primary hover:underline hover:opacity-90 transition-opacity tracking-wide inline-flex items-center gap-1"
+                className="font-logo text-[15px] font-bold text-[#e0ceba] hover:underline hover:opacity-90 transition-opacity tracking-wide inline-flex items-center gap-1"
               >
                 Alam M
               </Link>

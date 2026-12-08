@@ -53,8 +53,8 @@ export function DualSupportSyncBadge({ className = "", showLabel = false, varian
       disabled={showSyncing}
       className={
         isGhost
-          ? `relative flex size-10 items-center justify-center rounded-xl text-[#b88e58] hover:text-[#ecd599] hover:bg-secondary/70 transition-all cursor-pointer active:scale-95 shrink-0 ${className}`
-          : `relative flex size-7.5 sm:size-8.5 items-center justify-center rounded-xl border border-border/80 bg-card/90 hover:bg-secondary text-[#b88e58] hover:text-[#ecd599] transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0 ${className}`
+          ? `relative flex size-10 items-center justify-center rounded-xl text-[#e0ceba] hover:text-white hover:bg-white/10 transition-all cursor-pointer active:scale-95 shrink-0 ${className}`
+          : `relative flex size-7.5 sm:size-8.5 items-center justify-center rounded-xl border border-white/20 bg-white/5 hover:bg-white/15 text-[#e0ceba] transition-all cursor-pointer shadow-2xs active:scale-95 shrink-0 ${className}`
       }
       title={tooltipText}
       aria-label={showOnline ? "Sync Status: Online" : "Sync Status: Offline"}
@@ -62,7 +62,7 @@ export function DualSupportSyncBadge({ className = "", showLabel = false, varian
       <RefreshCw
         className={`${
           isGhost ? "size-4.5" : "size-3.5 sm:size-4"
-        } text-[#b88e58] dark:text-[#ecd599] transition-transform ${
+        } text-[#e0ceba] transition-transform ${
           showSyncing ? "animate-spin text-[#b88e58]" : "hover:rotate-45"
         }`}
       />
@@ -73,7 +73,7 @@ export function DualSupportSyncBadge({ className = "", showLabel = false, varian
           <span className="absolute inline-flex size-full rounded-full opacity-75 animate-ping bg-[#b88e58]" />
         )}
         <span
-          className={`relative inline-flex size-2 rounded-full ring-1 ring-card ${
+          className={`relative inline-flex size-2 rounded-full ring-1 ring-black ${
             showOnline ? "bg-[#b88e58]" : "bg-amber-500"
           }`}
         />
