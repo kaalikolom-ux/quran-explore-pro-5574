@@ -1364,41 +1364,49 @@ export default {
             );
           }
 
-          // Edge HTML meta injection for Homepage (/)
+          // Edge HTML meta fallback for Homepage (/) — preserve SSR head ordering before critical CSS when already present
           if (normalizedPath === "/") {
-            const pageTitle =
-              "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ | Qur'an Explorer: Quran Scientific Translation";
-            const pageDesc =
-              "কুরআন অন্বেষা (Qur'an Explorer): পবিত্র কুরআনের প্রতিটি আয়াতের শব্দে শব্দে অর্থ, সহজ বাংলা অনুবাদ, আধুনিক ভাবানুবাদ ও বিজ্ঞানভিত্তিক মহাজাগতিক অনুবাদ (Scientific Translation)। ১১৪টি সূরা, শব্দকোষ ও গবেষণামূলক প্রবন্ধ।";
-            const homeUrl = "https://www.quraan.bd/";
-            const ogImage = "https://www.quraan.bd/og-preview-v3.jpg";
-            const pageKeywords =
-              "কুরআন অন্বেষা, Quran Explorer, Qur'an Explorer, বৈজ্ঞানিক অনুবাদ, Scientific Translation, কুরআনের বৈজ্ঞানিক অনুবাদ, Quran Scientific Translation, আধুনিক ভাবানুবাদ, শব্দে শব্দে কুরআন, তাদাব্বুর, তাফসীর";
+            const headEndIdx = html.indexOf("</head>");
+            const headSlice = headEndIdx !== -1 ? html.slice(0, headEndIdx) : html;
+            const alreadyHasHomeMeta =
+              /<meta\s+[^>]*name=["']description["']/i.test(headSlice) &&
+              /<meta\s+[^>]*name=["']keywords["']/i.test(headSlice) &&
+              /<meta\s+[^>]*property=["']og:image["']/i.test(headSlice);
 
-            if (html.includes("<title>")) {
+            if (!alreadyHasHomeMeta) {
+              const pageTitle =
+                "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ | Qur'an Explorer: Quran Scientific Translation";
+              const pageDesc =
+                "কুরআন অন্বেষা (Qur'an Explorer): পবিত্র কুরআনের প্রতিটি আয়াতের শব্দে শব্দে অর্থ, সহজ বাংলা অনুবাদ, আধুনিক ভাবানুবাদ ও বিজ্ঞানভিত্তিক মহাজাগতিক অনুবাদ (Scientific Translation)। ১১৪টি সূরা, শব্দকোষ ও গবেষণামূলক প্রবন্ধ।";
+              const homeUrl = "https://www.quraan.bd/";
+              const ogImage = "https://www.quraan.bd/og-preview-v3.jpg";
+              const pageKeywords =
+                "কুরআন অন্বেষা, Quran Explorer, Qur'an Explorer, বৈজ্ঞানিক অনুবাদ, Scientific Translation, কুরআনের বৈজ্ঞানিক অনুবাদ, Quran Scientific Translation, আধুনিক ভাবানুবাদ, শব্দে শব্দে কুরআন, তাদাব্বুর, তাফসীর";
+
+              if (html.includes("<title>")) {
+                html = html.replace(
+                  /<title>[^<]*<\/title>/i,
+                  `<title>${escapeHtml(pageTitle)}</title>`,
+                );
+              } else {
+                html = html.replace("<head>", `<head><title>${escapeHtml(pageTitle)}</title>`);
+              }
+
               html = html.replace(
-                /<title>[^<]*<\/title>/i,
-                `<title>${escapeHtml(pageTitle)}</title>`,
+                /<meta\s+property=["']og:(url|title|description|image|image:secure_url|image:type|image:width|image:height|image:alt|type)["'][^>]*>/gi,
+                "",
               );
-            } else {
-              html = html.replace("<head>", `<head><title>${escapeHtml(pageTitle)}</title>`);
-            }
+              html = html.replace(
+                /<meta\s+name=["']twitter:(card|title|description|image)["'][^>]*>/gi,
+                "",
+              );
+              html = html.replace(/<meta\s+name=["']description["'][^>]*>/gi, "");
+              html = html.replace(/<meta\s+name=["']keywords["'][^>]*>/gi, "");
 
-            html = html.replace(
-              /<meta\s+property=["']og:(url|title|description|image|image:secure_url|image:type|image:width|image:height|image:alt|type)["'][^>]*>/gi,
-              "",
-            );
-            html = html.replace(
-              /<meta\s+name=["']twitter:(card|title|description|image)["'][^>]*>/gi,
-              "",
-            );
-            html = html.replace(/<meta\s+name=["']description["'][^>]*>/gi, "");
-            html = html.replace(/<meta\s+name=["']keywords["'][^>]*>/gi, "");
+              const hasRootGraphSchema = html.includes("https://www.quraan.bd/#website");
+              const websiteJsonLd = hasRootGraphSchema ? "" : JSON.stringify(buildRootGraphSchema());
 
-            const hasRootGraphSchema = html.includes("https://www.quraan.bd/#website");
-            const websiteJsonLd = hasRootGraphSchema ? "" : JSON.stringify(buildRootGraphSchema());
-
-            const metaTags = `
+              const metaTags = `
     <meta name="description" content="${escapeHtml(pageDesc)}" />
     <meta name="keywords" content="${escapeHtml(pageKeywords)}" />
     <meta property="og:type" content="website" />
@@ -1415,12 +1423,13 @@ export default {
     <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
     <meta name="twitter:description" content="${escapeHtml(pageDesc)}" />
     <meta name="twitter:image" content="${ogImage}" />${
-              websiteJsonLd
-                ? `\n    <script type="application/ld+json">${websiteJsonLd}</script>`
-                : ""
-            }`;
+                websiteJsonLd
+                  ? `\n    <script type="application/ld+json">${websiteJsonLd}</script>`
+                  : ""
+              }`;
 
-            html = html.replace("</head>", `${metaTags}\n  </head>`);
+              html = html.replace("</head>", `${metaTags}\n  </head>`);
+            }
           }
 
           // Edge HTML meta, schema & resilient SSR body injection for /articles/:slug routes
