@@ -296,7 +296,7 @@ export function SiteHeader() {
         )}
 
         {/* টপ ন্যাভবার কন্টেইনার */}
-        <div className="w-full flex h-14 sm:h-16 items-center justify-between px-2 sm:px-4 lg:px-6 xl:px-8">
+        <div className="w-full flex h-14 sm:h-16 items-center justify-between px-2 sm:px-4 lg:px-4 xl:px-5 2xl:px-8">
           
           {/* লোগো ও ব্র্যান্ডিং (Left side - সবসময় সম্পূর্ণ দৃশ্যমান, shrink-0) */}
           <Link 
@@ -311,14 +311,14 @@ export function SiteHeader() {
                 scrollToHero();
               }
             }}
-            className="group flex items-center gap-2 sm:gap-2.5 shrink-0 select-none mr-3 sm:mr-4 lg:mr-8 xl:mr-10 cursor-pointer"
+            className="relative z-10 group flex items-center gap-2 sm:gap-2.5 shrink-0 select-none mr-2 lg:mr-3 xl:mr-4 2xl:mr-8 cursor-pointer"
           >
             <QuranLogoBadge className="h-8.5 w-8.5 sm:h-9.5 sm:w-9.5 rounded-[5px] shrink-0" iconClassName="size-4.5 sm:size-5" />
             <QuranExplorerLogo size="md" />
           </Link>
 
           {/* প্রধান ন্যাভিগেশন মেনু (ডেস্কটপ - lg স্ক্রিন থেকে দৃশ্যমান — সেন্টার্ড ও সুষম মার্জিন) */}
-          <nav className="hidden lg:flex items-center justify-center flex-1 gap-0.5 xl:gap-1.5 2xl:gap-2 min-w-0">
+          <nav className="hidden lg:flex items-center justify-center flex-1 gap-0.5 xl:gap-1 2xl:gap-2 min-w-0">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
@@ -336,13 +336,13 @@ export function SiteHeader() {
                       search={{ mode: "lite" }}
                       title={item.label}
                       onClick={() => setPhotocardDropdownOpen(false)}
-                      className={`group flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2 2xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap ${
+                      className={`group flex items-center gap-1 2xl:gap-1.5 rounded-lg px-1.5 2xl:px-2.5 py-1.5 text-[11px] xl:text-[11.5px] 2xl:text-xs transition-all whitespace-nowrap ${
                         isActive
                           ? "golden-active font-bold shadow-xs"
                           : "golden-hover text-foreground/90 dark:text-[#e0ceba] hover:font-bold hover:shadow-xs"
                       }`}
                     >
-                      <Sparkles className={`size-3.5 shrink-0 transition-colors ${isActive ? "" : "text-muted-foreground"}`} />
+                      <Sparkles className={`hidden xl:block size-3.5 shrink-0 transition-colors ${isActive ? "" : "text-muted-foreground"}`} />
                       <span className={`transition-colors ${isActive ? "font-bold" : "group-hover:font-bold"}`}>{item.label}</span>
                       <ChevronRight className={`size-3 transition-transform ml-0.5 ${isActive ? "opacity-90" : "opacity-70 text-muted-foreground"} ${photocardDropdownOpen ? "rotate-90" : ""}`} />
                     </Link>
@@ -400,13 +400,13 @@ export function SiteHeader() {
                       to="/lexicon"
                       title={item.label}
                       onClick={() => setLexiconDropdownOpen(false)}
-                      className={`group flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2 2xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap ${
+                      className={`group flex items-center gap-1 2xl:gap-1.5 rounded-lg px-1.5 2xl:px-2.5 py-1.5 text-[11px] xl:text-[11.5px] 2xl:text-xs transition-all whitespace-nowrap ${
                         isLexiconActive
                           ? "golden-active font-bold shadow-xs"
                           : "golden-hover text-foreground/90 dark:text-[#e0ceba] hover:font-bold hover:shadow-xs"
                       }`}
                     >
-                      <BookA className={`size-3.5 shrink-0 transition-colors ${isLexiconActive ? "" : "text-muted-foreground"}`} />
+                      <BookA className={`hidden xl:block size-3.5 shrink-0 transition-colors ${isLexiconActive ? "" : "text-muted-foreground"}`} />
                       <span className={`transition-colors ${isLexiconActive ? "font-bold" : "group-hover:font-bold"}`}>{item.label}</span>
                       <ChevronRight className={`size-3 transition-transform ml-0.5 ${isLexiconActive ? "opacity-90" : "opacity-70 text-muted-foreground"} ${lexiconDropdownOpen ? "rotate-90" : ""}`} />
                     </Link>
@@ -473,13 +473,13 @@ export function SiteHeader() {
                       to={item.to}
                       title={item.label}
                       onClick={closeArticlesMenu}
-                      className={`group flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2 2xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap ${
+                      className={`group flex items-center gap-1 2xl:gap-1.5 rounded-lg px-1.5 2xl:px-2.5 py-1.5 text-[11px] xl:text-[11.5px] 2xl:text-xs transition-all whitespace-nowrap ${
                         isActive
                           ? "golden-active font-bold shadow-xs"
                           : "golden-hover text-foreground/90 dark:text-[#e0ceba] hover:font-bold hover:shadow-xs"
                       }`}
                     >
-                      <Icon className={`size-3.5 shrink-0 transition-colors ${isActive ? "" : "text-muted-foreground"}`} />
+                      <Icon className={`hidden xl:block size-3.5 shrink-0 transition-colors ${isActive ? "" : "text-muted-foreground"}`} />
                       <span className={`transition-colors ${isActive ? "font-bold" : "group-hover:font-bold"}`}>{item.label}</span>
                       <ChevronRight className={`size-3 transition-transform ml-0.5 ${isActive ? "opacity-90" : "opacity-70 text-muted-foreground"} ${articlesDropdownOpen ? "rotate-90" : ""}`} />
                     </Link>
@@ -691,13 +691,13 @@ export function SiteHeader() {
                       type="button"
                       title={item.label}
                       onClick={() => setSpeedTestDropdownOpen((prev) => !prev)}
-                      className={`group flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2 2xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap cursor-pointer ${
+                      className={`group flex items-center gap-1 2xl:gap-1.5 rounded-lg px-1.5 2xl:px-2.5 py-1.5 text-[11px] xl:text-[11.5px] 2xl:text-xs transition-all whitespace-nowrap cursor-pointer ${
                         speedTestDropdownOpen
                           ? "golden-active font-bold shadow-xs"
                           : "golden-hover text-foreground/90 dark:text-[#e0ceba] hover:font-bold hover:shadow-xs"
                       }`}
                     >
-                      <Gauge className={`size-3.5 shrink-0 transition-colors ${speedTestDropdownOpen ? "" : "text-muted-foreground"}`} />
+                      <Gauge className={`hidden xl:block size-3.5 shrink-0 transition-colors ${speedTestDropdownOpen ? "" : "text-muted-foreground"}`} />
                       <span className="transition-colors">{item.label}</span>
                       <ChevronRight className={`size-3 transition-transform ml-0.5 ${speedTestDropdownOpen ? "rotate-90 opacity-95" : "opacity-70 text-muted-foreground"}`} />
                     </button>
@@ -841,13 +841,13 @@ export function SiteHeader() {
                         }
                       : undefined
                   }
-                  className={`group flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2 2xl:px-2.5 py-1.5 text-xs transition-all whitespace-nowrap cursor-pointer ${
+                  className={`group flex items-center gap-1 2xl:gap-1.5 rounded-lg px-1.5 2xl:px-2.5 py-1.5 text-[11px] xl:text-[11.5px] 2xl:text-xs transition-all whitespace-nowrap cursor-pointer ${
                     isActive
                       ? "golden-active font-bold shadow-xs"
                       : "golden-hover text-foreground/90 dark:text-[#e0ceba] hover:font-bold hover:shadow-xs"
                   }`}
                 >
-                  <Icon className={`size-3.5 shrink-0 transition-colors ${isActive ? "" : "text-muted-foreground"}`} />
+                  <Icon className={`hidden xl:block size-3.5 shrink-0 transition-colors ${isActive ? "" : "text-muted-foreground"}`} />
                   <span className={`transition-colors ${isActive ? "font-bold" : "group-hover:font-bold"}`}>{item.label}</span>
                 </Link>
               );
@@ -858,7 +858,7 @@ export function SiteHeader() {
               <a
                 key={m.id}
                 href={m.href}
-                className="group golden-hover flex items-center gap-1 xl:gap-1.5 rounded-lg px-1.5 xl:px-2 2xl:px-2.5 py-1.5 text-xs font-medium text-foreground/90 dark:text-[#e0ceba] hover:font-bold hover:shadow-xs transition-all whitespace-nowrap"
+                className="group golden-hover flex items-center gap-1 2xl:gap-1.5 rounded-lg px-1.5 2xl:px-2.5 py-1.5 text-[11px] xl:text-[11.5px] 2xl:text-xs font-medium text-foreground/90 dark:text-[#e0ceba] hover:font-bold hover:shadow-xs transition-all whitespace-nowrap"
               >
                 <span className="group-hover:font-bold">{lang === "en" && m.label_en ? m.label_en : m.label_bn}</span>
               </a>
@@ -866,7 +866,7 @@ export function SiteHeader() {
           </nav>
 
           {/* ডান পাশের ডেস্কটপ অ্যাকশন আইকনসমূহ */}
-          <div className="hidden lg:flex items-center gap-1 sm:gap-1.5 md:gap-2 shrink-0 ml-3 sm:ml-4 lg:ml-8 xl:ml-10 z-10">
+          <div className="hidden lg:flex items-center gap-1 sm:gap-1.5 2xl:gap-2 shrink-0 ml-2 lg:ml-3 xl:ml-4 2xl:ml-8 z-10">
             
             {/* ১. Theme (ডেস্কটপ) */}
             <button

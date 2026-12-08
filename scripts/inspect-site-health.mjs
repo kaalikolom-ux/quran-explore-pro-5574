@@ -2,7 +2,7 @@
 import fetch from "node-fetch";
 import { execSync } from "node:child_process";
 
-const BASE_URL = "https://quraan.bd";
+const BASE_URL = "https://www.quraan.bd";
 const RESULTS = {
   passed: [],
   warnings: [],
@@ -70,7 +70,7 @@ async function main() {
   console.log("1. Checking Core Pages & SSR Rendering...");
   await checkUrl("Homepage", "/", { contains: "কুরআন অন্বেষা" });
   await checkUrl("Surah 1 (Al-Fatihah)", "/surah/1", { contains: "আল-ফাতিহা" });
-  await checkUrl("Surah 2 (Al-Baqarah)", "/surah/2", { contains: "আল-বাক্বারাহ" });
+  await checkUrl("Surah 2 (Al-Baqarah)", "/surah/2", { contains: "আল-বাকারাহ" });
   await checkUrl("Surah 3 (Ali Imran)", "/surah/3", { contains: "আলে ইমরান" });
   await checkUrl("Articles Index", "/articles", { contains: "আর্টিকেল" });
   await checkUrl("Articles Topics", "/articles/topics", { contains: "বিষয়ভিত্তিক" });
@@ -113,18 +113,41 @@ async function main() {
   console.log("\n4. Checking Edge Public APIs...");
   await checkUrl("Public Settings API", "/api/public/settings");
   await checkUrl("Public Articles API", "/api/public/articles");
-  await checkUrl("Public Search API (Query: শপথ)", "/api/public/search?q=%E0%A6%B6%E0%A6%AA%E0%A6%A5");
-  await checkUrl("Public Search API (Query: সালাত)", "/api/public/search?q=%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%A4");
-  await checkUrl("Public Search API (Query: বাক্কা)", "/api/public/search?q=%E0%A6%AC%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%95%E0%A6%BE");
+  await checkUrl("Public AI Search API (Query: শপথ)", "/api/public/ai-search?q=%E0%A6%B6%E0%A6%AA%E0%A6%A5&lang=bn");
+  await checkUrl("Public AI Search API (Query: সালাত)", "/api/public/ai-search?q=%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%A4&lang=bn");
+  await checkUrl("Public AI Search API (Query: বাক্কা)", "/api/public/ai-search?q=%E0%A6%AC%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%95%E0%A6%BE&lang=bn");
 
   console.log("\n5. Checking D1 Remote Database Integrity...");
+  let d1ApiVerified = false;
   try {
-    const d1Sql = "SELECT 'articles' as tbl, count(*) as cnt FROM articles UNION ALL SELECT 'authors', count(*) FROM authors UNION ALL SELECT 'categories', count(*) FROM categories;";
-    const d1Out = execSync(`bun x wrangler d1 execute quran-explore-db --remote --command="${d1Sql}"`, { encoding: "utf-8" });
-    console.log("  D1 Query Output:\n" + d1Out);
-    pass("D1 Database Queries", "Connection active and tables responsive");
+    const d1Res = await fetch(`${BASE_URL}/api/public/d1-status`, {
+      headers: { "User-Agent": "HealthChecker/1.0" },
+      timeout: 10000
+    });
+    if (d1Res.ok) {
+      const d1Data = await d1Res.json();
+      if (d1Data?.ok && d1Data?.isLiveD1 && Array.isArray(d1Data?.tables)) {
+        const summary = d1Data.tables
+          .filter((t) => ["articles", "authors", "categories"].includes(t.name))
+          .map((t) => `${t.name}=${t.count}`)
+          .join(", ");
+        pass("D1 Live Edge Status", `${d1Data.database_name} (${summary}, sql ${d1Data.sql_duration_ms}ms)`);
+        d1ApiVerified = true;
+      }
+    }
   } catch (err) {
-    fail("D1 Database Queries", err.message);
+    warn("D1 Live Edge Status", `Fallback to Wrangler CLI (${err.message})`);
+  }
+
+  if (!d1ApiVerified) {
+    try {
+      const d1Sql = "SELECT 'articles' as tbl, count(*) as cnt FROM articles UNION ALL SELECT 'authors', count(*) FROM authors UNION ALL SELECT 'categories', count(*) FROM categories;";
+      const d1Out = execSync(`bun x wrangler d1 execute quran-explore-db --remote --command="${d1Sql}"`, { encoding: "utf-8" });
+      console.log("  D1 Query Output:\n" + d1Out);
+      pass("D1 Database Queries", "Connection active and tables responsive");
+    } catch (err) {
+      fail("D1 Database Queries", err.message);
+    }
   }
 
   console.log("\n=================================================");
@@ -133,6 +156,9 @@ async function main() {
   console.log(`   Warnings: ${RESULTS.warnings.length}`);
   console.log(`   Failed:   ${RESULTS.failed.length}`);
   console.log("=================================================");
+  if (RESULTS.failed.length > 0) {
+    process.exitCode = 1;
+  }
 }
 
 main().catch(console.error);

@@ -509,7 +509,10 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     let unsubscribeAuth: (() => void) | undefined;
 
     const syncForUser = async (uid: string | undefined) => {
-      if (!uid) {
+      const isUuid =
+        typeof uid === "string" &&
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(uid);
+      if (!isUuid) {
         if (!isCancelled) setUserPermissions(null);
         return;
       }
