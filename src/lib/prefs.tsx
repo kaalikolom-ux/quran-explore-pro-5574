@@ -700,7 +700,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
 
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
-      metaThemeColor.setAttribute("content", themeMode === "dark" ? "#434342" : "#e0ceba");
+      metaThemeColor.setAttribute("content", themeMode === "dark" ? "#222221" : "#cfb89e");
     }
   }, [themeMode]);
 

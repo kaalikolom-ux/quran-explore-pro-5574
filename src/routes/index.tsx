@@ -394,7 +394,7 @@ function HomePage() {
               </h2>
 
               {/* ফিক্সড মিনিমাম হাইট দিয়ে লেআউট শিফট প্রতিরোধ */}
-              <div className="mt-3 sm:mt-4 min-h-[40px] sm:min-h-[48px] text-xl font-bold sm:text-2xl md:text-3xl font-serif flex items-center justify-center sm:justify-start text-[#0f5c4d] dark:text-[#e0ceba]">
+              <div className="mt-3 sm:mt-4 min-h-[40px] sm:min-h-[48px] text-xl font-bold sm:text-2xl md:text-3xl font-serif flex items-center justify-center sm:justify-start text-[#0b4c3f] dark:text-[#e0ceba]">
                 <Typewriter
                   words={
                     lang === "bn"
@@ -412,12 +412,12 @@ function HomePage() {
                         ]
                   }
                   delayBetweenWords={4500}
-                  className="text-[#0f5c4d] dark:text-[#e0ceba] drop-shadow-none dark:drop-shadow-md"
+                  className="text-[#0b4c3f] dark:text-[#e0ceba] drop-shadow-none dark:drop-shadow-md"
                 />
               </div>
             </div>
 
-            <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-[#3a4741] dark:text-[#e0ceba]/90 font-medium">
+            <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-[#29352f] dark:text-[#e0ceba]/90 font-medium">
               {lang === "bn" ? (
                 <>
                   পবিত্র কুরআন বুঝে পড়ুন <strong className="font-medium">সহজ বাংলা অনুবাদ</strong> ও
