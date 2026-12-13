@@ -860,6 +860,29 @@ export async function syncQuranVersesAndTranslations(queryClient?: any): Promise
   }
 }
 
+/** Subscribe to live sync status without registering duplicate global event listeners. */
+export function useDualSyncStatus(): DualSyncStatus {
+  const [status, setStatus] = useState<DualSyncStatus>(() => {
+    if (typeof window !== "undefined" && !currentStatus.lastSyncedAt) {
+      try {
+        const storedTime = localStorage.getItem(SYNC_TIMESTAMP_KEY);
+        if (storedTime) currentStatus.lastSyncedAt = storedTime;
+      } catch {}
+    }
+    return { ...currentStatus };
+  });
+
+  useEffect(() => {
+    listeners.add(setStatus);
+    setStatus({ ...currentStatus });
+    return () => {
+      listeners.delete(setStatus);
+    };
+  }, []);
+
+  return status;
+}
+
 /**
  * Main React Hook for Dual Support (Offline + Online Sync)
  * Can be used in components to display sync status or trigger manual sync.

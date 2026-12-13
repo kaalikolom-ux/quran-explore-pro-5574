@@ -18,6 +18,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { usePrefs } from "@/lib/prefs";
+import { useDualSyncStatus } from "@/lib/dualSupportSync";
 import {
   formatNotificationTimeLabel,
   toBnDigits,
@@ -51,7 +52,26 @@ export function NotificationsSheet({
   onMarkAllRead,
 }: NotificationsSheetProps) {
   const { lang } = usePrefs();
+  const syncStatus = useDualSyncStatus();
   const [filter, setFilter] = useState<NotificationFilter>("all");
+  const isSyncActive = isFetching || syncStatus.isSyncing;
+  const formattedSyncTime = syncStatus.lastSyncedAt
+    ? new Date(syncStatus.lastSyncedAt).toLocaleTimeString(
+        lang === "bn" ? "bn-BD" : "en-US",
+        { hour: "2-digit", minute: "2-digit" }
+      )
+    : null;
+  const syncTooltip = syncStatus.isOnline
+    ? formattedSyncTime
+      ? lang === "bn"
+        ? `অনলাইন সংযুক্ত (সর্বশেষ সিঙ্ক: ${formattedSyncTime}) — সিঙ্ক করতে ক্লিক করুন`
+        : `Online Synced (Last: ${formattedSyncTime}) — Click to sync`
+      : lang === "bn"
+      ? "অনলাইন সিঙ্ক সক্রিয় — সর্বশেষ আপডেট সিঙ্ক করতে ক্লিক করুন"
+      : "Online sync active — Click to sync updates"
+    : lang === "bn"
+    ? "অফলাইন মোড সক্রিয় — সংযোগ পেলে সিঙ্ক হবে"
+    : "Offline mode active — Will sync when online";
 
   const items = data?.items ?? [];
 
@@ -233,13 +253,17 @@ export function NotificationsSheet({
               </DialogTitle>
               <DialogDescription className="text-[11px] text-muted-foreground truncate">
                 {lang === "bn"
-                  ? "নতুন পোস্ট ও সুরার আয়াত অনুবাদ সংযোজন/সংশোধন"
-                  : "Latest posts & Quran ayah translation additions/edits"}
+                  ? formattedSyncTime
+                    ? `পোস্ট ও আয়াত অনুবাদ • সিঙ্ক: ${formattedSyncTime}`
+                    : "নতুন পোস্ট ও আয়াত অনুবাদ আপডেট"
+                  : formattedSyncTime
+                  ? `Posts & translations • Synced: ${formattedSyncTime}`
+                  : "Latest posts & ayah translations"}
               </DialogDescription>
             </div>
           </div>
 
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             {unseenInView > 0 && (
               <button
                 type="button"
@@ -254,12 +278,34 @@ export function NotificationsSheet({
             <button
               type="button"
               onClick={onRefresh}
-              disabled={isFetching}
-              title={lang === "bn" ? "আপডেট রিফ্রেশ করুন" : "Refresh updates"}
-              aria-label={lang === "bn" ? "রিফ্রেশ করুন" : "Refresh"}
-              className="flex size-8 items-center justify-center rounded-lg border border-border/70 dark:border-white/15 bg-background/60 dark:bg-white/5 hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              disabled={isSyncActive}
+              data-testid="notifications-sync-button"
+              title={syncTooltip}
+              aria-label={lang === "bn" ? "আপডেট সিঙ্ক করুন" : "Sync updates"}
+              className={`relative flex size-8.5 items-center justify-center rounded-xl border transition-all cursor-pointer active:scale-95 shrink-0 ${
+                isSyncActive
+                  ? "border-[#b88e58]/60 bg-[#b88e58]/15 text-[#0f5c4d] dark:text-[#e0ceba]"
+                  : "border-primary/30 dark:border-[#b88e58]/40 bg-primary/10 dark:bg-[#b88e58]/15 hover:bg-primary/20 dark:hover:bg-[#b88e58]/25 text-primary dark:text-[#e0ceba] shadow-2xs"
+              }`}
             >
-              <RefreshCw className={`size-3.5 ${isFetching ? "animate-spin text-primary dark:text-[#b88e58]" : ""}`} />
+              <RefreshCw
+                className={`size-4 transition-transform ${
+                  isSyncActive ? "animate-spin text-primary dark:text-[#b88e58]" : "hover:rotate-45"
+                }`}
+              />
+              <span
+                data-testid="notifications-sync-status-dot"
+                className="absolute top-1 right-1 flex size-2 pointer-events-none"
+              >
+                {isSyncActive && (
+                  <span className="absolute inline-flex size-full rounded-full opacity-75 animate-ping bg-[#b88e58]" />
+                )}
+                <span
+                  className={`relative inline-flex size-2 rounded-full ring-1 ring-background dark:ring-[#0a0a0a] ${
+                    syncStatus.isOnline ? "bg-emerald-500 dark:bg-[#b88e58]" : "bg-amber-500"
+                  }`}
+                />
+              </span>
             </button>
             <button
               type="button"

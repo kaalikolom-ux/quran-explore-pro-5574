@@ -63,6 +63,8 @@ export function SiteBottomBar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifReady, setNotifReady] = useState(false);
+  const [isManualSyncing, setIsManualSyncing] = useState(false);
+  const isSyncingFromDrawerRef = React.useRef(false);
   const [lastSeenMs, setLastSeenMs] = useState<number>(0);
   const [openSessionBaselineMs, setOpenSessionBaselineMs] = useState<number>(0);
   const { user } = useSession();
@@ -92,6 +94,7 @@ export function SiteBottomBar() {
 
   useEffect(() => {
     const handleContentUpdated = () => {
+      if (isSyncingFromDrawerRef.current) return;
       setNotifReady(true);
       void queryClient.fetchQuery({
         queryKey: ["site-notifications", 35],
@@ -99,9 +102,11 @@ export function SiteBottomBar() {
       });
     };
     window.addEventListener("quran:verses-synced", handleContentUpdated);
+    window.addEventListener("quran:articles-synced", handleContentUpdated);
     window.addEventListener(NOTIFICATIONS_UPDATED_EVENT, handleContentUpdated);
     return () => {
       window.removeEventListener("quran:verses-synced", handleContentUpdated);
+      window.removeEventListener("quran:articles-synced", handleContentUpdated);
       window.removeEventListener(NOTIFICATIONS_UPDATED_EVENT, handleContentUpdated);
     };
   }, [queryClient]);
@@ -139,10 +144,63 @@ export function SiteBottomBar() {
   };
 
   const handleRefreshNotifications = async () => {
+    if (isManualSyncing) return;
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      toast.warning(
+        lang === "bn"
+          ? "অফলাইন মোড সক্রিয় — ইন্টারনেট সংযোগ পেলে সিঙ্ক হবে"
+          : "Offline mode active — will sync when online"
+      );
+      return;
+    }
+
+    setIsManualSyncing(true);
+    isSyncingFromDrawerRef.current = true;
+    const syncTask = (async () => {
+      const freshPromise = queryClient
+        .fetchQuery({
+          queryKey: ["site-notifications", 35],
+          queryFn: () => fetchSiteNotifications(35, true),
+          staleTime: 0,
+        })
+        .then((freshData) => {
+          const currentSeen = getStoredNotificationsLastSeenMs();
+          if (freshData?.latest_ms > currentSeen && notifOpen) {
+            setStoredNotificationsLastSeenMs(freshData.latest_ms);
+            setLastSeenMs(freshData.latest_ms);
+          }
+          return freshData;
+        });
+
+      const dualSyncPromise = import("@/lib/dualSupportSync")
+        .then(({ performDualSync }) => performDualSync(queryClient))
+        .catch(() => false);
+
+      const [freshData] = await Promise.all([freshPromise, dualSyncPromise]);
+      return freshData;
+    })();
+
     try {
-      const freshData = await fetchSiteNotifications(35, true);
-      queryClient.setQueryData(["site-notifications", 35], freshData);
-    } catch {}
+      await toast.promise(syncTask, {
+        loading:
+          lang === "bn"
+            ? "নোটিফিকেশন, আর্টিকেল ও অনুবাদ সিঙ্ক হচ্ছে..."
+            : "Syncing notifications, articles & translations...",
+        success:
+          lang === "bn"
+            ? "সর্বশেষ নোটিফিকেশন, আর্টিকেল ও অনুবাদ সিঙ্ক সম্পন্ন হয়েছে!"
+            : "Notifications, articles & translations synced!",
+        error:
+          lang === "bn"
+            ? "সিঙ্ক করতে সমস্যা হয়েছে — আবার চেষ্টা করুন"
+            : "Sync failed — please try again",
+      });
+    } catch {
+      // toast.promise handles error state cleanly
+    } finally {
+      isSyncingFromDrawerRef.current = false;
+      setIsManualSyncing(false);
+    }
   };
 
   const handleMarkAllNotificationsRead = () => {
@@ -657,7 +715,7 @@ export function SiteBottomBar() {
             onOpenChange={setNotifOpen}
             data={notificationsQuery.data}
             isLoading={notificationsQuery.isLoading}
-            isFetching={notificationsQuery.isFetching}
+            isFetching={notificationsQuery.isFetching || isManualSyncing}
             error={notificationsQuery.error instanceof Error ? notificationsQuery.error : null}
             unseenBaselineMs={openSessionBaselineMs}
             onRefresh={handleRefreshNotifications}
