@@ -205,40 +205,6 @@ export function SiteFooter() {
             <Link to="/contact" className={footerLinkClass}>
               {t("contact")}
             </Link>
-            <Link
-              to="/speedtest"
-              className={`${footerLinkClass} text-[#e0ceba] font-bold`}
-              title="স্পিড টেস্ট ও পারফরম্যান্স হাব"
-            >
-              {lang === "en" ? "Speed Test Hub" : "স্পিড টেস্ট হাব"}
-            </Link>
-            <a
-              href="https://testmynet.quraan.bd/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={footerLinkClass}
-              title={lang === "en" ? "Internet Speed Test (TestMyNet)" : "ইন্টারনেট স্পিড টেস্ট"}
-            >
-              {lang === "en" ? "Internet Speed Test" : "ইন্টারনেট স্পিড টেস্ট"}
-            </a>
-            <a
-              href="https://pagespeed.quraan.bd/?url=https://www.quraan.bd/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={footerLinkClass}
-              title={lang === "en" ? "Google Pagespeed Inside (This Site)" : "গুগুল পেইজস্পিড ইন্সাইড (এই সাইট)"}
-            >
-              {lang === "en" ? "Pagespeed (This Site)" : "পেইজস্পিড (এই সাইট)"}
-            </a>
-            <a
-              href="https://sitecheck.quraan.bd/scan/4b374b0f-ec7a"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={footerLinkClass}
-              title={lang === "en" ? "Sitecheck Security Scan (This Site)" : "সাইট চেক (এই সাইট)"}
-            >
-              {lang === "en" ? "Sitecheck (This Site)" : "সাইট চেক (এই সাইট)"}
-            </a>
             </div>
             <a href="/sitemap.xml" className="sr-only">
               XML Sitemap

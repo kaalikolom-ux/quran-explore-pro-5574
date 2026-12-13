@@ -8,7 +8,6 @@ import {
   Bookmark, 
   Settings, 
   Mail, 
-  Gauge,
   Languages, 
   Search,
   Moon,
@@ -18,7 +17,6 @@ import {
   LayoutGrid,
   Compass,
   ChevronRight,
-  ExternalLink,
   Flame,
   Eye,
   Layers,
@@ -155,7 +153,6 @@ export function SiteHeader() {
   const [articlesDropdownOpen, setArticlesDropdownOpen] = useState(false);
   const [photocardDropdownOpen, setPhotocardDropdownOpen] = useState(false);
   const [lexiconDropdownOpen, setLexiconDropdownOpen] = useState(false);
-  const [speedTestDropdownOpen, setSpeedTestDropdownOpen] = useState(false);
   const [topicSubmenuOpen, setTopicSubmenuOpen] = useState(false);
   const [featuredSubmenuOpen, setFeaturedSubmenuOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
@@ -173,7 +170,6 @@ export function SiteHeader() {
     setArticlesDropdownOpen(false);
     setPhotocardDropdownOpen(false);
     setLexiconDropdownOpen(false);
-    setSpeedTestDropdownOpen(false);
     setTopicSubmenuOpen(false);
     setFeaturedSubmenuOpen(false);
     setProfileDropdownOpen(false);
@@ -265,12 +261,6 @@ export function SiteHeader() {
     { to: "/bookmarks", label: lang === "bn" ? "বুকমার্ক" : "Bookmarks", icon: Bookmark },
     { to: "/readme", label: lang === "bn" ? "অন্বেষা" : "Onnesha", icon: Compass },
     { to: "/contact", label: lang === "bn" ? "যোগাযোগ" : "Contact", icon: Mail },
-    {
-      to: "/speedtest",
-      label: lang === "bn" ? "স্পিড টেস্ট" : "Speed Test",
-      icon: Gauge,
-      isSpeedTest: true,
-    },
   ];
 
   return (
@@ -295,8 +285,8 @@ export function SiteHeader() {
           </div>
         )}
 
-        {/* টপ ন্যাভবার কন্টেইনার */}
-        <div className="w-full flex h-14 sm:h-16 items-center justify-between px-2 sm:px-4 lg:px-4 xl:px-5 2xl:px-8">
+        {/* টপ ন্যাভবার কন্টেইনার (lg+ এ ৩-কলাম সুষম গ্রিড যাতে হোম থেকে যোগাযোগ মেন্যু একদম সেন্টার্ড থাকে) */}
+        <div className="w-full flex h-14 sm:h-16 items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-3 px-2 sm:px-4 lg:px-4 xl:px-5 2xl:px-8">
           
           {/* লোগো ও ব্র্যান্ডিং (Left side - সবসময় সম্পূর্ণ দৃশ্যমান, shrink-0) */}
           <Link 
@@ -311,14 +301,14 @@ export function SiteHeader() {
                 scrollToHero();
               }
             }}
-            className="relative z-10 group flex items-center gap-2 sm:gap-2.5 shrink-0 select-none mr-2 lg:mr-3 xl:mr-4 2xl:mr-8 cursor-pointer"
+            className="relative z-10 group flex items-center gap-2 sm:gap-2.5 shrink-0 select-none mr-2 lg:mr-0 lg:justify-self-start cursor-pointer"
           >
             <QuranLogoBadge className="h-8.5 w-8.5 sm:h-9.5 sm:w-9.5 rounded-[5px] shrink-0" iconClassName="size-4.5 sm:size-5" />
             <QuranExplorerLogo size="md" onDarkSurface />
           </Link>
 
-          {/* প্রধান ন্যাভিগেশন মেনু (ডেস্কটপ - lg স্ক্রিন থেকে দৃশ্যমান — সেন্টার্ড ও সুষম মার্জিন) */}
-          <nav className="hidden lg:flex items-center justify-center flex-1 gap-0.5 xl:gap-1 2xl:gap-2 min-w-0">
+          {/* প্রধান ন্যাভিগেশন মেনু (ডেস্কটপ - lg স্ক্রিন থেকে দৃশ্যমান — একদম মাঝখানে সেন্টার্ড) */}
+          <nav className="hidden lg:flex lg:justify-self-center items-center justify-center gap-0.5 xl:gap-1.5 2xl:gap-2 min-w-0">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
@@ -679,151 +669,6 @@ export function SiteHeader() {
                 );
               }
 
-              if (item.isSpeedTest) {
-                return (
-                  <div
-                    key={item.to}
-                    className="relative"
-                    onMouseEnter={() => setSpeedTestDropdownOpen(true)}
-                    onMouseLeave={() => setSpeedTestDropdownOpen(false)}
-                  >
-                    <button
-                      type="button"
-                      title={item.label}
-                      onClick={() => setSpeedTestDropdownOpen((prev) => !prev)}
-                      className={`group flex items-center gap-1 2xl:gap-1.5 rounded-lg px-1.5 2xl:px-2.5 py-1.5 text-[11px] xl:text-[11.5px] 2xl:text-xs transition-all whitespace-nowrap cursor-pointer ${
-                        speedTestDropdownOpen
-                          ? "golden-active font-bold shadow-xs"
-                          : "golden-hover text-[#e0ceba] hover:font-bold hover:shadow-xs"
-                      }`}
-                    >
-                      <Gauge className={`hidden xl:block size-3.5 shrink-0 transition-colors ${speedTestDropdownOpen ? "" : "text-[#e0ceba]/75"}`} />
-                      <span className="transition-colors">{item.label}</span>
-                      <ChevronRight className={`size-3 transition-transform ml-0.5 ${speedTestDropdownOpen ? "rotate-90 opacity-95" : "opacity-75 text-[#e0ceba]/75"}`} />
-                    </button>
-
-                    {/* সাব-মেনু: ১. ইন্টারনেট স্পিড টেস্ট, ২. গুগুল পেইজস্পিড ইন্সাইড, ৩. সাইট চেক */}
-                    {speedTestDropdownOpen && (
-                      <div className="absolute top-full right-0 pt-1.5 z-50 min-w-[310px] sm:min-w-[340px]">
-                        <div className="rounded-2xl border border-border dark:border-white/15 bg-popover dark:bg-[#0a0a0a] p-2 shadow-2xl text-xs space-y-2">
-                          {/* ১। ইন্টারনেট স্পিড টেস্ট (সরাসরি ক্লিকেবল) */}
-                          <a
-                            href="https://testmynet.quraan.bd/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => setSpeedTestDropdownOpen(false)}
-                            className="group/item golden-hover flex items-center justify-between p-2.5 rounded-xl border border-border bg-secondary/40 transition-all shadow-2xs"
-                            title={lang === "bn" ? "ইন্টারনেট স্পিড টেস্ট করুন (TestMyNet)" : "Test Internet Speed (TestMyNet)"}
-                          >
-                            <div className="flex items-center gap-2">
-                              <span className="p-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
-                                <Gauge className="size-3.5" />
-                              </span>
-                              <span className="font-bold text-foreground text-xs">
-                                {lang === "bn" ? "ইন্টারনেট স্পিড টেস্ট" : "Internet Speed Test"}
-                              </span>
-                            </div>
-                            <ExternalLink className="size-3 opacity-60 shrink-0" />
-                          </a>
-
-                          {/* ২। গুগুল পেইজস্পিড ইন্সাইড */}
-                          <div className="p-2.5 rounded-xl border border-border bg-secondary/40 hover:bg-secondary/60 transition-colors">
-                            <div className="flex items-center justify-between mb-2">
-                              <div className="flex items-center gap-2">
-                                <span className="p-1 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-[#e0ceba] shrink-0">
-                                  <Zap className="size-3.5" />
-                                </span>
-                                <span className="font-bold text-foreground text-xs">
-                                  {lang === "bn" ? "গুগুল পেইজস্পিড ইন্সাইড" : "Google Pagespeed Inside"}
-                                </span>
-                              </div>
-                            </div>
-                            <div className="grid grid-cols-2 gap-1.5 pl-5.5">
-                              <a
-                                href="https://pagespeed.quraan.bd/?url=https://www.quraan.bd/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => setSpeedTestDropdownOpen(false)}
-                                className="group/link golden-hover flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-background/80 border border-border font-medium text-[11px] text-foreground transition-all shadow-2xs"
-                                title={lang === "bn" ? "এই সাইটের (quraan.bd) পেইজস্পিড রিপোর্ট" : "PageSpeed for this site (quraan.bd)"}
-                              >
-                                <span className="group-hover/link:font-bold">{lang === "bn" ? "এই সাইট" : "This Site"}</span>
-                                <ExternalLink className="size-2.5 opacity-60 shrink-0" />
-                              </a>
-                              <a
-                                href="https://pagespeed.quraan.bd/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => setSpeedTestDropdownOpen(false)}
-                                className="group/link golden-hover flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-background/80 border border-border font-medium text-[11px] text-foreground transition-all shadow-2xs"
-                                title={lang === "bn" ? "অন্য যেকোনো সাইটের পেইজস্পিড পরীক্ষা করুন" : "Analyze any other website"}
-                              >
-                                <span className="group-hover/link:font-bold">{lang === "bn" ? "অন্য সাইট" : "Other Site"}</span>
-                                <ExternalLink className="size-2.5 opacity-60 shrink-0" />
-                              </a>
-                            </div>
-                          </div>
-
-                          {/* ৩। সাইট চেক */}
-                          <div className="p-2.5 rounded-xl border border-border bg-secondary/40 hover:bg-secondary/60 transition-colors">
-                            <div className="flex items-center justify-between mb-2">
-                              <div className="flex items-center gap-2">
-                                <span className="p-1 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-[#e0ceba] shrink-0">
-                                  <ShieldCheck className="size-3.5" />
-                                </span>
-                                <span className="font-bold text-foreground text-xs">
-                                  {lang === "bn" ? "সাইট চেক" : "Sitecheck"}
-                                </span>
-                              </div>
-                            </div>
-                            <div className="grid grid-cols-2 gap-1.5 pl-5.5">
-                              <a
-                                href="https://sitecheck.quraan.bd/scan/4b374b0f-ec7a"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => setSpeedTestDropdownOpen(false)}
-                                className="group/link golden-hover flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-background/80 border border-border font-medium text-[11px] text-foreground transition-all shadow-2xs"
-                                title={lang === "bn" ? "এই সাইটের (quraan.bd) সিকিউরিটি রিপোর্ট" : "Security scan for this site (quraan.bd)"}
-                              >
-                                <span className="group-hover/link:font-bold">{lang === "bn" ? "এই সাইট" : "This Site"}</span>
-                                <ExternalLink className="size-2.5 opacity-60 shrink-0" />
-                              </a>
-                              <a
-                                href="https://sitecheck.quraan.bd/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => setSpeedTestDropdownOpen(false)}
-                                className="group/link golden-hover flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-background/80 border border-border font-medium text-[11px] text-foreground transition-all shadow-2xs"
-                                title={lang === "bn" ? "অন্য যেকোনো ওয়েবসাইটের সিকিউরিটি স্ক্যান করুন" : "Scan any other website"}
-                              >
-                                <span className="group-hover/link:font-bold">{lang === "bn" ? "অন্য সাইট" : "Other Site"}</span>
-                                <ExternalLink className="size-2.5 opacity-60 shrink-0" />
-                              </a>
-                            </div>
-                          </div>
-
-                          {/* ৪। স্পিড টেস্ট হাব ও ফুল ড্যাশবোর্ড */}
-                          <Link
-                            to="/speedtest"
-                            onClick={() => setSpeedTestDropdownOpen(false)}
-                            className="group/hub golden-hover flex items-center justify-between p-2 rounded-xl bg-primary/10 border border-border transition-all font-semibold text-[11px]"
-                            title={lang === "bn" ? "স্পিড টেস্ট ও পারফরম্যান্স হাব ড্যাশবোর্ড দেখুন" : "View Full Speed Test Hub"}
-                          >
-                            <div className="flex items-center gap-1.5">
-                              <Sparkles className="size-3 text-primary shrink-0" />
-                              <span className="text-foreground">
-                                {lang === "bn" ? "সকল টুলস ও বিস্তারিত ড্যাশবোর্ড" : "All Tools & Full Dashboard"}
-                              </span>
-                            </div>
-                            <ArrowRight className="size-3 opacity-60 shrink-0" />
-                          </Link>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              }
-
               const isHome = item.to === "/";
               return (
                 <Link
@@ -866,7 +711,7 @@ export function SiteHeader() {
           </nav>
 
           {/* ডান পাশের ডেস্কটপ অ্যাকশন আইকনসমূহ */}
-          <div className="hidden lg:flex items-center gap-1 sm:gap-1.5 2xl:gap-2 shrink-0 ml-2 lg:ml-3 xl:ml-4 2xl:ml-8 z-10">
+          <div className="hidden lg:flex lg:justify-self-end items-center gap-1 sm:gap-1.5 2xl:gap-2 shrink-0 z-10">
             
             {/* ১. Theme (ডেস্কটপ) */}
             <button

@@ -219,7 +219,6 @@ function collectClassTokensFromSources() {
     } else if (relPath === "src/components/SiteHeader.tsx") {
       content = stripConditionalJsxBlocks(content, [
         "{articlesDropdownOpen &&",
-        "{speedTestDropdownOpen &&",
         "{profileDropdownOpen &&",
       ]);
     } else if (relPath === "src/routes/index.tsx") {
