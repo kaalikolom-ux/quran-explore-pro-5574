@@ -3474,7 +3474,14 @@ function SurahDetailPage() {
   const [playingAyah, setPlayingAyah] = useState<number | null>(null);
   const [isLoopingSurah, setIsLoopingSurah] = useState(false);
   const [toolbarActionsHidden, setToolbarActionsHidden] = useState(false);
+  const [isToolbarPinned, setIsToolbarPinned] = useState(false);
+  const [pinnedSpacerHeight, setPinnedSpacerHeight] = useState(0);
   const stickyToolbarRef = useRef<HTMLDivElement | null>(null);
+  const stickyActionsRef = useRef<HTMLDivElement | null>(null);
+  const isToolbarPinnedRef = useRef(false);
+  const toolbarActionsHiddenRef = useRef(false);
+  const pinnedSpacerHeightRef = useRef(0);
+  const pinnedWidthRef = useRef(0);
   const lastToolbarScrollYRef = useRef<number>(0);
   const toolbarScrollDeltaRef = useRef<number>(0);
   const toolbarTransitionCooldownUntilRef = useRef<number>(0);
@@ -3549,24 +3556,81 @@ function SurahDetailPage() {
     activeWordPosRef.current = activeWordPos;
   }, [activeWordPos]);
 
+  toolbarActionsHiddenRef.current = toolbarActionsHidden;
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     lastToolbarScrollYRef.current = Math.max(0, window.scrollY);
     toolbarScrollDeltaRef.current = 0;
+    pinnedWidthRef.current = window.innerWidth;
 
-    const handleToolbarScroll = () => {
+    const measureActionsHeight = () => {
+      const actionsEl = stickyActionsRef.current;
+      if (!actionsEl) return pinnedSpacerHeightRef.current;
+      const h = Math.round(actionsEl.getBoundingClientRect().height * 100) / 100;
+      return h > 0 ? h : pinnedSpacerHeightRef.current;
+    };
+
+    const getStickyTopOffset = () => {
+      const siteHeader = document.querySelector<HTMLElement>('[data-site-header="true"]');
+      if (siteHeader) {
+        return Math.round(siteHeader.getBoundingClientRect().height);
+      }
+      if (window.innerWidth < 640) return 101;
+      if (window.innerWidth < 1024) return 109;
+      return 65;
+    };
+
+    let rafId: number | null = null;
+
+    const updateStickyToolbar = () => {
+      rafId = null;
       const currentY = Math.max(0, window.scrollY);
       const now = Date.now();
       const stickyEl = stickyToolbarRef.current;
-      const stickyTopOffset = window.innerWidth < 1024 ? 102 : 64;
-      const isPinned = stickyEl
-        ? stickyEl.getBoundingClientRect().top <= stickyTopOffset + 12
-        : currentY >= 480;
+      const stickyTopOffset = getStickyTopOffset();
+      const stickyTop = stickyEl ? stickyEl.getBoundingClientRect().top : 9999;
 
-      if (!isPinned || currentY < 450) {
+      // Pin with hysteresis so hovering near the top edge never toggles pin/unpin rapidly
+      const shouldPin = isToolbarPinnedRef.current
+        ? stickyTop <= stickyTopOffset + 18 && currentY > 80
+        : stickyTop <= stickyTopOffset + 4 && currentY > 120;
+
+      if (!shouldPin) {
+        if (isToolbarPinnedRef.current) {
+          isToolbarPinnedRef.current = false;
+          setIsToolbarPinned(false);
+        }
+        if (toolbarActionsHiddenRef.current) {
+          toolbarActionsHiddenRef.current = false;
+          setToolbarActionsHidden(false);
+        }
+        const h = measureActionsHeight();
+        if (h > 0 && h !== pinnedSpacerHeightRef.current) {
+          pinnedSpacerHeightRef.current = h;
+          setPinnedSpacerHeight(h);
+        }
         toolbarScrollDeltaRef.current = 0;
         lastToolbarScrollYRef.current = currentY;
-        setToolbarActionsHidden(false);
+        return;
+      }
+
+      if (!isToolbarPinnedRef.current) {
+        const h = measureActionsHeight();
+        if (h > 0 && h !== pinnedSpacerHeightRef.current) {
+          pinnedSpacerHeightRef.current = h;
+          setPinnedSpacerHeight(h);
+        }
+        pinnedWidthRef.current = window.innerWidth;
+        isToolbarPinnedRef.current = true;
+        setIsToolbarPinned(true);
+      }
+
+      // Guard bottom-of-page rubber-band overscroll bounce on mobile browsers
+      const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (maxScrollY > 0 && currentY >= maxScrollY - 12) {
+        toolbarScrollDeltaRef.current = 0;
+        lastToolbarScrollYRef.current = currentY;
         return;
       }
 
@@ -3582,7 +3646,7 @@ function SurahDetailPage() {
 
       const delta = currentY - lastToolbarScrollYRef.current;
       lastToolbarScrollYRef.current = currentY;
-      if (Math.abs(delta) < 1) return;
+      if (Math.abs(delta) < 2) return;
 
       if (
         toolbarScrollDeltaRef.current !== 0 &&
@@ -3592,29 +3656,74 @@ function SurahDetailPage() {
       }
       toolbarScrollDeltaRef.current += delta;
 
-      if (toolbarScrollDeltaRef.current >= 28) {
+      const isMobileViewport = window.innerWidth < 1024;
+      const hideThreshold = isMobileViewport ? 52 : 32;
+      const showThreshold = isMobileViewport ? -64 : -28;
+
+      if (toolbarScrollDeltaRef.current >= hideThreshold) {
         toolbarScrollDeltaRef.current = 0;
-        setToolbarActionsHidden((prev) => {
-          if (!prev) {
-            toolbarTransitionCooldownUntilRef.current = now + 360;
-            return true;
-          }
-          return prev;
-        });
-      } else if (toolbarScrollDeltaRef.current <= -20) {
+        if (!toolbarActionsHiddenRef.current) {
+          toolbarTransitionCooldownUntilRef.current = now + 320;
+          toolbarActionsHiddenRef.current = true;
+          setToolbarActionsHidden(true);
+        }
+      } else if (toolbarScrollDeltaRef.current <= showThreshold) {
         toolbarScrollDeltaRef.current = 0;
-        setToolbarActionsHidden((prev) => {
-          if (prev) {
-            toolbarTransitionCooldownUntilRef.current = now + 360;
-            return false;
-          }
-          return prev;
-        });
+        if (toolbarActionsHiddenRef.current) {
+          toolbarTransitionCooldownUntilRef.current = now + 320;
+          toolbarActionsHiddenRef.current = false;
+          setToolbarActionsHidden(false);
+        }
       }
     };
 
+    const handleToolbarScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateStickyToolbar);
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth !== pinnedWidthRef.current) {
+        pinnedWidthRef.current = window.innerWidth;
+        const h = measureActionsHeight();
+        if (h > 0 && h !== pinnedSpacerHeightRef.current) {
+          pinnedSpacerHeightRef.current = h;
+          setPinnedSpacerHeight(h);
+        }
+      }
+      updateStickyToolbar();
+    };
+
+    // Initial measurement so deep links (?ayah=60) preserve exact layout height
+    const initialH = measureActionsHeight();
+    if (initialH > 0) {
+      pinnedSpacerHeightRef.current = initialH;
+      setPinnedSpacerHeight(initialH);
+    }
+    updateStickyToolbar();
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined" && stickyActionsRef.current) {
+      ro = new ResizeObserver(() => {
+        if (!isToolbarPinnedRef.current) {
+          const h = measureActionsHeight();
+          if (h > 0 && h !== pinnedSpacerHeightRef.current) {
+            pinnedSpacerHeightRef.current = h;
+            setPinnedSpacerHeight(h);
+          }
+        }
+      });
+      ro.observe(stickyActionsRef.current);
+    }
+
     window.addEventListener("scroll", handleToolbarScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleToolbarScroll);
+    window.addEventListener("resize", handleResize, { passive: true });
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener("scroll", handleToolbarScroll);
+      window.removeEventListener("resize", handleResize);
+    };
   }, [surahId]);
 
   const ayahScrollSettlingUntilRef = useRef<number>(0);
@@ -3663,11 +3772,17 @@ function SurahDetailPage() {
       if (rect.width === 0 && rect.height === 0) return;
 
       const stickyToolbar = document.getElementById("surah-sticky-toolbar");
-      const toolbarBottom = stickyToolbar
+      const stickyActions = document.getElementById("surah-sticky-actions");
+      const baseBottom = stickyToolbar
         ? stickyToolbar.getBoundingClientRect().bottom
         : window.innerWidth < 1024
-        ? 195
+        ? 152
         : 120;
+      const actionsBottom =
+        !toolbarActionsHiddenRef.current && stickyActions
+          ? stickyActions.getBoundingClientRect().bottom
+          : baseBottom;
+      const toolbarBottom = Math.max(baseBottom, actionsBottom);
       const safeTop = Math.max(toolbarBottom, 64) + 16;
       const bottomReserve = window.innerWidth < 1024 ? 92 : 40;
       const safeBottom = window.innerHeight - bottomReserve;
@@ -5448,15 +5563,22 @@ function SurahDetailPage() {
         )}
       </nav>
 
-      {/* ৩. ফ্লোটিং স্টিকি হেডার (হেডারের নিচে মোবাইল ও ডেস্কটপ উভয় ভিউতে স্টিকি) */}
+      {/* ৩. ফ্লোটিং স্টিকি হেডার (হেডারের নিচে মোবাইল ও ডেস্কটপ উভয় ভিউতে স্টিকি — শূন্য লেআউট শিফট) */}
       <div
         id="surah-sticky-toolbar"
         ref={stickyToolbarRef}
-        className="sticky top-[102px] lg:top-16 z-40 bg-card/95 backdrop-blur-md border border-[#c4aa82]/40 dark:border-border/80 rounded-2xl p-2 sm:px-4 sm:py-2.5 shadow-md transition-all overflow-hidden"
+        style={{ overflowAnchor: "none" }}
+        className="sticky top-[var(--site-header-height,calc(6.25rem+1px))] sm:top-[var(--site-header-height,calc(6.75rem+1px))] lg:top-[var(--site-header-height,calc(4rem+1px))] z-30"
       >
-        <div className="flex flex-col">
-          
-          {/* হেডারের শীর্ষ অংশ (সুরা পরিচিতি + আয়াত জাম্প সার্চ + নেভিগেশন) */}
+        {/* হেডারের শীর্ষ অংশ (সুরা পরিচিতি + আয়াত জাম্প সার্চ + নেভিগেশন — সবসময় স্থির) */}
+        <div
+          id="surah-sticky-top-row"
+          className={`relative z-20 bg-card/95 backdrop-blur-md border border-[#c4aa82]/40 dark:border-border/80 shadow-md p-2 sm:px-4 sm:py-2.5 transition-[border-radius] duration-150 ${
+            isToolbarPinned && toolbarActionsHidden
+              ? "rounded-2xl"
+              : "rounded-t-2xl border-b-0"
+          }`}
+        >
           <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
             <div className="flex items-center gap-2 min-w-0 flex-1">
               <span className="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-md bg-muted font-bold text-xs text-foreground shrink-0">
@@ -5537,19 +5659,26 @@ function SurahDetailPage() {
               </div>
             </div>
           </div>
+        </div>
 
-          {/* বাটনের অংশ (পড়ার সময় নিচে নামলে স্মুথলি হাইড হয়, ওপরে উঠলে পুনরায় দৃশ্যমান হয়) */}
-          <div
-            id="surah-sticky-actions"
-            aria-hidden={toolbarActionsHidden}
-            className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${
-              toolbarActionsHidden
-                ? "grid-rows-[0fr] opacity-0 pointer-events-none"
-                : "grid-rows-[1fr] opacity-100"
-            }`}
-          >
-            <div className="overflow-hidden min-h-0">
-              <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 mt-2 pt-2 border-t border-border/30">
+        {/* বাটনের অংশ (পিন অবস্থায় ডকুমেন্ট ফ্লো-এর বাইরে থেকে GPU দিয়ে স্মুথলি হাইড/শো হয়, তাই স্ক্রল জাম্প বা টানাপোড়েন হয় না) */}
+        <div
+          id="surah-sticky-actions"
+          ref={stickyActionsRef}
+          aria-hidden={isToolbarPinned && toolbarActionsHidden}
+          inert={isToolbarPinned && toolbarActionsHidden}
+          style={{ overflowAnchor: "none" }}
+          className={
+            isToolbarPinned
+              ? `absolute left-0 right-0 top-full z-10 bg-card/95 backdrop-blur-md border border-t-0 border-[#c4aa82]/40 dark:border-border/80 rounded-b-2xl px-2 pb-2 sm:px-4 sm:pb-2.5 shadow-md transition-[transform,opacity] duration-200 ease-out ${
+                  toolbarActionsHidden
+                    ? "-translate-y-2 opacity-0 pointer-events-none"
+                    : "translate-y-0 opacity-100"
+                }`
+              : "relative z-10 bg-card/95 backdrop-blur-md border border-t-0 border-[#c4aa82]/40 dark:border-border/80 rounded-b-2xl px-2 pb-2 sm:px-4 sm:pb-2.5 shadow-md"
+          }
+        >
+          <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 pt-2 border-t border-border/30">
             {isAudioRestrictedForVisitor ? (
               <div
                 onClick={() => {
@@ -5814,11 +5943,18 @@ function SurahDetailPage() {
                 )}
               </Button>
             )}
-              </div>
-            </div>
           </div>
         </div>
       </div>
+
+      {isToolbarPinned && pinnedSpacerHeight > 0 && (
+        <div
+          id="surah-sticky-spacer"
+          aria-hidden="true"
+          className="!mt-0 shrink-0"
+          style={{ height: `${pinnedSpacerHeight}px`, overflowAnchor: "none" }}
+        />
+      )}
 
 
 

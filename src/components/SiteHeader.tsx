@@ -158,6 +158,23 @@ export function SiteHeader() {
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [avatarLoadError, setAvatarLoadError] = useState(false);
   const profileMenuRef = React.useRef<HTMLDivElement>(null);
+  const siteHeaderRef = React.useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = siteHeaderRef.current;
+    if (!el || typeof document === "undefined") return;
+    const syncHeaderHeight = () => {
+      const h = Math.round(el.getBoundingClientRect().height);
+      if (h > 0) {
+        document.documentElement.style.setProperty("--site-header-height", `${h}px`);
+      }
+    };
+    syncHeaderHeight();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(syncHeaderHeight);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const { user } = useSession();
   const routerState = useRouterState();
   const navigate = useNavigate();
@@ -265,7 +282,11 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className={`${headerSettings?.stickyHeader !== false ? "sticky top-0" : "relative"} z-40 w-full border-b border-white/15 bg-black text-[#e0ceba] backdrop-blur-md transition-colors`}>
+      <header
+        ref={siteHeaderRef}
+        data-site-header="true"
+        className={`${headerSettings?.stickyHeader !== false ? "sticky top-0" : "relative"} z-40 w-full border-b border-white/15 bg-black text-[#e0ceba] backdrop-blur-md transition-colors`}
+      >
         {/* জরুরি নোটিশ / ঘোষণা বার (যদি সক্রিয় থাকে) */}
         {headerSettings?.announcement?.enabled && headerSettings?.announcement?.text && (
           <div className="bg-primary/95 text-primary-foreground py-1.5 px-4 text-center text-xs font-medium flex items-center justify-center gap-2 border-b border-primary/20">
