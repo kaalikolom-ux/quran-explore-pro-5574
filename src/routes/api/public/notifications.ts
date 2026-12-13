@@ -136,7 +136,7 @@ async function buildNotificationsFromD1(): Promise<{
       WHERE a.published = 1 AND a.deleted_at IS NULL
         AND COALESCE(a.updated_at, a.published_at, a.created_at) IS NOT NULL
       ORDER BY event_ts DESC
-      LIMIT 30`
+      LIMIT 40`
     ),
     d1Query<any>(
       `SELECT
@@ -155,7 +155,7 @@ async function buildNotificationsFromD1(): Promise<{
       FROM verse_translations
       GROUP BY surah, ayah
       ORDER BY event_ts DESC
-      LIMIT 30`
+      LIMIT 50`
     ),
     d1Query<any>(
       `SELECT
@@ -168,7 +168,7 @@ async function buildNotificationsFromD1(): Promise<{
       FROM ayah_metadata
       WHERE updated_at IS NOT NULL
       ORDER BY event_ts DESC
-      LIMIT 20`
+      LIMIT 30`
     ),
     d1Query<any>(
       `SELECT
@@ -181,7 +181,7 @@ async function buildNotificationsFromD1(): Promise<{
       WHERE updated_at IS NOT NULL
       GROUP BY surah, ayah
       ORDER BY event_ts DESC
-      LIMIT 15`
+      LIMIT 25`
     ),
     d1Query<any>(
       `SELECT
@@ -194,7 +194,7 @@ async function buildNotificationsFromD1(): Promise<{
       WHERE updated_at IS NOT NULL
       GROUP BY surah, ayah
       ORDER BY event_ts DESC
-      LIMIT 15`
+      LIMIT 25`
     ).catch(() => []),
   ]);
 
@@ -510,7 +510,7 @@ export const Route = createFileRoute("/api/public/notifications")({
         try {
           const url = new URL(request.url);
           const fresh = url.searchParams.has("fresh") || url.searchParams.has("_t");
-          const limit = Math.min(50, Math.max(10, parseInt(url.searchParams.get("limit") || "35", 10) || 35));
+          const limit = Math.min(100, Math.max(10, parseInt(url.searchParams.get("limit") || "50", 10) || 50));
 
           const hasD1 = Boolean(getD1Database());
           const rawData = hasD1

@@ -25,7 +25,7 @@ import {
   Zap,
   Sliders,
 } from "lucide-react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { usePrefs } from "@/lib/prefs";
 import { useIsAdmin, signOutFast, useSession } from "@/lib/auth";
 import { toast } from "sonner";
@@ -33,15 +33,10 @@ import { useCategories, useMenuItems } from "@/lib/menu";
 import { useFeaturedArticles } from "@/lib/featuredArticles";
 import { formatNumberBn } from "@/lib/visitorTracker";
 import { ARTICLE_TOPICS } from "@/lib/articleTopics";
-import { scrollToHero, scheduleOnFirstInteractionOrIdle } from "@/lib/utils";
+import { scrollToHero } from "@/lib/utils";
 import {
-  countUnreadNotifications,
-  fetchSiteNotifications,
-  getStoredNotificationsLastSeenMs,
-  NOTIFICATIONS_SEEN_EVENT,
-  NOTIFICATIONS_UPDATED_EVENT,
-  setStoredNotificationsLastSeenMs,
-  toBnDigits,
+  formatNotificationBadgeCount,
+  useSiteNotifications,
 } from "@/lib/notifications";
 
 const LazyNotificationsSheet = React.lazy(() =>
@@ -61,154 +56,12 @@ export function SiteBottomBar() {
   const [featuredAccordionOpen, setFeaturedAccordionOpen] = useState(false);
   const [topicsAccordionOpen, setTopicsAccordionOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [notifOpen, setNotifOpen] = useState(false);
-  const [notifReady, setNotifReady] = useState(false);
-  const [isManualSyncing, setIsManualSyncing] = useState(false);
-  const isSyncingFromDrawerRef = React.useRef(false);
-  const [lastSeenMs, setLastSeenMs] = useState<number>(0);
-  const [openSessionBaselineMs, setOpenSessionBaselineMs] = useState<number>(0);
+  const notifications = useSiteNotifications(lang);
   const { user } = useSession();
   const routerState = useRouterState();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const currentPath = routerState.location.pathname;
-
-  useEffect(() => {
-    setLastSeenMs(getStoredNotificationsLastSeenMs());
-    const cleanupIdle = scheduleOnFirstInteractionOrIdle(() => setNotifReady(true), 30000);
-    const syncSeen = () => setLastSeenMs(getStoredNotificationsLastSeenMs());
-    window.addEventListener(NOTIFICATIONS_SEEN_EVENT, syncSeen);
-    return () => {
-      cleanupIdle();
-      window.removeEventListener(NOTIFICATIONS_SEEN_EVENT, syncSeen);
-    };
-  }, []);
-
-  const notificationsQuery = useQuery({
-    queryKey: ["site-notifications", 35],
-    queryFn: () => fetchSiteNotifications(35, false),
-    enabled: notifReady || notifOpen,
-    staleTime: 60 * 1000,
-    refetchOnWindowFocus: false,
-  });
-
-  useEffect(() => {
-    const handleContentUpdated = () => {
-      if (isSyncingFromDrawerRef.current) return;
-      setNotifReady(true);
-      void queryClient.fetchQuery({
-        queryKey: ["site-notifications", 35],
-        queryFn: () => fetchSiteNotifications(35, true),
-      });
-    };
-    window.addEventListener("quran:verses-synced", handleContentUpdated);
-    window.addEventListener("quran:articles-synced", handleContentUpdated);
-    window.addEventListener(NOTIFICATIONS_UPDATED_EVENT, handleContentUpdated);
-    return () => {
-      window.removeEventListener("quran:verses-synced", handleContentUpdated);
-      window.removeEventListener("quran:articles-synced", handleContentUpdated);
-      window.removeEventListener(NOTIFICATIONS_UPDATED_EVENT, handleContentUpdated);
-    };
-  }, [queryClient]);
-
-  useEffect(() => {
-    if (!notifOpen) return;
-    const latestMs = notificationsQuery.data?.latest_ms || 0;
-    if (latestMs > 0) {
-      const current = getStoredNotificationsLastSeenMs();
-      if (latestMs > current) {
-        setStoredNotificationsLastSeenMs(latestMs);
-        setLastSeenMs(latestMs);
-      }
-    }
-  }, [notifOpen, notificationsQuery.data?.latest_ms]);
-
-  const unreadNotificationsCount = countUnreadNotifications(
-    notificationsQuery.data?.items ?? [],
-    lastSeenMs
-  );
-
-  const handleOpenNotifications = () => {
-    const currentSeen = getStoredNotificationsLastSeenMs();
-    const items = notificationsQuery.data?.items ?? [];
-    const latestMs = notificationsQuery.data?.latest_ms || 0;
-    const fallbackBaseline =
-      items.length > 0 ? Math.max(0, Date.now() - 30 * 24 * 60 * 60 * 1000) : 0;
-    setOpenSessionBaselineMs(currentSeen > 0 ? currentSeen : fallbackBaseline);
-    setNotifReady(true);
-    setNotifOpen(true);
-    if (latestMs > 0) {
-      setStoredNotificationsLastSeenMs(latestMs);
-      setLastSeenMs(Math.max(currentSeen, latestMs));
-    }
-  };
-
-  const handleRefreshNotifications = async () => {
-    if (isManualSyncing) return;
-    if (typeof navigator !== "undefined" && !navigator.onLine) {
-      toast.warning(
-        lang === "bn"
-          ? "অফলাইন মোড সক্রিয় — ইন্টারনেট সংযোগ পেলে সিঙ্ক হবে"
-          : "Offline mode active — will sync when online"
-      );
-      return;
-    }
-
-    setIsManualSyncing(true);
-    isSyncingFromDrawerRef.current = true;
-    const syncTask = (async () => {
-      const freshPromise = queryClient
-        .fetchQuery({
-          queryKey: ["site-notifications", 35],
-          queryFn: () => fetchSiteNotifications(35, true),
-          staleTime: 0,
-        })
-        .then((freshData) => {
-          const currentSeen = getStoredNotificationsLastSeenMs();
-          if (freshData?.latest_ms > currentSeen && notifOpen) {
-            setStoredNotificationsLastSeenMs(freshData.latest_ms);
-            setLastSeenMs(freshData.latest_ms);
-          }
-          return freshData;
-        });
-
-      const dualSyncPromise = import("@/lib/dualSupportSync")
-        .then(({ performDualSync }) => performDualSync(queryClient))
-        .catch(() => false);
-
-      const [freshData] = await Promise.all([freshPromise, dualSyncPromise]);
-      return freshData;
-    })();
-
-    try {
-      await toast.promise(syncTask, {
-        loading:
-          lang === "bn"
-            ? "নোটিফিকেশন, আর্টিকেল ও অনুবাদ সিঙ্ক হচ্ছে..."
-            : "Syncing notifications, articles & translations...",
-        success:
-          lang === "bn"
-            ? "সর্বশেষ নোটিফিকেশন, আর্টিকেল ও অনুবাদ সিঙ্ক সম্পন্ন হয়েছে!"
-            : "Notifications, articles & translations synced!",
-        error:
-          lang === "bn"
-            ? "সিঙ্ক করতে সমস্যা হয়েছে — আবার চেষ্টা করুন"
-            : "Sync failed — please try again",
-      });
-    } catch {
-      // toast.promise handles error state cleanly
-    } finally {
-      isSyncingFromDrawerRef.current = false;
-      setIsManualSyncing(false);
-    }
-  };
-
-  const handleMarkAllNotificationsRead = () => {
-    const latestMs = notificationsQuery.data?.latest_ms || Date.now();
-    setStoredNotificationsLastSeenMs(latestMs);
-    setLastSeenMs(latestMs);
-    setOpenSessionBaselineMs(latestMs);
-  };
 
   // Global custom event listeners to toggle/open/close menu from anywhere
   useEffect(() => {
@@ -301,30 +154,32 @@ export function SiteBottomBar() {
           {/* ১. নোটিফিকেশন ও আপডেট তালিকা */}
           <button
             type="button"
-            onClick={handleOpenNotifications}
-            title={lang === "bn" ? "নোটিফিকেশন ও আপডেট" : "Notifications & Updates"}
+            onClick={notifications.openNotifications}
+            title={
+              notifications.unreadCount > 0
+                ? lang === "bn"
+                  ? `নোটিফিকেশন ও আপডেট (${formatNotificationBadgeCount(notifications.unreadCount, "bn")}টি নতুন)`
+                  : `Notifications & Updates (${notifications.unreadCount} unread)`
+                : lang === "bn"
+                ? "নোটিফিকেশন ও আপডেট"
+                : "Notifications & Updates"
+            }
             aria-label={lang === "bn" ? "নোটিফিকেশন ও আপডেট" : "Notifications & Updates"}
-            aria-expanded={notifOpen}
+            aria-expanded={notifications.notifOpen}
             data-testid="bottom-bar-notifications-button"
             className={`relative flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
-              notifOpen
+              notifications.notifOpen
                 ? "golden-active font-bold shadow-xs"
                 : "golden-hover text-[#e0ceba]"
             }`}
           >
             <Bell className="size-5" />
-            {unreadNotificationsCount > 0 && (
+            {notifications.unreadCount > 0 && (
               <span
                 data-testid="bottom-bar-notifications-badge"
                 className="absolute top-1.5 right-1.5 min-w-4 h-4 px-1 inline-flex items-center justify-center rounded-full bg-[#b88e58] text-black text-[9px] font-bold leading-none ring-2 ring-black pointer-events-none"
               >
-                {unreadNotificationsCount > 9
-                  ? lang === "bn"
-                    ? "৯+"
-                    : "9+"
-                  : lang === "bn"
-                  ? toBnDigits(unreadNotificationsCount)
-                  : unreadNotificationsCount}
+                {formatNotificationBadgeCount(notifications.unreadCount, lang)}
               </span>
             )}
             <span className="sr-only">
@@ -708,18 +563,20 @@ export function SiteBottomBar() {
           </div>
         </div>
       )}
-      {notifOpen && (
+      {notifications.notifOpen && (
         <React.Suspense fallback={null}>
           <LazyNotificationsSheet
-            open={notifOpen}
-            onOpenChange={setNotifOpen}
-            data={notificationsQuery.data}
-            isLoading={notificationsQuery.isLoading}
-            isFetching={notificationsQuery.isFetching || isManualSyncing}
-            error={notificationsQuery.error instanceof Error ? notificationsQuery.error : null}
-            unseenBaselineMs={openSessionBaselineMs}
-            onRefresh={handleRefreshNotifications}
-            onMarkAllRead={handleMarkAllNotificationsRead}
+            open={notifications.notifOpen}
+            onOpenChange={notifications.setNotifOpen}
+            data={notifications.data}
+            isLoading={notifications.isLoading}
+            isFetching={notifications.isFetching}
+            error={notifications.error}
+            unseenBaselineMs={notifications.baselineMs}
+            readKeys={notifications.readKeys}
+            onSelectItem={notifications.markItemRead}
+            onRefresh={notifications.refreshAndSync}
+            onMarkAllRead={notifications.markAllRead}
           />
         </React.Suspense>
       )}

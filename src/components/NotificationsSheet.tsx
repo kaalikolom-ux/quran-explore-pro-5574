@@ -21,6 +21,7 @@ import { usePrefs } from "@/lib/prefs";
 import { useDualSyncStatus } from "@/lib/dualSupportSync";
 import {
   formatNotificationTimeLabel,
+  isNotificationUnread,
   toBnDigits,
   type NotificationsFeedResponse,
   type SiteNotificationItem,
@@ -34,6 +35,8 @@ interface NotificationsSheetProps {
   isFetching: boolean;
   error?: Error | null | undefined;
   unseenBaselineMs: number;
+  readKeys: Set<string>;
+  onSelectItem: (item: SiteNotificationItem) => void;
   onRefresh: () => void;
   onMarkAllRead: () => void;
 }
@@ -48,6 +51,8 @@ export function NotificationsSheet({
   isFetching,
   error,
   unseenBaselineMs,
+  readKeys,
+  onSelectItem,
   onRefresh,
   onMarkAllRead,
 }: NotificationsSheetProps) {
@@ -89,10 +94,10 @@ export function NotificationsSheet({
     [items]
   );
 
-  const unseenInView = useMemo(() => {
-    if (!unseenBaselineMs) return 0;
-    return items.filter((i) => i.timestamp_ms > unseenBaselineMs).length;
-  }, [items, unseenBaselineMs]);
+  const unseenInView = useMemo(
+    () => items.filter((i) => isNotificationUnread(i, unseenBaselineMs, readKeys)).length,
+    [items, unseenBaselineMs, readKeys]
+  );
 
   const tabs: Array<{ id: NotificationFilter; labelBn: string; labelEn: string; count: number }> = [
     { id: "all", labelBn: "সবগুলো", labelEn: "All", count: counts.all },
@@ -102,7 +107,7 @@ export function NotificationsSheet({
 
   const renderItemCard = (item: SiteNotificationItem) => {
     const isAdded = item.action === "added";
-    const isUnread = unseenBaselineMs > 0 ? item.timestamp_ms > unseenBaselineMs : false;
+    const isUnread = isNotificationUnread(item, unseenBaselineMs, readKeys);
     const title = lang === "bn" ? item.title_bn : item.title_en;
     const subtitle = lang === "bn" ? item.subtitle_bn : item.subtitle_en;
     const badge = lang === "bn" ? item.badge_bn : item.badge_en;
@@ -192,6 +197,11 @@ export function NotificationsSheet({
       </div>
     );
 
+    const handleItemClick = () => {
+      onSelectItem(item);
+      onOpenChange(false);
+    };
+
     if (item.kind === "translation" && item.surah && item.ayah) {
       return (
         <Link
@@ -200,7 +210,7 @@ export function NotificationsSheet({
           params={{ id: String(item.surah) }}
           search={{ ayah: Number(item.ayah) }}
           hash={`ayah-${item.ayah}`}
-          onClick={() => onOpenChange(false)}
+          onClick={handleItemClick}
           className="block"
         >
           {cardContent}
@@ -214,7 +224,7 @@ export function NotificationsSheet({
           key={item.id}
           to="/articles/$slug"
           params={{ slug: item.slug }}
-          onClick={() => onOpenChange(false)}
+          onClick={handleItemClick}
           className="block"
         >
           {cardContent}
@@ -226,7 +236,7 @@ export function NotificationsSheet({
       <a
         key={item.id}
         href={item.href}
-        onClick={() => onOpenChange(false)}
+        onClick={handleItemClick}
         className="block"
       >
         {cardContent}

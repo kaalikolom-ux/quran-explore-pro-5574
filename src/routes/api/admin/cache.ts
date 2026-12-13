@@ -82,6 +82,7 @@ async function purgeWorkerEdgeCache(requestUrl: string): Promise<number> {
       "/contact",
       "/api/public/articles",
       "/api/public/notifications",
+      "/api/public/notifications?limit=50",
       "/api/public/notifications?limit=35",
       "/api/public/settings",
       "/api/public/categories",

@@ -36,6 +36,7 @@ import {
   Loader2,
   ChevronDown,
   RefreshCw,
+  Bell,
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { usePrefs, type ThemeMode } from "@/lib/prefs";
@@ -49,6 +50,10 @@ import { formatNumberBn } from "@/lib/visitorTracker";
 import { QuranExplorerLogo } from "@/components/QuranExplorerLogo";
 import { ARTICLE_TOPICS } from "@/lib/articleTopics";
 import { scrollToHero, scheduleOnFirstInteractionOrIdle } from "@/lib/utils";
+import {
+  formatNotificationBadgeCount,
+  useSiteNotifications,
+} from "@/lib/notifications";
 
 const TOPIC_ICONS: Record<string, any> = {
   Sparkles,
@@ -71,6 +76,11 @@ const AyahPhotoCardDialog = React.lazy(() =>
 const GlobalSearchDialog = React.lazy(() =>
   import("@/components/GlobalSearchDialog").then((m) => ({
     default: m.GlobalSearchDialog,
+  }))
+);
+const LazyNotificationsSheet = React.lazy(() =>
+  import("@/components/NotificationsSheet").then((m) => ({
+    default: m.NotificationsSheet,
   }))
 );
 import { QuranLogoBadge } from "@/components/QuranLogoBadge";
@@ -462,6 +472,7 @@ export function SiteHeader() {
     saveUserPrefsToCloud,
   } = usePrefs();
   const { bookmarks } = useBookmarks();
+  const notifications = useSiteNotifications(lang);
   const { data: headerSettings } = useHeaderSettings();
   const { isAdmin } = useIsAdmin();
   const categoriesQuery = useCategories();
@@ -648,8 +659,8 @@ export function SiteHeader() {
           </div>
         )}
 
-        {/* টপ ন্যাভবার কন্টেইনার (lg+ এ ৩-কলাম সুষম গ্রিড যাতে হোম থেকে যোগাযোগ মেন্যু একদম সেন্টার্ড থাকে) */}
-        <div className="w-full flex h-14 sm:h-16 items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-3 px-2 sm:px-4 lg:px-4 xl:px-5 2xl:px-8">
+        {/* টপ ন্যাভবার কন্টেইনার (lg+ এ ৩-অংশের সুষম ফ্লেক্স যাতে লোগো ও অ্যাকশন বাটনের মাঝখানে মেন্যু একদম সেন্টার্ড থাকে) */}
+        <div className="w-full flex h-14 sm:h-16 items-center justify-between lg:gap-3 xl:gap-4 px-2 sm:px-4 lg:px-4 xl:px-5 2xl:px-8">
           
           {/* লোগো ও ব্র্যান্ডিং (Left side - সবসময় সম্পূর্ণ দৃশ্যমান, shrink-0) */}
           <Link 
@@ -664,14 +675,17 @@ export function SiteHeader() {
                 scrollToHero();
               }
             }}
-            className="relative z-10 group flex items-center gap-2 sm:gap-2.5 shrink-0 select-none mr-2 lg:mr-0 lg:justify-self-start cursor-pointer"
+            className="relative z-10 group flex items-center gap-2 sm:gap-2.5 shrink-0 select-none mr-2 lg:mr-0 cursor-pointer"
           >
             <QuranLogoBadge className="h-8.5 w-8.5 sm:h-9.5 sm:w-9.5 rounded-[5px] shrink-0" iconClassName="size-4.5 sm:size-5" />
             <QuranExplorerLogo size="md" onDarkSurface />
           </Link>
 
-          {/* প্রধান ন্যাভিগেশন মেনু (ডেস্কটপ - lg স্ক্রিন থেকে দৃশ্যমান — একদম মাঝখানে সেন্টার্ড) */}
-          <nav className="hidden lg:flex lg:justify-self-center items-center justify-center gap-0.5 xl:gap-1.5 2xl:gap-2 min-w-0">
+          {/* প্রধান ন্যাভিগেশন মেনু (ডেস্কটপ - lg স্ক্রিন থেকে দৃশ্যমান — দুই পাশের সমান দূরত্বে সেন্টার্ড) */}
+          <nav
+            aria-label="Primary Desktop Navigation"
+            className="hidden lg:flex flex-1 items-center justify-center gap-0.5 xl:gap-1.5 2xl:gap-2 min-w-0"
+          >
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive = currentPath === item.to || (item.to !== "/" && currentPath.startsWith(item.to));
@@ -1074,7 +1088,7 @@ export function SiteHeader() {
           </nav>
 
           {/* ডান পাশের ডেস্কটপ অ্যাকশন আইকনসমূহ */}
-          <div className="hidden lg:flex lg:justify-self-end items-center gap-1 sm:gap-1.5 2xl:gap-2 shrink-0 z-10">
+          <div className="hidden lg:flex items-center gap-1 sm:gap-1.5 2xl:gap-2 shrink-0 z-10">
             
             {/* ১. Theme (ডেস্কটপ) */}
             <button
@@ -1111,7 +1125,7 @@ export function SiteHeader() {
                 onClick={() => setSearchOpen(true)}
                 title={lang === "bn" ? "কুরআন, বিষয় ও আর্টিকেল খুঁজুন (Ctrl + K)" : "Search Quran, Topics & Articles (Ctrl + K)"}
                 aria-label="Search"
-                className="btn-logo-outline group flex size-8.5 2xl:w-auto 2xl:px-2.5 items-center justify-center rounded-xl transition-all cursor-pointer text-xs shrink-0 active:scale-95"
+                className="btn-logo-outline group flex size-8 xl:size-8.5 2xl:w-auto 2xl:px-2.5 items-center justify-center rounded-xl transition-all cursor-pointer text-xs shrink-0 active:scale-95"
               >
                 <Search className="size-3.5 sm:size-4 text-[#e0ceba] group-hover:scale-110 transition-transform" />
                 <span className="hidden 2xl:inline font-medium text-[11px] ml-1.5 font-semibold">
@@ -1123,8 +1137,45 @@ export function SiteHeader() {
               </button>
             )}
 
-            {/* ৪. Sync (ডেস্কটপ ডুয়াল সাপোর্ট অফলাইন/অনলাইন সিঙ্ক আইকন বাটন — ডিফার্ড লেজি লোড) */}
-            <DeferredDualSupportSyncBadge className="flex shrink-0 size-8.5" lang={lang} />
+            {/* ৪. Notifications (ডেস্কটপ নোটিফিকেশন ও আপডেট — সার্চ ও সিঙ্ক বাটনের মাঝখানে) */}
+            <button
+              type="button"
+              onClick={notifications.openNotifications}
+              data-testid="desktop-notifications-button"
+              aria-haspopup="dialog"
+              aria-expanded={notifications.notifOpen}
+              title={
+                notifications.unreadCount > 0
+                  ? lang === "bn"
+                    ? `নোটিফিকেশন ও আপডেট (${formatNotificationBadgeCount(notifications.unreadCount, "bn")}টি নতুন)`
+                    : `Notifications & Updates (${notifications.unreadCount} unread)`
+                  : lang === "bn"
+                  ? "নোটিফিকেশন ও আপডেট"
+                  : "Notifications & Updates"
+              }
+              aria-label={lang === "bn" ? "নোটিফিকেশন ও আপডেট" : "Notifications & Updates"}
+              className={`relative group flex size-8 xl:size-8.5 items-center justify-center rounded-xl border transition-all cursor-pointer shrink-0 active:scale-95 ${
+                notifications.notifOpen
+                  ? "golden-active font-bold shadow-xs"
+                  : "btn-logo-outline"
+              }`}
+            >
+              <Bell className="size-3.5 sm:size-4 text-[#e0ceba] group-hover:scale-110 transition-transform" />
+              {notifications.unreadCount > 0 && (
+                <span
+                  data-testid="desktop-notifications-badge"
+                  className="absolute -top-1 -right-1 min-w-4 h-4 px-1 inline-flex items-center justify-center rounded-full bg-[#b88e58] text-black text-[9px] font-bold leading-none ring-2 ring-black pointer-events-none"
+                >
+                  {formatNotificationBadgeCount(notifications.unreadCount, lang)}
+                </span>
+              )}
+              <span className="sr-only">
+                {lang === "bn" ? "নোটিফিকেশন ও আপডেট" : "Notifications & Updates"}
+              </span>
+            </button>
+
+            {/* ৫. Sync (ডেস্কটপ ডুয়াল সাপোর্ট অফলাইন/অনলাইন সিঙ্ক আইকন বাটন — ডিফার্ড লেজি লোড) */}
+            <DeferredDualSupportSyncBadge className="flex shrink-0 size-8 xl:size-8.5" lang={lang} />
 
             {/* ৫. ডেস্কটপ এডমিন ড্যাশবোর্ড / সেটিংস বাটন */}
             {user && isAdmin ? (
@@ -1322,6 +1373,25 @@ export function SiteHeader() {
       {searchOpen && (
         <React.Suspense fallback={null}>
           <GlobalSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+        </React.Suspense>
+      )}
+
+      {/* ডেস্কটপ নোটিফিকেশন ও আপডেট ড্রয়ার (অন-ডিমান্ড লেজি লোড) */}
+      {notifications.notifOpen && (
+        <React.Suspense fallback={null}>
+          <LazyNotificationsSheet
+            open={notifications.notifOpen}
+            onOpenChange={notifications.setNotifOpen}
+            data={notifications.data}
+            isLoading={notifications.isLoading}
+            isFetching={notifications.isFetching}
+            error={notifications.error}
+            unseenBaselineMs={notifications.baselineMs}
+            readKeys={notifications.readKeys}
+            onSelectItem={notifications.markItemRead}
+            onRefresh={notifications.refreshAndSync}
+            onMarkAllRead={notifications.markAllRead}
+          />
         </React.Suspense>
       )}
     </>

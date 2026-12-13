@@ -1224,6 +1224,7 @@ export default {
             "/articles",
             "/api/public/articles",
             "/api/public/notifications",
+            "/api/public/notifications?limit=50",
             "/api/public/notifications?limit=35",
             "/api/public/categories",
             "/api/public/settings",
