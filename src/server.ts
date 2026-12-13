@@ -1219,14 +1219,23 @@ export default {
         cacheEpoch++;
         if (cfCache) {
           const host = url.hostname || "quraan.bd";
-          const pathsToPurge = ["/", "/articles", "/api/public/articles", "/api/public/categories", "/api/public/settings"];
+          const pathsToPurge = [
+            "/",
+            "/articles",
+            "/api/public/articles",
+            "/api/public/notifications",
+            "/api/public/notifications?limit=35",
+            "/api/public/categories",
+            "/api/public/settings",
+          ];
           dispatchWaitUntil(
             Promise.allSettled(
-              pathsToPurge.map((p) =>
-                cfCache.delete(
-                  new Request(`https://${host}${p}?__cf_v=${prevVersion}`, { method: "GET" }),
-                ),
-              ),
+              pathsToPurge.map((p) => {
+                const sep = p.includes("?") ? "&" : "?";
+                return cfCache.delete(
+                  new Request(`https://${host}${p}${sep}__cf_v=${prevVersion}`, { method: "GET" }),
+                );
+              }),
             ),
           );
         }

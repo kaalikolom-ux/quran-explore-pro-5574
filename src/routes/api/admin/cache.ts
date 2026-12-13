@@ -81,6 +81,8 @@ async function purgeWorkerEdgeCache(requestUrl: string): Promise<number> {
       "/readme",
       "/contact",
       "/api/public/articles",
+      "/api/public/notifications",
+      "/api/public/notifications?limit=35",
       "/api/public/settings",
       "/api/public/categories",
       "/api/public/authors",

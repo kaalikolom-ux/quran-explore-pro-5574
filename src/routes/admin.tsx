@@ -71,6 +71,7 @@ import { useIsAdmin, useSession, signOutFast, getStoredAuthToken } from "@/lib/a
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { SURAH_META_MAP } from "@/lib/surahMeta";
+import { dispatchNotificationsUpdated } from "@/lib/notifications";
 import { useCategories } from "@/lib/menu";
 import { queuePendingSync, cacheDynamicArticles, getCachedDynamicArticles } from "@/lib/dualSupportSync";
 import { useAppDesignSettings } from "@/lib/designSync";
@@ -3587,6 +3588,7 @@ function ArticlesAdmin({
       queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
       queryClient.invalidateQueries({ queryKey: ["articles"] });
       queryClient.invalidateQueries({ queryKey: ["admin-tags-selector-list"] });
+      dispatchNotificationsUpdated();
       setForm({ ...EMPTY });
       setEditingId(null);
       setAuthorId("");
@@ -5078,6 +5080,7 @@ function TranslationsAdmin() {
       const sNum = Number(surah);
       const aNum = Number(ayah);
       setEditingTranslationId(null);
+      dispatchNotificationsUpdated();
 
       // React Query ও অফলাইন ক্যাশে তাৎক্ষণিক সিঙ্ক যাতে রিডার পেজ ০ মিলিসেকেন্ডে আপডেট পায়
       try {

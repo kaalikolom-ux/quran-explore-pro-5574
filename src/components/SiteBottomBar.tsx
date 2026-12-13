@@ -12,6 +12,7 @@ import {
   X,
   LogIn,
   LogOut,
+  Bell,
   CircleUserRound,
   LayoutGrid,
   Compass,
@@ -24,7 +25,7 @@ import {
   Zap,
   Sliders,
 } from "lucide-react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { usePrefs } from "@/lib/prefs";
 import { useIsAdmin, signOutFast, useSession } from "@/lib/auth";
 import { toast } from "sonner";
@@ -32,7 +33,22 @@ import { useCategories, useMenuItems } from "@/lib/menu";
 import { useFeaturedArticles } from "@/lib/featuredArticles";
 import { formatNumberBn } from "@/lib/visitorTracker";
 import { ARTICLE_TOPICS } from "@/lib/articleTopics";
-import { scrollToHero } from "@/lib/utils";
+import { scrollToHero, scheduleOnFirstInteractionOrIdle } from "@/lib/utils";
+import {
+  countUnreadNotifications,
+  fetchSiteNotifications,
+  getStoredNotificationsLastSeenMs,
+  NOTIFICATIONS_SEEN_EVENT,
+  NOTIFICATIONS_UPDATED_EVENT,
+  setStoredNotificationsLastSeenMs,
+  toBnDigits,
+} from "@/lib/notifications";
+
+const LazyNotificationsSheet = React.lazy(() =>
+  import("@/components/NotificationsSheet").then((m) => ({
+    default: m.NotificationsSheet,
+  }))
+);
 
 export function SiteBottomBar() {
   const { lang } = usePrefs();
@@ -45,11 +61,96 @@ export function SiteBottomBar() {
   const [featuredAccordionOpen, setFeaturedAccordionOpen] = useState(false);
   const [topicsAccordionOpen, setTopicsAccordionOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [notifReady, setNotifReady] = useState(false);
+  const [lastSeenMs, setLastSeenMs] = useState<number>(0);
+  const [openSessionBaselineMs, setOpenSessionBaselineMs] = useState<number>(0);
   const { user } = useSession();
   const routerState = useRouterState();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const currentPath = routerState.location.pathname;
+
+  useEffect(() => {
+    setLastSeenMs(getStoredNotificationsLastSeenMs());
+    const cleanupIdle = scheduleOnFirstInteractionOrIdle(() => setNotifReady(true), 30000);
+    const syncSeen = () => setLastSeenMs(getStoredNotificationsLastSeenMs());
+    window.addEventListener(NOTIFICATIONS_SEEN_EVENT, syncSeen);
+    return () => {
+      cleanupIdle();
+      window.removeEventListener(NOTIFICATIONS_SEEN_EVENT, syncSeen);
+    };
+  }, []);
+
+  const notificationsQuery = useQuery({
+    queryKey: ["site-notifications", 35],
+    queryFn: () => fetchSiteNotifications(35, false),
+    enabled: notifReady || notifOpen,
+    staleTime: 60 * 1000,
+    refetchOnWindowFocus: false,
+  });
+
+  useEffect(() => {
+    const handleContentUpdated = () => {
+      setNotifReady(true);
+      void queryClient.fetchQuery({
+        queryKey: ["site-notifications", 35],
+        queryFn: () => fetchSiteNotifications(35, true),
+      });
+    };
+    window.addEventListener("quran:verses-synced", handleContentUpdated);
+    window.addEventListener(NOTIFICATIONS_UPDATED_EVENT, handleContentUpdated);
+    return () => {
+      window.removeEventListener("quran:verses-synced", handleContentUpdated);
+      window.removeEventListener(NOTIFICATIONS_UPDATED_EVENT, handleContentUpdated);
+    };
+  }, [queryClient]);
+
+  useEffect(() => {
+    if (!notifOpen) return;
+    const latestMs = notificationsQuery.data?.latest_ms || 0;
+    if (latestMs > 0) {
+      const current = getStoredNotificationsLastSeenMs();
+      if (latestMs > current) {
+        setStoredNotificationsLastSeenMs(latestMs);
+        setLastSeenMs(latestMs);
+      }
+    }
+  }, [notifOpen, notificationsQuery.data?.latest_ms]);
+
+  const unreadNotificationsCount = countUnreadNotifications(
+    notificationsQuery.data?.items ?? [],
+    lastSeenMs
+  );
+
+  const handleOpenNotifications = () => {
+    const currentSeen = getStoredNotificationsLastSeenMs();
+    const items = notificationsQuery.data?.items ?? [];
+    const latestMs = notificationsQuery.data?.latest_ms || 0;
+    const fallbackBaseline =
+      items.length > 0 ? Math.max(0, Date.now() - 30 * 24 * 60 * 60 * 1000) : 0;
+    setOpenSessionBaselineMs(currentSeen > 0 ? currentSeen : fallbackBaseline);
+    setNotifReady(true);
+    setNotifOpen(true);
+    if (latestMs > 0) {
+      setStoredNotificationsLastSeenMs(latestMs);
+      setLastSeenMs(Math.max(currentSeen, latestMs));
+    }
+  };
+
+  const handleRefreshNotifications = async () => {
+    try {
+      const freshData = await fetchSiteNotifications(35, true);
+      queryClient.setQueryData(["site-notifications", 35], freshData);
+    } catch {}
+  };
+
+  const handleMarkAllNotificationsRead = () => {
+    const latestMs = notificationsQuery.data?.latest_ms || Date.now();
+    setStoredNotificationsLastSeenMs(latestMs);
+    setLastSeenMs(latestMs);
+    setOpenSessionBaselineMs(latestMs);
+  };
 
   // Global custom event listeners to toggle/open/close menu from anywhere
   useEffect(() => {
@@ -131,7 +232,7 @@ export function SiteBottomBar() {
     <>
       {/* ========================================================================= */}
       {/* মোবাইল ও সকল পেজের সার্বজনীন বটম নেভিগেশন বার (Bottom Bar) */}
-      {/* ৫টি কলাম: ১. লগইন / প্রোফাইল (খুব বামে), ২. পঠন ও প্রদর্শন লেয়ার কন্ট্রোল/সেটিংস, ৩. হোম (মাঝে), ৪. লেখকবৃন্দ, ৫. হ্যামবার্গার মেনু */}
+      {/* ৫টি কলাম: ১. নোটিফিকেশন (খুব বামে), ২. পঠন ও প্রদর্শন লেয়ার কন্ট্রোল/সেটিংস, ৩. হোম (মাঝে), ৪. লেখকবৃন্দ, ৫. হ্যামবার্গার মেনু */}
       {/* কোনো টেক্সট ছাড়া শুধু আইকন এবং সকল ক্ষেত্রে অ্যাক্টিভ স্টেট ও টুলটিপ */}
       {/* ========================================================================= */}
       <nav
@@ -139,42 +240,39 @@ export function SiteBottomBar() {
         className="lg:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-black backdrop-blur-md border-t border-white/15 text-[#e0ceba] flex items-center justify-around px-2 safe-area-bottom shadow-lg select-none"
       >
         <div className="w-full max-w-md sm:max-w-lg mx-auto flex items-center justify-around">
-          {/* ১. লগআউট অবস্থায় লগইন / লগইন অবস্থায় প্রোফাইল */}
-          {user ? (
-            <Link
-              to="/profile"
-              title={
-                lang === "bn"
-                  ? `প্রোফাইল (${user.user_metadata?.display_name || user.email || ""})`
-                  : `Profile (${user.user_metadata?.display_name || user.email || ""})`
-              }
-              aria-label={lang === "bn" ? "প্রোফাইল" : "Profile"}
-              data-testid="bottom-bar-profile-link"
-              className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
-                currentPath === "/profile"
-                  ? "golden-active font-bold shadow-xs"
-                  : "golden-hover text-[#e0ceba]"
-              }`}
-            >
-              <CircleUserRound className="size-5" />
-              <span className="sr-only">{lang === "bn" ? "প্রোফাইল" : "Profile"}</span>
-            </Link>
-          ) : (
-            <Link
-              to="/auth"
-              title={lang === "bn" ? "লগইন করুন" : "Sign In"}
-              aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
-              data-testid="bottom-bar-login-link"
-              className={`flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
-                currentPath === "/auth"
-                  ? "golden-active font-bold shadow-xs"
-                  : "golden-hover text-[#e0ceba]"
-              }`}
-            >
-              <LogIn className="size-5" />
-              <span className="sr-only">{lang === "bn" ? "লগইন করুন" : "Sign In"}</span>
-            </Link>
-          )}
+          {/* ১. নোটিফিকেশন ও আপডেট তালিকা */}
+          <button
+            type="button"
+            onClick={handleOpenNotifications}
+            title={lang === "bn" ? "নোটিফিকেশন ও আপডেট" : "Notifications & Updates"}
+            aria-label={lang === "bn" ? "নোটিফিকেশন ও আপডেট" : "Notifications & Updates"}
+            aria-expanded={notifOpen}
+            data-testid="bottom-bar-notifications-button"
+            className={`relative flex size-11 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
+              notifOpen
+                ? "golden-active font-bold shadow-xs"
+                : "golden-hover text-[#e0ceba]"
+            }`}
+          >
+            <Bell className="size-5" />
+            {unreadNotificationsCount > 0 && (
+              <span
+                data-testid="bottom-bar-notifications-badge"
+                className="absolute top-1.5 right-1.5 min-w-4 h-4 px-1 inline-flex items-center justify-center rounded-full bg-[#b88e58] text-black text-[9px] font-bold leading-none ring-2 ring-black pointer-events-none"
+              >
+                {unreadNotificationsCount > 9
+                  ? lang === "bn"
+                    ? "৯+"
+                    : "9+"
+                  : lang === "bn"
+                  ? toBnDigits(unreadNotificationsCount)
+                  : unreadNotificationsCount}
+              </span>
+            )}
+            <span className="sr-only">
+              {lang === "bn" ? "নোটিফিকেশন ও আপডেট" : "Notifications & Updates"}
+            </span>
+          </button>
 
           {/* ২. পঠন ও প্রদর্শন লেয়ার কন্ট্রোল (এডমিন) / সেটিংস */}
           {user && isAdmin ? (
@@ -551,6 +649,21 @@ export function SiteBottomBar() {
             </div>
           </div>
         </div>
+      )}
+      {notifOpen && (
+        <React.Suspense fallback={null}>
+          <LazyNotificationsSheet
+            open={notifOpen}
+            onOpenChange={setNotifOpen}
+            data={notificationsQuery.data}
+            isLoading={notificationsQuery.isLoading}
+            isFetching={notificationsQuery.isFetching}
+            error={notificationsQuery.error instanceof Error ? notificationsQuery.error : null}
+            unseenBaselineMs={openSessionBaselineMs}
+            onRefresh={handleRefreshNotifications}
+            onMarkAllRead={handleMarkAllNotificationsRead}
+          />
+        </React.Suspense>
       )}
     </>
   );

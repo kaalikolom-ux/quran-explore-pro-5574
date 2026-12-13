@@ -26,6 +26,7 @@ import { useSession, getStoredAuthToken } from "@/lib/auth";
 import { useCategories } from "@/lib/menu";
 import { formatArticleContent } from "@/lib/contentFormatter";
 import { bnToEnSlug, generateEnglishSlug, cleanEnglishSlug } from "@/lib/slugHelper";
+import { dispatchNotificationsUpdated } from "@/lib/notifications";
 import {
   PostCategorySelector,
   PostTagsSelector,
@@ -417,6 +418,7 @@ export function ArticleInlineEditorModal({
       queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
       queryClient.invalidateQueries({ queryKey: ["admin-tags-selector-list"] });
       queryClient.invalidateQueries({ queryKey: ["article-prev-next-nav"] });
+      dispatchNotificationsUpdated();
 
       toast.success(
         published

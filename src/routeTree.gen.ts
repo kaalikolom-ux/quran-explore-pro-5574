@@ -53,6 +53,7 @@ import { Route as ApiPublicD1StatusRouteImport } from './routes/api/public/d1-st
 import { Route as ApiPublicIndexnowRouteImport } from './routes/api/public/indexnow'
 import { Route as ApiPublicLexiconEntriesRouteImport } from './routes/api/public/lexicon-entries'
 import { Route as ApiPublicNewsletterRouteImport } from './routes/api/public/newsletter'
+import { Route as ApiPublicNotificationsRouteImport } from './routes/api/public/notifications'
 import { Route as ApiPublicReactionsRouteImport } from './routes/api/public/reactions'
 import { Route as ApiPublicSettingsRouteImport } from './routes/api/public/settings'
 import { Route as ApiPublicTranscribeVideoRouteImport } from './routes/api/public/transcribe-video'
@@ -281,6 +282,11 @@ const ApiPublicNewsletterRoute = ApiPublicNewsletterRouteImport.update({
   path: '/api/public/newsletter',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicNotificationsRoute = ApiPublicNotificationsRouteImport.update({
+  id: '/api/public/notifications',
+  path: '/api/public/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicReactionsRoute = ApiPublicReactionsRouteImport.update({
   id: '/api/public/reactions',
   path: '/api/public/reactions',
@@ -365,6 +371,7 @@ export interface FileRoutesByFullPath {
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/api/public/lexicon-entries': typeof ApiPublicLexiconEntriesRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
+  '/api/public/notifications': typeof ApiPublicNotificationsRoute
   '/api/public/reactions': typeof ApiPublicReactionsRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
   '/api/public/transcribe-video': typeof ApiPublicTranscribeVideoRoute
@@ -418,6 +425,7 @@ export interface FileRoutesByTo {
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/api/public/lexicon-entries': typeof ApiPublicLexiconEntriesRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
+  '/api/public/notifications': typeof ApiPublicNotificationsRoute
   '/api/public/reactions': typeof ApiPublicReactionsRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
   '/api/public/transcribe-video': typeof ApiPublicTranscribeVideoRoute
@@ -472,6 +480,7 @@ export interface FileRoutesById {
   '/api/public/indexnow': typeof ApiPublicIndexnowRoute
   '/api/public/lexicon-entries': typeof ApiPublicLexiconEntriesRoute
   '/api/public/newsletter': typeof ApiPublicNewsletterRoute
+  '/api/public/notifications': typeof ApiPublicNotificationsRoute
   '/api/public/reactions': typeof ApiPublicReactionsRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
   '/api/public/transcribe-video': typeof ApiPublicTranscribeVideoRoute
@@ -527,6 +536,7 @@ export interface FileRouteTypes {
     | '/api/public/indexnow'
     | '/api/public/lexicon-entries'
     | '/api/public/newsletter'
+    | '/api/public/notifications'
     | '/api/public/reactions'
     | '/api/public/settings'
     | '/api/public/transcribe-video'
@@ -580,6 +590,7 @@ export interface FileRouteTypes {
     | '/api/public/indexnow'
     | '/api/public/lexicon-entries'
     | '/api/public/newsletter'
+    | '/api/public/notifications'
     | '/api/public/reactions'
     | '/api/public/settings'
     | '/api/public/transcribe-video'
@@ -633,6 +644,7 @@ export interface FileRouteTypes {
     | '/api/public/indexnow'
     | '/api/public/lexicon-entries'
     | '/api/public/newsletter'
+    | '/api/public/notifications'
     | '/api/public/reactions'
     | '/api/public/settings'
     | '/api/public/transcribe-video'
@@ -687,6 +699,7 @@ export interface RootRouteChildren {
   ApiPublicIndexnowRoute: typeof ApiPublicIndexnowRoute
   ApiPublicLexiconEntriesRoute: typeof ApiPublicLexiconEntriesRoute
   ApiPublicNewsletterRoute: typeof ApiPublicNewsletterRoute
+  ApiPublicNotificationsRoute: typeof ApiPublicNotificationsRoute
   ApiPublicReactionsRoute: typeof ApiPublicReactionsRoute
   ApiPublicSettingsRoute: typeof ApiPublicSettingsRoute
   ApiPublicTranscribeVideoRoute: typeof ApiPublicTranscribeVideoRoute
@@ -1006,6 +1019,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicNewsletterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/notifications': {
+      id: '/api/public/notifications'
+      path: '/api/public/notifications'
+      fullPath: '/api/public/notifications'
+      preLoaderRoute: typeof ApiPublicNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/reactions': {
       id: '/api/public/reactions'
       path: '/api/public/reactions'
@@ -1103,6 +1123,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicIndexnowRoute: ApiPublicIndexnowRoute,
   ApiPublicLexiconEntriesRoute: ApiPublicLexiconEntriesRoute,
   ApiPublicNewsletterRoute: ApiPublicNewsletterRoute,
+  ApiPublicNotificationsRoute: ApiPublicNotificationsRoute,
   ApiPublicReactionsRoute: ApiPublicReactionsRoute,
   ApiPublicSettingsRoute: ApiPublicSettingsRoute,
   ApiPublicTranscribeVideoRoute: ApiPublicTranscribeVideoRoute,

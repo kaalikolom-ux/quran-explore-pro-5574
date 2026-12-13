@@ -129,6 +129,327 @@ function DeferredDualSupportSyncBadge({
   );
 }
 
+interface AccountProfileMenuProps {
+  variant: "desktop" | "mobile";
+  menuRef: React.RefObject<HTMLDivElement | null>;
+  isOpen: boolean;
+  onToggle: () => void;
+  onClose: () => void;
+  user: NonNullable<ReturnType<typeof useSession>["user"]>;
+  isAdmin: boolean;
+  lang: "bn" | "en";
+  currentPath: string;
+  bookmarks: ReturnType<typeof useBookmarks>["bookmarks"];
+  cloudPrefStatus: string;
+  onQuickSavePrefs: () => Promise<void>;
+  onLogout: () => Promise<void>;
+  avatarLoadError: boolean;
+  onAvatarError: () => void;
+}
+
+function AccountProfileMenu({
+  variant,
+  menuRef,
+  isOpen,
+  onToggle,
+  onClose,
+  user,
+  isAdmin,
+  lang,
+  currentPath,
+  bookmarks,
+  cloudPrefStatus,
+  onQuickSavePrefs,
+  onLogout,
+  avatarLoadError,
+  onAvatarError,
+}: AccountProfileMenuProps) {
+  const isMobile = variant === "mobile";
+  const profileDisplayName =
+    user.user_metadata?.["display_name"] ||
+    user.user_metadata?.["name"] ||
+    (user.email ? user.email.split("@")[0] : lang === "bn" ? "পাঠক" : "Reader");
+  const profileAvatarUrl =
+    !avatarLoadError &&
+    typeof user.user_metadata?.["avatar_url"] === "string" &&
+    user.user_metadata["avatar_url"].length > 5
+      ? user.user_metadata["avatar_url"]
+      : null;
+  const profileInitial = (profileDisplayName?.[0] || user.email?.[0] || "U").toUpperCase();
+  const isProfileActive = currentPath === "/profile";
+
+  return (
+    <div ref={menuRef} className="relative shrink-0">
+      <button
+        type="button"
+        onClick={onToggle}
+        data-testid={`${variant}-profile-button`}
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
+        title={
+          lang === "bn"
+            ? `প্রোফাইল — ${profileDisplayName} (${user.email || ""})`
+            : `Profile — ${profileDisplayName}`
+        }
+        aria-label={lang === "bn" ? "প্রোফাইল মেনু" : "Profile menu"}
+        className={`relative group flex items-center justify-center rounded-xl border transition-all cursor-pointer active:scale-95 ${
+          isMobile ? "size-8.5" : "h-8.5 gap-1 px-1.5"
+        } ${
+          isProfileActive || isOpen
+            ? "golden-active font-bold shadow-xs"
+            : "btn-logo-outline"
+        }`}
+      >
+        {profileAvatarUrl ? (
+          <img
+            src={profileAvatarUrl}
+            alt={profileDisplayName}
+            onError={onAvatarError}
+            referrerPolicy="no-referrer"
+            className="size-6 rounded-lg object-cover border border-[#e0ceba]/30 shrink-0"
+          />
+        ) : (
+          <span
+            className={`inline-flex items-center justify-center rounded-lg shrink-0 ${
+              isMobile ? "size-6 text-[#e0ceba]" : "size-6 bg-white/10 text-[#e0ceba]"
+            }`}
+          >
+            <CircleUserRound className={isMobile ? "size-4.5" : "size-4"} />
+          </span>
+        )}
+        {!isMobile && (
+          <ChevronDown
+            className={`size-3 opacity-75 transition-transform duration-150 ${
+              isOpen ? "rotate-180" : ""
+            }`}
+          />
+        )}
+        <span
+          aria-hidden="true"
+          className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-emerald-500 ring-2 ring-black"
+        />
+      </button>
+
+      {isOpen && (
+        <div
+          role="menu"
+          data-testid={`${variant}-profile-dropdown`}
+          className={`absolute right-0 top-full mt-2 z-50 rounded-2xl border border-border dark:border-white/15 bg-popover dark:bg-[#0a0a0a] shadow-2xl p-3 text-xs space-y-2.5 ${
+            isMobile ? "w-[min(20rem,calc(100vw-1rem))]" : "w-80"
+          }`}
+        >
+          {/* অ্যাকাউন্ট পরিচয় হেডার */}
+          <div className="flex items-center gap-2.5 p-2 rounded-xl bg-secondary/50 border border-border/60">
+            {profileAvatarUrl ? (
+              <img
+                src={profileAvatarUrl}
+                alt={profileDisplayName}
+                onError={onAvatarError}
+                referrerPolicy="no-referrer"
+                className="size-10 rounded-xl object-cover border border-primary/30 shrink-0"
+              />
+            ) : (
+              <div className="size-10 rounded-xl bg-gradient-to-br from-[#0f5c4d] to-[#0a463a] dark:from-[#b88e58] dark:to-[#8e5a07] text-white dark:text-[#0b0f13] flex items-center justify-center text-sm font-bold shrink-0 select-none">
+                {profileInitial}
+              </div>
+            )}
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5">
+                <p className="font-bold text-sm text-foreground truncate">{profileDisplayName}</p>
+                <span className="inline-flex items-center rounded-full bg-primary/12 text-primary border border-primary/25 px-1.5 py-0.2 text-[9px] font-semibold shrink-0">
+                  {isAdmin
+                    ? lang === "bn"
+                      ? "অ্যাডমিন"
+                      : "Admin"
+                    : lang === "bn"
+                    ? "সদস্য"
+                    : "Member"}
+                </span>
+              </div>
+              {user.email && (
+                <p className="text-[11px] text-muted-foreground truncate">{user.email}</p>
+              )}
+            </div>
+          </div>
+
+          {/* প্রোফাইল ও সেটিংস লিংকসমূহ */}
+          <div className="space-y-1">
+            <Link
+              to="/profile"
+              onClick={onClose}
+              className="group golden-hover flex items-center justify-between px-2.5 py-2 rounded-xl text-foreground transition-colors"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="p-1.5 rounded-lg bg-primary/12 text-primary shrink-0">
+                  <CircleUserRound className="size-3.5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="font-bold text-foreground">
+                    {lang === "bn" ? "আমার প্রোফাইল" : "My Profile"}
+                  </p>
+                  <p className="text-[10px] text-muted-foreground truncate">
+                    {lang === "bn" ? "সেটিংস ও বুকমার্ক পরিচালনা করুন" : "Manage saved settings & bookmarks"}
+                  </p>
+                </div>
+              </div>
+              <ArrowRight className="size-3.5 opacity-60 shrink-0" />
+            </Link>
+
+            <div className="rounded-xl border border-border/70 bg-background/55 p-2 space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <Link
+                  to="/settings"
+                  onClick={onClose}
+                  className="flex items-center gap-2 font-bold text-foreground hover:text-primary transition-colors"
+                >
+                  <Settings className="size-3.5 text-primary" />
+                  <span>{lang === "bn" ? "পঠন ও ডিসপ্লে সেটিংস" : "Reading & Display Settings"}</span>
+                </Link>
+                <span
+                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold border ${
+                    cloudPrefStatus === "saved"
+                      ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/30"
+                      : cloudPrefStatus === "saving"
+                      ? "bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/30"
+                      : "bg-secondary text-muted-foreground border-border"
+                  }`}
+                >
+                  {cloudPrefStatus === "saving" ? (
+                    <>
+                      <Loader2 className="size-2.5 animate-spin" />
+                      <span>{lang === "bn" ? "সেভ হচ্ছে" : "Saving"}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Check className="size-2.5" />
+                      <span>{lang === "bn" ? "সিঙ্কড" : "Synced"}</span>
+                    </>
+                  )}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={onQuickSavePrefs}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary/12 hover:bg-primary/20 text-primary border border-primary/25 px-2.5 py-1.5 text-[11px] font-semibold cursor-pointer transition-colors"
+                >
+                  <Check className="size-3" />
+                  <span>
+                    {lang === "bn" ? "বর্তমান সেটিংস অ্যাকাউন্টে সেভ করুন" : "Save Current Settings to Account"}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* সংরক্ষিত বুকমার্কসমূহ প্রিভিউ */}
+          <div className="rounded-xl border border-border/70 bg-background/55 p-2 space-y-1.5">
+            <Link
+              to="/bookmarks"
+              onClick={onClose}
+              className="flex items-center justify-between text-foreground hover:text-primary transition-colors"
+            >
+              <span className="inline-flex items-center gap-1.5 font-bold">
+                <Bookmark className="size-3.5 text-amber-600 dark:text-amber-400" />
+                <span>{lang === "bn" ? "আমার বুকমার্কসমূহ" : "My Bookmarks"}</span>
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 text-amber-700 dark:text-amber-300 border border-amber-500/25 px-2 py-0.5 text-[10px] font-bold">
+                {lang === "bn" ? `${formatNumberBn(bookmarks.length)}টি` : bookmarks.length}
+              </span>
+            </Link>
+
+            {bookmarks.length > 0 ? (
+              <div className="space-y-1 pt-0.5">
+                {bookmarks.slice(0, 3).map((b, idx) => {
+                  const badge =
+                    b.kind === "article"
+                      ? lang === "bn"
+                        ? "আর্টিকেল"
+                        : "Article"
+                      : b.kind === "ayah"
+                      ? lang === "bn"
+                        ? `আয়াত ${b.surah}:${b.ayah}`
+                        : `Ayah ${b.surah}:${b.ayah}`
+                      : lang === "bn"
+                      ? `সুরা ${b.surah}`
+                      : `Surah ${b.surah}`;
+
+                  if (b.kind === "article") {
+                    return (
+                      <Link
+                        key={`bm-a-${b.slug}-${idx}`}
+                        to="/articles/$slug"
+                        params={{ slug: b.slug }}
+                        onClick={onClose}
+                        className="flex items-center justify-between gap-2 rounded-lg px-2 py-1 hover:bg-secondary/70 transition-colors text-[11px]"
+                      >
+                        <span className="truncate font-medium text-foreground">{b.label}</span>
+                        <span className="shrink-0 text-[9px] text-muted-foreground font-semibold">{badge}</span>
+                      </Link>
+                    );
+                  }
+
+                  return (
+                    <Link
+                      key={`bm-q-${b.kind}-${b.surah}-${b.ayah || 0}-${idx}`}
+                      to="/surah/$id"
+                      params={{ id: String(b.surah) }}
+                      {...(b.kind === "ayah" && b.ayah
+                        ? { search: { ayah: Number(b.ayah) }, hash: `ayah-${b.ayah}` }
+                        : { search: {} })}
+                      onClick={onClose}
+                      className="flex items-center justify-between gap-2 rounded-lg px-2 py-1 hover:bg-secondary/70 transition-colors text-[11px]"
+                    >
+                      <span className="truncate font-medium text-foreground">{b.label}</span>
+                      <span className="shrink-0 text-[9px] text-muted-foreground font-semibold">{badge}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="text-[10px] text-muted-foreground px-0.5">
+                {lang === "bn"
+                  ? "কোনো সুরা, আয়াত বা আর্টিকেল বুকমার্ক করলে এখানে পাবেন।"
+                  : "Bookmark surahs, ayahs, or articles to access them here."}
+              </p>
+            )}
+          </div>
+
+          {isAdmin && (
+            <Link
+              to="/admin"
+              onClick={onClose}
+              className="group golden-hover flex items-center justify-between px-2.5 py-2 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] text-foreground transition-colors"
+            >
+              <div className="flex items-center gap-2 font-bold">
+                <LayoutGrid className="size-3.5 text-amber-600 dark:text-amber-400" />
+                <span>{lang === "bn" ? "অ্যাডমিন ড্যাশবোর্ড" : "Admin Dashboard"}</span>
+              </div>
+              <ArrowRight className="size-3.5 opacity-60" />
+            </Link>
+          )}
+
+          {/* লগআউট */}
+          <div className="pt-1 border-t border-border/60">
+            <button
+              type="button"
+              onClick={async () => {
+                onClose();
+                await onLogout();
+              }}
+              className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-destructive/30 bg-destructive/[0.06] hover:bg-destructive hover:text-white text-destructive px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors"
+            >
+              <LogOut className="size-3.5" />
+              <span>{lang === "bn" ? "লগআউট" : "Log out"}</span>
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function SiteHeader() {
   const {
     prefs,
@@ -155,9 +476,10 @@ export function SiteHeader() {
   const [lexiconDropdownOpen, setLexiconDropdownOpen] = useState(false);
   const [topicSubmenuOpen, setTopicSubmenuOpen] = useState(false);
   const [featuredSubmenuOpen, setFeaturedSubmenuOpen] = useState(false);
-  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
+  const [openProfileMenu, setOpenProfileMenu] = useState<"desktop" | "mobile" | null>(null);
   const [avatarLoadError, setAvatarLoadError] = useState(false);
   const profileMenuRef = React.useRef<HTMLDivElement>(null);
+  const mobileProfileMenuRef = React.useRef<HTMLDivElement>(null);
   const siteHeaderRef = React.useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -189,7 +511,7 @@ export function SiteHeader() {
     setLexiconDropdownOpen(false);
     setTopicSubmenuOpen(false);
     setFeaturedSubmenuOpen(false);
-    setProfileDropdownOpen(false);
+    setOpenProfileMenu(null);
     if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
@@ -201,18 +523,21 @@ export function SiteHeader() {
 
   useEffect(() => {
     setAvatarLoadError(false);
-    if (!user) setProfileDropdownOpen(false);
+    if (!user) setOpenProfileMenu(null);
   }, [user?.id, user?.user_metadata?.["avatar_url"]]);
 
   useEffect(() => {
-    if (!profileDropdownOpen) return;
+    if (!openProfileMenu) return;
     const handleOutside = (e: MouseEvent) => {
-      if (profileMenuRef.current && !profileMenuRef.current.contains(e.target as Node)) {
-        setProfileDropdownOpen(false);
+      const target = e.target as Node;
+      const inDesktop = profileMenuRef.current?.contains(target);
+      const inMobile = mobileProfileMenuRef.current?.contains(target);
+      if (!inDesktop && !inMobile) {
+        setOpenProfileMenu(null);
       }
     };
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setProfileDropdownOpen(false);
+      if (e.key === "Escape") setOpenProfileMenu(null);
     };
     document.addEventListener("mousedown", handleOutside);
     document.addEventListener("keydown", handleEscape);
@@ -220,7 +545,24 @@ export function SiteHeader() {
       document.removeEventListener("mousedown", handleOutside);
       document.removeEventListener("keydown", handleEscape);
     };
-  }, [profileDropdownOpen]);
+  }, [openProfileMenu]);
+
+  const handleQuickSaveCloudPrefs = async () => {
+    const ok = await saveUserPrefsToCloud();
+    if (ok) {
+      toast.success(
+        lang === "bn"
+          ? "আপনার পঠন ও ডিসপ্লে সেটিংস অ্যাকাউন্টে সংরক্ষিত হয়েছে"
+          : "Reading & display settings saved to your account"
+      );
+    } else {
+      toast.error(
+        lang === "bn"
+          ? "সেটিংস সেভ করতে সমস্যা হয়েছে, আবার চেষ্টা করুন"
+          : "Could not save settings right now"
+      );
+    }
+  };
 
   const currentTheme: ThemeMode = themeMode === "dark" ? "dark" : "sepia";
 
@@ -816,296 +1158,25 @@ export function SiteHeader() {
             )}
 
             {/* ৬. ডেস্কটপ লগইন / প্রোফাইল আইকন ও মেনু */}
-            {user ? (() => {
-              const profileDisplayName =
-                user.user_metadata?.["display_name"] ||
-                user.user_metadata?.["name"] ||
-                (user.email ? user.email.split("@")[0] : lang === "bn" ? "পাঠক" : "Reader");
-              const profileAvatarUrl =
-                !avatarLoadError && typeof user.user_metadata?.["avatar_url"] === "string" && user.user_metadata["avatar_url"].length > 5
-                  ? user.user_metadata["avatar_url"]
-                  : null;
-              const profileInitial = (profileDisplayName?.[0] || user.email?.[0] || "U").toUpperCase();
-              const isProfileActive = currentPath === "/profile";
-
-              const handleQuickSaveCloudPrefs = async () => {
-                const ok = await saveUserPrefsToCloud();
-                if (ok) {
-                  toast.success(
-                    lang === "bn"
-                      ? "আপনার পঠন ও ডিসপ্লে সেটিংস অ্যাকাউন্টে সংরক্ষিত হয়েছে"
-                      : "Reading & display settings saved to your account"
-                  );
-                } else {
-                  toast.error(
-                    lang === "bn"
-                      ? "সেটিংস সেভ করতে সমস্যা হয়েছে, আবার চেষ্টা করুন"
-                      : "Could not save settings right now"
-                  );
-                }
-              };
-
-              return (
-                <div ref={profileMenuRef} className="relative shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setProfileDropdownOpen((prev) => !prev)}
-                    data-testid="desktop-profile-button"
-                    aria-haspopup="menu"
-                    aria-expanded={profileDropdownOpen}
-                    title={
-                      lang === "bn"
-                        ? `প্রোফাইল — ${profileDisplayName} (${user.email || ""})`
-                        : `Profile — ${profileDisplayName}`
-                    }
-                    aria-label={lang === "bn" ? "প্রোফাইল মেনু" : "Profile menu"}
-                    className={`relative group flex h-8.5 items-center gap-1 rounded-xl border px-1.5 transition-all cursor-pointer active:scale-95 ${
-                      isProfileActive || profileDropdownOpen
-                        ? "golden-active font-bold shadow-xs"
-                        : "btn-logo-outline"
-                    }`}
-                  >
-                    {profileAvatarUrl ? (
-                      <img
-                        src={profileAvatarUrl}
-                        alt={profileDisplayName}
-                        onError={() => setAvatarLoadError(true)}
-                        referrerPolicy="no-referrer"
-                        className="size-6 rounded-lg object-cover border border-[#e0ceba]/30 shrink-0"
-                      />
-                    ) : (
-                      <span className="inline-flex size-6 items-center justify-center rounded-lg bg-white/10 text-[#e0ceba] shrink-0">
-                        <CircleUserRound className="size-4" />
-                      </span>
-                    )}
-                    <ChevronDown
-                      className={`size-3 opacity-75 transition-transform duration-150 ${
-                        profileDropdownOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-emerald-500 ring-2 ring-black"
-                    />
-                  </button>
-
-                  {profileDropdownOpen && (
-                    <div
-                      role="menu"
-                      data-testid="desktop-profile-dropdown"
-                      className="absolute right-0 top-full mt-2 z-50 w-80 rounded-2xl border border-border dark:border-white/15 bg-popover dark:bg-[#0a0a0a] shadow-2xl p-3 text-xs space-y-2.5"
-                    >
-                      {/* অ্যাকাউন্ট পরিচয় হেডার */}
-                      <div className="flex items-center gap-2.5 p-2 rounded-xl bg-secondary/50 border border-border/60">
-                        {profileAvatarUrl ? (
-                          <img
-                            src={profileAvatarUrl}
-                            alt={profileDisplayName}
-                            onError={() => setAvatarLoadError(true)}
-                            referrerPolicy="no-referrer"
-                            className="size-10 rounded-xl object-cover border border-primary/30 shrink-0"
-                          />
-                        ) : (
-                          <div className="size-10 rounded-xl bg-gradient-to-br from-[#0f5c4d] to-[#0a463a] dark:from-[#b88e58] dark:to-[#8e5a07] text-white dark:text-[#0b0f13] flex items-center justify-center text-sm font-bold shrink-0 select-none">
-                            {profileInitial}
-                          </div>
-                        )}
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-1.5">
-                            <p className="font-bold text-sm text-foreground truncate">{profileDisplayName}</p>
-                            <span className="inline-flex items-center rounded-full bg-primary/12 text-primary border border-primary/25 px-1.5 py-0.2 text-[9px] font-semibold shrink-0">
-                              {isAdmin
-                                ? lang === "bn"
-                                  ? "অ্যাডমিন"
-                                  : "Admin"
-                                : lang === "bn"
-                                ? "সদস্য"
-                                : "Member"}
-                            </span>
-                          </div>
-                          {user.email && (
-                            <p className="text-[11px] text-muted-foreground truncate">{user.email}</p>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* প্রোফাইল ও সেটিংস লিংকসমূহ */}
-                      <div className="space-y-1">
-                        <Link
-                          to="/profile"
-                          onClick={() => setProfileDropdownOpen(false)}
-                          className="group golden-hover flex items-center justify-between px-2.5 py-2 rounded-xl text-foreground transition-colors"
-                        >
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <span className="p-1.5 rounded-lg bg-primary/12 text-primary shrink-0">
-                              <CircleUserRound className="size-3.5" />
-                            </span>
-                            <div className="min-w-0">
-                              <p className="font-bold text-foreground">
-                                {lang === "bn" ? "আমার প্রোফাইল" : "My Profile"}
-                              </p>
-                              <p className="text-[10px] text-muted-foreground truncate">
-                                {lang === "bn" ? "সেটিংস ও বুকমার্ক পরিচালনা করুন" : "Manage saved settings & bookmarks"}
-                              </p>
-                            </div>
-                          </div>
-                          <ArrowRight className="size-3.5 opacity-60 shrink-0" />
-                        </Link>
-
-                        <div className="rounded-xl border border-border/70 bg-background/55 p-2 space-y-1.5">
-                          <div className="flex items-center justify-between gap-2">
-                            <Link
-                              to="/settings"
-                              onClick={() => setProfileDropdownOpen(false)}
-                              className="flex items-center gap-2 font-bold text-foreground hover:text-primary transition-colors"
-                            >
-                              <Settings className="size-3.5 text-primary" />
-                              <span>{lang === "bn" ? "পঠন ও ডিসপ্লে সেটিংস" : "Reading & Display Settings"}</span>
-                            </Link>
-                            <span
-                              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold border ${
-                                cloudPrefStatus === "saved"
-                                  ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/30"
-                                  : cloudPrefStatus === "saving"
-                                  ? "bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/30"
-                                  : "bg-secondary text-muted-foreground border-border"
-                              }`}
-                            >
-                              {cloudPrefStatus === "saving" ? (
-                                <>
-                                  <Loader2 className="size-2.5 animate-spin" />
-                                  <span>{lang === "bn" ? "সেভ হচ্ছে" : "Saving"}</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Check className="size-2.5" />
-                                  <span>{lang === "bn" ? "সিঙ্কড" : "Synced"}</span>
-                                </>
-                              )}
-                            </span>
-                          </div>
-
-                          <div className="flex items-center gap-1.5">
-                            <button
-                              type="button"
-                              onClick={handleQuickSaveCloudPrefs}
-                              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary/12 hover:bg-primary/20 text-primary border border-primary/25 px-2.5 py-1.5 text-[11px] font-semibold cursor-pointer transition-colors"
-                            >
-                              <Check className="size-3" />
-                              <span>
-                                {lang === "bn" ? "বর্তমান সেটিংস অ্যাকাউন্টে সেভ করুন" : "Save Current Settings to Account"}
-                              </span>
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* সংরক্ষিত বুকমার্কসমূহ প্রিভিউ */}
-                      <div className="rounded-xl border border-border/70 bg-background/55 p-2 space-y-1.5">
-                        <Link
-                          to="/bookmarks"
-                          onClick={() => setProfileDropdownOpen(false)}
-                          className="flex items-center justify-between text-foreground hover:text-primary transition-colors"
-                        >
-                          <span className="inline-flex items-center gap-1.5 font-bold">
-                            <Bookmark className="size-3.5 text-amber-600 dark:text-amber-400" />
-                            <span>{lang === "bn" ? "আমার বুকমার্কসমূহ" : "My Bookmarks"}</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 text-amber-700 dark:text-amber-300 border border-amber-500/25 px-2 py-0.5 text-[10px] font-bold">
-                            {lang === "bn" ? `${formatNumberBn(bookmarks.length)}টি` : bookmarks.length}
-                          </span>
-                        </Link>
-
-                        {bookmarks.length > 0 ? (
-                          <div className="space-y-1 pt-0.5">
-                            {bookmarks.slice(0, 3).map((b, idx) => {
-                              const badge =
-                                b.kind === "article"
-                                  ? lang === "bn"
-                                    ? "আর্টিকেল"
-                                    : "Article"
-                                  : b.kind === "ayah"
-                                  ? lang === "bn"
-                                    ? `আয়াত ${b.surah}:${b.ayah}`
-                                    : `Ayah ${b.surah}:${b.ayah}`
-                                  : lang === "bn"
-                                  ? `সুরা ${b.surah}`
-                                  : `Surah ${b.surah}`;
-
-                              if (b.kind === "article") {
-                                return (
-                                  <Link
-                                    key={`bm-a-${b.slug}-${idx}`}
-                                    to="/articles/$slug"
-                                    params={{ slug: b.slug }}
-                                    onClick={() => setProfileDropdownOpen(false)}
-                                    className="flex items-center justify-between gap-2 rounded-lg px-2 py-1 hover:bg-secondary/70 transition-colors text-[11px]"
-                                  >
-                                    <span className="truncate font-medium text-foreground">{b.label}</span>
-                                    <span className="shrink-0 text-[9px] text-muted-foreground font-semibold">{badge}</span>
-                                  </Link>
-                                );
-                              }
-
-                              return (
-                                <Link
-                                  key={`bm-q-${b.kind}-${b.surah}-${b.ayah || 0}-${idx}`}
-                                  to="/surah/$id"
-                                  params={{ id: String(b.surah) }}
-                                  {...(b.kind === "ayah" && b.ayah
-                                    ? { search: { ayah: Number(b.ayah) }, hash: `ayah-${b.ayah}` }
-                                    : { search: {} })}
-                                  onClick={() => setProfileDropdownOpen(false)}
-                                  className="flex items-center justify-between gap-2 rounded-lg px-2 py-1 hover:bg-secondary/70 transition-colors text-[11px]"
-                                >
-                                  <span className="truncate font-medium text-foreground">{b.label}</span>
-                                  <span className="shrink-0 text-[9px] text-muted-foreground font-semibold">{badge}</span>
-                                </Link>
-                              );
-                            })}
-                          </div>
-                        ) : (
-                          <p className="text-[10px] text-muted-foreground px-0.5">
-                            {lang === "bn"
-                              ? "কোনো সুরা, আয়াত বা আর্টিকেল বুকমার্ক করলে এখানে পাবেন।"
-                              : "Bookmark surahs, ayahs, or articles to access them here."}
-                          </p>
-                        )}
-                      </div>
-
-                      {isAdmin && (
-                        <Link
-                          to="/admin"
-                          onClick={() => setProfileDropdownOpen(false)}
-                          className="group golden-hover flex items-center justify-between px-2.5 py-2 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] text-foreground transition-colors"
-                        >
-                          <div className="flex items-center gap-2 font-bold">
-                            <LayoutGrid className="size-3.5 text-amber-600 dark:text-amber-400" />
-                            <span>{lang === "bn" ? "অ্যাডমিন ড্যাশবোর্ড" : "Admin Dashboard"}</span>
-                          </div>
-                          <ArrowRight className="size-3.5 opacity-60" />
-                        </Link>
-                      )}
-
-                      {/* লগআউট */}
-                      <div className="pt-1 border-t border-border/60">
-                        <button
-                          type="button"
-                          onClick={async () => {
-                            setProfileDropdownOpen(false);
-                            await handleLogout();
-                          }}
-                          className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-destructive/30 bg-destructive/[0.06] hover:bg-destructive hover:text-white text-destructive px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors"
-                        >
-                          <LogOut className="size-3.5" />
-                          <span>{lang === "bn" ? "লগআউট" : "Log out"}</span>
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })() : (
+            {user ? (
+              <AccountProfileMenu
+                variant="desktop"
+                menuRef={profileMenuRef}
+                isOpen={openProfileMenu === "desktop"}
+                onToggle={() => setOpenProfileMenu((prev) => (prev === "desktop" ? null : "desktop"))}
+                onClose={() => setOpenProfileMenu(null)}
+                user={user}
+                isAdmin={isAdmin}
+                lang={lang}
+                currentPath={currentPath}
+                bookmarks={bookmarks}
+                cloudPrefStatus={cloudPrefStatus}
+                onQuickSavePrefs={handleQuickSaveCloudPrefs}
+                onLogout={handleLogout}
+                avatarLoadError={avatarLoadError}
+                onAvatarError={() => setAvatarLoadError(true)}
+              />
+            ) : (
               <Link
                 to="/auth"
                 title={lang === "bn" ? "লগইন করুন" : "Sign In"}
@@ -1135,21 +1206,32 @@ export function SiteHeader() {
               </Link>
             )}
             {user ? (
-              <button
-                type="button"
-                onClick={handleLogout}
-                title={lang === "bn" ? `লগআউট (${user.email || ""})` : `Log out (${user.email || ""})`}
-                aria-label={lang === "bn" ? "লগআউট" : "Log out"}
-                className="flex size-8.5 items-center justify-center rounded-xl border border-white/15 bg-[#141414] text-red-400 hover:bg-destructive hover:text-white transition-colors cursor-pointer"
-              >
-                <LogOut className="size-4" />
-              </button>
+              <AccountProfileMenu
+                variant="mobile"
+                menuRef={mobileProfileMenuRef}
+                isOpen={openProfileMenu === "mobile"}
+                onToggle={() => setOpenProfileMenu((prev) => (prev === "mobile" ? null : "mobile"))}
+                onClose={() => setOpenProfileMenu(null)}
+                user={user}
+                isAdmin={isAdmin}
+                lang={lang}
+                currentPath={currentPath}
+                bookmarks={bookmarks}
+                cloudPrefStatus={cloudPrefStatus}
+                onQuickSavePrefs={handleQuickSaveCloudPrefs}
+                onLogout={handleLogout}
+                avatarLoadError={avatarLoadError}
+                onAvatarError={() => setAvatarLoadError(true)}
+              />
             ) : (
               <Link
                 to="/auth"
+                data-testid="mobile-login-link"
                 title={lang === "bn" ? "লগইন করুন" : "Sign In"}
                 aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
-                className="btn-logo-outline flex size-8.5 items-center justify-center rounded-xl transition-colors"
+                className={`btn-logo-outline flex size-8.5 items-center justify-center rounded-xl transition-colors ${
+                  currentPath === "/auth" ? "golden-active font-bold" : ""
+                }`}
               >
                 <LogIn className="size-4" />
                 <span className="sr-only">{lang === "bn" ? "লগইন করুন" : "Sign In"}</span>

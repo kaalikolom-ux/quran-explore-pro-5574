@@ -61,6 +61,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { formatArticleContent } from "@/lib/contentFormatter";
+import { dispatchNotificationsUpdated } from "@/lib/notifications";
 
 const LazyCommentsSection = React.lazy(() =>
   import("@/components/CommentsSection").then((m) => ({ default: m.CommentsSection }))
@@ -1437,6 +1438,7 @@ function SingleArticlePage() {
       queryClient.invalidateQueries({ queryKey: ["articles"] });
       queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
       queryClient.invalidateQueries({ queryKey: ["article-prev-next-nav"] });
+      dispatchNotificationsUpdated();
       toast.success(
         newStatus
           ? "পোস্টটি সফলভাবে প্রকাশ (Publish) করা হয়েছে! ভিজিটররা এখন এটি দেখতে পাবেন।"
