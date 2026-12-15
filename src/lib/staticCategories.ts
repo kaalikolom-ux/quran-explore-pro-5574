@@ -118,6 +118,17 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     "sort_order": 2,
     "is_restricted": false,
     "show_in_menu": true
+  },
+  {
+    "id": "d2f1a8c3-9e4b-4a7d-b1c2-5e8f9a0b3c14",
+    "name_bn": "হাদিস",
+    "name_en": "Hadith",
+    "slug": "hadith",
+    "description_bn": "প্রচলিত হাদিসসমূহের সারফেস ও কোর মিনিং বিশ্লেষণ এবং পবিত্র কুরআনের সামগ্রিক বক্তব্য ও ভাষাতত্ত্বের আলোকে পুনঃপাঠ।",
+    "description_en": "Surface and core-meaning analysis of hadith narrations and critical re-examination in the light of the Qur'an.",
+    "sort_order": 7,
+    "is_restricted": false,
+    "show_in_menu": true
   }
 ];
 

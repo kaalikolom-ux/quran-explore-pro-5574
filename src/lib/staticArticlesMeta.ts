@@ -3,6 +3,99 @@
 
 export const STATIC_ARTICLES_META = [
 {
+  "id": "b8c4e912-3f7a-4b65-8d21-5574flywings01",
+  "slug": "two-wings-of-a-fly-disease-antidote-or-metaphor-for-human-inner-world",
+  "title_bn": "মাছির দুই ডানা: রোগ ও প্রতিষেধক, নাকি মানুষের অন্তর্জগতের এক রূপক?",
+  "title_en": "Two Wings of a Fly: Disease and Antidote, or a Metaphor for the Human Inner World?",
+  "excerpt_bn": "একটি হাদিসের সারফেস মিনিং, কোর মিনিং এবং কুরআনের আলোকে পুনঃপাঠ — সহিহ বুখারির মাছির দুই ডানা সংক্রান্ত হাদিসটিকে শব্দের মূল, কুরআনে শিফা (ش ف ي) ও অন্তরের রোগ মারাদ (م ر ض), সূরা আশ-শামস (৯১:৭–১০)-এ ফুজূর ও তাকওয়া এবং সূরা আল-বাকারা (২:২০৮)-এ পূর্ণ আত্মসমর্পণের আলোকে গবেষণামূলক পুনঃপাঠ।",
+  "excerpt_en": "Surface meaning, core meaning, and a Qur'an-guided re-reading of the famous fly-wing hadith — examining key Arabic roots, Qur'anic uses of Shifa (ش ف ي) and inner Marad (م ر ض), Surah Ash-Shams (91:7-10), and wholehearted submission in Surah Al-Baqarah (2:208).",
+  "cover_image_url": "/og/articles/two-wings-of-a-fly-disease-antidote-or-metaphor-for-human-inner-world.png",
+  "published": true,
+  "published_at": "2026-12-15T03:54:00.000Z",
+  "created_at": "2026-12-15T03:54:00.000Z",
+  "updated_at": "2026-12-15T03:54:00.000Z",
+  "reading_time_minutes": 9,
+  "views_count": 0,
+  "featured": false,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "d2f1a8c3-9e4b-4a7d-b1c2-5e8f9a0b3c14",
+  "category_ids": [
+    "d2f1a8c3-9e4b-4a7d-b1c2-5e8f9a0b3c14",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015"
+  ],
+  "tags": [
+    "হাদিস",
+    "গবেষণা",
+    "কুরআনিক",
+    "সারফেস মিনিং",
+    "কোর মিনিং",
+    "মাছির দুই ডানা",
+    "শিফা",
+    "মারাদ",
+    "ফুজূর ও তাকওয়া",
+    "সূরা আশ-শামস ৯১:৭-১০",
+    "সহিহ বুখারি",
+    "আলম এম.",
+    "কুরআন অন্বেষা"
+  ],
+  "category": {
+    "id": "d2f1a8c3-9e4b-4a7d-b1c2-5e8f9a0b3c14",
+    "name_bn": "হাদিস",
+    "name_en": "Hadith",
+    "slug": "hadith",
+    "description_bn": "প্রচলিত হাদিসসমূহের সারফেস ও কোর মিনিং বিশ্লেষণ এবং পবিত্র কুরআনের সামগ্রিক বক্তব্য ও ভাষাতত্ত্বের আলোকে পুনঃপাঠ।",
+    "description_en": "Surface and core-meaning analysis of hadith narrations and critical re-examination in the light of the Qur'an.",
+    "sort_order": 7,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "d2f1a8c3-9e4b-4a7d-b1c2-5e8f9a0b3c14",
+      "name_bn": "হাদিস",
+      "name_en": "Hadith",
+      "slug": "hadith",
+      "description_bn": "প্রচলিত হাদিসসমূহের সারফেস ও কোর মিনিং বিশ্লেষণ এবং পবিত্র কুরআনের সামগ্রিক বক্তব্য ও ভাষাতত্ত্বের আলোকে পুনঃপাঠ।",
+      "description_en": "Surface and core-meaning analysis of hadith narrations and critical re-examination in the light of the Qur'an.",
+      "sort_order": 7,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp",
+    "avatar_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  }
+},
+{
   "id": "a94f2d18-7b3c-4e85-9f12-5574nafsdev01",
   "slug": "nafs-is-human-self-development-central-theme-of-quran",
   "title_bn": "নফস: কুরআনের মূল আলোচ্য কি মানুষের নিজের সত্তার বিকাশ?",

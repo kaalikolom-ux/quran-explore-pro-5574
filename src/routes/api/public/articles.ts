@@ -311,12 +311,30 @@ export const Route = createFileRoute("/api/public/articles")({
             const hasBnInTitleEn = !art.title_en || /[\u0980-\u09FF]/.test(art.title_en);
             const finalTitleEn = !hasBnInTitleEn ? art.title_en : (staticMatch?.title_en || art.title_en);
             const finalExcerptEn = art.excerpt_en || staticMatch?.excerpt_en || null;
+            const resolvedCategoryIds =
+              Array.isArray(art.category_ids) && art.category_ids.length > 0
+                ? art.category_ids
+                : staticMatch?.category_ids;
+            const resolvedCategories =
+              Array.isArray((art as any).categories) && (art as any).categories.length > 0
+                ? (art as any).categories
+                : Array.isArray(resolvedCategoryIds) && resolvedCategoryIds.length > 0
+                ? resolvedCategoryIds
+                    .map((cid: any) =>
+                      finalCategories.find(
+                        (fc: any) =>
+                          fc.id === cid ||
+                          (typeof cid === "string" && fc.slug?.toLowerCase() === cid.toLowerCase())
+                      )
+                    )
+                    .filter(Boolean)
+                : (staticMatch as any)?.categories;
             merged.push({
               ...art,
               title_en: finalTitleEn,
               excerpt_en: finalExcerptEn,
-              category_ids: Array.isArray(art.category_ids) && art.category_ids.length > 0 ? art.category_ids : staticMatch?.category_ids,
-              categories: Array.isArray((art as any).categories) && (art as any).categories.length > 0 ? (art as any).categories : (staticMatch as any)?.categories,
+              category_ids: resolvedCategoryIds,
+              categories: resolvedCategories,
             });
           }
 

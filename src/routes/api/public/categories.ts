@@ -1,6 +1,6 @@
 // src/routes/api/public/categories.ts
 import { createFileRoute } from "@tanstack/react-router";
-import { d1Query, d1Execute } from "@/lib/d1";
+import { d1Query, d1Execute, d1GetCategories } from "@/lib/d1";
 import { STATIC_CATEGORIES } from "@/lib/staticCategories";
 import { verifyAdmin } from "@/lib/edgeAuthServer";
 
@@ -19,12 +19,16 @@ export const Route = createFileRoute("/api/public/categories")({
 
       GET: async () => {
         try {
-          const dbRows = await d1Query<any>(
-            `SELECT * FROM categories ORDER BY sort_order ASC, name_bn ASC`
-          );
+          const dbRows = await d1GetCategories();
 
           if (dbRows && dbRows.length > 0) {
-            return Response.json(dbRows, {
+            const merged = [
+              ...dbRows,
+              ...STATIC_CATEGORIES.filter(
+                (sc) => !dbRows.some((dc: any) => dc.slug === sc.slug || dc.id === sc.id)
+              ),
+            ];
+            return Response.json(merged, {
               headers: {
                 ...CORS_HEADERS,
                 "Cache-Control": "public, max-age=0, s-maxage=300, must-revalidate",

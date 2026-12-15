@@ -175,11 +175,28 @@ export async function d1FindArticle(candidate: string) {
  * Fetch all categories from D1
  */
 export async function d1GetCategories() {
-  return d1Query(`
+  const rows = await d1Query<any>(`
     SELECT * FROM categories 
     WHERE is_active = 1 
     ORDER BY sort_order ASC, name_bn ASC
   `);
+  return rows.map((row) => {
+    const staticCat = STATIC_CATEGORIES.find(
+      (sc) => sc.id === row.id || (sc.slug && row.slug && sc.slug.toLowerCase() === String(row.slug).toLowerCase())
+    );
+    return {
+      ...(staticCat || {}),
+      ...row,
+      name_en: staticCat?.name_en || row.name_en || null,
+      description_bn: row.description_bn || staticCat?.description_bn || null,
+      description_en: row.description_en || staticCat?.description_en || null,
+      show_in_menu:
+        row.show_in_menu !== undefined && row.show_in_menu !== null
+          ? Boolean(row.show_in_menu)
+          : (staticCat?.show_in_menu ?? Boolean(row.is_active ?? 1)),
+      is_restricted: Boolean(row.is_restricted),
+    };
+  });
 }
 
 /**
