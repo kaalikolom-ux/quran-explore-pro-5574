@@ -21,13 +21,13 @@ import { PageHeroBackground } from "@/components/PageHeroBackground";
 export const Route = createFileRoute("/download")({
   head: () => ({
     meta: [
-      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.3.7) — quraan bd" },
+      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (QURAAN.BD v7.0.2 ও অফলাইন APK v3.3.7) — quraan bd" },
       {
         name: "description",
-        content: "Download official কুরআন Dual Support Android App APK installer (Version 3.3.7). Published by quraan bd, Created by Alam M. Package: com.notabene.quranexplorer. 100% Offline + Automatic Online Cloud Sync.",
+        content: "Download official QURAAN.BD Android App APK installer (v7.0.2, 614 KB, Android 5.0-17 with Hidden 114-Surah Audio Vault) and Full Offline Dual Support APK (v3.3.7). Published by quraan bd.",
       },
-      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (ডুয়েল সাপোর্ট APK v3.3.7) — quraan bd" },
-      { property: "og:description", content: "Download official কুরআন Dual Support Android App APK installer (Version 3.3.7). Published by quraan bd, Created by Alam M. Package: com.notabene.quranexplorer." },
+      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (QURAAN.BD v7.0.2 ও অফলাইন APK v3.3.7) — quraan bd" },
+      { property: "og:description", content: "Download official QURAAN.BD Android App APK installer (v7.0.2, 614 KB) and Full Offline Dual Support APK (v3.3.7). Published by quraan bd." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -43,8 +43,8 @@ function DownloadPage() {
   const { isAdmin } = useIsAdmin();
 
   return (
-    <div className="min-h-screen bg-transparent text-foreground py-12 px-4 sm:px-6">
-      <div className="max-w-3xl mx-auto space-y-10">
+    <div className="min-h-screen bg-transparent text-foreground py-12 px-4 sm:px-6 overflow-x-hidden">
+      <div className="max-w-3xl mx-auto space-y-10 min-w-0">
         
         {/* হিরো সেকশন */}
         <div className="relative overflow-hidden rounded-3xl border border-border bg-card contain-paint transition-colors duration-300 p-6 sm:p-10 text-center shadow-xl backdrop-blur-xl">
@@ -54,7 +54,7 @@ function DownloadPage() {
             {/* ব্যাজ */}
             <div className="inline-flex items-center gap-2 rounded-full border border-[#0f5c4d]/25 bg-[#0f5c4d]/10 text-[#0f5c4d] dark:border-[#e0ceba]/25 dark:bg-white/10 dark:text-[#e0ceba] px-3.5 py-1 text-xs font-semibold shadow-xs backdrop-blur-md mb-6 transition-colors">
               <Sparkles className="size-3.5 animate-pulse text-[#0f5c4d] dark:text-[#e0ceba]" />
-              <span>{lang === "bn" ? "ডুয়েল সাপোর্ট: অফলাইন + অটো-সিঙ্ক + quraan bd (v3.3.7)" : "Dual Support: Offline + Auto-Sync + quraan bd (v3.3.7)"}</span>
+              <span>{lang === "bn" ? "সর্বশেষ অ্যান্ড্রয়েড রিলিজ: QURAAN.BD v7.0.2 + অফলাইন v3.3.7" : "Latest Release: QURAAN.BD v7.0.2 + Offline v3.3.7"}</span>
             </div>
 
             {/* অ্যাপ আইকন */}
@@ -67,7 +67,7 @@ function DownloadPage() {
 
             {/* অ্যাপের নাম */}
             <h1 className="text-3xl sm:text-5xl font-extrabold font-serif tracking-tight text-foreground leading-tight">
-              <span>কুরআন</span>
+              <span>কুরআন — QURAAN.BD</span>
             </h1>
 
             <p className="mt-2 text-xs sm:text-sm font-semibold text-[#a16e03] dark:text-[#ecd599]">
@@ -76,40 +76,46 @@ function DownloadPage() {
 
             <p className="mt-3 text-xs sm:text-sm text-[#4b3c2e]/90 dark:text-[#f4f4f6]/85 max-w-md mx-auto leading-relaxed font-medium">
               {lang === "bn" 
-                ? "সম্পূর্ণ ১০০% অফলাইন ও অনলাইন অটো-সিঙ্ক — ইন্টারনেট ছাড়াই ১১৪টি সূরার পূর্ণাঙ্গ পাঠ, শব্দে শব্দে অর্থ ও অনুবাদ এবং অনলাইনে গেলেই স্বয়ংক্রিয় ব্যাকগ্রাউন্ড সিঙ্ক্রোনাইজেশন।"
-                : "100% Offline + Online Auto-Sync — Read all 114 Surahs, word-by-word meanings, verified translations completely offline, with seamless automatic background synchronization when connected."}
+                ? "নতুন QURAAN.BD v7.0.2 ইনস্টলার (৬১৪ KB, Android ৫–১৭ ও হিডেন ১১৪ সূরা অডিও ভল্ট) অথবা সম্পূর্ণ অফলাইন ডেটাসেটযুক্ত v3.3.7 APK সরাসরি ডাউনলোড করুন।"
+                : "Download the latest QURAAN.BD v7.0.2 installer (614 KB, Android 5–17 & Hidden 114-Surah Audio Vault) or the full offline bundled v3.3.7 APK."}
             </p>
 
             {/* মেটাডাটা ব্যাজ গ্রিড */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs">
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
-                🏷️ Version: <strong className="text-[#a16e03] dark:text-[#ecd599] font-bold">3.3.7</strong>
+                🚀 Latest APK: <strong className="text-[#a16e03] dark:text-[#ecd599] font-bold">v7.0.2 (614 KB)</strong>
+              </span>
+              <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
+                🤖 Android: <strong className="text-foreground font-bold">5.0 – 17 Ready</strong>
+              </span>
+              <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
+                📦 Package: <code className="text-[#a16e03] dark:text-[#ecd599] font-mono font-bold">com.notabene.quraanbd</code>
               </span>
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
                 🏢 Publisher: <strong className="text-foreground font-bold">quraan bd</strong>
               </span>
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
-                📦 Package: <code className="text-[#a16e03] dark:text-[#ecd599] font-mono font-bold">com.notabene.quranexplorer</code>
-              </span>
-              <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
-                👤 Creator: <strong className="text-foreground font-bold">Alam M</strong>
-              </span>
-              <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
-                ⚡ All 114 Surahs Offline
+                🔊 Hidden 114-Surah Vault
               </span>
             </div>
 
             {/* ডাউনলোড অ্যাকশন বাটন */}
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-              <Button asChild size="lg" className="w-full sm:w-auto h-12 px-8 text-sm font-bold rounded-2xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] shadow-lg shadow-[rgba(184,142,88,0.35)] cursor-pointer">
-                <a href="/downloads/Quran-Explorer-Offline-v3.3.7.apk" download="Quran-Explorer-Offline-v3.3.7.apk">
-                  <Download className="size-4.5 mr-2 text-[#0b0f13]" />
-                  <span>{lang === "bn" ? "অ্যান্ড্রয়েড APK ডাউনলোড (v3.3.7)" : "Download Android APK (v3.3.7)"}</span>
+            <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5">
+              <Button asChild size="lg" className="w-full sm:w-auto min-h-12 h-auto py-3 px-6 sm:px-7 text-sm font-bold rounded-2xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] shadow-lg shadow-[rgba(184,142,88,0.35)] cursor-pointer whitespace-normal text-center">
+                <a href="/downloads/QURAAN-BD-v7.0.2.apk" download="QURAAN-BD-v7.0.2.apk">
+                  <Download className="size-4.5 mr-2 text-[#0b0f13] shrink-0" />
+                  <span>{lang === "bn" ? "ডাউনলোড QURAAN.BD APK (v7.0.2)" : "Download QURAAN.BD APK (v7.0.2)"}</span>
                 </a>
               </Button>
-              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto h-12 px-6 text-sm font-bold rounded-2xl border-[#c4aa82]/60 dark:border-border bg-card/80 hover:bg-secondary/80 text-foreground cursor-pointer shadow-sm">
+              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto min-h-12 h-auto py-3 px-6 text-sm font-bold rounded-2xl border-[#c4aa82]/60 dark:border-border bg-card/80 hover:bg-secondary/80 text-foreground cursor-pointer shadow-sm whitespace-normal text-center">
+                <a href="/downloads/Quran-Explorer-Offline-v3.3.7.apk" download="Quran-Explorer-Offline-v3.3.7.apk">
+                  <Archive className="size-4.5 mr-2 text-foreground shrink-0" />
+                  <span>{lang === "bn" ? "অফলাইন ভার্সন APK (v3.3.7)" : "Full Offline APK (v3.3.7)"}</span>
+                </a>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto min-h-12 h-auto py-3 px-6 text-sm font-bold rounded-2xl border-[#c4aa82]/60 dark:border-border bg-card/80 hover:bg-secondary/80 text-foreground cursor-pointer shadow-sm whitespace-normal text-center">
                 <a href="#ios-guide">
-                  <Apple className="size-4.5 mr-2 text-foreground" />
+                  <Apple className="size-4.5 mr-2 text-foreground shrink-0" />
                   <span>{lang === "bn" ? "iPhone / iPad এ ইনস্টল" : "Install on iPhone / iPad"}</span>
                 </a>
               </Button>
@@ -130,6 +136,101 @@ function DownloadPage() {
                 ? "✓ সরাসরি ডিভাইসে ইনস্টলযোগ্য • ভাইরাস ও ম্যালওয়্যার মুক্ত অফিসিয়াল রিলিজ"
                 : "✓ Direct installable • Safe & verified official release"}
             </p>
+          </div>
+        </div>
+
+        {/* অ্যান্ড্রয়েড APK ইনস্টলার রিলিজসমূহ */}
+        <div className="grid gap-4 md:grid-cols-2 min-w-0">
+          <div className="min-w-0 rounded-3xl border-2 border-[#b88e58]/50 bg-gradient-to-br from-[#b88e58]/10 via-card to-card p-5 sm:p-6 flex flex-col justify-between space-y-5 shadow-md">
+            <div className="space-y-3 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#b88e58] text-[#0b0f13]">
+                  <Sparkles className="size-3 shrink-0" />
+                  <span>{lang === "bn" ? "নতুন রিলিজ • সুপারিশকৃত" : "Latest Release • Recommended"}</span>
+                </span>
+                <span className="text-xs font-mono font-semibold text-muted-foreground">614 KB APK</span>
+              </div>
+
+              <div className="min-w-0">
+                <h2 className="text-lg font-bold text-foreground">
+                  {lang === "bn" ? "QURAAN.BD v7.0.2 ইনস্টলার (.apk)" : "QURAAN.BD v7.0.2 Installer (.apk)"}
+                </h2>
+                <p className="text-xs text-muted-foreground font-mono mt-0.5 break-all">
+                  QURAAN-BD-v7.0.2.apk • com.notabene.quraanbd
+                </p>
+              </div>
+
+              <ul className="space-y-1.5 text-xs text-muted-foreground leading-relaxed list-none pl-0">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="size-3.5 text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5" />
+                  <span>{lang === "bn" ? "Android 5.0 (SDK 21) থেকে Android 17 (SDK 37) সম্পূর্ণ সমর্থিত" : "Compatible from Android 5.0 (SDK 21) through Android 17 (SDK 37)"}</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="size-3.5 text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5" />
+                  <span>{lang === "bn" ? "গোপন অফলাইন ১১৪ সূরা অডিও ভল্ট ও কাস্টম অডিও ইম্পোর্ট (MP3/M4A/OGG/FLAC)" : "Hidden 114-Surah offline audio vault & custom audio import (MP3/M4A/OGG/FLAC)"}</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="size-3.5 text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5" />
+                  <span>{lang === "bn" ? "SHA-256 ও ১-টু-১ সূরা যাচাইকরণ সহ তাৎক্ষণিক বাইট-রেঞ্জ অফলাইন প্লেব্যাক" : "SHA-256 & 1-to-1 Surah vault parity with HTTP 206 byte-range offline playback"}</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="space-y-2 pt-2 border-t border-border/60 min-w-0">
+              <Button asChild size="default" className="w-full min-h-11 h-auto py-2.5 px-4 font-bold rounded-xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] cursor-pointer shadow-xs whitespace-normal text-center">
+                <a href="/downloads/QURAAN-BD-v7.0.2.apk" download="QURAAN-BD-v7.0.2.apk">
+                  <Download className="size-4 mr-2 shrink-0" />
+                  <span>{lang === "bn" ? "ডাউনলোড v7.0.2 APK (৬১৪ KB)" : "Download v7.0.2 APK (614 KB)"}</span>
+                </a>
+              </Button>
+              <p className="text-[10px] font-mono text-muted-foreground/80 text-center truncate" title="SHA256: 4057D4651A5EF8C432825D159074CB6D7E4976D7718E5442A18E27C971CDE9C2">
+                SHA-256: 4057D465...71CDE9C2
+              </p>
+            </div>
+          </div>
+
+          <div className="min-w-0 rounded-3xl border border-border bg-card p-5 sm:p-6 flex flex-col justify-between space-y-5 shadow-xs">
+            <div className="space-y-3 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-secondary text-foreground border border-border">
+                  <Archive className="size-3 shrink-0" />
+                  <span>{lang === "bn" ? "প্রি-বান্ডেলড অফলাইন" : "Pre-Bundled Offline"}</span>
+                </span>
+                <span className="text-xs font-mono font-semibold text-muted-foreground">19.5 MB APK</span>
+              </div>
+
+              <div className="min-w-0">
+                <h2 className="text-lg font-bold text-foreground">
+                  {lang === "bn" ? "কুরআন অফলাইন ডুয়েল সাপোর্ট v3.3.7 (.apk)" : "Quran Explorer Offline Dual Support v3.3.7"}
+                </h2>
+                <p className="text-xs text-muted-foreground font-mono mt-0.5 break-all">
+                  Quran-Explorer-Offline-v3.3.7.apk • com.notabene.quranexplorer
+                </p>
+              </div>
+
+              <ul className="space-y-1.5 text-xs text-muted-foreground leading-relaxed list-none pl-0">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="size-3.5 text-primary shrink-0 mt-0.5" />
+                  <span>{lang === "bn" ? "অ্যাপের ভেতরেই ১১৪ সূরার সম্পূর্ণ টেক্সট, শব্দার্থ ও অনুবাদ প্রি-বান্ডেলড" : "Full 114 Surahs text, word meanings & translations pre-bundled inside APK"}</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="size-3.5 text-primary shrink-0 mt-0.5" />
+                  <span>{lang === "bn" ? "সম্পূর্ণ ইন্টারনেট ছাড়া ব্যবহার ও অনলাইনে স্বয়ংক্রিয় ক্লাউড সিঙ্ক" : "Works 100% offline with automatic online cloud sync"}</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="space-y-2 pt-2 border-t border-border/60 min-w-0">
+              <Button asChild variant="outline" size="default" className="w-full min-h-11 h-auto py-2.5 px-4 font-bold rounded-xl border-border hover:bg-secondary cursor-pointer whitespace-normal text-center">
+                <a href="/downloads/Quran-Explorer-Offline-v3.3.7.apk" download="Quran-Explorer-Offline-v3.3.7.apk">
+                  <Download className="size-4 mr-2 shrink-0" />
+                  <span>{lang === "bn" ? "অফলাইন APK v3.3.7 (১৯.৫ MB)" : "Download Offline APK v3.3.7 (19.5 MB)"}</span>
+                </a>
+              </Button>
+              <p className="text-[10px] text-muted-foreground/80 text-center">
+                {lang === "bn" ? "অফলাইন টেক্সট ও অনুবাদ সহ সম্পূর্ণ প্যাকেজ" : "Standalone offline text & translation package"}
+              </p>
+            </div>
           </div>
         </div>
 
@@ -233,8 +334,8 @@ function DownloadPage() {
             </p>
             <p>
               {lang === "bn"
-                ? "অ্যান্ড্রয়েডে গুগল প্লে প্রোটেক্ট (Play Protect) অথবা শাওমি/স্যামসাং সিকিউরিটি স্ক্যানার এই ভার্সন (v3.3.7) ইনস্টলের সময় স্বয়ংক্রিয়ভাবে 'Scan app' বা 'অ্যাপ স্ক্যান করুন' প্রম্পট দেখায়। এতে কোনো ঝুঁকি নেই, নিরাপদে স্ক্যান সম্পন্ন করে অ্যাপটি ইনস্টল করুন।"
-                : "Google Play Protect and OEM security scanners automatically run 'Scan app before install' on this release (v3.3.7). This release is fully verified, virus-free, and safe to install."}
+                ? "অ্যান্ড্রয়েডে গুগল প্লে প্রোটেক্ট (Play Protect) অথবা শাওমি/স্যামসাং সিকিউরিটি স্ক্যানার এই রিলিজ (v7.0.2 এবং v3.3.7) ইনস্টলের সময় স্বয়ংক্রিয়ভাবে 'Scan app' বা 'অ্যাপ স্ক্যান করুন' প্রম্পট দেখায়। এতে কোনো ঝুঁকি নেই, নিরাপদে স্ক্যান সম্পন্ন করে অ্যাপটি ইনস্টল করুন।"
+                : "Google Play Protect and OEM security scanners automatically run 'Scan app before install' on these releases (v7.0.2 and v3.3.7). Both releases are signed, virus-free, and safe to install."}
             </p>
           </div>
         </div>
