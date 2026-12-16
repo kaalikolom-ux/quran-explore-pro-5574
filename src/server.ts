@@ -538,20 +538,14 @@ export default {
         });
       }
 
-      // APK Downloads Redirect: Allow direct downloads of v3.3.7, v3.0.7, Latest, etc.
-      const allowedApkPaths = [
-        "/downloads/Quran-Explorer-Offline-v3.3.7.apk",
-        "/downloads/Quran-Explorer-Offline-v3.0.7.apk",
-        "/downloads/Quran-Explorer-Offline-Latest.apk",
-        "/downloads/Quran-Explorer-Offline.apk",
-        "/downloads/Quran-Explorer-Offline-v4.0.0.apk",
-      ];
+      // APK Downloads Redirect: Route any legacy .apk path cleanly to the sole official QURAAN-BD-v7.0.6.apk
+      const currentApkPath = "/downloads/QURAAN-BD-v7.0.6.apk";
       if (
         (url.pathname.startsWith("/downloads/") || url.pathname.startsWith("/")) &&
         url.pathname.endsWith(".apk") &&
-        !allowedApkPaths.includes(url.pathname)
+        url.pathname !== currentApkPath
       ) {
-        url.pathname = "/downloads/Quran-Explorer-Offline-v3.3.7.apk";
+        url.pathname = currentApkPath;
         return Response.redirect(url.toString(), 302);
       }
 
@@ -608,7 +602,7 @@ export default {
               const h = new Headers(assetRes.headers);
               h.set("Content-Type", "application/vnd.android.package-archive");
               const apkFilename =
-                url.pathname.split("/").pop() || "Quran-Explorer-Offline-v4.0.0.apk";
+                url.pathname.split("/").pop() || "QURAAN-BD-v7.0.6.apk";
               h.set("Content-Disposition", `attachment; filename="${apkFilename}"`);
               h.set("Cache-Control", "public, max-age=86400, must-revalidate");
               h.set("X-Content-Type-Options", "nosniff");
