@@ -136,7 +136,7 @@ function DownloadPage() {
             </div>
 
             <p className="mt-3 text-[11px] font-mono text-muted-foreground/80 break-all">
-              SHA-256: 4057D4651A5EF8C432825D159074CB6D7E4976D7718E5442A18E27C971CDE9C2
+              SHA-256: 3DBC525A6C8336506043A11AEAE2E8C1E392E8FAF50EEF73705F39978B03794B
             </p>
           </div>
         </div>
@@ -148,7 +148,7 @@ function DownloadPage() {
               <Sparkles className="size-3.5 shrink-0" />
               <span>{lang === "bn" ? "অফিশিয়াল APK ইনস্টলার • v7.0.2" : "Official APK Installer • v7.0.2"}</span>
             </span>
-            <span className="text-xs font-mono font-semibold text-muted-foreground">629,009 bytes (614 KB)</span>
+            <span className="text-xs font-mono font-semibold text-muted-foreground">628,705 bytes (614 KB)</span>
           </div>
 
           <div className="min-w-0 space-y-1">

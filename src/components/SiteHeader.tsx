@@ -489,9 +489,113 @@ export function SiteHeader() {
   const [featuredSubmenuOpen, setFeaturedSubmenuOpen] = useState(false);
   const [openProfileMenu, setOpenProfileMenu] = useState<"desktop" | "mobile" | null>(null);
   const [avatarLoadError, setAvatarLoadError] = useState(false);
+  const [nativeVault, setNativeVault] = useState<{
+    available: boolean;
+    arabic: number;
+    bangla: number;
+  }>({ available: false, arabic: 0, bangla: 0 });
   const profileMenuRef = React.useRef<HTMLDivElement>(null);
   const mobileProfileMenuRef = React.useRef<HTMLDivElement>(null);
   const siteHeaderRef = React.useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const readVaultBridge = () => {
+      const w = window as any;
+      const qNative = w.QuranNative;
+      const qAndroid = w.QuraanAndroid;
+      const canOpen = Boolean(qNative?.openVault || qAndroid?.openVault);
+      const bridgeCounts = w.__quraanVaultCounts;
+
+      let arabic = 0;
+      let bangla = 0;
+      if (typeof qNative?.getVaultCountsJson === "function") {
+        try {
+          const parsed = JSON.parse(qNative.getVaultCountsJson() || "{}");
+          arabic = Number(parsed?.arabic) || 0;
+          bangla = Number(parsed?.bangla) || 0;
+        } catch {
+          arabic = Number(qNative?.getSavedSurahCount?.()) || 0;
+          bangla = Number(qNative?.getSavedBanglaCount?.()) || 0;
+        }
+      } else if (bridgeCounts && typeof bridgeCounts === "object") {
+        arabic = Number(bridgeCounts.arabic) || 0;
+        bangla = Number(bridgeCounts.bangla) || 0;
+      } else if (qNative) {
+        arabic = Number(qNative?.getSavedSurahCount?.()) || 0;
+        bangla = Number(qNative?.getSavedBanglaCount?.()) || 0;
+      }
+
+      setNativeVault((prev) =>
+        prev.available === canOpen && prev.arabic === arabic && prev.bangla === bangla
+          ? prev
+          : { available: canOpen, arabic, bangla }
+      );
+    };
+
+    readVaultBridge();
+    const t1 = window.setTimeout(readVaultBridge, 300);
+    const t2 = window.setTimeout(readVaultBridge, 1200);
+
+    const onVaultEvent = (ev: Event) => {
+      const detail = (ev as CustomEvent)?.detail;
+      const w = window as any;
+      const canOpen = Boolean(w.QuranNative?.openVault || w.QuraanAndroid?.openVault);
+      if (detail && typeof detail === "object") {
+        setNativeVault({
+          available: canOpen,
+          arabic: Number(detail.arabic) || 0,
+          bangla: Number(detail.bangla) || 0,
+        });
+      } else {
+        readVaultBridge();
+      }
+    };
+
+    window.addEventListener("quraan-vault-counts", onVaultEvent as EventListener);
+    window.addEventListener("focus", readVaultBridge);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.removeEventListener("quraan-vault-counts", onVaultEvent as EventListener);
+      window.removeEventListener("focus", readVaultBridge);
+    };
+  }, []);
+
+  const handleOpenNativeVault = () => {
+    if (typeof window === "undefined") return;
+    const w = window as any;
+    if (typeof w.QuranNative?.openVault === "function") {
+      w.QuranNative.openVault();
+    } else if (typeof w.QuraanAndroid?.openVault === "function") {
+      w.QuraanAndroid.openVault();
+    }
+  };
+
+  const renderNativeVaultButton = (testId: string) =>
+    nativeVault.available ? (
+      <button
+        type="button"
+        data-testid={testId}
+        onClick={handleOpenNativeVault}
+        title={
+          lang === "bn"
+            ? `অফলাইন অডিও ভল্ট (${nativeVault.arabic}/${nativeVault.bangla})`
+            : `Offline Audio Vault (${nativeVault.arabic}/${nativeVault.bangla})`
+        }
+        aria-label={
+          lang === "bn"
+            ? `অফলাইন অডিও ভল্ট (${nativeVault.arabic}/${nativeVault.bangla})`
+            : `Offline Audio Vault (${nativeVault.arabic}/${nativeVault.bangla})`
+        }
+        className="flex h-8.5 items-center justify-center rounded-full bg-[#d4af6a] hover:bg-[#e2bf7d] text-[#0b0f13] px-2.5 text-[11px] font-bold leading-none shadow-xs cursor-pointer transition-all active:scale-95 whitespace-nowrap shrink-0"
+      >
+        {lang === "bn"
+          ? `ভল্ট (${nativeVault.arabic}/${nativeVault.bangla})`
+          : `Vault (${nativeVault.arabic}/${nativeVault.bangla})`}
+      </button>
+    ) : null;
 
   useEffect(() => {
     const el = siteHeaderRef.current;
@@ -1208,6 +1312,8 @@ export function SiteHeader() {
               </Link>
             )}
 
+            {renderNativeVaultButton("desktop-vault-button")}
+
             {/* ৬. ডেস্কটপ লগইন / প্রোফাইল আইকন ও মেনু */}
             {user ? (
               <AccountProfileMenu
@@ -1256,6 +1362,7 @@ export function SiteHeader() {
                 <LayoutGrid className="size-4" />
               </Link>
             )}
+            {renderNativeVaultButton("mobile-vault-button")}
             {user ? (
               <AccountProfileMenu
                 variant="mobile"
