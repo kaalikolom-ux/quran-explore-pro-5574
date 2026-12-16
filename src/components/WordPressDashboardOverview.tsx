@@ -200,8 +200,8 @@ export function WordPressDashboardOverview({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/20 pb-4">
               <div className="flex items-center gap-3.5">
                 <QuranLogoBadge
-                  className="h-10 w-10 sm:h-11 sm:w-11 rounded-[5px] shrink-0 shadow-sm"
-                  iconClassName="size-5.5 sm:size-6"
+                  className="h-10 w-10 sm:h-11 sm:w-11 shrink-0"
+                  iconClassName="size-6 sm:size-6.5"
                 />
                 <div>
                   <div className="flex flex-wrap items-center gap-3">

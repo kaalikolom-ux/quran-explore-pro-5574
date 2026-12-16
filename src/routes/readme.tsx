@@ -339,7 +339,7 @@ function ReadmePage() {
         <div className="relative z-10 space-y-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <QuranLogoBadge className="h-14 w-14 sm:h-16 sm:w-16 rounded-[8px] shadow-md shrink-0" iconClassName="size-7 sm:size-8" />
+              <QuranLogoBadge className="h-14 w-14 sm:h-16 sm:w-16 shrink-0" iconClassName="size-8 sm:size-9" />
               <div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight font-display">
                   {lang === "bn" ? "কুরআন অন্বেষা — Quran Explorer" : "Quran Explorer Platform"}

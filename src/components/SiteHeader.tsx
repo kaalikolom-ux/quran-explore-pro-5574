@@ -781,7 +781,7 @@ export function SiteHeader() {
             }}
             className="relative z-10 group flex items-center gap-2 sm:gap-2.5 shrink-0 select-none mr-2 lg:mr-0 cursor-pointer"
           >
-            <QuranLogoBadge className="h-8.5 w-8.5 sm:h-9.5 sm:w-9.5 rounded-[5px] shrink-0" iconClassName="size-4.5 sm:size-5" />
+            <QuranLogoBadge className="h-8.5 w-8.5 sm:h-9.5 sm:w-9.5 shrink-0" iconClassName="size-5 sm:size-5.5" />
             <QuranExplorerLogo size="md" onDarkSurface />
           </Link>
 

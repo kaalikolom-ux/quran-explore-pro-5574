@@ -25,8 +25,8 @@ export function QuranExplorerLogo({
       gap: "gap-[1.5px]",
     },
     md: {
-      title: "text-[15px] sm:text-[16.5px]",
-      sub: "text-[7px] sm:text-[7.5px]",
+      title: "text-[15.5px] sm:text-[17.5px]",
+      sub: "text-[7px] sm:text-[8px]",
       gap: "gap-[2px]",
     },
     lg: {
@@ -36,8 +36,8 @@ export function QuranExplorerLogo({
     },
   }[size];
 
-  const titleColor = fill || (onDarkSurface ? "text-[#e0ceba]" : "text-[#17201c] dark:text-[#e0ceba]");
-  const subColor = fill ? "" : onDarkSurface ? "text-[#e0ceba]/85" : "text-[#7a5418] dark:text-[#e0ceba]/85";
+  const titleColor = fill || (onDarkSurface ? "text-[#e5d4bf]" : "text-[#17201c] dark:text-[#e5d4bf]");
+  const subColor = fill ? "" : onDarkSurface ? "text-[#e5d4bf]" : "text-[#7a5418] dark:text-[#e5d4bf]";
 
   return (
     <div
@@ -47,12 +47,13 @@ export function QuranExplorerLogo({
     >
       <span
         className={`font-brand-serif font-black uppercase leading-none whitespace-nowrap tracking-[0.04em] drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)] ${sizeConfig.title} ${titleColor}`}
-        style={{ letterSpacing: "0.04em" }}
+        style={{ letterSpacing: "0.04em", ...(onDarkSurface && !fill ? { color: "#e5d4bf" } : {}) }}
       >
         QURAAN.BD
       </span>
       <span
         className={`font-brand-sans font-bold uppercase leading-none w-full flex justify-between items-center whitespace-nowrap ${sizeConfig.sub} ${subColor}`}
+        style={onDarkSurface && !fill ? { color: "#e5d4bf" } : undefined}
         aria-hidden="true"
       >
         <span>E</span>

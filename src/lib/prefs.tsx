@@ -55,12 +55,34 @@ export function isMobileViewport(): boolean {
   );
 }
 
+export const USER_THEME_STORAGE_KEY = "quran_explorer_user_theme_v1";
+
+// In-memory cache of active theme mode within the live visit
+let sessionThemeOverride: ThemeMode | null = null;
+
+export function getSavedUserThemeChoice(): ThemeMode | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const direct = localStorage.getItem(USER_THEME_STORAGE_KEY);
+    if (direct === "dark" || direct === "sepia") return direct;
+    const raw = localStorage.getItem("quran_explorer_unified_prefs_v1");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (
+        parsed &&
+        parsed._themeUserSelected === true &&
+        (parsed.themeMode === "dark" || parsed.themeMode === "sepia")
+      ) {
+        return parsed.themeMode;
+      }
+    }
+  } catch {}
+  return null;
+}
+
 export function getViewportDefaultThemeMode(): ThemeMode {
   return isMobileViewport() ? "sepia" : "dark";
 }
-
-// In-memory only override for the current live visit; always resets when leaving/closing/reopening
-let sessionThemeOverride: ThemeMode | null = null;
 
 export const DEFAULT_PREFS: Prefs = {
   lang: "bn",
@@ -228,8 +250,9 @@ export function getStoredSurahAudioPermissions(): SurahAudioPermissions {
 
 export function getStoredPrefs(): Prefs {
   if (typeof window === "undefined") return DEFAULT_PREFS;
+  const savedUserChoice = getSavedUserThemeChoice();
   const vpDefaultMode = getViewportDefaultThemeMode();
-  const activeMode = sessionThemeOverride ?? vpDefaultMode;
+  const activeMode: ThemeMode = savedUserChoice ?? sessionThemeOverride ?? vpDefaultMode;
   const vpFallback: Prefs = {
     ...DEFAULT_PREFS,
     themeMode: activeMode,
@@ -237,7 +260,7 @@ export function getStoredPrefs(): Prefs {
     _themeLuxuryGoldV1: true,
     _themeLightDefaultV2: true,
     _themeViewportDefaultV3: true,
-    _themeUserSelected: false,
+    _themeUserSelected: Boolean(savedUserChoice),
   };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -273,24 +296,14 @@ export function getStoredPrefs(): Prefs {
       } catch {}
     }
 
-    // Never persist manual Light/Dark choice across site exits or tab closes:
-    // Mobile/App always starts in Light Mode (sepia); Desktop always starts in Dark Mode (dark).
-    if (
-      parsed._themeUserSelected ||
-      !parsed._themeAlwaysResetV4 ||
-      parsed.themeMode !== vpDefaultMode ||
-      parsed.dark !== (vpDefaultMode === "dark")
-    ) {
+    // Honor any user-selected Light/Dark theme permanently; only use viewport default when unset.
+    if (!savedUserChoice && (parsed.themeMode !== vpDefaultMode || parsed.dark !== (vpDefaultMode === "dark"))) {
       parsed.themeMode = vpDefaultMode;
       parsed.dark = vpDefaultMode === "dark";
       parsed._themeLuxuryGoldV1 = true;
       parsed._themeLightDefaultV2 = true;
       parsed._themeViewportDefaultV3 = true;
-      parsed._themeAlwaysResetV4 = true;
       parsed._themeUserSelected = false;
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-      } catch {}
     }
 
     return {
@@ -298,7 +311,7 @@ export function getStoredPrefs(): Prefs {
       ...parsed,
       themeMode: activeMode,
       dark: activeMode === "dark",
-      _themeUserSelected: false,
+      _themeUserSelected: Boolean(savedUserChoice),
     };
   } catch {
     return vpFallback;
@@ -307,15 +320,26 @@ export function getStoredPrefs(): Prefs {
 
 export function savePrefs(newPrefs: Prefs) {
   if (typeof window === "undefined") return;
-  const vpDefaultMode = getViewportDefaultThemeMode();
-  const persistedPrefs = {
+  const savedChoice = getSavedUserThemeChoice();
+  const explicitFromNew: ThemeMode | null =
+    newPrefs._themeUserSelected === true &&
+    (newPrefs.themeMode === "dark" || newPrefs.themeMode === "sepia")
+      ? newPrefs.themeMode
+      : null;
+  const effectiveUserChoice = explicitFromNew ?? savedChoice;
+  const resolvedMode: ThemeMode = effectiveUserChoice ?? getViewportDefaultThemeMode();
+  const persistedPrefs: Prefs = {
     ...newPrefs,
-    themeMode: vpDefaultMode,
-    dark: vpDefaultMode === "dark",
+    themeMode: resolvedMode,
+    dark: resolvedMode === "dark",
     _themeViewportDefaultV3: true,
-    _themeAlwaysResetV4: true,
-    _themeUserSelected: false,
+    _themeUserSelected: Boolean(effectiveUserChoice),
   };
+  if (effectiveUserChoice) {
+    try {
+      localStorage.setItem(USER_THEME_STORAGE_KEY, effectiveUserChoice);
+    } catch {}
+  }
   localStorage.setItem(STORAGE_KEY, JSON.stringify(persistedPrefs));
   window.dispatchEvent(new Event("prefs-updated"));
 }
@@ -704,22 +728,34 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     }
   }, [themeMode]);
 
-  // Keep viewport default synced dynamically across resizes and bfcache returns (persisted pageshow)
+  // Preserve user-selected theme across resizes and bfcache returns (persisted pageshow)
   useEffect(() => {
     const syncViewportTheme = () => {
-      if (sessionThemeOverride !== null) return;
+      if (sessionThemeOverride !== null || getSavedUserThemeChoice() !== null) return;
       const current = getStoredPrefs();
       const vpMode = getViewportDefaultThemeMode();
       if (current.themeMode !== vpMode || current.dark !== (vpMode === "dark")) {
         setPrefsState({ ...current, themeMode: vpMode, dark: vpMode === "dark" });
       }
     };
-    const handlePageShow = (event: PageTransitionEvent) => {
-      if (event.persisted) {
-        sessionThemeOverride = null;
-        const vpMode = getViewportDefaultThemeMode();
-        const current = getStoredPrefs();
-        setPrefsState({ ...current, themeMode: vpMode, dark: vpMode === "dark" });
+    const handlePageShow = () => {
+      const savedChoice = getSavedUserThemeChoice();
+      const resolved: ThemeMode = savedChoice ?? sessionThemeOverride ?? getViewportDefaultThemeMode();
+      const current = getStoredPrefs();
+      if (current.themeMode !== resolved || current.dark !== (resolved === "dark")) {
+        setPrefsState({
+          ...current,
+          themeMode: resolved,
+          dark: resolved === "dark",
+          _themeUserSelected: Boolean(savedChoice),
+        });
+      }
+      const root = document.documentElement;
+      root.classList.remove("dark", "theme-sepia");
+      root.classList.add(resolved === "dark" ? "dark" : "theme-sepia");
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+      if (metaThemeColor) {
+        metaThemeColor.setAttribute("content", resolved === "dark" ? "#222221" : "#cfb89e");
       }
     };
     window.addEventListener("resize", syncViewportTheme);
@@ -781,6 +817,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       ...DEFAULT_PREFS,
       themeMode: current.themeMode || "sepia",
       dark: current.dark,
+      _themeUserSelected: current._themeUserSelected,
     };
     lastLocalPrefMutationRef.current = Date.now();
     setPrefsState(resetState);
@@ -938,34 +975,31 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     updatePref("lang", prefs.lang === "bn" ? "en" : "bn");
   };
 
-  const setDark = (dark: boolean) => {
-    const newMode: ThemeMode = dark ? "dark" : "sepia";
+  const applyExplicitTheme = (newMode: ThemeMode) => {
+    const isDark = newMode === "dark";
     sessionThemeOverride = newMode;
-    const current = getStoredPrefs();
-    const updated: Prefs = {
-      ...current,
-      dark,
-      themeMode: newMode,
-      _themeViewportDefaultV3: true,
-      _themeUserSelected: false,
-    };
-    setPrefsState(updated);
-    window.dispatchEvent(new Event("prefs-updated"));
-  };
-
-  const setThemeMode = (mode: ThemeMode) => {
-    const isDark = mode === "dark";
-    sessionThemeOverride = mode;
+    try {
+      localStorage.setItem(USER_THEME_STORAGE_KEY, newMode);
+    } catch {}
+    lastLocalPrefMutationRef.current = Date.now();
     const current = getStoredPrefs();
     const updated: Prefs = {
       ...current,
       dark: isDark,
-      themeMode: mode,
+      themeMode: newMode,
       _themeViewportDefaultV3: true,
-      _themeUserSelected: false,
+      _themeUserSelected: true,
     };
     setPrefsState(updated);
-    window.dispatchEvent(new Event("prefs-updated"));
+    savePrefs(updated);
+  };
+
+  const setDark = (dark: boolean) => {
+    applyExplicitTheme(dark ? "dark" : "sepia");
+  };
+
+  const setThemeMode = (mode: ThemeMode) => {
+    applyExplicitTheme(mode === "dark" ? "dark" : "sepia");
   };
 
   const t = (key: string) => {

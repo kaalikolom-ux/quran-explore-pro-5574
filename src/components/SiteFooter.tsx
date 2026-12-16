@@ -135,7 +135,7 @@ export function SiteFooter() {
             }}
             className="group inline-flex items-center gap-3 transition-opacity hover:opacity-90 select-none shrink-0 cursor-pointer"
           >
-            <QuranLogoBadge className="h-9.5 w-9.5 rounded-xl" iconClassName="size-5" />
+            <QuranLogoBadge className="h-9.5 w-9.5 shrink-0" iconClassName="size-5.5" />
             <QuranExplorerLogo size="md" onDarkSurface />
           </Link>
 

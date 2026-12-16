@@ -61,7 +61,7 @@ function DownloadPage() {
             {/* অ্যাপ আইকন */}
             <div className="relative mx-auto mb-5 flex items-center justify-center">
               <QuranLogoBadge
-                className="size-24 sm:size-28 rounded-3xl shadow-2xl border-2 border-[#d4af6a]/80"
+                className="size-24 sm:size-28 shadow-2xl"
                 iconClassName="size-14 sm:size-16"
               />
             </div>

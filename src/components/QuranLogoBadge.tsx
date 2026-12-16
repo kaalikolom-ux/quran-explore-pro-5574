@@ -30,16 +30,24 @@ interface QuranLogoBadgeProps {
 }
 
 export function QuranLogoBadge({
-  className = "h-8.5 w-8.5 sm:h-9.5 sm:w-9.5 rounded-[5px]",
-  iconClassName = "size-4.5 sm:size-5",
+  className = "h-8.5 w-8.5 sm:h-9.5 sm:w-9.5",
+  iconClassName = "size-5 sm:size-5.5",
   style,
 }: QuranLogoBadgeProps) {
   return (
     <div
-      style={style}
-      className={`flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#106b59] via-[#0f5c4d] to-[#0a463a] text-white border border-[#0f5c4d]/70 shadow-[0_3px_10px_rgba(15,92,77,0.22)] dark:from-[#626871] dark:via-[#454a52] dark:to-[#2e3238] dark:text-[#e0ceba] dark:border-[#e0ceba]/45 dark:shadow-[inset_0_1px_rgba(255,255,255,0.28),0_4px_12px_rgba(0,0,0,0.45)] transition-transform duration-200 group-hover:scale-105 ${className}`}
+      style={{
+        borderRadius: "22%",
+        background: "linear-gradient(155deg, #edd596 0%, #dab567 48%, #be8d3b 100%)",
+        border: "1.25px solid rgba(250, 236, 193, 0.85)",
+        boxShadow:
+          "inset 0 1px 1.5px rgba(255, 249, 230, 0.9), inset 0 -1px 1px rgba(105, 68, 12, 0.32), 0 3px 10px rgba(0, 0, 0, 0.35)",
+        color: "#090a0d",
+        ...style,
+      }}
+      className={`flex shrink-0 items-center justify-center rounded-[22%] transition-transform duration-200 group-hover:scale-105 ${className}`}
     >
-      <QafIcon className={`${iconClassName} shrink-0 text-white dark:text-[#e0ceba] fill-current`} />
+      <QafIcon className={`${iconClassName} shrink-0 text-[#090a0d] fill-current`} />
     </div>
   );
 }
