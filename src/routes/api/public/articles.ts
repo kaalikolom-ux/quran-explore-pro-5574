@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { STATIC_CATEGORIES } from "@/lib/staticCategories";
 import { SLUG_ALIASES } from "@/lib/slugAliases";
+import { cleanEnglishSlug, generateConciseEnglishSlugSync } from "@/lib/slugHelper";
 import { supabase } from "@/integrations/supabase/client";
 import { isUuid } from "@/lib/utils";
 import { d1FindArticle, d1Query, d1GetCategories, d1Execute } from "@/lib/d1";
@@ -400,11 +401,58 @@ export const Route = createFileRoute("/api/public/articles")({
               category_id, author_id, tags
             } = body;
 
-            if (!title_bn || !slug) {
-              return Response.json({ ok: false, error: "title_and_slug_required" }, { status: 400, headers: CORS_HEADERS });
+            if (!title_bn) {
+              return Response.json({ ok: false, error: "title_required" }, { status: 400, headers: CORS_HEADERS });
             }
 
             const targetId = id || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+
+            // Protect existing published article permalinks from accidental alteration (zero 404 guarantee)
+            const existingRow = id
+              ? await d1QueryOne<{ id: string; slug: string; published: number }>(
+                  "SELECT id, slug, published FROM articles WHERE id = ? LIMIT 1",
+                  [targetId]
+                )
+              : null;
+
+            let resolvedSlug = "";
+            if (existingRow && Number(existingRow.published) === 1 && existingRow.slug) {
+              resolvedSlug = existingRow.slug;
+            } else {
+              const rawCandidate = typeof slug === "string" ? slug.trim() : "";
+              if (rawCandidate) {
+                resolvedSlug =
+                  cleanEnglishSlug(rawCandidate, 5, 49) ||
+                  generateConciseEnglishSlugSync(String(title_en || title_bn), targetId.slice(0, 6));
+              } else {
+                resolvedSlug = generateConciseEnglishSlugSync(
+                  String(title_en || title_bn),
+                  targetId.slice(0, 6)
+                );
+              }
+
+              // Ensure slug uniqueness for new articles while staying under 50 characters
+              if (!existingRow && resolvedSlug) {
+                const baseSlug = resolvedSlug;
+                let suffix = 1;
+                while (true) {
+                  const collision = await d1QueryOne<{ id: string }>(
+                    "SELECT id FROM articles WHERE slug = ? LIMIT 1",
+                    [resolvedSlug]
+                  );
+                  if (!collision || collision.id === targetId) break;
+                  suffix += 1;
+                  const suffixStr = `-${suffix}`;
+                  resolvedSlug = `${baseSlug.slice(0, 49 - suffixStr.length).replace(/-+$/g, "")}${suffixStr}`;
+                  if (suffix > 25) break;
+                }
+              }
+            }
+
+            if (!resolvedSlug) {
+              return Response.json({ ok: false, error: "title_and_slug_required" }, { status: 400, headers: CORS_HEADERS });
+            }
+
             const tagsJson = Array.isArray(tags) ? JSON.stringify(tags) : (typeof tags === "string" ? tags : "[]");
 
             await d1Execute(`
@@ -414,7 +462,7 @@ export const Route = createFileRoute("/api/public/articles")({
                 category_id, author_id, tags, updated_at
               ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
               ON CONFLICT(id) DO UPDATE SET
-                slug = excluded.slug,
+                slug = CASE WHEN articles.published = 1 AND length(trim(articles.slug)) > 0 THEN articles.slug ELSE excluded.slug END,
                 title_bn = excluded.title_bn,
                 title_en = excluded.title_en,
                 content_bn = excluded.content_bn,
@@ -430,7 +478,7 @@ export const Route = createFileRoute("/api/public/articles")({
                 updated_at = datetime('now')
             `, [
               targetId,
-              slug,
+              resolvedSlug,
               title_bn,
               title_en || null,
               content_bn || null,
@@ -445,7 +493,7 @@ export const Route = createFileRoute("/api/public/articles")({
               tagsJson
             ]);
 
-            return Response.json({ ok: true, id: targetId, slug }, { headers: CORS_HEADERS });
+            return Response.json({ ok: true, id: targetId, slug: resolvedSlug }, { headers: CORS_HEADERS });
           }
 
           // 2. TOGGLE PUBLISH

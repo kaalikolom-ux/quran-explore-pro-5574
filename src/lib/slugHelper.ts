@@ -4,13 +4,19 @@
  * (যেমন: 'twice-death-and-twice-life') দিয়ে অটোমেটিক সংক্ষিপ্ত পার্মালিঙ্ক তৈরি করে।
  */
 
-// ইংরেজি স্টপ-ওয়ার্ডস যা স্লাগকে অপ্রয়োজনীয় লম্বা করে
+// ইংরেজি স্টপ-ওয়ার্ড ও ফিলার শব্দ যা স্লাগকে অপ্রয়োজনীয় লম্বা করে
 const STOP_WORDS = new Set([
   "a", "an", "the", "is", "are", "was", "were", "am", "be", "been", "being",
   "do", "does", "did", "have", "has", "had", "we", "our", "you", "your",
-  "they", "them", "it", "its", "ever", "in", "of", "at", "to", "for", "with",
-  "on", "by", "from", "about", "as", "into", "like", "through", "after", "over",
-  "between", "out", "that", "this", "these", "those"
+  "they", "them", "their", "it", "its", "ever", "in", "of", "at", "to", "for",
+  "with", "on", "by", "from", "about", "as", "into", "like", "through", "after",
+  "over", "between", "out", "up", "down", "off", "above", "below", "that", "this",
+  "these", "those", "what", "why", "how", "when", "where", "who", "which", "whom",
+  "whose", "say", "says", "said", "beyond", "analysis", "perspective", "overview",
+  "study", "meaning", "article", "post", "essay", "not", "no", "nor", "or",
+  "and", "but", "so", "yet", "if", "then", "than", "only", "just", "also",
+  "actually", "really", "truly", "can", "could", "will", "would", "should",
+  "may", "might", "must"
 ]);
 
 // সমৃদ্ধ অফলাইন বাংলা-ইংরেজি শব্দকোষ (কুরআনিক, ইসলামিক, জীবন ও বিজ্ঞান বিষয়ক)
@@ -230,60 +236,69 @@ const NUMBERS: [RegExp, string][] = [
 ];
 
 /**
- * ইংরেজি টেক্সট থেকে অপ্রয়োজনীয় শব্দ বাদ দিয়ে ৩-৫ শব্দের চমৎকার সংক্ষিপ্ত পার্মালিঙ্ক তৈরি করে
+ * ইংরেজি টেক্সট থেকে ফিলার/স্টপ-ওয়ার্ড বাদ দিয়ে ৩–৫টি মূল কী-ওয়ার্ডের সংক্ষিপ্ত SEO স্লাগ (< 50 chars) তৈরি করে
  */
-export function cleanEnglishSlug(englishText: string, maxWords = 5): string {
+export function cleanEnglishSlug(
+  englishText: string,
+  maxWords = 5,
+  maxChars = 49
+): string {
   if (!englishText || typeof englishText !== "string") return "";
 
-  let workingText = englishText.trim();
+  const normalizedNums = NUMBERS.reduce(
+    (acc, [pattern, rep]) => acc.replace(pattern, rep),
+    englishText.trim()
+  );
 
-  // যদি টেক্সটে প্রশ্ন ও মূল বক্তব্য থাকে (যেমন: 'Do we ever stop? 7 self-questions in the Quran')
-  // তাহলে প্রশ্নের পরের মূল বক্তব্যটি অগ্রাধিকার দেওয়া হয়
-  if (workingText.includes("?")) {
-    const parts = workingText.split("?").map((p) => p.trim()).filter(Boolean);
-    if (parts.length > 1 && parts[1].length > 4) {
-      workingText = parts[1];
-    }
-  } else if (workingText.includes(":")) {
-    const parts = workingText.split(":").map((p) => p.trim()).filter(Boolean);
-    if (parts.length > 1 && parts[1].length > 4) {
-      workingText = parts[1];
-    }
-  } else if (workingText.includes("—")) {
-    const parts = workingText.split("—").map((p) => p.trim()).filter(Boolean);
-    if (parts.length > 1 && parts[0].length > 4) {
-      workingText = parts[0];
-    }
-  }
-
-  // শব্দ বিভাজন ও ফিল্টারিং
-  const rawWords = workingText
+  // সূরা/আয়াত নম্বর যেমন 10:94 বা 4:82 -> 10-94, 4-82 সংরক্ষণ করে হাইফেনে রূপান্তর
+  const cleaned = normalizedNums
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/(\d+)\s*[:ঃ：/]\s*(\d+)/g, "$1-$2")
+    .replace(/['’`]/g, "")
+    .replace(/holy quran|al-quran|al quran/gi, "quran")
     .toLowerCase()
-    .replace(/holy quran|al-quran/gi, "quran")
     .replace(/[^a-z0-9\s-]/g, " ")
-    .trim()
-    .split(/\s+/)
-    .filter((w) => w.length > 0);
+    .replace(/-+/g, " ")
+    .trim();
 
+  const rawWords = cleaned.split(/\s+/).filter((w) => w.length > 0);
   if (rawWords.length === 0) return "";
 
-  // যদি শব্দ সংখ্যা বেশি হয়, স্টপ ওয়ার্ড বাদ দিয়ে সংক্ষিপ্ত মূল কি-ওয়ার্ড রাখা
-  let selectedWords = rawWords;
-  if (rawWords.length > 4) {
-    selectedWords = rawWords.filter((w) => !STOP_WORDS.has(w));
-    if (selectedWords.length < 2) {
-      selectedWords = rawWords;
+  // সবসময় স্টপ-ওয়ার্ড ও ফিলার শব্দ বাদ দিয়ে ইউনিক মূল কী-ওয়ার্ড নির্বাচন (সর্বনিম্ন ২টি fallback)
+  const filtered = rawWords.filter((w) => !STOP_WORDS.has(w));
+  const candidateWords = filtered.length >= 2 ? filtered : rawWords;
+
+  const uniqueWords: string[] = [];
+  const seen = new Set<string>();
+  for (const w of candidateWords) {
+    if (!seen.has(w)) {
+      seen.add(w);
+      uniqueWords.push(w);
     }
   }
 
-  const slug = selectedWords
-    .slice(0, maxWords)
+  // ৩–৫টি শব্দ ও ৪৯ অক্ষরের মধ্যে পূর্ণ শব্দ বজায় রেখে স্লাগ গঠন (শব্দের মাঝখানে কাটা ছাড়া)
+  const picked: string[] = [];
+  let totalLen = 0;
+  for (const token of uniqueWords) {
+    if (picked.length >= maxWords) break;
+    const added = picked.length === 0 ? token.length : token.length + 1;
+    if (totalLen + added > maxChars) {
+      // কমপক্ষে ১টি শব্দ রাখা নিশ্চিত করা
+      if (picked.length === 0) {
+        return token.slice(0, maxChars).replace(/-+$/g, "");
+      }
+      break;
+    }
+    picked.push(token);
+    totalLen += added;
+  }
+
+  return picked
     .join("-")
     .replace(/-+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 50);
-
-  return slug;
+    .replace(/^-+|-+$/g, "");
 }
 
 /**

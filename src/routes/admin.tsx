@@ -2868,8 +2868,9 @@ function ArticlesAdmin({
   const [notifySubscribers, setNotifySubscribers] = useState<boolean>(true);
   const [newsletterModalArticle, setNewsletterModalArticle] = useState<any | null>(null);
 
-  // Debounced auto-generation of short English slug
+  // Debounced auto-generation of short English slug (ONLY for new articles)
   useEffect(() => {
+    if (editingId) return;
     if (!isAutoSlug) return;
     if (!form.title_bn.trim() && !form.title_en.trim()) return;
 
@@ -2888,7 +2889,7 @@ function ArticlesAdmin({
     }, 450);
 
     return () => clearTimeout(timer);
-  }, [form.title_bn, form.title_en, isAutoSlug]);
+  }, [form.title_bn, form.title_en, isAutoSlug, editingId]);
 
   // স্বয়ংক্রিয় ড্রাফট প্রিপোপুলেশন (ভিডিও ট্রান্সক্রিপশন বা ওসিআর থেকে পাঠানো হলে)
   useEffect(() => {
@@ -3147,6 +3148,8 @@ function ArticlesAdmin({
       } else if (bulkAction === "auto-slug") {
         const targetArticles = (list.data || []).filter((a) => selectedIds.includes(a.id));
         for (const art of targetArticles) {
+          // Never alter existing published article slugs (zero 404 guarantee)
+          if (art.published && art.slug) continue;
           if (!art.title_bn && !art.title_en) continue;
           const properSlug =
             PRECOMPILED_DB_SLUG_MAP[art.id] ||
@@ -3341,22 +3344,9 @@ function ArticlesAdmin({
     setIsAutoSlugging(true);
     let updated = 0;
     try {
-      // ১. যদি RPC ফাংশন এভেইলেবল থাকে, এক ক্লিকেই পুরো ডাটাবেজ আপডেট হবে
-      try {
-        const { data: rpcRes, error: rpcErr } = await (supabase as any).rpc("update_all_articles_to_english_slugs");
-        if (!rpcErr && typeof rpcRes === "number" && rpcRes > 0) {
-          queryClient.invalidateQueries({ queryKey: ["admin-articles"] });
-          queryClient.invalidateQueries({ queryKey: ["articles"] });
-          toast.success(`সফলভাবে ${rpcRes}টি পোস্টের পার্মালিঙ্ক সংক্ষিপ্ত ইংরেজি শব্দে আপডেট করা হয়েছে!`);
-          setIsAutoSlugging(false);
-          return;
-        }
-      } catch (e) {
-        // Fallback to row-by-row precompiled batch update
-      }
-
-      // ২. প্রি-কম্পাইলড ম্যাপিং দিয়ে অতি দ্রুত ব্যাচ আপডেট
+      // কেবল খসড়া/নতুন পোস্টগুলোর জন্যই সংক্ষিপ্ত স্লাগ আপডেট (প্রকাশিত পোস্টের পার্মালিঙ্ক কখনোই পরিবর্তন হবে না)
       for (const art of list.data) {
+        if (art.published && art.slug) continue;
         if (!art.title_bn && !art.title_en) continue;
         const properSlug =
           PRECOMPILED_DB_SLUG_MAP[art.id] ||
@@ -3591,6 +3581,7 @@ function ArticlesAdmin({
       dispatchNotificationsUpdated();
       setForm({ ...EMPTY });
       setEditingId(null);
+      setIsAutoSlug(true);
       setAuthorId("");
       setCategoryId("");
       setTagsInput("");
@@ -3814,12 +3805,12 @@ function ArticlesAdmin({
             <Input
               id="title_bn"
               value={form.title_bn}
-              onChange={(e) => {
+                onChange={(e) => {
                 const val = e.target.value;
                 setForm((prev) => ({
                   ...prev,
                   title_bn: val,
-                  slug: isAutoSlug && (!prev.slug || prev.slug.startsWith("post-")) && val ? bnToEnSlug(val) : prev.slug,
+                  slug: !editingId && isAutoSlug && (!prev.slug || prev.slug.startsWith("post-")) && val ? bnToEnSlug(val) : prev.slug,
                 }));
               }}
               placeholder="পোস্টের মূল বাংলা শিরোনাম লিখুন..."
@@ -3838,7 +3829,7 @@ function ArticlesAdmin({
                 setForm((prev) => ({
                   ...prev,
                   title_en: val,
-                  slug: isAutoSlug && val ? cleanEnglishSlug(val) : prev.slug,
+                  slug: !editingId && isAutoSlug && val ? cleanEnglishSlug(val) : prev.slug,
                 }));
               }}
               placeholder="English title (optional, auto-generates slug)..."
@@ -4088,6 +4079,7 @@ function ArticlesAdmin({
                 className="cursor-pointer"
                 onClick={() => {
                   setEditingId(null);
+                  setIsAutoSlug(true);
                   setForm({ ...EMPTY });
                   setPublished(true);
                   setAuthorId("");
@@ -4410,6 +4402,7 @@ function ArticlesAdmin({
                           aria-label="সম্পাদনা"
                           onClick={async () => {
                             setEditingId(a.id);
+                            setIsAutoSlug(false);
                             setPublished(a.published);
                             setAuthorId(a.author_id ?? "");
                             const rawTags = Array.isArray(a.tags) ? a.tags : [];

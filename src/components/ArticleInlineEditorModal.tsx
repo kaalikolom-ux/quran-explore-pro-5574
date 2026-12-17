@@ -123,8 +123,9 @@ export function ArticleInlineEditorModal({
   const [isAutoSlug, setIsAutoSlug] = useState<boolean>(true);
   const [isGeneratingSlug, setIsGeneratingSlug] = useState<boolean>(false);
 
-  // Debounced auto-generation of short English slug
+  // Debounced auto-generation of short English slug (ONLY for new articles without an existing permalink)
   useEffect(() => {
+    if (article?.id && article?.slug) return;
     if (!isAutoSlug) return;
     if (!form.title_bn.trim() && !form.title_en.trim()) return;
 
@@ -153,6 +154,7 @@ export function ArticleInlineEditorModal({
   useEffect(() => {
     if (article && open) {
       const disc = parseArticleDisclaimer(article.content_bn);
+      setIsAutoSlug(!(article.slug && article.slug.trim().length > 0));
       setForm({
         slug: article.slug || "",
         title_bn: article.title_bn || "",
