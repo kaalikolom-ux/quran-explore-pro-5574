@@ -3,6 +3,7 @@
 
 import { useState, useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { getSurahSlugParam, resolveCanonicalDictionarySlug } from "@/lib/quranSlugs";
 import { useQuery } from "@tanstack/react-query";
 import {
   Search,
@@ -447,7 +448,17 @@ function MostCommonWordsPage() {
                   {lang === "bn" ? "মূল ধাতু (Root)" : "Root Word"}
                 </span>
                 <p dir="rtl" className="text-lg font-arabic font-bold text-foreground">
-                  {activeModalWord.root_word || "—"}
+                  {activeModalWord.root_word && resolveCanonicalDictionarySlug(activeModalWord.root_word) ? (
+                    <Link
+                      to="/dictionary/$slug"
+                      params={{ slug: resolveCanonicalDictionarySlug(activeModalWord.root_word)! }}
+                      className="text-primary hover:underline"
+                    >
+                      {activeModalWord.root_word}
+                    </Link>
+                  ) : (
+                    activeModalWord.root_word || "—"
+                  )}
                 </p>
               </div>
             </div>
@@ -459,8 +470,11 @@ function MostCommonWordsPage() {
                   <span>{lang === "bn" ? "কুরআনিক আয়াতের উদাহরণ" : "Ayah Context"}</span>
                   {activeModalWord.example_surah && (
                     <Link
-                      to={`/surah/${activeModalWord.example_surah}`}
-                      search={{ ayah: activeModalWord.example_ayah }}
+                      to="/surah/$id/$ayah"
+                      params={{
+                        id: getSurahSlugParam(Number(activeModalWord.example_surah)),
+                        ayah: String(activeModalWord.example_ayah || 1),
+                      }}
                       className="inline-flex items-center gap-1 hover:underline text-[#b88e58]"
                     >
                       <span>

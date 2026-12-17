@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { getSurahSlugParam } from "@/lib/quranSlugs";
 import React, { useState } from "react";
 import { 
   BookOpen, 
@@ -356,7 +357,7 @@ function ReadmePage() {
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               <Link
                 to="/surah/$id"
-                params={{ id: "1" }}
+                params={{ id: getSurahSlugParam(1) }}
                 className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs sm:text-sm font-semibold text-primary-foreground shadow-sm hover:opacity-90 transition-all"
               >
                 <BookOpen className="size-4" />

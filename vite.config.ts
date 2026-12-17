@@ -37,6 +37,18 @@ export default defineConfig(({ command }) => ({
                   "cloudflare-cdn-cache-control": "no-cache",
                 },
               },
+              "/dictionary/**": {
+                headers: {
+                  "cache-control": "public, max-age=0, must-revalidate",
+                  "cloudflare-cdn-cache-control": "no-cache",
+                },
+              },
+              "/topics/**": {
+                headers: {
+                  "cache-control": "public, max-age=0, must-revalidate",
+                  "cloudflare-cdn-cache-control": "no-cache",
+                },
+              },
               "/articles/**": {
                 headers: {
                   "cache-control": "public, max-age=0, must-revalidate",

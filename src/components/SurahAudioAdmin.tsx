@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useRef } from "react";
 import { Link } from "@tanstack/react-router";
+import { getSurahSlugParam } from "@/lib/quranSlugs";
 import {
   Headphones,
   Globe,
@@ -369,7 +370,7 @@ export function SurahAudioAdmin() {
                         className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground shrink-0 cursor-pointer"
                         title="সুরার অডিও টেস্ট করুন"
                       >
-                        <Link to="/surah/$id" params={{ id: String(surah.id) }} target="_blank">
+                        <Link to="/surah/$id" params={{ id: getSurahSlugParam(surah.id) }} target="_blank">
                           <ExternalLink className="size-3.5" />
                         </Link>
                       </Button>

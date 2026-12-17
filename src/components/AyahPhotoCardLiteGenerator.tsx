@@ -26,7 +26,7 @@ import { toPng, toBlob } from "html-to-image";
 import { ALL_SURAHS_DATABASE, type SurahMeta, parseQuranReference } from "@/lib/quranSearchEngine";
 import { localNumber } from "@/lib/quran";
 import { getSurahOffline } from "@/lib/offline";
-import type { QuranAyah } from "@/routes/surah.$id";
+import type { QuranAyah } from "@/components/SurahReaderClient";
 import {
   AyahPhotoCardLite,
   type LitePhotocardOptions,

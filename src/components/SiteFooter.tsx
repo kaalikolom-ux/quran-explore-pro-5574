@@ -4,6 +4,8 @@ import { Send, CheckCircle2, BookOpen, Download, Mail } from "lucide-react";
 import { toast } from "sonner";
 
 import { usePrefs } from "@/lib/prefs";
+import { PopularLinksBlock } from "@/components/PopularLinksBlock";
+import { getSurahSlugParam } from "@/lib/quranSlugs";
 import { useMenuItems } from "@/lib/menu";
 import { useFooterSettings, useSocialMediaSettings } from "@/lib/site";
 import { SocialLinks } from "@/components/SocialLinks";
@@ -15,7 +17,7 @@ import { formatNumberBn } from "@/lib/visitorTracker";
 import { scrollToHero } from "@/lib/utils";
 
 const footerLinkClass =
-  "w-fit max-w-full rounded-md border border-transparent px-2 sm:px-2.5 py-1.5 text-zinc-300 leading-snug transition-all duration-200 hover:bg-white/10 hover:text-[#e0ceba] hover:translate-x-0.5 font-medium";
+  "block w-full min-w-0 whitespace-normal rounded-md border border-transparent px-2 sm:px-2.5 py-1.5 text-zinc-300 leading-snug transition-all duration-200 hover:bg-white/10 hover:text-[#e0ceba] hover:translate-x-0.5 font-medium";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -180,7 +182,7 @@ export function SiteFooter() {
             <Link to="/readme" className={footerLinkClass}>
               {lang === "en" ? "Onnesha (Explore)" : "অন্বেষা"}
             </Link>
-            <Link to="/surah/$id" params={{ id: "1" }} className={footerLinkClass}>
+            <Link to="/surah/$id" params={{ id: getSurahSlugParam(1) }} className={footerLinkClass}>
               {t("readQuran")}
             </Link>
             <Link to="/articles" className={footerLinkClass}>
@@ -189,7 +191,7 @@ export function SiteFooter() {
             <a
               href="/downloads/QURAAN-BD-v7.0.6.apk"
               download="QURAAN-BD-v7.0.6.apk"
-              className={`${footerLinkClass} text-[#e0ceba] font-semibold flex items-center gap-1.5 whitespace-nowrap`}
+              className={`${footerLinkClass} text-[#e0ceba] font-semibold flex items-center gap-1.5 whitespace-normal`}
               title={lang === "en" ? "Download QURAAN-BD-v7.0.6.apk (1.22 MB)" : "QURAAN-BD-v7.0.6.apk ডাউনলোড করুন (১.২২ MB)"}
             >
               <Download className="size-3.5 shrink-0" />
@@ -299,6 +301,10 @@ export function SiteFooter() {
             </p>
           </div>
         </div>
+      </div>
+      {/* জনপ্রিয় সূরা ও আয়াতসমূহ (Popular Links - Phase 2 Tier 4) */}
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 pb-5">
+        <PopularLinksBlock lang={lang} variant="footer" />
       </div>
     </footer>
   );

@@ -9,7 +9,7 @@ import {
 import { Zap, Sliders } from "lucide-react";
 import { AyahPhotoCardGenerator } from "./AyahPhotoCardGenerator";
 import { AyahPhotoCardLiteGenerator } from "./AyahPhotoCardLiteGenerator";
-import type { QuranAyah } from "@/routes/surah.$id";
+import type { QuranAyah } from "@/components/SurahReaderClient";
 
 export interface AyahPhotoCardDialogProps {
   open: boolean;

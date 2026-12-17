@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { getSurahSlugParam } from "@/lib/quranSlugs";
 import { useState } from "react";
 import { 
   Gauge, 
@@ -530,7 +531,7 @@ function SpeedTestHubPage() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/surah/$id"
-              params={{ id: "1" }}
+              params={{ id: getSurahSlugParam(1) }}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#b88e58] hover:bg-[#a16e03] text-black font-bold text-xs shadow-md transition-all"
             >
               <span>{lang === "bn" ? "কুরআন পড়ুন" : "Read Quran"}</span>

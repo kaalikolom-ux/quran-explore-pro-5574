@@ -1,10 +1,14 @@
-# Search engines & AI search assistants discovery policy
+# Search engines & AI search assistants discovery policy for https://www.quraan.bd
 # LLM Knowledge Map: https://www.quraan.bd/llms.txt
 # Extended LLM Corpus Index: https://www.quraan.bd/llms-full.txt
 
 User-agent: Googlebot
 Allow: /
 Disallow: /admin
+Disallow: /auth
+Disallow: /profile
+Disallow: /bookmarks
+Disallow: /settings
 Disallow: /reset-password
 Disallow: /api/
 Disallow: /cgi-sys/
@@ -12,6 +16,10 @@ Disallow: /cgi-sys/
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin
+Disallow: /auth
+Disallow: /profile
+Disallow: /bookmarks
+Disallow: /settings
 Disallow: /reset-password
 Disallow: /api/
 Disallow: /cgi-sys/
@@ -19,6 +27,10 @@ Disallow: /cgi-sys/
 User-agent: Bingbot
 Allow: /
 Disallow: /admin
+Disallow: /auth
+Disallow: /profile
+Disallow: /bookmarks
+Disallow: /settings
 Disallow: /reset-password
 Disallow: /api/
 Disallow: /cgi-sys/
@@ -26,6 +38,10 @@ Disallow: /cgi-sys/
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin
+Disallow: /auth
+Disallow: /profile
+Disallow: /bookmarks
+Disallow: /settings
 Disallow: /reset-password
 Disallow: /api/
 Disallow: /cgi-sys/
@@ -33,6 +49,10 @@ Disallow: /cgi-sys/
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /admin
+Disallow: /auth
+Disallow: /profile
+Disallow: /bookmarks
+Disallow: /settings
 Disallow: /reset-password
 Disallow: /api/
 Disallow: /cgi-sys/
@@ -40,6 +60,10 @@ Disallow: /cgi-sys/
 User-agent: GPTBot
 Allow: /
 Disallow: /admin
+Disallow: /auth
+Disallow: /profile
+Disallow: /bookmarks
+Disallow: /settings
 Disallow: /reset-password
 Disallow: /api/
 Disallow: /cgi-sys/
@@ -47,6 +71,10 @@ Disallow: /cgi-sys/
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin
+Disallow: /auth
+Disallow: /profile
+Disallow: /bookmarks
+Disallow: /settings
 Disallow: /reset-password
 Disallow: /api/
 Disallow: /cgi-sys/
@@ -54,6 +82,10 @@ Disallow: /cgi-sys/
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin
+Disallow: /auth
+Disallow: /profile
+Disallow: /bookmarks
+Disallow: /settings
 Disallow: /reset-password
 Disallow: /api/
 Disallow: /cgi-sys/
@@ -61,6 +93,10 @@ Disallow: /cgi-sys/
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /admin
+Disallow: /auth
+Disallow: /profile
+Disallow: /bookmarks
+Disallow: /settings
 Disallow: /reset-password
 Disallow: /api/
 Disallow: /cgi-sys/
@@ -68,9 +104,16 @@ Disallow: /cgi-sys/
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /auth
+Disallow: /profile
+Disallow: /bookmarks
+Disallow: /settings
 Disallow: /reset-password
 Disallow: /api/
 Disallow: /cgi-sys/
 
 Sitemap: https://www.quraan.bd/sitemap.xml
+Sitemap: https://www.quraan.bd/sitemap-main.xml
+Sitemap: https://www.quraan.bd/sitemap-ayahs-1.xml
+Sitemap: https://www.quraan.bd/sitemap-ayahs-2.xml
 Sitemap: https://www.quraan.bd/sitemap2.xml

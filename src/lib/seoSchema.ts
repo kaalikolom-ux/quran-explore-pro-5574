@@ -290,3 +290,53 @@ export function buildAboutPageSchema(params: {
     isPartOf: { "@id": WEBSITE_ID },
   };
 }
+
+export function buildCreativeWorkSchema(params: {
+  url: string;
+  name: string;
+  headline?: string;
+  alternativeHeadline?: string;
+  description: string;
+  inLanguage?: string;
+  keywords?: string[];
+  about?: Array<{ "@type": string; name: string; description?: string }>;
+  isPartOfUrl?: string;
+  image?: string;
+  dateModified?: string;
+  text?: string;
+}) {
+  const schema: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": `${params.url}#work`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": params.url,
+    },
+    url: params.url,
+    name: params.name,
+    headline: params.headline || params.name,
+    ...(params.alternativeHeadline ? { alternativeHeadline: params.alternativeHeadline } : {}),
+    description: params.description,
+    inLanguage: params.inLanguage || "bn",
+    image: params.image || DEFAULT_OG_IMAGE,
+    publisher: { "@id": ORGANIZATION_ID },
+    author: { "@id": ORGANIZATION_ID },
+    isPartOf: params.isPartOfUrl ? { "@id": `${params.isPartOfUrl}#work`, url: params.isPartOfUrl } : { "@id": WEBSITE_ID },
+  };
+
+  if (params.keywords && params.keywords.length > 0) {
+    schema["keywords"] = Array.from(new Set(params.keywords.filter(Boolean)));
+  }
+  if (params.about && params.about.length > 0) {
+    schema["about"] = params.about;
+  }
+  if (params.dateModified) {
+    schema["dateModified"] = params.dateModified;
+  }
+  if (params.text) {
+    schema["text"] = params.text;
+  }
+
+  return schema;
+}

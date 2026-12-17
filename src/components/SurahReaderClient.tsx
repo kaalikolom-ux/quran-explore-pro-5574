@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { toast } from "sonner";
@@ -20,6 +20,7 @@ import {
   Navigation,
   Loader2,
   ExternalLink,
+  ArrowUpRight,
   Play,
   Pause,
   Bookmark,
@@ -93,10 +94,27 @@ import { ShareAyahDialog } from "@/components/ShareAyahDialog";
 import { AyahPhotoCardDialog } from "@/components/AyahPhotoCardDialog";
 import { ALL_SURAHS_DATABASE, normalizeQuranQuery, searchQuranSurahs } from "@/lib/quranSearchEngine";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
+import { PopularLinksBlock } from "@/components/PopularLinksBlock";
+import {
+  getAyahPath,
+  getSurahPath,
+  getSurahSlugParam,
+  getDictionaryPath,
+  resolveCanonicalDictionarySlug,
+  toBnDigits,
+} from "@/lib/quranSlugs";
+import { extractArabicVerseText } from "@/lib/quranSsrData";
 
 type SurahSearchParams = {
   ayah?: number;
 };
+
+export interface SurahReaderClientProps {
+  surahId: number;
+  targetAyah?: number | undefined;
+  initialSurahData?: SurahData | null | undefined;
+  focusedAyah?: number | undefined;
+}
 
 const SURAH_META_MAP: Record<number, { name_bn: string; name_ar: string; type: string; total: number }> = {
   1: { name_bn: "আল-ফাতিহা", name_ar: "الفاتحة", type: "মাক্কী", total: 7 },
@@ -214,172 +232,6 @@ const SURAH_META_MAP: Record<number, { name_bn: string; name_ar: string; type: s
   113: { name_bn: "আল-ফালাক", name_ar: "الفلق", type: "মাক্কী", total: 5 },
   114: { name_bn: "আন-নাস", name_ar: "الناس", type: "মাক্কী", total: 6 },
 };
-
-export const Route = createFileRoute("/surah/$id")({
-  validateSearch: (search: Record<string, unknown>): SurahSearchParams => {
-    return {
-      ayah: search.ayah ? Number(search.ayah) : undefined,
-    };
-  },
-  head: ({ params, match }) => {
-    const sId = Number(params.id) || 1;
-    const rawAyah = Number((match as any)?.search?.ayah || 0);
-    const metaObj = SURAH_META_MAP[sId] || { name_bn: `সুরা ${sId}`, name_ar: "", type: "কুরআন", total: 0 };
-    const surahDb = ALL_SURAHS_DATABASE.find((s) => s.id === sId);
-    const nameEn = surahDb?.name_en || "";
-    const isValidAyah = rawAyah >= 1 && (metaObj.total === 0 || rawAyah <= metaObj.total);
-    const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-    const toBn = (n: number) => String(n).replace(/\d/g, (d) => bnDigits[Number(d)]);
-    const sIdBn = toBn(sId);
-    const ayahBn = isValidAyah ? toBn(rawAyah) : "";
-
-    const ogHref = isValidAyah
-      ? `https://www.quraan.bd/surah/${sId}?ayah=${rawAyah}`
-      : `https://www.quraan.bd/surah/${sId}`;
-    const canonicalHref = `https://www.quraan.bd/surah/${sId}`;
-
-    const pageTitle = isValidAyah
-      ? `সূরা ${metaObj.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn}, ${sId}:${rawAyah}) — কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ | Surah ${nameEn} — Qur'an Explorer & Scientific Translation`
-      : `সূরা ${metaObj.name_bn} (${metaObj.name_ar}) — কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ | Surah ${nameEn} (Surah ${sId}) — Qur'an Explorer & Scientific Translation`;
-
-    const pageDesc = isValidAyah
-      ? `পবিত্র কুরআনের সূরা ${metaObj.name_bn} আয়াত ${ayahBn} (${sIdBn}:${ayahBn} / ${sId}:${rawAyah}) — কুরআন অন্বেষা (বাংলা ভাবানুবাদ), বৈজ্ঞানিক অনুবাদ (মহাজাগতিক ও বিজ্ঞানভিত্তিক অনুবাদ), Qur'an Explorer (Modern Translation), Scientific Translation ও শব্দে শব্দে অর্থ পড়ুন — কুরআন অন্বেষা (Quran Explorer)।`
-      : `পবিত্র কুরআনের সূরা ${metaObj.name_bn} (Surah ${nameEn}, সুরা নং ${sIdBn} / ${sId}, ${metaObj.name_ar}, ${metaObj.type}, মোট আয়াত ${metaObj.total}) — কুরআন অন্বেষা (বাংলা ভাবানুবাদ), বৈজ্ঞানিক অনুবাদ (মহাজাগতিক ও বিজ্ঞানভিত্তিক অনুবাদ), Qur'an Explorer (Modern Translation), Scientific Translation ও শব্দে শব্দে অর্থ পড়ুন — কুরআন অন্বেষা (Quran Explorer)।`;
-
-    const pageKeywords = isValidAyah
-      ? `সূরা ${metaObj.name_bn} আয়াত ${ayahBn}, ${sIdBn}:${ayahBn}, ${sId}:${rawAyah}, সুরা ${sIdBn} আয়াত ${ayahBn}, Surah ${nameEn} ${sId}:${rawAyah}, কুরআন অন্বেষা, Qur'an Explorer, Quran Explorer, বৈজ্ঞানিক অনুবাদ, Scientific Translation, কুরআনের বৈজ্ঞানিক অনুবাদ, Quran Scientific Translation, সূরা ${metaObj.name_bn} বৈজ্ঞানিক অনুবাদ, Surah ${nameEn} Scientific Translation, শব্দে শব্দে কুরআন`
-      : `সূরা ${metaObj.name_bn}, Surah ${nameEn}, সুরা ${sIdBn}, Surah ${sId}, কুরআন অন্বেষা, Qur'an Explorer, Quran Explorer, বৈজ্ঞানিক অনুবাদ, Scientific Translation, কুরআনের বৈজ্ঞানিক অনুবাদ, Quran Scientific Translation, সূরা ${metaObj.name_bn} বৈজ্ঞানিক অনুবাদ, Surah ${nameEn} Scientific Translation, শব্দে শব্দে কুরআন, তাদাব্বুর`;
-
-    const breadcrumbItems: Array<Record<string, unknown>> = [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "হোম",
-        item: "https://www.quraan.bd",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "কুরআন",
-        item: "https://www.quraan.bd/#surahs",
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: `সুরা ${metaObj.name_bn} (সুরা ${sIdBn} / Surah ${sId})`,
-        item: `https://www.quraan.bd/surah/${sId}`,
-      },
-    ];
-
-    if (isValidAyah) {
-      breadcrumbItems.push({
-        "@type": "ListItem",
-        position: 4,
-        name: `আয়াত ${ayahBn} (${sIdBn}:${ayahBn} / ${sId}:${rawAyah})`,
-        item: canonicalHref,
-      });
-    }
-
-    const jsonLdItems: Array<Record<string, unknown>> = [
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: breadcrumbItems,
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "@id": `${canonicalHref}#webpage`,
-        url: canonicalHref,
-        name: pageTitle,
-        description: pageDesc,
-        alternateName: isValidAyah
-          ? [
-              `${sIdBn}:${ayahBn}`,
-              `${sIdBn}/${ayahBn}`,
-              `${sIdBn}ঃ${ayahBn}`,
-              `${sId}:${rawAyah}`,
-              `${sId}/${rawAyah}`,
-              `সুরা ${sIdBn} আয়াত ${ayahBn}`,
-              `সূরা ${metaObj.name_bn} আয়াত ${ayahBn}`,
-              `Surah ${nameEn} ${sId}:${rawAyah}`,
-              `Surah ${sId}:${rawAyah}`,
-              "কুরআন অন্বেষা",
-              "Qur'an Explorer",
-              "Quran Explorer",
-              "বৈজ্ঞানিক অনুবাদ",
-              "Scientific Translation",
-              "কুরআনের বৈজ্ঞানিক অনুবাদ",
-              "Quran Scientific Translation",
-              `সূরা ${metaObj.name_bn} বৈজ্ঞানিক অনুবাদ`,
-              `Surah ${nameEn} Scientific Translation`
-            ]
-          : [
-              `সুরা ${sIdBn}`,
-              `সূরা ${sIdBn}`,
-              `Surah ${sId}`,
-              `Surah ${nameEn}`,
-              metaObj.name_bn,
-              `সূরা ${metaObj.name_bn}`,
-              "কুরআন অন্বেষা",
-              "Qur'an Explorer",
-              "Quran Explorer",
-              "বৈজ্ঞানিক অনুবাদ",
-              "Scientific Translation",
-              "কুরআনের বৈজ্ঞানিক অনুবাদ",
-              "Quran Scientific Translation",
-              `সূরা ${metaObj.name_bn} বৈজ্ঞানিক অনুবাদ`,
-              `Surah ${nameEn} Scientific Translation`
-            ],
-        about: [
-          "কুরআন অন্বেষা",
-          "Qur'an Explorer",
-          "বৈজ্ঞানিক অনুবাদ",
-          "Scientific Translation"
-        ],
-        isPartOf: {
-          "@type": "WebSite",
-          "@id": "https://www.quraan.bd/#website",
-          name: "কুরআন অন্বেষা — Quran Explorer",
-        },
-        inLanguage: ["bn", "ar", "en"],
-      },
-    ];
-
-    return {
-      meta: [
-        { title: pageTitle },
-        { name: "description", content: pageDesc },
-        { name: "keywords", content: pageKeywords },
-        { property: "og:type", content: "article" },
-        { property: "og:url", content: ogHref },
-        { property: "og:site_name", content: "কুরআন অন্বেষা — Quran Explorer" },
-        { property: "og:title", content: pageTitle },
-        { property: "og:description", content: pageDesc },
-        { property: "og:image", content: "https://www.quraan.bd/og-preview-v3.jpg" },
-        { property: "og:image:secure_url", content: "https://www.quraan.bd/og-preview-v3.jpg" },
-        { property: "og:image:type", content: "image/jpeg" },
-        { property: "og:image:width", content: "1200" },
-        { property: "og:image:height", content: "630" },
-        { property: "og:image:alt", content: pageTitle },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: pageTitle },
-        { name: "twitter:description", content: pageDesc },
-        { name: "twitter:image", content: "https://www.quraan.bd/og-preview-v3.jpg" },
-      ],
-      links: [
-        { rel: "canonical", href: canonicalHref },
-      ],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify(jsonLdItems),
-        },
-      ],
-    };
-  },
-  component: SurahDetailPage,
-});
 
 export type QuranWord = {
   id?: number;
@@ -1644,14 +1496,16 @@ const AyahCard = React.memo(function AyahCard({
         {/* [শীর্ষ সারি] আয়াতের নম্বর ও মেটা ডাটা (Meta Data) */}
         <div className="flex items-start sm:items-center gap-2.5 sm:gap-3">
           <div className="flex items-center gap-1.5 text-sm font-bold text-primary shrink-0 pt-0.5 sm:pt-0">
-            <a
-              href={`/surah/${surahId}?ayah=${ayah.ayah}`}
-              className="hover:underline focus:underline"
+            <Link
+              to="/surah/$id/$ayah"
+              params={{ id: getSurahSlugParam(surahId), ayah: String(ayah.ayah) }}
+              className="hover:underline focus:underline inline-flex items-center gap-1"
               title={`সূরা ${SURAH_META_MAP[surahId]?.name_bn || surahId} আয়াত ${ayah.ayah} (${surahId}:${ayah.ayah})`}
             >
-              {formatNumber(surahId, lang)}:{formatNumber(ayah.ayah, lang)}
+              <span>{formatNumber(surahId, lang)}:{formatNumber(ayah.ayah, lang)}</span>
+              <ArrowUpRight className="size-3 opacity-60" />
               <span className="sr-only"> ({surahId}:{ayah.ayah}, {surahId}/{ayah.ayah}, {formatNumber(surahId, "bn")}/{formatNumber(ayah.ayah, "bn")})</span>
-            </a>
+            </Link>
           </div>
 
           {/* মেটা ডাটা / Metadata বক্স */}
@@ -3250,6 +3104,39 @@ const AyahCard = React.memo(function AyahCard({
         </div>
           </>
         )}
+
+        {/* SEO-friendly direct crawlable links to Arabic Root Dictionary pages */}
+        {(() => {
+          const seenRoots = new Set<string>();
+          const rootLinks: Array<{ root: string; slug: string; arabicWord: string }> = [];
+          for (const w of ayah.words || []) {
+            const root = extractIntelligentRoot(w);
+            if (!root || seenRoots.has(root)) continue;
+            const slug = resolveCanonicalDictionarySlug(root);
+            if (!slug) continue;
+            seenRoots.add(root);
+            rootLinks.push({ root, slug, arabicWord: w.text_uthmani || root });
+          }
+          if (rootLinks.length === 0) return null;
+          return (
+            <div className="pt-2 border-t border-border/30 flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span className="text-muted-foreground font-semibold">
+                {lang === "bn" ? "শব্দমূল অভিধান:" : "Root Dictionary:"}
+              </span>
+              {rootLinks.map((rl) => (
+                <Link
+                  key={`root-link-${rl.root}`}
+                  to="/dictionary/$slug"
+                  params={{ slug: rl.slug }}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-border/60 bg-background/60 hover:border-primary/50 hover:bg-primary/5 text-foreground/90 hover:text-primary transition-colors"
+                >
+                  <span className="arabic text-xs font-bold">{rl.root}</span>
+                  <ArrowUpRight className="size-2.5 opacity-60" />
+                </Link>
+              ))}
+            </div>
+          );
+        })()}
       </div>
 
       {/* [৪.১] লেক্সিকন নোট ও গভীর গবেষণা (Lexicon Notes) */}
@@ -3409,10 +3296,14 @@ function HeroLayerCheckbox({
   );
 }
 
-function SurahDetailPage() {
-  const { id } = Route.useParams();
-  const search = Route.useSearch();
-  const surahId = Number(id) || 1;
+export function SurahReaderClient({
+  surahId,
+  targetAyah,
+  initialSurahData,
+  focusedAyah,
+}: SurahReaderClientProps) {
+  const search: SurahSearchParams = { ayah: focusedAyah || targetAyah };
+  const isFocusedAyahView = Boolean(focusedAyah && focusedAyah >= 1);
   const {
     prefs,
     publicPermissions,
@@ -4039,10 +3930,19 @@ function SurahDetailPage() {
 
   const targetAyahFromSearch = search.ayah ? Number(search.ayah) : undefined;
 
+  const hasInitialSurah = Boolean(initialSurahData?.ayahs && initialSurahData.ayahs.length > 0);
+  const isInitialTrimmed = Boolean((initialSurahData as any)?.is_trimmed);
+  const hasFullInitialSurah = Boolean(
+    !isInitialTrimmed &&
+      initialSurahData?.ayahs &&
+      initialSurahData.ayahs.length >= meta.total
+  );
+
   // ১. প্রাথমিক ইনস্ট্যান্ট লোড (যদি টার্গেট আয়াত ৫ এর বেশি হয়, তবে সাথে সাথে পূর্ণাঙ্গ সুরা লোড হবে)
   const initQuery = useQuery<SurahData>({
     queryKey: ["local-surah-init", surahId, targetAyahFromSearch && targetAyahFromSearch > 5 ? "full" : "init"],
     queryFn: () => fetchSurahInitData(surahId, targetAyahFromSearch),
+    initialData: hasInitialSurah ? (initialSurahData as SurahData) : undefined,
     staleTime: 1000 * 60 * 5, // ৫ মিনিট পর স্বয়ংক্রিয় রিভ্যালিডেট
   });
 
@@ -4050,6 +3950,7 @@ function SurahDetailPage() {
   const surahQuery = useQuery<SurahData>({
     queryKey: ["local-surah-cache", surahId],
     queryFn: () => fetchSurahData(surahId),
+    initialData: hasFullInitialSurah ? (initialSurahData as SurahData) : undefined,
     staleTime: 1000 * 60 * 5, // ৫ মিনিট পর ক্লাউড পরিবর্তন রিভ্যালিডেট
     gcTime: 1000 * 60 * 60 * 24,
   });
@@ -4101,9 +4002,9 @@ function SurahDetailPage() {
 
   currentSurahDataRef.current = currentSurahData;
 
-  // প্রগ্রেসিভ ভার্চুয়ালাইজড স্ক্রল রেন্ডারিং (যদি সার্চে নির্দিষ্ট আয়াত চাওয়া হয়, শুরুতেই দৃশ্যমান কাউন্ট সেই পর্যন্ত সেট থাকবে)
-  const INITIAL_BATCH_SIZE = 5;
-  const BATCH_INCREMENT = 10;
+  // প্রগ্রেসিভ ভার্চুয়ালাইজড স্ক্রল রেন্ডারিং (দীর্ঘ সুরার প্রথম ১২টি ফুল কার্ড + বাকিগুলো লাইটওয়েট SSR কার্ড)
+  const INITIAL_BATCH_SIZE = meta.total <= 35 ? meta.total : 12;
+  const BATCH_INCREMENT = 15;
   const [visibleCount, setVisibleCount] = useState<number>(() => {
     if (targetAyahFromSearch && targetAyahFromSearch > 0) {
       return Math.max(INITIAL_BATCH_SIZE, targetAyahFromSearch + 10);
@@ -4153,11 +4054,20 @@ function SurahDetailPage() {
     return () => observer.disconnect();
   }, [currentSurahData?.ayahs?.length, meta.total]);
 
-  // ডিসপ্লে করা আয়াতসমূহ (শুধুমাত্র দৃশ্যমান ব্যাচ রেন্ডার হবে)
+  // ডিসপ্লে করা আয়াতসমূহ (একক আয়াত রুট হলে শুধু সেই আয়াত, নতুবা দৃশ্যমান ব্যাচ)
   const displayedAyahs = useMemo(() => {
     if (!currentSurahData?.ayahs) return [];
+    if (isFocusedAyahView && focusedAyah) {
+      return currentSurahData.ayahs.filter((a) => Number(a.ayah) === Number(focusedAyah));
+    }
     return currentSurahData.ayahs.slice(0, visibleCount);
-  }, [currentSurahData?.ayahs, visibleCount]);
+  }, [currentSurahData?.ayahs, visibleCount, isFocusedAyahView, focusedAyah]);
+
+  const remainingSsrAyahs = useMemo(() => {
+    if (isFocusedAyahView || !currentSurahData?.ayahs) return [];
+    if (currentSurahData.ayahs.length <= visibleCount) return [];
+    return currentSurahData.ayahs.slice(visibleCount);
+  }, [currentSurahData?.ayahs, visibleCount, isFocusedAyahView]);
 
   const surahAudioUrls = useMemo(() => {
     const sStr = String(surahId).padStart(3, "0");
@@ -4706,11 +4616,18 @@ function SurahDetailPage() {
 
   const handleNavigate = useCallback(
     (targetSurah: number, targetAyah?: number) => {
-      navigate({
-        to: "/surah/$id",
-        params: { id: String(targetSurah) },
-        search: targetAyah ? { ayah: targetAyah } : undefined,
-      });
+      const sParam = getSurahSlugParam(targetSurah);
+      if (targetAyah && Number.isFinite(targetAyah) && targetAyah >= 1) {
+        navigate({
+          to: "/surah/$id/$ayah",
+          params: { id: sParam, ayah: String(Math.floor(targetAyah)) },
+        });
+      } else {
+        navigate({
+          to: "/surah/$id",
+          params: { id: sParam },
+        });
+      }
     },
     [navigate]
   );
@@ -5233,8 +5150,35 @@ function SurahDetailPage() {
 
   const isSurahPlaying = playingAyah !== null || isPlayingFullSurah;
 
+  const prevAyahNav = useMemo(() => {
+    if (!isFocusedAyahView || !focusedAyah) return null;
+    if (focusedAyah > 1) {
+      return { surahId, ayahNum: focusedAyah - 1, labelBn: `আয়াত ${toBnDigits(focusedAyah - 1)}`, labelEn: `Ayah ${focusedAyah - 1}` };
+    }
+    if (surahId > 1) {
+      const pMeta = SURAH_META_MAP[surahId - 1];
+      return { surahId: surahId - 1, ayahNum: pMeta.total, labelBn: `${pMeta.name_bn} (${toBnDigits(pMeta.total)})`, labelEn: `${pMeta.name_en} (${pMeta.total})` };
+    }
+    return null;
+  }, [isFocusedAyahView, focusedAyah, surahId]);
+
+  const nextAyahNav = useMemo(() => {
+    if (!isFocusedAyahView || !focusedAyah) return null;
+    const total = meta.total || currentSurahData?.ayahs?.length || 1;
+    if (focusedAyah < total) {
+      return { surahId, ayahNum: focusedAyah + 1, labelBn: `আয়াত ${toBnDigits(focusedAyah + 1)}`, labelEn: `Ayah ${focusedAyah + 1}` };
+    }
+    if (surahId < 114) {
+      const nMeta = SURAH_META_MAP[surahId + 1];
+      return { surahId: surahId + 1, ayahNum: 1, labelBn: `${nMeta.name_bn} (১)`, labelEn: `${nMeta.name_en} (1)` };
+    }
+    return null;
+  }, [isFocusedAyahView, focusedAyah, meta.total, currentSurahData?.ayahs?.length, surahId]);
+
   return (
-    <div className="mx-auto w-full max-w-4xl px-3 sm:px-4 py-2 sm:py-3 space-y-3.5 sm:space-y-4">
+    <div className="mx-auto w-full max-w-6xl px-3 sm:px-4 py-2 sm:py-3">
+      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_280px] gap-6 items-start">
+      <div className="min-w-0 w-full max-w-4xl mx-auto space-y-3.5 sm:space-y-4">
       
       {/* ১. সুরার মূল হিরো সেকশন */}
       <header className="relative overflow-hidden text-foreground rounded-2xl sm:rounded-3xl border border-border bg-card backdrop-blur-md px-4 py-3.5 sm:px-6 sm:py-5 text-center shadow-md contain-paint transition-colors duration-300">
@@ -5247,6 +5191,16 @@ function SurahDetailPage() {
               <BookOpen className="size-3 sm:size-3.5 text-[#0f5c4d] dark:text-[#e0ceba]" />
               <span>{lang === "bn" ? `সুরা নং ${formatNumber(surahId, lang)}` : `Surah ${formatNumber(surahId, lang)}`}</span>
             </span>
+
+            {isFocusedAyahView && focusedAyah ? (
+              <span className="inline-flex items-center gap-1 rounded-full border border-primary/35 bg-primary/15 text-primary px-2.5 sm:px-3 py-0.5 font-bold shadow-2xs backdrop-blur-md">
+                <span>
+                  {lang === "bn"
+                    ? `আয়াত ${toBnDigits(focusedAyah)} (${surahId}:${focusedAyah})`
+                    : `Ayah ${focusedAyah} (${surahId}:${focusedAyah})`}
+                </span>
+              </span>
+            ) : null}
 
             <span className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary/70 text-foreground px-2.5 sm:px-3 py-0.5 font-medium shadow-2xs backdrop-blur-md">
               <Compass className="size-3 text-primary" />
@@ -5261,18 +5215,41 @@ function SurahDetailPage() {
 
           {/* সুরার নাম (আরবি ক্যালিগ্রাফি ও বাংলা) */}
           <div className="space-y-0.5">
-            <h1 className="arabic text-2xl sm:text-3.5xl md:text-4xl font-bold tracking-normal text-foreground font-serif leading-snug drop-shadow-xs">
-              سُورَةُ {meta.name_ar}
-              <span className="sr-only"> — সুরা {formatNumber(surahId, lang)} ({surahNameEn}) | বৈজ্ঞানিক ও সহজ বাংলা অনুবাদ (Scientific Translation) | কুরআন অন্বেষা (Quran Explorer)</span>
-            </h1>
-            <p className="text-lg sm:text-xl md:text-2xl font-bold font-serif text-[#0f5c4d] dark:text-[#e0ceba] tracking-tight">
-              {meta.name_bn}
-              {surahNameEn ? (
-                <span className="ml-1.5 text-xs sm:text-sm font-normal text-muted-foreground font-sans">
-                  ({surahNameEn})
-                </span>
-              ) : null}
-            </p>
+            {isFocusedAyahView && focusedAyah ? (
+              <>
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold font-serif text-foreground tracking-tight leading-snug">
+                  সূরা {meta.name_bn} আয়াত {toBnDigits(focusedAyah)} ({surahId}:{focusedAyah})
+                  <span className="block text-sm sm:text-base font-sans font-normal text-muted-foreground mt-1">
+                    {surahNameEn ? `Surah ${surahNameEn}` : ""} · سُورَةُ {meta.name_ar} — শব্দে শব্দে অর্থ, শব্দমূল ও বৈজ্ঞানিক অনুবাদ
+                  </span>
+                </h1>
+                <div className="pt-1 flex flex-wrap items-center justify-center gap-2">
+                  <Link
+                    to="/surah/$id"
+                    params={{ id: getSurahSlugParam(surahId) }}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-primary text-primary-foreground px-3.5 py-1 text-xs font-bold hover:opacity-90 transition-opacity shadow-xs"
+                  >
+                    <BookOpen className="size-3.5" />
+                    <span>{lang === "bn" ? `সম্পূর্ণ সূরা ${meta.name_bn} পড়ুন` : `Read Full Surah ${surahNameEn || meta.name_bn}`}</span>
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <h1 className="arabic text-2xl sm:text-3.5xl md:text-4xl font-bold tracking-normal text-foreground font-serif leading-snug drop-shadow-xs">
+                  سُورَةُ {meta.name_ar}
+                  <span className="sr-only"> — সুরা {formatNumber(surahId, lang)} ({surahNameEn}) | বৈজ্ঞানিক ও সহজ বাংলা অনুবাদ (Scientific Translation) | কুরআন অন্বেষা (Quran Explorer)</span>
+                </h1>
+                <p className="text-lg sm:text-xl md:text-2xl font-bold font-serif text-[#0f5c4d] dark:text-[#e0ceba] tracking-tight">
+                  {meta.name_bn}
+                  {surahNameEn ? (
+                    <span className="ml-1.5 text-xs sm:text-sm font-normal text-muted-foreground font-sans">
+                      ({surahNameEn})
+                    </span>
+                  ) : null}
+                </p>
+              </>
+            )}
           </div>
 
           {/* সুরার নামের প্রচলিত ও বিজ্ঞানভিত্তিক অর্থ ব্যানার (Responsive & Glassmorphism) */}
@@ -5513,7 +5490,68 @@ function SurahDetailPage() {
         </div>
       </header>
 
-      {/* ২. পূর্ববর্তী ও পরবর্তী সূরা নেভিগেশন কার্ড (Header Surah Indicator Box) */}
+      {/* ২. পূর্ববর্তী ও পরবর্তী সূরা / আয়াত নেভিগেশন কার্ড */}
+      {isFocusedAyahView && focusedAyah ? (
+        <nav
+          aria-label={lang === "bn" ? "আয়াত নেভিগেশন" : "Ayah Navigation"}
+          className="grid grid-cols-1 sm:grid-cols-3 gap-2.5"
+        >
+          {prevAyahNav ? (
+            <Link
+              to="/surah/$id/$ayah"
+              params={{ id: getSurahSlugParam(prevAyahNav.surahId), ayah: String(prevAyahNav.ayahNum) }}
+              className="group flex items-center justify-start gap-2.5 p-3 rounded-2xl border border-border/80 bg-card/90 hover:border-primary/50 text-left transition-all shadow-2xs"
+            >
+              <div className="size-8 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                <ChevronLeft className="size-4 text-primary" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[10px] text-muted-foreground font-medium">
+                  {lang === "bn" ? "পূর্ববর্তী আয়াত" : "Previous Ayah"}
+                </p>
+                <p className="text-xs sm:text-sm font-bold text-foreground group-hover:text-primary truncate">
+                  {lang === "bn" ? prevAyahNav.labelBn : prevAyahNav.labelEn}
+                </p>
+              </div>
+            </Link>
+          ) : (
+            <div className="hidden sm:block" />
+          )}
+
+          <Link
+            to="/surah/$id"
+            params={{ id: getSurahSlugParam(surahId) }}
+            className="group flex items-center justify-center gap-2 p-3 rounded-2xl border border-[#0f5c4d]/30 bg-[#0f5c4d]/10 dark:bg-white/5 hover:border-primary/60 text-center transition-all shadow-2xs"
+          >
+            <BookOpen className="size-4 text-[#0f5c4d] dark:text-[#e0ceba]" />
+            <span className="text-xs sm:text-sm font-bold text-[#0f5c4d] dark:text-[#e0ceba] truncate">
+              {lang === "bn" ? `সম্পূর্ণ সূরা ${meta.name_bn}` : `Read Full Surah`}
+            </span>
+          </Link>
+
+          {nextAyahNav ? (
+            <Link
+              to="/surah/$id/$ayah"
+              params={{ id: getSurahSlugParam(nextAyahNav.surahId), ayah: String(nextAyahNav.ayahNum) }}
+              className="group flex items-center justify-end gap-2.5 p-3 rounded-2xl border border-border/80 bg-card/90 hover:border-primary/50 text-right transition-all shadow-2xs"
+            >
+              <div className="min-w-0 text-right">
+                <p className="text-[10px] text-muted-foreground font-medium">
+                  {lang === "bn" ? "পরবর্তী আয়াত" : "Next Ayah"}
+                </p>
+                <p className="text-xs sm:text-sm font-bold text-foreground group-hover:text-primary truncate">
+                  {lang === "bn" ? nextAyahNav.labelBn : nextAyahNav.labelEn}
+                </p>
+              </div>
+              <div className="size-8 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                <ChevronRight className="size-4 text-primary" />
+              </div>
+            </Link>
+          ) : (
+            <div className="hidden sm:block" />
+          )}
+        </nav>
+      ) : (
       <nav
         aria-label={lang === "bn" ? "সূরা নেভিগেশন" : "Surah Navigation"}
         className="grid grid-cols-1 sm:grid-cols-2 gap-3"
@@ -5521,7 +5559,7 @@ function SurahDetailPage() {
         {surahId > 1 ? (
           <Link
             to="/surah/$id"
-            params={{ id: String(surahId - 1) }}
+            params={{ id: getSurahSlugParam(surahId - 1) }}
             className="group flex items-center justify-start gap-3 p-3.5 rounded-2xl border border-[#c4aa82]/40 dark:border-border/80 bg-card/90 hover:bg-card hover:border-primary/50 text-left transition-all shadow-2xs cursor-pointer backdrop-blur-xs"
           >
             <div className="size-8 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
@@ -5543,7 +5581,7 @@ function SurahDetailPage() {
         {surahId < 114 ? (
           <Link
             to="/surah/$id"
-            params={{ id: String(surahId + 1) }}
+            params={{ id: getSurahSlugParam(surahId + 1) }}
             className="group flex items-center justify-end gap-3 p-3.5 rounded-2xl border border-[#c4aa82]/40 dark:border-border/80 bg-card/90 hover:bg-card hover:border-primary/50 text-right transition-all shadow-2xs cursor-pointer backdrop-blur-xs"
           >
             <div className="min-w-0 text-right">
@@ -5562,6 +5600,7 @@ function SurahDetailPage() {
           <div className="hidden sm:block" />
         )}
       </nav>
+      )}
 
       {/* ৩. ফ্লোটিং স্টিকি হেডার (হেডারের নিচে মোবাইল ও ডেস্কটপ উভয় ভিউতে স্টিকি — শূন্য লেআউট শিফট) */}
       <div
@@ -5624,7 +5663,7 @@ function SurahDetailPage() {
                   }
                 >
                   {surahId > 1 ? (
-                    <Link to="/surah/$id" params={{ id: String(surahId - 1) }}>
+                    <Link to="/surah/$id" params={{ id: getSurahSlugParam(surahId - 1) }}>
                       <ChevronLeft className="size-3.5" />
                     </Link>
                   ) : (
@@ -5649,7 +5688,7 @@ function SurahDetailPage() {
                   }
                 >
                   {surahId < 114 ? (
-                    <Link to="/surah/$id" params={{ id: String(surahId + 1) }}>
+                    <Link to="/surah/$id" params={{ id: getSurahSlugParam(surahId + 1) }}>
                       <ChevronRight className="size-3.5" />
                     </Link>
                   ) : (
@@ -6063,11 +6102,11 @@ function SurahDetailPage() {
       </div>
 
       {/* স্ক্রল সেনটিনেল (স্ক্রল ডাউন করার সাথে সাথে পরবর্তী ব্যাচ স্বয়ংক্রিয়ভাবে আনফোল্ড করার জন্য) */}
-      <div ref={sentinelRef} className="h-4 w-full pointer-events-none" />
+      {!isFocusedAyahView && <div ref={sentinelRef} className="h-4 w-full pointer-events-none" />}
 
       {/* ব্যাকগ্রাউন্ড ফুল ডাটা লোডিং প্রোগ্রেস / ইনফরমেশন */}
-      {currentSurahData && displayedAyahs.length < meta.total && (
-        <div className="py-6 flex flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground">
+      {!isFocusedAyahView && currentSurahData && displayedAyahs.length < meta.total && (
+        <div className="py-4 flex flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground">
           {!isFullDataLoaded && surahQuery.isLoading ? (
             <div className="flex items-center gap-2 text-primary/80 animate-pulse text-xs sm:text-sm">
               <Loader2 className="size-4 animate-spin" />
@@ -6078,12 +6117,111 @@ function SurahDetailPage() {
               variant="outline"
               size="sm"
               onClick={() => setVisibleCount((prev) => Math.min(prev + 20, meta.total))}
-              className="rounded-full text-xs"
+              className="rounded-full text-xs cursor-pointer"
             >
               {lang === "bn" ? "আরো আয়াত দেখুন" : "Load more verses"}
             </Button>
           ) : null}
         </div>
+      )}
+
+      {/* পূর্ণাঙ্গ SSR ক্রলযোগ্য আয়াত তালিকা (দীর্ঘ সুরার বাকি সকল আয়াতের আরবি, অনুবাদ ও লিংক প্রথম বাইটেই সার্ভার HTML-এ রেন্ডার হয়) */}
+      {!isFocusedAyahView && remainingSsrAyahs.length > 0 && (
+        <section
+          id="surah-complete-index"
+          aria-label={lang === "bn" ? "সূরার সকল আয়াত ও অনুবাদ" : "Complete Surah Verses"}
+          className="space-y-3 pt-2"
+        >
+          <div className="flex items-center justify-between border-b border-border/60 pb-2">
+            <h2 className="text-sm font-bold text-foreground">
+              {lang === "bn"
+                ? `সূরা ${meta.name_bn} — পরবর্তী আয়াতসমূহ (${toBnDigits(visibleCount + 1)}–${toBnDigits(meta.total)})`
+                : `Surah ${surahNameEn || meta.name_bn} — Verses ${visibleCount + 1}–${meta.total}`}
+            </h2>
+          </div>
+          {remainingSsrAyahs.map((ayah) => {
+            const arabicLine = extractArabicVerseText(ayah);
+            const seenRoots = new Set<string>();
+            const rootItems: Array<{ root: string; slug: string }> = [];
+            for (const r of (ayah as any).ssr_roots || []) {
+              const cleanR = String(r || "").trim();
+              if (!cleanR || seenRoots.has(cleanR)) continue;
+              const slug = resolveCanonicalDictionarySlug(cleanR);
+              if (!slug) continue;
+              seenRoots.add(cleanR);
+              rootItems.push({ root: cleanR, slug });
+            }
+            for (const w of ayah.words || []) {
+              const r = extractIntelligentRoot(w);
+              if (!r || seenRoots.has(r)) continue;
+              const slug = resolveCanonicalDictionarySlug(r);
+              if (!slug) continue;
+              seenRoots.add(r);
+              rootItems.push({ root: r, slug });
+            }
+            return (
+              <article
+                key={`ssr-ayah-${ayah.ayah}`}
+                id={`ayah-${ayah.ayah}`}
+                className="rounded-2xl border border-border/60 bg-card/85 p-4 space-y-2.5 [content-visibility:auto] [contain-intrinsic-size:auto_180px]"
+              >
+                <div className="flex items-center justify-between gap-2 border-b border-border/40 pb-2">
+                  <Link
+                    to="/surah/$id/$ayah"
+                    params={{ id: getSurahSlugParam(surahId), ayah: String(ayah.ayah) }}
+                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-primary hover:underline"
+                  >
+                    <span>{formatNumber(surahId, lang)}:{formatNumber(ayah.ayah, lang)}</span>
+                    <ArrowUpRight className="size-3.5 opacity-70" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => Math.max(prev, ayah.ayah + 5))}
+                    className="text-[11px] font-medium text-muted-foreground hover:text-primary cursor-pointer"
+                  >
+                    {lang === "bn" ? "অডিও ও শব্দ-বিশ্লেষণ খুলুন" : "Open Interactive View"}
+                  </button>
+                </div>
+                {arabicLine && (
+                  <p dir="rtl" lang="ar" className="arabic text-xl sm:text-2xl leading-loose text-right font-serif text-foreground">
+                    {arabicLine}
+                  </p>
+                )}
+                {ayah.transliteration && (
+                  <p className="text-xs text-muted-foreground italic leading-relaxed">
+                    {ayah.transliteration}
+                  </p>
+                )}
+                {(ayah.translation_bn || ayah.conventional_bn) && (
+                  <p className="text-xs sm:text-sm text-foreground/95 leading-relaxed">
+                    {ayah.translation_bn || ayah.conventional_bn}
+                  </p>
+                )}
+                {ayah.scientific_translation_bn && ayah.scientific_translation_bn !== "—" && (
+                  <p className="text-xs sm:text-sm text-emerald-800 dark:text-emerald-300 leading-relaxed bg-emerald-500/5 rounded-xl p-2.5 border border-emerald-500/20">
+                    <span className="font-bold mr-1">বৈজ্ঞানিক অনুবাদ:</span>
+                    {ayah.scientific_translation_bn}
+                  </p>
+                )}
+                {rootItems.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1 text-[11px]">
+                    <span className="text-muted-foreground">শব্দমূল:</span>
+                    {rootItems.slice(0, 10).map((ri) => (
+                      <Link
+                        key={`ssr-root-${ayah.ayah}-${ri.root}`}
+                        to="/dictionary/$slug"
+                        params={{ slug: ri.slug }}
+                        className="px-2 py-0.5 rounded border border-border/60 bg-background/70 hover:border-primary/50 hover:text-primary arabic font-bold"
+                      >
+                        {ri.root}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </section>
       )}
 
       {/* ⚖️ ৪:৮২ ফিল্টার টেস্ট (লজিক্যাল ও টার্মিনোলজিক্যাল কনসিস্টেন্সি) সেকশন */}
@@ -6206,7 +6344,68 @@ function SurahDetailPage() {
         );
       })()}
 
-      {/* সুরার নিচে পূর্ববর্তী ও পরবর্তী সূরা নেভিগেশন কার্ড (Footer Surah Navigation) */}
+      {/* সুরার নিচে পূর্ববর্তী ও পরবর্তী সূরা / আয়াত নেভিগেশন কার্ড */}
+      {isFocusedAyahView && focusedAyah ? (
+        <nav
+          aria-label={lang === "bn" ? "আয়াত নেভিগেশন" : "Ayah Navigation"}
+          className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-4 border-t border-border/60"
+        >
+          {prevAyahNav ? (
+            <Link
+              to="/surah/$id/$ayah"
+              params={{ id: getSurahSlugParam(prevAyahNav.surahId), ayah: String(prevAyahNav.ayahNum) }}
+              className="group flex items-center justify-start gap-2.5 p-3.5 rounded-2xl border border-[#c4aa82]/40 dark:border-border/80 bg-card/90 hover:bg-card hover:border-primary/50 text-left transition-all shadow-2xs"
+            >
+              <div className="size-8 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                <ChevronLeft className="size-4 text-primary" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11px] text-muted-foreground font-medium">
+                  {lang === "bn" ? "পূর্ববর্তী আয়াত" : "Previous Ayah"}
+                </p>
+                <p className="text-sm font-bold text-foreground group-hover:text-primary truncate">
+                  {lang === "bn" ? prevAyahNav.labelBn : prevAyahNav.labelEn}
+                </p>
+              </div>
+            </Link>
+          ) : (
+            <div className="hidden sm:block" />
+          )}
+
+          <Link
+            to="/surah/$id"
+            params={{ id: getSurahSlugParam(surahId) }}
+            className="group flex items-center justify-center gap-2 p-3.5 rounded-2xl border border-[#0f5c4d]/30 bg-[#0f5c4d]/10 dark:bg-white/5 hover:border-primary/60 text-center transition-all shadow-2xs"
+          >
+            <BookOpen className="size-4 text-[#0f5c4d] dark:text-[#e0ceba]" />
+            <span className="text-sm font-bold text-[#0f5c4d] dark:text-[#e0ceba] truncate">
+              {lang === "bn" ? `সম্পূর্ণ সূরা ${meta.name_bn}` : `Read Full Surah`}
+            </span>
+          </Link>
+
+          {nextAyahNav ? (
+            <Link
+              to="/surah/$id/$ayah"
+              params={{ id: getSurahSlugParam(nextAyahNav.surahId), ayah: String(nextAyahNav.ayahNum) }}
+              className="group flex items-center justify-end gap-2.5 p-3.5 rounded-2xl border border-[#c4aa82]/40 dark:border-border/80 bg-card/90 hover:bg-card hover:border-primary/50 text-right transition-all shadow-2xs"
+            >
+              <div className="min-w-0 text-right">
+                <p className="text-[11px] text-muted-foreground font-medium">
+                  {lang === "bn" ? "পরবর্তী আয়াত" : "Next Ayah"}
+                </p>
+                <p className="text-sm font-bold text-foreground group-hover:text-primary truncate">
+                  {lang === "bn" ? nextAyahNav.labelBn : nextAyahNav.labelEn}
+                </p>
+              </div>
+              <div className="size-8 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                <ChevronRight className="size-4 text-primary" />
+              </div>
+            </Link>
+          ) : (
+            <div className="hidden sm:block" />
+          )}
+        </nav>
+      ) : (
       <nav
         aria-label={lang === "bn" ? "সূরা নেভিগেশন" : "Surah Navigation"}
         className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-border/60"
@@ -6214,7 +6413,7 @@ function SurahDetailPage() {
         {surahId > 1 ? (
           <Link
             to="/surah/$id"
-            params={{ id: String(surahId - 1) }}
+            params={{ id: getSurahSlugParam(surahId - 1) }}
             className="group flex items-center justify-start gap-3 p-3.5 rounded-2xl border border-[#c4aa82]/40 dark:border-border/80 bg-card/90 hover:bg-card hover:border-primary/50 text-left transition-all shadow-2xs cursor-pointer backdrop-blur-xs"
           >
             <div className="size-8 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
@@ -6236,7 +6435,7 @@ function SurahDetailPage() {
         {surahId < 114 ? (
           <Link
             to="/surah/$id"
-            params={{ id: String(surahId + 1) }}
+            params={{ id: getSurahSlugParam(surahId + 1) }}
             className="group flex items-center justify-end gap-3 p-3.5 rounded-2xl border border-[#c4aa82]/40 dark:border-border/80 bg-card/90 hover:bg-card hover:border-primary/50 text-right transition-all shadow-2xs cursor-pointer backdrop-blur-xs"
           >
             <div className="min-w-0 text-right">
@@ -6255,6 +6454,44 @@ function SurahDetailPage() {
           <div className="hidden sm:block" />
         )}
       </nav>
+      )}
+      </div>
+
+      {/* ডেক্সটপ সাইডবার / মোবাইলে নিচে: জনপ্রিয় সূরা ও আয়াতসমূহ + টপিক/শব্দকোষ হাব */}
+      <div className="w-full xl:sticky xl:top-24 space-y-4">
+        <PopularLinksBlock
+          lang={lang}
+          variant="sidebar"
+          activePath={
+            isFocusedAyahView && focusedAyah
+              ? getAyahPath(surahId, focusedAyah)
+              : getSurahPath(surahId)
+          }
+        />
+
+        <div className="rounded-2xl border border-border/80 bg-card/90 p-4 space-y-2.5 shadow-2xs">
+          <p className="text-xs font-bold text-foreground">
+            {lang === "bn" ? "গবেষণা ও শব্দমূল হাব" : "Research & Dictionary Hubs"}
+          </p>
+          <div className="flex flex-col gap-1.5 text-xs">
+            <Link
+              to="/dictionary"
+              className="flex items-center justify-between px-2.5 py-2 rounded-xl border border-border/60 bg-background/60 hover:border-primary/40 hover:text-primary font-medium transition-colors"
+            >
+              <span>{lang === "bn" ? "কুরআনিক শব্দমূল অভিধান (১,৬৪২+)" : "Quranic Root Dictionary"}</span>
+              <ArrowUpRight className="size-3.5 opacity-60" />
+            </Link>
+            <Link
+              to="/topics"
+              className="flex items-center justify-between px-2.5 py-2 rounded-xl border border-border/60 bg-background/60 hover:border-primary/40 hover:text-primary font-medium transition-colors"
+            >
+              <span>{lang === "bn" ? "বিজ্ঞান ও বিষয়ভিত্তিক কুরআন" : "Quranic Topic & Science Hubs"}</span>
+              <ArrowUpRight className="size-3.5 opacity-60" />
+            </Link>
+          </div>
+        </div>
+      </div>
+      </div>
 
       {embedAyah !== null && (
         <EmbedAyahDialog

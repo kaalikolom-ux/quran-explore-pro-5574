@@ -3,6 +3,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { getSurahSlugParam } from "@/lib/quranSlugs";
 import {
   BookOpen,
   ChevronLeft,
@@ -468,9 +469,8 @@ export function QuranConcordanceDialog({
                       </span>
 
                       <Link
-                        to="/surah/$id"
-                        params={{ id: String(item.surah) }}
-                        search={{ ayah: item.ayah }}
+                        to="/surah/$id/$ayah"
+                        params={{ id: getSurahSlugParam(item.surah), ayah: String(item.ayah) }}
                         onClick={() => {
                           onClose();
                           onNavigateAyah?.();

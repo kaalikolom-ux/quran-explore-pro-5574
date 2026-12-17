@@ -299,6 +299,12 @@ function ArticlesTopicsPage() {
             </div>
 
             <div className="flex flex-wrap gap-2 shrink-0">
+              <Button asChild variant="outline" size="sm" className="text-xs cursor-pointer border-primary/40 bg-primary/10 text-primary hover:bg-primary/15">
+                <Link to="/topics">
+                  <Sparkles className="size-3.5 mr-1.5" />
+                  {lang === "bn" ? "কুরআন ও বিজ্ঞান হাব (২৩টি)" : "Quran Topic Hubs"}
+                </Link>
+              </Button>
               <Button asChild variant="outline" size="sm" className="text-xs cursor-pointer border-[#c4aa82]/60 dark:border-border bg-background/80 backdrop-blur-xs">
                 <Link to="/articles">
                   <FileText className="size-3.5 mr-1.5 text-primary" />

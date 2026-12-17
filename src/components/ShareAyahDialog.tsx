@@ -25,7 +25,7 @@ import { Badge } from "@/components/ui/badge";
 import { localNumber } from "@/lib/quran";
 import { ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
 import { AyahPhotoCardDialog } from "@/components/AyahPhotoCardDialog";
-import type { QuranAyah } from "@/routes/surah.$id";
+import type { QuranAyah } from "@/components/SurahReaderClient";
 
 interface ShareAyahDialogProps {
   open: boolean;

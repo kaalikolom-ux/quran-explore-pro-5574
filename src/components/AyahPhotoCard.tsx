@@ -1,6 +1,6 @@
 import React, { forwardRef } from "react";
 import type { SurahMeta } from "@/lib/quranSearchEngine";
-import type { QuranAyah } from "@/routes/surah.$id";
+import type { QuranAyah } from "@/components/SurahReaderClient";
 import { localNumber } from "@/lib/quran";
 import { resolveWordMeaning, type WordByWordMode } from "@/lib/wordMeaningHelper";
 

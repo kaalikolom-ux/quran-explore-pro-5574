@@ -1,16 +1,33 @@
 import { ALL_SURAHS_DATABASE } from "./quranSearchEngine";
+import {
+  buildAyahSeoMeta,
+  buildSurahSeoMeta,
+  getSurahPath,
+  parseAyahParam,
+  parseSurahParam,
+} from "./quranSlugs";
 
 export function renderResilientFallbackPage(pathname = "/"): string {
   let title = "কুরআন অন্বেষা — শব্দে শব্দে বাংলা অর্থ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ | Quran Explorer";
   let description = "পবিত্র কুরআনের ১১৪টি সূরার প্রতিটি আয়াতের শব্দে শব্দে বাংলা অর্থ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ পড়ুন কুরআন অন্বেষায় (Quran Explorer)।";
-  const canonicalUrl = pathname === "/" ? "https://www.quraan.bd/" : `https://www.quraan.bd${pathname.split("?")[0]}`;
+  let canonicalUrl = pathname === "/" ? "https://www.quraan.bd/" : `https://www.quraan.bd${pathname.split("?")[0]}`;
 
   if (pathname.startsWith("/surah/")) {
-    const sId = Number(pathname.slice("/surah/".length).split("/")[0].split("?")[0]);
-    const surah = ALL_SURAHS_DATABASE.find((s) => s.id === sId);
-    if (surah) {
-      title = `সূরা ${surah.name_bn} (${surah.name_arabic}) — কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ | Surah ${surah.name_en}`;
-      description = `পবিত্র কুরআনের সূরা ${surah.name_bn} (মোট আয়াত ${surah.total_verses}) — শব্দে শব্দে বাংলা অর্থ, আধুনিক ভাবানুবাদ ও বৈজ্ঞানিক অনুবাদ পড়ুন।`;
+    const parts = pathname.slice("/surah/".length).split("/").filter(Boolean);
+    const parsedSurah = parseSurahParam(parts[0]?.split("?")[0]);
+    if (parsedSurah) {
+      const parsedAyah = parts[1] ? parseAyahParam(parsedSurah.surahId, parts[1].split("?")[0]) : null;
+      if (parsedAyah) {
+        const meta = buildAyahSeoMeta(parsedSurah.surahId, parsedAyah.ayahNum);
+        title = meta.title;
+        description = meta.description;
+        canonicalUrl = meta.canonicalUrl;
+      } else {
+        const meta = buildSurahSeoMeta(parsedSurah.surahId);
+        title = meta.title;
+        description = meta.description;
+        canonicalUrl = meta.canonicalUrl;
+      }
     }
   } else if (pathname.startsWith("/articles")) {
     title = "গবেষণামূলক প্রবন্ধ ও তাদাব্বুর — কুরআন অন্বেষা | Articles & Quranic Research";
@@ -18,13 +35,16 @@ export function renderResilientFallbackPage(pathname = "/"): string {
   } else if (pathname.startsWith("/photocard")) {
     title = "কুরআন আয়াত ফটোকার্ড জেনারেটর — কুরআন অন্বেষা | Ayah Photocard Generator";
     description = "পবিত্র কুরআনের যেকোনো সুরার নির্দিষ্ট আয়াতের দৃষ্টিনন্দন ফটোকার্ড তৈরি করুন।";
-  } else if (pathname.startsWith("/lexicon")) {
-    title = "কুরআন শব্দকোষ ও রুট বিশ্লেষণ — কুরআন অন্বেষা | Lexicon";
+  } else if (pathname.startsWith("/lexicon") || pathname.startsWith("/dictionary")) {
+    title = "কুরআনিক শব্দমূল অভিধান ও রুট বিশ্লেষণ — কুরআন অন্বেষা | Dictionary";
     description = "পবিত্র কুরআনের মূল আরবী শব্দ ও রুট ডিরেক্টরি বিশ্লেষণ।";
+  } else if (pathname.startsWith("/topics")) {
+    title = "কুরআনের বিষয়ভিত্তিক ও বিজ্ঞানভিত্তিক অধ্যায়সমূহ — কুরআন অন্বেষা | Topic Hubs";
+    description = "মহাবিশ্ব সম্প্রসারণ, বিগ ব্যাং, ভ্রূণতত্ত্ব, পর্বতের ভূমিকা ও জীবনব্যবস্থার কুরআনিক হাব।";
   }
 
   const bnSurahsQuickLinks = ALL_SURAHS_DATABASE.slice(0, 30)
-    .map((s) => `<a href="/surah/${s.id}" class="quick-link">সূরা ${s.name_bn}</a>`)
+    .map((s) => `<a href="${getSurahPath(s.id)}" class="quick-link">সূরা ${s.name_bn}</a>`)
     .join(" ");
 
   return `<!doctype html>

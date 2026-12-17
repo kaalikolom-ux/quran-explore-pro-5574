@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "@tanstack/react-router";
+import { getSurahSlugParam } from "@/lib/quranSlugs";
 import { Quote, BookOpen } from "lucide-react";
 
 interface ArticleDisclaimerBoxProps {
@@ -131,9 +132,8 @@ export function ArticleDisclaimerBox({
       {/* Footer Navigation Link to Ayah 4:82 */}
       <div className="mt-4 pt-3.5 border-t border-[#b88e58]/25 flex flex-wrap items-center justify-between gap-2 text-xs relative z-10">
         <Link
-          to="/surah/$id"
-          params={{ id: "4" }}
-          search={{ ayah: 82 } as any}
+          to="/surah/$id/$ayah"
+          params={{ id: getSurahSlugParam(4), ayah: "82" }}
           className="inline-flex items-center gap-1.5 font-semibold text-[#b88e58] dark:text-[#ecd599] hover:text-[#d4af6a] hover:underline transition-colors"
         >
           <BookOpen className="size-3.5" />

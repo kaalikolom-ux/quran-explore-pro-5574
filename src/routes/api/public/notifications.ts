@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { d1Query, getD1Database } from "@/lib/d1";
 import { SURAH_META_MAP } from "@/lib/surahMeta";
 import { toBnDigits, type SiteNotificationItem } from "@/lib/notifications";
+import { getAyahPath } from "@/lib/quranSlugs";
 
 const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -358,7 +359,7 @@ async function buildNotificationsFromD1(): Promise<{
           : "Ayah translation update",
       preview_bn: b.previewBn,
       preview_en: b.previewEn,
-      href: `/surah/${b.surah}?ayah=${b.ayah}#ayah-${b.ayah}`,
+      href: getAyahPath(b.surah, b.ayah),
       surah: b.surah,
       ayah: b.ayah,
       langs: Array.from(b.langs),
@@ -459,7 +460,7 @@ async function buildFallbackNotifications(): Promise<{
         subtitle_bn: g.langs.map((l) => LANG_CODE_LABELS[l]?.bn || l).slice(0, 4).join(" • "),
         subtitle_en: g.langs.map((l) => LANG_CODE_LABELS[l]?.en || l).slice(0, 4).join(" • "),
         preview_bn: g.preview,
-        href: `/surah/${g.surah}?ayah=${g.ayah}#ayah-${g.ayah}`,
+        href: getAyahPath(g.surah, g.ayah),
         surah: g.surah,
         ayah: g.ayah,
         langs: g.langs,

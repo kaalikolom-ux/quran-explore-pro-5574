@@ -1,5 +1,6 @@
 // src/routes/lexicon.index.tsx
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { getSurahSlugParam, buildDictionarySlug, resolveCanonicalDictionarySlug } from "@/lib/quranSlugs";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, useMemo, useEffect } from "react";
 import {
@@ -1116,9 +1117,8 @@ function QuranLexiconPage() {
                           {surahName} ({localNumber(item.surah, lang)}:{localNumber(item.ayah, lang)})
                         </span>
                         <Link
-                          to="/surah/$id"
-                          params={{ id: String(item.surah) }}
-                          search={{ ayah: item.ayah }}
+                          to="/surah/$id/$ayah"
+                          params={{ id: getSurahSlugParam(item.surah), ayah: String(item.ayah) }}
                           className="inline-flex items-center gap-1 text-primary font-semibold hover:underline"
                         >
                           <span>আয়াতে যান</span>
@@ -1512,13 +1512,21 @@ function QuranLexiconPage() {
                         </h3>
                       </div>
 
-                      <div className="text-right shrink-0">
+                      <div className="text-right shrink-0 space-y-1">
                         <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary">
                           {localNumber(item.total_occurrences, lang)} বার
                         </span>
                         <span className="block text-[10px] text-muted-foreground mt-1">
                           {localNumber(item.ayahs_count, lang)}টি আয়াতে
                         </span>
+                        <Link
+                          to="/dictionary/$slug"
+                          params={{ slug: buildDictionarySlug(item) }}
+                          className="inline-flex items-center gap-0.5 text-[10px] font-bold text-primary hover:underline"
+                        >
+                          <span>পূর্ণ পাতা</span>
+                          <ExternalLink className="size-2.5" />
+                        </Link>
                       </div>
                     </div>
 
@@ -1591,9 +1599,8 @@ function QuranLexiconPage() {
                               {w.sampleAyahs.slice(0, 1).map((sRef, sIdx) => (
                                 <Link
                                   key={sIdx}
-                                  to="/surah/$id"
-                                  params={{ id: String(sRef.surah) }}
-                                  search={{ ayah: sRef.ayah }}
+                                  to="/surah/$id/$ayah"
+                                  params={{ id: getSurahSlugParam(sRef.surah), ayah: String(sRef.ayah) }}
                                   onClick={(e) => e.stopPropagation()}
                                   className="inline-flex items-center gap-0.5 rounded-md bg-background px-2 py-1 text-[10px] font-semibold text-foreground hover:bg-primary hover:text-white border border-border transition-all"
                                   title="আয়াতটি পড়ুন"

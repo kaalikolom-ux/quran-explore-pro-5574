@@ -1,27 +1,30 @@
 # কুরআন অন্বেষা — Quran Explorer (www.quraan.bd)
 
-> Independent Bengali and English Qur'anic research platform featuring word-by-word Arabic root analysis, a 1,600+ root Qur'anic lexicon, conventional, modern, and scientific translations across all 114 Surahs (6,236 ayahs), and peer-reviewed thematic essays.
+> Independent Bengali and English Qur'anic research platform featuring word-by-word Arabic root analysis, a 1,642-root Qur'anic lexicon dictionary, conventional, modern, and scientific translations across all 114 Surahs (6,236 ayahs), thematic topic hubs, and peer-reviewed research essays.
 
-## Core Sections
-- [Home & Full Quran Index](https://www.quraan.bd/): Interactive 114-Surah explorer with global Bengali, Arabic root, and English search.
-- [Quranic Root Lexicon](https://www.quraan.bd/lexicon): Morphological dictionary covering 1,600+ Qur'anic Arabic roots, pronunciations, and scientific semantic notes.
+## Core Platform Sections
+- [Homepage & Full 114 Surah Index](https://www.quraan.bd/): Browse all 114 Surahs with quick jump search (⌘K / Ctrl+K) by Arabic, Bengali, transliteration, or verse number.
+- [Qur'anic Root Dictionary (১,৬৪২+ শব্দমূল)](https://www.quraan.bd/dictionary): Individual crawlable pages for 1,642 Arabic root words with grammar forms, derived words, scientific notes, and direct verse links.
+- [Thematic & Scientific Topic Hubs (২৩টি বিষয়ভিত্তিক অধ্যায়)](https://www.quraan.bd/topics): Dedicated hubs covering Cosmology (Expanding Universe, Big Bang), Embryology, Geology, Marine Barriers, Iron Origin, Family, and Ethics.
+- [Master Qur'anic Lexicon (শব্দকোষ)](https://www.quraan.bd/lexicon): Interactive morphological dictionary and root concordance.
 - [Most Common Quranic Words](https://www.quraan.bd/lexicon/most-common-words): Frequency-ordered glossary of nouns, verbs, and particles with verse citations.
 - [Research Articles Archive](https://www.quraan.bd/articles): In-depth linguistic, scientific, and thematic essays in Bengali and English.
-- [Thematic Research Topics](https://www.quraan.bd/articles/topics): Curated topical index (Tawheed, Linguistics, Cosmology & Science, Salah, History, Ethics).
+- [Article Research Topics](https://www.quraan.bd/articles/topics): Curated topical essay index across 9 core research clusters.
 - [Authors & Researchers](https://www.quraan.bd/authors): Profiles and bibliographies of contributing Qur'anic researchers.
-- [Platform Methodology & Architecture](https://www.quraan.bd/readme): Intra-Qur'anic (Surah 4:82) methodology, 10 display layers, and Cloudflare Edge architecture.
+- [Platform Methodology & Architecture](https://www.quraan.bd/readme): Intra-Qur'anic (Surah 4:82) methodology, multi-layer display architecture.
 - [Verse Photocard Generator](https://www.quraan.bd/photocard): Create shareable bilingual Qur'anic ayah cards with word-by-word meaning.
 - [Offline Android App](https://www.quraan.bd/download): Download offline APK & PWA support.
-- [Internet & Web Performance Diagnostics](https://www.quraan.bd/speedtest): Cloudflare Edge speed test & Core Web Vitals tools.
 - [Contact & Editorial Corrections](https://www.quraan.bd/contact): Reader questions, translation feedback, and scholarly inquiry form.
 
-## Translation Layers & URL Patterns
-- Full Surah pages: `https://www.quraan.bd/surah/{1..114}` (each page includes Uthmani Arabic, Bengali transliteration, Word-by-Word roots, Conventional Bengali/English, Modern Explorative 'Quran Explorer' Bengali/English, and Scientific Translation Bengali/English).
-- Specific Verse deep links: `https://www.quraan.bd/surah/{surah}?ayah={ayah}` (for direct citation, e.g. `https://www.quraan.bd/surah/2?ayah=255`).
-- Full Machine Index of all 114 Surahs & Articles: https://www.quraan.bd/llms-full.txt
-- Canonical Sitemaps: https://www.quraan.bd/sitemap.xml and https://www.quraan.bd/sitemap2.xml
+## Canonical URL Patterns
+- Full Surah Hubs: `https://www.quraan.bd/surah/{number}-{slug}` (e.g. `https://www.quraan.bd/surah/1-al-fatihah`, `https://www.quraan.bd/surah/36-ya-sin`)
+- Individual Ayah Pages (all 6,236 verses): `https://www.quraan.bd/surah/{number}-{slug}/{ayah}` (e.g. `https://www.quraan.bd/surah/2-al-baqarah/255`, `https://www.quraan.bd/surah/51-adh-dhariyat/47`)
+- Dictionary Root Pages (all 1,642 roots): `https://www.quraan.bd/dictionary/{term-slug}` (e.g. `https://www.quraan.bd/dictionary/wasiun-wse`)
+- Thematic Topic Hubs: `https://www.quraan.bd/topics/{topic-slug}` (e.g. `https://www.quraan.bd/topics/universe-expansion`)
+- Sitemap Index: https://www.quraan.bd/sitemap.xml
+- Full Machine Index: https://www.quraan.bd/llms-full.txt
 
-## Thematic Research Topics
+## Article Research Topics
 - [তাওহীদ, আক্বীদা ও ঐশী সত্ত্বা — Tawheed, Creed & Divine Attributes](https://www.quraan.bd/articles/topics?t=tawheed-aqeedah): Monotheism, divine names and attributes, dismantling polytheism, unseen realms, angels, and jinn in the Quran.
 - [কুরআনিক শব্দতত্ত্ব ও ভাষাতত্ত্ব — Quranic Linguistics & Root Semantics](https://www.quraan.bd/articles/topics?t=linguistics-semantics): Root-level morphological analysis, vocabulary deconstruction, nuances of Arabic syntax, and untangling translation fallacies.
 - [কুরআন, বিজ্ঞান ও মহাজাগতিক দর্শন — Quran, Science & Cosmic System](https://www.quraan.bd/articles/topics?t=science-cosmic-os): Cosmic Operating System, information theory, astrophysics, expanding universe, genetics, DNA, and natural laws.

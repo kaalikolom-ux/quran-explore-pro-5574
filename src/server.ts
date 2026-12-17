@@ -14,11 +14,18 @@ import {
   buildBreadcrumbSchema,
   resolveCanonicalAuthorId,
 } from "./lib/seoSchema";
-
-const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-function toBnDigits(n: number | string): string {
-  return String(n).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
-}
+import {
+  getAyahCanonicalUrl,
+  getAyahPath,
+  getSurahCanonicalUrl,
+  getSurahPath,
+  parseAyahParam,
+  parseSurahParam,
+  resolveCanonicalDictionarySlug,
+  toAsciiDigits,
+  toBnDigits,
+} from "./lib/quranSlugs";
+import { SURAH_META_MAP } from "./lib/surahMeta";
 
 function cleanTextForSeo(str?: string | null): string {
   if (!str) return "";
@@ -667,13 +674,13 @@ export default {
           "## All 114 Surahs of the Holy Quran (6,236 Ayahs)",
           ...ALL_SURAHS_DATABASE.map(
             (s) =>
-              `- Surah ${s.id}: ${s.name_bn} / ${s.name_en} (${s.name_arabic}) — ${s.total_verses} verses | https://www.quraan.bd/surah/${s.id}`,
+              `- Surah ${s.id}: ${s.name_bn} / ${s.name_en} (${s.name_arabic}) — ${s.total_verses} verses | ${getSurahCanonicalUrl(s.id)}`,
           ),
           "",
           "## Thematic Research Topics",
           ...ARTICLE_TOPICS.map(
             (t) =>
-              `- ${t.name_bn} (${t.name_en}): ${t.description_en || t.description_bn} | https://www.quraan.bd/articles/topics?t=${encodeURIComponent(t.slug)}`,
+              `- ${t.name_bn} (${t.name_en}): ${t.description_en || t.description_bn} | https://www.quraan.bd/topics`,
           ),
           "",
           "## Authors & Researchers",
@@ -748,7 +755,79 @@ export default {
       if (wpSurahMatch) {
         const wpSurahId = Number(wpSurahMatch[1]);
         if (wpSurahId >= 1 && wpSurahId <= 114) {
-          return Response.redirect(`https://www.quraan.bd/surah/${wpSurahId}`, 301);
+          return Response.redirect(`https://www.quraan.bd${getSurahPath(wpSurahId)}`, 301);
+        }
+      }
+
+      // Short-link Ayah 301 Redirects: /2/255, /2:255, /২/২৫৫, /২:২৫৫, /২ঃ২৫৫ -> /surah/2-al-baqarah/255
+      const shortAyahRaw = (() => {
+        try {
+          return decodeURIComponent(url.pathname);
+        } catch {
+          return url.pathname;
+        }
+      })();
+      const shortAyahMatch = toAsciiDigits(shortAyahRaw).match(
+        /^\/(\d{1,3})(?:\/(\d{1,3})|[:：ঃ](\d{1,3}))\/?$/,
+      );
+      if (shortAyahMatch) {
+        const sId = Number(shortAyahMatch[1]);
+        const aNum = Number(shortAyahMatch[2] || shortAyahMatch[3]);
+        const maxTotal = SURAH_META_MAP[sId]?.total || 0;
+        if (sId >= 1 && sId <= 114 && maxTotal > 0 && aNum >= 1 && aNum <= maxTotal) {
+          return Response.redirect(`https://www.quraan.bd${getAyahPath(sId, aNum)}`, 301);
+        }
+      }
+
+      // Canonical 301 Redirects for /surah/* (handles legacy /surah/1, /surah/2?ayah=255, /surah/2/255, wrong slugs)
+      if (url.pathname.startsWith("/surah/")) {
+        const parts = url.pathname.slice("/surah/".length).split("/").filter(Boolean);
+        const parsedSurah = parseSurahParam(parts[0]);
+        if (parsedSurah) {
+          const queryAyahRaw = url.searchParams.get("ayah");
+          const parsedQueryAyah = queryAyahRaw
+            ? parseAyahParam(parsedSurah.surahId, queryAyahRaw)
+            : null;
+          if (parsedQueryAyah) {
+            return Response.redirect(
+              `https://www.quraan.bd${getAyahPath(parsedSurah.surahId, parsedQueryAyah.ayahNum)}`,
+              301,
+            );
+          }
+          if (parts.length === 1) {
+            if (!parsedSurah.isCanonical || url.pathname.endsWith("/")) {
+              return Response.redirect(
+                `https://www.quraan.bd${getSurahPath(parsedSurah.surahId)}`,
+                301,
+              );
+            }
+          } else if (parts.length === 2) {
+            const parsedAyah = parseAyahParam(parsedSurah.surahId, parts[1]);
+            if (parsedAyah && (!parsedSurah.isCanonical || !parsedAyah.isCanonical || url.pathname.endsWith("/"))) {
+              return Response.redirect(
+                `https://www.quraan.bd${getAyahPath(parsedSurah.surahId, parsedAyah.ayahNum)}`,
+                301,
+              );
+            }
+          }
+        }
+      }
+
+      // Canonical 301 Redirects for /dictionary/* (handles raw Arabic roots like /dictionary/وسع -> /dictionary/wasiun-wse)
+      if (url.pathname.startsWith("/dictionary/")) {
+        const dictSeg = url.pathname.slice("/dictionary/".length).replace(/\/+$/, "");
+        if (dictSeg && !dictSeg.includes("/")) {
+          const canonicalDictSlug = resolveCanonicalDictionarySlug(dictSeg);
+          let decodedSeg = dictSeg;
+          try {
+            decodedSeg = decodeURIComponent(dictSeg);
+          } catch {}
+          if (canonicalDictSlug && canonicalDictSlug !== decodedSeg) {
+            return Response.redirect(
+              `https://www.quraan.bd/dictionary/${canonicalDictSlug}`,
+              301,
+            );
+          }
         }
       }
 
@@ -793,6 +872,7 @@ export default {
             "articles",
             "authors",
             "lexicon",
+            "dictionary",
             "photocard",
             "surah",
             "embed",
@@ -1356,9 +1436,9 @@ export default {
 
           if (normalizedPath.startsWith("/embed/")) {
             if (normalizedPath.startsWith("/embed/surah/")) {
-              const embedSurahId = Number(normalizedPath.slice("/embed/surah/".length));
-              if (embedSurahId >= 1 && embedSurahId <= 114) {
-                canonicalUrl = `https://www.quraan.bd/surah/${embedSurahId}`;
+              const parsedEmbedSurah = parseSurahParam(normalizedPath.slice("/embed/surah/".length));
+              if (parsedEmbedSurah) {
+                canonicalUrl = getSurahCanonicalUrl(parsedEmbedSurah.surahId);
               }
             }
             html = replaceInHead(html, (head) =>
@@ -1673,12 +1753,28 @@ export default {
           // Ensures Googlebot indexes every surah AND every individual ayah (all 6,236 verses) with
           // full Arabic text, transliteration, Bengali/English translations, word-by-word roots, and canonical links.
           if (normalizedPath.startsWith("/surah/")) {
-            const sId = Number(normalizedPath.slice("/surah/".length));
-            const surahMeta = ALL_SURAHS_DATABASE.find((s) => s.id === sId);
+            const surahSegments = normalizedPath.slice("/surah/".length).split("/").filter(Boolean);
+            const parsedSurahSeg = parseSurahParam(surahSegments[0]);
+            const sId = parsedSurahSeg?.surahId || Number(surahSegments[0]);
+            const parsedAyahSeg =
+              parsedSurahSeg && surahSegments[1]
+                ? parseAyahParam(parsedSurahSeg.surahId, surahSegments[1])
+                : null;
+            if (parsedSurahSeg) {
+              canonicalUrl = parsedAyahSeg
+                ? getAyahCanonicalUrl(parsedSurahSeg.surahId, parsedAyahSeg.ayahNum)
+                : getSurahCanonicalUrl(parsedSurahSeg.surahId);
+            }
+            const alreadySsrRendered =
+              html.includes("ayah-card-container") &&
+              html.includes("application/ld+json");
+            const surahMeta = !alreadySsrRendered
+              ? ALL_SURAHS_DATABASE.find((s) => s.id === sId)
+              : undefined;
             if (surahMeta) {
               const surahData = await getSurahSeoData(sId, env);
               const rawAyah = Number(
-                cleanParams.get("ayah") || url.searchParams.get("ayah") || "0",
+                parsedAyahSeg?.ayahNum || cleanParams.get("ayah") || url.searchParams.get("ayah") || "0",
               );
               const isValidAyah = rawAyah >= 1 && rawAyah <= surahMeta.total_verses;
               const sIdBn = toBnDigits(sId);
@@ -1727,8 +1823,8 @@ export default {
 
               if (isValidAyah) {
                 const ayahBn = toBnDigits(rawAyah);
-                const ayahUrl = `https://www.quraan.bd/surah/${sId}?ayah=${rawAyah}`;
-                canonicalUrl = `https://www.quraan.bd/surah/${sId}`;
+                const ayahUrl = getAyahCanonicalUrl(sId, rawAyah);
+                canonicalUrl = ayahUrl;
 
                 const targetAyahObj = surahData?.ayahs?.find(
                   (a: any) => Number(a.ayah) === rawAyah,
@@ -1905,7 +2001,7 @@ export default {
                   { length: surahMeta.total_verses },
                   (_, idx) => {
                     const num = idx + 1;
-                    return `<a href="https://www.quraan.bd/surah/${sId}?ayah=${num}">সূরা ${escapeHtml(surahMeta.name_bn)} ${sIdBn}:${toBnDigits(num)}</a>`;
+                    return `<a href="${getAyahCanonicalUrl(sId, num)}">সূরা ${escapeHtml(surahMeta.name_bn)} ${sIdBn}:${toBnDigits(num)}</a>`;
                   },
                 ).join(" | ");
 
@@ -1928,9 +2024,9 @@ export default {
 
                 html = html.replace("</body>", `${ssrAyahBlock}\n</body>`);
               } else if (surahData?.ayahs && Array.isArray(surahData.ayahs)) {
-                canonicalUrl = `https://www.quraan.bd/surah/${sId}`;
-                const surahTitle = `সূরা ${surahMeta.name_bn} (${surahMeta.name_arabic}) — কুরআন অন্বেষা ও বৈজ্ঞানিক অনুবাদ | Surah ${surahMeta.name_en} — Qur'an Explorer & Scientific Translation`;
-                const surahDesc = `পবিত্র কুরআনের সূরা ${surahMeta.name_bn} (Surah ${surahMeta.name_en}, মোট আয়াত ${toBnDigits(surahMeta.total_verses)}) — কুরআন অন্বেষা (বাংলা ভাবানুবাদ), বৈজ্ঞানিক অনুবাদ (মহাজাগতিক ও বিজ্ঞানভিত্তিক অনুবাদ), Qur'an Explorer (Modern Translation), Scientific Translation ও শব্দে শব্দে অর্থ পড়ুন।`;
+                canonicalUrl = getSurahCanonicalUrl(sId);
+                const surahTitle = `সূরা ${surahMeta.name_bn} (${surahMeta.name_en}) — বাংলা উচ্চারণ, শব্দে শব্দে অর্থ ও বৈজ্ঞানিক অনুবাদ | কুরআন অন্বেষা`;
+                const surahDesc = `পবিত্র কুরআনের সূরা ${surahMeta.name_bn}-এর (${toBnDigits(surahMeta.total_verses)} আয়াত) আরবি, বাংলা উচ্চারণ, শব্দে শব্দে অর্থ, শব্দমূল (Root Word) ও আধুনিক বিজ্ঞানভিত্তিক অনুবাদ পড়ুন।`;
                 const surahKeywords = `সূরা ${surahMeta.name_bn}, Surah ${surahMeta.name_en}, সুরা ${sIdBn}, Surah ${sId}, কুরআন অন্বেষা, Qur'an Explorer, Quran Explorer, বৈজ্ঞানিক অনুবাদ, Scientific Translation, কুরআনের বৈজ্ঞানিক অনুবাদ, Quran Scientific Translation, সূরা ${surahMeta.name_bn} বৈজ্ঞানিক অনুবাদ, Surah ${surahMeta.name_en} Scientific Translation, শব্দে শব্দে কুরআন, তাদাব্বুর`;
 
                 if (html.includes("<title>")) {
@@ -2056,7 +2152,7 @@ export default {
                       scientificEn,
                     } = extractAyahFields(a);
                     return `<article id="seo-ayah-${sId}-${aNum}">
-  <h2><a href="https://www.quraan.bd/surah/${sId}?ayah=${aNum}">সূরা ${escapeHtml(surahMeta.name_bn)} আয়াত ${aBn} (${sIdBn}:${aBn})${metaBn ? ` — ${escapeHtml(metaBn)}` : ""} — Surah ${escapeHtml(surahMeta.name_en)} ${sId}:${aNum}</a></h2>
+  <h2><a href="${getAyahCanonicalUrl(sId, aNum)}">সূরা ${escapeHtml(surahMeta.name_bn)} আয়াত ${aBn} (${sIdBn}:${aBn})${metaBn ? ` — ${escapeHtml(metaBn)}` : ""} — Surah ${escapeHtml(surahMeta.name_en)} ${sId}:${aNum}</a></h2>
   ${metaBn ? `<p><strong>বিষয়বস্তু:</strong> ${escapeHtml(metaBn)}</p>` : ""}
   ${metaEn ? `<p lang="en"><strong>Theme:</strong> ${escapeHtml(metaEn)}</p>` : ""}
   <p lang="ar" dir="rtl">${escapeHtml(arabicText)}</p>

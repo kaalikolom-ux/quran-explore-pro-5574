@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { getSurahSlugParam } from "@/lib/quranSlugs";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   CircleUserRound,
@@ -525,7 +526,7 @@ function ProfilePage() {
                   : "No surahs, ayahs, or articles bookmarked in your account yet."}
               </p>
               <Button asChild size="sm" variant="outline">
-                <Link to="/surah/$id" params={{ id: "1" }}>
+                <Link to="/surah/$id" params={{ id: getSurahSlugParam(1) }}>
                   {lang === "bn" ? "কুরআন পাঠ শুরু করুন" : "Start Reading Qur'an"}
                 </Link>
               </Button>
@@ -567,11 +568,12 @@ function ProfilePage() {
                       </Link>
                     ) : (
                       <Link
-                        to="/surah/$id"
-                        params={{ id: String(b.surah) }}
-                        {...(isAyah && b.ayah
-                          ? { search: { ayah: Number(b.ayah) }, hash: `ayah-${b.ayah}` }
-                          : { search: {} })}
+                        to={isAyah && b.ayah ? "/surah/$id/$ayah" : "/surah/$id"}
+                        params={
+                          isAyah && b.ayah
+                            ? { id: getSurahSlugParam(Number(b.surah)), ayah: String(b.ayah) }
+                            : { id: getSurahSlugParam(Number(b.surah)) }
+                        }
                         className="min-w-0 flex-1 space-y-0.5"
                       >
                         <span className="inline-block text-[10px] font-semibold text-amber-700 dark:text-amber-300">
@@ -656,7 +658,7 @@ function ProfilePage() {
 
           <Link
             to="/surah/$id"
-            params={{ id: "1" }}
+            params={{ id: getSurahSlugParam(1) }}
             className="group flex items-center gap-3.5 rounded-2xl border border-border/80 bg-card p-4 hover:border-primary/45 hover:bg-primary/[0.03] transition-colors shadow-2xs"
           >
             <div className="size-11 rounded-xl bg-blue-500/10 text-blue-600 dark:text-sky-300 flex items-center justify-center shrink-0">

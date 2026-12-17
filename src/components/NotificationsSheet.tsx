@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { getSurahSlugParam } from "@/lib/quranSlugs";
 import {
   Bell,
   BookOpen,
@@ -206,10 +207,8 @@ export function NotificationsSheet({
       return (
         <Link
           key={item.id}
-          to="/surah/$id"
-          params={{ id: String(item.surah) }}
-          search={{ ayah: Number(item.ayah) }}
-          hash={`ayah-${item.ayah}`}
+          to="/surah/$id/$ayah"
+          params={{ id: getSurahSlugParam(Number(item.surah)), ayah: String(item.ayah) }}
           onClick={handleItemClick}
           className="block"
         >

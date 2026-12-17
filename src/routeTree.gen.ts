@@ -24,16 +24,18 @@ import { Route as ReadmeRouteImport } from './routes/readme'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SpeedtestRouteImport } from './routes/speedtest'
-import { Route as TopicsRouteImport } from './routes/topics'
 import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles.$slug'
 import { Route as ArticlesTopicsRouteImport } from './routes/articles.topics'
 import { Route as AuthorsIndexRouteImport } from './routes/authors.index'
 import { Route as AuthorsIdRouteImport } from './routes/authors.$id'
+import { Route as DictionaryIndexRouteImport } from './routes/dictionary.index'
+import { Route as DictionarySlugRouteImport } from './routes/dictionary.$slug'
 import { Route as LexiconIndexRouteImport } from './routes/lexicon.index'
 import { Route as LexiconMostCommonWordsRouteImport } from './routes/lexicon.most-common-words'
 import { Route as PSlugRouteImport } from './routes/p.$slug'
-import { Route as SurahIdRouteImport } from './routes/surah.$id'
+import { Route as TopicsIndexRouteImport } from './routes/topics.index'
+import { Route as TopicsSlugRouteImport } from './routes/topics.$slug'
 import { Route as ApiAdminCacheRouteImport } from './routes/api/admin/cache'
 import { Route as ApiAdminContactMessagesRouteImport } from './routes/api/admin/contact-messages'
 import { Route as ApiAdminGscRouteImport } from './routes/api/admin/gsc'
@@ -60,6 +62,8 @@ import { Route as ApiPublicTranscribeVideoRouteImport } from './routes/api/publi
 import { Route as ApiPublicUserPrefsRouteImport } from './routes/api/public/user-prefs'
 import { Route as ApiPublicVerseTranslationsRouteImport } from './routes/api/public/verse-translations'
 import { Route as EmbedSurahIdRouteImport } from './routes/embed.surah.$id'
+import { Route as SurahIdIndexRouteImport } from './routes/surah.$id.index'
+import { Route as SurahIdAyahRouteImport } from './routes/surah.$id.$ayah'
 import { Route as ApiPublicRecitationSurahAyahRouteImport } from './routes/api/public/recitation.$surah.$ayah'
 
 const IndexRoute = IndexRouteImport.update({
@@ -137,11 +141,6 @@ const SpeedtestRoute = SpeedtestRouteImport.update({
   path: '/speedtest',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TopicsRoute = TopicsRouteImport.update({
-  id: '/topics',
-  path: '/topics',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
   id: '/articles/',
   path: '/articles/',
@@ -167,6 +166,16 @@ const AuthorsIdRoute = AuthorsIdRouteImport.update({
   path: '/authors/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DictionaryIndexRoute = DictionaryIndexRouteImport.update({
+  id: '/dictionary/',
+  path: '/dictionary/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DictionarySlugRoute = DictionarySlugRouteImport.update({
+  id: '/dictionary/$slug',
+  path: '/dictionary/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LexiconIndexRoute = LexiconIndexRouteImport.update({
   id: '/lexicon/',
   path: '/lexicon/',
@@ -182,9 +191,14 @@ const PSlugRoute = PSlugRouteImport.update({
   path: '/p/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SurahIdRoute = SurahIdRouteImport.update({
-  id: '/surah/$id',
-  path: '/surah/$id',
+const TopicsIndexRoute = TopicsIndexRouteImport.update({
+  id: '/topics/',
+  path: '/topics/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TopicsSlugRoute = TopicsSlugRouteImport.update({
+  id: '/topics/$slug',
+  path: '/topics/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAdminCacheRoute = ApiAdminCacheRouteImport.update({
@@ -319,6 +333,16 @@ const EmbedSurahIdRoute = EmbedSurahIdRouteImport.update({
   path: '/embed/surah/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SurahIdIndexRoute = SurahIdIndexRouteImport.update({
+  id: '/surah/$id/',
+  path: '/surah/$id/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SurahIdAyahRoute = SurahIdAyahRouteImport.update({
+  id: '/surah/$id/$ayah',
+  path: '/surah/$id/$ayah',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicRecitationSurahAyahRoute =
   ApiPublicRecitationSurahAyahRouteImport.update({
     id: '/api/public/recitation/$surah/$ayah',
@@ -342,16 +366,18 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/speedtest': typeof SpeedtestRoute
-  '/topics': typeof TopicsRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/topics': typeof ArticlesTopicsRoute
   '/authors/$id': typeof AuthorsIdRoute
+  '/dictionary/$slug': typeof DictionarySlugRoute
   '/lexicon/most-common-words': typeof LexiconMostCommonWordsRoute
   '/p/$slug': typeof PSlugRoute
-  '/surah/$id': typeof SurahIdRoute
+  '/topics/$slug': typeof TopicsSlugRoute
   '/articles/': typeof ArticlesIndexRoute
   '/authors/': typeof AuthorsIndexRoute
+  '/dictionary/': typeof DictionaryIndexRoute
   '/lexicon/': typeof LexiconIndexRoute
+  '/topics/': typeof TopicsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/admin/contact-messages': typeof ApiAdminContactMessagesRoute
   '/api/admin/gsc': typeof ApiAdminGscRoute
@@ -378,6 +404,8 @@ export interface FileRoutesByFullPath {
   '/api/public/user-prefs': typeof ApiPublicUserPrefsRoute
   '/api/public/verse-translations': typeof ApiPublicVerseTranslationsRoute
   '/embed/surah/$id': typeof EmbedSurahIdRoute
+  '/surah/$id/$ayah': typeof SurahIdAyahRoute
+  '/surah/$id/': typeof SurahIdIndexRoute
   '/api/public/recitation/$surah/$ayah': typeof ApiPublicRecitationSurahAyahRoute
 }
 export interface FileRoutesByTo {
@@ -396,16 +424,18 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/speedtest': typeof SpeedtestRoute
-  '/topics': typeof TopicsRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/topics': typeof ArticlesTopicsRoute
   '/authors/$id': typeof AuthorsIdRoute
+  '/dictionary/$slug': typeof DictionarySlugRoute
   '/lexicon/most-common-words': typeof LexiconMostCommonWordsRoute
   '/p/$slug': typeof PSlugRoute
-  '/surah/$id': typeof SurahIdRoute
+  '/topics/$slug': typeof TopicsSlugRoute
   '/articles': typeof ArticlesIndexRoute
   '/authors': typeof AuthorsIndexRoute
+  '/dictionary': typeof DictionaryIndexRoute
   '/lexicon': typeof LexiconIndexRoute
+  '/topics': typeof TopicsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/admin/contact-messages': typeof ApiAdminContactMessagesRoute
   '/api/admin/gsc': typeof ApiAdminGscRoute
@@ -432,6 +462,8 @@ export interface FileRoutesByTo {
   '/api/public/user-prefs': typeof ApiPublicUserPrefsRoute
   '/api/public/verse-translations': typeof ApiPublicVerseTranslationsRoute
   '/embed/surah/$id': typeof EmbedSurahIdRoute
+  '/surah/$id/$ayah': typeof SurahIdAyahRoute
+  '/surah/$id': typeof SurahIdIndexRoute
   '/api/public/recitation/$surah/$ayah': typeof ApiPublicRecitationSurahAyahRoute
 }
 export interface FileRoutesById {
@@ -451,16 +483,18 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/speedtest': typeof SpeedtestRoute
-  '/topics': typeof TopicsRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/articles/topics': typeof ArticlesTopicsRoute
   '/authors/$id': typeof AuthorsIdRoute
+  '/dictionary/$slug': typeof DictionarySlugRoute
   '/lexicon/most-common-words': typeof LexiconMostCommonWordsRoute
   '/p/$slug': typeof PSlugRoute
-  '/surah/$id': typeof SurahIdRoute
+  '/topics/$slug': typeof TopicsSlugRoute
   '/articles/': typeof ArticlesIndexRoute
   '/authors/': typeof AuthorsIndexRoute
+  '/dictionary/': typeof DictionaryIndexRoute
   '/lexicon/': typeof LexiconIndexRoute
+  '/topics/': typeof TopicsIndexRoute
   '/api/admin/cache': typeof ApiAdminCacheRoute
   '/api/admin/contact-messages': typeof ApiAdminContactMessagesRoute
   '/api/admin/gsc': typeof ApiAdminGscRoute
@@ -487,6 +521,8 @@ export interface FileRoutesById {
   '/api/public/user-prefs': typeof ApiPublicUserPrefsRoute
   '/api/public/verse-translations': typeof ApiPublicVerseTranslationsRoute
   '/embed/surah/$id': typeof EmbedSurahIdRoute
+  '/surah/$id/$ayah': typeof SurahIdAyahRoute
+  '/surah/$id/': typeof SurahIdIndexRoute
   '/api/public/recitation/$surah/$ayah': typeof ApiPublicRecitationSurahAyahRoute
 }
 export interface FileRouteTypes {
@@ -507,16 +543,18 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/settings'
     | '/speedtest'
-    | '/topics'
     | '/articles/$slug'
     | '/articles/topics'
     | '/authors/$id'
+    | '/dictionary/$slug'
     | '/lexicon/most-common-words'
     | '/p/$slug'
-    | '/surah/$id'
+    | '/topics/$slug'
     | '/articles/'
     | '/authors/'
+    | '/dictionary/'
     | '/lexicon/'
+    | '/topics/'
     | '/api/admin/cache'
     | '/api/admin/contact-messages'
     | '/api/admin/gsc'
@@ -543,6 +581,8 @@ export interface FileRouteTypes {
     | '/api/public/user-prefs'
     | '/api/public/verse-translations'
     | '/embed/surah/$id'
+    | '/surah/$id/$ayah'
+    | '/surah/$id/'
     | '/api/public/recitation/$surah/$ayah'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -561,16 +601,18 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/settings'
     | '/speedtest'
-    | '/topics'
     | '/articles/$slug'
     | '/articles/topics'
     | '/authors/$id'
+    | '/dictionary/$slug'
     | '/lexicon/most-common-words'
     | '/p/$slug'
-    | '/surah/$id'
+    | '/topics/$slug'
     | '/articles'
     | '/authors'
+    | '/dictionary'
     | '/lexicon'
+    | '/topics'
     | '/api/admin/cache'
     | '/api/admin/contact-messages'
     | '/api/admin/gsc'
@@ -597,6 +639,8 @@ export interface FileRouteTypes {
     | '/api/public/user-prefs'
     | '/api/public/verse-translations'
     | '/embed/surah/$id'
+    | '/surah/$id/$ayah'
+    | '/surah/$id'
     | '/api/public/recitation/$surah/$ayah'
   id:
     | '__root__'
@@ -615,16 +659,18 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/settings'
     | '/speedtest'
-    | '/topics'
     | '/articles/$slug'
     | '/articles/topics'
     | '/authors/$id'
+    | '/dictionary/$slug'
     | '/lexicon/most-common-words'
     | '/p/$slug'
-    | '/surah/$id'
+    | '/topics/$slug'
     | '/articles/'
     | '/authors/'
+    | '/dictionary/'
     | '/lexicon/'
+    | '/topics/'
     | '/api/admin/cache'
     | '/api/admin/contact-messages'
     | '/api/admin/gsc'
@@ -651,6 +697,8 @@ export interface FileRouteTypes {
     | '/api/public/user-prefs'
     | '/api/public/verse-translations'
     | '/embed/surah/$id'
+    | '/surah/$id/$ayah'
+    | '/surah/$id/'
     | '/api/public/recitation/$surah/$ayah'
   fileRoutesById: FileRoutesById
 }
@@ -670,16 +718,18 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
   SpeedtestRoute: typeof SpeedtestRoute
-  TopicsRoute: typeof TopicsRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
   ArticlesTopicsRoute: typeof ArticlesTopicsRoute
   AuthorsIdRoute: typeof AuthorsIdRoute
+  DictionarySlugRoute: typeof DictionarySlugRoute
   LexiconMostCommonWordsRoute: typeof LexiconMostCommonWordsRoute
   PSlugRoute: typeof PSlugRoute
-  SurahIdRoute: typeof SurahIdRoute
+  TopicsSlugRoute: typeof TopicsSlugRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   AuthorsIndexRoute: typeof AuthorsIndexRoute
+  DictionaryIndexRoute: typeof DictionaryIndexRoute
   LexiconIndexRoute: typeof LexiconIndexRoute
+  TopicsIndexRoute: typeof TopicsIndexRoute
   ApiAdminCacheRoute: typeof ApiAdminCacheRoute
   ApiAdminContactMessagesRoute: typeof ApiAdminContactMessagesRoute
   ApiAdminGscRoute: typeof ApiAdminGscRoute
@@ -706,6 +756,8 @@ export interface RootRouteChildren {
   ApiPublicUserPrefsRoute: typeof ApiPublicUserPrefsRoute
   ApiPublicVerseTranslationsRoute: typeof ApiPublicVerseTranslationsRoute
   EmbedSurahIdRoute: typeof EmbedSurahIdRoute
+  SurahIdAyahRoute: typeof SurahIdAyahRoute
+  SurahIdIndexRoute: typeof SurahIdIndexRoute
   ApiPublicRecitationSurahAyahRoute: typeof ApiPublicRecitationSurahAyahRoute
 }
 
@@ -816,13 +868,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpeedtestRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/topics': {
-      id: '/topics'
-      path: '/topics'
-      fullPath: '/topics'
-      preLoaderRoute: typeof TopicsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/articles/': {
       id: '/articles/'
       path: '/articles'
@@ -858,6 +903,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthorsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dictionary/': {
+      id: '/dictionary/'
+      path: '/dictionary'
+      fullPath: '/dictionary/'
+      preLoaderRoute: typeof DictionaryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dictionary/$slug': {
+      id: '/dictionary/$slug'
+      path: '/dictionary/$slug'
+      fullPath: '/dictionary/$slug'
+      preLoaderRoute: typeof DictionarySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lexicon/': {
       id: '/lexicon/'
       path: '/lexicon'
@@ -879,11 +938,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/surah/$id': {
-      id: '/surah/$id'
-      path: '/surah/$id'
-      fullPath: '/surah/$id'
-      preLoaderRoute: typeof SurahIdRouteImport
+    '/topics/': {
+      id: '/topics/'
+      path: '/topics'
+      fullPath: '/topics/'
+      preLoaderRoute: typeof TopicsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/topics/$slug': {
+      id: '/topics/$slug'
+      path: '/topics/$slug'
+      fullPath: '/topics/$slug'
+      preLoaderRoute: typeof TopicsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/admin/cache': {
@@ -1068,6 +1134,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EmbedSurahIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/surah/$id/': {
+      id: '/surah/$id/'
+      path: '/surah/$id'
+      fullPath: '/surah/$id/'
+      preLoaderRoute: typeof SurahIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/surah/$id/$ayah': {
+      id: '/surah/$id/$ayah'
+      path: '/surah/$id/$ayah'
+      fullPath: '/surah/$id/$ayah'
+      preLoaderRoute: typeof SurahIdAyahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/recitation/$surah/$ayah': {
       id: '/api/public/recitation/$surah/$ayah'
       path: '/api/public/recitation/$surah/$ayah'
@@ -1094,16 +1174,18 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
   SpeedtestRoute: SpeedtestRoute,
-  TopicsRoute: TopicsRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
   ArticlesTopicsRoute: ArticlesTopicsRoute,
   AuthorsIdRoute: AuthorsIdRoute,
+  DictionarySlugRoute: DictionarySlugRoute,
   LexiconMostCommonWordsRoute: LexiconMostCommonWordsRoute,
   PSlugRoute: PSlugRoute,
-  SurahIdRoute: SurahIdRoute,
+  TopicsSlugRoute: TopicsSlugRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
   AuthorsIndexRoute: AuthorsIndexRoute,
+  DictionaryIndexRoute: DictionaryIndexRoute,
   LexiconIndexRoute: LexiconIndexRoute,
+  TopicsIndexRoute: TopicsIndexRoute,
   ApiAdminCacheRoute: ApiAdminCacheRoute,
   ApiAdminContactMessagesRoute: ApiAdminContactMessagesRoute,
   ApiAdminGscRoute: ApiAdminGscRoute,
@@ -1130,6 +1212,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicUserPrefsRoute: ApiPublicUserPrefsRoute,
   ApiPublicVerseTranslationsRoute: ApiPublicVerseTranslationsRoute,
   EmbedSurahIdRoute: EmbedSurahIdRoute,
+  SurahIdAyahRoute: SurahIdAyahRoute,
+  SurahIdIndexRoute: SurahIdIndexRoute,
   ApiPublicRecitationSurahAyahRoute: ApiPublicRecitationSurahAyahRoute,
 }
 export const routeTree = rootRouteImport

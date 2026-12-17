@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef, useDeferredValue } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { getSurahSlugParam } from "@/lib/quranSlugs";
 import { useQuery } from "@tanstack/react-query";
 import {
   Search,
@@ -440,11 +441,18 @@ export function GlobalSearchDialog({
 
   const handleSelectSurah = (surahId: number, targetAyah?: number) => {
     onOpenChange(false);
-    navigate({
-      to: "/surah/$id",
-      params: { id: String(surahId) },
-      search: targetAyah ? { ayah: targetAyah } : undefined,
-    });
+    const sParam = getSurahSlugParam(surahId);
+    if (targetAyah) {
+      navigate({
+        to: "/surah/$id/$ayah",
+        params: { id: sParam, ayah: String(targetAyah) },
+      });
+    } else {
+      navigate({
+        to: "/surah/$id",
+        params: { id: sParam },
+      });
+    }
   };
 
   const handleSelectArticle = (slug: string) => {

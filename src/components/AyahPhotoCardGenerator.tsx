@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
+import { getAyahPath } from "@/lib/quranSlugs";
 import {
   Sparkles,
   Download,
@@ -27,7 +28,7 @@ import { toPng, toBlob } from "html-to-image";
 import { ALL_SURAHS_DATABASE, type SurahMeta, parseQuranReference } from "@/lib/quranSearchEngine";
 import { localNumber } from "@/lib/quran";
 import { getSurahOffline } from "@/lib/offline";
-import type { QuranAyah } from "@/routes/surah.$id";
+import type { QuranAyah } from "@/components/SurahReaderClient";
 import {
   AyahPhotoCard,
   type PhotocardOptions,
@@ -1416,7 +1417,7 @@ export function AyahPhotoCardGenerator({
                 onClick={() => {
                   onClose?.();
                   if (typeof window !== "undefined") {
-                    window.location.href = `/surah/${selectedSurahId}?ayah=${fromAyah}`;
+                    window.location.href = getAyahPath(selectedSurahId, fromAyah);
                   }
                 }}
                 className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline font-medium cursor-pointer"
@@ -1426,7 +1427,7 @@ export function AyahPhotoCardGenerator({
               </button>
             ) : (
               <a
-                href={`/surah/${selectedSurahId}?ayah=${fromAyah}`}
+                href={getAyahPath(selectedSurahId, fromAyah)}
                 className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline font-medium"
               >
                 <ExternalLink className="size-3.5" />

@@ -1,4 +1,5 @@
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
+import { getSurahSlugParam } from "@/lib/quranSlugs";
 import React, { useEffect, useState } from "react";
 import { 
   Home,
@@ -403,11 +404,12 @@ function AccountProfileMenu({
                   return (
                     <Link
                       key={`bm-q-${b.kind}-${b.surah}-${b.ayah || 0}-${idx}`}
-                      to="/surah/$id"
-                      params={{ id: String(b.surah) }}
-                      {...(b.kind === "ayah" && b.ayah
-                        ? { search: { ayah: Number(b.ayah) }, hash: `ayah-${b.ayah}` }
-                        : { search: {} })}
+                      to={b.kind === "ayah" && b.ayah ? "/surah/$id/$ayah" : "/surah/$id"}
+                      params={
+                        b.kind === "ayah" && b.ayah
+                          ? { id: getSurahSlugParam(Number(b.surah)), ayah: String(b.ayah) }
+                          : { id: getSurahSlugParam(Number(b.surah)) }
+                      }
                       onClick={onClose}
                       className="flex items-center justify-between gap-2 rounded-lg px-2 py-1 hover:bg-secondary/70 transition-colors text-[11px]"
                     >

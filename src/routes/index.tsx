@@ -15,6 +15,28 @@ import {
 } from "lucide-react";
 
 import { chaptersQuery, localNumber } from "@/lib/quran";
+import { getAyahPath, getSurahPath, getSurahSlugParam } from "@/lib/quranSlugs";
+
+const HOME_FAQ_ITEMS = [
+  {
+    q_bn: "১. শব্দে শব্দে অর্থ পড়ার সুবিধা কী?",
+    q_en: "1. What is the benefit of word-by-word reading?",
+    a_bn: "প্রথাগত ভাবানুবাদে অনেক সময় মূল আরবী শব্দের সূক্ষ্ম ভাব হারিয়ে যায়। শব্দে শব্দে বাংলা অনুবাদ ও মূলধাতু জানার মাধ্যমে কুরআনের প্রতিটি শব্দের প্রকৃত ব্যঞ্জনা ও ব্যাকরণিক অবস্থান পরিষ্কার হয়।",
+    a_en: "Word-by-word breakdown reveals the nuances of root words, allowing direct connection to the divine text without losing semantic subtleties.",
+  },
+  {
+    q_bn: "২. কুরআন অন্বেষা কি অফলাইনে কাজ করে?",
+    q_en: "2. Does Quran Explorer work offline?",
+    a_bn: "হ্যাঁ, সম্পূর্ণ ১১৪টি সূরার আরবী, অর্থ, উচ্চারণ এবং বুকমার্ক সিস্টেম ডিভাইসে অফলাইন ক্যাশড থাকে। এছাড়া অ্যান্ড্রয়েডের ডেডিকেটেড APK-এর মাধ্যমে ইন্টারনেট ছাড়াও নির্বিঘ্নে পড়া যায়।",
+    a_en: "Yes, all 114 surahs with phonetic transliteration and translation are cached locally for complete offline reading.",
+  },
+  {
+    q_bn: "৩. আমি কীভাবে নির্দিষ্ট বিষয় বা আয়াত অনুসন্ধান করব?",
+    q_en: "3. How do I search for specific topics or verses?",
+    a_bn: "হিরো সেকশনের সার্চ বারে অথবা কীবোর্ডের ⌘K / Ctrl+K চেপে যেকোনো বাংলা শব্দ, আরবী পরিভাষা কিংবা সূরার নাম লিখলেই ইনস্ট্যান্ট ফিল্টারিং ফলাফল পাওয়া যাবে।",
+    a_en: "Use the instant omni-search dialog (⌘K / Ctrl+K) or the hero search bar to query by Arabic, Bengali keywords, or Surah numbers.",
+  },
+];
 import { usePrefs } from "@/lib/prefs";
 import { useIsAdmin } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
@@ -171,40 +193,14 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: [
-            {
-              "@type": "Question",
-              name: "কুরআন অন্বেষা প্ল্যাটফর্মের মূল উদ্দেশ্য কী?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "কুরআন অন্বেষা (Quran Explorer) হলো পবিত্র কুরআনের প্রতিটি শব্দের মূলধাতু (Root Word), ব্যাকরণিক রূপ ও বাংলা অর্থসহ ১১৪টি সূরার আধুনিক তাদাব্বুর ও গবেষণামূলক ডিজিটাল প্ল্যাটফর্ম।",
-              },
+          mainEntity: HOME_FAQ_ITEMS.map((faq) => ({
+            "@type": "Question",
+            name: faq.q_bn,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.a_bn,
             },
-            {
-              "@type": "Question",
-              name: "কুরআন অন্বেষায় কি বৈজ্ঞানিক শব্দকোষ ও গবেষণামূলক প্রবন্ধ রয়েছে?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "হ্যাঁ, এতে ৮০০+ কুরআনিক পরিভাষার প্রামাণ্য ও বিজ্ঞানভিত্তিক গ্লোসারি (Master Lexicon) এবং সূরা ৪:৮২ এর মেথডোলজি অনুসারে রচিত সমসাময়িক গবেষণামূলক প্রবন্ধ নিয়মিত প্রকাশিত হয়।",
-              },
-            },
-            {
-              "@type": "Question",
-              name: "কুরআন অন্বেষা কি অফলাইনে ও মোবাইল ফোনে ব্যবহার করা যায়?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "হ্যাঁ, কুরআন অন্বেষা একটি প্রগ্রেসিভ ওয়েব অ্যাপ (PWA) এবং এর রয়েছে ডেডিকেটেড অ্যান্ড্রয়েড এভারগ্রিন হাইব্রিড অ্যাপ (APK), যা ইন্টারনেট ছাড়াও অফলাইনে সম্পূর্ণ ১১৪টি সূরা পড়ার সুবিধা দেয়।",
-              },
-            },
-            {
-              "@type": "Question",
-              name: "এখানে কীভাবে শব্দে শব্দে অনুসন্ধান করা যায়?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "যেকোনো পাতার গ্লোবাল সার্চ (⌘K / Ctrl+K) ডায়ালগ ব্যবহার করে বাংলা অর্থ, আরবী শব্দ বা ইংরেজি উচ্চারণ দিয়ে তাৎক্ষণিকভাবে সমগ্র কুরআনের প্রাসঙ্গিক আয়াত ও প্রবন্ধ খুঁজে নেওয়া যায়।",
-              },
-            },
-          ],
+          })),
         }),
       },
     ],
@@ -298,11 +294,18 @@ function HomePage() {
     const { matches } = searchQuranSurahs(rawTerm);
     if (matches.length > 0) {
       const topMatch = matches[0];
-      navigate({
-        to: "/surah/$id",
-        params: { id: String(topMatch.id) },
-        search: topMatch.targetAyah ? { ayah: topMatch.targetAyah } : undefined,
-      });
+      const sParam = getSurahSlugParam(topMatch.id);
+      if (topMatch.targetAyah) {
+        navigate({
+          to: "/surah/$id/$ayah",
+          params: { id: sParam, ayah: String(topMatch.targetAyah) },
+        });
+      } else {
+        navigate({
+          to: "/surah/$id",
+          params: { id: sParam },
+        });
+      }
       return;
     }
 
@@ -610,9 +613,11 @@ function HomePage() {
                         type="button"
                         onClick={() => {
                           navigate({
-                            to: "/surah/$id",
-                            params: { id: String(filtered[0].id) },
-                            search: { ayah: searchAyahTarget.ayah },
+                            to: "/surah/$id/$ayah",
+                            params: {
+                              id: getSurahSlugParam(filtered[0].id),
+                              ayah: String(searchAyahTarget.ayah),
+                            },
                           });
                         }}
                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] font-bold text-xs shadow-sm transition-transform active:scale-95 shrink-0 cursor-pointer"
@@ -632,7 +637,7 @@ function HomePage() {
                           <Link
                             key={c.id}
                             to="/surah/$id"
-                            params={{ id: String(c.id) }}
+                            params={{ id: getSurahSlugParam(c.id) }}
                             className="flex items-center justify-between p-2 rounded-lg hover:bg-muted/80 transition-colors text-left group cursor-pointer"
                           >
                             <div className="flex items-center gap-2 min-w-0">
@@ -724,15 +729,15 @@ function HomePage() {
                   (searchAyahTarget && searchAyahTarget.surah === c.id
                     ? searchAyahTarget.ayah
                     : undefined);
+                const sParam = getSurahSlugParam(c.id);
                 const surahHref = targetAyah
-                  ? `/surah/${c.id}?ayah=${targetAyah}`
-                  : `/surah/${c.id}`;
+                  ? getAyahPath(c.id, targetAyah)
+                  : getSurahPath(c.id);
 
                 return (
                   <a
                     key={c.id}
                     href={surahHref}
-                    rel={targetAyah ? "nofollow" : undefined}
                     onClick={(e) => {
                       if (
                         e.defaultPrevented ||
@@ -745,11 +750,17 @@ function HomePage() {
                         return;
                       }
                       e.preventDefault();
-                      navigate({
-                        to: "/surah/$id",
-                        params: { id: String(c.id) },
-                        search: targetAyah ? { ayah: targetAyah } : undefined,
-                      });
+                      if (targetAyah) {
+                        navigate({
+                          to: "/surah/$id/$ayah",
+                          params: { id: sParam, ayah: String(targetAyah) },
+                        });
+                      } else {
+                        navigate({
+                          to: "/surah/$id",
+                          params: { id: sParam },
+                        });
+                      }
                     }}
                     className="card-soft progressive-surah-card surah-card-link group"
                   >
@@ -801,24 +812,34 @@ function HomePage() {
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => handleOpenSearchWith("")}
-              className="btn-logo inline-flex items-center gap-2 rounded-xl font-bold px-4 py-2 text-xs shadow-xs transition-all cursor-pointer shrink-0"
-            >
-              <Search className="size-3.5" />
-              <span>
-                {lang === "bn" ? "সকল বিষয় ও আর্টিকেল সার্চ" : "Search All Topics & Articles"}
-              </span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <Link
+                to="/topics"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card hover:border-primary/50 px-3.5 py-2 text-xs font-bold text-foreground hover:text-primary transition-colors"
+              >
+                <Compass className="size-3.5 text-primary" />
+                <span>{lang === "bn" ? "সবগুলো বিষয়ভিত্তিক হাব (২৩টি)" : "All 23 Topic Hubs"}</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => handleOpenSearchWith("")}
+                className="btn-logo inline-flex items-center gap-2 rounded-xl font-bold px-4 py-2 text-xs shadow-xs transition-all cursor-pointer shrink-0"
+              >
+                <Search className="size-3.5" />
+                <span>
+                  {lang === "bn" ? "সকল বিষয় ও আর্টিকেল সার্চ" : "Search All Topics & Articles"}
+                </span>
+              </button>
+            </div>
           </div>
 
           {/* থিমেটিক টপিক গ্রিড */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 w-full min-w-0">
             {HOME_FEATURED_TOPICS.map((topic) => (
-              <div
+              <Link
                 key={topic.id}
-                onClick={() => handleOpenSearchWith(topic.title_bn.split(" ")[0])}
+                to="/topics/$slug"
+                params={{ slug: topic.id }}
                 className="group relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 cursor-pointer overflow-hidden contain-paint text-left"
               >
                 <PageHeroBackground
@@ -852,7 +873,7 @@ function HomePage() {
                     <ArrowRight className="size-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -1011,51 +1032,16 @@ function HomePage() {
               </div>
 
               <div className="space-y-4">
-                <div className="rounded-xl border border-border bg-background/70 p-4">
-                  <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
-                    {lang === "bn"
-                      ? "১. শব্দে শব্দে অর্থ পড়ার সুবিধা কী?"
-                      : "1. What is the benefit of word-by-word reading?"}
-                  </h4>
-                  <p className="mt-2 text-xs sm:text-sm text-foreground/85 leading-relaxed font-serif">
-                    {lang === "bn" ? (
-                      <>
-                        প্রথাগত ভাবানুবাদে অনেক সময় মূল আরবী শব্দের সূক্ষ্ম ভাব হারিয়ে যায়।{" "}
-                        <strong className="font-normal">শব্দে শব্দে বাংলা অনুবাদ</strong> ও মূলধাতু
-                        জানার মাধ্যমে কুরআনের প্রতিটি শব্দের প্রকৃত ব্যঞ্জনা ও ব্যাকরণিক অবস্থান
-                        পরিষ্কার হয়।
-                      </>
-                    ) : (
-                      "Word-by-word breakdown reveals the nuances of root words, allowing direct connection to the divine text without losing semantic subtleties."
-                    )}
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-border bg-background/70 p-4">
-                  <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
-                    {lang === "bn"
-                      ? "২. কুরআন অন্বেষা কি অফলাইনে কাজ করে?"
-                      : "2. Does Quran Explorer work offline?"}
-                  </h4>
-                  <p className="mt-2 text-xs sm:text-sm text-foreground/85 leading-relaxed font-serif">
-                    {lang === "bn"
-                      ? "হ্যাঁ, সম্পূর্ণ ১১৪টি সূরার আরবী, অর্থ, উচ্চারণ এবং বুকমার্ক সিস্টেম ডিভাইসে অফলাইন ক্যাশড থাকে। এছাড়া অ্যান্ড্রয়েডের ডেডিকেটেড APK-এর মাধ্যমে ইন্টারনেট ছাড়াও নির্বিঘ্নে পড়া যায়।"
-                      : "Yes, all 114 surahs with phonetic transliteration and translation are cached locally for complete offline reading."}
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-border bg-background/70 p-4">
-                  <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
-                    {lang === "bn"
-                      ? "৩. আমি কীভাবে নির্দিষ্ট বিষয় বা আয়াত অনুসন্ধান করব?"
-                      : "3. How do I search for specific topics or verses?"}
-                  </h4>
-                  <p className="mt-2 text-xs sm:text-sm text-foreground/85 leading-relaxed font-serif">
-                    {lang === "bn"
-                      ? "হিরো সেকশনের সার্চ বারে অথবা কীবোর্ডের ⌘K / Ctrl+K চেপে যেকোনো বাংলা শব্দ, আরবী পরিভাষা কিংবা সূরার নাম লিখলেই ইনস্ট্যান্ট ফিল্টারিং ফলাফল পাওয়া যাবে।"
-                      : "Use the instant omni-search dialog (⌘K / Ctrl+K) or the hero search bar to query by Arabic, Bengali keywords, or Surah numbers."}
-                  </p>
-                </div>
+                {HOME_FAQ_ITEMS.map((faq) => (
+                  <div key={faq.q_bn} className="rounded-xl border border-border bg-background/70 p-4">
+                    <h4 className="font-semibold text-sm sm:text-base text-primary font-serif">
+                      {lang === "bn" ? faq.q_bn : faq.q_en}
+                    </h4>
+                    <p className="mt-2 text-xs sm:text-sm text-foreground/85 leading-relaxed font-serif">
+                      {lang === "bn" ? faq.a_bn : faq.a_en}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

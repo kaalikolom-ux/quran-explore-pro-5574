@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { getSurahSlugParam } from "@/lib/quranSlugs";
 import { Bookmark, ExternalLink, Trash2 } from "lucide-react";
 
 import { usePrefs } from "@/lib/prefs";
@@ -122,10 +123,12 @@ function BookmarksPage() {
                       </Link>
                     ) : (
                       <Link
-                        to="/surah/$id"
-                        params={{ id: surahId }}
-                        search={ayahNum ? { ayah: ayahNum } : undefined}
-                        hash={ayahNum ? `ayah-${ayahNum}` : undefined}
+                        to={ayahNum ? "/surah/$id/$ayah" : "/surah/$id"}
+                        params={
+                          ayahNum
+                            ? { id: getSurahSlugParam(Number(surahId)), ayah: String(ayahNum) }
+                            : { id: getSurahSlugParam(Number(surahId)) }
+                        }
                         className="flex-1 min-w-0 pr-3"
                       >
                         <div className="flex items-center gap-2">
