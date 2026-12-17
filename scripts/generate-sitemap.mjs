@@ -269,12 +269,11 @@ async function main() {
   ];
   writeUrlsetSitemap("public/sitemap2.xml", toolPages);
 
-  // Master Sitemap Index at /sitemap.xml (Phase 6)
+  // Master Sitemap Index at /sitemap.xml (Phase 6: points strictly to the three sub-sitemaps)
   const childSitemaps = [
     `${BASE_URL}/sitemap-main.xml`,
     `${BASE_URL}/sitemap-ayahs-1.xml`,
     `${BASE_URL}/sitemap-ayahs-2.xml`,
-    `${BASE_URL}/sitemap2.xml`,
   ];
   const indexLines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
