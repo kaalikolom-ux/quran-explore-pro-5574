@@ -883,7 +883,7 @@ function ReadmePage() {
         </div>
       </div>
 
-      {/* ৯. অ্যান্ড্রয়েড অ্যাপ ও অফলাইন সাপোর্ট (PWA & APK v7.0.6) */}
+      {/* ৯. অ্যান্ড্রয়েড অ্যাপ ও অফলাইন সাপোর্ট (PWA & APK v7.0.10) */}
       <div className="rounded-3xl border border-emerald-500/30 bg-linear-to-r from-emerald-500/10 via-teal-500/5 to-background p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
         <div className="flex items-center gap-4">
           <div className="size-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-600 dark:text-emerald-400">
@@ -891,7 +891,7 @@ function ReadmePage() {
           </div>
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
-              <span>QURAAN.BD APK v7.0.6</span>
+              <span>QURAAN.BD APK v7.0.10</span>
               <span>•</span>
               <span>PWA Ready</span>
             </div>
@@ -900,20 +900,20 @@ function ReadmePage() {
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground">
               {lang === "bn"
-                ? "কোন ইন্টারনেট ছাড়াই ১১৪ সূরার গোপন অফলাইন অডিও ভল্ট ও কাস্টম অডিও ইম্পোর্ট সুবিধাসহ QURAAN-BD-v7.0.6.apk এবং ব্রাউজার PWA।"
-                : "Install directly from browser as a PWA, or download QURAAN-BD-v7.0.6.apk (1.22 MB, Android 5–17)."}
+                ? "কোন ইন্টারনেট ছাড়াই ১১৪ সূরার গোপন অফলাইন অডিও ভল্ট ও কাস্টম অডিও ইম্পোর্ট সুবিধাসহ QURAAN-BD-v7.0.10.apk এবং ব্রাউজার PWA।"
+                : "Install directly from browser as a PWA, or download QURAAN-BD-v7.0.10.apk (1.20 MB, Android 5–17)."}
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
           <a
-            href="/downloads/QURAAN-BD-v7.0.6.apk"
-            download="QURAAN-BD-v7.0.6.apk"
+            href="/downloads/QURAAN-BD-v7.0.10.apk"
+            download="QURAAN-BD-v7.0.10.apk"
             className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm transition-all"
           >
             <Download className="size-4" />
-            <span>{lang === "bn" ? "QURAAN.BD APK (v7.0.6)" : "Download APK (v7.0.6)"}</span>
+            <span>{lang === "bn" ? "QURAAN.BD APK (v7.0.10)" : "Download APK (v7.0.10)"}</span>
           </a>
           <Link
             to="/download"

@@ -189,13 +189,13 @@ export function SiteFooter() {
               {t("articles")}
             </Link>
             <a
-              href="/downloads/QURAAN-BD-v7.0.6.apk"
-              download="QURAAN-BD-v7.0.6.apk"
+              href="/downloads/QURAAN-BD-v7.0.10.apk"
+              download="QURAAN-BD-v7.0.10.apk"
               className={`${footerLinkClass} text-[#e0ceba] font-semibold flex items-center gap-1.5 whitespace-normal`}
-              title={lang === "en" ? "Download QURAAN-BD-v7.0.6.apk (1.22 MB)" : "QURAAN-BD-v7.0.6.apk ডাউনলোড করুন (১.২২ MB)"}
+              title={lang === "en" ? "Download QURAAN-BD-v7.0.10.apk (1.20 MB)" : "QURAAN-BD-v7.0.10.apk ডাউনলোড করুন (১.২০ MB)"}
             >
               <Download className="size-3.5 shrink-0" />
-              <span>{lang === "en" ? "Android APK (v7.0.6)" : "অ্যান্ড্রয়েড APK (v7.0.6)"}</span>
+              <span>{lang === "en" ? "Android APK (v7.0.10)" : "অ্যান্ড্রয়েড APK (v7.0.10)"}</span>
             </a>
             {menu.data?.map((m) => (
               <a key={m.id} href={m.href} className={footerLinkClass}>
