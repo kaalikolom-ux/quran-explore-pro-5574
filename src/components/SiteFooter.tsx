@@ -122,7 +122,7 @@ export function SiteFooter() {
 
   return (
     <footer className="relative overflow-hidden border-t border-white/15 bg-black backdrop-blur-sm text-[#e0ceba] contain-paint transition-colors duration-300 section-deferred">
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-8 px-4 pt-10 pb-32 sm:py-12 sm:grid-cols-3">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-8 px-4 pt-10 pb-8 sm:py-12 sm:grid-cols-3">
         
         {/* ১. পরিচিতি ও সর্ব বামের কলামের সোশ্যাল আইকনসমূহ */}
         <div className="flex flex-col">
@@ -303,7 +303,7 @@ export function SiteFooter() {
         </div>
       </div>
       {/* জনপ্রিয় সূরা ও আয়াতসমূহ (Popular Links - Phase 2 Tier 4) */}
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 pb-5">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 pb-28 sm:pb-6">
         <PopularLinksBlock lang={lang} variant="footer" />
       </div>
     </footer>
