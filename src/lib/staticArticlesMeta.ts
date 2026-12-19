@@ -3,6 +3,84 @@
 
 export const STATIC_ARTICLES_META = [
 {
+  "id": "c6601a4b-8d3e-4c91-a7f5-557466010001",
+  "slug": "surah-tahrim-66-1-divine-law",
+  "title_bn": "আল্লাহর বিধানের সর্বোচ্চতা: সূরা আত-তাহরীম (৬৬:১) এবং নবুওয়াতের মানবিক সীমারেখা",
+  "title_en": "Supremacy of Divine Law: Surah At-Tahrim (66:1) and the Human Boundaries of Prophethood",
+  "excerpt_bn": "ইসলামের মৌলিক দর্শন অনুযায়ী সার্বভৌমত্ব ও হালাল-হারাম নির্ধারণের একমাত্র অধিকার মহান আল্লাহর। সূরা আত-তাহরীম (৬৬:১), সূরা আন-নাহল (১৬:১১৬), সূরা আবাসা (৮০:১-১০), সূরা আল-আনফাল (৮:৬৭), সূরা আত-তাওবাহ (৯:৪৩) এবং সূরা আল-আহযাব (৩৩:৩৭)-এর আলোকে ওহীর তত্ত্বাবধান ও নবুওয়াতের মানবিক সীমারেখার গভীর বিশ্লেষণ।",
+  "excerpt_en": "In Islamic theology, sovereignty and legislation belong solely to Allah. An in-depth Quranic analysis of Surah At-Tahrim (66:1) alongside Surah An-Nahl (16:116), Abasa (80:1-10), Al-Anfal (8:67), At-Tawbah (9:43), and Al-Ahzab (33:37) examining divine supervision through revelation and the human boundaries of Prophethood.",
+  "cover_image_url": "/og/articles/surah-tahrim-66-1-divine-law.png",
+  "published": true,
+  "published_at": "2026-12-19T09:01:23.345Z",
+  "created_at": "2026-12-19T09:01:23.345Z",
+  "updated_at": "2026-12-19T09:01:23.345Z",
+  "reading_time_minutes": 6,
+  "views_count": 0,
+  "featured": false,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সূরা আত-তাহরীম ৬৬:১",
+    "আল্লাহর বিধান",
+    "নবুওয়াত",
+    "ওহীর তত্ত্বাবধান",
+    "হালাল ও হারাম",
+    "আল-ফুরকান",
+    "আলম এম.",
+    "কুরআন অন্বেষা"
+  ],
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp",
+    "avatar_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  }
+},
+{
   "id": "b8c4e912-3f7a-4b65-8d21-5574flywings01",
   "slug": "two-wings-of-a-fly-disease-antidote-or-metaphor-for-human-inner-world",
   "title_bn": "মাছির দুই ডানা: রোগ ও প্রতিষেধক, নাকি মানুষের অন্তর্জগতের এক রূপক?",

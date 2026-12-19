@@ -13,6 +13,45 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "c6601a4b-8d3e-4c91-a7f5-557466010001",
+  "slug": "surah-tahrim-66-1-divine-law",
+  "title_bn": "আল্লাহর বিধানের সর্বোচ্চতা: সূরা আত-তাহরীম (৬৬:১) এবং নবুওয়াতের মানবিক সীমারেখা",
+  "title_en": "Supremacy of Divine Law: Surah At-Tahrim (66:1) and the Human Boundaries of Prophethood",
+  "published_at": "2026-12-19T09:01:23.345Z",
+  "reading_time_minutes": 6,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "author_name_bn": "আলম এম.",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_name_bn": "কুরআনিক",
+  "category_slug": "quranic",
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research"
+    }
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সূরা আত-তাহরীম ৬৬:১",
+    "আল্লাহর বিধান",
+    "নবুওয়াত",
+    "ওহীর তত্ত্বাবধান",
+    "হালাল ও হারাম",
+    "আল-ফুরকান",
+    "আলম এম.",
+    "কুরআন অন্বেষা"
+  ]
+},
+{
   "id": "b8c4e912-3f7a-4b65-8d21-5574flywings01",
   "slug": "two-wings-of-a-fly-disease-antidote-or-metaphor-for-human-inner-world",
   "title_bn": "মাছির দুই ডানা: রোগ ও প্রতিষেধক, নাকি মানুষের অন্তর্জগতের এক রূপক?",
