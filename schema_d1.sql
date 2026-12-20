@@ -223,27 +223,43 @@ CREATE TABLE IF NOT EXISTS ayah_lexicon_rows (
   updated_at TEXT DEFAULT (datetime('now'))
 );
 
--- Fast query indices
-CREATE INDEX IF NOT EXISTS idx_articles_slug ON articles(slug);
-CREATE INDEX IF NOT EXISTS idx_articles_published ON articles(published, deleted_at);
+-- Fast query indices (synchronized with scripts/d1-optimize-indexes.sql)
+CREATE INDEX IF NOT EXISTS idx_articles_pub_del_created ON articles(published, deleted_at, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_articles_pub_del_published_at ON articles(published, deleted_at, published_at DESC);
+CREATE INDEX IF NOT EXISTS idx_articles_pub_del_event_ts ON articles(published, deleted_at, replace(substr(COALESCE(updated_at, published_at, created_at), 1, 19), 'T', ' ') DESC);
 CREATE INDEX IF NOT EXISTS idx_articles_author_id ON articles(author_id);
+CREATE INDEX IF NOT EXISTS idx_articles_author_published ON articles(author_id, published, deleted_at, published_at DESC);
 CREATE INDEX IF NOT EXISTS idx_articles_category_id ON articles(category_id);
+CREATE INDEX IF NOT EXISTS idx_articles_category_published ON articles(category_id, published, deleted_at, published_at DESC);
 CREATE INDEX IF NOT EXISTS idx_articles_created_at ON articles(created_at DESC);
-CREATE INDEX IF NOT EXISTS idx_categories_slug ON categories(slug);
-CREATE INDEX IF NOT EXISTS idx_newsletter_email ON newsletter_subscribers(email);
+CREATE INDEX IF NOT EXISTS idx_categories_active_sort ON categories(is_active, sort_order ASC, name_bn ASC);
+CREATE INDEX IF NOT EXISTS idx_authors_active ON authors(is_active);
+CREATE INDEX IF NOT EXISTS idx_users_email_lower_role ON users(LOWER(email), role);
+CREATE INDEX IF NOT EXISTS idx_sessions_token_user_expires ON sessions(token, user_id, expires_at);
+CREATE INDEX IF NOT EXISTS idx_sessions_user_id ON sessions(user_id);
+CREATE INDEX IF NOT EXISTS idx_sessions_expires_at ON sessions(expires_at);
+CREATE INDEX IF NOT EXISTS idx_newsletter_active_email ON newsletter_subscribers(is_active, email);
 CREATE INDEX IF NOT EXISTS idx_visitor_sessions_last_active ON visitor_sessions(last_active_at DESC);
+CREATE INDEX IF NOT EXISTS idx_visitor_sessions_online_active ON visitor_sessions(last_active_at DESC) WHERE is_online = 1;
 CREATE INDEX IF NOT EXISTS idx_visitor_sessions_ip ON visitor_sessions(ip_address);
-CREATE INDEX IF NOT EXISTS idx_comments_article_id ON comments(article_id);
+CREATE INDEX IF NOT EXISTS idx_bookmarks_user_created ON bookmarks(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_bookmarks_user_kind_surah_ayah ON bookmarks(user_id, kind, surah, ayah);
+CREATE INDEX IF NOT EXISTS idx_bookmarks_user_kind_article ON bookmarks(user_id, kind, article_id);
+CREATE INDEX IF NOT EXISTS idx_comments_article_created ON comments(article_id, created_at ASC);
+CREATE INDEX IF NOT EXISTS idx_comments_parent_id ON comments(parent_id) WHERE parent_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_contact_messages_created_at ON contact_messages(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_contact_messages_unread ON contact_messages(is_read, created_at DESC);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_verse_trans_lookup ON verse_translations(surah, ayah, lang);
-CREATE INDEX IF NOT EXISTS idx_verse_trans_surah ON verse_translations(surah);
-CREATE INDEX IF NOT EXISTS idx_ayah_meta_surah ON ayah_metadata(surah);
+CREATE INDEX IF NOT EXISTS idx_verse_trans_updated ON verse_translations(COALESCE(updated_at, created_at) DESC, surah, ayah);
+CREATE INDEX IF NOT EXISTS idx_ayah_meta_updated ON ayah_metadata(replace(substr(updated_at, 1, 19), 'T', ' ') DESC) WHERE updated_at IS NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS idx_word_trans_lookup ON word_translations(surah, ayah, word_position, mode);
-CREATE INDEX IF NOT EXISTS idx_word_trans_surah_ayah ON word_translations(surah, ayah);
-CREATE INDEX IF NOT EXISTS idx_word_trans_mode ON word_translations(mode);
-CREATE INDEX IF NOT EXISTS idx_lexicon_root ON lexicon_entries(root);
-CREATE INDEX IF NOT EXISTS idx_lexicon_mode ON lexicon_entries(mode);
-CREATE INDEX IF NOT EXISTS idx_lexicon_surah_ayah ON lexicon_entries(surah, ayah);
+CREATE INDEX IF NOT EXISTS idx_word_trans_mode_pos ON word_translations(mode, surah ASC, ayah ASC, word_position ASC);
+CREATE INDEX IF NOT EXISTS idx_word_trans_root ON word_translations(root) WHERE root IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_word_trans_updated ON word_translations(updated_at DESC, surah, ayah) WHERE updated_at IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_lexicon_root_mode_surah_ayah ON lexicon_entries(root, mode ASC, surah ASC, ayah ASC);
+CREATE INDEX IF NOT EXISTS idx_lexicon_mode_root_surah_ayah ON lexicon_entries(mode ASC, root ASC, surah ASC, ayah ASC);
+CREATE INDEX IF NOT EXISTS idx_lexicon_surah_ayah_mode ON lexicon_entries(surah ASC, ayah ASC, mode ASC);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_ayah_lexicon_lookup ON ayah_lexicon_rows(surah, ayah, word_position, mode);
-CREATE INDEX IF NOT EXISTS idx_ayah_lexicon_surah_ayah ON ayah_lexicon_rows(surah, ayah);
-CREATE INDEX IF NOT EXISTS idx_ayah_lexicon_mode ON ayah_lexicon_rows(mode);
+CREATE INDEX IF NOT EXISTS idx_ayah_lexicon_mode_pos ON ayah_lexicon_rows(mode, surah ASC, ayah ASC, word_position ASC);
 CREATE INDEX IF NOT EXISTS idx_ayah_lexicon_root ON ayah_lexicon_rows(root);
+CREATE INDEX IF NOT EXISTS idx_ayah_lexicon_updated ON ayah_lexicon_rows(updated_at DESC, surah, ayah) WHERE updated_at IS NOT NULL;

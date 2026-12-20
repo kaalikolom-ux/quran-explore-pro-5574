@@ -136,7 +136,7 @@ async function buildNotificationsFromD1(): Promise<{
       LEFT JOIN authors au ON a.author_id = au.id
       WHERE a.published = 1 AND a.deleted_at IS NULL
         AND COALESCE(a.updated_at, a.published_at, a.created_at) IS NOT NULL
-      ORDER BY event_ts DESC
+      ORDER BY replace(substr(COALESCE(a.updated_at, a.published_at, a.created_at), 1, 19), 'T', ' ') DESC
       LIMIT 40`
     ),
     d1Query<any>(
@@ -168,7 +168,7 @@ async function buildNotificationsFromD1(): Promise<{
         unixepoch(replace(substr(updated_at, 1, 19), 'T', ' ')) as event_ts
       FROM ayah_metadata
       WHERE updated_at IS NOT NULL
-      ORDER BY event_ts DESC
+      ORDER BY replace(substr(updated_at, 1, 19), 'T', ' ') DESC
       LIMIT 30`
     ),
     d1Query<any>(

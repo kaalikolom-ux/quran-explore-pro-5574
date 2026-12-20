@@ -123,7 +123,7 @@ export const Route = createFileRoute("/topics/$slug")({
     let candidateArticles: any[] = [];
     if (typeof window === "undefined") {
       candidateArticles = await d1Query<any>(
-        "SELECT slug, title_bn, title_en, excerpt_bn FROM articles WHERE published = 1 AND (deleted_at IS NULL OR deleted_at = '') ORDER BY published_at DESC LIMIT 120"
+        "SELECT slug, title_bn, title_en, excerpt_bn FROM articles WHERE published = 1 AND deleted_at IS NULL ORDER BY published_at DESC LIMIT 120"
       ).catch(() => []);
     } else {
       try {
