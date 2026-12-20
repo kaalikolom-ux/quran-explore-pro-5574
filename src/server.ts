@@ -6,7 +6,7 @@ import { SLUG_ALIASES } from "./lib/slugAliases";
 import { ALL_SURAHS_DATABASE } from "./lib/quranSearchEngine";
 import { STATIC_AUTHORS } from "./lib/staticCategories";
 import { ARTICLE_TOPICS } from "./lib/articleTopics";
-import { setD1Database, d1FindArticle, d1Query, d1QueryOne } from "./lib/d1";
+import { setD1Database, getD1Database, d1FindArticle, d1Query, d1QueryOne } from "./lib/d1";
 import { setCloudflareAI } from "./lib/cloudflare-ai";
 import {
   buildRootGraphSchema,
@@ -69,107 +69,140 @@ interface SlimSeoSurah {
   ayahs: SlimSeoAyah[];
 }
 
-// Memory-optimized slim cache (each surah ~20KB, total ~2.5MB for all 114 surahs)
-const SURAH_SEO_CACHE = new Map<number, SlimSeoSurah>();
+// Memory-optimized slim cache (each surah ~20KB, max 6 surahs with 60s TTL for fresh D1 edits)
+const SURAH_SEO_CACHE = new Map<number, { data: SlimSeoSurah; cachedAt: number }>();
+const SURAH_SEO_CACHE_TTL_MS = 60 * 1000;
 const SUPABASE_ANON_KEY = "sb_publishable_AGmD3MCDM_5-9yqQuqnDLw_WDAIfNGp";
 const SUPABASE_REST_BASE = "https://djoshusyzfsndnmwpoxd.supabase.co/rest/v1";
 
-async function applyCloudSeoOverrides(sId: number, data: SlimSeoSurah): Promise<void> {
+async function applyCloudSeoOverrides(
+  sId: number,
+  data: SlimSeoSurah,
+  env?: unknown
+): Promise<void> {
   if (!data || !Array.isArray(data.ayahs) || data.ayahs.length === 0) return;
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 600);
+    const effectiveEnv = (env || (globalThis as any).__env__ || (globalThis as any).env) as any;
+    if (effectiveEnv?.DB) {
+      setD1Database(effectiveEnv.DB);
+    }
+    const db = effectiveEnv?.DB || getD1Database();
 
-    const headers = {
-      apikey: SUPABASE_ANON_KEY,
-      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-      Accept: "application/json",
-    };
+    let transRes: any[] = [];
+    let metaRes: any[] = [];
 
-    const [transRes, metaRes] = await Promise.all([
-      fetch(`${SUPABASE_REST_BASE}/verse_translations?surah=eq.${sId}&select=ayah,lang,text,note`, {
-        signal: controller.signal,
-        headers,
-      })
-        .then((r) => (r.ok ? r.json() : []))
-        .catch(() => []),
-      fetch(`${SUPABASE_REST_BASE}/ayah_metadata?surah=eq.${sId}&select=ayah,meta_bn,meta_en`, {
-        signal: controller.signal,
-        headers,
-      })
-        .then((r) => (r.ok ? r.json() : []))
-        .catch(() => []),
-    ]);
-
-    clearTimeout(timer);
-
-    // 1. Metadata overrides
-    if (Array.isArray(metaRes) && metaRes.length > 0) {
-      const metaMap = new Map<number, any>();
-      for (const m of metaRes) {
-        if (m && m.ayah) metaMap.set(Number(m.ayah), m);
-      }
-      for (const a of data.ayahs) {
-        if (!a) continue;
-        const m = metaMap.get(Number(a.ayah));
-        if (m) {
-          if (m.meta_bn && typeof m.meta_bn === "string" && m.meta_bn.trim().length > 0) {
-            a.meta_bn = m.meta_bn.trim();
-          }
-          if (m.meta_en && typeof m.meta_en === "string" && m.meta_en.trim().length > 0) {
-            a.meta_en = m.meta_en.trim();
-          }
-        }
+    // 1. Primary: Cloudflare D1 Edge SQLite (<1ms, Zero-Egress)
+    if (db) {
+      const [d1Trans, d1Meta] = await Promise.all([
+        d1Query<any>(
+          "SELECT ayah, lang, text, note FROM verse_translations WHERE surah = ?",
+          [sId]
+        ).catch(() => []),
+        d1Query<any>(
+          "SELECT ayah, meta_bn, meta_en FROM ayah_metadata WHERE surah = ?",
+          [sId]
+        ).catch(() => []),
+      ]);
+      transRes = Array.isArray(d1Trans) ? d1Trans : [];
+      metaRes = Array.isArray(d1Meta) ? d1Meta : [];
+    } else {
+      // 2. Fallback: Supabase REST only when D1 binding is unavailable (e.g. local Vite dev)
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 600);
+      const headers = {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        Accept: "application/json",
+      };
+      try {
+        const [sbTrans, sbMeta] = await Promise.all([
+          fetch(`${SUPABASE_REST_BASE}/verse_translations?surah=eq.${sId}&select=ayah,lang,text,note`, {
+            signal: controller.signal,
+            headers,
+          })
+            .then((r) => (r.ok ? r.json() : []))
+            .catch(() => []),
+          fetch(`${SUPABASE_REST_BASE}/ayah_metadata?surah=eq.${sId}&select=ayah,meta_bn,meta_en`, {
+            signal: controller.signal,
+            headers,
+          })
+            .then((r) => (r.ok ? r.json() : []))
+            .catch(() => []),
+        ]);
+        transRes = Array.isArray(sbTrans) ? sbTrans : [];
+        metaRes = Array.isArray(sbMeta) ? sbMeta : [];
+      } finally {
+        clearTimeout(timer);
       }
     }
 
-    // 2. Translation overrides
-    if (Array.isArray(transRes) && transRes.length > 0) {
-      for (const row of transRes) {
-        if (!row || !row.ayah || !row.lang) continue;
-        const a = data.ayahs.find((item) => item && Number(item.ayah) === Number(row.ayah));
-        if (!a) continue;
-
-        const textTrim = typeof row.text === "string" ? row.text.trim() : "";
-        const noteTrim = typeof row.note === "string" ? row.note.trim() : "";
-
-        if (noteTrim && noteTrim.length > 0) {
-          if ((row.lang === "bn_std" || row.lang === "bn") && !a.meta_bn) {
-            a.meta_bn = noteTrim;
-          } else if ((row.lang === "en_std" || row.lang === "en") && !a.meta_en) {
-            a.meta_en = noteTrim;
-          }
-        }
-
-        if (!textTrim || textTrim === "—") continue;
-
-        if (row.lang === "bn" || row.lang === "modern_bn" || row.lang === "modern_translation_bn") {
-          a.modern_translation_bn = textTrim;
-        } else if (
-          row.lang === "en" ||
-          row.lang === "modern_en" ||
-          row.lang === "modern_translation_en"
-        ) {
-          a.modern_translation_en = textTrim;
-        } else if (row.lang === "scientific_bn" || row.lang === "scientific_translation_bn") {
-          a.scientific_translation_bn = textTrim;
-        } else if (row.lang === "scientific_en" || row.lang === "scientific_translation_en") {
-          a.scientific_translation_en = textTrim;
-        } else if (row.lang === "bn_std" || row.lang === "conventional_bn") {
-          a.conventional_bn = textTrim;
-        } else if (row.lang === "en_std" || row.lang === "conventional_en") {
-          a.conventional_en = textTrim;
-        }
+    // Build O(1) lookup by ayah number instead of repeated linear scans
+    const ayahByNum = new Map<number, SlimSeoAyah>();
+    for (const item of data.ayahs) {
+      if (item && Number(item.ayah) > 0) {
+        ayahByNum.set(Number(item.ayah), item);
       }
     }
-  } catch (err) {
+
+    // Apply metadata overrides
+    for (const m of metaRes) {
+      if (!m || !m.ayah) continue;
+      const a = ayahByNum.get(Number(m.ayah));
+      if (!a) continue;
+      if (m.meta_bn && typeof m.meta_bn === "string" && m.meta_bn.trim().length > 0) {
+        a.meta_bn = m.meta_bn.trim();
+      }
+      if (m.meta_en && typeof m.meta_en === "string" && m.meta_en.trim().length > 0) {
+        a.meta_en = m.meta_en.trim();
+      }
+    }
+
+    // Apply translation overrides
+    for (const row of transRes) {
+      if (!row || !row.ayah || !row.lang) continue;
+      const a = ayahByNum.get(Number(row.ayah));
+      if (!a) continue;
+
+      const textTrim = typeof row.text === "string" ? row.text.trim() : "";
+      const noteTrim = typeof row.note === "string" ? row.note.trim() : "";
+
+      if (noteTrim && noteTrim.length > 0) {
+        if ((row.lang === "bn_std" || row.lang === "bn") && !a.meta_bn) {
+          a.meta_bn = noteTrim;
+        } else if ((row.lang === "en_std" || row.lang === "en") && !a.meta_en) {
+          a.meta_en = noteTrim;
+        }
+      }
+
+      if (!textTrim || textTrim === "—") continue;
+
+      if (row.lang === "bn" || row.lang === "modern_bn" || row.lang === "modern_translation_bn") {
+        a.modern_translation_bn = textTrim;
+      } else if (
+        row.lang === "en" ||
+        row.lang === "modern_en" ||
+        row.lang === "modern_translation_en"
+      ) {
+        a.modern_translation_en = textTrim;
+      } else if (row.lang === "scientific_bn" || row.lang === "scientific_translation_bn") {
+        a.scientific_translation_bn = textTrim;
+      } else if (row.lang === "scientific_en" || row.lang === "scientific_translation_en") {
+        a.scientific_translation_en = textTrim;
+      } else if (row.lang === "bn_std" || row.lang === "conventional_bn") {
+        a.conventional_bn = textTrim;
+      } else if (row.lang === "en_std" || row.lang === "conventional_en") {
+        a.conventional_en = textTrim;
+      }
+    }
+  } catch {
     // Fail silently so crawl requests never hang or error
   }
 }
 
 async function getSurahSeoData(sId: number, env: unknown): Promise<SlimSeoSurah> {
-  if (SURAH_SEO_CACHE.has(sId)) {
-    return SURAH_SEO_CACHE.get(sId)!;
+  const cachedEntry = SURAH_SEO_CACHE.get(sId);
+  if (cachedEntry && Date.now() - cachedEntry.cachedAt < SURAH_SEO_CACHE_TTL_MS) {
+    return cachedEntry.data;
   }
 
   const surahMeta = ALL_SURAHS_DATABASE.find((s) => s.id === sId);
@@ -236,12 +269,13 @@ async function getSurahSeoData(sId: number, env: unknown): Promise<SlimSeoSurah>
           ayahs: slimAyahs,
         };
 
-        await applyCloudSeoOverrides(sId, slimSurah);
+        await applyCloudSeoOverrides(sId, slimSurah, effectiveEnv);
+        SURAH_SEO_CACHE.delete(sId);
         if (SURAH_SEO_CACHE.size >= 6) {
           const oldestSurah = SURAH_SEO_CACHE.keys().next().value;
           if (oldestSurah !== undefined) SURAH_SEO_CACHE.delete(oldestSurah);
         }
-        SURAH_SEO_CACHE.set(sId, slimSurah);
+        SURAH_SEO_CACHE.set(sId, { data: slimSurah, cachedAt: Date.now() });
         return slimSurah;
       }
     }
