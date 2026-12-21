@@ -2469,7 +2469,7 @@ function SingleArticlePage() {
             <Link
               to="/articles/$slug"
               params={{ slug: prevArticle.slug }}
-              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-border bg-[#fffaf3] dark:bg-[#363635] hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-0.5 text-left cursor-pointer overflow-hidden"
+              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-border bg-[#fffaf3] dark:bg-[#171716] hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-0.5 text-left cursor-pointer overflow-hidden"
             >
               <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0f5c4d] dark:text-[#e0ceba] mb-2 relative z-10">
                 <ChevronLeft className="size-4 transition-transform group-hover:-translate-x-1" />
@@ -2482,7 +2482,7 @@ function SingleArticlePage() {
           ) : (
             <Link
               to="/articles"
-              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-dashed border-border bg-[#fffaf3]/90 dark:bg-[#363635]/90 hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 transition-all duration-300 text-left cursor-pointer overflow-hidden"
+              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-dashed border-border bg-[#fffaf3]/90 dark:bg-[#171716]/90 hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 transition-all duration-300 text-left cursor-pointer overflow-hidden"
             >
               <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0f5c4d] dark:text-[#e0ceba] mb-2 relative z-10">
                 <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
@@ -2499,7 +2499,7 @@ function SingleArticlePage() {
             <Link
               to="/articles/$slug"
               params={{ slug: nextArticle.slug }}
-              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-border bg-[#fffaf3] dark:bg-[#2e3238] hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-0.5 text-left sm:text-right cursor-pointer overflow-hidden"
+              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-border bg-[#fffaf3] dark:bg-[#171716] hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-0.5 text-left sm:text-right cursor-pointer overflow-hidden"
             >
               <div className="flex items-center sm:justify-end gap-1.5 text-xs font-semibold text-[#0f5c4d] dark:text-[#e0ceba] mb-2 relative z-10">
                 <span>{lang === "en" ? "Next Article" : "পরবর্তী আর্টিকেল"}</span>
@@ -2512,7 +2512,7 @@ function SingleArticlePage() {
           ) : (
             <Link
               to="/articles"
-              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-dashed border-border bg-[#fffaf3]/90 dark:bg-[#2e3238]/90 hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 transition-all duration-300 text-left sm:text-right cursor-pointer overflow-hidden"
+              className="group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl border border-dashed border-border bg-[#fffaf3]/90 dark:bg-[#171716]/90 hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 transition-all duration-300 text-left sm:text-right cursor-pointer overflow-hidden"
             >
               <div className="flex items-center sm:justify-end gap-1.5 text-xs font-semibold text-[#0f5c4d] dark:text-[#e0ceba] mb-2 relative z-10">
                 <span>{lang === "en" ? "Latest Article • Browse All" : "সর্বশেষ আর্টিকেল • সকল আর্টিকেল"}</span>
