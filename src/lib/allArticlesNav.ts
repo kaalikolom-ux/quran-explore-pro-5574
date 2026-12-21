@@ -13,6 +13,45 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "d91e5b2c-4f8a-47d3-9a61-557400099100",
+  "slug": "earth-grave-barzakh-resurrection-quran",
+  "title_bn": "পৃথিবীই সবার জন্য সামগ্রিক ‘কবর’, বারজাখ এবং পুনরুত্থান (হাশর): কুরআনের দৃষ্টিভঙ্গি",
+  "title_en": "The Earth as Humanity's Collective Grave, Barzakh, and Resurrection (Hashr): A Quranic Perspective",
+  "published_at": "2026-12-21T03:25:17.355Z",
+  "reading_time_minutes": 7,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "author_name_bn": "আলম এম.",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_name_bn": "কুরআনিক",
+  "category_slug": "quranic",
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research"
+    }
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "কবর",
+    "বারজাখ",
+    "পুনরুত্থান",
+    "হাশর",
+    "রুট বিশ্লেষণ",
+    "সূরা ত্বা-হা ২০:৫৫",
+    "আলম এম.",
+    "কুরআন অন্বেষা"
+  ]
+},
+{
   "id": "c6601a4b-8d3e-4c91-a7f5-557466010001",
   "slug": "surah-tahrim-66-1-divine-law",
   "title_bn": "আল্লাহর বিধানের সর্বোচ্চতা: সূরা আত-তাহরীম (৬৬:১) এবং নবুওয়াতের মানবিক সীমারেখা",

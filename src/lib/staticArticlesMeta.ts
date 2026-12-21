@@ -3,6 +3,84 @@
 
 export const STATIC_ARTICLES_META = [
 {
+  "id": "d91e5b2c-4f8a-47d3-9a61-557400099100",
+  "slug": "earth-grave-barzakh-resurrection-quran",
+  "title_bn": "পৃথিবীই সবার জন্য সামগ্রিক ‘কবর’, বারজাখ এবং পুনরুত্থান (হাশর): কুরআনের দৃষ্টিভঙ্গি",
+  "title_en": "The Earth as Humanity's Collective Grave, Barzakh, and Resurrection (Hashr): A Quranic Perspective",
+  "excerpt_bn": "পবিত্র কুরআনে ‘কবর’, মৃত্যুর পরবর্তী অন্তর্বর্তীকালীন জগত ‘বারজাখ’, পুনরুত্থান (বা'ছ) এবং মহা-সমাবেশ (হাশর)-এর ভাষা ও রুট শব্দ বিশ্লেষণ: সূরা ত্বা-হা (২০:৫৫), আল-মুরসালাত (৭৭:২৫-২৬), আল-মুমিনুন (২৩:১০০), আল-ইনফিতার (৮২:৪), আয-যিলযাল (৯৯:১-২), ক্বাফ (৫০:৪, ৪৪), আল-বাকারাহ (২:১৪৮) ও আত-তাগাবুন (৬৪:৭)-এর আলোকে সমগ্র পৃথিবীর সামগ্রিক কবরসত্তা।",
+  "excerpt_en": "A linguistic and root-word study of the Quran's presentation of the grave, Barzakh, Ba'th (resurrection), and Hashr (gathering) across Surah Taha (20:55), Al-Mursalat (77:25-26), Al-Mu'minun (23:100), Al-Infitar (82:4), Az-Zalzalah (99:1-2), Qaf (50:4, 44), Al-Baqarah (2:148), and At-Taghabun (64:7)—showing how the entire Earth serves as humanity's collective resting place.",
+  "cover_image_url": "/og/articles/earth-grave-barzakh-resurrection-quran.png",
+  "published": true,
+  "published_at": "2026-12-21T03:25:17.355Z",
+  "created_at": "2026-12-21T03:25:17.355Z",
+  "updated_at": "2026-12-21T03:25:17.355Z",
+  "reading_time_minutes": 7,
+  "views_count": 0,
+  "featured": false,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "কবর",
+    "বারজাখ",
+    "পুনরুত্থান",
+    "হাশর",
+    "রুট বিশ্লেষণ",
+    "সূরা ত্বা-হা ২০:৫৫",
+    "আলম এম.",
+    "কুরআন অন্বেষা"
+  ],
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp",
+    "avatar_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  }
+},
+{
   "id": "c6601a4b-8d3e-4c91-a7f5-557466010001",
   "slug": "surah-tahrim-66-1-divine-law",
   "title_bn": "আল্লাহর বিধানের সর্বোচ্চতা: সূরা আত-তাহরীম (৬৬:১) এবং নবুওয়াতের মানবিক সীমারেখা",
