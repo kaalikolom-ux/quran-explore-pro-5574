@@ -146,7 +146,7 @@ export function ArticleCard({
     <Link
       to="/articles/$slug"
       params={{ slug }}
-      className={`group article-card relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-[#fffaf3] dark:bg-[#171716] hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/50 hover:shadow-lg hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-300 cursor-pointer overflow-hidden contain-paint text-left ${className}`}
+      className={`group article-card relative flex flex-col justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-[#fffaf3] dark:bg-black hover:border-[#0f5c4d]/50 dark:hover:border-[#e0ceba]/55 hover:shadow-lg hover:-translate-y-0.5 transition-[transform,box-shadow,border-color] duration-300 cursor-pointer overflow-hidden contain-paint text-left ${className}`}
     >
 
       <div className="relative z-10 flex flex-col justify-between h-full w-full">
@@ -174,7 +174,7 @@ export function ArticleCard({
               }
             }}
             title={categoryName}
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 sm:py-1 text-[10.5px] sm:text-[11px] font-semibold text-[#0b473b] bg-[#0f5c4d]/10 border border-[#0f5c4d]/25 hover:bg-[#0f5c4d] hover:text-white dark:text-[#e0ceba] dark:border-[#e0ceba]/25 dark:bg-white/10 dark:hover:bg-[#e0ceba] dark:hover:text-[#26292e] active:scale-95 transition-all shadow-2xs select-none cursor-pointer truncate max-w-[48%]"
+            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 sm:py-1 text-[10.5px] sm:text-[11px] font-semibold text-[#0b473b] bg-[#0f5c4d]/10 border border-[#0f5c4d]/25 hover:bg-[#0f5c4d] hover:text-white dark:text-[#e0ceba] dark:border-[#e0ceba]/25 dark:bg-[#141413] dark:hover:bg-[#e0ceba] dark:hover:text-[#0e0e0d] active:scale-95 transition-all shadow-2xs select-none cursor-pointer truncate max-w-[48%]"
           >
             <span className="truncate">{categoryName}</span>
           </span>
@@ -189,7 +189,7 @@ export function ArticleCard({
               }
             }}
             title={authorName}
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 sm:py-1 text-[10.5px] sm:text-[11px] font-semibold text-[#0b473b] bg-[#0f5c4d]/10 border border-[#0f5c4d]/25 hover:bg-[#0f5c4d] hover:text-white dark:text-[#e0ceba] dark:border-[#e0ceba]/25 dark:bg-white/10 dark:hover:bg-[#e0ceba] dark:hover:text-[#26292e] active:scale-95 transition-all shadow-2xs select-none cursor-pointer truncate max-w-[48%]"
+            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 sm:py-1 text-[10.5px] sm:text-[11px] font-semibold text-[#0b473b] bg-[#0f5c4d]/10 border border-[#0f5c4d]/25 hover:bg-[#0f5c4d] hover:text-white dark:text-[#e0ceba] dark:border-[#e0ceba]/25 dark:bg-[#141413] dark:hover:bg-[#e0ceba] dark:hover:text-[#0e0e0d] active:scale-95 transition-all shadow-2xs select-none cursor-pointer truncate max-w-[48%]"
           >
             <span className="opacity-80 shrink-0">✍️</span>
             <span className="truncate">{authorName}</span>

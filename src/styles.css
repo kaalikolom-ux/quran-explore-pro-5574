@@ -348,30 +348,30 @@
 
   --background: #0e0e0d;
   --foreground: #e0ceba;
-  --card: rgba(23, 23, 22, 0.94);
+  --card: #000000;
   --card-foreground: #e0ceba;
-  --popover: #171716;
+  --popover: #000000;
   --popover-foreground: #e0ceba;
   --primary: #e0ceba;
   --primary-foreground: #0e0e0d;
-  --secondary: #1b1b1a;
+  --secondary: #121211;
   --secondary-foreground: #e0ceba;
-  --muted: #1b1b1a;
+  --muted: #121211;
   --muted-foreground: rgba(224, 206, 186, 0.88);
-  --accent: #20201f;
+  --accent: #141413;
   --accent-foreground: #e0ceba;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: rgba(224, 206, 186, 0.20);
-  --input: rgba(224, 206, 186, 0.25);
+  --border: rgba(224, 206, 186, 0.24);
+  --input: rgba(224, 206, 186, 0.26);
   --ring: #e0ceba;
   --sidebar: #0e0e0d;
   --sidebar-foreground: #e0ceba;
   --sidebar-primary: #e0ceba;
   --sidebar-primary-foreground: #0e0e0d;
-  --sidebar-accent: #20201f;
+  --sidebar-accent: #141413;
   --sidebar-accent-foreground: #e0ceba;
-  --sidebar-border: rgba(224, 206, 186, 0.20);
+  --sidebar-border: rgba(224, 206, 186, 0.24);
   --sidebar-ring: #e0ceba;
   --accent-gold: #e0ceba;
 
@@ -379,13 +379,13 @@
     radial-gradient(ellipse 75% 60% at 18% 12%, rgba(255, 255, 255, 0.02) 0%, transparent 65%),
     linear-gradient(155deg, rgba(255, 255, 255, 0.01) 0%, rgba(0, 0, 0, 0.35) 100%);
 
-  /* Dark Mode — Deep Obsidian & Champagne Sand Glass Style */
+  /* Dark Mode — Pure Black Cards & Champagne Sand Glass Style */
   --sparkle-glow: rgba(224, 206, 186, 0.12);
   --sparkle-border: rgba(224, 206, 186, 0.34);
   --sparkle-bg: linear-gradient(
     135deg,
-    rgba(24, 24, 23, 0.94) 0%,
-    rgba(14, 14, 13, 0.96) 100%
+    #000000 0%,
+    #050504 100%
   );
   --sparkle-text: #e0ceba;
   --sparkle-accent: #e0ceba;
@@ -1008,19 +1008,19 @@ html.dark,
 }
 
 .dark .glossary-cat-btn {
-  background-color: rgba(23, 23, 22, 0.94);
+  background-color: #000000;
   color: #e0ceba;
-  border-color: rgba(224, 206, 186, 0.20);
+  border-color: rgba(224, 206, 186, 0.24);
 }
 
 .dark .glossary-cat-btn:hover {
-  background-color: #20201f;
+  background-color: #141413;
   color: #e0ceba;
   border-color: rgba(224, 206, 186, 0.55);
 }
 
 .dark .glossary-cat-btn .badge-count {
-  background-color: #20201f;
+  background-color: #141413;
   color: #e0ceba;
 }
 
@@ -1045,16 +1045,16 @@ html.dark,
 
 .hero-3d-compact-card {
   position: relative;
-  background: rgba(23, 23, 22, 0.94);
+  background: #000000;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-radius: 0.875rem;
-  border: 1px solid rgba(224, 206, 186, 0.22);
+  border: 1px solid rgba(224, 206, 186, 0.24);
   border-top: 1.5px solid rgba(224, 206, 186, 0.42);
-  border-bottom: 2px solid rgba(0, 0, 0, 0.55);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.65);
   box-shadow:
-    0 10px 26px -4px rgba(0, 0, 0, 0.45),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.14);
+    0 10px 26px -4px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.10);
   transform: perspective(1000px) translateZ(0);
   transition:
     transform 0.25s ease,
@@ -1064,7 +1064,7 @@ html.dark,
 }
 
 .hero-3d-compact-card:hover {
-  background: rgba(32, 32, 30, 0.96);
+  background: #080807;
   border-color: rgba(224, 206, 186, 0.48);
   border-top-color: rgba(224, 206, 186, 0.72);
   box-shadow:
@@ -1488,6 +1488,6 @@ header .btn-logo-outline:hover,
 }
 
 .dark .progressive-surah-card:hover {
-  background-color: rgba(31, 31, 29, 0.95);
-  border-color: rgba(224, 206, 186, 0.45);
+  background-color: #0a0a09;
+  border-color: rgba(224, 206, 186, 0.50);
 }
