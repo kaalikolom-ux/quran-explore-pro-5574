@@ -1,4 +1,5 @@
-import { d1SaveContactMessage } from "@/lib/d1";
+import { d1GetSiteSettings, d1SaveContactMessage, setD1Database } from "@/lib/d1";
+import { sendContactNotificationEmail, setEmailSender } from "@/lib/emailSender";
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
@@ -14,6 +15,11 @@ export const Route = createFileRoute("/api/public/contact")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        const reqAny = request as any;
+        const cfEnv = reqAny.runtime?.cloudflare?.env || reqAny.env || reqAny.context?.env;
+        if (cfEnv?.DB) setD1Database(cfEnv.DB);
+        if (cfEnv?.EMAIL) setEmailSender(cfEnv.EMAIL);
+
         let parsed;
         try {
           parsed = bodySchema.parse(await request.json());
@@ -21,15 +27,19 @@ export const Route = createFileRoute("/api/public/contact")({
           return Response.json({ error: "invalid_input" }, { status: 400 });
         }
 
-        // 1. Get turnstile settings from D1
-        let turnstile: Record<string, any> = {};
-        let secret = "";
+        // 1. Load Turnstile + Contact Email settings from D1
+        let d1Settings: Record<string, any> = {};
         try {
-          const { d1GetSiteSettings } = await import("@/lib/d1");
-          const d1Settings = await d1GetSiteSettings(["turnstile", "turnstile_secret"]);
-          turnstile = d1Settings["turnstile"] || {};
-          secret = String(d1Settings["turnstile_secret"]?.secret_key ?? "");
+          d1Settings = await d1GetSiteSettings([
+            "turnstile",
+            "turnstile_secret",
+            "contact",
+            "newsletter_settings",
+          ]);
         } catch {}
+
+        const turnstile = (d1Settings["turnstile"] || {}) as Record<string, any>;
+        const secret = String(d1Settings["turnstile_secret"]?.["secret_key"] ?? "");
 
         if (turnstile["enabled"] && secret) {
           if (!parsed.token) {
@@ -54,7 +64,7 @@ export const Route = createFileRoute("/api/public/contact")({
           const res = await d1SaveContactMessage({
             name: parsed.name,
             email: parsed.email,
-            subject: parsed.subject || undefined,
+            ...(parsed.subject ? { subject: parsed.subject } : {}),
             message: parsed.message,
           });
           if (res?.success) d1Ok = true;
@@ -66,7 +76,24 @@ export const Route = createFileRoute("/api/public/contact")({
           return Response.json({ error: "store_failed" }, { status: 500 });
         }
 
-        return Response.json({ ok: true, emailSent: true });
+        // 3. Deliver email via Cloudflare Email Service (contact@quraan.bd -> www.quraan.bd@gmail.com)
+        const emailResult = await sendContactNotificationEmail({
+          name: parsed.name,
+          email: parsed.email,
+          subject: parsed.subject,
+          message: parsed.message,
+          env: cfEnv,
+          d1Settings,
+        });
+
+        return Response.json({
+          ok: true,
+          saved: true,
+          emailSent: emailResult.sent,
+          provider: emailResult.provider,
+          messageId: emailResult.messageId ?? null,
+          ...(emailResult.error ? { emailWarning: emailResult.error } : {}),
+        });
       },
     },
   },

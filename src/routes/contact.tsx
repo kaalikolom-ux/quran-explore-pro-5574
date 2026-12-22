@@ -208,6 +208,15 @@ function ContactPage() {
             <span className="text-sm font-semibold">{t("contactIntroTitle")}</span>
           </div>
           <p className="text-sm leading-relaxed text-muted-foreground">{t("contactIntro")}</p>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="mailto:contact@quraan.bd"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/70 px-3 py-1 text-xs font-mono font-semibold text-primary hover:border-primary/50 hover:bg-primary/10 transition-colors"
+            >
+              <Mail className="size-3.5" />
+              <span>contact@quraan.bd</span>
+            </a>
+          </div>
           <SocialLinks className="pt-1 [&_a]:border-border [&_a]:text-muted-foreground [&_a:hover]:bg-primary/10 [&_a:hover]:text-primary" />
         </div>
 

@@ -32,10 +32,10 @@ export function TurnstileAdmin() {
   const [form, setForm] = useState({
     site_key: "",
     secret_key: "",
-    to_email: "contact+notabene.inc@gmail.com",
+    to_email: "www.quraan.bd@gmail.com",
     newsletter_email: "newslater+notabene.inc@gmail.com",
-    from_email: "",
-    sender_domain: "",
+    from_email: "contact@quraan.bd",
+    sender_domain: "quraan.bd",
     resend_api_key: "",
     newsletter_from: "Quran Explore <onboarding@resend.dev>",
     auto_send_on_publish: true,
@@ -87,10 +87,10 @@ export function TurnstileAdmin() {
     setForm({
       site_key: String(ts["site_key"] ?? ""),
       secret_key: String(sec["secret_key"] ?? ""),
-      to_email: String(contact["to_email"] ?? "contact+notabene.inc@gmail.com"),
+      to_email: String(contact["to_email"] ?? "www.quraan.bd@gmail.com"),
       newsletter_email: String(newsletter["to_email"] ?? "newslater+notabene.inc@gmail.com"),
-      from_email: String(contact["from_email"] ?? ""),
-      sender_domain: String(contact["sender_domain"] ?? ""),
+      from_email: String(contact["from_email"] ?? "contact@quraan.bd"),
+      sender_domain: String(contact["sender_domain"] ?? "quraan.bd"),
       resend_api_key: String(newsletter["resend_api_key"] ?? ""),
       newsletter_from: String(newsletter["from_email"] ?? "Quran Explore <onboarding@resend.dev>"),
       auto_send_on_publish: newsletter["auto_send_on_publish"] !== false,
@@ -365,7 +365,7 @@ export function TurnstileAdmin() {
               type="email"
               value={form.to_email}
               onChange={(e) => setForm({ ...form, to_email: e.target.value })}
-              placeholder="contact+notabene.inc@gmail.com"
+              placeholder="www.quraan.bd@gmail.com"
             />
             <p className="text-[11px] text-muted-foreground">যোগাযোগ ফর্মের বার্তা এই ঠিকানায় আসবে</p>
           </div>

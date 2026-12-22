@@ -43,6 +43,11 @@ for (const workerName of targetWorkers) {
     config.ai = rootConfig.ai || {
       binding: "AI"
     };
+    config.send_email = rootConfig.send_email || [
+      {
+        name: "EMAIL"
+      }
+    ];
     config.workers_dev = rootConfig.workers_dev ?? true;
     config.preview_urls = rootConfig.preview_urls ?? true;
     if (rootConfig.observability) {

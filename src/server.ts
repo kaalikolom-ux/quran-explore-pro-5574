@@ -8,6 +8,7 @@ import { STATIC_AUTHORS } from "./lib/staticCategories";
 import { ARTICLE_TOPICS } from "./lib/articleTopics";
 import { setD1Database, getD1Database, d1FindArticle, d1Query, d1QueryOne } from "./lib/d1";
 import { setCloudflareAI } from "./lib/cloudflare-ai";
+import { setEmailSender } from "./lib/emailSender";
 import {
   buildRootGraphSchema,
   buildArticleSchema,
@@ -512,6 +513,10 @@ export default {
       if ((env as any)?.AI) {
         setCloudflareAI((env as any).AI);
         (globalThis as any).__CF_AI__ = (env as any).AI;
+      }
+      if ((env as any)?.EMAIL) {
+        setEmailSender((env as any).EMAIL);
+        (globalThis as any).__CF_EMAIL__ = (env as any).EMAIL;
       }
 
       const effectiveBuildVersion = `${(env as any)?.BUILD_TIMESTAMP || BUILD_VERSION}-${cacheEpoch}`;
