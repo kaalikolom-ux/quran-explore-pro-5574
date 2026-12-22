@@ -269,11 +269,15 @@ async function main() {
   ];
   writeUrlsetSitemap("public/sitemap2.xml", toolPages);
 
-  // Master Sitemap Index at /sitemap.xml (Phase 6: points strictly to the three sub-sitemaps)
+  // Master Sitemap Index at /sitemap.xml (core sitemaps, secondary tools sitemap, and subdomain sitemaps)
   const childSitemaps = [
     `${BASE_URL}/sitemap-main.xml`,
     `${BASE_URL}/sitemap-ayahs-1.xml`,
     `${BASE_URL}/sitemap-ayahs-2.xml`,
+    `${BASE_URL}/sitemap2.xml`,
+    "https://sitecheck.quraan.bd/sitemap.xml",
+    "https://pagespeed.quraan.bd/sitemap.xml",
+    "https://testmynet.quraan.bd/sitemap.xml",
   ];
   const indexLines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
