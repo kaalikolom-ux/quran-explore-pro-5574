@@ -4,7 +4,6 @@ import { Send, CheckCircle2, BookOpen, Download, Mail, Bug, Gauge, ExternalLink 
 import { toast } from "sonner";
 
 import { usePrefs } from "@/lib/prefs";
-import { PopularLinksBlock } from "@/components/PopularLinksBlock";
 import { getSurahSlugParam } from "@/lib/quranSlugs";
 import { useMenuItems } from "@/lib/menu";
 import { useFooterSettings, useSocialMediaSettings } from "@/lib/site";
@@ -302,12 +301,9 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      {/* জনপ্রিয় সূরা ও আয়াতসমূহ (Popular Links - Phase 2 Tier 4) */}
+      {/* কুরআন অন্বেষা ইকোসিস্টেম টুলস ও ডায়াগনস্টিক পোর্টালসমূহ */}
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 pb-28 sm:pb-6">
-        <PopularLinksBlock lang={lang} variant="footer" />
-
-        {/* কুরআন অন্বেষা ইকোসিস্টেম টুলস ও ডায়াগনস্টিক পোর্টালসমূহ */}
-        <div className="mt-4 pt-4 border-t border-white/10">
+        <div className="mt-2 pt-5 border-t border-white/10">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
             {/* 1. SiteCheck Security Scanner */}
             <a
