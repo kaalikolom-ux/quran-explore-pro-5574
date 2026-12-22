@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import React, { useState } from "react";
-import { Send, CheckCircle2, BookOpen, Download, Mail } from "lucide-react";
+import { Send, CheckCircle2, BookOpen, Download, Mail, Bug, Gauge, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 
 import { usePrefs } from "@/lib/prefs";
@@ -305,6 +305,126 @@ export function SiteFooter() {
       {/* জনপ্রিয় সূরা ও আয়াতসমূহ (Popular Links - Phase 2 Tier 4) */}
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 pb-28 sm:pb-6">
         <PopularLinksBlock lang={lang} variant="footer" />
+
+        {/* কুরআন অন্বেষা ইকোসিস্টেম টুলস ও ডায়াগনস্টিক পোর্টালসমূহ */}
+        <div className="mt-4 pt-4 border-t border-white/10">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+            {/* 1. SiteCheck Security Scanner */}
+            <a
+              href="https://sitecheck.quraan.bd/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="SiteCheck — Remote Malware, Virus, Blacklist & Threat Inspection"
+              className="group flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.09] hover:border-emerald-400/50 px-3 py-2.5 transition-all duration-200 min-w-0 cursor-pointer"
+            >
+              <span
+                className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#059669] to-[#047857] text-white shadow-xs border border-emerald-300/25 group-hover:scale-105 transition-transform"
+                aria-hidden="true"
+              >
+                <Bug className="size-4.5 stroke-[2.2]" />
+              </span>
+              <span className="min-w-0 flex-1 flex flex-col">
+                <span className="flex items-center gap-1.5 min-w-0">
+                  <span className="font-bold text-sm text-white tracking-tight truncate">
+                    SiteCheck
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded border border-emerald-400/40 bg-emerald-500/15 text-[9px] font-bold uppercase tracking-wider text-emerald-300 leading-none shrink-0">
+                    SECURITY SCANNER
+                  </span>
+                </span>
+                <span className="text-[11px] text-zinc-400 truncate mt-0.5">
+                  Remote Malware, Virus, Blacklist &amp; Threat Inspection
+                </span>
+              </span>
+              <ExternalLink
+                className="size-3.5 text-zinc-500 group-hover:text-emerald-300 transition-colors shrink-0"
+                aria-hidden="true"
+              />
+            </a>
+
+            {/* 2. PageSpeed Insights */}
+            <a
+              href="https://pagespeed.quraan.bd/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="PageSpeed Insights — Cloudflare Edge & Lighthouse Diagnostics"
+              className="group flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.09] hover:border-[#e0ceba]/50 px-3 py-2.5 transition-all duration-200 min-w-0 cursor-pointer"
+            >
+              <span
+                className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#1c2026] border border-white/25 shadow-inner group-hover:scale-105 transition-transform"
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 24 24" className="size-5" fill="none">
+                  <path
+                    d="M4.2 16.5A8.5 8.5 0 0 1 7.6 5.9"
+                    stroke="#ef4444"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M9.1 5.05A8.5 8.5 0 0 1 14.9 5.05"
+                    stroke="#f59e0b"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M16.4 5.9A8.5 8.5 0 0 1 19.8 16.5"
+                    stroke="#10b981"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M12 14.5L16 9.5"
+                    stroke="#e0ceba"
+                    strokeWidth="2.1"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="12" cy="14.5" r="1.4" fill="#e0ceba" />
+                </svg>
+              </span>
+              <span className="min-w-0 flex-1 flex flex-col">
+                <span className="font-bold text-sm text-[#e0ceba] tracking-tight truncate">
+                  PageSpeed Insights
+                </span>
+                <span className="text-[11px] text-zinc-400 truncate mt-0.5">
+                  Cloudflare Edge &amp; Lighthouse Diagnostics
+                </span>
+              </span>
+              <ExternalLink
+                className="size-3.5 text-zinc-500 group-hover:text-[#e0ceba] transition-colors shrink-0"
+                aria-hidden="true"
+              />
+            </a>
+
+            {/* 3. TestMyNet Speedtest */}
+            <a
+              href="https://testmynet.quraan.bd/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="TestMyNet — Cloudflare Edge Speedtest"
+              className="group flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.09] hover:border-cyan-400/50 px-3 py-2.5 transition-all duration-200 min-w-0 cursor-pointer"
+            >
+              <span
+                className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#22d3ee] via-[#3b82f6] to-[#7c3aed] text-white shadow-xs border border-white/20 group-hover:scale-105 transition-transform"
+                aria-hidden="true"
+              >
+                <Gauge className="size-4.5 stroke-[2.2]" />
+              </span>
+              <span className="min-w-0 flex-1 flex flex-col">
+                <span className="font-bold text-sm text-white tracking-tight truncate">
+                  TestMy<span className="text-[#22d3ee]">Net</span>
+                </span>
+                <span className="text-[11px] text-zinc-400 truncate mt-0.5">
+                  Cloudflare Edge Speedtest
+                </span>
+              </span>
+              <ExternalLink
+                className="size-3.5 text-zinc-500 group-hover:text-cyan-300 transition-colors shrink-0"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
+        </div>
       </div>
     </footer>
   );
