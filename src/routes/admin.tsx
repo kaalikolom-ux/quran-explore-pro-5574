@@ -1784,7 +1784,7 @@ function AdminPage() {
         <aside
           id="adminmenuwrap"
           className={`fixed md:top-[106px] lg:top-16 bottom-0 left-0 bg-[#fbf7f0]/95 dark:bg-[#1a1d22]/95 text-stone-800 dark:text-stone-200 z-40 hidden md:flex flex-col justify-between select-none border-r border-[#c4aa82]/60 dark:border-[#b88e58]/35 shadow-xl transition-all duration-150 ${
-            isSidebarCollapsed ? "w-12" : "w-[220px]"
+            isSidebarCollapsed ? "w-14" : "w-[220px]"
           }`}
           style={{ backgroundImage: "var(--gradient-hero)" }}
         >
@@ -1816,7 +1816,13 @@ function AdminPage() {
                     }`}
                     title={isSidebarCollapsed ? item.title : undefined}
                   >
-                    <div className="flex items-center gap-2 min-w-0 flex-1">
+                    <div
+                      className={
+                        isSidebarCollapsed
+                          ? "flex items-center justify-center w-full"
+                          : "flex items-center gap-2 min-w-0 flex-1"
+                      }
+                    >
                       <Icon className={`size-4 shrink-0 transition-colors ${isCurrent ? "text-white" : "text-[#94764d] dark:text-[#c4aa82]/85 group-hover:text-[#8e5a07] dark:group-hover:text-[#ecd599]"}`} />
                       {!isSidebarCollapsed && (
                         <span className="text-xs truncate">{item.title}</span>
@@ -1856,7 +1862,7 @@ function AdminPage() {
                   {/* Hover Floating Flyout in Collapsed Mode */}
                   {isSidebarCollapsed && (
                     <div
-                      className="absolute left-12 top-0 hidden group-hover:block w-52 bg-[#fbf7f0] dark:bg-[#1a1d22] text-stone-800 dark:text-stone-200 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-l-2 border-l-[#b88e58] z-50 rounded-r-lg py-1 backdrop-blur-md overflow-hidden"
+                      className="absolute left-14 top-0 hidden group-hover:block w-52 bg-[#fbf7f0] dark:bg-[#1a1d22] text-stone-800 dark:text-stone-200 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-l-2 border-l-[#b88e58] z-50 rounded-r-lg py-1 backdrop-blur-md overflow-hidden"
                       style={{ backgroundImage: "var(--gradient-hero)" }}
                     >
                       <div className="px-3 py-1.5 font-bold text-xs text-[#8e5a07] dark:text-[#ecd599] border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25 bg-white/20 dark:bg-black/20">
@@ -2010,7 +2016,7 @@ function AdminPage() {
         <div
           id="wpbody"
           className={`flex-1 min-w-0 w-full max-w-full overflow-x-clip transition-all duration-150 ${
-            isSidebarCollapsed ? "md:ml-12" : "md:ml-[220px]"
+            isSidebarCollapsed ? "md:ml-14" : "md:ml-[220px]"
           }`}
         >
           {/* SCREEN META: SCREEN OPTIONS & HELP TOGGLE BUTTONS */}
