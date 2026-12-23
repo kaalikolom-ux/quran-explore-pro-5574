@@ -42,14 +42,14 @@ export function PageHeroBackground({
         }}
       />
 
-      {/* Light mode: Subtle warm matte sandstone top aura over #c9b59c light cards */}
+      {/* Light mode: Subtle warm matte sandstone top aura over #b8a186 light cards */}
       <div
         className={`absolute inset-0 dark:hidden transition-opacity duration-300 ${
           isSubtle ? "opacity-45" : "opacity-85"
         }`}
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(201, 181, 156, 0.14) 45%, transparent 72%)",
+            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(184, 161, 134, 0.16) 45%, transparent 72%)",
         }}
       />
 
