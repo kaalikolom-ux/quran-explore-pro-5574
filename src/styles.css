@@ -1487,7 +1487,11 @@ header .btn-logo-outline:hover,
 
 /* Light & Dark Card Logo-Gold / Black Finish */
 :root:not(.dark) .card-soft,
-:root:not(.dark) .quote-card,
+:root:not(.dark) .quote-card {
+  background-color: #edd596;
+  background-image: linear-gradient(155deg, #f3e0ab 0%, #edd596 52%, #e4c171 100%);
+}
+
 :root:not(.dark) .article-card {
   background-color: #edd596;
   background-image: linear-gradient(155deg, #f3e0ab 0%, #edd596 52%, #e4c171 100%);
@@ -1506,7 +1510,6 @@ header .btn-logo-outline:hover,
 
 .card-soft:hover,
 .quote-card:hover,
-.article-card:hover,
 .ayah-card-container:hover,
 .sparkle-notice-card:hover,
 main [class*="bg-card"][class*="rounded-2xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not(.quran-word-card):not([role="dialog"] *):hover,
@@ -1519,9 +1522,16 @@ main button[class*="bg-card"][class*="rounded-2xl"][class*="border"]:not([class*
   -webkit-backdrop-filter: none !important;
 }
 
+.article-card:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
 :root:not(.dark) .card-soft:hover,
 :root:not(.dark) .quote-card:hover,
-:root:not(.dark) .article-card:hover,
 :root:not(.dark) .ayah-card-container:hover,
 :root:not(.dark) .sparkle-notice-card:hover,
 :root:not(.dark) main [class*="bg-card"][class*="rounded-2xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not(.quran-word-card):not([role="dialog"] *):hover,
@@ -1530,9 +1540,12 @@ main button[class*="bg-card"][class*="rounded-2xl"][class*="border"]:not([class*
   border-color: rgba(11, 76, 63, 0.55) !important;
 }
 
+:root:not(.dark) .article-card:hover {
+  border-color: rgba(11, 76, 63, 0.55) !important;
+}
+
 .dark .card-soft:hover,
 .dark .quote-card:hover,
-.dark .article-card:hover,
 .dark .ayah-card-container:hover,
 .dark .sparkle-notice-card:hover,
 .dark main [class*="bg-card"][class*="rounded-2xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not(.quran-word-card):not([role="dialog"] *):hover,
@@ -1541,12 +1554,19 @@ main button[class*="bg-card"][class*="rounded-2xl"][class*="border"]:not([class*
   border-color: rgba(224, 206, 186, 0.55) !important;
 }
 
+.dark .article-card:hover {
+  border-color: rgba(224, 206, 186, 0.55) !important;
+}
+
 .card-soft:hover > .page-hero-bg,
 .quote-card:hover > .page-hero-bg,
-.article-card:hover > .page-hero-bg,
 .hero-3d-compact-card:hover > .page-hero-bg,
 .ayah-card-container:hover > .page-hero-bg,
 main [class*="bg-card"][class*="rounded-2xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not(.quran-word-card):not([role="dialog"] *):hover > .page-hero-bg,
 main [class*="bg-card"][class*="rounded-3xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([role="dialog"] *):hover > .page-hero-bg {
+  opacity: 0 !important;
+}
+
+.article-card:hover > .page-hero-bg {
   opacity: 0 !important;
 }
