@@ -1066,13 +1066,15 @@ html.dark,
 }
 
 .hero-3d-compact-card:hover {
-  background: #080807;
-  border-color: rgba(224, 206, 186, 0.48);
-  border-top-color: rgba(224, 206, 186, 0.72);
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: rgba(224, 206, 186, 0.55) !important;
+  border-top-color: rgba(224, 206, 186, 0.78) !important;
   box-shadow:
     0 14px 32px -4px rgba(0, 0, 0, 0.55),
-    0 0 22px rgba(224, 206, 186, 0.14),
-    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.22);
+    0 0 22px rgba(224, 206, 186, 0.14);
   transform: perspective(1000px) translateY(-1px);
 }
 
@@ -1092,12 +1094,13 @@ html.dark,
 
 :root:not(.dark) .hero-3d-compact-card:hover,
 .theme-sepia .hero-3d-compact-card:hover {
-  background: linear-gradient(155deg, #f6e7bc 0%, #f1da9a 55%, #e8cb7e 100%);
-  border-color: rgba(15, 92, 77, 0.48);
-  border-top-color: #0f5c4d;
-  box-shadow:
-    0 14px 28px -4px rgba(15, 92, 77, 0.14),
-    inset 0 1.5px 1px 0 rgba(255, 249, 230, 0.9);
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: rgba(11, 76, 63, 0.55) !important;
+  border-top-color: #0b4c3f !important;
+  box-shadow: 0 14px 28px -4px rgba(11, 76, 63, 0.14);
 }
 
 /* ========================================================================== */
@@ -1366,7 +1369,7 @@ header .btn-logo-outline:hover,
 
 :root:not(.dark) .article-card:hover .article-card-title,
 :root:not(.dark) .article-card:hover h3 {
-  color: #0f5c4d !important;
+  color: #08382e !important;
   text-shadow: none !important;
 }
 
@@ -1482,7 +1485,7 @@ header .btn-logo-outline:hover,
   }
 }
 
-/* Light & Dark Card Logo-Gold Finish + Surah Card Hover Crisp Definition */
+/* Light & Dark Card Logo-Gold / Black Finish */
 :root:not(.dark) .card-soft,
 :root:not(.dark) .quote-card,
 :root:not(.dark) .article-card {
@@ -1494,14 +1497,56 @@ header .btn-logo-outline:hover,
   border: 1px solid rgba(104, 68, 14, 0.24);
 }
 
-:root:not(.dark) .progressive-surah-card:hover,
-.theme-sepia .progressive-surah-card:hover {
-  background-color: #f4e2ad;
-  background-image: linear-gradient(155deg, #f7e8bd 0%, #f1da98 52%, #e8cb7e 100%);
-  border-color: rgba(15, 92, 77, 0.48);
+/* ========================================================================== */
+/* UNIVERSAL CARD HOVER SYSTEM: REVEAL MAIN HONEYCOMB BACKGROUND (LIGHT/DARK) */
+/* ========================================================================== */
+.page-hero-bg {
+  transition: opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.dark .progressive-surah-card:hover {
-  background-color: #0a0a09;
-  border-color: rgba(224, 206, 186, 0.50);
+.card-soft:hover,
+.quote-card:hover,
+.article-card:hover,
+.ayah-card-container:hover,
+.sparkle-notice-card:hover,
+main [class*="bg-card"][class*="rounded-2xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not(.quran-word-card):not([role="dialog"] *):hover,
+main [class*="bg-card"][class*="rounded-3xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([role="dialog"] *):hover,
+main button[class*="bg-card"][class*="rounded-2xl"][class*="border"]:not([class*="whitespace-normal"]):not([class*="h-11"]):not([role="dialog"] *):hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:root:not(.dark) .card-soft:hover,
+:root:not(.dark) .quote-card:hover,
+:root:not(.dark) .article-card:hover,
+:root:not(.dark) .ayah-card-container:hover,
+:root:not(.dark) .sparkle-notice-card:hover,
+:root:not(.dark) main [class*="bg-card"][class*="rounded-2xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not(.quran-word-card):not([role="dialog"] *):hover,
+:root:not(.dark) main [class*="bg-card"][class*="rounded-3xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([role="dialog"] *):hover,
+:root:not(.dark) main button[class*="bg-card"][class*="rounded-2xl"][class*="border"]:not([class*="whitespace-normal"]):not([class*="h-11"]):not([role="dialog"] *):hover {
+  border-color: rgba(11, 76, 63, 0.55) !important;
+}
+
+.dark .card-soft:hover,
+.dark .quote-card:hover,
+.dark .article-card:hover,
+.dark .ayah-card-container:hover,
+.dark .sparkle-notice-card:hover,
+.dark main [class*="bg-card"][class*="rounded-2xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not(.quran-word-card):not([role="dialog"] *):hover,
+.dark main [class*="bg-card"][class*="rounded-3xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([role="dialog"] *):hover,
+.dark main button[class*="bg-card"][class*="rounded-2xl"][class*="border"]:not([class*="whitespace-normal"]):not([class*="h-11"]):not([role="dialog"] *):hover {
+  border-color: rgba(224, 206, 186, 0.55) !important;
+}
+
+.card-soft:hover > .page-hero-bg,
+.quote-card:hover > .page-hero-bg,
+.article-card:hover > .page-hero-bg,
+.hero-3d-compact-card:hover > .page-hero-bg,
+.ayah-card-container:hover > .page-hero-bg,
+main [class*="bg-card"][class*="rounded-2xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not(.quran-word-card):not([role="dialog"] *):hover > .page-hero-bg,
+main [class*="bg-card"][class*="rounded-3xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([role="dialog"] *):hover > .page-hero-bg {
+  opacity: 0 !important;
 }

@@ -98,7 +98,7 @@ function BookmarksPage() {
               return (
                 <div
                   key={index}
-                  className="group relative flex items-center justify-between p-5 rounded-xl sm:rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] hover:border-[#b88e58] dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint"
+                  className="card-soft group relative flex items-center justify-between p-5 rounded-xl sm:rounded-2xl border border-border bg-card hover:border-primary dark:hover:border-[#b88e58]/80 hover:shadow-[0_4px_22px_rgba(184,142,88,0.22)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden contain-paint"
                 >
                   <PageHeroBackground alt={b.label} intensity="subtle" loading="lazy" />
                   <div aria-hidden="true" className="absolute -right-8 -top-8 w-24 h-24 rounded-full bg-[#b88e58]/15 blur-xl pointer-events-none" />

@@ -28,7 +28,7 @@ export function PageHeroBackground({
 
   return (
     <div
-      className={`absolute inset-0 z-0 overflow-hidden pointer-events-none select-none ${className}`}
+      className={`page-hero-bg absolute inset-0 z-0 overflow-hidden pointer-events-none select-none ${className}`}
       aria-hidden="true"
     >
       {/* Dark mode: Subtle Amilus Salihat champagne/white radial top glow */}

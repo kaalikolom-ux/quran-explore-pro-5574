@@ -682,7 +682,7 @@ function HomePage() {
           {/* অনুবাদ উন্নয়ন ও ৪:৮২ সম্পর্কিত নোটিশ বক্স (মোবাইলে ব্যবহারকারীর নির্দেশনা অনুযায়ী লুকায়িত, ডেস্কে দৃশ্যমান) */}
           <div className="relative mt-6 w-full rounded-2xl hidden sm:block">
             <div
-              className="relative z-0 rounded-2xl border p-4 sm:p-5 text-center transition-colors duration-200"
+              className="sparkle-notice-card relative z-0 rounded-2xl border p-4 sm:p-5 text-center transition-all duration-200"
               style={{
                 borderColor: "var(--sparkle-border)",
                 background: "var(--sparkle-bg)",

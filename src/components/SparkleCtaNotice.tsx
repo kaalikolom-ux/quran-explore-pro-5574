@@ -35,7 +35,7 @@ export function SparkleCtaNotice({ className = "" }: SparkleCtaNoticeProps) {
       <button
         type="button"
         onClick={handleClick}
-        className="group relative z-30 w-full flex items-center justify-center rounded-xl border px-3 sm:px-4 py-2.5 sm:py-3.5 text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] cursor-pointer select-none text-center shadow-xs backdrop-blur-md"
+        className="sparkle-notice-card group relative z-30 w-full flex items-center justify-center rounded-xl border px-3 sm:px-4 py-2.5 sm:py-3.5 text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] cursor-pointer select-none text-center shadow-xs backdrop-blur-md"
         style={{
           borderColor: "var(--sparkle-border)",
           background: "var(--sparkle-bg)",

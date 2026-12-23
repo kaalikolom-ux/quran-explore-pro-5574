@@ -306,7 +306,7 @@ function ReadmePage() {
       {/* ১. শীর্ষ নোটিশ ও অন্বেষা দর্শন বক্স */}
       <div className="relative w-full max-w-4xl mx-auto rounded-3xl">
         <div
-          className="relative z-0 rounded-3xl border p-6 sm:p-8 text-center backdrop-blur-md transition-colors duration-200 space-y-3.5"
+          className="sparkle-notice-card relative z-0 rounded-3xl border p-6 sm:p-8 text-center backdrop-blur-md transition-all duration-200 space-y-3.5"
           style={{
             borderColor: "var(--sparkle-border)",
             background: "var(--sparkle-bg)",
@@ -334,7 +334,7 @@ function ReadmePage() {
       </div>
 
       {/* ২. হিরো সেকশন ও লাইভ মেট্রিক ব্যাজ */}
-      <div className="relative overflow-hidden rounded-3xl border border-[#c4aa82]/40 dark:border-primary/20 bg-[var(--gradient-hero)] contain-paint transition-colors duration-300 p-6 sm:p-10 shadow-sm space-y-6">
+      <div className="card-soft relative overflow-hidden rounded-3xl border border-border bg-card contain-paint transition-colors duration-300 p-6 sm:p-10 shadow-sm space-y-6">
         <PageHeroBackground alt="কুরআন অন্বেষা আর্কিটেকচার" />
 
         <div className="relative z-10 space-y-6">
