@@ -28,6 +28,7 @@ import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/lib/auth";
+import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Input } from "@/components/ui/input";
@@ -66,6 +67,7 @@ export function WordPressDashboardOverview({
   },
 }: WordPressDashboardOverviewProps) {
   const { user } = useSession();
+  const { dark } = usePrefs();
   const queryClient = useQueryClient();
 
   // Visitor Analytics Query for Dashboard Widget
@@ -648,7 +650,7 @@ export function WordPressDashboardOverview({
 
                 <div className="mt-4 pt-3 border-t border-[#c4aa82]/30 dark:border-[#b88e58]/20 text-[11px] text-[#646970] dark:text-[#a7aaad] flex items-center justify-between">
                   <span>চলমান ইঞ্জিন: <strong className="text-foreground">Cloudflare Edge Workers + React 19</strong></span>
-                  <span>থিম: <strong className="text-foreground">এডমিন ড্যাশবোর্ড মোড</strong></span>
+                  <span>থিম: <strong className="text-foreground">{dark ? "ডার্ক মোড (Dark)" : "লাইট মোড (Light)"}</strong></span>
                 </div>
               </div>
             </div>

@@ -123,18 +123,18 @@ export function AdminLazySection({
       ref={containerRef}
       id={`admin-section-${sectionId}`}
       data-admin-section={sectionId}
-      className={`scroll-mt-12 rounded-xl border transition-all duration-200 bg-white/85 dark:bg-[#1a1d21]/90 shadow-xs ${
+      className={`scroll-mt-14 rounded-2xl border transition-all duration-200 bg-[#fffcf7]/95 dark:bg-[#0c0d0f]/95 shadow-sm backdrop-blur-sm ${
         isActive
-          ? "border-[#b88e58]/80 ring-1 ring-[#b88e58]/30 shadow-md"
-          : "border-[#c3c4c7]/75 dark:border-[#3c434a]/80"
+          ? "border-[#b88e58]/70 dark:border-[#b88e58]/45 ring-1 ring-[#b88e58]/25 shadow-md"
+          : "border-[#c4aa82]/60 dark:border-[#b88e58]/25"
       }`}
     >
       {/* Section Header */}
       <div
-        className={`flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b transition-colors rounded-t-xl ${
+        className={`flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b transition-colors rounded-t-2xl ${
           isActive
             ? "bg-gradient-to-r from-[#b88e58]/15 via-[#ecd599]/10 to-transparent border-[#b88e58]/35"
-            : "bg-[#f8f7f4]/90 dark:bg-[#22262b]/90 border-[#dcdcde]/70 dark:border-[#3c434a]/70"
+            : "bg-[#f8f3e8]/90 dark:bg-[#141518]/90 border-[#c4aa82]/40 dark:border-[#b88e58]/25"
         }`}
       >
         <div className="flex items-center gap-2.5 min-w-0">
