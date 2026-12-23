@@ -106,7 +106,7 @@ export function ArticleNextReadSlideIn({
           if (targetPool.length > 0) {
             const hashSeed = (activeSlug || "").split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
             const topSlice = targetPool.slice(0, Math.min(3, targetPool.length));
-            setNextArticle(topSlice[hashSeed % topSlice.length] || targetPool[0]);
+            setNextArticle(topSlice[hashSeed % topSlice.length] ?? targetPool[0] ?? null);
             return;
           }
         }
@@ -163,8 +163,13 @@ export function ArticleNextReadSlideIn({
           progressPercent = totalDocScroll > 0 ? (currentScroll / totalDocScroll) * 100 : 0;
         }
 
-        // Hide smoothly if user enters the footer so SiteCheck/footer cards stay unobstructed
-        const footerEl = document.querySelector("footer");
+        // Hide smoothly when user enters the site footer (ignore <footer> citations inside <article>/<blockquote>)
+        const footerEl =
+          document.querySelector<HTMLElement>('footer[data-site-footer="true"]') ||
+          Array.from(document.querySelectorAll<HTMLElement>("footer")).find(
+            (el) => !el.closest("article, blockquote"),
+          ) ||
+          null;
         const inFooter = footerEl
           ? footerEl.getBoundingClientRect().top < window.innerHeight - 24
           : false;

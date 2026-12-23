@@ -117,7 +117,10 @@ export function SiteFooter() {
     socialSettings?.showFooterSocial !== false;
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/15 bg-black backdrop-blur-sm text-[#e0ceba] contain-paint transition-colors duration-300 section-deferred">
+    <footer
+      data-site-footer="true"
+      className="relative overflow-hidden border-t border-white/15 bg-black backdrop-blur-sm text-[#e0ceba] contain-paint transition-colors duration-300 section-deferred"
+    >
       <div className="relative z-10 mx-auto w-full max-w-6xl lg:max-w-7xl px-4 sm:px-6 pt-8 pb-28 sm:pt-10 lg:pb-8">
         <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-[0.95fr_1.10fr_0.95fr_1.24fr] gap-y-7 gap-x-6 lg:gap-4 xl:gap-6 items-start lg:items-stretch">
         
