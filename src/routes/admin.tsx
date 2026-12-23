@@ -994,6 +994,17 @@ function AdminPage() {
   const setMobileFloatingPopupEnabled = (val: boolean) => {
     updateDesignSettings({ mobileFloatingPopupEnabled: val });
   };
+  const handleToggleMobilePopup = (next: boolean) => {
+    setMobileFloatingPopupEnabled(next);
+    try {
+      localStorage.setItem("admin_mobile_floating_popup_enabled", String(next));
+    } catch {}
+    toast.success(
+      next
+        ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
+        : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
+    );
+  };
 
   // Dropdown states for Top Admin Bar
   const [siteDropdown, setSiteDropdown] = useState(false);
@@ -1410,31 +1421,31 @@ function AdminPage() {
   const activeCtaGroup = resolveCtaGroupForTab(activeTab);
 
   return (
-    <div className="min-h-screen bg-[#f5eee2] text-[#17201c] dark:bg-[#181816] dark:text-[#e0ceba] font-sans antialiased w-full max-w-full overflow-x-hidden transition-colors duration-200">
+    <div className="min-h-screen bg-[#f5eee2] text-[#17201c] dark:bg-[#181816] dark:text-[#e0ceba] font-sans antialiased w-full max-w-full overflow-x-clip transition-colors duration-200">
       {importModalType && (
         <InlineImportModal type={importModalType} onClose={() => setImportModalType(null)} />
       )}
 
-      {/* 1. TOP WORDPRESS ADMIN BAR (#wpadminbar) */}
+      {/* 1. TOP WORDPRESS ADMIN STATUS BAR (#wpadminbar) */}
       <div
         id="wpadminbar"
-        className="fixed top-0 left-0 right-0 h-8 bg-[#fbf7f0]/95 dark:bg-[#1a1d22]/95 text-stone-800 dark:text-stone-200 z-50 flex items-center justify-between px-2 text-[13px] border-b border-[#c4aa82]/60 dark:border-[#b88e58]/35 select-none backdrop-blur-md shadow-xs"
+        className="sticky top-0 left-0 right-0 z-50 w-full bg-[#fbf7f0]/95 dark:bg-[#1a1d22]/95 text-stone-800 dark:text-stone-200 flex flex-wrap lg:flex-nowrap items-center justify-between gap-y-1.5 px-2.5 sm:px-4 py-2 lg:py-0 lg:h-16 text-[13px] border-b border-[#c4aa82]/60 dark:border-[#b88e58]/35 select-none backdrop-blur-md shadow-xs"
         style={{ backgroundImage: "var(--gradient-hero)" }}
       >
         <PageHeroBackground intensity="subtle" fadeBottom={false} />
-        {/* Left Side */}
-        <div className="flex items-center gap-1 relative z-10">
+        {/* Left Side: Drawer toggle, Main-site scale Logo & Quick Create */}
+        <div className="order-1 flex items-center gap-1 sm:gap-1.5 relative z-20 shrink-0">
           {/* Mobile hamburger toggle */}
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden flex items-center justify-center h-8 px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
+            className="md:hidden flex items-center justify-center h-10 px-1.5 rounded-lg hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
             title="মেনু টগল"
           >
-            <MenuIcon className="size-4" />
+            <MenuIcon className="size-4.5" />
           </button>
 
-          {/* Qur'an Explorer Branded Logo with Dropdown */}
+          {/* Qur'an Explorer Branded Logo (matches SiteHeader dimensions) */}
           <div
             className="relative flex items-center"
             onMouseEnter={() => setSiteDropdown(true)}
@@ -1442,21 +1453,21 @@ function AdminPage() {
           >
             <Link
               to="/"
-              className="flex items-center gap-1.5 sm:gap-2 h-8 px-1.5 sm:px-2.5 hover:bg-white/40 dark:hover:bg-white/10 text-stone-800 dark:text-stone-200 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors group select-none"
+              className="flex items-center gap-2 sm:gap-2.5 h-10 lg:h-16 px-1 sm:px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-800 dark:text-stone-200 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors group select-none"
               title="কুরআন অন্বেষা — হোমপেজে যান (Visit Site)"
             >
               <QuranLogoBadge
-                className="h-6 w-6 sm:h-6.5 sm:w-6.5 rounded-[4px] shrink-0 shadow-xs"
-                iconClassName="size-3 sm:size-3.5"
+                className="h-8.5 w-8.5 sm:h-9.5 sm:w-9.5 shrink-0"
+                iconClassName="size-5 sm:size-5.5"
               />
-              <div className="hidden sm:flex flex-col justify-center leading-none shrink-0">
-                <QuranExplorerLogo size="xs" />
+              <div className="flex flex-col justify-center leading-none shrink-0">
+                <QuranExplorerLogo size="md" />
               </div>
-              <ChevronDown className="hidden sm:block size-2.5 text-[#8c8f94] group-hover:text-[#ecd599] transition-transform ml-0.5" />
+              <ChevronDown className="hidden sm:block size-3 text-[#8c8f94] group-hover:text-[#ecd599] transition-transform ml-0.5" />
             </Link>
             {siteDropdown && (
               <div
-                className="absolute left-0 top-8 w-52 bg-[#fbf7f0] dark:bg-[#1a1d22] text-stone-800 dark:text-stone-200 py-1 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
+                className="absolute left-0 top-full w-52 bg-[#fbf7f0] dark:bg-[#1a1d22] text-stone-800 dark:text-stone-200 py-1 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
                 style={{ backgroundImage: "var(--gradient-hero)" }}
               >
                 <div className="px-3 py-1.5 font-bold text-stone-900 dark:text-stone-100 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25 bg-white/30 dark:bg-black/30 flex items-center justify-between">
@@ -1496,21 +1507,21 @@ function AdminPage() {
           <button
             type="button"
             onClick={() => setActiveTab("offline")}
-            className="hidden sm:flex items-center gap-1 h-8 px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
+            className="hidden lg:flex items-center gap-1 h-16 px-2.5 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
             title="আপডেট ও অফলাইন সিঙ্ক"
           >
-            <RefreshCw className="size-3" />
-            <span className="text-[11px]">0</span>
+            <RefreshCw className="size-3.5" />
+            <span className="text-xs">0</span>
           </button>
 
           {/* Comments / Messages */}
           <button
             type="button"
             onClick={() => setActiveTab("messages")}
-            className="flex items-center gap-1 h-8 px-1.5 sm:px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
+            className="hidden sm:flex items-center gap-1 h-10 lg:h-16 px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
             title="বার্তা ও ফিডব্যাক"
           >
-            <MessageSquare className="size-3.5" />
+            <MessageSquare className="size-4" />
             {unreadMessagesCount > 0 && (
               <span className="rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-1.5 py-0.2 text-[10px] font-bold text-white leading-none shadow-xs">
                 {unreadMessagesCount}
@@ -1528,7 +1539,7 @@ function AdminPage() {
                 setUserDropdown(false);
               }}
               aria-expanded={newDropdown}
-              className={`flex items-center gap-1 h-8 px-1.5 sm:px-2.5 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors ${
+              className={`flex items-center gap-1 h-9 sm:h-10 lg:h-16 px-2 sm:px-2.5 rounded-lg lg:rounded-none text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors ${
                 newDropdown
                   ? "bg-white/60 dark:bg-white/10 text-[#8e5a07] dark:text-[#ecd599]"
                   : "hover:bg-white/40 dark:hover:bg-white/10"
@@ -1536,12 +1547,12 @@ function AdminPage() {
               title="দ্রুত নতুন কন্টেন্ট যুক্ত করুন"
             >
               <Plus className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
-              <span className="text-xs">নতুন</span>
+              <span className="text-xs font-medium">নতুন</span>
               <ChevronDown className={`hidden sm:block size-2.5 opacity-70 transition-transform ${newDropdown ? "rotate-180" : ""}`} />
             </button>
             {newDropdown && (
               <div
-                className="absolute left-0 top-8 w-48 bg-[#fbf7f0] dark:bg-[#1a1d22] text-stone-800 dark:text-stone-200 py-1 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
+                className="absolute left-0 top-full w-48 bg-[#fbf7f0] dark:bg-[#1a1d22] text-stone-800 dark:text-stone-200 py-1 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
                 style={{ backgroundImage: "var(--gradient-hero)" }}
               >
                 <button
@@ -1618,42 +1629,68 @@ function AdminPage() {
           </div>
         </div>
 
-        {/* Center/Right - Cloudflare & Redis Cache Quick Clear + Theme + Mobile Popup Quick Toggle */}
-        <div className="flex items-center gap-1 sm:gap-1.5 ml-auto mr-1 sm:mr-2 relative z-10 shrink-0">
+        {/* Status Bar Controls: CF Cache, Redis Cache & Mobile Popup Switch */}
+        <div className="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-between lg:justify-end gap-1.5 sm:gap-2.5 lg:ml-auto lg:mr-3 pt-1.5 border-t border-[#c4aa82]/25 dark:border-[#b88e58]/20 lg:border-t-0 lg:pt-0 relative z-10 shrink-0">
           <button
             type="button"
             onClick={handleHeaderPurgeCloudflare}
             disabled={purgingCfHeader}
-            className="flex items-center gap-1 h-6 px-1.5 sm:px-2 rounded text-[11px] font-semibold cursor-pointer transition-all border bg-orange-500/20 text-orange-800 dark:text-orange-300 border-orange-500/40 hover:bg-orange-500/30 disabled:opacity-60 whitespace-nowrap shrink-0"
+            className="flex items-center gap-1.5 h-8 sm:h-9 px-2 sm:px-3.5 rounded-lg text-[11px] sm:text-xs font-semibold cursor-pointer transition-all border bg-orange-500/20 text-orange-800 dark:text-orange-300 border-orange-500/40 hover:bg-orange-500/30 disabled:opacity-60 whitespace-nowrap shrink-0"
             title="ক্লাউডফ্লেয়ার এজ ক্যাশ এবং ব্রাউজার ক্যাশ ক্লিয়ার করুন (Purge Cloudflare Cache)"
           >
             {purgingCfHeader ? (
-              <Loader2 className="size-3 animate-spin shrink-0" />
+              <Loader2 className="size-3.5 animate-spin shrink-0" />
             ) : (
-              <Cloud className="size-3 shrink-0" />
+              <Cloud className="size-3.5 shrink-0" />
             )}
-            <span className="hidden xl:inline">ক্লাউডফ্লেয়ার ক্যাশ</span>
-            <span className="hidden sm:inline xl:hidden">CF ক্যাশ</span>
-            <span className="sm:hidden">CF</span>
+            <span>CF ক্যাশ</span>
           </button>
 
           <button
             type="button"
             onClick={handleHeaderFlushRedis}
             disabled={flushingRedisHeader}
-            className="flex items-center gap-1 h-6 px-1.5 sm:px-2 rounded text-[11px] font-semibold cursor-pointer transition-all border bg-rose-500/20 text-rose-800 dark:text-rose-300 border-rose-500/40 hover:bg-rose-500/30 disabled:opacity-60 whitespace-nowrap shrink-0"
+            className="flex items-center gap-1.5 h-8 sm:h-9 px-2 sm:px-3.5 rounded-lg text-[11px] sm:text-xs font-semibold cursor-pointer transition-all border bg-rose-500/20 text-rose-800 dark:text-rose-300 border-rose-500/40 hover:bg-rose-500/30 disabled:opacity-60 whitespace-nowrap shrink-0"
             title="রেডিস ক্যাশ এবং ইন-মেমরি র‍্যাম ক্যাশ ক্লিয়ার করুন (Flush Redis Cache)"
           >
             {flushingRedisHeader ? (
-              <Loader2 className="size-3 animate-spin shrink-0" />
+              <Loader2 className="size-3.5 animate-spin shrink-0" />
             ) : (
-              <Database className="size-3 shrink-0" />
+              <Database className="size-3.5 shrink-0" />
             )}
-            <span className="hidden xl:inline">রেডিস ক্যাশ</span>
-            <span className="hidden sm:inline xl:hidden">Redis ক্যাশ</span>
-            <span className="sm:hidden">Redis</span>
+            <span>Redis ক্যাশ</span>
           </button>
 
+          <div
+            className={`flex items-center gap-1 sm:gap-2 h-8 sm:h-9 px-2 sm:px-3 rounded-lg border transition-all shrink-0 ${
+              mobileFloatingPopupEnabled
+                ? "bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/40"
+                : "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-500/40"
+            }`}
+            title="মোবাইল ভিউতে আর্টিকেলে ভাসমান অ্যাডমিন পপআপ চালু বা বন্ধ করুন"
+          >
+            <Smartphone className="hidden sm:block size-3.5 shrink-0" />
+            <label
+              htmlFor="admin-status-mobile-popup-switch"
+              className="text-[11px] sm:text-xs font-semibold whitespace-nowrap cursor-pointer select-none"
+            >
+              মোবাইল পপআপ
+            </label>
+            <Switch
+              id="admin-status-mobile-popup-switch"
+              checked={mobileFloatingPopupEnabled}
+              onCheckedChange={handleToggleMobilePopup}
+              aria-label="মোবাইল পপআপ চালু বা বন্ধ করুন"
+              className="scale-90 sm:scale-100 data-[state=checked]:bg-amber-600 data-[state=unchecked]:bg-emerald-600/85 dark:data-[state=unchecked]:bg-emerald-700"
+            />
+            <span className="text-[10px] font-bold uppercase tracking-wider min-w-[20px] text-center">
+              {mobileFloatingPopupEnabled ? "ON" : "OFF"}
+            </span>
+          </div>
+        </div>
+
+        {/* Right Side: Theme toggle + User menu */}
+        <div className="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-2 relative z-20 shrink-0">
           <button
             type="button"
             onClick={() => {
@@ -1665,63 +1702,36 @@ function AdminPage() {
                   : "এডমিন ও ওয়েবসাইটে লাইট থিম সক্রিয় হয়েছে"
               );
             }}
-            className="flex items-center gap-1 h-6 px-1.5 sm:px-2 rounded text-[11px] font-semibold cursor-pointer transition-all border border-[#b88e58]/45 bg-[#b88e58]/15 text-[#8e5a07] dark:text-[#ecd599] hover:bg-[#b88e58]/25 whitespace-nowrap shrink-0"
+            className="flex items-center gap-1.5 h-8 sm:h-9 px-2 sm:px-3 rounded-lg text-xs font-semibold cursor-pointer transition-all border border-[#b88e58]/45 bg-[#b88e58]/15 text-[#8e5a07] dark:text-[#ecd599] hover:bg-[#b88e58]/25 whitespace-nowrap shrink-0"
             title={dark ? "লাইট থিমে পরিবর্তন করুন" : "ডার্ক থিমে পরিবর্তন করুন"}
           >
-            {dark ? <Sun className="size-3 shrink-0" /> : <Moon className="size-3 shrink-0" />}
+            {dark ? <Sun className="size-3.5 shrink-0" /> : <Moon className="size-3.5 shrink-0" />}
             <span className="hidden sm:inline">{dark ? "লাইট" : "ডার্ক"}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              const next = !mobileFloatingPopupEnabled;
-              setMobileFloatingPopupEnabled(next);
-              try {
-                localStorage.setItem("admin_mobile_floating_popup_enabled", String(next));
-              } catch {}
-              toast.success(
-                next
-                  ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
-                  : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
-              );
-            }}
-            className={`hidden xl:flex items-center gap-1 h-6 px-2 rounded text-[11px] font-semibold cursor-pointer transition-all border whitespace-nowrap shrink-0 ${
-              mobileFloatingPopupEnabled
-                ? "bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/40 hover:bg-amber-500/30"
-                : "bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30"
-            }`}
-            title="মোবাইল ভিউতে আর্টিকেলে ফ্লোটিং অ্যাডমিন পপআপ চালু বা বন্ধ করুন"
-          >
-            <Smartphone className="size-3 shrink-0" />
-            <span>পপআপ: {mobileFloatingPopupEnabled ? "ON" : "OFF"}</span>
-          </button>
-        </div>
-
-        {/* Right Side - Howdy, Admin */}
-        <div className="relative z-10">
-          <button
-            type="button"
-            onClick={() => {
-              setUserDropdown((prev) => !prev);
-              setNewDropdown(false);
-              setSiteDropdown(false);
-            }}
-            aria-expanded={userDropdown}
-            className="flex items-center gap-2 h-8 px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
-          >
-            <span className="text-xs hidden sm:inline">
-              হ্যালো, <strong className="text-stone-900 dark:text-stone-100 font-semibold">{user.email?.split("@")[0] || "admin"}</strong>
-            </span>
-            <div className="size-5 rounded-sm bg-gradient-to-br from-[#b07818] to-[#b88e58] text-white flex items-center justify-center text-[10px] font-bold uppercase select-none shadow-xs">
-              {(user.email?.[0] || "A").toUpperCase()}
-            </div>
-          </button>
-          {userDropdown && (
-            <div
-              className="absolute right-0 top-8 w-60 bg-[#fbf7f0] dark:bg-[#1a1d22] text-stone-800 dark:text-stone-200 p-3 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
-              style={{ backgroundImage: "var(--gradient-hero)" }}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                setUserDropdown((prev) => !prev);
+                setNewDropdown(false);
+                setSiteDropdown(false);
+              }}
+              aria-expanded={userDropdown}
+              className="flex items-center gap-2 h-10 lg:h-16 px-1.5 sm:px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
             >
+              <span className="text-xs hidden xl:inline">
+                হ্যালো, <strong className="text-stone-900 dark:text-stone-100 font-semibold">{user.email?.split("@")[0] || "admin"}</strong>
+              </span>
+              <div className="size-6 sm:size-7 rounded-md bg-gradient-to-br from-[#b07818] to-[#b88e58] text-white flex items-center justify-center text-xs font-bold uppercase select-none shadow-xs">
+                {(user.email?.[0] || "A").toUpperCase()}
+              </div>
+            </button>
+            {userDropdown && (
+              <div
+                className="absolute right-0 top-full w-60 bg-[#fbf7f0] dark:bg-[#1a1d22] text-stone-800 dark:text-stone-200 p-3 shadow-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/35 border-t-2 border-t-[#b88e58] z-50 text-xs rounded-b backdrop-blur-md overflow-hidden"
+                style={{ backgroundImage: "var(--gradient-hero)" }}
+              >
               <div className="flex items-center gap-2.5 pb-2.5 border-b border-[#c4aa82]/30 dark:border-[#b88e58]/25">
                 <div className="size-9 rounded-sm bg-gradient-to-br from-[#b07818] to-[#b88e58] text-white flex items-center justify-center text-sm font-bold uppercase select-none shadow-xs">
                   {(user.email?.[0] || "A").toUpperCase()}
@@ -1762,17 +1772,18 @@ function AdminPage() {
                   <span>লগআউট (Log Out)</span>
                 </button>
               </div>
-            </div>
-          )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
       {/* 2. MAIN LAYOUT: SIDEBAR + BODY */}
-      <div className="flex pt-8 min-h-screen w-full max-w-full overflow-x-hidden">
+      <div className="flex min-h-[calc(100vh-4rem)] w-full max-w-full overflow-x-clip">
         {/* DESKTOP WORDPRESS ADMIN MENU (#adminmenuwrap) */}
         <aside
           id="adminmenuwrap"
-          className={`fixed top-8 bottom-0 left-0 bg-[#fbf7f0]/95 dark:bg-[#1a1d22]/95 text-stone-800 dark:text-stone-200 z-40 hidden md:flex flex-col justify-between select-none border-r border-[#c4aa82]/60 dark:border-[#b88e58]/35 shadow-xl transition-all duration-150 ${
+          className={`fixed md:top-[106px] lg:top-16 bottom-0 left-0 bg-[#fbf7f0]/95 dark:bg-[#1a1d22]/95 text-stone-800 dark:text-stone-200 z-40 hidden md:flex flex-col justify-between select-none border-r border-[#c4aa82]/60 dark:border-[#b88e58]/35 shadow-xl transition-all duration-150 ${
             isSidebarCollapsed ? "w-12" : "w-[220px]"
           }`}
           style={{ backgroundImage: "var(--gradient-hero)" }}
@@ -1998,36 +2009,12 @@ function AdminPage() {
         {/* 3. MAIN WORDPRESS CONTENT BODY (#wpbody) */}
         <div
           id="wpbody"
-          className={`flex-1 min-w-0 w-full max-w-full overflow-x-hidden transition-all duration-150 ${
+          className={`flex-1 min-w-0 w-full max-w-full overflow-x-clip transition-all duration-150 ${
             isSidebarCollapsed ? "md:ml-12" : "md:ml-[220px]"
           }`}
         >
           {/* SCREEN META: SCREEN OPTIONS & HELP TOGGLE BUTTONS */}
           <div className="flex justify-end gap-1 px-4 sm:px-6 pt-1 select-none flex-wrap">
-            <button
-              type="button"
-              onClick={() => {
-                const next = !mobileFloatingPopupEnabled;
-                setMobileFloatingPopupEnabled(next);
-                try {
-                  localStorage.setItem("admin_mobile_floating_popup_enabled", String(next));
-                } catch {}
-                toast.success(
-                  next
-                    ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
-                    : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
-                );
-              }}
-              className={`inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold border border-t-0 border-[#c3c4c7] dark:border-[#3c434a] rounded-b transition-colors cursor-pointer shadow-2xs ${
-                mobileFloatingPopupEnabled
-                  ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 hover:bg-amber-500/25"
-                  : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25"
-              }`}
-              title="মোবাইল ভিউতে আর্টিকেলে ভাসমান অ্যাডমিন পপআপ প্রদর্শন নিয়ন্ত্রণ করুন"
-            >
-              <Smartphone className="size-3" />
-              <span>মোবাইল পপআপ: {mobileFloatingPopupEnabled ? "চালু (ON)" : "বন্ধ (OFF)"}</span>
-            </button>
             <button
               type="button"
               onClick={() => {
@@ -2178,18 +2165,7 @@ function AdminPage() {
                   <input
                     type="checkbox"
                     checked={mobileFloatingPopupEnabled}
-                    onChange={(e) => {
-                      const next = e.target.checked;
-                      setMobileFloatingPopupEnabled(next);
-                      try {
-                        localStorage.setItem("admin_mobile_floating_popup_enabled", String(next));
-                      } catch {}
-                      toast.success(
-                        next
-                          ? "মোবাইলে ভাসমান পপআপ চালু করা হয়েছে"
-                          : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
-                      );
-                    }}
+                    onChange={(e) => handleToggleMobilePopup(e.target.checked)}
                     className="rounded border-[#8c8f94] text-[#2271b1] focus:ring-[#2271b1]"
                   />
                   <span>মোবাইল ভিউতে ভাসমান পপআপ (Mobile Popup)</span>
