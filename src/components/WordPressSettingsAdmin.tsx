@@ -2052,7 +2052,7 @@ export function WordPressSettingsAdmin({
                 >
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5 text-xs font-bold text-[#17201c]">
-                      <span className="size-3 rounded-full bg-[#dce9e0] border border-[#0f5c4d] inline-block shadow-2xs shrink-0" />
+                      <span className="size-3 rounded-full bg-[#c9b59c] border border-[#0f5c4d] inline-block shadow-2xs shrink-0" />
                       লাইট (ডিফল্ট • #E0CEBA)
                     </span>
                     <Sun className="size-3 text-[#0f5c4d]" />
