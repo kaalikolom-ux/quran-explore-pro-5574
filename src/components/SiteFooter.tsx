@@ -121,7 +121,8 @@ export function SiteFooter() {
 
   return (
     <footer className="relative overflow-hidden border-t border-white/15 bg-black backdrop-blur-sm text-[#e0ceba] contain-paint transition-colors duration-300 section-deferred">
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-8 px-4 pt-8 pb-6 sm:pt-10 sm:pb-8 sm:grid-cols-3">
+      <div className="relative z-10 mx-auto w-full max-w-6xl lg:max-w-7xl px-4 sm:px-6 pt-8 pb-28 sm:pt-10 lg:pb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-[1.05fr_1fr_1.05fr_1.18fr] gap-y-7 gap-x-6 lg:gap-5 xl:gap-6 items-start">
         
         {/* ১. পরিচিতি ও সর্ব বামের কলামের সোশ্যাল আইকনসমূহ */}
         <div className="flex flex-col">
@@ -283,18 +284,16 @@ export function SiteFooter() {
             </div>
           )}
         </div>
-      </div>
-      {/* কুরআন অন্বেষা ইকোসিস্টেম টুলস ও ডায়াগনস্টিক পোর্টালসমূহ */}
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 pb-28 lg:pb-8">
-        <div className="mt-2 pt-5 border-t border-white/10">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+        {/* ৪. কুরআন অন্বেষা ইকোসিস্টেম টুলস ও ডায়াগনস্টিক পোর্টালসমূহ (ডেস্কটপে ১ম সারির ৪র্থ কলাম, মোবাইলে ২য় সারি) */}
+        <div className="sm:col-span-3 lg:col-span-1 pt-5 border-t border-white/10 lg:pt-0 lg:border-t-0 min-w-0">
+          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5 sm:gap-3 lg:gap-2">
             {/* 1. SiteCheck Security Scanner */}
             <a
               href="https://sitecheck.quraan.bd/"
               target="_blank"
               rel="noopener noreferrer"
               title="SiteCheck — Remote Malware, Virus, Blacklist & Threat Inspection"
-              className="group flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.09] hover:border-emerald-400/50 px-3 py-2.5 transition-all duration-200 min-w-0 cursor-pointer"
+              className="group flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.09] hover:border-emerald-400/50 px-3 py-2.5 lg:py-2 transition-all duration-200 min-w-0 cursor-pointer"
             >
               <span
                 className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#059669] to-[#047857] text-white shadow-xs border border-emerald-300/25 group-hover:scale-105 transition-transform"
@@ -327,7 +326,7 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               title="PageSpeed Insights — Cloudflare Edge & Lighthouse Diagnostics"
-              className="group flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.09] hover:border-[#e0ceba]/50 px-3 py-2.5 transition-all duration-200 min-w-0 cursor-pointer"
+              className="group flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.09] hover:border-[#e0ceba]/50 px-3 py-2.5 lg:py-2 transition-all duration-200 min-w-0 cursor-pointer"
             >
               <span
                 className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#1c2026] border border-white/25 shadow-inner group-hover:scale-105 transition-transform"
@@ -381,7 +380,7 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               title="TestMyNet — Cloudflare Edge Speedtest"
-              className="group flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.09] hover:border-cyan-400/50 px-3 py-2.5 transition-all duration-200 min-w-0 cursor-pointer"
+              className="group flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.09] hover:border-cyan-400/50 px-3 py-2.5 lg:py-2 transition-all duration-200 min-w-0 cursor-pointer"
             >
               <span
                 className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#22d3ee] via-[#3b82f6] to-[#7c3aed] text-white shadow-xs border border-white/20 group-hover:scale-105 transition-transform"
@@ -403,28 +402,29 @@ export function SiteFooter() {
               />
             </a>
           </div>
+        </div>
+        </div>
 
-          {/* কপিরাইট ও ডেভেলপার ব্র্যান্ডিং (২য় ফুটারের শেষভাগে) */}
-          <div className="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-zinc-400 sm:pr-11 xl:pr-0">
-            <p className="flex items-center gap-1.5 flex-wrap">
-              <span>© {lang === "bn" ? formatNumberBn(new Date().getFullYear()) : new Date().getFullYear()}</span>
-              <span className="font-logo text-[15px] font-semibold text-[#e0ceba] tracking-wide select-none">
-                Qur'an Explorer
-              </span>
-              <span>— {lang === "en" ? "All rights reserved." : "সর্বস্বত্ব সংরক্ষিত।"}</span>
-            </p>
-            <p className="flex items-center gap-1.5 flex-wrap">
-              <span>Designed by</span>
-              <Link
-                to="/authors/$id"
-                params={{ id: "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1" }}
-                title="Alam M — Author Profile"
-                className="font-logo text-[15px] font-bold text-[#e0ceba] hover:underline hover:opacity-90 transition-opacity tracking-wide inline-flex items-center gap-1"
-              >
-                Alam M
-              </Link>
-            </p>
-          </div>
+        {/* কপিরাইট ও ডেভেলপার ব্র্যান্ডিং (ফুটারের শেষ সারি) */}
+        <div className="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-zinc-400 sm:pr-11 xl:pr-0">
+          <p className="flex items-center gap-1.5 flex-wrap">
+            <span>© {lang === "bn" ? formatNumberBn(new Date().getFullYear()) : new Date().getFullYear()}</span>
+            <span className="font-logo text-[15px] font-semibold text-[#e0ceba] tracking-wide select-none">
+              Qur'an Explorer
+            </span>
+            <span>— {lang === "en" ? "All rights reserved." : "সর্বস্বত্ব সংরক্ষিত।"}</span>
+          </p>
+          <p className="flex items-center gap-1.5 flex-wrap">
+            <span>Designed by</span>
+            <Link
+              to="/authors/$id"
+              params={{ id: "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1" }}
+              title="Alam M — Author Profile"
+              className="font-logo text-[15px] font-bold text-[#e0ceba] hover:underline hover:opacity-90 transition-opacity tracking-wide inline-flex items-center gap-1"
+            >
+              Alam M
+            </Link>
+          </p>
         </div>
       </div>
     </footer>
