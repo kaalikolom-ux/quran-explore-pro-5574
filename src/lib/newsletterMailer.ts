@@ -485,12 +485,18 @@ export async function sendEmailViaResend({
   to,
   subject,
   html,
+  text,
+  replyTo,
+  headers,
 }: {
   apiKey: string;
   from: string;
   to: string | string[];
   subject: string;
   html: string;
+  text?: string;
+  replyTo?: string;
+  headers?: Record<string, string>;
 }): Promise<{ success: boolean; data?: any; error?: string }> {
   try {
     const recipients = Array.isArray(to) ? to : [to];
@@ -505,6 +511,9 @@ export async function sendEmailViaResend({
         to: recipients,
         subject,
         html,
+        ...(text ? { text } : {}),
+        ...(replyTo ? { reply_to: replyTo } : {}),
+        ...(headers && Object.keys(headers).length > 0 ? { headers } : {}),
       }),
     });
 

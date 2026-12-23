@@ -28,6 +28,13 @@ export const Route = createFileRoute("/api/public/settings")({
                 redisKey
               );
               if (cached) {
+                if (cached["newsletter_settings"] && typeof cached["newsletter_settings"] === "object") {
+                  const { resend_api_key, ...safeNewsletter } = cached["newsletter_settings"] as Record<string, any>;
+                  cached["newsletter_settings"] = {
+                    ...safeNewsletter,
+                    has_resend_api_key: Boolean(String(resend_api_key || "").trim()),
+                  };
+                }
                 return Response.json(cached, {
                   headers: {
                     "X-Cache-Source": "REDIS",
@@ -73,6 +80,13 @@ export const Route = createFileRoute("/api/public/settings")({
           ];
           const d1Settings = await d1GetSiteSettings(targetKeys);
           if (Object.keys(d1Settings).length > 0) {
+            if (d1Settings["newsletter_settings"] && typeof d1Settings["newsletter_settings"] === "object") {
+              const { resend_api_key, ...safeNewsletter } = d1Settings["newsletter_settings"] as Record<string, any>;
+              d1Settings["newsletter_settings"] = {
+                ...safeNewsletter,
+                has_resend_api_key: Boolean(String(resend_api_key || "").trim()),
+              };
+            }
             if (hasRedis) {
               try {
                 await setRedisCache(redisConfig!.url!, redisConfig!.token!, redisKey, d1Settings, 60);

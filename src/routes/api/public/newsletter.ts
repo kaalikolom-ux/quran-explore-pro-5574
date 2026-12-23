@@ -238,7 +238,10 @@ export const Route = createFileRoute("/api/public/newsletter")({
             }
 
             const { article, target_email, api_key, from_email } = parsed.data;
-            let resendKey = (api_key || "").trim() || (process.env?.["RESEND_API_KEY"] || "").trim();
+            let resendKey =
+              (api_key || "").trim() ||
+              String((cfEnv as Record<string, any> | undefined)?.["RESEND_API_KEY"] || "").trim() ||
+              (process.env?.["RESEND_API_KEY"] || "").trim();
             let configuredFrom = (from_email || "").trim();
 
             try {
@@ -247,6 +250,7 @@ export const Route = createFileRoute("/api/public/newsletter")({
               if (!resendKey) {
                 resendKey =
                   (settingsVal["resend_api_key"] ? String(settingsVal["resend_api_key"]).trim() : "") ||
+                  String((cfEnv as Record<string, any> | undefined)?.["RESEND_API_KEY"] || "").trim() ||
                   (process.env?.["RESEND_API_KEY"] || "").trim();
               }
               if (!configuredFrom) {

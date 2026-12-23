@@ -110,6 +110,23 @@ export interface ContactNotificationResult {
   error?: string;
 }
 
+function resolveResendApiKey(
+  explicitKey?: string,
+  newsletterCfg?: Record<string, any>,
+  env?: unknown
+): string {
+  const fromExplicit = String(explicitKey || "").trim();
+  if (fromExplicit) return fromExplicit;
+  const fromCfg = String(newsletterCfg?.["resend_api_key"] || "").trim();
+  if (fromCfg) return fromCfg;
+  const fromBinding = String((env as Record<string, any> | undefined)?.["RESEND_API_KEY"] || "").trim();
+  if (fromBinding) return fromBinding;
+  if (typeof process !== "undefined") {
+    return String(process.env?.["RESEND_API_KEY"] || "").trim();
+  }
+  return "";
+}
+
 /**
  * Deliver website contact form submissions through Cloudflare Email Service (`contact@quraan.bd`)
  * to the configured verified destination Gmail (`www.quraan.bd@gmail.com`).
@@ -240,18 +257,22 @@ export async function sendContactNotificationEmail(
       const errMsg = `${code ? `${code}: ` : ""}${err?.message || String(err)}`;
       console.error("[ContactEmail] Cloudflare EMAIL.send failed:", errMsg);
 
-      const resendKey =
-        String(newsletterCfg["resend_api_key"] ?? "").trim() ||
-        (typeof process !== "undefined" ? String(process.env?.["RESEND_API_KEY"] ?? "").trim() : "");
+      const resendKey = resolveResendApiKey(undefined, newsletterCfg, input.env);
       if (resendKey) {
         const resendFrom =
-          String(newsletterCfg["from_email"] ?? "").trim() || "Quran Explore <onboarding@resend.dev>";
+          String(newsletterCfg["from_email"] ?? "").trim() || `কুরআন অন্বেষা Contact <${fromEmail}>`;
         const fallbackRes = await sendEmailViaResend({
           apiKey: resendKey,
           from: resendFrom,
           to: toEmail,
           subject: subjectLine,
           html: htmlBody,
+          text: textBody,
+          replyTo: cleanEmail,
+          headers: {
+            "X-Contact-Receiver": fromEmail,
+            "X-Origin-Site": "https://www.quraan.bd",
+          },
         });
         if (fallbackRes.success) {
           return {
@@ -275,18 +296,22 @@ export async function sendContactNotificationEmail(
   }
 
   // Fallback to Resend if configured and EMAIL binding is unavailable
-  const resendKey =
-    String(newsletterCfg["resend_api_key"] ?? "").trim() ||
-    (typeof process !== "undefined" ? String(process.env?.["RESEND_API_KEY"] ?? "").trim() : "");
+  const resendKey = resolveResendApiKey(undefined, newsletterCfg, input.env);
   if (resendKey) {
     const resendFrom =
-      String(newsletterCfg["from_email"] ?? "").trim() || "Quran Explore <onboarding@resend.dev>";
+      String(newsletterCfg["from_email"] ?? "").trim() || `কুরআন অন্বেষা Contact <${fromEmail}>`;
     const resendRes = await sendEmailViaResend({
       apiKey: resendKey,
       from: resendFrom,
       to: toEmail,
       subject: subjectLine,
       html: htmlBody,
+      text: textBody,
+      replyTo: cleanEmail,
+      headers: {
+        "X-Contact-Receiver": fromEmail,
+        "X-Origin-Site": "https://www.quraan.bd",
+      },
     });
     if (resendRes.success) {
       return {
@@ -424,6 +449,8 @@ export async function sendPlatformEmail(
           to: cleanTo,
           subject: cleanSubject,
           html: opts.html,
+          text: plainText,
+          ...(opts.headers ? { headers: opts.headers } : {}),
         });
         if (fb.success) {
           return {
@@ -431,6 +458,10 @@ export async function sendPlatformEmail(
             provider: "resend",
             ...(fb.data?.id ? { messageId: String(fb.data.id) } : {}),
           };
+        }
+        if (fb.error) {
+          console.error("[PlatformEmail] Resend fallback failed:", cleanTo, fb.error);
+          return { sent: false, provider: "resend", error: `${errMsg} | Resend: ${fb.error}` };
         }
       }
 
@@ -445,6 +476,8 @@ export async function sendPlatformEmail(
       to: cleanTo,
       subject: cleanSubject,
       html: opts.html,
+      text: plainText,
+      ...(opts.headers ? { headers: opts.headers } : {}),
     });
     if (resendRes.success) {
       return {
@@ -519,10 +552,7 @@ async function dispatchToSubscribers(params: {
 
   const recipientList = Array.from(emailSet);
   const sender = resolveNoReplySender(params.configuredFrom || newsletterCfg["from_email"]);
-  const resendKey =
-    String(params.apiKey || "").trim() ||
-    String(newsletterCfg["resend_api_key"] || "").trim() ||
-    (typeof process !== "undefined" ? String(process.env?.["RESEND_API_KEY"] || "").trim() : "");
+  const resendKey = resolveResendApiKey(params.apiKey, newsletterCfg, params.env);
 
   if (recipientList.length === 0) {
     return {
@@ -597,9 +627,7 @@ export async function sendSubscriberWelcomeEmail(params: {
   );
   const newsletterCfg = (settingsMap["newsletter_settings"] ?? {}) as Record<string, any>;
   const sender = resolveNoReplySender(newsletterCfg["from_email"]);
-  const resendKey =
-    String(newsletterCfg["resend_api_key"] || "").trim() ||
-    (typeof process !== "undefined" ? String(process.env?.["RESEND_API_KEY"] || "").trim() : "");
+  const resendKey = resolveResendApiKey(undefined, newsletterCfg, params.env);
 
   const rendered = renderWelcomeSubscriberEmail(params.email);
   const unsubUrl = getUnsubscribeUrl(params.email);
