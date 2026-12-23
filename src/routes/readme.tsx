@@ -1079,13 +1079,13 @@ function ReadmePage() {
             </div>
 
             <div className="space-y-1.5 text-emerald-400">
-              <div><span className="text-white/40"># ১. রিপোজিটরি ক্লোন করুন</span></div>
+              <div><span className="text-white/40">{lang === "en" ? "# 1. Clone the repository" : "# ১. রিপোজিটরি ক্লোন করুন"}</span></div>
               <div className="text-white">git clone https://github.com/kaalikolom-ux/quran-explore-pro-5574.git</div>
               <div className="text-white">cd quran-explore-pro-5574</div>
-              <div className="pt-2"><span className="text-white/40"># ২. ডিপেন্ডেন্সি ইনস্টল ও সার্ভার চালু করুন</span></div>
+              <div className="pt-2"><span className="text-white/40">{lang === "en" ? "# 2. Install dependencies & start server" : "# ২. ডিপেন্ডেন্সি ইনস্টল ও সার্ভার চালু করুন"}</span></div>
               <div className="text-white">bun install</div>
               <div className="text-white">bun run dev</div>
-              <div className="pt-2"><span className="text-white/40"># ৩. ক্লাউডফ্লেয়ার এজে ডেপ্লয় করুন</span></div>
+              <div className="pt-2"><span className="text-white/40">{lang === "en" ? "# 3. Deploy to Cloudflare Edge" : "# ৩. ক্লাউডফ্লেয়ার এজে ডেপ্লয় করুন"}</span></div>
               <div className="text-white">node ./scripts/deploy-cloudflare.mjs</div>
             </div>
           </div>

@@ -44,7 +44,7 @@ function DownloadPage() {
     <div className="min-h-screen bg-transparent text-foreground py-12 px-4 sm:px-6 overflow-x-hidden">
       <div className="max-w-3xl mx-auto space-y-10 min-w-0">
         {/* হিরো সেকশন */}
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-card contain-paint transition-colors duration-300 p-6 sm:p-10 text-center shadow-xl backdrop-blur-xl">
+        <div className="card-soft card-hover-transparent relative overflow-hidden rounded-3xl border border-border bg-card contain-paint transition-colors duration-300 p-6 sm:p-10 text-center shadow-xl">
           <PageHeroBackground alt="কুরআন অ্যান্ড্রয়েড অ্যাপ ডাউনলোড" />
 
           <div className="relative z-10">
@@ -234,7 +234,7 @@ function DownloadPage() {
         </div>
 
         {/* অ্যান্ড্রয়েড ইনস্টলেশন গাইড */}
-        <div className="rounded-3xl border border-border bg-card p-6 sm:p-8 space-y-6 shadow-xs">
+        <div className="rounded-3xl border border-border bg-card p-6 sm:p-8 space-y-6 shadow-xs card-hover-transparent">
           <div className="flex items-center gap-2 pb-2 border-b border-border">
             <Info className="size-5 text-[#b88e58] dark:text-[#ecd599]" />
             <h2 className="text-base sm:text-lg font-bold text-foreground">
@@ -245,7 +245,7 @@ function DownloadPage() {
           <div className="space-y-4 text-xs sm:text-sm">
             <div className="flex items-start gap-3">
               <div className="size-6 rounded-full bg-[#b88e58]/15 border border-[#b88e58]/30 flex items-center justify-center text-xs font-bold text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5">
-                ১
+                {lang === "en" ? "1" : "১"}
               </div>
               <p className="text-muted-foreground leading-relaxed">
                 <strong className="text-foreground">{lang === "bn" ? "APK ডাউনলোড করুন:" : "Download APK:"}</strong>{" "}
@@ -257,7 +257,7 @@ function DownloadPage() {
 
             <div className="flex items-start gap-3">
               <div className="size-6 rounded-full bg-[#b88e58]/15 border border-[#b88e58]/30 flex items-center justify-center text-xs font-bold text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5">
-                ২
+                {lang === "en" ? "2" : "২"}
               </div>
               <p className="text-muted-foreground leading-relaxed">
                 <strong className="text-foreground">{lang === "bn" ? "ইনস্টলেশন অনুমতি দিন:" : "Allow Unknown Apps:"}</strong>{" "}
@@ -269,7 +269,7 @@ function DownloadPage() {
 
             <div className="flex items-start gap-3">
               <div className="size-6 rounded-full bg-[#b88e58]/15 border border-[#b88e58]/30 flex items-center justify-center text-xs font-bold text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5">
-                ৩
+                {lang === "en" ? "3" : "৩"}
               </div>
               <p className="text-muted-foreground leading-relaxed">
                 <strong className="text-foreground">{lang === "bn" ? "অ্যাপ উপভোগ করুন:" : "Open & Enjoy:"}</strong>{" "}
@@ -295,7 +295,7 @@ function DownloadPage() {
         </div>
 
         {/* iPhone ও iPad (iOS) ইনস্টলেশন গাইড */}
-        <div id="ios-guide" className="rounded-3xl border border-border bg-card p-6 sm:p-8 space-y-6 shadow-xs scroll-mt-24">
+        <div id="ios-guide" className="rounded-3xl border border-border bg-card p-6 sm:p-8 space-y-6 shadow-xs scroll-mt-24 card-hover-transparent">
           <div className="flex items-center justify-between flex-wrap gap-3 pb-2 border-b border-border">
             <div className="flex items-center gap-2.5">
               <div className="size-8 rounded-xl bg-slate-500/10 border border-slate-500/20 flex items-center justify-center text-foreground">
@@ -329,7 +329,7 @@ function DownloadPage() {
           <div className="space-y-4 text-xs sm:text-sm">
             <div className="flex items-start gap-3">
               <div className="size-6 rounded-full bg-[#b88e58]/15 border border-[#b88e58]/30 flex items-center justify-center text-xs font-bold text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5">
-                ১
+                {lang === "en" ? "1" : "১"}
               </div>
               <p className="text-muted-foreground leading-relaxed">
                 <strong className="text-foreground">{lang === "bn" ? "Safari ব্রাউজারে খুলুন:" : "Open in Safari:"}</strong>{" "}
@@ -341,7 +341,7 @@ function DownloadPage() {
 
             <div className="flex items-start gap-3">
               <div className="size-6 rounded-full bg-[#b88e58]/15 border border-[#b88e58]/30 flex items-center justify-center text-xs font-bold text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5">
-                ২
+                {lang === "en" ? "2" : "২"}
               </div>
               <p className="text-muted-foreground leading-relaxed">
                 <strong className="text-foreground">{lang === "bn" ? "Share (শেয়ার) আইকনে চাপুন:" : "Tap the Share Icon:"}</strong>{" "}
@@ -353,7 +353,7 @@ function DownloadPage() {
 
             <div className="flex items-start gap-3">
               <div className="size-6 rounded-full bg-[#b88e58]/15 border border-[#b88e58]/30 flex items-center justify-center text-xs font-bold text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5">
-                ৩
+                {lang === "en" ? "3" : "৩"}
               </div>
               <p className="text-muted-foreground leading-relaxed">
                 <strong className="text-foreground">{lang === "bn" ? "'Add to Home Screen' বেছে নিন:" : "Select 'Add to Home Screen':"}</strong>{" "}
@@ -365,13 +365,13 @@ function DownloadPage() {
 
             <div className="flex items-start gap-3">
               <div className="size-6 rounded-full bg-[#b88e58]/15 border border-[#b88e58]/30 flex items-center justify-center text-xs font-bold text-[#b88e58] dark:text-[#ecd599] shrink-0 mt-0.5">
-                ৪
+                {lang === "en" ? "4" : "৪"}
               </div>
               <p className="text-muted-foreground leading-relaxed">
                 <strong className="text-foreground">{lang === "bn" ? "ফুল-স্ক্রিনে কুরআন পাঠ উপভোগ করুন:" : "Enjoy Full-Screen App:"}</strong>{" "}
                 {lang === "bn"
                   ? "আপনার আইফোনের হোমস্ক্রিনে 'কুরআন' আইকনটি তৈরি হয়ে যাবে। সেখানে ট্যাপ করলেই ব্রাউজারের কোনো অ্যাড্রেস বার বা ফ্রেম ছাড়াই একটি খাঁটি নেটিভ অ্যাপের মতো ফুলস্ক্রিনে কুরআন ওপেন হবে।"
-                  : "The 'কুরআন' app icon is now on your home screen. Launch it anytime to read the Quran in full-screen mode without browser bars."}
+                  : "The QURAAN.BD app icon is now on your home screen. Launch it anytime to read the Quran in full-screen mode without browser bars."}
               </p>
             </div>
           </div>

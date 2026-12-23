@@ -1068,8 +1068,9 @@ html.dark,
 .hero-3d-compact-card:hover {
   background-color: transparent !important;
   background-image: none !important;
-  backdrop-filter: none !important;
+  --tw-backdrop-blur: initial !important;
   -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
   border-color: rgba(224, 206, 186, 0.55) !important;
   border-top-color: rgba(224, 206, 186, 0.78) !important;
   box-shadow:
@@ -1096,8 +1097,9 @@ html.dark,
 .theme-sepia .hero-3d-compact-card:hover {
   background-color: transparent !important;
   background-image: none !important;
-  backdrop-filter: none !important;
+  --tw-backdrop-blur: initial !important;
   -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
   border-color: rgba(11, 76, 63, 0.55) !important;
   border-top-color: #0b4c3f !important;
   box-shadow: 0 14px 28px -4px rgba(11, 76, 63, 0.14);
@@ -1529,16 +1531,18 @@ main button[class*="bg-card"][class*="rounded-2xl"][class*="border"]:not([class*
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
-  backdrop-filter: none !important;
+  --tw-backdrop-blur: initial !important;
   -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 .article-card:hover {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
-  backdrop-filter: none !important;
+  --tw-backdrop-blur: initial !important;
   -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 :root:not(.dark) .card-soft:hover,
