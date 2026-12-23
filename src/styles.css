@@ -342,44 +342,44 @@
   --sparkle-accent: #68440e;
 }
 
-/* ২. ডার্ক মোড (Deep Obsidian Charcoal #0e0e0d & Champagne Sand Theme) */
+/* ২. ডার্ক মোড (Warm Matte Charcoal #222220 & Champagne Sand Theme with Pure Black Cards) */
 .dark {
   --chrome: #000000;
   --chrome-foreground: #e0ceba;
   --radius: 0.75rem;
 
-  --background: #0e0e0d;
+  --background: #222220;
   --foreground: #e0ceba;
   --card: #000000;
   --card-foreground: #e0ceba;
   --popover: #000000;
   --popover-foreground: #e0ceba;
   --primary: #e0ceba;
-  --primary-foreground: #0e0e0d;
-  --secondary: #121211;
+  --primary-foreground: #1a1a18;
+  --secondary: #181816;
   --secondary-foreground: #e0ceba;
-  --muted: #121211;
+  --muted: #161614;
   --muted-foreground: rgba(224, 206, 186, 0.88);
-  --accent: #141413;
+  --accent: #1a1a18;
   --accent-foreground: #e0ceba;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
   --border: rgba(224, 206, 186, 0.24);
   --input: rgba(224, 206, 186, 0.26);
   --ring: #e0ceba;
-  --sidebar: #0e0e0d;
+  --sidebar: #1c1c1a;
   --sidebar-foreground: #e0ceba;
   --sidebar-primary: #e0ceba;
-  --sidebar-primary-foreground: #0e0e0d;
-  --sidebar-accent: #141413;
+  --sidebar-primary-foreground: #1a1a18;
+  --sidebar-accent: #1c1c1a;
   --sidebar-accent-foreground: #e0ceba;
   --sidebar-border: rgba(224, 206, 186, 0.24);
   --sidebar-ring: #e0ceba;
   --accent-gold: #e0ceba;
 
   --gradient-hero:
-    radial-gradient(ellipse 75% 60% at 18% 12%, rgba(255, 255, 255, 0.02) 0%, transparent 65%),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.01) 0%, rgba(0, 0, 0, 0.35) 100%);
+    radial-gradient(ellipse 75% 60% at 18% 12%, rgba(255, 255, 255, 0.03) 0%, transparent 65%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.015) 0%, rgba(0, 0, 0, 0.22) 100%);
 
   /* Dark Mode — Pure Black Cards & Champagne Sand Glass Style */
   --sparkle-glow: rgba(224, 206, 186, 0.12);
@@ -408,11 +408,11 @@
 html.dark .bg-tech-grid,
 .dark .bg-honeycomb,
 html.dark .bg-honeycomb {
-  background-color: #0e0e0d;
+  background-color: #222220;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%23E0CEBA' stroke-opacity='0.14' stroke-width='0.55'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse 72% 56% at 15% 8%, rgba(38, 36, 33, 0.22) 0%, transparent 72%),
-    linear-gradient(150deg, #131312 0%, #0e0e0d 52%, #080808 100%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%23E0CEBA' stroke-opacity='0.22' stroke-width='0.55'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 72% 56% at 15% 8%, rgba(224, 206, 186, 0.04) 0%, transparent 72%),
+    linear-gradient(150deg, #282825 0%, #222220 52%, #1b1b19 100%);
   background-position: 0 0, 0 0, 0 0;
   background-size: 56px 97px, 100% 100%, 100% 100%;
   background-repeat: repeat, no-repeat, no-repeat;

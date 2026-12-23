@@ -724,7 +724,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
 
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
-      metaThemeColor.setAttribute("content", themeMode === "dark" ? "#0e0e0d" : "#cfb89e");
+      metaThemeColor.setAttribute("content", themeMode === "dark" ? "#222220" : "#cfb89e");
     }
   }, [themeMode]);
 
@@ -755,7 +755,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       root.classList.add(resolved === "dark" ? "dark" : "theme-sepia");
       const metaThemeColor = document.querySelector('meta[name="theme-color"]');
       if (metaThemeColor) {
-        metaThemeColor.setAttribute("content", resolved === "dark" ? "#0e0e0d" : "#cfb89e");
+        metaThemeColor.setAttribute("content", resolved === "dark" ? "#222220" : "#cfb89e");
       }
     };
     window.addEventListener("resize", syncViewportTheme);
