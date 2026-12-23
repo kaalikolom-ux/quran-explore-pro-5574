@@ -274,7 +274,15 @@ export function ArticleNextReadSlideIn({
           : "opacity-0 translate-y-6 pointer-events-none scale-95"
       }`}
     >
-      <div className="relative flex items-center gap-2.5 w-full rounded-xl border border-[#c4aa82]/70 dark:border-[#b88e58]/45 bg-card/95 dark:bg-[#0d0e11]/95 text-foreground backdrop-blur-md px-3 py-2.5 overflow-hidden group hover:border-[#b88e58]/80 transition-all duration-200 shadow-2xl contain-paint">
+      <div
+        data-next-read-card="true"
+        className="relative z-30 flex items-center gap-2.5 w-full rounded-xl border border-[#8e5a07]/55 dark:border-[#b88e58]/65 bg-[#f3eadc] dark:bg-[#0b0c0e] text-[#17201c] dark:text-[#f0e5d5] px-3 py-2.5 overflow-hidden group hover:border-[#083c32]/70 dark:hover:border-[#ecd599] transition-colors duration-200 shadow-[0_14px_34px_rgba(23,32,28,0.22)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.85)]"
+      >
+        {/* Solid opaque base layer + subtle golden ambient tint (never transparent on hover) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-[#f3eadc] dark:bg-[#0b0c0e]"
+        />
         <PageHeroBackground
           alt={badgeLabel}
           intensity="subtle"

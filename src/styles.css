@@ -1565,7 +1565,7 @@ header .btn-logo-outline:hover,
 }
 
 .card-hover-transparent,
-main [class*="bg-card"][class*="rounded-xl"][class*="border"]:not(button):not(form):not(span):not([class*="inline-flex"]):not([class*="focus-within:"]):not([class*="size-"]):not([class*="max-h-"]):not([class*="z-10"]):not([class*="z-20"]):not([class*="z-30"]):not([class*="z-40"]):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([class*="hover:bg-muted"]):not(.quran-word-card):not([role="dialog"] *) {
+main [class*="bg-card"][class*="rounded-xl"][class*="border"]:not(button):not(form):not(span):not([class*="inline-flex"]):not([class*="focus-within:"]):not([class*="size-"]):not([class*="max-h-"]):not([class*="z-10"]):not([class*="z-20"]):not([class*="z-30"]):not([class*="z-40"]):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([class*="hover:bg-muted"]):not(.quran-word-card):not([role="dialog"] *):not([data-next-read-popup="true"] *) {
   transition:
     background-color 0.22s cubic-bezier(0.4, 0, 0.2, 1),
     border-color 0.22s cubic-bezier(0.4, 0, 0.2, 1),
@@ -1578,7 +1578,7 @@ main [class*="bg-card"][class*="rounded-xl"][class*="border"]:not(button):not(fo
 .ayah-card-container:hover,
 .sparkle-notice-card:hover,
 .card-hover-transparent:hover,
-main [class*="bg-card"][class*="rounded-xl"][class*="border"]:not(button):not(form):not(span):not([class*="inline-flex"]):not([class*="focus-within:"]):not([class*="size-"]):not([class*="max-h-"]):not([class*="z-10"]):not([class*="z-20"]):not([class*="z-30"]):not([class*="z-40"]):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([class*="hover:bg-muted"]):not(.quran-word-card):not([role="dialog"] *):hover,
+main [class*="bg-card"][class*="rounded-xl"][class*="border"]:not(button):not(form):not(span):not([class*="inline-flex"]):not([class*="focus-within:"]):not([class*="size-"]):not([class*="max-h-"]):not([class*="z-10"]):not([class*="z-20"]):not([class*="z-30"]):not([class*="z-40"]):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([class*="hover:bg-muted"]):not(.quran-word-card):not([role="dialog"] *):not([data-next-read-popup="true"] *):hover,
 main [class*="bg-card"][class*="rounded-2xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not(.quran-word-card):not([role="dialog"] *):hover,
 main [class*="bg-card"][class*="rounded-3xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([role="dialog"] *):hover,
 main button[class*="bg-card"][class*="rounded-2xl"][class*="border"]:not([class*="whitespace-normal"]):not([class*="h-11"]):not([role="dialog"] *):hover {
@@ -1604,7 +1604,7 @@ main button[class*="bg-card"][class*="rounded-2xl"][class*="border"]:not([class*
 :root:not(.dark) .ayah-card-container:hover,
 :root:not(.dark) .sparkle-notice-card:hover,
 :root:not(.dark) .card-hover-transparent:hover,
-:root:not(.dark) main [class*="bg-card"][class*="rounded-xl"][class*="border"]:not(button):not(form):not(span):not([class*="inline-flex"]):not([class*="focus-within:"]):not([class*="size-"]):not([class*="max-h-"]):not([class*="z-10"]):not([class*="z-20"]):not([class*="z-30"]):not([class*="z-40"]):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([class*="hover:bg-muted"]):not(.quran-word-card):not([role="dialog"] *):hover,
+:root:not(.dark) main [class*="bg-card"][class*="rounded-xl"][class*="border"]:not(button):not(form):not(span):not([class*="inline-flex"]):not([class*="focus-within:"]):not([class*="size-"]):not([class*="max-h-"]):not([class*="z-10"]):not([class*="z-20"]):not([class*="z-30"]):not([class*="z-40"]):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([class*="hover:bg-muted"]):not(.quran-word-card):not([role="dialog"] *):not([data-next-read-popup="true"] *):hover,
 :root:not(.dark) main [class*="bg-card"][class*="rounded-2xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not(.quran-word-card):not([role="dialog"] *):hover,
 :root:not(.dark) main [class*="bg-card"][class*="rounded-3xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([role="dialog"] *):hover,
 :root:not(.dark) main button[class*="bg-card"][class*="rounded-2xl"][class*="border"]:not([class*="whitespace-normal"]):not([class*="h-11"]):not([role="dialog"] *):hover {
@@ -1620,7 +1620,7 @@ main button[class*="bg-card"][class*="rounded-2xl"][class*="border"]:not([class*
 .dark .ayah-card-container:hover,
 .dark .sparkle-notice-card:hover,
 .dark .card-hover-transparent:hover,
-.dark main [class*="bg-card"][class*="rounded-xl"][class*="border"]:not(button):not(form):not(span):not([class*="inline-flex"]):not([class*="focus-within:"]):not([class*="size-"]):not([class*="max-h-"]):not([class*="z-10"]):not([class*="z-20"]):not([class*="z-30"]):not([class*="z-40"]):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([class*="hover:bg-muted"]):not(.quran-word-card):not([role="dialog"] *):hover,
+.dark main [class*="bg-card"][class*="rounded-xl"][class*="border"]:not(button):not(form):not(span):not([class*="inline-flex"]):not([class*="focus-within:"]):not([class*="size-"]):not([class*="max-h-"]):not([class*="z-10"]):not([class*="z-20"]):not([class*="z-30"]):not([class*="z-40"]):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([class*="hover:bg-muted"]):not(.quran-word-card):not([role="dialog"] *):not([data-next-read-popup="true"] *):hover,
 .dark main [class*="bg-card"][class*="rounded-2xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not(.quran-word-card):not([role="dialog"] *):hover,
 .dark main [class*="bg-card"][class*="rounded-3xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([role="dialog"] *):hover,
 .dark main button[class*="bg-card"][class*="rounded-2xl"][class*="border"]:not([class*="whitespace-normal"]):not([class*="h-11"]):not([role="dialog"] *):hover {
@@ -1636,7 +1636,7 @@ main button[class*="bg-card"][class*="rounded-2xl"][class*="border"]:not([class*
 .hero-3d-compact-card:hover > .page-hero-bg,
 .ayah-card-container:hover > .page-hero-bg,
 .card-hover-transparent:hover > .page-hero-bg,
-main [class*="bg-card"][class*="rounded-xl"][class*="border"]:not(button):not(form):not(span):not([class*="inline-flex"]):not([class*="focus-within:"]):not([class*="size-"]):not([class*="max-h-"]):not([class*="z-10"]):not([class*="z-20"]):not([class*="z-30"]):not([class*="z-40"]):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([class*="hover:bg-muted"]):not(.quran-word-card):not([role="dialog"] *):hover > .page-hero-bg,
+main [class*="bg-card"][class*="rounded-xl"][class*="border"]:not(button):not(form):not(span):not([class*="inline-flex"]):not([class*="focus-within:"]):not([class*="size-"]):not([class*="max-h-"]):not([class*="z-10"]):not([class*="z-20"]):not([class*="z-30"]):not([class*="z-40"]):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([class*="hover:bg-muted"]):not(.quran-word-card):not([role="dialog"] *):not([data-next-read-popup="true"] *):hover > .page-hero-bg,
 main [class*="bg-card"][class*="rounded-2xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not(.quran-word-card):not([role="dialog"] *):hover > .page-hero-bg,
 main [class*="bg-card"][class*="rounded-3xl"][class*="border"]:not(button):not([class*="z-50"]):not([class*="hover:bg-secondary"]):not([role="dialog"] *):hover > .page-hero-bg {
   opacity: 0 !important;
