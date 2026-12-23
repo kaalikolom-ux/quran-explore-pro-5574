@@ -248,98 +248,98 @@
 
   --background: #cfb89e;
   --foreground: #17201c;
-  --card: #edd596;
+  --card: #dce9e0;
   --card-foreground: #17201c;
-  --popover: #f3e0ab;
+  --popover: #e7f0ea;
   --popover-foreground: #17201c;
   --primary: #0b4c3f;
   --primary-foreground: #ffffff;
-  --secondary: #e5cb85;
+  --secondary: #cfe0d5;
   --secondary-foreground: #17201c;
-  --muted: #e5cb85;
+  --muted: #d4e3d9;
   --muted-foreground: #29352f;
-  --accent: #dfc070;
+  --accent: #c4dacb;
   --accent-foreground: #08382e;
   --destructive: #b02a37;
   --destructive-foreground: #ffffff;
-  --border: rgba(104, 68, 14, 0.34);
-  --input: rgba(104, 68, 14, 0.40);
+  --border: rgba(11, 76, 63, 0.24);
+  --input: rgba(11, 76, 63, 0.30);
   --ring: #0b4c3f;
-  --sidebar: #edd596;
+  --sidebar: #dce9e0;
   --sidebar-foreground: #17201c;
   --sidebar-primary: #0b4c3f;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #dfc070;
+  --sidebar-accent: #c4dacb;
   --sidebar-accent-foreground: #0b4c3f;
-  --sidebar-border: rgba(104, 68, 14, 0.30);
+  --sidebar-border: rgba(11, 76, 63, 0.22);
   --sidebar-ring: #0b4c3f;
   --accent-gold: #68440e;
 
   --gradient-hero:
-    radial-gradient(ellipse at top, rgba(237, 213, 150, 0.28) 0%, transparent 65%),
-    linear-gradient(180deg, rgba(184, 142, 88, 0.14) 0%, transparent 72%);
+    radial-gradient(ellipse at top, rgba(220, 233, 224, 0.34) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(11, 76, 63, 0.08) 0%, transparent 72%);
 
-  /* Notice badge & card colors — Radiant Logo Gold (#edd596) & Deep Emerald style */
-  --sparkle-glow: rgba(184, 142, 88, 0.22);
-  --sparkle-border: rgba(104, 68, 14, 0.42);
+  /* Notice badge & card colors — Soft Mint Sage (#dce9e0) & Deep Emerald style */
+  --sparkle-glow: rgba(11, 76, 63, 0.14);
+  --sparkle-border: rgba(11, 76, 63, 0.30);
   --sparkle-bg: linear-gradient(
     135deg,
-    #f3e0aa 0%,
-    #edd596 52%,
-    #e2bf70 100%
+    #e7f0ea 0%,
+    #dce9e0 52%,
+    #cddfd3 100%
   );
   --sparkle-text: #0b4c3f;
-  --sparkle-accent: #68440e;
+  --sparkle-accent: #08382e;
 }
 
-/* ১. লাইট মোড (Warm Champagne Sand #cfb89e, Logo Gold #edd596 Cards & Deep Emerald Theme) */
+/* ১. লাইট মোড (Warm Champagne Sand #cfb89e Background, Soft Mint Sage #dce9e0 Cards & Deep Emerald Theme) */
 .theme-sepia {
   --chrome: #edd596;
   --chrome-foreground: #17201c;
 
   --background: #cfb89e;
   --foreground: #17201c;
-  --card: #edd596;
+  --card: #dce9e0;
   --card-foreground: #17201c;
-  --popover: #f3e0ab;
+  --popover: #e7f0ea;
   --popover-foreground: #17201c;
   --primary: #0b4c3f;
   --primary-foreground: #ffffff;
-  --secondary: #e5cb85;
+  --secondary: #cfe0d5;
   --secondary-foreground: #17201c;
-  --muted: #e5cb85;
+  --muted: #d4e3d9;
   --muted-foreground: #29352f;
-  --accent: #dfc070;
+  --accent: #c4dacb;
   --accent-foreground: #08382e;
   --destructive: #b02a37;
   --destructive-foreground: #ffffff;
-  --border: rgba(104, 68, 14, 0.34);
-  --input: rgba(104, 68, 14, 0.40);
+  --border: rgba(11, 76, 63, 0.24);
+  --input: rgba(11, 76, 63, 0.30);
   --ring: #0b4c3f;
-  --sidebar: #edd596;
+  --sidebar: #dce9e0;
   --sidebar-foreground: #17201c;
   --sidebar-primary: #0b4c3f;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #dfc070;
+  --sidebar-accent: #c4dacb;
   --sidebar-accent-foreground: #0b4c3f;
-  --sidebar-border: rgba(104, 68, 14, 0.30);
+  --sidebar-border: rgba(11, 76, 63, 0.22);
   --sidebar-ring: #0b4c3f;
   --accent-gold: #68440e;
 
   --gradient-hero:
-    radial-gradient(ellipse at top, rgba(237, 213, 150, 0.28) 0%, transparent 65%),
-    linear-gradient(180deg, rgba(184, 142, 88, 0.14) 0%, transparent 72%);
+    radial-gradient(ellipse at top, rgba(220, 233, 224, 0.34) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(11, 76, 63, 0.08) 0%, transparent 72%);
 
-  --sparkle-glow: rgba(184, 142, 88, 0.22);
-  --sparkle-border: rgba(104, 68, 14, 0.42);
+  --sparkle-glow: rgba(11, 76, 63, 0.14);
+  --sparkle-border: rgba(11, 76, 63, 0.30);
   --sparkle-bg: linear-gradient(
     135deg,
-    #f3e0aa 0%,
-    #edd596 52%,
-    #e2bf70 100%
+    #e7f0ea 0%,
+    #dce9e0 52%,
+    #cddfd3 100%
   );
   --sparkle-text: #0b4c3f;
-  --sparkle-accent: #68440e;
+  --sparkle-accent: #08382e;
 }
 
 /* ২. ডার্ক মোড (Warm Matte Charcoal #222220 & Champagne Sand Theme with Pure Black Cards) */
@@ -959,8 +959,8 @@ html.dark,
   border-radius: 9999px;
   font-size: 13px;
   font-weight: 600;
-  border: 1px solid rgba(104, 68, 14, 0.34);
-  background-color: #edd596;
+  border: 1px solid rgba(11, 76, 63, 0.26);
+  background-color: #dce9e0;
   color: #17201c;
   cursor: pointer;
   transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
@@ -972,7 +972,7 @@ html.dark,
 .glossary-cat-btn:hover {
   border-color: rgba(15, 92, 77, 0.55);
   color: #0b473b;
-  background-color: #f4e2ad;
+  background-color: #e7f0ea;
   transform: translateY(-1.5px);
   box-shadow: 0 4px 10px rgba(15, 92, 77, 0.12);
 }
@@ -993,7 +993,7 @@ html.dark,
   font-size: 11px;
   padding: 2px 7px;
   border-radius: 9999px;
-  background-color: #dfc070;
+  background-color: #c4dacb;
   color: #17201c;
   font-weight: 700;
   transition: all 0.18s ease;
@@ -1082,15 +1082,15 @@ html.dark,
 /* Light Mode overrides for 3D Hero Manifesto */
 :root:not(.dark) .hero-3d-compact-card,
 .theme-sepia .hero-3d-compact-card {
-  background: linear-gradient(155deg, rgba(243, 224, 170, 0.96) 0%, rgba(237, 213, 150, 0.96) 55%, rgba(226, 191, 112, 0.95) 100%);
+  background: linear-gradient(155deg, rgba(231, 240, 234, 0.96) 0%, rgba(220, 233, 224, 0.96) 55%, rgba(205, 223, 211, 0.95) 100%);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(104, 68, 14, 0.34);
-  border-top: 1.5px solid rgba(15, 92, 77, 0.35);
-  border-bottom: 2px solid rgba(104, 68, 14, 0.38);
+  border: 1px solid rgba(11, 76, 63, 0.24);
+  border-top: 1.5px solid rgba(15, 92, 77, 0.36);
+  border-bottom: 2px solid rgba(11, 76, 63, 0.30);
   box-shadow:
-    0 10px 24px -4px rgba(23, 32, 28, 0.08),
-    inset 0 1px 1px 0 rgba(255, 249, 230, 0.72);
+    0 10px 24px -4px rgba(11, 76, 63, 0.08),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.72);
 }
 
 :root:not(.dark) .hero-3d-compact-card:hover,
@@ -1314,15 +1314,15 @@ html.dark,
 
 .btn-logo-outline {
   color: #17201c;
-  background: #edd596;
-  border: 1px solid rgba(104, 68, 14, 0.32);
+  background: #dce9e0;
+  border: 1px solid rgba(11, 76, 63, 0.28);
   box-shadow: 0 1px 2px rgba(23, 32, 28, 0.05);
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn-logo-outline:hover {
   color: #0b473b;
-  background: #f4e2ad;
+  background: #e7f0ea;
   border-color: rgba(15, 92, 77, 0.55);
 }
 
@@ -1541,20 +1541,20 @@ header .btn-logo-outline:hover,
   }
 }
 
-/* Light & Dark Card Logo-Gold / Black Finish */
+/* Light & Dark Card Soft Sage-Mint / Black Finish */
 :root:not(.dark) .card-soft,
 :root:not(.dark) .quote-card {
-  background-color: #edd596;
-  background-image: linear-gradient(155deg, #f3e0ab 0%, #edd596 52%, #e4c171 100%);
+  background-color: #dce9e0;
+  background-image: linear-gradient(155deg, #e7f0ea 0%, #dce9e0 52%, #cddfd3 100%);
 }
 
 :root:not(.dark) .article-card {
-  background-color: #edd596;
-  background-image: linear-gradient(155deg, #f3e0ab 0%, #edd596 52%, #e4c171 100%);
+  background-color: #dce9e0;
+  background-image: linear-gradient(155deg, #e7f0ea 0%, #dce9e0 52%, #cddfd3 100%);
 }
 
 :root:not(.dark) .surah-card-num {
-  border: 1px solid rgba(104, 68, 14, 0.24);
+  border: 1px solid rgba(11, 76, 63, 0.22);
 }
 
 /* ========================================================================== */

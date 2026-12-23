@@ -523,7 +523,7 @@ function SettingsPage() {
             <div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#17201c]">
-                  <span className="size-3.5 rounded-full bg-[#edd596] border border-[#0f5c4d] inline-block shadow-xs shrink-0" />
+                  <span className="size-3.5 rounded-full bg-[#dce9e0] border border-[#0f5c4d] inline-block shadow-xs shrink-0" />
                   {lang === "bn" ? "লাইট মোড (ডিফল্ট • স্যামপেইন ও এমারেল্ড)" : "Champagne Sand & Emerald Light (Default)"}
                 </span>
                 <Sun className="size-4 text-[#0f5c4d]" />
