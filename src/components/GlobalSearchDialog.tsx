@@ -220,14 +220,23 @@ export function GlobalSearchDialog({
     });
   };
 
-  const aiPromptSuggestions = [
-    { label: "মহাবিশ্ব সৃষ্টি ও রূপান্তর", q: "মহাবিশ্ব সৃষ্টি ও রূপান্তর" },
-    { label: "লোহা অবতীর্ণের রহস্য ও বিজ্ঞান", q: "লোহা অবতীর্ণের রহস্য" },
-    { label: "সমুদ্রের অন্ধকার ও অভ্যন্তরীণ তরঙ্গ", q: "সমুদ্রের অন্ধকার ও তরঙ্গ" },
-    { label: "ধৈর্য ও আত্মিক প্রশান্তি", q: "ধৈর্য ও মানসিক প্রশান্তি" },
-    { label: "মানব সৃষ্টি ও ভ্রূণতত্ত্বের ধাপ", q: "মানব সৃষ্টি ও ভ্রূণতত্ত্ব" },
-    { label: "আকাশ ও পৃথিবীর নিখুঁত ভারসাম্য", q: "আকাশ ও পৃথিবীর ভারসাম্য" },
-  ];
+  const aiPromptSuggestions = lang === "en"
+    ? [
+        { label: "Creation & Expansion of the Universe", q: "মহাবিশ্ব সৃষ্টি ও রূপান্তর" },
+        { label: "Mystery & Science of Iron Descent", q: "লোহা অবতীর্ণের রহস্য" },
+        { label: "Deep Sea Darkness & Internal Waves", q: "সমুদ্রের অন্ধকার ও তরঙ্গ" },
+        { label: "Patience & Spiritual Peace", q: "ধৈর্য ও মানসিক প্রশান্তি" },
+        { label: "Human Creation & Embryology Stages", q: "মানব সৃষ্টি ও ভ্রূণতত্ত্ব" },
+        { label: "Cosmic Balance of Heavens & Earth", q: "আকাশ ও পৃথিবীর ভারসাম্য" },
+      ]
+    : [
+        { label: "মহাবিশ্ব সৃষ্টি ও রূপান্তর", q: "মহাবিশ্ব সৃষ্টি ও রূপান্তর" },
+        { label: "লোহা অবতীর্ণের রহস্য ও বিজ্ঞান", q: "লোহা অবতীর্ণের রহস্য" },
+        { label: "সমুদ্রের অন্ধকার ও অভ্যন্তরীণ তরঙ্গ", q: "সমুদ্রের অন্ধকার ও তরঙ্গ" },
+        { label: "ধৈর্য ও আত্মিক প্রশান্তি", q: "ধৈর্য ও মানসিক প্রশান্তি" },
+        { label: "মানব সৃষ্টি ও ভ্রূণতত্ত্বের ধাপ", q: "মানব সৃষ্টি ও ভ্রূণতত্ত্ব" },
+        { label: "আকাশ ও পৃথিবীর নিখুঁত ভারসাম্য", q: "আকাশ ও পৃথিবীর ভারসাম্য" },
+      ];
 
   // 3.5. Greentech Root / Lemma / Exact Word concordance matches
   const lexiconHits = useMemo(() => {
@@ -251,7 +260,7 @@ export function GlobalSearchDialog({
       return (
         <div className="py-10 text-center text-xs text-muted-foreground flex flex-col items-center gap-2">
           <Loader2 className="size-5 animate-spin text-primary" />
-          <span>কুরআনিক রূট ও মূল শব্দভাণ্ডার লোড হচ্ছে...</span>
+          <span>{lang === "en" ? "Loading Quranic roots & lexicon..." : "কুরআনিক রূট ও মূল শব্দভাণ্ডার লোড হচ্ছে..."}</span>
         </div>
       );
     }
@@ -272,10 +281,14 @@ export function GlobalSearchDialog({
             {isDictLoading ? (
               <>
                 <Loader2 className="size-5 animate-spin text-primary mx-auto" />
-                <span>কুরআনিক শব্দভাণ্ডার অনুসন্ধান করা হচ্ছে...</span>
+                <span>{lang === "en" ? "Searching Quranic lexicon..." : "কুরআনিক শব্দভাণ্ডার অনুসন্ধান করা হচ্ছে..."}</span>
               </>
             ) : (
-              <p>"{query}" এর জন্য কোনো রূট বা আরবি শব্দ পাওয়া যায়নি।</p>
+              <p>
+                {lang === "en"
+                  ? `No root or Arabic word found for "${query}".`
+                  : `"${query}" এর জন্য কোনো রূট বা আরবি শব্দ পাওয়া যায়নি।`}
+              </p>
             )}
           </div>
         );
@@ -328,7 +341,7 @@ export function GlobalSearchDialog({
             >
               <div className="min-w-0">
                 <span className="text-[10px] font-bold uppercase text-[#8a6212] dark:text-[#ecd599] block">
-                  রূট (Root Concordance)
+                  {lang === "en" ? "Root Concordance" : "রূট (Root Concordance)"}
                 </span>
                 <span className="arabic text-xl font-bold text-foreground">
                   {formatRootSpaced(r.rootNorm)}
@@ -364,7 +377,7 @@ export function GlobalSearchDialog({
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <span className="text-[10px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">
-                    মূল শব্দ
+                    {lang === "en" ? "Lemma" : "মূল শব্দ"}
                   </span>
                   {l.rootFormatted && (
                     <span className="text-[10px] text-muted-foreground arabic">
@@ -382,7 +395,7 @@ export function GlobalSearchDialog({
                 </div>
                 {l.meaningBn && (
                   <span className="block text-[11px] text-muted-foreground truncate">
-                    {l.meaningBn} · {localNumber(l.ayahsCount, lang)} আয়াত ({localNumber(l.count, lang)} বার)
+                    {l.meaningBn} · {localNumber(l.ayahsCount, lang)} {lang === "en" ? "ayahs" : "আয়াত"} ({localNumber(l.count, lang)} {lang === "en" ? "times" : "বার"})
                   </span>
                 )}
               </div>
@@ -410,7 +423,7 @@ export function GlobalSearchDialog({
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-1.5 py-0.5 rounded">
-                    হুবহু শব্দ
+                    {lang === "en" ? "Exact Word" : "হুবহু শব্দ"}
                   </span>
                   {w.rootFormatted && (
                     <span className="text-[10px] text-muted-foreground arabic">
@@ -428,7 +441,7 @@ export function GlobalSearchDialog({
                 </div>
                 <span className="block text-[11px] text-muted-foreground truncate">
                   {w.meaningBn ? `${w.meaningBn} · ` : ""}
-                  {localNumber(w.ayahsCount, lang)} আয়াত ({localNumber(w.count, lang)} বার)
+                  {localNumber(w.ayahsCount, lang)} {lang === "en" ? "ayahs" : "আয়াত"} ({localNumber(w.count, lang)} {lang === "en" ? "times" : "বার"})
                 </span>
               </div>
               <ArrowRight className="size-4 text-primary shrink-0 ml-2" />
@@ -735,7 +748,7 @@ export function GlobalSearchDialog({
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
             }`}
           >
-            <Sparkles className="size-3 text-amber-400" /> বিষয়ভিত্তিক অন্বেষা ({matchedTopics.length})
+            <Sparkles className="size-3 text-amber-400" /> {lang === "en" ? "Topics" : "বিষয়ভিত্তিক অন্বেষা"} ({matchedTopics.length})
           </button>
           <button
             onClick={() => setActiveTab("surahs")}
@@ -745,7 +758,7 @@ export function GlobalSearchDialog({
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
             }`}
           >
-            <BookOpen className="size-3" /> সুরা ও আয়াত ({matchedSurahs.length})
+            <BookOpen className="size-3" /> {lang === "en" ? "Surahs & Ayahs" : "সুরা ও আয়াত"} ({matchedSurahs.length})
           </button>
           <button
             onClick={() => setActiveTab("lexicon")}
@@ -755,7 +768,7 @@ export function GlobalSearchDialog({
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
             }`}
           >
-            <BookA className="size-3" /> রূট ও শব্দ {cleanQ && totalLexiconHits > 0 ? `(${totalLexiconHits})` : ""}
+            <BookA className="size-3" /> {lang === "en" ? "Roots & Words" : "রূট ও শব্দ"} {cleanQ && totalLexiconHits > 0 ? `(${totalLexiconHits})` : ""}
           </button>
         </div>
 
@@ -767,7 +780,9 @@ export function GlobalSearchDialog({
             <div className="flex items-center justify-between p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-foreground">
               <div className="flex items-center gap-2">
                 <Sparkles className="size-4 text-amber-500 shrink-0" />
-                <span className="text-muted-foreground">আপনি কি এটি খুঁজছেন?</span>
+                <span className="text-muted-foreground">
+                  {lang === "en" ? "Did you mean?" : "আপনি কি এটি খুঁজছেন?"}
+                </span>
                 <button
                   onClick={() => setQuery(didYouMean)}
                   className="font-bold text-primary hover:underline cursor-pointer"
@@ -779,7 +794,7 @@ export function GlobalSearchDialog({
                 onClick={() => setQuery(didYouMean)}
                 className="text-[11px] font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded cursor-pointer transition-colors"
               >
-                প্রয়োগ করুন
+                {lang === "en" ? "Apply" : "প্রয়োগ করুন"}
               </button>
             </div>
           )}
@@ -798,13 +813,15 @@ export function GlobalSearchDialog({
                         {lang === "bn" ? "তাৎক্ষণিক আয়াত ফলাফল" : "Direct Verse Jump"}
                       </span>
                       <span className="text-[10px] bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold px-2 py-0.5 rounded-full">
-                        ০ms instant
+                        {lang === "en" ? "0ms instant" : "০ms instant"}
                       </span>
                     </div>
                     <h3 className="text-base sm:text-lg font-bold text-foreground">
                       {lang === "bn" ? matchedSurahs[0].name_bn : matchedSurahs[0].name_en} —{" "}
                       <span className="text-[#b88e58] font-serif">
-                        {localNumber(matchedSurahs[0].targetAyah, lang)} নং আয়াত
+                        {lang === "en"
+                          ? `Ayah ${matchedSurahs[0].targetAyah}`
+                          : `${localNumber(matchedSurahs[0].targetAyah, lang)} নং আয়াত`}
                       </span>
                     </h3>
                     <p className="text-xs text-muted-foreground truncate">

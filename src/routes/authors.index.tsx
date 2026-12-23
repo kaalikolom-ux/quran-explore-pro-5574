@@ -267,7 +267,9 @@ function AuthorsDirectoryPage() {
       ) : authorsList.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border p-12 text-center space-y-3">
           <User className="mx-auto size-10 text-muted-foreground/50" />
-          <p className="text-sm text-muted-foreground">কোনো লেখকের প্রোফাইল পাওয়া যায়নি।</p>
+          <p className="text-sm text-muted-foreground">
+            {lang === "en" ? "No author profiles found." : "কোনো লেখকের প্রোফাইল পাওয়া যায়নি।"}
+          </p>
         </div>
       ) : (
         <>

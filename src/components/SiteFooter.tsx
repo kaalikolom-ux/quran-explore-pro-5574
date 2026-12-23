@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { usePrefs } from "@/lib/prefs";
 import { getSurahSlugParam } from "@/lib/quranSlugs";
 import { useMenuItems } from "@/lib/menu";
-import { useFooterSettings, useSocialMediaSettings } from "@/lib/site";
+import { DEFAULT_FOOTER_SETTINGS, useFooterSettings, useSocialMediaSettings } from "@/lib/site";
 import { SocialLinks } from "@/components/SocialLinks";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -141,7 +141,12 @@ export function SiteFooter() {
           </Link>
 
           <p className="mt-3 text-sm leading-relaxed text-zinc-300 font-normal">
-            {footerSettings?.aboutText || t("tagline")}
+            {lang === "en"
+              ? footerSettings?.aboutText_en ||
+                (footerSettings?.aboutText && !/[\u0980-\u09FF]/.test(footerSettings.aboutText)
+                  ? footerSettings.aboutText
+                  : DEFAULT_FOOTER_SETTINGS.aboutText_en || t("tagline"))
+              : footerSettings?.aboutText || DEFAULT_FOOTER_SETTINGS.aboutText || t("tagline")}
           </p>
 
           {/* ফুটারের সর্ব বামের কলামের নিচে সোশ্যাল মিডিয়া আইকন এড/প্রদর্শন */}

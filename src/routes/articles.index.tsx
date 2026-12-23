@@ -679,7 +679,9 @@ function ArticlesIndexPage() {
         <div className="mb-6 flex items-center justify-between p-3 rounded-xl border border-primary/30 bg-primary/5 text-xs">
           <div className="flex items-center gap-2">
             <Sparkles className="size-4 text-primary" />
-            <span>অনুসন্ধান ফলাফল: <strong>"{decodeURIComponent(searchQuery)}"</strong></span>
+            <span>
+              {lang === "en" ? "Search results:" : "অনুসন্ধান ফলাফল:"} <strong>&quot;{decodeURIComponent(searchQuery)}&quot;</strong>
+            </span>
           </div>
           <button
             type="button"
@@ -689,7 +691,7 @@ function ArticlesIndexPage() {
             }}
             className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
           >
-            <X className="size-3.5" /> সার্চ মুছুন
+            <X className="size-3.5" /> {lang === "en" ? "Clear Search" : "সার্চ মুছুন"}
           </button>
         </div>
       )}
@@ -699,7 +701,10 @@ function ArticlesIndexPage() {
         <div className="mb-6 flex items-center justify-between p-3 rounded-xl border border-primary/30 bg-primary/5 text-xs">
           <div className="flex items-center gap-2">
             <User className="size-4 text-primary" />
-            <span>লেখক ফিল্টার: <strong>{lang === "en" && activeAuthorObj.name_en ? activeAuthorObj.name_en : activeAuthorObj.name_bn}</strong></span>
+            <span>
+              {lang === "en" ? "Author filter:" : "লেখক ফিল্টার:"}{" "}
+              <strong>{lang === "en" && activeAuthorObj.name_en ? activeAuthorObj.name_en : activeAuthorObj.name_bn}</strong>
+            </span>
           </div>
           <button
             type="button"
@@ -709,7 +714,7 @@ function ArticlesIndexPage() {
             }}
             className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
           >
-            <X className="size-3.5" /> ফিল্টার মুছুন
+            <X className="size-3.5" /> {lang === "en" ? "Clear Filter" : "ফিল্টার মুছুন"}
           </button>
         </div>
       )}
@@ -719,7 +724,10 @@ function ArticlesIndexPage() {
         <div className="mb-6 flex items-center justify-between p-3 rounded-xl border border-primary/30 bg-primary/5 text-xs">
           <div className="flex items-center gap-2">
             <Layers className="size-4 text-primary" />
-            <span>বিষয় ফিল্টার: <strong className="text-primary font-semibold">{lang === "en" && activeTopicObj.name_en ? activeTopicObj.name_en : activeTopicObj.name_bn}</strong></span>
+            <span>
+              {lang === "en" ? "Topic filter:" : "বিষয় ফিল্টার:"}{" "}
+              <strong className="text-primary font-semibold">{lang === "en" && activeTopicObj.name_en ? activeTopicObj.name_en : activeTopicObj.name_bn}</strong>
+            </span>
             <Link to="/articles/topics" className="ml-2 text-primary hover:underline font-medium">
               ({lang === "bn" ? "সব বিষয় দেখুন →" : "View All Topics →"})
             </Link>
@@ -732,7 +740,7 @@ function ArticlesIndexPage() {
             }}
             className="flex items-center gap-1 text-xs text-muted-foreground hover:text-destructive cursor-pointer transition-colors"
           >
-            <X className="size-3.5" /> বিষয় ফিল্টার মুছুন
+            <X className="size-3.5" /> {lang === "en" ? "Clear Topic Filter" : "বিষয় ফিল্টার মুছুন"}
           </button>
         </div>
       )}
@@ -742,7 +750,9 @@ function ArticlesIndexPage() {
         <div className="mb-6 flex items-center justify-between p-3 rounded-xl border border-primary/30 bg-primary/5 text-xs">
           <div className="flex items-center gap-2">
             <TagIcon className="size-4 text-primary" />
-            <span>ট্যাগ ফিল্টার: <strong className="text-primary font-semibold">#{activeDisplayTag}</strong></span>
+            <span>
+              {lang === "en" ? "Tag filter:" : "ট্যাগ ফিল্টার:"} <strong className="text-primary font-semibold">#{activeDisplayTag}</strong>
+            </span>
           </div>
           <button
             type="button"
@@ -752,7 +762,7 @@ function ArticlesIndexPage() {
             }}
             className="flex items-center gap-1 text-xs text-muted-foreground hover:text-destructive cursor-pointer transition-colors"
           >
-            <X className="size-3.5" /> ট্যাগ ফিল্টার মুছুন
+            <X className="size-3.5" /> {lang === "en" ? "Clear Tag Filter" : "ট্যাগ ফিল্টার মুছুন"}
           </button>
         </div>
       )}
@@ -772,7 +782,7 @@ function ArticlesIndexPage() {
                 : "bg-secondary/60 text-muted-foreground hover:bg-secondary hover:text-foreground"
             }`}
           >
-            সকল ({isAdmin && !adminVisitorPreview ? allArticles.length : publicVisibleArticles.length})
+            {lang === "en" ? "All" : "সকল"} ({isAdmin && !adminVisitorPreview ? allArticles.length : publicVisibleArticles.length})
           </button>
           {categories
             .filter(

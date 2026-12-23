@@ -757,7 +757,7 @@ export function SiteHeader() {
                 className="hover:underline inline-flex items-center gap-1.5"
               >
                 <span>{headerSettings.announcement.text}</span>
-                <span className="text-[10px] opacity-80 underline">বিস্তারিত →</span>
+                <span className="text-[10px] opacity-80 underline">{lang === "en" ? "Details →" : "বিস্তারিত →"}</span>
               </a>
             ) : (
               <span>{headerSettings.announcement.text}</span>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Zap, Sliders } from "lucide-react";
+import { usePrefs } from "@/lib/prefs";
 
 const AyahPhotoCardGenerator = lazy(() =>
   import("@/components/AyahPhotoCardGenerator").then((m) => ({
@@ -82,6 +83,8 @@ export const Route = createFileRoute("/photocard")({
 });
 
 function PhotocardRouteComponent() {
+  const { lang } = usePrefs();
+  const isEn = lang === "en";
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const [activeMode, setActiveMode] = useState<"lite" | "pro">(
@@ -128,7 +131,7 @@ function PhotocardRouteComponent() {
             }`}
           >
             <Zap className="size-4" />
-            <span>সহজ ফটোকার্ড (Lite)</span>
+            <span>{isEn ? "Simple Photocard (Lite)" : "সহজ ফটোকার্ড (Lite)"}</span>
           </button>
           <button
             type="button"
@@ -140,7 +143,7 @@ function PhotocardRouteComponent() {
             }`}
           >
             <Sliders className="size-4" />
-            <span>প্রো ফটোকার্ড (Pro)</span>
+            <span>{isEn ? "Pro Photocard (Studio)" : "প্রো ফটোকার্ড (Pro)"}</span>
           </button>
         </div>
       </div>
@@ -150,7 +153,7 @@ function PhotocardRouteComponent() {
         <Suspense
           fallback={
             <div className="mx-auto max-w-3xl px-4 py-12 text-center text-sm text-muted-foreground">
-              ফটোকার্ড স্টুডিও লোড হচ্ছে...
+              {isEn ? "Loading Photocard Studio..." : "ফটোকার্ড স্টুডিও লোড হচ্ছে..."}
             </div>
           }
         >
@@ -172,10 +175,12 @@ function PhotocardRouteComponent() {
       ) : (
         <section className="mx-auto max-w-3xl px-4 py-10 text-center space-y-2">
           <h1 className="text-xl sm:text-2xl font-bold font-serif text-foreground">
-            কুরআন আয়াত ফটোকার্ড জেনারেটর
+            {isEn ? "Quran Ayah Photocard Generator" : "কুরআন আয়াত ফটোকার্ড জেনারেটর"}
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground">
-            পবিত্র কুরআনের যেকোনো সুরার নির্দিষ্ট আয়াতের শব্দে শব্দে ও পূর্ণ অনুবাদসহ ফটোকার্ড তৈরি করুন।
+            {isEn
+              ? "Create and share high-resolution Quran Ayah photocards with word-by-word meanings and full translations."
+              : "পবিত্র কুরআনের যেকোনো সুরার নির্দিষ্ট আয়াতের শব্দে শব্দে ও পূর্ণ অনুবাদসহ ফটোকার্ড তৈরি করুন।"}
           </p>
         </section>
       )}

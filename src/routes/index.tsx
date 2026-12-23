@@ -601,11 +601,14 @@ function HomePage() {
                           <p className="text-xs font-bold text-foreground truncate">
                             {filtered[0].name_simple} —{" "}
                             <span className="text-[#b88e58] font-bold">
-                              {localNumber(searchAyahTarget.ayah, lang)} নং আয়াত
+                              {lang === "en"
+                                ? `Ayah ${searchAyahTarget.ayah}`
+                                : `${localNumber(searchAyahTarget.ayah, lang)} নং আয়াত`}
                             </span>
                           </p>
                           <p className="text-[11px] text-muted-foreground truncate">
-                            {filtered[0].translated_name?.name || ""} · তাত্ক্ষণিক জাম্প
+                            {filtered[0].translated_name?.name || ""}{" "}
+                            {lang === "en" ? "· Instant jump" : "· তাত্ক্ষণিক জাম্প"}
                           </p>
                         </div>
                       </div>
@@ -622,7 +625,7 @@ function HomePage() {
                         }}
                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] font-bold text-xs shadow-sm transition-transform active:scale-95 shrink-0 cursor-pointer"
                       >
-                        <span>যান</span>
+                        <span>{lang === "en" ? "Go" : "যান"}</span>
                         <ArrowRight className="size-3.5" />
                         <kbd className="hidden sm:inline-block ml-0.5 text-[9px] opacity-80">↵</kbd>
                       </button>
@@ -630,7 +633,9 @@ function HomePage() {
                   ) : filtered.length > 0 ? (
                     <div className="space-y-1">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground px-1">
-                        সুরা ফলাফল ({filtered.length})
+                        {lang === "en"
+                          ? `Surah Results (${filtered.length})`
+                          : `সুরা ফলাফল (${filtered.length})`}
                       </p>
                       <div className="max-h-48 overflow-y-auto space-y-1">
                         {filtered.slice(0, 4).map((c: any) => (
@@ -657,14 +662,16 @@ function HomePage() {
                     </div>
                   ) : (
                     <div className="p-3 text-center space-y-2">
-                      <p className="text-xs text-muted-foreground">সরাসরি সুরা বা আয়াত মেলেনি</p>
+                      <p className="text-xs text-muted-foreground">
+                        {lang === "en" ? "No exact Surah or Ayah match" : "সরাসরি সুরা বা আয়াত মেলেনি"}
+                      </p>
                       <button
                         type="button"
                         onClick={() => handleOpenSearchWith(term)}
                         className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold cursor-pointer"
                       >
                         <Search className="size-3" />
-                        <span>গ্লোবাল সার্চে খুঁজুন</span>
+                        <span>{lang === "en" ? "Search in Global Search" : "গ্লোবাল সার্চে খুঁজুন"}</span>
                       </button>
                     </div>
                   )}
@@ -855,7 +862,9 @@ function HomePage() {
                         {lang === "en" ? topic.category_en : topic.category_bn}
                       </span>
                       <span className="text-[11px] text-muted-foreground font-medium">
-                        {localNumber(topic.refCount, lang)}টি রেফারেন্স
+                        {lang === "en"
+                          ? `${topic.refCount} references`
+                          : `${localNumber(topic.refCount, lang)}টি রেফারেন্স`}
                       </span>
                     </div>
                     <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors">

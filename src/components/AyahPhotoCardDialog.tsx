@@ -9,6 +9,7 @@ import {
 import { Zap, Sliders } from "lucide-react";
 import { AyahPhotoCardGenerator } from "./AyahPhotoCardGenerator";
 import { AyahPhotoCardLiteGenerator } from "./AyahPhotoCardLiteGenerator";
+import { usePrefs } from "@/lib/prefs";
 import type { QuranAyah } from "@/components/SurahReaderClient";
 
 export interface AyahPhotoCardDialogProps {
@@ -28,6 +29,8 @@ export function AyahPhotoCardDialog({
   initialToAyah,
   ayahsData,
 }: AyahPhotoCardDialogProps) {
+  const { lang } = usePrefs();
+  const isEn = lang === "en";
   const [dialogMode, setDialogMode] = useState<"lite" | "pro">("lite");
 
   if (!open) return null;
@@ -36,9 +39,11 @@ export function AyahPhotoCardDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-[1400px] w-[98vw] max-h-[96vh] overflow-y-auto p-2 sm:p-5 md:p-6 bg-card border-border shadow-2xl rounded-2xl">
         <DialogHeader className="sr-only">
-          <DialogTitle>কুরআন আয়াত ফটোকার্ড পপ-আপ</DialogTitle>
+          <DialogTitle>{isEn ? "Quran Ayah Photocard Studio" : "কুরআন আয়াত ফটোকার্ড পপ-আপ"}</DialogTitle>
           <DialogDescription>
-            সহজ অথবা প্রো মোডে দৃষ্টিনন্দন আয়াত ফটোকার্ড তৈরি ও শেয়ার করুন।
+            {isEn
+              ? "Create and share high-resolution Quran Ayah photocards in Lite or Pro Studio mode."
+              : "সহজ অথবা প্রো মোডে দৃষ্টিনন্দন আয়াত ফটোকার্ড তৈরি ও শেয়ার করুন।"}
           </DialogDescription>
         </DialogHeader>
 
@@ -54,7 +59,7 @@ export function AyahPhotoCardDialog({
             }`}
           >
             <Zap className="size-3.5" />
-            <span>সহজ (Lite)</span>
+            <span>{isEn ? "Simple (Lite)" : "সহজ (Lite)"}</span>
           </button>
           <button
             type="button"
@@ -66,7 +71,7 @@ export function AyahPhotoCardDialog({
             }`}
           >
             <Sliders className="size-3.5" />
-            <span>প্রো (Pro Studio)</span>
+            <span>{isEn ? "Pro Studio" : "প্রো (Pro Studio)"}</span>
           </button>
         </div>
 

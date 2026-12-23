@@ -224,16 +224,16 @@ function DictionaryIndexPage() {
                     )}
                   </div>
                   <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary shrink-0">
-                    {toBnDigits(item.total_occurrences)} বার
+                    {lang === "en" ? `${item.total_occurrences} times` : `${toBnDigits(item.total_occurrences)} বার`}
                   </span>
                 </div>
                 <p className="text-xs sm:text-[13px] font-medium text-foreground/90 line-clamp-2">
-                  {item.primary_meanings_bn || "কুরআনিক শব্দমূল বিশ্লেষণ"}
+                  {item.primary_meanings_bn || (lang === "en" ? "Quranic Root Analysis" : "কুরআনিক শব্দমূল বিশ্লেষণ")}
                 </p>
                 <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1">
-                  <span>{toBnDigits(item.ayahs_count)}টি আয়াত</span>
+                  <span>{lang === "en" ? `${item.ayahs_count} verses` : `${toBnDigits(item.ayahs_count)}টি আয়াত`}</span>
                   <span className="inline-flex items-center gap-0.5 text-primary font-semibold group-hover:translate-x-0.5 transition-transform">
-                    বিস্তারিত <ArrowUpRight className="size-3" />
+                    {lang === "en" ? "Details" : "বিস্তারিত"} <ArrowUpRight className="size-3" />
                   </span>
                 </div>
               </Link>

@@ -254,7 +254,7 @@ function AuthorDetailPage() {
   if (isLoading && !author) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-20 text-center text-xs text-muted-foreground">
-        লেখক প্রোফাইল ও পোস্ট লোড হচ্ছে...
+        {lang === "en" ? "Loading author profile & posts..." : "লেখক প্রোফাইল ও পোস্ট লোড হচ্ছে..."}
       </div>
     );
   }
@@ -262,10 +262,12 @@ function AuthorDetailPage() {
   if (!author) {
     return (
       <div className="mx-auto max-w-md px-4 py-20 text-center space-y-4">
-        <p className="text-muted-foreground text-sm">লেখক প্রোফাইলটি খুঁজে পাওয়া যায়নি।</p>
+        <p className="text-muted-foreground text-sm">
+          {lang === "en" ? "Author profile not found." : "লেখক প্রোফাইলটি খুঁজে পাওয়া যায়নি।"}
+        </p>
         <Button asChild variant="outline" size="sm">
           <Link to="/authors">
-            <ArrowLeft className="size-4 mr-1.5" /> সকল লেখকবৃন্দ
+            <ArrowLeft className="size-4 mr-1.5" /> {lang === "en" ? "All Authors" : "সকল লেখকবৃন্দ"}
           </Link>
         </Button>
       </div>
@@ -280,7 +282,7 @@ function AuthorDetailPage() {
       <div>
         <Button asChild variant="ghost" size="sm" className="-ml-2 text-xs">
           <Link to="/authors">
-            <ArrowLeft className="size-3.5 mr-1" /> সকল লেখকবৃন্দ
+            <ArrowLeft className="size-3.5 mr-1" /> {lang === "en" ? "All Authors" : "সকল লেখকবৃন্দ"}
           </Link>
         </Button>
       </div>
@@ -320,12 +322,16 @@ function AuthorDetailPage() {
       <div className="space-y-6">
         <div id="author-articles-section" className="scroll-mt-6" />
         <h2 className="text-lg font-bold text-foreground font-serif">
-          {name} এর প্রকাশিত রচনাবলী ({toBnDigits(authorArticles.length, lang !== "en")})
+          {lang === "en"
+            ? `Published Articles by ${name} (${authorArticles.length})`
+            : `${name} এর প্রকাশিত রচনাবলী (${toBnDigits(authorArticles.length, lang !== "en")})`}
         </h2>
 
         {authorArticles.length === 0 ? (
           <div className="rounded-xl border border-dashed border-border/70 p-10 text-center text-xs text-muted-foreground">
-            এই লেখকের কোনো প্রকাশিত আর্টিকেল পাওয়া যায়নি।
+            {lang === "en"
+              ? "No published articles found for this author."
+              : "এই লেখকের কোনো প্রকাশিত আর্টিকেল পাওয়া যায়নি।"}
           </div>
         ) : (
           <>

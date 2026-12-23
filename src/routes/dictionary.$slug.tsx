@@ -166,13 +166,13 @@ function DictionaryTermPage() {
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#0f5c4d]/10 dark:bg-white/10 border border-[#0f5c4d]/30 dark:border-[#e0ceba]/30 px-3 py-0.5 font-bold text-[#0f5c4d] dark:text-[#e0ceba]">
                   <BookOpen className="size-3.5" />
-                  <span>কুরআনিক আরবি মূলধাতু (Root Word)</span>
+                  <span>{lang === "en" ? "Quranic Arabic Root Word" : "কুরআনিক আরবি মূলধাতু (Root Word)"}</span>
                 </span>
                 <span className="rounded-full bg-primary/10 text-primary px-3 py-0.5 font-bold">
-                  মোট ব্যবহার: {toBnDigits(entry.total_occurrences)} বার
+                  {lang === "en" ? `Total occurrences: ${entry.total_occurrences}` : `মোট ব্যবহার: ${toBnDigits(entry.total_occurrences)} বার`}
                 </span>
                 <span className="rounded-full bg-muted px-3 py-0.5 font-medium text-foreground">
-                  {toBnDigits(entry.ayahs_count)}টি আয়াতে উপস্থিত
+                  {lang === "en" ? `Appears in ${entry.ayahs_count} verses` : `${toBnDigits(entry.ayahs_count)}টি আয়াতে উপস্থিত`}
                 </span>
               </div>
 
@@ -183,7 +183,7 @@ function DictionaryTermPage() {
                       {entry.root_formatted || entry.root}
                     </span>
                     <span className="text-lg sm:text-2xl text-foreground/90 font-sans">
-                      — {entry.primary_meanings_bn || "কুরআনিক পরিভাষা"}
+                      — {entry.primary_meanings_bn || (lang === "en" ? "Quranic Term" : "কুরআনিক পরিভাষা")}
                     </span>
                   </h1>
                 </div>
@@ -191,7 +191,9 @@ function DictionaryTermPage() {
 
               {entry.grammar_types && entry.grammar_types.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="text-xs font-semibold text-muted-foreground mr-1">ব্যাকরণিক রূপ:</span>
+                  <span className="text-xs font-semibold text-muted-foreground mr-1">
+                    {lang === "en" ? "Grammar forms:" : "ব্যাকরণিক রূপ:"}
+                  </span>
                   {entry.grammar_types.map((g, i) => (
                     <span
                       key={i}
@@ -210,7 +212,7 @@ function DictionaryTermPage() {
             <section className="rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.04] p-5 space-y-3">
               <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-bold text-sm">
                 <Microscope className="size-4" />
-                <h2>বিজ্ঞানভিত্তিক ও সমসাময়িক পরিভাষা বিশ্লেষণ (Scientific Analysis)</h2>
+                <h2>{lang === "en" ? "Scientific & Contextual Terminology Analysis" : "বিজ্ঞানভিত্তিক ও সমসাময়িক পরিভাষা বিশ্লেষণ (Scientific Analysis)"}</h2>
               </div>
               <div className="space-y-3">
                 {scientificNotes.map((note) => (
@@ -232,7 +234,9 @@ function DictionaryTermPage() {
                           className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
                         >
                           <span>
-                            {SURAH_META_MAP[note.surah]?.name_bn} ({toBnDigits(note.surah)}:{toBnDigits(note.ayah)})
+                            {lang === "en"
+                              ? `${SURAH_META_MAP[note.surah]?.name_en} (${note.surah}:${note.ayah})`
+                              : `${SURAH_META_MAP[note.surah]?.name_bn} (${toBnDigits(note.surah)}:${toBnDigits(note.ayah)})`}
                           </span>
                           <ArrowUpRight className="size-3.5" />
                         </Link>
@@ -261,7 +265,9 @@ function DictionaryTermPage() {
                 <div className="flex items-center gap-2">
                   <Sparkles className="size-4 text-primary" />
                   <h2 className="text-base font-bold text-foreground">
-                    কুরআনে ব্যবহৃত গঠিত শব্দরূপসমূহ ({toBnDigits(entry.derived_words.length)}টি)
+                    {lang === "en"
+                      ? `Derived Word Forms in the Quran (${entry.derived_words.length})`
+                      : `কুরআনে ব্যবহৃত গঠিত শব্দরূপসমূহ (${toBnDigits(entry.derived_words.length)}টি)`}
                   </h2>
                 </div>
               </div>
@@ -285,18 +291,18 @@ function DictionaryTermPage() {
                       </div>
                       {w.count ? (
                         <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-muted text-foreground">
-                          {toBnDigits(w.count)} বার
+                          {lang === "en" ? `${w.count}x` : `${toBnDigits(w.count)} বার`}
                         </span>
                       ) : null}
                     </div>
                     {w.pronunciation_bn && (
                       <p className="text-xs font-semibold text-[#b88e58] dark:text-[#ecd599]">
-                        উচ্চারণ: {w.pronunciation_bn}
+                        {lang === "en" ? "Pronunciation:" : "উচ্চারণ:"} {w.pronunciation_bn}
                       </p>
                     )}
                     {w.meaning_bn && (
                       <p className="text-xs sm:text-sm text-foreground/90 font-medium">
-                        অর্থ: {w.meaning_bn}
+                        {lang === "en" ? "Meaning:" : "অর্থ:"} {w.meaning_bn}
                       </p>
                     )}
                     {w.sampleAyahs && w.sampleAyahs.length > 0 && (
@@ -327,7 +333,9 @@ function DictionaryTermPage() {
           {sampleVerses.length > 0 && (
             <section className="space-y-3">
               <h2 className="text-base sm:text-lg font-bold text-foreground border-b border-border/60 pb-2">
-                এই শব্দমূল সম্বলিত প্রধান আয়াত ও অনুবাদ
+                {lang === "en"
+                  ? "Key Verses Containing This Root Word"
+                  : "এই শব্দমূল সম্বলিত প্রধান আয়াত ও অনুবাদ"}
               </h2>
               <div className="space-y-3">
                 {sampleVerses.map((sv) => {
@@ -344,7 +352,9 @@ function DictionaryTermPage() {
                           className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-primary hover:underline"
                         >
                           <span>
-                            সূরা {sv.surahNameBn} ({toBnDigits(sv.surah)}:{toBnDigits(sv.ayah)})
+                            {lang === "en"
+                              ? `Surah ${SURAH_META_MAP[sv.surah]?.name_en || sv.surah} (${sv.surah}:${sv.ayah})`
+                              : `সূরা ${sv.surahNameBn} (${toBnDigits(sv.surah)}:${toBnDigits(sv.ayah)})`}
                           </span>
                           <ArrowUpRight className="size-3.5" />
                         </Link>
@@ -353,7 +363,7 @@ function DictionaryTermPage() {
                           params={{ id: sParam }}
                           className="text-[11px] text-muted-foreground hover:text-primary"
                         >
-                          সম্পূর্ণ সূরা পড়ুন →
+                          {lang === "en" ? "Read Full Surah →" : "সম্পূর্ণ সূরা পড়ুন →"}
                         </Link>
                       </div>
                       {sv.arabicText && (
@@ -368,7 +378,9 @@ function DictionaryTermPage() {
                       )}
                       {sv.scientificBn && sv.scientificBn !== "—" && (
                         <p className="text-xs sm:text-sm text-emerald-800 dark:text-emerald-300 bg-emerald-500/5 rounded-xl p-2.5 border border-emerald-500/20 leading-relaxed">
-                          <span className="font-bold mr-1">বৈজ্ঞানিক অনুবাদ:</span>
+                          <span className="font-bold mr-1">
+                            {lang === "en" ? "Scientific Translation:" : "বৈজ্ঞানিক অনুবাদ:"}
+                          </span>
                           {sv.scientificBn}
                         </p>
                       )}
@@ -383,7 +395,9 @@ function DictionaryTermPage() {
           {allAyahRefs.length > 0 && (
             <section className="rounded-2xl border border-border/80 bg-card/85 p-4 sm:p-5 space-y-3">
               <h2 className="text-sm font-bold text-foreground">
-                সকল প্রাসঙ্গিক আয়াতের লিংক ({toBnDigits(entry.ayahs_count)}টি আয়াত)
+                {lang === "en"
+                  ? `All Occurrences Index (${entry.ayahs_count} verses)`
+                  : `সকল প্রাসঙ্গিক আয়াতের লিংক (${toBnDigits(entry.ayahs_count)}টি আয়াত)`}
               </h2>
               <div className="flex flex-wrap gap-1.5">
                 {allAyahRefs.map(([sId, aNum]) => {
@@ -395,7 +409,11 @@ function DictionaryTermPage() {
                       params={{ id: sParam, ayah: String(aNum) }}
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-border/70 bg-background/70 hover:border-primary/50 hover:text-primary text-xs font-semibold transition-colors"
                     >
-                      <span>{SURAH_META_MAP[sId]?.name_bn || sId} {toBnDigits(sId)}:{toBnDigits(aNum)}</span>
+                      <span>
+                        {lang === "en"
+                          ? `${SURAH_META_MAP[sId]?.name_en || sId} ${sId}:${aNum}`
+                          : `${SURAH_META_MAP[sId]?.name_bn || sId} ${toBnDigits(sId)}:${toBnDigits(aNum)}`}
+                      </span>
                       <ArrowUpRight className="size-3 opacity-60" />
                     </Link>
                   );
@@ -414,7 +432,9 @@ function DictionaryTermPage() {
               >
                 <ArrowLeft className="size-4 text-primary shrink-0" />
                 <div className="min-w-0">
-                  <p className="text-[11px] text-muted-foreground">পূর্ববর্তী শব্দমূল</p>
+                  <p className="text-[11px] text-muted-foreground">
+                    {lang === "en" ? "Previous Root Term" : "পূর্ববর্তী শব্দমূল"}
+                  </p>
                   <p className="text-sm font-bold text-foreground truncate">
                     <span className="arabic mr-1.5 text-primary">{prevTerm.root}</span>
                     {prevTerm.meaning_bn || ""}
@@ -431,7 +451,9 @@ function DictionaryTermPage() {
                 className="flex items-center justify-end gap-3 p-3.5 rounded-2xl border border-border/80 bg-card/90 hover:border-primary/50 text-right transition-all"
               >
                 <div className="min-w-0">
-                  <p className="text-[11px] text-muted-foreground">পরবর্তী শব্দমূল</p>
+                  <p className="text-[11px] text-muted-foreground">
+                    {lang === "en" ? "Next Root Term" : "পরবর্তী শব্দমূল"}
+                  </p>
                   <p className="text-sm font-bold text-foreground truncate">
                     <span className="arabic mr-1.5 text-primary">{nextTerm.root}</span>
                     {nextTerm.meaning_bn || ""}
@@ -452,12 +474,14 @@ function DictionaryTermPage() {
             activePath={`/dictionary/${canonicalSlug}`}
           />
           <div className="rounded-2xl border border-border/80 bg-card/90 p-4 space-y-2 text-xs">
-            <p className="font-bold text-foreground">অভিধান ও বিষয়ভিত্তিক অন্বেষা</p>
+            <p className="font-bold text-foreground">
+              {lang === "en" ? "Dictionary & Topic Explorer" : "অভিধান ও বিষয়ভিত্তিক অন্বেষা"}
+            </p>
             <Link
               to="/dictionary"
               className="flex items-center justify-between px-2.5 py-2 rounded-xl border border-border/60 bg-background/60 hover:border-primary/40 hover:text-primary font-medium"
             >
-              <span>সকল শব্দমূল (১,৬৪২+)</span>
+              <span>{lang === "en" ? "All Root Words (1,642+)" : "সকল শব্দমূল (১,৬৪২+)"}</span>
               <ArrowUpRight className="size-3.5" />
             </Link>
             <Link

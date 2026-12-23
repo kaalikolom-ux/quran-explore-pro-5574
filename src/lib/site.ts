@@ -107,7 +107,9 @@ export const DEFAULT_HEADER_SETTINGS: HeaderSettings = {
 
 export interface FooterSettings {
   aboutText: string;
+  aboutText_en?: string;
   copyrightText: string;
+  copyrightText_en?: string;
   showFooterSocialIcons: boolean;
   showMenuLinks: boolean;
   showNewsletter: boolean;
@@ -115,7 +117,10 @@ export interface FooterSettings {
 
 export const DEFAULT_FOOTER_SETTINGS: FooterSettings = {
   aboutText: "কুরআনের গভীর ভাবার্থ ও আয়াতের তাফসির উপলব্ধির আধুনিক ডিজিটাল প্ল্যাটফর্ম।",
+  aboutText_en:
+    "A modern digital platform for understanding the profound meanings and reflections of the Qur'an.",
   copyrightText: "সর্বস্বত্ব সংরক্ষিত।",
+  copyrightText_en: "All rights reserved.",
   showFooterSocialIcons: true,
   showMenuLinks: true,
   showNewsletter: true,

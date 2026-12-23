@@ -122,6 +122,7 @@ function ReadmePage() {
       desc_bn: "স্পষ্ট আরবি ফন্ট ও স্বাধীন ফন্ট সাইজ নিয়ন্ত্রণসহ মূল কুরআন পাঠ।",
       desc_en: "Crystal-clear Arabic script with independent font scaling.",
       badge: "কোর ভিত্তি",
+      badge_en: "Core Foundation",
       icon: BookOpen,
       color: "from-emerald-500/20 to-teal-500/10 border-emerald-500/30",
     },
@@ -132,6 +133,7 @@ function ReadmePage() {
       desc_bn: "প্রতিটি শব্দের নিচে স্বতন্ত্র বাংলা অর্থ ও উচ্চারণ যাতে আরবি বোঝা সহজ হয়।",
       desc_en: "Precise word-by-word Bengali meanings and phonetics under each word.",
       badge: "শব্দকোষ",
+      badge_en: "Lexicon",
       icon: BookA,
       color: "from-blue-500/20 to-cyan-500/10 border-blue-500/30",
     },
@@ -142,6 +144,7 @@ function ReadmePage() {
       desc_bn: "সহজে ও নির্ভুলভাবে পড়ার জন্য আয়াতের প্রমিত বাংলা উচ্চারণ নির্দেশিকা।",
       desc_en: "Standard transliteration for beginner readers.",
       badge: "সহায়ক",
+      badge_en: "Companion",
       icon: Languages,
       color: "from-indigo-500/20 to-blue-500/10 border-indigo-500/30",
     },
@@ -152,6 +155,7 @@ function ReadmePage() {
       desc_bn: "ইসলামিক ফাউন্ডেশন বাংলাদেশ ভিত্তিক নির্ভরযোগ্য ও প্রমিত বাংলা অনুবাদ।",
       desc_en: "Authentic and standard Bengali translation by Islamic Foundation Bangladesh.",
       badge: "বাংলা মানদণ্ড",
+      badge_en: "Bangla Standard",
       icon: CheckCircle2,
       color: "from-amber-500/20 to-yellow-500/10 border-amber-500/30",
     },
@@ -162,6 +166,7 @@ function ReadmePage() {
       desc_bn: "মুহাম্মদ মারমাডিউক পিকথল (Marmaduke Pickthall) রচিত বিশ্বখ্যাত প্রমিত ইংরেজি অনুবাদ।",
       desc_en: "World-renowned authentic English translation by Muhammad Marmaduke Pickthall.",
       badge: "পিকথল মানদণ্ড",
+      badge_en: "Pickthall Standard",
       icon: Globe,
       color: "from-slate-500/20 to-zinc-500/10 border-slate-500/30",
     },
@@ -172,6 +177,7 @@ function ReadmePage() {
       desc_bn: "আমাদের প্রাঞ্জল, সমসাময়িক ও সহজবোধ্য আধুনিক বাংলা অনুবাদ।",
       desc_en: "Contemporary, refined and highly accessible modern Bengali translation.",
       badge: "আধুনিক গবেষণা",
+      badge_en: "Modern Research",
       icon: Sparkles,
       color: "from-teal-500/20 to-emerald-500/10 border-teal-500/30",
     },
@@ -182,6 +188,7 @@ function ReadmePage() {
       desc_bn: "আধুনিক ইংরেজি ভাষাভাষী পাঠকদের জন্য সমসাময়িক অনুবাদ ও ব্যাখ্যা।",
       desc_en: "Contemporary English translation optimized for modern context.",
       badge: "গবেষণা",
+      badge_en: "Research",
       icon: FileText,
       color: "from-sky-500/20 to-blue-500/10 border-sky-500/30",
     },
@@ -192,6 +199,7 @@ function ReadmePage() {
       desc_bn: "শব্দকোষ, মূল ধাতু (Root Word) ও ব্যাকরণগত পূর্ণাঙ্গ ভাষাতাত্ত্বিক বিশ্লেষণ।",
       desc_en: "Comprehensive root word analysis and linguistic grammar breakdown.",
       badge: "ভাষাতত্ত্ব",
+      badge_en: "Linguistics",
       icon: BookA,
       color: "from-purple-500/20 to-violet-500/10 border-purple-500/30",
     },
@@ -202,6 +210,7 @@ function ReadmePage() {
       desc_bn: "অভিধানে মূল ধাতুর আধুনিক বিজ্ঞানভিত্তিক ব্যাখ্যা ও ঐতিহাসিক প্রেক্ষাপট।",
       desc_en: "Scientific perspectives and contextual discoveries linked to root words.",
       badge: "বিজ্ঞানভিত্তিক",
+      badge_en: "Scientific",
       icon: Cpu,
       color: "from-pink-500/20 to-rose-500/10 border-pink-500/30",
     },
@@ -212,6 +221,7 @@ function ReadmePage() {
       desc_bn: "প্রতিটি আয়াতের নম্বরের পাশে বিষয়ভিত্তিক মেটা ডাটা ও প্রাসঙ্গিক টপিক ট্যাগ।",
       desc_en: "Contextual topic tags and thematic categorizations for every verse.",
       badge: "মেটা ডাটা",
+      badge_en: "Metadata",
       icon: Sliders,
       color: "from-emerald-500/20 to-green-500/10 border-emerald-500/30",
     },
@@ -426,7 +436,9 @@ function ReadmePage() {
             <h2 className="text-lg sm:text-xl font-bold text-foreground">
               {lang === "bn" ? "অনুবাদ পরিমার্জন ও ৪:৮২ সামঞ্জস্য নীতি" : "Translation Refinement & 4:82 Consistency Principle"}
             </h2>
-            <span className="text-[11px] text-muted-foreground">কুরআনের সার্বজনীন মানদণ্ড ও সামঞ্জস্য নীতি</span>
+            <span className="text-[11px] text-muted-foreground">
+              {lang === "bn" ? "কুরআনের সার্বজনীন মানদণ্ড ও সামঞ্জস্য নীতি" : "Universal Quranic Criterion & Consistency Policy"}
+            </span>
           </div>
         </div>
         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
@@ -468,7 +480,7 @@ function ReadmePage() {
                       {layer.num}
                     </span>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                      {layer.badge}
+                      {lang === "en" ? layer.badge_en : layer.badge}
                     </span>
                   </div>
                   <div className="space-y-1">
@@ -622,7 +634,9 @@ function ReadmePage() {
                   </h3>
                 </div>
                 <div className="pt-3 border-t border-border/50 mt-3 flex items-center justify-between">
-                  <span className="text-[11px] text-muted-foreground font-medium">লেটেন্সি:</span>
+                  <span className="text-[11px] text-muted-foreground font-medium">
+                    {lang === "en" ? "Latency:" : "লেটেন্সি:"}
+                  </span>
                   <span className="text-xs font-mono font-extrabold text-emerald-600 dark:text-emerald-400">
                     {tier.latency}
                   </span>
@@ -776,19 +790,19 @@ function ReadmePage() {
             <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>{lang === "bn" ? "শব্দে শব্দে অর্থ (Word-by-Word)" : "Word-by-Word Interlinear"}</strong>: প্রতিটি স্বতন্ত্র শব্দের ব্যাকরণগত অবস্থান, শব্দমূল ও শব্দভিত্তিক অর্থ।</span>
+                <span><strong>{lang === "bn" ? "শব্দে শব্দে অর্থ (Word-by-Word)" : "Word-by-Word Interlinear"}</strong>: {lang === "en" ? "Grammatical role, root word, and contextual meaning for every Arabic word." : "প্রতিটি স্বতন্ত্র শব্দের ব্যাকরণগত অবস্থান, শব্দমূল ও শব্দভিত্তিক অর্থ।"}</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>{lang === "bn" ? "বিজ্ঞানভিত্তিক ভাবার্থ" : "Scientific Meanings"}</strong>: আধুনিক বিজ্ঞান ও সমসাময়িক গবেষণার আলোকে অন্তর্নিহিত ভাবার্থ।</span>
+                <span><strong>{lang === "bn" ? "বিজ্ঞানভিত্তিক ভাবার্থ" : "Scientific Meanings"}</strong>: {lang === "en" ? "Refined cosmic & scientific meanings grounded in modern linguistic research." : "আধুনিক বিজ্ঞান ও সমসাময়িক গবেষণার আলোকে অন্তর্নিহিত ভাবার্থ।"}</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>{lang === "bn" ? "১৫টি ডিসপ্লে লেয়ার পারমিশন সুইচ" : "15 Display Layers"}</strong>: আরবি, অনুবাদ, উচ্চারণ, নোট ও লেক্সিকন পৃথকভাবে অন/অফ নিয়ন্ত্রণ।</span>
+                <span><strong>{lang === "bn" ? "১৫টি ডিসপ্লে লেয়ার পারমিশন সুইচ" : "15 Display Layers"}</strong>: {lang === "en" ? "Independently toggle Arabic, translations, transliteration, notes, and lexicon layers." : "আরবি, অনুবাদ, উচ্চারণ, নোট ও লেক্সিকন পৃথকভাবে অন/অফ নিয়ন্ত্রণ।"}</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-emerald-500 shrink-0 mt-0.5" />
-                <span><strong>{lang === "bn" ? "দ্বৈত অডিও প্লেয়ার ও সিঙ্কড হাইলাইটার" : "Dual Audio Sync Player"}</strong>: মিশারি রশিদ আল-আফাসি ও বাংলা পাঠের আয়াত-বাই-আয়াত অটো-স্ক্রোল।</span>
+                <span><strong>{lang === "bn" ? "দ্বৈত অডিও প্লেয়ার ও সিঙ্কড হাইলাইটার" : "Dual Audio Sync Player"}</strong>: {lang === "en" ? "Auto-scrolling verse-by-verse recitation sync with Mishary Alafasy & Bengali audio." : "মিশারি রশিদ আল-আফাসি ও বাংলা পাঠের আয়াত-বাই-আয়াত অটো-স্ক্রোল।"}</span>
               </li>
             </ul>
           </div>
@@ -809,15 +823,15 @@ function ReadmePage() {
             <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-purple-500 shrink-0 mt-0.5" />
-                <span><strong>{lang === "bn" ? "১৭০০+ কুরআনিক শব্দমূল (Roots)" : "1700+ Roots"}</strong>: কুরআনে ব্যবহৃত মূল ধাতুর বর্ণানুক্রমিক ব্যাকরণগত ডিকশনারি।</span>
+                <span><strong>{lang === "bn" ? "১৭০০+ কুরআনিক শব্দমূল (Roots)" : "1700+ Roots"}</strong>: {lang === "en" ? "Alphabetical Arabic trilateral root dictionary with detailed morphology." : "কুরআনে ব্যবহৃত মূল ধাতুর বর্ণানুক্রমিক ব্যাকরণগত ডিকশনারি।"}</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-purple-500 shrink-0 mt-0.5" />
-                <span><strong>{lang === "bn" ? "রূপতাত্ত্বিক ডেরিভেটিভস" : "Morphological Forms"}</strong>: প্রতিটি শব্দমূল থেকে গঠিত বিভিন্ন ক্রিয়াপদ ও বিশেষ্য রূপের বিশ্লেষণ।</span>
+                <span><strong>{lang === "bn" ? "রূপতাত্ত্বিক ডেরিভেটিভস" : "Morphological Forms"}</strong>: {lang === "en" ? "Derived verbs, nouns, and grammatical patterns analyzed for each root." : "প্রতিটি শব্দমূল থেকে গঠিত বিভিন্ন ক্রিয়াপদ ও বিশেষ্য রূপের বিশ্লেষণ।"}</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-purple-500 shrink-0 mt-0.5" />
-                <span><strong>{lang === "bn" ? "আয়াত ক্রস-রেফারেন্সিং" : "Verse Cross-References"}</strong>: পুরো কুরআনে কোন শব্দমূল কতবার ব্যবহৃত হয়েছে তার পূর্ণাঙ্গ ম্যাপিং।</span>
+                <span><strong>{lang === "bn" ? "আয়াত ক্রস-রেফারেন্সিং" : "Verse Cross-References"}</strong>: {lang === "en" ? "Full concordance mapping of every verse where a root appears across the Quran." : "পুরো কুরআনে কোন শব্দমূল কতবার ব্যবহৃত হয়েছে তার পূর্ণাঙ্গ ম্যাপিং।"}</span>
               </li>
             </ul>
           </div>
@@ -838,15 +852,15 @@ function ReadmePage() {
             <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-teal-500 shrink-0 mt-0.5" />
-                <span><strong>{lang === "bn" ? "হেডার ও ফুটার সেটিংস" : "Header & Footer Settings"}</strong>: শিরোনাম, ট্যাগলাইন, স্টিকি হেডার, ঘোষণা বার ও <strong>ফুটার বাম কলামে সোশ্যাল আইকন প্রদর্শন সুইচ</strong>।</span>
+                <span><strong>{lang === "bn" ? "হেডার ও ফুটার সেটিংস" : "Header & Footer Settings"}</strong>: {lang === "en" ? "Manage site titles, sticky header, announcement bar, and footer social links." : <>শিরোনাম, ট্যাগলাইন, স্টিকি হেডার, ঘোষণা বার ও <strong>ফুটার বাম কলামে সোশ্যাল আইকন প্রদর্শন সুইচ</strong>।</>}</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-teal-500 shrink-0 mt-0.5" />
-                <span><strong>{lang === "bn" ? "সোশ্যাল মিডিয়া সেটিংস" : "Social Media Settings"}</strong>: পোস্টের নিচে শেয়ার টগল, ফুটার সোশ্যাল টগল ও ১০টি প্ল্যাটফর্মের লিংক রিপিটার।</span>
+                <span><strong>{lang === "bn" ? "সোশ্যাল মিডিয়া সেটিংস" : "Social Media Settings"}</strong>: {lang === "en" ? "Post sharing toggles, footer social toggles, and 10+ social channel links." : "পোস্টের নিচে শেয়ার টগল, ফুটার সোশ্যাল টগল ও ১০টি প্ল্যাটফর্মের লিংক রিপিটার।"}</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-teal-500 shrink-0 mt-0.5" />
-                <span><strong>{lang === "bn" ? "ইন-লাইন আয়াত এডিটর ও সিএমএস" : "Inline Editor & CMS"}</strong>: পেজ থেকেই সরাসরি আয়াত অনুবাদ এডিটের সুরক্ষিত মোডাল ও TipTap রিচ টেক্সট এডিটর।</span>
+                <span><strong>{lang === "bn" ? "ইন-লাইন আয়াত এডিটর ও সিএমএস" : "Inline Editor & CMS"}</strong>: {lang === "en" ? "Direct in-page Ayah translation editor modal and TipTap rich-text publishing CMS." : "পেজ থেকেই সরাসরি আয়াত অনুবাদ এডিটের সুরক্ষিত মোডাল ও TipTap রিচ টেক্সট এডিটর।"}</span>
               </li>
             </ul>
           </div>
@@ -867,15 +881,15 @@ function ReadmePage() {
             <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-rose-500 shrink-0 mt-0.5" />
-                <span><strong>{lang === "bn" ? "পোস্ট সোশ্যাল শেয়ার বার" : "Social Sharing Bar"}</strong>: Facebook, X, WhatsApp, Telegram, LinkedIn, Web Share API ও কপি লিংক।</span>
+                <span><strong>{lang === "bn" ? "পোস্ট সোশ্যাল শেয়ার বার" : "Social Sharing Bar"}</strong>: {lang === "en" ? "Share directly to Facebook, X, WhatsApp, Telegram, LinkedIn, Web Share API & Copy Link." : "Facebook, X, WhatsApp, Telegram, LinkedIn, Web Share API ও কপি লিংক।"}</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-rose-500 shrink-0 mt-0.5" />
-                <span><strong>{lang === "bn" ? "২টি বিশেষায়িত রিডার থিম" : "2 Reader Themes"}</strong>: Mushaf Sepia ও Deep Charcoal।</span>
+                <span><strong>{lang === "bn" ? "২টি বিশেষায়িত রিডার থিম" : "2 Reader Themes"}</strong>: {lang === "en" ? "Champagne Gold Light & Obsidian Black Dark." : "Mushaf Sepia ও Deep Charcoal।"}</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-rose-500 shrink-0 mt-0.5" />
-                <span><strong>{lang === "bn" ? "স্মার্ট গ্লোবাল সার্চ (⌘K)" : "Global Search (⌘K)"}</strong>: সুরা, আয়াত ও আর্টিকেলের মুহূর্তের মধ্যে ফাজি সার্চ।</span>
+                <span><strong>{lang === "bn" ? "স্মার্ট গ্লোবাল সার্চ (⌘K)" : "Global Search (⌘K)"}</strong>: {lang === "en" ? "Instant fuzzy search across Surahs, Ayahs, roots, and articles." : "সুরা, আয়াত ও আর্টিকেলের মুহূর্তের মধ্যে ফাজি সার্চ।"}</span>
               </li>
             </ul>
           </div>
@@ -1146,7 +1160,7 @@ function ReadmePage() {
         {/* অ্যাপ ক্রিয়েটর, ডেভেলপার ও প্রকাশনা তথ্য */}
         <div className="pt-5 border-t border-border/60 flex flex-col items-center justify-center gap-2 text-xs text-muted-foreground">
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 font-medium">
-            <span>App: <strong className="text-foreground">কুরআন অন্বেষা (Quran Explorer)</strong></span>
+            <span>App: <strong className="text-foreground">{lang === "en" ? "Quran Explorer" : "কুরআন অন্বেষা (Quran Explorer)"}</strong></span>
             <span>•</span>
             <span>Developer & Publisher: <strong className="text-foreground">quraan bd</strong></span>
             <span>•</span>
@@ -1154,7 +1168,7 @@ function ReadmePage() {
             <span>•</span>
             <span>Package: <code className="bg-muted px-1.5 py-0.5 rounded text-[11px] font-mono text-primary">com.notabene.quranexplorer</code></span>
             <span>•</span>
-            <span>Version: <strong className="text-foreground">4.0.0 (ডুয়েল সাপোর্ট)</strong></span>
+            <span>Version: <strong className="text-foreground">{lang === "en" ? "4.0.0 (Dual Support)" : "4.0.0 (ডুয়েল সাপোর্ট)"}</strong></span>
           </div>
           <div className="text-[11px] text-muted-foreground pt-1">
             © {new Date().getFullYear()} <strong>quraan bd</strong>. All rights reserved. Developed by quraan bd • Support: <a href="mailto:contact@quraan.bd" className="text-primary hover:underline">contact@quraan.bd</a>

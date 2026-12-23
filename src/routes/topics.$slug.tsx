@@ -150,7 +150,9 @@ export const Route = createFileRoute("/topics/$slug")({
       .map((x) => ({
         slug: x.article.slug,
         title_bn: x.article.title_bn,
+        title_en: x.article.title_en,
         excerpt_bn: x.article.excerpt_bn,
+        excerpt_en: x.article.excerpt_en,
       }));
 
     const prevItem = topicIdx > 0 ? QURAN_THEMATIC_DATABASE[topicIdx - 1] : undefined;
@@ -163,8 +165,8 @@ export const Route = createFileRoute("/topics/$slug")({
       topic,
       hydratedRefs,
       relatedArticles,
-      prevTopic: prevItem ? { id: prevItem.id, title_bn: prevItem.title_bn } : null,
-      nextTopic: nextItem ? { id: nextItem.id, title_bn: nextItem.title_bn } : null,
+      prevTopic: prevItem ? { id: prevItem.id, title_bn: prevItem.title_bn, title_en: prevItem.title_en } : null,
+      nextTopic: nextItem ? { id: nextItem.id, title_bn: nextItem.title_bn, title_en: nextItem.title_en } : null,
     };
   },
   head: ({ loaderData, params }) => {
@@ -240,11 +242,11 @@ function TopicHubDetailPage() {
         <div className="space-y-6 min-w-0">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-            <Link to="/" className="hover:text-primary">হোম</Link>
+            <Link to="/" className="hover:text-primary">{lang === "en" ? "Home" : "হোম"}</Link>
             <span>/</span>
-            <Link to="/topics" className="hover:text-primary">বিষয়ভিত্তিক কুরআন</Link>
+            <Link to="/topics" className="hover:text-primary">{lang === "en" ? "Topics" : "বিষয়ভিত্তিক কুরআন"}</Link>
             <span>/</span>
-            <span className="font-semibold text-foreground">{topic.title_bn}</span>
+            <span className="font-semibold text-foreground">{lang === "en" ? topic.title_en : topic.title_bn}</span>
           </nav>
 
           {/* Hero */}
@@ -268,7 +270,11 @@ function TopicHubDetailPage() {
           <section className="space-y-4">
             <h2 className="text-lg font-bold font-serif text-foreground border-b border-border/60 pb-2 flex items-center gap-2">
               <BookOpen className="size-4 text-primary" />
-              <span>প্রাসঙ্গিক কুরআনিক আয়াত ও বৈজ্ঞানিক ব্যাখ্যা ({toBnDigits(hydratedRefs.length)}টি)</span>
+              <span>
+                {lang === "en"
+                  ? `Relevant Quranic Verses & Scientific Insights (${hydratedRefs.length})`
+                  : `প্রাসঙ্গিক কুরআনিক আয়াত ও বৈজ্ঞানিক ব্যাখ্যা (${toBnDigits(hydratedRefs.length)}টি)`}
+              </span>
             </h2>
 
             {hydratedRefs.map((item) => (
@@ -284,7 +290,9 @@ function TopicHubDetailPage() {
                       className="inline-flex items-center gap-1 text-sm font-bold text-primary hover:underline"
                     >
                       <span>
-                        সূরা {item.surahNameBn} ({toBnDigits(item.surah)}:{toBnDigits(item.ayah)})
+                        {lang === "en"
+                          ? `Surah ${item.surahNameEn} (${item.surah}:${item.ayah})`
+                          : `সূরা ${item.surahNameBn} (${toBnDigits(item.surah)}:${toBnDigits(item.ayah)})`}
                       </span>
                       <ArrowUpRight className="size-3.5" />
                     </Link>
@@ -300,7 +308,7 @@ function TopicHubDetailPage() {
                     params={{ id: item.sParam }}
                     className="text-xs text-muted-foreground hover:text-primary"
                   >
-                    সম্পূর্ণ সূরা পড়ুন →
+                    {lang === "en" ? "Read Full Surah →" : "সম্পূর্ণ সূরা পড়ুন →"}
                   </Link>
                 </div>
 
@@ -318,7 +326,9 @@ function TopicHubDetailPage() {
 
                 {item.translationBn && (
                   <p className="text-sm text-foreground/95 leading-relaxed">
-                    <span className="font-bold mr-1 text-primary">প্রচলিত অর্থ:</span>
+                    <span className="font-bold mr-1 text-primary">
+                      {lang === "en" ? "Standard Meaning (BN):" : "প্রচলিত অর্থ:"}
+                    </span>
                     {item.translationBn}
                   </p>
                 )}
@@ -326,7 +336,9 @@ function TopicHubDetailPage() {
                 {item.scientificBn && item.scientificBn !== "—" && (
                   <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.05] p-3.5 text-sm text-foreground/95 leading-relaxed">
                     <span className="font-bold text-emerald-700 dark:text-emerald-300 block mb-1 text-xs">
-                      আধুনিক বিজ্ঞানভিত্তিক অনুবাদ (Scientific Translation):
+                      {lang === "en"
+                        ? "Scientific Translation:"
+                        : "আধুনিক বিজ্ঞানভিত্তিক অনুবাদ (Scientific Translation):"}
                     </span>
                     {item.scientificBn}
                   </div>
@@ -334,7 +346,9 @@ function TopicHubDetailPage() {
 
                 {item.roots.length > 0 && (
                   <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
-                    <span className="text-muted-foreground font-semibold">আয়াতের শব্দমূল:</span>
+                    <span className="text-muted-foreground font-semibold">
+                      {lang === "en" ? "Verse Root Words:" : "আয়াতের শব্দমূল:"}
+                    </span>
                     {item.roots.map((r) => (
                       <Link
                         key={`topic-root-${item.surah}-${item.ayah}-${r.root}`}
@@ -360,7 +374,9 @@ function TopicHubDetailPage() {
           {glossaryChips.length > 0 && (
             <section className="rounded-2xl border border-border/80 bg-card/85 p-5 space-y-3">
               <h2 className="text-sm sm:text-base font-bold text-foreground">
-                এই অধ্যায়ের সম্পর্কিত কুরআনিক পরিভাষা ও শব্দমূল অভিধান
+                {lang === "en"
+                  ? "Related Quranic Terminology & Root Words"
+                  : "এই অধ্যায়ের সম্পর্কিত কুরআনিক পরিভাষা ও শব্দমূল অভিধান"}
               </h2>
               <div className="flex flex-wrap gap-2">
                 {glossaryChips.map((g) => (
@@ -384,7 +400,7 @@ function TopicHubDetailPage() {
             <section className="space-y-3">
               <h2 className="text-base font-bold text-foreground flex items-center gap-2">
                 <FileText className="size-4 text-primary" />
-                <span>সম্পর্কিত গবেষণামূলক আর্টিকেল</span>
+                <span>{lang === "en" ? "Related Research Articles" : "সম্পর্কিত গবেষণামূলক আর্টিকেল"}</span>
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {relatedArticles.map((art) => (
@@ -395,10 +411,12 @@ function TopicHubDetailPage() {
                     className="rounded-xl border border-border/80 bg-card/90 p-4 hover:border-primary/50 transition-all space-y-1.5"
                   >
                     <h3 className="text-sm font-bold text-foreground line-clamp-2 hover:text-primary">
-                      {art.title_bn}
+                      {lang === "en" && art.title_en ? art.title_en : art.title_bn}
                     </h3>
-                    {art.excerpt_bn && (
-                      <p className="text-xs text-muted-foreground line-clamp-2">{art.excerpt_bn}</p>
+                    {(art.excerpt_en || art.excerpt_bn) && (
+                      <p className="text-xs text-muted-foreground line-clamp-2">
+                        {lang === "en" && art.excerpt_en ? art.excerpt_en : art.excerpt_bn}
+                      </p>
                     )}
                   </Link>
                 ))}
@@ -416,8 +434,12 @@ function TopicHubDetailPage() {
               >
                 <ArrowLeft className="size-4 text-primary shrink-0" />
                 <div className="min-w-0">
-                  <p className="text-[11px] text-muted-foreground">পূর্ববর্তী বিষয়</p>
-                  <p className="text-sm font-bold text-foreground truncate">{prevTopic.title_bn}</p>
+                  <p className="text-[11px] text-muted-foreground">
+                    {lang === "en" ? "Previous Topic" : "পূর্ববর্তী বিষয়"}
+                  </p>
+                  <p className="text-sm font-bold text-foreground truncate">
+                    {lang === "en" && prevTopic.title_en ? prevTopic.title_en : prevTopic.title_bn}
+                  </p>
                 </div>
               </Link>
             ) : (
@@ -430,8 +452,12 @@ function TopicHubDetailPage() {
                 className="flex items-center justify-end gap-3 p-3.5 rounded-2xl border border-border/80 bg-card/90 hover:border-primary/50 text-right transition-all"
               >
                 <div className="min-w-0">
-                  <p className="text-[11px] text-muted-foreground">পরবর্তী বিষয়</p>
-                  <p className="text-sm font-bold text-foreground truncate">{nextTopic.title_bn}</p>
+                  <p className="text-[11px] text-muted-foreground">
+                    {lang === "en" ? "Next Topic" : "পরবর্তী বিষয়"}
+                  </p>
+                  <p className="text-sm font-bold text-foreground truncate">
+                    {lang === "en" && nextTopic.title_en ? nextTopic.title_en : nextTopic.title_bn}
+                  </p>
                 </div>
                 <ArrowRight className="size-4 text-primary shrink-0" />
               </Link>
@@ -448,7 +474,7 @@ function TopicHubDetailPage() {
               to="/topics"
               className="flex items-center justify-between px-2.5 py-2 rounded-xl border border-border/60 bg-background/60 hover:border-primary/40 hover:text-primary font-medium"
             >
-              <span>সকল ২৩টি বিষয়ভিত্তিক হাব</span>
+              <span>{lang === "en" ? "All 23 Thematic Hubs" : "সকল ২৩টি বিষয়ভিত্তিক হাব"}</span>
               <ArrowUpRight className="size-3.5" />
             </Link>
             <Link

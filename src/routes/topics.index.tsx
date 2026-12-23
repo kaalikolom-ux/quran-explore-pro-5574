@@ -114,14 +114,14 @@ function TopicsDirectoryPage() {
               className="inline-flex items-center gap-1.5 rounded-xl border border-primary/30 bg-primary/10 px-3.5 py-1.5 text-xs font-bold text-primary hover:bg-primary/15"
             >
               <BookOpen className="size-3.5" />
-              <span>গবেষণামূলক আর্টিকেল টপিকস ↗</span>
+              <span>{lang === "en" ? "Explore Research Topics ↗" : "গবেষণামূলক আর্টিকেল টপিকস ↗"}</span>
             </Link>
             <Link
               to="/dictionary"
               className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background/80 px-3.5 py-1.5 text-xs font-semibold hover:border-primary/40 hover:text-primary"
             >
               <Sparkles className="size-3.5 text-primary" />
-              <span>শব্দমূল অভিধান (১,৬৪২+)</span>
+              <span>{lang === "en" ? "Root Dictionary (1,642+)" : "শব্দমূল অভিধান (১,৬৪২+)"}</span>
             </Link>
           </div>
         </div>
@@ -177,7 +177,7 @@ function TopicsDirectoryPage() {
                         params={{ slug: topic.id }}
                         className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline shrink-0"
                       >
-                        <span>হাব পড়ুন</span>
+                        <span>{lang === "en" ? "Explore Hub" : "হাব পড়ুন"}</span>
                         <ArrowUpRight className="size-3.5" />
                       </Link>
                     </div>

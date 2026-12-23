@@ -24,7 +24,8 @@ export const Route = createFileRoute("/bookmarks")({
 });
 
 function BookmarksPage() {
-  const { t } = usePrefs();
+  const { t, lang } = usePrefs();
+  const isEn = lang === "en";
   const { bookmarks, removeBookmark, clearBookmarks } = useBookmarks();
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = useResponsivePageSize(18, 10);
@@ -53,19 +54,21 @@ function BookmarksPage() {
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0f5c4d]/25 bg-[#0f5c4d]/10 text-[#0f5c4d] dark:border-[#e0ceba]/25 dark:bg-white/10 dark:text-[#e0ceba] px-3.5 py-1 text-xs font-semibold tracking-wide shadow-xs backdrop-blur-md mb-2.5 transition-colors">
                 <Bookmark className="size-3.5 text-[#0f5c4d] dark:text-[#e0ceba]" />
-                <span>সংরক্ষিত তালিকা</span>
+                <span>{isEn ? "Saved Collection" : "সংরক্ষিত তালিকা"}</span>
               </span>
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold font-serif text-foreground leading-snug">
                 {t("bookmarks")}
               </h1>
               <p className="mt-2 text-xs sm:text-sm text-[#4b3c2e]/90 dark:text-[#f4f4f6]/85 max-w-xl leading-relaxed font-normal">
-                আপনার পছন্দের সুরা, আয়াত এবং গবেষণামূলক প্রবন্ধসমূহ এখানে নিরাপদে সংরক্ষিত থাকবে।
+                {isEn
+                  ? "Your saved Surahs, Ayahs, and research articles will stay safely stored here."
+                  : "আপনার পছন্দের সুরা, আয়াত এবং গবেষণামূলক প্রবন্ধসমূহ এখানে নিরাপদে সংরক্ষিত থাকবে।"}
               </p>
             </div>
 
             {bookmarks.length > 0 && (
               <Button variant="outline" size="sm" onClick={clearBookmarks} className="text-xs cursor-pointer border-destructive/40 text-destructive hover:bg-destructive/10 shrink-0">
-                <Trash2 className="size-3.5 mr-1.5 text-destructive" /> সব মুছে ফেলুন
+                <Trash2 className="size-3.5 mr-1.5 text-destructive" /> {isEn ? "Clear All" : "সব মুছে ফেলুন"}
               </Button>
             )}
           </div>
@@ -78,7 +81,9 @@ function BookmarksPage() {
         <div className="card-soft mt-8 p-12 text-center">
           <Bookmark className="mx-auto size-12 text-muted-foreground/40" />
           <p className="mt-4 text-sm text-muted-foreground">
-            এখনো কোনো সুরা, আয়াত বা আর্টিকেল বুকমার্ক করা হয়নি।
+            {isEn
+              ? "No Surahs, Ayahs, or articles have been bookmarked yet."
+              : "এখনো কোনো সুরা, আয়াত বা আর্টিকেল বুকমার্ক করা হয়নি।"}
           </p>
           <Button asChild className="mt-6">
             <Link to="/">{t("readQuran")}</Link>
@@ -113,7 +118,7 @@ function BookmarksPage() {
                       >
                         <div className="flex items-center gap-2">
                           <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599] border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[#fbf7ee]/90 dark:bg-[#12171f]/90 shadow-2xs">
-                            আর্টিকেল
+                            {isEn ? "Article" : "আর্টিকেল"}
                           </span>
                         </div>
                         <h3 className="mt-2 text-base font-bold text-stone-900 dark:text-white truncate group-hover:text-primary transition-colors flex items-center gap-1.5">
@@ -133,7 +138,7 @@ function BookmarksPage() {
                       >
                         <div className="flex items-center gap-2">
                           <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599] border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[#fbf7ee]/90 dark:bg-[#12171f]/90 shadow-2xs">
-                            {isAyah ? "আয়াত" : "সুরা"}
+                            {isEn ? (isAyah ? "Ayah" : "Surah") : isAyah ? "আয়াত" : "সুরা"}
                           </span>
                           <span className="text-xs text-[#5c4936] dark:text-stone-300 font-semibold">
                             {surahId}{ayahNum ? `:${ayahNum}` : ""}
@@ -150,7 +155,7 @@ function BookmarksPage() {
                       variant="ghost"
                       size="icon"
                       className="shrink-0 text-[#5c4936] dark:text-stone-300 hover:text-destructive hover:bg-destructive/10"
-                      title="রিমুভ করুন"
+                      title={isEn ? "Remove bookmark" : "রিমুভ করুন"}
                       onClick={(e) => {
                         e.stopPropagation();
                         removeBookmark(b);
