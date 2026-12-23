@@ -28,12 +28,23 @@ export interface RelatedArticlesOptions {
  */
 const GENERIC_TAGS = new Set([
   "কুরআনিক",
+  "কুরআন অন্বেষা",
+  "কুরআনিক গবেষণা",
   "গবেষণা",
   "রূট বিশ্লেষণ",
+  "রুট বিশ্লেষণ",
   "শব্দমূল বিশ্লেষণ",
+  "শব্দমূল",
+  "শব্দতত্ত্ব",
+  "ভাষাতত্ত্ব",
+  "তাদাব্বুর",
+  "৪:৮২ ফিল্টার",
   "আলম এম.",
+  "এম. লিয়াকত",
   "alam m",
   "alam m.",
+  "quraan.bd",
+  "quran explorer",
   "quranic",
   "research",
   "root analysis",
@@ -73,12 +84,43 @@ const TITLE_STOP_WORDS = new Set([
   "ও",
   "বা",
   "পর",
+  "আলোকে",
   "আলোচনা",
   "বিশ্লেষণ",
+  "দৃষ্টিভঙ্গি",
+  "তাত্ত্বিক",
+  "প্রায়োগিক",
+  "দর্শন",
+  "বিশেষ",
   "অনুবাদ",
   "অর্থ",
   "পাঠ",
   "পর্ব",
+]);
+
+const EN_TITLE_STOP_WORDS = new Set([
+  "quran",
+  "quranic",
+  "surah",
+  "ayah",
+  "verse",
+  "analysis",
+  "study",
+  "perspective",
+  "light",
+  "modern",
+  "scientific",
+  "linguistic",
+  "meaning",
+  "concept",
+  "from",
+  "with",
+  "about",
+  "that",
+  "this",
+  "what",
+  "into",
+  "over",
 ]);
 
 function normalizeString(str?: string | null): string {
@@ -188,7 +230,7 @@ export function findRelatedArticles(
   const englishWords = (currentArticle.title_en || "")
     .split(/[^a-zA-Z0-9]+/)
     .map((w) => w.trim().toLowerCase())
-    .filter((w) => w.length >= 4 && !GENERIC_TAGS.has(w));
+    .filter((w) => w.length >= 4 && !GENERIC_TAGS.has(w) && !EN_TITLE_STOP_WORDS.has(w));
 
   interface ScoredArticle {
     article: StaticArticleMeta;
@@ -270,11 +312,14 @@ export function findRelatedArticles(
       }
     }
 
-    if (englishWords.length > 0 && article.title_en) {
-      const candEnLower = article.title_en.toLowerCase();
+    if (englishWords.length > 0 && (article.title_en || article.excerpt_en)) {
+      const candEnTitle = (article.title_en || "").toLowerCase();
+      const candEnExcerpt = (article.excerpt_en || "").toLowerCase();
       for (const word of englishWords) {
-        if (candEnLower.includes(word)) {
-          score += 4;
+        if (candEnTitle.includes(word)) {
+          score += 5;
+        } else if (candEnExcerpt.includes(word)) {
+          score += 2;
         }
       }
     }
