@@ -15,9 +15,6 @@ import { QuranLogoBadge } from "@/components/QuranLogoBadge";
 import { formatNumberBn } from "@/lib/visitorTracker";
 import { scrollToHero } from "@/lib/utils";
 
-const footerLinkClass =
-  "block w-full min-w-0 whitespace-normal rounded-md border border-transparent px-2 sm:px-2.5 py-1.5 text-zinc-300 leading-snug transition-all duration-200 hover:bg-white/10 hover:text-[#e0ceba] hover:translate-x-0.5 font-medium";
-
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function SiteFooter() {
@@ -122,7 +119,7 @@ export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-white/15 bg-black backdrop-blur-sm text-[#e0ceba] contain-paint transition-colors duration-300 section-deferred">
       <div className="relative z-10 mx-auto w-full max-w-6xl lg:max-w-7xl px-4 sm:px-6 pt-8 pb-28 sm:pt-10 lg:pb-8">
-        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-[1.02fr_0.96fr_1.02fr_1.24fr] gap-y-7 gap-x-6 lg:gap-4 xl:gap-6 items-start lg:items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-[0.95fr_1.10fr_0.95fr_1.24fr] gap-y-7 gap-x-6 lg:gap-4 xl:gap-6 items-start lg:items-stretch">
         
         {/* ১. পরিচিতি ও সর্ব বামের কলামের সোশ্যাল আইকনসমূহ */}
         <div className="flex flex-col lg:h-full lg:justify-between">
@@ -163,53 +160,63 @@ export function SiteFooter() {
           )}
         </div>
 
-        {/* ২. গুরুত্বপূর্ণ লিংকসমূহ (মাঝের কলাম) */}
+        {/* ২. গুরুত্বপূর্ণ লিংকসমূহ (মাঝের কলাম — নিউজলেটারের মতো বক্সের ভেতরে CTA বাটন স্টাইলে) */}
         {footerSettings?.showMenuLinks !== false ? (
-          <nav className="flex flex-col gap-2 text-xs sm:text-[13px] min-w-0 lg:h-full lg:justify-between">
-            <div className="mb-1 lg:mb-0">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0f5c4d] text-white dark:bg-white/10 dark:text-[#e0ceba] border border-[#0f5c4d]/60 dark:border-[#e0ceba]/25 font-bold text-xs shadow-xs select-none">
-                <BookOpen className="size-3.5" />
-                <span>{lang === "en" ? "Menu Links" : "মেনু লিংক"}</span>
-              </span>
+          <nav
+            aria-label={lang === "en" ? "Menu Links" : "মেনু লিংক"}
+            className="flex flex-col lg:h-full min-w-0"
+          >
+            <div className="relative overflow-hidden rounded-2xl p-4 sm:p-5 transition-all duration-300 bg-[#111111] border border-white/15 shadow-sm backdrop-blur-md lg:h-full lg:flex lg:flex-col lg:justify-between">
+              <div className="relative z-10 flex flex-col gap-3 lg:h-full lg:justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="flex size-6 items-center justify-center rounded-lg bg-[#0f5c4d] text-white dark:bg-[#3b3b3a] dark:text-[#e0ceba] border border-white/15 dark:border-[#e0ceba]/30 shadow-xs">
+                    <BookOpen className="size-3.5" aria-hidden="true" />
+                  </span>
+                  <p className="font-bold text-[#e0ceba] text-sm tracking-wide">
+                    {lang === "en" ? "Menu Links" : "মেনু লিংক"}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-[11.5px] xl:text-xs items-stretch lg:flex-1 lg:auto-rows-fr">
+                  <Link to="/surah/$id" params={{ id: getSurahSlugParam(1) }} className="footer-cta-link">
+                    <span>{t("readQuran")}</span>
+                  </Link>
+                  <Link to="/articles" className="footer-cta-link">
+                    <span>{t("articles")}</span>
+                  </Link>
+                  <Link to="/contact" className="footer-cta-link">
+                    <span>{t("contact")}</span>
+                  </Link>
+                  <Link to="/privacy" className="footer-cta-link">
+                    <span>{lang === "en" ? "Privacy Policy" : "প্রাইভেসি পলিসি"}</span>
+                  </Link>
+                  <Link to="/readme" className="footer-cta-link">
+                    <span>{lang === "en" ? "Onnesha" : "অন্বেষা"}</span>
+                  </Link>
+                  <a
+                    href="/downloads/QURAAN-BD-v7.0.10.apk"
+                    download="QURAAN-BD-v7.0.10.apk"
+                    className="footer-cta-link text-[#e0ceba]"
+                    title={lang === "en" ? "Download QURAAN-BD-v7.0.10.apk (1.20 MB)" : "QURAAN-BD-v7.0.10.apk ডাউনলোড করুন (১.২০ MB)"}
+                  >
+                    <Download className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span>{lang === "en" ? "Android APK (v7.0.10)" : "অ্যান্ড্রয়েড APK (v7.0.10)"}</span>
+                  </a>
+                  {menu.data
+                    ?.filter(
+                      (m) => m.href !== "/" && m.label_bn !== "হোম" && m.label_en !== "Home"
+                    )
+                    .map((m) => (
+                      <a key={m.id} href={m.href} className="footer-cta-link">
+                        <span>{lang === "en" && m.label_en ? m.label_en : m.label_bn}</span>
+                      </a>
+                    ))}
+                </div>
+              </div>
+              <a href="/sitemap.xml" className="sr-only">
+                XML Sitemap
+              </a>
             </div>
-            <div className="grid grid-cols-2 gap-x-2 sm:gap-x-3 gap-y-1.5 lg:flex-1 lg:content-between items-start lg:pt-1">
-            <Link to="/readme" className={footerLinkClass}>
-              {lang === "en" ? "Onnesha (Explore)" : "অন্বেষা"}
-            </Link>
-            <Link to="/surah/$id" params={{ id: getSurahSlugParam(1) }} className={footerLinkClass}>
-              {t("readQuran")}
-            </Link>
-            <Link to="/articles" className={footerLinkClass}>
-              {t("articles")}
-            </Link>
-            <a
-              href="/downloads/QURAAN-BD-v7.0.10.apk"
-              download="QURAAN-BD-v7.0.10.apk"
-              className={`${footerLinkClass} text-[#e0ceba] font-semibold flex items-center gap-1.5 whitespace-normal`}
-              title={lang === "en" ? "Download QURAAN-BD-v7.0.10.apk (1.20 MB)" : "QURAAN-BD-v7.0.10.apk ডাউনলোড করুন (১.২০ MB)"}
-            >
-              <Download className="size-3.5 shrink-0" />
-              <span>{lang === "en" ? "Android APK (v7.0.10)" : "অ্যান্ড্রয়েড APK (v7.0.10)"}</span>
-            </a>
-            {menu.data
-              ?.filter(
-                (m) => m.href !== "/" && m.label_bn !== "হোম" && m.label_en !== "Home"
-              )
-              .map((m) => (
-                <a key={m.id} href={m.href} className={footerLinkClass}>
-                  {lang === "en" && m.label_en ? m.label_en : m.label_bn}
-                </a>
-              ))}
-            <Link to="/privacy" className={footerLinkClass}>
-              {lang === "en" ? "Privacy Policy" : "প্রাইভেসি পলিসি"}
-            </Link>
-            <Link to="/contact" className={footerLinkClass}>
-              {t("contact")}
-            </Link>
-            </div>
-            <a href="/sitemap.xml" className="sr-only">
-              XML Sitemap
-            </a>
           </nav>
         ) : (
           <div />
