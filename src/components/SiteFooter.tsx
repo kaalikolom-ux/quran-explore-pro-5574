@@ -122,7 +122,7 @@ export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-white/15 bg-black backdrop-blur-sm text-[#e0ceba] contain-paint transition-colors duration-300 section-deferred">
       <div className="relative z-10 mx-auto w-full max-w-6xl lg:max-w-7xl px-4 sm:px-6 pt-8 pb-28 sm:pt-10 lg:pb-8">
-        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-[1.05fr_1fr_1.05fr_1.18fr] gap-y-7 gap-x-6 lg:gap-5 xl:gap-6 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-[1.02fr_0.96fr_1.02fr_1.24fr] gap-y-7 gap-x-6 lg:gap-4 xl:gap-6 items-start">
         
         {/* ১. পরিচিতি ও সর্ব বামের কলামের সোশ্যাল আইকনসমূহ */}
         <div className="flex flex-col">
@@ -293,20 +293,20 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               title="SiteCheck — Remote Malware, Virus, Blacklist & Threat Inspection"
-              className="group flex items-center gap-3 rounded-xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.09] hover:border-emerald-400/50 px-3 py-2.5 lg:py-2 transition-all duration-200 min-w-0 cursor-pointer"
+              className="group flex items-center gap-3 lg:gap-2.5 xl:gap-3 rounded-xl border border-white/12 bg-white/[0.04] hover:bg-white/[0.09] hover:border-emerald-400/50 px-3 lg:px-2.5 xl:px-3 py-2.5 lg:py-2 transition-all duration-200 min-w-0 cursor-pointer"
             >
               <span
-                className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#059669] to-[#047857] text-white shadow-xs border border-emerald-300/25 group-hover:scale-105 transition-transform"
+                className="flex size-9 lg:size-8 xl:size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#059669] to-[#047857] text-white shadow-xs border border-emerald-300/25 group-hover:scale-105 transition-transform"
                 aria-hidden="true"
               >
                 <Bug className="size-4.5 stroke-[2.2]" />
               </span>
               <span className="min-w-0 flex-1 flex flex-col">
                 <span className="flex items-center gap-1.5 min-w-0">
-                  <span className="font-bold text-sm text-white tracking-tight truncate">
+                  <span className="font-bold text-sm lg:text-[13px] xl:text-sm text-white tracking-tight shrink-0">
                     SiteCheck
                   </span>
-                  <span className="px-1.5 py-0.5 rounded border border-emerald-400/40 bg-emerald-500/15 text-[9px] font-bold uppercase tracking-wider text-emerald-300 leading-none shrink-0">
+                  <span className="px-1.5 py-0.5 rounded border border-emerald-400/40 bg-emerald-500/15 text-[9px] lg:text-[7.5px] xl:text-[9px] font-bold uppercase tracking-wider text-emerald-300 leading-none shrink-0">
                     SECURITY SCANNER
                   </span>
                 </span>
@@ -406,7 +406,7 @@ export function SiteFooter() {
         </div>
 
         {/* কপিরাইট ও ডেভেলপার ব্র্যান্ডিং (ফুটারের শেষ সারি) */}
-        <div className="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-zinc-400 sm:pr-11 xl:pr-0">
+        <div className="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-zinc-400 sm:pr-12 2xl:pr-0">
           <p className="flex items-center gap-1.5 flex-wrap">
             <span>© {lang === "bn" ? formatNumberBn(new Date().getFullYear()) : new Date().getFullYear()}</span>
             <span className="font-logo text-[15px] font-semibold text-[#e0ceba] tracking-wide select-none">
