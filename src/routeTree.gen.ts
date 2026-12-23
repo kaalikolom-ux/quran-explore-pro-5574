@@ -58,6 +58,7 @@ import { Route as ApiPublicNewsletterRouteImport } from './routes/api/public/new
 import { Route as ApiPublicNotificationsRouteImport } from './routes/api/public/notifications'
 import { Route as ApiPublicReactionsRouteImport } from './routes/api/public/reactions'
 import { Route as ApiPublicSettingsRouteImport } from './routes/api/public/settings'
+import { Route as ApiPublicSharesRouteImport } from './routes/api/public/shares'
 import { Route as ApiPublicTranscribeVideoRouteImport } from './routes/api/public/transcribe-video'
 import { Route as ApiPublicUserPrefsRouteImport } from './routes/api/public/user-prefs'
 import { Route as ApiPublicVerseTranslationsRouteImport } from './routes/api/public/verse-translations'
@@ -311,6 +312,11 @@ const ApiPublicSettingsRoute = ApiPublicSettingsRouteImport.update({
   path: '/api/public/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSharesRoute = ApiPublicSharesRouteImport.update({
+  id: '/api/public/shares',
+  path: '/api/public/shares',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicTranscribeVideoRoute =
   ApiPublicTranscribeVideoRouteImport.update({
     id: '/api/public/transcribe-video',
@@ -400,6 +406,7 @@ export interface FileRoutesByFullPath {
   '/api/public/notifications': typeof ApiPublicNotificationsRoute
   '/api/public/reactions': typeof ApiPublicReactionsRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
+  '/api/public/shares': typeof ApiPublicSharesRoute
   '/api/public/transcribe-video': typeof ApiPublicTranscribeVideoRoute
   '/api/public/user-prefs': typeof ApiPublicUserPrefsRoute
   '/api/public/verse-translations': typeof ApiPublicVerseTranslationsRoute
@@ -458,6 +465,7 @@ export interface FileRoutesByTo {
   '/api/public/notifications': typeof ApiPublicNotificationsRoute
   '/api/public/reactions': typeof ApiPublicReactionsRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
+  '/api/public/shares': typeof ApiPublicSharesRoute
   '/api/public/transcribe-video': typeof ApiPublicTranscribeVideoRoute
   '/api/public/user-prefs': typeof ApiPublicUserPrefsRoute
   '/api/public/verse-translations': typeof ApiPublicVerseTranslationsRoute
@@ -517,6 +525,7 @@ export interface FileRoutesById {
   '/api/public/notifications': typeof ApiPublicNotificationsRoute
   '/api/public/reactions': typeof ApiPublicReactionsRoute
   '/api/public/settings': typeof ApiPublicSettingsRoute
+  '/api/public/shares': typeof ApiPublicSharesRoute
   '/api/public/transcribe-video': typeof ApiPublicTranscribeVideoRoute
   '/api/public/user-prefs': typeof ApiPublicUserPrefsRoute
   '/api/public/verse-translations': typeof ApiPublicVerseTranslationsRoute
@@ -577,6 +586,7 @@ export interface FileRouteTypes {
     | '/api/public/notifications'
     | '/api/public/reactions'
     | '/api/public/settings'
+    | '/api/public/shares'
     | '/api/public/transcribe-video'
     | '/api/public/user-prefs'
     | '/api/public/verse-translations'
@@ -635,6 +645,7 @@ export interface FileRouteTypes {
     | '/api/public/notifications'
     | '/api/public/reactions'
     | '/api/public/settings'
+    | '/api/public/shares'
     | '/api/public/transcribe-video'
     | '/api/public/user-prefs'
     | '/api/public/verse-translations'
@@ -693,6 +704,7 @@ export interface FileRouteTypes {
     | '/api/public/notifications'
     | '/api/public/reactions'
     | '/api/public/settings'
+    | '/api/public/shares'
     | '/api/public/transcribe-video'
     | '/api/public/user-prefs'
     | '/api/public/verse-translations'
@@ -752,6 +764,7 @@ export interface RootRouteChildren {
   ApiPublicNotificationsRoute: typeof ApiPublicNotificationsRoute
   ApiPublicReactionsRoute: typeof ApiPublicReactionsRoute
   ApiPublicSettingsRoute: typeof ApiPublicSettingsRoute
+  ApiPublicSharesRoute: typeof ApiPublicSharesRoute
   ApiPublicTranscribeVideoRoute: typeof ApiPublicTranscribeVideoRoute
   ApiPublicUserPrefsRoute: typeof ApiPublicUserPrefsRoute
   ApiPublicVerseTranslationsRoute: typeof ApiPublicVerseTranslationsRoute
@@ -1106,6 +1119,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/shares': {
+      id: '/api/public/shares'
+      path: '/api/public/shares'
+      fullPath: '/api/public/shares'
+      preLoaderRoute: typeof ApiPublicSharesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/transcribe-video': {
       id: '/api/public/transcribe-video'
       path: '/api/public/transcribe-video'
@@ -1208,6 +1228,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicNotificationsRoute: ApiPublicNotificationsRoute,
   ApiPublicReactionsRoute: ApiPublicReactionsRoute,
   ApiPublicSettingsRoute: ApiPublicSettingsRoute,
+  ApiPublicSharesRoute: ApiPublicSharesRoute,
   ApiPublicTranscribeVideoRoute: ApiPublicTranscribeVideoRoute,
   ApiPublicUserPrefsRoute: ApiPublicUserPrefsRoute,
   ApiPublicVerseTranslationsRoute: ApiPublicVerseTranslationsRoute,

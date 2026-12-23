@@ -1368,7 +1368,9 @@ export default {
       // Purge L1 & L2 caches immediately when any admin/content mutation (POST/PUT/PATCH/DELETE) succeeds
       const isVisitorBeacon =
         url.pathname.startsWith("/api/public/analytics") ||
-        url.pathname.startsWith("/api/public/contact");
+        url.pathname.startsWith("/api/public/contact") ||
+        url.pathname.startsWith("/api/public/shares") ||
+        url.pathname.startsWith("/api/public/reactions");
       if (!isGet && !isVisitorBeacon && normalized.status < 400) {
         const prevVersion = effectiveBuildVersion;
         MEMORY_CACHE.clear();

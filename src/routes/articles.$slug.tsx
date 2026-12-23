@@ -1329,6 +1329,29 @@ function SingleArticlePage() {
       toast.success(lang === "en" ? "Article link copied to clipboard!" : "আর্টিকেলের লিংক ক্লিপবোর্ডে কপি হয়েছে!");
       setTimeout(() => setCopied(false), 2500);
     }
+    if (article?.slug && typeof fetch !== "undefined") {
+      fetch("/api/public/shares", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        body: JSON.stringify({ slug: article.slug, channel: "copy" }),
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data) {
+            queryClient.setQueryData(["article-shares", article.slug], {
+              facebook: Number(data.facebook) || 0,
+              whatsapp: Number(data.whatsapp) || 0,
+              x: Number(data.x) || 0,
+              telegram: Number(data.telegram) || 0,
+              email: Number(data.email) || 0,
+              copy: Number(data.copy) || 0,
+              total: Number(data.total) || 0,
+            });
+          }
+        })
+        .catch(() => {});
+    }
   };
 
   // বুকমার্ক টগল
@@ -2007,6 +2030,13 @@ function SingleArticlePage() {
 
   const tagsList: string[] = Array.isArray(article.tags) ? article.tags : [];
   const isWideArticle = article.slug === "quranic-scientific-glossary-master-lexicon" || article.id === "c7b5a1f2-4e89-4b21-9a3d-8e5f2a1b9c34";
+  const articleShareUrl = `https://www.quraan.bd/articles/${article.slug}`;
+  const articleShareTitle =
+    lang === "en" && article.title_en
+      ? `Qur'an Explorer — ${article.title_en}`
+      : `কুরআন অন্বেষা — ${article.title_bn || ""}`;
+  const articleShareSummary =
+    lang === "en" && article.excerpt_en ? article.excerpt_en : article.excerpt_bn;
 
   return (
     <>
@@ -2032,12 +2062,27 @@ function SingleArticlePage() {
         <div
           className={`mx-auto px-4 py-10 sm:py-14 transition-all duration-300 ${
           isWideArticle
-            ? "max-w-7xl xl:max-w-[1450px]"
-            : "max-w-5xl xl:max-w-6xl"
+            ? "max-w-7xl xl:max-w-[1480px]"
+            : "max-w-5xl lg:max-w-[1120px] xl:max-w-[1280px]"
         }`}
       >
-      <div className={!isWideArticle ? "lg:flex lg:gap-8 lg:items-start" : ""}>
-        <article className={`min-w-0 w-full ${!isWideArticle ? "flex-1 max-w-3xl" : "max-w-3xl mx-auto"}`}>
+      <div className={!isWideArticle ? "lg:flex lg:gap-6 xl:gap-8 lg:items-start" : "lg:flex lg:gap-6 xl:gap-8 lg:items-start lg:justify-center"}>
+        {/* ডেস্কটপ ভিউ: প্রতিটি পোস্টের হেডিং বরাবর উলম্ব ফ্লোটিং শেয়ার বার */}
+        <aside
+          aria-label={lang === "en" ? "Floating Social Share Bar" : "পোস্ট শেয়ার বার"}
+          className="hidden lg:block w-[84px] shrink-0 sticky top-24 mt-14 z-20"
+        >
+          <SocialShareBar
+            slug={article.slug}
+            url={articleShareUrl}
+            title={articleShareTitle}
+            summary={articleShareSummary}
+            lang={lang}
+            variant="floating-vertical"
+          />
+        </aside>
+
+        <article className={`min-w-0 w-full ${!isWideArticle ? "flex-1 max-w-3xl" : "flex-1 max-w-5xl"}`}>
       {isWideArticle && (
         <style>{`
           @media (min-width: 1024px) {
@@ -2375,13 +2420,15 @@ function SingleArticlePage() {
         </div>
       )}
 
-      {/* সোশ্যাল মিডিয়া শেয়ার বার (Social Share Bar) */}
-      <div className="mt-8">
+      {/* মোবাইল ও ট্যাবলেট ভিউ: পোস্টের শেষে সোশ্যাল ও ইমেইল শেয়ার বার */}
+      <div className="mt-8 lg:hidden">
         <SocialShareBar
-          url={`https://www.quraan.bd/articles/${article.slug}`}
-          title={lang === "en" && article.title_en ? `Qur'an Explorer — ${article.title_en}` : `কুরআন অন্বেষা — ${article.title_bn || ""}`}
-          summary={lang === "en" && article.excerpt_en ? article.excerpt_en : article.excerpt_bn}
+          slug={article.slug}
+          url={articleShareUrl}
+          title={articleShareTitle}
+          summary={articleShareSummary}
           lang={lang}
+          variant="mobile-bottom"
         />
       </div>
 
