@@ -121,7 +121,7 @@ export function SiteFooter() {
 
   return (
     <footer className="relative overflow-hidden border-t border-white/15 bg-black backdrop-blur-sm text-[#e0ceba] contain-paint transition-colors duration-300 section-deferred">
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-8 px-4 pt-10 pb-8 sm:py-12 sm:grid-cols-3">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-8 px-4 pt-8 pb-6 sm:pt-10 sm:pb-8 sm:grid-cols-3">
         
         {/* ১. পরিচিতি ও সর্ব বামের কলামের সোশ্যাল আইকনসমূহ */}
         <div className="flex flex-col">
@@ -216,7 +216,7 @@ export function SiteFooter() {
           <div />
         )}
 
-        {/* ৩. নিউজলেটার সাবস্ক্রিপশন ও কপিরাইট ক্রেডিট (ডান পাশের কলাম) */}
+        {/* ৩. নিউজলেটার সাবস্ক্রিপশন (ডান পাশের কলাম) */}
         <div className="space-y-4 text-sm text-zinc-300">
           {footerSettings?.showNewsletter !== false && (
             <div className="relative overflow-hidden rounded-2xl p-4 sm:p-5 transition-all duration-300 bg-[#111111] border border-white/15 shadow-sm backdrop-blur-md">
@@ -277,28 +277,6 @@ export function SiteFooter() {
               </div>
             </div>
           )}
-
-          {/* কপিরাইট ও ডেভেলপার ব্র্যান্ডিং */}
-          <div className="pt-3.5 mt-1 text-xs text-zinc-400 border-t border-white/15 space-y-1.5">
-            <p className="flex items-center gap-1.5 flex-wrap">
-              <span>© {lang === "bn" ? formatNumberBn(new Date().getFullYear()) : new Date().getFullYear()}</span>
-              <span className="font-logo text-[15px] font-semibold text-[#e0ceba] tracking-wide select-none">
-                Qur'an Explorer
-              </span>
-              <span>— {lang === "en" ? "All rights reserved." : "সর্বস্বত্ব সংরক্ষিত।"}</span>
-            </p>
-            <p className="flex items-center gap-1.5 flex-wrap pt-0.5">
-              <span>Designed by</span>
-              <Link
-                to="/authors/$id"
-                params={{ id: "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1" }}
-                title="Alam M — Author Profile"
-                className="font-logo text-[15px] font-bold text-[#e0ceba] hover:underline hover:opacity-90 transition-opacity tracking-wide inline-flex items-center gap-1"
-              >
-                Alam M
-              </Link>
-            </p>
-          </div>
         </div>
       </div>
       {/* কুরআন অন্বেষা ইকোসিস্টেম টুলস ও ডায়াগনস্টিক পোর্টালসমূহ */}
@@ -419,6 +397,28 @@ export function SiteFooter() {
                 aria-hidden="true"
               />
             </a>
+          </div>
+
+          {/* কপিরাইট ও ডেভেলপার ব্র্যান্ডিং (২য় ফুটারের শেষভাগে) */}
+          <div className="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-zinc-400">
+            <p className="flex items-center gap-1.5 flex-wrap">
+              <span>© {lang === "bn" ? formatNumberBn(new Date().getFullYear()) : new Date().getFullYear()}</span>
+              <span className="font-logo text-[15px] font-semibold text-[#e0ceba] tracking-wide select-none">
+                Qur'an Explorer
+              </span>
+              <span>— {lang === "en" ? "All rights reserved." : "সর্বস্বত্ব সংরক্ষিত।"}</span>
+            </p>
+            <p className="flex items-center gap-1.5 flex-wrap">
+              <span>Designed by</span>
+              <Link
+                to="/authors/$id"
+                params={{ id: "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1" }}
+                title="Alam M — Author Profile"
+                className="font-logo text-[15px] font-bold text-[#e0ceba] hover:underline hover:opacity-90 transition-opacity tracking-wide inline-flex items-center gap-1"
+              >
+                Alam M
+              </Link>
+            </p>
           </div>
         </div>
       </div>
