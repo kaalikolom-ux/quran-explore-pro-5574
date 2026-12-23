@@ -122,37 +122,39 @@ export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-white/15 bg-black backdrop-blur-sm text-[#e0ceba] contain-paint transition-colors duration-300 section-deferred">
       <div className="relative z-10 mx-auto w-full max-w-6xl lg:max-w-7xl px-4 sm:px-6 pt-8 pb-28 sm:pt-10 lg:pb-8">
-        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-[1.02fr_0.96fr_1.02fr_1.24fr] gap-y-7 gap-x-6 lg:gap-4 xl:gap-6 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-[1.02fr_0.96fr_1.02fr_1.24fr] gap-y-7 gap-x-6 lg:gap-4 xl:gap-6 items-start lg:items-stretch">
         
         {/* ১. পরিচিতি ও সর্ব বামের কলামের সোশ্যাল আইকনসমূহ */}
-        <div className="flex flex-col">
-          <Link 
-            to="/" 
-            resetScroll={true}
-            onClick={(e) => {
-              if (typeof window !== "undefined" && window.location.pathname === "/") {
-                e.preventDefault();
-                scrollToHero();
-              }
-            }}
-            className="group inline-flex items-center gap-3 transition-opacity hover:opacity-90 select-none shrink-0 cursor-pointer"
-          >
-            <QuranLogoBadge className="h-9.5 w-9.5 shrink-0" iconClassName="size-5.5" />
-            <QuranExplorerLogo size="md" onDarkSurface />
-          </Link>
+        <div className="flex flex-col lg:h-full lg:justify-between">
+          <div>
+            <Link 
+              to="/" 
+              resetScroll={true}
+              onClick={(e) => {
+                if (typeof window !== "undefined" && window.location.pathname === "/") {
+                  e.preventDefault();
+                  scrollToHero();
+                }
+              }}
+              className="group inline-flex items-center gap-3 transition-opacity hover:opacity-90 select-none shrink-0 cursor-pointer"
+            >
+              <QuranLogoBadge className="h-9.5 w-9.5 shrink-0" iconClassName="size-5.5" />
+              <QuranExplorerLogo size="md" onDarkSurface />
+            </Link>
 
-          <p className="mt-3 text-sm leading-relaxed text-zinc-300 font-normal">
-            {lang === "en"
-              ? footerSettings?.aboutText_en ||
-                (footerSettings?.aboutText && !/[\u0980-\u09FF]/.test(footerSettings.aboutText)
-                  ? footerSettings.aboutText
-                  : DEFAULT_FOOTER_SETTINGS.aboutText_en || t("tagline"))
-              : footerSettings?.aboutText || DEFAULT_FOOTER_SETTINGS.aboutText || t("tagline")}
-          </p>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-300 font-normal">
+              {lang === "en"
+                ? footerSettings?.aboutText_en ||
+                  (footerSettings?.aboutText && !/[\u0980-\u09FF]/.test(footerSettings.aboutText)
+                    ? footerSettings.aboutText
+                    : DEFAULT_FOOTER_SETTINGS.aboutText_en || t("tagline"))
+                : footerSettings?.aboutText || DEFAULT_FOOTER_SETTINGS.aboutText || t("tagline")}
+            </p>
+          </div>
 
           {/* ফুটারের সর্ব বামের কলামের নিচে সোশ্যাল মিডিয়া আইকন এড/প্রদর্শন */}
           {showFooterSocial && (
-            <div className="mt-5">
+            <div className="mt-5 lg:mt-4">
               <div className="text-[11px] font-semibold text-[#e0ceba]/75 uppercase tracking-wider mb-2">
                 {lang === "en" ? "Connect With Us" : "সোশ্যাল মিডিয়া"}
               </div>
@@ -163,27 +165,14 @@ export function SiteFooter() {
 
         {/* ২. গুরুত্বপূর্ণ লিংকসমূহ (মাঝের কলাম) */}
         {footerSettings?.showMenuLinks !== false ? (
-          <nav className="flex flex-col gap-2 text-xs sm:text-[13px] min-w-0">
-            <div className="mb-1">
+          <nav className="flex flex-col gap-2 text-xs sm:text-[13px] min-w-0 lg:h-full lg:justify-between">
+            <div className="mb-1 lg:mb-0">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0f5c4d] text-white dark:bg-white/10 dark:text-[#e0ceba] border border-[#0f5c4d]/60 dark:border-[#e0ceba]/25 font-bold text-xs shadow-xs select-none">
                 <BookOpen className="size-3.5" />
                 <span>{lang === "en" ? "Menu Links" : "মেনু লিংক"}</span>
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-x-2 sm:gap-x-3 gap-y-1 items-start">
-            <Link 
-              to="/" 
-              resetScroll={true}
-              onClick={(e) => {
-                if (typeof window !== "undefined" && window.location.pathname === "/") {
-                  e.preventDefault();
-                  scrollToHero();
-                }
-              }}
-              className={footerLinkClass}
-            >
-              {t("home")}
-            </Link>
+            <div className="grid grid-cols-2 gap-x-2 sm:gap-x-3 gap-y-1.5 lg:flex-1 lg:content-between items-start lg:pt-1">
             <Link to="/readme" className={footerLinkClass}>
               {lang === "en" ? "Onnesha (Explore)" : "অন্বেষা"}
             </Link>
@@ -202,11 +191,15 @@ export function SiteFooter() {
               <Download className="size-3.5 shrink-0" />
               <span>{lang === "en" ? "Android APK (v7.0.10)" : "অ্যান্ড্রয়েড APK (v7.0.10)"}</span>
             </a>
-            {menu.data?.map((m) => (
-              <a key={m.id} href={m.href} className={footerLinkClass}>
-                {lang === "en" && m.label_en ? m.label_en : m.label_bn}
-              </a>
-            ))}
+            {menu.data
+              ?.filter(
+                (m) => m.href !== "/" && m.label_bn !== "হোম" && m.label_en !== "Home"
+              )
+              .map((m) => (
+                <a key={m.id} href={m.href} className={footerLinkClass}>
+                  {lang === "en" && m.label_en ? m.label_en : m.label_bn}
+                </a>
+              ))}
             <Link to="/privacy" className={footerLinkClass}>
               {lang === "en" ? "Privacy Policy" : "প্রাইভেসি পলিসি"}
             </Link>
@@ -223,10 +216,10 @@ export function SiteFooter() {
         )}
 
         {/* ৩. নিউজলেটার সাবস্ক্রিপশন (ডান পাশের কলাম) */}
-        <div className="space-y-4 text-sm text-zinc-300">
+        <div className="flex flex-col lg:h-full text-sm text-zinc-300">
           {footerSettings?.showNewsletter !== false && (
-            <div className="relative overflow-hidden rounded-2xl p-4 sm:p-5 transition-all duration-300 bg-[#111111] border border-white/15 shadow-sm backdrop-blur-md">
-              <div className="relative z-10 space-y-3">
+            <div className="relative overflow-hidden rounded-2xl p-4 sm:p-5 transition-all duration-300 bg-[#111111] border border-white/15 shadow-sm backdrop-blur-md lg:h-full lg:flex lg:flex-col lg:justify-between">
+              <div className="relative z-10 flex flex-col gap-3 lg:h-full lg:justify-between">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="flex size-6 items-center justify-center rounded-lg bg-[#0f5c4d] text-white dark:bg-[#3b3b3a] dark:text-[#e0ceba] border border-white/15 dark:border-[#e0ceba]/30 shadow-xs">
@@ -285,8 +278,8 @@ export function SiteFooter() {
           )}
         </div>
         {/* ৪. কুরআন অন্বেষা ইকোসিস্টেম টুলস ও ডায়াগনস্টিক পোর্টালসমূহ (ডেস্কটপে ১ম সারির ৪র্থ কলাম, মোবাইলে ২য় সারি) */}
-        <div className="sm:col-span-3 lg:col-span-1 pt-5 border-t border-white/10 lg:pt-0 lg:border-t-0 min-w-0">
-          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5 sm:gap-3 lg:gap-2">
+        <div className="sm:col-span-3 lg:col-span-1 pt-5 border-t border-white/10 lg:pt-0 lg:border-t-0 min-w-0 lg:h-full">
+          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3 lg:h-full gap-2.5 sm:gap-3 lg:gap-2">
             {/* 1. SiteCheck Security Scanner */}
             <a
               href="https://sitecheck.quraan.bd/"
@@ -415,7 +408,7 @@ export function SiteFooter() {
             <span>— {lang === "en" ? "All rights reserved." : "সর্বস্বত্ব সংরক্ষিত।"}</span>
           </p>
           <p className="flex items-center gap-1.5 flex-wrap">
-            <span>Designed by</span>
+            <span>Designed &amp; Developed by</span>
             <Link
               to="/authors/$id"
               params={{ id: "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1" }}
