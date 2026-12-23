@@ -104,9 +104,7 @@ export function ArticleNextReadSlideIn({
           });
           const targetPool = unreadCandidates.length > 0 ? unreadCandidates : pool;
           if (targetPool.length > 0) {
-            const hashSeed = (activeSlug || "").split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-            const topSlice = targetPool.slice(0, Math.min(3, targetPool.length));
-            setNextArticle(topSlice[hashSeed % topSlice.length] ?? targetPool[0] ?? null);
+            setNextArticle(targetPool[0] ?? null);
             return;
           }
         }
@@ -259,10 +257,12 @@ export function ArticleNextReadSlideIn({
 
   const title = lang === "en" && nextArticle.title_en ? nextArticle.title_en : nextArticle.title_bn;
 
+  const badgeLabel = lang === "en" ? "Similar Passage" : "অনুরূপ পাঠ";
+
   return (
     <aside
       data-next-read-popup="true"
-      aria-label={lang === "en" ? "Recommended Next Read" : "পরবর্তী প্রস্তাবিত পাঠ"}
+      aria-label={badgeLabel}
       style={
         rightOffset !== null
           ? { right: `${rightOffset}px` }
@@ -276,12 +276,12 @@ export function ArticleNextReadSlideIn({
     >
       <div className="relative flex items-center gap-2.5 w-full rounded-xl border border-[#c4aa82]/70 dark:border-[#b88e58]/45 bg-card/95 dark:bg-[#0d0e11]/95 text-foreground backdrop-blur-md px-3 py-2.5 overflow-hidden group hover:border-[#b88e58]/80 transition-all duration-200 shadow-2xl contain-paint">
         <PageHeroBackground
-          alt={lang === "en" ? "Recommended Next Read" : "পরবর্তী প্রস্তাবিত পাঠ"}
+          alt={badgeLabel}
           intensity="subtle"
           loading="lazy"
         />
 
-        {/* Clickable area matching SiteCheck card size: Icon + Badge + Heading only */}
+        {/* Clickable area matching SiteCheck card size: Icon + Similar Passage Badge + Heading only */}
         <Link
           to="/articles/$slug"
           params={{ slug: nextArticle.slug }}
@@ -298,7 +298,7 @@ export function ArticleNextReadSlideIn({
           <span className="min-w-0 flex-1 flex flex-col">
             <span className="inline-flex items-center gap-1.5 min-w-0">
               <span className="px-1.5 py-0.5 rounded border border-[#b88e58]/40 bg-[#b07818]/12 dark:bg-[#b88e58]/20 text-[9.5px] font-bold tracking-wide text-[#8e5a07] dark:text-[#ecd599] leading-none shrink-0">
-                {lang === "en" ? "Next Recommended Read" : "পরবর্তী প্রস্তাবিত পাঠ"}
+                {badgeLabel}
               </span>
             </span>
             <h4 className="mt-1 font-serif font-bold text-xs sm:text-[13px] text-foreground group-hover/link:text-[#8e5a07] dark:group-hover/link:text-[#ecd599] transition-colors truncate leading-snug">

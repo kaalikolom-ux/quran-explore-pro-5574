@@ -12,6 +12,8 @@ export interface TargetArticleInfo {
   author_id?: string | null;
   title_bn?: string;
   title_en?: string | null;
+  excerpt_bn?: string | null;
+  excerpt_en?: string | null;
 }
 
 export interface RelatedArticlesOptions {
@@ -177,11 +179,16 @@ export function findRelatedArticles(
     });
   }
 
-  // 6. Meaningful title words (>= 3 chars and not in stop words)
+  // 6. Meaningful title words (>= 3 chars and not in stop words, stripping quotes/brackets)
   const titleWords = (currentArticle.title_bn || "")
-    .split(/[\s,।:;—\-]+/)
+    .split(/[\s,।:;—\-'"‘’“”()\[\]?!]+/)
     .map((w) => w.trim().toLowerCase())
     .filter((w) => w.length >= 3 && !TITLE_STOP_WORDS.has(w));
+
+  const englishWords = (currentArticle.title_en || "")
+    .split(/[^a-zA-Z0-9]+/)
+    .map((w) => w.trim().toLowerCase())
+    .filter((w) => w.length >= 4 && !GENERIC_TAGS.has(w));
 
   interface ScoredArticle {
     article: StaticArticleMeta;
@@ -214,7 +221,7 @@ export function findRelatedArticles(
     if (currVerses.length > 0 && candVerses.length > 0) {
       if (currVerses.some((v) => candVerses.includes(v))) {
         const candWords = (article.title_bn || "")
-          .split(/[\s,।:;—\-]+/)
+          .split(/[\s,।:;—\-'"‘’“”()\[\]?!]+/)
           .map((w) => w.trim().toLowerCase())
           .filter((w) => w.length >= 3 && !TITLE_STOP_WORDS.has(w));
         const currTitle = currentArticle.title_bn || "";
@@ -244,18 +251,31 @@ export function findRelatedArticles(
       score += 10;
     }
 
-    // 2. Meaningful title keyword matches
-    if (titleWords.length > 0 && article.title_bn) {
-      const candTitleLower = article.title_bn.toLowerCase();
+    // 2. Meaningful title & excerpt keyword matches
+    if (titleWords.length > 0 && (article.title_bn || article.excerpt_bn)) {
+      const candTitleLower = (article.title_bn || "").toLowerCase();
+      const candExcerptLower = (article.excerpt_bn || "").toLowerCase();
       let matchedWords = 0;
       for (const word of titleWords) {
         if (candTitleLower.includes(word)) {
           score += 6;
           matchedWords++;
+        } else if (candExcerptLower.includes(word)) {
+          score += 3;
+          matchedWords++;
         }
       }
       if (matchedWords >= 2) {
         score += 8;
+      }
+    }
+
+    if (englishWords.length > 0 && article.title_en) {
+      const candEnLower = article.title_en.toLowerCase();
+      for (const word of englishWords) {
+        if (candEnLower.includes(word)) {
+          score += 4;
+        }
       }
     }
 
