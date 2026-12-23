@@ -339,26 +339,41 @@ function pruneUtilityContainer(container, classSet) {
   });
 }
 
-function shouldDropOffHomeCustomRule(node) {
+const OFF_HOME_SELECTOR_FRAGMENTS = [
+  "#adminmenu",
+  "#wpbody",
+  ".admin-scroll",
+  ".glossary-",
+  ".prose",
+  ".article-card",
+  ".article-rich-container",
+  ".ayah-card-container",
+];
+
+function pruneOffHomeCustomNode(node) {
   if (node.type === "rule") {
-    const s = node.selector || "";
-    return (
-      s.includes("#adminmenu") ||
-      s.includes("#wpbody") ||
-      s.includes(".admin-scroll") ||
-      s.includes(".glossary-") ||
-      s.includes(".prose") ||
-      s.includes(".article-card") ||
-      s.includes(".article-rich-container")
+    const kept = (node.selectors || []).filter(
+      (sel) => !OFF_HOME_SELECTOR_FRAGMENTS.some((frag) => sel.includes(frag)),
     );
+    if (kept.length === 0) {
+      node.remove();
+      return true;
+    }
+    if (kept.length !== (node.selectors || []).length) {
+      node.selectors = kept;
+    }
+    return false;
   }
   if (node.type === "atrule" && node.name === "font-face") {
     const declText = node.toString();
-    return (
+    if (
       declText.includes("Noto Sans Bengali") ||
       declText.includes("noto-sans-bengali-latin-v33") ||
       (/font-family\s*:\s*["']?Amiri["']?\s*(?:;|})/.test(declText) && !declText.includes("Amiri Home"))
-    );
+    ) {
+      node.remove();
+      return true;
+    }
   }
   return false;
 }
@@ -385,8 +400,8 @@ export function generateCriticalHomeCss() {
   root.each((node) => {
     if (node.type === "atrule" && node.name === "layer" && node.params === "utilities") {
       pruneUtilityContainer(node, classTokens);
-    } else if (shouldDropOffHomeCustomRule(node)) {
-      node.remove();
+    } else {
+      pruneOffHomeCustomNode(node);
     }
   });
 
