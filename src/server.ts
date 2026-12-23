@@ -662,6 +662,49 @@ export default {
         } catch {}
       }
 
+      // Guard missing hashed build assets so stale chunk requests return 404 no-store instead of HTML SPA fallback
+      const isHashedBuildAsset =
+        url.pathname.startsWith("/assets/") &&
+        /\.(?:js|mjs|css|map|woff2?|ttf|wasm|svg|png|jpe?g|webp|avif|json)$/i.test(url.pathname);
+      if (isHashedBuildAsset) {
+        try {
+          const effectiveEnv = (env ||
+            (globalThis as any).__env__ ||
+            (globalThis as any).env) as any;
+          const assetsBinding = effectiveEnv?.ASSETS;
+          if (assetsBinding && typeof assetsBinding.fetch === "function") {
+            const assetRes = await assetsBinding.fetch(request);
+            const assetCt = (assetRes?.headers?.get("content-type") || "").toLowerCase();
+            if (assetRes && assetRes.ok && !assetCt.includes("text/html")) {
+              const h = new Headers(assetRes.headers);
+              h.set("Cache-Control", "public, max-age=31536000, immutable");
+              h.set("Expires", "Thu, 31 Dec 2037 23:59:59 GMT");
+              h.set("Cloudflare-CDN-Cache-Control", "max-age=31536000");
+              h.set("CDN-Cache-Control", "max-age=31536000");
+              h.set("Access-Control-Allow-Origin", "*");
+              applySecurityHeaders(h, false, false);
+              return new Response(assetRes.body, {
+                status: assetRes.status,
+                statusText: assetRes.statusText,
+                headers: h,
+              });
+            }
+          }
+        } catch {}
+        const notFoundHeaders = new Headers({
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store, no-cache, must-revalidate",
+          "Cloudflare-CDN-Cache-Control": "no-store",
+          "CDN-Cache-Control": "no-store",
+          "X-Asset-Missing": "1",
+        });
+        applySecurityHeaders(notFoundHeaders, false, false);
+        return new Response("Asset Not Found", {
+          status: 404,
+          headers: notFoundHeaders,
+        });
+      }
+
       if (url.pathname === "/sitemap_index.xml" || url.pathname === "/wp-sitemap.xml") {
         url.pathname = "/sitemap.xml";
         return Response.redirect(url.toString(), 301);
@@ -1415,7 +1458,26 @@ export default {
 
       if (isGet && normalized.status === 200) {
         const h = new Headers(normalized.headers);
-        const contentType = h.get("content-type") || "";
+        const contentType = (h.get("content-type") || "").toLowerCase();
+        const isAssetFileExt =
+          /\.(?:ico|png|jpg|jpeg|webp|svg|gif|avif|woff2|woff|ttf|css|js|mjs|wasm|map|webmanifest)$/i.test(
+            url.pathname,
+          );
+
+        // Never allow an HTML SPA fallback for a missing static asset file to be cached or treated as JS/CSS
+        if (contentType.includes("text/html") && (url.pathname.startsWith("/assets/") || isAssetFileExt)) {
+          const notFoundHeaders = new Headers({
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "no-store, no-cache, must-revalidate",
+            "Cloudflare-CDN-Cache-Control": "no-store",
+            "CDN-Cache-Control": "no-store",
+          });
+          applySecurityHeaders(notFoundHeaders, false, false);
+          return new Response("Asset Not Found", {
+            status: 404,
+            headers: notFoundHeaders,
+          });
+        }
 
         // Static Assets: Long 1-year immutable caching for Lighthouse 100% score
         const isStaticAsset =
@@ -1428,9 +1490,7 @@ export default {
           url.pathname.startsWith("/icons/") ||
           contentType.startsWith("image/") ||
           contentType.startsWith("font/") ||
-          /\.(?:ico|png|jpg|jpeg|webp|svg|gif|avif|woff2|woff|ttf|css|js|map|webmanifest)$/i.test(
-            url.pathname,
-          );
+          isAssetFileExt;
 
         if (isStaticAsset) {
           h.set("Cache-Control", "public, max-age=31536000, immutable");

@@ -1,6 +1,10 @@
 import React, { Component, Suspense, useEffect, useRef } from "react";
 import { Loader2, ChevronDown, ChevronUp, CheckCircle2, Sparkles, AlertTriangle, RotateCcw } from "lucide-react";
 
+function isStaleChunkError(message: string): boolean {
+  return /dynamically imported module|Loading chunk|MIME type|ChunkLoadError/i.test(message);
+}
+
 class AdminSectionErrorBoundary extends Component<
   { title: string; children: React.ReactNode },
   { hasError: boolean; message: string }
@@ -14,25 +18,54 @@ class AdminSectionErrorBoundary extends Component<
     return { hasError: true, message: error?.message || "অজানা ত্রুটি ঘটেছে" };
   }
 
+  override componentDidCatch(error: Error) {
+    const msg = error?.message || "";
+    if (!isStaleChunkError(msg) || typeof window === "undefined") return;
+    try {
+      const last = Number(sessionStorage.getItem("__qbd_admin_chunk_reload") || "0");
+      if (Date.now() - last > 15000) {
+        sessionStorage.setItem("__qbd_admin_chunk_reload", String(Date.now()));
+        window.location.reload();
+      }
+    } catch {}
+  }
+
   override render() {
     if (this.state.hasError) {
+      const chunkMismatch = isStaleChunkError(this.state.message);
       return (
         <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-5 text-xs space-y-2.5">
           <div className="flex items-center gap-2 font-semibold text-destructive">
             <AlertTriangle className="size-4 shrink-0" />
-            <span>{this.props.title} সেকশনটি লোড করতে সমস্যা হয়েছে</span>
+            <span>
+              {chunkMismatch
+                ? "নতুন আপডেট ডিপ্লয় হয়েছে — পেজ রিলোড করে এই সেকশনটি খুলুন"
+                : `${this.props.title} সেকশনটি লোড করতে সমস্যা হয়েছে`}
+            </span>
           </div>
           <p className="font-mono text-[11px] text-muted-foreground break-all">
             {this.state.message}
           </p>
-          <button
-            type="button"
-            onClick={() => this.setState({ hasError: false, message: "" })}
-            className="inline-flex items-center gap-1.5 rounded border border-border bg-background px-3 py-1.5 font-medium text-foreground hover:bg-muted cursor-pointer"
-          >
-            <RotateCcw className="size-3.5" />
-            <span>আবার চেষ্টা করুন</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {chunkMismatch && (
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="inline-flex items-center gap-1.5 rounded border border-primary/50 bg-primary text-primary-foreground px-3 py-1.5 font-semibold hover:opacity-90 cursor-pointer"
+              >
+                <RotateCcw className="size-3.5" />
+                <span>পেজ রিলোড করুন</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => this.setState({ hasError: false, message: "" })}
+              className="inline-flex items-center gap-1.5 rounded border border-border bg-background px-3 py-1.5 font-medium text-foreground hover:bg-muted cursor-pointer"
+            >
+              <RotateCcw className="size-3.5" />
+              <span>আবার চেষ্টা করুন</span>
+            </button>
+          </div>
         </div>
       );
     }

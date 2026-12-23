@@ -1442,17 +1442,17 @@ function AdminPage() {
           >
             <Link
               to="/"
-              className="flex items-center gap-2 h-8 px-2.5 hover:bg-white/40 dark:hover:bg-white/10 text-stone-800 dark:text-stone-200 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors group select-none"
+              className="flex items-center gap-1.5 sm:gap-2 h-8 px-1.5 sm:px-2.5 hover:bg-white/40 dark:hover:bg-white/10 text-stone-800 dark:text-stone-200 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors group select-none"
               title="কুরআন অন্বেষা — হোমপেজে যান (Visit Site)"
             >
               <QuranLogoBadge
-                className="h-6.5 w-6.5 rounded-[4px] shrink-0 shadow-xs"
-                iconClassName="size-3.5"
+                className="h-6 w-6 sm:h-6.5 sm:w-6.5 rounded-[4px] shrink-0 shadow-xs"
+                iconClassName="size-3 sm:size-3.5"
               />
-              <div className="flex flex-col justify-center leading-none shrink-0">
+              <div className="hidden sm:flex flex-col justify-center leading-none shrink-0">
                 <QuranExplorerLogo size="xs" />
               </div>
-              <ChevronDown className="size-2.5 text-[#8c8f94] group-hover:text-[#ecd599] transition-transform ml-0.5" />
+              <ChevronDown className="hidden sm:block size-2.5 text-[#8c8f94] group-hover:text-[#ecd599] transition-transform ml-0.5" />
             </Link>
             {siteDropdown && (
               <div
@@ -1496,18 +1496,18 @@ function AdminPage() {
           <button
             type="button"
             onClick={() => setActiveTab("offline")}
-            className="flex items-center gap-1 h-8 px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
+            className="hidden sm:flex items-center gap-1 h-8 px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
             title="আপডেট ও অফলাইন সিঙ্ক"
           >
             <RefreshCw className="size-3" />
-            <span className="hidden sm:inline text-[11px]">0</span>
+            <span className="text-[11px]">0</span>
           </button>
 
           {/* Comments / Messages */}
           <button
             type="button"
             onClick={() => setActiveTab("messages")}
-            className="flex items-center gap-1 h-8 px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
+            className="flex items-center gap-1 h-8 px-1.5 sm:px-2 hover:bg-white/40 dark:hover:bg-white/10 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors"
             title="বার্তা ও ফিডব্যাক"
           >
             <MessageSquare className="size-3.5" />
@@ -1528,7 +1528,7 @@ function AdminPage() {
                 setUserDropdown(false);
               }}
               aria-expanded={newDropdown}
-              className={`flex items-center gap-1 h-8 px-2.5 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors ${
+              className={`flex items-center gap-1 h-8 px-1.5 sm:px-2.5 text-stone-700 dark:text-stone-300 hover:text-[#8e5a07] dark:hover:text-[#ecd599] cursor-pointer transition-colors ${
                 newDropdown
                   ? "bg-white/60 dark:bg-white/10 text-[#8e5a07] dark:text-[#ecd599]"
                   : "hover:bg-white/40 dark:hover:bg-white/10"
@@ -1537,7 +1537,7 @@ function AdminPage() {
             >
               <Plus className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
               <span className="text-xs">নতুন</span>
-              <ChevronDown className={`size-2.5 opacity-70 transition-transform ${newDropdown ? "rotate-180" : ""}`} />
+              <ChevronDown className={`hidden sm:block size-2.5 opacity-70 transition-transform ${newDropdown ? "rotate-180" : ""}`} />
             </button>
             {newDropdown && (
               <div
@@ -1619,12 +1619,12 @@ function AdminPage() {
         </div>
 
         {/* Center/Right - Cloudflare & Redis Cache Quick Clear + Theme + Mobile Popup Quick Toggle */}
-        <div className="flex items-center gap-1.5 ml-auto mr-2 relative z-10 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-1.5 ml-auto mr-1 sm:mr-2 relative z-10 shrink-0">
           <button
             type="button"
             onClick={handleHeaderPurgeCloudflare}
             disabled={purgingCfHeader}
-            className="flex items-center gap-1 h-6 px-2 rounded text-[11px] font-semibold cursor-pointer transition-all border bg-orange-500/20 text-orange-800 dark:text-orange-300 border-orange-500/40 hover:bg-orange-500/30 disabled:opacity-60 whitespace-nowrap shrink-0"
+            className="flex items-center gap-1 h-6 px-1.5 sm:px-2 rounded text-[11px] font-semibold cursor-pointer transition-all border bg-orange-500/20 text-orange-800 dark:text-orange-300 border-orange-500/40 hover:bg-orange-500/30 disabled:opacity-60 whitespace-nowrap shrink-0"
             title="ক্লাউডফ্লেয়ার এজ ক্যাশ এবং ব্রাউজার ক্যাশ ক্লিয়ার করুন (Purge Cloudflare Cache)"
           >
             {purgingCfHeader ? (
@@ -1633,14 +1633,15 @@ function AdminPage() {
               <Cloud className="size-3 shrink-0" />
             )}
             <span className="hidden xl:inline">ক্লাউডফ্লেয়ার ক্যাশ</span>
-            <span className="xl:hidden">CF ক্যাশ</span>
+            <span className="hidden sm:inline xl:hidden">CF ক্যাশ</span>
+            <span className="sm:hidden">CF</span>
           </button>
 
           <button
             type="button"
             onClick={handleHeaderFlushRedis}
             disabled={flushingRedisHeader}
-            className="flex items-center gap-1 h-6 px-2 rounded text-[11px] font-semibold cursor-pointer transition-all border bg-rose-500/20 text-rose-800 dark:text-rose-300 border-rose-500/40 hover:bg-rose-500/30 disabled:opacity-60 whitespace-nowrap shrink-0"
+            className="flex items-center gap-1 h-6 px-1.5 sm:px-2 rounded text-[11px] font-semibold cursor-pointer transition-all border bg-rose-500/20 text-rose-800 dark:text-rose-300 border-rose-500/40 hover:bg-rose-500/30 disabled:opacity-60 whitespace-nowrap shrink-0"
             title="রেডিস ক্যাশ এবং ইন-মেমরি র‍্যাম ক্যাশ ক্লিয়ার করুন (Flush Redis Cache)"
           >
             {flushingRedisHeader ? (
@@ -1649,7 +1650,8 @@ function AdminPage() {
               <Database className="size-3 shrink-0" />
             )}
             <span className="hidden xl:inline">রেডিস ক্যাশ</span>
-            <span className="xl:hidden">Redis ক্যাশ</span>
+            <span className="hidden sm:inline xl:hidden">Redis ক্যাশ</span>
+            <span className="sm:hidden">Redis</span>
           </button>
 
           <button
@@ -1663,7 +1665,7 @@ function AdminPage() {
                   : "এডমিন ও ওয়েবসাইটে লাইট থিম সক্রিয় হয়েছে"
               );
             }}
-            className="flex items-center gap-1 h-6 px-2 rounded text-[11px] font-semibold cursor-pointer transition-all border border-[#b88e58]/45 bg-[#b88e58]/15 text-[#8e5a07] dark:text-[#ecd599] hover:bg-[#b88e58]/25 whitespace-nowrap shrink-0"
+            className="flex items-center gap-1 h-6 px-1.5 sm:px-2 rounded text-[11px] font-semibold cursor-pointer transition-all border border-[#b88e58]/45 bg-[#b88e58]/15 text-[#8e5a07] dark:text-[#ecd599] hover:bg-[#b88e58]/25 whitespace-nowrap shrink-0"
             title={dark ? "লাইট থিমে পরিবর্তন করুন" : "ডার্ক থিমে পরিবর্তন করুন"}
           >
             {dark ? <Sun className="size-3 shrink-0" /> : <Moon className="size-3 shrink-0" />}
