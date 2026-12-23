@@ -1,9 +1,8 @@
 // src/components/ArticleNextReadSlideIn.tsx
 import React, { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
-import { X, Sparkles, ArrowRight, Clock, BookOpen } from "lucide-react";
+import { X, Sparkles, ArrowRight } from "lucide-react";
 import type { TargetArticleInfo } from "@/lib/relatedArticles";
-import { formatNumberBn } from "@/lib/visitorTracker";
 import { StaticArticleMeta } from "@/lib/staticCategories";
 import { SLUG_ALIASES } from "@/lib/slugAliases";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
@@ -164,12 +163,18 @@ export function ArticleNextReadSlideIn({
           progressPercent = totalDocScroll > 0 ? (currentScroll / totalDocScroll) * 100 : 0;
         }
 
-        // Show when user scrolls past 60%
-        // Hide if user scrolls back up near the top (< 25%)
-        if (progressPercent >= 60) {
-          setIsVisible(true);
-        } else if (progressPercent < 25) {
+        // Hide smoothly if user enters the footer so SiteCheck/footer cards stay unobstructed
+        const footerEl = document.querySelector("footer");
+        const inFooter = footerEl
+          ? footerEl.getBoundingClientRect().top < window.innerHeight - 24
+          : false;
+
+        // Show when user scrolls past 60% and hasn't entered footer
+        // Hide if user scrolls back up near the top (< 25%) or reaches footer
+        if (inFooter || progressPercent < 25) {
           setIsVisible(false);
+        } else if (progressPercent >= 60) {
+          setIsVisible(true);
         }
 
         ticking = false;
@@ -185,60 +190,39 @@ export function ArticleNextReadSlideIn({
     };
   }, [isDismissed, nextArticle, targetContentId]);
 
-  const [sidebarLayout, setSidebarLayout] = useState<{ right: number; width: number } | null>(null);
+  const [rightOffset, setRightOffset] = useState<number | null>(null);
 
-  // Measure desktop sidebar position so the slide-in aligns 100% pixel-perfect with right sidebar widgets
+  // Align right edge cleanly with desktop layout while clearing BackToTop pill
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const measureSidebar = () => {
+    const measureRightOffset = () => {
       if (window.innerWidth < 1024) {
-        setSidebarLayout(null);
+        setRightOffset(null);
         return;
       }
 
       const clientWidth = document.documentElement.clientWidth || window.innerWidth;
-      const targetCard =
-        document.getElementById("article-sidebar-admin-card") ||
-        document.getElementById("article-sidebar-stats-card") ||
-        document.getElementById("article-right-sidebar");
+      const targetCard = document.getElementById("article-right-sidebar");
 
       if (targetCard) {
         const rect = targetCard.getBoundingClientRect();
         if (rect.width > 0) {
-          // Exact pixels from canvas right edge to target card's right border
-          const rightOffset = Math.max(0, Math.round(clientWidth - rect.right));
-          const cardWidth = Math.round(rect.width);
-          setSidebarLayout({ right: rightOffset, width: cardWidth });
+          const calculated = Math.max(56, Math.round(clientWidth - rect.right));
+          setRightOffset(calculated);
           return;
         }
       }
-      setSidebarLayout(null);
+      setRightOffset(null);
     };
 
-    measureSidebar();
-    const timer1 = setTimeout(measureSidebar, 100);
-    const timer2 = setTimeout(measureSidebar, 350);
-
-    let ro: ResizeObserver | null = null;
-    const targetCard =
-      document.getElementById("article-sidebar-admin-card") ||
-      document.getElementById("article-sidebar-stats-card") ||
-      document.getElementById("article-right-sidebar");
-    if (targetCard && typeof ResizeObserver !== "undefined") {
-      ro = new ResizeObserver(measureSidebar);
-      ro.observe(targetCard);
-    }
-
-    window.addEventListener("resize", measureSidebar, { passive: true });
-    window.addEventListener("scroll", measureSidebar, { passive: true });
+    measureRightOffset();
+    const timer1 = setTimeout(measureRightOffset, 120);
+    window.addEventListener("resize", measureRightOffset, { passive: true });
 
     return () => {
       clearTimeout(timer1);
-      clearTimeout(timer2);
-      ro?.disconnect();
-      window.removeEventListener("resize", measureSidebar);
-      window.removeEventListener("scroll", measureSidebar);
+      window.removeEventListener("resize", measureRightOffset);
     };
   }, []);
 
@@ -269,116 +253,70 @@ export function ArticleNextReadSlideIn({
   if (!nextArticle || isDismissed) return null;
 
   const title = lang === "en" && nextArticle.title_en ? nextArticle.title_en : nextArticle.title_bn;
-  const excerpt = lang === "en" && nextArticle.excerpt_en ? nextArticle.excerpt_en : nextArticle.excerpt_bn;
-  const categoryName = nextArticle.category
-    ? lang === "en" && (nextArticle.category as any).name_en
-      ? (nextArticle.category as any).name_en
-      : (nextArticle.category as any).name_bn
-    : null;
-
-  const wordCount = excerpt ? excerpt.split(/\s+/).length : 50;
-  const estimatedMinutes = Math.max(3, Math.min(10, Math.ceil(wordCount / 20)));
-  const timeText = lang === "bn" ? `~${formatNumberBn(estimatedMinutes)} মিনিট পাঠ` : `~${estimatedMinutes} min read`;
 
   return (
     <aside
+      data-next-read-popup="true"
       aria-label={lang === "en" ? "Recommended Next Read" : "পরবর্তী প্রস্তাবিত পাঠ"}
       style={
-        sidebarLayout
-          ? {
-              right: `${sidebarLayout.right}px`,
-              width: `${sidebarLayout.width}px`,
-              maxWidth: `${sidebarLayout.width}px`,
-            }
+        rightOffset !== null
+          ? { right: `${rightOffset}px` }
           : undefined
       }
-      className={`fixed bottom-4 right-12 sm:bottom-6 sm:right-14 lg:bottom-6 lg:right-[max(3.5rem,calc((100vw-1024px)/2+8px))] xl:right-[max(3.5rem,calc((100vw-1152px)/2+8px))] z-30 w-[calc(100vw-56px)] max-w-[320px] sm:max-w-[340px] lg:w-72 xl:w-80 lg:max-w-72 xl:max-w-80 transition-all duration-500 ease-out select-none ${
+      className={`fixed bottom-16 right-12 sm:bottom-20 sm:right-14 lg:bottom-6 lg:right-14 z-30 w-[calc(100vw-68px)] max-w-[330px] sm:w-[340px] sm:max-w-[340px] transition-all duration-500 ease-out select-none ${
         isVisible
-          ? "opacity-100 translate-y-0 pointer-events-auto scale-100 shadow-2xl"
-          : "opacity-0 translate-y-8 pointer-events-none scale-95 shadow-none"
+          ? "opacity-100 translate-y-0 pointer-events-auto scale-100"
+          : "opacity-0 translate-y-6 pointer-events-none scale-95"
       }`}
     >
-      <div className="relative w-full rounded-2xl border border-[#c4aa82]/60 dark:border-[#b88e58]/40 bg-[var(--gradient-hero)] text-foreground backdrop-blur-md p-4 overflow-hidden group hover:border-[#b88e58]/80 transition-all duration-300 shadow-2xl contain-paint">
-        {/* হোম পেইজের হিরো সেকশনের মতো ব্র্যান্ড ব্যাকগ্রাউন্ড আবহ ও সূক্ষ্ম আর্টওয়ার্ক */}
+      <div className="relative flex items-center gap-2.5 w-full rounded-xl border border-[#c4aa82]/70 dark:border-[#b88e58]/45 bg-card/95 dark:bg-[#0d0e11]/95 text-foreground backdrop-blur-md px-3 py-2.5 overflow-hidden group hover:border-[#b88e58]/80 transition-all duration-200 shadow-2xl contain-paint">
         <PageHeroBackground
           alt={lang === "en" ? "Recommended Next Read" : "পরবর্তী প্রস্তাবিত পাঠ"}
           intensity="subtle"
           loading="lazy"
         />
 
-        {/* গোল্ডেন অ্যাম্বিয়েন্ট আভা (Golden Ambient Glow) */}
-        <div
-          aria-hidden="true"
-          className="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-[#b88e58]/20 blur-2xl pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -left-8 -bottom-8 w-28 h-28 rounded-full bg-[#b88e58]/15 blur-2xl pointer-events-none"
-        />
-
-        {/* Top Header: Badge & Close Button */}
-        <div className="flex items-center justify-between gap-2 mb-2 relative z-10">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#8e5a07] dark:text-[#ecd599]">
-            <span className="flex size-5 items-center justify-center rounded-md bg-[#b07818]/15 dark:bg-[#b88e58]/25 text-[#b07818] dark:text-[#ecd599] border border-[#b88e58]/30 shadow-2xs">
-              <Sparkles className="size-3" />
-            </span>
-            <span>{lang === "en" ? "Next Recommended Read" : "পরবর্তী প্রস্তাবিত পাঠ"}</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleDismiss}
-            aria-label={lang === "en" ? "Dismiss suggestion" : "পরামর্শ বন্ধ করুন"}
-            title={lang === "en" ? "Dismiss" : "লুকান"}
-            className="flex size-6 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer"
-          >
-            <X className="size-3.5" />
-          </button>
-        </div>
-
-        {/* Card Body: Clickable to go to the article */}
+        {/* Clickable area matching SiteCheck card size: Icon + Badge + Heading only */}
         <Link
           to="/articles/$slug"
           params={{ slug: nextArticle.slug }}
-          className="block relative z-10 text-left group/link"
+          title={title}
+          className="relative z-10 flex flex-1 min-w-0 items-center gap-3 text-left group/link"
         >
-          {/* Category & Time */}
-          <div className="flex items-center gap-2 text-[11px] text-muted-foreground mb-1.5">
-            {categoryName && (
-              <span className="font-semibold text-[#8e5a07] dark:text-[#ecd599] bg-[#b07818]/12 dark:bg-[#b88e58]/20 border border-[#b88e58]/30 px-1.5 py-0.2 rounded text-[10px]">
-                {categoryName}
+          <span
+            className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#b07818]/18 dark:bg-[#b88e58]/22 text-[#8e5a07] dark:text-[#ecd599] border border-[#b88e58]/35 shadow-2xs group-hover/link:scale-105 transition-transform"
+            aria-hidden="true"
+          >
+            <Sparkles className="size-4" />
+          </span>
+
+          <span className="min-w-0 flex-1 flex flex-col">
+            <span className="inline-flex items-center gap-1.5 min-w-0">
+              <span className="px-1.5 py-0.5 rounded border border-[#b88e58]/40 bg-[#b07818]/12 dark:bg-[#b88e58]/20 text-[9.5px] font-bold tracking-wide text-[#8e5a07] dark:text-[#ecd599] leading-none shrink-0">
+                {lang === "en" ? "Next Recommended Read" : "পরবর্তী প্রস্তাবিত পাঠ"}
               </span>
-            )}
-            <span className="inline-flex items-center gap-1 font-mono text-[10px] text-foreground/70 dark:text-muted-foreground">
-              <Clock className="size-3" />
-              <span>{timeText}</span>
             </span>
-          </div>
+            <h4 className="mt-1 font-serif font-bold text-xs sm:text-[13px] text-foreground group-hover/link:text-[#8e5a07] dark:group-hover/link:text-[#ecd599] transition-colors truncate leading-snug">
+              {title}
+            </h4>
+          </span>
 
-          {/* Title */}
-          <h4 className="font-serif font-bold text-xs sm:text-sm text-foreground group-hover/link:text-[#8e5a07] dark:group-hover/link:text-[#ecd599] transition-colors line-clamp-2 leading-snug">
-            {title}
-          </h4>
-
-          {/* Excerpt if present */}
-          {excerpt && (
-            <p className="mt-1 text-[11px] sm:text-xs text-foreground/80 dark:text-muted-foreground line-clamp-2 font-serif leading-relaxed">
-              {excerpt}
-            </p>
-          )}
-
-          {/* CTA Button */}
-          <div className="mt-3 flex items-center justify-between pt-2 border-t border-[#c4aa82]/35 dark:border-border/60 text-xs font-semibold text-[#8e5a07] dark:text-[#ecd599]">
-            <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground group-hover/link:text-[#8e5a07] dark:group-hover/link:text-[#ecd599] transition-colors">
-              <BookOpen className="size-3" />
-              <span>{lang === "en" ? "Continue Reading" : "পড়া চালিয়ে যান"}</span>
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-lg bg-[#b07818]/15 dark:bg-[#b88e58]/25 text-[#8e5a07] dark:text-[#ecd599] group-hover/link:bg-[#b07818] group-hover/link:text-white dark:group-hover/link:bg-[#ecd599] dark:group-hover/link:text-stone-900 border border-[#b88e58]/35 px-2.5 py-1 text-xs font-semibold transition-all duration-200 shadow-xs">
-              <span>{lang === "en" ? "Read Now" : "এখনই পড়ুন"}</span>
-              <ArrowRight className="size-3 transition-transform duration-200 group-hover/link:translate-x-1" />
-            </span>
-          </div>
+          <ArrowRight
+            className="size-3.5 text-muted-foreground group-hover/link:text-[#8e5a07] dark:group-hover/link:text-[#ecd599] group-hover/link:translate-x-0.5 transition-all shrink-0"
+            aria-hidden="true"
+          />
         </Link>
+
+        {/* Close Button */}
+        <button
+          type="button"
+          onClick={handleDismiss}
+          aria-label={lang === "en" ? "Dismiss suggestion" : "পরামর্শ বন্ধ করুন"}
+          title={lang === "en" ? "Dismiss" : "লুকান"}
+          className="relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          <X className="size-3.5" />
+        </button>
       </div>
     </aside>
   );
