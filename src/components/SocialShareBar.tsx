@@ -56,7 +56,7 @@ export function SocialShareBar({
           href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Facebook-এ শেয়ার করুন"
+          aria-label={lang === "bn" ? "Facebook-এ শেয়ার করুন" : "Share on Facebook"}
           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#1877F2]/10 hover:bg-[#1877F2]/20 text-[#1877F2] transition-colors"
           title="Share on Facebook"
         >
@@ -71,7 +71,7 @@ export function SocialShareBar({
           href={`https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="WhatsApp-এ শেয়ার করুন"
+          aria-label={lang === "bn" ? "WhatsApp-এ শেয়ার করুন" : "Share on WhatsApp"}
           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#25D366] dark:text-[#4ade80] transition-colors"
           title="Share on WhatsApp"
         >
@@ -86,7 +86,7 @@ export function SocialShareBar({
           href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="X-এ শেয়ার করুন"
+          aria-label={lang === "bn" ? "X-এ শেয়ার করুন" : "Share on X"}
           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium bg-foreground/5 hover:bg-foreground/10 text-foreground transition-colors"
           title="Share on X (Twitter)"
         >
@@ -101,7 +101,7 @@ export function SocialShareBar({
           href={`https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Telegram-এ শেয়ার করুন"
+          aria-label={lang === "bn" ? "Telegram-এ শেয়ার করুন" : "Share on Telegram"}
           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#229ED9]/10 hover:bg-[#229ED9]/20 text-[#229ED9] transition-colors"
           title="Share on Telegram"
         >
@@ -115,7 +115,7 @@ export function SocialShareBar({
         <button
           type="button"
           onClick={handleCopy}
-          aria-label="লিংক কপি করুন"
+          aria-label={lang === "bn" ? "লিংক কপি করুন" : "Copy link"}
           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium bg-muted hover:bg-muted/80 text-foreground transition-colors cursor-pointer"
           title="Copy Link"
         >

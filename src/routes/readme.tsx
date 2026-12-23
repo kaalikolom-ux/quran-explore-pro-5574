@@ -117,6 +117,7 @@ function ReadmePage() {
   const layersList = [
     {
       num: "০১",
+      num_en: "01",
       title_bn: "আরবি টেক্সট (Arabic Mushaf)",
       title_en: "Arabic Mushaf Text",
       desc_bn: "স্পষ্ট আরবি ফন্ট ও স্বাধীন ফন্ট সাইজ নিয়ন্ত্রণসহ মূল কুরআন পাঠ।",
@@ -128,6 +129,7 @@ function ReadmePage() {
     },
     {
       num: "০২",
+      num_en: "02",
       title_bn: "শব্দে শব্দে অর্থ (Word-by-Word)",
       title_en: "Word by Word Meaning",
       desc_bn: "প্রতিটি শব্দের নিচে স্বতন্ত্র বাংলা অর্থ ও উচ্চারণ যাতে আরবি বোঝা সহজ হয়।",
@@ -139,6 +141,7 @@ function ReadmePage() {
     },
     {
       num: "০৩",
+      num_en: "03",
       title_bn: "উচ্চারণ (Transliteration)",
       title_en: "Bengali Transliteration",
       desc_bn: "সহজে ও নির্ভুলভাবে পড়ার জন্য আয়াতের প্রমিত বাংলা উচ্চারণ নির্দেশিকা।",
@@ -150,6 +153,7 @@ function ReadmePage() {
     },
     {
       num: "০৪",
+      num_en: "04",
       title_bn: "১. ইসলামিক ফাউন্ডেশন অনুবাদ",
       title_en: "1. Islamic Foundation Translation",
       desc_bn: "ইসলামিক ফাউন্ডেশন বাংলাদেশ ভিত্তিক নির্ভরযোগ্য ও প্রমিত বাংলা অনুবাদ।",
@@ -161,6 +165,7 @@ function ReadmePage() {
     },
     {
       num: "০৫",
+      num_en: "05",
       title_bn: "২. Marmaduke Pickthall অনুবাদ",
       title_en: "2. Marmaduke Pickthall Translation",
       desc_bn: "মুহাম্মদ মারমাডিউক পিকথল (Marmaduke Pickthall) রচিত বিশ্বখ্যাত প্রমিত ইংরেজি অনুবাদ।",
@@ -172,6 +177,7 @@ function ReadmePage() {
     },
     {
       num: "০৬",
+      num_en: "06",
       title_bn: "৩. আধুনিক বাংলা অনুবাদ",
       title_en: "3. Modern Bengali Translation",
       desc_bn: "আমাদের প্রাঞ্জল, সমসাময়িক ও সহজবোধ্য আধুনিক বাংলা অনুবাদ।",
@@ -183,6 +189,7 @@ function ReadmePage() {
     },
     {
       num: "০৭",
+      num_en: "07",
       title_bn: "৪. Modern English",
       title_en: "4. Modern English Translation",
       desc_bn: "আধুনিক ইংরেজি ভাষাভাষী পাঠকদের জন্য সমসাময়িক অনুবাদ ও ব্যাখ্যা।",
@@ -194,6 +201,7 @@ function ReadmePage() {
     },
     {
       num: "০৮",
+      num_en: "08",
       title_bn: "অভিধান / Lexicon",
       title_en: "Quranic Lexicon & Roots",
       desc_bn: "শব্দকোষ, মূল ধাতু (Root Word) ও ব্যাকরণগত পূর্ণাঙ্গ ভাষাতাত্ত্বিক বিশ্লেষণ।",
@@ -205,6 +213,7 @@ function ReadmePage() {
     },
     {
       num: "০৯",
+      num_en: "09",
       title_bn: "বিজ্ঞানভিত্তিক অর্থ ও গবেষণা",
       title_en: "Scientific Insights & Context",
       desc_bn: "অভিধানে মূল ধাতুর আধুনিক বিজ্ঞানভিত্তিক ব্যাখ্যা ও ঐতিহাসিক প্রেক্ষাপট।",
@@ -216,6 +225,7 @@ function ReadmePage() {
     },
     {
       num: "১০",
+      num_en: "10",
       title_bn: "আয়াত মেটা ডাটা (Topic Tags)",
       title_en: "Ayah Meta Data & Topics",
       desc_bn: "প্রতিটি আয়াতের নম্বরের পাশে বিষয়ভিত্তিক মেটা ডাটা ও প্রাসঙ্গিক টপিক ট্যাগ।",
@@ -235,7 +245,7 @@ function ReadmePage() {
       name_en: "Browser Memory / React Query RAM",
       location_bn: "ক্লায়েন্ট র‍্যাম (Client RAM)",
       location_en: "Client RAM",
-      latency: "< ১ ms",
+      latency: lang === "bn" ? "< ১ ms" : "< 1 ms",
       desc_bn: "যেকোনো সুরা বা পেজে ইতিপূর্বে ক্লিক করা থাকলে ব্রাউজার মেমোরি থেকে তাৎক্ষণিক ০ মিলিসেকেন্ডে বিদ্যুৎগতিতে রেন্ডার হয়।",
       desc_en: "Zero-latency in-memory cache for loaded data, ensuring immediate screen transitions.",
       color: "from-emerald-500/20 to-teal-500/10 border-emerald-500/40 text-emerald-600 dark:text-emerald-400",
@@ -248,7 +258,7 @@ function ReadmePage() {
       name_en: "Local Storage / IndexedDB Offline Cache",
       location_bn: "ক্লায়েন্ট ডিস্ক (Client Disk)",
       location_en: "Client Disk Storage",
-      latency: "~১ - ৩ ms",
+      latency: lang === "bn" ? "~১ - ৩ ms" : "~1 - 3 ms",
       desc_bn: "ইন্টারনেট না থাকলেও ১১৪টি সুরার আরবি ও মৌলিক অর্থ ব্রাউজারের IndexedDB ডেটাবেজে সুরক্ষিত সংরক্ষিত থাকে।",
       desc_en: "Persistent offline storage keeping all 114 surahs available even when completely disconnected.",
       color: "from-blue-500/20 to-cyan-500/10 border-blue-500/40 text-blue-600 dark:text-blue-400",
@@ -261,7 +271,7 @@ function ReadmePage() {
       name_en: "Cloudflare Edge CDN / Edge Workers",
       location_bn: "বিশ্বব্যাপী ৩০০+ ডেটাসেন্টার",
       location_en: "300+ Edge Data Centers Globally",
-      latency: "~১০ - ২০ ms",
+      latency: lang === "bn" ? "~১০ - ২০ ms" : "~10 - 20 ms",
       desc_bn: "ব্যবহারকারীর নিকটবর্তী ক্লাউডফ্লেয়ার এজ সার্ভার থেকে স্ট্যাটিক ফাইল, প্রাক-রেন্ডার করা সুরা JSON ও অডিও ফাইল ডেলিভার করা হয়।",
       desc_en: "Globally distributed Nitro SSR and static asset cache near the user for blazing-fast TTFB.",
       color: "from-amber-500/20 to-orange-500/10 border-amber-500/40 text-amber-600 dark:text-amber-400",
@@ -274,7 +284,7 @@ function ReadmePage() {
       name_en: "Cloudflare D1 SQLite Edge Database",
       location_bn: "গ্লোবাল এজ নেটওয়ার্ক (0-2 ms)",
       location_en: "Global Edge Network (0-2 ms)",
-      latency: "~০ - ৫ ms",
+      latency: lang === "bn" ? "~০ - ৫ ms" : "~0 - 5 ms",
       desc_bn: "মূল আর্টিকেল, ক্যাটাগরি, লেখক, নিউজলেটার ও সাইট কনফিগারেশন সরাসরি ক্লাউডফ্লেয়ার এজ D1 রিলেশনাল ডেটাবেজে সংরক্ষিত থাকে।",
       desc_en: "Ultra-fast serverless relational SQLite database running directly on Cloudflare Edge with zero cold start.",
       color: "from-emerald-500/20 to-teal-500/10 border-emerald-500/40 text-emerald-600 dark:text-emerald-400",
@@ -287,7 +297,7 @@ function ReadmePage() {
       name_en: "Upstash Redis & Cloud Sync Mirror",
       location_bn: "সার্ভারলেস ইন-মেমোরি ও ক্লাউড ব্যাকআপ",
       location_en: "Serverless In-Memory REST & Backup Mirror",
-      latency: "~১৫ - ৫০ ms",
+      latency: lang === "bn" ? "~১৫ - ৫০ ms" : "~15 - 50 ms",
       desc_bn: "সার্ভারলেস কি-ভ্যালু ইন-মেমোরি ক্যাশ এবং ক্লাউড সুরক্ষার জন্য নির্ভরযোগ্য ব্যাকআপ স্তর।",
       desc_en: "Serverless key-value in-memory layer and resilient secondary cloud backup layer.",
       color: "from-purple-500/20 to-pink-500/10 border-purple-500/40 text-purple-600 dark:text-purple-400",
@@ -477,7 +487,7 @@ function ReadmePage() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center justify-center size-7 rounded-lg bg-accent/85 dark:bg-background/80 font-mono text-xs font-bold text-foreground border border-border/60">
-                      {layer.num}
+                      {lang === "en" ? layer.num_en : layer.num}
                     </span>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
                       {lang === "en" ? layer.badge_en : layer.badge}
@@ -540,7 +550,7 @@ function ReadmePage() {
                       : "Traditional literal phrasing and classical scholarship."}
                   </td>
                   <td className="p-3.5 sm:p-4 font-medium text-foreground">
-                    ইসলামিক ফাউন্ডেশন বাংলাদেশ / Marmaduke Pickthall
+                    {lang === "en" ? "Islamic Foundation Bangladesh / Marmaduke Pickthall" : "ইসলামিক ফাউন্ডেশন বাংলাদেশ / Marmaduke Pickthall"}
                   </td>
                   <td className="p-3.5 sm:p-4">
                     {lang === "bn" ? "সাধারণ তিলাওয়াত ও ঐতিহ্যগত পাঠ" : "General recitation & traditional study"}
@@ -576,7 +586,7 @@ function ReadmePage() {
                       : "Root word cosmological, biological, and natural science alignments."}
                   </td>
                   <td className="p-3.5 sm:p-4 font-medium text-foreground">
-                    কুরআনিক লেক্সিকন ও আধুনিক গবেষণা
+                    {lang === "en" ? "Quranic Lexicon & Modern Research" : "কুরআনিক লেক্সিকন ও আধুনিক গবেষণা"}
                   </td>
                   <td className="p-3.5 sm:p-4">
                     {lang === "bn" ? "গবেষক, চিন্তাবিদ ও বিজ্ঞানমনস্ক পাঠক" : "Researchers, scholars & rational thinkers"}
@@ -651,7 +661,7 @@ function ReadmePage() {
           const current = cachingTiers.find((t) => t.tier === activeTier) || cachingTiers[0];
           const CurrentIcon = current.icon;
           return (
-            <div className={`rounded-2xl border bg-linear-to-r ${current.color} p-5 sm:p-6 transition-all duration-300`}>
+            <div className={`rounded-2xl border bg-linear-to-r ${current.color} p-5 sm:p-6 transition-all duration-300 card-hover-transparent`}>
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
                   <div className="size-11 rounded-xl bg-background/90 shadow-xs border border-border flex items-center justify-center shrink-0">
@@ -898,7 +908,7 @@ function ReadmePage() {
       </div>
 
       {/* ৯. অ্যান্ড্রয়েড অ্যাপ ও অফলাইন সাপোর্ট (PWA & APK v7.0.10) */}
-      <div className="rounded-3xl border border-emerald-500/30 bg-linear-to-r from-emerald-500/10 via-teal-500/5 to-background p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+      <div className="rounded-3xl border border-emerald-500/30 bg-linear-to-r from-emerald-500/10 via-teal-500/5 to-background p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm card-hover-transparent">
         <div className="flex items-center gap-4">
           <div className="size-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-600 dark:text-emerald-400">
             <Smartphone className="size-7" />
@@ -954,13 +964,13 @@ function ReadmePage() {
             </p>
           </div>
           <span className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-muted text-muted-foreground border border-border">
-            12 Protected Tables
+            {lang === "bn" ? "১২টি সুরক্ষিত টেবিল" : "12 Protected Tables"}
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
           {dbTables.map((table) => (
-            <div key={table.name} className="rounded-xl border border-border bg-card p-3.5 space-y-1">
+            <div key={table.name} className="rounded-xl border border-border bg-card p-3.5 space-y-1 card-hover-transparent">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs font-bold text-primary truncate">{table.name}</span>
                 <ShieldCheck className="size-3.5 text-emerald-500 shrink-0" />
@@ -983,42 +993,42 @@ function ReadmePage() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 text-xs">
-          <div className="rounded-xl border border-border bg-card p-3 space-y-1">
+          <div className="rounded-xl border border-border bg-card p-3 space-y-1 card-hover-transparent">
             <span className="text-[10px] uppercase font-bold text-muted-foreground">Framework</span>
             <div className="font-bold text-foreground">React 19 + Vite</div>
             <p className="text-[11px] text-muted-foreground">Frontend core & bundler</p>
           </div>
-          <div className="rounded-xl border border-border bg-card p-3 space-y-1">
+          <div className="rounded-xl border border-border bg-card p-3 space-y-1 card-hover-transparent">
             <span className="text-[10px] uppercase font-bold text-muted-foreground">SSR & Router</span>
             <div className="font-bold text-foreground">TanStack Start + Nitro</div>
             <p className="text-[11px] text-muted-foreground">Server-side rendering</p>
           </div>
-          <div className="rounded-xl border border-border bg-card p-3 space-y-1">
+          <div className="rounded-xl border border-border bg-card p-3 space-y-1 card-hover-transparent">
             <span className="text-[10px] uppercase font-bold text-muted-foreground">State & Cache</span>
             <div className="font-bold text-foreground">TanStack Query v5</div>
             <p className="text-[11px] text-muted-foreground">IndexedDB persister</p>
           </div>
-          <div className="rounded-xl border border-border bg-card p-3 space-y-1">
+          <div className="rounded-xl border border-border bg-card p-3 space-y-1 card-hover-transparent">
             <span className="text-[10px] uppercase font-bold text-muted-foreground">Styling</span>
             <div className="font-bold text-foreground">Tailwind CSS 4</div>
             <p className="text-[11px] text-muted-foreground">Utility-first styling</p>
           </div>
-          <div className="rounded-xl border border-border bg-card p-3 space-y-1">
+          <div className="rounded-xl border border-border bg-card p-3 space-y-1 card-hover-transparent">
             <span className="text-[10px] uppercase font-bold text-muted-foreground">In-Memory Cache</span>
             <div className="font-bold text-foreground">Upstash Redis</div>
             <p className="text-[11px] text-muted-foreground">REST-based serverless</p>
           </div>
-          <div className="rounded-xl border border-border bg-card p-3 space-y-1">
+          <div className="rounded-xl border border-border bg-card p-3 space-y-1 card-hover-transparent">
             <span className="text-[10px] uppercase font-bold text-muted-foreground">Database</span>
             <div className="font-bold text-foreground">Cloudflare D1 + Supabase</div>
             <p className="text-[11px] text-muted-foreground">Dual relational engines</p>
           </div>
-          <div className="rounded-xl border border-border bg-card p-3 space-y-1">
+          <div className="rounded-xl border border-border bg-card p-3 space-y-1 card-hover-transparent">
             <span className="text-[10px] uppercase font-bold text-muted-foreground">Edge CDN</span>
             <div className="font-bold text-foreground">Cloudflare Workers</div>
             <p className="text-[11px] text-muted-foreground">Global Edge Network</p>
           </div>
-          <div className="rounded-xl border border-border bg-card p-3 space-y-1">
+          <div className="rounded-xl border border-border bg-card p-3 space-y-1 card-hover-transparent">
             <span className="text-[10px] uppercase font-bold text-muted-foreground">Rich Text Editor</span>
             <div className="font-bold text-foreground">TipTap + ProseMirror</div>
             <p className="text-[11px] text-muted-foreground">Markdown & HTML CMS</p>
@@ -1082,7 +1092,7 @@ function ReadmePage() {
 
           {/* ব্যাকআপ পলিসি কার্ড */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
-            <div className="rounded-xl border border-border bg-card p-4 space-y-1.5">
+            <div className="rounded-xl border border-border bg-card p-4 space-y-1.5 card-hover-transparent">
               <div className="flex items-center gap-2 text-primary font-bold text-xs">
                 <GitBranch className="size-4" />
                 <span>Git Remote Branch</span>
@@ -1093,7 +1103,7 @@ function ReadmePage() {
                   : <>Remote git branch preserved on each build matching <code>cf-build-&lt;build&gt;-&lt;day&gt;-&lt;date&gt;_&lt;time&gt;</code>.</>}
               </p>
             </div>
-            <div className="rounded-xl border border-border bg-card p-4 space-y-1.5">
+            <div className="rounded-xl border border-border bg-card p-4 space-y-1.5 card-hover-transparent">
               <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-xs">
                 <Archive className="size-4" />
                 <span>Git Bundle Archive (.bundle)</span>
@@ -1104,7 +1114,7 @@ function ReadmePage() {
                   : "Full offline git bundle archive preserving all commit history in a single standalone file."}
               </p>
             </div>
-            <div className="rounded-xl border border-border bg-card p-4 space-y-1.5">
+            <div className="rounded-xl border border-border bg-card p-4 space-y-1.5 card-hover-transparent">
               <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-xs">
                 <Download className="size-4" />
                 <span>Source Code Zip (.zip)</span>
@@ -1120,7 +1130,7 @@ function ReadmePage() {
       )}
 
       {/* ১৩. কল টু অ্যাকশন ও প্ল্যাটফর্ম সমাপনী */}
-      <div className="rounded-3xl border border-border bg-linear-to-r from-card via-muted/30 to-card p-6 sm:p-10 text-center space-y-5 shadow-xs">
+      <div className="rounded-3xl border border-border bg-linear-to-r from-card via-muted/30 to-card p-6 sm:p-10 text-center space-y-5 shadow-xs card-hover-transparent">
         <h2 className="text-xl sm:text-2xl font-bold text-foreground">
           {lang === "bn" ? "আজই শুরু হোক আপনার কুরআন অন্বেষা" : "Begin Your Quranic Journey Today"}
         </h2>

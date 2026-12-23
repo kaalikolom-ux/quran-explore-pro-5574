@@ -142,7 +142,7 @@ function DownloadPage() {
         </div>
 
         {/* QURAAN.BD v7.0.10 ইনস্টলার কার্ড */}
-        <div className="min-w-0 rounded-3xl border-2 border-[#b88e58]/50 bg-gradient-to-br from-[#b88e58]/10 via-card to-card p-5 sm:p-7 space-y-5 shadow-md">
+        <div className="min-w-0 rounded-3xl border-2 border-[#b88e58]/50 bg-gradient-to-br from-[#b88e58]/10 via-card to-card p-5 sm:p-7 space-y-5 shadow-md card-hover-transparent">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#b88e58] text-[#0b0f13]">
               <Sparkles className="size-3.5 shrink-0" />

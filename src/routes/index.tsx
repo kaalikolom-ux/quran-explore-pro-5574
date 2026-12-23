@@ -574,7 +574,8 @@ function HomePage() {
                     type="button"
                     onClick={() => setTerm("")}
                     className="mr-2 text-muted-foreground hover:text-foreground p-0.5 rounded cursor-pointer"
-                    title="মুছুন"
+                    title={lang === "en" ? "Clear" : "মুছুন"}
+                    aria-label={lang === "en" ? "Clear search" : "সার্চ মুছুন"}
                   >
                     <X className="size-3.5" />
                   </button>
@@ -584,7 +585,7 @@ function HomePage() {
                   aria-label={lang === "bn" ? "সুরা বা আয়াত খুঁজুন" : "Search surah or ayah"}
                   className="btn-logo rounded-lg font-bold px-3 py-1 text-xs transition-colors shrink-0 cursor-pointer shadow-xs"
                 >
-                  যান
+                  {lang === "en" ? "Go" : "যান"}
                 </button>
               </form>
 
@@ -779,7 +780,7 @@ function HomePage() {
                         {c.name_simple}
                         {targetAyah && (
                           <span className="ml-1.5 text-xs font-semibold text-[#b88e58] dark:text-[#ecd599]">
-                            ({localNumber(targetAyah, lang)} নং আয়াত)
+                            {lang === "en" ? `(Ayah ${targetAyah})` : `(${localNumber(targetAyah, lang)} নং আয়াত)`}
                           </span>
                         )}
                       </span>
@@ -863,7 +864,7 @@ function HomePage() {
                       </span>
                       <span className="text-[11px] text-muted-foreground font-medium">
                         {lang === "en"
-                          ? `${topic.refCount} references`
+                          ? `${topic.refCount} ${topic.refCount === 1 ? "reference" : "references"}`
                           : `${localNumber(topic.refCount, lang)}টি রেফারেন্স`}
                       </span>
                     </div>
