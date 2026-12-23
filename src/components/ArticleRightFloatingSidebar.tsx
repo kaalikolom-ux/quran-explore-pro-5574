@@ -143,7 +143,7 @@ export function ArticleRightFloatingSidebar({
       id: "live-readers",
       icon: (
         <span className="relative inline-flex items-center justify-center">
-          <Activity className="size-3.5 shrink-0" />
+          <Activity className="size-4 shrink-0" />
           <span
             className={`absolute -top-0.5 -right-0.5 size-1.5 rounded-full ${
               isClient && Number(summary.liveNow) > 0
@@ -167,7 +167,7 @@ export function ArticleRightFloatingSidebar({
     },
     {
       id: "total-readers",
-      icon: <Users className="size-3.5 shrink-0" />,
+      icon: <Users className="size-4 shrink-0" />,
       badgeText: fmtNum(summary.totalSessions),
       tooltipTitle: lang === "bn" ? "মোট পাঠক ও সেশন" : "Total Readers",
       tooltipDesc:
@@ -182,7 +182,7 @@ export function ArticleRightFloatingSidebar({
     },
     {
       id: "avg-read-time",
-      icon: <Clock className="size-3.5 shrink-0" />,
+      icon: <Clock className="size-4 shrink-0" />,
       badgeText: fmtDurShort(summary.avgDurationSeconds),
       tooltipTitle: lang === "bn" ? "গড় ও মোট পঠন সময়" : "Reading Duration",
       tooltipDesc:
@@ -197,7 +197,7 @@ export function ArticleRightFloatingSidebar({
     },
     {
       id: "page-views",
-      icon: <Eye className="size-3.5 shrink-0" />,
+      icon: <Eye className="size-4 shrink-0" />,
       badgeText: fmtNum(summary.totalPageViews),
       tooltipTitle: lang === "bn" ? "মোট পেজ ভিউ" : "Total Page Views",
       tooltipDesc:
@@ -212,7 +212,7 @@ export function ArticleRightFloatingSidebar({
     },
     {
       id: "detailed-analytics",
-      icon: <Globe className="size-3.5 shrink-0" />,
+      icon: <Globe className="size-4 shrink-0" />,
       badgeText: "↗",
       tooltipTitle: lang === "bn" ? "পূর্ণ অ্যানালিটিক্স ও পাঠক" : "Full Analytics",
       tooltipDesc:
@@ -233,7 +233,7 @@ export function ArticleRightFloatingSidebar({
     ? [
         {
           id: "admin-edit",
-          icon: <Edit3 className="size-3.5 shrink-0" />,
+          icon: <Edit3 className="size-4 shrink-0" />,
           badgeText: "Edit",
           tooltipTitle: "এই পেজেই এডিট (Ctrl+E)",
           tooltipDesc: "সরাসরি এই প্রবন্ধের শিরোনাম, অনুবাদ ও বিষয়বস্তু সম্পাদনা করুন।",
@@ -246,11 +246,11 @@ export function ArticleRightFloatingSidebar({
         {
           id: "admin-publish",
           icon: isPublishing ? (
-            <Loader2 className="size-3.5 animate-spin shrink-0" />
+            <Loader2 className="size-4 animate-spin shrink-0" />
           ) : isPublished ? (
-            <Eye className="size-3.5 shrink-0" />
+            <Eye className="size-4 shrink-0" />
           ) : (
-            <EyeOff className="size-3.5 shrink-0" />
+            <EyeOff className="size-4 shrink-0" />
           ),
           badgeText: isPublished ? "লাইভ" : "খসড়া",
           tooltipTitle: isPublished ? "ভিজিটর থেকে লুকান (খসড়া)" : "লাইভ প্রকাশ করুন",
@@ -268,7 +268,7 @@ export function ArticleRightFloatingSidebar({
         },
         {
           id: "admin-mobile-popup",
-          icon: <Smartphone className="size-3.5 shrink-0" />,
+          icon: <Smartphone className="size-4 shrink-0" />,
           badgeText: isMobileFloatingEnabled ? "ON" : "OFF",
           tooltipTitle: "মোবাইল ভাসমান পপআপ",
           tooltipDesc: isMobileFloatingEnabled
@@ -284,7 +284,7 @@ export function ArticleRightFloatingSidebar({
         },
         {
           id: "admin-dashboard",
-          icon: <Settings className="size-3.5 shrink-0" />,
+          icon: <Settings className="size-4 shrink-0" />,
           badgeText: "WP",
           tooltipTitle: "অ্যাডমিন ড্যাশবোর্ড",
           tooltipDesc: "নতুন ট্যাবে আর্টিকেল ম্যানেজমেন্ট ড্যাশবোর্ড খুলুন।",
@@ -297,9 +297,9 @@ export function ArticleRightFloatingSidebar({
         {
           id: "admin-trash",
           icon: isTrashing ? (
-            <Loader2 className="size-3.5 animate-spin shrink-0" />
+            <Loader2 className="size-4 animate-spin shrink-0" />
           ) : (
-            <Trash2 className="size-3.5 shrink-0" />
+            <Trash2 className="size-4 shrink-0" />
           ),
           badgeText: "Del",
           tooltipTitle: "মুছে ট্র্যাশে পাঠান",
@@ -321,7 +321,7 @@ export function ArticleRightFloatingSidebar({
         {item.badgeText !== undefined && (
           <span
             data-right-rail-badge={item.id}
-            className={`inline-flex items-center justify-center min-w-[20px] h-[18px] px-1 rounded-full border text-[9.5px] font-bold leading-none tabular-nums ${item.badgeClass}`}
+            className={`inline-flex items-center justify-center min-w-[26px] h-[20px] px-1.5 rounded-full border text-[10.5px] font-bold leading-none tabular-nums ${item.badgeClass}`}
           >
             {item.badgeText}
           </span>
@@ -329,7 +329,7 @@ export function ArticleRightFloatingSidebar({
       </>
     );
 
-    const buttonClass = `flex w-full items-center justify-between gap-1 px-2 py-1.5 rounded-xl border text-[11px] font-semibold transition-all duration-150 hover:scale-[1.03] active:scale-95 cursor-pointer disabled:opacity-60 ${item.pillClass}`;
+    const buttonClass = `flex w-full items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition-all duration-150 hover:scale-[1.03] active:scale-95 cursor-pointer disabled:opacity-60 ${item.pillClass}`;
 
     return (
       <div key={item.id} className="relative group" data-right-rail-item={item.id}>
@@ -378,19 +378,19 @@ export function ArticleRightFloatingSidebar({
         {/* ১. পাঠক পরিসংখ্যান (Stats Floating Capsule) */}
         <div
           data-right-rail="stats"
-          className="relative z-20 flex flex-col items-stretch gap-2 rounded-2xl border border-border bg-card/95 p-2 shadow-sm backdrop-blur-md transition-colors overflow-visible"
+          className="relative z-20 flex flex-col items-stretch gap-2.5 rounded-2xl border border-border bg-card/95 p-2.5 shadow-sm backdrop-blur-md transition-colors overflow-visible"
         >
-          <div className="flex flex-col items-center gap-0.5 pb-1.5 border-b border-border/60 text-center">
-            <div className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-primary">
-              <BarChart3 className="size-3 shrink-0" />
+          <div className="flex flex-col items-center gap-0.5 pb-2 border-b border-border/60 text-center">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-primary">
+              <BarChart3 className="size-3.5 shrink-0" />
               <span>{lang === "bn" ? "তথ্য" : "Stats"}</span>
             </div>
-            <span className="text-[9.5px] text-muted-foreground font-medium">
+            <span className="text-[10px] text-muted-foreground font-medium">
               {lang === "bn" ? "হোভার করুন" : "Hover info"}
             </span>
           </div>
 
-          <div className="flex flex-col gap-1.5 overflow-visible">
+          <div className="flex flex-col gap-2 overflow-visible">
             {statItems.map(renderRailItem)}
           </div>
         </div>
@@ -399,17 +399,17 @@ export function ArticleRightFloatingSidebar({
         {isAdmin && adminItems.length > 0 && (
           <div
             data-right-rail="admin"
-            className="relative z-20 flex flex-col items-stretch gap-2 rounded-2xl border border-[#c4aa82]/70 dark:border-[#b88e58]/40 bg-card/95 p-2 shadow-sm backdrop-blur-md transition-colors overflow-visible"
+            className="relative z-20 flex flex-col items-stretch gap-2.5 rounded-2xl border border-[#c4aa82]/70 dark:border-[#b88e58]/40 bg-card/95 p-2.5 shadow-sm backdrop-blur-md transition-colors overflow-visible"
           >
-            <div className="flex flex-col items-center gap-0.5 pb-1.5 border-b border-border/60 text-center">
-              <div className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-[#8e5a07] dark:text-[#ecd599]">
-                <Shield className="size-3 shrink-0" />
+            <div className="flex flex-col items-center gap-0.5 pb-2 border-b border-border/60 text-center">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-[#8e5a07] dark:text-[#ecd599]">
+                <Shield className="size-3.5 shrink-0" />
                 <span>অ্যাডমিন</span>
               </div>
-              <span className="text-[9.5px] text-muted-foreground font-medium">কন্ট্রোল</span>
+              <span className="text-[10px] text-muted-foreground font-medium">কন্ট্রোল</span>
             </div>
 
-            <div className="flex flex-col gap-1.5 overflow-visible">
+            <div className="flex flex-col gap-2 overflow-visible">
               {adminItems.map(renderRailItem)}
             </div>
           </div>

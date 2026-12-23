@@ -2064,14 +2064,14 @@ function SingleArticlePage() {
           className={`mx-auto px-4 py-10 sm:py-14 transition-all duration-300 ${
           isWideArticle
             ? "max-w-7xl xl:max-w-[1480px]"
-            : "max-w-5xl lg:max-w-[1160px] xl:max-w-[1280px]"
+            : "max-w-5xl lg:max-w-[1180px] xl:max-w-[1312px]"
         }`}
       >
-      <div className={!isWideArticle ? "lg:flex lg:gap-6 xl:gap-7 lg:items-start" : "lg:flex lg:gap-6 xl:gap-7 lg:items-start lg:justify-center"}>
+      <div className={!isWideArticle ? "lg:flex lg:gap-5 xl:gap-6 lg:items-start" : "lg:flex lg:gap-5 xl:gap-6 lg:items-start lg:justify-center"}>
         {/* ডেস্কটপ ভিউ: প্রতিটি পোস্টের হেডিং বরাবর উলম্ব ফ্লোটিং শেয়ার বার */}
         <aside
           aria-label={lang === "en" ? "Floating Social Share Bar" : "পোস্ট শেয়ার বার"}
-          className="hidden lg:block w-[84px] shrink-0 sticky top-24 mt-14 z-20"
+          className="hidden lg:block w-[112px] xl:w-[120px] shrink-0 sticky top-24 mt-14 z-20"
         >
           <SocialShareBar
             slug={article.slug}
@@ -2083,7 +2083,7 @@ function SingleArticlePage() {
           />
         </aside>
 
-        <article className={`min-w-0 w-full ${!isWideArticle ? "flex-1 max-w-4xl xl:max-w-[1000px]" : "flex-1 max-w-5xl"}`}>
+        <article className={`min-w-0 w-full ${!isWideArticle ? "flex-1 max-w-4xl xl:max-w-[992px]" : "flex-1 max-w-5xl"}`}>
       {isWideArticle && (
         <style>{`
           @media (min-width: 1024px) {
@@ -2654,7 +2654,7 @@ function SingleArticlePage() {
         <aside
           id="article-right-sidebar"
           aria-label={lang === "en" ? "Article Stats & Admin Controls" : "পোস্ট তথ্য ও অ্যাডমিন কন্ট্রোল"}
-          className="hidden lg:block w-[84px] shrink-0 sticky top-24 mt-14 z-20 overflow-visible"
+          className="hidden lg:block w-[112px] xl:w-[120px] shrink-0 sticky top-24 mt-14 z-20 overflow-visible"
         >
           <ArticleRightFloatingSidebar
             article={article}
