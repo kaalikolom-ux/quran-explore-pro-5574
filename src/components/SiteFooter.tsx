@@ -280,7 +280,7 @@ export function SiteFooter() {
         </div>
       </div>
       {/* কুরআন অন্বেষা ইকোসিস্টেম টুলস ও ডায়াগনস্টিক পোর্টালসমূহ */}
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 pb-28 sm:pb-6">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 pb-28 lg:pb-8">
         <div className="mt-2 pt-5 border-t border-white/10">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
             {/* 1. SiteCheck Security Scanner */}
@@ -400,7 +400,7 @@ export function SiteFooter() {
           </div>
 
           {/* কপিরাইট ও ডেভেলপার ব্র্যান্ডিং (২য় ফুটারের শেষভাগে) */}
-          <div className="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-zinc-400">
+          <div className="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-zinc-400 sm:pr-11 xl:pr-0">
             <p className="flex items-center gap-1.5 flex-wrap">
               <span>© {lang === "bn" ? formatNumberBn(new Date().getFullYear()) : new Date().getFullYear()}</span>
               <span className="font-logo text-[15px] font-semibold text-[#e0ceba] tracking-wide select-none">
