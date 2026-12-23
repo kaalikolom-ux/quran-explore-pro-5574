@@ -37,7 +37,7 @@ export function TurnstileAdmin() {
     from_email: "contact@quraan.bd",
     sender_domain: "quraan.bd",
     resend_api_key: "",
-    newsletter_from: "Quran Explore <onboarding@resend.dev>",
+    newsletter_from: "কুরআন অন্বেষা — Qur'an Explorer <no-reply@quraan.bd>",
     auto_send_on_publish: true,
   });
 
@@ -92,7 +92,7 @@ export function TurnstileAdmin() {
       from_email: String(contact["from_email"] ?? "contact@quraan.bd"),
       sender_domain: String(contact["sender_domain"] ?? "quraan.bd"),
       resend_api_key: String(newsletter["resend_api_key"] ?? ""),
-      newsletter_from: String(newsletter["from_email"] ?? "Quran Explore <onboarding@resend.dev>"),
+      newsletter_from: String(newsletter["from_email"] ?? "কুরআন অন্বেষা — Qur'an Explorer <no-reply@quraan.bd>"),
       auto_send_on_publish: newsletter["auto_send_on_publish"] !== false,
     });
     if (!testEmailAddress) {
@@ -153,11 +153,6 @@ export function TurnstileAdmin() {
   const handleSendTestEmail = async () => {
     if (!testEmailAddress || !testEmailAddress.includes("@")) {
       toast.error("সঠিক টেস্ট ইমেইল ঠিকানা দিন");
-      return;
-    }
-
-    if (!form.resend_api_key.trim()) {
-      toast.error("অনুগ্রহ করে প্রথমে Resend API Key লিখুন এবং সংরক্ষণ করুন");
       return;
     }
 
@@ -249,8 +244,8 @@ export function TurnstileAdmin() {
           <div className="flex items-center gap-2">
             <Mail className="size-5 text-emerald-600 dark:text-emerald-400" />
             <div>
-              <h2 className="font-semibold text-foreground">নিউজলেটার ও নতুন প্রবন্ধ ইমেইল ব্রডকাস্ট</h2>
-              <p className="text-xs text-muted-foreground">নতুন কোনো আর্টিক্যাল প্রকাশিত হলে গ্রাহকদের স্বয়ংক্রিয় নোটিফিকেশন পাঠান</p>
+              <h2 className="font-semibold text-foreground">নিউজলেটার ও ইমেইল নোটিফিকেশন (Cloudflare Email Service)</h2>
+              <p className="text-xs text-muted-foreground">সাবস্ক্রিপশন নিশ্চিতকরণ, "কুরআন অন্বেষা / Qur'an Explorer" আয়াতের অনুবাদ ও নতুন প্রবন্ধ প্রকাশিত হলে no-reply@quraan.bd থেকে স্বয়ংক্রিয় নোটিফিকেশন যায়</p>
             </div>
           </div>
           <div className="flex items-center gap-2 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 px-3 py-1 rounded-full text-xs font-medium">
@@ -283,7 +278,7 @@ export function TurnstileAdmin() {
               onChange={(e) => setForm({ ...form, resend_api_key: e.target.value })}
             />
             <p className="text-[11px] text-muted-foreground">
-              Resend-এ বিনামূল্যে প্রতি মাসে ৩,০০০ ইমেইল পাঠানো যায়।
+              ঐচ্ছিক ব্যাকআপ: Cloudflare Email Service (no-reply@quraan.bd) প্রাথমিক মাধ্যম হিসেবে সক্রিয় আছে।
             </p>
           </div>
 
@@ -294,12 +289,12 @@ export function TurnstileAdmin() {
             </Label>
             <Input
               id="news-from"
-              placeholder="Quran Explore <onboarding@resend.dev>"
+              placeholder="কুরআন অন্বেষা — Qur'an Explorer <no-reply@quraan.bd>"
               value={form.newsletter_from}
               onChange={(e) => setForm({ ...form, newsletter_from: e.target.value })}
             />
             <p className="text-[11px] text-muted-foreground">
-              ডিফল্ট: <code className="text-primary font-mono">Quran Explore &lt;onboarding@resend.dev&gt;</code> বা ডোমেইন ভেরিফাই করা থাকলে <code className="text-primary font-mono">newsletter@quraan.bd</code>
+              ডিফল্ট ও প্রাথমিক প্রেরক: <code className="text-primary font-mono">no-reply@quraan.bd</code> (Cloudflare Email Service-এ ভেরিফাইড)
             </p>
           </div>
         </div>
@@ -308,10 +303,10 @@ export function TurnstileAdmin() {
         <div className="flex items-center justify-between rounded-lg border border-border/70 bg-muted/20 p-3.5">
           <div className="space-y-0.5">
             <Label className="text-xs font-semibold cursor-pointer">
-              নতুন প্রবন্ধ প্রকাশের সাথে সাথে স্বয়ংক্রিয়ভাবে নোটিফিকেশন পাঠানো
+              স্বয়ংক্রিয় ইমেইল নোটিফিকেশন (কুরআন অন্বেষা অনুবাদ ও নতুন পোস্ট)
             </Label>
             <p className="text-[11px] text-muted-foreground">
-              অ্যাডমিন ড্যাশবোর্ড থেকে নতুন কোনো আর্টিকেল পাবলিশ করলে সকল নিউজলেটার গ্রাহকদের ইমেইল চলে যাবে
+              নতুন কোনো আর্টিকেল পাবলিশ অথবা সূরার আয়াতের কুরআন অন্বেষা / Qur'an Explorer অনুবাদ যুক্ত/আপডেট হলে গ্রাহকদের ইমেইল যাবে
             </p>
           </div>
           <Switch checked={autoSend} onCheckedChange={setAutoSend} />
@@ -322,7 +317,7 @@ export function TurnstileAdmin() {
           <div className="flex items-center gap-2">
             <Sparkles className="size-4 text-emerald-600 dark:text-emerald-400" />
             <span className="text-xs font-semibold text-emerald-900 dark:text-emerald-200">
-              টেস্ট নোটিফিকেশন ইমেইল পাঠান
+              টেস্ট নোটিফিকেশন ইমেইল পাঠান (no-reply@quraan.bd)
             </span>
           </div>
           <div className="flex flex-col sm:flex-row gap-2">
@@ -337,18 +332,13 @@ export function TurnstileAdmin() {
               type="button"
               variant="outline"
               size="sm"
-              disabled={isSendingTest || !form.resend_api_key}
+              disabled={isSendingTest}
               onClick={handleSendTestEmail}
               className="h-8 text-xs font-medium border-emerald-500/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 cursor-pointer"
             >
               {isSendingTest ? "পাঠানো হচ্ছে..." : "টেস্ট পাঠান"}
             </Button>
           </div>
-          {!form.resend_api_key && (
-            <p className="text-[11px] text-amber-600 dark:text-amber-400">
-              ⚠️ টেস্ট পাঠানোর পূর্বে উপরে আপনার Resend API Key লিখে সংরক্ষণ করুন।
-            </p>
-          )}
         </div>
       </div>
 

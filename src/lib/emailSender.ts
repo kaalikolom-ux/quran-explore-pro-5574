@@ -1,5 +1,14 @@
-import { d1GetSiteSettings } from "@/lib/d1";
-import { sendEmailViaResend } from "@/lib/newsletterMailer";
+import { d1GetNewsletterSubscribers, d1GetSiteSettings } from "@/lib/d1";
+import { SURAH_META_MAP } from "@/lib/surahMeta";
+import {
+  getUnsubscribeUrl,
+  renderArticleNewsletterHtml,
+  renderArticleNewsletterText,
+  renderVerseTranslationEmail,
+  renderWelcomeSubscriberEmail,
+  sendEmailViaResend,
+  type ArticleForNewsletter,
+} from "@/lib/newsletterMailer";
 
 export interface EmailAddressInput {
   email: string;
@@ -22,6 +31,8 @@ export interface SendEmailBinding {
 
 export const DEFAULT_CONTACT_RECEIVER = "contact@quraan.bd";
 export const DEFAULT_CONTACT_DELIVERY_GMAIL = "www.quraan.bd@gmail.com";
+export const DEFAULT_NOREPLY_SENDER = "no-reply@quraan.bd";
+export const DEFAULT_NOREPLY_NAME = "কুরআন অন্বেষা — Qur'an Explorer";
 
 let _emailBinding: SendEmailBinding | null = null;
 
@@ -302,4 +313,394 @@ export async function sendContactNotificationEmail(
     from: fromEmail,
     error: "No EMAIL binding or email provider available in current runtime",
   };
+}
+
+function htmlToPlainText(html: string): string {
+  return String(html || "")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Parse a configured "Name <email>" sender into a Cloudflare-verified @quraan.bd sender,
+ * defaulting to no-reply@quraan.bd when unset or using a third-party domain like @resend.dev.
+ */
+export function resolveNoReplySender(configuredFrom?: string): EmailAddressInput {
+  const raw = String(configuredFrom || "").trim();
+  const angleMatch = raw.match(/^(.*?)<([^<>]+)>$/);
+  const candidateEmail = (angleMatch?.[2] ?? (raw.includes("@") ? raw : "")).trim().toLowerCase();
+  const candidateName = sanitizeHeaderValue(
+    (angleMatch?.[1] ?? "").replace(/^["']|["']$/g, "").trim()
+  );
+
+  const isVerifiedDomain = candidateEmail.endsWith("@quraan.bd");
+  return {
+    email: isVerifiedDomain ? candidateEmail : DEFAULT_NOREPLY_SENDER,
+    name: candidateName || DEFAULT_NOREPLY_NAME,
+  };
+}
+
+/**
+ * Keep Worker alive during background email dispatches via execution context waitUntil when available.
+ */
+export function scheduleWaitUntil(ctx: unknown, task: Promise<unknown>): void {
+  const safeTask = task.catch((err) => {
+    console.warn("[BackgroundEmailTask Error]:", err?.message || err);
+  });
+  const waitUntilFn = (ctx as any)?.waitUntil;
+  if (typeof waitUntilFn === "function") {
+    try {
+      waitUntilFn.call(ctx, safeTask);
+    } catch {
+      // Fallback: promise still runs unawaited with catch handler above
+    }
+  }
+}
+
+export interface PlatformEmailOptions {
+  to: string;
+  subject: string;
+  html: string;
+  text?: string;
+  fromEmail?: string;
+  fromName?: string;
+  headers?: Record<string, string>;
+  env?: unknown;
+  resendApiKey?: string;
+  resendFrom?: string;
+}
+
+export interface PlatformEmailResult {
+  sent: boolean;
+  provider: "cloudflare" | "resend" | "none";
+  messageId?: string;
+  error?: string;
+}
+
+/**
+ * Unified outbound platform email sender (Cloudflare Email Service primary, Resend fallback).
+ */
+export async function sendPlatformEmail(
+  opts: PlatformEmailOptions
+): Promise<PlatformEmailResult> {
+  const cleanTo = sanitizeHeaderValue(opts.to).toLowerCase();
+  if (!cleanTo || !cleanTo.includes("@")) {
+    return { sent: false, provider: "none", error: "Invalid recipient email" };
+  }
+
+  const fromEmail = sanitizeHeaderValue(opts.fromEmail || DEFAULT_NOREPLY_SENDER);
+  const fromName = sanitizeHeaderValue(opts.fromName || DEFAULT_NOREPLY_NAME);
+  const cleanSubject = sanitizeHeaderValue(opts.subject);
+  const plainText = opts.text?.trim() || htmlToPlainText(opts.html);
+
+  const emailBinding = getEmailSender(opts.env);
+  if (emailBinding) {
+    try {
+      const res = await emailBinding.send({
+        to: cleanTo,
+        from: { email: fromEmail, name: fromName },
+        subject: cleanSubject,
+        html: opts.html,
+        text: plainText,
+        ...(opts.headers ? { headers: opts.headers } : {}),
+      });
+      return {
+        sent: true,
+        provider: "cloudflare",
+        ...(res?.messageId ? { messageId: res.messageId } : {}),
+      };
+    } catch (cfErr: any) {
+      const code = cfErr && typeof cfErr === "object" && "code" in cfErr ? String(cfErr.code) : "";
+      const errMsg = `${code ? `${code}: ` : ""}${cfErr?.message || String(cfErr)}`;
+      console.error("[PlatformEmail] Cloudflare EMAIL.send failed:", cleanTo, errMsg);
+
+      if (opts.resendApiKey) {
+        const fb = await sendEmailViaResend({
+          apiKey: opts.resendApiKey,
+          from: opts.resendFrom || `${fromName} <${fromEmail}>`,
+          to: cleanTo,
+          subject: cleanSubject,
+          html: opts.html,
+        });
+        if (fb.success) {
+          return {
+            sent: true,
+            provider: "resend",
+            ...(fb.data?.id ? { messageId: String(fb.data.id) } : {}),
+          };
+        }
+      }
+
+      return { sent: false, provider: "cloudflare", error: errMsg };
+    }
+  }
+
+  if (opts.resendApiKey) {
+    const resendRes = await sendEmailViaResend({
+      apiKey: opts.resendApiKey,
+      from: opts.resendFrom || `${fromName} <${fromEmail}>`,
+      to: cleanTo,
+      subject: cleanSubject,
+      html: opts.html,
+    });
+    if (resendRes.success) {
+      return {
+        sent: true,
+        provider: "resend",
+        ...(resendRes.data?.id ? { messageId: String(resendRes.data.id) } : {}),
+      };
+    }
+    return { sent: false, provider: "resend", ...(resendRes.error ? { error: resendRes.error } : {}) };
+  }
+
+  return {
+    sent: false,
+    provider: "none",
+    error: "Cloudflare EMAIL binding unavailable in current runtime",
+  };
+}
+
+export interface SubscriberDispatchResult {
+  skipped?: boolean;
+  totalSubscribers: number;
+  sentCount: number;
+  provider: "cloudflare" | "resend" | "none";
+  from: string;
+  errors?: string[];
+}
+
+async function dispatchToSubscribers(params: {
+  recipients?: string[];
+  includeAdminCopy?: boolean;
+  respectAutoSend?: boolean;
+  configuredFrom?: string;
+  apiKey?: string;
+  env?: unknown;
+  buildEmail: (recipientEmail: string) => { subject: string; html: string; text: string };
+}): Promise<SubscriberDispatchResult> {
+  const settingsMap = await d1GetSiteSettings(["newsletter_settings"]).catch(
+    () => ({}) as Record<string, any>
+  );
+  const newsletterCfg = (settingsMap["newsletter_settings"] ?? {}) as Record<string, any>;
+
+  if (params.respectAutoSend && newsletterCfg["auto_send_on_publish"] === false) {
+    return {
+      skipped: true,
+      totalSubscribers: 0,
+      sentCount: 0,
+      provider: "none",
+      from: DEFAULT_NOREPLY_SENDER,
+    };
+  }
+
+  const emailSet = new Set<string>();
+  if (Array.isArray(params.recipients) && params.recipients.length > 0) {
+    for (const r of params.recipients) {
+      const clean = String(r || "").trim().toLowerCase();
+      if (clean.includes("@")) emailSet.add(clean);
+    }
+  } else {
+    const dbSubscribers = await d1GetNewsletterSubscribers().catch(() => []);
+    for (const sub of dbSubscribers) {
+      const clean = String(sub || "").trim().toLowerCase();
+      if (clean.includes("@")) emailSet.add(clean);
+    }
+  }
+
+  if (params.includeAdminCopy) {
+    const adminCopy = String(newsletterCfg["to_email"] || "").trim().toLowerCase();
+    if (adminCopy && adminCopy.includes("@")) {
+      emailSet.add(adminCopy);
+    }
+  }
+
+  const recipientList = Array.from(emailSet);
+  const sender = resolveNoReplySender(params.configuredFrom || newsletterCfg["from_email"]);
+  const resendKey =
+    String(params.apiKey || "").trim() ||
+    String(newsletterCfg["resend_api_key"] || "").trim() ||
+    (typeof process !== "undefined" ? String(process.env?.["RESEND_API_KEY"] || "").trim() : "");
+
+  if (recipientList.length === 0) {
+    return {
+      totalSubscribers: 0,
+      sentCount: 0,
+      provider: getEmailSender(params.env) ? "cloudflare" : resendKey ? "resend" : "none",
+      from: sender.email,
+    };
+  }
+
+  let sentCount = 0;
+  let lastProvider: "cloudflare" | "resend" | "none" = "none";
+  const errors: string[] = [];
+  const batchSize = 6;
+
+  for (let i = 0; i < recipientList.length; i += batchSize) {
+    const batch = recipientList.slice(i, i + batchSize);
+    const settled = await Promise.allSettled(
+      batch.map(async (recipientEmail) => {
+        const rendered = params.buildEmail(recipientEmail);
+        const unsubUrl = getUnsubscribeUrl(recipientEmail);
+        return sendPlatformEmail({
+          to: recipientEmail,
+          subject: rendered.subject,
+          html: rendered.html,
+          text: rendered.text,
+          fromEmail: sender.email,
+          fromName: sender.name,
+          headers: {
+            "List-Unsubscribe": `<${unsubUrl}>`,
+            "X-Origin-Site": "https://www.quraan.bd",
+          },
+          env: params.env,
+          resendApiKey: resendKey,
+          ...(String(newsletterCfg["from_email"] || "").trim() ? { resendFrom: String(newsletterCfg["from_email"]).trim() } : {}),
+        });
+      })
+    );
+
+    for (const outcome of settled) {
+      if (outcome.status === "fulfilled") {
+        if (outcome.value.provider !== "none") lastProvider = outcome.value.provider;
+        if (outcome.value.sent) {
+          sentCount += 1;
+        } else if (outcome.value.error) {
+          errors.push(outcome.value.error);
+        }
+      } else {
+        errors.push(String(outcome.reason || "Dispatch error"));
+      }
+    }
+  }
+
+  return {
+    totalSubscribers: recipientList.length,
+    sentCount,
+    provider: lastProvider,
+    from: sender.email,
+    ...(errors.length > 0 ? { errors: errors.slice(0, 5) } : {}),
+  };
+}
+
+/**
+ * Send instant subscription confirmation email from no-reply@quraan.bd.
+ */
+export async function sendSubscriberWelcomeEmail(params: {
+  email: string;
+  env?: unknown;
+}): Promise<PlatformEmailResult> {
+  const settingsMap = await d1GetSiteSettings(["newsletter_settings"]).catch(
+    () => ({}) as Record<string, any>
+  );
+  const newsletterCfg = (settingsMap["newsletter_settings"] ?? {}) as Record<string, any>;
+  const sender = resolveNoReplySender(newsletterCfg["from_email"]);
+  const resendKey =
+    String(newsletterCfg["resend_api_key"] || "").trim() ||
+    (typeof process !== "undefined" ? String(process.env?.["RESEND_API_KEY"] || "").trim() : "");
+
+  const rendered = renderWelcomeSubscriberEmail(params.email);
+  const unsubUrl = getUnsubscribeUrl(params.email);
+
+  return sendPlatformEmail({
+    to: params.email,
+    subject: rendered.subject,
+    html: rendered.html,
+    text: rendered.text,
+    fromEmail: sender.email,
+    fromName: sender.name,
+    headers: {
+      "List-Unsubscribe": `<${unsubUrl}>`,
+      "X-Origin-Site": "https://www.quraan.bd",
+    },
+    env: params.env,
+    resendApiKey: resendKey,
+  });
+}
+
+/**
+ * Notify all subscribers from no-reply@quraan.bd when a new post is published.
+ */
+export async function notifySubscribersOfNewArticle(params: {
+  article: ArticleForNewsletter;
+  recipients?: string[];
+  includeAdminCopy?: boolean;
+  respectAutoSend?: boolean;
+  configuredFrom?: string;
+  apiKey?: string;
+  env?: unknown;
+}): Promise<SubscriberDispatchResult> {
+  return dispatchToSubscribers({
+    ...(params.recipients ? { recipients: params.recipients } : {}),
+    includeAdminCopy: params.includeAdminCopy ?? true,
+    respectAutoSend: params.respectAutoSend ?? true,
+    ...(params.configuredFrom ? { configuredFrom: params.configuredFrom } : {}),
+    ...(params.apiKey ? { apiKey: params.apiKey } : {}),
+    env: params.env,
+    buildEmail: (recipientEmail) => ({
+      subject: `[কুরআন অন্বেষা] নতুন প্রবন্ধ: ${params.article.title_bn}`,
+      html: renderArticleNewsletterHtml(params.article, recipientEmail),
+      text: renderArticleNewsletterText(params.article, recipientEmail),
+    }),
+  });
+}
+
+/**
+ * Notify all subscribers from no-reply@quraan.bd when a Surah Ayah's
+ * "কুরআন অন্বেষা / Qur'an Explorer" translation is added or updated.
+ */
+export async function notifySubscribersOfExplorerTranslation(params: {
+  surah: number;
+  ayah: number;
+  ayahArabic?: string;
+  modernBn?: string;
+  modernEn?: string;
+  isNew?: boolean;
+  respectAutoSend?: boolean;
+  env?: unknown;
+}): Promise<SubscriberDispatchResult> {
+  const meta = SURAH_META_MAP[params.surah];
+  const surahNameBn = meta?.name_bn || `সূরা ${params.surah}`;
+  const surahNameEn = meta?.name_en || `Surah ${params.surah}`;
+  const surahNameAr = meta?.name_ar || "";
+
+  let ayahArabic = params.ayahArabic ? String(params.ayahArabic).trim() : "";
+  if (!ayahArabic) {
+    try {
+      const assetsBinding = (params.env as any)?.ASSETS;
+      if (assetsBinding && typeof assetsBinding.fetch === "function") {
+        const res = await assetsBinding.fetch(
+          new Request(`https://www.quraan.bd/data/quran/surahs/init/${params.surah}.json`)
+        );
+        if (res.ok) {
+          const data = (await res.json()) as { ayahs?: Array<{ ayah: number; text_uthmani?: string }> };
+          const found = data?.ayahs?.find((a) => Number(a.ayah) === params.ayah);
+          if (found?.text_uthmani) {
+            ayahArabic = found.text_uthmani;
+          }
+        }
+      }
+    } catch {}
+  }
+
+  return dispatchToSubscribers({
+    includeAdminCopy: true,
+    respectAutoSend: params.respectAutoSend ?? true,
+    env: params.env,
+    buildEmail: (recipientEmail) =>
+      renderVerseTranslationEmail({
+        surah: params.surah,
+        ayah: params.ayah,
+        surahNameBn,
+        surahNameEn,
+        surahNameAr,
+        ...(ayahArabic ? { ayahArabic } : {}),
+        ...(params.modernBn ? { modernBn: params.modernBn } : {}),
+        ...(params.modernEn ? { modernEn: params.modernEn } : {}),
+        ...(typeof params.isNew === "boolean" ? { isNew: params.isNew } : {}),
+        recipientEmail,
+      }),
+  });
 }

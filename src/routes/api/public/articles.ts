@@ -4,7 +4,8 @@ import { SLUG_ALIASES } from "@/lib/slugAliases";
 import { cleanEnglishSlug, generateConciseEnglishSlugSync } from "@/lib/slugHelper";
 import { supabase } from "@/integrations/supabase/client";
 import { isUuid } from "@/lib/utils";
-import { d1FindArticle, d1Query, d1GetCategories, d1Execute } from "@/lib/d1";
+import { d1FindArticle, d1Query, d1QueryOne, d1GetCategories, d1Execute, setD1Database } from "@/lib/d1";
+import { notifySubscribersOfNewArticle, scheduleWaitUntil, setEmailSender } from "@/lib/emailSender";
 import { verifyAdmin } from "@/lib/edgeAuthServer";
 
 const CORS_HEADERS: Record<string, string> = {
@@ -381,6 +382,12 @@ export const Route = createFileRoute("/api/public/articles")({
 
       POST: async ({ request }) => {
         try {
+          const reqAny = request as any;
+          const cfEnv = reqAny.runtime?.cloudflare?.env || reqAny.env || reqAny.context?.env;
+          const cfCtx = reqAny.runtime?.cloudflare?.context || reqAny.context;
+          if (cfEnv?.DB) setD1Database(cfEnv.DB);
+          if (cfEnv?.EMAIL) setEmailSender(cfEnv.EMAIL);
+
           const isAdmin = await verifyAdmin(request);
           if (!isAdmin) {
             return Response.json({ ok: false, error: "unauthorized" }, { status: 401, headers: CORS_HEADERS });
@@ -493,19 +500,135 @@ export const Route = createFileRoute("/api/public/articles")({
               tagsJson
             ]);
 
-            return Response.json({ ok: true, id: targetId, slug: resolvedSlug }, { headers: CORS_HEADERS });
+            const wasAlreadyPublished = Boolean(existingRow && Number(existingRow.published) === 1);
+            const parsedTagsArray: string[] = Array.isArray(tags)
+              ? tags.map((t: any) => String(t)).filter(Boolean)
+              : typeof tags === "string"
+                ? (() => {
+                    try {
+                      const arr = JSON.parse(tags);
+                      return Array.isArray(arr) ? arr.map(String) : [];
+                    } catch {
+                      return [];
+                    }
+                  })()
+                : [];
+
+            const shouldNotifyNewPost =
+              Boolean(published) &&
+              !wasAlreadyPublished &&
+              body.notify_subscribers !== false &&
+              body.skip_auto_broadcast !== true;
+
+            if (shouldNotifyNewPost) {
+              const authorRow = author_id
+                ? await d1QueryOne<{ name_bn: string }>(
+                    "SELECT name_bn FROM authors WHERE id = ? LIMIT 1",
+                    [author_id]
+                  ).catch(() => null)
+                : null;
+              scheduleWaitUntil(
+                cfCtx,
+                notifySubscribersOfNewArticle({
+                  article: {
+                    id: targetId,
+                    title_bn,
+                    title_en: title_en || null,
+                    slug: resolvedSlug,
+                    excerpt_bn: excerpt_bn || null,
+                    excerpt_en: excerpt_en || null,
+                    cover_image_url: cover_image_url || null,
+                    authorName: authorRow?.name_bn || "আলম এম.",
+                    tags: parsedTagsArray,
+                  },
+                  includeAdminCopy: true,
+                  respectAutoSend: true,
+                  env: cfEnv,
+                })
+              );
+            }
+
+            return Response.json(
+              {
+                ok: true,
+                id: targetId,
+                slug: resolvedSlug,
+                newsletterNotified: shouldNotifyNewPost,
+              },
+              { headers: CORS_HEADERS }
+            );
           }
 
           // 2. TOGGLE PUBLISH
           if (action === "toggle_publish") {
             const { id, published, published_at } = body;
             if (!id) return Response.json({ ok: false, error: "id_required" }, { status: 400, headers: CORS_HEADERS });
+
+            const existingArticle = await d1QueryOne<{
+              id: string;
+              slug: string;
+              title_bn: string;
+              title_en: string | null;
+              excerpt_bn: string | null;
+              excerpt_en: string | null;
+              cover_image_url: string | null;
+              author_id: string | null;
+              tags: string | null;
+              published: number;
+            }>(
+              "SELECT id, slug, title_bn, title_en, excerpt_bn, excerpt_en, cover_image_url, author_id, tags, published FROM articles WHERE id = ? OR slug = ? LIMIT 1",
+              [id, id]
+            ).catch(() => null);
+
             await d1Execute(`
               UPDATE articles 
               SET published = ?, published_at = ?, updated_at = datetime('now')
               WHERE id = ? OR slug = ?
             `, [published ? 1 : 0, published_at || (published ? new Date().toISOString() : null), id, id]);
-            return Response.json({ ok: true }, { headers: CORS_HEADERS });
+
+            const newlyPublished =
+              Boolean(published) &&
+              Boolean(existingArticle?.slug && existingArticle?.title_bn) &&
+              Number(existingArticle?.published) !== 1 &&
+              body.notify_subscribers !== false &&
+              body.skip_auto_broadcast !== true;
+
+            if (newlyPublished && existingArticle) {
+              const authorRow = existingArticle.author_id
+                ? await d1QueryOne<{ name_bn: string }>(
+                    "SELECT name_bn FROM authors WHERE id = ? LIMIT 1",
+                    [existingArticle.author_id]
+                  ).catch(() => null)
+                : null;
+              let parsedTags: string[] = [];
+              if (typeof existingArticle.tags === "string") {
+                try {
+                  const arr = JSON.parse(existingArticle.tags);
+                  if (Array.isArray(arr)) parsedTags = arr.map(String);
+                } catch {}
+              }
+              scheduleWaitUntil(
+                cfCtx,
+                notifySubscribersOfNewArticle({
+                  article: {
+                    id: existingArticle.id,
+                    title_bn: existingArticle.title_bn,
+                    title_en: existingArticle.title_en,
+                    slug: existingArticle.slug,
+                    excerpt_bn: existingArticle.excerpt_bn,
+                    excerpt_en: existingArticle.excerpt_en,
+                    cover_image_url: existingArticle.cover_image_url,
+                    authorName: authorRow?.name_bn || "আলম এম.",
+                    tags: parsedTags,
+                  },
+                  includeAdminCopy: true,
+                  respectAutoSend: true,
+                  env: cfEnv,
+                })
+              );
+            }
+
+            return Response.json({ ok: true, newsletterNotified: newlyPublished }, { headers: CORS_HEADERS });
           }
 
           // 3. TRASH (SOFT DELETE)

@@ -243,15 +243,35 @@ export async function d1SaveContactMessage(msg: { name: string; email: string; s
 }
 
 /**
- * Add newsletter subscriber in D1
+ * Add or reactivate newsletter subscriber in D1
  */
-export async function d1SubscribeNewsletter(email: string) {
+export async function d1SubscribeNewsletter(email: string): Promise<{
+  success: boolean;
+  alreadySubscribed: boolean;
+}> {
   const cleanEmail = email.trim().toLowerCase();
+  const existing = await d1QueryOne<{ id: string; is_active: number }>(
+    "SELECT id, is_active FROM newsletter_subscribers WHERE email = ? LIMIT 1",
+    [cleanEmail]
+  );
+
+  if (existing) {
+    if (Number(existing.is_active) === 1) {
+      return { success: true, alreadySubscribed: true };
+    }
+    await d1Execute(
+      "UPDATE newsletter_subscribers SET is_active = 1 WHERE id = ?",
+      [existing.id]
+    );
+    return { success: true, alreadySubscribed: false };
+  }
+
   const id = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
-  return d1Execute(
+  await d1Execute(
     `INSERT OR IGNORE INTO newsletter_subscribers (id, email, is_active, created_at) VALUES (?, ?, 1, datetime('now'))`,
     [id, cleanEmail]
   );
+  return { success: true, alreadySubscribed: false };
 }
 
 /**

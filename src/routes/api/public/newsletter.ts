@@ -2,11 +2,22 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import type { ArticleForNewsletter } from "@/lib/newsletterMailer";
 import {
+  renderArticleNewsletterHtml,
+  renderArticleNewsletterText,
+} from "@/lib/newsletterMailer";
+import {
+  notifySubscribersOfNewArticle,
+  resolveNoReplySender,
+  sendPlatformEmail,
+  sendSubscriberWelcomeEmail,
+  setEmailSender,
+} from "@/lib/emailSender";
+import {
   d1SubscribeNewsletter,
   d1UnsubscribeNewsletter,
   d1GetNewsletterCount,
-  d1GetNewsletterSubscribers,
   d1GetSiteSettings,
+  setD1Database,
 } from "@/lib/d1";
 
 const subscribeSchema = z.object({
@@ -65,6 +76,11 @@ export const Route = createFileRoute("/api/public/newsletter")({
       },
 
       GET: async ({ request }) => {
+        const reqAny = request as any;
+        const cfEnv = reqAny.runtime?.cloudflare?.env || reqAny.env || reqAny.context?.env;
+        if (cfEnv?.DB) setD1Database(cfEnv.DB);
+        if (cfEnv?.EMAIL) setEmailSender(cfEnv.EMAIL);
+
         const url = new URL(request.url);
         const unsubscribeEmail = url.searchParams.get("unsubscribe");
 
@@ -116,6 +132,11 @@ export const Route = createFileRoute("/api/public/newsletter")({
 
       POST: async ({ request }) => {
         try {
+          const reqAny = request as any;
+          const cfEnv = reqAny.runtime?.cloudflare?.env || reqAny.env || reqAny.context?.env;
+          if (cfEnv?.DB) setD1Database(cfEnv.DB);
+          if (cfEnv?.EMAIL) setEmailSender(cfEnv.EMAIL);
+
           const body = await request.json().catch(() => ({}));
           const action = body?.action || "subscribe";
 
@@ -125,7 +146,7 @@ export const Route = createFileRoute("/api/public/newsletter")({
             return Response.json({ ok: true, count: d1Count ?? 0 }, { headers: CORS_HEADERS });
           }
 
-          // Sub-case 2: Subscribe (D1)
+          // Sub-case 2: Subscribe (D1) + send confirmation welcome email from no-reply@quraan.bd
           if (action === "subscribe") {
             const parsed = subscribeSchema.safeParse(body);
             if (!parsed.success) {
@@ -133,12 +154,33 @@ export const Route = createFileRoute("/api/public/newsletter")({
             }
 
             const cleanEmail = parsed.data.email.trim().toLowerCase();
-            await d1SubscribeNewsletter(cleanEmail);
+            const subRes = await d1SubscribeNewsletter(cleanEmail);
 
-            return Response.json({ ok: true, subscribed: true, email: cleanEmail }, { headers: CORS_HEADERS });
+            let welcomeSent = false;
+            let welcomeProvider: string = "none";
+            if (!subRes.alreadySubscribed) {
+              const welcomeRes = await sendSubscriberWelcomeEmail({
+                email: cleanEmail,
+                env: cfEnv,
+              });
+              welcomeSent = welcomeRes.sent;
+              welcomeProvider = welcomeRes.provider;
+            }
+
+            return Response.json(
+              {
+                ok: true,
+                subscribed: true,
+                alreadySubscribed: subRes.alreadySubscribed,
+                email: cleanEmail,
+                welcomeSent,
+                welcomeProvider,
+              },
+              { headers: CORS_HEADERS }
+            );
           }
 
-          // Sub-case 3: Broadcast Article to Subscribers
+          // Sub-case 3: Broadcast Article to Subscribers via Cloudflare Email Service (no-reply@quraan.bd)
           if (action === "broadcast") {
             const parsed = broadcastSchema.safeParse(body);
             if (!parsed.success) {
@@ -149,106 +191,43 @@ export const Route = createFileRoute("/api/public/newsletter")({
             }
 
             const { article, api_key, from_email, subscribers } = parsed.data;
-            let apiKey = (api_key || "").trim() || (process.env.RESEND_API_KEY || "").trim();
-            let fromEmail = (from_email || "").trim();
-            let adminNotifyEmail = "";
+            const dispatch = await notifySubscribersOfNewArticle({
+              article: article as ArticleForNewsletter,
+              ...(subscribers ? { recipients: subscribers } : {}),
+              ...(api_key ? { apiKey: api_key } : {}),
+              ...(from_email ? { configuredFrom: from_email } : {}),
+              includeAdminCopy: true,
+              respectAutoSend: false,
+              env: cfEnv,
+            });
 
-            if (!apiKey) {
-              try {
-                const d1Settings = await d1GetSiteSettings(["newsletter_settings"]);
-                const settingsVal = (d1Settings["newsletter_settings"] ?? {}) as Record<string, any>;
-                apiKey = (settingsVal.resend_api_key ? String(settingsVal.resend_api_key).trim() : "") || (process.env.RESEND_API_KEY || "").trim();
-                if (!fromEmail) {
-                  fromEmail = settingsVal.from_email || "Quran Explore <onboarding@resend.dev>";
-                }
-                adminNotifyEmail = String(settingsVal.to_email || "newslater+notabene.inc@gmail.com").trim().toLowerCase();
-              } catch {}
-            }
-
-            if (!apiKey) {
+            if (dispatch.totalSubscribers > 0 && dispatch.sentCount === 0) {
               return Response.json(
                 {
                   ok: false,
-                  error: "missing_api_key",
-                  message: "Resend API Key কনফিগার করা নেই। অনুগ্রহ করে অ্যাডমিন সেটিংস থেকে Resend API Key যুক্ত করুন।",
+                  error: dispatch.errors?.[0] || "Failed to dispatch emails",
+                  totalSubscribers: dispatch.totalSubscribers,
+                  sentCount: 0,
+                  provider: dispatch.provider,
                 },
-                { status: 400, headers: CORS_HEADERS }
+                { status: 500, headers: CORS_HEADERS }
               );
-            }
-
-            if (!fromEmail) {
-              fromEmail = "Quran Explore <onboarding@resend.dev>";
-            }
-
-            const emailSet = new Set<string>();
-
-            if (Array.isArray(subscribers) && subscribers.length > 0) {
-              subscribers.forEach((em) => {
-                if (em && em.includes("@")) emailSet.add(em.trim().toLowerCase());
-              });
-            } else {
-              const d1Subscribers = await d1GetNewsletterSubscribers();
-              d1Subscribers.forEach((em) => {
-                if (em && em.includes("@")) emailSet.add(em.trim().toLowerCase());
-              });
-            }
-
-            if (adminNotifyEmail && adminNotifyEmail.includes("@")) {
-              emailSet.add(adminNotifyEmail);
-            }
-
-            const recipientList = Array.from(emailSet);
-
-            if (recipientList.length === 0) {
-              return Response.json(
-                { ok: true, sentCount: 0, totalSubscribers: 0, message: "কোনো সক্রিয় গ্রাহক পাওয়া যায়নি" },
-                { headers: CORS_HEADERS }
-              );
-            }
-
-            // Dispatch emails
-            const { renderArticleNewsletterHtml, sendEmailViaResend } = await import("@/lib/newsletterMailer");
-            const subject = `[কুরআন অন্বেষা] নতুন প্রবন্ধ: ${article.title_bn}`;
-            let sentCount = 0;
-            const chunkSize = 50;
-
-            for (let i = 0; i < recipientList.length; i += chunkSize) {
-              const chunk = recipientList.slice(i, i + chunkSize);
-              const html = renderArticleNewsletterHtml(article as ArticleForNewsletter);
-
-              const result = await sendEmailViaResend({
-                apiKey,
-                from: fromEmail,
-                to: chunk,
-                subject,
-                html,
-              });
-
-              if (result.success) {
-                sentCount += chunk.length;
-              } else {
-                console.error("[Newsletter API] Broadcast chunk error:", result.error);
-                if (sentCount === 0 && chunk.length === recipientList.length) {
-                  return Response.json(
-                    { ok: false, error: result.error, totalSubscribers: recipientList.length, sentCount: 0 },
-                    { status: 500, headers: CORS_HEADERS }
-                  );
-                }
-              }
             }
 
             return Response.json(
               {
                 ok: true,
-                sentCount,
-                totalSubscribers: recipientList.length,
+                sentCount: dispatch.sentCount,
+                totalSubscribers: dispatch.totalSubscribers,
+                provider: dispatch.provider,
+                from: dispatch.from,
                 title: article.title_bn,
               },
               { headers: CORS_HEADERS }
             );
           }
 
-          // Sub-case 4: Test email
+          // Sub-case 4: Test email via Cloudflare Email Service (no-reply@quraan.bd primary, Resend fallback)
           if (action === "test") {
             const parsed = testSchema.safeParse(body);
             if (!parsed.success) {
@@ -259,52 +238,54 @@ export const Route = createFileRoute("/api/public/newsletter")({
             }
 
             const { article, target_email, api_key, from_email } = parsed.data;
-            let apiKey = (api_key || "").trim() || (process.env.RESEND_API_KEY || "").trim();
-            let fromEmail = (from_email || "").trim();
+            let resendKey = (api_key || "").trim() || (process.env?.["RESEND_API_KEY"] || "").trim();
+            let configuredFrom = (from_email || "").trim();
 
-            if (!apiKey) {
-              try {
-                const d1Settings = await d1GetSiteSettings(["newsletter_settings"]);
-                const settingsVal = (d1Settings["newsletter_settings"] ?? {}) as Record<string, any>;
-                apiKey = (settingsVal.resend_api_key ? String(settingsVal.resend_api_key).trim() : "") || (process.env.RESEND_API_KEY || "").trim();
-                if (!fromEmail) {
-                  fromEmail = settingsVal.from_email || "Quran Explore <onboarding@resend.dev>";
-                }
-              } catch {}
-            }
+            try {
+              const d1Settings = await d1GetSiteSettings(["newsletter_settings"]);
+              const settingsVal = (d1Settings["newsletter_settings"] ?? {}) as Record<string, any>;
+              if (!resendKey) {
+                resendKey =
+                  (settingsVal["resend_api_key"] ? String(settingsVal["resend_api_key"]).trim() : "") ||
+                  (process.env?.["RESEND_API_KEY"] || "").trim();
+              }
+              if (!configuredFrom) {
+                configuredFrom = String(settingsVal["from_email"] || "").trim();
+              }
+            } catch {}
 
-            if (!apiKey) {
-              return Response.json(
-                {
-                  ok: false,
-                  error: "missing_api_key",
-                  message: "Resend API Key কনফিগার করা নেই। অনুগ্রহ করে অ্যাডমিন সেটিংস থেকে Resend API Key যুক্ত করুন।",
-                },
-                { status: 400, headers: CORS_HEADERS }
-              );
-            }
-
-            if (!fromEmail) {
-              fromEmail = "Quran Explore <onboarding@resend.dev>";
-            }
-
-            const { renderArticleNewsletterHtml, sendEmailViaResend } = await import("@/lib/newsletterMailer");
+            const sender = resolveNoReplySender(configuredFrom);
             const subject = `[টেস্ট নোটিফিকেশন] ${article.title_bn}`;
             const html = renderArticleNewsletterHtml(article as ArticleForNewsletter, target_email);
+            const text = renderArticleNewsletterText(article as ArticleForNewsletter, target_email);
 
-            const result = await sendEmailViaResend({
-              apiKey,
-              from: fromEmail,
+            const result = await sendPlatformEmail({
               to: target_email,
               subject,
               html,
+              text,
+              fromEmail: sender.email,
+              fromName: sender.name,
+              headers: {
+                "List-Unsubscribe": `<https://www.quraan.bd/api/public/newsletter?unsubscribe=${encodeURIComponent(target_email)}>`,
+                "X-Origin-Site": "https://www.quraan.bd",
+              },
+              env: cfEnv,
+              resendApiKey: resendKey,
+              ...(configuredFrom ? { resendFrom: configuredFrom } : {}),
             });
 
-            if (!result.success) {
-              return Response.json({ ok: false, error: result.error }, { status: 500, headers: CORS_HEADERS });
+            if (!result.sent) {
+              return Response.json(
+                { ok: false, error: result.error || "Failed to send test email", provider: result.provider },
+                { status: 500, headers: CORS_HEADERS }
+              );
             }
 
-            return Response.json({ ok: true, sentTo: target_email }, { headers: CORS_HEADERS });
+            return Response.json(
+              { ok: true, sentTo: target_email, provider: result.provider, from: sender.email },
+              { headers: CORS_HEADERS }
+            );
           }
 
           return Response.json({ ok: false, error: `unknown_action: ${action}` }, { status: 400, headers: CORS_HEADERS });

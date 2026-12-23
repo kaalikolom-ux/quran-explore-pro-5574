@@ -1,5 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { d1Query, d1Execute } from "@/lib/d1";
+import { d1Query, d1Execute, setD1Database } from "@/lib/d1";
+import {
+  notifySubscribersOfExplorerTranslation,
+  scheduleWaitUntil,
+  setEmailSender,
+} from "@/lib/emailSender";
 import { verifyAdmin } from "@/lib/edgeAuthServer";
 
 const CORS_HEADERS: Record<string, string> = {
@@ -185,6 +190,12 @@ export const Route = createFileRoute("/api/public/verse-translations")({
 
       POST: async ({ request }) => {
         try {
+          const reqAny = request as any;
+          const cfEnv = reqAny.runtime?.cloudflare?.env || reqAny.env || reqAny.context?.env;
+          const cfCtx = reqAny.runtime?.cloudflare?.context || reqAny.context;
+          if (cfEnv?.DB) setD1Database(cfEnv.DB);
+          if (cfEnv?.EMAIL) setEmailSender(cfEnv.EMAIL);
+
           const isAdmin = await verifyAdmin(request);
           if (!isAdmin) {
             return Response.json(
@@ -204,12 +215,38 @@ export const Route = createFileRoute("/api/public/verse-translations")({
             );
           }
 
+          // Snapshot existing "কুরআন অন্বেষা / Qur'an Explorer" translations to detect genuine add/update
+          const existingExplorerRows = await d1Query<{ lang: string; text: string }>(
+            `SELECT lang, text FROM verse_translations
+             WHERE surah = ? AND ayah = ?
+               AND lang IN ('bn', 'modern_bn', 'modern_translation_bn', 'en', 'modern_en', 'modern_translation_en')`,
+            [surahId, ayahNumber]
+          ).catch(() => []);
+
+          const prevExplorerBn =
+            existingExplorerRows
+              .find((r) => r.lang === "bn" || r.lang === "modern_bn" || r.lang === "modern_translation_bn")
+              ?.text?.trim() || "";
+          const prevExplorerEn =
+            existingExplorerRows
+              .find((r) => r.lang === "en" || r.lang === "modern_en" || r.lang === "modern_translation_en")
+              ?.text?.trim() || "";
+
+          let nextExplorerBn = "";
+          let nextExplorerEn = "";
+
           // Single row update (e.g., from admin panel single-field edit)
           if (body.lang && body.text !== undefined) {
             const lang = String(body.lang).trim();
             const text = String(body.text || "").trim();
             const note = body.note ? String(body.note).trim() : null;
             const targetId = body.id || `vt_${surahId}_${ayahNumber}_${lang}`;
+
+            if (lang === "bn" || lang === "modern_bn" || lang === "modern_translation_bn") {
+              nextExplorerBn = text;
+            } else if (lang === "en" || lang === "modern_en" || lang === "modern_translation_en") {
+              nextExplorerEn = text;
+            }
 
             if (text.length > 0 && text !== "—") {
               await d1Execute(
@@ -233,9 +270,11 @@ export const Route = createFileRoute("/api/public/verse-translations")({
           const translationMappings: Array<{ lang: string; val: any; note?: string }> = [];
 
           if (body.modern_translation_bn !== undefined) {
+            nextExplorerBn = String(body.modern_translation_bn || "").trim();
             translationMappings.push({ lang: "bn", val: body.modern_translation_bn });
           }
           if (body.modern_translation_en !== undefined) {
+            nextExplorerEn = String(body.modern_translation_en || "").trim();
             translationMappings.push({ lang: "en", val: body.modern_translation_en });
           }
           if (body.scientific_translation_bn !== undefined) {
@@ -320,11 +359,39 @@ export const Route = createFileRoute("/api/public/verse-translations")({
             );
           }
 
+          const bnUpdated = Boolean(nextExplorerBn && nextExplorerBn !== "—" && nextExplorerBn !== prevExplorerBn);
+          const enUpdated = Boolean(nextExplorerEn && nextExplorerEn !== "—" && nextExplorerEn !== prevExplorerEn);
+          const shouldNotifyExplorer =
+            (bnUpdated || enUpdated) &&
+            body.notify_subscribers !== false &&
+            body.skip_email_notify !== true;
+
+          if (shouldNotifyExplorer) {
+            const finalBnForMail = bnUpdated ? nextExplorerBn : (nextExplorerBn || prevExplorerBn || undefined);
+            const finalEnForMail = enUpdated ? nextExplorerEn : (nextExplorerEn || prevExplorerEn || undefined);
+            scheduleWaitUntil(
+              cfCtx,
+              notifySubscribersOfExplorerTranslation({
+                surah: surahId,
+                ayah: ayahNumber,
+                ...(typeof body.ayah_arabic === "string" && body.ayah_arabic.trim()
+                  ? { ayahArabic: body.ayah_arabic.trim() }
+                  : {}),
+                ...(finalBnForMail ? { modernBn: finalBnForMail } : {}),
+                ...(finalEnForMail ? { modernEn: finalEnForMail } : {}),
+                isNew: !prevExplorerBn && !prevExplorerEn,
+                respectAutoSend: true,
+                env: cfEnv,
+              })
+            );
+          }
+
           return Response.json(
             {
               ok: true,
               surah: surahId,
               ayah: ayahNumber,
+              explorerEmailQueued: shouldNotifyExplorer,
               updated_at: new Date().toISOString(),
               message: "Verse translations and metadata saved successfully in Edge D1",
             },

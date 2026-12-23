@@ -5045,6 +5045,7 @@ export function SurahReaderClient({
             body: JSON.stringify({
               surah: surahId,
               ayah: ayahNumber,
+              ayah_arabic: target?.text_uthmani || target?.words?.map(w => w.text_uthmani).join(" ") || undefined,
               conventional_bn: updatedFields.conventional_bn,
               conventional_en: updatedFields.conventional_en,
               modern_translation_bn: updatedFields.modern_translation_bn,

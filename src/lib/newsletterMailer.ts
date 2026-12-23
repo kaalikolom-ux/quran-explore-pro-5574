@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { getAyahCanonicalUrl, toBnDigits } from "@/lib/quranSlugs";
 
 export interface NewsletterSettings {
   to_email: string;
@@ -20,8 +21,36 @@ export interface ArticleForNewsletter {
   tags?: string[] | null;
 }
 
-const DEFAULT_SENDER = "Quran Explore <onboarding@resend.dev>";
+export interface VerseTranslationEmailInput {
+  surah: number;
+  ayah: number;
+  surahNameBn: string;
+  surahNameEn: string;
+  surahNameAr?: string;
+  ayahArabic?: string;
+  modernBn?: string;
+  modernEn?: string;
+  isNew?: boolean;
+  recipientEmail?: string;
+}
+
+const DEFAULT_SENDER = "কুরআন অন্বেষা — Qur'an Explorer <no-reply@quraan.bd>";
 const SITE_BASE_URL = "https://www.quraan.bd";
+
+function escapeHtml(text?: string | null): string {
+  return String(text || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export function getUnsubscribeUrl(recipientEmail?: string): string {
+  return recipientEmail
+    ? `${SITE_BASE_URL}/api/public/newsletter?unsubscribe=${encodeURIComponent(recipientEmail)}`
+    : `${SITE_BASE_URL}/api/public/newsletter?unsubscribe=me`;
+}
 
 /**
  * Clean and truncate plain text excerpt from HTML/markdown
@@ -197,6 +226,229 @@ export function renderArticleNewsletterHtml(
 }
 
 /**
+ * Plain-text companion for article newsletter notifications (required for high deliverability).
+ */
+export function renderArticleNewsletterText(
+  article: ArticleForNewsletter,
+  recipientEmail?: string
+): string {
+  const articleUrl = `${SITE_BASE_URL}/articles/${encodeURIComponent(article.slug)}`;
+  const unsubscribeUrl = getUnsubscribeUrl(recipientEmail);
+  const excerpt =
+    cleanExcerpt(article.excerpt_bn) ||
+    cleanExcerpt(article.excerpt_en) ||
+    "কুরআন অন্বেষা (Qur'an Explorer)-এ একটি নতুন গবেষণামূলক প্রবন্ধ প্রকাশিত হয়েছে।";
+  const author = article.authorName || "আলম এম.";
+
+  return [
+    `কুরআন অন্বেষা (Qur'an Explorer) — নতুন প্রবন্ধ প্রকাশিত হয়েছে`,
+    `========================================================`,
+    `শিরোনাম: ${article.title_bn}`,
+    ...(article.title_en ? [`Title: ${article.title_en}`] : []),
+    `লেখক: ${author}`,
+    ``,
+    excerpt,
+    ``,
+    `সম্পূর্ণ প্রবন্ধটি পড়ুন: ${articleUrl}`,
+    ``,
+    `--------------------------------------------------------`,
+    `এই নোটিফিকেশনটি no-reply@quraan.bd থেকে পাঠানো হয়েছে।`,
+    `আনসাবস্ক্রাইব করতে ভিজিট করুন: ${unsubscribeUrl}`,
+  ].join("\n");
+}
+
+/**
+ * Bilingual welcome email template when a visitor subscribes to newsletter updates.
+ */
+export function renderWelcomeSubscriberEmail(email: string): {
+  subject: string;
+  html: string;
+  text: string;
+} {
+  const cleanEmail = email.trim().toLowerCase();
+  const unsubscribeUrl = getUnsubscribeUrl(cleanEmail);
+  const subject = "কুরআন অন্বেষায় স্বাগতম — সাবস্ক্রিপশন নিশ্চিত হয়েছে | Qur'an Explorer";
+
+  const text = [
+    "আসসালামু আলাইকুম,",
+    "কুরআন অন্বেষা (Qur'an Explorer)-এ সাবস্ক্রাইব করার জন্য আন্তরিক ধন্যবাদ!",
+    "",
+    "এখন থেকে no-reply@quraan.bd থেকে আপনি সরাসরি ইমেইলে পাবেন:",
+    "• পবিত্র কুরআনের সূরা ও আয়াতের \"কুরআন অন্বেষা / Qur'an Explorer\" অনুবাদ ও আপডেট",
+    "• নতুন প্রকাশিত গবেষণামূলক প্রবন্ধ ও তাফসীর বিশ্লেষণ",
+    "",
+    `কুরআন পড়ুন: ${SITE_BASE_URL}/surah/1-al-fatihah`,
+    `সকল প্রবন্ধ: ${SITE_BASE_URL}/articles`,
+    "",
+    `সাবস্ক্রিপশন বাতিল করতে চাইলে: ${unsubscribeUrl}`,
+  ].join("\n");
+
+  const html = `<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(subject)}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f5f0e6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans Bengali',Arial,sans-serif;color:#17201c;line-height:1.65;">
+  <div style="background-color:#f5f0e6;padding:24px 12px;">
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #d9cbb3;box-shadow:0 4px 18px rgba(0,0,0,0.06);">
+      <tr>
+        <td style="background:#000000;color:#e0ceba;padding:24px;text-align:center;border-bottom:2px solid #d4af37;">
+          <div style="display:inline-block;background:rgba(212,175,55,0.16);border:1px solid rgba(212,175,55,0.45);border-radius:999px;padding:4px 14px;margin-bottom:10px;">
+            <span style="color:#edd596;font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;">Subscription Confirmed</span>
+          </div>
+          <h1 style="margin:0;font-size:22px;color:#ffffff;font-weight:700;">কুরআন অন্বেষা <span style="color:#edd596;font-weight:400;">| Qur'an Explorer</span></h1>
+          <p style="margin:6px 0 0;font-size:13px;color:#d6cbb8;">গবেষণা, শব্দে শব্দে অর্থ ও বৈজ্ঞানিক অনুবাদের ডিজিটাল প্ল্যাটফর্ম</p>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:28px 24px;">
+          <h2 style="margin:0 0 12px;font-size:19px;color:#0b4c3f;">সাবস্ক্রাইব করার জন্য আপনাকে ধন্যবাদ!</h2>
+          <p style="margin:0 0 14px;font-size:14px;color:#374151;">
+            আপনার ইমেইল (<strong>${escapeHtml(cleanEmail)}</strong>) সফলভাবে কুরআন অন্বেষার আপডেট তালিকায় যুক্ত হয়েছে।
+          </p>
+          <div style="background:#fbf8f2;border-left:4px solid #0b4c3f;border-radius:8px;padding:16px 18px;margin-bottom:22px;">
+            <p style="margin:0 0 8px;font-size:13px;font-weight:700;color:#0b4c3f;">no-reply@quraan.bd থেকে আপনি স্বয়ংক্রিয়ভাবে পাবেন:</p>
+            <ul style="margin:0;padding-left:18px;font-size:14px;color:#1f2937;">
+              <li style="margin-bottom:6px;">সূরার আয়াতের নতুন <strong>"কুরআন অন্বেষা / Qur'an Explorer"</strong> অনুবাদ ও পরিমার্জন</li>
+              <li>ওয়েবসাইটে প্রকাশিত প্রতিটি নতুন <strong>গবেষণামূলক আর্টিকেল ও পোস্ট</strong></li>
+            </ul>
+          </div>
+          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tr>
+              <td style="text-align:center;padding:4px 0 12px;">
+                <a href="${SITE_BASE_URL}/surah/1-al-fatihah" target="_blank" style="display:inline-block;background:#0b4c3f;color:#ffffff;text-decoration:none;font-size:14px;font-weight:700;padding:12px 22px;border-radius:8px;margin:4px;">কুরআন পড়ুন &rarr;</a>
+                <a href="${SITE_BASE_URL}/articles" target="_blank" style="display:inline-block;background:#edd596;color:#17201c;text-decoration:none;font-size:14px;font-weight:700;padding:12px 22px;border-radius:8px;margin:4px;border:1px solid #c4a459;">সকল প্রবন্ধ দেখুন</a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+      <tr>
+        <td style="background:#f9fafb;border-top:1px solid #e5e7eb;padding:18px 24px;text-align:center;font-size:11px;color:#6b7280;">
+          এই ইমেইলটি <strong>no-reply@quraan.bd</strong> থেকে পাঠানো হয়েছে (অনুগ্রহ করে রিপ্লাই করবেন না)।<br />
+          ভবিষ্যতে আপডেট পেতে না চাইলে <a href="${unsubscribeUrl}" style="color:#b02a37;text-decoration:underline;">আনসাবস্ক্রাইব করুন</a>।
+        </td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>`;
+
+  return { subject, html, text };
+}
+
+/**
+ * Bilingual notification template when a Surah Ayah's "কুরআন অন্বেষা / Qur'an Explorer" translation is added or updated.
+ */
+export function renderVerseTranslationEmail(input: VerseTranslationEmailInput): {
+  subject: string;
+  html: string;
+  text: string;
+} {
+  const ayahUrl = getAyahCanonicalUrl(input.surah, input.ayah);
+  const unsubscribeUrl = getUnsubscribeUrl(input.recipientEmail);
+  const actionLabelBn = input.isNew ? "নতুন অনুবাদ যুক্ত" : "অনুবাদ হালনাগাদ";
+  const actionLabelEn = input.isNew ? "New Translation Added" : "Translation Updated";
+  const bnRef = `${toBnDigits(input.surah)}:${toBnDigits(input.ayah)}`;
+
+  const subject = `[কুরআন অন্বেষা] সূরা ${input.surahNameBn} (${input.surah}:${input.ayah}) — কুরআন অন্বেষা / Qur'an Explorer ${actionLabelBn}`;
+
+  const textLines = [
+    `কুরআন অন্বেষা (Qur'an Explorer) — ${actionLabelBn}`,
+    `========================================================`,
+    `সূরা: ${input.surahNameBn} (${input.surahNameEn}) — আয়াত ${input.surah}:${input.ayah}`,
+    ...(input.ayahArabic ? ["", input.ayahArabic] : []),
+    ...(input.modernBn ? ["", "কুরআন অন্বেষা (বাংলা অনুবাদ):", input.modernBn] : []),
+    ...(input.modernEn ? ["", "Qur'an Explorer (English Translation):", input.modernEn] : []),
+    "",
+    `আয়াত ও শব্দে শব্দে বিশ্লেষণ দেখুন: ${ayahUrl}`,
+    "",
+    `--------------------------------------------------------`,
+    `প্রেরক: no-reply@quraan.bd`,
+    `আনসাবস্ক্রাইব করতে ভিজিট করুন: ${unsubscribeUrl}`,
+  ];
+
+  const html = `<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(subject)}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f5f0e6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans Bengali',Arial,sans-serif;color:#17201c;line-height:1.65;">
+  <div style="background-color:#f5f0e6;padding:24px 12px;">
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width:620px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #d9cbb3;box-shadow:0 4px 18px rgba(0,0,0,0.06);">
+      <tr>
+        <td style="background:#000000;color:#e0ceba;padding:22px 24px;text-align:center;border-bottom:2px solid #d4af37;">
+          <div style="display:inline-block;background:rgba(15,92,77,0.35);border:1px solid rgba(212,175,55,0.45);border-radius:999px;padding:4px 14px;margin-bottom:10px;">
+            <span style="color:#edd596;font-size:11px;font-weight:700;letter-spacing:0.4px;">✨ কুরআন অন্বেষা / Qur'an Explorer • ${escapeHtml(actionLabelBn)}</span>
+          </div>
+          <h1 style="margin:0;font-size:21px;color:#ffffff;font-weight:700;">
+            সূরা ${escapeHtml(input.surahNameBn)} (${escapeHtml(bnRef)})
+          </h1>
+          <p style="margin:5px 0 0;font-size:13px;color:#d6cbb8;">
+            Surah ${escapeHtml(input.surahNameEn)} • Ayah ${input.surah}:${input.ayah} • ${escapeHtml(actionLabelEn)}
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:26px 24px 22px;">
+          ${
+            input.ayahArabic
+              ? `<div dir="rtl" style="background:#fbf8f2;border:1px solid #eadfcd;border-radius:10px;padding:16px 18px;margin-bottom:18px;text-align:right;font-size:22px;line-height:2;color:#0b4c3f;font-family:'Amiri','Scheherazade New',serif;">${escapeHtml(input.ayahArabic)}</div>`
+              : ""
+          }
+
+          ${
+            input.modernBn
+              ? `<div style="background:#f9fafb;border-left:4px solid #0b4c3f;border-radius:6px 10px 10px 6px;padding:15px 18px;margin-bottom:16px;">
+              <div style="font-size:11px;font-weight:700;color:#0b4c3f;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">কুরআন অন্বেষা (বাংলা অনুবাদ)</div>
+              <p style="margin:0;font-size:15px;color:#17201c;line-height:1.75;">${escapeHtml(input.modernBn)}</p>
+            </div>`
+              : ""
+          }
+
+          ${
+            input.modernEn
+              ? `<div style="background:#fbf8f2;border-left:4px solid #b88e58;border-radius:6px 10px 10px 6px;padding:15px 18px;margin-bottom:20px;">
+              <div style="font-size:11px;font-weight:700;color:#7c5a27;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">Qur'an Explorer (English Translation)</div>
+              <p style="margin:0;font-size:14px;color:#1f2937;line-height:1.7;">${escapeHtml(input.modernEn)}</p>
+            </div>`
+              : ""
+          }
+
+          <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tr>
+              <td style="text-align:center;padding:8px 0 12px;">
+                <a href="${ayahUrl}" target="_blank" style="display:inline-block;background:#0b4c3f;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;padding:13px 28px;border-radius:8px;box-shadow:0 4px 10px rgba(11,76,63,0.28);">
+                  আয়াতটি বিস্তারিত পড়ুন &rarr;
+                </a>
+              </td>
+            </tr>
+          </table>
+
+          <p style="margin:12px 0 0;text-align:center;font-size:12px;color:#6b7280;">
+            <a href="${ayahUrl}" style="color:#0b4c3f;word-break:break-all;text-decoration:underline;">${ayahUrl}</a>
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td style="background:#f9fafb;border-top:1px solid #e5e7eb;padding:18px 24px;text-align:center;font-size:11px;color:#6b7280;">
+          এই নোটিফিকেশনটি <strong>no-reply@quraan.bd</strong> থেকে পাঠানো হয়েছে।<br />
+          ভবিষ্যতে ইমেইল পেতে না চাইলে <a href="${unsubscribeUrl}" style="color:#b02a37;text-decoration:underline;">আনসাবস্ক্রাইব করুন</a>।
+        </td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>`;
+
+  return { subject, html, text: textLines.join("\n") };
+}
+
+/**
  * Fetch newsletter settings from site_settings table
  */
 export async function getNewsletterSettings(): Promise<NewsletterSettings> {
@@ -209,10 +461,10 @@ export async function getNewsletterSettings(): Promise<NewsletterSettings> {
 
     const val = (data?.value ?? {}) as Record<string, any>;
     return {
-      to_email: String(val.to_email || "newslater+notabene.inc@gmail.com"),
-      resend_api_key: val.resend_api_key ? String(val.resend_api_key).trim() : "",
-      from_email: val.from_email ? String(val.from_email).trim() : DEFAULT_SENDER,
-      auto_send_on_publish: val.auto_send_on_publish !== false,
+      to_email: String(val["to_email"] || "newslater+notabene.inc@gmail.com"),
+      resend_api_key: val["resend_api_key"] ? String(val["resend_api_key"]).trim() : "",
+      from_email: val["from_email"] ? String(val["from_email"]).trim() : DEFAULT_SENDER,
+      auto_send_on_publish: val["auto_send_on_publish"] !== false,
     };
   } catch (err) {
     console.error("Failed to load newsletter settings:", err);
@@ -358,7 +610,7 @@ export async function broadcastArticleNotification(
             success: false,
             totalSubscribers: emailList.length,
             sentCount: 0,
-            error: result.error,
+            ...(result.error ? { error: result.error } : {}),
           };
         }
       }

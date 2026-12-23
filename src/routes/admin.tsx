@@ -3483,6 +3483,7 @@ function ArticlesAdmin({
 
       const token = getStoredAuthToken();
       let d1Saved = false;
+      let edgeNotified = false;
       try {
         const res = await fetch("/api/public/articles", {
           method: "POST",
@@ -3494,11 +3495,15 @@ function ArticlesAdmin({
             action: "save",
             ...payload,
             id: editingId,
+            notify_subscribers: notifySubscribers,
           }),
         });
         if (res.ok) {
           const resJson = await res.json();
-          if (resJson.ok) d1Saved = true;
+          if (resJson.ok) {
+            d1Saved = true;
+            edgeNotified = Boolean(resJson.newsletterNotified);
+          }
         }
       } catch {}
 
@@ -3524,8 +3529,12 @@ function ArticlesAdmin({
         } catch {}
       }
 
-      // স্বয়ংক্রিয়ভাবে নিউজলেটার গ্রাহকদের ইমেইল নোটিফিকেশন প্রেরণ (Auto broadcast to newsletter subscribers)
-      if (published && notifySubscribers && typeof navigator !== "undefined" && navigator.onLine) {
+      if (edgeNotified) {
+        toast.success(
+          "নতুন প্রবন্ধ প্রকাশের নোটিফিকেশন গ্রাহকদের ইমেইলে (no-reply@quraan.bd) পাঠানো হচ্ছে!",
+          { duration: 6000 }
+        );
+      } else if (published && notifySubscribers && !d1Saved && typeof navigator !== "undefined" && navigator.onLine) {
         try {
           const authorObj = authors.data?.find((a) => a.id === authorId);
           const { data: nSettings } = await supabase
