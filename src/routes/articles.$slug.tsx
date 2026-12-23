@@ -112,6 +112,7 @@ async function ensurePrecompiledDbSlugMap(): Promise<Record<string, string>> {
 }
 
 import { SocialShareBar } from "@/components/SocialShareBar";
+import { ArticleRightFloatingSidebar } from "@/components/ArticleRightFloatingSidebar";
 const LazyArticleReactionBar = React.lazy(() =>
   import("@/components/ArticleReactionBar").then((m) => ({
     default: m.ArticleReactionBar,
@@ -2063,10 +2064,10 @@ function SingleArticlePage() {
           className={`mx-auto px-4 py-10 sm:py-14 transition-all duration-300 ${
           isWideArticle
             ? "max-w-7xl xl:max-w-[1480px]"
-            : "max-w-5xl lg:max-w-[1120px] xl:max-w-[1280px]"
+            : "max-w-5xl lg:max-w-[1160px] xl:max-w-[1280px]"
         }`}
       >
-      <div className={!isWideArticle ? "lg:flex lg:gap-6 xl:gap-8 lg:items-start" : "lg:flex lg:gap-6 xl:gap-8 lg:items-start lg:justify-center"}>
+      <div className={!isWideArticle ? "lg:flex lg:gap-6 xl:gap-7 lg:items-start" : "lg:flex lg:gap-6 xl:gap-7 lg:items-start lg:justify-center"}>
         {/* ডেস্কটপ ভিউ: প্রতিটি পোস্টের হেডিং বরাবর উলম্ব ফ্লোটিং শেয়ার বার */}
         <aside
           aria-label={lang === "en" ? "Floating Social Share Bar" : "পোস্ট শেয়ার বার"}
@@ -2082,7 +2083,7 @@ function SingleArticlePage() {
           />
         </aside>
 
-        <article className={`min-w-0 w-full ${!isWideArticle ? "flex-1 max-w-3xl" : "flex-1 max-w-5xl"}`}>
+        <article className={`min-w-0 w-full ${!isWideArticle ? "flex-1 max-w-4xl xl:max-w-[1000px]" : "flex-1 max-w-5xl"}`}>
       {isWideArticle && (
         <style>{`
           @media (min-width: 1024px) {
@@ -2648,67 +2649,28 @@ function SingleArticlePage() {
       )}
       </article>
 
-      {/* রাইট সাইডবার (ডেস্কটপ ভিউ: ভিজিটর পরিসংখ্যান এবং অ্যাডমিন এডিটর) */}
+      {/* রাইট সাইডবার (ডেস্কটপ ভিউ: বাম সাইডবারের সমান্তরালে কমপ্যাক্ট আইকন রেল ও হোভার টুলটিপ — ফলে পোস্টের প্রস্থ বৃদ্ধি পাবে) */}
       {!isWideArticle && (
-        <aside id="article-right-sidebar" className="hidden lg:block w-72 xl:w-80 shrink-0 sticky top-24 space-y-4">
-          {/* ১. পোস্ট ভিজিটর পরিসংখ্যান (প্রথম আইটেম: পেজ লোড ও শুরুতে স্টিকি থাকবে; আরেকটু নিচে স্ক্রল করার পর ওপরের দিকে চলে যাবে) */}
-          {isClientMounted && (
-            <div
-              id="article-sidebar-stats-card"
-              className={`transition-all duration-700 ease-in-out transform ${
-                isAdmin && isScrolledForAdmin && !showStatsWhileScrolled
-                  ? "-translate-y-6 opacity-0 max-h-0 overflow-hidden pointer-events-none mb-0 scale-95"
-                  : "translate-y-0 opacity-100 max-h-[1400px] pointer-events-auto mb-4 scale-100"
-              }`}
-            >
-              <React.Suspense fallback={null}>
-                <LazyArticleVisitorStatsWidget slug={article.slug} lang={lang} />
-              </React.Suspense>
-            </div>
-          )}
-
-          {/* ২. অ্যাডমিন কন্ট্রোল কুইক ম্যানেজ কার্ড (দ্বিতীয় আইটেম: শুরুতে নিচে থাকবে; স্ক্রল করে নামার পর ওপরের দিকে উঠে সামনে স্টিকি হবে) */}
-          {isAdmin && (
-            <div
-              id="article-sidebar-admin-card"
-              className={`transition-all duration-700 ease-in-out transform ${
-                isScrolledForAdmin
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-0 opacity-95"
-              }`}
-            >
-              {isScrolledForAdmin && (
-                <div className="flex items-center justify-between px-3.5 py-1.5 rounded-xl bg-[var(--gradient-hero)] border border-[#c4aa82]/60 dark:border-[#b88e58]/35 text-xs font-medium text-[#8e5a07] dark:text-[#ecd599] mb-2 shadow-md backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-300">
-                  <div className="flex items-center gap-1.5">
-                    <Shield className="size-3.5 text-[#b07818] dark:text-[#ecd599]" />
-                    <span className="font-bold">এডমিন এডিটর (স্টিকি)</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setShowStatsWhileScrolled((prev) => !prev)}
-                    className="text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599] hover:underline cursor-pointer flex items-center gap-1"
-                    title={showStatsWhileScrolled ? "ভিজিটর পরিসংখ্যান লুকান" : "ভিজিটর পরিসংখ্যান দেখুন"}
-                  >
-                    <BarChart3 className="size-3" />
-                    <span>{showStatsWhileScrolled ? "স্ট্যাটস লুকান" : "স্ট্যাটস দেখুন"}</span>
-                  </button>
-                </div>
-              )}
-
-              <ArticleAdminQuickManageCard
-                article={article}
-                categoryName={categoryName}
-                authorName={authorName}
-                isCategoryRestricted={isCategoryRestricted}
-                togglePublishMutation={togglePublishMutation}
-                trashMutation={trashMutation}
-                onOpenEditModal={() => setIsEditModalOpen(true)}
-                onOpenDeleteDialog={() => setIsDeleteDialogOpen(true)}
-                isMobileFloatingEnabled={isMobileFloatingEnabled}
-                onToggleMobileFloating={handleToggleMobileFloating}
-              />
-            </div>
-          )}
+        <aside
+          id="article-right-sidebar"
+          aria-label={lang === "en" ? "Article Stats & Admin Controls" : "পোস্ট তথ্য ও অ্যাডমিন কন্ট্রোল"}
+          className="hidden lg:block w-[84px] shrink-0 sticky top-24 mt-14 z-20 overflow-visible"
+        >
+          <ArticleRightFloatingSidebar
+            article={article}
+            slug={article.slug}
+            lang={lang}
+            isAdmin={isAdmin}
+            categoryName={categoryName}
+            authorName={authorName}
+            isPublishing={togglePublishMutation.isPending}
+            isTrashing={trashMutation.isPending}
+            isMobileFloatingEnabled={isMobileFloatingEnabled}
+            onTogglePublish={() => togglePublishMutation.mutate()}
+            onOpenEditModal={() => setIsEditModalOpen(true)}
+            onOpenDeleteDialog={() => setIsDeleteDialogOpen(true)}
+            onToggleMobileFloating={handleToggleMobileFloating}
+          />
         </aside>
       )}
       </div>
