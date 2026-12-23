@@ -388,27 +388,27 @@ function ReadmePage() {
 
           {/* ব্যাজ ম্যাট্রিক্স */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2 border-t border-border/60">
-            <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
+            <div className="rounded-xl border border-border/80 bg-card/90 dark:bg-background/80 p-2.5 text-center">
               <div className="text-[10px] uppercase font-bold text-muted-foreground">Domain</div>
               <div className="text-xs font-bold text-[#b88e58] dark:text-[#ecd599] truncate">quraan.bd</div>
             </div>
-            <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
+            <div className="rounded-xl border border-border/80 bg-card/90 dark:bg-background/80 p-2.5 text-center">
               <div className="text-[10px] uppercase font-bold text-muted-foreground">GTmetrix</div>
               <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Grade A (100%)</div>
             </div>
-            <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
+            <div className="rounded-xl border border-border/80 bg-card/90 dark:bg-background/80 p-2.5 text-center">
               <div className="text-[10px] uppercase font-bold text-muted-foreground">Edge CDN</div>
               <div className="text-xs font-bold text-amber-600 dark:text-amber-400">Cloudflare 300+</div>
             </div>
-            <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
+            <div className="rounded-xl border border-border/80 bg-card/90 dark:bg-background/80 p-2.5 text-center">
               <div className="text-[10px] uppercase font-bold text-muted-foreground">Redis Cache</div>
               <div className="text-xs font-bold text-purple-600 dark:text-purple-400">Upstash REST</div>
             </div>
-            <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
+            <div className="rounded-xl border border-border/80 bg-card/90 dark:bg-background/80 p-2.5 text-center">
               <div className="text-[10px] uppercase font-bold text-muted-foreground">Database</div>
               <div className="text-xs font-bold text-teal-600 dark:text-teal-400">Cloudflare D1</div>
             </div>
-            <div className="rounded-xl border border-border/80 bg-background/80 p-2.5 text-center">
+            <div className="rounded-xl border border-border/80 bg-card/90 dark:bg-background/80 p-2.5 text-center">
               <div className="text-[10px] uppercase font-bold text-muted-foreground">Runtime</div>
               <div className="text-xs font-bold text-blue-600 dark:text-blue-400">React 19 + Bun</div>
             </div>
@@ -464,7 +464,7 @@ function ReadmePage() {
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center justify-center size-7 rounded-lg bg-background/80 font-mono text-xs font-bold text-foreground border border-border/60">
+                    <span className="inline-flex items-center justify-center size-7 rounded-lg bg-accent/85 dark:bg-background/80 font-mono text-xs font-bold text-foreground border border-border/60">
                       {layer.num}
                     </span>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">

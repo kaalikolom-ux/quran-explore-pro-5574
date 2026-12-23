@@ -42,14 +42,14 @@ export function PageHeroBackground({
         }}
       />
 
-      {/* Light mode: Subtle Amilus Salihat deep emerald top aura over cream parchment */}
+      {/* Light mode: Subtle radiant logo-gold top aura over golden cards */}
       <div
         className={`absolute inset-0 dark:hidden transition-opacity duration-300 ${
           isSubtle ? "opacity-45" : "opacity-85"
         }`}
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(15, 92, 77, 0.08) 0%, rgba(181, 137, 56, 0.05) 45%, transparent 72%)",
+            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 249, 224, 0.42) 0%, rgba(218, 181, 103, 0.14) 45%, transparent 72%)",
         }}
       />
 
