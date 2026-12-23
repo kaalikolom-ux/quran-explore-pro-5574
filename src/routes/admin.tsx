@@ -1618,38 +1618,38 @@ function AdminPage() {
           </div>
         </div>
 
-        {/* Center/Right - Cloudflare & Redis Cache Quick Clear + Mobile Floating Popup Quick Toggle */}
-        <div className="flex items-center gap-1.5 ml-auto mr-3 relative z-10">
+        {/* Center/Right - Cloudflare & Redis Cache Quick Clear + Theme + Mobile Popup Quick Toggle */}
+        <div className="flex items-center gap-1.5 ml-auto mr-2 relative z-10 shrink-0">
           <button
             type="button"
             onClick={handleHeaderPurgeCloudflare}
             disabled={purgingCfHeader}
-            className="flex items-center gap-1.5 h-6.5 px-2.5 rounded text-xs font-semibold cursor-pointer transition-all border bg-orange-500/20 text-orange-800 dark:text-orange-300 border-orange-500/40 hover:bg-orange-500/30 disabled:opacity-60"
+            className="flex items-center gap-1 h-6 px-2 rounded text-[11px] font-semibold cursor-pointer transition-all border bg-orange-500/20 text-orange-800 dark:text-orange-300 border-orange-500/40 hover:bg-orange-500/30 disabled:opacity-60 whitespace-nowrap shrink-0"
             title="ক্লাউডফ্লেয়ার এজ ক্যাশ এবং ব্রাউজার ক্যাশ ক্লিয়ার করুন (Purge Cloudflare Cache)"
           >
             {purgingCfHeader ? (
-              <Loader2 className="size-3.5 animate-spin" />
+              <Loader2 className="size-3 animate-spin shrink-0" />
             ) : (
-              <Cloud className="size-3.5" />
+              <Cloud className="size-3 shrink-0" />
             )}
-            <span className="hidden sm:inline">ক্লাউডফ্লেয়ার ক্যাশ ক্লিয়ার</span>
-            <span className="sm:hidden">CF ক্যাশ</span>
+            <span className="hidden xl:inline">ক্লাউডফ্লেয়ার ক্যাশ</span>
+            <span className="xl:hidden">CF ক্যাশ</span>
           </button>
 
           <button
             type="button"
             onClick={handleHeaderFlushRedis}
             disabled={flushingRedisHeader}
-            className="flex items-center gap-1.5 h-6.5 px-2.5 rounded text-xs font-semibold cursor-pointer transition-all border bg-rose-500/20 text-rose-800 dark:text-rose-300 border-rose-500/40 hover:bg-rose-500/30 disabled:opacity-60"
+            className="flex items-center gap-1 h-6 px-2 rounded text-[11px] font-semibold cursor-pointer transition-all border bg-rose-500/20 text-rose-800 dark:text-rose-300 border-rose-500/40 hover:bg-rose-500/30 disabled:opacity-60 whitespace-nowrap shrink-0"
             title="রেডিস ক্যাশ এবং ইন-মেমরি র‍্যাম ক্যাশ ক্লিয়ার করুন (Flush Redis Cache)"
           >
             {flushingRedisHeader ? (
-              <Loader2 className="size-3.5 animate-spin" />
+              <Loader2 className="size-3 animate-spin shrink-0" />
             ) : (
-              <Database className="size-3.5" />
+              <Database className="size-3 shrink-0" />
             )}
-            <span className="hidden sm:inline">রেডিস ক্যাশ ক্লিয়ার</span>
-            <span className="sm:hidden">Redis ক্যাশ</span>
+            <span className="hidden xl:inline">রেডিস ক্যাশ</span>
+            <span className="xl:hidden">Redis ক্যাশ</span>
           </button>
 
           <button
@@ -1663,11 +1663,11 @@ function AdminPage() {
                   : "এডমিন ও ওয়েবসাইটে লাইট থিম সক্রিয় হয়েছে"
               );
             }}
-            className="flex items-center gap-1.5 h-6.5 px-2.5 rounded text-xs font-semibold cursor-pointer transition-all border border-[#b88e58]/45 bg-[#b88e58]/15 text-[#8e5a07] dark:text-[#ecd599] hover:bg-[#b88e58]/25"
+            className="flex items-center gap-1 h-6 px-2 rounded text-[11px] font-semibold cursor-pointer transition-all border border-[#b88e58]/45 bg-[#b88e58]/15 text-[#8e5a07] dark:text-[#ecd599] hover:bg-[#b88e58]/25 whitespace-nowrap shrink-0"
             title={dark ? "লাইট থিমে পরিবর্তন করুন" : "ডার্ক থিমে পরিবর্তন করুন"}
           >
-            {dark ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
-            <span className="hidden sm:inline">{dark ? "লাইট থিম" : "ডার্ক থিম"}</span>
+            {dark ? <Sun className="size-3 shrink-0" /> : <Moon className="size-3 shrink-0" />}
+            <span className="hidden sm:inline">{dark ? "লাইট" : "ডার্ক"}</span>
           </button>
 
           <button
@@ -1684,15 +1684,15 @@ function AdminPage() {
                   : "মোবাইলে ভাসমান পপআপ বন্ধ করা হয়েছে (পড়ার সুবিধা নিশ্চিত)"
               );
             }}
-            className={`hidden md:flex items-center gap-1.5 h-6.5 px-2.5 rounded text-xs font-semibold cursor-pointer transition-all border ${
+            className={`hidden xl:flex items-center gap-1 h-6 px-2 rounded text-[11px] font-semibold cursor-pointer transition-all border whitespace-nowrap shrink-0 ${
               mobileFloatingPopupEnabled
                 ? "bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/40 hover:bg-amber-500/30"
                 : "bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30"
             }`}
             title="মোবাইল ভিউতে আর্টিকেলে ফ্লোটিং অ্যাডমিন পপআপ চালু বা বন্ধ করুন"
           >
-            <Smartphone className="size-3.5" />
-            <span>মোবাইল পপআপ: {mobileFloatingPopupEnabled ? "চালু (ON)" : "বন্ধ (OFF)"}</span>
+            <Smartphone className="size-3 shrink-0" />
+            <span>পপআপ: {mobileFloatingPopupEnabled ? "ON" : "OFF"}</span>
           </button>
         </div>
 
@@ -2349,50 +2349,19 @@ function AdminPage() {
               </div>
             </div>
 
-            {/* ACTIVE WORKSPACE HEADER & CACHE CONTROLS */}
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 pb-2.5 border-b border-[#c4aa82]/50 dark:border-[#b88e58]/25">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-lg sm:text-[22px] font-bold leading-[1.3] text-[#17201c] dark:text-[#f0f0f1]">
+            {/* ACTIVE WORKSPACE HEADER BAR */}
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#c4aa82]/45 dark:border-[#b88e58]/25">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-base sm:text-lg font-bold leading-snug text-[#17201c] dark:text-[#f0f0f1]">
                   {tabTitleMap[activeTab] || activeCtaGroup.title}
                 </h1>
                 <span className="inline-flex items-center gap-1 rounded-full border border-[#b88e58]/40 bg-[#b88e58]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599]">
-                  {activeCtaGroup.title} ট্যাব
+                  {activeCtaGroup.title}
                 </span>
               </div>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#5c5042] dark:text-[#a7aaad]">
-                <button
-                  type="button"
-                  onClick={handleHeaderPurgeCloudflare}
-                  disabled={purgingCfHeader}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-orange-500/40 bg-orange-500/10 hover:bg-orange-500/20 text-orange-700 dark:text-orange-300 font-medium transition-colors cursor-pointer shadow-2xs disabled:opacity-60"
-                  title="ক্লাউডফ্লেয়ার এজ ক্যাশ এবং ব্রাউজার ক্যাশ ক্লিয়ার করুন"
-                >
-                  {purgingCfHeader ? (
-                    <Loader2 className="size-3.5 animate-spin" />
-                  ) : (
-                    <Cloud className="size-3.5" />
-                  )}
-                  <span>ক্লাউডফ্লেয়ার ক্যাশ ক্লিয়ার</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleHeaderFlushRedis}
-                  disabled={flushingRedisHeader}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-medium transition-colors cursor-pointer shadow-2xs disabled:opacity-60"
-                  title="রেডিস ক্যাশ এবং ইন-মেমরি র‍্যাম ক্যাশ ক্লিয়ার করুন"
-                >
-                  {flushingRedisHeader ? (
-                    <Loader2 className="size-3.5 animate-spin" />
-                  ) : (
-                    <Database className="size-3.5" />
-                  )}
-                  <span>রেডিস ক্যাশ ক্লিয়ার</span>
-                </button>
-                <span className="hidden sm:inline">&bull;</span>
-                <span className="font-mono text-[11px] bg-[#eadfcd] dark:bg-[#26282c] text-[#5c5042] dark:text-[#e0ceba] px-1.5 py-0.5 rounded">
-                  v4.0.0
-                </span>
-              </div>
+              <span className="font-mono text-[11px] bg-[#eadfcd] dark:bg-[#26282c] text-[#5c5042] dark:text-[#e0ceba] px-2 py-0.5 rounded">
+                v4.0.0
+              </span>
             </div>
 
             {/* FOCUSED ACTIVE WORKSPACE STAGE */}

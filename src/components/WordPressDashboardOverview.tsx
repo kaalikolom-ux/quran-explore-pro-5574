@@ -218,7 +218,7 @@ export function WordPressDashboardOverview({
                 </div>
               </div>
               <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/15 px-3 py-1 rounded-full border border-emerald-500/30 w-fit shrink-0 shadow-2xs">
-                ● সংস্করণ ৩.৩.০ (Active)
+                ● সংস্করণ ৪.০.০ (Active)
               </div>
             </div>
 
