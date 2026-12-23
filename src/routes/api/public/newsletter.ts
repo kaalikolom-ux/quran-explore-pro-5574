@@ -137,6 +137,17 @@ export const Route = createFileRoute("/api/public/newsletter")({
           if (cfEnv?.DB) setD1Database(cfEnv.DB);
           if (cfEnv?.EMAIL) setEmailSender(cfEnv.EMAIL);
 
+          // RFC 8058 One-Click Unsubscribe POST handler
+          const unsubscribeQuery = new URL(request.url).searchParams.get("unsubscribe");
+          if (unsubscribeQuery) {
+            const cleanEmail = decodeURIComponent(unsubscribeQuery).trim().toLowerCase();
+            await d1UnsubscribeNewsletter(cleanEmail);
+            return Response.json(
+              { ok: true, unsubscribed: true, email: cleanEmail },
+              { headers: CORS_HEADERS }
+            );
+          }
+
           const body = await request.json().catch(() => ({}));
           const action = body?.action || "subscribe";
 
@@ -270,8 +281,10 @@ export const Route = createFileRoute("/api/public/newsletter")({
               text,
               fromEmail: sender.email,
               fromName: sender.name,
+              replyTo: { email: "contact@quraan.bd", name: sender.name },
               headers: {
                 "List-Unsubscribe": `<https://www.quraan.bd/api/public/newsletter?unsubscribe=${encodeURIComponent(target_email)}>`,
+                "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
                 "X-Origin-Site": "https://www.quraan.bd",
               },
               env: cfEnv,

@@ -392,6 +392,7 @@ export interface PlatformEmailOptions {
   text?: string;
   fromEmail?: string;
   fromName?: string;
+  replyTo?: string | EmailAddressInput;
   headers?: Record<string, string>;
   env?: unknown;
   resendApiKey?: string;
@@ -420,6 +421,14 @@ export async function sendPlatformEmail(
   const fromName = sanitizeHeaderValue(opts.fromName || DEFAULT_NOREPLY_NAME);
   const cleanSubject = sanitizeHeaderValue(opts.subject);
   const plainText = opts.text?.trim() || htmlToPlainText(opts.html);
+  const replyToString =
+    typeof opts.replyTo === "string"
+      ? sanitizeHeaderValue(opts.replyTo)
+      : opts.replyTo?.email
+        ? opts.replyTo.name
+          ? `${sanitizeHeaderValue(opts.replyTo.name)} <${sanitizeHeaderValue(opts.replyTo.email)}>`
+          : sanitizeHeaderValue(opts.replyTo.email)
+        : "";
 
   const emailBinding = getEmailSender(opts.env);
   if (emailBinding) {
@@ -430,6 +439,7 @@ export async function sendPlatformEmail(
         subject: cleanSubject,
         html: opts.html,
         text: plainText,
+        ...(opts.replyTo ? { replyTo: opts.replyTo } : {}),
         ...(opts.headers ? { headers: opts.headers } : {}),
       });
       return {
@@ -450,6 +460,7 @@ export async function sendPlatformEmail(
           subject: cleanSubject,
           html: opts.html,
           text: plainText,
+          ...(replyToString ? { replyTo: replyToString } : {}),
           ...(opts.headers ? { headers: opts.headers } : {}),
         });
         if (fb.success) {
@@ -477,6 +488,7 @@ export async function sendPlatformEmail(
       subject: cleanSubject,
       html: opts.html,
       text: plainText,
+      ...(replyToString ? { replyTo: replyToString } : {}),
       ...(opts.headers ? { headers: opts.headers } : {}),
     });
     if (resendRes.success) {
@@ -581,8 +593,10 @@ async function dispatchToSubscribers(params: {
           text: rendered.text,
           fromEmail: sender.email,
           fromName: sender.name,
+          replyTo: { email: DEFAULT_CONTACT_RECEIVER, name: sender.name },
           headers: {
             "List-Unsubscribe": `<${unsubUrl}>`,
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
             "X-Origin-Site": "https://www.quraan.bd",
           },
           env: params.env,
@@ -639,8 +653,10 @@ export async function sendSubscriberWelcomeEmail(params: {
     text: rendered.text,
     fromEmail: sender.email,
     fromName: sender.name,
+    replyTo: { email: DEFAULT_CONTACT_RECEIVER, name: sender.name },
     headers: {
       "List-Unsubscribe": `<${unsubUrl}>`,
+      "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
       "X-Origin-Site": "https://www.quraan.bd",
     },
     env: params.env,
