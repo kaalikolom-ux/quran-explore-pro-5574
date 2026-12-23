@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { d1GetSiteSettings, d1SaveSiteSetting, d1Execute, d1QueryOne } from "@/lib/d1";
 import { generateRandomToken } from "@/lib/edgeCrypto";
+import { isSuperAdminEmail } from "@/lib/auth";
 
 const bodySchema = z.object({
   action: z.enum(["send", "verify"]),
@@ -268,7 +269,7 @@ export const Route = createFileRoute("/api/public/auth-otp")({
             const sessionToken = generateRandomToken(32);
             const sessionId = crypto.randomUUID ? crypto.randomUUID() : generateRandomToken(16);
             let user = await d1QueryOne<any>("SELECT * FROM users WHERE email = ? LIMIT 1", [cleanEmail]);
-            const isSuperAdmin = cleanEmail === "notabene.inc@gmail.com";
+            const isSuperAdmin = isSuperAdminEmail(cleanEmail);
             if (!user && isSuperAdmin) {
               user = { id: "admin_01", email: cleanEmail, name: "Alam M.", role: "admin", isAdmin: true };
             }

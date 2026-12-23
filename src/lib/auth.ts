@@ -41,6 +41,8 @@ const TOKEN_KEY = "quran_anwesha_auth_token";
 export const SUPER_ADMIN_EMAILS = [
   "notabene.inc@gmail.com",
   "md.khorshed.alam@gmail.com",
+  "www.quraan.bd@gmail.com",
+  "admin@quraan.bd",
 ];
 export const SUPER_ADMIN_EMAIL = "notabene.inc@gmail.com";
 export function isSuperAdminEmail(email?: string | null): boolean {

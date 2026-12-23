@@ -15,6 +15,7 @@ import {
   edgeGoogleLogin,
   getStoredAuthToken,
   signOutFast,
+  isSuperAdminEmail,
 } from "@/lib/auth";
 import { fetchPublicSettings } from "@/lib/site";
 import { DEFAULT_GOOGLE_ONE_TAP_CONFIG } from "@/components/GoogleOneTap";
@@ -296,7 +297,7 @@ function AuthPage() {
       edgeGoogleLogin(idToken)
         .then((res) => {
           if (res?.ok && res?.user) {
-            if (res.user.isAdmin || res.user.role === "admin" || res.user.email?.toLowerCase() === "notabene.inc@gmail.com" || res.user.email?.toLowerCase() === "md.khorshed.alam@gmail.com") {
+            if (res.user.isAdmin || res.user.role === "admin" || isSuperAdminEmail(res.user.email)) {
               queryClient.setQueryData(["is-admin", res.user.id], true);
               localStorage.setItem(`is_admin_${res.user.id}`, "true");
             }
@@ -334,7 +335,7 @@ function AuthPage() {
         const isAdmin =
           _loggedInUser?.isAdmin ||
           _loggedInUser?.role === "admin" ||
-          _loggedInUser?.email?.toLowerCase() === "notabene.inc@gmail.com";
+          isSuperAdminEmail(_loggedInUser?.email);
         if (isAdmin) {
           navigate({ to: "/admin" as any });
           return;
@@ -456,7 +457,7 @@ function AuthPage() {
         }
         const user = authRes?.session?.user || authRes?.user;
         if (user) {
-          const isOwner = user.isAdmin || user.role === "admin" || user.email?.toLowerCase() === "notabene.inc@gmail.com" || user.email?.toLowerCase() === "md.khorshed.alam@gmail.com";
+          const isOwner = user.isAdmin || user.role === "admin" || isSuperAdminEmail(user.email);
           if (isOwner) {
             queryClient.setQueryData(["is-admin", user.id], true);
             if (typeof window !== "undefined") {
@@ -506,7 +507,7 @@ function AuthPage() {
       }
       const user = verifyRes?.session?.user || verifyRes?.user || mfaPendingUser;
       if (user) {
-        const isOwner = user.isAdmin || user.role === "admin" || user.email?.toLowerCase() === "notabene.inc@gmail.com" || user.email?.toLowerCase() === "md.khorshed.alam@gmail.com";
+        const isOwner = user.isAdmin || user.role === "admin" || isSuperAdminEmail(user.email);
         if (isOwner) {
           queryClient.setQueryData(["is-admin", user.id], true);
           if (typeof window !== "undefined") {
@@ -590,7 +591,7 @@ function AuthPage() {
       }
       const user = data.session?.user || mfaPendingUser;
       if (user) {
-        const isOwner = user.isAdmin || user.role === "admin" || user.email?.toLowerCase() === "notabene.inc@gmail.com" || user.email?.toLowerCase() === "md.khorshed.alam@gmail.com";
+        const isOwner = user.isAdmin || user.role === "admin" || isSuperAdminEmail(user.email);
         if (isOwner) {
           queryClient.setQueryData(["is-admin", user.id], true);
           if (typeof window !== "undefined") {
@@ -666,7 +667,7 @@ function AuthPage() {
 
       const user = data.session?.user || mfaPendingUser;
       if (user) {
-        const isOwner = user.isAdmin || user.role === "admin" || user.email?.toLowerCase() === "notabene.inc@gmail.com" || user.email?.toLowerCase() === "md.khorshed.alam@gmail.com";
+        const isOwner = user.isAdmin || user.role === "admin" || isSuperAdminEmail(user.email);
         if (isOwner) {
           queryClient.setQueryData(["is-admin", user.id], true);
           if (typeof window !== "undefined") {
@@ -712,7 +713,7 @@ function AuthPage() {
       }
       const user = verifyRes?.session?.user || verifyRes?.user || mfaPendingUser;
       if (user) {
-        const isOwner = user.isAdmin || user.role === "admin" || user.email?.toLowerCase() === "notabene.inc@gmail.com" || user.email?.toLowerCase() === "md.khorshed.alam@gmail.com";
+        const isOwner = user.isAdmin || user.role === "admin" || isSuperAdminEmail(user.email);
         if (isOwner) {
           queryClient.setQueryData(["is-admin", user.id], true);
           if (typeof window !== "undefined") {

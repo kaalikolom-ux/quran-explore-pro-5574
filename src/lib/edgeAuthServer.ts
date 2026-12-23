@@ -3,6 +3,8 @@ import { d1QueryOne, setD1Database } from "@/lib/d1";
 export const SUPER_ADMIN_EMAILS = [
   "notabene.inc@gmail.com",
   "md.khorshed.alam@gmail.com",
+  "www.quraan.bd@gmail.com",
+  "admin@quraan.bd",
 ];
 export const SUPER_ADMIN_EMAIL = "notabene.inc@gmail.com";
 export function isSuperAdminEmail(email?: string | null): boolean {

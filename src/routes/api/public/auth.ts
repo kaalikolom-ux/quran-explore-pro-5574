@@ -26,6 +26,8 @@ const CORS_HEADERS: Record<string, string> = {
 const SUPER_ADMIN_EMAILS = [
   "notabene.inc@gmail.com",
   "md.khorshed.alam@gmail.com",
+  "www.quraan.bd@gmail.com",
+  "admin@quraan.bd",
 ];
 const SUPER_ADMIN_EMAIL = "notabene.inc@gmail.com";
 function isSuperAdminEmail(email?: string | null): boolean {
@@ -635,7 +637,7 @@ export const Route = createFileRoute("/api/public/auth")({
                     email: cleanEmail,
                     name: name || cleanEmail.split("@")[0],
                     role,
-                    isAdmin: isSuperAdmin,
+                    isAdmin: isSuperAdmin || role === "admin",
                     totp_enabled: false,
                   },
                 },
@@ -728,8 +730,8 @@ export const Route = createFileRoute("/api/public/auth")({
               // Update avatar_url & name if provided
               try {
                 await d1Execute(
-                  `UPDATE users SET name = COALESCE(NULLIF(name, ''), ?), avatar_url = COALESCE(NULLIF(avatar_url, ''), ?), provider = 'google', updated_at = datetime('now') WHERE id = ?`,
-                  [displayName, avatarUrl, user.id]
+                  `UPDATE users SET name = COALESCE(NULLIF(name, ''), ?), avatar_url = COALESCE(NULLIF(avatar_url, ''), ?), role = CASE WHEN ? = 'admin' THEN 'admin' ELSE role END, provider = 'google', updated_at = datetime('now') WHERE id = ?`,
+                  [displayName, avatarUrl, role, user.id]
                 );
               } catch {}
             }

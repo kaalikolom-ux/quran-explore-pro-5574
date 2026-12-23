@@ -67,7 +67,7 @@ import { bnToEnSlug, generateEnglishSlug, cleanEnglishSlug } from "@/lib/slugHel
 import { formatArticleContent } from "@/lib/contentFormatter";
 import { translateFullArticle } from "@/lib/articleTranslation";
 import { supabase } from "@/integrations/supabase/client";
-import { useIsAdmin, useSession, signOutFast, getStoredAuthToken } from "@/lib/auth";
+import { useIsAdmin, useSession, signOutFast, getStoredAuthToken, isSuperAdminEmail } from "@/lib/auth";
 import { STATIC_ARTICLES_META } from "@/lib/staticArticlesMeta";
 import { PRECOMPILED_DB_SLUG_MAP } from "@/lib/precompiledDbSlugMap";
 import { SURAH_META_MAP } from "@/lib/surahMeta";
@@ -6382,7 +6382,7 @@ function RolesAdmin() {
         <div className="divide-y divide-border rounded border border-border bg-card shadow-sm">
           {rolesList.data?.map((r) => {
             const hasCustomPerms = customPermsList.some((p: any) => p.user_id === r.user_id);
-            const isSuperAdmin = r.email?.toLowerCase() === "notabene.inc@gmail.com";
+            const isSuperAdmin = isSuperAdminEmail(r.email);
             const isAdminRole = r.role === "admin";
             return (
               <div key={r.id || r.user_id} className="flex items-center justify-between p-3.5 flex-wrap gap-2">
