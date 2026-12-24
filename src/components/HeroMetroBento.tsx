@@ -834,16 +834,16 @@ export function HeroMetroBento({
             <Link
               to="/download"
               onClick={handleVaultTileClick}
-              className="metro-tile metro-tile-vault flex flex-col justify-between p-3 sm:p-4 min-h-[112px] sm:min-h-[126px]"
+              className="metro-tile metro-tile-red flex flex-col justify-between p-3 sm:p-4 min-h-[112px] sm:min-h-[126px]"
             >
               <div className="flex items-center justify-between gap-1.5">
                 <div className="flex items-center gap-1.5">
-                  <Archive className="size-4 sm:size-5 text-[#d4b483] shrink-0" />
+                  <Archive className="size-4 sm:size-5 text-white shrink-0" />
                   <span className="text-sm sm:text-base font-extrabold text-white">
                     {lang === "bn" ? "ভল্ট" : "Vault"}
                   </span>
                 </div>
-                <span className="px-1.5 py-0.5 bg-[#d4b483]/15 border border-[#d4b483]/35 text-[10px] sm:text-[11px] font-mono font-extrabold text-[#f3dfbe] tabular-nums shrink-0">
+                <span className="px-1.5 py-0.5 bg-black/25 border border-white/25 text-[10px] sm:text-[11px] font-mono font-extrabold text-white tabular-nums shrink-0">
                   {fmtNum(displayVaultCount)}/{fmtNum(114)}
                 </span>
               </div>
@@ -852,7 +852,7 @@ export function HeroMetroBento({
                 <p className="text-xs sm:text-sm font-bold text-white leading-tight">
                   {lang === "bn" ? "অফলাইন ভল্ট" : "Offline Vault"}
                 </p>
-                <p className="text-[10.5px] sm:text-[11px] text-white/80 font-medium mt-0.5 leading-snug">
+                <p className="text-[10.5px] sm:text-[11px] text-[#ffe4e6] font-medium mt-0.5 leading-snug">
                   {lang === "bn"
                     ? "আরবি টেক্সট ও ক্যাশড সূরা"
                     : "Cached offline text & APK"}

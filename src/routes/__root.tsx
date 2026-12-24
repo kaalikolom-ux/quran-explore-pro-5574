@@ -280,8 +280,6 @@ const FALLBACK_CRITICAL_CSS = `
               :root:not(.dark) .metro-tile-gold{background:linear-gradient(145deg,#d7ba8c 0%,#c8a572 60%,#b7915c 100%)}
               .metro-tile-red{background:linear-gradient(145deg,#c62828 0%,#9f1b1b 58%,#7a1212 100%)}
               :root:not(.dark) .metro-tile-red{background:linear-gradient(145deg,#b91c1c 0%,#991b1b 58%,#741212 100%);border-color:rgba(116,18,18,.35)}
-              .metro-tile-vault{background-color:#22231a;background-image:linear-gradient(145deg,rgba(255,255,255,.04) 0%,rgba(0,0,0,0) 55%,rgba(0,0,0,.18) 100%);border-color:rgba(212,180,131,.28)}
-              :root:not(.dark) .metro-tile-vault{background-color:#22231a;background-image:linear-gradient(145deg,rgba(255,255,255,.03) 0%,rgba(0,0,0,0) 55%,rgba(0,0,0,.16) 100%);border-color:rgba(34,35,26,.38)}
               .metro-tile-orange{background-color:#dd5308;background-image:linear-gradient(145deg,rgba(255,255,255,.07) 0%,rgba(0,0,0,0) 55%,rgba(0,0,0,.14) 100%)}
               :root:not(.dark) .metro-tile-orange{background-color:#dd5308;background-image:linear-gradient(145deg,rgba(255,255,255,.06) 0%,rgba(0,0,0,0) 55%,rgba(0,0,0,.14) 100%);border-color:rgba(154,52,18,.36)}
               .metro-tile-navy{background:linear-gradient(145deg,#183650 0%,#12273a 58%,#0c1b29 100%)}
