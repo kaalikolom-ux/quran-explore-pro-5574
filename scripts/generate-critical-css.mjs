@@ -47,6 +47,7 @@ const ALWAYS_KEEP_CLASSES = new Set([
   "metro-tile-navy",
   "metro-tile-obsidian",
   "metro-live-slide",
+  "metro-arabic",
   "ayah-card-container",
   "sparkle-notice-card",
   "page-hero-bg",

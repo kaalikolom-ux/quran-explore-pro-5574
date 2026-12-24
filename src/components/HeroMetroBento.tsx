@@ -441,7 +441,8 @@ export function HeroMetroBento({
                 type="button"
                 onClick={scrollToSurahList}
                 aria-label={lang === "bn" ? "সুরা তালিকা দেখুন" : "View Surah list"}
-                className="flex items-center justify-center size-10 sm:size-12 border border-white/25 bg-black/20 text-white font-arabic text-2xl sm:text-3xl leading-none cursor-pointer hover:bg-black/35 transition-colors shrink-0"
+                style={{ color: "#ffffff" }}
+                className="flex items-center justify-center size-10 sm:size-12 border border-white/25 bg-black/20 text-white metro-arabic text-2xl sm:text-3xl leading-none cursor-pointer hover:bg-black/35 transition-colors shrink-0"
               >
                 ق
               </button>
@@ -580,7 +581,7 @@ export function HeroMetroBento({
                 <span className="block text-xs sm:text-sm font-bold text-[#11161b] leading-tight">
                   {lang === "bn" ? "বুকমার্ক" : "Bookmarks"}
                 </span>
-                <span className="hidden sm:block text-[10.5px] text-[#11161b]/75 mt-0.5 truncate">
+                <span className="hidden sm:block text-[10.5px] text-[#11161b]/90 font-medium mt-0.5 truncate">
                   {lang === "bn" ? "সংরক্ষিত আয়াত ও নোট" : "Saved verses & reads"}
                 </span>
               </div>
@@ -633,7 +634,7 @@ export function HeroMetroBento({
                 <p className="text-xs sm:text-sm font-bold text-[#11161b] leading-tight">
                   {lang === "bn" ? "অফলাইন ভল্ট" : "Offline Vault"}
                 </p>
-                <p className="text-[10.5px] sm:text-[11px] text-[#11161b]/80 mt-0.5 leading-snug">
+                <p className="text-[10.5px] sm:text-[11px] text-[#11161b]/90 font-medium mt-0.5 leading-snug">
                   {lang === "bn"
                     ? "আরবি টেক্সট ও ক্যাশড সূরা"
                     : "Cached offline text & APK"}
@@ -752,7 +753,7 @@ export function HeroMetroBento({
                       ? `${activeAyahSlide.tagBn} • শব্দমূল ও অনুবাদ পড়ুন →`
                       : `${activeAyahSlide.tagEn} • Read root & translation →`}
                   </span>
-                  <span className="hidden sm:inline-block font-arabic text-sm text-[#f3dfbe] shrink-0">
+                  <span style={{ color: "#f3dfbe" }} className="hidden sm:inline-block metro-arabic text-sm text-[#f3dfbe] shrink-0">
                     {activeAyahSlide.arabic}
                   </span>
                 </div>
@@ -765,7 +766,7 @@ export function HeroMetroBento({
             {/* ৪ক. আর্টিকেল ও তাফসীর (Live Rotating Title Tile) */}
             <Link
               to={"/articles" as any}
-              className="metro-tile metro-tile-obsidian col-span-2 row-span-2 lg:col-span-5 lg:row-span-1 flex flex-col justify-between p-3 sm:p-4 min-h-[126px] lg:min-h-[104px]"
+              className="metro-tile metro-tile-obsidian col-span-2 row-span-2 lg:col-span-5 lg:row-span-1 flex flex-col justify-between p-3 sm:p-4 min-h-[126px]"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -779,8 +780,8 @@ export function HeroMetroBento({
                 </span>
               </div>
 
-              <div key={activeArticleSlide.slug} className="metro-live-slide mt-2">
-                <p className="text-xs sm:text-sm font-semibold text-white/95 line-clamp-2 leading-snug">
+              <div key={activeArticleSlide.slug} className="metro-live-slide mt-2 min-h-[56px] flex flex-col justify-between">
+                <p className="text-xs sm:text-sm font-semibold text-white/95 line-clamp-2 leading-snug min-h-[38px]">
                   {lang === "bn" ? activeArticleSlide.titleBn : activeArticleSlide.titleEn}
                 </p>
                 <span className="inline-flex items-center gap-1 text-[10.5px] sm:text-[11px] text-[#93c5fd] mt-1 font-medium">
@@ -863,7 +864,7 @@ export function HeroMetroBento({
                       ? "সেটিংস"
                       : "Settings"}
                   </span>
-                  <span className="hidden sm:block text-[10.5px] text-[#11161b]/75 mt-0.5 truncate">
+                  <span className="hidden sm:block text-[10.5px] text-[#11161b]/90 font-medium mt-0.5 truncate">
                     {isAdmin
                       ? lang === "bn"
                         ? "অ্যাডমিন প্যানেল"
