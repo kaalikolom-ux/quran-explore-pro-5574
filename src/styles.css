@@ -1401,20 +1401,26 @@ header .btn-logo-outline:hover,
   stroke: #e0ceba !important;
 }
 
-/* Article Card: Light Ink / Dark Sand Title + Surface Definition */
+/* Article Card: Light Ink / Dark Black-White Split + Sharp 90-deg Corners */
 .article-card {
+  border-radius: 0 !important;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-.article-card:hover {
+:root:not(.dark) .article-card:hover {
   border-color: rgba(15, 92, 77, 0.55) !important;
   box-shadow: 0 8px 26px rgba(15, 92, 77, 0.14) !important;
   transform: translateY(-3px) !important;
 }
 
+.dark .article-card {
+  background-color: #050506 !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
 .dark .article-card:hover {
-  border-color: rgba(224, 206, 186, 0.55) !important;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45) !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72) !important;
   transform: translateY(-3px) !important;
 }
 
@@ -1434,16 +1440,15 @@ header .btn-logo-outline:hover,
 
 .dark .article-card .article-card-title,
 .dark .article-card h3 {
-  color: #e0ceba !important;
+  color: #ffffff !important;
   transition:
-    color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-    text-shadow 0.25s ease !important;
+    color 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 .dark .article-card:hover .article-card-title,
 .dark .article-card:hover h3 {
   color: #ffffff !important;
-  text-shadow: 0 2px 12px rgba(224, 206, 186, 0.35) !important;
+  text-shadow: none !important;
 }
 
 /* Compact semantic Surah card classes (cuts ~40KB repeated Tailwind classes on /) */
@@ -1593,13 +1598,14 @@ main button[class*="bg-card"][class*="rounded-2xl"][class*="border"]:not([class*
   backdrop-filter: none !important;
 }
 
-.article-card:hover {
+:root:not(.dark) .article-card:hover {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
   --tw-backdrop-blur: initial !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+  border-color: rgba(11, 76, 63, 0.55) !important;
 }
 
 :root:not(.dark) .card-soft:hover,
@@ -1630,8 +1636,9 @@ main button[class*="bg-card"][class*="rounded-2xl"][class*="border"]:not([class*
   border-color: rgba(224, 206, 186, 0.55) !important;
 }
 
+/* Dark article cards keep solid black header + white bottom on hover for sharp contrast */
 .dark .article-card:hover {
-  border-color: rgba(224, 206, 186, 0.55) !important;
+  border-color: #ffffff !important;
 }
 
 .card-soft:hover > .page-hero-bg,

@@ -25,6 +25,7 @@ import {
 import { usePrefs } from "@/lib/prefs";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 import { PopularLinksBlock } from "@/components/PopularLinksBlock";
+import { ArticleCard } from "@/components/ArticleCard";
 
 export const Route = createFileRoute("/topics/$slug")({
   loader: async ({ params }) => {
@@ -123,8 +124,23 @@ export const Route = createFileRoute("/topics/$slug")({
     let candidateArticles: any[] = [];
     if (typeof window === "undefined") {
       candidateArticles = await d1Query<any>(
-        "SELECT slug, title_bn, title_en, excerpt_bn FROM articles WHERE published = 1 AND deleted_at IS NULL ORDER BY published_at DESC LIMIT 120"
+        `SELECT a.id, a.slug, a.title_bn, a.title_en, a.excerpt_bn, a.excerpt_en, a.published_at, a.created_at, a.author_id, a.category_id,
+          json_object('id', au.id, 'name_bn', au.name_bn, 'name_en', au.name_en) as author,
+          json_object('id', c.id, 'name_bn', c.name_bn, 'name_en', c.name_en, 'slug', c.slug) as category
+         FROM articles a
+         LEFT JOIN authors au ON a.author_id = au.id
+         LEFT JOIN categories c ON a.category_id = c.id
+         WHERE a.published = 1 AND a.deleted_at IS NULL
+         ORDER BY a.published_at DESC LIMIT 120`
       ).catch(() => []);
+      for (const item of candidateArticles) {
+        if (typeof item.author === "string") {
+          try { item.author = JSON.parse(item.author); } catch {}
+        }
+        if (typeof item.category === "string") {
+          try { item.category = JSON.parse(item.category); } catch {}
+        }
+      }
     } else {
       try {
         const res = await fetch("/api/public/articles?limit=120");
@@ -148,11 +164,18 @@ export const Route = createFileRoute("/topics/$slug")({
       .sort((a, b) => b.score - a.score)
       .slice(0, 6)
       .map((x) => ({
+        id: x.article.id,
         slug: x.article.slug,
         title_bn: x.article.title_bn,
         title_en: x.article.title_en,
         excerpt_bn: x.article.excerpt_bn,
         excerpt_en: x.article.excerpt_en,
+        published_at: x.article.published_at,
+        created_at: x.article.created_at,
+        author_id: x.article.author_id,
+        category_id: x.article.category_id,
+        author: x.article.author,
+        category: x.article.category,
       }));
 
     const prevItem = topicIdx > 0 ? QURAN_THEMATIC_DATABASE[topicIdx - 1] : undefined;
@@ -402,23 +425,13 @@ function TopicHubDetailPage() {
                 <FileText className="size-4 text-primary" />
                 <span>{lang === "en" ? "Related Research Articles" : "সম্পর্কিত গবেষণামূলক আর্টিকেল"}</span>
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {relatedArticles.map((art) => (
-                  <Link
+                  <ArticleCard
                     key={art.slug}
-                    to="/articles/$slug"
-                    params={{ slug: art.slug }}
-                    className="rounded-xl border border-border/80 bg-card/90 p-4 hover:border-primary/50 transition-all space-y-1.5"
-                  >
-                    <h3 className="text-sm font-bold text-foreground line-clamp-2 hover:text-primary">
-                      {lang === "en" && art.title_en ? art.title_en : art.title_bn}
-                    </h3>
-                    {(art.excerpt_en || art.excerpt_bn) && (
-                      <p className="text-xs text-muted-foreground line-clamp-2">
-                        {lang === "en" && art.excerpt_en ? art.excerpt_en : art.excerpt_bn}
-                      </p>
-                    )}
-                  </Link>
+                    article={art}
+                    lang={lang}
+                  />
                 ))}
               </div>
             </section>
