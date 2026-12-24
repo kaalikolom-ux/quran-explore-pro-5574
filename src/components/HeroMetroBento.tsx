@@ -885,16 +885,16 @@ export function HeroMetroBento({
           <div className="flex items-center gap-2 ml-auto">
             <Link
               to="/download"
-              className="inline-flex items-center gap-1.5 border border-border bg-card/80 hover:border-primary/60 px-2.5 py-1 text-[11px] font-semibold text-foreground transition-colors"
+              className="inline-flex items-center gap-1.5 border border-[#17201c]/30 bg-[#b8a186] hover:bg-[#c6b199] text-[#17201c] hover:border-[#083c32]/65 dark:border-white/20 dark:bg-[#161b22] dark:hover:bg-[#1c242f] dark:text-[#e0ceba] dark:hover:border-[#e0ceba]/55 px-2.5 py-1 text-[11px] font-semibold transition-colors"
             >
-              <HardDriveDownload className="size-3.5 text-primary shrink-0" />
+              <HardDriveDownload className="size-3.5 text-[#083c32] dark:text-[#d4b483] shrink-0" />
               <span>{lang === "bn" ? "অ্যান্ড্রয়েড অ্যাপ (APK)" : "Android APK"}</span>
             </Link>
             <Link
               to="/readme"
-              className="inline-flex items-center gap-1.5 border border-border bg-card/80 hover:border-primary/60 px-2.5 py-1 text-[11px] font-semibold text-foreground transition-colors"
+              className="inline-flex items-center gap-1.5 border border-[#17201c]/30 bg-[#b8a186] hover:bg-[#c6b199] text-[#17201c] hover:border-[#083c32]/65 dark:border-white/20 dark:bg-[#161b22] dark:hover:bg-[#1c242f] dark:text-[#e0ceba] dark:hover:border-[#e0ceba]/55 px-2.5 py-1 text-[11px] font-semibold transition-colors"
             >
-              <Info className="size-3.5 text-primary shrink-0" />
+              <Info className="size-3.5 text-[#083c32] dark:text-[#d4b483] shrink-0" />
               <span>{lang === "bn" ? "পরিচিতি" : "About"}</span>
             </Link>
           </div>
