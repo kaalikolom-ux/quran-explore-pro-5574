@@ -7,10 +7,8 @@ import {
   BookA,
   FileText,
   Search,
-  Settings,
   Sparkles,
   Compass,
-  LayoutGrid,
   X,
 } from "lucide-react";
 
@@ -39,17 +37,14 @@ const HOME_FAQ_ITEMS = [
 ];
 import { usePrefs } from "@/lib/prefs";
 import { useIsAdmin } from "@/lib/auth";
-import { Button } from "@/components/ui/button";
 import { NewsletterForm } from "@/components/NewsletterForm";
-import { Typewriter } from "@/components/Typewriter";
+import { HeroMetroBento } from "@/components/HeroMetroBento";
 const GlobalSearchDialog = React.lazy(() =>
   import("@/components/GlobalSearchDialog").then((m) => ({
     default: m.GlobalSearchDialog,
   })),
 );
 import { searchQuranSurahs, ALL_SURAHS_DATABASE } from "@/lib/quranSearchEngine";
-import { SparkleCtaNotice } from "@/components/SparkleCtaNotice";
-import { SocialShareBar } from "@/components/SocialShareBar";
 import { PageHeroBackground } from "@/components/PageHeroBackground";
 
 const HOME_FEATURED_TOPICS = [
@@ -315,222 +310,12 @@ function HomePage() {
 
   return (
     <div>
-      {/* হিরো সেকশন */}
-      <section
-        id="hero-section"
-        className="relative overflow-hidden text-foreground pb-6 sm:pb-16 min-h-0 sm:min-h-[500px] contain-paint bg-[var(--gradient-hero)] border-b border-border transition-colors duration-300 scroll-mt-16 sm:scroll-mt-20"
-      >
-        {/* পিওর সিএসএস অ্যাম্বিয়েন্ট ব্যাকগ্রাউন্ড আবহ (হানিকম্ব প্যাটার্ন দৃশ্যমান রেখে) */}
-        <PageHeroBackground fadeBottom />
-
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-3 sm:pt-10 md:pt-12 flex flex-col items-center text-center sm:items-start sm:text-left">
-          {/* স্ক্রিন রিডার ও এসইও ক্রলারদের জন্য অ্যাক্সেসিবল H1 */}
-          <h1 className="sr-only">
-            {lang === "bn"
-              ? "কুরআন বুঝে পড়ুন — কুরআন অন্বেষা (শব্দে শব্দে অর্থ ও বৈজ্ঞানিক অনুবাদ | Quran Explorer)"
-              : "The Holy Quran — Quran Explorer (Word by Word Translation & Scientific Research)"}
-          </h1>
-
-          {/* ডেস্কটপ ও ট্যাবলেটে দৃশ্যমান হিরো কনটেন্ট (মোবাইলে ব্যবহারকারীর চাহিদা অনুযায়ী লুকায়িত — শুরু হবে ৪টি বাটন দিয়ে) */}
-          <div className="hidden sm:flex flex-col items-center text-center sm:items-start sm:text-left w-full">
-            {/* শীর্ষ স্থির স্পার্কল নোটিশ বার (লগইন নোটিশ) */}
-            <div className="w-full max-w-xl mb-3 sm:mb-3.5 mx-auto sm:mx-0">
-              <SparkleCtaNotice variant="hero" />
-            </div>
-
-            {/* কম্প্যাক্ট 3D ট্রান্সপারেন্ট ম্যানিফেস্টো */}
-            <div className="hero-3d-compact-card w-full max-w-xl p-3 sm:py-2.5 sm:px-4 mb-3 sm:mb-4 text-center sm:text-left mx-auto sm:mx-0">
-              {/* লাইন ১: কুরআনকে কুরআনের ভাষায় */}
-              <div className="flex items-center justify-center sm:justify-start gap-1.5 mb-1 font-bold text-xs sm:text-sm text-[#0f5c4d] dark:text-[#e0ceba] tracking-wide font-serif">
-                <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#0f5c4d] dark:text-[#e0ceba]" />
-                <span>
-                  {lang === "bn"
-                    ? "কুরআনকে কুরআনের ভাষায়"
-                    : "The Qur’an in the Language of the Qur’an"}
-                </span>
-                <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#7a5418] dark:text-[#e0ceba]" />
-              </div>
-
-              {/* লাইন ২: শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • কুরআন অন্বেষা */}
-              <p className="text-[11px] sm:text-xs font-medium text-[#3a4741] dark:text-[#e0ceba]/85 leading-normal mb-1">
-                {lang === "bn"
-                  ? "শব্দমূল • ব্যাকরণ • শাব্দিক অর্থ • ভাবানুবাদ • কুরআন অন্বেষা"
-                  : "Roots • Grammar • Literal Meaning • Interpretive Meaning • Qur'an Explorer"}
-              </p>
-
-              {/* লাইন ৩: “তারা কি কুরআন নিয়ে চিন্তা করে না? এতে কোনো বৈপরীত্য থাকত না।” — ৪:৮২ */}
-              <p className="text-[11px] sm:text-xs font-serif italic text-[#0f5c4d] dark:text-[#e0ceba] leading-snug mb-1.5">
-                {lang === "bn"
-                  ? "“তারা কি কুরআন নিয়ে চিন্তা করে না? এতে কোনো বৈপরীত্য থাকত না।” — ৪:৮২"
-                  : "“Do they not reflect upon the Qur’an? Had it been from other than Allah, they would have found in it much inconsistency.” — 4:82"}
-              </p>
-
-              {/* লাইন ৪: অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড। */}
-              <div className="pt-1.5 border-t border-border flex items-center justify-center sm:justify-start gap-1.5">
-                <span className="size-1.5 rounded-full bg-[#0f5c4d] dark:bg-[#e0ceba] shrink-0" />
-                <p className="text-[11px] sm:text-xs font-semibold text-foreground tracking-wide">
-                  {lang === "bn"
-                    ? "অনুবাদ আমাদের প্রয়াস, কুরআনই আমাদের মানদণ্ড।"
-                    : "Translation is our endeavor; the Qur’an is our standard."}
-                </p>
-              </div>
-            </div>
-
-            {/* max-w-4xl ও whitespace ফিক্স যাতে ইংরেজি লাইন না ভাঙ্গে */}
-            <div className="mt-3 sm:mt-4 max-w-4xl">
-              <h2 className="text-3xl font-bold leading-normal text-foreground sm:text-4xl md:text-5xl font-serif">
-                {lang === "bn" ? (
-                  <>
-                    কুরআন বুঝে পড়ুন — কুরআন অন্বেষা
-                    <span className="sr-only">
-                      {" "}
-                      (শব্দে শব্দে অর্থ ও বৈজ্ঞানিক অনুবাদ | Quran Explorer — Scientific
-                      Translation)
-                    </span>
-                  </>
-                ) : (
-                  <span>
-                    The Holy Quran —{" "}
-                    <span className="inline-block sm:inline whitespace-nowrap">understand it</span>
-                  </span>
-                )}
-              </h2>
-
-              {/* ফিক্সড মিনিমাম হাইট দিয়ে লেআউট শিফট প্রতিরোধ */}
-              <div className="mt-3 sm:mt-4 min-h-[40px] sm:min-h-[48px] text-xl font-bold sm:text-2xl md:text-3xl font-serif flex items-center justify-center sm:justify-start text-[#0b4c3f] dark:text-[#e0ceba]">
-                <Typewriter
-                  words={
-                    lang === "bn"
-                      ? [
-                          "শব্দে শব্দে অর্থসহ",
-                          "বিজ্ঞানভিত্তিক ব্যাখ্যায়",
-                          "সহজ বাংলা অনুবাদে",
-                          "প্রামাণ্য তথ্যসূত্রসহ",
-                        ]
-                      : [
-                          "word by word",
-                          "with scientific context",
-                          "in clear translation",
-                          "with authentic notes",
-                        ]
-                  }
-                  delayBetweenWords={4500}
-                  className="text-[#0b4c3f] dark:text-[#e0ceba] drop-shadow-none dark:drop-shadow-md"
-                />
-              </div>
-            </div>
-
-            <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-[#29352f] dark:text-[#e0ceba]/90 font-medium">
-              {lang === "bn" ? (
-                <>
-                  পবিত্র কুরআন বুঝে পড়ুন <strong className="font-medium">সহজ বাংলা অনুবাদ</strong> ও
-                  গবেষণা সহ।<span className="sr-only">. </span>
-                  <strong className="font-medium">কুরআন অন্বেষা</strong> প্ল্যাটফর্মে প্রতিটি আয়াতের{" "}
-                  <strong className="font-medium">শব্দে শব্দে অর্থ</strong> ও নির্ভরযোগ্য তাফসির
-                  জানুন।<span className="sr-only">. </span>যেকোনো অংশ টগল করে দেখুন বা লুকান।
-                  <span className="sr-only">.</span>
-                </>
-              ) : (
-                t("heroSub")
-              )}
-            </p>
-          </div>
-
-          {/* ৪টি সমান সাইজের বাটন (আমিলুস সালিহাত স্টাইলে) */}
-          <div className="mt-1 sm:mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-xl w-full mx-auto sm:mx-0">
-            {/* ১. প্রধান অ্যাকশন বাটন: Light এ এমারেল্ড গ্রিন, Dark এ চারকোল মেটালিক ও স্যান্ড বর্ডার */}
-            <Button
-              asChild
-              size="lg"
-              className="btn-logo h-11 sm:h-12 w-full rounded-xl font-bold transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base cursor-pointer group"
-            >
-              <a
-                href="#surah-list-section"
-                onClick={(e) => {
-                  e.preventDefault();
-                  const el = document.getElementById("surah-list-section");
-                  if (el) {
-                    el.scrollIntoView({ behavior: "smooth", block: "start" });
-                  }
-                }}
-                className="flex items-center justify-center gap-2"
-              >
-                <BookOpen className="size-4 shrink-0" />
-                <span className="font-bold">
-                  {lang === "bn" ? "কুরআন পাঠ" : "Read Quran"}
-                </span>
-              </a>
-            </Button>
-
-            <Button
-              asChild
-              size="lg"
-              variant="ghost"
-              className="btn-logo-outline h-11 sm:h-12 w-full rounded-xl transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
-            >
-              <Link
-                to="/lexicon"
-                className="flex items-center justify-center gap-2"
-              >
-                <BookA className="size-4 shrink-0 text-[#0f5c4d] dark:text-[#e0ceba] transition-colors" />
-                <span className="font-semibold transition-colors">
-                  {lang === "bn" ? "অভিধান" : "Lexicon"}
-                </span>
-              </Link>
-            </Button>
-
-            <Button
-              asChild
-              size="lg"
-              variant="ghost"
-              className="btn-logo-outline h-11 sm:h-12 w-full rounded-xl transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
-            >
-              <Link
-                to="/articles"
-                className="flex items-center justify-center gap-2"
-              >
-                <FileText className="size-4 shrink-0 text-[#0f5c4d] dark:text-[#e0ceba] transition-colors" />
-                <span className="font-semibold transition-colors">
-                  {lang === "bn" ? "আর্টিকেল" : "Articles"}
-                </span>
-              </Link>
-            </Button>
-
-            <Button
-              asChild
-              size="lg"
-              variant="ghost"
-              className="btn-logo-outline h-11 sm:h-12 w-full rounded-xl transition-all duration-200 hover:scale-[1.02] flex items-center justify-center gap-2 px-3 text-sm sm:text-base font-semibold cursor-pointer group"
-            >
-              <Link
-                to={isAdmin ? "/admin" : "/settings"}
-                className="flex items-center justify-center gap-2"
-              >
-                {isAdmin ? (
-                  <>
-                    <LayoutGrid className="size-4 shrink-0 text-[#0f5c4d] dark:text-[#e0ceba] transition-colors" />
-                    <span className="font-semibold transition-colors">
-                      {lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard"}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <Settings className="size-4 shrink-0 text-[#0f5c4d] dark:text-[#e0ceba] transition-colors" />
-                    <span className="font-semibold transition-colors">
-                      {lang === "bn" ? "সেটিংস" : "Settings"}
-                    </span>
-                  </>
-                )}
-              </Link>
-            </Button>
-          </div>
-
-          {/* সোশ্যাল মিডিয়া শেয়ারিং অপশনস */}
-          <div className="mt-4 max-w-xl w-full mx-auto sm:mx-0 hidden sm:block">
-            <SocialShareBar lang={lang} className="justify-center sm:justify-start" />
-          </div>
-        </div>
-      </section>
+      {/* হিরো সেকশন: Full-Width Nokia Lumia / Metro Live Tile Bento Hub */}
+      <HeroMetroBento
+        lang={lang}
+        isAdmin={isAdmin}
+        onOpenSearch={handleOpenSearchWith}
+      />
 
       {/* সুরা তালিকা ও সার্চ */}
       <section
