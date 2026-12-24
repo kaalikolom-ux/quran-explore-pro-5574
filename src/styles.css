@@ -676,7 +676,10 @@ hr,
 */
 .font-arabic,
 .arabic,
-[dir="rtl"],
+[dir="rtl"] {
+  font-family: var(--font-arabic);
+}
+
 .prose .font-arabic,
 .prose .arabic,
 .prose [class*="font-arabic"],
@@ -685,7 +688,7 @@ article .font-arabic,
 article .arabic,
 article [class*="font-arabic"],
 article [dir="rtl"] {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic) !important;
 }
 
 :root:not(.dark) .font-arabic,

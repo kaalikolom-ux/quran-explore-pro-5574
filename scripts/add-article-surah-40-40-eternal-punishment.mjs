@@ -1015,11 +1015,11 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
         </tr>
         <tr class="hover:bg-muted/30 transition-colors">
           <td class="px-4 sm:px-5 py-3 font-semibold whitespace-nowrap">${ayahLink("72-al-jinn", 23, "৭২:২৩")}</td>
-          <td class="px-4 sm:px-5 py-3 text-foreground/90">জাহান্নামে <span class="font-arabic inline-block px-0.5 leading-relaxed" dir="rtl" lang="ar">أَبَدًا</span> -সহ অবস্থানের বক্তব্য</td>
+          <td class="px-4 sm:px-5 py-3 text-foreground/90">জাহান্নামে <bdi class="font-arabic text-base sm:text-lg inline-block px-0.5 leading-normal" dir="rtl" lang="ar">أَبَدًا</bdi>-সহ অবস্থানের বক্তব্য</td>
         </tr>
         <tr class="hover:bg-muted/30 transition-colors">
           <td class="px-4 sm:px-5 py-3 font-semibold whitespace-nowrap">${ayahLink("98-al-bayyinah", 6, "৯৮:৬")}</td>
-          <td class="px-4 sm:px-5 py-3 text-foreground/90">সত্য প্রত্যাখ্যানকারী ও অংশীদার স্থাপনকারীদের জন্য <span class="font-arabic inline-block px-0.5 leading-relaxed" dir="rtl" lang="ar">أَبَدًا</span> -সহ অবস্থান</td>
+          <td class="px-4 sm:px-5 py-3 text-foreground/90">সত্য প্রত্যাখ্যানকারী ও অংশীদার স্থাপনকারীদের জন্য <bdi class="font-arabic text-base sm:text-lg inline-block px-0.5 leading-normal" dir="rtl" lang="ar">أَبَدًا</bdi>-সহ অবস্থান</td>
         </tr>
         <tr class="hover:bg-muted/30 transition-colors">
           <td class="px-4 sm:px-5 py-3 font-semibold whitespace-nowrap">${ayahLink("39-az-zumar", 53, "৩৯:৫৩–৫৪")}</td>
@@ -1405,7 +1405,7 @@ const CONTENT_EN = `<div class="space-y-10 text-foreground font-serif leading-re
         </tr>
         <tr class="hover:bg-muted/30 transition-colors">
           <td class="px-4 sm:px-5 py-3 font-semibold whitespace-nowrap">${ayahLink("72-al-jinn", 23, "72:23")} &amp; ${ayahLink("98-al-bayyinah", 6, "98:6")}</td>
-          <td class="px-4 sm:px-5 py-3">Permanent abode explicitly stated (<span class="font-arabic inline-block px-0.5" dir="rtl" lang="ar">خَالِدِينَ فِيهَا أَبَدًا</span> in 72:23)</td>
+          <td class="px-4 sm:px-5 py-3">Permanent abode explicitly stated (<bdi class="font-arabic text-base sm:text-lg inline-block px-0.5 leading-normal" dir="rtl" lang="ar">خَالِدِينَ فِيهَا أَبَدًا</bdi> in 72:23)</td>
         </tr>
         <tr class="hover:bg-muted/30 transition-colors">
           <td class="px-4 sm:px-5 py-3 font-semibold whitespace-nowrap">${ayahLink("39-az-zumar", 53, "39:53–54")}</td>
