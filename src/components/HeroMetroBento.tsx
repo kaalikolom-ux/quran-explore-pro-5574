@@ -787,19 +787,19 @@ export function HeroMetroBento({
             {/* ২গ. বুকমার্ক */}
             <Link
               to="/bookmarks"
-              className="metro-tile metro-tile-gold flex flex-col justify-between p-2.5 sm:p-3.5 text-left"
+              className="metro-tile metro-tile-orange flex flex-col justify-between p-2.5 sm:p-3.5 text-left"
             >
               <div className="flex items-start justify-between w-full">
-                <Bookmark className="size-5 sm:size-6 text-[#991b1b] fill-[#b91c1c]/80 shrink-0" />
-                <span className="font-mono text-sm sm:text-lg font-extrabold leading-none text-[#11161b] tabular-nums">
+                <Bookmark className="size-5 sm:size-6 text-white fill-white/90 shrink-0" />
+                <span className="font-mono text-sm sm:text-lg font-extrabold leading-none text-white tabular-nums">
                   {fmtNum(displayBookmarkCount)}
                 </span>
               </div>
               <div>
-                <span className="block text-xs sm:text-sm font-bold text-[#11161b] leading-tight">
+                <span className="block text-xs sm:text-sm font-bold text-white leading-tight">
                   {lang === "bn" ? "বুকমার্ক" : "Bookmarks"}
                 </span>
-                <span className="hidden sm:block text-[10.5px] text-[#11161b]/90 font-medium mt-0.5 truncate">
+                <span className="hidden sm:block text-[10.5px] text-[#fff1e6] font-medium mt-0.5 truncate">
                   {lang === "bn" ? "সংরক্ষিত আয়াত ও নোট" : "Saved verses & reads"}
                 </span>
               </div>
@@ -834,25 +834,25 @@ export function HeroMetroBento({
             <Link
               to="/download"
               onClick={handleVaultTileClick}
-              className="metro-tile metro-tile-gold flex flex-col justify-between p-3 sm:p-4 min-h-[112px] sm:min-h-[126px]"
+              className="metro-tile metro-tile-vault flex flex-col justify-between p-3 sm:p-4 min-h-[112px] sm:min-h-[126px]"
             >
               <div className="flex items-center justify-between gap-1.5">
                 <div className="flex items-center gap-1.5">
-                  <Archive className="size-4 sm:size-5 text-[#11161b] shrink-0" />
-                  <span className="text-sm sm:text-base font-extrabold text-[#11161b]">
+                  <Archive className="size-4 sm:size-5 text-[#d4b483] shrink-0" />
+                  <span className="text-sm sm:text-base font-extrabold text-white">
                     {lang === "bn" ? "ভল্ট" : "Vault"}
                   </span>
                 </div>
-                <span className="px-1.5 py-0.5 bg-[#11161b]/15 border border-[#11161b]/20 text-[10px] sm:text-[11px] font-mono font-extrabold text-[#11161b] tabular-nums shrink-0">
+                <span className="px-1.5 py-0.5 bg-[#d4b483]/15 border border-[#d4b483]/35 text-[10px] sm:text-[11px] font-mono font-extrabold text-[#f3dfbe] tabular-nums shrink-0">
                   {fmtNum(displayVaultCount)}/{fmtNum(114)}
                 </span>
               </div>
 
               <div className="mt-2">
-                <p className="text-xs sm:text-sm font-bold text-[#11161b] leading-tight">
+                <p className="text-xs sm:text-sm font-bold text-white leading-tight">
                   {lang === "bn" ? "অফলাইন ভল্ট" : "Offline Vault"}
                 </p>
-                <p className="text-[10.5px] sm:text-[11px] text-[#11161b]/90 font-medium mt-0.5 leading-snug">
+                <p className="text-[10.5px] sm:text-[11px] text-white/80 font-medium mt-0.5 leading-snug">
                   {lang === "bn"
                     ? "আরবি টেক্সট ও ক্যাশড সূরা"
                     : "Cached offline text & APK"}
