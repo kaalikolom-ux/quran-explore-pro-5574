@@ -1652,8 +1652,8 @@ main [class*="bg-card"][class*="rounded-3xl"][class*="border"]:not(button):not([
 /* Nokia Lumia / Windows Phone Metro Live Tile Bento Hero */
 @keyframes metroLiveSlideIn {
   0% {
-    opacity: 0;
-    transform: translateY(10px);
+    opacity: 0.45;
+    transform: translateY(5px);
   }
   100% {
     opacity: 1;
@@ -1662,7 +1662,7 @@ main [class*="bg-card"][class*="rounded-3xl"][class*="border"]:not(button):not([
 }
 
 .metro-live-slide {
-  animation: metroLiveSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: metroLiveSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .metro-tile {
