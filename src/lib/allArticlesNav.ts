@@ -13,6 +13,45 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "f40a40c8-9b7d-4e3a-8c21-557400404001",
+  "slug": "surah-ghafir-40-40-eternal-punishment",
+  "title_bn": "মন্দ কাজের প্রতিফল কি অনন্তকালীন হতে পারে?",
+  "title_en": "Can the Recompense for Evil Be Eternal? Surah Ghafir (40:40), Justice, and the Horizon of Hellfire in the Quran",
+  "published_at": "2026-12-24T05:50:20.159Z",
+  "reading_time_minutes": 12,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "author_name_bn": "আলম এম.",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_name_bn": "কুরআনিক",
+  "category_slug": "quranic",
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research"
+    }
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সূরা গাফির ৪০:৪০",
+    "জাহান্নাম",
+    "খালিদুন",
+    "আবাদান",
+    "ন্যায়বিচার",
+    "মূলধাতু বিশ্লেষণ",
+    "আলম এম.",
+    "কুরআন অন্বেষা"
+  ]
+},
+{
   "id": "d91e5b2c-4f8a-47d3-9a61-557400099100",
   "slug": "earth-grave-barzakh-resurrection-quran",
   "title_bn": "পৃথিবীই সবার জন্য সামগ্রিক ‘কবর’, বারজাখ এবং পুনরুত্থান (হাশর): কুরআনের দৃষ্টিভঙ্গি",

@@ -3,6 +3,84 @@
 
 export const STATIC_ARTICLES_META = [
 {
+  "id": "f40a40c8-9b7d-4e3a-8c21-557400404001",
+  "slug": "surah-ghafir-40-40-eternal-punishment",
+  "title_bn": "মন্দ কাজের প্রতিফল কি অনন্তকালীন হতে পারে?",
+  "title_en": "Can the Recompense for Evil Be Eternal? Surah Ghafir (40:40), Justice, and the Horizon of Hellfire in the Quran",
+  "excerpt_bn": "সূরা গাফির (৪০:৪০)-এর আলোকে জাহান্নামের স্থায়িত্ব, ন্যায়বিচার এবং কুরআনের সামগ্রিক বক্তব্যের নিরপেক্ষ ভাষাগত ও মূলধাতুভিত্তিক অনুসন্ধান: সূরা আন-নিসা (৪:৮২), আনআম (৬:১৬০), বাকারা (২:৮১-৮২), হুদ (১১:১০৬-১০৮), যুখরুফ (৪৩:৭৪-৭৭), জিন (৭২:২৩), বাইয়্যিনাহ (৯৮:৬) ও যুমার (৩৯:৫৩-৫৪)-এর তুলনামূলক পাঠ।",
+  "excerpt_en": "A neutral linguistic and root-word examination of Surah Ghafir (40:40), divine justice, and the duration of Hellfire across An-Nisa (4:82, 4:14, 4:93), Al-An'am (6:160), Al-Baqarah (2:81-82), Hud (11:106-108), Az-Zukhruf (43:74-77), Al-Jinn (72:23), Al-Bayyinah (98:6), and Az-Zumar (39:53-54).",
+  "cover_image_url": "/og/articles/surah-ghafir-40-40-eternal-punishment.png",
+  "published": true,
+  "published_at": "2026-12-24T05:50:20.159Z",
+  "created_at": "2026-12-24T05:50:20.159Z",
+  "updated_at": "2026-12-24T05:50:20.159Z",
+  "reading_time_minutes": 12,
+  "views_count": 0,
+  "featured": false,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সূরা গাফির ৪০:৪০",
+    "জাহান্নাম",
+    "খালিদুন",
+    "আবাদান",
+    "ন্যায়বিচার",
+    "মূলধাতু বিশ্লেষণ",
+    "আলম এম.",
+    "কুরআন অন্বেষা"
+  ],
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp",
+    "avatar_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  }
+},
+{
   "id": "d91e5b2c-4f8a-47d3-9a61-557400099100",
   "slug": "earth-grave-barzakh-resurrection-quran",
   "title_bn": "পৃথিবীই সবার জন্য সামগ্রিক ‘কবর’, বারজাখ এবং পুনরুত্থান (হাশর): কুরআনের দৃষ্টিভঙ্গি",
