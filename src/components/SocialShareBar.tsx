@@ -312,7 +312,7 @@ export function SocialShareBar({
 
     const pillClass =
       mode === "vertical"
-        ? `group flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition-all duration-150 hover:scale-[1.03] active:scale-95 cursor-pointer ${ch.pillClass}`
+        ? `group flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all duration-150 hover:scale-[1.03] active:scale-95 cursor-pointer ${ch.pillClass}`
         : mode === "mobile"
         ? `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-150 active:scale-95 cursor-pointer ${ch.pillClass}`
         : `inline-flex items-center gap-1 px-2.5 py-1 rounded-md border text-[11px] font-medium transition-colors cursor-pointer ${ch.pillClass}`;
@@ -321,7 +321,7 @@ export function SocialShareBar({
       mode === "inline"
         ? `inline-flex items-center justify-center min-w-[18px] h-4 px-1 rounded-full border text-[10px] font-bold leading-none tabular-nums ml-0.5 ${ch.bubbleClass}`
         : mode === "vertical"
-        ? `inline-flex items-center justify-center min-w-[26px] h-[20px] px-1.5 rounded-full border text-[11px] font-bold leading-none tabular-nums ${ch.bubbleClass}`
+        ? `inline-flex items-center justify-center min-w-[34px] h-[22px] px-2 rounded-full border text-[11px] font-bold leading-none tabular-nums ${ch.bubbleClass}`
         : `inline-flex items-center justify-center min-w-[20px] h-[18px] px-1.5 rounded-full border text-[10px] font-bold leading-none tabular-nums ${ch.bubbleClass}`;
 
     const inner = (
@@ -374,7 +374,7 @@ export function SocialShareBar({
     return (
       <div
         data-share-variant="floating-vertical"
-        className={`relative z-20 flex flex-col items-stretch gap-2.5 rounded-2xl border border-border bg-card/95 p-2.5 shadow-sm backdrop-blur-md transition-colors ${className}`}
+        className={`relative z-20 flex flex-col items-stretch gap-2.5 rounded-2xl border border-border bg-card/95 p-3 shadow-sm backdrop-blur-md transition-colors ${className}`}
       >
         <div className="flex flex-col items-center gap-1 pb-2 border-b border-border/60 text-center">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-primary">

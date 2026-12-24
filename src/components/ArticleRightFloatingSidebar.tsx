@@ -321,7 +321,7 @@ export function ArticleRightFloatingSidebar({
         {item.badgeText !== undefined && (
           <span
             data-right-rail-badge={item.id}
-            className={`inline-flex items-center justify-center min-w-[26px] h-[20px] px-1.5 rounded-full border text-[10.5px] font-bold leading-none tabular-nums ${item.badgeClass}`}
+            className={`inline-flex items-center justify-center min-w-[38px] h-[22px] px-2 rounded-full border text-[11px] font-bold leading-none tabular-nums whitespace-nowrap ${item.badgeClass}`}
           >
             {item.badgeText}
           </span>
@@ -329,7 +329,7 @@ export function ArticleRightFloatingSidebar({
       </>
     );
 
-    const buttonClass = `flex w-full items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition-all duration-150 hover:scale-[1.03] active:scale-95 cursor-pointer disabled:opacity-60 ${item.pillClass}`;
+    const buttonClass = `flex w-full items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all duration-150 hover:scale-[1.03] active:scale-95 cursor-pointer disabled:opacity-60 ${item.pillClass}`;
 
     return (
       <div key={item.id} className="relative group" data-right-rail-item={item.id}>
@@ -378,7 +378,7 @@ export function ArticleRightFloatingSidebar({
         {/* ১. পাঠক পরিসংখ্যান (Stats Floating Capsule) */}
         <div
           data-right-rail="stats"
-          className="relative z-20 flex flex-col items-stretch gap-2.5 rounded-2xl border border-border bg-card/95 p-2.5 shadow-sm backdrop-blur-md transition-colors overflow-visible"
+          className="relative z-20 flex flex-col items-stretch gap-2.5 rounded-2xl border border-border bg-card/95 p-3 shadow-sm backdrop-blur-md transition-colors overflow-visible"
         >
           <div className="flex flex-col items-center gap-0.5 pb-2 border-b border-border/60 text-center">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-primary">
@@ -399,7 +399,7 @@ export function ArticleRightFloatingSidebar({
         {isAdmin && adminItems.length > 0 && (
           <div
             data-right-rail="admin"
-            className="relative z-20 flex flex-col items-stretch gap-2.5 rounded-2xl border border-[#c4aa82]/70 dark:border-[#b88e58]/40 bg-card/95 p-2.5 shadow-sm backdrop-blur-md transition-colors overflow-visible"
+            className="relative z-20 flex flex-col items-stretch gap-2.5 rounded-2xl border border-[#c4aa82]/70 dark:border-[#b88e58]/40 bg-card/95 p-3 shadow-sm backdrop-blur-md transition-colors overflow-visible"
           >
             <div className="flex flex-col items-center gap-0.5 pb-2 border-b border-border/60 text-center">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-[#8e5a07] dark:text-[#ecd599]">
