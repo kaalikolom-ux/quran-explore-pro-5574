@@ -13,6 +13,7 @@ import {
   buildRootGraphSchema,
   buildArticleSchema,
   buildBreadcrumbSchema,
+  getArdManifestJson,
   resolveCanonicalAuthorId,
 } from "./lib/seoSchema";
 import {
@@ -797,6 +798,20 @@ export default {
           expiresAt: Date.now() + MEMORY_CACHE_TTL_MS,
         });
         return new Response(bytes, { status: 200, headers: h });
+      }
+
+      if (
+        url.pathname === "/.well-known/ai-catalog.json" ||
+        url.pathname === "/.well-known/ard.json"
+      ) {
+        const h = new Headers({
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+          "Access-Control-Allow-Origin": "*",
+          "X-Robots-Tag": "all",
+        });
+        applySecurityHeaders(h, false, false);
+        return new Response(getArdManifestJson(), { status: 200, headers: h });
       }
 
       if (url.pathname === "/.well-known/security.txt") {
@@ -2285,7 +2300,7 @@ export default {
           const criticalHomeCss =
             normalizedPath === "/" ? await getCriticalHomeCss(effectiveAssetsEnv, url.origin) : "";
 
-          const topSeoLinks = `<link rel="canonical" href="${canonicalUrl}" /><link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.quraan.bd/sitemap.xml" /><link rel="alternate" type="text/plain" title="LLMs Context" href="https://www.quraan.bd/llms.txt" />`;
+          const topSeoLinks = `<link rel="canonical" href="${canonicalUrl}" /><link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.quraan.bd/sitemap.xml" /><link rel="alternate" type="text/plain" title="LLMs Context" href="https://www.quraan.bd/llms.txt" /><link rel="ai-catalog" type="application/ai-catalog+json" title="Agentic Resource Discovery Catalog" href="https://www.quraan.bd/.well-known/ai-catalog.json" /><link rel="ard" type="application/ai-catalog+json" title="Agentic Resource Discovery Manifest" href="https://www.quraan.bd/.well-known/ard.json" />`;
           html = replaceInHead(html, (head) => {
             let nextHead = head
               .replace(/<link\s+[^>]*rel=["']canonical["'][^>]*>/gi, "")
@@ -2305,6 +2320,8 @@ export default {
           });
 
           h.set("Link", `<${canonicalUrl}>; rel="canonical"`);
+          h.append("Link", '<https://www.quraan.bd/.well-known/ai-catalog.json>; rel="ai-catalog"');
+          h.append("Link", '<https://www.quraan.bd/.well-known/ard.json>; rel="ard"');
           if (normalizedPath === "/") {
             h.append("Link", "</fonts/Bornomala-Regular.woff2>; rel=preload; as=font; type=font/woff2; crossorigin");
             h.append("Link", "</fonts/Bornomala-Bold.woff2>; rel=preload; as=font; type=font/woff2; crossorigin");

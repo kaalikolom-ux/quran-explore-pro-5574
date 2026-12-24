@@ -252,13 +252,20 @@ export function SiteFooter() {
                     <span className="font-medium">{lang === "en" ? "Subscribed successfully! Welcome aboard." : "সফলভাবে সাবস্ক্রাইব করা হয়েছে! ধন্যবাদ।"}</span>
                   </div>
                 ) : (
-                  <form onSubmit={handleNewsletterSubmit} className="flex items-center gap-2 pt-0.5">
+                  <form
+                    onSubmit={handleNewsletterSubmit}
+                    toolname="subscribe_footer_newsletter"
+                    tooldescription="Subscribe via the footer form to receive email updates on new quraan.bd research articles and translations."
+                    className="flex items-center gap-2 pt-0.5"
+                  >
                     <div className="relative flex-1">
                       <Input
                         type="email"
                         id="footer-newsletter-email"
                         name="email"
                         aria-label={lang === "en" ? "Your email address" : "আপনার ইমেইল অ্যাড্রেস"}
+                        title={lang === "en" ? "Valid email address for newsletter updates" : "নিউজলেটারের জন্য সঠিক ইমেইল অ্যাড্রেস"}
+                        toolparamdescription="Valid email address to subscribe for new articles and Quran translation updates."
                         placeholder={lang === "en" ? "Your email address..." : "আপনার ইমেইল অ্যাড্রেস..."}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}

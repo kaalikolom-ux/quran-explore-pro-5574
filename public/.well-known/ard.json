@@ -1,0 +1,80 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "কুরআন অন্বেষা — Quran Explorer",
+    "identifier": "https://www.quraan.bd/",
+    "documentationUrl": "https://www.quraan.bd/llms.txt",
+    "logoUrl": "https://www.quraan.bd/favicon.png"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:www.quraan.bd:ai-catalog",
+      "displayName": "Quran Explorer AI Resource Catalog",
+      "type": "application/ai-catalog+json",
+      "url": "https://www.quraan.bd/.well-known/ai-catalog.json",
+      "description": "Canonical Agentic Resource Discovery (ARD) catalog listing machine-readable knowledge maps and research endpoints on quraan.bd.",
+      "representativeQueries": [
+        "Discover AI-readable resources and schemas on quraan.bd",
+        "Inspect quraan.bd agentic resource discovery catalog"
+      ],
+      "capabilities": [
+        "resource_discovery"
+      ],
+      "tags": [
+        "ard",
+        "ai-catalog",
+        "quran",
+        "quraan-bd"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "identifier": "urn:air:www.quraan.bd:llms-index:skill",
+      "displayName": "Quran Explorer Knowledge Map (llms.txt)",
+      "type": "application/agent-skills+md",
+      "url": "https://www.quraan.bd/llms.txt",
+      "description": "Structured Markdown index covering all 114 Surahs (6,236 ayahs), 1,642 Arabic root dictionary entries, 23 thematic scientific hubs, and featured bilingual articles.",
+      "representativeQueries": [
+        "Browse all 114 Surahs and ayah URL patterns on quraan.bd",
+        "Find Qur'anic Arabic root lexicon and scientific topic hubs",
+        "Read featured Bengali and English Qur'anic research essays"
+      ],
+      "capabilities": [
+        "surah_index",
+        "arabic_root_lexicon",
+        "topic_hubs",
+        "articles_index"
+      ],
+      "tags": [
+        "quran",
+        "bengali",
+        "arabic-roots",
+        "llms-txt"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "identifier": "urn:air:www.quraan.bd:full-corpus-index:skill",
+      "displayName": "Quran Explorer Complete Corpus Registry (llms-full.txt)",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://www.quraan.bd/llms-full.txt",
+      "description": "Expanded machine-readable Markdown registry enumerating every Surah, author bibliography, research topic, and published article on quraan.bd.",
+      "representativeQueries": [
+        "List complete catalog of published research articles on quraan.bd",
+        "Retrieve all researcher profiles and Surah verse counts"
+      ],
+      "capabilities": [
+        "full_corpus_directory",
+        "author_bibliographies",
+        "article_catalog"
+      ],
+      "tags": [
+        "quran",
+        "corpus",
+        "llms-full-txt",
+        "research"
+      ],
+      "version": "1.0.0"
+    }
+  ]
+}

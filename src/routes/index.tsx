@@ -337,6 +337,8 @@ function HomePage() {
             <div className="w-full max-w-sm space-y-1.5 relative">
               <form
                 onSubmit={handleSearchSubmit}
+                toolname="search_quran_surahs"
+                tooldescription="Search the 114 Surahs of the Holy Quran or open a specific Surah and Ayah reference (e.g. 2:255) on quraan.bd."
                 className="relative flex items-center rounded-xl border border-border bg-card px-3 py-1.5 shadow-xs focus-within:border-foreground/60 transition-all"
               >
                 <Search className="size-4 text-muted-foreground shrink-0 mr-2" />
@@ -349,6 +351,12 @@ function HomePage() {
                   aria-label={
                     lang === "bn" ? "সুরা বা আয়াত অনুসন্ধান করুন" : "Search Surah or Ayah"
                   }
+                  title={
+                    lang === "bn"
+                      ? "সুরার নাম, নম্বর (১-১১৪) অথবা আয়াত (যেমন ২:২৫৫) লিখুন"
+                      : "Surah name, number (1-114), or verse reference (e.g. 2:255)"
+                  }
+                  toolparamdescription="Surah name in English or Bengali, surah number (1-114), or Surah:Ayah verse reference (for example 2:255)."
                   placeholder={
                     lang === "bn" ? "সুরা খুঁজুন... / আয়াত খুঁজুন..." : "Search Surah... / Ayah..."
                   }

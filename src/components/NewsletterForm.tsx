@@ -48,6 +48,8 @@ export function NewsletterForm() {
 
   return (
     <form
+      toolname="subscribe_newsletter"
+      tooldescription="Subscribe with an email address to receive new Quranic research articles and translation updates from quraan.bd."
       className="mx-auto flex max-w-md flex-col gap-2 sm:flex-row"
       onSubmit={(e) => {
         e.preventDefault();
@@ -63,6 +65,8 @@ export function NewsletterForm() {
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         aria-label={t("email") || "Email"}
+        title="Subscriber email address"
+        toolparamdescription="Valid email address for newsletter subscription (e.g. reader@example.com)."
         placeholder={t("email")}
         className="bg-background border-border text-foreground placeholder:text-muted-foreground"
       />

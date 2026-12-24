@@ -176,6 +176,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "sitemap", type: "application/xml", title: "Sitemap", href: "https://www.quraan.bd/sitemap.xml" },
       { rel: "alternate", type: "text/plain", title: "LLMs Context", href: "https://www.quraan.bd/llms.txt" },
+      { rel: "ai-catalog", type: "application/ai-catalog+json", title: "Agentic Resource Discovery Catalog", href: "https://www.quraan.bd/.well-known/ai-catalog.json" },
+      { rel: "ard", type: "application/ai-catalog+json", title: "Agentic Resource Discovery Manifest", href: "https://www.quraan.bd/.well-known/ard.json" },
       {
         rel: "preload",
         href: "/fonts/Bornomala-Regular.woff2",

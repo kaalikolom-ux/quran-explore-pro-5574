@@ -375,6 +375,19 @@ async function main() {
   const llmsPath = path.resolve("public/llms.txt");
   fs.writeFileSync(llmsPath, llmsLines.join("\n"), "utf-8");
   console.log(`✅ Generated ${llmsPath} (Last updated: ${today})`);
+
+  // Emit identical canonical ARD manifests at both standard well-known paths
+  try {
+    const seoSchemaMod = await import("../src/lib/seoSchema.ts");
+    const ardJson = seoSchemaMod.getArdManifestJson();
+    const wellKnownDir = path.resolve("public/.well-known");
+    fs.mkdirSync(wellKnownDir, { recursive: true });
+    fs.writeFileSync(path.join(wellKnownDir, "ai-catalog.json"), ardJson, "utf-8");
+    fs.writeFileSync(path.join(wellKnownDir, "ard.json"), ardJson, "utf-8");
+    console.log("✅ Generated public/.well-known/ai-catalog.json & ard.json");
+  } catch (ardErr) {
+    console.warn("⚠️ Could not generate static ARD manifests:", ardErr?.message || ardErr);
+  }
 }
 
 main().catch((e) => {
