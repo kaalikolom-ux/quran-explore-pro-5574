@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import {
   Activity,
   Archive,
@@ -23,6 +24,7 @@ import {
   Search,
   Settings,
   Sparkles,
+  TrendingUp,
   Wifi,
   WifiOff,
   Bookmark,
@@ -162,6 +164,61 @@ const FALLBACK_ARTICLE_SLIDES: LiveArticleSlide[] = [
   },
 ];
 
+type TrendingTickerItem =
+  | { id: string; kind: "article"; slug: string; titleBn: string; titleEn: string; tagBn: string; tagEn: string }
+  | { id: string; kind: "ayah"; surah: number; ayah: number; titleBn: string; titleEn: string; tagBn: string; tagEn: string }
+  | { id: string; kind: "surah"; surah: number; titleBn: string; titleEn: string; tagBn: string; tagEn: string }
+  | { id: string; kind: "topic"; slug: string; titleBn: string; titleEn: string; tagBn: string; tagEn: string };
+
+const BASE_TRENDING_ITEMS: TrendingTickerItem[] = [
+  {
+    id: "tr-art-40-40",
+    kind: "article",
+    slug: "surah-ghafir-40-40-eternal-punishment",
+    titleBn: "মন্দ কাজের প্রতিফল কি অনন্তকালীন হতে পারে? (সূরা ৪০:৪০)",
+    titleEn: "Can Evil's Recompense Be Eternal? Surah Ghafir (40:40)",
+    tagBn: "আর্টিকেল",
+    tagEn: "Article",
+  },
+  {
+    id: "tr-ayah-2-255",
+    kind: "ayah",
+    surah: 2,
+    ayah: 255,
+    titleBn: "আয়াতুল কুরসি (২:২৫৫) — শব্দে শব্দে অর্থ ও বৈজ্ঞানিক অনুবাদ",
+    titleEn: "Ayat al-Kursi (2:255) — Word-by-Word & Scientific Translation",
+    tagBn: "জনপ্রিয় আয়াত",
+    tagEn: "Popular Ayah",
+  },
+  {
+    id: "tr-surah-36",
+    kind: "surah",
+    surah: 36,
+    titleBn: "সূরা ইয়াসিন (৩৬) — বাংলা উচ্চারণ, শব্দমূল ও পূর্ণ তাফসীর",
+    titleEn: "Surah Ya-Sin (36) — Arabic, Roots & Scientific Tafsir",
+    tagBn: "সূরা ৩৬",
+    tagEn: "Surah 36",
+  },
+  {
+    id: "tr-topic-universe",
+    kind: "topic",
+    slug: "universe-expansion",
+    titleBn: "মহাবিশ্ব সম্প্রসারণ (সূরা ৫১:৪৭) — বিজ্ঞান ও কুরআন হাব",
+    titleEn: "Expanding Universe (Surah 51:47) — Science & Quran Hub",
+    tagBn: "বিজ্ঞান",
+    tagEn: "Science",
+  },
+  {
+    id: "tr-surah-67",
+    kind: "surah",
+    surah: 67,
+    titleBn: "সূরা আল-মুলক (৬৭) — আরবি পাঠ, অনুবাদ ও তাদাব্বুর",
+    titleEn: "Surah Al-Mulk (67) — Reading, Roots & Reflection",
+    tagBn: "সূরা ৬৭",
+    tagEn: "Surah 67",
+  },
+];
+
 interface HeroMetroBentoProps {
   lang: "bn" | "en";
   isAdmin: boolean;
@@ -190,7 +247,22 @@ export function HeroMetroBento({
   const [ayahIndex, setAyahIndex] = useState(0);
   const [ayahPaused, setAyahPaused] = useState(false);
   const [articleIndex, setArticleIndex] = useState(0);
+  const [trendingIndex, setTrendingIndex] = useState(0);
+  const [trendingPaused, setTrendingPaused] = useState(false);
   const [policyModalOpen, setPolicyModalOpen] = useState(false);
+
+  const featuredAnalyticsQuery = useQuery<{ topArticles?: Array<{ slug: string; title_bn: string; title_en?: string | null; views?: number }> }>({
+    queryKey: ["hero-trending-featured"],
+    enabled: isClient && online,
+    queryFn: async () => {
+      const res = await fetch("/api/public/analytics?type=featured");
+      if (!res.ok) return { topArticles: [] };
+      return res.json();
+    },
+    staleTime: 5 * 60 * 1000,
+    retry: false,
+    refetchOnWindowFocus: false,
+  });
 
   // Sample recitation player for Al-Fatihah inside the Audio Metro tile
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -279,6 +351,38 @@ export function HeroMetroBento({
     return FALLBACK_ARTICLE_SLIDES;
   }, [notifications.data?.items]);
 
+  // Build live QURAAN.BD Trending Ticker list combining real top-read analytics + popular Surahs/Topics
+  const trendingItems: TrendingTickerItem[] = useMemo(() => {
+    const liveArticles = (featuredAnalyticsQuery.data?.topArticles || [])
+      .filter((a) => a && a.slug && (a.title_bn || a.title_en))
+      .slice(0, 6)
+      .map<TrendingTickerItem>((a) => ({
+        id: `tr-live-${a.slug}`,
+        kind: "article",
+        slug: a.slug,
+        titleBn: a.title_bn || a.title_en || "",
+        titleEn: a.title_en || a.title_bn || "",
+        tagBn: "জনপ্রিয় পাঠ",
+        tagEn: "Trending",
+      }));
+
+    if (liveArticles.length === 0) return BASE_TRENDING_ITEMS;
+
+    const mixed: TrendingTickerItem[] = [];
+    const seenSlugs = new Set<string>();
+    const staticSurahPool = BASE_TRENDING_ITEMS.filter((item) => item.kind !== "article");
+    for (let i = 0; i < liveArticles.length; i++) {
+      const art = liveArticles[i]!;
+      if (art.kind === "article" && !seenSlugs.has(art.slug)) {
+        seenSlugs.add(art.slug);
+        mixed.push(art);
+      }
+      const surahSlot = staticSurahPool[i];
+      if (surahSlot) mixed.push(surahSlot);
+    }
+    return mixed.length > 0 ? mixed : BASE_TRENDING_ITEMS;
+  }, [featuredAnalyticsQuery.data?.topArticles]);
+
   // Live Tile rotation timers
   useEffect(() => {
     if (ayahPaused) return;
@@ -295,8 +399,17 @@ export function HeroMetroBento({
     return () => window.clearInterval(timer);
   }, [articleSlides.length]);
 
+  useEffect(() => {
+    if (trendingPaused) return;
+    const timer = window.setInterval(() => {
+      setTrendingIndex((prev) => (prev + 1) % Math.max(1, trendingItems.length));
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [trendingPaused, trendingItems.length]);
+
   const activeAyahSlide = LIVE_AYAH_SLIDES[ayahIndex] ?? LIVE_AYAH_SLIDES[0]!;
   const activeArticleSlide = articleSlides[articleIndex % articleSlides.length] ?? FALLBACK_ARTICLE_SLIDES[0]!;
+  const activeTrending = trendingItems[trendingIndex % trendingItems.length] ?? BASE_TRENDING_ITEMS[0]!;
 
   const lastReadMeta = SURAH_META_MAP[lastRead.surah] ?? SURAH_META_MAP[2]!;
   const lastReadSurahParam = getSurahSlugParam(lastRead.surah);
@@ -380,18 +493,118 @@ export function HeroMetroBento({
             : "The Holy Quran — Quran Explorer (Word by Word Translation & Scientific Research)"}
         </h1>
 
-        {/* শীর্ষ মেট্রো স্ট্যাটাস বার */}
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-3 px-0.5">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="font-mono text-[11px] sm:text-xs font-extrabold tracking-widest uppercase text-foreground">
-              QURAAN.BD
-            </span>
-            <span className="hidden sm:inline-block text-xs text-muted-foreground">•</span>
-            <span className="hidden sm:inline-block text-xs font-medium text-foreground/85 truncate">
-              {lang === "bn"
-                ? "কুরআনকে কুরআনের ভাষায় • শব্দমূল ও বিজ্ঞানভিত্তিক অন্বেষা"
-                : "The Qur’an in Its Own Language • Roots & Scientific Analysis"}
-            </span>
+        {/* শীর্ষ মেট্রো ও QURAAN.BD ট্রেন্ডিং টিকার বার */}
+        <div
+          onMouseEnter={() => setTrendingPaused(true)}
+          onMouseLeave={() => setTrendingPaused(false)}
+          className="flex items-center justify-between gap-2 mb-2.5 sm:mb-3 px-0.5 h-8"
+        >
+          <div className="flex items-center gap-2 min-w-0 flex-1">
+            {/* QURAAN.BD ট্রেন্ডিং ব্র্যান্ড ব্যাজ (TRENDING নয়, QURAAN.BD নামেই) */}
+            <Link
+              to="/articles"
+              search={{} as any}
+              aria-label={lang === "bn" ? "QURAAN.BD জনপ্রিয় ও ট্রেন্ডিং" : "QURAAN.BD Trending"}
+              className="inline-flex items-center gap-1.5 bg-[#0f5c4d] hover:bg-[#0b473b] text-white border border-white/20 px-2.5 py-1 font-mono text-[10.5px] sm:text-xs font-extrabold tracking-widest uppercase shrink-0 transition-colors"
+            >
+              <TrendingUp className="size-3.5 text-[#f3dfbe] shrink-0" />
+              <span>QURAAN.BD</span>
+            </Link>
+
+            {/* সচল ট্রেন্ডিং টিকার লিংক */}
+            <div className="flex items-center gap-1.5 min-w-0 flex-1 overflow-hidden">
+              {(() => {
+                const titleText = lang === "bn" ? activeTrending.titleBn : activeTrending.titleEn;
+                const tagText = lang === "bn" ? activeTrending.tagBn : activeTrending.tagEn;
+                const linkCls =
+                  "metro-live-slide group flex items-center gap-1.5 min-w-0 text-xs font-medium text-foreground/90 hover:text-[#0f5c4d] dark:hover:text-[#f3dfbe] transition-colors";
+                const inner = (
+                  <>
+                    <span className="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-bold border border-foreground/20 bg-foreground/5 text-foreground/80 shrink-0">
+                      {tagText}
+                    </span>
+                    <span className="truncate">{titleText}</span>
+                    <ArrowRight className="hidden sm:inline-block size-3 shrink-0 opacity-70 group-hover:translate-x-0.5 transition-transform" />
+                  </>
+                );
+
+                if (activeTrending.kind === "article") {
+                  return (
+                    <Link
+                      key={activeTrending.id}
+                      to="/articles/$slug"
+                      params={{ slug: activeTrending.slug }}
+                      className={linkCls}
+                    >
+                      {inner}
+                    </Link>
+                  );
+                }
+                if (activeTrending.kind === "ayah") {
+                  return (
+                    <Link
+                      key={activeTrending.id}
+                      to="/surah/$id/$ayah"
+                      params={{
+                        id: getSurahSlugParam(activeTrending.surah),
+                        ayah: String(activeTrending.ayah),
+                      }}
+                      className={linkCls}
+                    >
+                      {inner}
+                    </Link>
+                  );
+                }
+                if (activeTrending.kind === "surah") {
+                  return (
+                    <Link
+                      key={activeTrending.id}
+                      to="/surah/$id"
+                      params={{ id: getSurahSlugParam(activeTrending.surah) }}
+                      className={linkCls}
+                    >
+                      {inner}
+                    </Link>
+                  );
+                }
+                return (
+                  <Link
+                    key={activeTrending.id}
+                    to="/topics/$slug"
+                    params={{ slug: activeTrending.slug }}
+                    className={linkCls}
+                  >
+                    {inner}
+                  </Link>
+                );
+              })()}
+            </div>
+
+            {/* ম্যানুয়াল ট্রেন্ডিং স্ক্রল কন্ট্রোল (ডেস্কটপ) */}
+            <div className="hidden sm:flex items-center border border-border bg-foreground/5 shrink-0">
+              <button
+                type="button"
+                onClick={() =>
+                  setTrendingIndex(
+                    (prev) => (prev - 1 + trendingItems.length) % Math.max(1, trendingItems.length),
+                  )
+                }
+                aria-label={lang === "bn" ? "পূর্ববর্তী ট্রেন্ডিং" : "Previous trending"}
+                className="p-0.5 hover:bg-foreground/10 text-foreground/75 cursor-pointer"
+              >
+                <ChevronLeft className="size-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setTrendingIndex((prev) => (prev + 1) % Math.max(1, trendingItems.length))
+                }
+                aria-label={lang === "bn" ? "পরবর্তী ট্রেন্ডিং" : "Next trending"}
+                className="p-0.5 hover:bg-foreground/10 text-foreground/75 cursor-pointer"
+              >
+                <ChevronRight className="size-3.5" />
+              </button>
+            </div>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -423,9 +636,14 @@ export function HeroMetroBento({
                 <WifiOff className="size-3 text-amber-600 dark:text-amber-400 shrink-0" />
               )}
               <span>
+                <span className="hidden sm:inline">v7.1 • </span>
                 {lang === "bn"
-                  ? `v7.1 • ${online ? "অফলাইন রেডি" : "অফলাইন মোড"}`
-                  : `v7.1 • ${online ? "Offline Ready" : "Offline"}`}
+                  ? online
+                    ? "অফলাইন রেডি"
+                    : "অফলাইন মোড"
+                  : online
+                  ? "Offline Ready"
+                  : "Offline"}
               </span>
             </span>
           </div>
