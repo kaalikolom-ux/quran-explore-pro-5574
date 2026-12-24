@@ -81,7 +81,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
       কুরআনিক গবেষণা ও শব্দমূল বিশ্লেষণ
     </span>
     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-sans font-semibold bg-[#d4af37]/15 text-[#0b0f13] dark:text-[#ecd599] border border-[#d4af37]/35">
-      <a href="/surah/40-ghafir/40" class="no-underline hover:underline">সূরা ৪০:৪০</a> • ন্যায়বিচার • <a href="/dictionary/khalidina-kxld" class="no-underline hover:underline">خ ل د</a>
+      সূরা ৪০:৪০ • ন্যায়বিচার • <span class="font-arabic" dir="rtl" lang="ar">خ ل د</span>
     </span>
   </div>
 
@@ -133,7 +133,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
         “তারা কি কুরআন নিয়ে গভীরভাবে চিন্তা-গবেষণা করে না? এটি যদি আল্লাহ ছাড়া অন্য কারও পক্ষ থেকে হতো, তাহলে তারা এর মধ্যে বহু অসংগতি পেত।”
       </p>
       <footer class="text-xs font-sans text-muted-foreground pt-1">
-        — ${ayahLink("4-an-nisa", 82, "সুরা আন-নিসা, ৪:৮২")}
+        — সুরা আন-নিসা, ৪:৮২
       </footer>
     </blockquote>
 
@@ -148,7 +148,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
   <div class="flex items-center gap-3 border-b border-border/60 pb-3">
     <span class="inline-flex items-center justify-center size-8 rounded-lg bg-primary/10 text-primary font-bold text-sm shrink-0">১</span>
     <h2 class="text-xl sm:text-2xl font-bold font-sans text-foreground">
-      মূল ভিত্তি: <a href="/surah/40-ghafir/40" class="text-primary hover:underline">সুরা গাফির ৪০:৪০</a>
+      মূল ভিত্তি: সুরা গাফির ৪০:৪০
     </h2>
   </div>
 
@@ -174,7 +174,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
         “যে মন্দ কাজ করে, তাকে কেবল তার অনুরূপ প্রতিফলই দেওয়া হবে। আর যে পুরুষ বা নারী সৎকর্ম করে এবং বিশ্বাসী হয়, তারা জান্নাতে প্রবেশ করবে। সেখানে তাদের দেওয়া হবে অপরিমেয় জীবিকা।”
       </p>
       <footer class="text-xs font-sans text-muted-foreground pt-1">
-        — ${ayahLink("40-ghafir", 40, "সুরা গাফির, ৪০:৪০")}
+        — সুরা গাফির, ৪০:৪০
       </footer>
     </blockquote>
   </div>
@@ -266,7 +266,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
   <div class="flex items-center gap-3 border-b border-border/60 pb-3">
     <span class="inline-flex items-center justify-center size-8 rounded-lg bg-primary/10 text-primary font-bold text-sm shrink-0">২</span>
     <h2 class="text-xl sm:text-2xl font-bold font-sans text-foreground">
-      একই নীতির পুনরাবৃত্তি: <a href="/surah/6-al-anam/160" class="text-primary hover:underline">সুরা আনআম ৬:১৬০</a>
+      একই নীতির পুনরাবৃত্তি: সুরা আনআম ৬:১৬০
     </h2>
   </div>
 
@@ -292,7 +292,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
         “যে কল্যাণকর কাজ নিয়ে আসবে, তার জন্য থাকবে তার দশগুণ প্রতিদান। আর যে মন্দ কাজ নিয়ে আসবে, তাকে তার সমপরিমাণ প্রতিফল ছাড়া আর কিছুই দেওয়া হবে না। তাদের প্রতি কোনো অন্যায় করা হবে না।”
       </p>
       <footer class="text-xs font-sans text-muted-foreground pt-1">
-        — ${ayahLink("6-al-anam", 160, "সুরা আনআম, ৬:১৬০")}
+        — সুরা আনআম, ৬:১৬০
       </footer>
     </blockquote>
   </div>
@@ -304,7 +304,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
     </p>
     <p class="text-sm font-mono text-muted-foreground">Wa hum la yuzlamun. — অর্থ: তাদের প্রতি কোনো অন্যায় করা হবে না।</p>
     <p class="text-base sm:text-lg text-foreground/90 leading-relaxed">
-      এটি অত্যন্ত গুরুত্বপূর্ণ। কারণ ${ayahLink("40-ghafir", 40, "৪০:৪০")}-এর প্রতিফলের নীতি ${ayahLink("6-al-anam", 160, "৬:১৬০")}-এ সরাসরি অন্যায় না করার নীতির সঙ্গে যুক্ত হয়েছে।
+      এটি অত্যন্ত গুরুত্বপূর্ণ। কারণ ৪০:৪০-এর প্রতিফলের নীতি ৬:১৬০-এ সরাসরি অন্যায় না করার নীতির সঙ্গে যুক্ত হয়েছে।
     </p>
   </div>
 
@@ -328,7 +328,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
   </div>
 
   <p class="text-base sm:text-lg text-foreground/90 leading-relaxed">
-    এখানে ${ayahLink("2-al-baqarah", 81, "সুরা বাকারা ২:৮১")} অত্যন্ত গুরুত্বপূর্ণ।
+    এখানে সুরা বাকারা ২:৮১ অত্যন্ত গুরুত্বপূর্ণ।
   </p>
 
   <!-- Ayah 2:81 Card -->
@@ -353,7 +353,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
         “বরং যে মন্দ অর্জন করে এবং তার অপরাধ তাকে চারদিক থেকে পরিবেষ্টন করে ফেলে, তারাই আগুনের অধিবাসী; তারা সেখানে স্থায়ীভাবে অবস্থান করবে।”
       </p>
       <footer class="text-xs font-sans text-muted-foreground pt-1">
-        — ${ayahLink("2-al-baqarah", 81, "সুরা বাকারা, ২:৮১")}
+        — সুরা বাকারা, ২:৮১
       </footer>
     </blockquote>
   </div>
@@ -366,7 +366,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
     <div class="rounded-2xl border border-[#d4af37]/35 bg-card p-5 shadow-xs space-y-2">
       <div class="flex items-center justify-between border-b border-border/60 pb-2">
         <span class="font-bold font-sans text-base text-foreground">ক. <span class="font-arabic text-xl text-[#0b0f13] dark:text-[#ecd599]" dir="rtl" lang="ar">سَيِّئَةً</span> (সাইয়্যিআতান)</span>
-        ${dictLink("saa-swa", '<span class="font-arabic text-lg" dir="rtl" lang="ar">س و أ</span>')}
+        <span class="font-arabic text-lg text-[#0b0f13] dark:text-[#ecd599]" dir="rtl" lang="ar">س و أ</span>
       </div>
       <p class="text-xs font-sans font-semibold text-muted-foreground">মূলধাতু: س و أ (সা-ওয়া-আ)</p>
       <p class="text-base text-foreground/90">অর্থ: মন্দ, অকল্যাণ, ক্ষতিকর কাজ।</p>
@@ -375,7 +375,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
     <div class="rounded-2xl border border-[#d4af37]/35 bg-card p-5 shadow-xs space-y-2">
       <div class="flex items-center justify-between border-b border-border/60 pb-2">
         <span class="font-bold font-sans text-base text-foreground">খ. <span class="font-arabic text-xl text-[#0b0f13] dark:text-[#ecd599]" dir="rtl" lang="ar">خَطِيئَةٌ</span> (খাতীআতুন)</span>
-        ${dictLink("khatiina-kxtxa", '<span class="font-arabic text-lg" dir="rtl" lang="ar">خ ط أ</span>')}
+        <span class="font-arabic text-lg text-[#0b0f13] dark:text-[#ecd599]" dir="rtl" lang="ar">خ ط أ</span>
       </div>
       <p class="text-xs font-sans font-semibold text-muted-foreground">মূলধাতু: خ ط أ (খা-তা-আ)</p>
       <p class="text-base text-foreground/90">অর্থ: ভুল, অপরাধ, বিচ্যুতি।</p>
@@ -389,12 +389,12 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
     </p>
     <p class="text-sm font-mono text-muted-foreground">উচ্চারণ: Wa ahatat bihi khati'atuhu. — শব্দগত অর্থ: তার অপরাধ তাকে পরিবেষ্টন করেছে।</p>
     <p class="text-foreground/90 leading-relaxed">
-      এখানে <span class="font-arabic font-bold text-xl text-[#0b0f13] dark:text-[#ecd599]" dir="rtl" lang="ar">أَحَاطَتْ</span> (আহাতাত) এসেছে ${dictLink("ahata-hxwtx", '<span class="font-arabic text-lg" dir="rtl" lang="ar">ح و ط</span>')} মূল থেকে। অর্থ কোনো কিছুকে চারদিক থেকে ঘিরে ফেলা বা পরিবেষ্টন করা। এটি সাধারণভাবে একটি ভুল করে ফেলার বর্ণনা নয়। বরং এমন একটি অবস্থা বর্ণনা করছে, যেখানে অপরাধ ব্যক্তিকে সম্পূর্ণভাবে পরিবেষ্টন করেছে।
+      এখানে <span class="font-arabic font-bold text-xl text-[#0b0f13] dark:text-[#ecd599]" dir="rtl" lang="ar">أَحَاطَتْ</span> (আহাতাত) এসেছে <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">ح و ط</span> মূল থেকে। অর্থ কোনো কিছুকে চারদিক থেকে ঘিরে ফেলা বা পরিবেষ্টন করা। এটি সাধারণভাবে একটি ভুল করে ফেলার বর্ণনা নয়। বরং এমন একটি অবস্থা বর্ণনা করছে, যেখানে অপরাধ ব্যক্তিকে সম্পূর্ণভাবে পরিবেষ্টন করেছে।
     </p>
   </div>
 
   <p class="text-base sm:text-lg text-foreground/90 leading-relaxed">
-    এখন ${ayahLink("2-al-baqarah", 81, "২:৮১")}-এর পরের আয়াতটি দেখুন:
+    এখন ২:৮১-এর পরের আয়াতটি দেখুন:
   </p>
 
   <!-- Ayah 2:82 Card -->
@@ -419,7 +419,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
         “আর যারা বিশ্বাস স্থাপন করে এবং কল্যাণকর কাজ করে, তারাই জান্নাতের অধিবাসী; তারা সেখানে স্থায়ীভাবে অবস্থান করবে।”
       </p>
       <footer class="text-xs font-sans text-muted-foreground pt-1">
-        — ${ayahLink("2-al-baqarah", 82, "সুরা বাকারা, ২:৮২")}
+        — সুরা বাকারা, ২:৮২
       </footer>
     </blockquote>
   </div>
@@ -435,12 +435,12 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
       </thead>
       <tbody class="divide-y divide-border/60 text-sm sm:text-base">
         <tr class="hover:bg-muted/30 transition-colors">
-          <td class="px-4 sm:px-5 py-3 font-semibold">${ayahLink("2-al-baqarah", 81, "সূরা বাকারা ২:৮১")}</td>
+          <td class="px-4 sm:px-5 py-3 font-semibold text-foreground">সূরা বাকারা ২:৮১</td>
           <td class="px-4 sm:px-5 py-3 text-foreground/90">মন্দ অর্জন ও অপরাধ কর্তৃক পরিবেষ্টিত অবস্থা (<span class="font-arabic" dir="rtl" lang="ar">أَحَاطَتْ بِهِ خَطِيئَتُهُ</span>)</td>
           <td class="px-4 sm:px-5 py-3 text-foreground/90">আগুনের অধিবাসী; স্থায়ী অবস্থান (<span class="font-arabic" dir="rtl" lang="ar">خَالِدُونَ</span>)</td>
         </tr>
         <tr class="hover:bg-muted/30 transition-colors">
-          <td class="px-4 sm:px-5 py-3 font-semibold">${ayahLink("2-al-baqarah", 82, "সূরা বাকারা ২:৮২")}</td>
+          <td class="px-4 sm:px-5 py-3 font-semibold text-foreground">সূরা বাকারা ২:৮২</td>
           <td class="px-4 sm:px-5 py-3 text-foreground/90">বিশ্বাস স্থাপন ও কল্যাণকর কাজ (<span class="font-arabic" dir="rtl" lang="ar">عَمِلُوا الصَّالِحَاتِ</span>)</td>
           <td class="px-4 sm:px-5 py-3 text-foreground/90">জান্নাতের অধিবাসী; স্থায়ী অবস্থান (<span class="font-arabic" dir="rtl" lang="ar">خَالِدُونَ</span>)</td>
         </tr>
@@ -450,10 +450,10 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
 
   <div class="rounded-xl border border-amber-500/35 bg-amber-500/5 p-4 sm:p-5 space-y-2 text-base sm:text-lg text-foreground/90">
     <p class="leading-relaxed">
-      <strong class="font-sans text-amber-700 dark:text-amber-400">সতর্কতা:</strong> ${ayahLink("2-al-baqarah", 81, "২:৮১")}-এর <span class="font-arabic font-bold text-xl text-[#0b0f13] dark:text-[#ecd599]" dir="rtl" lang="ar">خَطِيئَةٌ</span> শব্দটি একাধিক অপরাধের সমষ্টি বোঝাতে পারে, কিন্তু শুধু বহুবচন বা সংখ্যাগত অপরাধের ধারণা থেকে এটি নির্ধারণ করা যাবে না। মূল বক্তব্য হলো অপরাধের পরিবেষ্টনকারী অবস্থা।
+      <strong class="font-sans text-amber-700 dark:text-amber-400">সতর্কতা:</strong> ২:৮১-এর <span class="font-arabic font-bold text-xl text-[#0b0f13] dark:text-[#ecd599]" dir="rtl" lang="ar">خَطِيئَةٌ</span> শব্দটি একাধিক অপরাধের সমষ্টি বোঝাতে পারে, কিন্তু শুধু বহুবচন বা সংখ্যাগত অপরাধের ধারণা থেকে এটি নির্ধারণ করা যাবে না। মূল বক্তব্য হলো অপরাধের পরিবেষ্টনকারী অবস্থা।
     </p>
     <p class="leading-relaxed">
-      এটি ${ayahLink("40-ghafir", 40, "৪০:৪০")}-এর সঙ্গে সাংঘর্ষিক নয়। কারণ ${ayahLink("40-ghafir", 40, "৪০:৪০")} প্রতিফলের নীতি জানাচ্ছে, আর ${ayahLink("2-al-baqarah", 81, "২:৮১")} একটি নির্দিষ্ট অপরাধী অবস্থার পরিণতি জানাচ্ছে। তবে এই পার্থক্য দিয়ে অনন্তকালীন শাস্তির ন্যায়সংগততা পুরোপুরি ব্যাখ্যা হয়ে যায় না।
+      এটি ৪০:৪০-এর সঙ্গে সাংঘর্ষিক নয়। কারণ ৪০:৪০ প্রতিফলের নীতি জানাচ্ছে, আর ২:৮১ একটি নির্দিষ্ট অপরাধী অবস্থার পরিণতি জানাচ্ছে। তবে এই পার্থক্য দিয়ে অনন্তকালীন শাস্তির ন্যায়সংগততা পুরোপুরি ব্যাখ্যা হয়ে যায় না।
     </p>
   </div>
 </section>
@@ -471,7 +471,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
     <div class="space-y-1.5 flex-1 min-w-[230px]">
       <span class="text-xs font-sans font-bold uppercase tracking-wider text-primary block">শব্দমূল (Root) পরিসংখ্যান</span>
       <p class="text-base sm:text-lg text-foreground/90 leading-relaxed">
-        <span class="font-arabic font-bold text-xl text-[#0b0f13] dark:text-[#ecd599]" dir="rtl" lang="ar">خَالِدُونَ</span> (খালিদুন)-এর মূলধাতু ${dictLink("khalidina-kxld", '<span class="font-arabic text-lg" dir="rtl" lang="ar">خ ل د</span>')} (খা-লাম-দাল)। এই মূল থেকে কুরআনের বিভিন্ন স্থানে মোট ৮৭ বার শব্দ এসেছে, যার মধ্যে ৭৪ বার সক্রিয় কর্তৃবাচক বিশেষণ <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">خَالِد</span> (খালিদ) রূপে ব্যবহৃত হয়েছে।
+        <span class="font-arabic font-bold text-xl text-[#0b0f13] dark:text-[#ecd599]" dir="rtl" lang="ar">خَالِدُونَ</span> (খালিদুন)-এর মূলধাতু <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">خ ل د</span> (খা-লাম-দাল)। এই মূল থেকে কুরআনের বিভিন্ন স্থানে মোট ৮৭ বার শব্দ এসেছে, যার মধ্যে ৭৪ বার সক্রিয় কর্তৃবাচক বিশেষণ <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">خَالِد</span> (খালিদ) রূপে ব্যবহৃত হয়েছে।
       </p>
     </div>
     <div class="px-4 py-2 rounded-xl bg-[#d4af37]/15 border border-[#d4af37]/40 text-center shrink-0">
@@ -499,7 +499,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
       </div>
       <blockquote class="rounded-xl bg-primary/5 p-3.5 border border-primary/20 text-sm sm:text-base font-medium text-foreground">
         “আমি চাইলে এর মাধ্যমে তাকে উচ্চ মর্যাদায় উন্নীত করতে পারতাম; কিন্তু সে পৃথিবীর দিকে ঝুঁকে পড়েছে এবং নিজের প্রবৃত্তির অনুসরণ করেছে।”
-        <footer class="text-xs font-sans text-muted-foreground pt-1">— ${ayahLink("7-al-araf", 176, "সুরা আরাফ, ৭:১৭৬")}</footer>
+        <footer class="text-xs font-sans text-muted-foreground pt-1">— সুরা আরাফ, ৭:১৭৬</footer>
       </blockquote>
       <p class="text-sm sm:text-base text-foreground/90 leading-relaxed">
         এখানে <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">أَخْلَدَ</span> (আখলাদা) এসেছে একই <span class="font-arabic" dir="rtl" lang="ar">خ ل د</span> মূল থেকে। কিন্তু এখানে অনন্তকাল থাকার অর্থ নেই; বরং পৃথিবীর দিকে ঝুঁকে থাকা বা তাতে আসক্ত হয়ে পড়ার অর্থ প্রকাশ করছে।
@@ -520,7 +520,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
       </div>
       <blockquote class="rounded-xl bg-primary/5 p-3.5 border border-primary/20 text-sm sm:text-base font-medium text-foreground">
         “সে মনে করে তার সম্পদ তাকে চিরস্থায়ী করে দিয়েছে।”
-        <footer class="text-xs font-sans text-muted-foreground pt-1">— ${ayahLink("104-al-humazah", 3, "সুরা হুমাযাহ, ১০৪:৩")}</footer>
+        <footer class="text-xs font-sans text-muted-foreground pt-1">— সুরা হুমাযাহ, ১০৪:৩</footer>
       </blockquote>
       <p class="text-sm sm:text-base text-foreground/90 leading-relaxed">
         এখানে <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">أَخْلَدَهُ</span> (আখলাদাহু) শব্দটি সম্পদের মাধ্যমে অমর হয়ে যাওয়ার ধারণা প্রকাশ করছে। অর্থাৎ শব্দটির ব্যবহার প্রসঙ্গনির্ভর।
@@ -593,7 +593,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
   </div>
 
   <p class="text-base sm:text-lg text-foreground/90 leading-relaxed">
-    এবার সুরা হুদ ${ayahLink("11-hud", 106, "১১:১০৬")}–${ayahLink("11-hud", 108, "১০৮")} অত্যন্ত মনোযোগ দিয়ে পড়তে হবে।
+    এবার সুরা হুদ ১১:১০৬–১০৮ অত্যন্ত মনোযোগ দিয়ে পড়তে হবে।
   </p>
 
   <div class="space-y-5">
@@ -615,7 +615,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
         <p class="text-base sm:text-lg font-semibold text-foreground leading-relaxed">
           “আর যারা দুর্ভাগ্যগ্রস্ত হয়েছে, তারা আগুনের মধ্যে থাকবে। সেখানে তাদের জন্য থাকবে দীর্ঘশ্বাস ও শ্বাস-প্রশ্বাসের কষ্টকর শব্দ।”
         </p>
-        <footer class="text-xs font-sans text-muted-foreground pt-1">— ${ayahLink("11-hud", 106, "সুরা হুদ, ১১:১০৬")}</footer>
+        <footer class="text-xs font-sans text-muted-foreground pt-1">— সুরা হুদ, ১১:১০৬</footer>
       </blockquote>
     </div>
 
@@ -637,7 +637,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
         <p class="text-base sm:text-lg font-semibold text-foreground leading-relaxed">
           “তারা সেখানে স্থায়ীভাবে অবস্থান করবে, যতদিন আকাশমণ্ডলী ও পৃথিবী বিদ্যমান থাকবে; তবে তোমার প্রতিপালক যা ইচ্ছা করবেন, তা ব্যতিক্রম। নিশ্চয়ই তোমার প্রতিপালক যা ইচ্ছা করেন, তা কার্যকর করেন।”
         </p>
-        <footer class="text-xs font-sans text-muted-foreground pt-1">— ${ayahLink("11-hud", 107, "সুরা হুদ, ১১:১০৭")}</footer>
+        <footer class="text-xs font-sans text-muted-foreground pt-1">— সুরা হুদ, ১১:১০৭</footer>
       </blockquote>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-sm sm:text-base">
@@ -664,7 +664,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
       </div>
 
       <p class="text-base sm:text-lg text-foreground/90 leading-relaxed">
-        এখানে <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">إِلَّا</span> (ইল্লা) ব্যতিক্রম বা সীমাবদ্ধতা বোঝায়। আর <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">شَاءَ</span> (শা-আ) এসেছে ${dictLink("shayin-sxya", '<span class="font-arabic text-lg" dir="rtl" lang="ar">ش ي أ</span>')} মূল থেকে, যার অর্থ ইচ্ছা করা। অর্থাৎ আয়াতটি জাহান্নামের অবস্থান সম্পর্কে বক্তব্য দেওয়ার পর আল্লাহর ইচ্ছার জন্য একটি ব্যতিক্রম রেখেছে। এই ব্যতিক্রমকে অস্বীকার করা যায় না। তবে এটিও মনে রাখতে হবে, আল্লাহর ইচ্ছার ব্যতিক্রম উল্লেখ করা মানেই তিনি অবশ্যই একসময় সবাইকে জাহান্নাম থেকে বের করে দেবেন, এমন ঘোষণা নয়; আয়াতটি সেই নির্দিষ্ট ফলাফলটি জানায় না।
+        এখানে <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">إِلَّا</span> (ইল্লা) ব্যতিক্রম বা সীমাবদ্ধতা বোঝায়। আর <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">شَاءَ</span> (শা-আ) এসেছে <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">ش ي أ</span> মূল থেকে, যার অর্থ ইচ্ছা করা। অর্থাৎ আয়াতটি জাহান্নামের অবস্থান সম্পর্কে বক্তব্য দেওয়ার পর আল্লাহর ইচ্ছার জন্য একটি ব্যতিক্রম রেখেছে। এই ব্যতিক্রমকে অস্বীকার করা যায় না। তবে এটিও মনে রাখতে হবে, আল্লাহর ইচ্ছার ব্যতিক্রম উল্লেখ করা মানেই তিনি অবশ্যই একসময় সবাইকে জাহান্নাম থেকে বের করে দেবেন, এমন ঘোষণা নয়; আয়াতটি সেই নির্দিষ্ট ফলাফলটি জানায় না।
       </p>
     </div>
 
@@ -686,7 +686,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
         <p class="text-base sm:text-lg font-semibold text-foreground leading-relaxed">
           “আর যারা সৌভাগ্যপ্রাপ্ত হয়েছে, তারা জান্নাতে থাকবে; যতদিন আকাশমণ্ডলী ও পৃথিবী বিদ্যমান থাকবে। তবে তোমার প্রতিপালক যা ইচ্ছা করবেন, তা ব্যতিক্রম। এটি এমন এক দান, যা বিচ্ছিন্ন বা শেষ করা হবে না।”
         </p>
-        <footer class="text-xs font-sans text-muted-foreground pt-1">— ${ayahLink("11-hud", 108, "সুরা হুদ, ১১:১০৮")}</footer>
+        <footer class="text-xs font-sans text-muted-foreground pt-1">— সুরা হুদ, ১১:১০৮</footer>
       </blockquote>
 
       <div class="overflow-x-auto rounded-2xl border border-[#d4af37]/45 bg-card shadow-xs">
@@ -694,8 +694,8 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
           <thead>
             <tr class="border-b-2 border-[#d4af37]/40 bg-muted/50 text-xs sm:text-sm font-bold uppercase tracking-wider text-foreground">
               <th scope="col" class="px-4 sm:px-5 py-3.5">তুলনামূলক দিক</th>
-              <th scope="col" class="px-4 sm:px-5 py-3.5">${ayahLink("11-hud", 107, "জাহান্নাম (১১:১০৭)")}</th>
-              <th scope="col" class="px-4 sm:px-5 py-3.5">${ayahLink("11-hud", 108, "জান্নাত (১১:১০৮)")}</th>
+              <th scope="col" class="px-4 sm:px-5 py-3.5">জাহান্নাম (১১:১০৭)</th>
+              <th scope="col" class="px-4 sm:px-5 py-3.5">জান্নাত (১১:১০৮)</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-border/60 text-sm sm:text-base">
@@ -730,10 +730,10 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
       </div>
 
       <p class="text-base sm:text-lg text-foreground/90 leading-relaxed">
-        লক্ষ করুন, ${ayahLink("11-hud", 107, "১১:১০৭")} এবং ${ayahLink("11-hud", 108, "১১:১০৮")}-এ একই সময়সূচক কাঠামো ব্যবহার করা হলেও শেষের বক্তব্য এক নয়। তাই একটির বক্তব্য অন্যটির ওপর চাপিয়ে দেওয়া যাবে না।
+        লক্ষ করুন, ১১:১০৭ এবং ১১:১০৮-এ একই সময়সূচক কাঠামো ব্যবহার করা হলেও শেষের বক্তব্য এক নয়। তাই একটির বক্তব্য অন্যটির ওপর চাপিয়ে দেওয়া যাবে না।
       </p>
       <p class="text-sm sm:text-base rounded-xl bg-muted/40 p-4 border-l-4 border-primary text-foreground/90">
-        <strong class="font-sans text-primary">গবেষণাগত পর্যবেক্ষণ:</strong> ${ayahLink("11-hud", 107, "১১:১০৭")}-এ জাহান্নামের অবস্থানের সঙ্গে আল্লাহর ইচ্ছাধীন ব্যতিক্রম স্পষ্টভাবে উল্লেখিত। কিন্তু সেই ব্যতিক্রম বাস্তবে কীভাবে কার্যকর হবে, আয়াতটি তা নির্দিষ্ট করে না। একইভাবে ${ayahLink("11-hud", 108, "১১:১০৮")}-এ জান্নাতের দানকে অবিচ্ছিন্ন বলা হয়েছে।
+        <strong class="font-sans text-primary">গবেষণাগত পর্যবেক্ষণ:</strong> ১১:১০৭-এ জাহান্নামের অবস্থানের সঙ্গে আল্লাহর ইচ্ছাধীন ব্যতিক্রম স্পষ্টভাবে উল্লেখিত। কিন্তু সেই ব্যতিক্রম বাস্তবে কীভাবে কার্যকর হবে, আয়াতটি তা নির্দিষ্ট করে না। একইভাবে ১১:১০৮-এ জান্নাতের দানকে অবিচ্ছিন্ন বলা হয়েছে।
       </p>
     </div>
   </div>
@@ -749,7 +749,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
   </div>
 
   <p class="text-base sm:text-lg text-foreground/90 leading-relaxed">
-    হ্যাঁ। নিরপেক্ষ গবেষণার স্বার্থে এই আয়াতগুলোও স্বীকার করতে হবে। এগুলো বাদ দিয়ে জাহান্নামের শাস্তি সাময়িক প্রমাণ করার চেষ্টা করলে সেটিও ${ayahLink("4-an-nisa", 82, "৪:৮২")}-এর পরীক্ষায় উত্তীর্ণ হবে না।
+    হ্যাঁ। নিরপেক্ষ গবেষণার স্বার্থে এই আয়াতগুলোও স্বীকার করতে হবে। এগুলো বাদ দিয়ে জাহান্নামের শাস্তি সাময়িক প্রমাণ করার চেষ্টা করলে সেটিও ৪:৮২-এর পরীক্ষায় উত্তীর্ণ হবে না।
   </p>
 
   <!-- 6.1 -->
@@ -768,10 +768,10 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
       <p class="text-base sm:text-lg font-semibold text-foreground leading-relaxed">
         “আর যে আল্লাহ ও তাঁর রাসূলের অবাধ্য হয় এবং তাঁর নির্ধারিত সীমা অতিক্রম করে, তাকে আগুনে প্রবেশ করানো হবে; সেখানে সে স্থায়ীভাবে থাকবে এবং তার জন্য থাকবে অপমানজনক শাস্তি।”
       </p>
-      <footer class="text-xs font-sans text-muted-foreground pt-1">— ${ayahLink("4-an-nisa", 14, "সুরা নিসা, ৪:১৪")}</footer>
+      <footer class="text-xs font-sans text-muted-foreground pt-1">— সুরা নিসা, ৪:১৪</footer>
     </blockquote>
     <p class="text-base text-foreground/90 leading-relaxed">
-      এখানে দুটি বিষয় গুরুত্বপূর্ণ: <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">يَعْصِ</span> (ইয়া'সি — অবাধ্য হওয়া, মূল ${dictLink("asaw-esvy", '<span class="font-arabic" dir="rtl" lang="ar">ع ص ي</span>')}) এবং <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">يَتَعَدَّ</span> (ইয়াতা'আদ্দা — সীমা অতিক্রম করা, মূল ${dictLink("aduwwun-edw", '<span class="font-arabic" dir="rtl" lang="ar">ع د و</span>')})। এখানে শুধু একটি বিচ্ছিন্ন ভুলের কথা বলা হয়নি; আল্লাহর নির্দেশ অমান্য করা এবং সীমা অতিক্রম করার কথা একসঙ্গে এসেছে। তবে এ আয়াতেও <span class="font-arabic font-bold" dir="rtl" lang="ar">خَالِدًا</span> ব্যবহৃত হয়েছে, <span class="font-arabic font-bold" dir="rtl" lang="ar">أَبَدًا</span> নয়।
+      এখানে দুটি বিষয় গুরুত্বপূর্ণ: <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">يَعْصِ</span> (ইয়া'সি — অবাধ্য হওয়া, মূল <span class="font-arabic" dir="rtl" lang="ar">ع ص ي</span>) এবং <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">يَتَعَدَّ</span> (ইয়াতা'আদ্দা — সীমা অতিক্রম করা, মূল <span class="font-arabic" dir="rtl" lang="ar">ع د و</span>)। এখানে শুধু একটি বিচ্ছিন্ন ভুলের কথা বলা হয়নি; আল্লাহর নির্দেশ অমান্য করা এবং সীমা অতিক্রম করার কথা একসঙ্গে এসেছে। তবে এ আয়াতেও <span class="font-arabic font-bold" dir="rtl" lang="ar">خَالِدًا</span> ব্যবহৃত হয়েছে, <span class="font-arabic font-bold" dir="rtl" lang="ar">أَبَدًا</span> নয়।
     </p>
   </div>
 
@@ -791,14 +791,14 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
       <p class="text-base sm:text-lg font-semibold text-foreground leading-relaxed">
         “আর যে ইচ্ছাকৃতভাবে একজন মুমিনকে হত্যা করে, তার প্রতিফল জাহান্নাম; সেখানে সে স্থায়ীভাবে থাকবে। তার ওপর আল্লাহর ক্রোধ এবং অভিশাপ রয়েছে এবং তার জন্য প্রস্তুত রয়েছে মহাশাস্তি।”
       </p>
-      <footer class="text-xs font-sans text-muted-foreground pt-1">— ${ayahLink("4-an-nisa", 93, "সুরা নিসা, ৪:৯৩")}</footer>
+      <footer class="text-xs font-sans text-muted-foreground pt-1">— সুরা নিসা, ৪:৯৩</footer>
     </blockquote>
     <div class="space-y-2.5 text-base text-foreground/90 leading-relaxed">
       <p>
-        এখানে বিশেষ শব্দ: <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">مُتَعَمِّدًا</span> (মুতা'আম্মিদান), মূল ${dictLink("amadin-emd", '<span class="font-arabic" dir="rtl" lang="ar">ع م د</span>')} (অর্থ: ইচ্ছাকৃতভাবে, জেনে-বুঝে, উদ্দেশ্যপ্রণোদিতভাবে)। কুরআন শুধু হত্যাকাণ্ডের কথা বলেনি; বলেছে ইচ্ছাকৃতভাবে একজন মুমিনকে হত্যা করা এবং আয়াতটিতে সরাসরি <span class="font-arabic font-bold" dir="rtl" lang="ar">خَالِدًا فِيهَا</span> এসেছে।
+        এখানে বিশেষ শব্দ: <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">مُتَعَمِّدًا</span> (মুতা'আম্মিদান), মূল <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">ع م د</span> (অর্থ: ইচ্ছাকৃতভাবে, জেনে-বুঝে, উদ্দেশ্যপ্রণোদিতভাবে)। কুরআন শুধু হত্যাকাণ্ডের কথা বলেনি; বলেছে ইচ্ছাকৃতভাবে একজন মুমিনকে হত্যা করা এবং আয়াতটিতে সরাসরি <span class="font-arabic font-bold" dir="rtl" lang="ar">خَالِدًا فِيهَا</span> এসেছে।
       </p>
       <p>
-        এখানে ${ayahLink("40-ghafir", 40, "৪০:৪০")}-এর সঙ্গে সম্পর্কটি গভীরভাবে পরীক্ষা করা প্রয়োজন। ${ayahLink("40-ghafir", 40, "৪০:৪০")}-কে এমনভাবে অনুবাদ করা যাবে না যাতে ${ayahLink("4-an-nisa", 93, "৪:৯৩")}-এর বক্তব্য অস্বীকার হয়ে যায়; আবার ${ayahLink("4-an-nisa", 93, "৪:৯৩")}-কে এমনভাবে ব্যবহার করাও যাবে না যাতে ${ayahLink("40-ghafir", 40, "৪০:৪০")}-এর ন্যায়বিচারের নীতি বাতিল হয়ে যায়। কারণ ${ayahLink("40-ghafir", 40, "৪০:৪০")}-এর <span class="font-arabic" dir="rtl" lang="ar">مِثْلَهَا</span> প্রতিফলের সমতা বোঝালেও সেই সমতার পরিমাপ সময়ের হিসাবে নির্ধারিত হয়েছে কি না, আয়াতটি তা বলেনি। অতএব, শাস্তির সময়কাল অপরাধের সময়কালের সমান হবে, এমন দাবি আরবি বাক্য থেকে পাওয়া যায় না।
+        এখানে ৪০:৪০-এর সঙ্গে সম্পর্কটি গভীরভাবে পরীক্ষা করা প্রয়োজন। ৪০:৪০-কে এমনভাবে অনুবাদ করা যাবে না যাতে ৪:৯৩-এর বক্তব্য অস্বীকার হয়ে যায়; আবার ৪:৯৩-কে এমনভাবে ব্যবহার করাও যাবে না যাতে ৪০:৪০-এর ন্যায়বিচারের নীতি বাতিল হয়ে যায়। কারণ ৪০:৪০-এর <span class="font-arabic" dir="rtl" lang="ar">مِثْلَهَا</span> প্রতিফলের সমতা বোঝালেও সেই সমতার পরিমাপ সময়ের হিসাবে নির্ধারিত হয়েছে কি না, আয়াতটি তা বলেনি। অতএব, শাস্তির সময়কাল অপরাধের সময়কালের সমান হবে, এমন দাবি আরবি বাক্য থেকে পাওয়া যায় না।
       </p>
     </div>
   </div>
@@ -806,10 +806,9 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
   <!-- 6.3 Az-Zukhruf 43:74-77 -->
   <div class="p-5 sm:p-6 rounded-2xl bg-card border border-[#d4af37]/35 shadow-xs space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-2">
-      <div class="flex flex-wrap items-center gap-1.5 text-sm font-sans font-bold text-primary">
-        <span>৬.৩ সুরা যুখরুফ</span>
-        <span>(${ayahLink("43-az-zukhruf", 74, "৪৩:৭৪")}, ${ayahLink("43-az-zukhruf", 75, "৭৫")}, ${ayahLink("43-az-zukhruf", 76, "৭৬")}, ${ayahLink("43-az-zukhruf", 77, "৭৭")})</span>
-      </div>
+      <span class="text-sm font-sans font-bold text-foreground">
+        ৬.৩ সুরা যুখরুফ ৪৩:৭৪–৭৭
+      </span>
       <span class="text-xs text-muted-foreground font-mono">Az-Zukhruf 43:74-77</span>
     </div>
 
@@ -860,7 +859,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
     </div>
 
     <p class="text-base text-foreground/90 leading-relaxed">
-      এখানে <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">مَاكِثُونَ</span> (মাকিছুন) শব্দটি বিশেষভাবে লক্ষণীয়। মূলধাতু ${dictLink("umkuthu-mktv", '<span class="font-arabic text-lg" dir="rtl" lang="ar">م ك ث</span>')} (মীম-কাফ-ছা), অর্থ অবস্থান করা, থেকে যাওয়া, অবস্থান অব্যাহত রাখা। অপরাধীরা নিজেরাই অবস্থানের অবসান চাচ্ছে, কিন্তু উত্তরে বলা হচ্ছে তারা অবস্থান করতে থাকবে। অতএব, এই আয়াতগুলোকে শুধু সাময়িক শাস্তির বর্ণনা বলে অনুবাদ করা যাবে না।
+      এখানে <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">مَاكِثُونَ</span> (মাকিছুন) শব্দটি বিশেষভাবে লক্ষণীয়। মূলধাতু <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">م ك ث</span> (মীম-কাফ-ছা), অর্থ অবস্থান করা, থেকে যাওয়া, অবস্থান অব্যাহত রাখা। অপরাধীরা নিজেরাই অবস্থানের অবসান চাচ্ছে, কিন্তু উত্তরে বলা হচ্ছে তারা অবস্থান করতে থাকবে। অতএব, এই আয়াতগুলোকে শুধু সাময়িক শাস্তির বর্ণনা বলে অনুবাদ করা যাবে না।
     </p>
   </div>
 
@@ -884,7 +883,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
         </div>
         <blockquote class="rounded-xl bg-primary/5 p-3.5 border border-primary/20 text-sm sm:text-base font-medium text-foreground">
           “আর যে আল্লাহ ও তাঁর রাসূলের অবাধ্য হয়, তার জন্য রয়েছে জাহান্নামের আগুন; সেখানে তারা চিরকাল অবস্থান করবে।”
-          <footer class="text-xs font-sans text-muted-foreground pt-1">— ${ayahLink("72-al-jinn", 23, "সুরা জিন, ৭২:২৩")}</footer>
+          <footer class="text-xs font-sans text-muted-foreground pt-1">— সুরা জিন, ৭২:২৩</footer>
         </blockquote>
       </div>
 
@@ -901,13 +900,13 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
         </div>
         <blockquote class="rounded-xl bg-primary/5 p-3.5 border border-primary/20 text-sm sm:text-base font-medium text-foreground">
           “নিশ্চয়ই আহলে কিতাবের মধ্যে যারা সত্য প্রত্যাখ্যান করেছে এবং যারা অংশীদার স্থাপন করেছে, তারা জাহান্নামের আগুনে থাকবে; সেখানে তারা চিরকাল অবস্থান করবে। তারাই সৃষ্টির মধ্যে নিকৃষ্টতম।”
-          <footer class="text-xs font-sans text-muted-foreground pt-1">— ${ayahLink("98-al-bayyinah", 6, "সুরা বাইয়্যিনাহ, ৯৮:৬")}</footer>
+          <footer class="text-xs font-sans text-muted-foreground pt-1">— সুরা বাইয়্যিনাহ, ৯৮:৬</footer>
         </blockquote>
       </div>
     </div>
 
     <p class="text-base sm:text-lg text-foreground/90 leading-relaxed">
-      এখানে <span class="font-arabic font-bold" dir="rtl" lang="ar">خَالِدِينَ فِيهَا أَبَدًا</span> অথবা <span class="font-arabic font-bold" dir="rtl" lang="ar">خَالِدِينَ فِيهَا</span>-এর সঙ্গে সংশ্লিষ্ট স্থায়িত্বের বক্তব্য এসেছে। বিশেষ করে ${ayahLink("72-al-jinn", 23, "৭২:২৩")}-এ <span class="font-arabic font-bold" dir="rtl" lang="ar">أَبَدًا</span> স্পষ্টভাবে রয়েছে। তাই এখানে চিরস্থায়ী অবস্থানের অর্থকে অস্বীকার করার সুযোগ নেই। লক্ষণীয়: ${ayahLink("72-al-jinn", 23, "৭২:২৩")}-এর প্রসঙ্গ আল্লাহ ও তাঁর রাসূলের অবাধ্যতা, এবং ${ayahLink("98-al-bayyinah", 6, "৯৮:৬")}-এর প্রসঙ্গ সত্য প্রত্যাখ্যান ও অংশীদার স্থাপন। এসব আয়াতের বক্তব্যকে ${ayahLink("40-ghafir", 40, "৪০:৪০")}-এর সাধারণ নীতির সঙ্গে মিলিয়ে বুঝতে হবে।
+      এখানে <span class="font-arabic font-bold" dir="rtl" lang="ar">خَالِدِينَ فِيهَا أَبَدًا</span> অথবা <span class="font-arabic font-bold" dir="rtl" lang="ar">خَالِدِينَ فِيهَا</span>-এর সঙ্গে সংশ্লিষ্ট স্থায়িত্বের বক্তব্য এসেছে। বিশেষ করে ৭২:২৩-এ <span class="font-arabic font-bold" dir="rtl" lang="ar">أَبَدًا</span> স্পষ্টভাবে রয়েছে। তাই এখানে চিরস্থায়ী অবস্থানের অর্থকে অস্বীকার করার সুযোগ নেই। লক্ষণীয়: ৭২:২৩-এর প্রসঙ্গ আল্লাহ ও তাঁর রাসূলের অবাধ্যতা, এবং ৯৮:৬-এর প্রসঙ্গ সত্য প্রত্যাখ্যান ও অংশীদার স্থাপন। এসব আয়াতের বক্তব্যকে ৪০:৪০-এর সাধারণ নীতির সঙ্গে মিলিয়ে বুঝতে হবে।
     </p>
   </div>
 </section>
@@ -917,7 +916,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
   <div class="flex items-center gap-3 border-b border-border/60 pb-3">
     <span class="inline-flex items-center justify-center size-8 rounded-lg bg-primary/10 text-primary font-bold text-sm shrink-0">৭</span>
     <h2 class="text-xl sm:text-2xl font-bold font-sans text-foreground">
-      আল্লাহর ক্ষমা ও প্রত্যাবর্তনের সুযোগ: সুরা যুমার ${ayahLink("39-az-zumar", 53, "৩৯:৫৩")}–${ayahLink("39-az-zumar", 54, "৫৪")}
+      আল্লাহর ক্ষমা ও প্রত্যাবর্তনের সুযোগ: সুরা যুমার ৩৯:৫৩–৫৪
     </h2>
   </div>
 
@@ -939,10 +938,10 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
       </div>
       <blockquote class="rounded-xl bg-primary/5 p-3.5 border border-primary/20 text-sm sm:text-base font-medium text-foreground">
         “বলো, হে আমার সেই বান্দারা, যারা নিজেদের ওপর সীমালঙ্ঘন করেছ, তোমরা আল্লাহর অনুগ্রহ থেকে নিরাশ হয়ো না। নিশ্চয়ই আল্লাহ সমস্ত অপরাধ ক্ষমা করেন। নিশ্চয়ই তিনি ক্ষমাশীল, পরম দয়ালু।”
-        <footer class="text-xs font-sans text-muted-foreground pt-1">— ${ayahLink("39-az-zumar", 53, "সুরা যুমার, ৩৯:৫৩")}</footer>
+        <footer class="text-xs font-sans text-muted-foreground pt-1">— সুরা যুমার, ৩৯:৫৩</footer>
       </blockquote>
       <p class="text-sm sm:text-base text-foreground/90 leading-relaxed">
-        গুরুত্বপূর্ণ শব্দ: <span class="font-arabic font-bold" dir="rtl" lang="ar">أَسْرَفُوا</span> (আসরাফু — সীমালঙ্ঘন করা, মূল ${dictLink("l-musrifina-srf", '<span class="font-arabic" dir="rtl" lang="ar">س ر ف</span>')}) এবং <span class="font-arabic font-bold" dir="rtl" lang="ar">يَغْفِرُ</span> (ইয়াগফিরু — ক্ষমা করা, মূল ${dictLink("ghafurun-gfr", '<span class="font-arabic" dir="rtl" lang="ar">غ ف ر</span>')})। <span class="font-arabic font-bold" dir="rtl" lang="ar">جَمِيعًا</span>-এর মাধ্যমে সব অপরাধের ব্যাপকতা প্রকাশ করা হয়েছে।
+        গুরুত্বপূর্ণ শব্দ: <span class="font-arabic font-bold" dir="rtl" lang="ar">أَسْرَفُوا</span> (আসরাফু — সীমালঙ্ঘন করা, মূল <span class="font-arabic" dir="rtl" lang="ar">س ر ف</span>) এবং <span class="font-arabic font-bold" dir="rtl" lang="ar">يَغْفِرُ</span> (ইয়াগফিরু — ক্ষমা করা, মূল <span class="font-arabic" dir="rtl" lang="ar">غ ف ر</span>)। <span class="font-arabic font-bold" dir="rtl" lang="ar">جَمِيعًا</span>-এর মাধ্যমে সব অপরাধের ব্যাপকতা প্রকাশ করা হয়েছে।
       </p>
     </div>
 
@@ -959,10 +958,10 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
       </div>
       <blockquote class="rounded-xl bg-primary/5 p-3.5 border border-primary/20 text-sm sm:text-base font-medium text-foreground">
         “তোমরা তোমাদের প্রতিপালকের দিকে ফিরে এসো এবং তাঁর কাছে আত্মসমর্পণ করো, তোমাদের কাছে শাস্তি আসার আগেই। অন্যথায় তোমাদের সাহায্য করা হবে না।”
-        <footer class="text-xs font-sans text-muted-foreground pt-1">— ${ayahLink("39-az-zumar", 54, "সুরা যুমার, ৩৯:৫৪")}</footer>
+        <footer class="text-xs font-sans text-muted-foreground pt-1">— সুরা যুমার, ৩৯:৫৪</footer>
       </blockquote>
       <p class="text-sm sm:text-base text-foreground/90 leading-relaxed">
-        এখানে <span class="font-arabic font-bold" dir="rtl" lang="ar">أَنِيبُوا</span> (আনিবু) এসেছে ${dictLink("anaba-nwb", '<span class="font-arabic" dir="rtl" lang="ar">ن و ب</span>')} মূল থেকে, অর্থ ফিরে আসা বা প্রত্যাবর্তন করা। ${ayahLink("39-az-zumar", 53, "৩৯:৫৩")}-এর ক্ষমার আহ্বানের পর ${ayahLink("39-az-zumar", 54, "৩৯:৫৪")}-এ প্রত্যাবর্তনের নির্দেশ এসেছে। তবে এই আয়াতগুলো থেকে মৃত্যুর পর বা বিচার সম্পন্ন হওয়ার পর প্রত্যেক অপরাধীর জন্য ক্ষমা নিশ্চিত, এমন সিদ্ধান্ত নেওয়া যাবে না।
+        এখানে <span class="font-arabic font-bold" dir="rtl" lang="ar">أَنِيبُوا</span> (আনিবু) এসেছে <span class="font-arabic" dir="rtl" lang="ar">ن و ب</span> মূল থেকে, অর্থ ফিরে আসা বা প্রত্যাবর্তন করা। ৩৯:৫৩-এর ক্ষমার আহ্বানের পর ৩৯:৫৪-এ প্রত্যাবর্তনের নির্দেশ এসেছে। তবে এই আয়াতগুলো থেকে মৃত্যুর পর বা বিচার সম্পন্ন হওয়ার পর প্রত্যেক অপরাধীর জন্য ক্ষমা নিশ্চিত, এমন সিদ্ধান্ত নেওয়া যাবে না।
       </p>
     </div>
   </div>
@@ -973,7 +972,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
   <div class="flex items-center gap-3 border-b border-border/60 pb-3">
     <span class="inline-flex items-center justify-center size-8 rounded-lg bg-primary/10 text-primary font-bold text-sm shrink-0">৮</span>
     <h2 class="text-xl sm:text-2xl font-bold font-sans text-foreground">
-      তাহলে ${ayahLink("40-ghafir", 40, "৪০:৪০")} এবং চিরস্থায়ী শাস্তির আয়াতগুলোর মধ্যে সামঞ্জস্য কোথায়?
+      তাহলে ৪০:৪০ এবং চিরস্থায়ী শাস্তির আয়াতগুলোর মধ্যে সামঞ্জস্য কোথায়?
     </h2>
   </div>
 
@@ -1011,23 +1010,19 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
           <td class="px-4 sm:px-5 py-3 text-foreground/90">জাহান্নামের অবস্থানের সঙ্গে আল্লাহর ইচ্ছাধীন ব্যতিক্রম</td>
         </tr>
         <tr class="hover:bg-muted/30 transition-colors">
-          <td class="px-4 sm:px-5 py-3 font-semibold whitespace-nowrap">
-            ${ayahLink("43-az-zukhruf", 74, "৪৩:৭৪")}–${ayahLink("43-az-zukhruf", 77, "৭৭")}
-          </td>
+          <td class="px-4 sm:px-5 py-3 font-semibold whitespace-nowrap">${ayahLink("43-az-zukhruf", 74, "৪৩:৭৪–৭৭")}</td>
           <td class="px-4 sm:px-5 py-3 text-foreground/90">অপরাধীদের অব্যাহত শাস্তি ও অবস্থানের বক্তব্য</td>
         </tr>
         <tr class="hover:bg-muted/30 transition-colors">
           <td class="px-4 sm:px-5 py-3 font-semibold whitespace-nowrap">${ayahLink("72-al-jinn", 23, "৭২:২৩")}</td>
-          <td class="px-4 sm:px-5 py-3 text-foreground/90">জাহান্নামে <span class="font-arabic" dir="rtl" lang="ar">أَبَدًا</span>-সহ অবস্থানের বক্তব্য</td>
+          <td class="px-4 sm:px-5 py-3 text-foreground/90">জাহান্নামে <span class="font-arabic inline-block px-0.5 leading-relaxed" dir="rtl" lang="ar">أَبَدًا</span> -সহ অবস্থানের বক্তব্য</td>
         </tr>
         <tr class="hover:bg-muted/30 transition-colors">
           <td class="px-4 sm:px-5 py-3 font-semibold whitespace-nowrap">${ayahLink("98-al-bayyinah", 6, "৯৮:৬")}</td>
-          <td class="px-4 sm:px-5 py-3 text-foreground/90">সত্য প্রত্যাখ্যানকারী ও অংশীদার স্থাপনকারীদের জন্য <span class="font-arabic" dir="rtl" lang="ar">أَبَدًا</span>-সহ অবস্থান</td>
+          <td class="px-4 sm:px-5 py-3 text-foreground/90">সত্য প্রত্যাখ্যানকারী ও অংশীদার স্থাপনকারীদের জন্য <span class="font-arabic inline-block px-0.5 leading-relaxed" dir="rtl" lang="ar">أَبَدًا</span> -সহ অবস্থান</td>
         </tr>
         <tr class="hover:bg-muted/30 transition-colors">
-          <td class="px-4 sm:px-5 py-3 font-semibold whitespace-nowrap">
-            ${ayahLink("39-az-zumar", 53, "৩৯:৫৩")}–${ayahLink("39-az-zumar", 54, "৫৪")}
-          </td>
+          <td class="px-4 sm:px-5 py-3 font-semibold whitespace-nowrap">${ayahLink("39-az-zumar", 53, "৩৯:৫৩–৫৪")}</td>
           <td class="px-4 sm:px-5 py-3 text-foreground/90">অপরাধী মানুষের জন্য ক্ষমা ও প্রত্যাবর্তনের আহ্বান</td>
         </tr>
       </tbody>
@@ -1038,21 +1033,21 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
     <div class="p-4 sm:p-5 rounded-xl bg-card border border-border/80 shadow-xs space-y-1.5">
       <div class="text-xs font-sans font-bold uppercase tracking-wider text-primary">প্রথম পর্যবেক্ষণ</div>
       <p class="text-base text-foreground/90 leading-relaxed">
-        কুরআন মন্দ কাজের প্রতিফলকে ন্যায়বিচারের সীমার মধ্যে রেখেছে। ${ayahLink("40-ghafir", 40, "৪০:৪০")} ও ${ayahLink("6-al-anam", 160, "৬:১৬০")}-এর বক্তব্যকে অস্বীকার করার সুযোগ নেই।
+        কুরআন মন্দ কাজের প্রতিফলকে ন্যায়বিচারের সীমার মধ্যে রেখেছে। ৪০:৪০ ও ৬:১৬০-এর বক্তব্যকে অস্বীকার করার সুযোগ নেই।
       </p>
     </div>
 
     <div class="p-4 sm:p-5 rounded-xl bg-card border border-border/80 shadow-xs space-y-1.5">
       <div class="text-xs font-sans font-bold uppercase tracking-wider text-primary">দ্বিতীয় পর্যবেক্ষণ</div>
       <p class="text-base text-foreground/90 leading-relaxed">
-        কুরআন কিছু অপরাধী শ্রেণির জন্য জাহান্নামে স্থায়ী অবস্থানের কথাও বলেছে। ${ayahLink("4-an-nisa", 93, "৪:৯৩")}, ${ayahLink("72-al-jinn", 23, "৭২:২৩")} এবং ${ayahLink("98-al-bayyinah", 6, "৯৮:৬")}-এর বক্তব্যকে সাময়িক শাস্তি বলে অনুবাদ করা যায় না।
+        কুরআন কিছু অপরাধী শ্রেণির জন্য জাহান্নামে স্থায়ী অবস্থানের কথাও বলেছে। ৪:৯৩, ৭২:২৩ এবং ৯৮:৬-এর বক্তব্যকে সাময়িক শাস্তি বলে অনুবাদ করা যায় না।
       </p>
     </div>
 
     <div class="p-4 sm:p-5 rounded-xl bg-card border border-border/80 shadow-xs space-y-1.5">
       <div class="text-xs font-sans font-bold uppercase tracking-wider text-primary">তৃতীয় পর্যবেক্ষণ</div>
       <p class="text-base text-foreground/90 leading-relaxed">
-        ${ayahLink("11-hud", 107, "১১:১০৭")}-এ আল্লাহর ইচ্ছাধীন ব্যতিক্রম রয়েছে। এই ব্যতিক্রমের বাস্তব প্রয়োগ সম্পর্কে আয়াতটি কোনো নির্দিষ্ট সময় বা সর্বজনীন মুক্তির ঘোষণা দেয় না।
+        ১১:১০৭-এ আল্লাহর ইচ্ছাধীন ব্যতিক্রম রয়েছে। এই ব্যতিক্রমের বাস্তব প্রয়োগ সম্পর্কে আয়াতটি কোনো নির্দিষ্ট সময় বা সর্বজনীন মুক্তির ঘোষণা দেয় না।
       </p>
     </div>
 
@@ -1070,7 +1065,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
   <div class="flex items-center gap-3 border-b border-border/60 pb-3">
     <span class="inline-flex items-center justify-center size-8 rounded-lg bg-primary/10 text-primary font-bold text-sm shrink-0">৯</span>
     <h2 class="text-xl sm:text-2xl font-bold font-sans text-foreground">
-      একটি গুরুত্বপূর্ণ ব্যাকরণগত বিষয়: ${ayahLink("40-ghafir", 40, "৪০:৪০")} কি শুধু একটি অপরাধের কথা বলছে?
+      একটি গুরুত্বপূর্ণ ব্যাকরণগত বিষয়: ৪০:৪০ কি শুধু একটি অপরাধের কথা বলছে?
     </h2>
   </div>
 
@@ -1106,22 +1101,22 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
 
   <ol class="space-y-3 list-none pl-0">
     <li class="p-4 rounded-xl bg-card border border-border/80 shadow-xs text-base sm:text-lg text-foreground/90 leading-relaxed">
-      <strong class="font-sans text-primary mr-1">১.</strong> মন্দ কাজের প্রতিফল অন্যায়ভাবে বাড়ানো হবে না। ${ayahLink("40-ghafir", 40, "৪০:৪০")} ও ${ayahLink("6-al-anam", 160, "৬:১৬০")} এই নীতি স্পষ্ট করেছে। এই নীতি কুরআনের অন্য কোনো আয়াতের কারণে বাতিল হয় না।
+      <strong class="font-sans text-primary mr-1">১.</strong> মন্দ কাজের প্রতিফল অন্যায়ভাবে বাড়ানো হবে না। ৪০:৪০ ও ৬:১৬০ এই নীতি স্পষ্ট করেছে। এই নীতি কুরআনের অন্য কোনো আয়াতের কারণে বাতিল হয় না।
     </li>
     <li class="p-4 rounded-xl bg-card border border-border/80 shadow-xs text-base sm:text-lg text-foreground/90 leading-relaxed">
-      <strong class="font-sans text-primary mr-1">২.</strong> কুরআনে জাহান্নামে স্থায়ী অবস্থানের স্পষ্ট ঘোষণা রয়েছে। ${ayahLink("2-al-baqarah", 81, "২:৮১")}, ${ayahLink("4-an-nisa", 93, "৪:৯৩")}, ${ayahLink("4-an-nisa", 14, "৪:১৪")}, ${ayahLink("43-az-zukhruf", 74, "৪৩:৭৪")} এবং ${ayahLink("72-al-jinn", 23, "৭২:২৩")}-এর বক্তব্য অস্বীকার করা যাবে না।
+      <strong class="font-sans text-primary mr-1">২.</strong> কুরআনে জাহান্নামে স্থায়ী অবস্থানের স্পষ্ট ঘোষণা রয়েছে। ২:৮১, ৪:৯৩, ৪:১৪, ৪৩:৭৪ এবং ৭২:২৩-এর বক্তব্য অস্বীকার করা যাবে না।
     </li>
     <li class="p-4 rounded-xl bg-card border border-border/80 shadow-xs text-base sm:text-lg text-foreground/90 leading-relaxed">
       <strong class="font-sans text-primary mr-1">৩.</strong> <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">خَالِدِينَ</span> শব্দটি সর্বত্র একই সময়সীমা বোঝায়, এমন সিদ্ধান্ত শুধু মূলধাতু দিয়ে প্রতিষ্ঠা করা যায় না। আবার যেখানে <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">أَبَدًا</span> রয়েছে, সেখানে অনন্তকালীন অর্থকে অস্বীকার করারও সুযোগ নেই।
     </li>
     <li class="p-4 rounded-xl bg-card border border-border/80 shadow-xs text-base sm:text-lg text-foreground/90 leading-relaxed">
-      <strong class="font-sans text-primary mr-1">৪.</strong> জাহান্নামের অবস্থান সম্পর্কে আল্লাহর ইচ্ছাধীন ব্যতিক্রম রয়েছে। ${ayahLink("11-hud", 107, "১১:১০৭")}-এ <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">إِلَّا مَا شَاءَ رَبُّكَ</span> বাক্যাংশটি উপেক্ষা করা যাবে না। তবে এর মাধ্যমে সবাই একসময় মুক্তি পাবে, এমন সিদ্ধান্তও সরাসরি পাওয়া যায় না।
+      <strong class="font-sans text-primary mr-1">৪.</strong> জাহান্নামের অবস্থান সম্পর্কে আল্লাহর ইচ্ছাধীন ব্যতিক্রম রয়েছে। ১১:১০৭-এ <span class="font-arabic font-bold text-lg" dir="rtl" lang="ar">إِلَّا مَا شَاءَ رَبُّكَ</span> বাক্যাংশটি উপেক্ষা করা যাবে না। তবে এর মাধ্যমে সবাই একসময় মুক্তি পাবে, এমন সিদ্ধান্তও সরাসরি পাওয়া যায় না।
     </li>
     <li class="p-4 rounded-xl bg-card border border-border/80 shadow-xs text-base sm:text-lg text-foreground/90 leading-relaxed">
       <strong class="font-sans text-primary mr-1">৫.</strong> কুরআন সর্বপ্রকার অপরাধীর পরিণতিকে এক করে দেখায়নি। অপরাধ, অপরাধের প্রকৃতি, ব্যক্তির অবস্থান, সত্য প্রত্যাখ্যান, সীমালঙ্ঘন এবং অপরাধে পরিবেষ্টিত হওয়ার বিষয়গুলো বিভিন্ন আয়াতে এসেছে।
     </li>
     <li class="p-4 rounded-xl bg-card border border-border/80 shadow-xs text-base sm:text-lg text-foreground/90 leading-relaxed">
-      <strong class="font-sans text-primary mr-1">৬.</strong> ${ayahLink("40-ghafir", 40, "৪০:৪০")}-এর সমপরিমাণ প্রতিফল এবং ${ayahLink("4-an-nisa", 93, "৪:৯৩")} বা ${ayahLink("72-al-jinn", 23, "৭২:২৩")}-এর স্থায়ী শাস্তির মধ্যে সম্পর্কের পূর্ণ ব্যাখ্যা কুরআনের কোনো আয়াতে সরাসরি দেওয়া হয়নি। এখানে প্রতিফলের সমতার পরিমাপ এবং স্থায়িত্বের প্রকৃতি সম্পর্কে অতিরিক্ত অনুমান না করে সতর্ক থাকতে হবে।
+      <strong class="font-sans text-primary mr-1">৬.</strong> ৪০:৪০-এর সমপরিমাণ প্রতিফল এবং ৪:৯৩ বা ৭২:২৩-এর স্থায়ী শাস্তির মধ্যে সম্পর্কের পূর্ণ ব্যাখ্যা কুরআনের কোনো আয়াতে সরাসরি দেওয়া হয়নি। এখানে প্রতিফলের সমতার পরিমাপ এবং স্থায়িত্বের প্রকৃতি সম্পর্কে অতিরিক্ত অনুমান না করে সতর্ক থাকতে হবে।
     </li>
   </ol>
 
@@ -1131,13 +1126,13 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
       আমার চূড়ান্ত অবস্থান
     </h3>
     <p class="text-base sm:text-lg text-foreground/95 leading-relaxed">
-      ${ayahLink("40-ghafir", 40, "৪০:৪০")}-এর ভিত্তিতে বলা যায় না যে, কোনো মানুষই জাহান্নামে অনন্তকাল থাকবে না। আবার প্রত্যেক পাপী, প্রত্যেক ভুলকারী কিংবা প্রত্যেক মন্দ কাজ করা মানুষই অনন্তকাল জাহান্নামে থাকবে, এমন সিদ্ধান্তও কুরআনের সামগ্রিক বক্তব্য থেকে পাওয়া যায় না।
+      ৪০:৪০-এর ভিত্তিতে বলা যায় না যে, কোনো মানুষই জাহান্নামে অনন্তকাল থাকবে না। আবার প্রত্যেক পাপী, প্রত্যেক ভুলকারী কিংবা প্রত্যেক মন্দ কাজ করা মানুষই অনন্তকাল জাহান্নামে থাকবে, এমন সিদ্ধান্তও কুরআনের সামগ্রিক বক্তব্য থেকে পাওয়া যায় না।
     </p>
     <p class="text-base sm:text-lg text-foreground/95 leading-relaxed">
       কুরআন একদিকে ন্যায়বিচারের সীমা নির্ধারণ করেছে, অন্যদিকে নির্দিষ্ট অপরাধী শ্রেণির জন্য স্থায়ী শাস্তির কথা বলেছে। পাশাপাশি আল্লাহর ইচ্ছাধীন ব্যতিক্রম ও ক্ষমার সুযোগও উল্লেখ করেছে।
     </p>
     <p class="text-base sm:text-lg font-bold text-foreground leading-relaxed">
-      যেখানে কুরআন স্পষ্ট, সেখানে স্পষ্ট বক্তব্য গ্রহণ করতে হবে। যেখানে কুরআন কোনো বিষয় নির্দিষ্ট করেনি, সেখানে নিজের ধারণাকে কুরআনের বক্তব্য হিসেবে চালানো যাবে না। আমার মতে, ${ayahLink("4-an-nisa", 82, "৪:৮২")} মেনে চলার সবচেয়ে গুরুত্বপূর্ণ শর্ত এটিই।
+      যেখানে কুরআন স্পষ্ট, সেখানে স্পষ্ট বক্তব্য গ্রহণ করতে হবে। যেখানে কুরআন কোনো বিষয় নির্দিষ্ট করেনি, সেখানে নিজের ধারণাকে কুরআনের বক্তব্য হিসেবে চালানো যাবে না। আমার মতে, ৪:৮২ মেনে চলার সবচেয়ে গুরুত্বপূর্ণ শর্ত এটিই।
     </p>
   </div>
 </section>
@@ -1179,7 +1174,7 @@ const CONTENT_BN = `<div class="space-y-10 text-foreground font-serif leading-re
 
     <div class="pt-3 border-t border-border/60">
       <p class="text-base font-medium text-foreground/95 leading-relaxed">
-        <strong class="font-sans text-primary">শেষ কথা:</strong> কুরআনকে কোনো পূর্বনির্ধারিত ধর্মীয় মতবাদের পক্ষে দাঁড় করানো আমাদের গবেষণার উদ্দেশ্য নয়। কুরআনের একটি আয়াতকে অন্য আয়াতের বিরুদ্ধে দাঁড় করানোও নয়। বরং প্রতিটি আয়াতকে তার নিজস্ব ভাষা, ব্যাকরণ ও প্রেক্ষাপটে বুঝে সামগ্রিক বক্তব্য প্রতিষ্ঠা করাই গবেষণার লক্ষ্য। ${ayahLink("4-an-nisa", 82, "৪:৮২")} আমাদের সেই দায়িত্বের কথাই স্মরণ করিয়ে দেয়।
+        <strong class="font-sans text-primary">শেষ কথা:</strong> কুরআনকে কোনো পূর্বনির্ধারিত ধর্মীয় মতবাদের পক্ষে দাঁড় করানো আমাদের গবেষণার উদ্দেশ্য নয়। কুরআনের একটি আয়াতকে অন্য আয়াতের বিরুদ্ধে দাঁড় করানোও নয়। বরং প্রতিটি আয়াতকে তার নিজস্ব ভাষা, ব্যাকরণ ও প্রেক্ষাপটে বুঝে সামগ্রিক বক্তব্য প্রতিষ্ঠা করাই গবেষণার লক্ষ্য। ৪:৮২ আমাদের সেই দায়িত্বের কথাই স্মরণ করিয়ে দেয়।
       </p>
     </div>
   </div>
@@ -1196,7 +1191,7 @@ const CONTENT_EN = `<div class="space-y-10 text-foreground font-serif leading-re
       Quranic Research &amp; Root Analysis
     </span>
     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-sans font-semibold bg-[#d4af37]/15 text-[#0b0f13] dark:text-[#ecd599] border border-[#d4af37]/35">
-      <a href="/surah/40-ghafir/40" class="no-underline hover:underline">Surah 40:40</a> • Justice • <a href="/dictionary/khalidina-kxld" class="no-underline hover:underline">خ ل د</a>
+      Surah 40:40 • Justice • <span class="font-arabic" dir="rtl" lang="ar">خ ل د</span>
     </span>
   </div>
 
@@ -1244,7 +1239,7 @@ const CONTENT_EN = `<div class="space-y-10 text-foreground font-serif leading-re
         “Then do they not deeply reflect upon the Quran? If it had been from any other than Allah, they would have found within it much contradiction.”
       </p>
       <footer class="text-xs font-sans text-muted-foreground pt-1">
-        — ${ayahLink("4-an-nisa", 82, "Surah An-Nisa, 4:82")}
+        — Surah An-Nisa, 4:82
       </footer>
     </blockquote>
 
@@ -1259,7 +1254,7 @@ const CONTENT_EN = `<div class="space-y-10 text-foreground font-serif leading-re
   <div class="flex items-center gap-3 border-b border-border/60 pb-3">
     <span class="inline-flex items-center justify-center size-8 rounded-lg bg-primary/10 text-primary font-bold text-sm shrink-0">1</span>
     <h2 class="text-xl sm:text-2xl font-bold font-sans text-foreground">
-      Primary Foundation: <a href="/surah/40-ghafir/40" class="text-primary hover:underline">Surah Ghafir 40:40</a>
+      Primary Foundation: Surah Ghafir 40:40
     </h2>
   </div>
 
@@ -1277,7 +1272,7 @@ const CONTENT_EN = `<div class="space-y-10 text-foreground font-serif leading-re
       <p class="text-base sm:text-lg font-semibold text-foreground leading-relaxed">
         “Whoever does an evil deed will only be recompensed with the like thereof; but whoever does righteousness, whether male or female, while being a believer — those will enter Paradise, being provided therein without account.”
       </p>
-      <footer class="text-xs font-sans text-muted-foreground pt-1">— ${ayahLink("40-ghafir", 40, "Surah Ghafir, 40:40")}</footer>
+      <footer class="text-xs font-sans text-muted-foreground pt-1">— Surah Ghafir, 40:40</footer>
     </blockquote>
   </div>
 
@@ -1335,16 +1330,16 @@ const CONTENT_EN = `<div class="space-y-10 text-foreground font-serif leading-re
   <div class="flex items-center gap-3 border-b border-border/60 pb-3">
     <span class="inline-flex items-center justify-center size-8 rounded-lg bg-primary/10 text-primary font-bold text-sm shrink-0">2–3</span>
     <h2 class="text-xl sm:text-2xl font-bold font-sans text-foreground">
-      Justice Without Wrong (${ayahLink("6-al-anam", 160, "6:160")}) &amp; Encompassing Sin (${ayahLink("2-al-baqarah", 81, "2:81")}–${ayahLink("2-al-baqarah", 82, "82")})
+      Justice Without Wrong (6:160) &amp; Encompassing Sin (2:81–82)
     </h2>
   </div>
 
   <p class="text-base sm:text-lg text-foreground/90 leading-relaxed">
-    ${ayahLink("6-al-anam", 160, "Surah Al-An'am 6:160")} repeats the same principle of ${ayahLink("40-ghafir", 40, "40:40")} and explicitly adds: <em>wa hum la yuzlamun</em> (“and they will not be wronged”). Neither verse specifies temporal units—years, days, or duration—when defining equivalence.
+    ${ayahLink("6-al-anam", 160, "Surah Al-An'am 6:160")} repeats the same principle of 40:40 and explicitly adds: <em>wa hum la yuzlamun</em> (“and they will not be wronged”). Neither verse specifies temporal units—years, days, or duration—when defining equivalence.
   </p>
 
   <p class="text-base sm:text-lg text-foreground/90 leading-relaxed">
-    Meanwhile, ${ayahLink("2-al-baqarah", 81, "Surah Al-Baqarah 2:81")} introduces an encompassing state: <em>wa ahatat bihi khati'atuhu</em> (“and his sin has encompassed him from every side,” from ${dictLink("ahata-hxwtx", '<span class="font-arabic" dir="rtl" lang="ar">ح و ط</span>')}), distinguishing an isolated misdeed (${dictLink("saa-swa", '<span class="font-arabic" dir="rtl" lang="ar">س و أ</span>')}) from total moral encirclement (${dictLink("khatiina-kxtxa", '<span class="font-arabic" dir="rtl" lang="ar">خ ط أ</span>')}), contrasted immediately with ${ayahLink("2-al-baqarah", 82, "2:82")}.
+    Meanwhile, ${ayahLink("2-al-baqarah", 81, "Surah Al-Baqarah 2:81")} introduces an encompassing state: <em>wa ahatat bihi khati'atuhu</em> (“and his sin has encompassed him from every side,” from <span class="font-arabic" dir="rtl" lang="ar">ح و ط</span>), distinguishing an isolated misdeed (<span class="font-arabic" dir="rtl" lang="ar">س و أ</span>) from total moral encirclement (<span class="font-arabic" dir="rtl" lang="ar">خ ط أ</span>), contrasted immediately with ${ayahLink("2-al-baqarah", 82, "2:82")}.
   </p>
 </section>
 
@@ -1353,16 +1348,16 @@ const CONTENT_EN = `<div class="space-y-10 text-foreground font-serif leading-re
   <div class="flex items-center gap-3 border-b border-border/60 pb-3">
     <span class="inline-flex items-center justify-center size-8 rounded-lg bg-primary/10 text-primary font-bold text-sm shrink-0">4–5</span>
     <h2 class="text-xl sm:text-2xl font-bold font-sans text-foreground">
-      Usage of <span class="font-arabic text-2xl text-[#0b0f13] dark:text-[#ecd599]" dir="rtl" lang="ar">خَالِدُونَ</span> (<a href="/dictionary/khalidina-kxld" class="text-primary hover:underline">خ ل د</a>), <span class="font-arabic text-2xl text-[#0b0f13] dark:text-[#ecd599]" dir="rtl" lang="ar">أَبَدًا</span>, and the Exception Clause (${ayahLink("11-hud", 107, "11:107")})
+      Usage of <span class="font-arabic text-2xl text-[#0b0f13] dark:text-[#ecd599]" dir="rtl" lang="ar">خَالِدُونَ</span> (<span class="font-arabic" dir="rtl" lang="ar">خ ل د</span>), <span class="font-arabic text-2xl text-[#0b0f13] dark:text-[#ecd599]" dir="rtl" lang="ar">أَبَدًا</span>, and the Exception Clause (11:107)
     </h2>
   </div>
 
   <p class="text-base sm:text-lg text-foreground/90 leading-relaxed">
-    The root <span class="font-arabic font-bold" dir="rtl" lang="ar">خ ل د</span> appears 87 times in the Quran (74 times as <span class="font-arabic font-bold" dir="rtl" lang="ar">خَالِد</span>). In ${ayahLink("7-al-araf", 176, "7:176")} (<em>akhlada ilal-ard</em>) and ${ayahLink("104-al-humazah", 3, "104:3")} (<em>akhladahu</em>), meaning depends on context. However, the presence or absence of ${dictLink("abadan-abd", '<span class="font-arabic" dir="rtl" lang="ar">أَبَدًا</span>')} alone does not justify assuming every instance of <em>khalidun</em> in Hellfire verses means temporary stay, nor diluting verses where <em>abada</em> explicitly appears.
+    The root ${dictLink("khalidina-kxld", '<span class="font-arabic font-bold" dir="rtl" lang="ar">خ ل د</span>')} appears 87 times in the Quran (74 times as <span class="font-arabic font-bold" dir="rtl" lang="ar">خَالِد</span>). In ${ayahLink("7-al-araf", 176, "7:176")} (<em>akhlada ilal-ard</em>) and ${ayahLink("104-al-humazah", 3, "104:3")} (<em>akhladahu</em>), meaning depends on context. However, the presence or absence of ${dictLink("abadan-abd", '<span class="font-arabic" dir="rtl" lang="ar">أَبَدًا</span>')} alone does not justify assuming every instance of <em>khalidun</em> in Hellfire verses means temporary stay, nor diluting verses where <em>abada</em> explicitly appears.
   </p>
 
   <p class="text-base sm:text-lg text-foreground/90 leading-relaxed">
-    In Surah Hud (${ayahLink("11-hud", 106, "11:106")}, ${ayahLink("11-hud", 107, "107")}, ${ayahLink("11-hud", 108, "108")}), both Hellfire and Paradise carry the clause <em>ma damatis-samawatu wal-ard illa ma sha'a rabbuk</em> (“except what your Lord wills,” ${dictLink("shayin-sxya", '<span class="font-arabic" dir="rtl" lang="ar">ش ي أ</span>')}). Yet while ${ayahLink("11-hud", 108, "11:108")} adds “a gift uninterrupted” for Paradise, ${ayahLink("11-hud", 107, "11:107")} leaves the practical operation of the divine exception unspecified.
+    In Surah Hud (${ayahLink("11-hud", 106, "11:106")}–${ayahLink("11-hud", 108, "108")}), both Hellfire and Paradise carry the clause <em>ma damatis-samawatu wal-ard illa ma sha'a rabbuk</em> (“except what your Lord wills,” <span class="font-arabic" dir="rtl" lang="ar">ش ي أ</span>). Yet while 11:108 adds “a gift uninterrupted” for Paradise, 11:107 leaves the practical operation of the divine exception unspecified.
   </p>
 </section>
 
@@ -1405,15 +1400,15 @@ const CONTENT_EN = `<div class="space-y-10 text-foreground font-serif leading-re
           <td class="px-4 sm:px-5 py-3">Abiding in Hellfire subject to the exception of Allah's will</td>
         </tr>
         <tr class="hover:bg-muted/30 transition-colors">
-          <td class="px-4 sm:px-5 py-3 font-semibold whitespace-nowrap">${ayahLink("43-az-zukhruf", 74, "43:74")}–${ayahLink("43-az-zukhruf", 77, "77")}</td>
+          <td class="px-4 sm:px-5 py-3 font-semibold whitespace-nowrap">${ayahLink("43-az-zukhruf", 74, "43:74–77")}</td>
           <td class="px-4 sm:px-5 py-3">Unrelenting torment; criminals told “you will remain (<em>makithun</em>)”</td>
         </tr>
         <tr class="hover:bg-muted/30 transition-colors">
           <td class="px-4 sm:px-5 py-3 font-semibold whitespace-nowrap">${ayahLink("72-al-jinn", 23, "72:23")} &amp; ${ayahLink("98-al-bayyinah", 6, "98:6")}</td>
-          <td class="px-4 sm:px-5 py-3">Permanent abode explicitly stated (<span class="font-arabic" dir="rtl" lang="ar">خَالِدِينَ فِيهَا أَبَدًا</span> in 72:23)</td>
+          <td class="px-4 sm:px-5 py-3">Permanent abode explicitly stated (<span class="font-arabic inline-block px-0.5" dir="rtl" lang="ar">خَالِدِينَ فِيهَا أَبَدًا</span> in 72:23)</td>
         </tr>
         <tr class="hover:bg-muted/30 transition-colors">
-          <td class="px-4 sm:px-5 py-3 font-semibold whitespace-nowrap">${ayahLink("39-az-zumar", 53, "39:53")}–${ayahLink("39-az-zumar", 54, "54")}</td>
+          <td class="px-4 sm:px-5 py-3 font-semibold whitespace-nowrap">${ayahLink("39-az-zumar", 53, "39:53–54")}</td>
           <td class="px-4 sm:px-5 py-3">Call to repentance and mercy before punishment arrives</td>
         </tr>
       </tbody>
@@ -1428,7 +1423,7 @@ const CONTENT_EN = `<div class="space-y-10 text-foreground font-serif leading-re
       Final Research Position
     </h2>
     <p class="text-base sm:text-lg text-foreground/95 leading-relaxed">
-      On the basis of ${ayahLink("40-ghafir", 40, "40:40")}, one cannot claim that no human being will remain in Hellfire forever—since verses such as ${ayahLink("2-al-baqarah", 81, "2:81")}, ${ayahLink("4-an-nisa", 93, "4:93")}, ${ayahLink("43-az-zukhruf", 74, "43:74")}, and ${ayahLink("72-al-jinn", 23, "72:23")} state permanent abiding clearly. Yet neither does the Quran teach that every sinner or wrongdoer suffers eternal punishment. Where the Quran is explicit, we accept its clear statement; where it leaves temporal equivalence or Allah's exception in ${ayahLink("11-hud", 107, "11:107")} unspecified, we must not impose conjecture as Quranic doctrine—fulfilling the standard of ${ayahLink("4-an-nisa", 82, "4:82")}.
+      On the basis of 40:40, one cannot claim that no human being will remain in Hellfire forever—since verses such as 2:81, 4:93, 43:74, and 72:23 state permanent abiding clearly. Yet neither does the Quran teach that every sinner or wrongdoer suffers eternal punishment. Where the Quran is explicit, we accept its clear statement; where it leaves temporal equivalence or Allah's exception in 11:107 unspecified, we must not impose conjecture as Quranic doctrine—fulfilling the standard of 4:82.
     </p>
   </div>
 </section>
@@ -1436,7 +1431,8 @@ const CONTENT_EN = `<div class="space-y-10 text-foreground font-serif leading-re
 </div>`;
 
 async function main() {
-  console.log("Publishing rich-text article:", TITLE_BN);
+  const forceUpdate = process.argv.includes("--update");
+  console.log(forceUpdate ? "Updating rich-text article:" : "Publishing rich-text article:", TITLE_BN);
   console.log("Canonical SEO Slug:", SLUG, `(${SLUG.length} chars)`);
 
   // 1. Update src/lib/staticArticlesMeta.ts
@@ -1490,35 +1486,52 @@ async function main() {
   const dataPath = path.resolve("src/lib/staticArticlesData.ts");
   const dataContent = fs.readFileSync(dataPath, "utf-8");
 
-  if (dataContent.includes(SLUG) || dataContent.includes(ARTICLE_ID)) {
-    console.log("Article already exists in staticArticlesData.ts, skipping data insertion.");
-  } else {
-    const newDataObj = {
-      id: ARTICLE_ID,
-      slug: SLUG,
-      title_bn: TITLE_BN,
-      title_en: TITLE_EN,
-      excerpt_bn: EXCERPT_BN,
-      excerpt_en: EXCERPT_EN,
-      content_bn: CONTENT_BN,
-      content_en: CONTENT_EN,
-      cover_image_url: `/og/articles/${SLUG}.png`,
-      published: true,
-      published_at: NOW_ISO,
-      created_at: NOW_ISO,
-      updated_at: NOW_ISO,
-      reading_time_minutes: READING_TIME_MINUTES,
-      views_count: 0,
-      featured: false,
-      author_id: AUTHOR.id,
-      category_id: QURANIC_CATEGORY.id,
-      category_ids: CATEGORIES.map((c) => c.id),
-      tags: TAGS,
-      category: QURANIC_CATEGORY,
-      categories: CATEGORIES,
-      author: AUTHOR,
-    };
+  const newDataObj = {
+    id: ARTICLE_ID,
+    slug: SLUG,
+    title_bn: TITLE_BN,
+    title_en: TITLE_EN,
+    excerpt_bn: EXCERPT_BN,
+    excerpt_en: EXCERPT_EN,
+    content_bn: CONTENT_BN,
+    content_en: CONTENT_EN,
+    cover_image_url: `/og/articles/${SLUG}.png`,
+    published: true,
+    published_at: NOW_ISO,
+    created_at: NOW_ISO,
+    updated_at: NOW_ISO,
+    reading_time_minutes: READING_TIME_MINUTES,
+    views_count: 0,
+    featured: false,
+    author_id: AUTHOR.id,
+    category_id: QURANIC_CATEGORY.id,
+    category_ids: CATEGORIES.map((c) => c.id),
+    tags: TAGS,
+    category: QURANIC_CATEGORY,
+    categories: CATEGORIES,
+    author: AUTHOR,
+  };
 
+  if (dataContent.includes(ARTICLE_ID)) {
+    if (forceUpdate) {
+      const idIdx = dataContent.indexOf(`"id": "${ARTICLE_ID}"`);
+      const objStart = dataContent.lastIndexOf("{", idIdx);
+      const nextBoundary = dataContent.indexOf('\n},\n{\n  "id":', objStart);
+      if (objStart === -1 || nextBoundary === -1) {
+        throw new Error("Could not locate existing entry bounds in staticArticlesData.ts");
+      }
+      const objEnd = nextBoundary + "\n}".length;
+      const replacement = JSON.stringify(newDataObj, null, 2);
+      fs.writeFileSync(
+        dataPath,
+        dataContent.slice(0, objStart) + replacement + dataContent.slice(objEnd),
+        "utf-8"
+      );
+      console.log("Updated existing entry in src/lib/staticArticlesData.ts");
+    } else {
+      console.log("Article already exists in staticArticlesData.ts, skipping data insertion.");
+    }
+  } else {
     const dataMatch = dataContent.match(
       /export const STATIC_ARTICLES(?::\s*StaticArticleData\[\])?\s*=\s*\[\r?\n/
     );
@@ -1665,59 +1678,6 @@ async function main() {
     d1SqlPath,
     `(bnChunks=${bnChunks.length}, enChunks=${enChunks.length})`
   );
-
-  // 5. Optional best-effort Supabase mirror
-  try {
-    const envPath = path.resolve(".env");
-    const env = {};
-    if (fs.existsSync(envPath)) {
-      fs.readFileSync(envPath, "utf-8")
-        .split(/\r?\n/)
-        .forEach((line) => {
-          const [k, ...v] = line.split("=");
-          if (k && v.length) env[k.trim()] = v.join("=").trim().replace(/^["']|["']$/g, "");
-        });
-    }
-    const sbUrl = env.VITE_SUPABASE_URL || env.SUPABASE_URL;
-    const sbKey =
-      env.SUPABASE_SERVICE_ROLE_KEY ||
-      env.VITE_SUPABASE_PUBLISHABLE_KEY ||
-      env.SUPABASE_PUBLISHABLE_KEY;
-    if (sbUrl && sbKey) {
-      const { createClient } = await import("@supabase/supabase-js");
-      const sb = createClient(sbUrl, sbKey);
-      const { error } = await sb.from("articles").upsert(
-        {
-          id: ARTICLE_ID,
-          slug: SLUG,
-          title_bn: TITLE_BN,
-          title_en: TITLE_EN,
-          excerpt_bn: EXCERPT_BN,
-          excerpt_en: EXCERPT_EN,
-          content_bn: CONTENT_BN,
-          content_en: CONTENT_EN,
-          cover_image_url: `/og/articles/${SLUG}.png`,
-          published: true,
-          published_at: NOW_ISO,
-          created_at: NOW_ISO,
-          updated_at: NOW_ISO,
-          author_id: AUTHOR.id,
-          category_id: QURANIC_CATEGORY.id,
-          category_ids: CATEGORIES.map((c) => c.id),
-          tags: TAGS,
-          reading_time_minutes: READING_TIME_MINUTES,
-        },
-        { onConflict: "id" }
-      );
-      if (error) {
-        console.log("Supabase mirror skipped/RLS:", error.message);
-      } else {
-        console.log("Mirrored article to Supabase PostgreSQL.");
-      }
-    }
-  } catch (e) {
-    console.log("Supabase mirror skipped:", e?.message || String(e));
-  }
 }
 
 main().catch((err) => {
