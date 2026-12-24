@@ -44,6 +44,7 @@ const ALWAYS_KEEP_CLASSES = new Set([
   "metro-tile-emerald",
   "metro-tile-teal",
   "metro-tile-gold",
+  "metro-tile-red",
   "metro-tile-navy",
   "metro-tile-obsidian",
   "metro-live-slide",

@@ -1062,18 +1062,18 @@ export function HeroMetroBento({
               {/* অ্যাডমিন ড্যাশবোর্ড বা তথ্য / সেটিংস */}
               <Link
                 to={isAdmin ? "/admin" : "/settings"}
-                className="metro-tile metro-tile-gold flex flex-col justify-between p-2.5 sm:p-3.5"
+                className="metro-tile metro-tile-red flex flex-col justify-between p-2.5 sm:p-3.5"
               >
                 <div className="flex items-start justify-between w-full">
                   {isAdmin ? (
-                    <LayoutGrid className="size-5 sm:size-6 text-[#11161b] shrink-0" />
+                    <LayoutGrid className="size-5 sm:size-6 text-white shrink-0" />
                   ) : (
-                    <Settings className="size-5 sm:size-6 text-[#11161b] shrink-0" />
+                    <Settings className="size-5 sm:size-6 text-white shrink-0" />
                   )}
-                  <Info className="size-3.5 text-[#11161b]/60 hidden sm:block" />
+                  <Info className="size-3.5 text-white/75 hidden sm:block" />
                 </div>
                 <div>
-                  <span className="block text-xs sm:text-sm font-bold text-[#11161b] leading-tight">
+                  <span className="block text-xs sm:text-sm font-bold text-white leading-tight">
                     {isAdmin
                       ? lang === "bn"
                         ? "ড্যাশবোর্ড"
@@ -1082,7 +1082,7 @@ export function HeroMetroBento({
                       ? "সেটিংস"
                       : "Settings"}
                   </span>
-                  <span className="hidden sm:block text-[10.5px] text-[#11161b]/90 font-medium mt-0.5 truncate">
+                  <span className="hidden sm:block text-[10.5px] text-[#ffe4e6] font-medium mt-0.5 truncate">
                     {isAdmin
                       ? lang === "bn"
                         ? "অ্যাডমিন প্যানেল"

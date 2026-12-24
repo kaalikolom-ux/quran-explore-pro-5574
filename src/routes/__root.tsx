@@ -278,6 +278,8 @@ const FALLBACK_CRITICAL_CSS = `
               .metro-tile-teal{background:linear-gradient(145deg,#135a4f 0%,#0c453c 62%,#08332c 100%)}
               .metro-tile-gold{background:linear-gradient(145deg,#dfc294 0%,#d4b483 58%,#c29e69 100%)}
               :root:not(.dark) .metro-tile-gold{background:linear-gradient(145deg,#d7ba8c 0%,#c8a572 60%,#b7915c 100%)}
+              .metro-tile-red{background:linear-gradient(145deg,#c62828 0%,#9f1b1b 58%,#7a1212 100%)}
+              :root:not(.dark) .metro-tile-red{background:linear-gradient(145deg,#b91c1c 0%,#991b1b 58%,#741212 100%);border-color:rgba(116,18,18,.35)}
               .metro-tile-navy{background:linear-gradient(145deg,#183650 0%,#12273a 58%,#0c1b29 100%)}
               .metro-tile-obsidian{background:linear-gradient(145deg,#1c242f 0%,#141921 60%,#0d1117 100%)}
               :root:not(.dark) .metro-tile-obsidian{background:linear-gradient(145deg,#24302c 0%,#1b2421 60%,#131a18 100%)}
