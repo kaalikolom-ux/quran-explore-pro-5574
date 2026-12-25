@@ -274,21 +274,6 @@ const FALLBACK_CRITICAL_CSS = `
               html.theme-sepia .bg-tech-grid,html.theme-sepia .bg-honeycomb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0V16.167M0 32.333L28 16.167L56 32.333M0 32.333V64.667M56 32.333V64.667M0 64.667L28 80.833L56 64.667M28 80.833V97' fill='none' stroke='%234a351e' stroke-opacity='0.34' stroke-width='0.55'/%3E%3C/svg%3E");background-position:0 0;background-size:56px 97px}
               a{color:inherit;text-decoration:none}
               svg{max-width:100%}
-              .metro-tile{position:relative;overflow:hidden;border-radius:0!important;border:1px solid rgba(255,255,255,.14)}
-              :root:not(.dark) .metro-tile{border-color:rgba(23,32,28,.18)}
-              .metro-tile-emerald{background:linear-gradient(145deg,#136c5b 0%,#0f5c4d 58%,#0b473b 100%)}
-              .metro-tile-teal{background:linear-gradient(145deg,#135a4f 0%,#0c453c 62%,#08332c 100%)}
-              .metro-tile-gold{background:linear-gradient(145deg,#dfc294 0%,#d4b483 58%,#c29e69 100%)}
-              :root:not(.dark) .metro-tile-gold{background:linear-gradient(145deg,#d7ba8c 0%,#c8a572 60%,#b7915c 100%)}
-              .metro-tile-red{background:linear-gradient(145deg,#c62828 0%,#9f1b1b 58%,#7a1212 100%)}
-              :root:not(.dark) .metro-tile-red{background:linear-gradient(145deg,#b91c1c 0%,#991b1b 58%,#741212 100%);border-color:rgba(116,18,18,.35)}
-              .metro-tile-orange{background-color:#dd5308;background-image:linear-gradient(145deg,rgba(255,255,255,.07) 0%,rgba(0,0,0,0) 55%,rgba(0,0,0,.14) 100%)}
-              :root:not(.dark) .metro-tile-orange{background-color:#dd5308;background-image:linear-gradient(145deg,rgba(255,255,255,.06) 0%,rgba(0,0,0,0) 55%,rgba(0,0,0,.14) 100%);border-color:rgba(154,52,18,.36)}
-              .metro-tile-navy{background:linear-gradient(145deg,#183650 0%,#12273a 58%,#0c1b29 100%)}
-              .metro-tile-obsidian{background:linear-gradient(145deg,#1c242f 0%,#141921 60%,#0d1117 100%)}
-              :root:not(.dark) .metro-tile-obsidian{background:linear-gradient(145deg,#24302c 0%,#1b2421 60%,#131a18 100%)}
-              .metro-arabic{font-family:'Amiri Home','Amiri',serif;direction:rtl}
-              .grid{display:grid}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-rows-2{grid-template-rows:repeat(2,minmax(0,1fr))}.col-span-2{grid-column:span 2/span 2}.col-span-4{grid-column:span 4/span 4}.row-span-2{grid-row:span 2/span 2}@media(min-width:64rem){.lg\\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\\:col-span-3{grid-column:span 3/span 3}.lg\\:col-span-4{grid-column:span 4/span 4}.lg\\:col-span-5{grid-column:span 5/span 5}.lg\\:col-span-7{grid-column:span 7/span 7}.lg\\:col-span-12{grid-column:span 12/span 12}.lg\\:row-span-1{grid-row:span 1/span 1}.lg\\:row-span-2{grid-row:span 2/span 2}}
             `;
 
 // Preserve server-injected #critical-home-css during React 19 hydration so FOUC never occurs before app-full-css loads.

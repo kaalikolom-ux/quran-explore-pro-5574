@@ -3362,17 +3362,6 @@ export function SurahReaderClient({
     healStaleMetadata();
   }, [isAdmin, surahId]);
 
-  useEffect(() => {
-    if (typeof window === "undefined" || !surahId) return;
-    try {
-      const activeAyah = Math.max(1, Number(focusedAyah || targetAyah || 1));
-      localStorage.setItem(
-        "quraan_last_read_v1",
-        JSON.stringify({ surah: surahId, ayah: activeAyah, ts: Date.now() }),
-      );
-    } catch {}
-  }, [surahId, focusedAyah, targetAyah]);
-
   const [playingAyah, setPlayingAyah] = useState<number | null>(null);
   const [isLoopingSurah, setIsLoopingSurah] = useState(false);
   const [toolbarActionsHidden, setToolbarActionsHidden] = useState(false);
