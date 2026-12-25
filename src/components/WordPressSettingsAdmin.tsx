@@ -3335,14 +3335,14 @@ export function WordPressSettingsAdmin({
                 <div className="p-3 rounded-lg border border-border/80 bg-card flex flex-col justify-between space-y-2">
                   <div>
                     <span className="text-xs font-bold text-foreground block">
-                      QURAAN-BD-v7.0.10.apk
+                      QURAAN-BD-v7.0.11.apk
                     </span>
                     <span className="text-[11px] text-muted-foreground">
                       অ্যান্ড্রয়েড ৫–১৭ • হিডেন ১১৪ সূরা অডিও ভল্ট • ১.২০ MB
                     </span>
                   </div>
                   <Button asChild size="sm" variant="outline" className="h-7 text-xs border-emerald-500/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10">
-                    <a href="/downloads/QURAAN-BD-v7.0.10.apk" download="QURAAN-BD-v7.0.10.apk">
+                    <a href="/downloads/QURAAN-BD-v7.0.11.apk" download="QURAAN-BD-v7.0.11.apk">
                       <Download className="size-3 mr-1.5" />
                       APK ডাউনলোড
                     </a>
