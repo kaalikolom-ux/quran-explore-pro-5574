@@ -517,7 +517,7 @@ export function HeroMetroBento({
                 const titleText = lang === "bn" ? activeTrending.titleBn : activeTrending.titleEn;
                 const tagText = lang === "bn" ? activeTrending.tagBn : activeTrending.tagEn;
                 const linkCls =
-                  "metro-live-slide group flex items-center gap-1.5 min-w-0 text-xs font-medium text-foreground/90 hover:text-[#0f5c4d] dark:hover:text-[#f3dfbe] transition-colors";
+                  "metro-live-slide group flex items-center gap-1.5 min-w-0 text-xs font-medium text-[#17201c] hover:text-[#0f5c4d] dark:text-[#e0ceba] dark:hover:text-[#f3dfbe] transition-colors";
                 const inner = (
                   <>
                     <span className="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-bold border border-foreground/20 bg-foreground/5 text-foreground/80 shrink-0">
@@ -961,7 +961,7 @@ export function HeroMetroBento({
                 </span>
 
                 <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-                  <span className="text-[10px] sm:text-xs font-bold text-[#f3dfbe] whitespace-nowrap">
+                  <span className="hidden sm:inline text-xs font-bold text-[#f3dfbe] whitespace-nowrap">
                     {lang === "bn" ? activeAyahSlide.refBn : activeAyahSlide.refEn}
                   </span>
                   <div className="flex items-center border border-white/20 bg-black/20">
@@ -1001,8 +1001,13 @@ export function HeroMetroBento({
                 <p className="text-xs sm:text-base font-bold text-white group-hover:text-[#f3dfbe] transition-colors leading-snug line-clamp-3 sm:line-clamp-2 min-h-[38px]">
                   {lang === "bn" ? activeAyahSlide.quoteBn : activeAyahSlide.quoteEn}
                 </p>
-                <div className="mt-1 sm:mt-1.5 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-white/85">
-                  <span className="truncate">
+                <div className="mt-1 sm:mt-1.5 flex items-center justify-between gap-2 text-[10.5px] sm:text-[11px] text-white/85">
+                  <span className="sm:hidden truncate font-semibold text-[#f3dfbe]">
+                    {lang === "bn"
+                      ? `${activeAyahSlide.refBn} • পড়ুন →`
+                      : `${activeAyahSlide.refEn} • Read →`}
+                  </span>
+                  <span className="hidden sm:inline truncate">
                     {lang === "bn"
                       ? `${activeAyahSlide.tagBn} • শব্দমূল ও অনুবাদ পড়ুন →`
                       : `${activeAyahSlide.tagEn} • Read root & translation →`}
