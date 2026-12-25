@@ -744,10 +744,10 @@ export function HeroMetroBento({
             <button
               type="button"
               onClick={notifications.openNotifications}
-              className="metro-tile metro-tile-obsidian flex flex-col justify-between p-2.5 sm:p-3.5 text-left cursor-pointer"
+              className="metro-tile metro-tile-emerald flex flex-col justify-between p-2.5 sm:p-3.5 text-left cursor-pointer"
             >
               <div className="flex items-start justify-between w-full">
-                <Bell className="size-5 sm:size-6 text-amber-400 shrink-0" />
+                <Bell className="size-5 sm:size-6 text-amber-300 shrink-0" />
                 <span className="font-mono text-sm sm:text-lg font-extrabold leading-none text-white tabular-nums">
                   {displayUnreadCount > 0 ? fmtNum(displayUnreadCount) : fmtNum(notifications.data?.items?.length || 0)}
                 </span>
@@ -756,7 +756,7 @@ export function HeroMetroBento({
                 <span className="block text-xs sm:text-sm font-bold text-white leading-tight">
                   {lang === "bn" ? "আপডেট" : "Updates"}
                 </span>
-                <span className="hidden sm:block text-[10.5px] text-white/70 mt-0.5 truncate">
+                <span className="hidden sm:block text-[10.5px] text-white/85 mt-0.5 truncate">
                   {lang === "bn" ? "নতুন পোস্ট ও অনুবাদ" : "Latest posts & sync"}
                 </span>
               </div>
@@ -766,11 +766,11 @@ export function HeroMetroBento({
             <button
               type="button"
               onClick={() => onOpenSearch("")}
-              className="metro-tile metro-tile-teal flex flex-col justify-between p-2.5 sm:p-3.5 text-left cursor-pointer"
+              className="metro-tile metro-tile-emerald flex flex-col justify-between p-2.5 sm:p-3.5 text-left cursor-pointer"
             >
               <div className="flex items-start justify-between w-full">
-                <Search className="size-5 sm:size-6 text-[#99f6e4] shrink-0" />
-                <kbd className="hidden sm:inline-block font-mono text-[10px] font-bold px-1.5 py-0.5 border border-white/25 bg-black/25 text-white/90">
+                <Search className="size-5 sm:size-6 text-[#d4f5ec] shrink-0" />
+                <kbd className="hidden sm:inline-block font-mono text-[10px] font-bold px-1.5 py-0.5 border border-white/25 bg-black/20 text-white/95">
                   ⌘K
                 </kbd>
               </div>
@@ -778,7 +778,7 @@ export function HeroMetroBento({
                 <span className="block text-xs sm:text-sm font-bold text-white leading-tight">
                   {lang === "bn" ? "সার্চ" : "Search"}
                 </span>
-                <span className="hidden sm:block text-[10.5px] text-white/75 mt-0.5 truncate">
+                <span className="hidden sm:block text-[10.5px] text-white/85 mt-0.5 truncate">
                   {lang === "bn" ? "আয়াত, মূলধাতু ও শব্দ" : "Verses, roots & topics"}
                 </span>
               </div>
@@ -787,10 +787,10 @@ export function HeroMetroBento({
             {/* ২গ. বুকমার্ক */}
             <Link
               to="/bookmarks"
-              className="metro-tile metro-tile-orange flex flex-col justify-between p-2.5 sm:p-3.5 text-left"
+              className="metro-tile metro-tile-emerald flex flex-col justify-between p-2.5 sm:p-3.5 text-left"
             >
               <div className="flex items-start justify-between w-full">
-                <Bookmark className="size-5 sm:size-6 text-white fill-white/90 shrink-0" />
+                <Bookmark className="size-5 sm:size-6 text-[#f3dfbe] fill-[#f3dfbe]/90 shrink-0" />
                 <span className="font-mono text-sm sm:text-lg font-extrabold leading-none text-white tabular-nums">
                   {fmtNum(displayBookmarkCount)}
                 </span>
@@ -799,7 +799,7 @@ export function HeroMetroBento({
                 <span className="block text-xs sm:text-sm font-bold text-white leading-tight">
                   {lang === "bn" ? "বুকমার্ক" : "Bookmarks"}
                 </span>
-                <span className="hidden sm:block text-[10.5px] text-[#fff1e6] font-medium mt-0.5 truncate">
+                <span className="hidden sm:block text-[10.5px] text-white/85 font-medium mt-0.5 truncate">
                   {lang === "bn" ? "সংরক্ষিত আয়াত ও নোট" : "Saved verses & reads"}
                 </span>
               </div>
@@ -809,11 +809,11 @@ export function HeroMetroBento({
             <button
               type="button"
               onClick={() => setPolicyModalOpen(true)}
-              className="metro-tile metro-tile-obsidian flex flex-col justify-between p-2.5 sm:p-3.5 text-left cursor-pointer"
+              className="metro-tile metro-tile-emerald flex flex-col justify-between p-2.5 sm:p-3.5 text-left cursor-pointer"
             >
               <div className="flex items-start justify-between w-full">
-                <Check className="size-5 sm:size-6 text-emerald-400 stroke-[2.75] shrink-0" />
-                <span className="font-mono text-[10px] sm:text-[11px] font-bold text-[#d4b483]">
+                <Check className="size-5 sm:size-6 text-[#d4f5ec] stroke-[2.75] shrink-0" />
+                <span className="font-mono text-[10px] sm:text-[11px] font-bold text-[#f3dfbe]">
                   {lang === "bn" ? "৪:৮২" : "4:82"}
                 </span>
               </div>
@@ -821,7 +821,7 @@ export function HeroMetroBento({
                 <span className="block text-xs sm:text-sm font-bold text-white leading-tight">
                   {lang === "bn" ? "যাচাই" : "Verify"}
                 </span>
-                <span className="hidden sm:block text-[10.5px] text-white/70 mt-0.5 truncate">
+                <span className="hidden sm:block text-[10.5px] text-white/85 mt-0.5 truncate">
                   {lang === "bn" ? "বৈপরীত্যহীন নীতি" : "4:82 consistency"}
                 </span>
               </div>
@@ -861,7 +861,7 @@ export function HeroMetroBento({
             </Link>
 
             {/* ৩খ. বাংলা অনুবাদ ও অডিও প্লেয়ার (MP3 Live Preview) */}
-            <div className="metro-tile metro-tile-navy flex flex-col justify-between p-3 sm:p-4 min-h-[112px] sm:min-h-[126px]">
+            <div className="metro-tile metro-tile-emerald flex flex-col justify-between p-3 sm:p-4 min-h-[112px] sm:min-h-[126px]">
               <div className="flex items-center justify-between gap-1.5">
                 <button
                   type="button"
@@ -875,7 +875,7 @@ export function HeroMetroBento({
                       ? "নমুনা তিলাওয়াত শুনুন"
                       : "Play sample recitation"
                   }
-                  className="inline-flex items-center gap-1.5 px-2 py-1 bg-white/15 hover:bg-white/25 border border-white/25 text-white text-[10.5px] font-bold cursor-pointer transition-colors shrink-0"
+                  className="inline-flex items-center gap-1.5 px-2 py-1 bg-black/20 hover:bg-black/35 border border-white/25 text-white text-[10.5px] font-bold cursor-pointer transition-colors shrink-0"
                 >
                   {audioState === "playing" ? (
                     <Pause className="size-3.5 fill-current shrink-0" />
@@ -894,17 +894,17 @@ export function HeroMetroBento({
                       : "Listen"}
                   </span>
                 </button>
-                <span className="font-mono text-[10px] sm:text-[11px] font-extrabold tracking-wider text-[#93c5fd]">
+                <span className="font-mono text-[10px] sm:text-[11px] font-extrabold tracking-wider text-[#f3dfbe]">
                   MP3
                 </span>
               </div>
 
               <Link to="/surah/$id" params={{ id: "1-al-fatihah" }} className="mt-2 block group">
-                <p className="text-xs sm:text-sm font-bold text-white group-hover:text-[#d4b483] transition-colors leading-tight flex items-center gap-1.5">
-                  <Headphones className="size-3.5 shrink-0 opacity-85" />
+                <p className="text-xs sm:text-sm font-bold text-white group-hover:text-[#f3dfbe] transition-colors leading-tight flex items-center gap-1.5">
+                  <Headphones className="size-3.5 shrink-0 opacity-90" />
                   <span>{lang === "bn" ? "বাংলা ও তিলাওয়াত" : "Audio Player"}</span>
                 </p>
-                <p className="text-[10.5px] sm:text-[11px] text-white/75 mt-0.5 leading-snug">
+                <p className="text-[10.5px] sm:text-[11px] text-white/85 mt-0.5 leading-snug">
                   {lang === "bn"
                     ? "মানুষের কণ্ঠে শব্দে শব্দে প্লেয়ার"
                     : "Recitation & word-by-word"}
@@ -912,20 +912,56 @@ export function HeroMetroBento({
               </Link>
             </div>
 
-            {/* ৩গ. আজকের আয়াত (LIVE TILE — স্বয়ংক্রিয়ভাবে আয়াত পরিবর্তন হয়) */}
+            {/* ৩গ. আর্টিক্যাল (Live Rotating Title Tile — আজকের আয়াতের সাথে স্থান বদলকৃত) */}
+            <Link
+              to={"/articles" as any}
+              className="metro-tile metro-tile-emerald col-span-2 flex flex-col justify-between p-3 sm:p-4 min-h-[126px] sm:min-h-[134px]"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <FileText className="size-5 text-[#f3dfbe] shrink-0" />
+                  <span className="text-sm sm:text-base font-bold text-white leading-tight">
+                    {lang === "bn" ? "আর্টিক্যাল" : "Articles"}
+                  </span>
+                </div>
+                <span className="font-mono text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 border border-white/25 bg-black/20 text-[#f3dfbe] shrink-0">
+                  {lang === "bn" ? "গবেষণা" : "ESSAYS"}
+                </span>
+              </div>
+
+              <div key={activeArticleSlide.slug} className="metro-live-slide mt-2 min-h-[56px] flex flex-col justify-between">
+                <p className="text-xs sm:text-sm font-semibold text-white/95 line-clamp-2 leading-snug min-h-[38px]">
+                  {lang === "bn" ? activeArticleSlide.titleBn : activeArticleSlide.titleEn}
+                </p>
+                <span className="inline-flex items-center gap-1 text-[10.5px] sm:text-[11px] text-[#f3dfbe] mt-1 font-medium">
+                  <span>{lang === "bn" ? "সকল গবেষণা প্রবন্ধ দেখুন" : "Browse all research articles"}</span>
+                  <ArrowRight className="size-3 shrink-0" />
+                </span>
+              </div>
+            </Link>
+          </div>
+
+          {/* ৪. নিচের মেট্রো সারিতে আজকের আয়াত ও ৪টি এক্সপ্লোর টাইল */}
+          <div className="col-span-4 lg:col-span-12 grid grid-cols-4 lg:grid-cols-12 gap-2 sm:gap-2.5 lg:gap-3">
+            {/* ৪ক. আজকের আয়াত (LIVE TILE — স্বয়ংক্রিয়ভাবে আয়াত পরিবর্তন হয়) */}
             <div
               onMouseEnter={() => setAyahPaused(true)}
               onMouseLeave={() => setAyahPaused(false)}
-              className="metro-tile metro-tile-emerald col-span-2 flex flex-col justify-between p-3 sm:p-4 min-h-[126px] sm:min-h-[134px]"
+              className="metro-tile metro-tile-emerald col-span-2 row-span-2 lg:col-span-5 lg:row-span-1 flex flex-col justify-between p-2.5 sm:p-4 min-h-[126px]"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1 text-[10.5px] sm:text-xs font-extrabold tracking-wide text-[#d4f5ec] uppercase">
-                  <Sparkles className="size-3.5 text-[#f3dfbe] shrink-0" />
-                  <span>{lang === "bn" ? "আজকের আয়াত (LIVE TILE)" : "VERSE OF THE MOMENT"}</span>
+              <div className="flex items-center justify-between gap-1.5 sm:gap-2">
+                <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-extrabold tracking-wide text-[#d4f5ec] uppercase min-w-0">
+                  <Sparkles className="size-3 sm:size-3.5 text-[#f3dfbe] shrink-0" />
+                  <span className="truncate">
+                    {lang === "bn" ? "আজকের আয়াত" : "TODAY'S VERSE"}
+                  </span>
+                  <span className="hidden sm:inline shrink-0">
+                    {lang === "bn" ? " (LIVE TILE)" : " (LIVE TILE)"}
+                  </span>
                 </span>
 
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="text-[11px] sm:text-xs font-bold text-[#f3dfbe]">
+                <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                  <span className="text-[10px] sm:text-xs font-bold text-[#f3dfbe] whitespace-nowrap">
                     {lang === "bn" ? activeAyahSlide.refBn : activeAyahSlide.refEn}
                   </span>
                   <div className="flex items-center border border-white/20 bg-black/20">
@@ -937,7 +973,7 @@ export function HeroMetroBento({
                       aria-label={lang === "bn" ? "পূর্ববর্তী আয়াত" : "Previous verse"}
                       className="p-0.5 hover:bg-white/15 text-white/85 cursor-pointer"
                     >
-                      <ChevronLeft className="size-3.5" />
+                      <ChevronLeft className="size-3 sm:size-3.5" />
                     </button>
                     <button
                       type="button"
@@ -947,7 +983,7 @@ export function HeroMetroBento({
                       aria-label={lang === "bn" ? "পরবর্তী আয়াত" : "Next verse"}
                       className="p-0.5 hover:bg-white/15 text-white/85 cursor-pointer"
                     >
-                      <ChevronRight className="size-3.5" />
+                      <ChevronRight className="size-3 sm:size-3.5" />
                     </button>
                   </div>
                 </div>
@@ -960,12 +996,12 @@ export function HeroMetroBento({
                   id: getSurahSlugParam(activeAyahSlide.surah),
                   ayah: String(activeAyahSlide.ayah),
                 }}
-                className="metro-live-slide group block mt-2"
+                className="metro-live-slide group block mt-1.5 sm:mt-2"
               >
-                <p className="text-sm sm:text-base font-bold text-white group-hover:text-[#f3dfbe] transition-colors leading-snug line-clamp-2">
+                <p className="text-xs sm:text-base font-bold text-white group-hover:text-[#f3dfbe] transition-colors leading-snug line-clamp-3 sm:line-clamp-2 min-h-[38px]">
                   {lang === "bn" ? activeAyahSlide.quoteBn : activeAyahSlide.quoteEn}
                 </p>
-                <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-white/85">
+                <div className="mt-1 sm:mt-1.5 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-white/85">
                   <span className="truncate">
                     {lang === "bn"
                       ? `${activeAyahSlide.tagBn} • শব্দমূল ও অনুবাদ পড়ুন →`
@@ -977,37 +1013,6 @@ export function HeroMetroBento({
                 </div>
               </Link>
             </div>
-          </div>
-
-          {/* ৪. নিচের মেট্রো সারিতে আর্টিকেল ও ৪টি এক্সপ্লোর টাইল */}
-          <div className="col-span-4 lg:col-span-12 grid grid-cols-4 lg:grid-cols-12 gap-2 sm:gap-2.5 lg:gap-3">
-            {/* ৪ক. আর্টিকেল ও তাফসীর (Live Rotating Title Tile) */}
-            <Link
-              to={"/articles" as any}
-              className="metro-tile metro-tile-obsidian col-span-2 row-span-2 lg:col-span-5 lg:row-span-1 flex flex-col justify-between p-3 sm:p-4 min-h-[126px]"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <FileText className="size-5 text-[#93c5fd] shrink-0" />
-                  <span className="text-sm sm:text-base font-bold text-white leading-tight">
-                    {lang === "bn" ? "আর্টিকেল ও তাফসীর" : "Articles & Research"}
-                  </span>
-                </div>
-                <span className="font-mono text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 border border-white/20 bg-white/10 text-[#d4b483] shrink-0">
-                  {lang === "bn" ? "গবেষণা" : "ESSAYS"}
-                </span>
-              </div>
-
-              <div key={activeArticleSlide.slug} className="metro-live-slide mt-2 min-h-[56px] flex flex-col justify-between">
-                <p className="text-xs sm:text-sm font-semibold text-white/95 line-clamp-2 leading-snug min-h-[38px]">
-                  {lang === "bn" ? activeArticleSlide.titleBn : activeArticleSlide.titleEn}
-                </p>
-                <span className="inline-flex items-center gap-1 text-[10.5px] sm:text-[11px] text-[#93c5fd] mt-1 font-medium">
-                  <span>{lang === "bn" ? "সকল গবেষণা প্রবন্ধ দেখুন" : "Browse all research articles"}</span>
-                  <ArrowRight className="size-3 shrink-0" />
-                </span>
-              </div>
-            </Link>
 
             {/* ৪খ. অভিধান, ফটোকার্ড, বিষয়সমূহ / ড্যাশবোর্ড / সেটিংস / তথ্য */}
             <div className="col-span-2 row-span-2 lg:col-span-7 lg:row-span-1 grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5 lg:gap-3">
@@ -1021,7 +1026,7 @@ export function HeroMetroBento({
                   <span className="block text-xs sm:text-sm font-bold text-white leading-tight">
                     {lang === "bn" ? "অভিধান" : "Lexicon"}
                   </span>
-                  <span className="hidden sm:block text-[10.5px] text-white/75 mt-0.5 truncate">
+                  <span className="hidden sm:block text-[10.5px] text-white/85 mt-0.5 truncate">
                     {lang === "bn" ? "১,৬৪২+ আরবি মূল" : "1,642+ Arabic roots"}
                   </span>
                 </div>
@@ -1030,30 +1035,30 @@ export function HeroMetroBento({
               {/* ফটোকার্ড */}
               <Link
                 to="/photocard"
-                className="metro-tile metro-tile-navy flex flex-col justify-between p-2.5 sm:p-3.5"
+                className="metro-tile metro-tile-emerald flex flex-col justify-between p-2.5 sm:p-3.5"
               >
                 <ImageIcon className="size-5 sm:size-6 text-[#fbbf24] shrink-0" />
                 <div>
                   <span className="block text-xs sm:text-sm font-bold text-white leading-tight">
                     {lang === "bn" ? "ফটোকার্ড" : "Photo Card"}
                   </span>
-                  <span className="hidden sm:block text-[10.5px] text-white/75 mt-0.5 truncate">
+                  <span className="hidden sm:block text-[10.5px] text-white/85 mt-0.5 truncate">
                     {lang === "bn" ? "আয়াত কার্ড তৈরি" : "Shareable Ayah cards"}
                   </span>
                 </div>
               </Link>
 
-              {/* বিষয়ভিত্তিক হাব (মোবাইলে সেটিংস / ড্যাশবোর্ড + ডেস্কটপে বিষয়সমূহ) */}
+              {/* বিষয়ভিত্তিক হাব */}
               <Link
                 to="/topics"
-                className="metro-tile metro-tile-obsidian flex flex-col justify-between p-2.5 sm:p-3.5"
+                className="metro-tile metro-tile-emerald flex flex-col justify-between p-2.5 sm:p-3.5"
               >
-                <Compass className="size-5 sm:size-6 text-[#d4b483] shrink-0" />
+                <Compass className="size-5 sm:size-6 text-[#f3dfbe] shrink-0" />
                 <div>
                   <span className="block text-xs sm:text-sm font-bold text-white leading-tight">
                     {lang === "bn" ? "বিষয়সমূহ" : "Topics"}
                   </span>
-                  <span className="hidden sm:block text-[10.5px] text-white/75 mt-0.5 truncate">
+                  <span className="hidden sm:block text-[10.5px] text-white/85 mt-0.5 truncate">
                     {lang === "bn" ? "২৩টি বৈজ্ঞানিক হাব" : "23 thematic hubs"}
                   </span>
                 </div>
