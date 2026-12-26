@@ -57,7 +57,7 @@ export function BackToTop() {
     <div
       id="quick-scroll-nav"
       data-testid="quick-scroll-nav"
-      className="fixed bottom-16 right-2 sm:bottom-20 sm:right-3 lg:bottom-6 lg:right-3.5 z-40 flex flex-col items-center rounded-xl border border-border/80 bg-card/85 text-foreground backdrop-blur-md shadow-md transition-all duration-300 hover:border-primary/50 hover:shadow-xl p-0.5"
+      className="fixed bottom-[70px] right-2 sm:bottom-20 sm:right-3 lg:bottom-6 lg:right-3.5 z-40 flex flex-col items-center rounded-xl border border-border/80 bg-card/85 text-foreground backdrop-blur-md shadow-md transition-all duration-300 hover:border-primary/50 hover:shadow-xl p-0.5"
     >
       <button
         id="scroll-to-top"

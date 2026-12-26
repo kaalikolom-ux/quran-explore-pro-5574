@@ -1364,7 +1364,6 @@ export function SiteHeader() {
                 <LayoutGrid className="size-4" />
               </Link>
             )}
-            {renderNativeVaultButton("mobile-vault-button")}
             {user ? (
               <AccountProfileMenu
                 variant="mobile"
@@ -1400,26 +1399,15 @@ export function SiteHeader() {
           </div>
         </div>
 
-        {/* মোবাইল ভিউ: লোগোর নিচে ৫-কলাম বিশিষ্ট ফিক্সড/স্টিকি টপ সাব-হেডার বার */}
+        {/* মোবাইল ভিউ: লোগোর নিচে পরিচ্ছন্ন টপ সাব-হেডার বার (ডার্ক মোড অপশন ছাড়া) */}
         <div
           aria-label="Mobile Top Sub-Navigation"
           className="lg:hidden w-full h-11 bg-black backdrop-blur-md border-t border-white/15 flex items-center justify-around px-2 shadow-2xs"
         >
-          {/* ১. Theme */}
-          <button
-            type="button"
-            onClick={cycleTheme}
-            title={getThemeDetails().title}
-            aria-label={lang === "bn" ? `থিম ${getThemeDetails().num} পরিবর্তন করুন` : `Toggle Theme ${getThemeDetails().num}`}
-            className="relative golden-hover flex size-10 items-center justify-center rounded-xl text-[#e0ceba] transition-all cursor-pointer group active:scale-95"
-          >
-            <span className="transition-transform duration-200 group-hover:scale-115 [&>svg]:size-5 [&>svg]:text-current">
-              <Sun className="size-4 text-[#e0ceba] dark:hidden" />
-              <Moon className="hidden size-4 text-[#e0ceba] dark:block" />
-            </span>
-          </button>
+          {/* নেটিভ Android অ্যাপে অফলাইন অডিও ভল্ট বাটন (মোবাইল ব্রাউজারে অনুপস্থিত) */}
+          {renderNativeVaultButton("mobile-vault-button")}
 
-          {/* ২. Language */}
+          {/* Language */}
           {headerSettings?.showLangSwitch !== false && (
             <button
               type="button"

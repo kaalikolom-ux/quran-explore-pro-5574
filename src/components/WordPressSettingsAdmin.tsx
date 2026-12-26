@@ -2028,7 +2028,7 @@ export function WordPressSettingsAdmin({
 
             {/* Eye-Comfort Themes & Typography Section */}
             <div className="pt-5 border-t border-border space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="hidden lg:flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
                   <Eye className="size-4 text-[#2271b1]" />
                   <span>চক্ষু-বান্ধব থিম ও ফন্ট সাইজ কাস্টমাইজেশন</span>
@@ -2038,8 +2038,15 @@ export function WordPressSettingsAdmin({
                 </span>
               </div>
 
-              {/* 2 Eye Comfort Themes */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
+              <div className="flex lg:hidden items-center justify-between">
+                <h3 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
+                  <Eye className="size-4 text-[#2271b1]" />
+                  <span>ফন্ট সাইজ কাস্টমাইজেশন</span>
+                </h3>
+              </div>
+
+              {/* 2 Eye Comfort Themes (Desktop only — Mobile is strictly Light mode) */}
+              <div className="hidden lg:grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
                 {/* Option 1: Warm Parchment & Emerald Light */}
                 <button
                   type="button"

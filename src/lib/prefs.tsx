@@ -49,7 +49,7 @@ export type Prefs = DisplayLayers & {
 export function isMobileViewport(): boolean {
   if (typeof window === "undefined") return true;
   return Boolean(
-    window.innerWidth < 768 ||
+    window.innerWidth < 1024 ||
       (window as any).QuranNative ||
       (typeof navigator !== "undefined" && navigator.userAgent.includes("QuranExplorer"))
   );
@@ -250,9 +250,12 @@ export function getStoredSurahAudioPermissions(): SurahAudioPermissions {
 
 export function getStoredPrefs(): Prefs {
   if (typeof window === "undefined") return DEFAULT_PREFS;
-  const savedUserChoice = getSavedUserThemeChoice();
+  const mobileVp = isMobileViewport();
+  const savedUserChoice = mobileVp ? null : getSavedUserThemeChoice();
   const vpDefaultMode = getViewportDefaultThemeMode();
-  const activeMode: ThemeMode = savedUserChoice ?? sessionThemeOverride ?? vpDefaultMode;
+  const activeMode: ThemeMode = mobileVp
+    ? "sepia"
+    : savedUserChoice ?? sessionThemeOverride ?? vpDefaultMode;
   const vpFallback: Prefs = {
     ...DEFAULT_PREFS,
     themeMode: activeMode,
@@ -320,14 +323,18 @@ export function getStoredPrefs(): Prefs {
 
 export function savePrefs(newPrefs: Prefs) {
   if (typeof window === "undefined") return;
+  const mobileVp = isMobileViewport();
   const savedChoice = getSavedUserThemeChoice();
   const explicitFromNew: ThemeMode | null =
+    !mobileVp &&
     newPrefs._themeUserSelected === true &&
     (newPrefs.themeMode === "dark" || newPrefs.themeMode === "sepia")
       ? newPrefs.themeMode
       : null;
   const effectiveUserChoice = explicitFromNew ?? savedChoice;
-  const resolvedMode: ThemeMode = effectiveUserChoice ?? getViewportDefaultThemeMode();
+  const resolvedMode: ThemeMode = mobileVp
+    ? "sepia"
+    : effectiveUserChoice ?? getViewportDefaultThemeMode();
   const persistedPrefs: Prefs = {
     ...newPrefs,
     themeMode: resolvedMode,
@@ -335,7 +342,7 @@ export function savePrefs(newPrefs: Prefs) {
     _themeViewportDefaultV3: true,
     _themeUserSelected: Boolean(effectiveUserChoice),
   };
-  if (effectiveUserChoice) {
+  if (effectiveUserChoice && !mobileVp) {
     try {
       localStorage.setItem(USER_THEME_STORAGE_KEY, effectiveUserChoice);
     } catch {}
@@ -392,6 +399,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   // Desktop dark mode / stored client prefs never cause React hydration mismatch (#418).
   // The pre-paint <head> script already sets html.dark / .theme-sepia at 0ms.
   const [prefs, setPrefsState] = useState<Prefs>(DEFAULT_PREFS);
+  const [mobileViewport, setMobileViewport] = useState<boolean>(false);
   const [publicPermissions, setPublicPermissions] = useState<PublicDisplayPermissions>(DEFAULT_PUBLIC_PERMISSIONS);
   const [surahAudioPermissions, setSurahAudioPermissions] = useState<SurahAudioPermissions>({});
   const [userPermissions, setUserPermissions] = useState<PublicDisplayPermissions | null>(null);
@@ -407,6 +415,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
       setter((prev) => (JSON.stringify(prev) === JSON.stringify(nextVal) ? prev : nextVal));
     };
     const handleUpdate = () => {
+      setMobileViewport(isMobileViewport());
       syncIfChanged(setPrefsState, getStoredPrefs());
       syncIfChanged(setPublicPermissions, getStoredPublicPermissions());
       syncIfChanged(setSurahAudioPermissions, getStoredSurahAudioPermissions());
@@ -709,7 +718,11 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const themeMode: ThemeMode = prefs.themeMode === "dark" ? "dark" : "sepia";
+  const themeMode: ThemeMode = mobileViewport
+    ? "sepia"
+    : prefs.themeMode === "dark"
+      ? "dark"
+      : "sepia";
 
   useEffect(() => {
     if (!hasSyncedClientPrefsRef.current) return;
@@ -728,19 +741,15 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
     }
   }, [themeMode]);
 
-  // Preserve user-selected theme across resizes and bfcache returns (persisted pageshow)
+  // Enforce strict light mode on mobile (< 1024px) while preserving user-selected desktop theme across resizes and bfcache returns
   useEffect(() => {
     const syncViewportTheme = () => {
-      if (sessionThemeOverride !== null || getSavedUserThemeChoice() !== null) return;
-      const current = getStoredPrefs();
-      const vpMode = getViewportDefaultThemeMode();
-      if (current.themeMode !== vpMode || current.dark !== (vpMode === "dark")) {
-        setPrefsState({ ...current, themeMode: vpMode, dark: vpMode === "dark" });
-      }
-    };
-    const handlePageShow = () => {
-      const savedChoice = getSavedUserThemeChoice();
-      const resolved: ThemeMode = savedChoice ?? sessionThemeOverride ?? getViewportDefaultThemeMode();
+      const mobileVp = isMobileViewport();
+      setMobileViewport((prev) => (prev === mobileVp ? prev : mobileVp));
+      const savedChoice = mobileVp ? null : getSavedUserThemeChoice();
+      const resolved: ThemeMode = mobileVp
+        ? "sepia"
+        : savedChoice ?? sessionThemeOverride ?? getViewportDefaultThemeMode();
       const current = getStoredPrefs();
       if (current.themeMode !== resolved || current.dark !== (resolved === "dark")) {
         setPrefsState({
@@ -758,11 +767,17 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
         metaThemeColor.setAttribute("content", resolved === "dark" ? "#222220" : "#cfb89e");
       }
     };
+    const mql =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia("(max-width: 1023px)")
+        : null;
+    mql?.addEventListener?.("change", syncViewportTheme);
     window.addEventListener("resize", syncViewportTheme);
-    window.addEventListener("pageshow", handlePageShow);
+    window.addEventListener("pageshow", syncViewportTheme);
     return () => {
+      mql?.removeEventListener?.("change", syncViewportTheme);
       window.removeEventListener("resize", syncViewportTheme);
-      window.removeEventListener("pageshow", handlePageShow);
+      window.removeEventListener("pageshow", syncViewportTheme);
     };
   }, []);
 
@@ -976,19 +991,23 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
   };
 
   const applyExplicitTheme = (newMode: ThemeMode) => {
-    const isDark = newMode === "dark";
-    sessionThemeOverride = newMode;
-    try {
-      localStorage.setItem(USER_THEME_STORAGE_KEY, newMode);
-    } catch {}
+    const mobileVp = isMobileViewport();
+    const effectiveMode: ThemeMode = mobileVp ? "sepia" : newMode;
+    const isDark = effectiveMode === "dark";
+    if (!mobileVp) {
+      sessionThemeOverride = effectiveMode;
+      try {
+        localStorage.setItem(USER_THEME_STORAGE_KEY, effectiveMode);
+      } catch {}
+    }
     lastLocalPrefMutationRef.current = Date.now();
     const current = getStoredPrefs();
     const updated: Prefs = {
       ...current,
       dark: isDark,
-      themeMode: newMode,
+      themeMode: effectiveMode,
       _themeViewportDefaultV3: true,
-      _themeUserSelected: true,
+      _themeUserSelected: !mobileVp,
     };
     setPrefsState(updated);
     savePrefs(updated);
@@ -1210,7 +1229,7 @@ export function PrefsProvider({ children }: { children: React.ReactNode }) {
         userPermissions,
         surahAudioPermissions,
         lang: prefs.lang,
-        dark: prefs.dark,
+        dark: themeMode === "dark",
         themeMode,
         setDark,
         setThemeMode,

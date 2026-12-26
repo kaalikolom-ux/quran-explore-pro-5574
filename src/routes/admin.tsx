@@ -1702,7 +1702,7 @@ function AdminPage() {
                   : "এডমিন ও ওয়েবসাইটে লাইট থিম সক্রিয় হয়েছে"
               );
             }}
-            className="flex items-center gap-1.5 h-8 sm:h-9 px-2 sm:px-3 rounded-lg text-xs font-semibold cursor-pointer transition-all border border-[#b88e58]/45 bg-[#b88e58]/15 text-[#8e5a07] dark:text-[#ecd599] hover:bg-[#b88e58]/25 whitespace-nowrap shrink-0"
+            className="hidden lg:flex items-center gap-1.5 h-8 sm:h-9 px-2 sm:px-3 rounded-lg text-xs font-semibold cursor-pointer transition-all border border-[#b88e58]/45 bg-[#b88e58]/15 text-[#8e5a07] dark:text-[#ecd599] hover:bg-[#b88e58]/25 whitespace-nowrap shrink-0"
             title={dark ? "লাইট থিমে পরিবর্তন করুন" : "ডার্ক থিমে পরিবর্তন করুন"}
           >
             {dark ? <Sun className="size-3.5 shrink-0" /> : <Moon className="size-3.5 shrink-0" />}
@@ -2206,7 +2206,7 @@ function AdminPage() {
                     <button
                       type="button"
                       onClick={() => setThemeMode(dark ? "sepia" : "dark")}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#b88e58]/45 bg-white/75 dark:bg-[#0d0e10]/85 hover:bg-white dark:hover:bg-[#1a1b1f] text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599] transition-colors cursor-pointer shadow-2xs"
+                      className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#b88e58]/45 bg-white/75 dark:bg-[#0d0e10]/85 hover:bg-white dark:hover:bg-[#1a1b1f] text-[11px] font-semibold text-[#8e5a07] dark:text-[#ecd599] transition-colors cursor-pointer shadow-2xs"
                       title={dark ? "লাইট থিম চালু করুন" : "ডার্ক থিম চালু করুন"}
                     >
                       {dark ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}

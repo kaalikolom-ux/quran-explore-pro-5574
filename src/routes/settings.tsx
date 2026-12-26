@@ -497,8 +497,8 @@ function SettingsPage() {
         </div>
       )}
 
-      {/* ১. চক্ষু-বান্ধব থিম ও আলোর তীব্রতা (Eye-Comfort & Theme Selection) */}
-      <div className="space-y-3">
+      {/* ১. চক্ষু-বান্ধব থিম ও আলোর তীব্রতা (Eye-Comfort & Theme Selection — শুধুমাত্র ডেস্কটপ ভিউ) */}
+      <div className="hidden lg:block space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <Eye className="size-4 text-primary" />

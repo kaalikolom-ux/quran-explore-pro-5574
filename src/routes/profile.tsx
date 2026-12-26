@@ -295,7 +295,7 @@ function ProfilePage() {
 
           {/* ভাষা, থিম, ও ফন্ট সাইজ কন্ট্রোল */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="rounded-xl border border-border/60 bg-background/60 p-3 flex items-center justify-between gap-2">
+            <div className="flex rounded-xl border border-border/60 bg-background/60 p-3 items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
                 <Languages className="size-4 text-primary" />
                 <span>{lang === "bn" ? "অ্যাপের ভাষা" : "Interface Language"}</span>
@@ -318,7 +318,7 @@ function ProfilePage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-border/60 bg-background/60 p-3 flex items-center justify-between gap-2">
+            <div className="hidden lg:flex rounded-xl border border-border/60 bg-background/60 p-3 items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
                 {themeMode === "dark" ? (
                   <Moon className="size-4 text-primary" />
@@ -353,7 +353,7 @@ function ProfilePage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-border/60 bg-background/60 p-3 flex items-center justify-between gap-2">
+            <div className="flex rounded-xl border border-border/60 bg-background/60 p-3 items-center justify-between gap-2">
               <span className="text-xs font-semibold text-foreground">
                 {lang === "bn" ? "আরবি ফন্ট সাইজ" : "Arabic Font Size"}
               </span>
@@ -380,7 +380,7 @@ function ProfilePage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-border/60 bg-background/60 p-3 flex items-center justify-between gap-2">
+            <div className="flex rounded-xl border border-border/60 bg-background/60 p-3 items-center justify-between gap-2">
               <span className="text-xs font-semibold text-foreground">
                 {lang === "bn" ? "অনুবাদ ফন্ট সাইজ" : "Translation Font Size"}
               </span>
@@ -407,7 +407,7 @@ function ProfilePage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-border/60 bg-background/60 p-3 flex items-center justify-between gap-2">
+            <div className="flex rounded-xl border border-border/60 bg-background/60 p-3 items-center justify-between gap-2">
               <label htmlFor="profile-wbw-mode" className="text-xs font-semibold text-foreground">
                 {lang === "bn" ? "শব্দে শব্দে অর্থ মোড" : "Word-by-Word Mode"}
               </label>

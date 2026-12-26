@@ -268,7 +268,7 @@ export function ArticleNextReadSlideIn({
           ? { right: `${rightOffset}px` }
           : undefined
       }
-      className={`fixed bottom-16 right-12 sm:bottom-20 sm:right-14 lg:bottom-6 lg:right-14 z-30 w-[calc(100vw-68px)] max-w-[330px] sm:w-[340px] sm:max-w-[340px] transition-all duration-500 ease-out select-none ${
+      className={`fixed bottom-[70px] right-12 sm:bottom-20 sm:right-14 lg:bottom-6 lg:right-14 z-45 lg:z-30 w-[calc(100vw-68px)] max-w-[330px] sm:w-[340px] sm:max-w-[340px] transition-all duration-500 ease-out select-none ${
         isVisible
           ? "opacity-100 translate-y-0 pointer-events-auto scale-100"
           : "opacity-0 translate-y-6 pointer-events-none scale-95"

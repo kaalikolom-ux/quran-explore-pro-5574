@@ -650,7 +650,7 @@ export function WordPressDashboardOverview({
 
                 <div className="mt-4 pt-3 border-t border-[#c4aa82]/30 dark:border-[#b88e58]/20 text-[11px] text-[#646970] dark:text-[#a7aaad] flex items-center justify-between">
                   <span>চলমান ইঞ্জিন: <strong className="text-foreground">Cloudflare Edge Workers + React 19</strong></span>
-                  <span>থিম: <strong className="text-foreground">{dark ? "ডার্ক মোড (Dark)" : "লাইট মোড (Light)"}</strong></span>
+                  <span className="hidden lg:inline">থিম: <strong className="text-foreground">{dark ? "ডার্ক মোড (Dark)" : "লাইট মোড (Light)"}</strong></span>
                 </div>
               </div>
             </div>
