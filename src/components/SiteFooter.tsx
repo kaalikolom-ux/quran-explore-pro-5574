@@ -197,13 +197,13 @@ export function SiteFooter() {
                     <span>{lang === "en" ? "Onnesha" : "অন্বেষা"}</span>
                   </Link>
                   <a
-                    href="/downloads/QURAAN-BD-v7.0.11.apk"
-                    download="QURAAN-BD-v7.0.11.apk"
+                    href="/downloads/QURAAN-BD-v7.2.11.apk"
+                    download="QURAAN-BD-v7.2.11.apk"
                     className="footer-cta-link text-[#e0ceba]"
-                    title={lang === "en" ? "Download QURAAN-BD-v7.0.11.apk (1.20 MB)" : "QURAAN-BD-v7.0.11.apk ডাউনলোড করুন (১.২০ MB)"}
+                    title={lang === "en" ? "Download QURAAN-BD-v7.2.11.apk (1.23 MB)" : "QURAAN-BD-v7.2.11.apk ডাউনলোড করুন (১.২৩ MB)"}
                   >
                     <Download className="size-3.5 shrink-0" aria-hidden="true" />
-                    <span>{lang === "en" ? "Android APK (v7.0.11)" : "অ্যান্ড্রয়েড APK (v7.0.11)"}</span>
+                    <span>{lang === "en" ? "Android APK (v7.2.11)" : "অ্যান্ড্রয়েড APK (v7.2.11)"}</span>
                   </a>
                   {menu.data
                     ?.filter(
