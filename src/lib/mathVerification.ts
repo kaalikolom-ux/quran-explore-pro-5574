@@ -86,8 +86,10 @@ export function generateMathChallenge(): MathChallenge {
 export function toEnDigits(input: string): string {
   let normalized = input.normalize("NFC");
   for (let i = 0; i < 10; i++) {
-    normalized = normalized.replaceAll(BENGALI_DIGITS[i], String(i));
-    normalized = normalized.replaceAll(ARABIC_INDIC_DIGITS[i], String(i));
+    const bnDigit = BENGALI_DIGITS[i];
+    const arDigit = ARABIC_INDIC_DIGITS[i];
+    if (bnDigit) normalized = normalized.replaceAll(bnDigit, String(i));
+    if (arDigit) normalized = normalized.replaceAll(arDigit, String(i));
   }
   return normalized;
 }
@@ -107,7 +109,6 @@ export function parseMathVerificationAnswer(input: string): number | null {
   }
 
   const normalizedWord = trimmed.normalize("NFC").toLowerCase().replace(/\s+/g, "");
-  return Object.prototype.hasOwnProperty.call(NUMBER_WORD_MAP, normalizedWord)
-    ? NUMBER_WORD_MAP[normalizedWord]
-    : null;
+  const matched = NUMBER_WORD_MAP[normalizedWord];
+  return typeof matched === "number" ? matched : null;
 }
