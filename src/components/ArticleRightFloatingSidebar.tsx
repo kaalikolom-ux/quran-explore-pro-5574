@@ -41,6 +41,7 @@ interface ArticleRightFloatingSidebarProps {
   slug: string;
   lang: "bn" | "en";
   isAdmin: boolean;
+  variant?: "floating-rail" | "horizontal-rows";
   categoryName?: string | null;
   authorName?: string | null;
   isPublishing?: boolean;
@@ -54,6 +55,7 @@ interface ArticleRightFloatingSidebarProps {
 
 interface RightRailItemConfig {
   id: string;
+  shortLabel?: string;
   icon: React.ReactNode;
   badgeText?: string;
   tooltipTitle: string;
@@ -83,6 +85,7 @@ export function ArticleRightFloatingSidebar({
   slug,
   lang,
   isAdmin,
+  variant = "floating-rail",
   isPublishing = false,
   isTrashing = false,
   isMobileFloatingEnabled = false,
@@ -141,6 +144,7 @@ export function ArticleRightFloatingSidebar({
   const statItems: RightRailItemConfig[] = [
     {
       id: "live-readers",
+      shortLabel: lang === "bn" ? "লাইভ" : "Live",
       icon: (
         <span className="relative inline-flex items-center justify-center">
           <Activity className="size-4 shrink-0" />
@@ -167,6 +171,7 @@ export function ArticleRightFloatingSidebar({
     },
     {
       id: "total-readers",
+      shortLabel: lang === "bn" ? "পাঠক" : "Readers",
       icon: <Users className="size-4 shrink-0" />,
       badgeText: fmtNum(summary.totalSessions),
       tooltipTitle: lang === "bn" ? "মোট পাঠক ও সেশন" : "Total Readers",
@@ -182,6 +187,7 @@ export function ArticleRightFloatingSidebar({
     },
     {
       id: "avg-read-time",
+      shortLabel: lang === "bn" ? "সময়" : "Time",
       icon: <Clock className="size-4 shrink-0" />,
       badgeText: fmtDurShort(summary.avgDurationSeconds),
       tooltipTitle: lang === "bn" ? "গড় ও মোট পঠন সময়" : "Reading Duration",
@@ -197,6 +203,7 @@ export function ArticleRightFloatingSidebar({
     },
     {
       id: "page-views",
+      shortLabel: lang === "bn" ? "ভিউ" : "Views",
       icon: <Eye className="size-4 shrink-0" />,
       badgeText: fmtNum(summary.totalPageViews),
       tooltipTitle: lang === "bn" ? "মোট পেজ ভিউ" : "Total Page Views",
@@ -212,6 +219,7 @@ export function ArticleRightFloatingSidebar({
     },
     {
       id: "detailed-analytics",
+      shortLabel: lang === "bn" ? "অ্যানালিটিক্স" : "Analytics",
       icon: <Globe className="size-4 shrink-0" />,
       badgeText: "↗",
       tooltipTitle: lang === "bn" ? "পূর্ণ অ্যানালিটিক্স ও পাঠক" : "Full Analytics",
@@ -233,6 +241,7 @@ export function ArticleRightFloatingSidebar({
     ? [
         {
           id: "admin-edit",
+          shortLabel: lang === "bn" ? "এডিট" : "Edit",
           icon: <Edit3 className="size-4 shrink-0" />,
           badgeText: "Edit",
           tooltipTitle: "এই পেজেই এডিট (Ctrl+E)",
@@ -245,6 +254,7 @@ export function ArticleRightFloatingSidebar({
         },
         {
           id: "admin-publish",
+          shortLabel: lang === "bn" ? "অবস্থা" : "Status",
           icon: isPublishing ? (
             <Loader2 className="size-4 animate-spin shrink-0" />
           ) : isPublished ? (
@@ -268,6 +278,7 @@ export function ArticleRightFloatingSidebar({
         },
         {
           id: "admin-mobile-popup",
+          shortLabel: lang === "bn" ? "পপআপ" : "Popup",
           icon: <Smartphone className="size-4 shrink-0" />,
           badgeText: isMobileFloatingEnabled ? "ON" : "OFF",
           tooltipTitle: "মোবাইল ভাসমান পপআপ",
@@ -284,6 +295,7 @@ export function ArticleRightFloatingSidebar({
         },
         {
           id: "admin-dashboard",
+          shortLabel: lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard",
           icon: <Settings className="size-4 shrink-0" />,
           badgeText: "WP",
           tooltipTitle: "অ্যাডমিন ড্যাশবোর্ড",
@@ -296,6 +308,7 @@ export function ArticleRightFloatingSidebar({
         },
         {
           id: "admin-trash",
+          shortLabel: lang === "bn" ? "ট্র্যাশ" : "Trash",
           icon: isTrashing ? (
             <Loader2 className="size-4 animate-spin shrink-0" />
           ) : (
@@ -314,14 +327,21 @@ export function ArticleRightFloatingSidebar({
       ]
     : [];
 
+  const isHorizontal = variant === "horizontal-rows";
+
   const renderRailItem = (item: RightRailItemConfig) => {
     const content = (
       <>
         {item.icon}
+        {isHorizontal && item.shortLabel && (
+          <span>{item.shortLabel}</span>
+        )}
         {item.badgeText !== undefined && (
           <span
             data-right-rail-badge={item.id}
-            className={`inline-flex items-center justify-center min-w-[38px] h-[22px] px-2 rounded-full border text-[11px] font-bold leading-none tabular-nums whitespace-nowrap ${item.badgeClass}`}
+            className={`inline-flex items-center justify-center ${
+              isHorizontal ? "min-w-[24px] h-[18px] px-1.5 text-[10px]" : "min-w-[38px] h-[22px] px-2 text-[11px]"
+            } rounded-full border font-bold leading-none tabular-nums whitespace-nowrap ${item.badgeClass}`}
           >
             {item.badgeText}
           </span>
@@ -329,7 +349,9 @@ export function ArticleRightFloatingSidebar({
       </>
     );
 
-    const buttonClass = `flex w-full items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all duration-150 hover:scale-[1.03] active:scale-95 cursor-pointer disabled:opacity-60 ${item.pillClass}`;
+    const buttonClass = isHorizontal
+      ? `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-150 hover:scale-[1.02] active:scale-95 cursor-pointer disabled:opacity-60 ${item.pillClass}`
+      : `flex w-full items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all duration-150 hover:scale-[1.03] active:scale-95 cursor-pointer disabled:opacity-60 ${item.pillClass}`;
 
     return (
       <div key={item.id} className="relative group" data-right-rail-item={item.id}>
@@ -355,11 +377,15 @@ export function ArticleRightFloatingSidebar({
           </button>
         )}
 
-        {/* বাম পাশে ফ্লোটিং ইনফরমেশন টুলটিপ (Hover / Focus-Visible) */}
+        {/* হোভার / ফোকাস ইনফরমেশন টুলটিপ */}
         <div
           role="tooltip"
           data-right-rail-tooltip={item.id}
-          className="pointer-events-none opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:translate-x-0 transition-all duration-150 absolute right-full mr-2.5 top-1/2 -translate-y-1/2 z-50 w-56 rounded-xl border border-[#c4aa82]/70 dark:border-[#b88e58]/45 bg-[#1b1f1d] text-[#f4ede2] dark:bg-[#fbf7f0] dark:text-[#17201c] px-3 py-2 shadow-2xl text-left"
+          className={`pointer-events-none opacity-0 transition-all duration-150 absolute z-50 w-56 rounded-xl border border-[#c4aa82]/70 dark:border-[#b88e58]/45 bg-[#1b1f1d] text-[#f4ede2] dark:bg-[#fbf7f0] dark:text-[#17201c] px-3 py-2 shadow-2xl text-left ${
+            isHorizontal
+              ? "left-1/2 -translate-x-1/2 bottom-full mb-2 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0"
+              : "right-full mr-2.5 top-1/2 -translate-y-1/2 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-within:opacity-100 group-focus-within:translate-x-0"
+          }`}
         >
           <p className="text-[11px] font-bold leading-snug text-[#ecd599] dark:text-[#083c32]">
             {item.tooltipTitle}
@@ -372,48 +398,91 @@ export function ArticleRightFloatingSidebar({
     );
   };
 
+  const renderPanel = ({
+    railId,
+    rowId,
+    borderClass,
+    titleIcon,
+    titleText,
+    subtitleText,
+    titleColorClass,
+    items,
+  }: {
+    railId: string;
+    rowId: string;
+    borderClass: string;
+    titleIcon: React.ReactNode;
+    titleText: string;
+    subtitleText: string;
+    titleColorClass: string;
+    items: RightRailItemConfig[];
+  }) => (
+    <div
+      data-right-rail={railId}
+      data-admin-row={isHorizontal ? rowId : undefined}
+      className={
+        isHorizontal
+          ? `relative z-20 flex flex-col md:flex-row md:items-center md:justify-between gap-3 rounded-2xl border ${borderClass} bg-card/95 p-3.5 sm:p-4 shadow-xs transition-colors overflow-visible`
+          : `relative z-20 flex flex-col items-stretch gap-2.5 rounded-2xl border ${borderClass} bg-card/95 p-3 shadow-sm backdrop-blur-md transition-colors overflow-visible`
+      }
+    >
+      <div
+        className={
+          isHorizontal
+            ? "flex items-center justify-between md:justify-start gap-2 shrink-0 md:pr-3.5 md:border-r md:border-border/60 pb-2 md:pb-0 border-b md:border-b-0 border-border/60"
+            : "flex flex-col items-center gap-0.5 pb-2 border-b border-border/60 text-center"
+        }
+      >
+        <div className={`inline-flex items-center gap-1.5 ${isHorizontal ? "text-xs" : "text-[11px]"} font-bold tracking-wide ${titleColorClass}`}>
+          {titleIcon}
+          <span>{titleText}</span>
+        </div>
+        <span
+          className={`text-[10px] text-muted-foreground font-medium ${isHorizontal ? "md:hidden" : ""}`}
+          title={article?.slug}
+        >
+          {subtitleText}
+        </span>
+      </div>
+
+      <div className={isHorizontal ? "flex flex-wrap items-center gap-2 overflow-visible" : "flex flex-col gap-2 overflow-visible"}>
+        {items.map(renderRailItem)}
+      </div>
+    </div>
+  );
+
   return (
     <>
       <div className="space-y-3 overflow-visible">
-        {/* ১. পাঠক পরিসংখ্যান (Stats Floating Capsule) */}
-        <div
-          data-right-rail="stats"
-          className="relative z-20 flex flex-col items-stretch gap-2.5 rounded-2xl border border-border bg-card/95 p-3 shadow-sm backdrop-blur-md transition-colors overflow-visible"
-        >
-          <div className="flex flex-col items-center gap-0.5 pb-2 border-b border-border/60 text-center">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-primary">
-              <BarChart3 className="size-3.5 shrink-0" />
-              <span>{lang === "bn" ? "তথ্য" : "Stats"}</span>
-            </div>
-            <span className="text-[10px] text-muted-foreground font-medium">
-              {lang === "bn" ? "হোভার করুন" : "Hover info"}
-            </span>
-          </div>
+        {renderPanel({
+          railId: "stats",
+          rowId: "stats",
+          borderClass: "border-border",
+          titleIcon: <BarChart3 className={isHorizontal ? "size-4 shrink-0" : "size-3.5 shrink-0"} />,
+          titleText: lang === "bn" ? "তথ্য" : "Stats",
+          subtitleText: isHorizontal
+            ? lang === "bn"
+              ? "বিস্তারিত দেখতে ক্লিক করুন"
+              : "Click to inspect"
+            : lang === "bn"
+              ? "হোভার করুন"
+              : "Hover info",
+          titleColorClass: "text-primary",
+          items: statItems,
+        })}
 
-          <div className="flex flex-col gap-2 overflow-visible">
-            {statItems.map(renderRailItem)}
-          </div>
-        </div>
-
-        {/* ২. অ্যাডমিন কুইক কন্ট্রোল (শুধুমাত্র অ্যাডমিনদের জন্য) */}
-        {isAdmin && adminItems.length > 0 && (
-          <div
-            data-right-rail="admin"
-            className="relative z-20 flex flex-col items-stretch gap-2.5 rounded-2xl border border-[#c4aa82]/70 dark:border-[#b88e58]/40 bg-card/95 p-3 shadow-sm backdrop-blur-md transition-colors overflow-visible"
-          >
-            <div className="flex flex-col items-center gap-0.5 pb-2 border-b border-border/60 text-center">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-[#8e5a07] dark:text-[#ecd599]">
-                <Shield className="size-3.5 shrink-0" />
-                <span>অ্যাডমিন</span>
-              </div>
-              <span className="text-[10px] text-muted-foreground font-medium">কন্ট্রোল</span>
-            </div>
-
-            <div className="flex flex-col gap-2 overflow-visible">
-              {adminItems.map(renderRailItem)}
-            </div>
-          </div>
-        )}
+        {isAdmin &&
+          adminItems.length > 0 &&
+          renderPanel({
+            railId: "admin",
+            rowId: "controls",
+            borderClass: "border-[#c4aa82]/70 dark:border-[#b88e58]/40",
+            titleIcon: <Shield className={isHorizontal ? "size-4 shrink-0" : "size-3.5 shrink-0"} />,
+            titleText: lang === "bn" ? "অ্যাডমিন" : "Admin",
+            subtitleText: isHorizontal ? (lang === "bn" ? "দ্রুত নিয়ন্ত্রণ" : "Quick manage") : "কন্ট্রোল",
+            titleColorClass: "text-[#8e5a07] dark:text-[#ecd599]",
+            items: adminItems,
+          })}
       </div>
 
       {/* বিস্তারিত পরিসংখ্যান মডাল (যেকোনো স্ট্যাটস আইকনে ক্লিক করলে খুলবে) */}

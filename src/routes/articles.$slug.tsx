@@ -2061,29 +2061,11 @@ function SingleArticlePage() {
       )}
       <div className="min-h-screen w-full bg-background text-foreground">
         <div
-          className={`mx-auto px-4 lg:px-14 xl:px-14 py-10 sm:py-14 transition-all duration-300 ${
-          isWideArticle
-            ? "max-w-7xl xl:max-w-[1520px]"
-            : "max-w-5xl lg:max-w-[1220px] xl:max-w-[1408px]"
-        }`}
-      >
-      <div className={!isWideArticle ? "lg:flex lg:gap-4 xl:gap-6 lg:items-start" : "lg:flex lg:gap-4 xl:gap-6 lg:items-start lg:justify-center"}>
-        {/* ডেস্কটপ ভিউ: প্রতিটি পোস্টের হেডিং বরাবর উলম্ব ফ্লোটিং শেয়ার বার */}
-        <aside
-          aria-label={lang === "en" ? "Floating Social Share Bar" : "পোস্ট শেয়ার বার"}
-          className="hidden lg:block w-[138px] xl:w-[160px] shrink-0 sticky top-24 mt-14 z-20"
+          className={`mx-auto px-4 sm:px-6 py-10 sm:py-14 transition-all duration-300 ${
+            isWideArticle ? "max-w-5xl" : "max-w-[820px]"
+          }`}
         >
-          <SocialShareBar
-            slug={article.slug}
-            url={articleShareUrl}
-            title={articleShareTitle}
-            summary={articleShareSummary}
-            lang={lang}
-            variant="floating-vertical"
-          />
-        </aside>
-
-        <article className={`min-w-0 w-full ${!isWideArticle ? "flex-1 max-w-4xl xl:max-w-[940px]" : "flex-1 max-w-5xl"}`}>
+        <article className="min-w-0 w-full">
       {isWideArticle && (
         <style>{`
           @media (min-width: 1024px) {
@@ -2421,43 +2403,41 @@ function SingleArticlePage() {
         </div>
       )}
 
-      {/* মোবাইল ও ট্যাবলেট ভিউ: পোস্টের শেষে সোশ্যাল ও ইমেইল শেয়ার বার */}
-      <div className="mt-8 lg:hidden">
-        <SocialShareBar
-          slug={article.slug}
-          url={articleShareUrl}
-          title={articleShareTitle}
-          summary={articleShareSummary}
-          lang={lang}
-          variant="mobile-bottom"
-        />
-      </div>
-
-      {/* পোস্ট ভিজিটর পরিসংখ্যান (মোবাইল ভিউ: পোস্টের শেষে, লেখক পরিচিতির আগে - সাধারণ ভিজিটর ও অ্যাডমিন উভয়ের জন্য) */}
-      {isClientMounted && (
-        <div className="lg:hidden mt-8">
-          <React.Suspense fallback={null}>
-            <LazyArticleVisitorStatsWidget slug={article.slug} lang={lang} />
-          </React.Suspense>
-        </div>
-      )}
-
-      {/* অ্যাডমিন সেকশন (মোবাইল ভিউ: শুধুমাত্র অ্যাডমিনদের জন্য - পোস্টের নিচে স্বাভাবিকভাবে প্রদর্শিত হবে) */}
+      {/* শুধুমাত্র অ্যাডমিনের জন্য পোস্টের নিচে সাইডবারের তথ্যগুলো ৩টি রো (Row) আকারে প্রদর্শিত হবে */}
       {isAdmin && (
-        <div className="lg:hidden mt-6 space-y-4">
-          <ArticleAdminQuickManageCard
+        <section
+          aria-label={lang === "en" ? "Admin Post Share, Stats & Controls" : "অ্যাডমিন পোস্ট তথ্য ও কন্ট্রোল"}
+          data-admin-bottom-rows="true"
+          className="mt-8 space-y-3"
+        >
+          {/* ১ম সারি: শেয়ার ও শেয়ার সংখ্যা */}
+          <SocialShareBar
+            slug={article.slug}
+            url={articleShareUrl}
+            title={articleShareTitle}
+            summary={articleShareSummary}
+            lang={lang}
+            variant="horizontal-row"
+          />
+
+          {/* ২য় ও ৩য় সারি: পাঠক পরিসংখ্যান ও অ্যাডমিন কুইক কন্ট্রোল */}
+          <ArticleRightFloatingSidebar
             article={article}
+            slug={article.slug}
+            lang={lang}
+            isAdmin={isAdmin}
+            variant="horizontal-rows"
             categoryName={categoryName}
             authorName={authorName}
-            isCategoryRestricted={isCategoryRestricted}
-            togglePublishMutation={togglePublishMutation}
-            trashMutation={trashMutation}
+            isPublishing={togglePublishMutation.isPending}
+            isTrashing={trashMutation.isPending}
+            isMobileFloatingEnabled={isMobileFloatingEnabled}
+            onTogglePublish={() => togglePublishMutation.mutate()}
             onOpenEditModal={() => setIsEditModalOpen(true)}
             onOpenDeleteDialog={() => setIsDeleteDialogOpen(true)}
-            isMobileFloatingEnabled={isMobileFloatingEnabled}
             onToggleMobileFloating={handleToggleMobileFloating}
           />
-        </div>
+        </section>
       )}
 
       {/* লেখক পরিচিতি বক্স (যদি থাকে) */}
@@ -2648,44 +2628,14 @@ function SingleArticlePage() {
         </Dialog>
       )}
       </article>
-
-      {/* রাইট সাইডবার (ডেস্কটপ ভিউ: বাম সাইডবারের সমান্তরালে কমপ্যাক্ট আইকন রেল ও হোভার টুলটিপ — ফলে পোস্টের প্রস্থ বৃদ্ধি পাবে) */}
-      {!isWideArticle && (
-        <aside
-          id="article-right-sidebar"
-          aria-label={lang === "en" ? "Article Stats & Admin Controls" : "পোস্ট তথ্য ও অ্যাডমিন কন্ট্রোল"}
-          className="hidden lg:block w-[138px] xl:w-[160px] shrink-0 sticky top-24 mt-14 z-20 overflow-visible"
-        >
-          <ArticleRightFloatingSidebar
-            article={article}
-            slug={article.slug}
-            lang={lang}
-            isAdmin={isAdmin}
-            categoryName={categoryName}
-            authorName={authorName}
-            isPublishing={togglePublishMutation.isPending}
-            isTrashing={trashMutation.isPending}
-            isMobileFloatingEnabled={isMobileFloatingEnabled}
-            onTogglePublish={() => togglePublishMutation.mutate()}
-            onOpenEditModal={() => setIsEditModalOpen(true)}
-            onOpenDeleteDialog={() => setIsDeleteDialogOpen(true)}
-            onToggleMobileFloating={handleToggleMobileFloating}
-          />
-        </aside>
-      )}
       </div>
     </div>
-    </div>
 
-    {/* ফ্লোটিং অ্যাডমিন কন্ট্রোল প্যানেল (মোবাইল/ট্যাবলেট ও ওয়াইড আর্টিকেলে স্ক্রল করার পরপরই ভেসে উঠবে - শুধুমাত্র টগল চালু থাকলে) */}
-    {isAdmin && (isWideArticle || isMobileFloatingEnabled) && (
+    {/* ফ্লোটিং অ্যাডমিন কন্ট্রোল প্যানেল (শুধুমাত্র মোবাইল টগল চালু থাকলে ভেসে উঠবে; ডেস্কটপে কোনো সাইডবার বা ভাসমান প্যানেল থাকবে না) */}
+    {isAdmin && isMobileFloatingEnabled && (
       <aside
         aria-label="অ্যাডমিন কুইক কন্ট্রোল"
-        className={`${
-          isWideArticle
-            ? (isMobileFloatingEnabled ? "block" : "hidden lg:block")
-            : (isMobileFloatingEnabled ? "lg:hidden block" : "hidden")
-        } fixed bottom-16 right-3 sm:bottom-20 sm:right-6 z-50 max-w-[340px] w-[calc(100vw-24px)] transition-all duration-300 ease-out select-none ${
+        className={`lg:hidden block fixed bottom-16 right-3 sm:bottom-20 sm:right-6 z-50 max-w-[340px] w-[calc(100vw-24px)] transition-all duration-300 ease-out select-none ${
           isScrolledForAdmin
             ? "opacity-100 translate-y-0 pointer-events-auto scale-100"
             : "opacity-0 translate-y-8 pointer-events-none scale-95"

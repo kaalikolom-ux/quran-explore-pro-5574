@@ -39,7 +39,7 @@ interface SocialShareBarProps {
   summary?: string;
   className?: string;
   lang?: "bn" | "en";
-  variant?: "inline" | "floating-vertical" | "mobile-bottom";
+  variant?: "inline" | "floating-vertical" | "mobile-bottom" | "horizontal-row";
   showCounts?: boolean;
 }
 
@@ -394,6 +394,36 @@ export function SocialShareBar({
 
         <div className="flex flex-col gap-2">
           {CHANNEL_CONFIGS.map((ch) => renderChannelButton(ch, "vertical"))}
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === "horizontal-row") {
+    return (
+      <div
+        data-share-variant="horizontal-row"
+        data-admin-row="share"
+        className={`relative z-20 flex flex-col md:flex-row md:items-center md:justify-between gap-3 rounded-2xl border border-border bg-card/95 p-3.5 sm:p-4 shadow-xs transition-colors ${className}`}
+      >
+        <div className="flex items-center justify-between md:justify-start gap-2 shrink-0 md:pr-3.5 md:border-r md:border-border/60 pb-2 md:pb-0 border-b md:border-b-0 border-border/60">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-primary">
+            <Share2 className="size-4 shrink-0" />
+            <span>{lang === "bn" ? "শেয়ার" : "Share"}</span>
+          </div>
+          {shouldTrackCounts && (
+            <span
+              data-share-total-badge="true"
+              className="inline-flex items-center justify-center rounded-full bg-primary/12 text-primary border border-primary/25 px-2.5 py-0.5 text-[11px] font-bold tabular-nums leading-none"
+              title={lang === "bn" ? "মোট শেয়ার সংখ্যা" : "Total shares"}
+            >
+              {formatBubbleCount(shareCounts.total)}
+            </span>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {CHANNEL_CONFIGS.map((ch) => renderChannelButton(ch, "mobile"))}
         </div>
       </div>
     );
