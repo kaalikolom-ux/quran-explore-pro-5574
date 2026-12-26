@@ -422,14 +422,14 @@ export function ArticleRightFloatingSidebar({
       data-admin-row={isHorizontal ? rowId : undefined}
       className={
         isHorizontal
-          ? `relative z-20 flex flex-col md:flex-row md:items-center md:justify-between gap-3 rounded-2xl border ${borderClass} bg-card/95 p-3.5 sm:p-4 shadow-xs transition-colors overflow-visible`
+          ? `relative z-20 flex flex-col md:flex-row md:items-center gap-3 rounded-2xl border ${borderClass} bg-card/95 p-3.5 sm:p-4 shadow-xs transition-colors overflow-visible`
           : `relative z-20 flex flex-col items-stretch gap-2.5 rounded-2xl border ${borderClass} bg-card/95 p-3 shadow-sm backdrop-blur-md transition-colors overflow-visible`
       }
     >
       <div
         className={
           isHorizontal
-            ? "flex items-center justify-between md:justify-start gap-2 shrink-0 md:pr-3.5 md:border-r md:border-border/60 pb-2 md:pb-0 border-b md:border-b-0 border-border/60"
+            ? "flex items-center justify-between md:justify-start gap-2 md:w-[104px] shrink-0 md:pr-3 md:border-r md:border-border/60 pb-2 md:pb-0 border-b md:border-b-0 border-border/60"
             : "flex flex-col items-center gap-0.5 pb-2 border-b border-border/60 text-center"
         }
       >
@@ -445,7 +445,7 @@ export function ArticleRightFloatingSidebar({
         </span>
       </div>
 
-      <div className={isHorizontal ? "flex flex-wrap items-center gap-2 overflow-visible" : "flex flex-col gap-2 overflow-visible"}>
+      <div className={isHorizontal ? "flex flex-wrap items-center gap-1.5 sm:gap-2 flex-1 min-w-0 overflow-visible" : "flex flex-col gap-2 overflow-visible"}>
         {items.map(renderRailItem)}
       </div>
     </div>

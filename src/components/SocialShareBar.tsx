@@ -288,11 +288,13 @@ export function SocialShareBar({
     if (ch.id === "copy") {
       return copied
         ? lang === "bn"
-          ? "কপি হয়েছে!"
+          ? "কপি!"
           : "Copied!"
         : lang === "bn"
-        ? "লিংক কপি"
-        : variant === "mobile-bottom"
+        ? variant === "horizontal-row"
+          ? "কপি"
+          : "লিংক কপি"
+        : variant === "mobile-bottom" || variant === "horizontal-row"
         ? "Copy"
         : "Copy Link";
     }
@@ -404,9 +406,9 @@ export function SocialShareBar({
       <div
         data-share-variant="horizontal-row"
         data-admin-row="share"
-        className={`relative z-20 flex flex-col md:flex-row md:items-center md:justify-between gap-3 rounded-2xl border border-border bg-card/95 p-3.5 sm:p-4 shadow-xs transition-colors ${className}`}
+        className={`relative z-20 flex flex-col md:flex-row md:items-center gap-3 rounded-2xl border border-border bg-card/95 p-3.5 sm:p-4 shadow-xs transition-colors ${className}`}
       >
-        <div className="flex items-center justify-between md:justify-start gap-2 shrink-0 md:pr-3.5 md:border-r md:border-border/60 pb-2 md:pb-0 border-b md:border-b-0 border-border/60">
+        <div className="flex items-center justify-between gap-2 md:w-[104px] shrink-0 md:pr-3 md:border-r md:border-border/60 pb-2 md:pb-0 border-b md:border-b-0 border-border/60">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-primary">
             <Share2 className="size-4 shrink-0" />
             <span>{lang === "bn" ? "শেয়ার" : "Share"}</span>
@@ -414,7 +416,7 @@ export function SocialShareBar({
           {shouldTrackCounts && (
             <span
               data-share-total-badge="true"
-              className="inline-flex items-center justify-center rounded-full bg-primary/12 text-primary border border-primary/25 px-2.5 py-0.5 text-[11px] font-bold tabular-nums leading-none"
+              className="inline-flex items-center justify-center rounded-full bg-primary/12 text-primary border border-primary/25 px-2 py-0.5 text-[11px] font-bold tabular-nums leading-none"
               title={lang === "bn" ? "মোট শেয়ার সংখ্যা" : "Total shares"}
             >
               {formatBubbleCount(shareCounts.total)}
@@ -422,7 +424,7 @@ export function SocialShareBar({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 flex-1 min-w-0">
           {CHANNEL_CONFIGS.map((ch) => renderChannelButton(ch, "mobile"))}
         </div>
       </div>
