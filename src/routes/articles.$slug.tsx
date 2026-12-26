@@ -9,7 +9,6 @@ import {
   Share2, 
   Bookmark, 
   BookmarkCheck, 
-  Check, 
   BookOpen,
   Lock,
   LogIn,
@@ -893,7 +892,7 @@ function SingleArticlePage() {
   const { isLoggedIn, canAccessCategory, isLoading: accessLoading } = useCategoryAccess();
   const { isAdmin } = useIsAdmin();
   const queryClient = useQueryClient();
-  const [copied, setCopied] = useState(false);
+  const [isShareRowHighlighted, setIsShareRowHighlighted] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isClientMounted, setIsClientMounted] = useState(false);
   useEffect(() => {
@@ -1321,37 +1320,14 @@ function SingleArticlePage() {
   const prevArticle = navArticles?.prev;
   const nextArticle = navArticles?.next;
 
-  // শেয়ার হ্যান্ডলার
+  // শেয়ার হ্যান্ডলার: হেডিংয়ের শেয়ার বাটনে ক্লিক করলে পোস্টের শেষের শেয়ার রো-তে স্ক্রল করবে
   const handleShare = () => {
-    const postUrl = `https://www.quraan.bd/articles/${article.slug}`;
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(postUrl);
-      setCopied(true);
-      toast.success(lang === "en" ? "Article link copied to clipboard!" : "আর্টিকেলের লিংক ক্লিপবোর্ডে কপি হয়েছে!");
-      setTimeout(() => setCopied(false), 2500);
-    }
-    if (article?.slug && typeof fetch !== "undefined") {
-      fetch("/api/public/shares", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        keepalive: true,
-        body: JSON.stringify({ slug: article.slug, channel: "copy" }),
-      })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((data) => {
-          if (data) {
-            queryClient.setQueryData(["article-shares", article.slug], {
-              facebook: Number(data.facebook) || 0,
-              whatsapp: Number(data.whatsapp) || 0,
-              x: Number(data.x) || 0,
-              telegram: Number(data.telegram) || 0,
-              email: Number(data.email) || 0,
-              copy: Number(data.copy) || 0,
-              total: Number(data.total) || 0,
-            });
-          }
-        })
-        .catch(() => {});
+    if (typeof document === "undefined") return;
+    const shareRowEl = document.getElementById("article-share-row");
+    if (shareRowEl) {
+      shareRowEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      setIsShareRowHighlighted(true);
+      window.setTimeout(() => setIsShareRowHighlighted(false), 1800);
     }
   };
 
@@ -2284,19 +2260,11 @@ function SingleArticlePage() {
               <button
                 type="button"
                 onClick={handleShare}
+                title={lang === "en" ? "Jump to bottom share section" : "পোস্টের শেষের শেয়ার সেকশনে যান"}
                 className="inline-flex items-center gap-1 rounded-md border border-[#c4aa82]/40 dark:border-border bg-background/80 px-2.5 py-1 text-xs hover:bg-secondary transition-colors cursor-pointer shadow-xs"
               >
-                {copied ? (
-                  <>
-                    <Check className="size-3.5 text-primary" />
-                    <span className="text-primary font-semibold">{lang === "en" ? "Copied" : "কপি হয়েছে"}</span>
-                  </>
-                ) : (
-                  <>
-                    <Share2 className="size-3.5" />
-                    <span>{lang === "en" ? "Share" : "শেয়ার"}</span>
-                  </>
-                )}
+                <Share2 className="size-3.5" />
+                <span>{lang === "en" ? "Share" : "শেয়ার"}</span>
               </button>
 
               {isAdmin && (
@@ -2391,11 +2359,18 @@ function SingleArticlePage() {
 
       {/* অ্যাডমিনসহ সকলের জন্য উন্মুক্ত: প্রতিক্রিয়া ও শেয়ার একক রো (Unified Reaction & Share Row) */}
       <section
+        id="article-share-row"
         aria-label={lang === "en" ? "Reader Reactions & Share" : "পাঠক প্রতিক্রিয়া ও শেয়ার"}
         data-engagement-row="true"
-        className="mt-8"
+        className="mt-8 scroll-mt-24"
       >
-        <div className="relative z-20 flex flex-col md:flex-row md:items-center md:justify-between gap-3 rounded-2xl border border-border bg-card/95 p-3.5 sm:p-4 shadow-xs transition-colors">
+        <div
+          className={`relative z-20 flex flex-col md:flex-row md:items-center md:justify-between gap-3 rounded-2xl border bg-card/95 p-3.5 sm:p-4 transition-all duration-300 ${
+            isShareRowHighlighted
+              ? "border-[#d4af37] ring-2 ring-[#d4af37]/45 shadow-md"
+              : "border-border shadow-xs"
+          }`}
+        >
           {isClientMounted ? (
             <React.Suspense
               fallback={
