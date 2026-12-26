@@ -585,8 +585,8 @@ export default {
         });
       }
 
-      // APK Downloads Redirect: Route any legacy .apk path cleanly to the sole official QURAAN-BD-v7.2.11.apk
-      const currentApkPath = "/downloads/QURAAN-BD-v7.2.11.apk";
+      // APK Downloads Redirect: Route any legacy .apk path cleanly to the sole official QURAAN-BD-v7.4.11.apk
+      const currentApkPath = "/downloads/QURAAN-BD-v7.4.11.apk";
       if (
         (url.pathname.startsWith("/downloads/") || url.pathname.startsWith("/")) &&
         url.pathname.endsWith(".apk") &&
@@ -649,7 +649,7 @@ export default {
               const h = new Headers(assetRes.headers);
               h.set("Content-Type", "application/vnd.android.package-archive");
               const apkFilename =
-                url.pathname.split("/").pop() || "QURAAN-BD-v7.2.11.apk";
+                url.pathname.split("/").pop() || "QURAAN-BD-v7.4.11.apk";
               h.set("Content-Disposition", `attachment; filename="${apkFilename}"`);
               h.set("Cache-Control", "public, max-age=86400, must-revalidate");
               h.set("X-Content-Type-Options", "nosniff");

@@ -17,17 +17,17 @@ import { PageHeroBackground } from "@/components/PageHeroBackground";
 export const Route = createFileRoute("/download")({
   head: () => ({
     meta: [
-      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (QURAAN.BD v7.2.11 APK) — quraan bd" },
+      { title: "কুরআন অ্যান্ড্রয়েড অ্যাপ (QURAAN.BD v7.4.11 APK) — quraan bd" },
       {
         name: "description",
         content:
-          "Download official QURAAN.BD Android App APK installer (Version 7.2.11, 1.23 MB, Android 5.0–17 with Hidden 114-Surah Offline Audio Vault). Published by quraan bd.",
+          "Download official QURAAN.BD Android App APK installer (Version 7.4.11, 1.22 MB, Android 5.0–17 with Hidden 114-Surah Offline Audio Vault). Published by quraan bd.",
       },
-      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (QURAAN.BD v7.2.11 APK) — quraan bd" },
+      { property: "og:title", content: "কুরআন অ্যান্ড্রয়েড অ্যাপ (QURAAN.BD v7.4.11 APK) — quraan bd" },
       {
         property: "og:description",
         content:
-          "Download official QURAAN.BD Android App APK installer (Version 7.2.11, 1.23 MB, Android 5.0–17 with Hidden 114-Surah Offline Audio Vault). Published by quraan bd.",
+          "Download official QURAAN.BD Android App APK installer (Version 7.4.11, 1.22 MB, Android 5.0–17 with Hidden 114-Surah Offline Audio Vault). Published by quraan bd.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -53,8 +53,8 @@ function DownloadPage() {
               <Sparkles className="size-3.5 animate-pulse text-[#0f5c4d] dark:text-[#e0ceba]" />
               <span>
                 {lang === "bn"
-                  ? "অফিশিয়াল অ্যান্ড্রয়েড ইনস্টলার: QURAAN.BD v7.2.11"
-                  : "Official Android Installer: QURAAN.BD v7.2.11"}
+                  ? "অফিশিয়াল অ্যান্ড্রয়েড ইনস্টলার: QURAAN.BD v7.4.11"
+                  : "Official Android Installer: QURAAN.BD v7.4.11"}
               </span>
             </div>
 
@@ -77,17 +77,17 @@ function DownloadPage() {
 
             <p className="mt-3 text-xs sm:text-sm text-[#4b3c2e]/90 dark:text-[#f4f4f6]/85 max-w-md mx-auto leading-relaxed font-medium">
               {lang === "bn"
-                ? "হালকা ১.২৩ MB (১,২৬২ KB) ইনস্টলার — Android ৫.০ থেকে ১৭ পর্যন্ত সম্পূর্ণ সমর্থিত এবং ১১৪টি সূরার গোপন অফলাইন অডিও ভল্ট ও কাস্টম অডিও ইম্পোর্ট সুবিধাসহ।"
-                : "Lightweight 1.23 MB (1,262 KB) installer — Android 5.0 to 17 ready, featuring a Hidden 114-Surah Offline Audio Vault and custom audio import."}
+                ? "হালকা ১.২২ MB (১,২৫০ KB) ইনস্টলার — Android ৫.০ থেকে ১৭ পর্যন্ত সম্পূর্ণ সমর্থিত এবং ১১৪টি সূরার গোপন অফলাইন অডিও ভল্ট ও কাস্টম অডিও ইম্পোর্ট সুবিধাসহ।"
+                : "Lightweight 1.22 MB (1,250 KB) installer — Android 5.0 to 17 ready, featuring a Hidden 114-Surah Offline Audio Vault and custom audio import."}
             </p>
 
             {/* মেটাডাটা ব্যাজ গ্রিড */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs">
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
-                🚀 Version: <strong className="text-[#a16e03] dark:text-[#ecd599] font-bold">v7.2.11</strong>
+                🚀 Version: <strong className="text-[#a16e03] dark:text-[#ecd599] font-bold">v7.4.11</strong>
               </span>
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
-                💾 Size: <strong className="text-foreground font-bold">1.23 MB APK</strong>
+                💾 Size: <strong className="text-foreground font-bold">1.22 MB APK</strong>
               </span>
               <span className="px-3 py-1 rounded-xl bg-card/80 text-foreground border border-border/80 font-medium">
                 🤖 Android: <strong className="text-foreground font-bold">5.0 – 17 Ready</strong>
@@ -107,9 +107,9 @@ function DownloadPage() {
                 size="lg"
                 className="w-full sm:w-auto min-h-12 h-auto py-3 px-6 sm:px-8 text-sm font-bold rounded-2xl bg-[#b88e58] hover:bg-[#c99f66] text-[#0b0f13] shadow-lg shadow-[rgba(184,142,88,0.35)] cursor-pointer whitespace-normal text-center"
               >
-                <a href="/downloads/QURAAN-BD-v7.2.11.apk" download="QURAAN-BD-v7.2.11.apk">
+                <a href="/downloads/QURAAN-BD-v7.4.11.apk" download="QURAAN-BD-v7.4.11.apk">
                   <Download className="size-4.5 mr-2 text-[#0b0f13] shrink-0" />
-                  <span>{lang === "bn" ? "ডাউনলোড QURAAN-BD-v7.2.11.apk (১.২৩ MB)" : "Download QURAAN-BD-v7.2.11.apk (1.23 MB)"}</span>
+                  <span>{lang === "bn" ? "ডাউনলোড QURAAN-BD-v7.4.11.apk (১.২২ MB)" : "Download QURAAN-BD-v7.4.11.apk (1.22 MB)"}</span>
                 </a>
               </Button>
               <Button
@@ -136,24 +136,24 @@ function DownloadPage() {
             </div>
 
             <p className="mt-3 text-[11px] font-mono text-muted-foreground/80 break-all">
-              SHA-256: BC5837136A18C32FC3E7BE620D509E1B72CA6FE49CC1AB7C7E4171B15D6726E0
+              SHA-256: A595D32A9994BE10DCD647FE0FBD49F625C97C387C0BE54D876B199FA14E7FE9
             </p>
           </div>
         </div>
 
-        {/* QURAAN.BD v7.2.11 ইনস্টলার কার্ড */}
+        {/* QURAAN.BD v7.4.11 ইনস্টলার কার্ড */}
         <div className="min-w-0 rounded-3xl border-2 border-[#b88e58]/50 bg-gradient-to-br from-[#b88e58]/10 via-card to-card p-5 sm:p-7 space-y-5 shadow-md card-hover-transparent">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#b88e58] text-[#0b0f13]">
               <Sparkles className="size-3.5 shrink-0" />
-              <span>{lang === "bn" ? "অফিশিয়াল APK ইনস্টলার • v7.2.11" : "Official APK Installer • v7.2.11"}</span>
+              <span>{lang === "bn" ? "অফিশিয়াল APK ইনস্টলার • v7.4.11" : "Official APK Installer • v7.4.11"}</span>
             </span>
-            <span className="text-xs font-mono font-semibold text-muted-foreground">1,292,000 bytes (1.23 MB / 1,262 KB)</span>
+            <span className="text-xs font-mono font-semibold text-muted-foreground">1,279,842 bytes (1.22 MB / 1,250 KB)</span>
           </div>
 
           <div className="min-w-0 space-y-1">
             <h2 className="text-lg sm:text-xl font-bold text-foreground">
-              {lang === "bn" ? "QURAAN-BD-v7.2.11.apk — মূল বৈশিষ্ট্যসমূহ" : "QURAAN-BD-v7.2.11.apk — Key Capabilities"}
+              {lang === "bn" ? "QURAAN-BD-v7.4.11.apk — মূল বৈশিষ্ট্যসমূহ" : "QURAAN-BD-v7.4.11.apk — Key Capabilities"}
             </h2>
             <p className="text-xs text-muted-foreground font-mono break-all">
               Package: com.notabene.quraanbd • Android 5.0 (minSdk 21) – Android 17 (targetSdk 37)
@@ -195,12 +195,12 @@ function DownloadPage() {
               <Smartphone className="size-4" />
             </div>
             <h3 className="text-sm font-bold text-foreground">
-              {lang === "bn" ? "হালকা ও দ্রুত v7.2.11 APK" : "Lightweight v7.2.11 APK"}
+              {lang === "bn" ? "হালকা ও দ্রুত v7.4.11 APK" : "Lightweight v7.4.11 APK"}
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
               {lang === "bn"
-                ? "মাত্র ১.২৩ MB ইনস্টলার—হালকা সাইজে ১১৪টি সূরার অফলাইন অডিও ভল্ট ও সম্পূর্ণ quraan.bd অভিজ্ঞতা।"
-                : "Only 1.23 MB installer delivering the full quraan.bd experience and private 114-Surah offline audio vault."}
+                ? "মাত্র ১.২২ MB ইনস্টলার—হালকা সাইজে ১১৪টি সূরার অফলাইন অডিও ভল্ট ও সম্পূর্ণ quraan.bd অভিজ্ঞতা।"
+                : "Only 1.22 MB installer delivering the full quraan.bd experience and private 114-Surah offline audio vault."}
             </p>
           </div>
 
@@ -227,8 +227,8 @@ function DownloadPage() {
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
               {lang === "bn"
-                ? "অ্যান্ড্রয়েডের জন্য QURAAN-BD-v7.2.11.apk এবং iPhone/iPad এর জন্য সাফারি Add to Home Screen (PWA)।"
-                : "QURAAN-BD-v7.2.11.apk for Android and Safari Add to Home Screen (PWA) for iPhone / iPad."}
+                ? "অ্যান্ড্রয়েডের জন্য QURAAN-BD-v7.4.11.apk এবং iPhone/iPad এর জন্য সাফারি Add to Home Screen (PWA)।"
+                : "QURAAN-BD-v7.4.11.apk for Android and Safari Add to Home Screen (PWA) for iPhone / iPad."}
             </p>
           </div>
         </div>
@@ -250,8 +250,8 @@ function DownloadPage() {
               <p className="text-muted-foreground leading-relaxed">
                 <strong className="text-foreground">{lang === "bn" ? "APK ডাউনলোড করুন:" : "Download APK:"}</strong>{" "}
                 {lang === "bn"
-                  ? "উপরের 'ডাউনলোড QURAAN-BD-v7.2.11.apk' বাটনে চাপ দিয়ে ফাইলটি আপনার মোবাইলে সেভ করুন।"
-                  : "Click the download button above to save QURAAN-BD-v7.2.11.apk on your phone."}
+                  ? "উপরের 'ডাউনলোড QURAAN-BD-v7.4.11.apk' বাটনে চাপ দিয়ে ফাইলটি আপনার মোবাইলে সেভ করুন।"
+                  : "Click the download button above to save QURAAN-BD-v7.4.11.apk on your phone."}
               </p>
             </div>
 
@@ -288,8 +288,8 @@ function DownloadPage() {
             </p>
             <p>
               {lang === "bn"
-                ? "অ্যান্ড্রয়েডে গুগল প্লে প্রোটেক্ট (Play Protect) অথবা শাওমি/স্যামসাং সিকিউরিটি স্ক্যানার এই রিলিজ (v7.2.11) ইনস্টলের সময় স্বয়ংক্রিয়ভাবে 'Scan app' বা 'অ্যাপ স্ক্যান করুন' প্রম্পট দেখায়। এতে কোনো ঝুঁকি নেই, নিরাপদে স্ক্যান সম্পন্ন করে অ্যাপটি ইনস্টল করুন।"
-                : "Google Play Protect and OEM security scanners automatically run 'Scan app before install' on QURAAN.BD v7.2.11. This release is signed, verified, and safe to install."}
+                ? "অ্যান্ড্রয়েডে গুগল প্লে প্রোটেক্ট (Play Protect) অথবা শাওমি/স্যামসাং সিকিউরিটি স্ক্যানার এই রিলিজ (v7.4.11) ইনস্টলের সময় স্বয়ংক্রিয়ভাবে 'Scan app' বা 'অ্যাপ স্ক্যান করুন' প্রম্পট দেখায়। এতে কোনো ঝুঁকি নেই, নিরাপদে স্ক্যান সম্পন্ন করে অ্যাপটি ইনস্টল করুন।"
+                : "Google Play Protect and OEM security scanners automatically run 'Scan app before install' on QURAAN.BD v7.4.11. This release is signed, verified, and safe to install."}
             </p>
           </div>
         </div>
