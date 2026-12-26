@@ -429,7 +429,7 @@ export function ArticleRightFloatingSidebar({
       <div
         className={
           isHorizontal
-            ? "flex items-center justify-between md:justify-start gap-2 md:w-[104px] shrink-0 md:pr-3 md:border-r md:border-border/60 pb-2 md:pb-0 border-b md:border-b-0 border-border/60"
+            ? "flex items-center justify-between md:justify-start gap-2 md:w-[96px] shrink-0 md:pr-3 md:border-r md:border-border/60 pb-2 md:pb-0 border-b md:border-b-0 border-border/60"
             : "flex flex-col items-center gap-0.5 pb-2 border-b border-border/60 text-center"
         }
       >

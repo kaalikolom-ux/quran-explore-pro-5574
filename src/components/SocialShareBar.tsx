@@ -306,7 +306,7 @@ export function SocialShareBar({
 
   const renderChannelButton = (
     ch: ShareChannelMeta,
-    mode: "vertical" | "mobile" | "inline",
+    mode: "vertical" | "mobile" | "row" | "inline",
   ) => {
     const label = lang === "bn" ? ch.labelBn : ch.labelEn;
     const countVal = formatBubbleCount(shareCounts[ch.id]);
@@ -315,6 +315,8 @@ export function SocialShareBar({
     const pillClass =
       mode === "vertical"
         ? `group flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all duration-150 hover:scale-[1.03] active:scale-95 cursor-pointer ${ch.pillClass}`
+        : mode === "row"
+        ? `inline-flex items-center gap-1 px-2 py-1.5 rounded-xl border text-[11px] font-semibold transition-all duration-150 hover:scale-[1.02] active:scale-95 cursor-pointer ${ch.pillClass}`
         : mode === "mobile"
         ? `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-150 active:scale-95 cursor-pointer ${ch.pillClass}`
         : `inline-flex items-center gap-1 px-2.5 py-1 rounded-md border text-[11px] font-medium transition-colors cursor-pointer ${ch.pillClass}`;
@@ -408,7 +410,7 @@ export function SocialShareBar({
         data-admin-row="share"
         className={`relative z-20 flex flex-col md:flex-row md:items-center gap-3 rounded-2xl border border-border bg-card/95 p-3.5 sm:p-4 shadow-xs transition-colors ${className}`}
       >
-        <div className="flex items-center justify-between gap-2 md:w-[104px] shrink-0 md:pr-3 md:border-r md:border-border/60 pb-2 md:pb-0 border-b md:border-b-0 border-border/60">
+        <div className="flex items-center justify-between gap-2 md:w-[96px] shrink-0 md:pr-3 md:border-r md:border-border/60 pb-2 md:pb-0 border-b md:border-b-0 border-border/60">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-primary">
             <Share2 className="size-4 shrink-0" />
             <span>{lang === "bn" ? "শেয়ার" : "Share"}</span>
@@ -424,8 +426,8 @@ export function SocialShareBar({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 flex-1 min-w-0">
-          {CHANNEL_CONFIGS.map((ch) => renderChannelButton(ch, "mobile"))}
+        <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
+          {CHANNEL_CONFIGS.map((ch) => renderChannelButton(ch, "row"))}
         </div>
       </div>
     );
