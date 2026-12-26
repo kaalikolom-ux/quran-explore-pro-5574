@@ -1,9 +1,15 @@
 import { useState, useEffect, useCallback } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { MessageSquare, Send, User, Calendar, ShieldCheck, Reply, CornerDownRight, X, RefreshCw, ExternalLink } from "lucide-react";
+import { MessageSquare, Send, User, Calendar, Reply, CornerDownRight, X, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 
+import { MathVerificationBox } from "@/components/MathVerificationBox";
+import {
+  generateMathChallenge,
+  parseMathVerificationAnswer,
+  type MathChallenge,
+} from "@/lib/mathVerification";
 import { usePrefs } from "@/lib/prefs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,103 +69,6 @@ function renderLinkifiedText(text: string) {
 
     return <span key={index}>{part}</span>;
   });
-}
-
-// ── Math Challenge helpers ──────────────────────────────────────────────────
-interface MathChallenge {
-  num1: number;
-  num2: number;
-  operator: "+" | "-" | "×" | "÷";
-  answer: number;
-}
-
-function generateMathChallenge(): MathChallenge {
-  const ops: Array<"+" | "-" | "×" | "÷"> = ["+", "-", "×", "÷"];
-  const op = ops[Math.floor(Math.random() * ops.length)];
-  let num1 = 0, num2 = 0, answer = 0;
-
-  if (op === "+") {
-    answer = Math.floor(Math.random() * 8) + 2;        // 2..9
-    num1   = Math.floor(Math.random() * (answer - 1)) + 1;
-    num2   = answer - num1;
-  } else if (op === "-") {
-    num1   = Math.floor(Math.random() * 9) + 1;        // 1..9
-    num2   = Math.floor(Math.random() * num1);          // 0..(num1-1)
-    answer = num1 - num2;
-  } else if (op === "×") {
-    const pairs: [number, number, number][] = [
-      [1,2,2],[1,3,3],[1,4,4],[1,5,5],[1,6,6],[1,7,7],[1,8,8],[1,9,9],
-      [2,2,4],[2,3,6],[2,4,8],[3,3,9],
-    ];
-    const [a, b, c] = pairs[Math.floor(Math.random() * pairs.length)];
-    num1 = a; num2 = b; answer = c;
-  } else {
-    const pairs: [number, number, number][] = [
-      [2,2,1],[3,3,1],[4,4,1],[6,3,2],[8,4,2],[9,3,3],[6,2,3],[8,2,4],[9,9,1],
-    ];
-    const [a, b, c] = pairs[Math.floor(Math.random() * pairs.length)];
-    num1 = a; num2 = b; answer = c;
-  }
-
-  return { num1, num2, operator: op, answer };
-}
-
-function toEnDigits(str: string): string {
-  const bn = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
-  let res = str;
-  bn.forEach((b, idx) => { res = res.replaceAll(b, String(idx)); });
-  return res;
-}
-
-// ── Sub-component: MathCaptcha ──────────────────────────────────────────────
-function MathCaptcha({
-  value,
-  onChange,
-  onRefresh,
-  challenge,
-  lang,
-}: {
-  value: string;
-  onChange: (v: string) => void;
-  onRefresh: () => void;
-  challenge: MathChallenge;
-  lang: string;
-}) {
-  return (
-    <div className="space-y-1.5 rounded-xl border border-border/70 bg-muted/20 p-3">
-      <div className="flex items-center justify-between text-xs">
-        <Label className="font-semibold text-foreground flex items-center gap-1.5">
-          <ShieldCheck className="size-3.5 text-primary" />
-          <span>{lang === "bn" ? "নিরাপত্তা যাচাই (Human Verification)" : "Security Verification"}</span>
-        </Label>
-        <button
-          type="button"
-          onClick={onRefresh}
-          className="text-muted-foreground hover:text-primary transition-colors p-1 cursor-pointer flex items-center gap-1 text-[11px]"
-          title={lang === "bn" ? "নতুন প্রশ্ন আনুন" : "Generate new question"}
-        >
-          <RefreshCw className="size-3" />
-          <span>{lang === "bn" ? "নতুন প্রশ্ন" : "Reload"}</span>
-        </button>
-      </div>
-
-      <div className="flex items-center gap-3 pt-1">
-        <div className="flex items-center justify-center rounded-lg bg-card border border-border px-3.5 py-1.5 font-mono text-sm font-bold text-foreground select-none shadow-xs tracking-wider">
-          {`${challenge.num1} ${challenge.operator} ${challenge.num2} = ?`}
-        </div>
-        <Input
-          type="text"
-          inputMode="numeric"
-          required
-          maxLength={2}
-          placeholder={lang === "bn" ? "উত্তর লিখুন (যেমন: 5)" : "Enter answer (e.g. 5)"}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          className="h-9 text-xs rounded-lg flex-1 font-mono"
-        />
-      </div>
-    </div>
-  );
 }
 
 // ── Main Component ──────────────────────────────────────────────────────────
@@ -288,8 +197,8 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
   // ── Main form submit ────────────────────────────────────────────────────
   const handleMainSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const userAnswer = parseInt(toEnDigits(captchaInput.trim()), 10);
-    if (isNaN(userAnswer) || userAnswer !== captcha.answer) {
+    const userAnswer = parseMathVerificationAnswer(captchaInput);
+    if (userAnswer === null || userAnswer !== captcha.answer) {
       toast.error(lang === "bn" ? "নিরাপত্তা প্রশ্নের উত্তর ভুল হয়েছে। পুনরায় চেষ্টা করুন।" : "Incorrect answer. Please try again.");
       refreshCaptcha();
       return;
@@ -300,8 +209,8 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
   // ── Reply form submit ───────────────────────────────────────────────────
   const handleReplySubmit = (e: React.FormEvent, parentId: string) => {
     e.preventDefault();
-    const userAnswer = parseInt(toEnDigits(replyCaptchaInput.trim()), 10);
-    if (isNaN(userAnswer) || userAnswer !== replyCaptcha.answer) {
+    const userAnswer = parseMathVerificationAnswer(replyCaptchaInput);
+    if (userAnswer === null || userAnswer !== replyCaptcha.answer) {
       toast.error(lang === "bn" ? "নিরাপত্তা প্রশ্নের উত্তর ভুল হয়েছে। পুনরায় চেষ্টা করুন।" : "Incorrect answer. Please try again.");
       refreshReplyCaptcha();
       return;
@@ -381,7 +290,8 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
         </div>
 
         {/* Math Challenge */}
-        <MathCaptcha
+        <MathVerificationBox
+          id="comment-math-captcha"
           challenge={captcha}
           value={captchaInput}
           onChange={setCaptchaInput}
@@ -502,7 +412,8 @@ export function CommentsSection({ articleId }: CommentsSectionProps) {
                     />
 
                     {/* Reply Math Challenge */}
-                    <MathCaptcha
+                    <MathVerificationBox
+                      id="reply-math-captcha"
                       challenge={replyCaptcha}
                       value={replyCaptchaInput}
                       onChange={setReplyCaptchaInput}
