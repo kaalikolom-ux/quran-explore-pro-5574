@@ -315,7 +315,7 @@ export function SocialShareBar({
       mode === "vertical"
         ? `group flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all duration-150 hover:scale-[1.03] active:scale-95 cursor-pointer ${ch.pillClass}`
         : mode === "compact-row"
-        ? `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-150 hover:scale-[1.03] active:scale-95 cursor-pointer ${ch.pillClass}`
+        ? `inline-flex items-center gap-1 px-2 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-150 hover:scale-[1.03] active:scale-95 cursor-pointer ${ch.pillClass}`
         : mode === "mobile"
         ? `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-150 active:scale-95 cursor-pointer ${ch.pillClass}`
         : `inline-flex items-center gap-1 px-2.5 py-1 rounded-md border text-[11px] font-medium transition-colors cursor-pointer ${ch.pillClass}`;
@@ -421,9 +421,9 @@ export function SocialShareBar({
     return (
       <div
         data-share-variant="embedded-row"
-        className={`flex flex-wrap items-center gap-2 ${className}`}
+        className={`flex flex-wrap sm:flex-nowrap items-center gap-1.5 shrink-0 ${className}`}
       >
-        <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-primary shrink-0">
+        <div className="inline-flex items-center gap-1 text-xs font-bold tracking-wide text-primary shrink-0 mr-0.5">
           <Share2 className="size-3.5 shrink-0" />
           <span>{lang === "bn" ? "শেয়ার" : "Share"}</span>
           {shouldTrackCounts && (
@@ -437,7 +437,7 @@ export function SocialShareBar({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
           {CHANNEL_CONFIGS.map((ch) => renderChannelButton(ch, "compact-row"))}
         </div>
       </div>
