@@ -142,6 +142,7 @@ function DeferredDualSupportSyncBadge({
 
 interface AccountProfileMenuProps {
   variant: "desktop" | "mobile";
+  inSubNav?: boolean;
   menuRef: React.RefObject<HTMLDivElement | null>;
   isOpen: boolean;
   onToggle: () => void;
@@ -160,6 +161,7 @@ interface AccountProfileMenuProps {
 
 function AccountProfileMenu({
   variant,
+  inSubNav = false,
   menuRef,
   isOpen,
   onToggle,
@@ -203,11 +205,13 @@ function AccountProfileMenu({
             : `Profile — ${profileDisplayName}`
         }
         aria-label={lang === "bn" ? "প্রোফাইল মেনু" : "Profile menu"}
-        className={`relative group flex items-center justify-center rounded-xl border transition-all cursor-pointer active:scale-95 ${
-          isMobile ? "size-8.5" : "h-8.5 gap-1 px-1.5"
+        className={`relative group flex items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+          isMobile ? (inSubNav ? "size-10" : "size-8.5 border") : "h-8.5 gap-1 px-1.5 border"
         } ${
           isProfileActive || isOpen
             ? "golden-active font-bold shadow-xs"
+            : inSubNav
+            ? "golden-hover text-[#e0ceba]"
             : "btn-logo-outline"
         }`}
       >
@@ -222,10 +226,14 @@ function AccountProfileMenu({
         ) : (
           <span
             className={`inline-flex items-center justify-center rounded-lg shrink-0 ${
-              isMobile ? "size-6 text-[#e0ceba]" : "size-6 bg-white/10 text-[#e0ceba]"
+              isMobile
+                ? inSubNav
+                  ? "size-6 text-current"
+                  : "size-6 text-[#e0ceba]"
+                : "size-6 bg-white/10 text-[#e0ceba]"
             }`}
           >
-            <CircleUserRound className={isMobile ? "size-4.5" : "size-4"} />
+            <CircleUserRound className={isMobile ? (inSubNav ? "size-5" : "size-4.5") : "size-4"} />
           </span>
         )}
         {!isMobile && (
@@ -237,7 +245,9 @@ function AccountProfileMenu({
         )}
         <span
           aria-hidden="true"
-          className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-emerald-500 ring-2 ring-black"
+          className={`absolute size-2.5 rounded-full bg-emerald-500 ring-2 ring-black ${
+            inSubNav ? "top-1.5 right-1.5" : "-top-0.5 -right-0.5"
+          }`}
         />
       </button>
 
@@ -598,6 +608,47 @@ export function SiteHeader() {
           : `Vault (${nativeVault.arabic}/${nativeVault.bangla})`}
       </button>
     ) : null;
+
+  const renderMobileAccountAction = (inSubNav: boolean) =>
+    user ? (
+      <AccountProfileMenu
+        variant="mobile"
+        inSubNav={inSubNav}
+        menuRef={mobileProfileMenuRef}
+        isOpen={openProfileMenu === "mobile"}
+        onToggle={() => setOpenProfileMenu((prev) => (prev === "mobile" ? null : "mobile"))}
+        onClose={() => setOpenProfileMenu(null)}
+        user={user}
+        isAdmin={isAdmin}
+        lang={lang}
+        currentPath={currentPath}
+        bookmarks={bookmarks}
+        cloudPrefStatus={cloudPrefStatus}
+        onQuickSavePrefs={handleQuickSaveCloudPrefs}
+        onLogout={handleLogout}
+        avatarLoadError={avatarLoadError}
+        onAvatarError={() => setAvatarLoadError(true)}
+      />
+    ) : (
+      <Link
+        to="/auth"
+        data-testid="mobile-login-link"
+        title={lang === "bn" ? "লগইন করুন" : "Sign In"}
+        aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
+        className={`flex items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 group ${
+          inSubNav ? "size-10" : "size-8.5 btn-logo-outline"
+        } ${
+          currentPath === "/auth"
+            ? "golden-active font-bold shadow-xs"
+            : inSubNav
+            ? "golden-hover text-[#e0ceba]"
+            : ""
+        }`}
+      >
+        <LogIn className={inSubNav ? "size-5 transition-transform group-hover:scale-110" : "size-4"} />
+        <span className="sr-only">{lang === "bn" ? "লগইন করুন" : "Sign In"}</span>
+      </Link>
+    );
 
   useEffect(() => {
     const el = siteHeaderRef.current;
@@ -1352,54 +1403,29 @@ export function SiteHeader() {
             )}
           </div>
 
-          {/* ডান পাশের মোবাইল ও ট্যাবলেট অ্যাকশন বাটনসমূহ (শুধুমাত্র < lg স্ক্রিনে দৃশ্যমান) */}
+          {/* ডান পাশের মোবাইল ও ট্যাবলেট অ্যাকশন বাটনসমূহ: এডমিন লগইন থাকলে ওপরের ডান কোনায় কার্যকর এডমিন ড্যাশবোর্ড আইকন */}
           <div className="flex lg:hidden items-center gap-1.5 shrink-0 ml-auto">
             {user && isAdmin && (
               <Link
                 to="/admin"
-                title={lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard"}
-                aria-label="Dashboard"
-                className="btn-logo-outline flex size-8.5 items-center justify-center rounded-xl transition-colors"
-              >
-                <LayoutGrid className="size-4" />
-              </Link>
-            )}
-            {user ? (
-              <AccountProfileMenu
-                variant="mobile"
-                menuRef={mobileProfileMenuRef}
-                isOpen={openProfileMenu === "mobile"}
-                onToggle={() => setOpenProfileMenu((prev) => (prev === "mobile" ? null : "mobile"))}
-                onClose={() => setOpenProfileMenu(null)}
-                user={user}
-                isAdmin={isAdmin}
-                lang={lang}
-                currentPath={currentPath}
-                bookmarks={bookmarks}
-                cloudPrefStatus={cloudPrefStatus}
-                onQuickSavePrefs={handleQuickSaveCloudPrefs}
-                onLogout={handleLogout}
-                avatarLoadError={avatarLoadError}
-                onAvatarError={() => setAvatarLoadError(true)}
-              />
-            ) : (
-              <Link
-                to="/auth"
-                data-testid="mobile-login-link"
-                title={lang === "bn" ? "লগইন করুন" : "Sign In"}
-                aria-label={lang === "bn" ? "লগইন করুন" : "Sign In"}
-                className={`btn-logo-outline flex size-8.5 items-center justify-center rounded-xl transition-colors ${
-                  currentPath === "/auth" ? "golden-active font-bold" : ""
+                data-testid="mobile-admin-dashboard-link"
+                title={lang === "bn" ? "অ্যাডমিন ড্যাশবোর্ড (Dashboard)" : "Admin Dashboard"}
+                aria-label={lang === "bn" ? "অ্যাডমিন ড্যাশবোর্ড" : "Admin Dashboard"}
+                className={`flex size-8.5 items-center justify-center rounded-xl transition-all cursor-pointer active:scale-95 ${
+                  currentPath.startsWith("/admin")
+                    ? "golden-active font-bold shadow-xs"
+                    : "btn-logo-outline"
                 }`}
               >
-                <LogIn className="size-4" />
-                <span className="sr-only">{lang === "bn" ? "লগইন করুন" : "Sign In"}</span>
+                <LayoutGrid className="size-4" />
+                <span className="sr-only">{lang === "bn" ? "ড্যাশবোর্ড" : "Dashboard"}</span>
               </Link>
             )}
+            {nativeVault.available && renderMobileAccountAction(false)}
           </div>
         </div>
 
-        {/* মোবাইল ভিউ: লোগোর নিচে পরিচ্ছন্ন টপ সাব-হেডার বার (ডার্ক মোড অপশন ছাড়া) */}
+        {/* মোবাইল ভিউ: লোগোর নিচে ৫-আইকন বিশিষ্ট টপ সাব-হেডার বার (নীচের ফুটারের সাথে সমান ৫টি আইকন) */}
         <div
           aria-label="Mobile Top Sub-Navigation"
           className="lg:hidden w-full h-11 bg-black backdrop-blur-md border-t border-white/15 flex items-center justify-around px-2 shadow-2xs"
@@ -1407,7 +1433,7 @@ export function SiteHeader() {
           {/* নেটিভ Android অ্যাপে অফলাইন অডিও ভল্ট বাটন (মোবাইল ব্রাউজারে অনুপস্থিত) */}
           {renderNativeVaultButton("mobile-vault-button")}
 
-          {/* Language */}
+          {/* ১. Language */}
           {headerSettings?.showLangSwitch !== false && (
             <button
               type="button"
@@ -1421,7 +1447,7 @@ export function SiteHeader() {
             </button>
           )}
 
-          {/* ৩. Search */}
+          {/* ২. Search */}
           {headerSettings?.showSearch !== false && (
             <button
               type="button"
@@ -1434,7 +1460,7 @@ export function SiteHeader() {
             </button>
           )}
 
-          {/* ৪. Articles */}
+          {/* ৩. Articles */}
           <Link
             to="/articles"
             title={lang === "bn" ? "আর্টিকেল" : "Articles"}
@@ -1449,8 +1475,11 @@ export function SiteHeader() {
             <span className="sr-only">{lang === "bn" ? "আর্টিকেল" : "Articles"}</span>
           </Link>
 
-          {/* ৫. Sync */}
+          {/* ৪. Sync */}
           <DeferredDualSupportSyncBadge variant="ghost" className="size-10" lang={lang} />
+
+          {/* ৫. Login / Account (মোবাইল ব্রাউজারে Sync-এর পাশে — সর্বমোট ৫টি আইকন) */}
+          {!nativeVault.available && renderMobileAccountAction(true)}
         </div>
       </header>
 
