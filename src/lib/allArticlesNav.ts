@@ -13,6 +13,45 @@ export interface ArticleNavItem {
 
 export const ALL_ARTICLES_NAV: ArticleNavItem[] = [
 {
+  "id": "e4229a8f-6b1c-4d93-9e42-557400422901",
+  "slug": "surah-shura-42-29-life-beyond-earth",
+  "title_bn": "সূরা ৪২:২৯ এবং পৃথিবীর বাইরে প্রাণের অস্তিত্ব: কুরআনের ভাষা, শব্দার্থ ও পারস্পরিক সামঞ্জস্যের আলোকে একটি পর্যালোচনা",
+  "title_en": "Surah Ash-Shura (42:29) and Life Beyond Earth: A Linguistic, Semantic, and Intra-Quranic Consistency Review",
+  "published_at": "2026-12-26T09:28:54.554Z",
+  "reading_time_minutes": 9,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "author_name_bn": "আলম এম.",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_name_bn": "কুরআনিক",
+  "category_slug": "quranic",
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic"
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research"
+    }
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সূরা আশ-শূরা ৪২:২৯",
+    "দাব্বাহ",
+    "সূরা আন-নূর ২৪:৪৫",
+    "সূরা আন-নাহল ১৬:৪৯",
+    "সূরা আন-নিসা ৪:৮২",
+    "মূলধাতু বিশ্লেষণ",
+    "আলম এম.",
+    "কুরআন অন্বেষা"
+  ]
+},
+{
   "id": "f40a40c8-9b7d-4e3a-8c21-557400404001",
   "slug": "surah-ghafir-40-40-eternal-punishment",
   "title_bn": "মন্দ কাজের প্রতিফল কি অনন্তকালীন হতে পারে?",

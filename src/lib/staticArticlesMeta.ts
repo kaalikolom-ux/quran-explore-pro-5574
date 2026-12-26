@@ -3,6 +3,84 @@
 
 export const STATIC_ARTICLES_META = [
 {
+  "id": "e4229a8f-6b1c-4d93-9e42-557400422901",
+  "slug": "surah-shura-42-29-life-beyond-earth",
+  "title_bn": "সূরা ৪২:২৯ এবং পৃথিবীর বাইরে প্রাণের অস্তিত্ব: কুরআনের ভাষা, শব্দার্থ ও পারস্পরিক সামঞ্জস্যের আলোকে একটি পর্যালোচনা",
+  "title_en": "Surah Ash-Shura (42:29) and Life Beyond Earth: A Linguistic, Semantic, and Intra-Quranic Consistency Review",
+  "excerpt_bn": "সূরা আশ-শূরা (৪২:২৯)-এ 'দাব্বাহ' (دَابَّة) ও 'আকাশমণ্ডলী-পৃথিবী' কি পৃথিবীর বাইরে প্রাণের অস্তিত্ব প্রমাণ করে? সূরা আন-নিসা (৪:৮২)-এর সামঞ্জস্যের মানদণ্ডে সূরা আশ-শূরা (৪২:২৯, ৪২:৩০), আন-নূর (২৪:৪৫) এবং আন-নাহল (১৬:৪৯)-এর শব্দমূল ও ব্যাকরণভিত্তিক পর্যালোচনা।",
+  "excerpt_en": "Does Surah Ash-Shura (42:29) prove life beyond Earth? A root-word, grammatical, and intra-Quranic consistency review of dabbah and 'the heavens and the earth' alongside An-Nisa (4:82), An-Nur (24:45), An-Nahl (16:49), and Ash-Shura (42:30).",
+  "cover_image_url": "/og/articles/surah-shura-42-29-life-beyond-earth.png",
+  "published": true,
+  "published_at": "2026-12-26T09:28:54.554Z",
+  "created_at": "2026-12-26T09:28:54.554Z",
+  "updated_at": "2026-12-26T09:28:54.554Z",
+  "reading_time_minutes": 9,
+  "views_count": 0,
+  "featured": false,
+  "author_id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+  "category_id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+  "category_ids": [
+    "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "e5a19d08-41fb-489d-905e-88c9f52a71b2"
+  ],
+  "tags": [
+    "কুরআনিক",
+    "গবেষণা",
+    "সূরা আশ-শূরা ৪২:২৯",
+    "দাব্বাহ",
+    "সূরা আন-নূর ২৪:৪৫",
+    "সূরা আন-নাহল ১৬:৪৯",
+    "সূরা আন-নিসা ৪:৮২",
+    "মূলধাতু বিশ্লেষণ",
+    "আলম এম.",
+    "কুরআন অন্বেষা"
+  ],
+  "category": {
+    "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+    "name_bn": "কুরআনিক",
+    "name_en": "Quranic",
+    "slug": "quranic",
+    "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+    "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+    "sort_order": 2,
+    "is_restricted": false,
+    "show_in_menu": true
+  },
+  "categories": [
+    {
+      "id": "9397b0e6-f196-47a1-80bd-fdfc98f82015",
+      "name_bn": "কুরআনিক",
+      "name_en": "Quranic",
+      "slug": "quranic",
+      "description_bn": "পবিত্র কুরআনের আয়াতভিত্তিক চিন্তাশীল আলোচনা, গভীর তাদাব্বুর ও জ্ঞান অন্বেষণ।",
+      "description_en": "Quranic reflections, deep contemplation, and thematic explorations.",
+      "sort_order": 2,
+      "is_restricted": false,
+      "show_in_menu": true
+    },
+    {
+      "id": "e5a19d08-41fb-489d-905e-88c9f52a71b2",
+      "name_bn": "গবেষণা",
+      "name_en": "Research",
+      "slug": "research",
+      "description_bn": "পবিত্র কুরআনের মূল শব্দতত্ত্ব, কসমিক ওওএস ফ্রেমওয়ার্ক এবং ৪:৮২ ফিল্টারের আলোকে মৌলিক গবেষণা ও বিশ্লেষণ।",
+      "description_en": "Root-level linguistic, systemic, and philosophical Quranic research by Alam M.",
+      "sort_order": 4,
+      "is_restricted": false,
+      "show_in_menu": true
+    }
+  ],
+  "author": {
+    "id": "38aa28c8-3535-4a1b-ba06-3d1e2792a9c1",
+    "name_bn": "আলম এম.",
+    "name_en": "Alam M",
+    "bio_bn": "কুরআনের শব্দ ও সংখ্যা গভীর চিন্তার আহ্বান জানায়। আমি সেই চিহ্নগুলো অনুসরণ করি। আমি আলম, পাঠ্যের কাছে নম্র, বিশ্লেষণে কঠোর। লিখি নিজের বোধ থেকে; চূড়ান্ত জ্ঞান একমাত্র আল্লাহর কাছে।",
+    "bio_en": "The Quran’s words and numbers invite deep thought. I trace those traces. I'm Alam, humble before the text, rigorous in analysis. I write from my understanding; only ALLAH knows best.",
+    "image_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp",
+    "avatar_url": "https://res.cloudinary.com/coindyna/image/upload/i_am_alam.webp"
+  }
+},
+{
   "id": "f40a40c8-9b7d-4e3a-8c21-557400404001",
   "slug": "surah-ghafir-40-40-eternal-punishment",
   "title_bn": "মন্দ কাজের প্রতিফল কি অনন্তকালীন হতে পারে?",
