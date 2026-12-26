@@ -18,7 +18,7 @@ interface ArticleReactionBarProps {
   articleId?: string;
   lang?: "bn" | "en";
   className?: string;
-  variant?: "full" | "compact";
+  variant?: "full" | "compact" | "row-pills";
 }
 
 function getClientReactionKey(slug: string): string {
@@ -207,6 +207,107 @@ export function ArticleReactionBar({
     if (!isClient) return "0";
     return lang === "bn" ? formatNumberBn(num) : String(num);
   };
+
+  // Unified bottom row pills variant (combined with SocialShareBar for all users)
+  if (variant === "row-pills") {
+    const reactionItems: Array<{
+      id: ReactionType;
+      label: string;
+      count: number;
+      activeClass: string;
+      idleClass: string;
+      bubbleClass: string;
+      renderIcon: (active: boolean) => React.ReactNode;
+    }> = [
+      {
+        id: "like",
+        label: lang === "bn" ? "লাইক" : "Like",
+        count: counts.likes,
+        activeClass:
+          "bg-[#1877F2]/22 text-[#125ec4] dark:text-[#60a5fa] border-[#1877F2]/55 ring-1 ring-[#1877F2]/40",
+        idleClass:
+          "bg-[#1877F2]/10 hover:bg-[#1877F2]/20 text-[#125ec4] dark:text-[#60a5fa] border-[#1877F2]/25",
+        bubbleClass:
+          "bg-[#1877F2]/15 text-[#125ec4] dark:text-[#93c5fd] border-[#1877F2]/30",
+        renderIcon: (active) => (
+          <ThumbsUp className={`size-3.5 shrink-0 ${active ? "fill-current" : ""}`} />
+        ),
+      },
+      {
+        id: "love",
+        label: lang === "bn" ? "ভালোবাসা" : "Love",
+        count: counts.loves,
+        activeClass:
+          "bg-rose-500/22 text-rose-700 dark:text-rose-300 border-rose-500/55 ring-1 ring-rose-500/40",
+        idleClass:
+          "bg-rose-500/12 hover:bg-rose-500/22 text-rose-700 dark:text-rose-400 border-rose-500/28",
+        bubbleClass:
+          "bg-rose-500/16 text-rose-800 dark:text-rose-200 border-rose-500/32",
+        renderIcon: (active) => (
+          <Heart className={`size-3.5 shrink-0 ${active ? "fill-current" : ""}`} />
+        ),
+      },
+      {
+        id: "dislike",
+        label: lang === "bn" ? "অপছন্দ" : "Dislike",
+        count: counts.dislikes,
+        activeClass:
+          "bg-amber-600/22 text-amber-800 dark:text-amber-200 border-amber-600/55 ring-1 ring-amber-500/40",
+        idleClass:
+          "bg-amber-600/12 hover:bg-amber-600/22 text-amber-800 dark:text-amber-300 border-amber-600/28",
+        bubbleClass:
+          "bg-amber-600/16 text-amber-900 dark:text-amber-200 border-amber-600/32",
+        renderIcon: (active) => (
+          <ThumbsDown className={`size-3.5 shrink-0 ${active ? "fill-current" : ""}`} />
+        ),
+      },
+    ];
+
+    return (
+      <div
+        data-reaction-variant="row-pills"
+        className={`flex flex-wrap items-center gap-2 ${className}`}
+      >
+        <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-primary shrink-0 mr-0.5">
+          <Sparkles className="size-3.5 shrink-0" />
+          <span>{lang === "bn" ? "প্রতিক্রিয়া" : "React"}</span>
+        </span>
+
+        <div className="flex items-center gap-1.5">
+          {reactionItems.map((item) => {
+            const isActive = userReaction === item.id;
+            return (
+              <div key={item.id} className="relative group">
+                <button
+                  type="button"
+                  onClick={() => handleReact(item.id)}
+                  aria-label={item.label}
+                  title={item.label}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-150 hover:scale-[1.03] active:scale-95 cursor-pointer ${
+                    isActive ? item.activeClass : item.idleClass
+                  } ${animatingReaction === item.id ? "scale-105" : ""}`}
+                >
+                  {item.renderIcon(isActive)}
+                  <span
+                    data-reaction-bubble={item.id}
+                    className={`inline-flex items-center justify-center min-w-[20px] h-[18px] px-1.5 rounded-full border text-[10px] font-bold leading-none tabular-nums ${item.bubbleClass}`}
+                  >
+                    {formatCount(item.count)}
+                  </span>
+                </button>
+                <div
+                  role="tooltip"
+                  className="pointer-events-none opacity-0 transition-all duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-2 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 z-50 whitespace-nowrap rounded-lg border border-[#c4aa82]/70 dark:border-[#b88e58]/45 bg-[#1b1f1d] text-[#f4ede2] dark:bg-[#fbf7f0] dark:text-[#17201c] px-2.5 py-1 text-[10px] font-bold shadow-lg"
+                >
+                  {item.label}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
 
   // Compact variant (suitable for headers or cards)
   if (variant === "compact") {

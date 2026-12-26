@@ -2363,20 +2363,6 @@ function SingleArticlePage() {
         />
       )}
 
-      {/* 👍❤️👎 পাঠক প্রতিক্রিয়া বার (Like, Love, Dislike Reactions) */}
-      {isClientMounted && (
-        <div className="mt-8">
-          <React.Suspense fallback={null}>
-            <LazyArticleReactionBar
-              slug={article.slug}
-              articleId={article.id}
-              lang={lang}
-              variant="full"
-            />
-          </React.Suspense>
-        </div>
-      )}
-
       {/* ট্যাগসমূহ */}
       {tagsList.length > 0 && (
         <div className="mt-8 pt-6 border-t border-border/60 flex flex-wrap items-center gap-2">
@@ -2403,24 +2389,54 @@ function SingleArticlePage() {
         </div>
       )}
 
-      {/* শুধুমাত্র অ্যাডমিনের জন্য পোস্টের নিচে সাইডবারের তথ্যগুলো ৩টি রো (Row) আকারে প্রদর্শিত হবে */}
-      {isAdmin && (
-        <section
-          aria-label={lang === "en" ? "Admin Post Share, Stats & Controls" : "অ্যাডমিন পোস্ট তথ্য ও কন্ট্রোল"}
-          data-admin-bottom-rows="true"
-          className="mt-8 space-y-3"
-        >
-          {/* ১ম সারি: শেয়ার ও শেয়ার সংখ্যা */}
+      {/* অ্যাডমিনসহ সকলের জন্য উন্মুক্ত: প্রতিক্রিয়া ও শেয়ার একক রো (Unified Reaction & Share Row) */}
+      <section
+        aria-label={lang === "en" ? "Reader Reactions & Share" : "পাঠক প্রতিক্রিয়া ও শেয়ার"}
+        data-engagement-row="true"
+        className="mt-8"
+      >
+        <div className="relative z-20 flex flex-col md:flex-row md:items-center md:justify-between gap-3 rounded-2xl border border-border bg-card/95 p-3.5 sm:p-4 shadow-xs transition-colors">
+          {isClientMounted ? (
+            <React.Suspense
+              fallback={
+                <div className="h-[34px] w-44 rounded-xl bg-muted/40 animate-pulse" />
+              }
+            >
+              <LazyArticleReactionBar
+                slug={article.slug}
+                articleId={article.id}
+                lang={lang}
+                variant="row-pills"
+              />
+            </React.Suspense>
+          ) : (
+            <div className="h-[34px] w-44 rounded-xl bg-muted/30" />
+          )}
+
+          <div
+            className="hidden md:block h-6 w-px bg-border/70 shrink-0"
+            aria-hidden="true"
+          />
+
           <SocialShareBar
             slug={article.slug}
             url={articleShareUrl}
             title={articleShareTitle}
             summary={articleShareSummary}
             lang={lang}
-            variant="horizontal-row"
+            variant="embedded-row"
+            className="pt-2.5 md:pt-0 border-t md:border-t-0 border-border/60"
           />
+        </div>
+      </section>
 
-          {/* ২য় ও ৩য় সারি: পাঠক পরিসংখ্যান ও অ্যাডমিন কুইক কন্ট্রোল */}
+      {/* শুধুমাত্র অ্যাডমিনের জন্য পোস্টের নিচে তথ্য ও অ্যাডমিন কন্ট্রোল সারি */}
+      {isAdmin && (
+        <section
+          aria-label={lang === "en" ? "Admin Post Stats & Controls" : "অ্যাডমিন পোস্ট তথ্য ও কন্ট্রোল"}
+          data-admin-bottom-rows="true"
+          className="mt-3 space-y-3"
+        >
           <ArticleRightFloatingSidebar
             article={article}
             slug={article.slug}

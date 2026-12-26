@@ -39,7 +39,7 @@ interface SocialShareBarProps {
   summary?: string;
   className?: string;
   lang?: "bn" | "en";
-  variant?: "inline" | "floating-vertical" | "mobile-bottom" | "horizontal-row";
+  variant?: "inline" | "floating-vertical" | "mobile-bottom" | "embedded-row";
   showCounts?: boolean;
 }
 
@@ -291,10 +291,8 @@ export function SocialShareBar({
           ? "কপি!"
           : "Copied!"
         : lang === "bn"
-        ? variant === "horizontal-row"
-          ? "কপি"
-          : "লিংক কপি"
-        : variant === "mobile-bottom" || variant === "horizontal-row"
+        ? "লিংক কপি"
+        : variant === "mobile-bottom"
         ? "Copy"
         : "Copy Link";
     }
@@ -306,17 +304,18 @@ export function SocialShareBar({
 
   const renderChannelButton = (
     ch: ShareChannelMeta,
-    mode: "vertical" | "mobile" | "row" | "inline",
+    mode: "vertical" | "mobile" | "compact-row" | "inline",
   ) => {
     const label = lang === "bn" ? ch.labelBn : ch.labelEn;
     const countVal = formatBubbleCount(shareCounts[ch.id]);
     const isVertical = mode === "vertical";
+    const isCompactIcon = isVertical || mode === "compact-row";
 
     const pillClass =
       mode === "vertical"
         ? `group flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all duration-150 hover:scale-[1.03] active:scale-95 cursor-pointer ${ch.pillClass}`
-        : mode === "row"
-        ? `inline-flex items-center gap-1 px-2 py-1.5 rounded-xl border text-[11px] font-semibold transition-all duration-150 hover:scale-[1.02] active:scale-95 cursor-pointer ${ch.pillClass}`
+        : mode === "compact-row"
+        ? `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-150 hover:scale-[1.03] active:scale-95 cursor-pointer ${ch.pillClass}`
         : mode === "mobile"
         ? `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-150 active:scale-95 cursor-pointer ${ch.pillClass}`
         : `inline-flex items-center gap-1 px-2.5 py-1 rounded-md border text-[11px] font-medium transition-colors cursor-pointer ${ch.pillClass}`;
@@ -331,7 +330,7 @@ export function SocialShareBar({
     const inner = (
       <>
         {ch.renderIcon(ch.id === "copy" ? copied : false, isVertical ? "size-4" : "size-3.5")}
-        {!isVertical && <span>{getDisplayLabel(ch)}</span>}
+        {!isCompactIcon && <span>{getDisplayLabel(ch)}</span>}
         {shouldTrackCounts && (
           <span data-share-bubble={ch.id} className={bubbleClass}>
             {countVal}
@@ -340,8 +339,23 @@ export function SocialShareBar({
       </>
     );
 
+    const wrapTooltip = (btn: React.ReactNode) =>
+      mode === "compact-row" ? (
+        <div key={ch.id} className="relative group">
+          {btn}
+          <div
+            role="tooltip"
+            className="pointer-events-none opacity-0 transition-all duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-2 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 z-50 whitespace-nowrap rounded-lg border border-[#c4aa82]/70 dark:border-[#b88e58]/45 bg-[#1b1f1d] text-[#f4ede2] dark:bg-[#fbf7f0] dark:text-[#17201c] px-2.5 py-1 text-[10px] font-bold shadow-lg"
+          >
+            {label}
+          </div>
+        </div>
+      ) : (
+        btn
+      );
+
     if (ch.id === "copy") {
-      return (
+      return wrapTooltip(
         <button
           key={ch.id}
           type="button"
@@ -351,14 +365,14 @@ export function SocialShareBar({
           className={pillClass}
         >
           {inner}
-        </button>
+        </button>,
       );
     }
 
     const isEmail = ch.id === "email";
     const href = ch.buildHref?.(encodedUrl, encodedTitle, encodedMailBody) || "#";
 
-    return (
+    return wrapTooltip(
       <a
         key={ch.id}
         href={href}
@@ -370,7 +384,7 @@ export function SocialShareBar({
         className={pillClass}
       >
         {inner}
-      </a>
+      </a>,
     );
   };
 
@@ -403,22 +417,19 @@ export function SocialShareBar({
     );
   }
 
-  if (variant === "horizontal-row") {
+  if (variant === "embedded-row") {
     return (
       <div
-        data-share-variant="horizontal-row"
-        data-admin-row="share"
-        className={`relative z-20 flex flex-col md:flex-row md:items-center gap-3 rounded-2xl border border-border bg-card/95 p-3.5 sm:p-4 shadow-xs transition-colors ${className}`}
+        data-share-variant="embedded-row"
+        className={`flex flex-wrap items-center gap-2 ${className}`}
       >
-        <div className="flex items-center justify-between gap-2 md:w-[96px] shrink-0 md:pr-3 md:border-r md:border-border/60 pb-2 md:pb-0 border-b md:border-b-0 border-border/60">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-primary">
-            <Share2 className="size-4 shrink-0" />
-            <span>{lang === "bn" ? "শেয়ার" : "Share"}</span>
-          </div>
+        <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-primary shrink-0">
+          <Share2 className="size-3.5 shrink-0" />
+          <span>{lang === "bn" ? "শেয়ার" : "Share"}</span>
           {shouldTrackCounts && (
             <span
               data-share-total-badge="true"
-              className="inline-flex items-center justify-center rounded-full bg-primary/12 text-primary border border-primary/25 px-2 py-0.5 text-[11px] font-bold tabular-nums leading-none"
+              className="inline-flex items-center justify-center rounded-full bg-primary/12 text-primary border border-primary/25 px-1.5 py-0.5 text-[10px] font-bold tabular-nums leading-none"
               title={lang === "bn" ? "মোট শেয়ার সংখ্যা" : "Total shares"}
             >
               {formatBubbleCount(shareCounts.total)}
@@ -426,8 +437,8 @@ export function SocialShareBar({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
-          {CHANNEL_CONFIGS.map((ch) => renderChannelButton(ch, "row"))}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {CHANNEL_CONFIGS.map((ch) => renderChannelButton(ch, "compact-row"))}
         </div>
       </div>
     );
