@@ -2431,6 +2431,18 @@ function SingleArticlePage() {
         </section>
       )}
 
+      {/* মন্তব্য সেকশন (পোস্টের শেষেই, লেখক পরিচিতি ও সম্পর্কিত প্রবন্ধের আগে) */}
+      {isClientMounted && (
+        <div
+          id="article-comments-section"
+          className="mt-8 pt-6 border-t border-border/60"
+        >
+          <React.Suspense fallback={null}>
+            <LazyCommentsSection articleId={article.id} />
+          </React.Suspense>
+        </div>
+      )}
+
       {/* লেখক পরিচিতি বক্স (যদি থাকে) */}
       {author && (
         <div className="mt-10 rounded-2xl border border-border bg-card dark:bg-[#363635] p-5 sm:p-6 flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left relative overflow-hidden shadow-md transition-all duration-300">
@@ -2555,15 +2567,6 @@ function SingleArticlePage() {
             limit={48}
           />
         </React.Suspense>
-      )}
-
-      {/* মন্তব্য সেকশন */}
-      {isClientMounted && (
-        <div className="mt-12 pt-8 border-t border-border/60">
-          <React.Suspense fallback={null}>
-            <LazyCommentsSection articleId={article.id} />
-          </React.Suspense>
-        </div>
       )}
 
       {/* অ্যাডমিন ইন-লাইন এডিটর মোডাল (এই পেজ থেকেই সরাসরি এডিটের জন্য) */}

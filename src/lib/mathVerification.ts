@@ -66,20 +66,21 @@ const NUMBER_WORD_MAP: Record<string, number> = {
 };
 
 /**
- * Generates a single-digit (1..9) addition or subtraction human verification challenge.
- * Subtraction always chooses num1 > num2 (num1 in 2..9, num2 in 1..num1-1) so answers stay positive (1..8).
+ * Generates a single-digit (1..9) addition or subtraction human verification challenge
+ * whose answer always stays strictly within 0..9.
  */
 export function generateMathChallenge(): MathChallenge {
   const operator: "+" | "-" = Math.random() < 0.5 ? "+" : "-";
   if (operator === "+") {
-    const num1 = Math.floor(Math.random() * 9) + 1;
-    const num2 = Math.floor(Math.random() * 9) + 1;
-    return { num1, num2, operator, answer: num1 + num2 };
+    const answer = Math.floor(Math.random() * 8) + 2; // 2..9
+    const num1 = Math.floor(Math.random() * (answer - 1)) + 1; // 1..(answer - 1)
+    const num2 = answer - num1; // 1..(answer - 1)
+    return { num1, num2, operator, answer };
   }
 
-  const num1 = Math.floor(Math.random() * 8) + 2; // 2..9
-  const num2 = Math.floor(Math.random() * (num1 - 1)) + 1; // 1..(num1 - 1)
-  return { num1, num2, operator, answer: num1 - num2 };
+  const num1 = Math.floor(Math.random() * 9) + 1; // 1..9
+  const num2 = Math.floor(Math.random() * num1) + 1; // 1..num1 (1..9)
+  return { num1, num2, operator, answer: num1 - num2 }; // 0..8
 }
 
 /** Converts Bengali and Arabic-Indic digits into ASCII digits. */
